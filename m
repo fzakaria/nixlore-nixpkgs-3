@@ -1,37 +1,44 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.SmartComments: init at 1.06
-Date: Thu, 03 Oct 2019 14:09:32 +0000
-Message-ID: <70324@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.SmartComments: init at 1.06
+Date: Thu, 03 Oct 2019 14:09:33 +0000
+Message-ID: <70324.patch.1aad1af28200@nixpkgs.nixlore.dev>
+In-Reply-To: <70324@nixpkgs.nixlore.dev>
+References: <70324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70324/commits/1aad1af282003d57b2e8a581df729458e0a4e2d2
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Smart::Comments is a module for printing debug, progress meters and assertions trough comments.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70324
-base-commit: 2dfb002a9bcaba0548d780910f2db108008bba2e
+ pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index eabcff964b9f..ac72a5be0840 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -15118,6 +15118,21 @@ let
+     };
+   };
+ 
++  SmartComments = buildPerlPackage rec {
++    pname = "Smart-Comments";
++    version = "1.06";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/N/NE/NEILB/Smart-Comments-1.06.tar.gz";
++      sha256 = "dcf8a312134a7c6b82926a0115d93b692472a662d28cdc3a9bdf28984ada9ee3";
++    };
++    meta = {
++      homepage = "https://github.com/neilb/Smart-Comments";
++      description = "Comments that do more than just sit there";
++      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
++      maintainers = [ maintainers.sgo ];
++    };
++  };
++
+   SGMLSpm = buildPerlModule {
+     pname = "SGMLSpm";
+     version = "1.1";
