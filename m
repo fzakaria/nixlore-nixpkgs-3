@@ -1,27 +1,37 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gnome-settings-daemon: move systemd config here
-Date: Thu, 03 Oct 2019 02:52:07 +0000
-Message-ID: <70296.rc330846286@nixpkgs.nixlore.dev>
-In-Reply-To: <70296.rc330845091@nixpkgs.nixlore.dev>
-References: <70296@nixpkgs.nixlore.dev> <70296.rc330845091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] vala: 0.46.1 -> 0.46.2
+Date: Thu, 03 Oct 2019 02:59:58 +0000
+Message-ID: <70299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70296#discussion_r330846286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70299
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-> @@ -230,18 +230,7 @@ in
-> [...]
-> -        "gsd-color.target" "gsd-keyboard.target" "gsd-print-notifications.target"
-> -        "gsd-datetime.target" "gsd-media-keys.target" "gsd-rfkill.target"
-> -        "gsd-screensaver-proxy.target" "gsd-sound.target" "gsd-smartcard.target"
-> -        "gsd-sharing.target" "gsd-wacom.target" "gsd-wwan.target"
-> -      ];
-> +      systemd.packages = with pkgs.gnome3; [ vino gnome-session ];
->  
->        systemd.user.targets."gnome-session-x11-services".wants = [
+###### Motivation for this change
+See commit messages for News.
+This allows us to build midori with latest vala.
 
-updated.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70299
+base-commit: b9c5f849a479345f3659f89d0009c056639692b3
