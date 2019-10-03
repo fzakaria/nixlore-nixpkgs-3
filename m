@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Zero Hydra Failures: 19.09 edition
-Date: Thu, 03 Oct 2019 15:41:05 +0000
-Message-ID: <68361.c538001295@nixpkgs.nixlore.dev>
+Date: Thu, 03 Oct 2019 16:08:21 +0000
+Message-ID: <68361.c538012765@nixpkgs.nixlore.dev>
 In-Reply-To: <68361@nixpkgs.nixlore.dev>
 References: <68361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68361#issuecomment-538001295
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68361#issuecomment-538012765
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-golang 1.13.1 was released, we could try seeing if a bump fixes it :)
-
-https://golang.org/dl/
+go currently defaults to `1.12.*` in the release. I'm not sure how go handles their versioning but that could be a difficult change to backport to just fix a test. If picking a certain commit didn't fix it it's likely there isn't one.
