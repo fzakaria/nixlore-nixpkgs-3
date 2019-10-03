@@ -1,36 +1,43 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] noti: 3.2.0 -> 3.3.0
-Date: Thu, 03 Oct 2019 00:17:16 +0000
-Message-ID: <70294@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] noti: 3.2.0 -> 3.3.0
+Date: Thu, 03 Oct 2019 00:17:17 +0000
+Message-ID: <70294.patch.2d8464e50409@nixpkgs.nixlore.dev>
+In-Reply-To: <70294@nixpkgs.nixlore.dev>
+References: <70294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70294/commits/2d8464e50409e8f9a74b4f7ddc3f8f8edaffcd2c
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Changelog: https://github.com/variadico/noti/releases/tag/3.3.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70294
-base-commit: 480d11f1664b2f1b41edb348760fa89749a764b8
+ pkgs/tools/misc/noti/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/misc/noti/default.nix b/pkgs/tools/misc/noti/default.nix
+index 74b1f96fad8a..b48e936d39f7 100644
+--- a/pkgs/tools/misc/noti/default.nix
++++ b/pkgs/tools/misc/noti/default.nix
+@@ -3,18 +3,16 @@
+ 
+ buildGoPackage rec {
+   pname = "noti";
+-  version = "3.2.0";
++  version = "3.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "variadico";
+     repo = "noti";
+     rev = version;
+-    sha256 = "1lw1wmw2m83m0s5znb4gliywjpg74qrhrj6rwpcb5p352c4vbwxs";
++    sha256 = "1644bivjcky07n3rrm83vsms7hw47p4hnp2536q0z3qca5jyri2f";
+   };
+ 
+   buildInputs = lib.optional stdenv.isDarwin Cocoa;
+-  # TODO: Remove this when we update apple_sdk
+-  NIX_CFLAGS_COMPILE = lib.optional stdenv.isDarwin "-fno-objc-arc";
+ 
+   goPackagePath = "github.com/variadico/noti";
+ 
