@@ -1,16 +1,35 @@
-From: "gyren" <gyren@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: The `prepatch' of py3status should be updated.
-Date: Thu, 03 Oct 2019 04:10:45 +0000
-Message-ID: <70302@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qutebrowser: 1.7.0 -> 1.8.1
+Date: Thu, 03 Oct 2019 04:11:33 +0000
+Message-ID: <70303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70302
-X-GitHub-Login: gyren
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70303
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The prepatch should substitute command such as `file' , but it does not work. May be py3status source code changed a few months ago.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ x NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @jagajaga @rnhmjoj
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/70302
+GitHub: https://github.com/NixOS/nixpkgs/pull/70303
+base-commit: 31c4f79289d75b897005759559d647cb96866392
