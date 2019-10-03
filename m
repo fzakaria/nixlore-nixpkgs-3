@@ -1,15 +1,24 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zim: 0.71.1 -> 0.72.0
-Date: Thu, 03 Oct 2019 20:00:49 +0000
-Message-ID: <69996.merged.1570132849@nixpkgs.nixlore.dev>
-In-Reply-To: <69996@nixpkgs.nixlore.dev>
-References: <69996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.feedgen: 0.7.0 -> 0.8.0
+Date: Thu, 03 Oct 2019 22:07:54 +0000
+Message-ID: <69766.r297179216@nixpkgs.nixlore.dev>
+In-Reply-To: <69766@nixpkgs.nixlore.dev>
+References: <69766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69996
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69766#pullrequestreview-297179216
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a887ed60d2967cf333151616e6b8bdafe2d7041.
+Approved.
+
+```
+[4 built, 3 copied (10.5 MiB), 2.7 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/69766
+2 package were build:
+python27Packages.feedgen python37Packages.feedgen
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
