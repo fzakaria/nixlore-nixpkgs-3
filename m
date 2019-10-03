@@ -1,15 +1,15 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] Add Go 1.13
-Date: Thu, 03 Oct 2019 06:45:26 +0000
-Message-ID: <68135.c537810828@nixpkgs.nixlore.dev>
-In-Reply-To: <68135@nixpkgs.nixlore.dev>
-References: <68135@nixpkgs.nixlore.dev>
+Subject: Re: Zero Hydra Failures: 19.09 edition
+Date: Thu, 03 Oct 2019 08:43:18 +0000
+Message-ID: <68361.c537849272@nixpkgs.nixlore.dev>
+In-Reply-To: <68361@nixpkgs.nixlore.dev>
+References: <68361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68135#issuecomment-537810828
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68361#issuecomment-537849272
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry that it's taking so long, I've been sick for the last couple of days. I will try to get back to this(and hopefully make it ready to merge) today
+What's the deal with go failing on i686? I tried building with pkgsCross and I can't reproduce it
