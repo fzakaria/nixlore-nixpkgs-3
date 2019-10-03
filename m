@@ -1,20 +1,17 @@
 From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 76: djvulibre-3.5.27: 4 advisories
-Date: Thu, 03 Oct 2019 00:45:32 +0000
-Message-ID: <70086.c537739153@nixpkgs.nixlore.dev>
-In-Reply-To: <70086@nixpkgs.nixlore.dev>
-References: <70086@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 76: e2fsprogs-1.45.3: 1 advisory
+Date: Thu, 03 Oct 2019 00:48:45 +0000
+Message-ID: <70087.c537739766@nixpkgs.nixlore.dev>
+In-Reply-To: <70087@nixpkgs.nixlore.dev>
+References: <70087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70086#issuecomment-537739153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70087#issuecomment-537739766
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs patching on master, 19.09, 19.03.
+The version in 19.03 is also impacted, so we'll need to backport the patch there. NVD says the vuln only impacts 1.45.3 but the original vuln report (https://talosintelligence.com/vulnerability_reports/TALOS-2019-0887) clearly says 1.43.3 - 1.45.3... meh.
 
-* CVE-2019-15142: https://sourceforge.net/p/djvu/djvulibre-git/ci/970fb11a296b5bbdc5e8425851253d2c5913c45e/
-* CVE-2019-15143: https://sourceforge.net/p/djvu/djvulibre-git/ci/b1f4e1b2187d9e5010cd01ceccf20b4a11ce723f/
-* CVE-2019-15144: https://sourceforge.net/p/djvu/djvulibre-git/ci/e15d51510048927f172f1bf1f27ede65907d940d/
-* CVE-2019-15145: https://sourceforge.net/p/djvu/djvulibre-git/ci/9658b01431cd7ff6344d7787f855179e73fe81a7/
+For 19.09 should we bump the version or just backport the bugfix?
