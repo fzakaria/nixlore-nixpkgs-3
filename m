@@ -1,27 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "alunduil" <alunduil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pytorch: 1.0.0 -> 1.2.0
-Date: Wed, 02 Oct 2019 18:50:01 +0000
-Message-ID: <65041.rc330713657@nixpkgs.nixlore.dev>
-In-Reply-To: <65041.rc330674100@nixpkgs.nixlore.dev>
-References: <65041@nixpkgs.nixlore.dev> <65041.rc330674100@nixpkgs.nixlore.dev>
+Subject: Re: systemd-timesyncd fails at step STATE_DIRECTORY on semi-clean install
+Date: Thu, 03 Oct 2019 03:36:06 +0000
+Message-ID: <64922.c537769944@nixpkgs.nixlore.dev>
+In-Reply-To: <64922@nixpkgs.nixlore.dev>
+References: <64922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65041#discussion_r330713657
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64922#issuecomment-537769944
+X-GitHub-Login: alunduil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytorch/default.nix b/pkgs/development/python-modules/pytorch/default.nix
-> @@ -73,38 +143,83 @@ in buildPythonPackage rec {
-> [...]
-> +    my_numpy.blas
-> +  ] ++ lib.optionals cudaSupport [ cudnn my_magma nccl ]
->      ++ lib.optionals stdenv.isLinux [ numactl ];
->  
->    propagatedBuildInputs = [
->      cffi
-> -    numpy
-> +    my_numpy
+@arianvp adding that logging didn't seem to get anything extra in the journal but I do have a paste with my current output (all of it so it's a bit long): https://gist.github.com/alunduil/8c3a8ad7ccc679fd12c20171377ddf54
 
-cross-referencing python scoping issues #67422
+If I can figure out the gdb debugging process reasonably well, I'll try that next but I will be pretty busy until next week.
