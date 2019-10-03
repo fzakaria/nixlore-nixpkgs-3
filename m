@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "tex" <tex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.hcloud: init at 1.6.1
-Date: Thu, 03 Oct 2019 09:00:23 +0000
-Message-ID: <69151.c537855530@nixpkgs.nixlore.dev>
-In-Reply-To: <69151@nixpkgs.nixlore.dev>
-References: <69151@nixpkgs.nixlore.dev>
+Subject: Re: NixOS: blueman does not work: Unable to load plugin module NMDUNSupport, Unit blueman-mechanism.service not found
+Date: Thu, 03 Oct 2019 09:15:07 +0000
+Message-ID: <69555.c537861166@nixpkgs.nixlore.dev>
+In-Reply-To: <69555@nixpkgs.nixlore.dev>
+References: <69555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69151#issuecomment-537855530
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69555#issuecomment-537861166
+X-GitHub-Login: tex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-previous review still stands :) Thanks for your work.
+Confirm, I have the same problem.
