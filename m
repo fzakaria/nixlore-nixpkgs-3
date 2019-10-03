@@ -1,27 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "pespin" <pespin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/digital-ocean-image: init (rebase)
-Date: Thu, 03 Oct 2019 12:26:44 +0000
-Message-ID: <66978.rc331010532@nixpkgs.nixlore.dev>
-In-Reply-To: <66978.rc325399719@nixpkgs.nixlore.dev>
-References: <66978@nixpkgs.nixlore.dev> <66978.rc325399719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libosmocore: 1.1.0 -> 1.2.0
+Date: Thu, 03 Oct 2019 14:46:04 +0000
+Message-ID: <66954.c537977825@nixpkgs.nixlore.dev>
+In-Reply-To: <66954@nixpkgs.nixlore.dev>
+References: <66954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66978#discussion_r331010532
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66954#issuecomment-537977825
+X-GitHub-Login: pespin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/digital-ocean-config.nix b/nixos/modules/virtualisation/digital-ocean-config.nix
-> @@ -0,0 +1,206 @@
-> [...]
-> +       * This serves as a dependency for all the other metadata services. */
-> +      systemd.services.digitalocean-metadata = {
-> +        path = [ pkgs.curl ];
-> +        description = "Get host metadata provided by Digitalocean";
-> +        script = ''
-> +          set -eu
-> +          DO_DELAY_ATTEMPTS=0
-> +          while ! curl -fsSLI http://169.254.169.254/metadata/v1.json > /dev/null; do
-
-Oh nice! I feel safe now
+Does last link mean you are building 1.2.0 now? is it building fine? do you need to patch it somehow?
