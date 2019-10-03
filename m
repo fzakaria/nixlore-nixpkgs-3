@@ -1,17 +1,36 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "derchrisuk" <derchrisuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.spacy: 2.2.0 -> 2.2.1
-Date: Thu, 03 Oct 2019 16:26:29 +0000
-Message-ID: <70333.c538019947@nixpkgs.nixlore.dev>
-In-Reply-To: <70333@nixpkgs.nixlore.dev>
-References: <70333@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mysqltuner: 1.7.13 -> 1.7.17
+Date: Thu, 03 Oct 2019 16:27:51 +0000
+Message-ID: <70339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70333#issuecomment-538019947
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70339
+X-GitHub-Login: derchrisuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> how does this play with the large model update you did?
+##### Motivation for this change
+Version update
 
-The model update updated all models to version 2.2.0. However, there was a bug in spaCy for Dutch, which requires updating just this model to version 2.2.1 (the other models are still at 2.2.0).
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70339
+base-commit: 2d9eb216020fcd5d6c10b087a6f76d46313a5079
