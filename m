@@ -1,35 +1,22 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libcxxabi: don't depend on libunwind
-Date: Thu, 03 Oct 2019 23:34:17 +0000
-Message-ID: <70321.r297204661@nixpkgs.nixlore.dev>
+Date: Thu, 03 Oct 2019 23:35:42 +0000
+Message-ID: <70321.c538168853@nixpkgs.nixlore.dev>
 In-Reply-To: <70321@nixpkgs.nixlore.dev>
 References: <70321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70321#pullrequestreview-297204661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70321#issuecomment-538168853
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`nix-review` passes on NixOS (1 broken on master)
-diff LGTM
-executables still seem to work across most of the packages 
-
+no change in closure size, so probably wasn't being used
 ```
-[26 built (1 failed), 83 copied (1550.3 MiB), 492.3 MiB DL]
-error: build of '/nix/store/8373j21hf419f6xbjwyxb0v73yhzk9ji-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/70321
-6 package are marked as broken and were skipped:
-clang-sierraHack clang-sierraHack-stdenv darwin.binutils darwin.binutils-unwrapped darwin.cctools darwin.maloader
-
-1 package failed to build:
-irods-icommands
-
-16 package were build:
-cquery discord discord-canary discord-ptb gitter irods jucipp libcxx libcxxStdenv libcxxabi llvmPackages.libcxxClang python27Packages.pybindgen python27Packages.pygccxml python37Packages.pygccxml sbt-with-scala-native teamspeak_client
+[nix-shell:~/.cache/nix-review/pr-70321]$ nix path-info -Sh ./results/libcxxabi
+/nix/store/8pyhq0s845k3bwhwk27n3r3qr4cphal1-libc++abi-7.1.0       27.6M
+[16:34:53] jon@jon-workstation ~/projects/nixpkgs (master)
+$ nix path-info -Sh ./result
+/nix/store/83rjaci4x5g173d69q4h78qmvrv9lz15-libc++abi-7.1.0       27.6M
 ```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
