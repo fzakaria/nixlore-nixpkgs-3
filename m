@@ -1,15 +1,18 @@
-From: "timhae" <timhae@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/desktop-managers/xterm: Disable by default"
-Date: Thu, 03 Oct 2019 07:19:14 +0000
-Message-ID: <70182.c537820733@nixpkgs.nixlore.dev>
-In-Reply-To: <70182@nixpkgs.nixlore.dev>
-References: <70182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubernetes: 1.15.3 -> 1.15.4
+Date: Thu, 03 Oct 2019 07:27:46 +0000
+Message-ID: <70307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70182#issuecomment-537820733
-X-GitHub-Login: timhae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70307
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Having xterm set as default caused a lot of headache on my side when I tried to setup autologin with any display manager. I failed to set ```desktopManager.default = "none";``` because I did not read the documentation of nix options properly.. So essentially I experienced the same issue but in reverse since my window manager (xmonad) is just a little different.
+(cherry picked from commit b21a3356f01b59992432a907f17e66abc77f17a0)
+Backport of #69044
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70307
+base-commit: 810a56870b01f32bc6e5bcd4229163da85921e72
