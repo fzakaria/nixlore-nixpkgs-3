@@ -1,15 +1,15 @@
-From: "moredhel" <moredhel@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Discord: add patch for discord.
-Date: Sun, 29 Sep 2019 12:25:53 +0000
-Message-ID: <56954.closed.1569759953@nixpkgs.nixlore.dev>
-In-Reply-To: <56954@nixpkgs.nixlore.dev>
-References: <56954@nixpkgs.nixlore.dev>
+Subject: Re: Chromium dev and beta might be vulnerable to CVE-2019-5786
+Date: Thu, 03 Oct 2019 09:50:28 +0000
+Message-ID: <57007.closed.1570096228@nixpkgs.nixlore.dev>
+In-Reply-To: <57007@nixpkgs.nixlore.dev>
+References: <57007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56954
-X-GitHub-Login: moredhel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57007
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
