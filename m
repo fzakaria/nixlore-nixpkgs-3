@@ -1,48 +1,38 @@
 From: "derchris" <derchris@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ansible: version bump for 2.6 and 2.7
-Date: Thu, 03 Oct 2019 14:14:29 +0000
-Message-ID: <70326.patch.5d96bdac98d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python ansible module: 2.8.4 -> 2.8.5
+Date: Thu, 03 Oct 2019 14:14:30 +0000
+Message-ID: <70326.patch.dafc344935a2@nixpkgs.nixlore.dev>
 In-Reply-To: <70326@nixpkgs.nixlore.dev>
 References: <70326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70326/commits/5d96bdac98d97a4ca986007aeae81bf630ee0543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70326/commits/dafc344935a2be82b9d880cefb85327283b6d33c
 X-GitHub-Login: derchrisuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/ansible/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/ansible/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/admin/ansible/default.nix b/pkgs/tools/admin/ansible/default.nix
-index eaba52251509..86bf53d4ffb7 100644
---- a/pkgs/tools/admin/ansible/default.nix
-+++ b/pkgs/tools/admin/ansible/default.nix
-@@ -7,21 +7,21 @@
+diff --git a/pkgs/development/python-modules/ansible/default.nix b/pkgs/development/python-modules/ansible/default.nix
+index fab3c0df58c5..075f7c186952 100644
+--- a/pkgs/development/python-modules/ansible/default.nix
++++ b/pkgs/development/python-modules/ansible/default.nix
+@@ -18,13 +18,13 @@
  
-   ansible_2_7 = with python3Packages; toPythonApplication (ansible.overridePythonAttrs(old: rec {
-     pname = "ansible";
--    version = "2.7.11";
-+    version = "2.7.13";
+ buildPythonPackage rec {
+   pname = "ansible";
+-  version = "2.8.4";
++  version = "2.8.5";
  
-     src = fetchurl {
-       url = "https://releases.ansible.com/ansible/${pname}-${version}.tar.gz";
--      sha256 = "0zipzm9al6k74h88b6zkddpcbxqs4cms7lidid6wn1vx3d3dxrp7";
-+      sha256 = "1bmff1ynqgl15vya7hafji0g47gdv19986hw3v75b1cypyhqg71k";
-     };
-   }));
+   src = fetchFromGitHub {
+     owner = "ansible";
+     repo = "ansible";
+     rev = "v${version}";
+-    sha256 = "1fp7zz8awfv70nn8i6x0ggx4472377hm7787x16qv2kz4nb069ki";
++    sha256 = "0f5wmvy532076zy8ydqfcycl09jwdp04pnsphlfjzs6r32xyjfd0";
+   };
  
-   ansible_2_6 = with python3Packages; toPythonApplication (ansible.overridePythonAttrs(old: rec {
-     pname = "ansible";
--    version = "2.6.17";
-+    version = "2.6.19";
- 
-     src = fetchurl {
-       url = "https://releases.ansible.com/ansible/${pname}-${version}.tar.gz";
--      sha256 = "0ixr3g1nb02xblqyk87bzag8sj8phy37m24xflabfl1k2zfh0313";
-+      sha256 = "01nafwmyk15xplfb2q3jpqr7r9j5h1ri7ixl8w8mxl10yvfwkkyv";
-     };
-   }));
- }
+   prePatch = ''
