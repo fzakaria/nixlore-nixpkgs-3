@@ -1,16 +1,36 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] racerd: 2019-03-20 -> unstable-2019-09-02
-Date: Thu, 03 Oct 2019 13:51:19 +0000
-Message-ID: <70313.c537954709@nixpkgs.nixlore.dev>
-In-Reply-To: <70313@nixpkgs.nixlore.dev>
-References: <70313@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gtk3: correct version in .pc file
+Date: Thu, 03 Oct 2019 13:52:05 +0000
+Message-ID: <70323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70313#issuecomment-537954709
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70323
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
-ported to 19.09 in https://github.com/NixOS/nixpkgs/commit/8e1ce32f491422e0944f398eb24f653f8499b1a8
+They forgot to bump meson project version.
+
+###### Motivation for this change
+Fixes https://github.com/NixOS/nixpkgs/issues/70308
+
+Cc @jtojnar @hedning
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70323
+base-commit: e48720e67f6fb580698498aa3685522a3c3f5a6e
