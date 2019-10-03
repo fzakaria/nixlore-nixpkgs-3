@@ -1,15 +1,20 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.bleach: add implicit setuptools dependency
-Date: Thu, 03 Oct 2019 08:17:52 +0000
-Message-ID: <70006.c537840152@nixpkgs.nixlore.dev>
-In-Reply-To: <70006@nixpkgs.nixlore.dev>
-References: <70006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] testdisk: deduplicating testdisk/photorec
+Date: Thu, 03 Oct 2019 09:17:07 +0000
+Message-ID: <69945.r296739601@nixpkgs.nixlore.dev>
+In-Reply-To: <69945@nixpkgs.nixlore.dev>
+References: <69945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70006#issuecomment-537840152
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69945#pullrequestreview-296739601
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported https://github.com/NixOS/nixpkgs/commit/014afee914b2b46e239ae796f981cde6a22b6d41
+Approved.
+
+LGTM
+thatnks for the cleanup, @d-goldin
+
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>
