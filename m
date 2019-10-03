@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/nextcloud: fix postgresql/redis test
-Date: Thu, 03 Oct 2019 05:57:30 +0000
-Message-ID: <68441.rc330873205@nixpkgs.nixlore.dev>
-In-Reply-To: <68441.rc323033810@nixpkgs.nixlore.dev>
-References: <68441@nixpkgs.nixlore.dev> <68441.rc323033810@nixpkgs.nixlore.dev>
+Date: Thu, 03 Oct 2019 05:58:09 +0000
+Message-ID: <68441.rc330873336@nixpkgs.nixlore.dev>
+In-Reply-To: <68441.rc323033769@nixpkgs.nixlore.dev>
+References: <68441@nixpkgs.nixlore.dev> <68441.rc323033769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68441#discussion_r330873205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68441#discussion_r330873336
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +19,5 @@ Content-Transfer-Encoding: 8bit
 >            mkdir -p /var/run/redis
 > -          chown ${config.services.redis.user}:${config.services.nginx.group} /var/run/redis
 > +          chown redis:${config.services.nginx.group} /var/run/redis
->          '';
->          serviceConfig.PermissionsStartOnly = true;
 
-removed
+do you mind writing what you think would be appropriate?
