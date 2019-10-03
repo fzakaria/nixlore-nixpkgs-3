@@ -1,16 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] urxvt_bidi: init at 2.15
-Date: Thu, 03 Oct 2019 16:56:28 +0000
-Message-ID: <70312.c538032139@nixpkgs.nixlore.dev>
-In-Reply-To: <70312@nixpkgs.nixlore.dev>
-References: <70312@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_nixos/zeronet:_Improved_config,_dynamic_user,_r?= =?utf-8?q?emove_static_UI=E2=80=A6?=
+Date: Thu, 03 Oct 2019 17:12:43 +0000
+Message-ID: <70305.rc331153466@nixpkgs.nixlore.dev>
+In-Reply-To: <70305.rc331060871@nixpkgs.nixlore.dev>
+References: <70305@nixpkgs.nixlore.dev> <70305.rc331060871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70312#issuecomment-538032139
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70305#discussion_r331153466
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, I've just tested and it works. Everything looks good.
-I'm not sure about enabling it by default, the closure increase is pretty small (≈1MB), though.
+> diff --git a/nixos/modules/services/networking/zeronet.nix b/nixos/modules/services/networking/zeronet.nix
+> @@ -63,60 +58,39 @@ in with lib; {
+> [...]
+> +        ExecStart = "${pkgs.zeronet}/bin/zeronet --config_file ${configFile}";
+>        };
+>      };
+>    };
+>  
+> +  imports = [
+> +    (mkRemovedOptionModule [ "services" "zeronet" "dataDir" ] "Zeronet will store data by default in /var/lib/zeronet")
+> +    (mkRemovedOptionModule [ "services" "zeronet" "logDir" ] "")
+
+ok.
