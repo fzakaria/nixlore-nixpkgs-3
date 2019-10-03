@@ -1,15 +1,15 @@
-From: "athas" <athas@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libclc: 2017-11-29 -> 2019-06-09
-Date: Wed, 02 Oct 2019 16:39:54 +0000
-Message-ID: <62890.c537578162@nixpkgs.nixlore.dev>
-In-Reply-To: <62890@nixpkgs.nixlore.dev>
-References: <62890@nixpkgs.nixlore.dev>
+Subject: Re: Support for ZFS Systemd Mount generator
+Date: Thu, 03 Oct 2019 22:31:25 +0000
+Message-ID: <62644.c538154240@nixpkgs.nixlore.dev>
+In-Reply-To: <62644@nixpkgs.nixlore.dev>
+References: <62644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62890#issuecomment-537578162
-X-GitHub-Login: athas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62644#issuecomment-538154240
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If the aarch64 failure is a blocker for 19.09 (note the current libclc does not work *at all* on any platform), I recommend just disabling aarch64 (no idea how).  I have no way to debug it, since I do not have access to an aarch64 machine.
+We would need to make sure file systems mounted this way aren't present in `/etc/fstab`. Not sure what the right way to do that would be, considering the file systems will be in `hardware-configuration.nix`.
