@@ -1,58 +1,72 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "wucke13" <wucke13@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] systemd: add systemd-importd
-Date: Thu, 03 Oct 2019 22:06:29 +0000
-Message-ID: <70352@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gnugp: adding option for minimal build
+Date: Thu, 03 Oct 2019 22:06:30 +0000
+Message-ID: <70352.patch.d1270ac85b81@nixpkgs.nixlore.dev>
+In-Reply-To: <70352@nixpkgs.nixlore.dev>
+References: <70352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70352/commits/d1270ac85b811c476ae3bff22a60b11b1788b7db
 X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adding `systemd-importd` to the build, so that `machinectl`s `import-.*`
-may actually do anything.  Currently they fail with
-```
-Failed to transfer image: The name org.freedesktop.import1 was not provided by any .service files
-```
-as `systemd-importd` is not built.
-This potentially will fix #70348
-
-###### Testing
-
-1. spawn a nixos vm based on this branch with `gnupg` and `curl` in the system environment and working `sudo`
-2. run this (as normal user with working `sudo`) :
-```
-sudo gpg --no-default-keyring --keyring=/etc/systemd/import-pubring.gpg --fingerprint
-tfile=$(mktemp -u /tmp/masterkey.nspawn.org.XXXXXXXXXXX)
-curl https://nspawn.org/storage/masterkey.pgp -o "$tfile"
-sudo gpg --no-default-keyring --keyring=/etc/systemd/import-pubring.gpg --import "$tfile"
-machinectl pull-tar https://nspawn.org/storage/ubuntu/bionic/tar/image.tar.xz
-machinectl start image
-machinectl shell image
-```
-You will get a lot of selinux warning (which is perfectly fine if your vm has no se linux). In the end, the image should be verified by checksum and the signature proven by the imported key.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+Basically a flavour of gnugpg, which solely containts `bin/gnupg`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70352
-base-commit: a9cbe1592a0cbd162c711f6074ada9bc499b3673
+ pkgs/tools/security/gnupg/22.nix | 23 +++++++++++++++--------
+ 1 file changed, 15 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/tools/security/gnupg/22.nix b/pkgs/tools/security/gnupg/22.nix
+index f62f10c8cf9d..e54a1e1c5db9 100644
+--- a/pkgs/tools/security/gnupg/22.nix
++++ b/pkgs/tools/security/gnupg/22.nix
+@@ -1,17 +1,17 @@
+ { fetchurl, fetchpatch, stdenv, pkgconfig, libgcrypt, libassuan, libksba
+-, libgpgerror, libiconv, npth, gettext, texinfo, pcsclite, sqlite
+-, buildPackages
++, libgpgerror, libiconv, npth, gettext, texinfo, buildPackages
+ 
+ # Each of the dependencies below are optional.
+ # Gnupg can be built without them at the cost of reduced functionality.
+-, pinentry ? null, guiSupport ? false
+-, adns ? null, gnutls ? null, libusb ? null, openldap ? null
+-, readline ? null, zlib ? null, bzip2 ? null
++, guiSupport ? true, enableMinimal ? false
++, adns ? null , bzip2 ? null , gnutls ? null , libusb ? null , openldap ? null
++, pcsclite ? null , pinentry ? null , readline ? null , sqlite ? null , zlib ?
++null
+ }:
+ 
+ with stdenv.lib;
+ 
+-assert guiSupport -> pinentry != null;
++assert guiSupport -> pinentry != null && enableMinimal == false;
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnupg";
+@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
+   postPatch = ''
+     sed -i 's,hkps://hkps.pool.sks-keyservers.net,hkps://keys.openpgp.org,g' \
+         configure doc/dirmngr.texi doc/gnupg.info-1
+-  '' + stdenv.lib.optionalString stdenv.isLinux ''
++  '' + stdenv.lib.optionalString ( stdenv.isLinux && pcsclite != null) ''
+     sed -i 's,"libpcsclite\.so[^"]*","${stdenv.lib.getLib pcsclite}/lib/libpcsclite.so",g' scd/scdaemon.c
+   ''; #" fix Emacs syntax highlighting :-(
+ 
+@@ -50,7 +50,14 @@ stdenv.mkDerivation rec {
+     "--with-npth-prefix=${npth}"
+   ] ++ optional guiSupport "--with-pinentry-pgm=${pinentry}/${pinentryBinaryPath}";
+ 
+-  postInstall = ''
++  postInstall = if enableMinimal
++  then ''
++    rm -r $out/{libexec,sbin,share}
++    for f in `find $out/bin -type f -not -name gpg`
++    do
++      rm $f
++    done
++  '' else ''
+     mkdir -p $out/lib/systemd/user
+     for f in doc/examples/systemd-user/*.{service,socket} ; do
+       substitute $f $out/lib/systemd/user/$(basename $f) \
