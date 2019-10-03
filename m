@@ -1,20 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "kylewlacy" <kylewlacy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Gnome 3.34
-Date: Wed, 02 Oct 2019 23:37:00 +0000
-Message-ID: <68608.c537724803@nixpkgs.nixlore.dev>
-In-Reply-To: <68608@nixpkgs.nixlore.dev>
-References: <68608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] plex-media-player: 2.40.0.1007 -> 2.55.0.1069 + update script
+Date: Thu, 03 Oct 2019 00:08:23 +0000
+Message-ID: <68938.r296588663@nixpkgs.nixlore.dev>
+In-Reply-To: <68938@nixpkgs.nixlore.dev>
+References: <68938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608#issuecomment-537724803
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68938#pullrequestreview-296588663
+X-GitHub-Login: kylewlacy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I've added a GitHub project for the next release ahead of time
-* https://github.com/NixOS/nixpkgs/projects/24
+Approved.
 
-Organizationally, I don't find it convenient for us to edit the issue when there's GitHub projects for this.
+Latest version also looks good!
 
-It also avoids questions from observers like "what's the status of this?" when everything is tracked on GitHub.
+Reviewed-by: kylewlacy <kylewlacy@users.noreply.github.com>
