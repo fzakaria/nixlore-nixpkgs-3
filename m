@@ -1,20 +1,21 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "cw789" <cw789@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] testdisk: deduplicating testdisk/photorec
-Date: Thu, 03 Oct 2019 09:17:07 +0000
-Message-ID: <69945.r296739601@nixpkgs.nixlore.dev>
-In-Reply-To: <69945@nixpkgs.nixlore.dev>
-References: <69945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud: 16.0.5 -> 17.0.0
+Date: Thu, 03 Oct 2019 09:31:05 +0000
+Message-ID: <69636.c537866984@nixpkgs.nixlore.dev>
+In-Reply-To: <69636@nixpkgs.nixlore.dev>
+References: <69636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69945#pullrequestreview-296739601
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69636#issuecomment-537866984
+X-GitHub-Login: cw789
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> 
+> 
+> This PR is conflicting, could you please rebase?
 
-LGTM
-thatnks for the cleanup, @d-goldin
+Should be ok now.
 
-Reviewed-by: fgaz <fgaz@users.noreply.github.com>
+PS: The thing with the non working apps I think was to due having maintenance mode set during my update.
