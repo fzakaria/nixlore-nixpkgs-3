@@ -1,27 +1,38 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "phile314" <phile314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] openmoji-black,openmoji-color: init at 12.0.0
-Date: Thu, 03 Oct 2019 09:38:52 +0000
-Message-ID: <70177.rc330948607@nixpkgs.nixlore.dev>
-In-Reply-To: <70177.rc330510786@nixpkgs.nixlore.dev>
-References: <70177@nixpkgs.nixlore.dev> <70177.rc330510786@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kafka: Fix stop script in pure environments
+Date: Thu, 03 Oct 2019 09:52:50 +0000
+Message-ID: <70315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70177#discussion_r330948607
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70315
+X-GitHub-Login: phile314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/openmoji/default.nix b/pkgs/data/fonts/openmoji/default.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +      basename=$(basename "$f" .svg)
-> +      hexcodes+=(''${basename//-/ })
-> +      filename=$(basename "$f");
-> +      cp "./color/svg/$filename" "./font/tmp-color/$filename"
-> +      cp "./black/svg/$filename" "./font/tmp-black/$filename"
-> +    done
-> +
-> +    hexcodes=($(uniq<<<"$hexcodes"))
+##### Motivation for this change
+The stop script was not working in pure environments (``nix-shell --pure -p apacheKafka``) due to the missing ``ps`` command.
 
-Cherry-picked
+###### Things done
+
+Added explicit dependency on ``ps``.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @NeQuissimus
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70315
+base-commit: 1ba3f3f00fc24ffaa2b9f075d66f738831f7a392
