@@ -1,15 +1,17 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackage.datatable: 0.8.0 -> 0.9.0
-Date: Thu, 03 Oct 2019 15:19:07 +0000
-Message-ID: <68716.c537991912@nixpkgs.nixlore.dev>
-In-Reply-To: <68716@nixpkgs.nixlore.dev>
-References: <68716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/gitlab: Fix state directory permissions, clean up initializers directory
+Date: Thu, 03 Oct 2019 16:32:24 +0000
+Message-ID: <68721.c538022295@nixpkgs.nixlore.dev>
+In-Reply-To: <68721@nixpkgs.nixlore.dev>
+References: <68721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68716#issuecomment-537991912
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68721#issuecomment-538022295
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for taking care of this one!
+I've pushed one additional commit that cleans up the `config/initializers` directory, rebased on master and tested it without any issues. This addresses the concern raised by @bgamari in https://github.com/NixOS/nixpkgs/pull/70216#issuecomment-537646392.
+
+@globin Do you have any issues with the current approach or could this be merged?
