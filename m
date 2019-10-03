@@ -1,15 +1,36 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "derchrisuk" <derchrisuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] NetworkManager, ModemManager: move all symlinks to alias, add alias for modem-manager.service
-Date: Thu, 03 Oct 2019 14:13:37 +0000
-Message-ID: <70325.c537964050@nixpkgs.nixlore.dev>
-In-Reply-To: <70325@nixpkgs.nixlore.dev>
-References: <70325@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Ansible: version bump for 2.6/2.7 and current 2.8
+Date: Thu, 03 Oct 2019 14:14:28 +0000
+Message-ID: <70326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70325#issuecomment-537964050
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70326
+X-GitHub-Login: derchrisuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd say this is pretty important for a release critical component.
+###### Motivation for this change
+Version upgrade
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @joamaki @costrouc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70326
+base-commit: 3e39e058ece53afb782e84e23109bd8390bce293
