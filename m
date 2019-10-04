@@ -1,17 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "mudrii" <mudrii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Increase the system user id range
-Date: Thu, 03 Oct 2019 12:13:41 +0000
-Message-ID: <65698.c537918789@nixpkgs.nixlore.dev>
-In-Reply-To: <65698@nixpkgs.nixlore.dev>
-References: <65698@nixpkgs.nixlore.dev>
+Subject: Re: NixOs Unstable channel nixos-19.09 update failed with exit code 2
+Date: Fri, 04 Oct 2019 01:15:33 +0000
+Message-ID: <65665.closed.1570151733@nixpkgs.nixlore.dev>
+In-Reply-To: <65665@nixpkgs.nixlore.dev>
+References: <65665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65698#issuecomment-537918789
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65665
+X-GitHub-Login: mudrii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@asymmetric Yeah, but I think this is only relevant for users created through `useradd`, because the dynamic ids allocated by NixOS use the limits in update-users-groups.pl to write /etc/passwd directly
-
-Will do that change too
+Closed.
