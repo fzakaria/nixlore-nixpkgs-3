@@ -1,26 +1,26 @@
 From: "Lily Ballard" <lily@sb.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cocoapods: 1.8.1 -> 1.8.4
-Date: Fri, 04 Oct 2019 20:33:39 +0000
-Message-ID: <70417.patch.cfb0c10d8394@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cocoapods-beta: 1.8.1 -> 1.8.4
+Date: Fri, 04 Oct 2019 20:33:40 +0000
+Message-ID: <70417.patch.8c15284aeb9b@nixpkgs.nixlore.dev>
 In-Reply-To: <70417@nixpkgs.nixlore.dev>
 References: <70417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70417/commits/cfb0c10d839470f6d894cd1582a9062ad3cd18f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70417/commits/8c15284aeb9bd1c6c5b9adba878dff9c90f6c76d
 X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/mobile/cocoapods/Gemfile.lock | 10 +++++-----
- pkgs/development/mobile/cocoapods/gemset.nix   | 16 ++++++++--------
+ .../mobile/cocoapods/Gemfile-beta.lock           | 10 +++++-----
+ .../development/mobile/cocoapods/gemset-beta.nix | 16 ++++++++--------
  2 files changed, 13 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/mobile/cocoapods/Gemfile.lock b/pkgs/development/mobile/cocoapods/Gemfile.lock
-index e2de7cb0bf1d..958f36192f99 100644
---- a/pkgs/development/mobile/cocoapods/Gemfile.lock
-+++ b/pkgs/development/mobile/cocoapods/Gemfile.lock
+diff --git a/pkgs/development/mobile/cocoapods/Gemfile-beta.lock b/pkgs/development/mobile/cocoapods/Gemfile-beta.lock
+index 5a30e40293e3..5b7288ad4f79 100644
+--- a/pkgs/development/mobile/cocoapods/Gemfile-beta.lock
++++ b/pkgs/development/mobile/cocoapods/Gemfile-beta.lock
 @@ -12,10 +12,10 @@ GEM
        json (>= 1.5.1)
      atomos (0.1.3)
@@ -61,11 +61,11 @@ index e2de7cb0bf1d..958f36192f99 100644
        CFPropertyList (>= 2.3.3, < 4.0)
        atomos (~> 0.1.3)
        claide (>= 1.0.2, < 2.0)
-diff --git a/pkgs/development/mobile/cocoapods/gemset.nix b/pkgs/development/mobile/cocoapods/gemset.nix
-index 2eb630e0f93e..2f268a60c94c 100644
---- a/pkgs/development/mobile/cocoapods/gemset.nix
-+++ b/pkgs/development/mobile/cocoapods/gemset.nix
-@@ -55,10 +55,10 @@
+diff --git a/pkgs/development/mobile/cocoapods/gemset-beta.nix b/pkgs/development/mobile/cocoapods/gemset-beta.nix
+index f5f95db3ced4..b94bc461944e 100644
+--- a/pkgs/development/mobile/cocoapods/gemset-beta.nix
++++ b/pkgs/development/mobile/cocoapods/gemset-beta.nix
+@@ -57,10 +57,10 @@
      platforms = [];
      source = {
        remotes = ["https://rubygems.org"];
@@ -78,7 +78,7 @@ index 2eb630e0f93e..2f268a60c94c 100644
    };
    cocoapods-core = {
      dependencies = ["activesupport" "algoliasearch" "concurrent-ruby" "fuzzy_match" "nap"];
-@@ -66,10 +66,10 @@
+@@ -68,10 +68,10 @@
      platforms = [];
      source = {
        remotes = ["https://rubygems.org"];
@@ -91,7 +91,7 @@ index 2eb630e0f93e..2f268a60c94c 100644
    };
    cocoapods-deintegrate = {
      groups = ["default"];
-@@ -223,10 +223,10 @@
+@@ -241,10 +241,10 @@
      platforms = [];
      source = {
        remotes = ["https://rubygems.org"];
@@ -103,8 +103,8 @@ index 2eb630e0f93e..2f268a60c94c 100644
 +    version = "5.12.2";
    };
    molinillo = {
-     source = {
-@@ -293,9 +293,9 @@
+     groups = ["default"];
+@@ -323,9 +323,9 @@
      platforms = [];
      source = {
        remotes = ["https://rubygems.org"];
