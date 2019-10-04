@@ -1,15 +1,19 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rabbitmq-server: 3.7.17 -> 3.7.18
-Date: Fri, 04 Oct 2019 18:44:32 +0000
-Message-ID: <69953.merged.1570214672@nixpkgs.nixlore.dev>
-In-Reply-To: <69953@nixpkgs.nixlore.dev>
-References: <69953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.pulseaudio: init at 0.1
+Date: Fri, 04 Oct 2019 19:19:08 +0000
+Message-ID: <69863.r297670970@nixpkgs.nixlore.dev>
+In-Reply-To: <69863@nixpkgs.nixlore.dev>
+References: <69863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69953
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69863#pullrequestreview-297670970
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a815f4a591f1e5819f08c5134f36c5710e00c36.
+Approved.
+
+tested with nix-review
+
+Reviewed-by: lassulus <lassulus@users.noreply.github.com>
