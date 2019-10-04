@@ -1,15 +1,15 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos module zfs: provide /etc/zfs/zpool.d
-Date: Fri, 04 Oct 2019 12:32:13 +0000
-Message-ID: <70240.c538377233@nixpkgs.nixlore.dev>
-In-Reply-To: <70240@nixpkgs.nixlore.dev>
-References: <70240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] HTSeq: init at 0.11.2
+Date: Fri, 04 Oct 2019 12:32:20 +0000
+Message-ID: <70237.merged.1570192340@nixpkgs.nixlore.dev>
+In-Reply-To: <70237@nixpkgs.nixlore.dev>
+References: <70237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70240#issuecomment-538377233
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70237
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test zfs
+Merged into master as 448bed5653ec36db5959f423abf5a0529337c760.
