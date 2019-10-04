@@ -1,17 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "dadada" <dadada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slurm: 19.05.2.1 -> 19.05.3.2
-Date: Fri, 04 Oct 2019 11:18:33 +0000
-Message-ID: <70373.c538356639@nixpkgs.nixlore.dev>
-In-Reply-To: <70373@nixpkgs.nixlore.dev>
-References: <70373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hachoir: init at 3.1.1
+Date: Fri, 04 Oct 2019 11:28:19 +0000
+Message-ID: <70354.c538359253@nixpkgs.nixlore.dev>
+In-Reply-To: <70354@nixpkgs.nixlore.dev>
+References: <70354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70373#issuecomment-538356639
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70354#issuecomment-538359253
+X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure why the test fail with ofBorg. They work fine locally.
-It seems that there is general problem with ofBorg and tests and the moment.
-Having the same issue here: https://github.com/NixOS/nixpkgs/pull/67591, https://github.com/NixOS/nixpkgs/pull/67749
+Also the tests (both runtests.py and tox) seem to fail, but only when building with nix. During the checkPhase, some files can not be accessed? I'm not sure what the tests do, though.
