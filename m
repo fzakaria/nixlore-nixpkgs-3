@@ -1,23 +1,36 @@
-From: "dadada" <dadada@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hachoir: init at 3.1.1
-Date: Fri, 04 Oct 2019 10:41:08 +0000
-Message-ID: <70354.rc331441964@nixpkgs.nixlore.dev>
-In-Reply-To: <70354.rc331281744@nixpkgs.nixlore.dev>
-References: <70354@nixpkgs.nixlore.dev> <70354.rc331281744@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Fix dead anonscm links
+Date: Fri, 04 Oct 2019 10:43:46 +0000
+Message-ID: <70382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70354#discussion_r331441964
-X-GitHub-Login: dadada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70382
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hachoir/default.nix b/pkgs/development/python-modules/hachoir/default.nix
-> @@ -0,0 +1,32 @@
-> +{ lib
-> +, buildPythonPackage
-> +, fetchPypi
-> +, urwid
-> +, wxPython_4_0
+###### Motivation for this change
+Fixes #39927
 
-I'm aware of that. Maybe hachoir-wx should be made into a separate nix package then. I'd like to avoid installing hachoir-wx and then have it raise an exception if wxPython is not installed. Same for hachoir-urwid. I'll look into how optional dependencies are handled by nix.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70382
+base-commit: b52fb3b0789b143e4f4c92972ce62d1880e3b1fe
