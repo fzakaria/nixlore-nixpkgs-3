@@ -1,31 +1,39 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "jglukasik" <jglukasik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvm9/clang.nix: fix clang on macos
-Date: Fri, 04 Oct 2019 03:41:48 +0000
-Message-ID: <70364.patch.42710203b047@nixpkgs.nixlore.dev>
-In-Reply-To: <70364@nixpkgs.nixlore.dev>
-References: <70364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apacheHttpdPackages.mod_tile: init at unstable-2017-01-08
+Date: Fri, 04 Oct 2019 03:54:58 +0000
+Message-ID: <70365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70364/commits/42710203b04738b8f19ae51f0fd21d22fddf3f39
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70365
+X-GitHub-Login: jglukasik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #70243
----
- pkgs/development/compilers/llvm/9/clang/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/llvm/9/clang/default.nix b/pkgs/development/compilers/llvm/9/clang/default.nix
-index df6b916e87f0..bf9b1a32a834 100644
---- a/pkgs/development/compilers/llvm/9/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/9/clang/default.nix
-@@ -71,6 +71,7 @@ let
- 
-       # Move libclang to 'lib' output
-       moveToOutput "lib/libclang.*" "$lib"
-+      moveToOutput "lib/libclang-cpp.*" "$lib"
-       substituteInPlace $out/lib/cmake/clang/ClangTargets-release.cmake \
-           --replace "\''${_IMPORT_PREFIX}/lib/libclang." "$lib/lib/libclang."
- 
+Continuing my OSM tools packaging. Changes to the httpd nixos service to "enableTile" like you can "enablePerl" will be coming later, i thought it would be best to do just the nixpkgs for now.
+
+A release for this package hasn't been cut in a long time, so i'm following the naming convention for specifying the latest commit as documented here: https://nixos.org/nixpkgs/manual/#sec-package-naming
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70365
+base-commit: 3df93dbe0e4aa4d0779a2c6ecbf925c59e77ec89
