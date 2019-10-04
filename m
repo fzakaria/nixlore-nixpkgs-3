@@ -1,15 +1,21 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sage: add pager to environment
-Date: Fri, 04 Oct 2019 18:27:32 +0000
-Message-ID: <70412.merged.1570213652@nixpkgs.nixlore.dev>
-In-Reply-To: <70412@nixpkgs.nixlore.dev>
-References: <70412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bcachefs: 2019-10-01
+Date: Fri, 04 Oct 2019 18:35:33 +0000
+Message-ID: <70217.r297649829@nixpkgs.nixlore.dev>
+In-Reply-To: <70217@nixpkgs.nixlore.dev>
+References: <70217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70412
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70217#pullrequestreview-297649829
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.09 as 33cf7a8fcd5a23bb4df43caa31d8953a57aeac0d.
+Approved.
+
+LGTM
+
+not tested tho
+
+Reviewed-by: davidak <davidak@users.noreply.github.com>
