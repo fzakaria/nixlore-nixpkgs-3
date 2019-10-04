@@ -1,17 +1,15 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gitlab: 12.1.6 -> 12.3.5, bundler: 1.17.2 -> 1.17.3
-Date: Fri, 04 Oct 2019 16:29:54 +0000
-Message-ID: <70216.c538469417@nixpkgs.nixlore.dev>
-In-Reply-To: <70216@nixpkgs.nixlore.dev>
-References: <70216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] sourcehut.*: 2019.10.02
+Date: Fri, 04 Oct 2019 16:30:53 +0000
+Message-ID: <70255.c538469745@nixpkgs.nixlore.dev>
+In-Reply-To: <70255@nixpkgs.nixlore.dev>
+References: <70255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70216#issuecomment-538469417
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70255#issuecomment-538469745
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just pushed some updates:
-- Updated to 12.3.4
-- Added support for updating the go dependencies of `gitlab-workhorse` in `update.py`
+You may want to rebase from master as sourcehut is currently marked as broken there since #70256.
