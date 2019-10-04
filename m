@@ -1,37 +1,31 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvm9/clang.nix: fix clang on macos
-Date: Fri, 04 Oct 2019 03:41:47 +0000
-Message-ID: <70364@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvm9/clang.nix: fix clang on macos
+Date: Fri, 04 Oct 2019 03:41:48 +0000
+Message-ID: <70364.patch.42710203b047@nixpkgs.nixlore.dev>
+In-Reply-To: <70364@nixpkgs.nixlore.dev>
+References: <70364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70364/commits/42710203b04738b8f19ae51f0fd21d22fddf3f39
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes #70243
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70364
-base-commit: 0137b08bd1070a22564bf67bb7a678d2a6a60452
+ pkgs/development/compilers/llvm/9/clang/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/compilers/llvm/9/clang/default.nix b/pkgs/development/compilers/llvm/9/clang/default.nix
+index df6b916e87f0..bf9b1a32a834 100644
+--- a/pkgs/development/compilers/llvm/9/clang/default.nix
++++ b/pkgs/development/compilers/llvm/9/clang/default.nix
+@@ -71,6 +71,7 @@ let
+ 
+       # Move libclang to 'lib' output
+       moveToOutput "lib/libclang.*" "$lib"
++      moveToOutput "lib/libclang-cpp.*" "$lib"
+       substituteInPlace $out/lib/cmake/clang/ClangTargets-release.cmake \
+           --replace "\''${_IMPORT_PREFIX}/lib/libclang." "$lib/lib/libclang."
+ 
