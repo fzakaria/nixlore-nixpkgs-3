@@ -1,45 +1,33 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gnome3: copy gnome-shell override
-Date: Fri, 04 Oct 2019 02:30:35 +0000
-Message-ID: <70362@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gnome3: copy gnome-shell override
+Date: Fri, 04 Oct 2019 02:30:36 +0000
+Message-ID: <70362.patch.eb14b000e589@nixpkgs.nixlore.dev>
+In-Reply-To: <70362@nixpkgs.nixlore.dev>
+References: <70362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70362/commits/eb14b000e589417ab5a136b6f8b25984b814d84c
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Without this these default settings overrides to gnome-shell
 don't appear to be used completely.
-
-I believe this might have been an issue since 3.32, so we should backport this change.
-
-###### Things done
-The most obvious thing you can check for is that `edge-tiling` and `dynamic-workspaces` won't be enabled.
-
-With this change I verified the settings from the override appear to be used.
-```ini
-[org.gnome.mutter:GNOME]
-attach-modal-dialogs=true
-edge-tiling=true
-dynamic-workspaces=true
-workspaces-only-on-primary=true
-focus-change-on-pointer-rest=true
-```
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70362
-base-commit: 0137b08bd1070a22564bf67bb7a678d2a6a60452
+ nixos/modules/services/x11/desktop-managers/gnome3.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+index 9b0c8d752cee..20385c884b5e 100644
+--- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
++++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+@@ -28,6 +28,8 @@ let
+         (pkg: "cp -rf ${pkg}/share/gsettings-schemas/*/glib-2.0/schemas/*.xml $out/share/gsettings-schemas/nixos-gsettings-overrides/glib-2.0/schemas\n")
+         (defaultPackages ++ cfg.extraGSettingsOverridePackages)}
+ 
++     cp -f ${pkgs.gnome3.gnome-shell}/share/gsettings-schemas/*/glib-2.0/schemas/*.gschema.override $out/share/gsettings-schemas/nixos-gsettings-overrides/glib-2.0/schemas
++
+      chmod -R a+w $out/share/gsettings-schemas/nixos-gsettings-overrides
+      cat - > $out/share/gsettings-schemas/nixos-gsettings-overrides/glib-2.0/schemas/nixos-defaults.gschema.override <<- EOF
+        [org.gnome.desktop.background]
