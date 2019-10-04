@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "cko" <cko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] php: 7.2.22 -> 7.2.23, 7.3.9 -> 7.3.10
-Date: Fri, 04 Oct 2019 19:27:41 +0000
-Message-ID: <70370.c538530695@nixpkgs.nixlore.dev>
-In-Reply-To: <70370@nixpkgs.nixlore.dev>
-References: <70370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.git-extras: 4.7.0 -> 5.0.0
+Date: Fri, 04 Oct 2019 19:31:30 +0000
+Message-ID: <70210.c538531757@nixpkgs.nixlore.dev>
+In-Reply-To: <70210@nixpkgs.nixlore.dev>
+References: <70210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70370#issuecomment-538530695
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70210#issuecomment-538531757
+X-GitHub-Login: cko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On my home server php 7.2.23 (with libressl) is working fine.
+@teto fixed :-)
