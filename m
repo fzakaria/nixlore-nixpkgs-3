@@ -1,25 +1,42 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [WIP] beets: use new essentia package for absubmit plugin
-Date: Fri, 04 Oct 2019 13:30:53 +0000
-Message-ID: <70392.rc331502106@nixpkgs.nixlore.dev>
-In-Reply-To: <70392.rc331482538@nixpkgs.nixlore.dev>
-References: <70392@nixpkgs.nixlore.dev> <70392.rc331482538@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openscad: remove useless preBuild phase
+Date: Fri, 04 Oct 2019 13:31:32 +0000
+Message-ID: <70399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70392#discussion_r331502106
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70399
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/beets/default.nix b/pkgs/tools/audio/beets/default.nix
-> @@ -164,6 +169,11 @@ in pythonPackages.buildPythonApplication rec {
->      nose
->      rarfile
->      responses
-> +    # The following are plugin's deps but there are tests for them so we add them
-> +    # to our input no matter what the user may override in his overlays.
 
-The point is, that beets includes tests for some of the plugins that depend on these libraries. In case a user disables a plugin through his overlays, these dependencies aren't included in the `buildInputs` but they are needed in the `checkPhase` for the tests to succeed.
+###### Motivation for this change
 
-If you'll find a way to tell beets not perform specifically these tests, that would be better.
+The preBuild phase was introduced to follow a modification in qscintilla
+build (76ad2796be28c5fbe8f8fe2b9bada12c3e1360e2) that forced the library
+libqscintilla2_qt5.so to be called libqscintilla2.so. This has been
+inproved in 4bf49d94179ad2378f50ba54138343fecb75e446 so the preBuild
+trick is not necessary anymore.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @7c6f434c
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70399
+base-commit: 85b7d89892a4ea088d541a694addb2e363758e44
