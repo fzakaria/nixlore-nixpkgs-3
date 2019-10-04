@@ -1,29 +1,19 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] gaia: init at 2.4.5
-Date: Fri, 04 Oct 2019 21:50:43 +0000
-Message-ID: <70372.rc331698265@nixpkgs.nixlore.dev>
-In-Reply-To: <70372.patch.d4c7ab3d85bc@nixpkgs.nixlore.dev>
-References: <70372@nixpkgs.nixlore.dev> <70372.patch.d4c7ab3d85bc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnome3: copy gnome-shell override
+Date: Fri, 04 Oct 2019 21:52:55 +0000
+Message-ID: <70362.r297734193@nixpkgs.nixlore.dev>
+In-Reply-To: <70362@nixpkgs.nixlore.dev>
+References: <70362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70372#discussion_r331698265
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70362#pullrequestreview-297734193
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gaia/default.nix b/pkgs/development/libraries/gaia/default.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +  ]
-> +    ++ lib.optionals (pythonSupport) [ "--with-python-bindings" ]
-> +    ++ lib.optionals (stlfacadeSupport) [ "--with-stlfacade" ]
-> +    ++ lib.optionals (assertsSupport) [ "--with-asserts" ]
-> +    ++ lib.optionals (cyclopsSupport) [ "--with-cyclops" ]
-> +  ;
-> +  # only gaiafusion is a python executable that needs patchShebangs
-> +  postInstall = (if pythonSupport then ''
+Approved.
 
-```suggestion
-  postInstall = lib.optionalString pythonSupport ''
-```
+This have indeed been a problem at least from 3.32. LGTM
+
+Reviewed-by: hedning <hedning@users.noreply.github.com>
