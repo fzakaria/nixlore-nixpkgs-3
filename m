@@ -1,23 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Matomo (module, package) updates
-Date: Fri, 04 Oct 2019 20:54:17 +0000
-Message-ID: <69342.rc331682309@nixpkgs.nixlore.dev>
-In-Reply-To: <69342.rc331680717@nixpkgs.nixlore.dev>
-References: <69342@nixpkgs.nixlore.dev> <69342.rc331680717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iso-image: add loopback.cfg support to boot iso from grub
+Date: Fri, 04 Oct 2019 21:24:54 +0000
+Message-ID: <69214.merged.1570224294@nixpkgs.nixlore.dev>
+In-Reply-To: <69214@nixpkgs.nixlore.dev>
+References: <69214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69342#discussion_r331682309
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69214
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
-> @@ -135,7 +135,7 @@ with lib;
->      # piwik was renamed to matomo
->      (mkRenamedOptionModule [ "services" "piwik" "enable" ] [ "services" "matomo" "enable" ])
->      (mkRenamedOptionModule [ "services" "piwik" "webServerUser" ] [ "services" "matomo" "webServerUser" ])
-> -    (mkRenamedOptionModule [ "services" "piwik" "phpfpmProcessManagerConfig" ] [ "services" "matomo" "phpfpmProcessManagerConfig" ])
-> +    (mkRemovedOptionModule [ "services" "piwik" "phpfpmProcessManagerConfig" ] "Use services.phpfpm.pools.<name>.settings")
-
-Yeah that was the idea... hmm...
+Merged into master as 9d04a64a8fb56d46293db91d0afa35d60e09e8ba.
