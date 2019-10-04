@@ -1,89 +1,39 @@
-From: "Guillaume Pagnoux" <gpagnoux@gmail.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] criterion: init at 2.3.3
-Date: Fri, 04 Oct 2019 14:41:41 +0000
-Message-ID: <70403.patch.b76cfafa8edb@nixpkgs.nixlore.dev>
-In-Reply-To: <70403@nixpkgs.nixlore.dev>
-References: <70403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nano: 4.4 -> 4.5
+Date: Fri, 04 Oct 2019 14:50:23 +0000
+Message-ID: <70404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70403/commits/b76cfafa8edb77ed69e3138c99cdb399052af82e
-X-GitHub-Login: Yumasi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70404
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Guillaume Pagnoux <gpagnoux@gmail.com>
----
- .../libraries/criterion/default.nix           | 49 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/libraries/criterion/default.nix
 
-diff --git a/pkgs/development/libraries/criterion/default.nix b/pkgs/development/libraries/criterion/default.nix
-new file mode 100644
-index 000000000000..c2721d3839a1
---- /dev/null
-+++ b/pkgs/development/libraries/criterion/default.nix
-@@ -0,0 +1,49 @@
-+{ stdenv, fetchFromGitHub, boxfort, cmake, libcsptr, pkg-config, gettext
-+, dyncall , nanomsg, python37Packages }:
-+
-+stdenv.mkDerivation rec {
-+  version = "2.3.3";
-+  pname = "criterion";
-+
-+  src = fetchFromGitHub {
-+    owner = "Snaipe";
-+    repo = "Criterion";
-+    rev = "v${version}";
-+    sha256 = "0y1ay8is54k3y82vagdy0jsa3nfkczpvnqfcjm5n9iarayaxaq8p";
-+    fetchSubmodules = true;
-+  };
-+
-+  enableParallelBuilding = true;
-+
-+  nativeBuildInputs = [ cmake pkg-config ];
-+
-+  buildInputs = [
-+    boxfort.dev
-+    dyncall
-+    gettext
-+    libcsptr
-+    nanomsg
-+  ];
-+
-+  checkInputs = with python37Packages; [ cram ];
-+
-+  cmakeFlags = [ "-DCTESTS=ON" ];
-+  doCheck = true;
-+  preCheck = ''
-+    export LD_LIBRARY_PATH=`pwd`:$LD_LIBRARY_PATH
-+  '';
-+  checkTarget = "criterion_tests test";
-+
-+  outputs = [ "dev" "out" ];
-+
-+  meta = with stdenv.lib; {
-+    description = "A cross-platform C and C++ unit testing framework for the 21th century";
-+    homepage = "https://github.com/Snaipe/Criterion";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [
-+      thesola10
-+      Yumasi
-+    ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d8b3079a8b90..371f2a1dd502 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10600,6 +10600,8 @@ in
- 
-   cre2 = callPackage ../development/libraries/cre2 { };
- 
-+  criterion = callPackage ../development/libraries/criterion { };
-+
-   croaring = callPackage ../development/libraries/croaring { };
- 
-   cryptopp = callPackage ../development/libraries/crypto++ { };
+###### Motivation for this change
+
+See https://lists.gnu.org/archive/html/info-gnu/2019-10/msg00001.html
+for release information.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70404
+base-commit: 974855c896be9652f9f9e475c021c17255013a4f
