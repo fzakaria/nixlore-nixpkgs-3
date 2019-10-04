@@ -1,35 +1,35 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_12: disable flakey TestGcSys test
-Date: Fri, 04 Oct 2019 08:17:27 +0000
-Message-ID: <70368.r297323522@nixpkgs.nixlore.dev>
-In-Reply-To: <70368@nixpkgs.nixlore.dev>
-References: <70368@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] gaia: init at 2.4.5
+Date: Fri, 04 Oct 2019 08:27:12 +0000
+Message-ID: <70372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70368#pullrequestreview-297323522
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70372
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-`nix-review` passes on NixOS (failures not related to PR)
+###### Things done
 
-`[nix-shell:/home/jon/.cache/nix-review/pr-70368]$ nix-build ./nixpkgs/ -A pkgsi686Linux.go` built fine
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-[740 built (4 failed), 872 copied (12729.7 MiB), 3291.5 MiB DL]
-error: build of '/nix/store/c54f6sabh8d0ggqby2wc8wwc3g7prcky-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/70368
-8 package are marked as broken and were skipped:
-beegfs dcrd dcrwallet envoy facette gopherclient meguca storebrowse
+###### Notify maintainers
 
-6 package failed to build:
-packetbeat sourcehut.gitsrht sourcehut.hgsrht vimPlugins.youcompleteme wal-g ycmd
+cc @
 
-660 package were build:
-aerc amass amazon-ecr-credential-helper aminal antibody aptly archiver argo asmfmt assh autospotting awless aws-env aws-iam-authenticator aws-okta aws-rotate-key aws-vault azure-storage-azcopy azure-vhd-utils buildozer bazel-watcher bazelisk bettercap blockbook blsd boohu boringssl bosun brig brook browserpass browsh btops buildah buildkit buildkite-agent buildkite-agent3 c14 caddy cadvisor captive-browser cayley certigo certmgr certmgr-selfsigned certstrap cfssl chezmoi circleci-cli clair claws cli53 cloud-nuke cloud-print-connector cloud-sql-proxy cloudflared cloudfoundry-cli cni cni-plugins cockroachdb codesearch cointop compile-daemon confd conftest consul consul-alerts consul-template container-linux-config-transpiler containerd convoy coredns corgi coyim cri-o cri-tools croc ctop cue curl_unix_socket curlie dapper dashing datadog-agent datadog-process-agent dbmate deadcode deepin.dbus-factory deepin.dde-api deepin.dde-control-center deepin.dde-daemon deepin.dde-dock deepin.dde-file-manager deepin.dde-launcher deepin.dde-session-ui deepin.deepin-desktop-base deepin.deepin-desktop-schemas deepin.deepin-metacity deepin.deepin-mutter deepin.deepin-wallpapers deepin.deepin-wm deepin.go-dbus-generator deepin.go-gir-generator deis deisctl delve demoit dep dep2nix desync devd dex-oidc dgraph direnv diskrsync distrobuilder dive dnscrypt-proxy2 docker docker-credential-gcr docker-distribution docker-gc docker-ls docker-machine docker-machine-kvm docker-machine-kvm2 docker-proxy docker_18_09 doctl docui documize-community drive drone drone-cli duplicacy easyjson echoip ecs-agent ejson eksctl elfinfo elvish envconsul envdir envsubst errcheck etcd evmdis exercism fac filebeat filebeat7 filegive flannel fluxctl fly fscrypt-experimental fsql fzf gauge gawp gcsfuse gdrive gh-ost ghq git-lfs git-lfs1 git-sizer git-town gitAndTools.git-annex-remote-b2 gitAndTools.git-annex-remote-rclone gitAndTools.git-appraise gitAndTools.git-bug gitAndTools.grv gitAndTools.hub gitAndTools.lab gitaly gitea github-commenter gitlab-runner gitlab-shell gitlab-workhorse glide gllvm glock gnatsd go go-2fa go-bindata go-bindata-assetfs go-check go-dependency-manager go-ethereum go-jira go-jsonnet go-junit-report go-langserver go-md2man go-motion go-mtpfs go-outline go-protobuf go-repo-root go-sct go-symbols go-tools go-upower-notify go2nix goa gocode gocode-gomod goconst goconvey gocryptfs gocyclo godef gofumpt gogetdoc gogs gohai goklp golangci-lint golint gometalinter gomodifytags gomuks gopass gopkgs goreman gosec gosu gotags gotests gotestsum gotools gotop gotty govc govendor govers gox grafana grafana-loki grafana_reporter grobi gron grpcui grpcurl gsctl guardian-agent gucci gx gx-go harmonist hcloud heapster heartbeat heartbeat7 hecate helmfile heptio-ark hetzner-kube hivemind holochain-go hologram hound httplab hugo hydron hyperledger-fabric i3cat iamy ical2org iferr impl ineffassign influxdb interfacer interlock ipfs ipfs-cluster ipfs-migrator ipget jd jid jmespath joker journalbeat journalbeat7 jp json2hcl jump jx k6 k9s kail kapacitor kbfs kexpand keybase kind kompose kontemplate kops kops_1_12 kt kube-aws kube-prompt kube-router kube3d kubecfg kubectl kubectx kubeless kubernetes kubernetes-helm kubeval kubicorn kustomize lazydocker lazygit leaps lego lf librarian-puppet-go linkerd linuxkit livepeer lnd localtime loccount lxd madonctl mage magnetico mailhog maligned manul marathonctl massren matterbridge matterircd mattermost mautrix-whatsapp meme mesos-dns metricbeat metricbeat7 micro miniflux minify minikube minio minio-client minishift mirrorbits mkcert mm mmake mmark moby mod modd mongodb-tools mop morph morty mpd-mpris mqtt-bench mtail mustache-go mynewt-newt nats-streaming-server nfpm nginx-sso ngrok-1 nix-prefetch-docker nix-store-gcs-proxy nixops-dns nomad notary noti nsq nvidia-docker oauth2_proxy obfs4 oci-image-tool oh openshift out-of-tree overmind pachyderm packer packet packetbeat7 packr pcstat pdfcpu peco perkeep pet pgcenter pgmetrics phraseapp-client pigeon pipework platinum-searcher podman pond powerline-go pprof prom2json prometheus prometheus-alertmanager prometheus-aws-s3-exporter prometheus-bind-exporter prometheus-blackbox-exporter prometheus-collectd-exporter prometheus-consul-exporter prometheus-dnsmasq-exporter prometheus-dovecot-exporter prometheus-fritzbox-exporter prometheus-gitlab-ci-pipelines-exporter prometheus-haproxy-exporter prometheus-json-exporter prometheus-mail-exporter prometheus-mesos-exporter prometheus-minio-exporter prometheus-mysqld-exporter prometheus-nginx-exporter prometheus-node-exporter prometheus-openvpn-exporter prometheus-postfix-exporter prometheus-postgres-exporter prometheus-process-exporter prometheus-pushgateway prometheus-rabbitmq-exporter prometheus-snmp-exporter prometheus-statsd-exporter prometheus-surfboard-exporter prometheus-unifi-exporter prometheus-varnish-exporter proto-contrib protoc-gen-doc prototool prow pup syncthing-gtk python37Packages.jupyter-repo2docker qr-filetransfer qsyncthingtray quicktemplate rclone reflex reftools restic restic-rest-server reviewdog richgo rkt rootlesskit runc s3gof3r saml2aws sampler scaleway-cli sensu-go-agent sensu-go-backend sensu-go-cli serfdom shadowfox shfmt sift simplehttp2server singularity skaffold skopeo skydns slack-term sonobuoy sops sourcehut.buildsrht ssm-agent statik stern styx subfinder syncthing syncthing-cli syncthing-discovery syncthing-relay syncthing-tray systemd-journal2gelf systrayhelper tegola teleconsole telegraf teleport tendermint terminal-parrot termshark terracognita terraform terraform-docs terraform-full terraform-inventory terraform-lsp terraform-providers.acme terraform-providers.alicloud terraform-providers.ansible terraform-providers.archive terraform-providers.arukas terraform-providers.atlas terraform-providers.aws terraform-providers.azuread terraform-providers.azurerm terraform-providers.azurestack terraform-providers.bigip terraform-providers.bitbucket terraform-providers.brightbox terraform-providers.chef terraform-providers.circonus terraform-providers.clc terraform-providers.cloudflare terraform-providers.cloudscale terraform-providers.cloudstack terraform-providers.cobbler terraform-providers.consul terraform-providers.datadog terraform-providers.digitalocean terraform-providers.dme terraform-providers.dns terraform-providers.dnsimple terraform-providers.docker terraform-providers.dyn terraform-providers.elasticsearch terraform-providers.external terraform-providers.fastly terraform-providers.flexibleengine terraform-providers.gandi terraform-providers.github terraform-providers.gitlab terraform-providers.google terraform-providers.google-beta terraform-providers.grafana terraform-providers.hcloud terraform-providers.hedvig terraform-providers.helm terraform-providers.heroku terraform-providers.http terraform-providers.huaweicloud terraform-providers.ibm terraform-providers.icinga2 terraform-providers.ignition terraform-providers.influxdb terraform-providers.kubernetes terraform-providers.librato terraform-providers.libvirt terraform-providers.linode terraform-providers.local terraform-providers.logentries terraform-providers.logicmonitor terraform-providers.mailgun terraform-providers.matchbox terraform-providers.mysql terraform-providers.netlify terraform-providers.newrelic terraform-providers.nixos terraform-providers.nomad terraform-providers.ns1 terraform-providers.nsxt terraform-providers.null terraform-providers.nutanix terraform-providers.oci terraform-providers.oneandone terraform-providers.opc terraform-providers.openstack terraform-providers.opentelekomcloud terraform-providers.opsgenie terraform-providers.oraclepaas terraform-providers.ovh terraform-providers.packet terraform-providers.pagerduty terraform-providers.panos terraform-providers.postgresql terraform-providers.powerdns terraform-providers.profitbricks terraform-providers.rabbitmq terraform-providers.rancher terraform-providers.random terraform-providers.rightscale terraform-providers.rundeck terraform-providers.runscope terraform-providers.scaleway terraform-providers.secret terraform-providers.segment terraform-providers.selectel terraform-providers.skytap terraform-providers.softlayer terraform-providers.spotinst terraform-providers.statuscake terraform-providers.telefonicaopencloud terraform-providers.template terraform-providers.tencentcloud terraform-providers.terraform terraform-providers.tfe terraform-providers.tls terraform-providers.triton terraform-providers.ucloud terraform-providers.ultradns terraform-providers.vault terraform-providers.vcd terraform-providers.vsphere terraform-providers.yandex terraform_0_11 terraform_0_11-full terraform_plugins_test terragrunt tewisay textql tflint thanos tilt timescaledb-parallel-copy timescaledb-tune tmsu todoist todolist toxiproxy traefik trezord tychus ua uchiwa udocker unconvert up vale vault verifpal vgo2nix vimPlugins.coc-go vimPlugins.vim-go vndr vultr wallutils webhook websocketd wego ws wtf wuzz xmloscopy xmonad-log xmpp-client xurls yaml2json yj yq-go zabbixctl
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70372
+base-commit: 6673ad1996d999c123eb3c3221c64fe06c46b37f
