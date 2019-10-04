@@ -1,15 +1,31 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "zfnmxt" <zfnmxt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apacheHttpdPackages.mod_tile: init at unstable-2017-01-08
-Date: Fri, 04 Oct 2019 10:14:43 +0000
-Message-ID: <70365.c538338953@nixpkgs.nixlore.dev>
-In-Reply-To: <70365@nixpkgs.nixlore.dev>
-References: <70365@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] variety: init at 0.7.2-96-g3afe3ab
+Date: Fri, 04 Oct 2019 10:19:03 +0000
+Message-ID: <70380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70365#issuecomment-538338953
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70380
+X-GitHub-Login: zfnmxt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is an obscure module compared to `mod_perl` so I woulda just recommend documenting how to enable it via the `extraModules` option. Personally I've been trying to cut down on the code in that module and clean it up as it's fairly difficult to understand for those new to the nix language.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70380
+base-commit: b52fb3b0789b143e4f4c92972ce62d1880e3b1fe
