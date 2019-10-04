@@ -1,15 +1,27 @@
-From: "tbenst" <tbenst@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pympress: init at 1.2.0
-Date: Fri, 04 Oct 2019 16:40:41 +0000
-Message-ID: <62137.c538473085@nixpkgs.nixlore.dev>
-In-Reply-To: <62137@nixpkgs.nixlore.dev>
-References: <62137@nixpkgs.nixlore.dev>
+Date: Fri, 04 Oct 2019 19:38:27 +0000
+Message-ID: <62137.rc331656712@nixpkgs.nixlore.dev>
+In-Reply-To: <62137.patch.6b9a6f29b7b3@nixpkgs.nixlore.dev>
+References: <62137@nixpkgs.nixlore.dev> <62137.patch.6b9a6f29b7b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62137#issuecomment-538473085
-X-GitHub-Login: tbenst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62137#discussion_r331656712
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Video is now working! I think this is good to go. Thanks @jtojnar for patient help.
+> diff --git a/pkgs/applications/office/pympress/default.nix b/pkgs/applications/office/pympress/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +
+> +  propagatedBuildInputs =  with python3Packages; [
+> +    pycairo
+> +    pygobject3
+> +    python-vlc
+> +  ];
+> +
+> +  postInstall = ''
+
+This can now be removed.
