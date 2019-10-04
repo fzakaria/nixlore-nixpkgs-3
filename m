@@ -1,20 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] racerd: 2019-03-20 -> unstable-2019-09-02
-Date: Fri, 04 Oct 2019 07:48:56 +0000
-Message-ID: <70313.c538286462@nixpkgs.nixlore.dev>
-In-Reply-To: <70313@nixpkgs.nixlore.dev>
-References: <70313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] OCaml: make version 4.07 the default one
+Date: Fri, 04 Oct 2019 07:59:31 +0000
+Message-ID: <70366.c538290172@nixpkgs.nixlore.dev>
+In-Reply-To: <70366@nixpkgs.nixlore.dev>
+References: <70366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70313#issuecomment-538286462
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70366#issuecomment-538290172
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had to revert the backport, as the bump actually breaks builds for rust<1.38. This will still need to be backported if we decide to bump rustc for 19.09
-
-revert https://github.com/NixOS/nixpkgs/commit/4a10b030ce9a67c3c04e72e315460432248050f4
-
-EDIT:
-hydra failure: https://hydra.nixos.org/build/102618306
+@GrahamcOfBorg build reason framac virt-top
