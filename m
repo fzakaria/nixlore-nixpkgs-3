@@ -1,31 +1,35 @@
-From: "zfnmxt" <zfnmxt@users.noreply.github.com>
+From: "zfnmxt" <zfnmxt@zfnmxt.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] variety: init at 0.7.2-96-g3afe3ab
-Date: Fri, 04 Oct 2019 10:19:03 +0000
-Message-ID: <70380@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add zfnmxt
+Date: Fri, 04 Oct 2019 10:19:04 +0000
+Message-ID: <70380.patch.4af22ae959aa@nixpkgs.nixlore.dev>
+In-Reply-To: <70380@nixpkgs.nixlore.dev>
+References: <70380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70380/commits/4af22ae959aa58d55fd4f1dd80e734d48f8a63c8
 X-GitHub-Login: zfnmxt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70380
-base-commit: b52fb3b0789b143e4f4c92972ce62d1880e3b1fe
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 02ebefa1a0fa..806fab6ece8f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7203,6 +7203,12 @@
+     email = "zef@zef.me";
+     name = "Zef Hemel";
+   };
++  zfnmxt = {
++    name = "zfnmxt";
++    email = "zfnmxt@zfnmxt.com";
++    github = "zfnmxt";
++    githubId = 37446532;
++  };
+   zgrannan = {
+     email = "zgrannan@gmail.com";
+     github = "zgrannan";
