@@ -1,74 +1,35 @@
-From: "David Wood" <david@davidtw.co>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mdcat: init at 0.13.0
-Date: Fri, 04 Oct 2019 11:36:39 +0000
-Message-ID: <70388.patch.7500c71e7b2a@nixpkgs.nixlore.dev>
-In-Reply-To: <70388@nixpkgs.nixlore.dev>
-References: <70388@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] essentia: init at 2.1_beta5
+Date: Fri, 04 Oct 2019 11:39:11 +0000
+Message-ID: <70389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70388/commits/7500c71e7b2ae63933de7292870e88d1465db496
-X-GitHub-Login: davidtwco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70389
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/mdcat/default.nix | 32 +++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  5 +++++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/tools/text/mdcat/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/tools/text/mdcat/default.nix b/pkgs/tools/text/mdcat/default.nix
-new file mode 100644
-index 000000000000..9ebc9840b077
---- /dev/null
-+++ b/pkgs/tools/text/mdcat/default.nix
-@@ -0,0 +1,32 @@
-+{ stdenv, fetchFromGitHub, rustPlatform, pkgconfig, openssl, Security, ansi2html }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "mdcat";
-+  version = "0.13.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "lunaryorn";
-+    repo = pname;
-+    rev = "mdcat-${version}";
-+    sha256 = "0xlcpyfmil7sszv4008v4ipqswz49as4nzac0kzmzsb86np191q0";
-+  };
-+
-+  nativeBuildInputs = [ pkgconfig ];
-+  buildInputs = [ (stdenv.lib.optional stdenv.isDarwin Security) openssl ];
-+
-+  cargoSha256 = "16q17gm59lpjqa18q289cjmjlf2jicag12jz529x5kh11x6bjl8v";
-+
-+  checkInputs = [ ansi2html ];
-+  checkPhase = ''
-+    # Skip tests that use the network.
-+    cargo test -- --skip terminal::iterm2
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "cat for markdown";
-+    homepage = https://github.com/lunaryorn/mdcat;
-+    license = with licenses; [ asl20 ];
-+    maintainers = with maintainers; [ davidtwco ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fb906ed884ac..fa05dda099a7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4343,6 +4343,11 @@ in
-     inherit (darwin.apple_sdk.frameworks) CoreServices;
-   };
- 
-+  mdcat = callPackage ../tools/text/mdcat {
-+    inherit (darwin.apple_sdk.frameworks) Security;
-+    inherit (pythonPackages) ansi2html;
-+  };
-+
-   medfile = callPackage ../development/libraries/medfile { };
- 
-   memtester = callPackage ../tools/system/memtester { };
+Can help bring support for the [beets](http://beets.io/) plugin [AcousticBrainz Submit Plugin](https://beets.readthedocs.io/en/v1.4.9/plugins/absubmit.html#acousticbrainz-submit-plugin).
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70389
+base-commit: ab9968440863b910e0dc675fe16a18bd9ae245b9
