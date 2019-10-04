@@ -1,15 +1,27 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qtbase depends on mariadb-server
-Date: Fri, 04 Oct 2019 16:58:22 +0000
-Message-ID: <69257.c538479000@nixpkgs.nixlore.dev>
-In-Reply-To: <69257@nixpkgs.nixlore.dev>
-References: <69257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: pick more upstream tmpfiles confs
+Date: Fri, 04 Oct 2019 19:00:45 +0000
+Message-ID: <69295.rc331643917@nixpkgs.nixlore.dev>
+In-Reply-To: <69295.rc327678407@nixpkgs.nixlore.dev>
+References: <69295@nixpkgs.nixlore.dev> <69295.rc327678407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69257#issuecomment-538479000
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69295#discussion_r331643917
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Taking the liberty of removing blocker tag, because while annoying, it doesn't completely break anything. Would be happy to backport the fix once it's proven itself on master (the relevant staging merge seems to have been undone in f8a8fc6c7c079de430fa528f688ddac781bcef16).
+> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+> @@ -858,7 +858,12 @@ in
+> [...]
+>        "sysctl.d/50-default.conf".source = "${systemd}/example/sysctl.d/50-default.conf";
+>  
+> +      "tmpfiles.d/journal-nocow.conf".source = "${systemd}/example/tmpfiles.d/journal-nocow.conf";
+> +      "tmpfiles.d/static-nodes-permissions.conf".source = "${systemd}/example/tmpfiles.d/static-nodes-permissions.conf";
+>        "tmpfiles.d/systemd.conf".source = "${systemd}/example/tmpfiles.d/systemd.conf";
+> +      "tmpfiles.d/systemd-nspawn.conf".source = "${systemd}/example/tmpfiles.d/system-nspawn.conf";
+> +      "tmpfiles.d/systemd-tmp.conf".source = "${systemd}/example/tmpfiles.d/system-tmp.conf";
+> +      "tmpfiles.d/var.conf".source = "${systemd}/example/tmpfiles.d/var.conf";
+
+Seems there already is an issue for that: https://github.com/NixOS/nixpkgs/issues/40594
