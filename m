@@ -1,44 +1,39 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "Dima" <dgoldin+github@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go_1_12: disable flakey TestGcSys test
-Date: Fri, 04 Oct 2019 06:27:06 +0000
-Message-ID: <70368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go_1_12: disable flakey TestGcSys test
+Date: Fri, 04 Oct 2019 06:27:07 +0000
+Message-ID: <70368.patch.78f241d4be54@nixpkgs.nixlore.dev>
+In-Reply-To: <70368@nixpkgs.nixlore.dev>
+References: <70368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70368/commits/78f241d4be547c876850f6d8307ac80c7fb7bcf0
 X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 In our tests we have experienced failures of this test,
 but it was otherwise not reproducible so far. A backported
 upstream fix did not alleviate the issue either, so disabling
 seems workable for now.
-
-I'd suggest that we only apply this one to release-19.09 and leave master and staging as is, so that we're less likely to forget to check if the issue is fixed in newer releases.
-
-Related: https://github.com/NixOS/nixpkgs/issues/68361
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @mic92 @cstrahan @velovix @rvolosatovs @orivej
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70368
-base-commit: 3ba0d9f75ccffd41e32cfea4046805f8bbab12f5
+ pkgs/development/compilers/go/1.12.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/compilers/go/1.12.nix b/pkgs/development/compilers/go/1.12.nix
+index 817f3ab324d6..ce8d0223714e 100644
+--- a/pkgs/development/compilers/go/1.12.nix
++++ b/pkgs/development/compilers/go/1.12.nix
+@@ -96,6 +96,12 @@ stdenv.mkDerivation rec {
+     # Disable cgo lookup tests not works, they depend on resolver
+     rm src/net/cgo_unix_test.go
+ 
++    # Disable TestGcSys because it's flakey in our tests, but the failure is not
++    # reproducible by multiple people in other environments.
++    # See https://github.com/NixOS/nixpkgs/issues/68361#issuecomment-537849272 and following
++    # NOTE: Try re-enabling for releases newer than 1.12.9
++    sed -i '/TestGcSys/areturn' src/runtime/gc_test.go
++
+   '' + optionalString stdenv.isLinux ''
+     sed -i 's,/usr/share/zoneinfo/,${tzdata}/share/zoneinfo/,' src/time/zoneinfo_unix.go
+   '' + optionalString stdenv.isAarch32 ''
