@@ -1,8 +1,8 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Remove obsolete patch for Hedgehog on ghc-8.8.1
-Date: Fri, 04 Oct 2019 15:20:18 +0000
-Message-ID: <70292.closed.1570202418@nixpkgs.nixlore.dev>
+Date: Fri, 04 Oct 2019 15:20:33 +0000
+Message-ID: <70292.reopened.1570202433@nixpkgs.nixlore.dev>
 In-Reply-To: <70292@nixpkgs.nixlore.dev>
 References: <70292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
