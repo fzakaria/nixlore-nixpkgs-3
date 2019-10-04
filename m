@@ -1,28 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/theming: init
-Date: Fri, 04 Oct 2019 22:03:58 +0000
-Message-ID: <70276.rc331701192@nixpkgs.nixlore.dev>
-In-Reply-To: <70276.patch.99505d90a02e@nixpkgs.nixlore.dev>
-References: <70276@nixpkgs.nixlore.dev> <70276.patch.99505d90a02e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] php: 7.2.22 -> 7.2.23, 7.3.9 -> 7.3.10
+Date: Fri, 04 Oct 2019 22:10:25 +0000
+Message-ID: <70370.c538576229@nixpkgs.nixlore.dev>
+In-Reply-To: <70370@nixpkgs.nixlore.dev>
+References: <70370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70276#discussion_r331701192
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70370#issuecomment-538576229
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/theming.nix b/nixos/modules/config/theming.nix
-> @@ -0,0 +1,379 @@
-> [...]
-> +            Icons = icons;
-> +          };
-> +
-> +        environment.variables.QT_QPA_PLATFORMTHEME = "kde";
-> +      })
-> +    )
-> +
-> +    (mkIf (theme == "adwaita") {
-
-@worldofpeace 
-If I split this module, where should I put these predefined theme profiles that create unified look?
+Yeah, the problem isn't related to php, but to libcouchbase (which is used by phpPackages.couchbase). I'd try to fix the libcouchbase issue tomorrow, but it's perfectly fine if someone merges this before :)
