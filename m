@@ -1,38 +1,38 @@
-From: "qolii" <qolii@users.noreply.github.com>
+From: "qolii" <qoli@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eternal-terminal: 5.1.10 -> 6.0.4
-Date: Fri, 04 Oct 2019 21:06:28 +0000
-Message-ID: <70419@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eternal-terminal: 5.1.10 -> 6.0.4
+Date: Fri, 04 Oct 2019 21:06:29 +0000
+Message-ID: <70419.patch.4b2f7063f617@nixpkgs.nixlore.dev>
+In-Reply-To: <70419@nixpkgs.nixlore.dev>
+References: <70419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70419/commits/4b2f7063f617bcc0eb50de19f660a4f9a50a1488
 X-GitHub-Login: qolii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Simple version bump.
-
-Tested working between two NixOS machines (client/server).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70419
-base-commit: 646b519965a8f2e19f363c0fd5fc2161b8389107
+ pkgs/tools/networking/eternal-terminal/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/eternal-terminal/default.nix b/pkgs/tools/networking/eternal-terminal/default.nix
+index ffd7d25a0dce..2b6646240fd9 100644
+--- a/pkgs/tools/networking/eternal-terminal/default.nix
++++ b/pkgs/tools/networking/eternal-terminal/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "eternal-terminal";
+-  version = "5.1.10";
++  version = "6.0.4";
+ 
+   src = fetchFromGitHub {
+     owner = "MisterTea";
+     repo = "EternalTCP";
+     rev = "refs/tags/et-v${version}";
+-    sha256 = "0jh89229bd9s82h3aj6faaybwr5xvnk8w2kgz47gq263pz021zpl";
++    sha256 = "05hbcbbxpvwm17ascnrwrz413kp3i94kp4px3vqx0f635rm41dqc";
+   };
+ 
+   nativeBuildInputs = [ cmake ninja ];
