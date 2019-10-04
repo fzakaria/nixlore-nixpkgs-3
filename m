@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nodejs-11_x: remove
-Date: Fri, 04 Oct 2019 16:14:15 +0000
-Message-ID: <70256.merged.1570205655@nixpkgs.nixlore.dev>
-In-Reply-To: <70256@nixpkgs.nixlore.dev>
-References: <70256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.asyncpg: fix hash of patch
+Date: Fri, 04 Oct 2019 16:23:52 +0000
+Message-ID: <70338.c538467450@nixpkgs.nixlore.dev>
+In-Reply-To: <70338@nixpkgs.nixlore.dev>
+References: <70338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70256
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70338#issuecomment-538467450
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 141b7210cb0f4684d8c88f4c870cf1e6663c47a2.
+Obsolete as #70256 got merged and will be backported.
