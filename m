@@ -1,32 +1,39 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "esclear" <esclear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bazel fails to build java-tutorial project
-Date: Fri, 04 Oct 2019 20:15:29 +0000
-Message-ID: <70219.c538544870@nixpkgs.nixlore.dev>
-In-Reply-To: <70219@nixpkgs.nixlore.dev>
-References: <70219@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fileshare: init at 0.2.4
+Date: Fri, 04 Oct 2019 20:22:36 +0000
+Message-ID: <70416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70219#issuecomment-538544870
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70416
+X-GitHub-Login: esclear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I'm with @uri-canva that it'd be a slippery slope.  It'd be nicest if it could have a general failure message like:
+###### Motivation for this change
+Fileshare is a simple tool for sharing the contents of a directory via a
+webserver and optionally allowing uploads.
 
-```
-$ bazel build ...
-Error: the WORKSPACE and/or BUILD files you're trying to execute rely on tooling
-that's normally obtained from the $PATH and/or downloaded from the network
+###### Things done
 
-Since neither of these works reliably on NixOS, we recommend you modify your build
-to embed nix-based build tools, as in https://github.com/tweag/rules_nixpkgs.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+  (No dependencies)
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+  (+ 44.51 MB)
+- [x] Ensured that relevant documentation is up to date
+  (No documentation)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-If that's not an option, pass `--allow-impure-from-path` and use `nix-shell`
-to manage the versions of build tools available in $PATH
+###### Notify maintainers
+CC: myself :)
 
-tools needed:
-  openjdk_8
-```
-
-I'm probably horribly butchering the Bazel terminology for things, but hopefully you get the idea.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70416
+base-commit: acde032d7b1585ae392f23c96ece117f90caf57a
