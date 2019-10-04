@@ -1,12 +1,12 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] unbound: 1.9.0 -> 1.9.1
-Date: Fri, 04 Oct 2019 09:58:00 +0000
-Message-ID: <70375.patch.18956bf6389f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] unbound: 1.9.1 -> 1.9.2
+Date: Fri, 04 Oct 2019 09:58:01 +0000
+Message-ID: <70375.patch.ac5de693c5e2@nixpkgs.nixlore.dev>
 In-Reply-To: <70375@nixpkgs.nixlore.dev>
 References: <70375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70375/commits/18956bf6389f96f73be20756b324b58075e10c89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70375/commits/ac5de693c5e2c0f8d1da26c89dfc01dbe4fba77d
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,26 +17,26 @@ https://github.com/ryantm/nixpkgs-update tools. This update was made
 based on information from
 https://repology.org/metapackage/unbound/versions
 
-(cherry picked from commit 2db96ffe49ea4d983fbb520c5b9edba7af74e96e)
+(cherry picked from commit f7eee05a220370cced64f060f613354d284c0ab4)
 ---
  pkgs/tools/networking/unbound/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/networking/unbound/default.nix b/pkgs/tools/networking/unbound/default.nix
-index 25e03d80369e..69464c69f756 100644
+index 69464c69f756..861a61c8f38f 100644
 --- a/pkgs/tools/networking/unbound/default.nix
 +++ b/pkgs/tools/networking/unbound/default.nix
 @@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
    name = "unbound-${version}";
--  version = "1.9.0";
-+  version = "1.9.1";
+-  version = "1.9.1";
++  version = "1.9.2";
  
    src = fetchurl {
      url = "https://unbound.net/downloads/${name}.tar.gz";
--    sha256 = "05xrb8havr2vgjsdy7n85kgnvk1mg7qwhjp4a8n6pg4jhd5zjnj1";
-+    sha256 = "1iarvk0i92asvrkpla9z55aan20k6pklzpck9yk4rfnchsdvzh63";
+-    sha256 = "1iarvk0i92asvrkpla9z55aan20k6pklzpck9yk4rfnchsdvzh63";
++    sha256 = "15bbrczibap30db8a1pmqhvjbmkxms39hwiivby7f4j5rz2wwykg";
    };
  
    outputs = [ "out" "lib" "man" ]; # "dev" would only split ~20 kB
