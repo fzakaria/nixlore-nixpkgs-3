@@ -1,17 +1,15 @@
-From: "schneefux" <schneefux@users.noreply.github.com>
+From: "angristan" <angristan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] shaarli-material: Mark as broken
-Date: Thu, 03 Oct 2019 19:41:43 +0000
-Message-ID: <63121.c538097509@nixpkgs.nixlore.dev>
+Date: Fri, 04 Oct 2019 02:33:31 +0000
+Message-ID: <63121.c538203027@nixpkgs.nixlore.dev>
 In-Reply-To: <63121@nixpkgs.nixlore.dev>
 References: <63121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63121#issuecomment-538097509
-X-GitHub-Login: schneefux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63121#issuecomment-538203027
+X-GitHub-Login: angristan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've marked it as broken instead.
-
-@angristan You have updated this package in #66201. Are you using it or have you tested it?
+Hi! I am not using it anymore.
