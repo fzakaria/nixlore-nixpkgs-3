@@ -1,37 +1,117 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "wucke13" <wucke13@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stm32cubemx: init at 5.3.0
-Date: Fri, 04 Oct 2019 14:25:14 +0000
-Message-ID: <70402@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stm32cubemx: init at 5.3.0
+Date: Fri, 04 Oct 2019 14:25:15 +0000
+Message-ID: <70402.patch.f37c03470d2c@nixpkgs.nixlore.dev>
+In-Reply-To: <70402@nixpkgs.nixlore.dev>
+References: <70402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70402/commits/f37c03470d2ce61487086da045c1b6bb6f5b59bd
 X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adding `stm32cubemx` as it seems to be a useful tool.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70402
-base-commit: 1baad2c4c716046fe313c8b5656ec2d4a8c5ed05
+ .../tools/misc/stm32cubemx/default.nix        | 78 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 80 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/stm32cubemx/default.nix
+
+diff --git a/pkgs/development/tools/misc/stm32cubemx/default.nix b/pkgs/development/tools/misc/stm32cubemx/default.nix
+new file mode 100644
+index 000000000000..53336ab417cd
+--- /dev/null
++++ b/pkgs/development/tools/misc/stm32cubemx/default.nix
+@@ -0,0 +1,78 @@
++{ stdenv, requireFile, makeDesktopItem, libicns, imagemagick, zstd, jre }:
++
++let
++  version = "5.3.0";
++  desktopItem = makeDesktopItem {
++    name = "stm32CubeMX";
++    exec = "stm32cubemx";
++    desktopName = "STM32CubeMX";
++    categories = "Application;Development;";
++    icon = "stm32cubemx";
++  };
++in
++stdenv.mkDerivation rec {
++  pname = "stm32cubemx";
++  inherit version;
++
++  src = requireFile rec {
++    name = "STM32CubeMX.tar.zst";
++    message = ''
++      Unfortunately, we cannot download file ${name} automatically.
++      Please proceed with the following steps to download and add it to the Nix
++      store yourself:
++
++      1. get en.STM32CubeMX_${builtins.replaceStrings ["."] ["-"] version}.zip
++      2. unzip en.STM32CubeMX_${builtins.replaceStrings ["."] ["-"] version}.zip
++      3. run the setup: java -jar SetupSTM32CubeMX-${version}.exe
++      4. create a tar from created folder: tar --zstd -cf ${name} STM32CubeMX
++      5. add the result to the store: nix-prefetch-url file://\$PWD/${name}
++
++      Notice: The setup will quit with an error about /bin/chmod
++    '';
++    sha256 = "1r5k5wmsvw1w2nfs3nb4gc6pb3j0x6bqljn9jzc4r8y5bxc34rr8";
++  };
++
++  nativeBuildInputs = [ libicns imagemagick zstd ];
++
++  buildCommand = ''
++    mkdir -p $out/{bin,opt,share/applications}
++
++    tar --extract --zstd --file $src --directory $out/opt/
++    chmod +rx $out/opt/STM32CubeMX/STM32CubeMX.exe
++
++    cat << EOF > $out/bin/${pname}
++    #!${stdenv.shell}
++    ${jre}/bin/java -jar $out/opt/STM32CubeMX/STM32CubeMX.exe
++    EOF
++    chmod +x $out/bin/${pname}
++
++    icns2png --extract $out/opt/STM32CubeMX/${pname}.icns
++    ls
++    for size in 16 24 32 48 64 128 256; do
++      mkdir -pv $out/share/icons/hicolor/"$size"x"$size"/apps
++      if [ -e ${pname}_"$size"x"$size"x32.png ]; then
++        mv ${pname}_"$size"x"$size"x32.png \
++          $out/share/icons/hicolor/"$size"x"$size"/apps/${pname}.png
++      else
++        convert -resize "$size"x"$size" ${pname}_256x256x32.png \
++          $out/share/icons/hicolor/"$size"x"$size"/apps/${pname}.png
++      fi
++    done;
++
++    ln -s ${desktopItem}/share/applications/* $out/share/applications
++  '';
++
++  meta = with stdenv.lib; {
++    description = ''
++      A graphical tool that allows a very easy configuration of STM32
++      microcontrollers and microprocessors, as well as the generation of the
++      corresponding initialization C code for the Arm® Cortex®-M core or a
++      partial Linux® Device Tree for Arm® Cortex®-A core), through a
++      step-by-step process.        
++    '';
++    homepage = "https://www.st.com/en/development-tools/stm32cubemx.html";
++    license = licenses.unfree;
++    maintainers = with maintainers; [ wucke13 ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fb906ed884ac..94bd5c2391e1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10128,6 +10128,8 @@ in
+ 
+   sselp = callPackage ../tools/X11/sselp{ };
+ 
++  stm32cubemx = callPackage ../development/tools/misc/stm32cubemx { };
++
+   stm32flash = callPackage ../development/tools/misc/stm32flash { };
+ 
+   strace = callPackage ../development/tools/misc/strace { };
