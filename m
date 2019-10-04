@@ -1,64 +1,32 @@
-From: "Okinan" <okinan@chiru.no>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] zeronet: 0.6.5 -> 0.7.1
-Date: Fri, 04 Oct 2019 10:44:02 +0000
-Message-ID: <70383.patch.c6124ee31cbf@nixpkgs.nixlore.dev>
-In-Reply-To: <70383@nixpkgs.nixlore.dev>
-References: <70383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nodejs-11_x: remove
+Date: Fri, 04 Oct 2019 10:44:15 +0000
+Message-ID: <70256.rc331442879@nixpkgs.nixlore.dev>
+In-Reply-To: <70256.rc331406420@nixpkgs.nixlore.dev>
+References: <70256@nixpkgs.nixlore.dev> <70256.rc331406420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70383/commits/c6124ee31cbfaeabda32fc67e3197137fa233c41
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70256#discussion_r331442879
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c4451da8f8844b4ed32f50c7a6dc4c8f10da68b8)
----
- .../networking/p2p/zeronet/default.nix        | 20 ++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
+> diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
+> @@ -519,6 +519,11 @@
+>         Please use the fork <literal>cawbird</literal> instead which has been adapted to the API changes and is still maintained.
+>       </para>
+>     </listitem>
+> +   <listitem>
+> +     <para>
+> +      The <literal>nodejs-11_x</literal> package has been removed as it's EOLed by upstream.
 
-diff --git a/pkgs/applications/networking/p2p/zeronet/default.nix b/pkgs/applications/networking/p2p/zeronet/default.nix
-index 88f07f0a8a50..ce5a99b1e5fc 100644
---- a/pkgs/applications/networking/p2p/zeronet/default.nix
-+++ b/pkgs/applications/networking/p2p/zeronet/default.nix
-@@ -1,19 +1,25 @@
--{ stdenv, fetchFromGitHub, python2Packages }:
-+{ stdenv, fetchFromGitHub, python3Packages }:
- 
--python2Packages.buildPythonApplication rec {
-+python3Packages.buildPythonApplication rec {
-   pname = "zeronet";
--  version = "0.6.5";
-+  version = "0.7.1";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "HelloZeroNet";
-     repo = "ZeroNet";
-     rev = "v${version}";
--    sha256 = "1b9jg525jq40czyw9xh9ck90fl9rzrdmzl2mzhqqhz23idb60j4a";
-+    sha256 = "04prgicm0yjh2klcxdgwx1mvlsxxi2bdkzfcvysvixbgq20wjvdk";
-   };
- 
--  propagatedBuildInputs = with python2Packages; [ msgpack gevent ];
--  buildPhase = "${python2Packages.python.interpreter} -O -m compileall .";
-+  propagatedBuildInputs = with python3Packages; [
-+    gevent msgpack base58 merkletools rsa pysocks pyasn1 websocket_client
-+    gevent-websocket rencode bitcoinlib maxminddb pyopenssl
-+  ];
-+
-+  buildPhase = ''
-+    ${python3Packages.python.interpreter} -O -m compileall .
-+  '';
- 
-   installPhase = ''
-     mkdir -p $out/share
-@@ -23,7 +29,7 @@ python2Packages.buildPythonApplication rec {
-   postFixup = ''
-     makeWrapper "$out/share/zeronet.py" "$out/bin/zeronet" \
-       --set PYTHONPATH "$PYTHONPATH" \
--      --set PATH ${python2Packages.python}/bin
-+      --set PATH ${python3Packages.python}/bin
-   '';
- 
-   meta = with stdenv.lib; {
+No, entirely not my intention.
+
+I just think we should deprecate on master first and then backport it to whever we want it to be. If those target branches then are an upcoming release those should receive an appropriate changelog entry.
+
+If we would merge this now the changelog (from a master perspective) would not reflect the reality of 19.09. That is why I am saying we should update this PR to 20.03. After this has been accepted into 19.09 (by the RMs) then we should go ahead and remove the changelog entry from 20.03 since it would then no longer be true.
+
+We could also drop the message here and only add it to the backport PR. I do not like that since we do not know ahead of time if the RMs would like this kind of change this late in the process.
+
+That all being said. I think our RMs are very reasonable and will happily accept this even at this time.
