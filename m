@@ -1,15 +1,24 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] screen: 4.6.2 -> 4.7.0
-Date: Fri, 04 Oct 2019 15:40:06 +0000
-Message-ID: <70405.merged.1570203606@nixpkgs.nixlore.dev>
-In-Reply-To: <70405@nixpkgs.nixlore.dev>
-References: <70405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nodejs-11_x: remove
+Date: Fri, 04 Oct 2019 15:55:04 +0000
+Message-ID: <70256.rc331571892@nixpkgs.nixlore.dev>
+In-Reply-To: <70256.rc331406420@nixpkgs.nixlore.dev>
+References: <70256@nixpkgs.nixlore.dev> <70256.rc331406420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70405
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70256#discussion_r331571892
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1baad2c4c716046fe313c8b5656ec2d4a8c5ed05.
+> diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
+> @@ -519,6 +519,11 @@
+>         Please use the fork <literal>cawbird</literal> instead which has been adapted to the API changes and is still maintained.
+>       </para>
+>     </listitem>
+> +   <listitem>
+> +     <para>
+> +      The <literal>nodejs-11_x</literal> package has been removed as it's EOLed by upstream.
+
+sigh, I wish I had nixos users to talk to :(. Sad times in the states :/
