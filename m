@@ -1,15 +1,36 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] update Python packages psycopg2, sqlparse, and pgcli
-Date: Fri, 04 Oct 2019 09:40:15 +0000
-Message-ID: <70257.c538327857@nixpkgs.nixlore.dev>
-In-Reply-To: <70257@nixpkgs.nixlore.dev>
-References: <70257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unbound: 1.9.3 -> 1.9.4 (CVE-2019-16866)
+Date: Fri, 04 Oct 2019 09:52:42 +0000
+Message-ID: <70374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70257#issuecomment-538327857
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70374
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3Packages.pgcli python3Packages.sqlparse python3Packages.psycopg2
+###### Motivation for this change
+https://nlnetlabs.nl/downloads/unbound/CVE-2019-16866.txt
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70374
+base-commit: bf3360cdcfee144ce349457b248de3b93aee3c3d
