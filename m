@@ -1,39 +1,34 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] php: 7.2.22 -> 7.2.23, 7.3.9 -> 7.3.10
-Date: Fri, 04 Oct 2019 07:01:16 +0000
-Message-ID: <70370@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] php73: 7.3.9 -> 7.3.10
+Date: Fri, 04 Oct 2019 07:01:17 +0000
+Message-ID: <70370.patch.c1e531bf5edf@nixpkgs.nixlore.dev>
+In-Reply-To: <70370@nixpkgs.nixlore.dev>
+References: <70370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70370/commits/c1e531bf5edfa7e039b04ac2510ce0d41e0b44f3
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Changelog: https://www.php.net/ChangeLog-7.php#7.3.10
-Changelog: https://www.php.net/ChangeLog-7.php#7.2.23
-
-So far I've only made sure the hashes works, but I will build all the things on a more powerful system and check boxes below accordingly.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70370
-base-commit: 2455b2e3091d406e9902dc57a9b618860d66adef
+ pkgs/development/interpreters/php/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+index 508339d0da6b..7fc5473d691f 100644
+--- a/pkgs/development/interpreters/php/default.nix
++++ b/pkgs/development/interpreters/php/default.nix
+@@ -262,8 +262,8 @@ in {
+   };
+ 
+   php73 = generic {
+-    version = "7.3.9";
+-    sha256 = "1i33v50rbqrfwjwch1d46mbpwbxrg1xfycs9mjl7xsy9m04rg753";
++    version = "7.3.10";
++    sha256 = "0j2lqiw8miv9aqg55z2dvfg3mwm5vyqx6ggmfbw013zvq1qxhvah";
+ 
+     # https://bugs.php.net/bug.php?id=76826
+     extraPatches = optional stdenv.isDarwin ./php73-darwin-isfinite.patch;
