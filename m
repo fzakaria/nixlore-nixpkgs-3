@@ -1,175 +1,84 @@
 From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zemeroth: init at 0.6.0
-Date: Fri, 04 Oct 2019 21:39:22 +0000
-Message-ID: <70420.patch.2789402a2a1e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] zemeroth: init at 0.6.0
+Date: Fri, 04 Oct 2019 21:39:41 +0000
+Message-ID: <70420.c538568887@nixpkgs.nixlore.dev>
 In-Reply-To: <70420@nixpkgs.nixlore.dev>
 References: <70420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70420/commits/2789402a2a1e4520d1a2629c3112184ec700508e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70420#issuecomment-538568887
 X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/zemeroth/default.nix | 136 ++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |   2 +
- 2 files changed, 138 insertions(+)
- create mode 100644 pkgs/games/zemeroth/default.nix
+- Running zemeroth leads to:
+```
+$ /nix/store/lq80zj4djfnrgc37h8g0sy9hwm48q3px-zemeroth-0.6.0/bin/zemeroth
+Error: IOError(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+```
 
-diff --git a/pkgs/games/zemeroth/default.nix b/pkgs/games/zemeroth/default.nix
-new file mode 100644
-index 000000000000..05ae5aeb4337
---- /dev/null
-+++ b/pkgs/games/zemeroth/default.nix
-@@ -0,0 +1,136 @@
-+{ stdenv
-+, fetchFromGitHub
-+, runCommand
-+, rustPlatform
-+, pkgconfig
-+, makeWrapper
-+, makeDesktopItem
-+, alsaLib
-+, libGL
-+, libGLU
-+, libglvnd
-+, libpthreadstubs
-+, libSM
-+, udev
-+, libX11
-+, libXaw
-+, libxcb
-+, libXcomposite
-+, libXcursor
-+, libXdmcp
-+, libXext
-+, libXi
-+, libXinerama
-+, libXmu
-+, libXrandr
-+, libXrender
-+, libXv
-+, libXxf86vm
-+, addOpenGLRunpath
-+, patchelf
-+, xorg
-+, fontconfig
-+, dbus
-+}:
-+
-+let
-+  pname = "zemeroth";
-+  version = "0.6.0";
-+  source = fetchFromGitHub {
-+    owner = "ozkriff";
-+    repo = "zemeroth";
-+    rev = "v${version}";
-+    sha256 = "0w0g8pv43m9w0plwiwjf3lwz01qisag6apqf9b87x5mgg41a33wi";
-+  };
-+  assets = fetchFromGitHub {
-+    owner = "ozkriff";
-+    repo = "zemeroth_assets";
-+    rev = "56b620664a25c8747b33d20f3b91433a0717bcf2";
-+    sha256 = "0japybbfrdxi3l3xmr1mv3d0jlbnf8461pvhnwb9g9mh9npl5zis";
-+  };
-+  desktopFile = makeDesktopItem {
-+    name = "zemeroth";
-+    exec = "%out%/bin/zemeroth";
-+    comment = "A 2d turn-based tactical game";
-+    desktopName = "Zemeroth";
-+    categories = "Game;";
-+  };
-+  ld_library_path = builtins.concatStringsSep ":" [
-+    "${stdenv.cc.cc.lib}/lib64"
-+    (stdenv.lib.makeLibraryPath [
-+      addOpenGLRunpath.driverLink
-+    ])
-+  ];
-+in
-+
-+rustPlatform.buildRustPackage rec {
-+  inherit pname;
-+  inherit version;
-+
-+  src =
-+    runCommand "${pname}-${version}-src" {} ''
-+      cp -R ${source} $out
-+      chmod +w $out
-+      mkdir -p $out/assets
-+      cp -R ${assets}/* $out/assets/
-+      cp -R ${assets}/.checksum* $out/assets/
-+    '';
-+
-+  cargoBuildFlags = [ "-vv" ];
-+  # "--cfg feature=\"cargo:rustc-link-search=native=${ld_library_path}\"" ];
-+  cargoSha256 = "1731cnpwk8108c3vk8c789mb2bvz0wgk1dvl5a3r2v11q35172b4";
-+
-+  nativeBuildInputs = [
-+    pkgconfig
-+    addOpenGLRunpath
-+    makeWrapper
-+    patchelf
-+  ];
-+  buildInputs = [
-+    alsaLib
-+    libGL
-+    libGLU
-+    libglvnd
-+    libpthreadstubs
-+    libSM
-+    udev
-+    libX11
-+    libXaw
-+    libxcb
-+    libXcomposite
-+    libXcursor
-+    libXdmcp
-+    libXext
-+    libXi
-+    libXinerama
-+    libXmu
-+    libXrandr
-+    libXrender
-+    libXv
-+    libXxf86vm
-+  ];
-+  propagatedBuildInputs = [
-+    libGL
-+    libGLU
-+    libglvnd
-+  ];
-+  #LD_LIBRARY_PATH = "${ld_library_path}";
-+
-+  postInstall = ''
-+    mkdir -p $out/assets
-+    cp -r ${assets}/* $out/assets/
-+    wrapProgram $out/bin/zemeroth --set ASSET_DIR_NAME $out/assets
-+    mkdir -p $out/share/applications
-+    substituteAll ${desktopFile}/share/applications/zemeroth.desktop $out/share/applications/zemeroth.desktop
-+    mkdir -p $out/lib
-+    ln -s /run/opengl-driver/lib/libGLX_mesa.so $out/lib/libGLX.so
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "A 2D turn-based tactical game in Rust";
-+    homepage = "https://github.com/ozkriff/zemeroth";
-+    license = with licenses; [ asl20 mit ];
-+    maintainers = with maintainers; [ "0x4A6F" ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d71a039199cb..f03df8dada95 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23341,6 +23341,8 @@ in
- 
-   zdoom = callPackage ../games/zdoom { };
- 
-+  zemeroth = callPackage ../games/zemeroth { };
-+
-   zod = callPackage ../games/zod { };
- 
-   zoom = callPackage ../games/zoom { };
+- With a clone of zemeroth_assets under ./assets in $PWD (rev=56b620664a25c8747b33d20f3b91433a0717bcf2)
+```
+$ /nix/store/lq80zj4djfnrgc37h8g0sy9hwm48q3px-zemeroth-0.6.0/bin/zemeroth
+Error: GgezError(WindowCreationError(NotSupported("both libglx and libEGL not present")))
+```
+
+- Here is a strace:
+```
+openat(AT_FDCWD, "/nix/store/9ciymhmianf5jk8j2w81pgs5crlzxhs1-sane-config/lib/sane/libGLX.so.1", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/run/opengl-driver/lib/libGLX.so.1", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/run/opengl-driver-32/lib/libGLX.so.1", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/nix/store/mzyl7nab4n66ad2dg3m9kvf9285mms1r-systemd-243-lib/lib/libGLX.so.1", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/nix/store/8i03vc4n2a6lhd7s713ahhnhhay04j4a-alsa-lib-1.1.9/lib/libGLX.so.1", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/nix/store/6yaj6n8l925xxfbcd65gzqx3dz7idrnn-glibc-2.27/lib/libGLX.so.1", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/nix/store/6yaj6n8l925xxfbcd65gzqx3dz7idrnn-glibc-2.27/lib/libGLX.so.1", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/nix/store/9ciymhmianf5jk8j2w81pgs5crlzxhs1-sane-config/lib/sane/libGLX.so", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/run/opengl-driver/lib/libGLX.so", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/run/opengl-driver-32/lib/libGLX.so", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/nix/store/mzyl7nab4n66ad2dg3m9kvf9285mms1r-systemd-243-lib/lib/libGLX.so", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/nix/store/8i03vc4n2a6lhd7s713ahhnhhay04j4a-alsa-lib-1.1.9/lib/libGLX.so", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/nix/store/6yaj6n8l925xxfbcd65gzqx3dz7idrnn-glibc-2.27/lib/libGLX.so", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/nix/store/6yaj6n8l925xxfbcd65gzqx3dz7idrnn-glibc-2.27/lib/libGLX.so", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/nix/store/9ciymhmianf5jk8j2w81pgs5crlzxhs1-sane-config/lib/sane/libEGL.so.1", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/run/opengl-driver/lib/libEGL.so.1", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/run/opengl-driver-32/lib/libEGL.so.1", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/nix/store/mzyl7nab4n66ad2dg3m9kvf9285mms1r-systemd-243-lib/lib/libEGL.so.1", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/nix/store/8i03vc4n2a6lhd7s713ahhnhhay04j4a-alsa-lib-1.1.9/lib/libEGL.so.1", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/nix/store/6yaj6n8l925xxfbcd65gzqx3dz7idrnn-glibc-2.27/lib/libEGL.so.1", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/nix/store/6yaj6n8l925xxfbcd65gzqx3dz7idrnn-glibc-2.27/lib/libEGL.so.1", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/nix/store/9ciymhmianf5jk8j2w81pgs5crlzxhs1-sane-config/lib/sane/libEGL.so", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/run/opengl-driver/lib/libEGL.so", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/run/opengl-driver-32/lib/libEGL.so", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/nix/store/mzyl7nab4n66ad2dg3m9kvf9285mms1r-systemd-243-lib/lib/libEGL.so", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/nix/store/8i03vc4n2a6lhd7s713ahhnhhay04j4a-alsa-lib-1.1.9/lib/libEGL.so", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/nix/store/6yaj6n8l925xxfbcd65gzqx3dz7idrnn-glibc-2.27/lib/libEGL.so", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/nix/store/6yaj6n8l925xxfbcd65gzqx3dz7idrnn-glibc-2.27/lib/libEGL.so", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+```
+
+- current /run/opengl-driver/lib/:
+```
+total 25
+lrwxrwxrwx 1 root root 71 Jan  1  1970 d3d -> /nix/store/7f8acg7iqsii9n5bs21ar11pvmg430d4-mesa-19.1.5-drivers/lib/d3d
+dr-xr-xr-x 2 root root 24 Jan  1  1970 dri
+lrwxrwxrwx 1 root root 77 Jan  1  1970 intel-ocl -> /nix/store/8rfhh9p450448snyr6b8155pdql7jzsq-intel-ocl-5.0-63503/lib/intel-ocl
+lrwxrwxrwx 1 root root 82 Jan  1  1970 libEGL_mesa.so -> /nix/store/7f8acg7iqsii9n5bs21ar11pvmg430d4-mesa-19.1.5-drivers/lib/libEGL_mesa.so
+lrwxrwxrwx 1 root root 84 Jan  1  1970 libEGL_mesa.so.0 -> /nix/store/7f8acg7iqsii9n5bs21ar11pvmg430d4-mesa-19.1.5-drivers/lib/libEGL_mesa.so.0
+lrwxrwxrwx 1 root root 88 Jan  1  1970 libEGL_mesa.so.0.0.0 -> /nix/store/7f8acg7iqsii9n5bs21ar11pvmg430d4-mesa-19.1.5-drivers/lib/libEGL_mesa.so.0.0.0
+lrwxrwxrwx 1 root root 82 Jan  1  1970 libGLX_mesa.so -> /nix/store/7f8acg7iqsii9n5bs21ar11pvmg430d4-mesa-19.1.5-drivers/lib/libGLX_mesa.so
+lrwxrwxrwx 1 root root 84 Jan  1  1970 libGLX_mesa.so.0 -> /nix/store/7f8acg7iqsii9n5bs21ar11pvmg430d4-mesa-19.1.5-drivers/lib/libGLX_mesa.so.0
+lrwxrwxrwx 1 root root 88 Jan  1  1970 libGLX_mesa.so.0.0.0 -> /nix/store/7f8acg7iqsii9n5bs21ar11pvmg430d4-mesa-19.1.5-drivers/lib/libGLX_mesa.so.0.0.0
+lrwxrwxrwx 1 root root 86 Jan  1  1970 libvulkan_intel.so -> /nix/store/7f8acg7iqsii9n5bs21ar11pvmg430d4-mesa-19.1.5-drivers/lib/libvulkan_intel.so
+lrwxrwxrwx 1 root root 87 Jan  1  1970 libvulkan_radeon.so -> /nix/store/7f8acg7iqsii9n5bs21ar11pvmg430d4-mesa-19.1.5-drivers/lib/libvulkan_radeon.so
+lrwxrwxrwx 1 root root 83 Jan  1  1970 libxatracker.so -> /nix/store/7f8acg7iqsii9n5bs21ar11pvmg430d4-mesa-19.1.5-drivers/lib/libxatracker.so
+lrwxrwxrwx 1 root root 85 Jan  1  1970 libxatracker.so.2 -> /nix/store/7f8acg7iqsii9n5bs21ar11pvmg430d4-mesa-19.1.5-drivers/lib/libxatracker.so.2
+lrwxrwxrwx 1 root root 89 Jan  1  1970 libxatracker.so.2.5.0 -> /nix/store/7f8acg7iqsii9n5bs21ar11pvmg430d4-mesa-19.1.5-drivers/lib/libxatracker.so.2.5.0
+lrwxrwxrwx 1 root root 85 Jan  1  1970 libXvMCnouveau.so -> /nix/store/7f8acg7iqsii9n5bs21ar11pvmg430d4-mesa-19.1.5-drivers/lib/libXvMCnouveau.so
+lrwxrwxrwx 1 root root 82 Jan  1  1970 libXvMCr600.so -> /nix/store/7f8acg7iqsii9n5bs21ar11pvmg430d4-mesa-19.1.5-drivers/lib/libXvMCr600.so
+dr-xr-xr-x 2 root root 20 Jan  1  1970 vdpau
+```
+
+Open:
+- [ ] Use assets from store path
+- [ ] Working libGLX
+- [ ] Working libEGL
