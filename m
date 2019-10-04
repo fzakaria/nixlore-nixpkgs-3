@@ -1,52 +1,78 @@
 From: "Matt Huszagh" <huszaghmatt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Emacs lsp-mode: 20190926 -> 20191004
-Date: Fri, 04 Oct 2019 17:10:50 +0000
-Message-ID: <70409.patch.72cf13b4e78a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] elpa-packages: 2019-10-11
+Date: Fri, 04 Oct 2019 17:10:51 +0000
+Message-ID: <70409.patch.4f14ab2ef06d@nixpkgs.nixlore.dev>
 In-Reply-To: <70409@nixpkgs.nixlore.dev>
 References: <70409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70409/commits/72cf13b4e78aac99f3a45ef2126a5de65c66936a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70409/commits/4f14ab2ef06d5794973c661fdadf7fdc9442a026
 X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes a problem with the master branch of Emacs.
 ---
- .../editors/emacs-modes/recipes-archive-melpa.json     | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../editors/emacs-modes/elpa-generated.nix    | 24 +++++++++----------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs-modes/recipes-archive-melpa.json b/pkgs/applications/editors/emacs-modes/recipes-archive-melpa.json
-index 3cc5f4b7df03..6a32ee468813 100644
---- a/pkgs/applications/editors/emacs-modes/recipes-archive-melpa.json
-+++ b/pkgs/applications/editors/emacs-modes/recipes-archive-melpa.json
-@@ -55545,14 +55545,14 @@
-  },
-  {
-   "ename": "lsp-mode",
--  "commit": "1a7b69312e688211089a23b75910c05efb507e35",
-+  "commit": "898cc59239f9aef6012baabf29fa35a9c7fd8d70",
-   "sha256": "0cklwllqxzsvs4wvvvsc1pqpmp9w99m8wimpby6v6wlijfg6y1m9",
-   "fetcher": "github",
-   "repo": "emacs-lsp/lsp-mode",
-   "unstable": {
-    "version": [
--    20190926,
--    514
-+    20191004,
-+    1532
-    ],
-    "deps": [
-     "dash",
-@@ -55562,8 +55562,8 @@
-     "markdown-mode",
-     "spinner"
-    ],
--   "commit": "0546d33e345c63265a6df812f2713e62dbe6a7ad",
--   "sha256": "1rp8abwx2pbm4zmsy13hkvhvxgpz876dnlfvxijvxchnf0dxwba4"
-+   "commit": "9d75c6d58830646349d2f3fc061df361b668b679",
-+   "sha256": "1vsl86dvyw8c3x16n5bb8m217d2zrb3c3l97pcvnliskyncvy5sh"
-   },
-   "stable": {
-    "version": [
+diff --git a/pkgs/applications/editors/emacs-modes/elpa-generated.nix b/pkgs/applications/editors/emacs-modes/elpa-generated.nix
+index a8d9a38729f4..00073198024e 100644
+--- a/pkgs/applications/editors/emacs-modes/elpa-generated.nix
++++ b/pkgs/applications/editors/emacs-modes/elpa-generated.nix
+@@ -1521,10 +1521,10 @@
+       elpaBuild {
+         pname = "hyperbole";
+         ename = "hyperbole";
+-        version = "7.0.3";
++        version = "7.0.6";
+         src = fetchurl {
+-          url = "https://elpa.gnu.org/packages/hyperbole-7.0.3.tar";
+-          sha256 = "1mvplaxfjji00gg8rkhidfsdl8knwi6c0ai149zm4djsfaww3ikh";
++          url = "https://elpa.gnu.org/packages/hyperbole-7.0.6.tar";
++          sha256 = "08gi4v76s53nfmn3s0qcxc3zii0pspjfd6ry7jq1kgm3z34x8hab";
+         };
+         packageRequires = [ emacs ];
+         meta = {
+@@ -2385,10 +2385,10 @@
+       elpaBuild {
+         pname = "phps-mode";
+         ename = "phps-mode";
+-        version = "0.3.1";
++        version = "0.3.4";
+         src = fetchurl {
+-          url = "https://elpa.gnu.org/packages/phps-mode-0.3.1.tar";
+-          sha256 = "1h6s5k156mbbkaysb07vcb13k3izs91pwigzcfh6jvv3lak4azg5";
++          url = "https://elpa.gnu.org/packages/phps-mode-0.3.4.tar";
++          sha256 = "0c5lrxrmb8v9wgxmqxs55bilf473m9zvrk00ycnkcasj07f51029";
+         };
+         packageRequires = [ emacs ];
+         meta = {
+@@ -2725,10 +2725,10 @@
+       elpaBuild {
+         pname = "relint";
+         ename = "relint";
+-        version = "1.10";
++        version = "1.11";
+         src = fetchurl {
+-          url = "https://elpa.gnu.org/packages/relint-1.10.el";
+-          sha256 = "1l0lh4pkksw7brmhhbaikwzs4zkgd2962ks1zy7m262dvkhxjfv8";
++          url = "https://elpa.gnu.org/packages/relint-1.11.tar";
++          sha256 = "0c7d35kp5k11fnyjrq9cg8i2r005gs57pmb3rvpf8ilwv0scn1m7";
+         };
+         packageRequires = [ xr ];
+         meta = {
+@@ -3151,10 +3151,10 @@
+       elpaBuild {
+         pname = "tramp";
+         ename = "tramp";
+-        version = "2.4.2.2";
++        version = "2.4.2.3";
+         src = fetchurl {
+-          url = "https://elpa.gnu.org/packages/tramp-2.4.2.2.tar";
+-          sha256 = "0bjfnxxyn8xgw10ybnjrza2gfwqifa3q7rh0bp6pidlhg45718p8";
++          url = "https://elpa.gnu.org/packages/tramp-2.4.2.3.tar";
++          sha256 = "0qw115bdvgmm8xfbc2x97yk6mgdimq2a1wb28bxd69l9nmcrisi8";
+         };
+         packageRequires = [ emacs ];
+         meta = {
