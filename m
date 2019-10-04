@@ -1,17 +1,28 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] urxvt_bidi: init at 2.15
-Date: Fri, 04 Oct 2019 05:51:31 +0000
-Message-ID: <70312.c538247968@nixpkgs.nixlore.dev>
-In-Reply-To: <70312@nixpkgs.nixlore.dev>
-References: <70312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Ansible: version bump for 2.6/2.7 and current 2.8
+Date: Fri, 04 Oct 2019 05:57:01 +0000
+Message-ID: <70326.r297274781@nixpkgs.nixlore.dev>
+In-Reply-To: <70326@nixpkgs.nixlore.dev>
+References: <70326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70312#issuecomment-538247968
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70326#pullrequestreview-297274781
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TBH I wouldn't care much, it's just that it's a little bit nontrivial for this package to be added to the plugin's list because of the `perlDeps` which needs to have `urxvt_bidi` as well. I wanted to show for anyone who may read the definition of `rxvt_unicode-with-plugins` and that may want to specify his own plugins in his config, that this is needed.
+Approved.
 
-Would you be satisfied if I would leave an appropriate comment instead?
+`nix-review` passes on NixOS
+diff LGTM
+ansible* executables seem to work and are wrapped properly
+
+```
+[17 built, 5 copied (25.6 MiB), 5.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/70326
+13 package were build:
+ansible ansible-lint ansible_2_6 ansible_2_7 kargo python27Packages.ansible python27Packages.ansible-kernel python27Packages.ansible-lint python27Packages.ansible-runner python27Packages.pytest-ansible python37Packages.ansible-kernel python37Packages.ansible-runner python37Packages.pytest-ansible
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
