@@ -1,52 +1,35 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gdm: start on tty7 possibly fixing reload switch
-Date: Fri, 04 Oct 2019 12:37:03 +0000
-Message-ID: <70357.c538378805@nixpkgs.nixlore.dev>
-In-Reply-To: <70357@nixpkgs.nixlore.dev>
-References: <70357@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pdfcpu: 0.2.4 -> 0.2.5
+Date: Fri, 04 Oct 2019 12:38:03 +0000
+Message-ID: <70393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70357#issuecomment-538378805
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70393
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, I think there's some things missing in our unit that are present in the upstream one
-```diff
-diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
-index 6c566f8752f..5f0ceb6fe1f 100644
---- a/nixos/modules/services/x11/display-managers/gdm.nix
-+++ b/nixos/modules/services/x11/display-managers/gdm.nix
-@@ -165,9 +165,16 @@ in
-       "systemd-machined.service"
-       "systemd-user-sessions.service"
-       "getty@tty${gdm.initialVT}.service"
-+      "plymouth-quit.service"
-+      "plymouth-start.service"
-     ];
-     systemd.services.display-manager.conflicts = [
-       "getty@tty${gdm.initialVT}.service"
-+      "plymouth-quit.service"
-+    ];
-+
-+    systemd.services.display-manager.onFailure = [
-+      "plymouth-quit.service"
-     ];
- 
-     systemd.services.display-manager.serviceConfig = {
-@@ -177,6 +184,9 @@ in
-       BusName = "org.gnome.DisplayManager";
-       StandardOutput = "syslog";
-       StandardError = "inherit";
-+      ExecReload = "${pkgs.coreutils}/bin/kill -SIGHUP $MAINPID";
-+      KeyringMode = "shared";
-+      EnvironmentFile = "-/etc/locale.conf";
-     };
- 
-     systemd.services.display-manager.path = [ pkgs.gnome3.gnome-session ];
+###### Motivation for this change
 
-```
+###### Things done
 
-This one was probably important now
-* https://gitlab.gnome.org/GNOME/gdm/commit/2d57f45962dca4975424c20312d7e04f6ff5d55e
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70393
+base-commit: 448bed5653ec36db5959f423abf5a0529337c760
