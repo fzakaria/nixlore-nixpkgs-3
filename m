@@ -1,65 +1,36 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "elseym" <elseym@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] SDL2_mixer: update dependencies
-Date: Fri, 04 Oct 2019 22:51:46 +0000
-Message-ID: <70421.patch.d5b537e8c730@nixpkgs.nixlore.dev>
-In-Reply-To: <70421@nixpkgs.nixlore.dev>
-References: <70421@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] documize: introduce state directory
+Date: Fri, 04 Oct 2019 22:59:06 +0000
+Message-ID: <70422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70421/commits/d5b537e8c730cd94b26a0e27c2c59016f796c3f5
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70422
+X-GitHub-Login: elseym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also force all libraries to be linked during build.
----
- .../libraries/SDL2_mixer/default.nix          | 27 ++++++++++---------
- 1 file changed, 14 insertions(+), 13 deletions(-)
+###### Motivation for this change
+make the documize working directory writable for documize so that it can create backup files.
 
-diff --git a/pkgs/development/libraries/SDL2_mixer/default.nix b/pkgs/development/libraries/SDL2_mixer/default.nix
-index 826cf793cd2e..4999c6f41c1e 100644
---- a/pkgs/development/libraries/SDL2_mixer/default.nix
-+++ b/pkgs/development/libraries/SDL2_mixer/default.nix
-@@ -1,7 +1,7 @@
--{ stdenv, lib, fetchurl, autoreconfHook, pkgconfig, which
--, SDL2, libogg, libvorbis, smpeg2, flac, libmodplug
--, CoreServices, AudioUnit, AudioToolbox
--, enableNativeMidi ? false, fluidsynth ? null }:
-+{ stdenv, lib, fetchurl, pkgconfig, which
-+, SDL2, libogg, libvorbis, flac, libmodplug
-+, mpg123, opusfile, fluidsynth
-+, CoreServices, AudioUnit, AudioToolbox }:
- 
- stdenv.mkDerivation rec {
-   pname = "SDL2_mixer";
-@@ -12,19 +12,20 @@ stdenv.mkDerivation rec {
-     sha256 = "0694vsz5bjkcdgfdra6x9fq8vpzrl8m6q96gh58df7065hw5mkxl";
-   };
- 
--  preAutoreconf = ''
--    aclocal
--  '';
--
--  nativeBuildInputs = [ autoreconfHook pkgconfig which ];
-+  nativeBuildInputs = [ pkgconfig which ];
- 
-   buildInputs = stdenv.lib.optionals stdenv.isDarwin [ CoreServices AudioUnit AudioToolbox ];
- 
--  propagatedBuildInputs = [ SDL2 libogg libvorbis fluidsynth smpeg2 flac libmodplug ];
-+  propagatedBuildInputs = [ SDL2 libogg libvorbis fluidsynth flac libmodplug mpg123 opusfile ];
- 
--  configureFlags = [ "--disable-music-ogg-shared" ]
--    ++ lib.optional enableNativeMidi "--enable-music-native-midi-gpl"
--    ++ lib.optionals stdenv.isDarwin [ "--disable-sdltest" "--disable-smpegtest" ];
-+  configureFlags =
-+    [ "--disable-music-ogg-shared"
-+      "--disable-music-flac-shared"
-+      "--disable-music-mod-modplug-shared"
-+      "--disable-music-mp3-mpg123-shared"
-+      "--disable-music-opus-shared"
-+      "--disable-music-midi-fluidsynth-shared"
-+    ] ++ lib.optionals stdenv.isDarwin [ "--disable-sdltest" "--disable-smpegtest" ];
- 
-   meta = with stdenv.lib; {
-     description = "SDL multi-channel audio mixer library";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @Ma27
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70422
+base-commit: 7ff17ce730c40f4f7eb1daf6ea3b47fbfa8344e3
