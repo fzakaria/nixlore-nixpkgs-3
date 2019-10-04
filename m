@@ -1,33 +1,40 @@
-From: "Yumasi" <Yumasi@users.noreply.github.com>
+From: "Guillaume Pagnoux" <gpagnoux@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] criterion: init at 2.3.3
-Date: Fri, 04 Oct 2019 14:41:38 +0000
-Message-ID: <70403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add Yumasi
+Date: Fri, 04 Oct 2019 14:41:39 +0000
+Message-ID: <70403.patch.e2c8c1aa1e98@nixpkgs.nixlore.dev>
+In-Reply-To: <70403@nixpkgs.nixlore.dev>
+References: <70403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70403/commits/e2c8c1aa1e988d0521f5d16c2dfbea05daf279cc
 X-GitHub-Login: Yumasi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`Criterion` was not packaged for NixOS, so here is a derivation for it. Alongside it is a derivation for `BoxFort`, which is a library specifically created to implement `Criterion`. Since `BoxFort` is a very nice project, it does not have any release and is built by Criterion's build system against `BoxFort`'s master branch. Since this behavior is not Nix-friendly, I packaged it using the commit hash as a version number. This also guarantees me to have a working Criterion derivation. This PR also adds me in the maintainer list for those packages.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Guillaume Pagnoux <gpagnoux@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70403
-base-commit: 3f39ab6d5348b36a7101026eab01c934066dc580
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 02ebefa1a0fa..a47d43030122 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7152,6 +7152,16 @@
+     githubId = 1866448;
+     name = "Eric Bailey";
+   };
++  Yumasi = {
++    email = "gpagnoux@gmail.com";
++    github = "Yumasi";
++    githubId = 24368641;
++    name = "Guillaume Pagnoux";
++    keys = [{
++      longkeyid = "rsa4096/0xEC5065899AEAAF4C";
++      fingerprint = "85F8 E850 F8F2 F823 F934  535B EC50 6589 9AEA AF4C";
++    }];
++  };
+   yvt = {
+     email = "i@yvt.jp";
+     github = "yvt";
