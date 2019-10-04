@@ -1,27 +1,37 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] gaia: init at 2.4.5
-Date: Fri, 04 Oct 2019 21:32:36 +0000
-Message-ID: <70372.rc331693792@nixpkgs.nixlore.dev>
-In-Reply-To: <70372.patch.d4c7ab3d85bc@nixpkgs.nixlore.dev>
-References: <70372@nixpkgs.nixlore.dev> <70372.patch.d4c7ab3d85bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [WIP] zemeroth: init at 0.6.0
+Date: Fri, 04 Oct 2019 21:39:21 +0000
+Message-ID: <70420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70372#discussion_r331693792
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70420
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gaia/default.nix b/pkgs/development/libraries/gaia/default.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +    ++ lib.optionals (assertsSupport) [ "--with-asserts" ]
-> +    ++ lib.optionals (cyclopsSupport) [ "--with-cyclops" ]
-> +  ;
-> +  # only gaiafusion is a python executable that needs patchShebangs
-> +  postInstall = (if pythonSupport then ''
-> +    # We can't use patchShebangs because it will use bare bones $python/bin/python
-> +    # and we need a python environment with pyyaml
-> +    wrapProgram $out/bin/gaiafusion --prefix PYTHONPATH : $out/${python.sitePackages}:${pythonEnv}/${python.sitePackages}
+###### Motivation for this change
 
-Why not use `wrapPython` instead? Using an extra python environment seems overkill if you just need `pyyaml`.
+[0.6.0 released](https://ozkriff.games/2019-09-21--devlog-zemeroth-v0-6/)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70420
+base-commit: 85d4bfc94b66845290523f75e833cb6ecfb4d58c
