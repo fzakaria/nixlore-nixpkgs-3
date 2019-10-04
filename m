@@ -1,60 +1,64 @@
 From: "Okinan" <okinan@chiru.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pythonPackages: merkletools: init at 1.0.3
-Date: Fri, 04 Oct 2019 10:44:01 +0000
-Message-ID: <70383.patch.07c0d744d868@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] zeronet: 0.6.5 -> 0.7.1
+Date: Fri, 04 Oct 2019 10:44:02 +0000
+Message-ID: <70383.patch.c6124ee31cbf@nixpkgs.nixlore.dev>
 In-Reply-To: <70383@nixpkgs.nixlore.dev>
 References: <70383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70383/commits/07c0d744d8681544a0678eae19f2bbf0a66d92c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70383/commits/c6124ee31cbfaeabda32fc67e3197137fa233c41
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 733f3d28c203251397c22b4e960b9b7f13b7bc99)
+(cherry picked from commit c4451da8f8844b4ed32f50c7a6dc4c8f10da68b8)
 ---
- .../python-modules/merkletools/default.nix    | 20 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/python-modules/merkletools/default.nix
+ .../networking/p2p/zeronet/default.nix        | 20 ++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/merkletools/default.nix b/pkgs/development/python-modules/merkletools/default.nix
-new file mode 100644
-index 000000000000..92acdaf58ed4
---- /dev/null
-+++ b/pkgs/development/python-modules/merkletools/default.nix
-@@ -0,0 +1,20 @@
-+{ lib, buildPythonPackage, fetchPypi, pysha3 }:
-+
-+buildPythonPackage rec {
-+  pname = "merkletools";
-+  version = "1.0.3";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0pdik5sil0xcrwdcgdfy86c5qcfrz24r0gfc8m8bxa0i7h7x2v9l";
-+  };
-+
-+  propagatedBuildInputs = [ pysha3 ];
-+
-+  meta = with lib; {
-+    description = "Python tools for creating Merkle trees, generating Merkle proofs, and verification of Merkle proofs";
-+    homepage = "https://github.com/Tierion/pymerkletools";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ chiiruno ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 56a53c0b8e86..e9f1032b8f94 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3867,6 +3867,8 @@ in {
+diff --git a/pkgs/applications/networking/p2p/zeronet/default.nix b/pkgs/applications/networking/p2p/zeronet/default.nix
+index 88f07f0a8a50..ce5a99b1e5fc 100644
+--- a/pkgs/applications/networking/p2p/zeronet/default.nix
++++ b/pkgs/applications/networking/p2p/zeronet/default.nix
+@@ -1,19 +1,25 @@
+-{ stdenv, fetchFromGitHub, python2Packages }:
++{ stdenv, fetchFromGitHub, python3Packages }:
  
-   pymysqlsa = callPackage ../development/python-modules/pymysqlsa { };
+-python2Packages.buildPythonApplication rec {
++python3Packages.buildPythonApplication rec {
+   pname = "zeronet";
+-  version = "0.6.5";
++  version = "0.7.1";
+   format = "other";
  
-+  merkletools = callPackage ../development/python-modules/merkletools { };
+   src = fetchFromGitHub {
+     owner = "HelloZeroNet";
+     repo = "ZeroNet";
+     rev = "v${version}";
+-    sha256 = "1b9jg525jq40czyw9xh9ck90fl9rzrdmzl2mzhqqhz23idb60j4a";
++    sha256 = "04prgicm0yjh2klcxdgwx1mvlsxxi2bdkzfcvysvixbgq20wjvdk";
+   };
+ 
+-  propagatedBuildInputs = with python2Packages; [ msgpack gevent ];
+-  buildPhase = "${python2Packages.python.interpreter} -O -m compileall .";
++  propagatedBuildInputs = with python3Packages; [
++    gevent msgpack base58 merkletools rsa pysocks pyasn1 websocket_client
++    gevent-websocket rencode bitcoinlib maxminddb pyopenssl
++  ];
 +
-   monosat = disabledIf (!isPy3k) (pkgs.monosat.python { inherit buildPythonPackage; inherit (self) cython; });
++  buildPhase = ''
++    ${python3Packages.python.interpreter} -O -m compileall .
++  '';
  
-   monotonic = callPackage ../development/python-modules/monotonic { };
+   installPhase = ''
+     mkdir -p $out/share
+@@ -23,7 +29,7 @@ python2Packages.buildPythonApplication rec {
+   postFixup = ''
+     makeWrapper "$out/share/zeronet.py" "$out/bin/zeronet" \
+       --set PYTHONPATH "$PYTHONPATH" \
+-      --set PATH ${python2Packages.python}/bin
++      --set PATH ${python3Packages.python}/bin
+   '';
+ 
+   meta = with stdenv.lib; {
