@@ -1,52 +1,38 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] range-v3: 0.5.0 -> 0.9.1
-Date: Fri, 04 Oct 2019 20:03:23 +0000
-Message-ID: <70414.patch.1038822c3037@nixpkgs.nixlore.dev>
-In-Reply-To: <70414@nixpkgs.nixlore.dev>
-References: <70414@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oil: 0.7.pre3 -> 0.7.pre5
+Date: Fri, 04 Oct 2019 20:07:21 +0000
+Message-ID: <70415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70414/commits/1038822c3037bbd77aa067dda0ce607237b506fa
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70415
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was too outdated for tdesktop:
+###### Motivation for this change
 
-/build/source/Telegram/SourceFiles/ui/image/image_prepare.cpp: In function 'QImage Images::BlurLargeImage(QImage, int)':
-/build/source/Telegram/SourceFiles/ui/image/image_prepare.cpp:265:81: error: expected primary-expression before ')' token
-  265 |  for (auto &&[value, index] : ranges::view::zip(dvs, ints(0, ranges::unreachable))) {
-      |                                                                                 ^
+[You Can Now Try the Oil Language](https://www.oilshell.org/blog/2019/10/04.html)
+[Egg Expressions (Oil Regexes)](https://www.oilshell.org/release/0.7.pre5/doc/eggex.html)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @lheckemann
+
 ---
- pkgs/development/libraries/range-v3/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/libraries/range-v3/default.nix b/pkgs/development/libraries/range-v3/default.nix
-index e02b22af7565..f02093001e4f 100644
---- a/pkgs/development/libraries/range-v3/default.nix
-+++ b/pkgs/development/libraries/range-v3/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "range-v3";
--  version = "0.5.0";
-+  version = "0.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "ericniebler";
-     repo = "range-v3";
-     rev = version;
--    sha256 = "0fzbpaa4vwlivi417zxm1d6v4lkp5c9f5bd706nn2fmw3zxjj815";
-+    sha256 = "0qga2fnfrlrzrvnnk1z1plpmvcr8b4c75g5xz0jv0sav0kmq5zwn";
-   };
- 
-   nativeBuildInputs = [ cmake ];
-@@ -23,6 +23,6 @@ stdenv.mkDerivation rec {
-     homepage = https://github.com/ericniebler/range-v3;
-     license = licenses.boost;
-     platforms = platforms.all;
--    maintainers = with maintainers; [ xwvvvvwx ];
-+    maintainers = with maintainers; [ primeos xwvvvvwx ];
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/70415
+base-commit: 8acf4cd06cd5ac5f6a57e115af6e5a484d979f89
