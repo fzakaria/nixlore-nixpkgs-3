@@ -1,19 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pympress: init at 1.2.0
-Date: Fri, 04 Oct 2019 19:39:12 +0000
-Message-ID: <62137.rc331656961@nixpkgs.nixlore.dev>
-In-Reply-To: <62137.rc289528285@nixpkgs.nixlore.dev>
-References: <62137@nixpkgs.nixlore.dev> <62137.rc289528285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] initrd-network service: stop networking before stage-2
+Date: Sat, 05 Oct 2019 11:45:21 +0000
+Message-ID: <62297.c538642764@nixpkgs.nixlore.dev>
+In-Reply-To: <62297@nixpkgs.nixlore.dev>
+References: <62297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62137#discussion_r331656961
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62297#issuecomment-538642764
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/pympress/default.nix b/pkgs/applications/office/pympress/default.nix
-> @@ -0,0 +1,48 @@
-> +{ lib, python3Packages, pkgs, vlc }:
-
-This does not appear to be resolved.
+A possible problem with that is that people might already have setups dependent on this. I'd say let's make that an option dependent on a user's state version by default. Also a release notes entry is needed.
