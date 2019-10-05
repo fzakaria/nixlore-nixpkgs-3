@@ -1,38 +1,31 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Gdm fixes
-Date: Sat, 05 Oct 2019 03:16:50 +0000
-Message-ID: <70434@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/gdm: make config dir for gnome-initial-setup
+Date: Sat, 05 Oct 2019 03:16:51 +0000
+Message-ID: <70434.patch.1efac91ca4d8@nixpkgs.nixlore.dev>
+In-Reply-To: <70434@nixpkgs.nixlore.dev>
+References: <70434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70434/commits/1efac91ca4d8df849f4f657c1879021671fd9302
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Stick closer to upstreams service config.
-Make sure gdm's `.config` directory exists before using it.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+Observed failure to lauch gdm in a VM due to missing /run/gdm.config.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70434
-base-commit: 1f91fd0a039de42884911031dacc3a464b6d005e
+ nixos/modules/services/x11/display-managers/gdm.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
+index 9f76bba99808..46c57405c5c5 100644
+--- a/nixos/modules/services/x11/display-managers/gdm.nix
++++ b/nixos/modules/services/x11/display-managers/gdm.nix
+@@ -152,6 +152,7 @@ in
+           chown -R gdm:gdm /run/gdm/.config
+         '' + optionalString config.services.gnome3.gnome-initial-setup.enable ''
+           # Create stamp file for gnome-initial-setup to prevent run.
++          mkdir -p /run/gdm/.config
+           cat - > /run/gdm/.config/gnome-initial-setup-done <<- EOF
+           yes
+           EOF
