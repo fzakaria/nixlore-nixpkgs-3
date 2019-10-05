@@ -1,15 +1,15 @@
-From: "RubenAstudillo" <RubenAstudillo@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.dbus: multiple addresses patch
-Date: Sat, 05 Oct 2019 01:54:51 +0000
-Message-ID: <68529.c538606555@nixpkgs.nixlore.dev>
-In-Reply-To: <68529@nixpkgs.nixlore.dev>
-References: <68529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] Add Go 1.13
+Date: Sat, 05 Oct 2019 08:46:56 +0000
+Message-ID: <68135.c538630747@nixpkgs.nixlore.dev>
+In-Reply-To: <68135@nixpkgs.nixlore.dev>
+References: <68135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68529#issuecomment-538606555
-X-GitHub-Login: RubenAstudillo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68135#issuecomment-538630747
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR was accepted and merged, haskell-dbus v1.2.11 was published. We should use that.
+@c00w I rebased this on top of latest master, made sure commits are consistent and removed `[WIP]` label.
