@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] documize: introduce state directory
-Date: Sat, 05 Oct 2019 11:07:11 +0000
-Message-ID: <70422.c538640251@nixpkgs.nixlore.dev>
-In-Reply-To: <70422@nixpkgs.nixlore.dev>
-References: <70422@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Tinycc packaging improvements
+Date: Sat, 05 Oct 2019 11:07:31 +0000
+Message-ID: <70452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70422#issuecomment-538640251
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70452
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test documize
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70452
+base-commit: 99df63be0a5fc3623a9953188f2700b44898fec7
