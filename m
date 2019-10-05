@@ -1,20 +1,38 @@
 From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gdm: start on tty7 possibly fixing reload switch
-Date: Sat, 05 Oct 2019 03:10:34 +0000
-Message-ID: <70357.c538611182@nixpkgs.nixlore.dev>
-In-Reply-To: <70357@nixpkgs.nixlore.dev>
-References: <70357@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Gdm fixes
+Date: Sat, 05 Oct 2019 03:16:50 +0000
+Message-ID: <70434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70357#issuecomment-538611182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70434
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think I might need to test this patch a little more if it fixes reloading on switch.
-It seems that when dbus gets reloaded it isn't a problem now, but I'm not sure if it could still happen.
+###### Motivation for this change
 
-Right, it's quite likely the problem is unrelated and I just happened to hit the problems when being on vt1 and didn't see them on vt7. It sure doesn't make any sense that this should fix it (at least when we have specify the getty conflict).
+Stick closer to upstreams service config.
+Make sure gdm's `.config` directory exists before using it.
 
-I'll move the service/gnome-initial stuff out of this PR.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70434
+base-commit: 1f91fd0a039de42884911031dacc3a464b6d005e
