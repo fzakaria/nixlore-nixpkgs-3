@@ -1,37 +1,17 @@
-From: "nyanloutre" <paul@nyanlout.re>
+From: "lhindir" <lhindir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] molly-guard: 0.6.3 -> 0.7.2
-Date: Sat, 05 Oct 2019 22:13:08 +0000
-Message-ID: <70498.patch.397dac170f53@nixpkgs.nixlore.dev>
-In-Reply-To: <70498@nixpkgs.nixlore.dev>
-References: <70498@nixpkgs.nixlore.dev>
+Subject: Re: nixos hardware.steam-hardware.enable should add the uinput module to kernelModules
+Date: Sat, 05 Oct 2019 22:15:03 +0000
+Message-ID: <70471.c538693426@nixpkgs.nixlore.dev>
+In-Reply-To: <70471@nixpkgs.nixlore.dev>
+References: <70471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70498/commits/397dac170f533fce0beb8d7985989caaf234b1ae
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70471#issuecomment-538693426
+X-GitHub-Login: lhindir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/molly-guard/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@nyanloutre I am also on nixos-unstable, and I have to run `sudo chmod 666 /dev/uinput` to get my Steam Controllers to work in games. They work without this in Steam, but they aren't recognized by *any* games I've tried until I make `/dev/uinput` read-writeable.
 
-diff --git a/pkgs/os-specific/linux/molly-guard/default.nix b/pkgs/os-specific/linux/molly-guard/default.nix
-index 766c01eed3fc..cf5c13c03121 100644
---- a/pkgs/os-specific/linux/molly-guard/default.nix
-+++ b/pkgs/os-specific/linux/molly-guard/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "molly-guard";
--  version = "0.6.3";
-+  version = "0.7.2";
- 
-   src = fetchurl {
--    url = "https://launchpad.net/ubuntu/+source/molly-guard/${version}/+build/8892607/+files/molly-guard_${version}_all.deb";
--    sha256 = "1d1x60m6kh9wfh9lc22g5s0j40aivwgsczykk27ymwl1pvk58dxn";
-+    url = "https://launchpad.net/ubuntu/+archive/primary/+files/molly-guard_${version}_all.deb";
-+    sha256 = "1k6b1hn8lc4rj9n036imsl7s9lqj6ny3acdhnbnamsdkkndmxrw7";
-   };
- 
-   buildInputs = [ dpkg ];
+@cdepillabout Thank you for the `boot.kernelModules` tweak, that's much more declarative for now than what I've been doing. You mention only some games don't work? Could you list some that work without making `/dev/uinput` rw? Just curious. Thanks!
