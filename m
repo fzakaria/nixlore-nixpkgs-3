@@ -1,16 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: Make it so that it places the .app in $out/Applications on macOS
-Date: Sat, 05 Oct 2019 19:44:43 +0000
-Message-ID: <70486.c538682578@nixpkgs.nixlore.dev>
-In-Reply-To: <70486@nixpkgs.nixlore.dev>
-References: <70486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bcachefs: 2019-10-01
+Date: Sat, 05 Oct 2019 19:48:11 +0000
+Message-ID: <70217.merged.1570304891@nixpkgs.nixlore.dev>
+In-Reply-To: <70217@nixpkgs.nixlore.dev>
+References: <70217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70486#issuecomment-538682578
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70217
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just requesting review of people I'm aware of that use darwin for testing.
-Hope that's ok :+1:
+Merged into master as 2a116c3bb903d2300f08d335299ad87a82aa21cc.
