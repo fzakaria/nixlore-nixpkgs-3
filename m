@@ -1,34 +1,64 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.ocaml-monadic: init at 0.4.1
-Date: Sat, 05 Oct 2019 07:49:01 +0000
-Message-ID: <70438@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.ocaml-monadic: init at 0.4.1
+Date: Sat, 05 Oct 2019 07:49:02 +0000
+Message-ID: <70438.patch.ce3d1721eed2@nixpkgs.nixlore.dev>
+In-Reply-To: <70438@nixpkgs.nixlore.dev>
+References: <70438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70438/commits/ce3d1721eed22e522b35c9fe260431a3222ece9a
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Lightweight PPX extension for OCaml to support natural monadic syntax.
-Homepage: https://github.com/zepalmer/ocaml-monadic
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70438
-base-commit: 6673ad1996d999c123eb3c3221c64fe06c46b37f
+ .../ocaml-modules/ocaml-monadic/default.nix   | 25 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/ocaml-monadic/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/ocaml-monadic/default.nix b/pkgs/development/ocaml-modules/ocaml-monadic/default.nix
+new file mode 100644
+index 000000000000..0420e95b12b9
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/ocaml-monadic/default.nix
+@@ -0,0 +1,25 @@
++{ lib, fetchFromGitHub, buildDunePackage
++, ocaml-migrate-parsetree, ppx_tools_versioned
++}:
++
++buildDunePackage rec {
++  pname = "ocaml-monadic";
++  version = "0.4.1";
++
++  src = fetchFromGitHub {
++    owner = "zepalmer";
++    repo = pname;
++    rev = version;
++    sha256 = "1zcwydypk5vwfn1g7srnl5076scwwq5a5y8xwcjl70pc4cpzszll";
++  };
++
++  buildInputs = [ ppx_tools_versioned ];
++  propagatedBuildInputs = [ ocaml-migrate-parsetree ];
++
++  meta = {
++    inherit (src.meta) homepage;
++    description = "A PPX extension to provide an OCaml-friendly monadic syntax";
++    license = lib.licenses.bsd3;
++    maintainers = [ lib.maintainers.vbgl ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index ce0a6fe5bfb8..5ed449860047 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -519,6 +519,8 @@ let
+ 
+     ocamlmod = callPackage ../development/tools/ocaml/ocamlmod { };
+ 
++    ocaml-monadic = callPackage ../development/ocaml-modules/ocaml-monadic { };
++
+     ocaml_mysql = callPackage ../development/ocaml-modules/mysql { };
+ 
+     ocamlnet = callPackage ../development/ocaml-modules/ocamlnet { };
