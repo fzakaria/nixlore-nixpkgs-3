@@ -1,25 +1,22 @@
 From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Refactor Synapse plugins, add matrix-synapse-pam
-Date: Sat, 05 Oct 2019 10:27:43 +0000
-Message-ID: <70327.rc331742150@nixpkgs.nixlore.dev>
-In-Reply-To: <70327.patch.cd92184f3de5@nixpkgs.nixlore.dev>
-References: <70327@nixpkgs.nixlore.dev> <70327.patch.cd92184f3de5@nixpkgs.nixlore.dev>
+Date: Sat, 05 Oct 2019 10:29:17 +0000
+Message-ID: <70327.rc331742197@nixpkgs.nixlore.dev>
+In-Reply-To: <70327.patch.9f0da72abc39@nixpkgs.nixlore.dev>
+References: <70327@nixpkgs.nixlore.dev> <70327.patch.9f0da72abc39@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70327#discussion_r331742150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70327#discussion_r331742197
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/matrix-synapse.nix b/nixos/modules/services/misc/matrix-synapse.nix
-> @@ -118,6 +121,14 @@ in {
->            Overridable attribute of the matrix synapse server package to use.
->          '';
->        };
-> +      plugins = mkOption {
-> +        type = types.listOf types.package;
-> +        default = with pkgs.matrix-synapse-plugins; [ matrix-synapse-ldap3 matrix-synapse-pam ];
-> +        defaultText = "with pkgs.matrix-synapse-plugins [ matrix-synapse-ldap3 matrix-synapse-pam ]";
+> diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+> @@ -1,27 +1,13 @@
+> -{ lib, stdenv, python3, openssl
+> -, enableSystemd ? stdenv.isLinux
+> +{ stdenv, lib, python, buildPythonApplication, fetchPypi
 
-Maybe those plugins shouldn't be enabled by default, in particular the newly introduced one.
+`python` seems to be an alias for `python2`, not `python3`.
+https://github.com/NixOS/nixpkgs/blob/daac44f/pkgs/top-level/all-packages.nix#L8873
