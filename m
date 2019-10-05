@@ -1,33 +1,53 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "fx-chun" <fx-chun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: CUPS Printers not found in GTK applications
-Date: Sat, 05 Oct 2019 03:10:24 +0000
-Message-ID: <69559.c538611171@nixpkgs.nixlore.dev>
+Date: Sat, 05 Oct 2019 04:05:08 +0000
+Message-ID: <69559.c538614112@nixpkgs.nixlore.dev>
 In-Reply-To: <69559@nixpkgs.nixlore.dev>
 References: <69559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69559#issuecomment-538611171
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69559#issuecomment-538614112
+X-GitHub-Login: fx-chun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@noneucat Can you paste `nix run nixpkgs.nix-info -c nix-info -m`?
+@worldofpeace Yes -- no options appear in the print dialog for `evince` or `firefox` even after setting `programs.system-config-printer.enable`:
 
-Are you using the configuration mentioned in the issue?
-This would actually be an issue with the `system-config-printer` application.
-So are you using `programs.system-config-printer.enable`? Which I believe is the GUI program that also provides the service for other applications for printing. It would also be best to limit tests to that program since `evince` and `firefox` are just interacting with it over DBus.
+![](https://i.imgur.com/rZQJkBj.png)
 
-To get the proper info from DBus you can maybe do
-```
- dbus-monitor --session "interface='org.fedoraproject.Config.Printing'"
-```
-while you interact with it for some info.
+`system-config-printer` does list the printer as expected:
+![](https://i.imgur.com/mWfgDP9.png)
 
-The original report here said
+I am not using the configuration listed in the original report. Relevant part of my config:
+```nix
+  services.printing.enable = true;
+  services.printing.browsing = true;
+  services.printing.drivers =
+      with pkgs; [
+      gutenprint
+      gutenprintBin
+      samsung-unified-linux-driver_1_00_36
+      ];
+  services.samsung-unified-linux-driver_1_00_36.enable = true;
+  programs.system-config-printer.enable = true;
 ```
-Notice the print dialog has no options to print
+System information:
 ```
-
-So you've established there's no options in here?
-![Screenshot from 2019-10-04 23 08 44](https://user-images.githubusercontent.com/28888242/66249043-f13d0a80-e6fb-11e9-83e8-bfb486a76885.png)
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.76, NixOS, 20.03.git.7ff17ce (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3`
+ - channels(root): `"nixos-19.09pre191505.7d5375ebf4c"`
+ - channels(noneucat): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+No activity on DBus related to printing while I interact with it:
+```
+~ % dbus-monitor --session "interface='org.fedoraproject.Config.Printing'"
+signal time=1570247967.542757 sender=org.freedesktop.DBus -> destination=:1.34 serial=2 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameAcquired
+   string ":1.34"
+signal time=1570247967.542786 sender=org.freedesktop.DBus -> destination=:1.34 serial=4 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameLost
+   string ":1.34"
+```
