@@ -1,37 +1,62 @@
-From: "illegalprime" <illegalprime@users.noreply.github.com>
+From: "Michael Eden" <themichaeleden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sddm: add module option to set users profile picture
-Date: Sat, 05 Oct 2019 21:21:26 +0000
-Message-ID: <70492@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sddm: add module option to set users profile picture
+Date: Sat, 05 Oct 2019 21:21:27 +0000
+Message-ID: <70492.patch.67dde26a38a7@nixpkgs.nixlore.dev>
+In-Reply-To: <70492@nixpkgs.nixlore.dev>
+References: <70492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70492/commits/67dde26a38a7c3d5cfbb4f6509dc43f31ea84d54
 X-GitHub-Login: illegalprime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Currently setting a profile picture in SDDM can be done either by placing a file in the home directory or by install a package into the system environment with a special path that SDDM knows about (`/share/sddm/faces`). This allows explicitly setting user pictures through a NixOS module option.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70492
-base-commit: 9bb92be22b090c039261583dd2b5bee20e787bc3
+ .../services/x11/display-managers/sddm.nix    | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/x11/display-managers/sddm.nix b/nixos/modules/services/x11/display-managers/sddm.nix
+index 8847acb0c604..41202cf7776d 100644
+--- a/nixos/modules/services/x11/display-managers/sddm.nix
++++ b/nixos/modules/services/x11/display-managers/sddm.nix
+@@ -28,6 +28,14 @@ let
+     ${cfg.stopScript}
+   '';
+ 
++  facesEnv = pkgs.linkFarm "sddm-faces" (mapAttrsToList (user: face: {
++    name = "${user}.face.icon";
++    path = face;
++  }) ({
++    root = "${sddm}/share/sddm/faces/root.face.icon";
++    "" = "${sddm}/share/sddm/faces/.face.icon";
++  } // cfg.faces));
++
+   cfgFile = pkgs.writeText "sddm.conf" ''
+     [General]
+     HaltCommand=${pkgs.systemd}/bin/systemctl poweroff
+@@ -39,7 +47,7 @@ let
+     [Theme]
+     Current=${cfg.theme}
+     ThemeDir=/run/current-system/sw/share/sddm/themes
+-    FacesDir=/run/current-system/sw/share/sddm/faces
++    FacesDir=${facesEnv}
+ 
+     [Users]
+     MaximumUid=${toString config.ids.uids.nixbld}
+@@ -122,6 +130,15 @@ in
+         '';
+       };
+ 
++      faces = mkOption {
++        default = {};
++        example = { alice = "/path/to/picture"; };
++        description = ''
++          the picture to set as a user's profile photo in SDDM
++        '';
++        type = types.attrsOf types.path;
++      };
++
+       autoNumlock = mkOption {
+         type = types.bool;
+         default = false;
