@@ -1,16 +1,30 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] utsushi: 3.57.0 -> 3.59.2
-Date: Sat, 05 Oct 2019 12:27:02 +0000
-Message-ID: <70160.c538645478@nixpkgs.nixlore.dev>
-In-Reply-To: <70160@nixpkgs.nixlore.dev>
-References: <70160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lightdm: improve systemd service
+Date: Sat, 05 Oct 2019 12:28:12 +0000
+Message-ID: <70448.rc331745102@nixpkgs.nixlore.dev>
+In-Reply-To: <70448.rc331742388@nixpkgs.nixlore.dev>
+References: <70448@nixpkgs.nixlore.dev> <70448.rc331742388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70160#issuecomment-538645478
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70448#discussion_r331745102
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@symphorien Ok, done. This should cover the `get-text-orientation` script too. 
-WIth https://github.com/NixOS/nixpkgs/commit/df789f24c59a2d1d3e3528f096417f3d035050ac both `utsushi` and `xsane` work for scanning (via usb).
+> diff --git a/nixos/modules/services/x11/display-managers/lightdm.nix b/nixos/modules/services/x11/display-managers/lightdm.nix
+> @@ -220,6 +220,36 @@ in
+> [...]
+> +      "systemd-machined.service"
+> +      "systemd-user-sessions.service"
+> +      "getty@tty7.service"
+> +      "user.slice"
+> +    ];
+> +
+> +    systemd.services.display-manager.requires = [
+> +      "user.slice"
+
+It appears they've never officially distributed any configurations
+* https://github.com/canonical/lightdm/blob/master/debian/lightdm.service
+
+same goes for PAM etc.
