@@ -1,36 +1,37 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "Benjamin Saunders" <ben.e.saunders@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openxr-loader: fix missing graphics API support
-Date: Sat, 05 Oct 2019 20:14:25 +0000
-Message-ID: <70490@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openxr-loader: fix missing graphics API support
+Date: Sat, 05 Oct 2019 20:14:26 +0000
+Message-ID: <70490.patch.84b08c3ed8b6@nixpkgs.nixlore.dev>
+In-Reply-To: <70490@nixpkgs.nixlore.dev>
+References: <70490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70490/commits/84b08c3ed8b6426fde6a20b48879edd74ee7da4b
 X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Makes the loader able to actually function in a graphical application. Would be nice to backport this to 19.09.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70490
-base-commit: 35521b42c24703046e3f236e25b0fdb6929b0371
+ pkgs/development/libraries/openxr-loader/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/openxr-loader/default.nix b/pkgs/development/libraries/openxr-loader/default.nix
+index 8013d6865855..ec4e1b5e837e 100644
+--- a/pkgs/development/libraries/openxr-loader/default.nix
++++ b/pkgs/development/libraries/openxr-loader/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, cmake, python3, libX11, libXxf86vm, libXrandr }:
++{ stdenv, fetchFromGitHub, cmake, python3, libX11, libXxf86vm, libXrandr, vulkan-headers, libGL }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "openxr-loader";
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ cmake python3 ];
+-  buildInputs = [ libX11 libXxf86vm libXrandr ];
++  buildInputs = [ libX11 libXxf86vm libXrandr vulkan-headers libGL ];
+   enableParallelBuilding = true;
+ 
+   cmakeFlags = [ "-DBUILD_TESTS=OFF" ];
