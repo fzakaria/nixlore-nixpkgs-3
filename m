@@ -1,17 +1,17 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/system-environment: use pam syntax for home variable
-Date: Sat, 05 Oct 2019 14:53:46 +0000
-Message-ID: <70465.r297794755@nixpkgs.nixlore.dev>
-In-Reply-To: <70465@nixpkgs.nixlore.dev>
-References: <70465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/system-environment: fix variable substitution
+Date: Sat, 05 Oct 2019 14:54:59 +0000
+Message-ID: <70137.c538656851@nixpkgs.nixlore.dev>
+In-Reply-To: <70137@nixpkgs.nixlore.dev>
+References: <70137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70465#pullrequestreview-297794755
-X-GitHub-Login: michaelpj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70137#issuecomment-538656851
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Rats, sorry, I read the documentation but evidently not enough! What I thought was a comprehensive list of `PAM_ITEMS` didn't have `HOME`.
 
-Reviewed-by: michaelpj <michaelpj@users.noreply.github.com>
+That's what I got from the doc as well. And no worries, you might have noticed even the best of break things regularly :smile: As long as the release doesn't see it we're usually fine.
