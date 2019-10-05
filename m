@@ -1,50 +1,70 @@
-From: "illegalprime" <illegalprime@users.noreply.github.com>
+From: "Michael Eden" <themichaeleden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plasma-chili: init at 0.5.5
-Date: Sat, 05 Oct 2019 21:41:37 +0000
-Message-ID: <70495@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plasma-chili: init at 0.5.5
+Date: Sat, 05 Oct 2019 21:41:38 +0000
+Message-ID: <70495.patch.0290d1b1d638@nixpkgs.nixlore.dev>
+In-Reply-To: <70495@nixpkgs.nixlore.dev>
+References: <70495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70495/commits/0290d1b1d6386b902d146e202bc4fd77fe882f54
 X-GitHub-Login: illegalprime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add an SDDM theme similar to the one in #59016 but this one is specifically made to work with a plasma desktop (according to the maintainer). That along with the other few SDDM PRs (#70492 #70494) makes SDDM configuration much clearer (IMO). Here's a picture of a VirtualBox instance with everything working:
-
-![Screenshot_20191005_173609](https://user-images.githubusercontent.com/4401220/66261162-a3c1ab80-e796-11e9-8bc4-ff0c2131695f.png)
-```nix
-{
-  services.xserver.displayManager.sddm.themePackages = with pkgs; [
-    (callPackage ./sddm-theme-plasma-chili.nix {})
-  ];
-  services.xserver.displayManager.sddm.theme = "plasma-chili";
-
-  services.xserver.displayManager.sddm.faces.michael = "${./face.icon}";
-}
-```
-One question I have is with naming, the package is called `plasma-chili-theme`, but where should l document that a user should set `sddm.theme` to `"plasma-chili"` if they want to correctly use the theme?
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70495
-base-commit: 9bb92be22b090c039261583dd2b5bee20e787bc3
+ pkgs/data/themes/chili/plasma-chili.nix | 31 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/data/themes/chili/plasma-chili.nix
+
+diff --git a/pkgs/data/themes/chili/plasma-chili.nix b/pkgs/data/themes/chili/plasma-chili.nix
+new file mode 100644
+index 000000000000..4efba9483a33
+--- /dev/null
++++ b/pkgs/data/themes/chili/plasma-chili.nix
+@@ -0,0 +1,31 @@
++{ stdenv, fetchFromGitHub }:
++
++stdenv.mkDerivation rec {
++  pname = "plasma-chili";
++  version = "0.5.5";
++
++  src = fetchFromGitHub {
++    owner = "MarianArlt";
++    repo = "kde-plasma-chili";
++    rev = "${version}";
++    sha256 = "17pkxpk4lfgm14yfwg6rw6zrkdpxilzv90s48s2hsicgl3vmyr3x";
++  };
++
++  installPhase = ''
++    mkdir -p $out/share/sddm/themes/plasma-chili
++    mv * $out/share/sddm/themes/plasma-chili/
++  '';
++
++  meta = with stdenv.lib; {
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ illegalprime ];
++    homepage = https://github.com/MarianArlt/sddm-chili;
++    description = "The chili login theme for SDDM";
++    longDescription = ''
++      Chili is hot, just like a real chili!
++      Spice up the login experience for your users, your family and yourself.
++      Chili reduces all the clutter and leaves you with a clean,
++      easy to use, login interface with a modern yet classy touch.
++    '';
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index aced699a041e..e852178aa6fe 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17101,6 +17101,8 @@ in
+ 
+   plano-theme = callPackage ../data/themes/plano { };
+ 
++  plasma-chili-theme = callPackage ../data/themes/chili/plasma-chili.nix {};
++
+   plata-theme = callPackage ../data/themes/plata {
+     inherit (mate) marco;
+   };
