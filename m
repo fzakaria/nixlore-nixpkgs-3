@@ -1,27 +1,39 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/system-environment: fix variable substitution
-Date: Sat, 05 Oct 2019 13:47:34 +0000
-Message-ID: <70137.rc331747293@nixpkgs.nixlore.dev>
-In-Reply-To: <70137.rc331746615@nixpkgs.nixlore.dev>
-References: <70137@nixpkgs.nixlore.dev> <70137.rc331746615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/system-environment: use pam syntax for home variable
+Date: Sat, 05 Oct 2019 13:49:47 +0000
+Message-ID: <70465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70137#discussion_r331747293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70465
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/system-environment.nix b/nixos/modules/config/system-environment.nix
-> @@ -75,13 +70,20 @@ in
-> [...]
->                map (suffix: "${profile}${suffix}") suffixes
->              )
->            );
->  
-> +        # We're trying to use the same syntax for PAM variables and env variables.
-> +        # That means we need to map the env variables that people might use to their
-> +        # equivalent PAM variable.
-> +        # Note: PAM_USER is a PAM_ITEM, HOME is an environment variable, they have
+###### Motivation for this change
+See https://github.com/NixOS/nixpkgs/pull/70137#discussion_r331746615, this is actually a pretty important thing that was overlooked.
 
-@dtzWill Yep `sudo env` now looks right.
+Cc @dtzWill
+
+###### Things done
+Running this now.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70465
+base-commit: e29bd294487fa6c66031b059bf0539f5524b5bdd
