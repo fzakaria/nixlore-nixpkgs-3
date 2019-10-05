@@ -1,37 +1,42 @@
-From: "manveru" <manveru@users.noreply.github.com>
+From: "Michael Fellinger" <michael.fellinger@iohk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] di: fix homepage
-Date: Sat, 05 Oct 2019 00:33:00 +0000
-Message-ID: <70429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] di: fix homepage
+Date: Sat, 05 Oct 2019 00:33:01 +0000
+Message-ID: <70429.patch.44f1523fd0f6@nixpkgs.nixlore.dev>
+In-Reply-To: <70429@nixpkgs.nixlore.dev>
+References: <70429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70429/commits/44f1523fd0f610e193cd610489154fdbb4452004
 X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Was pointing to a broken URL
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70429
-base-commit: 6b899cf083a23191b19520374b6418a50b1c432a
+ pkgs/tools/system/di/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/di/default.nix b/pkgs/tools/system/di/default.nix
+index 9d56b8488e5e..48335d28d46f 100644
+--- a/pkgs/tools/system/di/default.nix
++++ b/pkgs/tools/system/di/default.nix
+@@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
+   version = "4.47.1";
+ 
+   src = fetchurl {
+-    url = "http://gentoo.com/di/${pname}-${version}.tar.gz";
++    url = "https://gentoo.com/${pname}/${pname}-${version}.tar.gz";
+     sha256 = "1bdbl9k3gqf4h6g21difqc0w17pjid6r587y19wi37vx36aava7f";
+   };
+ 
+@@ -13,8 +13,9 @@ stdenv.mkDerivation rec {
+ 
+   meta = with stdenv.lib; {
+     description = "Disk information utility; displays everything 'df' does and more";
+-    homepage = http://www.gentoo.com/di/;
++    homepage = https://gentoo.com/di/;
+     license = licenses.zlib;
++    updateWalker = true;
+     maintainers = with maintainers; [ manveru ndowens ];
+     platforms = platforms.all;
+   };
