@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Darwin bug on Hydra
-Date: Sat, 05 Oct 2019 07:36:18 +0000
-Message-ID: <66811.c538626178@nixpkgs.nixlore.dev>
-In-Reply-To: <66811@nixpkgs.nixlore.dev>
-References: <66811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] antlr4: 4.7.1 -> 4.7.2
+Date: Sat, 05 Oct 2019 13:45:48 +0000
+Message-ID: <66643.c538651183@nixpkgs.nixlore.dev>
+In-Reply-To: <66643@nixpkgs.nixlore.dev>
+References: <66643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66811#issuecomment-538626178
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66643#issuecomment-538651183
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Correct.  Occasionally it appears when a stdenv rebuild happens &ndash; I triggered some Hydra restarts because of that a week or two ago.
+bump :) @mmahut @marsam
