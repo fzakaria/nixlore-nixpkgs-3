@@ -1,23 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos manpages contain stray (?) double underscore for some reason
-Date: Sat, 05 Oct 2019 14:47:20 +0000
-Message-ID: <70468.c538656180@nixpkgs.nixlore.dev>
-In-Reply-To: <70468@nixpkgs.nixlore.dev>
-References: <70468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/system-environment: fix variable substitution
+Date: Sat, 05 Oct 2019 14:48:12 +0000
+Message-ID: <70137.c538656308@nixpkgs.nixlore.dev>
+In-Reply-To: <70137@nixpkgs.nixlore.dev>
+References: <70137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70468#issuecomment-538656180
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70137#issuecomment-538656308
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW not just a rendering glitch AFAICT, snippet from inspecting raw manpage:
-
-```
-.SH "NAME"                                                                                                                            
-configuration.nix
-__ \- NixOS system configuration specification
-.SH "DESCRIPTION"
-.PP
-```
+Rats, sorry, I read the documentation but evidently not enough! What I thought was a comprehensive list of `PAM_ITEMS` didn't have `HOME`.
