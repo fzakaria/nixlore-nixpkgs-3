@@ -1,39 +1,41 @@
-From: "Martin Milata" <martin@martinmilata.cz>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libpng12: 1.2.57 -> 1.2.59
-Date: Fri, 04 Oct 2019 23:38:17 +0000
-Message-ID: <70425.patch.b04533064354@nixpkgs.nixlore.dev>
-In-Reply-To: <70425@nixpkgs.nixlore.dev>
-References: <70425@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cmatrix: set license attribute (gpl3)
+Date: Sat, 05 Oct 2019 00:12:54 +0000
+Message-ID: <70426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70425/commits/b045330643547b2ee8cf8f454fc52e4de05d3011
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70426
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CVE-2017-12652
+According to https://github.com/abishekvashok/cmatrix/blob/v2.0/COPYING and https://github.com/abishekvashok/cmatrix/tree/v2.0#license, CMatrix 2.0 is licensed under GPL 3.
 
-(cherry picked from commit 12f31b73667fc55905b453afd4cb09665edb2fd3)
+part of #43716
+
+###### Motivation for this change
+
+#43716
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @AndersonTorres
+
 ---
- pkgs/development/libraries/libpng/12.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libpng/12.nix b/pkgs/development/libraries/libpng/12.nix
-index 2cd8c1debaf2..6f59c94a56b5 100644
---- a/pkgs/development/libraries/libpng/12.nix
-+++ b/pkgs/development/libraries/libpng/12.nix
-@@ -3,11 +3,11 @@
- assert stdenv.hostPlatform == stdenv.buildPlatform -> zlib != null;
- 
- stdenv.mkDerivation rec {
--  name = "libpng-1.2.57";
-+  name = "libpng-1.2.59";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/libpng/${name}.tar.xz";
--    sha256 = "1n2lrzjkm5jhfg2bs10q398lkwbbx742fi27zgdgx0x23zhj0ihg";
-+    sha256 = "1izw9ybm27llk8531w6h4jp4rk2rxy2s9vil16nwik5dp0amyqxl";
-   };
- 
-   outputs = [ "out" "dev" "man" ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/70426
+base-commit: 6b899cf083a23191b19520374b6418a50b1c432a
