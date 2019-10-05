@@ -1,15 +1,31 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] utsushi: 3.57.0 -> 3.59.2
-Date: Sat, 05 Oct 2019 11:08:37 +0000
-Message-ID: <70160.c538640331@nixpkgs.nixlore.dev>
-In-Reply-To: <70160@nixpkgs.nixlore.dev>
-References: <70160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] polkit: propagate glib, other cleanups
+Date: Sat, 05 Oct 2019 11:12:29 +0000
+Message-ID: <70453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70160#issuecomment-538640331
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70453
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you look at the imagemagick patch, you will see that the C code calls convert explicitly. And *any* program on the system can load libsane and thus call this code. Therefore any program can require convert on PATH. The only reasonable solution is to replace `convert` by an absolute path in the C file.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70453
+base-commit: dc322c76d6105d2f4c5d2a267707a6a989cbb5fd
