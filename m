@@ -1,15 +1,15 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: update ipython-kernel, ghc-parser, ihaskell to latest versions
-Date: Wed, 02 Oct 2019 15:53:06 +0000
-Message-ID: <60825.closed.1570031586@nixpkgs.nixlore.dev>
-In-Reply-To: <60825@nixpkgs.nixlore.dev>
-References: <60825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spectral: 2019-03-03 -> 603
+Date: Sat, 05 Oct 2019 22:03:37 +0000
+Message-ID: <60634.closed.1570313017@nixpkgs.nixlore.dev>
+In-Reply-To: <60634@nixpkgs.nixlore.dev>
+References: <60634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60825
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60634
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
