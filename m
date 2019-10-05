@@ -1,31 +1,40 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] polkit: propagate glib, other cleanups
-Date: Sat, 05 Oct 2019 11:12:29 +0000
-Message-ID: <70453@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] polkit: propagate glib
+Date: Sat, 05 Oct 2019 11:12:30 +0000
+Message-ID: <70453.patch.a61db21b36b0@nixpkgs.nixlore.dev>
+In-Reply-To: <70453@nixpkgs.nixlore.dev>
+References: <70453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70453/commits/a61db21b36b0bcc0331e00d7843f23c98eb00867
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+polkit-gobject-1.pc has glib in Requires, and polkit-agent-1.pc
+requires polkit-gobject-1.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70453
-base-commit: dc322c76d6105d2f4c5d2a267707a6a989cbb5fd
+ pkgs/development/libraries/polkit/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/polkit/default.nix b/pkgs/development/libraries/polkit/default.nix
+index 0d220988b15f..466bde7f6fc8 100644
+--- a/pkgs/development/libraries/polkit/default.nix
++++ b/pkgs/development/libraries/polkit/default.nix
+@@ -40,10 +40,14 @@ stdenv.mkDerivation rec {
+     [ glib gtk-doc pkgconfig intltool perl ]
+     ++ [ libxslt docbook_xsl docbook_xml_dtd_412 ]; # man pages
+   buildInputs =
+-    [ glib expat pam spidermonkey_60 ]
++    [ expat pam spidermonkey_60 ]
+     ++ stdenv.lib.optional useSystemd systemd
+     ++ stdenv.lib.optional withGnome gobject-introspection;
+ 
++  propagatedBuildInputs = [
++    glib # in .pc Requires
++  ];
++
+   NIX_CFLAGS_COMPILE = " -Wno-deprecated-declarations "; # for polkit 0.114 and glib 2.56
+ 
+   preConfigure = ''
