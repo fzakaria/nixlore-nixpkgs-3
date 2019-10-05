@@ -1,31 +1,36 @@
-From: "Eric Ren" <546296+rencire@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] updated sha256 hash
-Date: Sat, 05 Oct 2019 19:55:19 +0000
-Message-ID: <70489.patch.f8a71878806b@nixpkgs.nixlore.dev>
-In-Reply-To: <70489@nixpkgs.nixlore.dev>
-References: <70489@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openxr-loader: fix missing graphics API support
+Date: Sat, 05 Oct 2019 20:14:25 +0000
+Message-ID: <70490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70489/commits/f8a71878806bff4c02a44767c6e149f43b9c556c
-X-GitHub-Login: rencire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70490
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/argbash/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Makes the loader able to actually function in a graphical application. Would be nice to backport this to 19.09.
 
-diff --git a/pkgs/development/tools/misc/argbash/default.nix b/pkgs/development/tools/misc/argbash/default.nix
-index 8a4b136b9c07..b8e3ff4a9dfe 100644
---- a/pkgs/development/tools/misc/argbash/default.nix
-+++ b/pkgs/development/tools/misc/argbash/default.nix
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
-     owner = "matejak";
-     repo = "argbash";
-     rev = "${version}";
--    sha256 = "0jzfr2w5pza33mvw6hq6rm1vjgrfy95dp4421403jnji3ziwgf0w";
-+    sha256 = "0zara7v3pnwiwkpb0x0g37pxhmim4425q4gba712f6djj115r1mr";
-   };
- 
-   sourceRoot = "${src}/resources";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70490
+base-commit: 35521b42c24703046e3f236e25b0fdb6929b0371
