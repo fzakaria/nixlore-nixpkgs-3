@@ -1,39 +1,21 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "anderslundstedt" <anderslundstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos manpages contain stray (?) double underscore for some reason
-Date: Sat, 05 Oct 2019 14:41:55 +0000
-Message-ID: <70468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotifyd: 0.2.16 -> 0.2.18
+Date: Sat, 05 Oct 2019 14:42:53 +0000
+Message-ID: <70463.r297794347@nixpkgs.nixlore.dev>
+In-Reply-To: <70463@nixpkgs.nixlore.dev>
+References: <70463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70468
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70463#pullrequestreview-297794347
+X-GitHub-Login: anderslundstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+Approved.
 
-Noticed when using `man configuration.nix` and other NixOS manpages, not sure when this started but this looks wrong:
+Looks good. (Had already implemented this change locally and everything works fine.)
 
-```
-NAME
-       configuration.nix __ - NixOS system configuration specification
-```
+@marsam: Perhaps you could add yourself as maintainer (for this package and, if you use it, for the spotifyd module)?
 
-What's the `__` after "configuration.nix" and before the hyphen??
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. ...`man configuration.nix`
-2. ...Observe underscores
-3. ...Check hydra's builds contain same artifact: https://hydra.nixos.org/job/nixos/trunk-combined/nixos.manpages.x86_64-linux#tabs-status -- currently the latest store path is `/nix/store/7civ66nqxb4dn9a0zcv2hdvcdnpwalrl-nixos-manpages` if that helps
-
-**Expected behavior**
-
-```
-NAME
-       configuration.nix - NixOS system configuration specification
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/70468
+Reviewed-by: anderslundstedt <anderslundstedt@users.noreply.github.com>
