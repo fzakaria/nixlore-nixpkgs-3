@@ -1,15 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cups-filters fail to build
+Subject: Re: [PATCH 0/1] cups-filters: 1.25.0 -> 1.25.6
 Date: Sat, 05 Oct 2019 18:51:48 +0000
-Message-ID: <70483.closed.1570301508@nixpkgs.nixlore.dev>
-In-Reply-To: <70483@nixpkgs.nixlore.dev>
-References: <70483@nixpkgs.nixlore.dev>
+Message-ID: <70484.merged.1570301508@nixpkgs.nixlore.dev>
+In-Reply-To: <70484@nixpkgs.nixlore.dev>
+References: <70484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70484
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as eb9a358ebca7e32b6954132371212737ddfb913a.
