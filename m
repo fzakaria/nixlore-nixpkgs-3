@@ -1,15 +1,23 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups-filters: 1.25.0 -> 1.25.6
-Date: Sat, 05 Oct 2019 18:54:06 +0000
-Message-ID: <70484.c538678788@nixpkgs.nixlore.dev>
-In-Reply-To: <70484@nixpkgs.nixlore.dev>
-References: <70484@nixpkgs.nixlore.dev>
+Subject: Re: nixos manpages contain stray (?) double underscore for some reason
+Date: Sat, 05 Oct 2019 18:57:04 +0000
+Message-ID: <70468.c538679021@nixpkgs.nixlore.dev>
+In-Reply-To: <70468@nixpkgs.nixlore.dev>
+References: <70468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70484#issuecomment-538678788
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70468#issuecomment-538679021
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for fixing this @marzipankaiser :sparkles:
+<3, thanks!
+
+On Sat, 05 Oct 2019 10:41:59 -0700, Matthew Bauer <notifications@github.com> wrote:
+> Closed #70468 via #70475.
+>
+> --
+> You are receiving this because you authored the thread.
+> Reply to this email directly or view it on GitHub:
+> https://github.com/NixOS/nixpkgs/issues/70468#event-2689432576Non-text part: text/html
