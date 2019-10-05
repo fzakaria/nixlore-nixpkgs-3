@@ -1,33 +1,40 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Okinan" <okinan@chiru.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vlang: Propagate build inputs, add $LDFLAGS
-Date: Sat, 05 Oct 2019 13:52:35 +0000
-Message-ID: <70466@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vlang: Propagate build inputs, add $LDFLAGS
+Date: Sat, 05 Oct 2019 13:52:36 +0000
+Message-ID: <70466.patch.87cd4ba92538@nixpkgs.nixlore.dev>
+In-Reply-To: <70466@nixpkgs.nixlore.dev>
+References: <70466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70466/commits/87cd4ba925380d1972d86fb0095f8c659c5418d8
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Some examples weren't working.
-Also for `-compress` option.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70466
-base-commit: 837cc0767dab585fed293445f9016592e5e07a54
+ pkgs/development/compilers/vlang/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/vlang/default.nix b/pkgs/development/compilers/vlang/default.nix
+index d49d651a6ca5..fba11a06a6e9 100644
+--- a/pkgs/development/compilers/vlang/default.nix
++++ b/pkgs/development/compilers/vlang/default.nix
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   enableParallelBuilding = true;
+-  buildInputs = [ glfw freetype openssl ]
++  propagatedBuildInputs = [ glfw freetype openssl ]
+     ++ stdenv.lib.optional stdenv.hostPlatform.isUnix upx;
+ 
+   buildPhase = ''
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+     cc -std=gnu11 $CFLAGS -w -o v $vc/v.c -lm $LDFLAGS
+     ./v -prod -cflags `$CFLAGS` -o v compiler
+     # Exclude thirdparty/vschannel as it is windows-specific.
+-    find thirdparty -path thirdparty/vschannel -prune -o -type f -name "*.c" -execdir cc -std=gnu11 $CFLAGS -w -c {} ';'
++    find thirdparty -path thirdparty/vschannel -prune -o -type f -name "*.c" -execdir cc -std=gnu11 $CFLAGS -w -c {} $LDFLAGS ';'
+     runHook postBuild
+   '';
+ 
