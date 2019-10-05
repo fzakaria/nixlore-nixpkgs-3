@@ -1,15 +1,15 @@
-From: "idontgetoutmuch" <idontgetoutmuch@users.noreply.github.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: callCabal2nix doesn't work anymore
-Date: Wed, 02 Oct 2019 12:53:16 +0000
-Message-ID: <33235.c537478324@nixpkgs.nixlore.dev>
-In-Reply-To: <33235@nixpkgs.nixlore.dev>
-References: <33235@nixpkgs.nixlore.dev>
+Subject: Re: Qt4 deprecation tracking issue
+Date: Sat, 05 Oct 2019 10:45:26 +0000
+Message-ID: <33248.c538638858@nixpkgs.nixlore.dev>
+In-Reply-To: <33248@nixpkgs.nixlore.dev>
+References: <33248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33235#issuecomment-537478324
-X-GitHub-Login: idontgetoutmuch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33248#issuecomment-538638858
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti thanks - if you have time, I have a reproducible problem with `callCabal2nix` atm: https://github.com/NixOS/nixpkgs/issues/70250
+- [x] `pkgs/applications/audio/projectm/default.nix` is Qt5 by https://github.com/NixOS/nixpkgs/pull/70433
