@@ -1,15 +1,27 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runc: v1.0.0-rc8 -> v1.0.0-rc9
-Date: Sat, 05 Oct 2019 13:45:23 +0000
-Message-ID: <70464.c538651143@nixpkgs.nixlore.dev>
-In-Reply-To: <70464@nixpkgs.nixlore.dev>
-References: <70464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/system-environment: fix variable substitution
+Date: Sat, 05 Oct 2019 13:45:59 +0000
+Message-ID: <70137.rc331747231@nixpkgs.nixlore.dev>
+In-Reply-To: <70137.rc331746615@nixpkgs.nixlore.dev>
+References: <70137@nixpkgs.nixlore.dev> <70137.rc331746615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70464#issuecomment-538651143
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70137#discussion_r331747231
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build runc
+> diff --git a/nixos/modules/config/system-environment.nix b/nixos/modules/config/system-environment.nix
+> @@ -75,13 +70,20 @@ in
+> [...]
+>                map (suffix: "${profile}${suffix}") suffixes
+>              )
+>            );
+>  
+> +        # We're trying to use the same syntax for PAM variables and env variables.
+> +        # That means we need to map the env variables that people might use to their
+> +        # equivalent PAM variable.
+> +        # Note: PAM_USER is a PAM_ITEM, HOME is an environment variable, they have
+
+Ahh I see. Testing this change now. PR incoming since it should be completely fine.
