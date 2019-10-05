@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/system-environment: fix variable substitution
-Date: Sat, 05 Oct 2019 13:45:59 +0000
-Message-ID: <70137.rc331747231@nixpkgs.nixlore.dev>
+Date: Sat, 05 Oct 2019 13:47:34 +0000
+Message-ID: <70137.rc331747293@nixpkgs.nixlore.dev>
 In-Reply-To: <70137.rc331746615@nixpkgs.nixlore.dev>
 References: <70137@nixpkgs.nixlore.dev> <70137.rc331746615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70137#discussion_r331747231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70137#discussion_r331747293
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        # equivalent PAM variable.
 > +        # Note: PAM_USER is a PAM_ITEM, HOME is an environment variable, they have
 
-Ahh I see. Testing this change now. PR incoming since it should be completely fine.
+@dtzWill Yep `sudo env` now looks right.
