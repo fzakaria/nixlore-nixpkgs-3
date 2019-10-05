@@ -1,16 +1,16 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/system-environment: prepend wrapperDir to PATH
-Date: Sat, 05 Oct 2019 00:39:49 +0000
-Message-ID: <70430@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/system-environment: prepend wrapperDir to PATH
+Date: Sat, 05 Oct 2019 00:39:50 +0000
+Message-ID: <70430.patch.a5898473703b@nixpkgs.nixlore.dev>
+In-Reply-To: <70430@nixpkgs.nixlore.dev>
+References: <70430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70430/commits/a5898473703b4011be15dfbfab0d259ea3844ca9
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 This fixes user environment setup for sessions which doesn't successfully go
 through a shell init.
@@ -22,27 +22,25 @@ custom snippet.
 
 In particular logging in and out of gnome-shell could result in a broken path
 without this fix.
-
-Some more gnome specifics. Apparently gnome-session now does mess up having the environment reliably set up through a shell. I tried patching gnome-session without luck. This is anyway a better fix though :)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70430
-base-commit: ac1aeb4fbbeda940792c9c319c89badd36598705
+ nixos/modules/config/system-environment.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/nixos/modules/config/system-environment.nix b/nixos/modules/config/system-environment.nix
+index 361c3cfc553d..4888740ba3d5 100644
+--- a/nixos/modules/config/system-environment.nix
++++ b/nixos/modules/config/system-environment.nix
+@@ -88,6 +88,13 @@ in
+           (mapAttrsToList pamVariable
+           (zipAttrsWith (n: concatLists)
+             [
++              # Make sure security wrappers are prioritized without polluting
++              # shell environments with an extra entry. Sessions which depend on
++              # pam for its environment will otherwise have eg. broken sudo. In
++              # particular Gnome Shell sometimes fails to source a proper
++              # environment from a shell.
++              { PATH = [ config.security.wrapperDir ]; }
++
+               (mapAttrs (n: toList) cfg.sessionVariables)
+               suffixedVariables
+             ]));
