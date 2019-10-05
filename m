@@ -1,15 +1,15 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcouchbase: fix build
-Date: Sat, 05 Oct 2019 12:33:52 +0000
-Message-ID: <70455.c538645936@nixpkgs.nixlore.dev>
-In-Reply-To: <70455@nixpkgs.nixlore.dev>
-References: <70455@nixpkgs.nixlore.dev>
+Subject: Re: How to install systemctl service on nixos
+Date: Sat, 05 Oct 2019 12:43:21 +0000
+Message-ID: <70437.c538646618@nixpkgs.nixlore.dev>
+In-Reply-To: <70437@nixpkgs.nixlore.dev>
+References: <70437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70455#issuecomment-538645936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70437#issuecomment-538646618
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! :)
+`.service` files from derivations can be added using [`systemd.packages`](https://nixos.org/nixos/options.html#systemd.packages) as well.
