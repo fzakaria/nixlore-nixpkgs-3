@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: closure-info broken on nixos-rebuild
-Date: Fri, 04 Oct 2019 09:04:41 +0000
-Message-ID: <36268.closed.1570179881@nixpkgs.nixlore.dev>
-In-Reply-To: <36268@nixpkgs.nixlore.dev>
-References: <36268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dd-agent: Excluding tracefs from disk checks
+Date: Sat, 05 Oct 2019 20:37:57 +0000
+Message-ID: <36335.c538686645@nixpkgs.nixlore.dev>
+In-Reply-To: <36335@nixpkgs.nixlore.dev>
+References: <36335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36268
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36335#issuecomment-538686645
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing due to lack of activity, feel free to re-open this if needed.
