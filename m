@@ -1,33 +1,35 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/system-environment: fix variable substitution
-Date: Sat, 05 Oct 2019 13:29:09 +0000
-Message-ID: <70137.rc331746787@nixpkgs.nixlore.dev>
-In-Reply-To: <70137.rc331746615@nixpkgs.nixlore.dev>
-References: <70137@nixpkgs.nixlore.dev> <70137.rc331746615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spotifyd: 0.2.16 -> 0.2.18
+Date: Sat, 05 Oct 2019 13:30:27 +0000
+Message-ID: <70463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70137#discussion_r331746787
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70463
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/system-environment.nix b/nixos/modules/config/system-environment.nix
-> @@ -75,13 +70,20 @@ in
-> [...]
->                map (suffix: "${profile}${suffix}") suffixes
->              )
->            );
->  
-> +        # We're trying to use the same syntax for PAM variables and env variables.
-> +        # That means we need to map the env variables that people might use to their
-> +        # equivalent PAM variable.
-> +        # Note: PAM_USER is a PAM_ITEM, HOME is an environment variable, they have
+###### Motivation for this change
 
-If the docs say that, it's still a fairly easy change to revert
-```diff
-- replaceEnvVars = replaceStrings ["$HOME" "$USER"] ["\${HOME}" "@{PAM_USER}"];
-+ replaceEnvVars = replaceStrings ["$HOME" "$USER"] ["@{HOME}" "@{PAM_USER}"];
-```
+###### Things done
 
-and wasn't the motivation for this change anyways.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70463
+base-commit: de171ba0c687374bd5694c57ff85c8d29f8aa1f1
