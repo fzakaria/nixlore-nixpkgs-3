@@ -1,19 +1,27 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "tadfisher" <tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_5_2, linux_5_3: fixing nondeterminism
-Date: Sat, 05 Oct 2019 07:40:50 +0000
-Message-ID: <69222.c538626421@nixpkgs.nixlore.dev>
-In-Reply-To: <69222@nixpkgs.nixlore.dev>
-References: <69222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 19.1.5 -> 19.2.0
+Date: Sat, 05 Oct 2019 17:51:45 +0000
+Message-ID: <69537.c538673103@nixpkgs.nixlore.dev>
+In-Reply-To: <69537@nixpkgs.nixlore.dev>
+References: <69537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69222#issuecomment-538626421
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69537#issuecomment-538673103
+X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92: A slightly modified version of the patch has been accepted into the kbuild maintainer's fork. It was  modified to include an update to the reproducible builds doc (and a typo fix). 
+This breaks SDL2: https://bugzilla.libsdl.org/show_bug.cgi?id=4797
 
-See https://git.kernel.org/pub/scm/linux/kernel/git/masahiroy/linux-kbuild.git/commit/?h=fixes&id=2cc99c9cdc8fde5e92e34f9655829449cebd3e00
+I fixed it here with the following overlay:
 
-I pulled the updated patch into this PR but commented out the documentation hunk.
+```nix
+  SDL2 = super.SDL2.overrideAttrs (attrs: {
+    postPatch = ''
+      substituteInPlace include/SDL_opengl_glext.h \
+        --replace "typedef ptrdiff_t GLsizeiptr;" "typedef signed long int khronos_ssize_t; typedef khronos_ssize_t GLsizeiptr;" \
+        --replace "typedef ptrdiff_t GLintptr;" "typedef signed long int khronos_intptr_t; typedef khronos_intptr_t GLintptr;"
+    '';
+  });
+```
