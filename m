@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] google-cloud-cpp: 0.11.0 -> 0.12.0
-Date: Sat, 05 Oct 2019 18:45:41 +0000
-Message-ID: <67769.closed.1570301141@nixpkgs.nixlore.dev>
-In-Reply-To: <67769@nixpkgs.nixlore.dev>
-References: <67769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: use mailcap mime.types
+Date: Sat, 05 Oct 2019 22:20:15 +0000
+Message-ID: <67566.r297810775@nixpkgs.nixlore.dev>
+In-Reply-To: <67566@nixpkgs.nixlore.dev>
+References: <67566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67769
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67566#pullrequestreview-297810775
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
