@@ -1,22 +1,32 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.3.1 -> 1.4.0
-Date: Sat, 05 Oct 2019 15:14:31 +0000
-Message-ID: <70469.rc331750082@nixpkgs.nixlore.dev>
-In-Reply-To: <70469.patch.372422390fb9@nixpkgs.nixlore.dev>
-References: <70469@nixpkgs.nixlore.dev> <70469.patch.372422390fb9@nixpkgs.nixlore.dev>
+Subject: virtualBox guest additions won't build *on Hydra*
+Date: Sat, 05 Oct 2019 15:23:45 +0000
+Message-ID: <70470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70469#discussion_r331750082
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70470
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/matrix-synapse.nix b/nixos/modules/services/misc/matrix-synapse.nix
-> @@ -552,16 +551,6 @@ in {
->            accessible to anonymous users.
->          '';
->        };
-> -      trusted_third_party_id_servers = mkOption {
+**Describe the bug**
+A few days ago these builds started regressing, apparently on all our branches, e.g. very stable 19.03 https://hydra.nixos.org/job/nixos/release-19.03/nixos.ova.x86_64-linux  &ndash; and they are blocking the big channels.
 
-Please use `mkRemovedOptionModule` here with some instructions what to use instead, otherwise it might be pretty confusing if one option simply went missing :)
+**To Reproduce**
+I'm unable to reproduce the problem locally, and Hydra fails repeatedly with a consistent (but weird) message
+```
+isoinfo: Warning: Joliet escape sequence uses illegal space at offset 3
+Creating directory install
+Verifying archive integrity... All good.
+Uncompressing VirtualBox 5.2.28 Guest Additions for Linux
+Not enough space left in . (3226427648 KB) to decompress ./VBoxLinuxAdditions.run (7212 KB)
+builder for '/nix/store/xsvgy5mnpnnl1zf9n9mxz7gcwsv93az6-VirtualBox-GuestAdditions-5.2.28-4.19.76.drv' failed with exit code 1
+```
+
+As the problem seems Hydra-specific, I suspect it's related to the way the cloud instances are set up, so perhaps @grahamc might have an idea?
+
+I tested locally with `nix build -f nixos/release.nix ova.x86_64-linux`, but that's probably overkill and `nix build -f . linuxPackages.virtualboxGuestAdditions` [is enough](https://hydra.nixos.org/build/102650738).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/70470
