@@ -1,27 +1,36 @@
-From: "esclear" <esclear@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fileshare: init at 0.2.4
-Date: Sat, 05 Oct 2019 20:33:04 +0000
-Message-ID: <70416.rc331760928@nixpkgs.nixlore.dev>
-In-Reply-To: <70416.rc331760463@nixpkgs.nixlore.dev>
-References: <70416@nixpkgs.nixlore.dev> <70416.rc331760463@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Reliable epson
+Date: Sat, 05 Oct 2019 20:36:28 +0000
+Message-ID: <70491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70416#discussion_r331760928
-X-GitHub-Login: esclear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70491
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/fileshare/default.nix b/pkgs/servers/fileshare/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp bin/release/fileshare $out/bin
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "A small HTTP Server for quickly sharing files over the network.";
+###### Motivation for this change
+Resolves https://github.com/NixOS/nixpkgs/issues/70155
 
-Fixed
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @symphorien @artuuge @furrycatherder @nphilou @emanueleperuffo @romildo @jorsn
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70491
+base-commit: f6d7f8ae165a0427a31bb369c4a49a7c0181cb01
