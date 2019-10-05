@@ -1,15 +1,15 @@
-From: "ORESoftware" <ORESoftware@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can I replace systemd with OpenRC or runit on NixOS?
-Date: Fri, 04 Oct 2019 23:04:16 +0000
-Message-ID: <24346.c538586818@nixpkgs.nixlore.dev>
-In-Reply-To: <24346@nixpkgs.nixlore.dev>
-References: <24346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd: TPM and debug shell
+Date: Sat, 05 Oct 2019 19:35:02 +0000
+Message-ID: <24499.c538681794@nixpkgs.nixlore.dev>
+In-Reply-To: <24499@nixpkgs.nixlore.dev>
+References: <24499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24346#issuecomment-538586818
-X-GitHub-Login: ORESoftware
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24499#issuecomment-538681794
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An aside - looking for help with systemd on nixos: https://stackoverflow.com/questions/58243712/how-to-install-systemctl-service-on-nixos
+@abbradar was the debug shell patch moved into a separate PR already?
