@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Use non-official branding by default for Pale Moon
-Date: Sat, 28 Sep 2019 09:54:54 +0000
-Message-ID: <36917.c536171553@nixpkgs.nixlore.dev>
-In-Reply-To: <36917@nixpkgs.nixlore.dev>
-References: <36917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] nix: Replace busybox-sandbox-shell with Bash
+Date: Sat, 05 Oct 2019 20:37:28 +0000
+Message-ID: <36669.c538686612@nixpkgs.nixlore.dev>
+In-Reply-To: <36669@nixpkgs.nixlore.dev>
+References: <36669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36917#issuecomment-536171553
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36669#issuecomment-538686612
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Upstream confirms](https://forum.palemoon.org/viewtopic.php?f=37&t=23015#p175631) the configuration  is acceptable as-is [(the current update PR)](https://github.com/NixOS/nixpkgs/pull/69206). I can still take a shot at an updated Pale Moon/New Moon split if you think it makes sense.
+Closing due to lack of activity, feel free re-open this if needed.
