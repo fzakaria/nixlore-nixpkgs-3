@@ -1,27 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/system-environment: fix variable substitution
-Date: Sat, 05 Oct 2019 13:33:24 +0000
-Message-ID: <70137.rc331746907@nixpkgs.nixlore.dev>
-In-Reply-To: <70137.rc331746615@nixpkgs.nixlore.dev>
-References: <70137@nixpkgs.nixlore.dev> <70137.rc331746615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] croc: 6.1.3 -> 6.1.4
+Date: Sat, 05 Oct 2019 13:35:25 +0000
+Message-ID: <70444.merged.1570282525@nixpkgs.nixlore.dev>
+In-Reply-To: <70444@nixpkgs.nixlore.dev>
+References: <70444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70137#discussion_r331746907
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70444
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/system-environment.nix b/nixos/modules/config/system-environment.nix
-> @@ -75,13 +70,20 @@ in
-> [...]
->                map (suffix: "${profile}${suffix}") suffixes
->              )
->            );
->  
-> +        # We're trying to use the same syntax for PAM variables and env variables.
-> +        # That means we need to map the env variables that people might use to their
-> +        # equivalent PAM variable.
-> +        # Note: PAM_USER is a PAM_ITEM, HOME is an environment variable, they have
-
-@dtzWill btw you'd be an excellent reviewer for https://github.com/NixOS/nixpkgs/pull/70430 (I think anyways) :smile:
+Merged into master as e29bd294487fa6c66031b059bf0539f5524b5bdd.
