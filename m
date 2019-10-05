@@ -1,17 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gotify-server: init at 2.0.10
-Date: Sat, 05 Oct 2019 19:15:15 +0000
-Message-ID: <70441.r297805024@nixpkgs.nixlore.dev>
-In-Reply-To: <70441@nixpkgs.nixlore.dev>
-References: <70441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-cloud-cpp: 0.11.0 -> 0.14.0
+Date: Sat, 05 Oct 2019 19:29:23 +0000
+Message-ID: <70485.rc331759048@nixpkgs.nixlore.dev>
+In-Reply-To: <70485.rc331757758@nixpkgs.nixlore.dev>
+References: <70485@nixpkgs.nixlore.dev> <70485.rc331757758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70441#pullrequestreview-297805024
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70485#discussion_r331759048
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just played around with this a bit. Apart from the fact that it says `unknown@unknown` when requesting the application's version, this seems fine to me :+1: 
+> diff --git a/pkgs/development/libraries/google-cloud-cpp/default.nix b/pkgs/development/libraries/google-cloud-cpp/default.nix
+> @@ -1,65 +1,62 @@
+> [...]
+> -    mv --no-clobber $out/lib64/pkgconfig/* $out/lib/pkgconfig
+> -    rmdir $out/lib64/cmake $out/lib64/pkgconfig
+> -    find $out/lib64
+> -
+> -    for file in $out/lib/pkgconfig/*; do
+> -      sed -e 's,\''${prefix}//,/,g' -i $file
+> -    done
+> +    sed -e 's,https://github.com/nlohmann/json/releases/download/v3.4.0/json.hpp,file://${_nlohmann_json},' \
 
-However it should be discussed if we want to add even more derivations with such a huge diff to nixpkgs - but I don't have a strong opinion about this :)
+Upstream wants to move to discover nlohmann_json automatically, see https://github.com/googleapis/google-cloud-cpp/issues/2874.
