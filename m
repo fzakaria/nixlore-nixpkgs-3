@@ -1,36 +1,39 @@
-From: =?utf-8?q?=D0=A1=D1=83=D1=85=D0=B0=D1=80=D0=B8=D0=BA?= <suhr@i2pmail.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oil: 0.7.pre3 -> 0.7.pre5
-Date: Sat, 05 Oct 2019 14:32:48 +0000
-Message-ID: <70467.patch.0f8275071c43@nixpkgs.nixlore.dev>
-In-Reply-To: <70467@nixpkgs.nixlore.dev>
-References: <70467@nixpkgs.nixlore.dev>
+Subject: nixos manpages contain stray (?) double underscore for some reason
+Date: Sat, 05 Oct 2019 14:41:55 +0000
+Message-ID: <70468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70467/commits/0f8275071c43b6f86712fea40ef382d4bf16c347
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70468
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/oil/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+A clear and concise description of what the bug is.
 
-diff --git a/pkgs/shells/oil/default.nix b/pkgs/shells/oil/default.nix
-index 9f1bf3ce6af1..a4ef8b304d89 100644
---- a/pkgs/shells/oil/default.nix
-+++ b/pkgs/shells/oil/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "oil";
--  version = "0.7.pre3";
-+  version = "0.7.pre5";
- 
-   src = fetchurl {
-     url = "https://www.oilshell.org/download/oil-${version}.tar.xz";
--    sha256 = "01zc36zaasaagr54rnh90k0j7pbnj0cc6a9pvz6gs6pk91i80lqg";
-+    sha256 = "1vpk4my8lp7wik8ywspawimya2a7hb1qjkp5vpm7ypmkya5jqivc";
-   };
- 
-   postPatch = ''
+Noticed when using `man configuration.nix` and other NixOS manpages, not sure when this started but this looks wrong:
+
+```
+NAME
+       configuration.nix __ - NixOS system configuration specification
+```
+
+What's the `__` after "configuration.nix" and before the hyphen??
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. ...`man configuration.nix`
+2. ...Observe underscores
+3. ...Check hydra's builds contain same artifact: https://hydra.nixos.org/job/nixos/trunk-combined/nixos.manpages.x86_64-linux#tabs-status -- currently the latest store path is `/nix/store/7civ66nqxb4dn9a0zcv2hdvcdnpwalrl-nixos-manpages` if that helps
+
+**Expected behavior**
+
+```
+NAME
+       configuration.nix - NixOS system configuration specification
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/70468
