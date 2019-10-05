@@ -1,15 +1,37 @@
-From: "exarkun" <exarkun@users.noreply.github.com>
+From: "schonfinkel" <schonfinkel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaged versions of Python modules hypothesis and typing are incompatible
-Date: Sat, 05 Oct 2019 01:19:30 +0000
-Message-ID: <70431.c538604033@nixpkgs.nixlore.dev>
-In-Reply-To: <70431@nixpkgs.nixlore.dev>
-References: <70431@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ranger: add video and pdf preview options
+Date: Sat, 05 Oct 2019 01:20:25 +0000
+Message-ID: <70432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70431#issuecomment-538604033
-X-GitHub-Login: exarkun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70432
+X-GitHub-Login: schonfinkel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like this might be fixed by a newer Hypothesis: https://github.com/HypothesisWorks/hypothesis/issues/2014
+###### Motivation for this change
+
+An attempt to add video & pdf previews to ranger via the nix derivation out of the box
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70432
+base-commit: 6b899cf083a23191b19520374b6418a50b1c432a
