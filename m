@@ -1,29 +1,32 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] sourcehut.*: 2019.10.02
-Date: Sat, 05 Oct 2019 14:51:45 +0000
-Message-ID: <70255.rc331749328@nixpkgs.nixlore.dev>
-In-Reply-To: <70255.rc330660124@nixpkgs.nixlore.dev>
-References: <70255@nixpkgs.nixlore.dev> <70255.rc330660124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cipher: init at 2.0.0
+Date: Sat, 05 Oct 2019 14:52:52 +0000
+Message-ID: <70386.rc331749364@nixpkgs.nixlore.dev>
+In-Reply-To: <70386.patch.10b433ecffa2@nixpkgs.nixlore.dev>
+References: <70386@nixpkgs.nixlore.dev> <70386.patch.10b433ecffa2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70255#discussion_r331749328
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70386#discussion_r331749364
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/sourcehut/todo.nix b/pkgs/applications/version-management/sourcehut/todo.nix
-> @@ -30,9 +31,34 @@ buildPythonPackage rec {
+> diff --git a/pkgs/applications/misc/cipher/default.nix b/pkgs/applications/misc/cipher/default.nix
+> @@ -0,0 +1,57 @@
 > [...]
->    doCheck = false;
->  
-> +  checkInputs = [
-> +    pytest
-> +    factory_boy
+> +    glib
+> +    gtk3
+> +    pantheon.granite
+> +    libgee
 > +  ];
 > +
-> +  checkPhase = let
+> +  postPatch = ''
+> +  	substituteInPlace ./data/com.github.arshubham.cipher.desktop.in \
 
-The error isn't coming from the `installCheckPhase` and it seems they are just aliases to `doCheck` and `checkPhase`. Then depending on how the package is installed, other phases are added, in this specifically, the setuptools specific hooks [1] which in this case uses `preCheck`.
+```suggestion
+  	substituteInPlace data/com.github.arshubham.cipher.desktop.in \
+```
 
-[1] https://github.com/NixOS/nixpkgs/blob/731c82a447d916e78f31642ad757a3ce8911f1ea/pkgs/development/interpreters/python/hooks/setuptools-check-hook.sh
+that's only needed if you're going to execute something.
+Otherwise, looks right :+1:
