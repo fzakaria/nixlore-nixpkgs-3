@@ -1,31 +1,36 @@
-From: "joncojonathan" <joncojonathan@users.noreply.github.com>
+From: "joncojonathan" <joncojonathan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zim: 0.71.1 -> 0.72
-Date: Sun, 06 Oct 2019 13:51:06 +0000
-Message-ID: <70529@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zim: 0.71.1 -> 0.72 Version update
+Date: Sun, 06 Oct 2019 13:51:07 +0000
+Message-ID: <70529.patch.4400316445df@nixpkgs.nixlore.dev>
+In-Reply-To: <70529@nixpkgs.nixlore.dev>
+References: <70529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70529/commits/4400316445dfdc40385d8ce37af46c5798840271
 X-GitHub-Login: joncojonathan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version update
-
-###### Things done
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70529
-base-commit: 9e6df4e074918bc7cc357c31b7b59afa2e55599c
+ pkgs/applications/office/zim/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/office/zim/default.nix b/pkgs/applications/office/zim/default.nix
+index a41064666d58..90fc263c0f44 100644
+--- a/pkgs/applications/office/zim/default.nix
++++ b/pkgs/applications/office/zim/default.nix
+@@ -9,11 +9,11 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   name = "zim-${version}";
+-  version = "0.71.1";
++  version = "0.72.0";
+ 
+   src = fetchurl {
+     url = "http://zim-wiki.org/downloads/${name}.tar.gz";
+-    sha256 = "0d7whwpbklkhamlvysa0yyix1hchkpdynimf3gp1xbibg8mqzbxc";
++    sha256 = "a1a93e17e19365d1e4c729739558fd2e68d7dcdef944d0198f481bf4ceab6fd8";
+   };
+ 
+   buildInputs = [ gtk3 gobject-introspection wrapGAppsHook ];
