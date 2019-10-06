@@ -1,27 +1,21 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-chili: init at 0.5.5
-Date: Sun, 06 Oct 2019 12:50:26 +0000
-Message-ID: <70495.rc331787780@nixpkgs.nixlore.dev>
-In-Reply-To: <70495.patch.0290d1b1d638@nixpkgs.nixlore.dev>
-References: <70495@nixpkgs.nixlore.dev> <70495.patch.0290d1b1d638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.proteaaudio: link with the AudioToolbox framework on Darwin
+Date: Sun, 06 Oct 2019 13:00:20 +0000
+Message-ID: <70152.r297837469@nixpkgs.nixlore.dev>
+In-Reply-To: <70152@nixpkgs.nixlore.dev>
+References: <70152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70495#discussion_r331787780
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70152#pullrequestreview-297837469
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/chili/plasma-chili.nix b/pkgs/data/themes/chili/plasma-chili.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "MarianArlt";
-> +    repo = "kde-plasma-chili";
-> +    rev = "${version}";
-> +    sha256 = "17pkxpk4lfgm14yfwg6rw6zrkdpxilzv90s48s2hsicgl3vmyr3x";
-> +  };
-> +
+Approved.
 
-Missing qt dependencies.
+@mujx Thanks for this as well!
+
+@peti I've confirmed this builds on MacOSX as well as Linux now.  This should be ready to be merged.
+
+Reviewed-by: cdepillabout <cdepillabout@users.noreply.github.com>
