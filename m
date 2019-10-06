@@ -1,37 +1,27 @@
-From: "TheSirC" <TheSirC@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Lutris fails to find Vulkan or OpenGL libraries
-Date: Sun, 06 Oct 2019 12:45:17 +0000
-Message-ID: <69037.c538743749@nixpkgs.nixlore.dev>
-In-Reply-To: <69037@nixpkgs.nixlore.dev>
-References: <69037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkl: include pkgconfig files
+Date: Sun, 06 Oct 2019 21:10:58 +0000
+Message-ID: <68927.rc331810743@nixpkgs.nixlore.dev>
+In-Reply-To: <68927.rc326816753@nixpkgs.nixlore.dev>
+References: <68927@nixpkgs.nixlore.dev> <68927.rc326816753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69037#issuecomment-538743749
-X-GitHub-Login: TheSirC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68927#discussion_r331810743
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can reproduce the bug too if that is useful.
+> diff --git a/pkgs/development/libraries/science/math/mkl/default.nix b/pkgs/development/libraries/science/math/mkl/default.nix
+> @@ -87,10 +109,4 @@ stdenvNoCC.mkDerivation (rec {
+> [...]
+>      maintainers = [ maintainers.bhipple ];
+>    };
+> - } // stdenvNoCC.lib.optionalAttrs stdenvNoCC.isLinux {
+> -  # Since on Linux binaries are unmodified, we can make them
+> -  # fixed-output derivations.
+> -	outputHashAlgo = "sha256";
+> -	outputHashMode = "recursive";
+> -	outputHash = "101krzh2mjbfx8kvxim2zphdvgg7iijhbf9xdz3ad3ncgybxbdvw";
 
-#### Output of `nix run nixpkgs.lutris -c lutris`
-
-```
-2019-10-06 14:41:54,247: Running Lutris 0.5.3
-2019-10-06 14:41:54,247: Using X.Org
-2019-10-06 14:41:54,247: Running Mesa driver 18.3.4 on AMD Radeon(TM) HD 8800 Series (PITCAIRN, DRM 3.32.0, 5.2.17, LLVM 7.0.1) (0x6810)
-2019-10-06 14:41:54,247: GPU: 1002:6810 174B:E271 using amdgpu drivers
-2019-10-06 14:41:54,248: GPU: 8086:0412 1043:8534 using i915 drivers
-2019-10-06 14:41:54,248: i386 libGL.so.1 missing (needed by opengl)
-2019-10-06 14:41:54,248: x86_64 libGL.so.1 missing (needed by opengl)
-2019-10-06 14:41:54,248: i386 libvulkan.so.1 missing (needed by vulkan)
-2019-10-06 14:41:54,248: x86_64 libvulkan.so.1 missing (needed by vulkan)
-
-```
-
-#### Metadata
- * system: "x86_64-linux"
- * host os: Linux 5.2.17, NixOS, 19.03 (Koi)
- * multi-user?: no
- * sandbox: no
- * version: nix-env (Nix) 2.2.2
+Agreed, and as noted above the `src` package is still a fixed-output derivation, so there's no wasted traffic/bandwidth externally downloading from Intel, and with an optimized nix store package rebuilds should be hard-linked anyways.
