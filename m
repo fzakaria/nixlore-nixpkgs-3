@@ -1,33 +1,40 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnomeExtensions.arc-menu: 33.2 -> 33
-Date: Sun, 06 Oct 2019 17:27:16 +0000
-Message-ID: <70533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions.arc-menu: 33.2 -> 33
+Date: Sun, 06 Oct 2019 17:27:17 +0000
+Message-ID: <70533.patch.209e90b41e03@nixpkgs.nixlore.dev>
+In-Reply-To: <70533@nixpkgs.nixlore.dev>
+References: <70533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70533/commits/209e90b41e036ab631e610d19f812fe4233a2d6a
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Despite the 33.3 -> 33 this doesn't appear to be a downgrade.
-An actual stable release, where before it was a development version.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70533
-base-commit: 1aaba2ad859aeb1276a11a7cd2a7b15d48a3f0c0
+ pkgs/desktops/gnome-3/extensions/arc-menu/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/desktops/gnome-3/extensions/arc-menu/default.nix b/pkgs/desktops/gnome-3/extensions/arc-menu/default.nix
+index cb1fa70d6819..f85b91d354d4 100644
+--- a/pkgs/desktops/gnome-3/extensions/arc-menu/default.nix
++++ b/pkgs/desktops/gnome-3/extensions/arc-menu/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnome-shell-arc-menu";
+-  version = "33.2";
++  version = "33";
+ 
+   src = fetchFromGitLab {
+     owner = "LinxGem33";
+     repo = "Arc-Menu";
+-    rev = "v${version}-dev";
+-    sha256 = "1dd9ysiyza6drwdv4qcxyijy7yijirjf2fd1aq5jv8s4bqajcqf4";
++    rev = "v${version}-Stable";
++    sha256 = "0ncb19jlwy2y9jcj8g6cdbasdv6n7hm96qv9l251z6qgrmg28x4z";
+   };
+ 
+   patches = [
