@@ -1,70 +1,33 @@
-From: "roosemberth" <roosemberth@users.noreply.github.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Single quoutes in gstreamer wrapper prevent evaluation of profile plugins path search
-Date: Sun, 06 Oct 2019 12:47:24 +0000
-Message-ID: <70525@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spacegun: init at 0.3.3
+Date: Sun, 06 Oct 2019 12:49:11 +0000
+Message-ID: <70526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70525
-X-GitHub-Login: roosemberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70526
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Description: what the title says.
+###### Things done
 
-> `cat "$(nix-store -r "$(nix-instantiate '<nixpkgs>' -A gst_all_1.gstreamer.dev)")"/bin/gst-launch-1.0`
-```
-#! /nix/store/...-bash-4.4-p23/bin/bash -e
-export GST_PLUGIN_SYSTEM_PATH=$GST_PLUGIN_SYSTEM_PATH${GST_PLUGIN_SYSTEM_PATH:+':'}'$(unset _tmp; for profile in $NIX_PROFILES; do _tmp=$profile/lib/gstreamer-1.0${_tmp:+:}$_tmp; done; printf $_tmp)'
-exec -a "$0" "/nix/store/...-gstreamer-1.14.4-dev/bin/.gst-launch-1.0-wrapped"  "${extraFlagsArray[@]}" "$@"
-```
-There are single quotes around the plugin search in NIX_PROFILES, preventing it from evaluation on runtime. (i.e. `'$(unset _tmp; ... printf $_tmp)'`, instead of `"$(unset _tmp; ... printf $_tmp)"`)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Steps to reproduce**
+###### Notify maintainers
 
-> `nix-env -iA nixos.gst_all_1.gstreamer`
-> `nix-env -iA nixos.gst_all_1.gst-plugins-good`
-> `gst-launch-1.0 pulsesrc ! fakesink`
-```
-ERROR: pipeline could not be constructed: no element "pulsesrc".
-```
-(Same behavior can be achieved by placing `gst_all_1.gstreamer` and `gst_all_1.gst-plugins-good` in your `configuration.nix`)
-
-**Expected behavior**
-
-> `cat "$(nix-store -r "$(nix-instantiate '<nixpkgs>' -A gst_all_1.gstreamer.dev)")"/bin/gst-launch-1.0`
-```
-#! /nix/store/...-bash-4.4-p23/bin/bash -e
-export GST_PLUGIN_SYSTEM_PATH=$GST_PLUGIN_SYSTEM_PATH${GST_PLUGIN_SYSTEM_PATH:+':'}"$(unset _tmp; for profile in $NIX_PROFILES; do _tmp=$profile/lib/gstreamer-1.0${_tmp:+:}$_tmp; done; printf $_tmp)"
-exec -a "$0" "/nix/store/...-gstreamer-1.14.4-dev/bin/.gst-launch-1.0-wrapped"  "${extraFlagsArray[@]}" "$@"
-```
-> `nix-env -iA nixos.gst_all_1.gstreamer`
-> `nix-env -iA nixos.gst_all_1.gst-plugins-good`
-> `gst-launch-1.0 pulsesrc ! fakesink`
-```
-Setting pipeline to PAUSED ...
-Pipeline is live and does not need PREROLL ...
-Setting pipeline to PLAYING ...
-New clock: GstPulseSrcClock
-Redistribute latency...
-...
-```
-**Additional context**
-
-Evaluation trace:
-
-`gst-launch-1.0`: https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/gstreamer/core/default.nix#L63
-`wrapProgram`: https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/setup-hooks/make-wrapper.sh#L139
-`makeWrapper`: https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/setup-hooks/make-wrapper.sh#L33
-
-Workaround: Steal another derivation's (constructed with wrapGappsHook) environment via mkShell.inputsFrom. e.g.
-
-> `nix-shell =(echo "with (import <nixpkgs> {}).pkgs; mkShell { inputsFrom = [mopidy]; }") --run "gst-launch-1.0 pulsesrc ! fakesink"`
-
-Maintainer information:
-```yaml
-attribute: gst_all_1.gstreamer.dev
-```
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/70525
+GitHub: https://github.com/NixOS/nixpkgs/pull/70526
+base-commit: 39049dbd37fbdc6183526fcda16fc00e0c7423fb
