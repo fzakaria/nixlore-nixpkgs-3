@@ -1,28 +1,25 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lightdm: improve systemd service
-Date: Sun, 06 Oct 2019 14:24:39 +0000
-Message-ID: <70448.rc331792171@nixpkgs.nixlore.dev>
-In-Reply-To: <70448.rc331742388@nixpkgs.nixlore.dev>
-References: <70448@nixpkgs.nixlore.dev> <70448.rc331742388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.3.1 -> 1.4.0
+Date: Sun, 06 Oct 2019 14:26:19 +0000
+Message-ID: <70469.rc331792245@nixpkgs.nixlore.dev>
+In-Reply-To: <70469.patch.372422390fb9@nixpkgs.nixlore.dev>
+References: <70469@nixpkgs.nixlore.dev> <70469.patch.372422390fb9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70448#discussion_r331792171
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70469#discussion_r331792245
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/display-managers/lightdm.nix b/nixos/modules/services/x11/display-managers/lightdm.nix
-> @@ -220,6 +220,36 @@ in
-> [...]
-> +      "systemd-machined.service"
-> +      "systemd-user-sessions.service"
-> +      "getty@tty7.service"
-> +      "user.slice"
-> +    ];
+> diff --git a/nixos/modules/services/misc/matrix-synapse.nix b/nixos/modules/services/misc/matrix-synapse.nix
+> @@ -699,4 +699,11 @@ in {
+>        };
+>      };
+>    };
 > +
-> +    systemd.services.display-manager.requires = [
-> +      "user.slice"
+> +  imports = [
+> +    (mkRemovedOptionModule ["services" "trusted_third_party_id_servers"] ''
+> +      Since #5835 gives the homeserver the ability to do both of these things itself, as well as the requirement for it to choose an external, trusted identity server if it so chooses, the homeserver no longer needs to constrain which identity servers are chosen.
 
-Seems the documentation and sources for the various pieces are literally gdm.
-Comments from their service are the same, works the same too so that should be fine :+1:
+What's `#5835`?
