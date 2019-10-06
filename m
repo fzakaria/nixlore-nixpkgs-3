@@ -1,24 +1,15 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surf: add run-time dependencies to PATH
-Date: Sun, 06 Oct 2019 06:20:37 +0000
-Message-ID: <70502.rc331772860@nixpkgs.nixlore.dev>
-In-Reply-To: <70502.patch.8a0c8b308572@nixpkgs.nixlore.dev>
-References: <70502@nixpkgs.nixlore.dev> <70502.patch.8a0c8b308572@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ocsigen=5Fserver:_2.11.0_?= =?utf-8?q?=E2=86=92_2.15.0;_ocamlPackages.ssl:_0.5.5_=E2=86=92_0.5.9?=
+Date: Sun, 06 Oct 2019 06:45:03 +0000
+Message-ID: <70504.c538717230@nixpkgs.nixlore.dev>
+In-Reply-To: <70504@nixpkgs.nixlore.dev>
+References: <70504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70502#discussion_r331772860
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70504#issuecomment-538717230
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/surf/default.nix b/pkgs/applications/networking/browsers/surf/default.nix
-> @@ -1,6 +1,7 @@
-> -{ stdenv, fetchurl
-> -, pkgconfig, wrapGAppsHook
-> +{ lib, stdenv, fetchurl
-> +, pkgconfig, wrapGAppsHook, makeWrapper
->  , glib, glib-networking, gsettings-desktop-schemas, gtk, libsoup, webkitgtk
-> +, xlibs, dmenu, findutils, gnused, coreutils
-
-Looks like `xlibs` is an alias for `xorg`. Ofborg/hydra doesn't use aliases to discourage their usage IIRC.
+@GrahamcOfBorg build trv opa
