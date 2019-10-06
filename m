@@ -1,17 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.3.1 -> 1.4.0
-Date: Sun, 06 Oct 2019 20:50:15 +0000
-Message-ID: <70469.c538786793@nixpkgs.nixlore.dev>
-In-Reply-To: <70469@nixpkgs.nixlore.dev>
-References: <70469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xfce4-14: add xfce4-volumed-pulse when not using the desktop
+Date: Sun, 06 Oct 2019 20:51:45 +0000
+Message-ID: <70537.c538786906@nixpkgs.nixlore.dev>
+In-Reply-To: <70537@nixpkgs.nixlore.dev>
+References: <70537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70469#issuecomment-538786793
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70537#issuecomment-538786906
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already broken on darwin, no change here unfortunately :(
-
-(macos 10.13, happy on non-nixos linux x86_64 though)
+backported in 8244f41f1024c9c5a149ff96be38e6a78671ed53
