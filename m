@@ -1,19 +1,17 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drone: 0.8.6 -> 1.3.1
-Date: Sun, 06 Oct 2019 14:51:58 +0000
-Message-ID: <68271.r297842941@nixpkgs.nixlore.dev>
-In-Reply-To: <68271@nixpkgs.nixlore.dev>
-References: <68271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddgr: 1.6 -> 1.7
+Date: Sun, 06 Oct 2019 15:39:30 +0000
+Message-ID: <68357.r297845334@nixpkgs.nixlore.dev>
+In-Reply-To: <68357@nixpkgs.nixlore.dev>
+References: <68357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68271#pullrequestreview-297842941
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68357#pullrequestreview-297845334
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM.  CI said it's buildable (and I will check myself today later)
-
-Reviewed-by: avnik <avnik@users.noreply.github.com>
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
