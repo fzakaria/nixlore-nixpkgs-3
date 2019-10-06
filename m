@@ -1,17 +1,16 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos hardware.steam-hardware.enable should add the uinput module to kernelModules
-Date: Sun, 06 Oct 2019 02:40:48 +0000
-Message-ID: <70471.c538706558@nixpkgs.nixlore.dev>
-In-Reply-To: <70471@nixpkgs.nixlore.dev>
-References: <70471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ranger: add video and pdf preview options
+Date: Sun, 06 Oct 2019 03:25:13 +0000
+Message-ID: <70432.c538708330@nixpkgs.nixlore.dev>
+In-Reply-To: <70432@nixpkgs.nixlore.dev>
+References: <70432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70471#issuecomment-538706558
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70432#issuecomment-538708330
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since this seems to be happening for @lhindir as well, I went ahead and sent a PR:
-
-https://github.com/NixOS/nixpkgs/pull/70499
+You don't have to cover all the configurations items from the start. Just enable and maybe `preview= { image .... video ... pdf };` would be enough for a start. Looking at ranger
+s manpage, seems like the configuration could be implemented as a plugin (this way no need to patch the default files).
