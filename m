@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] formatter: init at 0.3.0
-Date: Sun, 06 Oct 2019 14:45:56 +0000
-Message-ID: <70512.c538754013@nixpkgs.nixlore.dev>
-In-Reply-To: <70512@nixpkgs.nixlore.dev>
-References: <70512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Reliable epson
+Date: Sun, 06 Oct 2019 14:54:32 +0000
+Message-ID: <70491.c538754782@nixpkgs.nixlore.dev>
+In-Reply-To: <70491@nixpkgs.nixlore.dev>
+References: <70491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70512#issuecomment-538754013
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70491#issuecomment-538754782
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: don't patch in `pkexec`. We have to rely on that being installed because it needs to be setuid which aren't allowed in the nix store. On nixos, if you're using the polkit module, `pkexec` will be in path setuid at `/run/wrappers/bin/pkexec`.
+@jorsn Thanks for the update. I rushed trough doing it and did not look into it well enough. Adjusted accordingly, obviously your suggestion is good!
+@furrycatherder Thanks for the feedback!
+If you would go and recheck that all the webarchive links indeed yield the needed hashes, that would be good. I did, but maybe I made mistakes there too...
