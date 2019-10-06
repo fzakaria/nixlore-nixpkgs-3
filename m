@@ -1,15 +1,15 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] maintainers/scripts/update.nix: Add support for auto-commiting changes
-Date: Sun, 06 Oct 2019 05:49:35 +0000
-Message-ID: <59372.c538714456@nixpkgs.nixlore.dev>
+Date: Sun, 06 Oct 2019 13:19:37 +0000
+Message-ID: <59372.c538746671@nixpkgs.nixlore.dev>
 In-Reply-To: <59372@nixpkgs.nixlore.dev>
 References: <59372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59372#issuecomment-538714456
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59372#issuecomment-538746671
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When updating a single derivation the script still prepares `n` workstrees. It should at least limit the threads/worktrees to the number derivations being updated.
+Yeah, hopefully the Pool implementation will default to creating instances on demand.
