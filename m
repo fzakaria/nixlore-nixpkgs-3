@@ -1,41 +1,70 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "roosemberth" <roosemberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] utsushi: 3.57.0 -> 3.59.2
-Date: Sun, 06 Oct 2019 12:40:05 +0000
-Message-ID: <70160.c538743335@nixpkgs.nixlore.dev>
-In-Reply-To: <70160@nixpkgs.nixlore.dev>
-References: <70160@nixpkgs.nixlore.dev>
+Subject: Single quoutes in gstreamer wrapper prevent evaluation of profile plugins path search
+Date: Sun, 06 Oct 2019 12:47:24 +0000
+Message-ID: <70525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70160#issuecomment-538743335
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70525
+X-GitHub-Login: roosemberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thedavidmeister please give me detailed information about the setup on which you're having trouble scanning. As stated, I was able to scan both with utsushi and and xsane, so your feedback surprises me a little.
+Description: what the title says.
 
-I did it like this 
-`configuration.nix`:
+> `cat "$(nix-store -r "$(nix-instantiate '<nixpkgs>' -A gst_all_1.gstreamer.dev)")"/bin/gst-launch-1.0`
 ```
-{
-  nixpkgs.config = {
-    packageOverrides = super: let self = super.pkgs; in {
-      current = (import /* insert absolute path to checkout of my branch, ending with `/nixpkgs` */ {
-        config = config.nixpkgs.config;
-      });
-    };
-  };
-# ...
-  hardware.sane = {
-    enable = true;
-    extraBackends = with pkgs; [ current.utsushi ];
-  };
-# ...
-  environment.systemPackages = with pkgs; [ xsane ];
-}
+#! /nix/store/...-bash-4.4-p23/bin/bash -e
+export GST_PLUGIN_SYSTEM_PATH=$GST_PLUGIN_SYSTEM_PATH${GST_PLUGIN_SYSTEM_PATH:+':'}'$(unset _tmp; for profile in $NIX_PROFILES; do _tmp=$profile/lib/gstreamer-1.0${_tmp:+:}$_tmp; done; printf $_tmp)'
+exec -a "$0" "/nix/store/...-gstreamer-1.14.4-dev/bin/.gst-launch-1.0-wrapped"  "${extraFlagsArray[@]}" "$@"
 ```
-The scanner that I was using is the integrated scanner of an `Epson ET-3750`.
-So, how what exactly did you do what ultimately failed?
+There are single quotes around the plugin search in NIX_PROFILES, preventing it from evaluation on runtime. (i.e. `'$(unset _tmp; ... printf $_tmp)'`, instead of `"$(unset _tmp; ... printf $_tmp)"`)
 
-Edit:
-Using  69b5239 I'm still able to scan both using `utsushi` and `xsane`. Please note: I have to disconnect the USB cable when switching from one software to the other, otherwise the scanner is not recognized by the other software. Furthermore, after the rebuild, a logout is necessary for `sane` to work, as `sane` uses Environment variables to specify which configuration to use, and those happen to be only reloaded on login.
+**Steps to reproduce**
+
+> `nix-env -iA nixos.gst_all_1.gstreamer`
+> `nix-env -iA nixos.gst_all_1.gst-plugins-good`
+> `gst-launch-1.0 pulsesrc ! fakesink`
+```
+ERROR: pipeline could not be constructed: no element "pulsesrc".
+```
+(Same behavior can be achieved by placing `gst_all_1.gstreamer` and `gst_all_1.gst-plugins-good` in your `configuration.nix`)
+
+**Expected behavior**
+
+> `cat "$(nix-store -r "$(nix-instantiate '<nixpkgs>' -A gst_all_1.gstreamer.dev)")"/bin/gst-launch-1.0`
+```
+#! /nix/store/...-bash-4.4-p23/bin/bash -e
+export GST_PLUGIN_SYSTEM_PATH=$GST_PLUGIN_SYSTEM_PATH${GST_PLUGIN_SYSTEM_PATH:+':'}"$(unset _tmp; for profile in $NIX_PROFILES; do _tmp=$profile/lib/gstreamer-1.0${_tmp:+:}$_tmp; done; printf $_tmp)"
+exec -a "$0" "/nix/store/...-gstreamer-1.14.4-dev/bin/.gst-launch-1.0-wrapped"  "${extraFlagsArray[@]}" "$@"
+```
+> `nix-env -iA nixos.gst_all_1.gstreamer`
+> `nix-env -iA nixos.gst_all_1.gst-plugins-good`
+> `gst-launch-1.0 pulsesrc ! fakesink`
+```
+Setting pipeline to PAUSED ...
+Pipeline is live and does not need PREROLL ...
+Setting pipeline to PLAYING ...
+New clock: GstPulseSrcClock
+Redistribute latency...
+...
+```
+**Additional context**
+
+Evaluation trace:
+
+`gst-launch-1.0`: https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/gstreamer/core/default.nix#L63
+`wrapProgram`: https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/setup-hooks/make-wrapper.sh#L139
+`makeWrapper`: https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/setup-hooks/make-wrapper.sh#L33
+
+Workaround: Steal another derivation's (constructed with wrapGappsHook) environment via mkShell.inputsFrom. e.g.
+
+> `nix-shell =(echo "with (import <nixpkgs> {}).pkgs; mkShell { inputsFrom = [mopidy]; }") --run "gst-launch-1.0 pulsesrc ! fakesink"`
+
+Maintainer information:
+```yaml
+attribute: gst_all_1.gstreamer.dev
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/70525
