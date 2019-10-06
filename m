@@ -1,31 +1,38 @@
-From: "Alva" <alva@skogen.is>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] oil: add passthru.shellPath
-Date: Sun, 06 Oct 2019 15:20:48 +0000
-Message-ID: <70531.patch.fe30f418900c@nixpkgs.nixlore.dev>
-In-Reply-To: <70531@nixpkgs.nixlore.dev>
-References: <70531@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [r19.09] varnish6: 6.2.0 -> 6.2.1, fixing CVE-2019-15892
+Date: Sun, 06 Oct 2019 15:24:43 +0000
+Message-ID: <70532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70531/commits/fe30f418900c631c2774dd4310e835cdda062050
-X-GitHub-Login: illfygli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70532
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/oil/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Motivation for this change
+Fixes CVE-2019-15892 https://nvd.nist.gov/vuln/detail/CVE-2019-15892
 
-diff --git a/pkgs/shells/oil/default.nix b/pkgs/shells/oil/default.nix
-index 656a84a52777..c88e012a0c37 100644
---- a/pkgs/shells/oil/default.nix
-+++ b/pkgs/shells/oil/default.nix
-@@ -43,4 +43,8 @@ stdenv.mkDerivation rec {
- 
-     maintainers = with lib.maintainers; [ lheckemann ];
-   };
-+
-+  passthru = {
-+      shellPath = "/bin/osh";
-+  };
- }
+For `master`, we should be merging #69973 instead.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70532
+base-commit: 4382a143214b18f84e4673d16d2dc90e3bc396a1
