@@ -1,52 +1,31 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Can't build Arpack in Julia
-Date: Sun, 06 Oct 2019 18:14:02 +0000
-Message-ID: <70536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Reliable epson
+Date: Sun, 06 Oct 2019 18:17:25 +0000
+Message-ID: <70491.rc331802854@nixpkgs.nixlore.dev>
+In-Reply-To: <70491.rc331796468@nixpkgs.nixlore.dev>
+References: <70491@nixpkgs.nixlore.dev> <70491.rc331796468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70536
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70491#discussion_r331802854
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/pkgs/misc/drivers/epkowa/default.nix b/pkgs/misc/drivers/epkowa/default.nix
+> @@ -30,7 +30,15 @@ let plugins = {
+> [...]
+>      src = fetchurl {
+> -      url = "https://download2.ebz.epson.net/iscan/plugin/perfection-v330/rpm/x64/iscan-perfection-v330-bundle-${version}.x64.rpm.tar.gz";
+> +      # To find new versions, visit
+> +      # http://download.ebz.epson.net/dsc/search/01/search/?OSC=LX and search for
+> +      # some printer like for instance "WF-7210" to get to the most recent
+> +      # version.  
+> +      # NOTE: Don't forget to update the webarchive link too!
+> +      url = [
 
+Done. Also Replaced all the urls there. Unfortunately, I wasn't able to trigger all of the urls to be cached by webarchive. I guess my ip did hit some rate limit. Maybe you can triy to get all the files from epkowa cached. I guess, some of their download links are dead already, too.
 ```
-julia> using LsqFit
-[ Info: Precompiling LsqFit [2fda8390-95c7-5789-9bda-21331edee243]
-ERROR: LoadError: No deps.jl file could be found. Please try running Pkg.build("Arpack").
-Currently, the build command might fail when Julia has been built from source
-and the recommendation is to use the official binaries from julialang.org.
-For more info see https://github.com/JuliaLinearAlgebra/Arpack.jl/issues/5.
-
-julia> Pkg.build("Arpack")
-  Building Arpack → `~/.julia/packages/Arpack/cu5By/deps/build.log`
-┌ Error: Error building `Arpack`:
-│ ERROR: LoadError: LibraryProduct(nothing, ["libarpack"], :libarpack, "Prefix(/home/suhr/.julia/packages/Arpack/cu5By/deps/usr)") is not satisfied, cannot generate deps.jl!
-│ Stacktrace:
-│  [1] error(::String) at /nix/store/kh9x1nnrxmkk231nkpp952pqjknm7pnh-julia-1.0.4/lib/julia/sys.so:?
-│  [2] #write_deps_file#152(::Bool, ::Function, ::String, ::Array{LibraryProduct,1}) at /home/suhr/.julia/packages/BinaryProvider/TcAwt/src/Products.jl:414
-│  [3] (::getfield(BinaryProvider, Symbol("#kw##write_deps_file")))(::NamedTuple{(:verbose,),Tuple{Bool}}, ::typeof(write_deps_file), ::String, ::Array{LibraryProduct,1}) at ./none:0
-│  [4] top-level scope at none:0
-│  [5] include_relative(::Module, ::String) at /nix/store/kh9x1nnrxmkk231nkpp952pqjknm7pnh-julia-1.0.4/lib/julia/sys.so:?
-│  [6] include(::Module, ::String) at /nix/store/kh9x1nnrxmkk231nkpp952pqjknm7pnh-julia-1.0.4/lib/julia/sys.so:?
-│  [7] include(::String) at ./client.jl:392
-│  [8] top-level scope at none:0
-│ in expression starting at /home/suhr/.julia/packages/Arpack/cu5By/deps/build.jl:74
-└ @ Pkg.Operations /build/source/usr/share/julia/stdlib/v1.0/Pkg/src/Operations.jl:1096
-```
-
-`nix run nixpkgs.nix-info -c nix-info -m` output:
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.71, NixOS, 19.09pre192418.e19054ab3cd (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3`
- - channels(root): `"home-manager, nixos-19.09pre192418.e19054ab3cd"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/70536
+sed 's_\(\s*\)url = "\(.*\)";_\1urls = [\n\1  "\2"\n\1  "https://web.archive.org/web/\2"\n\1];_g' --in-place *.nix
+``` 
+Did the job
