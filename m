@@ -1,17 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] Add Go 1.13
-Date: Sun, 06 Oct 2019 06:14:56 +0000
-Message-ID: <68135.c538715705@nixpkgs.nixlore.dev>
-In-Reply-To: <68135@nixpkgs.nixlore.dev>
-References: <68135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.dbus: multiple addresses patch
+Date: Sun, 06 Oct 2019 08:52:35 +0000
+Message-ID: <68529.c538725117@nixpkgs.nixlore.dev>
+In-Reply-To: <68529@nixpkgs.nixlore.dev>
+References: <68529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68135#issuecomment-538715705
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68529#issuecomment-538725117
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@c00w Got it, thank you for bringing me up to speed.
-
-If one of the dependencies was re-tagged upstream, it could lead to a mismatch between what's cached and what's coming direct. Not everyone treats tags as immutable, I guess Git needs to force it to be this way! See discussion here https://github.com/kubernetes/test-infra/pull/13918#issuecomment-522624183.
+We have `dbus-1.2.11` in `haskell-updates` already. It's not used by default yet, because LTS Haskell still recommends the 1.2.7 version. I suppose that would change with the next release.
