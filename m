@@ -1,58 +1,48 @@
-From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build fails for python-igraph
-Date: Sun, 06 Oct 2019 22:35:46 +0000
-Message-ID: <70543@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qt5.{qtwebengine, qtwebkit}: fix -Wno-class-memaccess warning for clang
+Date: Sun, 06 Oct 2019 22:41:34 +0000
+Message-ID: <70544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70543
-X-GitHub-Login: GuillaumeDesforges
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70544
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Build fails when trying to install `python-igraph`.
+###### Motivation for this change
 
-I get:
-```
-Cannot find the C core of igraph on this system using pkg-config.
-We will now try to download and compile the C core from scratch.
-Version number of the C core: 0.7.1.post6
-We will also try: 0.7.1
+~~With a previous fix for log size issues due to GCC 8
+a gcc specific `-W` flag was added that clang does
+not gracefully ignore~~.
 
-Version 0.7.1.post6 of the C core of igraph is not found among the nightly builds.
-Use the --c-core-version switch to try a different version.
+See comment https://github.com/NixOS/nixpkgs/pull/70544#issuecomment-538814414
+This does not break the build, it just logs unneeded warnings and the breakage is somewhere else.
 
-Could not download and compile the C core of igraph.
-```
+This was done in https://github.com/NixOS/nixpkgs/pull/68434 and https://github.com/NixOS/nixpkgs/pull/68869
 
-**To Reproduce**
-```
-nix-env -iA nixos.python37Packages.python-igraph
-```
+We forgot to test this with clang and/or on darwin.
 
-**Expected behavior**
-The package should install without error.
+cc @worldofpeace
 
-**Metadata**
-```
-❯ nix run nixpkgs.nix-info -c nix-info -m                                                                         ⏎
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.69, NixOS, 19.03.173426.541d9cce8af (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(arsleust): `"home-manager-19.03"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+###### Things done
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/70543
+GitHub: https://github.com/NixOS/nixpkgs/pull/70544
+base-commit: 837cc0767dab585fed293445f9016592e5e07a54
