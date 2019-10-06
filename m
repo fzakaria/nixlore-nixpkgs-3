@@ -1,15 +1,16 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installing NixOS on EFI based Intel NUC using USB stick does not output to VGA console
-Date: Tue, 01 Oct 2019 19:02:40 +0000
-Message-ID: <49511.c537182370@nixpkgs.nixlore.dev>
-In-Reply-To: <49511@nixpkgs.nixlore.dev>
-References: <49511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Split pinentry flavours and enable udisks2 on install media again
+Date: Sun, 06 Oct 2019 20:15:52 +0000
+Message-ID: <49270.c538783732@nixpkgs.nixlore.dev>
+In-Reply-To: <49270@nixpkgs.nixlore.dev>
+References: <49270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49511#issuecomment-537182370
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49270#issuecomment-538783732
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Having the same issue currently with an asus chromebook flip c302ca. Any news?
+Ooh I like this feature, and definitely want this for 20.03.
+Might finish this up :+1:
