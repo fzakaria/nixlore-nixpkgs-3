@@ -1,15 +1,29 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xfce4-14: add xfce4-volumed-pulse when not using the desktop
-Date: Sun, 06 Oct 2019 18:47:05 +0000
-Message-ID: <70537.c538776005@nixpkgs.nixlore.dev>
-In-Reply-To: <70537@nixpkgs.nixlore.dev>
-References: <70537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.mpld3: init at 0.3
+Date: Sun, 06 Oct 2019 18:51:39 +0000
+Message-ID: <70457.c538776422@nixpkgs.nixlore.dev>
+In-Reply-To: <70457@nixpkgs.nixlore.dev>
+References: <70457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70537#issuecomment-538776005
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70457#issuecomment-538776422
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm in favor of backporting this. IIRC the old module added it.
+It's actually possible to get the tests running by encouraging `matplotlib` to use e.g. the `ps` backend something like:
+
+```
+  checkInputs = [ nose ];
+  checkPhase = ''
+    export HOME=$TMPDIR
+    mkdir -p $HOME/.config/matplotlib
+    echo "backend: ps" > $HOME/.config/matplotlib/matplotlibrc
+    ln -s $HOME/.config/matplotlib $HOME/.matplotlib
+
+    nosetests mpld3
+  '';
+```
+
+However a number of these tests genuinely fail and I'm not totally sure about the compatibility of this release with our current `matplotlib` and `numpy`. Do you find this package works well enough for you?
