@@ -1,19 +1,17 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zathura 0.4.3 > 0.4.4 (and girara 0.3.2 -> 0.3.3)
-Date: Sun, 06 Oct 2019 17:32:31 +0000
-Message-ID: <70530.r297850551@nixpkgs.nixlore.dev>
-In-Reply-To: <70530@nixpkgs.nixlore.dev>
-References: <70530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.arc-menu: 33.2 -> 33
+Date: Sun, 06 Oct 2019 17:32:57 +0000
+Message-ID: <70533.c538769185@nixpkgs.nixlore.dev>
+In-Reply-To: <70533@nixpkgs.nixlore.dev>
+References: <70533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70530#pullrequestreview-297850551
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70533#issuecomment-538769185
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-could successfully view a pdf file. Tested with nix-review.
-
-Reviewed-by: ck3d <ck3d@users.noreply.github.com>
+Hmm still isn't clear to me what the correct version is to be using here.
+https://extensions.gnome.org/extension/1228/arc-menu/ has a 34 which is development, but 33 supports 3.34.
+https://gitlab.com/LinxGem33/Arc-Menu/issues/136 ?
