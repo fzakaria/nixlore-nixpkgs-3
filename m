@@ -1,29 +1,36 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Luz" <Luz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.mpld3: init at 0.3
-Date: Sun, 06 Oct 2019 18:51:39 +0000
-Message-ID: <70457.c538776422@nixpkgs.nixlore.dev>
-In-Reply-To: <70457@nixpkgs.nixlore.dev>
-References: <70457@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] librepcb: 0.1.0 -> 0.1.2
+Date: Sun, 06 Oct 2019 19:27:19 +0000
+Message-ID: <70538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70457#issuecomment-538776422
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70538
+X-GitHub-Login: Luz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's actually possible to get the tests running by encouraging `matplotlib` to use e.g. the `ps` backend something like:
+###### Motivation for this change
+Update from 0.1.0 to 0.1.2
 
-```
-  checkInputs = [ nose ];
-  checkPhase = ''
-    export HOME=$TMPDIR
-    mkdir -p $HOME/.config/matplotlib
-    echo "backend: ps" > $HOME/.config/matplotlib/matplotlibrc
-    ln -s $HOME/.config/matplotlib $HOME/.matplotlib
+###### Things done
 
-    nosetests mpld3
-  '';
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-However a number of these tests genuinely fail and I'm not totally sure about the compatibility of this release with our current `matplotlib` and `numpy`. Do you find this package works well enough for you?
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70538
+base-commit: 6f0e312b4aafa8d4e9eb10627f6717bbbbbcf3f4
