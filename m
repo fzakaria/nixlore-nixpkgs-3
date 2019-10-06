@@ -1,36 +1,36 @@
-From: "illfygli" <illfygli@users.noreply.github.com>
+From: "Alva" <alva@skogen.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oil: 0.7.pre3 -> 0.7.pre5
-Date: Sun, 06 Oct 2019 11:20:17 +0000
-Message-ID: <70521@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oil: 0.7.pre3 -> 0.7.pre5
+Date: Sun, 06 Oct 2019 11:20:18 +0000
+Message-ID: <70521.patch.3806498c5d91@nixpkgs.nixlore.dev>
+In-Reply-To: <70521@nixpkgs.nixlore.dev>
+References: <70521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70521/commits/3806498c5d91fbe949700846988cc738702f3785
 X-GitHub-Login: illfygli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update the Oil shell from 0.7.pre3 to 0.7.pre5
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @lheckemann
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70521
-base-commit: 7dbf55f404b1f2edd56250bd0bad2362d356d465
+ pkgs/shells/oil/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/shells/oil/default.nix b/pkgs/shells/oil/default.nix
+index 9f1bf3ce6af1..a4ef8b304d89 100644
+--- a/pkgs/shells/oil/default.nix
++++ b/pkgs/shells/oil/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "oil";
+-  version = "0.7.pre3";
++  version = "0.7.pre5";
+ 
+   src = fetchurl {
+     url = "https://www.oilshell.org/download/oil-${version}.tar.xz";
+-    sha256 = "01zc36zaasaagr54rnh90k0j7pbnj0cc6a9pvz6gs6pk91i80lqg";
++    sha256 = "1vpk4my8lp7wik8ywspawimya2a7hb1qjkp5vpm7ypmkya5jqivc";
+   };
+ 
+   postPatch = ''
