@@ -1,18 +1,41 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "dylex" <dylex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.{qtwebengine, qtwebkit}: fix -Wno-class-memaccess warning for clang
-Date: Sun, 06 Oct 2019 22:58:22 +0000
-Message-ID: <70544.c538796669@nixpkgs.nixlore.dev>
-In-Reply-To: <70544@nixpkgs.nixlore.dev>
-References: <70544@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghc modules: use specific commit to fetch patches
+Date: Sun, 06 Oct 2019 23:16:01 +0000
+Message-ID: <70546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70544#issuecomment-538796669
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70546
+X-GitHub-Login: dylex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Links to broken builds:
+rather than master to retrieve patches, some of which have gone stale
 
-https://hydra.nixos.org/build/102530965
-https://hydra.nixos.org/build/102399928
+###### Motivation for this change
+
+URLs for a few module patches used for building ghc 8.8 have gone stale since they refer to the master branch, which has since moved on and removed 8.8 stuff.  This pins them at the last commit where they existed.
+
+Note that there are other patches in this same file pulling from hvr/head.hackage master as well, which need fixing. However, those even refer to an old repo (github.com/hvr/head.hackage, which has moved to gitlab.haskell.org), and are still working for the moment, so I've left them alone. I can take a stab at updating them if that'd be helpful.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @peti
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70546
+base-commit: 0ce30f8c67db15ae312f1e27f9228468bbdbb528
