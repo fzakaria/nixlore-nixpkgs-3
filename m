@@ -1,18 +1,39 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "xiorcale" <xiorcale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild fails on i3 config on nixos-unstable channel
-Date: Sun, 06 Oct 2019 09:39:18 +0000
-Message-ID: <70436.c538728425@nixpkgs.nixlore.dev>
-In-Reply-To: <70436@nixpkgs.nixlore.dev>
-References: <70436@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] formatter: init at 0.3.0
+Date: Sun, 06 Oct 2019 09:43:49 +0000
+Message-ID: <70512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70436#issuecomment-538728425
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70512
+X-GitHub-Login: xiorcale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The *i3* module starts `…/bin/i3` and optionally appends the path to your specified configuration file. However, your configured path is a relative one and was substituted within the build progress to the builder's home directory, which is `/root/`.
-https://github.com/NixOS/nixpkgs/blob/4cf8a797ea59c0829ad7f9ec47e152b0795fa991/nixos/modules/services/x11/window-managers/i3.nix#L62-L64
+###### Motivation for this change
 
-The final path must become absolute, because just one *i3* instance will be started. So you should also specify an absolute path to your config, e.g., `/home/YOUR-USERNAME/.config/i3/config`. Consequently, I do not consider this to be a bug.
+Add more curated apps from Elementary OS app store for Pantheon Desktop.
+
+~Currently not sure about the license, I opened a PR: https://github.com/Djaler/Formatter/pull/55~
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70512
+base-commit: 6f0e312b4aafa8d4e9eb10627f6717bbbbbcf3f4
