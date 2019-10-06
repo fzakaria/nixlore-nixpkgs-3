@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: add Strict-Transport-Security
-Date: Sun, 06 Oct 2019 11:26:06 +0000
-Message-ID: <69436.r297832943@nixpkgs.nixlore.dev>
-In-Reply-To: <69436@nixpkgs.nixlore.dev>
-References: <69436@nixpkgs.nixlore.dev>
+Subject: Re: SUID wrappers (i.e. `sudo`) do not work in FHSEnvs
+Date: Sun, 06 Oct 2019 11:37:13 +0000
+Message-ID: <69338.c538738537@nixpkgs.nixlore.dev>
+In-Reply-To: <69338@nixpkgs.nixlore.dev>
+References: <69338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69436#pullrequestreview-297832943
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69338#issuecomment-538738537
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Yes, you're right. All SUID wrapped programs fail.
