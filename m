@@ -1,31 +1,26 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.3.1 -> 1.4.0
-Date: Sun, 06 Oct 2019 19:54:52 +0000
-Message-ID: <70469.rc331807193@nixpkgs.nixlore.dev>
-In-Reply-To: <70469.rc331792245@nixpkgs.nixlore.dev>
-References: <70469@nixpkgs.nixlore.dev> <70469.rc331792245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] formatter: init at 0.3.0
+Date: Sun, 06 Oct 2019 19:58:51 +0000
+Message-ID: <70512.c538782180@nixpkgs.nixlore.dev>
+In-Reply-To: <70512@nixpkgs.nixlore.dev>
+References: <70512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70469#discussion_r331807193
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70512#issuecomment-538782180
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/matrix-synapse.nix b/nixos/modules/services/misc/matrix-synapse.nix
-> @@ -699,4 +699,11 @@ in {
->        };
->      };
->    };
-> +
-> +  imports = [
-> +    (mkRemovedOptionModule ["services" "trusted_third_party_id_servers"] ''
-> +      Since #5835 gives the homeserver the ability to do both of these things itself, as well as the requirement for it to choose an external, trusted identity server if it so chooses, the homeserver no longer needs to constrain which identity servers are chosen.
+> > The licenses in the preambles seem to be all mixed up
+> > https://github.com/Djaler/Formatter/blob/master/src/Objects/DeviceFormatter.vala#L5
+> > ^ LGPL 2.0 Plus
+> > And COPYING said GPL 2.0.
+> 
+> That is why I was a bit confused. I was hopping that my PR about the GPL 2.0 `LICENSE.md` would open the discussion about those mix up, but since he has merged it as is, I've assumed that GPL 2.0 would be fine.
 
-Just use the release number. It should be enough to suggest the replacement option as in the [changelog](https://github.com/matrix-org/synapse/blob/v1.4.0/CHANGES.md#features).
+I've asked for further clarification https://github.com/Djaler/Formatter/pull/55#issuecomment-538782029.
 
-```suggestion
-      Since Synapse 1.4.0, "trust_identity_server_for_password_resets" is replaced by "account_threepid_delegates"
-```
+> Thanks for the breakdown (which, unlike substituteAll is very well documented wink). It helped a lot.
 
-`account_threepid_delegates` should probably be added to the module.
+No problem :+1: I've referenced it at https://github.com/NixOS/nixpkgs/issues/65252, so until I get the moment to write the docs, maybe some one could discover that comment.
