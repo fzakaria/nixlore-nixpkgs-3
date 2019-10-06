@@ -1,15 +1,36 @@
-From: "telent" <telent@users.noreply.github.com>
+From: "illfygli" <illfygli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build libinput to look for local quirks in /etc
-Date: Sun, 06 Oct 2019 11:17:36 +0000
-Message-ID: <70520.c538737097@nixpkgs.nixlore.dev>
-In-Reply-To: <70520@nixpkgs.nixlore.dev>
-References: <70520@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oil: 0.7.pre3 -> 0.7.pre5
+Date: Sun, 06 Oct 2019 11:20:17 +0000
+Message-ID: <70521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70520#issuecomment-538737097
-X-GitHub-Login: telent
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70521
+X-GitHub-Login: illfygli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's arguable whether this is The Right Thing and should we instead be providing some declarative/structured way to add local device quirks.  That said, upstream seem quite firm on the idea that local quirks are temporary and should be pushed to them for distribution in later libinput versions, so one could make a case for intentionally keeping our quirks in the same text-based format (ini files) as they will expect.
+###### Motivation for this change
+Update the Oil shell from 0.7.pre3 to 0.7.pre5
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @lheckemann
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70521
+base-commit: 7dbf55f404b1f2edd56250bd0bad2362d356d465
