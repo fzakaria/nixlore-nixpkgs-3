@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add some missing descriptions and homepages
-Date: Sun, 06 Oct 2019 04:59:40 +0000
-Message-ID: <70497.c538712126@nixpkgs.nixlore.dev>
-In-Reply-To: <70497@nixpkgs.nixlore.dev>
-References: <70497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/steam-hardware: add uinput to boot.kernelModules
+Date: Sun, 06 Oct 2019 05:03:46 +0000
+Message-ID: <70499.c538712297@nixpkgs.nixlore.dev>
+In-Reply-To: <70499@nixpkgs.nixlore.dev>
+References: <70499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70497#issuecomment-538712126
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70499#issuecomment-538712297
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cko Thank you!
+@illegalprime Thanks!
+
+Note that @nyanloutre reported that they didn't actually need to add `uinput` to `boot.kernelModules` in order to get their controller working (but @lhindir and I did): https://github.com/NixOS/nixpkgs/issues/70471#issuecomment-538674194 and https://github.com/NixOS/nixpkgs/issues/70471#issuecomment-538693426
