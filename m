@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] sage: 8.8 -> 8.9
-Date: Sat, 05 Oct 2019 16:12:18 +0000
-Message-ID: <64193.c538663736@nixpkgs.nixlore.dev>
-In-Reply-To: <64193@nixpkgs.nixlore.dev>
-References: <64193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] perlPackages.Catmandu:init at 1.2002 [WIP]
+Date: Sun, 06 Oct 2019 08:57:28 +0000
+Message-ID: <64137.closed.1570352248@nixpkgs.nixlore.dev>
+In-Reply-To: <64137@nixpkgs.nixlore.dev>
+References: <64137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64193#issuecomment-538663736
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64137
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Next iteration: https://github.com/NixOS/nixpkgs/pull/70474
+Closed without merging.
