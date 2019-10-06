@@ -1,15 +1,24 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] argbash: init at 2.8.1
-Date: Sun, 06 Oct 2019 07:02:34 +0000
-Message-ID: <70489.c538718207@nixpkgs.nixlore.dev>
-In-Reply-To: <70489@nixpkgs.nixlore.dev>
-References: <70489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] surf: add run-time dependencies to PATH
+Date: Sun, 06 Oct 2019 07:15:35 +0000
+Message-ID: <70502.rc331774540@nixpkgs.nixlore.dev>
+In-Reply-To: <70502.rc331772860@nixpkgs.nixlore.dev>
+References: <70502@nixpkgs.nixlore.dev> <70502.rc331772860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70489#issuecomment-538718207
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70502#discussion_r331774540
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build argbash
+> diff --git a/pkgs/applications/networking/browsers/surf/default.nix b/pkgs/applications/networking/browsers/surf/default.nix
+> @@ -1,6 +1,7 @@
+> -{ stdenv, fetchurl
+> -, pkgconfig, wrapGAppsHook
+> +{ lib, stdenv, fetchurl
+> +, pkgconfig, wrapGAppsHook, makeWrapper
+>  , glib, glib-networking, gsettings-desktop-schemas, gtk, libsoup, webkitgtk
+> +, xlibs, dmenu, findutils, gnused, coreutils
+
+Ok, fixed. Thanks!
