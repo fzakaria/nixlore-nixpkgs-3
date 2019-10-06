@@ -1,23 +1,35 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surf: add run-time dependencies to PATH
-Date: Sun, 06 Oct 2019 07:44:21 +0000
-Message-ID: <70502.rc331775568@nixpkgs.nixlore.dev>
-In-Reply-To: <70502.rc331775178@nixpkgs.nixlore.dev>
-References: <70502@nixpkgs.nixlore.dev> <70502.rc331775178@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rustracer: 2.1.22 -> 2.1.27
+Date: Sun, 06 Oct 2019 07:48:37 +0000
+Message-ID: <70506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70502#discussion_r331775568
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70506
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/surf/default.nix b/pkgs/applications/networking/browsers/surf/default.nix
-> @@ -14,12 +15,21 @@ stdenv.mkDerivation rec {
->    };
->  
->    nativeBuildInputs = [ pkgconfig wrapGAppsHook ];
-> -  buildInputs = [ glib glib-networking gsettings-desktop-schemas gtk libsoup webkitgtk ];
-> +  buildInputs = [ glib glib-networking gsettings-desktop-schemas gtk libsoup
+###### Motivation for this change
 
-Thanks! Fixed.
+Fixes failing build on master.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Resolves: #70948
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70506
+base-commit: 8acf4cd06cd5ac5f6a57e115af6e5a484d979f89
