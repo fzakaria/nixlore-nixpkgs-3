@@ -1,81 +1,85 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/blcr: remove
-Date: Sun, 06 Oct 2019 10:13:49 +0000
-Message-ID: <70516.patch.0e7e613f44a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linuxPackages.blcr: remove
+Date: Sun, 06 Oct 2019 10:13:50 +0000
+Message-ID: <70516.patch.f89dbe188ad2@nixpkgs.nixlore.dev>
 In-Reply-To: <70516@nixpkgs.nixlore.dev>
 References: <70516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70516/commits/0e7e613f44a8530c3864d9af284fdfd5096194f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70516/commits/f89dbe188ad2e3ef31e3d2eab5ef55023cde5169
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 923c449e9bf554f0bd0aa2df4d1f857e144eeaf3)
----
- nixos/modules/module-list.nix   |  1 -
- nixos/modules/programs/blcr.nix | 27 ---------------------------
- nixos/modules/rename.nix        |  3 +++
- 3 files changed, 3 insertions(+), 28 deletions(-)
- delete mode 100644 nixos/modules/programs/blcr.nix
+blcr is only supported for pre v4 kernels.
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 5b7f391ed5a5..24f5e3f40fa1 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -98,7 +98,6 @@
-   ./programs/autojump.nix
-   ./programs/bash/bash.nix
-   ./programs/bcc.nix
--  ./programs/blcr.nix
-   ./programs/browserpass.nix
-   ./programs/captive-browser.nix
-   ./programs/ccache.nix
-diff --git a/nixos/modules/programs/blcr.nix b/nixos/modules/programs/blcr.nix
+(cherry picked from commit 83ffa1457bb45bcc1f5edeb891fa0f9a26ce42d0)
+---
+ pkgs/os-specific/linux/blcr/default.nix | 43 -------------------------
+ pkgs/top-level/all-packages.nix         |  2 --
+ 2 files changed, 45 deletions(-)
+ delete mode 100644 pkgs/os-specific/linux/blcr/default.nix
+
+diff --git a/pkgs/os-specific/linux/blcr/default.nix b/pkgs/os-specific/linux/blcr/default.nix
 deleted file mode 100644
-index 804e1d01f12b..000000000000
---- a/nixos/modules/programs/blcr.nix
+index e018f4622b48..000000000000
+--- a/pkgs/os-specific/linux/blcr/default.nix
 +++ /dev/null
-@@ -1,27 +0,0 @@
--{ config, lib, ... }:
+@@ -1,43 +0,0 @@
+-{ stdenv, fetchurl, kernel, perl, makeWrapper }:
 -
--let
--  inherit (lib) mkOption mkIf;
--  cfg = config.environment.blcr;
--  blcrPkg = config.boot.kernelPackages.blcr;
--in
+-# BLCR version 0.8.6 should works with linux kernel up to version 3.17.x
 -
--{
--  ###### interface
+-assert stdenv.lib.versionOlder "3.18" kernel.version;
 -
--  options = {
--    environment.blcr.enable = mkOption {
--      default = false;
--      description =
--        "Whether to enable support for the BLCR checkpointing tool.";
--    };
+-stdenv.mkDerivation {
+-  name = "blcr_${kernel.version}-0.8.6pre4";
+-
+-  src = fetchurl {
+-    url = https://upc-bugs.lbl.gov/blcr-dist/blcr-0.8.6_b4.tar.gz;
+-    sha256 = "1a3gdhdnmk592jc652szxgfz8rjd8dax5jwxfsypiqx5lgkj3m21";
 -  };
 -
--  ###### implementation
+-  buildInputs = [ perl makeWrapper ];
 -
--  config = mkIf cfg.enable {
--    boot.kernelModules = [ "blcr" "blcr_imports" ];
--    boot.extraModulePackages = [ blcrPkg ];
--    environment.systemPackages = [ blcrPkg ];
+-  hardeningDisable = [ "pic" ];
+-
+-  preConfigure = ''
+-    configureFlagsArray=(
+-      --with-linux=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build
+-      --with-kmod-dir=$out/lib/modules/${kernel.modDirVersion}
+-      --with-system-map=${kernel}/System.map
+-    )
+-  '';
+-
+-  postInstall = ''
+-    for prog in "$out/bin/"*
+-    do
+-      wrapProgram "$prog" --prefix LD_LIBRARY_PATH ":" "$out/lib"
+-    done
+-  '';
+-
+-  meta = {
+-    description = "Berkeley Lab Checkpoint/Restart for Linux (BLCR)";
+-    homepage = https://ftg.lbl.gov/projects/CheckpointRestart/;
+-    license = stdenv.lib.licenses.gpl2;
+-    platforms = stdenv.lib.platforms.linux;
+-    maintainers = with stdenv.lib.maintainers; [
+-      z77z
+-    ];
 -  };
 -}
-diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
-index 0c7c45a4708b..8ee632fee227 100644
---- a/nixos/modules/rename.nix
-+++ b/nixos/modules/rename.nix
-@@ -273,6 +273,9 @@ with lib;
-     (mkRenamedOptionModule [ "networking" "extraResolvconfConf" ] [ "networking" "resolvconf" "extraConfig" ])
-     (mkRenamedOptionModule [ "networking" "resolvconfOptions" ] [ "networking" "resolvconf" "extraOptions" ])
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b9ff1493f152..7cc1a533b354 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15756,8 +15756,6 @@ in
  
-+    # BLCR
-+    (mkRemovedOptionModule [ "environment.blcr.enable" ] "The BLCR module has been removed")
-+
-     # Redis
-     (mkRemovedOptionModule [ "services" "redis" "user" ] "The redis module now is hardcoded to the redis user.")
-     (mkRemovedOptionModule [ "services" "redis" "dbpath" ] "The redis module now uses /var/lib/redis as data directory.")
+     ati_drivers_x11 = callPackage ../os-specific/linux/ati-drivers { };
+ 
+-    blcr = if stdenv.lib.versionOlder "3.18" kernel.version then callPackage ../os-specific/linux/blcr { } else null;
+-
+     chipsec = callPackage ../tools/security/chipsec {
+       inherit kernel;
+       withDriver = true;
