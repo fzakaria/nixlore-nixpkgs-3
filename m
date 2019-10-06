@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "perl-modules: do not create perllocal.pod, for determinism"
-Date: Sun, 06 Oct 2019 10:02:32 +0000
-Message-ID: <70317.c538730230@nixpkgs.nixlore.dev>
-In-Reply-To: <70317@nixpkgs.nixlore.dev>
-References: <70317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Emacs lsp-mode: 20190926 -> 20191004
+Date: Sun, 06 Oct 2019 10:05:58 +0000
+Message-ID: <70409.c538730501@nixpkgs.nixlore.dev>
+In-Reply-To: <70409@nixpkgs.nixlore.dev>
+References: <70409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70317#issuecomment-538730230
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70409#issuecomment-538730501
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc maintainer @edolstra.  I know basically nothing about the perl ecosystem, and the author of original commit has been inactive here for years.
+While I appreciate the PR we usually (ever?) don't bump emacs packages one-by-one.
+
+We have various auto-update scripts for the various emacs package sources in `pkgs/applications/editors/emacs-modes`, I recommend that you use `update-from-overlay` that will pull from https://github.com/nix-community/emacs-overlay and shouldn't take more than a minute to run.
