@@ -1,15 +1,15 @@
-From: "norpol" <norpol@users.noreply.github.com>
+From: "jeromebaum" <jeromebaum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cursor sporadically starts drifting on Lenovo T460 (Nub / Trackpoint issue)
-Date: Sat, 05 Oct 2019 00:09:57 +0000
-Message-ID: <54453.c538596879@nixpkgs.nixlore.dev>
-In-Reply-To: <54453@nixpkgs.nixlore.dev>
-References: <54453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dvc: init at 0.24.3
+Date: Sun, 06 Oct 2019 20:41:30 +0000
+Message-ID: <54530.c538786024@nixpkgs.nixlore.dev>
+In-Reply-To: <54530@nixpkgs.nixlore.dev>
+References: <54530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54453#issuecomment-538596879
-X-GitHub-Login: norpol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54530#issuecomment-538786024
+X-GitHub-Login: jeromebaum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just stumbled upon this [blog posting](https://petermolnar.net/trackpoint-drifting-stop/) and I could reduce the drifting issue to a degree where I don't notice it anymore.
+Oh, sorry I just noticed that I was replying on a different PR than I thought. Please ignore my comment on it being unmergeable. That said, I haven't done anything further on this PR either and I'd assume that @CMCDragonkai is not opposed to you taking it over to bring it to completion.
