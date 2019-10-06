@@ -1,16 +1,25 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "sphaugh" <sphaugh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ranger: add video and pdf preview options
-Date: Sun, 06 Oct 2019 03:25:13 +0000
-Message-ID: <70432.c538708330@nixpkgs.nixlore.dev>
-In-Reply-To: <70432@nixpkgs.nixlore.dev>
-References: <70432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Reliable epson
+Date: Sun, 06 Oct 2019 03:28:12 +0000
+Message-ID: <70491.rc331769486@nixpkgs.nixlore.dev>
+In-Reply-To: <70491.patch.3a5891342127@nixpkgs.nixlore.dev>
+References: <70491@nixpkgs.nixlore.dev> <70491.patch.3a5891342127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70432#issuecomment-538708330
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70491#discussion_r331769486
+X-GitHub-Login: sphaugh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You don't have to cover all the configurations items from the start. Just enable and maybe `preview= { image .... video ... pdf };` would be enough for a start. Looking at ranger
-s manpage, seems like the configuration could be implemented as a plugin (this way no need to patch the default files).
+> diff --git a/pkgs/misc/drivers/epson-workforce-635-nx625-series/default.nix b/pkgs/misc/drivers/epson-workforce-635-nx625-series/default.nix
+> @@ -13,7 +13,11 @@ in stdenv.mkDerivation rec {
+>    version = "1.0.1";
+>  
+>    src = fetchurl {
+> -    url = "https://download.ebz.epson.net/dsc/op/stable/SRPMS/${name}-${version}-1lsb3.2.src.rpm";
+> +    # NOTE: Don't forget to update the webarchive link too!
+> +    url = [
+> +      "https://download.ebz.epson.net/dsc/op/stable/SRPMS/${name}-${version}-1lsb3.2.src.rpm";
+
+Syntax error here?
