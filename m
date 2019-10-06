@@ -1,23 +1,27 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "fx-chun" <fx-chun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xfce4-14: add xfce4-volumed-pulse when not using the desktop
-Date: Sun, 06 Oct 2019 19:27:52 +0000
-Message-ID: <70537.c538779491@nixpkgs.nixlore.dev>
-In-Reply-To: <70537@nixpkgs.nixlore.dev>
-References: <70537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] leap-motion: init at 2.3.1
+Date: Sun, 06 Oct 2019 19:28:52 +0000
+Message-ID: <70522.rc331806145@nixpkgs.nixlore.dev>
+In-Reply-To: <70522.rc331784543@nixpkgs.nixlore.dev>
+References: <70522@nixpkgs.nixlore.dev> <70522.rc331784543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70537#issuecomment-538779491
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70522#discussion_r331806145
+X-GitHub-Login: fx-chun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Commit message should lead-in with `nixos/xfce4-14`.
-> 
-> Can we add a comment that it's a "superfluous additional daemon" that only makes sense to add if we're not using the desktop? Conditional logic might not communicate this down the timeline.
-> 
-> Perhaps in a `let in` have it as `pulseaudioDaemon = ....` with the comment for clarity.
+> diff --git a/pkgs/misc/leap-motion/default.nix b/pkgs/misc/leap-motion/default.nix
+> @@ -0,0 +1,90 @@
+> [...]
+> +  nativeBuildInputs = [
+> +    autoPatchelfHook
+> +    dpkg
+> +  ];
+> +
+> +  unpackPhase = ''
+> +    tar xvf $src; 
+> +    dpkg-deb -x Leap_Motion_Installer_Packages_release_public_linux/Leap-2.3.1+31549-x64.deb .;
 
-I added a comment. Not `let` because the two alternative are not "homogeneous" in my opinion.
-
-I am also in favor of backporting it. That was a regression for me when upgrading from 19.03.
+Leftovers from testing. Fixed.
