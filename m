@@ -1,15 +1,17 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surf: add run-time dependencies to PATH
-Date: Sun, 06 Oct 2019 06:05:44 +0000
-Message-ID: <70502.c538715241@nixpkgs.nixlore.dev>
-In-Reply-To: <70502@nixpkgs.nixlore.dev>
-References: <70502@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Remove blcr package & nixos module
+Date: Sun, 06 Oct 2019 06:12:08 +0000
+Message-ID: <70503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70502#issuecomment-538715241
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70503
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Forgot to cc maintainer @joachifm
+Alternative to https://github.com/NixOS/nixpkgs/pull/70480
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70503
+base-commit: 8acf4cd06cd5ac5f6a57e115af6e5a484d979f89
