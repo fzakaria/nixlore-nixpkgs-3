@@ -1,43 +1,39 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "samdoshi" <samdoshi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/theming: init
-Date: Sun, 06 Oct 2019 15:01:29 +0000
-Message-ID: <70276.c538755483@nixpkgs.nixlore.dev>
-In-Reply-To: <70276@nixpkgs.nixlore.dev>
-References: <70276@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zathura 0.4.3 > 0.4.4 (and girara 0.3.2 -> 0.3.3)
+Date: Sun, 06 Oct 2019 15:01:43 +0000
+Message-ID: <70530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70276#issuecomment-538755483
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70530
+X-GitHub-Login: samdoshi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > install an icon theme
->
-> And widget style with color scheme what's more important.
+##### Motivation for this change
 
-That particular comment was gtk related since there's been a running discussion on how to handle this issue.
+Update `zathura` to 0.4.4 as well `girara` to 0.3.3 (it's a required update for `zathura`).
 
-I'll try to link some of that discussion here for reference
-* https://github.com/NixOS/nixpkgs/pull/43150#issuecomment-450060363
-* #68552
+Updated the source URLs and homepages to use https://git.pwmt.org/pwmt as https://pwmt.org is down (and AFAIK has been for a while).
 
-And I guess the documentation that came out of those discussions, and any recent reports on issues with icon themes.
+###### Things done
 
-> >I think it might be easier to extend the existing qt5 module to support those other settings, and then after this qt4
->
-> Why not hold both into qt.nix? There will be too few qt4 settings.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Oops, sorry if that came off confusing.
-I was thinking of it as a breakdown of changes for one PR.
-So like
-```
-Extend qt5 theming support
-Rename to qt
-Support theming qt4
-```
+###### Notify maintainers
 
-> I can do this through separate PR. Actually I think that what most need from this feature. Not to customize everything by own, but choose from default themes. Few people have pure Qt or pure Gtk stack, most have mixed stack of programs, in that case there is no unified look by default.
+cc @globin
 
-Exactly it's preferential. Though I totally wouldn't be opposed to having nice unified defaults, it's just we really lack a way to determine if something is a "desktop" in nixos to make those kind of decisions.
-Though if we provide all the "knobs" to turn to have that it shouldn't be a problem.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70530
+base-commit: 71ef79dd38d99fb18404400754edf52e42c9711b
