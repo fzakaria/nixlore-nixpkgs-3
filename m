@@ -1,27 +1,27 @@
-From: "xiorcale" <xiorcale@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] formatter: init at 0.3.0
-Date: Sun, 06 Oct 2019 19:40:10 +0000
-Message-ID: <70512.rc331806566@nixpkgs.nixlore.dev>
-In-Reply-To: <70512.rc331792664@nixpkgs.nixlore.dev>
-References: <70512@nixpkgs.nixlore.dev> <70512.rc331792664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma-chili: init at 0.5.5
+Date: Sun, 06 Oct 2019 19:42:03 +0000
+Message-ID: <70495.rc331806646@nixpkgs.nixlore.dev>
+In-Reply-To: <70495.rc331787780@nixpkgs.nixlore.dev>
+References: <70495@nixpkgs.nixlore.dev> <70495.rc331787780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70512#discussion_r331806566
-X-GitHub-Login: xiorcale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70495#discussion_r331806646
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/formatter/default.nix b/pkgs/applications/misc/formatter/default.nix
-> @@ -0,0 +1,56 @@
+> diff --git a/pkgs/data/themes/chili/plasma-chili.nix b/pkgs/data/themes/chili/plasma-chili.nix
+> @@ -0,0 +1,31 @@
 > [...]
-> +    python3
-> +    wrapGAppsHook
-> +  ];
 > +
-> +  buildInputs = [
-> +    glib
-> +    gtk3
-> +    hicolor-icon-theme
+> +  src = fetchFromGitHub {
+> +    owner = "MarianArlt";
+> +    repo = "kde-plasma-chili";
+> +    rev = "${version}";
+> +    sha256 = "17pkxpk4lfgm14yfwg6rw6zrkdpxilzv90s48s2hsicgl3vmyr3x";
+> +  };
+> +
 
-Good to know, thanks
+Yeah like using SDDM without the KDE desktop environment.
