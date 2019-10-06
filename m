@@ -1,15 +1,28 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: 1.15.3 -> 1.15.4
-Date: Sun, 06 Oct 2019 14:23:55 +0000
-Message-ID: <70307.merged.1570371835@nixpkgs.nixlore.dev>
-In-Reply-To: <70307@nixpkgs.nixlore.dev>
-References: <70307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lightdm: improve systemd service
+Date: Sun, 06 Oct 2019 14:24:39 +0000
+Message-ID: <70448.rc331792171@nixpkgs.nixlore.dev>
+In-Reply-To: <70448.rc331742388@nixpkgs.nixlore.dev>
+References: <70448@nixpkgs.nixlore.dev> <70448.rc331742388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70307
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70448#discussion_r331792171
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.09 as 4382a143214b18f84e4673d16d2dc90e3bc396a1.
+> diff --git a/nixos/modules/services/x11/display-managers/lightdm.nix b/nixos/modules/services/x11/display-managers/lightdm.nix
+> @@ -220,6 +220,36 @@ in
+> [...]
+> +      "systemd-machined.service"
+> +      "systemd-user-sessions.service"
+> +      "getty@tty7.service"
+> +      "user.slice"
+> +    ];
+> +
+> +    systemd.services.display-manager.requires = [
+> +      "user.slice"
+
+Seems the documentation and sources for the various pieces are literally gdm.
+Comments from their service are the same, works the same too so that should be fine :+1:
