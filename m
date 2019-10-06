@@ -1,27 +1,15 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "xiorcale" <xiorcale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-chili: init at 0.5.5
-Date: Sun, 06 Oct 2019 19:42:03 +0000
-Message-ID: <70495.rc331806646@nixpkgs.nixlore.dev>
-In-Reply-To: <70495.rc331787780@nixpkgs.nixlore.dev>
-References: <70495@nixpkgs.nixlore.dev> <70495.rc331787780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] formatter: init at 0.3.0
+Date: Sun, 06 Oct 2019 19:43:35 +0000
+Message-ID: <70512.c538780828@nixpkgs.nixlore.dev>
+In-Reply-To: <70512@nixpkgs.nixlore.dev>
+References: <70512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70495#discussion_r331806646
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70512#issuecomment-538780828
+X-GitHub-Login: xiorcale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/chili/plasma-chili.nix b/pkgs/data/themes/chili/plasma-chili.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "MarianArlt";
-> +    repo = "kde-plasma-chili";
-> +    rev = "${version}";
-> +    sha256 = "17pkxpk4lfgm14yfwg6rw6zrkdpxilzv90s48s2hsicgl3vmyr3x";
-> +  };
-> +
-
-Yeah like using SDDM without the KDE desktop environment.
+Thanks for the breakdown (which, unlike `substituteAll` is very well documented :wink:). It helped a lot.
