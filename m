@@ -1,36 +1,44 @@
-From: "DianaOlympos" <DianaOlympos@users.noreply.github.com>
+From: "Thomas Depierre" <depierre.thomas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rebar3: update documentation
-Date: Sun, 06 Oct 2019 12:05:01 +0000
-Message-ID: <70523@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rebar3: update documentation
+Date: Sun, 06 Oct 2019 12:05:02 +0000
+Message-ID: <70523.patch.29ccd78fdbe8@nixpkgs.nixlore.dev>
+In-Reply-To: <70523@nixpkgs.nixlore.dev>
+References: <70523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70523/commits/29ccd78fdbe85cfa6bdb1389a5269193c67710f7
 X-GitHub-Login: DianaOlympos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-`rebar3-open` was made the default and the hermetic build of  `rebar3` was deleted in https://github.com/NixOS/nixpkgs/pull/54115. This update the documentation to be up to date with the state of rebar3.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ x ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @ankhers maybe ?
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70523
-base-commit: 428a8fe772143d70e1e03cb9a433b6e4bf7e3fce
+ doc/languages-frameworks/beam.xml | 15 +--------------
+ 1 file changed, 1 insertion(+), 14 deletions(-)
+
+diff --git a/doc/languages-frameworks/beam.xml b/doc/languages-frameworks/beam.xml
+index 65f28d0a2d3b..74c595cc89b4 100644
+--- a/doc/languages-frameworks/beam.xml
++++ b/doc/languages-frameworks/beam.xml
+@@ -55,20 +55,7 @@
+    <title>Rebar3</title>
+ 
+    <para>
+-    By default, Rebar3 wants to manage its own dependencies. This is perfectly acceptable in the normal, non-Nix setup, but in the Nix world, it is not. To rectify this, we provide two versions of Rebar3:
+-    <itemizedlist>
+-     <listitem>
+-      <para>
+-       <literal>rebar3</literal>: patched to remove the ability to download anything. When not running it via <literal>nix-shell</literal> or <literal>nix-build</literal>, it's probably not going to work as desired.
+-      </para>
+-     </listitem>
+-     <listitem>
+-      <para>
+-       <literal>rebar3-open</literal>: the normal, unmodified Rebar3. It should work exactly as would any other version of Rebar3. Any Erlang package should rely on <literal>rebar3</literal> instead. See <xref
+-            linkend="rebar3-packages"/>.
+-      </para>
+-     </listitem>
+-    </itemizedlist>
++    We provide a version of Rebar3, which is the normal, unmodified Rebar3, under <literal>rebar3</literal>. We also provide a helper to fetch Rebar3 dependencies from a lockfile under <literal>fetchRebar3Deps</literal>.
+    </para>
+   </section>
+ 
