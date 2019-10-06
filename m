@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enlightenment.enlightenment: 0.23.0 -> 0.23.1
-Date: Sun, 06 Oct 2019 20:46:19 +0000
-Message-ID: <70169.merged.1570394779@nixpkgs.nixlore.dev>
-In-Reply-To: <70169@nixpkgs.nixlore.dev>
-References: <70169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gildas: 20190901_a -> 20191001_a
+Date: Sun, 06 Oct 2019 20:46:56 +0000
+Message-ID: <70161.c538786474@nixpkgs.nixlore.dev>
+In-Reply-To: <70161@nixpkgs.nixlore.dev>
+References: <70161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70169
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70161#issuecomment-538786474
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 412da0bf9ea315ca4ae768f554e98dc4d8c13f7e.
+@GrahamcOfBorg eval
