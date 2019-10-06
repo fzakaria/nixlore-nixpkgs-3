@@ -1,17 +1,18 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.gnome-session: always run /etc/set-environment on startup
-Date: Sun, 06 Oct 2019 14:09:02 +0000
-Message-ID: <70501.c538750705@nixpkgs.nixlore.dev>
-In-Reply-To: <70501@nixpkgs.nixlore.dev>
-References: <70501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cups-filter: 1.25.0 -> 1.25.6
+Date: Sun, 06 Oct 2019 14:10:47 +0000
+Message-ID: <70476.c538750840@nixpkgs.nixlore.dev>
+In-Reply-To: <70476@nixpkgs.nixlore.dev>
+References: <70476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70501#issuecomment-538750705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70476#issuecomment-538750840
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems there's a patch upstream where they copy the same spawn_session code in GDM to gnome-session
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/desktops/gnome-3/core/gdm/reset-environment.patch
-https://gitlab.gnome.org/GNOME/gnome-session/merge_requests/24/diffs
+Oh, looks like I already merged a different change that's the same 
+* https://github.com/NixOS/nixpkgs/commit/43a333a1e41d0bb75495a25bbd68d91d38f5dfe7
+
+Sorry about that.
