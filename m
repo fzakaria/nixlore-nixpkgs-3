@@ -1,43 +1,26 @@
-From: "workflow" <workflow@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: scylladb don't compile on nixos
-Date: Sun, 06 Oct 2019 11:53:14 +0000
-Message-ID: <70049.c538739609@nixpkgs.nixlore.dev>
-In-Reply-To: <70049@nixpkgs.nixlore.dev>
-References: <70049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] make-disk-image: replace nixos-install by nix-env calls
+Date: Sun, 06 Oct 2019 12:43:55 +0000
+Message-ID: <70027.rc331787438@nixpkgs.nixlore.dev>
+In-Reply-To: <70027.rc331766384@nixpkgs.nixlore.dev>
+References: <70027@nixpkgs.nixlore.dev> <70027.rc331766384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70049#issuecomment-538739609
-X-GitHub-Login: workflow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70027#discussion_r331787438
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `scylladb` seems to be broken in more than one way. I get (also on `nixos-unstable`)
+> diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
+> @@ -180,9 +180,17 @@ let format' = format; in let
+>      export NIX_STATE_DIR=$TMPDIR/state
+>      nix-store --load-db < ${closureInfo}/registration
 > 
-> ```
-> ...
-> @nix { "action": "setPhase", "phase": "buildPhase" }
-> building
-> build flags: -j4 -l4
-> [1/577] SWAGGER build/release/gen/api/api-doc/storage_service.json.hh
-> FAILED: build/release/gen/api/api-doc/storage_service.json.hh
-> seastar/json/json2code.py -f api/api-doc/storage_service.json -o build/release/gen/api/api-doc/storage_service.json.hh
-> /bin/sh: seastar/json/json2code.py: not found
-> [2/577] SWAGGER build/release/gen/api/api-doc/lsa.json.hh
-> FAILED: build/release/gen/api/api-doc/lsa.json.hh
-> seastar/json/json2code.py -f api/api-doc/lsa.json -o build/release/gen/api/api-doc/lsa.json.hh
-> /bin/sh: seastar/json/json2code.py: not found
-> [3/577] SWAGGER build/release/gen/api/api-doc/commitlog.json.hh
-> FAILED: build/release/gen/api/api-doc/commitlog.json.hh
-> seastar/json/json2code.py -f api/api-doc/commitlog.json -o build/release/gen/api/api-doc/commitlog.json.hh
-> /bin/sh: seastar/json/json2code.py: not found
-> [4/577] SWAGGER build/release/gen/api/api-doc/gossiper.json.hh
-> FAILED: build/release/gen/api/api-doc/gossiper.json.hh
-> seastar/json/json2code.py -f api/api-doc/gossiper.json -o build/release/gen/api/api-doc/gossiper.json.hh
-> /bin/sh: seastar/json/json2code.py: not found
-> ninja: build stopped: subcommand failed.
-> ```
-> 
-> Pinging maintainer: @workflow
+> -    echo "running nixos-install..."
+> -    nixos-install --root $root --no-bootloader --no-root-passwd \
+> -      --system ${config.system.build.toplevel} --channel ${channelSources} --substituters ""
+> +    mkdir -m 0755 -p "$root/etc"
+> +    touch "$root/etc/NIXOS"
 
-Not able to reproduce this one yet @erictapen
+That file indicates that is a NixOS system (see for example https://nixos.org/nixos/manual/index.html#sec-installing-from-other-distro).
