@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.blcr: mark as broken
-Date: Sun, 06 Oct 2019 08:25:10 +0000
-Message-ID: <70480.closed.1570350310@nixpkgs.nixlore.dev>
-In-Reply-To: <70480@nixpkgs.nixlore.dev>
-References: <70480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fileshare: init at 0.2.4
+Date: Sun, 06 Oct 2019 08:32:23 +0000
+Message-ID: <70416.c538723746@nixpkgs.nixlore.dev>
+In-Reply-To: <70416@nixpkgs.nixlore.dev>
+References: <70416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70480
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70416#issuecomment-538723746
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+it would be nice if upstream's Makefile would allow VCSVERSION / CC overrides. Meanwhile this works. (of the same type, there is webfs already packaged in nixpkgs).
