@@ -1,27 +1,37 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "illegalprime" <illegalprime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Reliable epson
-Date: Sun, 06 Oct 2019 15:51:52 +0000
-Message-ID: <70491.rc331796468@nixpkgs.nixlore.dev>
-In-Reply-To: <70491.patch.959930f7fd58@nixpkgs.nixlore.dev>
-References: <70491@nixpkgs.nixlore.dev> <70491.patch.959930f7fd58@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/steam-hardware: add uinput to boot.kernelModules
+Date: Sun, 06 Oct 2019 16:15:34 +0000
+Message-ID: <70499.rc331797516@nixpkgs.nixlore.dev>
+In-Reply-To: <70499.patch.1137ac77858d@nixpkgs.nixlore.dev>
+References: <70499@nixpkgs.nixlore.dev> <70499.patch.1137ac77858d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70491#discussion_r331796468
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70499#discussion_r331797516
+X-GitHub-Login: illegalprime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/drivers/epkowa/default.nix b/pkgs/misc/drivers/epkowa/default.nix
-> @@ -30,7 +30,15 @@ let plugins = {
+> diff --git a/nixos/modules/hardware/steam-hardware.nix b/nixos/modules/hardware/steam-hardware.nix
+> @@ -21,5 +21,12 @@ in
 > [...]
->      src = fetchurl {
-> -      url = "https://download2.ebz.epson.net/iscan/plugin/perfection-v330/rpm/x64/iscan-perfection-v330-bundle-${version}.x64.rpm.tar.gz";
-> +      # To find new versions, visit
-> +      # http://download.ebz.epson.net/dsc/search/01/search/?OSC=LX and search for
-> +      # some printer like for instance "WF-7210" to get to the most recent
-> +      # version.  
-> +      # NOTE: Don't forget to update the webarchive link too!
-> +      url = [
+>      ];
+> +
+> +    # The uinput module needs to be loaded in order to trigger the udev rules
+> +    # defined in the steam package for setting permissions on /dev/uinput.
+> +    #
+> +    # If the udev rules are not triggered, some controllers won't work with
+> +    # steam.
+> +    boot.kernelModules = [ "uinput" ];
 
-It seems `url` should be plural.
+Adding this made this steam error go away:
+```
+Couldnt initialize virtual gamepad: Couldnt open /dev/uinput for writing
+```
+This is now my `/dev/uinput` permissions:
+```
+$ ls -al /dev/uinput 
+crw-rw----+ 1 root root 10, 223 Oct  6 12:07 /dev/uinput
+```
+
+The steam controller works without steam and in the steam program itself but not in any games without this extra module. I did a test with & without this module with the game VVVVVV, and it fixed the issue (it also changed `/dev/uinput`'s permissions, so it looks like it's doing the right thing).
