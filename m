@@ -1,51 +1,32 @@
-From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome3.gnome-session: always run /etc/set-environment on startup
-Date: Sun, 06 Oct 2019 05:16:58 +0000
-Message-ID: <70501.patch.a43660271b65@nixpkgs.nixlore.dev>
-In-Reply-To: <70501@nixpkgs.nixlore.dev>
-References: <70501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/theming: init
+Date: Sun, 06 Oct 2019 05:31:27 +0000
+Message-ID: <70276.c538713580@nixpkgs.nixlore.dev>
+In-Reply-To: <70276@nixpkgs.nixlore.dev>
+References: <70276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70501/commits/a43660271b658ad067906c10f01473cf88871c2e
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70276#issuecomment-538713580
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gnomes-session sources its environment from a login shell. But if the systemd
-user environment already contains `__NIXOS_SET_ENVIRONMENT_DONE` the environment
-setup won't happen correctly. Simply unset this variable to ensure a fresh
-environment.
+@jtojnar @worldofpeace 
+> install an icon theme
 
-This was previously handled by a GDM patch, but it no longer works reliably with
-gnome-sessions systemd session.
+And widget style with color scheme what's more important.
 
-We still need the GDM patch to handle running other sessions (eg. plasma).
+> I think it might be easier to extend the existing qt5 module to support those other settings, and then after this qt4
 
-See https://github.com/NixOS/nixpkgs/issues/48255 for more info on the
-underlying issue.
----
- pkgs/desktops/gnome-3/core/gnome-session/fix-paths.patch | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Why not hold both into `qt.nix`? There will be too few qt4 settings.
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-session/fix-paths.patch b/pkgs/desktops/gnome-3/core/gnome-session/fix-paths.patch
-index fe4feaf70857..2399c656016a 100644
---- a/pkgs/desktops/gnome-3/core/gnome-session/fix-paths.patch
-+++ b/pkgs/desktops/gnome-3/core/gnome-session/fix-paths.patch
-@@ -1,6 +1,6 @@
- --- a/gnome-session/gnome-session.in
- +++ b/gnome-session/gnome-session.in
--@@ -3,11 +3,11 @@
-+@@ -3,11 +3,13 @@
-  if [ "x$XDG_SESSION_TYPE" = "xwayland" ] &&
-     [ "x$XDG_SESSION_CLASS" != "xgreeter" ] &&
-     [  -n "$SHELL" ] &&
-@@ -12,6 +12,8 @@
- +   ! (echo "$SHELL" | @grep@ -q "nologin"); then
-    if [ "$1" != '-l' ]; then
- -    exec bash -c "exec -l '$SHELL' -c '$0 -l $*'"
-++    # Make sure the shell actually sets up the environment
-++    unset __NIXOS_SET_ENVIRONMENT_DONE
- +    exec @bash@ -c "exec -l '$SHELL' -c '$0 -l $*'"
-    else
-      shift
+> I'm pretty sure the gtk side of things would be completely blocked by #54150
+
+No, not competely. They work fine with ini files until you use Wayland, only in that case you need dconf handling.
+
+> I'd prefer if we could keep the PR smaller and not have any defaults like that yet.
+Things like this aren't managed declaratively yet, so it might make the feature more difficult to land.
+
+I can do this through separate PR. Actually I think that what most need from this feature. Not to customize everything by own, but choose from default themes. Few people have pure Qt or pure Gtk stack, most have mixed stack of programs, in that case there is no unified look by default.
+https://wiki.archlinux.org/index.php/Uniform_look_for_Qt_and_GTK_applications
