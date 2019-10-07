@@ -1,55 +1,70 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ultrastar-creator: use qt5's mkDerivation
-Date: Mon, 07 Oct 2019 22:23:10 +0000
-Message-ID: <70673.patch.de3f49275e6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ultastar-manager: use qt5's mkDerivation
+Date: Mon, 07 Oct 2019 22:23:11 +0000
+Message-ID: <70673.patch.ee8032c3c3a5@nixpkgs.nixlore.dev>
 In-Reply-To: <70673@nixpkgs.nixlore.dev>
 References: <70673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70673/commits/de3f49275e6b939cb5d5061cdfba5faeaffb00fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70673/commits/ee8032c3c3a50286e4fbaf2ac4115e78b8a0ac3b
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/ultrastar-creator/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/misc/ultrastar-manager/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/misc/ultrastar-creator/default.nix b/pkgs/tools/misc/ultrastar-creator/default.nix
-index d70fded5e3e4..dd9742293ac7 100644
---- a/pkgs/tools/misc/ultrastar-creator/default.nix
-+++ b/pkgs/tools/misc/ultrastar-creator/default.nix
+diff --git a/pkgs/tools/misc/ultrastar-manager/default.nix b/pkgs/tools/misc/ultrastar-manager/default.nix
+index 0a3bb19d14b9..19d126d98f64 100644
+--- a/pkgs/tools/misc/ultrastar-manager/default.nix
++++ b/pkgs/tools/misc/ultrastar-manager/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub
-+{ lib, mkDerivation, fetchFromGitHub
- , qmake, qtbase, pkgconfig, taglib, libbass, libbass_fx }:
+-{ stdenv, fetchFromGitHub, pkgconfig, symlinkJoin, qmake, diffPlugins
++{ lib, mkDerivation, fetchFromGitHub, pkgconfig, symlinkJoin, qmake, diffPlugins
+ , qtbase, qtmultimedia, taglib, libmediainfo, libzen, libbass }:
  
- # TODO: get rid of (unfree) libbass
-@@ -6,7 +6,7 @@
- # there’s a WIP branch here:
- # https://github.com/UltraStar-Deluxe/UltraStar-Creator/commits/BASS_removed
+ let
+@@ -24,12 +24,12 @@ let
+       repo = "UltraStar-Manager";
+       inherit rev sha256;
+     };
+-    in stdenv.mkDerivation {
++    in mkDerivation {
+       name = "${src.name}-patched";
+       inherit src;
+       phases = [ "unpackPhase" "patchPhase" ];
  
--stdenv.mkDerivation {
-+mkDerivation {
-   pname = "ultrastar-creator";
-   version = "2019-04-23";
+-      patchPhase = with stdenv.lib; ''
++      patchPhase = with lib; ''
+         # we don’t want prebuild binaries checked into version control!
+         rm -rf lib include
  
-@@ -17,7 +17,7 @@ stdenv.mkDerivation {
-     sha256 = "1rzz04l7s7pxj74xam0cxlq569lfpgig35kpbsplq531d4007pc9";
-   };
+@@ -55,7 +55,7 @@ let
+     sed -e "s|QCore.*applicationDirPath()|QString(\"${path}\")|" -i "${file}"
+   '';
  
--  postPatch = with stdenv.lib; ''
-+  postPatch = with lib; ''
-     # we don’t want prebuild binaries checked into version control!
-     rm -rf lib include
-     sed -e "s|DESTDIR =.*$|DESTDIR = $out/bin|" \
-@@ -36,7 +36,7 @@ stdenv.mkDerivation {
-   nativeBuildInputs = [ qmake pkgconfig ];
-   buildInputs = [ qtbase taglib libbass libbass_fx ];
+-  buildPlugin = name: stdenv.mkDerivation {
++  buildPlugin = name: mkDerivation {
+     name = "ultrastar-manager-${name}-plugin-${version}";
+     src = patchedSrc;
+ 
+@@ -82,7 +82,7 @@ let
+       paths = map buildPlugin plugins;
+     };
+ 
+-in stdenv.mkDerivation {
++in mkDerivation {
+   pname = "ultrastar-manager";
+   inherit version;
+   src = patchedSrc;
+@@ -112,7 +112,7 @@ in stdenv.mkDerivation {
+   nativeBuildInputs = [ pkgconfig ];
+   inherit buildInputs;
  
 -  meta = with stdenv.lib; {
 +  meta = with lib; {
-     description = "Ultrastar karaoke song creation tool";
-     homepage = https://github.com/UltraStar-Deluxe/UltraStar-Creator;
+     description = "Ultrastar karaoke song manager";
+     homepage = https://github.com/UltraStar-Deluxe/UltraStar-Manager;
      license = licenses.gpl2;
