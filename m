@@ -1,15 +1,15 @@
-From: "acairncross" <acairncross@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] monosat: Fix Linux build
-Date: Mon, 07 Oct 2019 12:27:37 +0000
-Message-ID: <63827.c538985921@nixpkgs.nixlore.dev>
+Date: Mon, 07 Oct 2019 18:48:20 +0000
+Message-ID: <63827.c539151995@nixpkgs.nixlore.dev>
 In-Reply-To: <63827@nixpkgs.nixlore.dev>
 References: <63827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63827#issuecomment-538985921
-X-GitHub-Login: acairncross
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63827#issuecomment-539151995
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've made a PR on the monosat repo to add an option to do a dynamically linked build only. If that gets merged I should be able to use that option for the Nix package. Would it not make sense to have that as a separate PR from this, since this is just fixing a currently broken build, whereas removing the static build is more of an improvement?
+Your patch seems fine @acairncross. Can we use https://github.com/sambayless/monosat/pull/24 downstream here?
