@@ -1,19 +1,35 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Emacs: providing ImageMagick support
-Date: Mon, 07 Oct 2019 14:32:16 +0000
-Message-ID: <70631.c539040873@nixpkgs.nixlore.dev>
-In-Reply-To: <70631@nixpkgs.nixlore.dev>
-References: <70631@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Release 19.09 doc updates
+Date: Mon, 07 Oct 2019 14:32:30 +0000
+Message-ID: <70632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70631#issuecomment-539040873
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70632
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I probably just wanted to analyze myself and hear the thoughts on this.
+###### Motivation for this change
 
-Probably I would just transform this issue into Emacs linkage issue.
+###### Things done
 
-Probably the right thing is to grow the Emacs closure if `--with-imagemagic`, but it a `default` case, and `imagemagic` closure is `630 Mb`.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70632
+base-commit: 2b05a35e08a4ff732f037b67ade05c063ef0c5ce
