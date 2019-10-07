@@ -1,23 +1,37 @@
-From: "Matthieu Coudron" <mattator@gmail.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nodejs-10_x: add insect
-Date: Mon, 07 Oct 2019 16:47:44 +0000
-Message-ID: <70652.patch.dece5e6d0bd5@nixpkgs.nixlore.dev>
-In-Reply-To: <70652@nixpkgs.nixlore.dev>
-References: <70652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i3status-rust: 0.10.0 -> 0.11.0
+Date: Mon, 07 Oct 2019 17:01:01 +0000
+Message-ID: <70653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70652/commits/dece5e6d0bd5556018ee1faf19bf94f3e1672849
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70653
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+##### Motivation for this change
+
+Updated to 0.11.0. Changes: https://github.com/greshake/i3status-rust/releases/tag/v0.11.0
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
 ---
- .../node-packages/node-packages-v10.nix       | 8266 ++++++++---------
- 1 file changed, 4077 insertions(+), 4189 deletions(-)
-
-[nixlore: this patch is 699269 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/node-packages/node-packages-v10.nix b/pkgs/development/node-packages/node-packages-v10.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/dece5e6d0bd5556018ee1faf19bf94f3e1672849.patch
+GitHub: https://github.com/NixOS/nixpkgs/pull/70653
+base-commit: b99357eabd8db12c24d58bb15ffa281d1eebbcb7
