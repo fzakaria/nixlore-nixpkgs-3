@@ -1,15 +1,17 @@
-From: "maggesi" <maggesi@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elpi: 1.6.0 -> 1.7.0
-Date: Mon, 07 Oct 2019 14:04:22 +0000
-Message-ID: <70629.merged.1570457062@nixpkgs.nixlore.dev>
-In-Reply-To: <70629@nixpkgs.nixlore.dev>
-References: <70629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Scylladb: fix build under sandboxing
+Date: Mon, 07 Oct 2019 14:05:02 +0000
+Message-ID: <70576.c539027973@nixpkgs.nixlore.dev>
+In-Reply-To: <70576@nixpkgs.nixlore.dev>
+References: <70576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70629
-X-GitHub-Login: maggesi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70576#issuecomment-539027973
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c70d7fa7603c7c4ea64211dd2be5995a55310245.
+Did you consider upstreaming the patch? I guess this would be a good change for them as my `os-release` man page says, that `ID` can default to just `linux`.
+
+Besides that, this LGTM but as I wrote part of it I guess it makes sense that somebody else approves these changes.
