@@ -1,15 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] anydesk: 4.0.1 -> 5.1.2
-Date: Mon, 07 Oct 2019 13:52:41 +0000
-Message-ID: <69712.merged.1570456361@nixpkgs.nixlore.dev>
-In-Reply-To: <69712@nixpkgs.nixlore.dev>
-References: <69712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/cwm: init. Added windowManager cwm, basing on the module for dwm.
+Date: Mon, 07 Oct 2019 14:24:23 +0000
+Message-ID: <70035.r298166798@nixpkgs.nixlore.dev>
+In-Reply-To: <70035@nixpkgs.nixlore.dev>
+References: <70035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69712
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70035#pullrequestreview-298166798
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 520a658b26e169d43caad9d488eb3dd4576e80d9.
+Changes requested.
+
+Please, add `cwm` to the list of imports in https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/x11/window-managers/default.nix#L14
