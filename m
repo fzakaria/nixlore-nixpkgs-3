@@ -1,40 +1,68 @@
-From: "workflow" <workflow@users.noreply.github.com>
+From: "Florian Peter" <florian.peter@gmx.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Scylladb: fix build under sandboxing
-Date: Mon, 07 Oct 2019 05:32:45 +0000
-Message-ID: <70576@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] scylladb: fix build access to /etc/os-release
+Date: Mon, 07 Oct 2019 05:32:46 +0000
+Message-ID: <70576.patch.b932511029b7@nixpkgs.nixlore.dev>
+In-Reply-To: <70576@nixpkgs.nixlore.dev>
+References: <70576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70576/commits/b932511029b78e94265166968f784939963d861a
 X-GitHub-Login: workflow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Build was broken under sandboxing.
-This fixes two build nondeterminisms
-
-CC: @clojurians-org @erictapen
-
-Resolves #70049
-
-Also ticks one of the boxes in #68361
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Co-authored-by: Justin Humm <justin.humm@posteo.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70576
-base-commit: 795b1555a88627f0739188081527f23259fcc1d2
+ .../scylladb/configure-etc-osrelease.patch    | 28 +++++++++++++++++++
+ pkgs/servers/scylladb/default.nix             |  2 +-
+ 2 files changed, 29 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/servers/scylladb/configure-etc-osrelease.patch
+
+diff --git a/pkgs/servers/scylladb/configure-etc-osrelease.patch b/pkgs/servers/scylladb/configure-etc-osrelease.patch
+new file mode 100644
+index 000000000000..5fd6c7caf085
+--- /dev/null
++++ b/pkgs/servers/scylladb/configure-etc-osrelease.patch
+@@ -0,0 +1,28 @@
++diff --git a/configure.py b/configure.py
++index 25ca951ac..454140420 100755
++--- a/configure.py
+++++ b/configure.py
++@@ -36,13 +36,16 @@ tempfile.tempdir = "./build/tmp"
++
++ configure_args = str.join(' ', [shlex.quote(x) for x in sys.argv[1:]])
++
++-for line in open('/etc/os-release'):
++-    key, _, value = line.partition('=')
++-    value = value.strip().strip('"')
++-    if key == 'ID':
++-        os_ids = [value]
++-    if key == 'ID_LIKE':
++-        os_ids += value.split(' ')
+++try:
+++    for line in open('/etc/os-release'):
+++        key, _, value = line.partition('=')
+++        value = value.strip().strip('"')
+++        if key == 'ID':
+++            os_ids = [value]
+++        if key == 'ID_LIKE':
+++            os_ids += value.split(' ')
+++except FileNotFoundError:
+++    os_ids = ["linux"]
++
++
++ # distribution "internationalization", converting package names.
+diff --git a/pkgs/servers/scylladb/default.nix b/pkgs/servers/scylladb/default.nix
+index f48ace22f8fb..b3e3e9759151 100644
+--- a/pkgs/servers/scylladb/default.nix
++++ b/pkgs/servers/scylladb/default.nix
+@@ -41,7 +41,7 @@ gcc8Stdenv.mkDerivation {
+     fetchSubmodules = true;
+   };
+ 
+-  patches = [ ./seastar-configure-script-paths.patch ];
++  patches = [ ./seastar-configure-script-paths.patch ./configure-etc-osrelease.patch ];
+ 
+   nativeBuildInputs = [
+    pkgconfig
