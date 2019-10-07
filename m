@@ -1,18 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nut: fix build with openssl 1.1
-Date: Sun, 06 Oct 2019 17:56:37 +0000
-Message-ID: <67906.c538771305@nixpkgs.nixlore.dev>
-In-Reply-To: <67906@nixpkgs.nixlore.dev>
-References: <67906@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_mxisd:_1.4.5_->_1.4.6_=E2=98=BA_ma1sd:_init_at_?= =?utf-8?q?2.1.1?=
+Date: Mon, 07 Oct 2019 16:51:34 +0000
+Message-ID: <67890.c539104893@nixpkgs.nixlore.dev>
+In-Reply-To: <67890@nixpkgs.nixlore.dev>
+References: <67890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67906#issuecomment-538771305
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67890#issuecomment-539104893
+X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream `configure.ac` states:
-> Check for with-ssl, and --with-nss or --with-openssl
-> Only one can be enabled at a time, with a preference for OpenSSL
-> if both are available
+@fpletz :point_up:
