@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zathura 0.4.3 > 0.4.4 (and girara 0.3.2 -> 0.3.3)
-Date: Mon, 07 Oct 2019 17:57:35 +0000
-Message-ID: <70530.merged.1570471055@nixpkgs.nixlore.dev>
-In-Reply-To: <70530@nixpkgs.nixlore.dev>
-References: <70530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Remove blcr for 19.09
+Date: Mon, 07 Oct 2019 18:16:00 +0000
+Message-ID: <70516.merged.1570472160@nixpkgs.nixlore.dev>
+In-Reply-To: <70516@nixpkgs.nixlore.dev>
+References: <70516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70530
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70516
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c3e8cda89db21451875fc6599a1cba5b41aed08.
+Merged into release-19.09 as 0c488c9d30c08febff9f53e092f1d0e6bcfb9354.
