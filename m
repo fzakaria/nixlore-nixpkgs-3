@@ -1,71 +1,49 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pythonPackages.cloudpickle: 0.8.1 -> 1.2.2
-Date: Mon, 07 Oct 2019 23:43:28 +0000
-Message-ID: <70684.patch.1d4b021b62fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.odo: fix tests
+Date: Mon, 07 Oct 2019 23:43:29 +0000
+Message-ID: <70684.patch.dae8a8761b4c@nixpkgs.nixlore.dev>
 In-Reply-To: <70684@nixpkgs.nixlore.dev>
 References: <70684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70684/commits/1d4b021b62fae58eae694336aa4353e7d236aaa5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70684/commits/dae8a8761b4c06a8e5974615a9601169f145f029
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cloudpickle/default.nix    | 31 +++++++++++++------
- 1 file changed, 21 insertions(+), 10 deletions(-)
+ pkgs/development/python-modules/odo/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/cloudpickle/default.nix b/pkgs/development/python-modules/cloudpickle/default.nix
-index 33d036ad8d42..dbb1fce434d7 100644
---- a/pkgs/development/python-modules/cloudpickle/default.nix
-+++ b/pkgs/development/python-modules/cloudpickle/default.nix
-@@ -1,27 +1,38 @@
--{ stdenv, buildPythonPackage, fetchPypi, pytest, mock }:
-+{ lib, buildPythonPackage, fetchPypi, isPy27
-+, pytest
-+, mock
-+, psutil
-+, futures
-+}:
+diff --git a/pkgs/development/python-modules/odo/default.nix b/pkgs/development/python-modules/odo/default.nix
+index 6e82119faa57..7e5df8d22316 100644
+--- a/pkgs/development/python-modules/odo/default.nix
++++ b/pkgs/development/python-modules/odo/default.nix
+@@ -24,10 +24,10 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "cloudpickle";
--  version = "0.8.1";
-+  version = "1.2.2";
+   checkInputs = [
+     pytest
+-    dask
+   ];
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "3ea6fd33b7521855a97819b3d645f92d51c8763d3ab5df35197cd8e96c19ba6f";
-+    sha256 = "0nc87ylxq1xm00xphfj5crh42rhi9am4zaszzx9k44qf2kbh294j";
-   };
- 
--  buildInputs = [ pytest mock ];
-+  propagatedBuildInputs = lib.optionals isPy27 [ futures ];
- 
--  # See README for tests invocation
-+  checkInputs = [ pytest mock psutil ];
-+  # Disable tests which use subprocesses, as they will not inherit
-+  # correct PYTHONPATH, thus will fail to load modules such as 'psutil'
-   checkPhase = ''
--    PYTHONPATH=$PYTHONPATH:'.:tests' py.test
-+    cd tests
-+    pytest -k 'not (Protocol \
-+      or process \
-+      or interactive \
-+      or file_handles \
-+      or locally_defined_function \
-+      or dynamic_module)'
+   propagatedBuildInputs = [
++    dask
+     datashape
+     numpy
+     pandas
+@@ -41,6 +41,14 @@ buildPythonPackage rec {
+       --replace "versioneer.get_version()" "'0.5.1'"
    '';
  
--  # TypeError: cannot serialize '_io.FileIO' object
--  doCheck = false;
--
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     description = "Extended pickling support for Python objects";
-     homepage = https://github.com/cloudpipe/cloudpickle;
-     license = with licenses; [ bsd3 ];
-+    maintainers = with maintainers; [ jonringer ];
-   };
- }
++  # inspect.getargspec can't handle type hints,
++  # this should be upstreamed, but the blaze community
++  # is depressingly inactive.
++  postPatch = ''
++    substituteInPlace odo/utils.py \
++      --replace "getargspec" "getfullargspec"
++  '';
++
+   # disable 6/315 tests
+   checkPhase = ''
+     pytest odo -k "not test_insert_to_ooc \
