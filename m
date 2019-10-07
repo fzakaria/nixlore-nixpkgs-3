@@ -1,21 +1,40 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "vanceism7" <vanceism7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.{qtwebengine, qtwebkit}: fix -Wno-class-memaccess warning for clang
-Date: Mon, 07 Oct 2019 00:00:28 +0000
-Message-ID: <70544.rc331817827@nixpkgs.nixlore.dev>
-In-Reply-To: <70544.rc331817327@nixpkgs.nixlore.dev>
-References: <70544@nixpkgs.nixlore.dev> <70544.rc331817327@nixpkgs.nixlore.dev>
+Subject: Hibernate acts the same as shut down
+Date: Mon, 07 Oct 2019 00:00:51 +0000
+Message-ID: <70548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70544#discussion_r331817827
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70548
+X-GitHub-Login: vanceism7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/modules/qtwebkit.nix b/pkgs/development/libraries/qt-5/modules/qtwebkit.nix
-> @@ -54,9 +54,9 @@ qtModule {
->      [
->        # with gcc7 this warning blows the log over Hydra's limit
->        "-Wno-expansion-to-defined"
+**Describe the bug**
+Hibernating my computer seems to act the same as shutting down. It goes through the process like its going to hibernate, but upon turning back on the computer, it just goes through a standard startup sequence as if I had just selected the `shut down` option
 
-To clarify my phrasing/use of "ignore" - with GCC it's the default to ignore non-existent warning options. With clang it's afaik not. There is `-Wno-unknown-warning-option` for that, which we don't use as far as I can tell.
+**To Reproduce**
+Just using the xfce whisker menu, I click `log out` -> `hibernate`
+
+**Expected behavior**
+The computer hibernates and resumes where I left off when I turn it back on
+
+**Additional context**
+I don't think its my computer itself that is the problem, I moved over from arch linux (manjaro) and hibernate worked fine on there.
+
+**Metadata**
+ - Laptop Make/Model: `Acer Aspire E 15 (E5-573-5653)`
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.75, NixOS, 19.03.173547.2c61951df92 (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+I do have a swap partition (not sure if that matters but I saw swap mentioned in other issues relating to hibernate). 
+Also, my main hdd is a solid state drive
+
+Thanks!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/70548
