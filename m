@@ -1,18 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-unstable is blocked by failing ova test (8 days and counting)
-Date: Mon, 07 Oct 2019 15:30:17 +0000
-Message-ID: <70442.c539069752@nixpkgs.nixlore.dev>
-In-Reply-To: <70442@nixpkgs.nixlore.dev>
-References: <70442@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ocsigen=5Fserver:_2.11.0_?= =?utf-8?q?=E2=86=92_2.15.0;_ocamlPackages.ssl:_0.5.5_=E2=86=92_0.5.9?=
+Date: Mon, 07 Oct 2019 15:50:22 +0000
+Message-ID: <70504.c539079421@nixpkgs.nixlore.dev>
+In-Reply-To: <70504@nixpkgs.nixlore.dev>
+References: <70504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70442#issuecomment-539069752
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70504#issuecomment-539079421
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/70027 has been merged but has since been reverted by @edolstra.
-
-See https://github.com/NixOS/nixpkgs/commit/39c0e489d3e3e56ae848075bb6b2257176d48d32.
-Guess https://github.com/NixOS/nixpkgs/commit/930ac600d2b3f18fcfd41c387835332cfb480462 needs more work.
+@GrahamcOfBorg build ocamlPackages.cohttp-lwt-unix trv opa
