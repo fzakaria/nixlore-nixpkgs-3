@@ -1,15 +1,24 @@
-From: "samdoshi" <samdoshi@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Squeezelite updates and refactor
-Date: Mon, 07 Oct 2019 18:14:34 +0000
-Message-ID: <70637.c539138330@nixpkgs.nixlore.dev>
-In-Reply-To: <70637@nixpkgs.nixlore.dev>
-References: <70637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] criterion: init at version 2.3.3
+Date: Mon, 07 Oct 2019 18:14:58 +0000
+Message-ID: <70609.rc332164217@nixpkgs.nixlore.dev>
+In-Reply-To: <70609.rc332133859@nixpkgs.nixlore.dev>
+References: <70609@nixpkgs.nixlore.dev> <70609.rc332133859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70637#issuecomment-539138330
-X-GitHub-Login: samdoshi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70609#discussion_r332164217
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @jonringer  for the feedback, I've implemeneted your changes and fixed the issue with `meta.license` too.
+> diff --git a/pkgs/development/libraries/boxfort/default.nix b/pkgs/development/libraries/boxfort/default.nix
+> @@ -0,0 +1,39 @@
+> +{ stdenv, coreutils, fetchFromGitHub, cmake, meson, ninja, pkg-config, python3, git }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "boxfort-unstable";
+> +  version = "2019-09-19";
+
+@aanderse The thing is `unstable` ends up in `name` anyway when it gets split.
+ref https://github.com/NixOS/nixpkgs/issues/68531#issuecomment-533760929
