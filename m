@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make-disk-image: replace nixos-install by nix-env calls
-Date: Mon, 07 Oct 2019 08:16:51 +0000
-Message-ID: <70027.merged.1570436211@nixpkgs.nixlore.dev>
-In-Reply-To: <70027@nixpkgs.nixlore.dev>
-References: <70027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] anydesk: 4.0.1 -> 5.1.2
+Date: Mon, 07 Oct 2019 13:52:41 +0000
+Message-ID: <69712.merged.1570456361@nixpkgs.nixlore.dev>
+In-Reply-To: <69712@nixpkgs.nixlore.dev>
+References: <69712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70027
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69712
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11e0b8465c747bcfca47249c803d4fc0fd25ad57.
+Merged into master as 520a658b26e169d43caad9d488eb3dd4576e80d9.
