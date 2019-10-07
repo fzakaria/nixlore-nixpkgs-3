@@ -1,15 +1,15 @@
-From: "acairncross" <acairncross@users.noreply.github.com>
+From: "dingxiangfei2009" <dingxiangfei2009@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] monosat: Fix Linux build
-Date: Thu, 03 Oct 2019 22:31:55 +0000
-Message-ID: <63827.c538154347@nixpkgs.nixlore.dev>
-In-Reply-To: <63827@nixpkgs.nixlore.dev>
-References: <63827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alsa-firmware: enable cross compilation
+Date: Mon, 07 Oct 2019 08:21:42 +0000
+Message-ID: <63866.c538890775@nixpkgs.nixlore.dev>
+In-Reply-To: <63866@nixpkgs.nixlore.dev>
+References: <63866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63827#issuecomment-538154347
-X-GitHub-Login: acairncross
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63866#issuecomment-538890775
+X-GitHub-Login: dingxiangfei2009
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think that's straightforward to do. I think there would need to be changes made upstream to provide separate shared/static builds. I've made an issue on the monosat repo asking about this.
+@JohnAZoidberg @matthewbauer Okay, I think I need to update this PR to the latest master (?) to keep it fresh, but should I rebase or merge?
