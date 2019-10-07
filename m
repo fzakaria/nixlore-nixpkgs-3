@@ -1,35 +1,47 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] 19.09 zhf mark broken
-Date: Mon, 07 Oct 2019 15:44:23 +0000
-Message-ID: <70645@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.supervisor: fix tests
+Date: Mon, 07 Oct 2019 15:44:24 +0000
+Message-ID: <70645.patch.372c3d82f7f9@nixpkgs.nixlore.dev>
+In-Reply-To: <70645@nixpkgs.nixlore.dev>
+References: <70645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70645/commits/372c3d82f7f9e297ec4fe72708069eafeb6b3abb
 X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+(cherry picked from commit 5d761d985b1032212b3c4c18820cc67236059b68)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70645
-base-commit: 949395239d0dae40eebaf686f9cacfcc6a0bc9b1
+ .../development/python-modules/supervisor/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/supervisor/default.nix b/pkgs/development/python-modules/supervisor/default.nix
+index e7bbb57cedcc..18ab5bca7ea9 100644
+--- a/pkgs/development/python-modules/supervisor/default.nix
++++ b/pkgs/development/python-modules/supervisor/default.nix
+@@ -1,6 +1,7 @@
+-{ lib, buildPythonPackage, isPy3k, fetchPypi
++{ stdenv, lib, buildPythonPackage, isPy3k, fetchPypi
+ , mock
+ , meld3
++, pytest
+ , setuptools
+ }:
+ 
+@@ -13,7 +14,13 @@ buildPythonPackage rec {
+     sha256 = "02pindhq84hb9a7ykyaqw8i2iqb21h69lpmclyqh7fm1446rji4n";
+   };
+ 
+-  checkInputs = [ mock ];
++  # wants to write to /tmp/foo which is likely already owned by another
++  # nixbld user on hydra
++  doCheck = !stdenv.isDarwin;
++  checkInputs = [ mock pytest ];
++  checkPhase = ''
++    pytest
++  '';
+ 
+   propagatedBuildInputs = [ meld3 setuptools ];
+ 
