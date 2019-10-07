@@ -1,24 +1,21 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "vanceism7" <vanceism7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] essentia: init at 2.1_beta5
-Date: Mon, 07 Oct 2019 03:29:27 +0000
-Message-ID: <70389.rc331836049@nixpkgs.nixlore.dev>
-In-Reply-To: <70389@nixpkgs.nixlore.dev>
-References: <70389@nixpkgs.nixlore.dev>
+Subject: Re: Hibernate acts the same as shut down
+Date: Mon, 07 Oct 2019 03:45:25 +0000
+Message-ID: <70548.c538829179@nixpkgs.nixlore.dev>
+In-Reply-To: <70548@nixpkgs.nixlore.dev>
+References: <70548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70389#discussion_r331836049
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70548#issuecomment-538829179
+X-GitHub-Login: vanceism7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/essentia/default.nix b/pkgs/development/libraries/essentia/default.nix
-> @@ -40,6 +41,8 @@ stdenv.mkDerivation rec {
->    };
->    patches = [
->      (fetchpatch {
-> +      # Make waf use ${PREFIX} to install examples - otherwise, our build fail
-
-```suggestion
-      # Make waf use ${PREFIX} to install examples - otherwise, our build fails
+The output for the first command is this:
 ```
+method return time=1570419833.287655 sender=:1.10 -> destination=:1.51 serial=93 reply_serial=2
+   string "yes"
+```
+
+The second command seems to be going through the motions of hibernate (similar to the whisker menu), but turning back on is still going through a regular start up sequence
