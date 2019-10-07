@@ -1,22 +1,22 @@
 From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] 19.09 zhf mark broken
-Date: Mon, 07 Oct 2019 16:31:30 +0000
-Message-ID: <70645.rc332117628@nixpkgs.nixlore.dev>
-In-Reply-To: <70645.rc332101019@nixpkgs.nixlore.dev>
-References: <70645@nixpkgs.nixlore.dev> <70645.rc332101019@nixpkgs.nixlore.dev>
+Date: Mon, 07 Oct 2019 16:32:53 +0000
+Message-ID: <70645.rc332118229@nixpkgs.nixlore.dev>
+In-Reply-To: <70645.rc332099755@nixpkgs.nixlore.dev>
+References: <70645@nixpkgs.nixlore.dev> <70645.rc332099755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70645#discussion_r332117628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70645#discussion_r332118229
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/supervisor/default.nix b/pkgs/development/python-modules/supervisor/default.nix
-> @@ -22,5 +22,6 @@ buildPythonPackage rec {
->      homepage = http://supervisord.org/;
->      license = licenses.free; # http://www.repoze.org/LICENSE.txt
->      maintainers = with maintainers; [ zimbatm ];
-> +    broken = true;
+> diff --git a/pkgs/applications/networking/znc/modules.nix b/pkgs/applications/networking/znc/modules.nix
+> @@ -94,6 +94,7 @@ in {
+>        description = "ZNC FiSH module";
+>        homepage = https://github.com/dctrwatson/znc-fish;
+>        maintainers = [ stdenv.lib.maintainers.offline ];
+> +      broken = true;
 
-We'll backport it on this branch
+Thanks, removed this broken-marking :)
