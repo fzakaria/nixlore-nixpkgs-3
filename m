@@ -1,27 +1,25 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go-shadowsocks2: init at 0.0.11
-Date: Sun, 06 Oct 2019 09:20:29 +0000
-Message-ID: <67516.rc331778987@nixpkgs.nixlore.dev>
-In-Reply-To: <67516.rc326806490@nixpkgs.nixlore.dev>
-References: <67516@nixpkgs.nixlore.dev> <67516.rc326806490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] machinectl compliant NixOS installation
+Date: Mon, 07 Oct 2019 15:58:02 +0000
+Message-ID: <67232.rc332101768@nixpkgs.nixlore.dev>
+In-Reply-To: <67232.rc321122867@nixpkgs.nixlore.dev>
+References: <67232@nixpkgs.nixlore.dev> <67232.rc321122867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67516#discussion_r331778987
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67232#discussion_r332101768
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/go-shadowsocks2.nix b/nixos/modules/services/networking/go-shadowsocks2.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  config = mkIf cfg.enable {
-> +    systemd.services.go-shadowsocks2-server = {
-> +      description = "go-shadowsocks2 server";
-> +
-> +      after = [ "network.target" ];
-> +      wantedBy = [ "multi-user.target" ];
-> +
-> +      serviceConfig.ExecStart = "${pkgs.go-shadowsocks2}/bin/go-shadowsocks2 -s '${cfg.listenAddress}'";
+> diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
+> @@ -132,8 +132,9 @@ if [[ -z $noBootLoader ]]; then
+>      echo "installing the boot loader..."
+>      # Grub needs an mtab.
+>      ln -sfn /proc/mounts $mountPoint/etc/mtab
+> -    NIXOS_INSTALL_BOOTLOADER=1 nixos-enter --root "$mountPoint" -- /run/current-system/bin/switch-to-configuration boot
+> +    export NIXOS_INSTALL_BOOTLOADER=1
+>  fi
+> +nixos-enter --root "$mountPoint" -- /run/current-system/bin/switch-to-configuration boot
 
-Thanks. I have updated the PR.
+Hm, why not simply *not* pass the `--no-bootloader` flag? Seems to me that you *do* want to install the boot loader (i.e. the creation of `/sbin/init`) here.
