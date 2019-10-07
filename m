@@ -1,49 +1,38 @@
-From: "makefu" <github@syntax-fehler.de>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.nixpkgs-pytools: 1.0.1 -> 1.3.0
-Date: Mon, 07 Oct 2019 18:37:22 +0000
-Message-ID: <70661.patch.681e63ab978e@nixpkgs.nixlore.dev>
-In-Reply-To: <70661@nixpkgs.nixlore.dev>
-References: <70661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gtkd: 3.8.5 -> 3.9.0
+Date: Mon, 07 Oct 2019 18:41:49 +0000
+Message-ID: <70662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70661/commits/681e63ab978e43767ec1a6dac4dde763f2035b91
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70662
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nixpkgs-pytools/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Fixes https://github.com/NixOS/nixpkgs/pull/65087.
+The issue there with tilix not building was because of the .pc's not being installed.
+And that's been fixed in https://github.com/gtkd-developers/GtkD/commit/a9db09117ab27127ca4c3b8d2f308fae483a9199.
 
-diff --git a/pkgs/development/python-modules/nixpkgs-pytools/default.nix b/pkgs/development/python-modules/nixpkgs-pytools/default.nix
-index 4a943e32d4c5..ebb8b7c70eb7 100644
---- a/pkgs/development/python-modules/nixpkgs-pytools/default.nix
-+++ b/pkgs/development/python-modules/nixpkgs-pytools/default.nix
-@@ -3,22 +3,24 @@
- , fetchPypi
- , jinja2
- , setuptools
-+, rope
- , isPy27
- }:
- 
- buildPythonPackage rec {
-   pname = "nixpkgs-pytools";
--  version = "1.0.1";
-+  version = "1.3.0";
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0796c6e95daeb3d7e61c9c53126d95ba6a48f84b995b12b60f45619caf28a574";
-+    sha256 = "11skcbi1lf9qcv9j5ikifb4pakhbbygqpcmv3390j7gxsa85cn19";
-   };
- 
-   propagatedBuildInputs = [
-     jinja2
-     setuptools
-+    rope
-   ];
- 
-   # tests require network ..
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70662
+base-commit: 37c22b9d308a2536eb8a3d07919fcc29ac9c7101
