@@ -1,17 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gromacs: 2019.3 -> 2019.4
-Date: Mon, 07 Oct 2019 10:39:59 +0000
-Message-ID: <70602.c538944638@nixpkgs.nixlore.dev>
-In-Reply-To: <70602@nixpkgs.nixlore.dev>
-References: <70602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asciidoctorj init at 2.1.0
+Date: Mon, 07 Oct 2019 10:47:57 +0000
+Message-ID: <70604.c538947827@nixpkgs.nixlore.dev>
+In-Reply-To: <70604@nixpkgs.nixlore.dev>
+References: <70604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70602#issuecomment-538944638
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70604#issuecomment-538947827
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build gromacsDouble 
-@GrahamcOfBorg build gromacsDoubleMpi
-@GrahamcOfBorg build gromacsMpi
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/66
