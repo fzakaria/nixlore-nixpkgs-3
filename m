@@ -1,36 +1,36 @@
-From: "Tobias Mayer" <tobim@fastmail.fm>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] pythonPackages.awkward: 0.12.12 -> 0.12.13
-Date: Mon, 07 Oct 2019 07:10:56 +0000
-Message-ID: <70584.patch.f39ea02e247e@nixpkgs.nixlore.dev>
-In-Reply-To: <70584@nixpkgs.nixlore.dev>
-References: <70584@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bat: update dependencies
+Date: Mon, 07 Oct 2019 07:17:44 +0000
+Message-ID: <70585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70584/commits/f39ea02e247e65c102e3486558ac1ced2bb24c4c
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70585
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/awkward/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Remove `zlib`, this is no longer a dependency as of at least 0.12.0.
 
-diff --git a/pkgs/development/python-modules/awkward/default.nix b/pkgs/development/python-modules/awkward/default.nix
-index b515892cfb00..a4d8acec540c 100644
---- a/pkgs/development/python-modules/awkward/default.nix
-+++ b/pkgs/development/python-modules/awkward/default.nix
-@@ -11,11 +11,11 @@
- 
- buildPythonPackage rec {
-   pname = "awkward";
--  version = "0.12.12";
-+  version = "0.12.13";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "316abd04dd049d56567082670ae8800c265dc3f06b699cf2a953ea6aea7696ce";
-+    sha256 = "0jciasfmayk3xs8lprrdjd6brvy614yd2ngpgyzlszis5sa6nr18";
-   };
- 
-   nativeBuildInputs = [ pytestrunner ];
+While we're at it, switch to using `installShellFiles` to install the manpage/completion.
+
+###### Motivation for this change
+https://github.com/sharkdp/bat/pull/678 removed the instructions saying bat required `cmake` and `zlib`. We already dropped the `cmake` requirement earlier but were still declaring the `zlib` dependency.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70585
+base-commit: dd370355807aa965ca41b114afadbc6faad2fb17
