@@ -1,17 +1,28 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc modules: use specific commit to fetch patches
-Date: Mon, 07 Oct 2019 08:08:03 +0000
-Message-ID: <70546.c538885854@nixpkgs.nixlore.dev>
-In-Reply-To: <70546@nixpkgs.nixlore.dev>
-References: <70546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zncModules.fish: fix build
+Date: Mon, 07 Oct 2019 08:18:35 +0000
+Message-ID: <70510.r297963729@nixpkgs.nixlore.dev>
+In-Reply-To: <70510@nixpkgs.nixlore.dev>
+References: <70510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70546#issuecomment-538885854
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70510#pullrequestreview-297963729
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please target these kind of changes to the `haskell-updates` branch. Oftentimes, that branch has various updates and if you bypass it, committing directly to `master`, then you'll create merge conflicts for `haskell-updates`, which in turn breaks the automatic tooling that's partially responsible for maintaining those updates.
+Approved.
 
-Also, when patches from head.hackage disappear, then the reason is that they have become *unnecessary*, i.e. because a new version of the package in question has come out. The right response in that situation is to drop the override from Nixpkgs enturely and to use the proper solution, like, update the version of the package that didn't work before.
+`nix-review` passes on NixOS
+diff LGTM
+fixes broken build on master
+
+```
+[3 built, 1 copied (8.4 MiB), 1.7 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/70510
+1 package were build:
+zncModules.fish
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
