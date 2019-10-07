@@ -1,37 +1,40 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "Norbert Melzer" <nmelzer@nobbz.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] exercism: 3.0.11 -> 3.0.12
-Date: Mon, 07 Oct 2019 11:51:42 +0000
-Message-ID: <70616@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] exercism: 3.0.11 -> 3.0.12
+Date: Mon, 07 Oct 2019 11:51:43 +0000
+Message-ID: <70616.patch.83ad5dbd82cc@nixpkgs.nixlore.dev>
+In-Reply-To: <70616@nixpkgs.nixlore.dev>
+References: <70616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70616/commits/83ad5dbd82cc82a72d9bb9ef4c0939eba594c749
 X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-A new version has been released a while ago: https://github.com/exercism/cli/tree/v3.0.12
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @rbasso
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70616
-base-commit: 90344d0d601f356d2073af8bd23b8bcf59baf8d6
+ pkgs/applications/misc/exercism/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/exercism/default.nix b/pkgs/applications/misc/exercism/default.nix
+index 6d04cef76ce7..590e4cdc4cba 100644
+--- a/pkgs/applications/misc/exercism/default.nix
++++ b/pkgs/applications/misc/exercism/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   pname = "exercism";
+-  version = "3.0.11";
++  version = "3.0.12";
+ 
+   goPackagePath = "github.com/exercism/cli";
+ 
+@@ -10,7 +10,7 @@ buildGoPackage rec {
+     owner  = "exercism";
+     repo   = "cli";
+     rev    = "v${version}";
+-    sha256 = "1wg23bvibsk6j4iqwyw35wl9plfwdqxiql81zci7r1x4d5cp26av";
++    sha256 = "1xvxcl7j5izx5lgmjd97zd28lg2sydwgbgn2cnisz5r0d27pj3ra";
+   };
+ 
+   goDeps = ./deps.nix;
