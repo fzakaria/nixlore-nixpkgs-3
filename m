@@ -1,76 +1,79 @@
 From: "TheSola10" <thesola10@bobile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] boxfort-unstable: init at verison 2019-09-19
-Date: Mon, 07 Oct 2019 11:13:35 +0000
-Message-ID: <70609.patch.5c35ad24ff46@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] criterion: init at verison 2.3.3
+Date: Mon, 07 Oct 2019 11:13:36 +0000
+Message-ID: <70609.patch.d166cdd0a163@nixpkgs.nixlore.dev>
 In-Reply-To: <70609@nixpkgs.nixlore.dev>
 References: <70609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70609/commits/5c35ad24ff466ff6b6ca41ac2497475fbd993699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70609/commits/d166cdd0a16322abe5e6c5135a4ff56e4523a579
 X-GitHub-Login: Thesola10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/boxfort/default.nix | 38 +++++++++++++++++++
+ .../libraries/criterion/default.nix           | 41 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/libraries/boxfort/default.nix
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/libraries/criterion/default.nix
 
-diff --git a/pkgs/development/libraries/boxfort/default.nix b/pkgs/development/libraries/boxfort/default.nix
+diff --git a/pkgs/development/libraries/criterion/default.nix b/pkgs/development/libraries/criterion/default.nix
 new file mode 100644
-index 000000000000..e47e15a9718c
+index 000000000000..3e8365552fd9
 --- /dev/null
-+++ b/pkgs/development/libraries/boxfort/default.nix
-@@ -0,0 +1,38 @@
-+{ stdenv, coreutils, fetchFromGitHub, cmake, meson, ninja, pkg-config, python3, git }:
++++ b/pkgs/development/libraries/criterion/default.nix
+@@ -0,0 +1,41 @@
++{ stdenv, fetchFromGitHub, cmake, pkg-config, boxfort, libcsptr, dyncall, nanomsg }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "boxfort-unstable";
-+  version = "2019-09-19";
++  pname = "criterion";
++  version = "2.3.3";
 +
 +  src = fetchFromGitHub
 +    { owner = "Snaipe";
-+      repo  = "BoxFort";
-+      rev   = "38fe63046fbabcae34ebc2ee9867d990ac28c4c5";
-+      sha256 = "03zy982d1frpk9fr4hbp1ql1ah06s0v6dy7a56d1zl3jjjljhrhn";
++      repo = "Criterion";
++      rev = "v${version}";
++      fetchSubmodules = true;
++      sha256 = "0y1ay8is54k3y82vagdy0jsa3nfkczpvnqfcjm5n9iarayaxaq8p";
 +    };
 +
 +  buildInputs =
-+    [ coreutils
-+      python3
++    [ boxfort
++      libcsptr
++      dyncall
++      nanomsg
 +    ];
 +
 +  nativeBuildInputs =
-+    [ meson
-+      ninja
-+      cmake
++    [ cmake
 +      pkg-config
-+      git
 +    ];
 +
-+  prePatch = ''
-+    patchShebangs ci/isdir.py
++  # CMake needs a little help to find BoxFort and pkg-config
++  preConfigure = ''
++    mkdir -p .third-party
++    ln -s ${boxfort} .third-party/boxfort
++    ln -s ${pkg-config} .third-party/pkg-config
 +  '';
 +
 +  meta = with stdenv.lib;
-+    { description = "Convenient & cross-platform sandboxing C library";
-+      homepage    = "https://github.com/Snaipe/BoxFort";
++    { description = "A cross-platform C and C++ unit testing framework for the 21st century.";
++      homepage    = "https://criterion.readthedocs.io";
 +      license     = licenses.mit;
 +      platforms   = platforms.all;
 +      maintainers = with maintainers; [ thesola10 ];
 +    };
-+}
++  }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 67a338e5a793..7da14d4da980 100644
+index 7da14d4da980..0eb9fff34b8b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -797,6 +797,8 @@ in
+@@ -799,6 +799,8 @@ in
  
-   crumbs = callPackage ../applications/misc/crumbs { };
+   boxfort = callPackage ../development/libraries/boxfort { };
  
-+  boxfort = callPackage ../development/libraries/boxfort { };
++  criterion = callPackage ../development/libraries/criterion { };
 +
    crc32c = callPackage ../development/libraries/crc32c { };
  
