@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zero Hydra Failures: 19.09 edition
-Date: Sun, 06 Oct 2019 20:46:44 +0000
-Message-ID: <68361.c538786458@nixpkgs.nixlore.dev>
-In-Reply-To: <68361@nixpkgs.nixlore.dev>
-References: <68361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openxray: init at 510
+Date: Mon, 07 Oct 2019 03:25:48 +0000
+Message-ID: <68440.c538826771@nixpkgs.nixlore.dev>
+In-Reply-To: <68440@nixpkgs.nixlore.dev>
+References: <68440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68361#issuecomment-538786458
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68440#issuecomment-538826771
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Eval report for 1547105](https://gist.github.com/076ad979cd92fb74e353c1b26b14a705)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/stalker-call-of-pripyat-game-for-nixos/4271/1
