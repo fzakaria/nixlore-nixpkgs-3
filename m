@@ -1,16 +1,27 @@
-From: "cko" <cko@users.noreply.github.com>
+From: "Thesola10" <Thesola10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite: 3.28.0 -> 3.30.0, sqlite-analyzer: 3.28.0 -> 3.30.0, resolves #70127 and #68583
-Date: Mon, 07 Oct 2019 13:23:17 +0000
-Message-ID: <70593.c539008513@nixpkgs.nixlore.dev>
-In-Reply-To: <70593@nixpkgs.nixlore.dev>
-References: <70593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] criterion: init at version 2.3.3
+Date: Mon, 07 Oct 2019 13:26:04 +0000
+Message-ID: <70609.rc332016138@nixpkgs.nixlore.dev>
+In-Reply-To: <70609.rc332006317@nixpkgs.nixlore.dev>
+References: <70609@nixpkgs.nixlore.dev> <70609.rc332006317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70593#issuecomment-539008513
-X-GitHub-Login: cko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70609#discussion_r332016138
+X-GitHub-Login: Thesola10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no idea what the failing checks mean. I assume it's just a hickup.
-Can someone manually trigger the build again? (I think, I don't have the required permissions)
+> diff --git a/pkgs/development/libraries/criterion/default.nix b/pkgs/development/libraries/criterion/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  src = fetchgit
+> +    { url = "git://github.com/Snaipe/Criterion";
+> +      rev = "v${version}";
+> +      fetchSubmodules = true;
+> +      sha256 = "0y1ay8is54k3y82vagdy0jsa3nfkczpvnqfcjm5n9iarayaxaq8p";
+> +    };
+> +
+> +  buildInputs =
+
+Fixed
