@@ -1,34 +1,41 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] 19.09 notes: document timesyncd issue
-Date: Mon, 07 Oct 2019 14:19:21 +0000
-Message-ID: <70630@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] 19.09 notes: document timesyncd issue
+Date: Mon, 07 Oct 2019 14:19:22 +0000
+Message-ID: <70630.patch.3dbcaf5620c6@nixpkgs.nixlore.dev>
+In-Reply-To: <70630@nixpkgs.nixlore.dev>
+References: <70630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70630/commits/3dbcaf5620c678fb69d5ca604e5d1cdac7a1e10c
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 See #64922.
-
-cc @disassembler
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70630
-base-commit: 2b05a35e08a4ff732f037b67ade05c063ef0c5ce
+ nixos/doc/manual/release-notes/rl-1909.xml | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
+index 6b2488a6a8db..a33027bdbd19 100644
+--- a/nixos/doc/manual/release-notes/rl-1909.xml
++++ b/nixos/doc/manual/release-notes/rl-1909.xml
+@@ -530,6 +530,17 @@
+       The <literal>nodejs-11_x</literal> package has been removed as it's EOLed by upstream.
+      </para>
+    </listitem>
++   <listitem>
++     <para>
++       Because of the systemd upgrade,
++       <application>systemd-timesyncd</application> will no longer work if
++       <option>system.stateVersion</option> is not set correctly. When
++       upgrading from NixOS 19.03, please make sure that
++       <option>system.stateVersion</option> is set to
++       <literal>"19.03"</literal>, or lower if the installation dates back to an
++       earlier version of NixOS.
++     </para>
++   </listitem>
+   </itemizedlist>
+  </section>
+ 
