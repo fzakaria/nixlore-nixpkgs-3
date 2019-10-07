@@ -1,64 +1,37 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxl: 3.8.4 -> 3.8.5
-Date: Mon, 07 Oct 2019 15:24:48 +0000
-Message-ID: <70636.r298213012@nixpkgs.nixlore.dev>
-In-Reply-To: <70636@nixpkgs.nixlore.dev>
-References: <70636@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kakounePlugins: fix license names
+Date: Mon, 07 Oct 2019 15:27:27 +0000
+Message-ID: <70644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70636#pullrequestreview-298213012
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70644
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-`nix-review` passes on NixOS
-diff LGTM
-outputs are the same as master. (even though they seem weird)
+The license names seemed to be incorrect according to the upstream repos.
 
-```
-warning: ignoring the user-specified setting 'sandbox', because it is a restricted setting and you are not a trusted user
-https://github.com/NixOS/nixpkgs/pull/70636
-1 package were build:
-libxl
-```
-```
-$ tree ./result
-./result
-├── include_c
-│   ├── AutoFilterA.h
-│   ├── AutoFilterW.h
-│   ├── BookA.h
-│   ├── BookW.h
-│   ├── enum.h
-│   ├── FilterColumnA.h
-│   ├── FilterColumnW.h
-│   ├── FontA.h
-│   ├── FontW.h
-│   ├── FormatA.h
-│   ├── FormatW.h
-│   ├── handle.h
-│   ├── libxl.h
-│   ├── setup.h
-│   ├── SheetA.h
-│   └── SheetW.h
-├── include_cpp
-│   ├── enum.h
-│   ├── IAutoFilterT.h
-│   ├── IBookT.h
-│   ├── IFilterColumnT.h
-│   ├── IFontT.h
-│   ├── IFormatT.h
-│   ├── ISheetT.h
-│   ├── libxl.h
-│   └── setup.h
-├── lib
-│   └── libxl.so
-└── license.txt
+###### Things done
 
-3 directories, 27 files
-```
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+###### Notify maintainers
+
+cc @nrdxp
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70644
+base-commit: 92ca20ef531a79d53f96767efe4bb999dc82e9f7
