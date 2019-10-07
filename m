@@ -1,15 +1,16 @@
-From: "mtetreault" <mtetreault@users.noreply.github.com>
+From: "groodt" <groodt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] breeze-plymouth: allow usage of custom logo
-Date: Mon, 07 Oct 2019 17:33:53 +0000
-Message-ID: <69357.c539121797@nixpkgs.nixlore.dev>
-In-Reply-To: <69357@nixpkgs.nixlore.dev>
-References: <69357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] argo: 2.2.1 -> 2.3.0
+Date: Mon, 07 Oct 2019 22:20:20 +0000
+Message-ID: <69139.c539228688@nixpkgs.nixlore.dev>
+In-Reply-To: <69139@nixpkgs.nixlore.dev>
+References: <69139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69357#issuecomment-539121797
-X-GitHub-Login: mtetreault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69139#issuecomment-539228688
+X-GitHub-Login: groodt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ttuegel: I rebased the pull request onto `master` as requested
+argo 2.4.0 has been released and it fixes the build issue. nixpkgs bump here:
+https://github.com/NixOS/nixpkgs/pull/70672
