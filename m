@@ -1,15 +1,17 @@
-From: "Thesola10" <Thesola10@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] criterion: init at version 2.3.3
-Date: Mon, 07 Oct 2019 12:43:54 +0000
-Message-ID: <70609.c538992001@nixpkgs.nixlore.dev>
-In-Reply-To: <70609@nixpkgs.nixlore.dev>
-References: <70609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodelife: 0.8.3.93 -> 0.8.5.99
+Date: Mon, 07 Oct 2019 12:45:07 +0000
+Message-ID: <70617.r298098665@nixpkgs.nixlore.dev>
+In-Reply-To: <70617@nixpkgs.nixlore.dev>
+References: <70617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70609#issuecomment-538992001
-X-GitHub-Login: Thesola10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70617#pullrequestreview-298098665
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hope this is not a duplicate to #44911
+Approved.
+
+Reviewed-by: prusnak <prusnak@users.noreply.github.com>
