@@ -1,33 +1,17 @@
-From: "Thiago Areias" <thiago.areias@booking.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mantainer: add santiagoalvarez
-Date: Mon, 07 Oct 2019 10:36:59 +0000
-Message-ID: <70607.patch.6003089ee391@nixpkgs.nixlore.dev>
-In-Reply-To: <70607@nixpkgs.nixlore.dev>
-References: <70607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gromacs: 2019.3 -> 2019.4
+Date: Mon, 07 Oct 2019 10:39:59 +0000
+Message-ID: <70602.c538944638@nixpkgs.nixlore.dev>
+In-Reply-To: <70602@nixpkgs.nixlore.dev>
+References: <70602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70607/commits/6003089ee391a20545cfd4a46b2de9e6dfbc0538
-X-GitHub-Login: santiagoalvarez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70602#issuecomment-538944638
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 02ebefa1a0fa..a0e821568bd4 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7275,4 +7275,10 @@
-     githubId = 1986844;
-     name = "Daniel Wheeler";
-   };
-+  santiagoalvarez = {
-+    email = "kblo.thiago@gmail.com";
-+    github = "santiagoalvarez";
-+    githubId = 96600;
-+    name = "Thiago Areias";
-+  };
- }
+@GrahamcOfBorg build gromacsDouble 
+@GrahamcOfBorg build gromacsDoubleMpi
+@GrahamcOfBorg build gromacsMpi
