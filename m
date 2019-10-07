@@ -1,46 +1,18 @@
-From: "Pierre Bourdon" <delroth@gmail.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zziplib: apply patches for CVE-2018-16548
-Date: Mon, 07 Oct 2019 02:28:02 +0000
-Message-ID: <70560.patch.3472f1ac0053@nixpkgs.nixlore.dev>
-In-Reply-To: <70560@nixpkgs.nixlore.dev>
-References: <70560@nixpkgs.nixlore.dev>
+Subject: Add NixOS test for Gnome Flashback
+Date: Mon, 07 Oct 2019 02:37:29 +0000
+Message-ID: <70561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70560/commits/3472f1ac0053e2c24796a538243c6bddc87441dc
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70561
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit aa74d076c973edcfeb4e0953894475cc6f164829)
----
- pkgs/development/libraries/zziplib/default.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+**Describe the bug**
+Admittedly, I don't believe I ever tested the session when working on https://github.com/NixOS/nixpkgs/pull/68608.
+Then I realized our base testing lacks any coverage for this particular session, and we should be testing this.
 
-diff --git a/pkgs/development/libraries/zziplib/default.nix b/pkgs/development/libraries/zziplib/default.nix
-index 8b199d3e89a2..74bfeb09c0d3 100644
---- a/pkgs/development/libraries/zziplib/default.nix
-+++ b/pkgs/development/libraries/zziplib/default.nix
-@@ -15,6 +15,22 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/gdraheim/zziplib/commit/f609ae8971f3c0ce6.diff";
-       sha256 = "0jhiz4fgr93wzh6q03avn95b2nsf6402jaki6hxirxyhs5v9ahry";
-     })
-+
-+    (fetchpatch {
-+      name = "CVE-2018-16548-part1.patch";
-+      url = "https://github.com/gdraheim/zziplib/commit/9411bde3e4a70a81ff3ffd256b71927b2d90dcbb.patch";
-+      sha256 = "0cy8i182zbvcqzs5z2j13d5sl7hbh59pkgw4xkyg5yz739q4fp9b";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2018-16548-part2.patch";
-+      url = "https://github.com/gdraheim/zziplib/commit/d2e5d5c53212e54a97ad64b793a4389193fec687.patch";
-+      sha256 = "153wd4vab8xqj9avcpx8g2zw9qsp9nkaqi7yc65pz3r7xfcxwdla";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2018-16548-part3.patch";
-+      url = "https://github.com/gdraheim/zziplib/commit/0e1dadb05c1473b9df2d7b8f298dab801778ef99.patch";
-+      sha256 = "0fs6dns8l7dz5a900397g8b7x62z72b0pbpdmwk1hnx6vb7z5rz5";
-+    })
-   ];
-   postPatch = ''
-     sed -i -e s,--export-dynamic,, configure
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/70561
