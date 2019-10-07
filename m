@@ -1,31 +1,37 @@
-From: "Kirill Strukov" <stkirik@mail.ru>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fix sha
-Date: Mon, 07 Oct 2019 11:45:23 +0000
-Message-ID: <70615.patch.2742abcf4287@nixpkgs.nixlore.dev>
-In-Reply-To: <70615@nixpkgs.nixlore.dev>
-References: <70615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exercism: 3.0.11 -> 3.0.12
+Date: Mon, 07 Oct 2019 11:51:42 +0000
+Message-ID: <70616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70615/commits/2742abcf4287a326829fef6a01b9ca15b4a252cf
-X-GitHub-Login: novoxd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70616
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/act/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/admin/act/default.nix b/pkgs/tools/admin/act/default.nix
-index 8416f0609ece..faeb8a71d4b5 100644
---- a/pkgs/tools/admin/act/default.nix
-+++ b/pkgs/tools/admin/act/default.nix
-@@ -11,7 +11,7 @@ buildGoModule rec {
-     sha256 = "1y1bvk93dzsxwjakmgpb5qyy3lqng7cdabi64b555c1z6b42mf58";
-   };
- 
--  modSha256 = "0g7j9ysvsh7k8sg5nkxmkqnsa0xl824hynfg6cbmdydmb4lvv9rq";
-+  modSha256 = "1c8bx9jb14f70aihnjbzk1js110s9r4nkdfps27kphn65bw2pxn0";
- 
-   subPackages = [ "." ];
- 
+A new version has been released a while ago: https://github.com/exercism/cli/tree/v3.0.12
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @rbasso
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70616
+base-commit: 90344d0d601f356d2073af8bd23b8bcf59baf8d6
