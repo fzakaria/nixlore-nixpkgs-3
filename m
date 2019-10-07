@@ -1,17 +1,15 @@
-From: "dsg22" <dsg22@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transmission: Configurable download directory permissions
-Date: Mon, 07 Oct 2019 11:14:24 +0000
-Message-ID: <70542.c538957751@nixpkgs.nixlore.dev>
-In-Reply-To: <70542@nixpkgs.nixlore.dev>
-References: <70542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "perl-modules: do not create perllocal.pod, for determinism"
+Date: Mon, 07 Oct 2019 11:26:26 +0000
+Message-ID: <70317.merged.1570447586@nixpkgs.nixlore.dev>
+In-Reply-To: <70317@nixpkgs.nixlore.dev>
+References: <70317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70542#issuecomment-538957751
-X-GitHub-Login: dsg22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70317
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good points. Indeed, 700 should be enough. I also agree that making the permissions for download-dir and incomplete-dir configurable would be better.
-
-I'll have another go at this and update the PR later.
+Merged into staging as ff8ca925b1ff4d32f98ad78aa1d727b23275c4cb.
