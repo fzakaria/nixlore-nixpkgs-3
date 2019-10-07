@@ -1,41 +1,39 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] systemd: fix /sbin/modprobe usage in logind, nspawn@ service files
-Date: Mon, 07 Oct 2019 23:40:40 +0000
-Message-ID: <70683@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemd: fix /sbin/modprobe usage in logind, nspawn@ service files
+Date: Mon, 07 Oct 2019 23:40:41 +0000
+Message-ID: <70683.patch.87b46091bf92@nixpkgs.nixlore.dev>
+In-Reply-To: <70683@nixpkgs.nixlore.dev>
+References: <70683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70683/commits/87b46091bf92f71d0bf63efb041960f8a0d1df68
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Thoughts? Happened to notice in logs, and seems a broken path for
-modprobe couldn't possibly be desired :).
-
-If we want to disable this functionality then instead we should delete
-these lines instead of leaving them mentioning /sbin/modprobe
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70683
-base-commit: 37e7f09f654ddd579e43f93b10eaa5e31976c48f
+ pkgs/os-specific/linux/systemd/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 8c1dd904c3ba..1079d255c640 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -114,7 +114,7 @@ stdenv.mkDerivation {
+     export LC_ALL="en_US.UTF-8";
+     # FIXME: patch this in systemd properly (and send upstream).
+     # already fixed in f00929ad622c978f8ad83590a15a765b4beecac9: (u)mount
+-    for i in src/remount-fs/remount-fs.c src/core/mount.c src/core/swap.c src/fsck/fsck.c units/emergency.service.in units/rescue.service.in src/journal/cat.c src/shutdown/shutdown.c src/nspawn/nspawn.c src/shared/generator.c; do
++    for i in src/remount-fs/remount-fs.c src/core/mount.c src/core/swap.c src/fsck/fsck.c units/emergency.service.in units/rescue.service.in src/journal/cat.c src/shutdown/shutdown.c src/nspawn/nspawn.c src/shared/generator.c units/systemd-logind.service.in units/systemd-nspawn@.service.in; do
+       test -e $i
+       substituteInPlace $i \
+         --replace /usr/bin/getent ${getent}/bin/getent \
+@@ -124,6 +124,7 @@ stdenv.mkDerivation {
+         --replace /bin/echo ${coreutils}/bin/echo \
+         --replace /bin/cat ${coreutils}/bin/cat \
+         --replace /sbin/sulogin ${lib.getBin utillinux}/sbin/sulogin \
++        --replace /sbin/modprobe ${lib.getBin kmod}/sbin/modprobe \
+         --replace /usr/lib/systemd/systemd-fsck $out/lib/systemd/systemd-fsck \
+         --replace /bin/plymouth /run/current-system/sw/bin/plymouth # To avoid dependency
+     done
