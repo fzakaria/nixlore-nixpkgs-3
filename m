@@ -1,40 +1,42 @@
-From: "Ryan Fitzsimon" <ryanfitzsimon@outlook.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] packer: 1.4.1 -> 1.4.4
-Date: Mon, 07 Oct 2019 12:58:13 +0000
-Message-ID: <70623.patch.bc06b175e961@nixpkgs.nixlore.dev>
-In-Reply-To: <70623@nixpkgs.nixlore.dev>
-References: <70623@nixpkgs.nixlore.dev>
+Subject: Re: Experience trying to update nodePackages
+Date: Mon, 07 Oct 2019 13:00:29 +0000
+Message-ID: <70621.c538998669@nixpkgs.nixlore.dev>
+In-Reply-To: <70621@nixpkgs.nixlore.dev>
+References: <70621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70623/commits/bc06b175e96155ecdadc0ac00bf64ec82ff31a6d
-X-GitHub-Login: ryanfitzsimon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70621#issuecomment-538998669
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/packer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I finally managed to generate the set ! 
 
-diff --git a/pkgs/development/tools/packer/default.nix b/pkgs/development/tools/packer/default.nix
-index 9e0da00dd529..261ae318a620 100644
---- a/pkgs/development/tools/packer/default.nix
-+++ b/pkgs/development/tools/packer/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, buildGoPackage, fetchFromGitHub }:
- buildGoPackage rec {
-   pname = "packer";
--  version = "1.4.1";
-+  version = "1.4.4";
- 
-   goPackagePath = "github.com/hashicorp/packer";
- 
-@@ -11,7 +11,7 @@ buildGoPackage rec {
-     owner = "hashicorp";
-     repo = "packer";
-     rev = "v${version}";
--    sha256 = "13pj48pbhl47rwyi6gd6dhq9wq0z2h8kzjkahhqhf62dfssv35db";
-+    sha256 = "00il85qbj5yadm5l5bczv7awmaazn9k3v3i0wsd6dbwpjga6snw9";
-   };
- 
-   meta = with stdenv.lib; {
+I have the following error when trying to install "insect". I will try to fix it, posting just in case anyone had an idea 
+```
+xdg-basedir@2.0.0 /nix/store/2nx32z7yz18238z1aaq4zbrbnfywsvd7-node_insect-5.3.0/lib/node_modules/insect/node_modules/xdg-basedir
+os-homedir@1.0.2 /nix/store/2nx32z7yz18238z1aaq4zbrbnfywsvd7-node_insect-5.3.0/lib/node_modules/insect/node_modules/os-homedir
+   ...........] / postinstall: sill install executeActionsor for puK
+> insect@5.3.0 postinstall /nix/store/2nx32z7yz18238z1aaq4zbrbnfywsvd7-node_insect-5.3.0/lib/node_modules/insect
+> bower --allow-root install && npm run browserify && npm run copy
+
+sh: bower: command not found
+npm ERR! file sh
+npm ERR! code ELIFECYCLE
+npm ERR! errno ENOENT
+npm ERR! syscall spawn
+npm ERR! insect@5.3.0 postinstall: `bower --allow-root install && npm run browserify && npm run copy`
+npm ERR! spawn ENOENT
+npm ERR!
+npm ERR! Failed at the insect@5.3.0 postinstall script.
+npm ERR! This is probably not a problem with npm. There is likely additional logging output above.
+
+npm ERR! A complete log of this run can be found in:
+npm ERR!     /build/.npm/_logs/2019-10-07T12_56_52_498Z-debug.log
+
+note: keeping build directory '/tmp/nix-build-node_insect-5.3.0.drv-0'
+builder for '/nix/store/17rdl9rsb4i8lwhg85pzh0m12rncsyfj-node_insect-5.3.0.drv' failed with exit code 1
+error: build of '/nix/store/17rdl9rsb4i8lwhg85pzh0m12rncsyfj-node_insect-5.3.0.drv' failed
+```
