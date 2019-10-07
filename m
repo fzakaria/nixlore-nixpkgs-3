@@ -1,22 +1,15 @@
-From: "tmplt" <tmplt@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geant4: 10.4.1 -> 10.5.1
-Date: Mon, 07 Oct 2019 23:46:03 +0000
-Message-ID: <70535.rc332284373@nixpkgs.nixlore.dev>
-In-Reply-To: <70535.rc331808421@nixpkgs.nixlore.dev>
-References: <70535@nixpkgs.nixlore.dev> <70535.rc331808421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libpcap, tcpdump: 1.9.1 and 4.9.3 for many security fixes
+Date: Mon, 07 Oct 2019 23:46:45 +0000
+Message-ID: <70249.merged.1570492005@nixpkgs.nixlore.dev>
+In-Reply-To: <70249@nixpkgs.nixlore.dev>
+References: <70249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70535#discussion_r332284373
-X-GitHub-Login: tmplt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70249
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/physics/geant4/datasets.nix b/pkgs/development/libraries/physics/geant4/datasets.nix
-> @@ -27,6 +37,7 @@ let
->          homepage = "https://geant4.web.cern.ch/support/download";
->          license = licenses.g4sl;
->          platforms = platforms.all;
-> +        inherit priority;
-
-Alright, lgtm then.
+Merged into staging as 5935d5a45e53e8e3e53d34fd4e0edc76080f7e2c.
