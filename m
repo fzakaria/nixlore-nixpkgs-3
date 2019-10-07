@@ -1,17 +1,17 @@
-From: "elohmeier" <elohmeier@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drone: 1.3.1 -> 1.6.0
-Date: Mon, 07 Oct 2019 10:18:55 +0000
-Message-ID: <70539.r298029367@nixpkgs.nixlore.dev>
-In-Reply-To: <70539@nixpkgs.nixlore.dev>
-References: <70539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spring-boot: init at 2.1.9
+Date: Mon, 07 Oct 2019 10:47:56 +0000
+Message-ID: <70282.c538947818@nixpkgs.nixlore.dev>
+In-Reply-To: <70282@nixpkgs.nixlore.dev>
+References: <70282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70539#pullrequestreview-298029367
-X-GitHub-Login: elohmeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70282#issuecomment-538947818
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: elohmeier <elohmeier@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/66
