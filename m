@@ -1,13 +1,13 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] machinectl compliant NixOS installation
-Date: Mon, 07 Oct 2019 16:46:54 +0000
-Message-ID: <67232.rc332124617@nixpkgs.nixlore.dev>
+Date: Mon, 07 Oct 2019 17:23:18 +0000
+Message-ID: <67232.rc332140670@nixpkgs.nixlore.dev>
 In-Reply-To: <67232.rc321122867@nixpkgs.nixlore.dev>
 References: <67232@nixpkgs.nixlore.dev> <67232.rc321122867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67232#discussion_r332124617
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67232#discussion_r332140670
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 >  fi
 > +nixos-enter --root "$mountPoint" -- /run/current-system/bin/switch-to-configuration boot
 
-because a container machinectl _directory_ will not have a `/boot` partition, to which a bootloader is installed, but it will need an `/sbin/init` for it to be picked up by `systemd-nspawn --boot --directory <path-to-container>`
+`/boot` should be an implementation detail of certain boot loaders (namely GRUB and UEFI), but the `initScript` boot loader shouldn't require that.
