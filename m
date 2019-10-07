@@ -1,35 +1,34 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "Samuel Leathers" <samuel.leathers@iohk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Release 19.09 doc updates
-Date: Mon, 07 Oct 2019 14:32:30 +0000
-Message-ID: <70632@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] README: Update to 19.09
+Date: Mon, 07 Oct 2019 14:32:31 +0000
+Message-ID: <70632.patch.bdf4441d64e7@nixpkgs.nixlore.dev>
+In-Reply-To: <70632@nixpkgs.nixlore.dev>
+References: <70632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70632/commits/bdf4441d64e71dd1cd5f50729fb7112defcce6cc
 X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70632
-base-commit: 2b05a35e08a4ff732f037b67ade05c063ef0c5ce
+ README.md | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/README.md b/README.md
+index b34438e41a8f..49550f8fe7a9 100644
+--- a/README.md
++++ b/README.md
+@@ -44,9 +44,9 @@ Nixpkgs and NixOS are built and tested by our continuous integration
+ system, [Hydra](https://hydra.nixos.org/).
+ 
+ * [Continuous package builds for unstable/master](https://hydra.nixos.org/jobset/nixos/trunk-combined)
+-* [Continuous package builds for the NixOS 19.03 release](https://hydra.nixos.org/jobset/nixos/release-19.03)
++* [Continuous package builds for the NixOS 19.09 release](https://hydra.nixos.org/jobset/nixos/release-19.09)
+ * [Tests for unstable/master](https://hydra.nixos.org/job/nixos/trunk-combined/tested#tabs-constituents)
+-* [Tests for the NixOS 19.03 release](https://hydra.nixos.org/job/nixos/release-19.03/tested#tabs-constituents)
++* [Tests for the NixOS 19.09 release](https://hydra.nixos.org/job/nixos/release-19.09/tested#tabs-constituents)
+ 
+ Artifacts successfully built with Hydra are published to cache at
+ https://cache.nixos.org/. When successful build and test criteria are
