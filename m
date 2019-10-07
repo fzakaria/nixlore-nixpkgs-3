@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.09] unbound: 1.9.3 -> 1.9.4 (CVE-2019-16866)
-Date: Mon, 07 Oct 2019 15:59:42 +0000
-Message-ID: <70376.closed.1570463982@nixpkgs.nixlore.dev>
-In-Reply-To: <70376@nixpkgs.nixlore.dev>
-References: <70376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [19.03] unbound: 1.9.0 -> 1.9.4
+Date: Mon, 07 Oct 2019 16:02:25 +0000
+Message-ID: <70375.c539084929@nixpkgs.nixlore.dev>
+In-Reply-To: <70375@nixpkgs.nixlore.dev>
+References: <70375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70375#issuecomment-539084929
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The CVE was patched in bcc3c11, but feel free to do the bumps anyway, if you think that's better.  (But the patch would have to be removed.)
