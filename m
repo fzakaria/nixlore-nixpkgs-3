@@ -1,16 +1,19 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] arrow-cpp: 0.14.1 -> 0.15.0
-Date: Mon, 07 Oct 2019 22:29:46 +0000
-Message-ID: <70584.c539231319@nixpkgs.nixlore.dev>
-In-Reply-To: <70584@nixpkgs.nixlore.dev>
-References: <70584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ultrastar-creator/ultrastar-manager: wrapQtAppsHook
+Date: Mon, 07 Oct 2019 22:42:44 +0000
+Message-ID: <70673.r298451573@nixpkgs.nixlore.dev>
+In-Reply-To: <70673@nixpkgs.nixlore.dev>
+References: <70673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70584#issuecomment-539231319
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70673#pullrequestreview-298451573
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build arrow-cpp python27Packages.pyarrow python37Packages.pyarrow
-@GrahamcOfBorg build python27Packages.awkward python37Packages.awkward
+Changes requested.
+
+@Profpatsch If these are purely qt applications then they've already been packaged incorrectly if they fail at runtime.
+
+A qt app should be called with `libsForQt5.callPackage` in `all-packages.nix` and use `mkDerivation` as opposed to `stdenv.mkDerivation`. And that's  the qt specific deriver which automatically adds `wrapQtAppsHook` to `nativeBuildInputs`. Hence if this was packaged correctly there would be no need for such a change.
