@@ -1,15 +1,15 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to adjust laptop monitor brightness with plasma 5.16
-Date: Mon, 07 Oct 2019 13:50:55 +0000
-Message-ID: <69150.c539021178@nixpkgs.nixlore.dev>
-In-Reply-To: <69150@nixpkgs.nixlore.dev>
-References: <69150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_5_2, linux_5_3: fixing nondeterminism
+Date: Mon, 07 Oct 2019 15:23:31 +0000
+Message-ID: <69222.c539066283@nixpkgs.nixlore.dev>
+In-Reply-To: <69222@nixpkgs.nixlore.dev>
+References: <69222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69150#issuecomment-539021178
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69222#issuecomment-539066283
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bkchr That very can be a standard 30s timeout of waiting on some not working (or not reachable, like because of the lack of rights) system to respond. Then timeout goes off, and it goes into `else` case, and you have some `else` possibility through another system component. I am just high-level guessing using probability here of course.
+Fantastic! Let's go ahead and merge this. I think moving to `master` directly is completely fine; the borg rebuild numbers are doubled for 2x kernel versions, but in general changes like this go to master anyway.
