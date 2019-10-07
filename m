@@ -1,35 +1,35 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nnn: fix completion source location change
-Date: Mon, 07 Oct 2019 23:24:45 +0000
-Message-ID: <70677.patch.40e2527861b8@nixpkgs.nixlore.dev>
-In-Reply-To: <70677@nixpkgs.nixlore.dev>
-References: <70677@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] aspellDicts,hunspellDicts: misc updates (en_*)
+Date: Mon, 07 Oct 2019 23:27:47 +0000
+Message-ID: <70678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70677/commits/40e2527861b8842797c5610243688a3791a08c77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70678
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/nnn/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/nnn/default.nix b/pkgs/applications/misc/nnn/default.nix
-index cfd1d8b04ff4..38d69406da45 100644
---- a/pkgs/applications/misc/nnn/default.nix
-+++ b/pkgs/applications/misc/nnn/default.nix
-@@ -23,9 +23,9 @@ stdenv.mkDerivation rec {
- 
-   # shell completions
-   postInstall = ''
--    install -Dm555 scripts/auto-completion/bash/nnn-completion.bash $out/share/bash-completion/completions/nnn.bash
--    install -Dm555 scripts/auto-completion/zsh/_nnn -t $out/share/zsh/site-functions
--    install -Dm555 scripts/auto-completion/fish/nnn.fish -t $out/share/fish/vendor_completions.d
-+    install -Dm555 misc/auto-completion/bash/nnn-completion.bash $out/share/bash-completion/completions/nnn.bash
-+    install -Dm555 misc/auto-completion/zsh/_nnn -t $out/share/zsh/site-functions
-+    install -Dm555 misc/auto-completion/fish/nnn.fish -t $out/share/fish/vendor_completions.d
-   '';
- 
-   meta = {
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70678
+base-commit: b01407602cad296312661f4f472545ae93528c64
