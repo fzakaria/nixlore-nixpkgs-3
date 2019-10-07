@@ -1,15 +1,15 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spark: 2.4.3 -> 2.4.4; remove 1.6.3 (EOL); clean up
-Date: Mon, 07 Oct 2019 17:53:52 +0000
-Message-ID: <70280.merged.1570470832@nixpkgs.nixlore.dev>
-In-Reply-To: <70280@nixpkgs.nixlore.dev>
-References: <70280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zathura 0.4.3 > 0.4.4 (and girara 0.3.2 -> 0.3.3)
+Date: Mon, 07 Oct 2019 17:57:35 +0000
+Message-ID: <70530.merged.1570471055@nixpkgs.nixlore.dev>
+In-Reply-To: <70530@nixpkgs.nixlore.dev>
+References: <70530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70280
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70530
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 036ed5de726f728a7898a17df492d4c8575b615c.
+Merged into master as 7c3e8cda89db21451875fc6599a1cba5b41aed08.
