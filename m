@@ -1,19 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ranger: add video and pdf preview options
-Date: Mon, 07 Oct 2019 03:01:16 +0000
-Message-ID: <70432.c538823551@nixpkgs.nixlore.dev>
-In-Reply-To: <70432@nixpkgs.nixlore.dev>
-References: <70432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rebar3: update documentation
+Date: Mon, 07 Oct 2019 03:01:57 +0000
+Message-ID: <70523.c538823652@nixpkgs.nixlore.dev>
+In-Reply-To: <70523@nixpkgs.nixlore.dev>
+References: <70523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70432#issuecomment-538823551
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70523#issuecomment-538823652
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the changes modify the configuration, we shouldn't have to *reinstall* the package just to modify the config. 
-Maybe a wrapper would be better but they are not amazingly user friendly (compared to modules that appear in `man configuration.nix` for instance).
-
-@mtrsk you can look at neovim for a wrapper example.
-@ma27 Regarding your remark, maybe it would be best to prepare a home-manager module then ? @mtrsk  do you use home-manager (https://github.com/rycee/home-manager/) ? I so wish both projects could converge.
+backported in 4c6b739fd7244fa4c8c041ef7624d5fd9dd6c09f
