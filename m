@@ -1,42 +1,23 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "novoxd" <novoxd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Run NixOS inside LXC container on Ubuntu 14.04 as host
-Date: Thu, 12 Sep 2019 16:46:00 +0000
-Message-ID: <9735.c530909834@nixpkgs.nixlore.dev>
-In-Reply-To: <9735@nixpkgs.nixlore.dev>
-References: <9735@nixpkgs.nixlore.dev>
+Subject: Re: No way to install/use a specific package version?
+Date: Mon, 07 Oct 2019 10:36:39 +0000
+Message-ID: <9682.c538943233@nixpkgs.nixlore.dev>
+In-Reply-To: <9682@nixpkgs.nixlore.dev>
+References: <9682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9735#issuecomment-530909834
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9682#issuecomment-538943233
+X-GitHub-Login: novoxd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@volth cold you post a log of your `nixos-rebuild switch`? I applied your patches but seems that `nixos-rebuild switch` still does not work for me:
+You know, as a user I really want this feature, as a developer I can leave with out it (solutions posted upper).
 
-```
-[root@nixos:~]# nixos-rebuild switch
-building Nix...
-building the system configuration...
-these derivations will be built:
-  /nix/store/ls4sspqmwsbpg466y5v8qg47vfcq64kp-system-units.drv
-  /nix/store/2y806mgkbd4lc5q5zy28bk4n6ps7yqpp-etc.drv
-  /nix/store/0wmh6v4fbkh6549scnlq1fr748fpidr1-nixos-system-nixos-19.03.173481.8a30e242181.drv
-building '/nix/store/ls4sspqmwsbpg466y5v8qg47vfcq64kp-system-units.drv'...
-building '/nix/store/2y806mgkbd4lc5q5zy28bk4n6ps7yqpp-etc.drv'...
-building '/nix/store/0wmh6v4fbkh6549scnlq1fr748fpidr1-nixos-system-nixos-19.03.173481.8a30e242181.drv'...
-stopping the following units: sys-kernel-debug.mount
-activating the configuration...
-setting up /etc...
-mount: /dev: cannot remount devtmpfs read-write, is write-protected.
-mount: /dev/pts: cannot remount devpts read-write, is write-protected.
-mount: /dev/shm: cannot remount tmpfs read-write, is write-protected.
-mount: /proc: cannot remount proc read-write, is write-protected.
-mount: /run: cannot remount tmpfs read-write, is write-protected.
-mount: /run/keys: cannot remount ramfs read-write, is write-protected.
-mount: /run/wrappers: cannot remount tmpfs read-write, is write-protected.
-Activation script snippet 'specialfs' failed (32)
-reloading user units for root...
-setting up tmpfiles
-warning: error(s) occurred while switching to the new configuration
-```
+For example I want to install `pidgin` (solving it right now). What I get - `Pidgin 2.13.0 has segfaulted and attempted to dump a core file.`. Nice, ok no problem. And the first thing I want to do - try older version, cause in op world it is quite common to have bugs in newer versions. Why I want to do this - fast determine (or just get piece of the info) is this problem in my system or in package. Cause I know that there is good chance that old version will work. And I want it simple without bothering about any of nix config or getting too deep. And there not so much versions needed for example just `2.10.0`, `2.0.0`, `1.7.0`, If they are tested and stable. And what I want - just to get working software right now. I can use old version and maybe invest some of my time with fixing new one, and of course I will switch to new one if it will be fixed. (The cool thing could be - if such problem finds out new version moves to unstable and last working one to stable channels.)
+
+Its all about comfort of each day using and entry level threshold.
+
+I thought a little - I have a simple solution. Lest have additional option for `nix-env` and inner build staff or package name like `packagename#version`. And a map file in nixpkgs repo what will map package with name and version to repo sha. So then on install we need to simply checkout that sha and build package. Additionally there will be need of some sugar - support of multiply versions in nix store and db, in bin path resolver. But this can be also solved with naming `packagename` for last package and `packagename#version` for versioned packages and last version what name is `packagename` has an alias with it `packagename#version` so there will be no need for additional fixes.
+
+@vcunat , @peti, @edolstra  what do you think about it?
