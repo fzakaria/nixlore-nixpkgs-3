@@ -1,18 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qt5.{qtwebengine, qtwebkit}: fix -Wno-class-memaccess warning for clang
-Date: Mon, 07 Oct 2019 00:13:12 +0000
-Message-ID: <70544.c538802983@nixpkgs.nixlore.dev>
+Date: Mon, 07 Oct 2019 00:15:59 +0000
+Message-ID: <70544.c538803190@nixpkgs.nixlore.dev>
 In-Reply-To: <70544@nixpkgs.nixlore.dev>
 References: <70544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70544#issuecomment-538802983
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70544#issuecomment-538803190
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hmm, I guessing will probably timeout on darwin and ofborg in general.
-So I couldn't test that.
-
-A darwin tester is probably needed (or builder access).
+@worldofpeace: I briefly tried it out running the beginning of the build on NixOS by overriding `stdenv` with `pkgs.clangStdenv` for both and it did not immediately die. But I'm currently traveling and don't have access to a machine sufficiently snappy to run those compiles fast enough.
