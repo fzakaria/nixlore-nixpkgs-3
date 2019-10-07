@@ -1,23 +1,35 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] treewide: mark some broken stuff as broken (WIP)
-Date: Mon, 07 Oct 2019 15:39:53 +0000
-Message-ID: <70643.rc332092121@nixpkgs.nixlore.dev>
-In-Reply-To: <70643.patch.8706020f1912@nixpkgs.nixlore.dev>
-References: <70643@nixpkgs.nixlore.dev> <70643.patch.8706020f1912@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] 19.09 zhf mark broken
+Date: Mon, 07 Oct 2019 15:44:23 +0000
+Message-ID: <70645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70643#discussion_r332092121
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70645
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/sequoia/default.nix b/pkgs/tools/security/sequoia/default.nix
-> @@ -87,5 +87,6 @@ rustPlatform.buildRustPackage rec {
->      license = licenses.gpl3;
->      maintainers = with maintainers; [ minijackson doronbehar ];
->      platforms = platforms.all;
-> +    broken = true;
+###### Motivation for this change
 
-this maintainer is fairly active, I'll open an issue for you to link here so we can direct it to the maintainer.
-(marking it as broken is fine)
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70645
+base-commit: 949395239d0dae40eebaf686f9cacfcc6a0bc9b1
