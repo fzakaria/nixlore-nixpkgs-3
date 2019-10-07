@@ -1,15 +1,24 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rebar3: update documentation
-Date: Mon, 07 Oct 2019 03:01:57 +0000
-Message-ID: <70523.c538823652@nixpkgs.nixlore.dev>
-In-Reply-To: <70523@nixpkgs.nixlore.dev>
-References: <70523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] essentia: init at 2.1_beta5
+Date: Mon, 07 Oct 2019 03:29:27 +0000
+Message-ID: <70389.rc331836049@nixpkgs.nixlore.dev>
+In-Reply-To: <70389@nixpkgs.nixlore.dev>
+References: <70389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70523#issuecomment-538823652
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70389#discussion_r331836049
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported in 4c6b739fd7244fa4c8c041ef7624d5fd9dd6c09f
+> diff --git a/pkgs/development/libraries/essentia/default.nix b/pkgs/development/libraries/essentia/default.nix
+> @@ -40,6 +41,8 @@ stdenv.mkDerivation rec {
+>    };
+>    patches = [
+>      (fetchpatch {
+> +      # Make waf use ${PREFIX} to install examples - otherwise, our build fail
+
+```suggestion
+      # Make waf use ${PREFIX} to install examples - otherwise, our build fails
+```
