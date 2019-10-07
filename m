@@ -1,42 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Experience trying to update nodePackages
-Date: Mon, 07 Oct 2019 13:00:29 +0000
-Message-ID: <70621.c538998669@nixpkgs.nixlore.dev>
-In-Reply-To: <70621@nixpkgs.nixlore.dev>
-References: <70621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] criterion: init at version 2.3.3
+Date: Mon, 07 Oct 2019 13:00:50 +0000
+Message-ID: <70609.rc332004054@nixpkgs.nixlore.dev>
+In-Reply-To: <70609.patch.5c35ad24ff46@nixpkgs.nixlore.dev>
+References: <70609@nixpkgs.nixlore.dev> <70609.patch.5c35ad24ff46@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70621#issuecomment-538998669
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70609#discussion_r332004054
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I finally managed to generate the set ! 
+> diff --git a/pkgs/development/libraries/boxfort/default.nix b/pkgs/development/libraries/boxfort/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  src = fetchFromGitHub
+> +    { owner = "Snaipe";
+> +      repo  = "BoxFort";
+> +      rev   = "38fe63046fbabcae34ebc2ee9867d990ac28c4c5";
+> +      sha256 = "03zy982d1frpk9fr4hbp1ql1ah06s0v6dy7a56d1zl3jjjljhrhn";
+> +    };
+> +
+> +  buildInputs =
 
-I have the following error when trying to install "insect". I will try to fix it, posting just in case anyone had an idea 
-```
-xdg-basedir@2.0.0 /nix/store/2nx32z7yz18238z1aaq4zbrbnfywsvd7-node_insect-5.3.0/lib/node_modules/insect/node_modules/xdg-basedir
-os-homedir@1.0.2 /nix/store/2nx32z7yz18238z1aaq4zbrbnfywsvd7-node_insect-5.3.0/lib/node_modules/insect/node_modules/os-homedir
-   ...........] / postinstall: sill install executeActionsor for puK
-> insect@5.3.0 postinstall /nix/store/2nx32z7yz18238z1aaq4zbrbnfywsvd7-node_insect-5.3.0/lib/node_modules/insect
-> bower --allow-root install && npm run browserify && npm run copy
-
-sh: bower: command not found
-npm ERR! file sh
-npm ERR! code ELIFECYCLE
-npm ERR! errno ENOENT
-npm ERR! syscall spawn
-npm ERR! insect@5.3.0 postinstall: `bower --allow-root install && npm run browserify && npm run copy`
-npm ERR! spawn ENOENT
-npm ERR!
-npm ERR! Failed at the insect@5.3.0 postinstall script.
-npm ERR! This is probably not a problem with npm. There is likely additional logging output above.
-
-npm ERR! A complete log of this run can be found in:
-npm ERR!     /build/.npm/_logs/2019-10-07T12_56_52_498Z-debug.log
-
-note: keeping build directory '/tmp/nix-build-node_insect-5.3.0.drv-0'
-builder for '/nix/store/17rdl9rsb4i8lwhg85pzh0m12rncsyfj-node_insect-5.3.0.drv' failed with exit code 1
-error: build of '/nix/store/17rdl9rsb4i8lwhg85pzh0m12rncsyfj-node_insect-5.3.0.drv' failed
-```
+`meson`, `ninja`, `cmake`, `pkg-config`, and potentially `git` should be in `nativeBuildInputs` instead of `buildInputs`.
