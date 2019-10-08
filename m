@@ -1,37 +1,40 @@
-From: "tmplt" <tmplt@users.noreply.github.com>
+From: "Tmplt" <tmplt@dragons.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] octave: build with gl2ps
-Date: Tue, 08 Oct 2019 18:09:27 +0000
-Message-ID: <70772@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] octave: build with gl2ps
+Date: Tue, 08 Oct 2019 18:09:28 +0000
+Message-ID: <70772.patch.62e0c07836f5@nixpkgs.nixlore.dev>
+In-Reply-To: <70772@nixpkgs.nixlore.dev>
+References: <70772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70772/commits/62e0c07836f547c00770031deaed8ba76e4b1949
 X-GitHub-Login: tmplt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 Resolves #38459
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @raskin
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70772
-base-commit: 76c867afde1d30d49c4899d6eedb1d8abe520acb
+ pkgs/development/interpreters/octave/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/octave/default.nix b/pkgs/development/interpreters/octave/default.nix
+index cc9f6fcc3c90..0a5d92206d9d 100644
+--- a/pkgs/development/interpreters/octave/default.nix
++++ b/pkgs/development/interpreters/octave/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchurl, gfortran, readline, ncurses, perl, flex, texinfo, qhull
+ , libsndfile, portaudio, libX11, graphicsmagick, pcre, pkgconfig, libGLU_combined, fltk
+-, fftw, fftwSinglePrec, zlib, curl, qrupdate, openblas, arpack, libwebp
++, fftw, fftwSinglePrec, zlib, curl, qrupdate, openblas, arpack, libwebp, gl2ps
+ , qt ? null, qscintilla ? null, ghostscript ? null, llvm ? null, hdf5 ? null,glpk ? null
+ , suitesparse ? null, gnuplot ? null, jdk ? null, python ? null, overridePlatforms ? null
+ }:
+@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ gfortran readline ncurses perl flex texinfo qhull
+     graphicsmagick pcre pkgconfig fltk zlib curl openblas libsndfile fftw
+-    fftwSinglePrec portaudio qrupdate arpack libwebp ]
++    fftwSinglePrec portaudio qrupdate arpack libwebp gl2ps ]
+     ++ (stdenv.lib.optional (qt != null) qt)
+     ++ (stdenv.lib.optional (qscintilla != null) qscintilla)
+     ++ (stdenv.lib.optional (ghostscript != null) ghostscript)
