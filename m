@@ -1,67 +1,55 @@
 From: "Carlos Fernandez Sanz" <carlos@standard.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] libvmaf: init at 1.3.15
-Date: Tue, 08 Oct 2019 22:02:47 +0000
-Message-ID: <70797.patch.1c2400c7d849@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] ffmpeg-full: Add lbvmaf support
+Date: Tue, 08 Oct 2019 22:02:48 +0000
+Message-ID: <70797.patch.1566b1e2f30c@nixpkgs.nixlore.dev>
 In-Reply-To: <70797@nixpkgs.nixlore.dev>
 References: <70797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70797/commits/1c2400c7d849f264e960a83a3c6a61521782c75e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70797/commits/1566b1e2f30cec4af5101b49d88ee5be1e727b16
 X-GitHub-Login: cfsmp3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/libvmaf/default.nix | 28 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/libraries/libvmaf/default.nix
+ pkgs/development/libraries/ffmpeg-full/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libvmaf/default.nix b/pkgs/development/libraries/libvmaf/default.nix
-new file mode 100644
-index 000000000000..e727c4b3fe50
---- /dev/null
-+++ b/pkgs/development/libraries/libvmaf/default.nix
-@@ -0,0 +1,28 @@
-+{ stdenv, fetchFromGitHub, autoconf, automake, intltool, libtool, pkgconfig }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "libvmaf";
-+  version = "1.3.15";
-+
-+  src = fetchFromGitHub {
-+    owner = "netflix";
-+    repo = "vmaf";
-+    rev = "v${version}";
-+    sha256="10kgcdf06hzhbl5r7zsllq88bxbyn282hfqx5i3hkp66fpq896d2";
-+  };
-+
-+  nativeBuildInputs = [ autoconf automake intltool libtool pkgconfig ];
-+  outputs = [ "out" "dev" ];
-+  doCheck = true;
-+
-+  makeFlags = [ "INSTALL_PREFIX=${placeholder "out"}" ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = "https://github.com/Netflix/vmaf";
-+    description = "Perceptual video quality assessment based on multi-method fusion (VMAF).";
-+    platforms = platforms.linux;
-+    license = licenses.asl20;
-+    maintainers = [ maintainers.cfsmp3 ];
-+  };
-+
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4a15a8862563..70bd668e4afd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12561,6 +12561,8 @@ in
- 
-   libvisual = callPackage ../development/libraries/libvisual { };
- 
-+  libvmaf = callPackage ../development/libraries/libvmaf { };
-+
-   libvncserver = callPackage ../development/libraries/libvncserver {};
- 
-   libviper = callPackage ../development/libraries/libviper { };
+diff --git a/pkgs/development/libraries/ffmpeg-full/default.nix b/pkgs/development/libraries/ffmpeg-full/default.nix
+index 78d291e86fac..ca97a98a16c0 100644
+--- a/pkgs/development/libraries/ffmpeg-full/default.nix
++++ b/pkgs/development/libraries/ffmpeg-full/default.nix
+@@ -3,7 +3,7 @@
+  *  Licensing options (yes some are listed twice, filters and such are not listed)
+  */
+ , gplLicensing ? true # GPL: fdkaac,openssl,frei0r,cdio,samba,utvideo,vidstab,x265,x265,xavs,avid,zvbi,x11grab
+-, version3Licensing ? true # (L)GPL3: opencore-amrnb,opencore-amrwb,samba,vo-aacenc,vo-amrwbenc
++, version3Licensing ? true # (L)GPL3: libvmaf,opencore-amrnb,opencore-amrwb,samba,vo-aacenc,vo-amrwbenc
+ , nonfreeLicensing ? false # NONFREE: openssl,fdkaac,blackmagic-design-desktop-video
+ /*
+  *  Build options
+@@ -87,6 +87,7 @@
+ , libv4l ? null # Video 4 Linux support
+ , libva ? null # Vaapi hardware acceleration
+ , libvdpau ? null # Vdpau hardware acceleration
++, libvmaf ? null # Netflix's VMAF (Video Multi-Method Assessment Fusion)
+ , libvorbis ? null # Vorbis de/encoding, native encoder exists
+ , libvpx ? null # VP8 & VP9 de/encoding
+ , libwebp ? null # WebP encoder
+@@ -364,6 +365,7 @@ stdenv.mkDerivation rec {
+     (enableFeature ((isLinux || isFreeBSD) && libva != null) "vaapi")
+     (enableFeature (libvdpau != null) "vdpau")
+     (enableFeature (libvorbis != null) "libvorbis")
++    (enableFeature (libvmaf != null && version3Licensing) "libvmaf")
+     (enableFeature (libvpx != null) "libvpx")
+     (enableFeature (libwebp != null) "libwebp")
+     (enableFeature (libX11 != null && libXv != null && libXext != null) "xlib")
+@@ -425,6 +427,7 @@ stdenv.mkDerivation rec {
+   ] ++ optional openglExtlib libGLU_combined
+     ++ optionals nonfreeLicensing [ fdk_aac openssl ]
+     ++ optional ((isLinux || isFreeBSD) && libva != null) libva
++    ++ optional (libvmaf != null  && version3Licensing ) libvmaf
+     ++ optionals isLinux [ alsaLib libraw1394 libv4l ]
+     ++ optional (isLinux && !isAarch64 && libmfx != null) libmfx
+     ++ optional nvenc nv-codec-headers
