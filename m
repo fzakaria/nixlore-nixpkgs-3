@@ -1,46 +1,60 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] doc/languages-frameworks/qt.xml: Don't describe unsupported configurations
-Date: Tue, 08 Oct 2019 01:09:02 +0000
-Message-ID: <70691.patch.5140dc83c898@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] doc/languages-frameworks/qt.xml: Fix apparent merge conflict
+Date: Tue, 08 Oct 2019 01:09:03 +0000
+Message-ID: <70691.patch.5e2a11d79a64@nixpkgs.nixlore.dev>
 In-Reply-To: <70691@nixpkgs.nixlore.dev>
 References: <70691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70691/commits/5140dc83c898f1efe11c82260ec3730e8509c5d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70691/commits/5e2a11d79a645f0398dd0ca8720dc53e7f0e26a9
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/languages-frameworks/qt.xml | 10 +---------
- 1 file changed, 1 insertion(+), 9 deletions(-)
+ doc/languages-frameworks/qt.xml | 24 ++++++++++++------------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
 diff --git a/doc/languages-frameworks/qt.xml b/doc/languages-frameworks/qt.xml
-index a0f513b684af..ed7baf11a06e 100644
+index ed7baf11a06e..55add420ff44 100644
 --- a/doc/languages-frameworks/qt.xml
 +++ b/doc/languages-frameworks/qt.xml
-@@ -38,7 +38,6 @@ mkDerivationWith myDeriver {
-   # ...
- }
- </programlisting>
--    If you cannot use <literal>mkDerivationWith</literal>, please refer to <xref linkend='qt-runtime-dependencies' />.
-    </para>
-   </callout>
-   <callout arearefs='qt-default-nix-co-3'>
-@@ -51,14 +50,7 @@ mkDerivationWith myDeriver {
-  <formalpara xml:id='qt-runtime-dependencies'>
-   <title>Locating runtime dependencies</title>
-   <para>
--   Qt applications need to be wrapped to find runtime dependencies. If you cannot use <literal>mkDerivation</literal> or <literal>mkDerivationWith</literal> above, include <literal>wrapQtAppsHook</literal> in <literal>nativeBuildInputs</literal>:
+@@ -85,18 +85,6 @@ mkDerivation {
+   </para>
+  </note>
+ 
+- <para>
+-  Libraries are built with every available version of Qt. Use the <literal>meta.broken</literal> attribute to disable the package for unsupported Qt versions:
 -<programlisting>
--stdenv.mkDerivation {
+-mkDerivation {
 -  # ...
 -
--  nativeBuildInputs = [ wrapQtAppsHook ];
+-  # Disable this library with Qt &lt; 5.9.0
+-  meta.broken = builtins.compareVersions qtbase.version "5.9.0" &lt; 0;
 -}
 -</programlisting>
-+   Qt applications need to be wrapped to find runtime dependencies. A hook <literal>wrapQtAppsHook</literal> is provided by <literal>mkDerivation</literal> and <literal>mkDerivationWith</literal> to produce the wrappers. In most cases, the hook works automatically, but for the remaining cases, its settings are described below.
+- </para>
+-
+  <formalpara>
+   <title>Adding a library to Nixpkgs</title>
+   <para>
+@@ -120,6 +108,18 @@ mkDerivation {
    </para>
   </formalpara>
  
++ <para>
++  Libraries are built with every available version of Qt. Use the <literal>meta.broken</literal> attribute to disable the package for unsupported Qt versions:
++<programlisting>
++mkDerivation {
++  # ...
++
++  # Disable this library with Qt &lt; 5.9.0
++  meta.broken = builtins.compareVersions qtbase.version "5.9.0" &lt; 0;
++}
++</programlisting>
++ </para>
++
+  <formalpara>
+   <title>Adding an application to Nixpkgs</title>
+   <para>
