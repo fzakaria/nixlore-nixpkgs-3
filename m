@@ -1,19 +1,15 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miniflux: 2.0.17 -> 2.0.18
-Date: Tue, 08 Oct 2019 20:55:46 +0000
-Message-ID: <70769.r299044228@nixpkgs.nixlore.dev>
-In-Reply-To: <70769@nixpkgs.nixlore.dev>
-References: <70769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.llvm: propagate needed libs, fix url to patch
+Date: Tue, 08 Oct 2019 21:03:16 +0000
+Message-ID: <70786.c539703306@nixpkgs.nixlore.dev>
+In-Reply-To: <70786@nixpkgs.nixlore.dev>
+References: <70786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70769#pullrequestreview-299044228
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70786#issuecomment-539703306
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, deployed on a remote server via the NixOS module - works perfectly fine
-
-Reviewed-by: rvolosatovs <rvolosatovs@users.noreply.github.com>
+Will reopen after rebasing and retesting.
