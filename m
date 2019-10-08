@@ -1,55 +1,40 @@
-From: "Carlos Fernandez Sanz" <carlos@standard.ai>
+From: "Carlos Fernandez Sanz" <carlos@ccextractor.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] Added libvmaf support to FFmpeg-full
-Date: Tue, 08 Oct 2019 01:15:26 +0000
-Message-ID: <70692.patch.7e90fc521c07@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] Update default.nix
+Date: Tue, 08 Oct 2019 01:15:27 +0000
+Message-ID: <70692.patch.ec6246462fd7@nixpkgs.nixlore.dev>
 In-Reply-To: <70692@nixpkgs.nixlore.dev>
 References: <70692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70692/commits/7e90fc521c076a55da4b0ca70a3bd18a7d5c3b47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70692/commits/ec6246462fd74511f2b7d308ed307b22543ff8f3
 X-GitHub-Login: cfsmp3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+made changes recommended by @jonringer
 ---
- pkgs/development/libraries/ffmpeg-full/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/libvmaf/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/ffmpeg-full/default.nix b/pkgs/development/libraries/ffmpeg-full/default.nix
-index 78d291e86fac..ca97a98a16c0 100644
---- a/pkgs/development/libraries/ffmpeg-full/default.nix
-+++ b/pkgs/development/libraries/ffmpeg-full/default.nix
-@@ -3,7 +3,7 @@
-  *  Licensing options (yes some are listed twice, filters and such are not listed)
-  */
- , gplLicensing ? true # GPL: fdkaac,openssl,frei0r,cdio,samba,utvideo,vidstab,x265,x265,xavs,avid,zvbi,x11grab
--, version3Licensing ? true # (L)GPL3: opencore-amrnb,opencore-amrwb,samba,vo-aacenc,vo-amrwbenc
-+, version3Licensing ? true # (L)GPL3: libvmaf,opencore-amrnb,opencore-amrwb,samba,vo-aacenc,vo-amrwbenc
- , nonfreeLicensing ? false # NONFREE: openssl,fdkaac,blackmagic-design-desktop-video
- /*
-  *  Build options
-@@ -87,6 +87,7 @@
- , libv4l ? null # Video 4 Linux support
- , libva ? null # Vaapi hardware acceleration
- , libvdpau ? null # Vdpau hardware acceleration
-+, libvmaf ? null # Netflix's VMAF (Video Multi-Method Assessment Fusion)
- , libvorbis ? null # Vorbis de/encoding, native encoder exists
- , libvpx ? null # VP8 & VP9 de/encoding
- , libwebp ? null # WebP encoder
-@@ -364,6 +365,7 @@ stdenv.mkDerivation rec {
-     (enableFeature ((isLinux || isFreeBSD) && libva != null) "vaapi")
-     (enableFeature (libvdpau != null) "vdpau")
-     (enableFeature (libvorbis != null) "libvorbis")
-+    (enableFeature (libvmaf != null && version3Licensing) "libvmaf")
-     (enableFeature (libvpx != null) "libvpx")
-     (enableFeature (libwebp != null) "libwebp")
-     (enableFeature (libX11 != null && libXv != null && libXext != null) "xlib")
-@@ -425,6 +427,7 @@ stdenv.mkDerivation rec {
-   ] ++ optional openglExtlib libGLU_combined
-     ++ optionals nonfreeLicensing [ fdk_aac openssl ]
-     ++ optional ((isLinux || isFreeBSD) && libva != null) libva
-+    ++ optional (libvmaf != null  && version3Licensing ) libvmaf
-     ++ optionals isLinux [ alsaLib libraw1394 libv4l ]
-     ++ optional (isLinux && !isAarch64 && libmfx != null) libmfx
-     ++ optional nvenc nv-codec-headers
+diff --git a/pkgs/development/libraries/libvmaf/default.nix b/pkgs/development/libraries/libvmaf/default.nix
+index 5d81e602443c..444d6ed654b7 100644
+--- a/pkgs/development/libraries/libvmaf/default.nix
++++ b/pkgs/development/libraries/libvmaf/default.nix
+@@ -1,11 +1,13 @@
+ { stdenv, fetchurl, autoconf, automake, intltool, libtool, pkgconfig }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "libvmaf";
++  pname = "libvmaf";
+   version = "1.3.15";
+ 
+-  src = fetchurl {
+-    url="https://github.com/Netflix/vmaf/archive/v1.3.15.tar.gz";
++  src = fetchFromGitHub {
++    owner = "netflix";
++    repo = "vmaf";
++    rev = "v${version}";
+     sha256="13ajbcidngjvgl0rr7l0mb43h651p5pqj3d1linrfk9c222b9fs3";
+   };
+ 
