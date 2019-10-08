@@ -1,17 +1,17 @@
-From: "novoxd" <novoxd@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] act: init at 0.1.3
-Date: Tue, 08 Oct 2019 09:51:42 +0000
-Message-ID: <70615.c539439869@nixpkgs.nixlore.dev>
-In-Reply-To: <70615@nixpkgs.nixlore.dev>
-References: <70615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Backport Rust 1.38 to 19.09
+Date: Tue, 08 Oct 2019 10:27:05 +0000
+Message-ID: <70735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70615#issuecomment-539439869
-X-GitHub-Login: novoxd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70735
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The commit message must be `act: init at 0.1.3`. Same as the PR title.
+It might be too late for this, but it would be nice to ship NixOS 19.09 with an up-to-date Rust compiler.
 
-Thanks for little guide how to. Pr fixed.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70735
+base-commit: 5a98192f4fc1ca939c7c66533c44f26ceb22dc42
