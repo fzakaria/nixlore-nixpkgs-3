@@ -1,15 +1,15 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] argo: 2.2.1 -> 2.4.1
-Date: Tue, 08 Oct 2019 04:15:43 +0000
-Message-ID: <70672.c539310504@nixpkgs.nixlore.dev>
+Date: Tue, 08 Oct 2019 04:16:00 +0000
+Message-ID: <70672.c539310605@nixpkgs.nixlore.dev>
 In-Reply-To: <70672@nixpkgs.nixlore.dev>
 References: <70672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70672#issuecomment-539310504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70672#issuecomment-539310605
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build argo
+you need to be whitelisted for ofborg to run your commands :)
