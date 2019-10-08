@@ -1,92 +1,46 @@
 From: "Konstantin" <konstantin.khokhlov@asergis.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] kaccounts-providers: init
-Date: Tue, 08 Oct 2019 15:30:32 +0000
-Message-ID: <70754.patch.e20e194c4858@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] accounts-qt: add graphviz to nativeBuildInputs as it is required by accounts-qt
+Date: Tue, 08 Oct 2019 15:30:33 +0000
+Message-ID: <70754.patch.16d30c1e81da@nixpkgs.nixlore.dev>
 In-Reply-To: <70754@nixpkgs.nixlore.dev>
 References: <70754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70754/commits/e20e194c4858a959113ea7d6c25a011dc816aafc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70754/commits/16d30c1e81da62821f7787b7a3c3f63bbb0e2d09
 X-GitHub-Login: konstantinous
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add kaccounts-providers from KDE applications in order to enable online accounts integration in the future
 ---
- pkgs/applications/kde/default.nix             |  1 +
- pkgs/applications/kde/kaccounts-providers.nix | 53 +++++++++++++++++++
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/applications/kde/kaccounts-providers.nix
+ pkgs/development/libraries/accounts-qt/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
-index fbe78b315ddc..3735d149ba53 100644
---- a/pkgs/applications/kde/default.nix
-+++ b/pkgs/applications/kde/default.nix
-@@ -87,6 +87,7 @@ let
-       incidenceeditor = callPackage ./incidenceeditor.nix {};
-       k3b = callPackage ./k3b.nix {};
-       kaddressbook = callPackage ./kaddressbook.nix {};
-+      kaccounts-providers = callPackage ./kaccounts-providers.nix {};
-       kaccounts-integration = callPackage ./kaccounts-integration.nix {};
-       kalarm = callPackage ./kalarm.nix {};
-       kalarmcal = callPackage ./kalarmcal.nix {};
-diff --git a/pkgs/applications/kde/kaccounts-providers.nix b/pkgs/applications/kde/kaccounts-providers.nix
-new file mode 100644
-index 000000000000..84eb6ecae3f2
---- /dev/null
-+++ b/pkgs/applications/kde/kaccounts-providers.nix
-@@ -0,0 +1,53 @@
-+{
-+  mkDerivation,
-+  stdenv,
-+  extra-cmake-modules,
-+  kaccounts-integration,
-+  intltool,
-+  accounts-qt,
-+  signond,
-+  signon-plugin-oauth2,
-+  libaccounts-glib,
-+  kconfigwidgets,
-+  kiconthemes,
-+  kdeclarative,
-+  qtdeclarative,
-+  kdoctools,
-+  kio
-+}:
-+
-+mkDerivation {
-+
-+  name = "kaccounts-providers";
-+
-+  nativeBuildInputs = [
-+    extra-cmake-modules
-+    intltool
-+  ];
-+
-+  buildInputs = [
-+    kaccounts-integration
-+    accounts-qt
-+    signond
-+    signon-plugin-oauth2
-+    libaccounts-glib
-+    kconfigwidgets
-+    kiconthemes
-+    qtdeclarative
-+    kdoctools
-+    kio
-+    kdeclarative
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    description = "KDE providers for integration with online services and sites";
-+    homepage = https://github.com/KDE/kaccounts-providers;
-+    platforms = platforms.linux;
-+
-+    license = with licenses; [
-+      gpl2
-+    ];
-+    maintainers = [ maintainers.konstantsky ];
-+  };
-+
-+}
+diff --git a/pkgs/development/libraries/accounts-qt/default.nix b/pkgs/development/libraries/accounts-qt/default.nix
+index b60d8d07385c..ab16a1f4f306 100644
+--- a/pkgs/development/libraries/accounts-qt/default.nix
++++ b/pkgs/development/libraries/accounts-qt/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitLab, doxygen, glib, libaccounts-glib, pkgconfig, qtbase, qmake }:
++{ stdenv, fetchFromGitLab, doxygen, glib, libaccounts-glib, pkgconfig, qtbase, qmake, graphviz }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "accounts-qt";
+@@ -12,11 +12,13 @@ stdenv.mkDerivation rec {
+   };
+ 
+   buildInputs = [ glib libaccounts-glib qtbase ];
+-  nativeBuildInputs = [ doxygen pkgconfig qmake ];
++  nativeBuildInputs = [ doxygen pkgconfig qmake graphviz ];
+ 
+-  preConfigure = ''
+-    qmakeFlags="$qmakeFlags LIBDIR=$out/lib CMAKE_CONFIG_PATH=$out/lib/cmake"
+-  '';
++# Commented due to error 'accounts-qt5 development package not found' when tried to build oauth2 plugin for signon
++# It seems like this options do something wrong
++#  preConfigure = ''
++#    qmakeFlags="$qmakeFlags LIBDIR=$out/lib CMAKE_CONFIG_PATH=$out/lib/cmake"
++#  '';
+ 
+   # Hack to avoid TMPDIR in RPATHs.
+   preFixup = ''rm -rf "$(pwd)" '';
