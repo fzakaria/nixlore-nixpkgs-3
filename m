@@ -1,112 +1,61 @@
 From: "Konstantin" <konstantin.khokhlov@asergis.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/12] kio-gdrive: init at 1.2.7
-Date: Tue, 08 Oct 2019 15:30:36 +0000
-Message-ID: <70754.patch.7a215f61da21@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/12] nixos/plasma5: add option to switch on/off online accounts support
+Date: Tue, 08 Oct 2019 15:30:37 +0000
+Message-ID: <70754.patch.1ea273cd95f4@nixpkgs.nixlore.dev>
 In-Reply-To: <70754@nixpkgs.nixlore.dev>
 References: <70754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70754/commits/7a215f61da21456d186164833239d3df34c8f591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70754/commits/1ea273cd95f46c7ab5370a5e62b108692055d773
 X-GitHub-Login: konstantinous
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add google drive integration for KDE
+It seems the only way to inject variables into user environment since
+sidnon daemon requires a path to it's plugins and extensions. By default
+it looks for plugins inside the directory in which it's binary is located
 ---
- pkgs/applications/misc/kio-gdrive/default.nix | 69 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  5 ++
- 2 files changed, 74 insertions(+)
- create mode 100644 pkgs/applications/misc/kio-gdrive/default.nix
+ .../services/x11/desktop-managers/plasma5.nix | 22 +++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
-diff --git a/pkgs/applications/misc/kio-gdrive/default.nix b/pkgs/applications/misc/kio-gdrive/default.nix
-new file mode 100644
-index 000000000000..72e8be216599
---- /dev/null
-+++ b/pkgs/applications/misc/kio-gdrive/default.nix
-@@ -0,0 +1,69 @@
-+{
-+  mkDerivation,
-+  stdenv,
-+  fetchurl,
-+  extra-cmake-modules,
-+  kdoctools,
-+  shared-mime-info,
-+  libkgapi,
-+  accounts-qt,
-+  kaccounts-integration,
-+  kaccounts-providers,
-+  intltool,
-+  kcontacts,
-+  kio,
-+  kcalendarcore,
-+  qtkeychain,
-+  signon-ui,
-+  signond,
-+  libaccounts-glib,
-+  libsecret
-+}:
+diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+index 60ef0159ff1a..07b2790d4d5c 100644
+--- a/nixos/modules/services/x11/desktop-managers/plasma5.nix
++++ b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+@@ -158,6 +158,8 @@ in
+         example = "vlc";
+         description = "Phonon audio backend to install.";
+       };
 +
-+stdenv.mkDerivation rec {
-+
-+  name = "kio-gdrive";
-+
-+  version = "1.2.7";
-+  src = fetchurl {
-+    url = "mirror://kde/stable/kio-gdrive/${version}/src/kio-gdrive-${version}.tar.xz";
-+    sha256 = "1b59e4d9940deb290cc4d7441d4ae8762ccb1de8d14dbd0bdbd3bc9a5fc266a4";
-+    name = "kio-gdrive-${version}.tar.xz";
-+  };
-+
-+  nativeBuildInputs = [
-+    extra-cmake-modules
-+    kdoctools
-+    shared-mime-info
-+    libsecret
-+    libaccounts-glib
-+  ];
-+
-+  buildInputs = [
-+    libkgapi
-+    kaccounts-integration
-+    kaccounts-providers
-+    accounts-qt
-+    intltool
-+    kcontacts
-+    qtkeychain
-+    kio
-+    signon-ui
-+    signond
-+    kcalendarcore
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    description = "A KIO slave that enables KIO-aware applications to access and edit Google Drive files on the cloud";
-+    homepage = https://community.kde.org/KIO_GDrive;
-+    platforms = platforms.linux;
-+
-+    license = with licenses; [
-+      gpl2
-+      gpl3
-+    ];
-+
-+    maintainers = [ maintainers.konstantsky ];
-+  };
-+
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 08aac8459209..dfceb97f2e77 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20221,6 +20221,11 @@ in
++      enableOnlineAccounts = mkEnableOption "Enable integration with online services";
+     };
  
-   kid3 = libsForQt5.callPackage ../applications/audio/kid3 { };
- 
-+  kio-gdrive = libsForQt5.callPackage ../applications/misc/kio-gdrive {
-+    inherit (kdeApplications) libkgapi kaccounts-integration kaccounts-providers;
-+    inherit (kdeFrameworks) kcalendarcore;
-+  };
+   };
+@@ -340,6 +342,26 @@ in
+       # Update the start menu for each user that is currently logged in
+       system.userActivationScripts.plasmaSetup = activationScript;
+     })
 +
-   kile = libsForQt5.callPackage ../applications/editors/kile { };
++   # Online acoounts integration
++   (mkIf cfg.enableOnlineAccounts {
++     environment.variables.SSO_PLUGINS_DIR = ["/run/current-system/sw/lib/signon"];
++     environment.variables.SSO_EXTENSIONS_DIR = ["/run/current-system/sw/lib/signon/extensions"];
++     environment.systemPackages = [
++       libsForQt5.signond
++       libsForQt5.signon-ui
++       libsForQt5.signon-plugin-oauth2
++       kdeApplications.ktp-accounts-kcm
++       kdeApplications.kaccounts-providers
++       kdeApplications.kaccounts-integration
++       kdeApplications.signon-kwallet-extension
++       pkgs.kio-gdrive
++       pkgs.telepathy-mission-control
++       pkgs.telepathy-haze
++       pkgs.telepathy-gabble
++       pkgs.telepathy-idle
++     ];
++   })
+   ];
  
-   kino = callPackage ../applications/video/kino {
+ }
