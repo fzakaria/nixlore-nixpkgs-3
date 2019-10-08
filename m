@@ -1,17 +1,15 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Backport Rust 1.38 to 19.09
-Date: Tue, 08 Oct 2019 18:00:56 +0000
-Message-ID: <70735.r298946023@nixpkgs.nixlore.dev>
-In-Reply-To: <70735@nixpkgs.nixlore.dev>
-References: <70735@nixpkgs.nixlore.dev>
+Subject: Re: Create vscodium-with-extensions
+Date: Tue, 08 Oct 2019 18:03:18 +0000
+Message-ID: <70624.c539632707@nixpkgs.nixlore.dev>
+In-Reply-To: <70624@nixpkgs.nixlore.dev>
+References: <70624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70735#pullrequestreview-298946023
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70624#issuecomment-539632707
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wizeman <wizeman@users.noreply.github.com>
+From what I remember, `vscode-with-extensions` is just a wrapper script to set the extension directory to the derivation that contains the extensions so this shouldn't be that hard.
