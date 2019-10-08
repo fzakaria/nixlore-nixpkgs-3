@@ -1,46 +1,17 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] qt5: fix header_module variable typo
-Date: Tue, 08 Oct 2019 00:28:24 +0000
-Message-ID: <70689.patch.792d6a91abb3@nixpkgs.nixlore.dev>
-In-Reply-To: <70689@nixpkgs.nixlore.dev>
-References: <70689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] padthv1: 0.9.9 -> 0.9.10
+Date: Tue, 08 Oct 2019 00:30:21 +0000
+Message-ID: <70674.r298480808@nixpkgs.nixlore.dev>
+In-Reply-To: <70674@nixpkgs.nixlore.dev>
+References: <70674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70689/commits/792d6a91abb36c3da846c3b3c165e59a52f5b128
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70674#pullrequestreview-298480808
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../qt-5/5.12/qtbase.patch.d/0012-fix-header_module.patch   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/qt-5/5.12/qtbase.patch.d/0012-fix-header_module.patch b/pkgs/development/libraries/qt-5/5.12/qtbase.patch.d/0012-fix-header_module.patch
-index 61f486ac35fe..1e2c68688b04 100644
---- a/pkgs/development/libraries/qt-5/5.12/qtbase.patch.d/0012-fix-header_module.patch
-+++ b/pkgs/development/libraries/qt-5/5.12/qtbase.patch.d/0012-fix-header_module.patch
-@@ -1,4 +1,4 @@
--From 7abf00d01ed0a3099cb2f5950c7ebc57a3960094 Mon Sep 17 00:00:00 2001
-+From 821db0c3056a813e2d0d36fbb2c7361df5559b05 Mon Sep 17 00:00:00 2001
- From: Will Dietz <w@wdtz.org>
- Date: Mon, 30 Sep 2019 20:15:40 -0500
- Subject: [PATCH 12/12] fix header_module
-@@ -8,7 +8,7 @@ Subject: [PATCH 12/12] fix header_module
-  1 file changed, 1 insertion(+), 1 deletion(-)
- 
- diff --git a/mkspecs/features/qt_module.prf b/mkspecs/features/qt_module.prf
--index 9015b30d73..351a46227f 100644
-+index 9015b30d73..7347c791b4 100644
- --- a/mkspecs/features/qt_module.prf
- +++ b/mkspecs/features/qt_module.prf
- @@ -84,7 +84,7 @@ header_module {
-@@ -16,7 +16,7 @@ index 9015b30d73..351a46227f 100644
-  
-      # Allow creation of .prl, .la and .pc files.
- -    target.path = $$[QT_INSTALL_LIBS]
--+    target.path = $$NIXOS_OUTPUT_OUT/lib
-++    target.path = $$NIX_OUTPUT_OUT/lib
-      target.CONFIG += dummy_install
-      INSTALLS    += target
-  } else {
+Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
