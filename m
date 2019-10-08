@@ -1,36 +1,36 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_15/38]_gnome3.gjs:_1.58.0_=E2=86=92_1.58.1?=
-Date: Tue, 08 Oct 2019 03:23:23 +0000
-Message-ID: <70705.patch.96e9af3fe48b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_16/38]_gnome3.gnome-calculator:_3.34.0_=E2=86=92_3.34.1?=
+Date: Tue, 08 Oct 2019 03:23:24 +0000
+Message-ID: <70705.patch.c1ec32c8e6cf@nixpkgs.nixlore.dev>
 In-Reply-To: <70705@nixpkgs.nixlore.dev>
 References: <70705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70705/commits/96e9af3fe48bccae32cfc3e737236a0dbe0fc533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70705/commits/c1ec32c8e6cf3930ad84c56b50fe1e3d304d3da5
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/core/gjs/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/core/gnome-calculator/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/gjs/default.nix b/pkgs/desktops/gnome-3/core/gjs/default.nix
-index a7b8e18d73a6..b0c1e2d30773 100644
---- a/pkgs/desktops/gnome-3/core/gjs/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gjs/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/gnome-calculator/default.nix b/pkgs/desktops/gnome-3/core/gnome-calculator/default.nix
+index f743e8fead67..cabe7c9ca74b 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-calculator/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-calculator/default.nix
 @@ -4,11 +4,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "gjs";
--  version = "1.58.0";
-+  version = "1.58.1";
+   pname = "gnome-calculator";
+-  version = "3.34.0";
++  version = "3.34.1";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gjs/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1wvywpng27y0264pq9anxdi1xy280x6mcnbgiggn804pql4nml8y";
-+    sha256 = "1xf68rbagkflb9yi3visfw8cbxqlzd717y8jakgw0y6whzm1dpxl";
+     url = "mirror://gnome/sources/gnome-calculator/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0gzjdddby3pi22srlcw6q2dv9dxwak75jbplpvflhq4w82qx543b";
++    sha256 = "0lbh87255zzggqzai6543qg920y52bl4vs5m5h5087ghzg14hlsd";
    };
  
-   passthru = {
+   nativeBuildInputs = [
