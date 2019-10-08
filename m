@@ -1,36 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libbsd: 0.9.1 -> 0.10.0
-Date: Tue, 08 Oct 2019 07:04:51 +0000
-Message-ID: <66948.r298565596@nixpkgs.nixlore.dev>
-In-Reply-To: <66948@nixpkgs.nixlore.dev>
-References: <66948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [WIP] autoPatchelfHook: search a valid interpreter, or fail
+Date: Tue, 08 Oct 2019 07:38:08 +0000
+Message-ID: <66620.c539387867@nixpkgs.nixlore.dev>
+In-Reply-To: <66620@nixpkgs.nixlore.dev>
+References: <66620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66948#pullrequestreview-298565596
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66620#issuecomment-539387867
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I can build most direct reverse-deps on nixos :
-
-Result of `nix-review pr 66948` [1](https://github.com/Mic92/nix-review)
-
-  13 package were build:
-- acme-client (smbclient ,system_config_printer ,wineFull ,wine-staging ,xbmc ,xbmcPlain)
-  - bluez-alsa (smbclient ,system_config_printer ,wineFull ,wine-staging ,xbmc ,xbmcPlain)
-  - csmith (smbclient ,system_config_printer ,wineFull ,wine-staging ,xbmc ,xbmcPlain)
-  - fwts (smbclient ,system_config_printer ,wineFull ,wine-staging ,xbmc ,xbmcPlain)
-  - hfsprogs (smbclient ,system_config_printer ,wineFull ,wine-staging ,xbmc ,xbmcPlain)
-  - hopper (smbclient ,system_config_printer ,wineFull ,wine-staging ,xbmc ,xbmcPlain)
-  - kcgi (smbclient ,system_config_printer ,wineFull ,wine-staging ,xbmc ,xbmcPlain)
-  - libbsd (smbclient ,system_config_printer ,wineFull ,wine-staging ,xbmc ,xbmcPlain)
-  - opendkim (smbclient ,system_config_printer ,wineFull ,wine-staging ,xbmc ,xbmcPlain)
-  - signify (smbclient ,system_config_printer ,wineFull ,wine-staging ,xbmc ,xbmcPlain)
-  - stress-ng (smbclient ,system_config_printer ,wineFull ,wine-staging ,xbmc ,xbmcPlain)
-  - stubby (smbclient ,system_config_printer ,wineFull ,wine-staging ,xbmc ,xbmcPlain)
-  - swift (smbclient ,system_config_printer ,wineFull ,wine-staging ,xbmc ,xbmcPlain)
-
-Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
+Not sure how much more simple it is. I did not test it, but the fact that it seemingly does not introduce issues in other packages either means that it is much better than mine, or was just not tested against nixpkgs. Using `dynamic-linker*` is a good idea however. It makes the code more generic.
