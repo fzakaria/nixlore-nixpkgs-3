@@ -1,38 +1,19 @@
-From: "kolaente" <k@knt.li>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitea: 1.9.3 -> 1.9.4
-Date: Tue, 08 Oct 2019 19:15:25 +0000
-Message-ID: <70777.patch.7c087faeb87f@nixpkgs.nixlore.dev>
-In-Reply-To: <70777@nixpkgs.nixlore.dev>
-References: <70777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starship: 0.20.2 -> 0.21.0
+Date: Tue, 08 Oct 2019 19:20:16 +0000
+Message-ID: <70768.r298991985@nixpkgs.nixlore.dev>
+In-Reply-To: <70768@nixpkgs.nixlore.dev>
+References: <70768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70777/commits/7c087faeb87ff1129197347b1f98a6e8a5c0558b
-X-GitHub-Login: kolaente
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70768#pullrequestreview-298991985
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/gitea/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
-index 9c7d83a05fd9..0526743cc386 100644
---- a/pkgs/applications/version-management/gitea/default.nix
-+++ b/pkgs/applications/version-management/gitea/default.nix
-@@ -8,13 +8,13 @@ with stdenv.lib;
- 
- buildGoPackage rec {
-   pname = "gitea";
--  version = "1.9.3";
-+  version = "1.9.4";
- 
-   src = fetchFromGitHub {
-     owner = "go-gitea";
-     repo = "gitea";
-     rev = "v${version}";
--    sha256 = "0g6ch85dq4vazxnr6g78wgqrnfa955395y1zws0a50h0wfxpdjis";
-+    sha256 = "1f4bdn04pbbmnf03c58jqjl2m629137py6l06mkh63jip32a6l1z";
-     # Required to generate the same checksum on MacOS due to unicode encoding differences
-     # More information: https://github.com/NixOS/nixpkgs/pull/48128
-     extraPostFetch = ''
+builds and runs fine :+1:
+
+Reviewed-by: bbigras <bbigras@users.noreply.github.com>
