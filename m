@@ -1,27 +1,28 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Added package libvmaf.
-Date: Tue, 08 Oct 2019 04:45:54 +0000
-Message-ID: <70692.rc332334066@nixpkgs.nixlore.dev>
-In-Reply-To: <70692.rc332333620@nixpkgs.nixlore.dev>
-References: <70692@nixpkgs.nixlore.dev> <70692.rc332333620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teleport: 4.0.4 -> 4.1.0
+Date: Tue, 08 Oct 2019 04:56:01 +0000
+Message-ID: <70569.r298533025@nixpkgs.nixlore.dev>
+In-Reply-To: <70569@nixpkgs.nixlore.dev>
+References: <70569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70692#discussion_r332334066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70569#pullrequestreview-298533025
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libvmaf/default.nix b/pkgs/development/libraries/libvmaf/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  version = "1.3.15";
-> +
-> +  src = fetchurl {
-> +    url="https://github.com/Netflix/vmaf/archive/v1.3.15.tar.gz";
-> +    sha256="13ajbcidngjvgl0rr7l0mb43h651p5pqj3d1linrfk9c222b9fs3";
-> +  };
-> +
-> +  buildInputs = [ autoconf automake intltool libtool pkgconfig ];
+Approved.
 
-Also, you could probably replace all of that with `[ autoreconfHook pkgconfig ];`
+`nix-review` passes on NixOS
+diff LGTM
+executables seem to work
+
+```
+[3 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/70569
+1 package were build:
+teleport
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
