@@ -1,15 +1,15 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel: build initrd and modules tree locally
-Date: Tue, 08 Oct 2019 05:22:27 +0000
-Message-ID: <69386.closed.1570512147@nixpkgs.nixlore.dev>
-In-Reply-To: <69386@nixpkgs.nixlore.dev>
-References: <69386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] breeze-plymouth: allow usage of custom logo
+Date: Tue, 08 Oct 2019 10:32:07 +0000
+Message-ID: <69357.merged.1570530727@nixpkgs.nixlore.dev>
+In-Reply-To: <69357@nixpkgs.nixlore.dev>
+References: <69357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69386
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69357
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 22b401490011d2766cd9e31f11432f6c9d434aaf.
