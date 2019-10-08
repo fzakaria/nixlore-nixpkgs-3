@@ -1,35 +1,54 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] thunderbird: fix build with rustc 1.38
-Date: Tue, 08 Oct 2019 10:27:09 +0000
-Message-ID: <70735.patch.fd15379003f2@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_5/6]_librsvg:_2.44.14_=E2=86=92_2.46.0?=
+Date: Tue, 08 Oct 2019 10:27:10 +0000
+Message-ID: <70735.patch.2714c28f1ab0@nixpkgs.nixlore.dev>
 In-Reply-To: <70735@nixpkgs.nixlore.dev>
 References: <70735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70735/commits/fd15379003f26a6337ce6abdda3907f60b238748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70735/commits/2714c28f1ab0a4be1f8daf5a8292a38e27bd50ad
 X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fca2e1cb5a0ba99fb723ae5fe311302e70dd89ad)
----
- .../networking/mailreaders/thunderbird/default.nix           | 5 +++++
- 1 file changed, 5 insertions(+)
+rsvg-view was removed so GTK is not needed anymore
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-index 574c4895a641..cdf2769c27eb 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-@@ -52,6 +52,11 @@ in stdenv.mkDerivation rec {
-   patches = [
-     # Remove buildconfig.html to prevent a dependency on clang etc.
-     ./no-buildconfig.patch
-+    (fetchpatch {
-+      # https://phabricator.services.mozilla.com/D47796
-+      url = "https://d3kxowhw4s8amj.cloudfront.net/file/data/a54c6fszaol23yh5aa27/PHID-FILE-sql3i57neyrztfdngrwe/D47796.diff";
-+      sha256 = "18i1bk6rz875dly2vnkrdgbah8kx0lv4akjzl0i9gxc58hi5q3nq";
-+    })
-   ]
-   ++ lib.optional (lib.versionOlder version "69")
-     (fetchpatch { # https://bugzilla.mozilla.org/show_bug.cgi?id=1500436#c29
+(cherry picked from commit 02585db25bc4d5d623ce083b41f727c65709ad3f)
+---
+ pkgs/development/libraries/librsvg/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
+index 4653b8b86a26..54aed7b4fed6 100644
+--- a/pkgs/development/libraries/librsvg/default.nix
++++ b/pkgs/development/libraries/librsvg/default.nix
+@@ -1,25 +1,24 @@
+ { lib, stdenv, fetchurl, pkgconfig, glib, gdk-pixbuf, pango, cairo, libxml2, libgsf
+ , bzip2, libcroco, libintl, darwin, rustc, cargo, gnome3
+-, withGTK ? false, gtk3 ? null
+ , vala, gobject-introspection }:
+ 
+ let
+   pname = "librsvg";
+-  version = "2.44.15";
++  version = "2.46.0";
+ in
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "1p4cifnxppz2qwsk2wvn2a6c7dpvgfrsf5vlhdkmsd373czm9396";
++    sha256 = "1la3az2af2ccm6rp86b6wh0kq7kxzl4n8pli5qxhyic1rd91xj4n";
+   };
+ 
+   outputs = [ "out" "dev" "installedTests" ];
+ 
+   buildInputs = [ libxml2 libgsf bzip2 libcroco pango libintl ];
+ 
+-  propagatedBuildInputs = [ glib gdk-pixbuf cairo ] ++ lib.optional withGTK gtk3;
++  propagatedBuildInputs = [ glib gdk-pixbuf cairo ];
+ 
+   nativeBuildInputs = [ pkgconfig rustc cargo vala gobject-introspection ]
+     ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
