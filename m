@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lightlocker: broken on second lock activation with systemd 243
-Date: Tue, 08 Oct 2019 23:14:40 +0000
-Message-ID: <69399.c539743196@nixpkgs.nixlore.dev>
-In-Reply-To: <69399@nixpkgs.nixlore.dev>
-References: <69399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeWrapper: Remove unused extraFlagsArray feature
+Date: Tue, 08 Oct 2019 23:32:28 +0000
+Message-ID: <69370.merged.1570577548@nixpkgs.nixlore.dev>
+In-Reply-To: <69370@nixpkgs.nixlore.dev>
+References: <69370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69399#issuecomment-539743196
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69370
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ElvishJerricco Upgrading to latest master in light-locker actually makes the screen locker just break on second activation. Either that, or switching to a tty and doing `loginctl list-sessions` and `loginctl unlock-session $number` and switching back to tt7.
+Merged into staging as 356464388f7cdd8d4a10d424d66858e230572437.
