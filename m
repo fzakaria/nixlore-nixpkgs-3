@@ -1,15 +1,17 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "mogria" <mogria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gitlab: 12.1.6 -> 12.3.5, bundler: 1.17.2 -> 1.17.3
-Date: Tue, 08 Oct 2019 22:27:04 +0000
-Message-ID: <70216.merged.1570573624@nixpkgs.nixlore.dev>
-In-Reply-To: <70216@nixpkgs.nixlore.dev>
-References: <70216@nixpkgs.nixlore.dev>
+Subject: Re: package request: RTL8812BU wireless driver
+Date: Tue, 08 Oct 2019 22:47:11 +0000
+Message-ID: <70408.c539735548@nixpkgs.nixlore.dev>
+In-Reply-To: <70408@nixpkgs.nixlore.dev>
+References: <70408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70216
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70408#issuecomment-539735548
+X-GitHub-Login: mogria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eadeca9ea7593a58543ac98a8045ffada681f0ff.
+maybe this helps: this is a similar driver and may therefore be packaged similarly: https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/rtl8812au/default.nix
+
+Then there are the boot.kernelPackages & boot.kernelModules nixos options
