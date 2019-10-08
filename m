@@ -1,15 +1,15 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] arrow-cpp: 0.14.1 -> 0.15.0
-Date: Tue, 08 Oct 2019 15:34:50 +0000
-Message-ID: <70584.c539571515@nixpkgs.nixlore.dev>
-In-Reply-To: <70584@nixpkgs.nixlore.dev>
-References: <70584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swipl: 8.1.4 -> 8.1.15
+Date: Tue, 08 Oct 2019 15:39:12 +0000
+Message-ID: <70720.c539573526@nixpkgs.nixlore.dev>
+In-Reply-To: <70720@nixpkgs.nixlore.dev>
+References: <70720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70584#issuecomment-539571515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70720#issuecomment-539573526
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-could be a while depending on how the code is structured, and what assumptions were made about the arrow runtime
+@GrahamcOfBorg build ape apeClex pakcs swiProlog
