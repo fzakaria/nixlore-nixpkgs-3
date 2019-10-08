@@ -1,16 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] arrow-cpp: 0.14.1 -> 0.15.0
-Date: Tue, 08 Oct 2019 18:58:52 +0000
-Message-ID: <70584.c539654460@nixpkgs.nixlore.dev>
-In-Reply-To: <70584@nixpkgs.nixlore.dev>
-References: <70584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golangci-lint: 1.17.1 -> 1.20.0
+Date: Tue, 08 Oct 2019 19:20:19 +0000
+Message-ID: <70669.c539662744@nixpkgs.nixlore.dev>
+In-Reply-To: <70669@nixpkgs.nixlore.dev>
+References: <70669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70584#issuecomment-539654460
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70669#issuecomment-539662744
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build arrow-cpp python27Packages.pyarrow python37Packages.pyarrow
-@GrahamcOfBorg build python27Packages.awkward python37Packages.awkward
+Updated the PR to the latest release from 40 minutes ago.
