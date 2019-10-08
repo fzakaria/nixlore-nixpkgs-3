@@ -1,31 +1,35 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] u-boot: Add self as maintainer
-Date: Tue, 08 Oct 2019 21:48:01 +0000
-Message-ID: <70793.patch.c5b7f9f85f97@nixpkgs.nixlore.dev>
-In-Reply-To: <70793@nixpkgs.nixlore.dev>
-References: <70793@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] u-boot: Add ROC-PC-RK3399 build
+Date: Tue, 08 Oct 2019 21:48:49 +0000
+Message-ID: <70794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70793/commits/c5b7f9f85f97a9db6fa13b665de6c87f57321f4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70794
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/uboot/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Builds on #70793
 
-diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-index e58c03285750..ffe576c31d81 100644
---- a/pkgs/misc/uboot/default.nix
-+++ b/pkgs/misc/uboot/default.nix
-@@ -82,7 +82,7 @@ let
-       homepage = http://www.denx.de/wiki/U-Boot/;
-       description = "Boot loader for embedded systems";
-       license = licenses.gpl2;
--      maintainers = [ maintainers.dezgeg ];
-+      maintainers = with maintainers; [ dezgeg samueldr ];
-     } // extraMeta;
-   } // removeAttrs args [ "extraMeta" ]);
- 
+###### Things done
+
+###### Things done
+
+- ✔️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - ✔️ NixOS
+   - 🔲 macOS
+   - 🔲 other Linux distributions
+- 🔲 Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- ✔️ Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- ✔️ Tested execution of all binary files (usually in `./result/bin/`)
+- 🔲 Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- 🔲 Ensured that relevant documentation is up to date
+- ✔️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+This was verified to boot and run on hardware. Though the kernel was not booting, it's not because of the u-boot build AFAIK.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70794
+base-commit: 75b07778313b06d46175b2635f822cbbecce5ba7
