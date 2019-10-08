@@ -1,39 +1,39 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] qtpass: add pwgen as optional runtime dep
-Date: Tue, 08 Oct 2019 00:05:13 +0000
-Message-ID: <70686.patch.6362fecff6b5@nixpkgs.nixlore.dev>
-In-Reply-To: <70686@nixpkgs.nixlore.dev>
-References: <70686@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cherry: 1.3 -> 1.4, pcf -> otb, mkfontdir for X11
+Date: Tue, 08 Oct 2019 00:08:01 +0000
+Message-ID: <70687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70686/commits/6362fecff6b5fd6faeb99be2fcea875219ab1779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70687
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/qtpass/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/qtpass/default.nix b/pkgs/applications/misc/qtpass/default.nix
-index d2dd308b2c9d..e6e0860f7ec6 100644
---- a/pkgs/applications/misc/qtpass/default.nix
-+++ b/pkgs/applications/misc/qtpass/default.nix
-@@ -1,5 +1,6 @@
- { lib, mkDerivation, fetchFromGitHub
--, git, gnupg, pass, qtbase, qtsvg, qttools, qmake
-+, git, gnupg, pass, pwgen
-+, qtbase, qtsvg, qttools, qmake
- }:
- 
- mkDerivation rec {
-@@ -25,7 +26,7 @@ mkDerivation rec {
-   ];
- 
-   qtWrapperArgs = [
--    "--suffix PATH : ${lib.makeBinPath [ git gnupg pass ]}"
-+    "--suffix PATH : ${lib.makeBinPath [ git gnupg pass pwgen ]}"
-   ];
- 
-   postInstall = ''
+* 1.3 -> 1.4
+* pcf -> otb
+* mkfontdir for X11
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70687
+base-commit: b01407602cad296312661f4f472545ae93528c64
