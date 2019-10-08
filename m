@@ -1,17 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] arrow-cpp: 0.14.1 -> 0.15.0
-Date: Tue, 08 Oct 2019 07:29:42 +0000
-Message-ID: <70584.c539383831@nixpkgs.nixlore.dev>
+Date: Tue, 08 Oct 2019 07:31:12 +0000
+Message-ID: <70584.c539384529@nixpkgs.nixlore.dev>
 In-Reply-To: <70584@nixpkgs.nixlore.dev>
 References: <70584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70584#issuecomment-539383831
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70584#issuecomment-539384529
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build arrow-cpp python27Packages.pyarrow python37Packages.pyarrow
+> regression in the pythonPackages.awkward package
 
-(Issue with awkward array still needs to be resolved)
+Thanks for catching that, I'll have a look.
