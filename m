@@ -1,56 +1,90 @@
 From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] sd-image-aarch64: Make compatible with the Raspberry Pi 4
-Date: Tue, 08 Oct 2019 21:59:23 +0000
-Message-ID: <70796.patch.0d34c931cd84@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] raspberrypi-armstubs: init at 2019-09-23
+Date: Tue, 08 Oct 2019 21:59:24 +0000
+Message-ID: <70796.patch.3e4538be2bfd@nixpkgs.nixlore.dev>
 In-Reply-To: <70796@nixpkgs.nixlore.dev>
 References: <70796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70796/commits/0d34c931cd849ca13eb6c14ad7017f121be9dd67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70796/commits/3e4538be2bfd391c3b5f63b2bad3ce12c9b56eed
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../installer/cd-dvd/sd-image-aarch64.nix        | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+ .../linux/firmware/raspberrypi/armstubs.nix   | 51 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/firmware/raspberrypi/armstubs.nix
 
-diff --git a/nixos/modules/installer/cd-dvd/sd-image-aarch64.nix b/nixos/modules/installer/cd-dvd/sd-image-aarch64.nix
-index 2d34406a0320..5c66e953a6fb 100644
---- a/nixos/modules/installer/cd-dvd/sd-image-aarch64.nix
-+++ b/nixos/modules/installer/cd-dvd/sd-image-aarch64.nix
-@@ -36,13 +36,21 @@ in
-   sdImage = {
-     populateFirmwareCommands = let
-       configTxt = pkgs.writeText "config.txt" ''
-+        [pi3]
-         kernel=u-boot-rpi3.bin
- 
-+        [pi4]
-+        kernel=u-boot-rpi4.bin
-+        enable_gic=1
-+        armstub=armstub8-gic.bin
+diff --git a/pkgs/os-specific/linux/firmware/raspberrypi/armstubs.nix b/pkgs/os-specific/linux/firmware/raspberrypi/armstubs.nix
+new file mode 100644
+index 000000000000..8909ea3c8d2f
+--- /dev/null
++++ b/pkgs/os-specific/linux/firmware/raspberrypi/armstubs.nix
+@@ -0,0 +1,51 @@
++{ stdenv, fetchFromGitHub, cmake, pkgconfig }:
 +
-+        [all]
-         # Boot in 64-bit mode.
--        arm_control=0x200
-+        arm_64bit=1
++let
++  inherit (stdenv.lib) optionals;
++in
++stdenv.mkDerivation {
++  pname = "raspberrypi-armstubs";
++  version = "2019-09-23";
++
++  src = fetchFromGitHub {
++    owner = "raspberrypi";
++    repo = "tools";
++    rev = "4a335520900ce55e251ac4f420f52bf0b2ab6b1f";
++    sha256 = "02l8022g7g7sdw4ybwnb6dgkd6m0m731dzcqshngxbibsp0f9k0f";
++  };
++
++  NIX_CFLAGS_COMPILE = [
++    "-march=armv8-a+crc"
++  ];
++
++  preConfigure = ''
++    cd armstubs
++  '';
++
++  makeFlags = [
++    "CC8=${stdenv.cc.targetPrefix}cc"
++    "LD8=${stdenv.cc.targetPrefix}ld"
++    "OBJCOPY8=${stdenv.cc.targetPrefix}objcopy"
++    "OBJDUMP8=${stdenv.cc.targetPrefix}objdump"
++    "CC=${stdenv.cc.targetPrefix}cc"
++    "LD=${stdenv.cc.targetPrefix}ld"
++    "OBJCOPY=${stdenv.cc.targetPrefix}objcopy"
++    "OBJDUMP=${stdenv.cc.targetPrefix}objdump"
++  ]
++  ++ optionals (stdenv.isAarch64) [ "armstub8.bin" "armstub8-gic.bin" ]
++  ++ optionals (stdenv.isAarch32) [ "armstub7.bin" "armstub8-32.bin" "armstub8-32-gic.bin" ]
++  ;
++
++  installPhase = ''
++    mkdir -vp $out/
++    cp -v *.bin $out/
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Firmware related ARM stubs for the Raspberry Pi";
++    homepage = https://github.com/raspberrypi/tools;
++    license = licenses.bsd3;
++    platforms = [ "armv6l-linux" "armv7l-linux" "aarch64-linux" ];
++    maintainers = with maintainers; [ samueldr ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9e69a73b8df9..f51c1cd7f4b5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16634,6 +16634,8 @@ in
+   raspberrypifw = callPackage ../os-specific/linux/firmware/raspberrypi {};
+   raspberrypiWirelessFirmware = callPackage ../os-specific/linux/firmware/raspberrypi-wireless { };
  
--        # U-Boot used to need this to work, regardless of whether UART is actually used or not.
--        # TODO: check when/if this can be removed.
-+        # U-Boot needs this to work, regardless of whether UART is actually used or not.
-+        # Look in arch/arm/mach-bcm283x/Kconfig in the U-Boot tree to see if this is still
-+        # a requirement in the future.
-         enable_uart=1
++  raspberrypi-armstubs = callPackage ../os-specific/linux/firmware/raspberrypi/armstubs.nix {};
++
+   raspberrypi-tools = callPackage ../os-specific/linux/firmware/raspberrypi/tools.nix {};
  
-         # Prevent the firmware from smashing the framebuffer setup done by the mainline kernel
-@@ -52,6 +60,8 @@ in
-       in ''
-         (cd ${pkgs.raspberrypifw}/share/raspberrypi/boot && cp bootcode.bin fixup*.dat start*.elf $NIX_BUILD_TOP/firmware/)
-         cp ${pkgs.ubootRaspberryPi3_64bit}/u-boot.bin firmware/u-boot-rpi3.bin
-+        cp ${pkgs.ubootRaspberryPi4_64bit}/u-boot.bin firmware/u-boot-rpi4.bin
-+        cp ${pkgs.raspberrypi-armstubs}/armstub8-gic.bin firmware/armstub8-gic.bin
-         cp ${configTxt} firmware/config.txt
-       '';
-     populateRootCommands = ''
+   regionset = callPackage ../os-specific/linux/regionset { };
