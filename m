@@ -1,19 +1,16 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Emacs: providing ImageMagick support
-Date: Tue, 08 Oct 2019 18:30:52 +0000
-Message-ID: <70631.c539643690@nixpkgs.nixlore.dev>
-In-Reply-To: <70631@nixpkgs.nixlore.dev>
-References: <70631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3status-rust: 0.10.0 -> 0.11.0
+Date: Tue, 08 Oct 2019 18:31:30 +0000
+Message-ID: <70653.c539643944@nixpkgs.nixlore.dev>
+In-Reply-To: <70653@nixpkgs.nixlore.dev>
+References: <70653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70631#issuecomment-539643690
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70653#issuecomment-539643944
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jwiegley Good day, John.
-
-Sorry to bother you, you are the maintainer that was last active regarding Emacs.
-
-What do you think about the two messages above: https://github.com/NixOS/nixpkgs/issues/70631#issuecomment-539070404
+@GrahamcOfBorg eval
+@GrahamcOfBorg build i3status-rust
