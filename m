@@ -1,21 +1,17 @@
-From: "callahad" <callahad@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: macOS Catalina 10.15 Beta
-Date: Tue, 08 Oct 2019 11:50:11 +0000
-Message-ID: <63918.c539476893@nixpkgs.nixlore.dev>
-In-Reply-To: <63918@nixpkgs.nixlore.dev>
-References: <63918@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 4 support
+Date: Tue, 08 Oct 2019 22:01:11 +0000
+Message-ID: <63720.c539722286@nixpkgs.nixlore.dev>
+In-Reply-To: <63720@nixpkgs.nixlore.dev>
+References: <63720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63918#issuecomment-539476893
-X-GitHub-Login: callahad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63720#issuecomment-539722286
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-⚠️ The steps above do not work ⚠️ 
+See: https://github.com/NixOS/nixpkgs/pull/70796
 
-From [this comment](https://github.com/NixOS/nix/issues/2925#issuecomment-522482497), we need to avoid symlinking `/nix` because:
-
-> Some builds apparently resolve symlinks, so impure paths end up in build results.
-
-Current instructions are provided toward the bottom of nixos/nix#2925.
+To be tested, then to be integrated into the generic u-boot-based sd_image. Though sharing already as I may not do those things today.
