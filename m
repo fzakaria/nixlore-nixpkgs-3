@@ -1,92 +1,44 @@
-From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `In Nix shell but reExecL is False` with `ghc865`
-Date: Tue, 08 Oct 2019 20:38:19 +0000
-Message-ID: <70787@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Backport: ispc: do not test on the "host" target
+Date: Tue, 08 Oct 2019 20:55:43 +0000
+Message-ID: <70788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70787
-X-GitHub-Login: matthew-piziak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70788
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some reason I cannot issue a Stack installation on GHC 8.6.5 unless I use a very specific combination of sources.
+This is because some very sensitive tests may fail when using more
+exotic platforms and vector instructions.  For example, floating point
+summation (which is not associative in the first place), or
+transcendental functions.  Arguably, ispc's test suite is too
+sensitive here.
 
-# Behavior
+(cherry picked from commit 12f03a07764ff404b75a4240f891a08c57477e5d)
+Backport of #70260
 
-The following can be run with `nix-shell shell.nix` to reproduce.
+###### Motivation for this change
 
-## GHC 8.6.5 from NixOS 19.09
-### shell.nix
-```
-let
-  pkgSource = "https://github.com/NixOS/nixpkgs-channels/archive/nixos-19.09.tar.gz";
-  pkgTarball = fetchTarball pkgSource;
-  pkgs = import pkgTarball { };
-  ghc = pkgs.haskell.compiler.ghc865;
-in pkgs.haskell.lib.buildStackProject {
-  inherit ghc;
-  name = "myenv";
-  buildInputs = with pkgs; [ ];
-  shellHook = ''
-    stack install
-  '';
-}
-```
-### output
-```
-Control.Exception.Safe.throwString called with:
+###### Things done
 
-In Nix shell but reExecL is False
-Called from:
-  throwString (src/Stack/Runners.hs:120:18 in stack-2.1.3.1-GHGpcpKsf2g5iHEETw8PnQ:Stack.Runners)
-```
-## GHC 8.6.5 from NUR, with NixOS 19.09 otherwise
-### shell.nix
-```
-let
-  pkgSource = "https://github.com/NixOS/nixpkgs-channels/archive/nixos-19.09.tar.gz";
-  pkgTarball = fetchTarball pkgSource;
-  pkgs = import pkgTarball { };
-  nur =
-    import (builtins.fetchTarball "https://github.com/nix-community/NUR/archive/master.tar.gz") {
-      inherit pkgs;
-    };
-  ghc = nur.repos.mpickering.ghc.ghc865;
-in pkgs.haskell.lib.buildStackProject {
-  inherit ghc;
-  name = "myenv";
-  buildInputs = with pkgs; [ ];
-  shellHook = ''
-    stack install
-  '';
-}
-```
-## GHC 8.6.5 from NUR, with NixOS 19.03 otherwise
-### shell.nix
-```
-let
-  pkgSource = "https://github.com/NixOS/nixpkgs-channels/archive/nixos-19.03.tar.gz";
-  pkgTarball = fetchTarball pkgSource;
-  pkgs = import pkgTarball { };
-  nur =
-    import (builtins.fetchTarball "https://github.com/nix-community/NUR/archive/master.tar.gz") {
-      inherit pkgs;
-    };
-  ghc = nur.repos.mpickering.ghc.ghc865;
-in pkgs.haskell.lib.buildStackProject {
-  inherit ghc;
-  name = "myenv";
-  buildInputs = with pkgs; [ ];
-  shellHook = ''
-    stack install
-  '';
-}
-```
-### output
-```
-<a successful build>
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/70787
+GitHub: https://github.com/NixOS/nixpkgs/pull/70788
+base-commit: 0e1950c5a71924748364744b98afc36e89a955ff
