@@ -1,31 +1,17 @@
-From: "makefu" <github@syntax-fehler.de>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: update component-packages, adds pyhaversion
-Date: Tue, 08 Oct 2019 08:36:48 +0000
-Message-ID: <70729.patch.07d862804424@nixpkgs.nixlore.dev>
-In-Reply-To: <70729@nixpkgs.nixlore.dev>
-References: <70729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ultrastar-creator/ultrastar-manager: wrapQtAppsHook
+Date: Tue, 08 Oct 2019 08:38:20 +0000
+Message-ID: <70673.c539412429@nixpkgs.nixlore.dev>
+In-Reply-To: <70673@nixpkgs.nixlore.dev>
+References: <70673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70729/commits/07d862804424f351bb5b81e5698b3a85b2dc2208
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70673#issuecomment-539412429
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> A qt app should be called with `libsForQt5.callPackage` in `all-packages.nix` and use `mkDerivation` as opposed to `stdenv.mkDerivation`. And that's the qt specific deriver which automatically adds `wrapQtAppsHook` to `nativeBuildInputs`. Hence if this was packaged correctly there would be no need for such a change.
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 9ea2aa7ae8ed..f28a5d01b338 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -807,7 +807,7 @@
-     "venstar" = ps: with ps; [  ];
-     "vera" = ps: with ps; [  ];
-     "verisure" = ps: with ps; [  ];
--    "version" = ps: with ps; [  ];
-+    "version" = ps: with ps; [ pyhaversion ];
-     "vesync" = ps: with ps; [  ];
-     "viaggiatreno" = ps: with ps; [  ];
-     "vicare" = ps: with ps; [  ];
+Yeah, but I don’t really care, it has been working apart from that, and I don’t have the time to rewrite this.
