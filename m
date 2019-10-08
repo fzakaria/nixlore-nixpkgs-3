@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jikes: removing
-Date: Tue, 08 Oct 2019 04:18:16 +0000
-Message-ID: <70666.r298526363@nixpkgs.nixlore.dev>
-In-Reply-To: <70666@nixpkgs.nixlore.dev>
-References: <70666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpop: 1.4.5 -> 1.4.6
+Date: Tue, 08 Oct 2019 04:19:31 +0000
+Message-ID: <70659.r298526566@nixpkgs.nixlore.dev>
+In-Reply-To: <70659@nixpkgs.nixlore.dev>
+References: <70659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70666#pullrequestreview-298526363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70659#pullrequestreview-298526566
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,16 +14,15 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-`nix-review` looks right
+`nix-review` passes on NixOS
+diff LGTM
+executable seems to work
 
 ```
-$ nix-env -f /home/jon/.cache/nix-review/pr-70666/nixpkgs -qaP --xml --out-path --show-trace --meta
-Nothing changed
-https://github.com/NixOS/nixpkgs/pull/70666
-No packages were successfully build, skip nix-shell
-$ git worktree prune
+[3 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/70659
+1 package were build:
+mpop
 ```
-
-EDIT: please squash commits into one :)
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
