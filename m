@@ -1,15 +1,19 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-wlrobs: init at 20191008
-Date: Tue, 08 Oct 2019 18:26:57 +0000
-Message-ID: <70750.merged.1570559217@nixpkgs.nixlore.dev>
-In-Reply-To: <70750@nixpkgs.nixlore.dev>
-References: <70750@nixpkgs.nixlore.dev>
+Subject: Re: Emacs: providing ImageMagick support
+Date: Tue, 08 Oct 2019 18:30:52 +0000
+Message-ID: <70631.c539643690@nixpkgs.nixlore.dev>
+In-Reply-To: <70631@nixpkgs.nixlore.dev>
+References: <70631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70750
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70631#issuecomment-539643690
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21597ed69e6d776810fc57161e446d3314229e74.
+@jwiegley Good day, John.
+
+Sorry to bother you, you are the maintainer that was last active regarding Emacs.
+
+What do you think about the two messages above: https://github.com/NixOS/nixpkgs/issues/70631#issuecomment-539070404
