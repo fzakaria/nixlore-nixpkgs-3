@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "athas" <athas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zim: 0.71.1 -> 0.72
-Date: Tue, 08 Oct 2019 15:59:31 +0000
-Message-ID: <70529.closed.1570550371@nixpkgs.nixlore.dev>
-In-Reply-To: <70529@nixpkgs.nixlore.dev>
-References: <70529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ispc: do not test on the "host" target
+Date: Tue, 08 Oct 2019 16:36:23 +0000
+Message-ID: <70260.c539598096@nixpkgs.nixlore.dev>
+In-Reply-To: <70260@nixpkgs.nixlore.dev>
+References: <70260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70529
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70260#issuecomment-539598096
+X-GitHub-Login: athas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Relevant for #68361.
