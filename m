@@ -1,19 +1,15 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drone-cli: 0.8.6 -> 1.2.0
-Date: Tue, 08 Oct 2019 13:06:10 +0000
-Message-ID: <70540.c539503791@nixpkgs.nixlore.dev>
-In-Reply-To: <70540@nixpkgs.nixlore.dev>
-References: <70540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gitlab: 12.1.6 -> 12.3.5, bundler: 1.17.2 -> 1.17.3
+Date: Tue, 08 Oct 2019 13:14:57 +0000
+Message-ID: <70216.c539507545@nixpkgs.nixlore.dev>
+In-Reply-To: <70216@nixpkgs.nixlore.dev>
+References: <70216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70540#issuecomment-539503791
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70216#issuecomment-539507545
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@c0bw3b should be resolved now. Feel free to test again.
-```
-./result/bin/drone -v
-drone version 1.2.0
-```
+@flokli Yeah, I'm on it! :)
