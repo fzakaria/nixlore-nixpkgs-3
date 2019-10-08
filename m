@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.azure-mgmt-containerservice: 5.3.0 -> 7.0.0
-Date: Tue, 08 Oct 2019 04:06:28 +0000
-Message-ID: <70696.r298524228@nixpkgs.nixlore.dev>
-In-Reply-To: <70696@nixpkgs.nixlore.dev>
-References: <70696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.ansible-runner: 1.3.4 -> 1.4.1
+Date: Tue, 08 Oct 2019 04:07:15 +0000
+Message-ID: <70699.r298524343@nixpkgs.nixlore.dev>
+In-Reply-To: <70699@nixpkgs.nixlore.dev>
+References: <70699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70696#pullrequestreview-298524228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70699#pullrequestreview-298524343
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,13 @@ Approved.
 
 `nix-review` passes on NixOS
 diff LGTM
+executable seems to work
 
 ```
-[4 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/70696
-2 package were build:
-python27Packages.azure-mgmt-containerservice python37Packages.azure-mgmt-containerservice
+[6 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/70699
+4 package were build:
+python27Packages.ansible-kernel python27Packages.ansible-runner python37Packages.ansible-kernel python37Packages.ansible-runner
 ```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
