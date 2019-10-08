@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform: 0.12.9 -> 0.12.10
-Date: Tue, 08 Oct 2019 12:24:57 +0000
-Message-ID: <70694.merged.1570537497@nixpkgs.nixlore.dev>
-In-Reply-To: <70694@nixpkgs.nixlore.dev>
-References: <70694@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_coq=5F8=5F10:_8.10+=CE=B23_=E2=86=92_8.10.0?=
+Date: Tue, 08 Oct 2019 12:27:06 +0000
+Message-ID: <70642.c539488508@nixpkgs.nixlore.dev>
+In-Reply-To: <70642@nixpkgs.nixlore.dev>
+References: <70642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70694
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70642#issuecomment-539488508
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0977bf500254fc7da84bd6ed62a05b35564cfb3.
+Ah right, I misunderstood what was meant by "land in".
