@@ -1,37 +1,53 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "Ricardo M. Correia" <rcorreia@wizy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnutls: fix test-ciphers-api.sh failure on aarch64
-Date: Tue, 08 Oct 2019 20:00:26 +0000
-Message-ID: <70782@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnutls: fix test-ciphers-api.sh failure on aarch64
+Date: Tue, 08 Oct 2019 20:00:27 +0000
+Message-ID: <70782.patch.2b24d465cc89@nixpkgs.nixlore.dev>
+In-Reply-To: <70782@nixpkgs.nixlore.dev>
+References: <70782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70782/commits/2b24d465cc8946ad9d74aea8c435bd562eaff0d1
 X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The `test-ciphers-api.sh` test was failing. See https://gitlab.com/gnutls/gnutls/issues/764 for more info.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @edolstra @fpletz
-
+See https://gitlab.com/gnutls/gnutls/issues/764 for more info.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70782
-base-commit: e6149855b15a580cec4c4e0f0c3442bc2fad4d74
+ pkgs/development/libraries/gnutls/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix               | 1 +
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/gnutls/default.nix b/pkgs/development/libraries/gnutls/default.nix
+index 1b17f4c800f5..0d548e442352 100644
+--- a/pkgs/development/libraries/gnutls/default.nix
++++ b/pkgs/development/libraries/gnutls/default.nix
+@@ -1,6 +1,6 @@
+ { config, lib, stdenv, fetchurl, zlib, lzo, libtasn1, nettle, pkgconfig, lzip
+ , perl, gmp, autoconf, autogen, automake, libidn, p11-kit, libiconv
+-, unbound, dns-root-data, gettext, cacert
++, unbound, dns-root-data, gettext, cacert, utillinux
+ , guileBindings ? config.gnutls.guile or false, guile
+ , tpmSupport ? false, trousers, which, nettools, libunistring
+ , withSecurity ? false, Security  # darwin Security.framework
+@@ -67,7 +67,7 @@ stdenv.mkDerivation {
+ 
+   nativeBuildInputs = [ perl pkgconfig ]
+     ++ lib.optionals (isDarwin && !withSecurity) [ autoconf automake ]
+-    ++ lib.optionals doCheck [ which nettools ];
++    ++ lib.optionals doCheck [ which nettools utillinux ];
+ 
+   propagatedBuildInputs = [ nettle ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c158aee20a09..8eb916dd79c3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11164,6 +11164,7 @@ in
+ 
+   gnutls = callPackage ../development/libraries/gnutls/default.nix {
+     inherit (darwin.apple_sdk.frameworks) Security;
++    utillinux = utillinuxMinimal; # break the cyclic dependency
+   };
+ 
+   gnutls-kdh = callPackage ../development/libraries/gnutls-kdh/3.5.nix {
