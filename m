@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sequoia fails at checkPhase
-Date: Tue, 08 Oct 2019 06:32:27 +0000
-Message-ID: <70646.c539361482@nixpkgs.nixlore.dev>
-In-Reply-To: <70646@nixpkgs.nixlore.dev>
-References: <70646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.nixpkgs-pytools: 1.0.1 -> 1.3.0
+Date: Tue, 08 Oct 2019 06:36:44 +0000
+Message-ID: <70661.c539362857@nixpkgs.nixlore.dev>
+In-Reply-To: <70661@nixpkgs.nixlore.dev>
+References: <70661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70646#issuecomment-539361482
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70661#issuecomment-539362857
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can try this `ulimit` indeed. The question is, what are the default limits of a build user on hydra? Are we sure this might make a difference?
+@GrahamcOfBorg build python3Packages.nixpkgs-pytools
