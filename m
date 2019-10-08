@@ -1,22 +1,40 @@
-From: "cfsmp3" <cfsmp3@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Added package libvmaf.
-Date: Tue, 08 Oct 2019 05:18:29 +0000
-Message-ID: <70692.rc332338743@nixpkgs.nixlore.dev>
-In-Reply-To: <70692.rc332333846@nixpkgs.nixlore.dev>
-References: <70692@nixpkgs.nixlore.dev> <70692.rc332333846@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [19.09] plasma5.kscreen: unmark as broken
+Date: Tue, 08 Oct 2019 05:25:49 +0000
+Message-ID: <70714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70692#discussion_r332338743
-X-GitHub-Login: cfsmp3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70714
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libvmaf/default.nix b/pkgs/development/libraries/libvmaf/default.nix
-> @@ -0,0 +1,27 @@
-> +{ stdenv, fetchurl, autoconf, automake, intltool, libtool, pkgconfig }:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "libvmaf";
+###### Motivation for this change
 
-Changed.
+This doesn't [look broken](https://hydra.nixos.org/job/nixos/release-19.09/nixpkgs.kscreen.x86_64-linux)? Also, spectacle depends on this.
+
+This was marked broken in https://github.com/NixOS/nixpkgs/commit/e6754980264fe927320d5ff2dbd24ca4fac9a160
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @ttuegel @nyanloutre
+committers @lheckemann @disassembler
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70714
+base-commit: c96bd67803ce849820048594a823f84da52bbc98
