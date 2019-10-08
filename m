@@ -1,21 +1,21 @@
-From: "anderslundstedt" <anderslundstedt@users.noreply.github.com>
+From: "maggesi" <maggesi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spotifyd: 0.2.18 -> 0.2.19
-Date: Tue, 08 Oct 2019 21:20:11 +0000
-Message-ID: <70697.r299057101@nixpkgs.nixlore.dev>
-In-Reply-To: <70697@nixpkgs.nixlore.dev>
-References: <70697@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.digestif:_0.5_=E2=86=92_0.8.0?=
+Date: Tue, 08 Oct 2019 21:22:28 +0000
+Message-ID: <70722.r299058189@nixpkgs.nixlore.dev>
+In-Reply-To: <70722@nixpkgs.nixlore.dev>
+References: <70722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70697#pullrequestreview-299057101
-X-GitHub-Login: anderslundstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70722#pullrequestreview-299058189
+X-GitHub-Login: maggesi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Comments and questions:
+Approved.
 
-- `spotifyd --version` outputs `spotifyd 0.2.18`. As far as I can tell upstream forgot to bump the version before release.
+Use new infrastructure for ocamlPacakges.
+Build on macOS.
+Diff looks good.
 
-- Did you check that the spotifyd service module still works as expected?
-
-- Perhaps add yourself as maintainer for the spotifyd service module as well (if you do use it)?
+Reviewed-by: maggesi <maggesi@users.noreply.github.com>
