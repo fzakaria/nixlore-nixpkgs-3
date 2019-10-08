@@ -1,26 +1,29 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencascade-occt: 7.3.0p3 -> 7.4.0
-Date: Tue, 08 Oct 2019 04:22:05 +0000
-Message-ID: <70668.r298527056@nixpkgs.nixlore.dev>
-In-Reply-To: <70668@nixpkgs.nixlore.dev>
-References: <70668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msmtp: 1.8.5 -> 1.8.6
+Date: Tue, 08 Oct 2019 04:23:16 +0000
+Message-ID: <70660.r298527268@nixpkgs.nixlore.dev>
+In-Reply-To: <70660@nixpkgs.nixlore.dev>
+References: <70660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70668#pullrequestreview-298527056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70660#pullrequestreview-298527268
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-regresssion in freecad package
+Approved.
+
+`nix-review` passes on NixOS
+diff LGTM
+executables seem to work
+patch bump
 
 ```
-[5 built (1 failed), 10 copied (185.8 MiB), 26.4 MiB DL]
-error: build of '/nix/store/nybz8mcrg1c0zzn70xv7q9dmw0ngbcbh-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/70668
-1 package failed to build:
-freecad
-
-4 package were build:
-gmsh opencascade-occt python27Packages.fipy python37Packages.fipy
+[3 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/70660
+1 package were build:
+msmtp
 ```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
