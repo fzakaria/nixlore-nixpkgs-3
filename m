@@ -1,15 +1,19 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ispc: do not test on the "host" target
-Date: Tue, 08 Oct 2019 20:52:35 +0000
-Message-ID: <70260.merged.1570567955@nixpkgs.nixlore.dev>
-In-Reply-To: <70260@nixpkgs.nixlore.dev>
-References: <70260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Reliable epson
+Date: Tue, 08 Oct 2019 20:56:32 +0000
+Message-ID: <70491.r299044634@nixpkgs.nixlore.dev>
+In-Reply-To: <70491@nixpkgs.nixlore.dev>
+References: <70491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70260
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70491#pullrequestreview-299044634
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec358abcc3e72132c7419e14c6c593715b199d12.
+Approved.
+
+I checked that the fallback url works for at least one of them. Looks good to me.
+
+Reviewed-by: symphorien <symphorien@users.noreply.github.com>
