@@ -1,79 +1,82 @@
 From: "Konstantin" <konstantin.khokhlov@asergis.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] signon-kwallet-extension: init
-Date: Tue, 08 Oct 2019 15:30:34 +0000
-Message-ID: <70754.patch.70a76f4a95db@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] ktp-accounts-kcm: init
+Date: Tue, 08 Oct 2019 15:30:35 +0000
+Message-ID: <70754.patch.129199c9dbcb@nixpkgs.nixlore.dev>
 In-Reply-To: <70754@nixpkgs.nixlore.dev>
 References: <70754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70754/commits/70a76f4a95dbf5cdf1a12f1295087c6403ee7f28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70754/commits/129199c9dbcb99570458706b1b6b286db830d26e
 X-GitHub-Login: konstantinous
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add signon-kwallet-extension from KDE applications in order to secure signon information
+Add ktp-accounts-kcm from KDE applications in order to enable KDE online accounts integration
 ---
- pkgs/applications/kde/default.nix             |  1 +
- .../kde/signon-kwallet-extension.nix          | 47 +++++++++++++++++++
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/applications/kde/signon-kwallet-extension.nix
+ pkgs/applications/kde/default.nix          |  1 +
+ pkgs/applications/kde/ktp-accounts-kcm.nix | 50 ++++++++++++++++++++++
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/applications/kde/ktp-accounts-kcm.nix
 
 diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
-index 3735d149ba53..105a632b5c24 100644
+index 105a632b5c24..1fd2e1980812 100644
 --- a/pkgs/applications/kde/default.nix
 +++ b/pkgs/applications/kde/default.nix
-@@ -180,6 +180,7 @@ let
-       pim-sieve-editor = callPackage ./pim-sieve-editor.nix {};
-       print-manager = callPackage ./print-manager.nix {};
-       rocs = callPackage ./rocs.nix {};
-+      signon-kwallet-extension = callPackage ./signon-kwallet-extension.nix {};
-       spectacle = callPackage ./spectacle.nix {};
-       yakuake = callPackage ./yakuake.nix {};
-       # Okteta was removed from kde applications and will now be released independently
-diff --git a/pkgs/applications/kde/signon-kwallet-extension.nix b/pkgs/applications/kde/signon-kwallet-extension.nix
+@@ -144,6 +144,7 @@ let
+       kpat = callPackage ./kpat.nix {};
+       kpimtextedit = callPackage ./kpimtextedit.nix {};
+       ksmtp = callPackage ./ksmtp {};
++      ktp-accounts-kcm = callPackage ./ktp-accounts-kcm.nix {};
+       kqtquickcharts = callPackage ./kqtquickcharts.nix {};
+       kpkpass = callPackage ./kpkpass.nix {};
+       krdc = callPackage ./krdc.nix {};
+diff --git a/pkgs/applications/kde/ktp-accounts-kcm.nix b/pkgs/applications/kde/ktp-accounts-kcm.nix
 new file mode 100644
-index 000000000000..b5580e4f8709
+index 000000000000..4f9d906da2ff
 --- /dev/null
-+++ b/pkgs/applications/kde/signon-kwallet-extension.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/applications/kde/ktp-accounts-kcm.nix
+@@ -0,0 +1,50 @@
 +{
-+  stdenv,
 +  mkDerivation,
++  stdenv,
 +  extra-cmake-modules,
-+  symlinkJoin,
-+  kwallet,
-+  signond
++  kcmutils,
++  kdoctools,
++  kaccounts-integration,
++  kaccounts-providers,
++  accounts-qt,
++  signond,
++  signon-plugin-oauth2,
++  libaccounts-glib,
++  intltool,
++  telepathy
 +}:
 +
-+mkDerivation rec {
++mkDerivation {
 +
-+  name = "signon-kwallet-extension";
-+
-+  preConfigure = ''
-+    # mock signond plugins dir
-+    substituteInPlace cmake/modules/FindSignOnExtension.cmake --replace \
-+      'set(SIGNONEXTENSION_PLUGINDIR ''${_pkgconfig_invoke_result})' \
-+      'set(SIGNONEXTENSION_PLUGINDIR lib/signon/extensions)'
-+  '';
++  name = "ktp-accounts-kcm";
 +
 +  nativeBuildInputs = [
 +    extra-cmake-modules
 +  ];
 +
 +  buildInputs = [
-+    kwallet
++    kdoctools
++    kcmutils
++    telepathy
++    kaccounts-integration
++    kaccounts-providers
++    accounts-qt
 +    signond
++    signon-plugin-oauth2
++    libaccounts-glib
++    intltool
 +  ];
 +
-+  extension = symlinkJoin {
-+    name = "kwallet-extension";
-+    paths = [ signond ];
-+  };
-+
 +  meta = with stdenv.lib; {
-+    description = "KWallet integration for signon framework";
-+    homepage = https://github.com/KDE/signon-kwallet-extension;
++    description = "KDE providers for integration with online services and sites.";
++    homepage = https://github.com/KDE/kaccounts-providers;
 +    platforms = platforms.linux;
 +
 +    license = with licenses; [
