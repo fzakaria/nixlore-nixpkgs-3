@@ -1,17 +1,23 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "konstantinous" <konstantinous@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rl-1909: brief package version changes
-Date: Wed, 09 Oct 2019 18:04:29 +0000
-Message-ID: <70873.c540119552@nixpkgs.nixlore.dev>
-In-Reply-To: <70873@nixpkgs.nixlore.dev>
-References: <70873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] kio-gdrive: init at version 1.2.7
+Date: Wed, 09 Oct 2019 18:07:59 +0000
+Message-ID: <70754.rc333156349@nixpkgs.nixlore.dev>
+In-Reply-To: <70754.rc332923131@nixpkgs.nixlore.dev>
+References: <70754@nixpkgs.nixlore.dev> <70754.rc332923131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70873#issuecomment-540119552
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70754#discussion_r333156349
+X-GitHub-Login: konstantinous
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer I thought that there should be a dedicated section on language frameworks, but I think that's less nixos and more general nixpkgs. It would be a good improvement in the future though, there's soo many changes in that regard.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -19164,6 +19170,8 @@ in
+>  
+>    kid3 = libsForQt5.callPackage ../applications/audio/kid3 { };
+>  
+> +  kio-gdrive = kdeApplications.callPackage ../applications/misc/kio-gdrive { };
 
-Edit: not that I'm suggesting we should be editing release notes post-release :smile:
+Hello,
+This package depends on some libraries from kde (e.g. libkgapi, kcalcore, kaccounts-integration). However, this package is not a part of "kde applications" set. I don't know what is the best way to provide these dependencies, but "libsForQt5.callPackage" will not work here...
