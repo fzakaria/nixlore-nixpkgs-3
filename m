@@ -1,36 +1,58 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rl-1909: brief package version changes
-Date: Wed, 09 Oct 2019 17:47:31 +0000
-Message-ID: <70873@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rl-1909: brief package version changes
+Date: Wed, 09 Oct 2019 17:47:32 +0000
+Message-ID: <70873.patch.f853bb436987@nixpkgs.nixlore.dev>
+In-Reply-To: <70873@nixpkgs.nixlore.dev>
+References: <70873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70873/commits/f853bb4369871d596dd6c0a3e67404eb4857ac4b
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-![Screenshot from 2019-10-09 13-46-15](https://user-images.githubusercontent.com/28888242/66506384-3fa32e00-ea9b-11e9-849e-15fc0dcd0e10.png)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70873
-base-commit: 2355cc13b92c2d435cb01c86c6bfe538e3191540
+ nixos/doc/manual/release-notes/rl-1909.xml | 22 +++++++++++++++++++++-
+ 1 file changed, 21 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
+index 4d9229becc97..446597e74fe9 100644
+--- a/nixos/doc/manual/release-notes/rl-1909.xml
++++ b/nixos/doc/manual/release-notes/rl-1909.xml
+@@ -3,7 +3,7 @@
+          xmlns:xi="http://www.w3.org/2001/XInclude"
+          version="5.0"
+          xml:id="sec-release-19.09">
+- <title>Release 19.09 (“Loris”, 2019/09/??)</title>
++ <title>Release 19.09 (“Loris”, 2019/10/09)</title>
+ 
+  <section xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+@@ -23,6 +23,26 @@
+      End of support is planned for end of April 2020, handing over to 20.03.
+     </para>
+    </listitem>
++   <listitem>
++    <para>
++     Nix has been updated to 2.3; see its
++     <link xlink:href="https://nixos.org/nix/manual/#ssec-relnotes-2.3">release
++     notes</link>.
++    </para>
++   </listitem>
++   <listitem>
++    <para>Core version changes:</para>
++    <para>systemd: 239 -&gt; 243</para>
++    <para>gcc: 7 -&gt; 8</para>
++    <para>glibc: 2.27 (unchanged)</para>
++    <para>linux: 4.19 LTS (unchanged)</para>
++    <para>openssl: 1.0 -&gt; 1.1</para>
++   </listitem>
++   <listitem>
++    <para>Desktop version changes:</para>
++    <para>plasma5: 5.14 -&gt; 5.16</para>
++    <para>gnome3: 3.30 -&gt; 3.32</para>
++   </listitem>
+    <listitem>
+     <para>
+      PHP now defaults to PHP 7.3, updated from 7.2.
