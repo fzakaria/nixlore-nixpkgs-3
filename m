@@ -1,15 +1,15 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sakura: 3.6.0 -> 3.7.0
-Date: Wed, 09 Oct 2019 17:54:00 +0000
-Message-ID: <70611.merged.1570643640@nixpkgs.nixlore.dev>
-In-Reply-To: <70611@nixpkgs.nixlore.dev>
-References: <70611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flexibee: 2019.2.5 -> 2019.3.0.3
+Date: Wed, 09 Oct 2019 18:58:30 +0000
+Message-ID: <70580.c540141672@nixpkgs.nixlore.dev>
+In-Reply-To: <70580@nixpkgs.nixlore.dev>
+References: <70580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70611
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70580#issuecomment-540141672
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32113d5554033f784d1847a124fc46347564401b.
+@1000101 want to have a look at this, please?
