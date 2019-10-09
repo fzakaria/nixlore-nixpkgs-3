@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flexibee: 2019.2.5 -> 2019.3.0.3
-Date: Wed, 09 Oct 2019 18:58:30 +0000
-Message-ID: <70580.c540141672@nixpkgs.nixlore.dev>
-In-Reply-To: <70580@nixpkgs.nixlore.dev>
-References: <70580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poedit: 2.2.1 -> 2.2.4
+Date: Wed, 09 Oct 2019 20:32:37 +0000
+Message-ID: <70698.merged.1570653157@nixpkgs.nixlore.dev>
+In-Reply-To: <70698@nixpkgs.nixlore.dev>
+References: <70698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70580#issuecomment-540141672
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70698
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@1000101 want to have a look at this, please?
+Merged into master as 252c7cf7116ef6e81e9f300447afcc4991e225ad.
