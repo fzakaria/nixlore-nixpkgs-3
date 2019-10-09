@@ -1,48 +1,20 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esphome: 1.12.2 -> 1.13.6
-Date: Wed, 09 Oct 2019 15:48:18 +0000
-Message-ID: <70867.patch.7ab21ef4ebf0@nixpkgs.nixlore.dev>
-In-Reply-To: <70867@nixpkgs.nixlore.dev>
-References: <70867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picard: 2.2.1 -> 2.2.2
+Date: Wed, 09 Oct 2019 15:57:49 +0000
+Message-ID: <70854.r299521884@nixpkgs.nixlore.dev>
+In-Reply-To: <70854@nixpkgs.nixlore.dev>
+References: <70854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70867/commits/7ab21ef4ebf095a74735739260b43a2167155032
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70854#pullrequestreview-299521884
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/esphome.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+while running it, i still got this:
 
-diff --git a/pkgs/servers/home-assistant/esphome.nix b/pkgs/servers/home-assistant/esphome.nix
-index 775731babd69..b5f6af3e4833 100644
---- a/pkgs/servers/home-assistant/esphome.nix
-+++ b/pkgs/servers/home-assistant/esphome.nix
-@@ -1,4 +1,4 @@
--{ lib, python3, platformio, esptool, git, protobuf3_7 }:
-+{ lib, python3, platformio, esptool, git, protobuf3_7, fetchpatch }:
- 
- let
-   python = python3.override {
-@@ -18,11 +18,17 @@ let
- 
- in python.pkgs.buildPythonApplication rec {
-   pname = "esphome";
--  version = "1.12.2";
-+  version = "1.13.6";
- 
-   src = python.pkgs.fetchPypi {
-     inherit pname version;
--    sha256 = "935fc3d0f05b2f5911c29f60c9b5538bed584a31455b492944007d8b1524462c";
-+    sha256 = "53148fc43c6cc6736cb7aa4cc1189caa305812061f55289ff916f8bd731ac623";
-+  };
-+
-+  patches = fetchpatch {
-+    url = https://github.com/esphome/esphome/pull/694.patch;
-+    includes = [ "esphome/voluptuous_schema.py" ];
-+    sha256 = "0i2v1d6mcgc94i9rkaqmls7iyfbaisdji41sfc7bh7cf2j824im9";
-   };
- 
-   ESPHOME_USE_SUBPROCESS = "";
+```
+[nix-shell:/home/jon/.cache/nix-review/pr-70854]$ ./results/picard/bin/picard
+W: 08:34:35,422 /nix/store/msx0qv3cmay9j805cxj1ypxfrixly9qr-picard-2.2.2/lib/python3.7/site-packages/picard/ui/playertoolbar.__init__:98: Internal player: unavailable, cannot import name 'QtMultimedia' from 'PyQt5' (/nix/store/whvma9712dk1csy9lhr158kf13n0wb03-python3.7-PyQt5.sip-4.19.18/lib/python3.7/site-packages/PyQt5/__init__.py)
+```
