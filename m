@@ -1,31 +1,31 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] ! fixup
-Date: Wed, 09 Oct 2019 19:08:55 +0000
-Message-ID: <70877.patch.bf0e220f3c09@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] truvari: fix eval
+Date: Wed, 09 Oct 2019 19:08:56 +0000
+Message-ID: <70877.patch.60bb288b402a@nixpkgs.nixlore.dev>
 In-Reply-To: <70877@nixpkgs.nixlore.dev>
 References: <70877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70877/commits/bf0e220f3c091457b7b6c266208655cefc8f55e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70877/commits/60bb288b402a6418bc51fea29a8302521773e7e5
 X-GitHub-Login: scalavision
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
+ pkgs/applications/science/biology/truvari/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6bc5099bf2ca..6ec2c01f6f71 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23124,7 +23124,7 @@ in
+diff --git a/pkgs/applications/science/biology/truvari/default.nix b/pkgs/applications/science/biology/truvari/default.nix
+index c88ca41c1bec..bee43da6719d 100644
+--- a/pkgs/applications/science/biology/truvari/default.nix
++++ b/pkgs/applications/science/biology/truvari/default.nix
+@@ -3,7 +3,7 @@
+ , python3Packages
+ }:
  
-   trimal = callPackage ../applications/science/biology/trimal { };
- 
--  truvari = python3Packages.callPackage ../applications/science/biology/truvari { };
-+  truvari = callPackage ../applications/science/biology/truvari { };
- 
-   varscan = callPackage ../applications/science/biology/varscan { };
+-buildPythonApplication rec {
++python3Packages.buildPythonApplication rec {
+   pname = "truvari";
+   version = "1.3.2";
  
