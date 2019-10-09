@@ -1,35 +1,24 @@
-From: "Olgierd \"Allgreed\" Kasprowicz" <olixem@gmail.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add a hint on Virtualbox machine setup
-Date: Wed, 09 Oct 2019 22:52:40 +0000
-Message-ID: <70886.patch.3fd657f421f8@nixpkgs.nixlore.dev>
-In-Reply-To: <70886@nixpkgs.nixlore.dev>
-References: <70886@nixpkgs.nixlore.dev>
+Subject: Re: Android emulator crashes when launched from Android Studio FHS environment
+Date: Wed, 09 Oct 2019 23:05:43 +0000
+Message-ID: <70844.c540243423@nixpkgs.nixlore.dev>
+In-Reply-To: <70844@nixpkgs.nixlore.dev>
+References: <70844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70886/commits/3fd657f421f87820b926e0acf629a4905c8b330a
-X-GitHub-Login: allgreed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70844#issuecomment-540243423
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By default VMSVGA is set, which causes failure upon X startup.
----
- .../doc/manual/installation/installing-virtualbox-guest.xml  | 5 +++++
- 1 file changed, 5 insertions(+)
+@alapshin thank you very much for the detailed bug report, that's very useful :)
 
-diff --git a/nixos/doc/manual/installation/installing-virtualbox-guest.xml b/nixos/doc/manual/installation/installing-virtualbox-guest.xml
-index 5c86eacfbf45..0ba909fa953f 100644
---- a/nixos/doc/manual/installation/installing-virtualbox-guest.xml
-+++ b/nixos/doc/manual/installation/installing-virtualbox-guest.xml
-@@ -47,6 +47,11 @@
-     acceleration
-    </para>
-   </listitem>
-+  <listitem>
-+   <para>
-+    Click on Settings / Display / Screen and select VBoxVGA as Graphics Controller
-+   </para>
-+  </listitem>
-   <listitem>
-    <para>
-     Save the settings, start the virtual machine, and continue installation
+@alexbakker created a PR that should address this issue: #70857
+But unfortunately I didn't have time to test it yet (I don't use Android-Studio anymore and did only test the builds on my Desktop-PC where the Emulator doesn't run (IIRC due to the AMD CPU, possibly also due to the incompatible GPU)).
+
+Comparing your patch with #70857 I've noticed that you've added some additional dependencies:
+- dbus
+- libxcb
+
+Maybe we should add those in #70857 as well.
