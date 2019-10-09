@@ -1,35 +1,31 @@
-From: "athas" <athas@users.noreply.github.com>
+From: "Troels Henriksen" <athas@sigkill.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ispc: add x86_64-darwin to platforms.
-Date: Wed, 09 Oct 2019 10:17:46 +0000
-Message-ID: <70846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ispc: add x86_64-darwin to platforms.
+Date: Wed, 09 Oct 2019 10:17:47 +0000
+Message-ID: <70846.patch.5ddd4dbb124b@nixpkgs.nixlore.dev>
+In-Reply-To: <70846@nixpkgs.nixlore.dev>
+References: <70846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70846/commits/5ddd4dbb124bee11bf84b79547900a0e6499cfaf
 X-GitHub-Login: athas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70846
-base-commit: f251c29484e6a6a3e493b72b7179bddfb8a2a618
+ pkgs/development/compilers/ispc/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/ispc/default.nix b/pkgs/development/compilers/ispc/default.nix
+index 762d1233bb6e..d07bf6b57335 100644
+--- a/pkgs/development/compilers/ispc/default.nix
++++ b/pkgs/development/compilers/ispc/default.nix
+@@ -67,7 +67,7 @@ stdenv.mkDerivation rec {
+     homepage = https://ispc.github.io/ ;
+     description = "Intel 'Single Program, Multiple Data' Compiler, a vectorised language";
+     license = licenses.bsd3;
+-    platforms = ["x86_64-linux"]; # TODO: buildable on more platforms?
++    platforms = ["x86_64-linux" "x86_64-darwin"]; # TODO: buildable on more platforms?
+     maintainers = [ maintainers.aristid ];
+   };
+ }
