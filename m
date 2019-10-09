@@ -1,30 +1,75 @@
-From: "liamdiprose" <liamdiprose@users.noreply.github.com>
+From: "Liam Diprose" <ldi30@uclive.ac.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] pythonPackages.ciso8601: init at 2.1.1
-Date: Wed, 09 Oct 2019 08:08:08 +0000
-Message-ID: <70837@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pythonPackages.ciso8601: init at 2.1.1
+Date: Wed, 09 Oct 2019 08:08:09 +0000
+Message-ID: <70837.patch.4237c29bfdb4@nixpkgs.nixlore.dev>
+In-Reply-To: <70837@nixpkgs.nixlore.dev>
+References: <70837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70837/commits/4237c29bfdb41ee4eb6b0b1e791155498897b930
 X-GitHub-Login: liamdiprose
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] Ubuntu 18.04
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) **not applicable?**
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70837
-base-commit: e904777dc9b29b2c64925eb23c556ff3b9b1d365
+ maintainers/maintainer-list.nix               |  6 ++++
+ .../python-modules/ciso8601/default.nix       | 32 +++++++++++++++++++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ciso8601/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 7be726592f08..39f51bf27499 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3661,6 +3661,12 @@
+     githubId = 307589;
+     name = "Nathaniel Baxter";
+   };
++  liamdiprose = {
++    email = "liam@liamdiprose.com";
++    github = "liamdiprose";
++    githubId = 1769386;
++    name = "Liam Diprose";
++  };
+   liff = {
+     email = "liff@iki.fi";
+     github = "liff";
+diff --git a/pkgs/development/python-modules/ciso8601/default.nix b/pkgs/development/python-modules/ciso8601/default.nix
+new file mode 100644
+index 000000000000..b6490c171180
+--- /dev/null
++++ b/pkgs/development/python-modules/ciso8601/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, buildPythonPackage
++, isPy27
++, fetchFromGitHub
++, pytz
++, unittest2
++}:
++
++buildPythonPackage rec {
++  pname = "ciso8601";
++  version = "2.1.1";
++
++  src = fetchFromGitHub {
++    owner = "closeio";
++    repo = "ciso8601";
++    rev = "v${version}";
++    sha256 = "143b6mqhjnggvcd0wwbaj6k5g9820whx2q94145cb5bqgwq1lc5m";
++  };
++
++  propagatedBuildInputs = [ pytz ];
++
++  checkInputs = [ pytz ]
++   ++ lib.optional isPy27 unittest2;
++
++  meta = with lib; {
++    description = "Fast ISO8601 date time parser for Python written in C";
++    homepage = https://github.com/closeio/ciso8601
++    license = licenses.mit;
++    maintainers = with maintainers; [ liamdiprose ];
++  };
++
++}
