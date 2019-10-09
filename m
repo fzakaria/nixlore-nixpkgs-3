@@ -1,19 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Thesola10" <Thesola10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Backport Rust 1.38 to 19.09
-Date: Wed, 09 Oct 2019 11:24:40 +0000
-Message-ID: <70735.r299340039@nixpkgs.nixlore.dev>
-In-Reply-To: <70735@nixpkgs.nixlore.dev>
-References: <70735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] criterion: init at version 2.3.3
+Date: Wed, 09 Oct 2019 11:37:27 +0000
+Message-ID: <70609.c539962512@nixpkgs.nixlore.dev>
+In-Reply-To: <70609@nixpkgs.nixlore.dev>
+References: <70609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70735#pullrequestreview-299340039
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70609#issuecomment-539962512
+X-GitHub-Login: Thesola10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+After a (very brief) discussion with @Yumasi we have decided that their PR would go through. I am as such closing mine, and will not be maintaining the `criterion` and `boxfort` packages. Instead I will help in #70403 wherever possible prior to merging.
 
-I also think we should backport rustc because of firefox: cc @andir
-
-Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
+Thanks
