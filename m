@@ -1,15 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mycli: 1.19.0 -> 1.20.1
-Date: Wed, 09 Oct 2019 17:35:42 +0000
-Message-ID: <70834.c540107711@nixpkgs.nixlore.dev>
-In-Reply-To: <70834@nixpkgs.nixlore.dev>
-References: <70834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfarranger: init at 1.3.1
+Date: Wed, 09 Oct 2019 17:44:38 +0000
+Message-ID: <70784.rc333145919@nixpkgs.nixlore.dev>
+In-Reply-To: <70784.rc332880479@nixpkgs.nixlore.dev>
+References: <70784@nixpkgs.nixlore.dev> <70784.rc332880479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70834#issuecomment-540107711
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70784#discussion_r333145919
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build mycli
+> diff --git a/pkgs/applications/misc/pdfarranger/default.nix b/pkgs/applications/misc/pdfarranger/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  ];
+> +
+> +  # incompatible with wrapGAppsHook
+> +  strictDeps = false;
+> +
+> +  doCheck = false; # no tests
+> +
+> +  meta = with stdenv.lib; {
+
+done
