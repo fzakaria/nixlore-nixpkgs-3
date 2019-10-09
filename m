@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Don't create /nix/var/nix/{gcroots,per-user}/per-user with 1777 permission
-Date: Wed, 09 Oct 2019 21:48:52 +0000
-Message-ID: <70874.c540216247@nixpkgs.nixlore.dev>
-In-Reply-To: <70874@nixpkgs.nixlore.dev>
-References: <70874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome: 1.12.2 -> 1.13.6
+Date: Wed, 09 Oct 2019 21:56:09 +0000
+Message-ID: <70867.merged.1570658169@nixpkgs.nixlore.dev>
+In-Reply-To: <70867@nixpkgs.nixlore.dev>
+References: <70867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70874#issuecomment-540216247
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70867
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+Merged into master as 1f5fa9a8298ec7411431da981b4f1a79e10f2a8e.
