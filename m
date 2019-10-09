@@ -1,15 +1,17 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 19.09: Fixup kea for unique 19.09 mariadb changes
-Date: Wed, 09 Oct 2019 06:58:19 +0000
-Message-ID: <70832.merged.1570604299@nixpkgs.nixlore.dev>
-In-Reply-To: <70832@nixpkgs.nixlore.dev>
-References: <70832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/caddy: add tests
+Date: Wed, 09 Oct 2019 07:00:53 +0000
+Message-ID: <70778.c539866810@nixpkgs.nixlore.dev>
+In-Reply-To: <70778@nixpkgs.nixlore.dev>
+References: <70778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70832
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70778#issuecomment-539866810
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.09 as d7f1e21fd9345c8a2ef7fc7f68a09fb0b7d0e3bc.
+I guess I cannot run the test. Anyway highlighting maintainers again after a change.
+
+cc @rushmorem @fpletz @zimbatm
