@@ -1,17 +1,21 @@
-From: "samdoshi" <samdoshi@users.noreply.github.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chromaprint: 1.3.2 -> 1.4.3
-Date: Wed, 09 Oct 2019 12:15:52 +0000
-Message-ID: <70658.c539974305@nixpkgs.nixlore.dev>
-In-Reply-To: <70658@nixpkgs.nixlore.dev>
-References: <70658@nixpkgs.nixlore.dev>
+Subject: Re: imagemagick: remove gcc from resulting closure
+Date: Wed, 09 Oct 2019 13:44:56 +0000
+Message-ID: <70647.c540007588@nixpkgs.nixlore.dev>
+In-Reply-To: <70647@nixpkgs.nixlore.dev>
+References: <70647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70658#issuecomment-539974305
-X-GitHub-Login: samdoshi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70647#issuecomment-540007588
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is an existing PR for this: https://github.com/NixOS/nixpkgs/pull/60137
+Ok.
 
-That one has a fix for Clementine which doesn't build with newer versions of `chromaprint`, though as it stands https://github.com/NixOS/nixpkgs/pull/60137 doesn't merge cleanly.
+I remembered that compilers should not be in closure. I do not know really C, C++ development enough, well if I think about it more - if I consider writing the code, usage of basic compiler libraries, I see you are right. Thank you for coming-by & teaching me.
+
+I am sorry.
+
+Closing.
