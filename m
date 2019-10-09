@@ -1,41 +1,35 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "scalavision" <scalavision@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.slither-analyzer: add setuptools
-Date: Wed, 09 Oct 2019 17:21:04 +0000
-Message-ID: <70870.patch.4ed9036e4b7c@nixpkgs.nixlore.dev>
-In-Reply-To: <70870@nixpkgs.nixlore.dev>
-References: <70870@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] delly: init at 0.8.1
+Date: Wed, 09 Oct 2019 17:29:31 +0000
+Message-ID: <70871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70870/commits/4ed9036e4b7c1225d91c7946e3d2f9a2da5a5680
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70871
+X-GitHub-Login: scalavision
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/slither-analyzer/default.nix           | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/slither-analyzer/default.nix b/pkgs/development/python-modules/slither-analyzer/default.nix
-index 10241104ef33..1619d9e112cd 100644
---- a/pkgs/development/python-modules/slither-analyzer/default.nix
-+++ b/pkgs/development/python-modules/slither-analyzer/default.nix
-@@ -1,4 +1,8 @@
--{ lib, buildPythonPackage, fetchPypi, makeWrapper, prettytable, pythonOlder, solc }:
-+{ lib, buildPythonPackage, fetchPypi, makeWrapper, pythonOlder
-+, prettytable
-+, setuptools
-+, solc
-+}:
- 
- buildPythonPackage rec {
-   pname = "slither-analyzer";
-@@ -15,7 +19,7 @@ buildPythonPackage rec {
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
--  propagatedBuildInputs = [ prettytable ];
-+  propagatedBuildInputs = [ prettytable setuptools ];
- 
-   postFixup = ''
-     wrapProgram $out/bin/slither \
+###### Things done
+
+- [ x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ x] Ensured that relevant documentation is up to date
+- [ x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70871
+base-commit: f8785965595f1fe320d9910b41fc22ce476ddc5d
