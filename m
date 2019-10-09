@@ -1,15 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: use mailcap mime.types
-Date: Wed, 09 Oct 2019 14:20:41 +0000
-Message-ID: <67566.merged.1570630841@nixpkgs.nixlore.dev>
-In-Reply-To: <67566@nixpkgs.nixlore.dev>
-References: <67566@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_mxisd:_1.4.5_->_1.4.6_=E2=98=BA_ma1sd:_init_at_?= =?utf-8?q?2.1.1?=
+Date: Wed, 09 Oct 2019 14:36:51 +0000
+Message-ID: <67890.r299461508@nixpkgs.nixlore.dev>
+In-Reply-To: <67890@nixpkgs.nixlore.dev>
+References: <67890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67566
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67890#pullrequestreview-299461508
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff0148d868bddd3e20db4c8788190b0037d3de97.
+Approved.
+
+Thanks!
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
