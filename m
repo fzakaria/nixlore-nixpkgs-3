@@ -1,27 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add documentation for booting ISO image via grub
-Date: Wed, 09 Oct 2019 20:47:45 +0000
-Message-ID: <70859.rc333225518@nixpkgs.nixlore.dev>
-In-Reply-To: <70859.patch.0f72b0890089@nixpkgs.nixlore.dev>
-References: <70859@nixpkgs.nixlore.dev> <70859.patch.0f72b0890089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnutls: fix test-ciphers-api.sh failure on aarch64
+Date: Wed, 09 Oct 2019 20:50:47 +0000
+Message-ID: <70782.c540189229@nixpkgs.nixlore.dev>
+In-Reply-To: <70782@nixpkgs.nixlore.dev>
+References: <70782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70859#discussion_r333225518
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70782#issuecomment-540189229
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/installation/installing-loopback.xml b/nixos/doc/manual/installation/installing-loopback.xml
-> @@ -0,0 +1,25 @@
-> [...]
-> +  Place the ISO image on your boot partition in a <literal>iso</literal> sub-directory, e.g. <literal>/boot/iso</literal>.
-> +  Source the <literal>autoiso.cfg</literal> from <literal>/docs</literal> of the <literal>grub</literal> package.
-> +  You can also get it from <link xlink:href="https://git.savannah.gnu.org/gitweb/?p=grub.git;a=blob_plain;f=docs/autoiso.cfg;hb=HEAD">https://git.savannah.gnu.org/gitweb/?p=grub.git;a=blob_plain;f=docs/autoiso.cfg;hb=HEAD</link>.
-> +  and it will be detected by https://github.com/rhboot/grub2/blob/master/docs/autoiso.cfg, when you source it in your <literal>grub.cfg</literal> or <literal>custom.cfg</literal>.
-> +
-> +<screen>
-> +<prompt>$ </prompt>cd /boot
-> +<prompt>$ </prompt>mkdir -p iso && cd iso
+This should target the `staging` branch given the amount of rebuilds.
 
-I think this needs to be rendered as `&amp;`
+Related: #70596
