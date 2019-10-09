@@ -1,19 +1,24 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] systemd: add systemd-importd
-Date: Wed, 09 Oct 2019 12:57:28 +0000
-Message-ID: <70352.c539988707@nixpkgs.nixlore.dev>
-In-Reply-To: <70352@nixpkgs.nixlore.dev>
-References: <70352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] librepcb: 0.1.0 -> 0.1.2
+Date: Wed, 09 Oct 2019 12:59:07 +0000
+Message-ID: <70538.r299390422@nixpkgs.nixlore.dev>
+In-Reply-To: <70538@nixpkgs.nixlore.dev>
+References: <70538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70352#issuecomment-539988707
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70538#pullrequestreview-299390422
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What's the effect on closure size?
+Approved.
 
-How would I find out?
+Builds and runs on nixos
 
-Regarding `libxkbdcommon`: I have no clue why I added it, but it seems to be not necessary. I removed the unneeded deps and rebased on master. I will test 7d20b67 it in a vm and report back in a few hours.
+Result of `nix-review pr 70538` [1](https://github.com/Mic92/nix-review)
+
+  1 package were build:
+- librepcb
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
