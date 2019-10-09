@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python.pkgs.py3status: propagate setuptools
-Date: Wed, 09 Oct 2019 11:29:42 +0000
-Message-ID: <70852@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python.pkgs.py3status: propagate setuptools
+Date: Wed, 09 Oct 2019 11:29:43 +0000
+Message-ID: <70852.patch.1abddc7f0dba@nixpkgs.nixlore.dev>
+In-Reply-To: <70852@nixpkgs.nixlore.dev>
+References: <70852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70852/commits/1abddc7f0dba5da4ec521024de7f456756c6d796
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,23 +14,30 @@ Content-Transfer-Encoding: 8bit
 
 `pkg_resources` is imported since
 https://github.com/ultrabug/py3status/commit/cf26a686fbb089df8685ae6edfd7094d86c8ddcc.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70852
-base-commit: eb7ecd3b6f43d5402fba6abc736ad9a86347ae05
+ pkgs/development/python-modules/py3status/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/py3status/default.nix b/pkgs/development/python-modules/py3status/default.nix
+index 21f1148ba6cc..8db3278bc4c4 100644
+--- a/pkgs/development/python-modules/py3status/default.nix
++++ b/pkgs/development/python-modules/py3status/default.nix
+@@ -8,6 +8,7 @@
+ , pydbus
+ , pygobject3
+ , pyserial
++, setuptools
+ 
+ , file
+ , acpi
+@@ -30,7 +31,9 @@ buildPythonPackage rec {
+   };
+ 
+   doCheck = false;
+-  propagatedBuildInputs = [ pytz requests tzlocal i3ipc pydbus pygobject3 pyserial ];
++  propagatedBuildInputs = [
++    pytz requests tzlocal i3ipc pydbus pygobject3 pyserial setuptools
++  ];
+   buildInputs = [ file ];
+   prePatch = ''
+     sed -i -e "s|'file|'${file}/bin/file|" py3status/parse_config.py
