@@ -1,15 +1,28 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LXQt has wrong/invalid defaults
-Date: Wed, 09 Oct 2019 15:06:36 +0000
-Message-ID: <70780.c540044132@nixpkgs.nixlore.dev>
-In-Reply-To: <70780@nixpkgs.nixlore.dev>
-References: <70780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.ciso8601: init at 2.1.1
+Date: Wed, 09 Oct 2019 15:13:36 +0000
+Message-ID: <70837.r299489825@nixpkgs.nixlore.dev>
+In-Reply-To: <70837@nixpkgs.nixlore.dev>
+References: <70837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70780#issuecomment-540044132
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70837#pullrequestreview-299489825
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Known issue @wamserma, see https://github.com/NixOS/nixpkgs/pull/65482 (just forgot to report it :sweat_smile:)
+Approved.
+
+`nix-review` passes on NixOS
+diff LGTM
+module seems to work
+
+```
+[4 built, 4 copied (1.1 MiB), 0.2 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/70837
+2 package were build:
+python27Packages.ciso8601 python37Packages.ciso8601
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
