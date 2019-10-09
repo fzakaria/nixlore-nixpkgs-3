@@ -1,34 +1,32 @@
-From: "stites" <stites@users.noreply.github.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Cvxpy
-Date: Tue, 08 Oct 2019 20:32:10 +0000
-Message-ID: <59518.c539691549@nixpkgs.nixlore.dev>
+Date: Wed, 09 Oct 2019 19:06:42 +0000
+Message-ID: <59518.c540144844@nixpkgs.nixlore.dev>
 In-Reply-To: <59518@nixpkgs.nixlore.dev>
 References: <59518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59518#issuecomment-539691549
-X-GitHub-Login: stites
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59518#issuecomment-540144844
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Heads up, this PR can fail at test time, possibly due to bad seeds:
+That's pretty bad! `cvxopt` isn't part of this branch, it's been in master for a while. Not sure why it got triggered as build-from-source for you. I tried this (as a trusted user, e.g. root):
 
 ```
-======================================================================
-FAIL: test_ch8_mcsdp (test_examples.TestExamples)
-----------------------------------------------------------------------
-Traceback (most recent call last):                     
-  File "/build/cvxopt-1.2.3/tests/test_examples.py", line 48, in test_ch8_mcsdp
-    self.assertAlmostEqualLists(list(z[::n+1]),n*[1.0],5)
-  File "/build/cvxopt-1.2.3/tests/test_examples.py", line 19, in assertAlmostEqualLists
-    for u,v in zip(L1,L2): self.assertAlmostEqual(u,v,places)
-AssertionError: 3.1962078445048556 != 1.0 within 5 places
-----------------------------------------------------------------------
-Ran 39 tests in 172.236s
-FAILED (failures=1, skipped=6)
+nix-build -A python3Packages.cvxopt --option repeat 10 --option substitute false  --no-out-link
+these derivations will be built:
+  /nix/store/wh6ikia2ck8xqwl2ljnifibrldsbpbvy-cvxopt-1.2.3.tar.gz.drv
+  /nix/store/x9c5sc969yfwg2yjzi01m8w8x6dp2hrf-python3.7-cvxopt-1.2.3.drv
+building '/nix/store/wh6ikia2ck8xqwl2ljnifibrldsbpbvy-cvxopt-1.2.3.tar.gz.drv'...
+...
+building '/nix/store/x9c5sc969yfwg2yjzi01m8w8x6dp2hrf-python3.7-cvxopt-1.2.3.drv' (round 1/11)...
+...
+building '/nix/store/x9c5sc969yfwg2yjzi01m8w8x6dp2hrf-python3.7-cvxopt-1.2.3.drv' (round 11/11)...
+...
+OK (skipped=6)
+/nix/store/47x71dgcpf7h9214wr8hkjmz1pma3sk7-python3.7-cvxopt-1.2.3
 ```
 
-This is the second time I've run this build. The first time the value was ~1.2
-
-Given the nature of the test, it is probably a bug in the software ~and it might be worth bumping this to the latest 1.0.25~. This is not fixed in 1.0.25 and I'm not sure where this bug is coming from : (
+And can't reproduce. Can you share your build command?
