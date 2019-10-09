@@ -1,77 +1,59 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "callahad" <callahad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions.nohotcorner: drop
-Date: Wed, 09 Oct 2019 20:09:49 +0000
-Message-ID: <70880.patch.59bb56a2438b@nixpkgs.nixlore.dev>
-In-Reply-To: <70880@nixpkgs.nixlore.dev>
-References: <70880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb-client: create symlinks for libmariadb
+Date: Wed, 09 Oct 2019 20:10:52 +0000
+Message-ID: <70879.c540170548@nixpkgs.nixlore.dev>
+In-Reply-To: <70879@nixpkgs.nixlore.dev>
+References: <70879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70880/commits/59bb56a2438bfb1cfb38e5a50d84405e905d208c
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70879#issuecomment-540170548
+X-GitHub-Login: callahad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is part of GNOME 3.34
----
- .../extensions/nohotcorner/default.nix        | 30 -------------------
- pkgs/top-level/all-packages.nix               |  2 +-
- 2 files changed, 1 insertion(+), 31 deletions(-)
- delete mode 100644 pkgs/desktops/gnome-3/extensions/nohotcorner/default.nix
+This `shell.nix` shows the problem that this patch addresses:
+```nix
+with import <nixpkgs> {};
+with python27Packages;
 
-diff --git a/pkgs/desktops/gnome-3/extensions/nohotcorner/default.nix b/pkgs/desktops/gnome-3/extensions/nohotcorner/default.nix
-deleted file mode 100644
-index e2b5288e8869..000000000000
---- a/pkgs/desktops/gnome-3/extensions/nohotcorner/default.nix
-+++ /dev/null
-@@ -1,30 +0,0 @@
--{ stdenv, fetchFromGitHub }:
--
--stdenv.mkDerivation rec {
--  pname = "gnome-shell-extension-nohotcorner";
--  version = "19.0";
--
--  src = fetchFromGitHub {
--    owner = "HROMANO";
--    repo = "nohotcorner";
--    rev = "v${version}";
--    sha256 = "059n4gyz7d686hknaifyjax8gygrda1xab5m15a09p98jdrdfdhi";
--  };
--
--  # Taken from the extension download link at
--  # https://extensions.gnome.org/extension/118/no-topleft-hot-corner/
--  uuid = "nohotcorner@azuri.free.fr";
--
--  installPhase = ''
--    mkdir -p $out/share/gnome-shell/extensions/${uuid}
--    cp extension.js $out/share/gnome-shell/extensions/${uuid}
--    cp metadata.json $out/share/gnome-shell/extensions/${uuid}
--  '';
--
--  meta = with stdenv.lib; {
--    description = "Disables the top left hot corner";
--    license = licenses.gpl2;
--    maintainers = with maintainers; [ jonafato ];
--    homepage = https://github.com/HROMANO/nohotcorner;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f80a082ffd49..39fea52c2381 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22813,7 +22813,6 @@ in
-     impatience = callPackage ../desktops/gnome-3/extensions/impatience.nix { };
-     mpris-indicator-button = callPackage ../desktops/gnome-3/extensions/mpris-indicator-button { };
-     no-title-bar = callPackage ../desktops/gnome-3/extensions/no-title-bar { };
--    nohotcorner = callPackage ../desktops/gnome-3/extensions/nohotcorner { };
-     pidgin-im-integration = callPackage ../desktops/gnome-3/extensions/pidgin-im-integration { };
-     remove-dropdown-arrows = callPackage ../desktops/gnome-3/extensions/remove-dropdown-arrows { };
-     sound-output-device-chooser = callPackage ../desktops/gnome-3/extensions/sound-output-device-chooser { };
-@@ -22824,6 +22823,7 @@ in
-     topicons-plus = callPackage ../desktops/gnome-3/extensions/topicons-plus { };
-     window-corner-preview = callPackage ../desktops/gnome-3/extensions/window-corner-preview { };
- 
-+    nohotcorner = throw "removed 2019-10-09: Since 3.34, it is a part of GNOME Shell configurable through GNOME Tweaks.";
-     mediaplayer = throw "deprecated 2019-09-23: retired upstream https://github.com/JasonLG1979/gnome-shell-extensions-mediaplayer/blob/master/README.md";
-   };
- 
+stdenv.mkDerivation {
+  name = "testPythonEnv";
+  src = null;
+  buildInputs = [
+    python27Full
+    python27Packages.virtualenv
+    python27Packages.pip
+
+    mariadb-client.dev
+  ];
+
+  shellHook = ''
+    SOURCE_DATE_EPOCH=$(date +%s)  # Required for building Python wheels
+    cd $(mktemp -d)
+    virtualenv venv
+    export PATH=$PWD/venv/bin:$PATH
+    pip install --no-cache-dir mysqlclient
+  '';
+}
+```
+Without this patch, `pip install` fails to build `mysqlclient`:
+```
+clang -bundle -undefined dynamic_lookup build/temp.macosx-10.12-x86_64-2.7/MySQLdb/_mysql.o -L/nix/store/x5k6mxv8sa5vwj3qk2anflszirdan7aa-mariadb-client-10.3.18-dev/lib/ -L/nix/store/dk69d9l6qnvzajl7fv9drsx6ihfkl8qr-python-2.7.16/lib -lmariadb -o build/lib.macosx-10.12-x86_64-2.7/MySQLdb/_mysql.so
+ld: library not found for -lmariadb
+clang-7: error: linker command failed with exit code 1 (use -v to see invocation)
+error: command 'clang' failed with exit status 1
+```
+With the patch, everything is great:
+```
+Collecting mysqlclient
+  Downloading https://files.pythonhosted.org/packages/4d/38/c5f8bac9c50f3042c8f05615f84206f77f03db79781db841898fde1bb284/mysqlclient-1.4.4.tar.gz (86kB)
+     |████████████████████████████████| 92kB 1.9MB/s 
+Building wheels for collected packages: mysqlclient
+  Building wheel for mysqlclient (setup.py) ... done
+  Created wheel for mysqlclient: filename=mysqlclient-1.4.4-cp27-cp27mu-macosx_10_12_x86_64.whl size=54308 sha256=00b07238957214422abd7fe79505426261197a0b3e7fa9b6b1b0d60623f16d52
+  Stored in directory: /private/var/folders/lv/0v7w3t1j1t70tlmtkvdnn2j00000gn/T/pip-ephem-wheel-cache-NB2NIA/wheels/a0/04/57/031b9b01df38999df7dc7f4ee998a98ecdbd2d781f73e3ffbf
+Successfully built mysqlclient
+Installing collected packages: mysqlclient
+Successfully installed mysqlclient-1.4.4
+```
