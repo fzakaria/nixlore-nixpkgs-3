@@ -1,25 +1,21 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] machinectl compliant NixOS installation
-Date: Mon, 07 Oct 2019 17:23:18 +0000
-Message-ID: <67232.rc332140670@nixpkgs.nixlore.dev>
-In-Reply-To: <67232.rc321122867@nixpkgs.nixlore.dev>
-References: <67232@nixpkgs.nixlore.dev> <67232.rc321122867@nixpkgs.nixlore.dev>
+Subject: Re: loginctl lock-session isn't working as services.xserver.xautolock.locker
+Date: Wed, 09 Oct 2019 22:07:32 +0000
+Message-ID: <67350.c540223981@nixpkgs.nixlore.dev>
+In-Reply-To: <67350@nixpkgs.nixlore.dev>
+References: <67350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67232#discussion_r332140670
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67350#issuecomment-540223981
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
-> @@ -132,8 +132,9 @@ if [[ -z $noBootLoader ]]; then
->      echo "installing the boot loader..."
->      # Grub needs an mtab.
->      ln -sfn /proc/mounts $mountPoint/etc/mtab
-> -    NIXOS_INSTALL_BOOTLOADER=1 nixos-enter --root "$mountPoint" -- /run/current-system/bin/switch-to-configuration boot
-> +    export NIXOS_INSTALL_BOOTLOADER=1
->  fi
-> +nixos-enter --root "$mountPoint" -- /run/current-system/bin/switch-to-configuration boot
-
-`/boot` should be an implementation detail of certain boot loaders (namely GRUB and UEFI), but the `initScript` boot loader shouldn't require that.
+```
+services.xserver.displayManager.sessionCommands = pkgs.lib.mkAfter ''
+  ${pkgs.xss-lock}/bin/xss-lock -- ${pkgs.slim}/bin/slimlock &
+  ${pkgs.xorg.xset}/bin/xset s 300
+'';
+```
+This did the trick.
