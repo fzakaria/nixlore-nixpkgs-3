@@ -1,15 +1,16 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Backport Rust 1.38 to 19.09
-Date: Wed, 09 Oct 2019 14:07:07 +0000
-Message-ID: <70735.merged.1570630027@nixpkgs.nixlore.dev>
+Date: Wed, 09 Oct 2019 15:19:22 +0000
+Message-ID: <70735.c540049663@nixpkgs.nixlore.dev>
 In-Reply-To: <70735@nixpkgs.nixlore.dev>
 References: <70735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70735
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70735#issuecomment-540049663
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.09 as d5291756487d70bc336e33512a9baf9fa1788faf.
+As far as I can see Firefox 70 will still be fine with 1.36: https://hg.mozilla.org/mozilla-central/rev/f82b4a26b4e46d2586972b71e25439470e14117a
+That being said I am usually lost in the mercurial interface of mozilla and might likely have missed a bump.
