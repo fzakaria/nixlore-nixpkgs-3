@@ -1,15 +1,27 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Thesola10" <Thesola10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unit: 1.11.0 -> 1.12.0
-Date: Wed, 09 Oct 2019 11:58:45 +0000
-Message-ID: <70527.merged.1570622325@nixpkgs.nixlore.dev>
-In-Reply-To: <70527@nixpkgs.nixlore.dev>
-References: <70527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] criterion: init at 2.3.3
+Date: Wed, 09 Oct 2019 11:59:16 +0000
+Message-ID: <70403.rc332972140@nixpkgs.nixlore.dev>
+In-Reply-To: <70403.rc332970960@nixpkgs.nixlore.dev>
+References: <70403@nixpkgs.nixlore.dev> <70403.rc332970960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70527
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70403#discussion_r332972140
+X-GitHub-Login: Thesola10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dbf21775d4d1890fb807bdf48f56838c6ceb7617.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -7152,6 +7152,12 @@
+> [...]
+>      name = "Eric Bailey";
+>    };
+> +  Yumasi = {
+> +    email = "gpagnoux@gmail.com";
+> +    github = "Yumasi";
+> +    githubId = 24368641;
+> +    name = "Guillaume Pagnoux";
+> +  };
+
+Also, consider uploading your public key to a PGP keyserver
