@@ -1,17 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gitlab: 12.1.6 -> 12.3.5, bundler: 1.17.2 -> 1.17.3
-Date: Wed, 09 Oct 2019 12:54:06 +0000
-Message-ID: <70216.c539987452@nixpkgs.nixlore.dev>
-In-Reply-To: <70216@nixpkgs.nixlore.dev>
-References: <70216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] systemd: add systemd-importd
+Date: Wed, 09 Oct 2019 12:57:28 +0000
+Message-ID: <70352.c539988707@nixpkgs.nixlore.dev>
+In-Reply-To: <70352@nixpkgs.nixlore.dev>
+References: <70352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70216#issuecomment-539987452
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70352#issuecomment-539988707
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @talyz try changing the hash to something different and re-run the build. If your /nix/store already has a fixed-output derivation with the given hash it won't try and re-download the dependency and you won't see the issue.
+> What's the effect on closure size?
 
-I can not reproduce the issue either even after cleaning the store.
+How would I find out?
+
+Regarding `libxkbdcommon`: I have no clue why I added it, but it seems to be not necessary. I removed the unneeded deps and rebased on master. I will test 7d20b67 it in a vm and report back in a few hours.
