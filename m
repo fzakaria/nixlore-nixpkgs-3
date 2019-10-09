@@ -1,49 +1,41 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: "samdoshi" <samdoshi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] flashplayer: add maintainer
-Date: Wed, 09 Oct 2019 11:32:32 +0000
-Message-ID: <70853.patch.09ef6dc62585@nixpkgs.nixlore.dev>
-In-Reply-To: <70853@nixpkgs.nixlore.dev>
-References: <70853@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] picard: 2.2.1 -> 2.2.2
+Date: Wed, 09 Oct 2019 11:48:55 +0000
+Message-ID: <70854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70853/commits/09ef6dc625857e180fa8ce6f9283599a2912dec9
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70854
+X-GitHub-Login: samdoshi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/chromium/plugins.nix  | 6 +++++-
- .../browsers/mozilla-plugins/flashplayer/standalone.nix     | 2 +-
- 2 files changed, 6 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/browsers/chromium/plugins.nix b/pkgs/applications/networking/browsers/chromium/plugins.nix
-index 2391d3e1f0dd..057118567439 100644
---- a/pkgs/applications/networking/browsers/chromium/plugins.nix
-+++ b/pkgs/applications/networking/browsers/chromium/plugins.nix
-@@ -81,7 +81,11 @@ let
- 
-     dontStrip = true;
- 
--    meta.platforms = platforms.x86_64;
-+    meta = {
-+      license = stdenv.lib.licenses.unfree;
-+      maintainers = with stdenv.lib.maintainers; [ taku0 ];
-+      platforms = platforms.x86_64;
-+    };
-   };
- 
- in {
-diff --git a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/standalone.nix b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/standalone.nix
-index 4914d2102a21..27ec18aa6c88 100644
---- a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/standalone.nix
-+++ b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/standalone.nix
-@@ -97,7 +97,7 @@ stdenv.mkDerivation {
-     description = "Adobe Flash Player standalone executable";
-     homepage = https://www.adobe.com/support/flashplayer/debug_downloads.html;
-     license = stdenv.lib.licenses.unfree;
--    maintainers = [];
-+    maintainers = with stdenv.lib.maintainers; [ taku0 ];
-     platforms = [ "x86_64-linux" ];
-     # Application crashed with an unhandled SIGSEGV
-     # Not on all systems, though. Video driver problem?
+Picard update from 2.2.1 to 2.2.2.
+
+I haven't added `qtmultimedia` to enable to the experimental player.
+
+Also acoustic fingerprinting is currently broken as Picard requires an updated version of `chromaprint` (this was also the case with 2.2.1). See https://github.com/NixOS/nixpkgs/pull/60137 for the `chromaprint` update.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @ehmry
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70854
+base-commit: 7a82ed50b3ca87884e22606ae94a7a4770cf6f7d
