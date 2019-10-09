@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydra-cli: init at 0.2.0
-Date: Wed, 09 Oct 2019 12:47:12 +0000
-Message-ID: <67680.c539984993@nixpkgs.nixlore.dev>
-In-Reply-To: <67680@nixpkgs.nixlore.dev>
-References: <67680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: use mailcap mime.types
+Date: Wed, 09 Oct 2019 14:20:41 +0000
+Message-ID: <67566.merged.1570630841@nixpkgs.nixlore.dev>
+In-Reply-To: <67566@nixpkgs.nixlore.dev>
+References: <67566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67680#issuecomment-539984993
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67566
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did anything in `cargo vendor` change? (IIRC that already happened several months ago when we had to fix all cargo hashes).
+Merged into master as ff0148d868bddd3e20db4c8788190b0037d3de97.
