@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "pille" <pille@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_mxisd:_1.4.5_->_1.4.6_=E2=98=BA_ma1sd:_init_at_?= =?utf-8?q?2.1.1?=
-Date: Wed, 09 Oct 2019 14:36:57 +0000
-Message-ID: <67890.merged.1570631817@nixpkgs.nixlore.dev>
-In-Reply-To: <67890@nixpkgs.nixlore.dev>
-References: <67890@nixpkgs.nixlore.dev>
+Subject: Re: [feature request] render additional grub loopback.cfg on live ISO
+Date: Wed, 09 Oct 2019 14:45:12 +0000
+Message-ID: <67627.c540034362@nixpkgs.nixlore.dev>
+In-Reply-To: <67627@nixpkgs.nixlore.dev>
+References: <67627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67890
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67627#issuecomment-540034362
+X-GitHub-Login: pille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f024e7b769df17b24e98013f1866dc7a908d30ab.
+tested successfully on bare metal using https://releases.nixos.org/nixos/unstable/nixos-20.03pre196201.07d4df59626/nixos-graphical-20.03pre196201.07d4df59626-x86_64-linux.iso
