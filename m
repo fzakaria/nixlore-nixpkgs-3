@@ -1,15 +1,37 @@
-From: "kolaente" <kolaente@users.noreply.github.com>
+From: "PyroLagus" <PyroLagus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: 1.9.3 -> 1.9.4
-Date: Wed, 09 Oct 2019 15:39:58 +0000
-Message-ID: <70777.c540058918@nixpkgs.nixlore.dev>
-In-Reply-To: <70777@nixpkgs.nixlore.dev>
-References: <70777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cloudflare-wrangler: init at 1.4.0
+Date: Wed, 09 Oct 2019 15:42:07 +0000
+Message-ID: <70866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70777#issuecomment-540058918
-X-GitHub-Login: kolaente
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70866
+X-GitHub-Login: PyroLagus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@etu Done in #70864 and #70865
+###### Motivation for this change
+Fulfill #70165
+
+###### Things done
+Added cloudflare-wrangler.
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70866
+base-commit: d6d4a6b456e5ebdc40aaa9b28ddc2f969e6fd6bc
