@@ -1,28 +1,37 @@
-From: "siscia" <siscia@users.noreply.github.com>
+From: "alexbakker" <alexbakker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: glibc-iconv does not build using a custom store location
-Date: Wed, 09 Oct 2019 12:47:58 +0000
-Message-ID: <70856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] android-studio: add new emulator dependencies
+Date: Wed, 09 Oct 2019 12:52:40 +0000
+Message-ID: <70857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70856
-X-GitHub-Login: siscia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70857
+X-GitHub-Login: alexbakker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Impossible to compile glibc-iconv, it exit with error: 
+###### Motivation for this change
 
-I tried to get help in the forum without, yet, much success: https://discourse.nixos.org/t/error-in-installing-glibc-iconv/4296
+Android emulator has gotten a few new dependencies. Without those present, it won't start.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. run the docker image siscia/nix-ubuntu:latest
-2. su - ubuntu
-3. nix-env -i glibc-iconv
+###### Things done
 
-**Expected behavior**
-It should install glibc-iconv
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @primeos
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/70856
+GitHub: https://github.com/NixOS/nixpkgs/pull/70857
+base-commit: 5e716c80f284a4f04f3a3218b4fe7aad600c907e
