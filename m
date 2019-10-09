@@ -1,37 +1,75 @@
-From: "moaxcp" <moaxcp@users.noreply.github.com>
+From: "John Mercier" <moaxcp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sshoogr init at 0.9.26
-Date: Wed, 09 Oct 2019 23:47:05 +0000
-Message-ID: <70888@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sshoogr init at 0.9.26
+Date: Wed, 09 Oct 2019 23:47:06 +0000
+Message-ID: <70888.patch.39ddaf9fa32e@nixpkgs.nixlore.dev>
+In-Reply-To: <70888@nixpkgs.nixlore.dev>
+References: <70888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70888/commits/39ddaf9fa32ee8cd8f0678af5c9e496eb6605ffc
 X-GitHub-Login: moaxcp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add sshoogr groovy dsl to nixpkgs
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70888
-base-commit: 8b57a7573c04cc02b86228bc263afe16bc3fe748
+ pkgs/tools/networking/sshoogr/default.nix | 36 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/tools/networking/sshoogr/default.nix
+
+diff --git a/pkgs/tools/networking/sshoogr/default.nix b/pkgs/tools/networking/sshoogr/default.nix
+new file mode 100644
+index 000000000000..764b34fc5a53
+--- /dev/null
++++ b/pkgs/tools/networking/sshoogr/default.nix
+@@ -0,0 +1,36 @@
++{ stdenv, fetchzip, jdk, makeWrapper }:
++
++stdenv.mkDerivation rec {
++  pname = "sshoogr";
++  version = "0.9.26";
++
++  src = fetchzip {
++    url = "https://repo1.maven.org/maven2/com/aestasit/infrastructure/${pname}/${pname}/${version}/${pname}-${version}.zip";
++    sha256 = "134qlx90y82g1rfxhyn12z9r2imm1l3fz09hrrn3pgcdcq5jz2s1";
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  installPhase = ''
++    rm bin/sshoogr.bat
++    cp -r . $out
++    wrapProgram $out/bin/sshoogr \
++      --prefix JAVA_HOME : ${jdk}
++  '';
++
++  meta = with stdenv.lib; {
++    description = ''
++      A Groovy-based DSL for working with remote SSH servers
++    '';
++    longDescription = ''
++      The sshoogr (pronounced [ʃʊgə]) is a Groovy-based DSL library for working
++      with remote servers through SSH. The DSL allows: connecting, executing 
++      remote commands, copying files and directories, creating tunnels in a 
++      simple and concise way.
++    '';
++    homepage = "https://github.com/aestasit/sshoogr";
++    license = licenses.asl20;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ moaxcp ];
++  };
++} 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7b9fb0c2fd29..1745d5a04ae6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6328,6 +6328,8 @@ in
+ 
+   sslmate = callPackage ../development/tools/sslmate { };
+ 
++  sshoogr = callPackage ../tools/networking/sshoogr { };
++
+   ssmtp = callPackage ../tools/networking/ssmtp { };
+ 
+   ssocr = callPackage ../applications/misc/ssocr { };
