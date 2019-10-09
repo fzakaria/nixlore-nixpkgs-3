@@ -1,10 +1,12 @@
-From: "dguibert" <dguibert@users.noreply.github.com>
+From: "David Guibert" <david.guibert@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] inxi: enable json output
-Date: Wed, 09 Oct 2019 07:55:59 +0000
-Message-ID: <70836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] inxi: enable json output
+Date: Wed, 09 Oct 2019 07:56:00 +0000
+Message-ID: <70836.patch.aa34c48ac451@nixpkgs.nixlore.dev>
+In-Reply-To: <70836@nixpkgs.nixlore.dev>
+References: <70836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70836/commits/aa34c48ac451f303386e66c24a5df26ca2c1cc8c
 X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,27 +22,32 @@ With this patch, it works as expected:
 $ inxi --output json --output-file output.json $additional_args
 Writing JSON data to: output.json
 Data written successfully.
-
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70836
-base-commit: ff0148d868bddd3e20db4c8788190b0037d3de97
+ pkgs/tools/system/inxi/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/inxi/default.nix b/pkgs/tools/system/inxi/default.nix
+index 3c1e3e798623..a896a57b0806 100644
+--- a/pkgs/tools/system/inxi/default.nix
++++ b/pkgs/tools/system/inxi/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, perl }:
++{ stdenv, fetchFromGitHub, perl, perlPackages, makeWrapper }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "inxi";
+@@ -11,11 +11,13 @@ stdenv.mkDerivation rec {
+     sha256 = "04134l323vwd0g2bffj11rnpw2jgs9la6aqrmv8vh7w9mq5nd57y";
+   };
+ 
+-  buildInputs = [ perl ];
++  buildInputs = [ perl makeWrapper ];
+ 
+   installPhase = ''
+     mkdir -p $out/bin
+     cp inxi $out/bin/
++    wrapProgram $out/bin/inxi \
++      --set PERL5LIB "${perlPackages.makePerlPath (with perlPackages; [ CpanelJSONXS ])}"
+     mkdir -p $out/share/man/man1
+     cp inxi.1 $out/share/man/man1/
+   '';
