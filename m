@@ -1,21 +1,27 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] criterion: init at version 2.3.3
-Date: Wed, 09 Oct 2019 11:11:32 +0000
-Message-ID: <70609.r299334289@nixpkgs.nixlore.dev>
-In-Reply-To: <70609@nixpkgs.nixlore.dev>
-References: <70609@nixpkgs.nixlore.dev>
+Date: Wed, 09 Oct 2019 11:12:37 +0000
+Message-ID: <70609.rc332956024@nixpkgs.nixlore.dev>
+In-Reply-To: <70609.rc332006969@nixpkgs.nixlore.dev>
+References: <70609@nixpkgs.nixlore.dev> <70609.rc332006969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70609#pullrequestreview-299334289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70609#discussion_r332956024
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/libraries/criterion/default.nix b/pkgs/development/libraries/criterion/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +      pkg-config
+> +      boxfort
+> +      libcsptr
+> +      dyncall
+> +      nanomsg
+> +    ];
+> +
+> +  # CMake needs a little help to find BoxFort and pkg-config
 
-@Thesola10 You have accidentally added 2 commits to this PR from someone else.
-
-I'd ask that you and @Yumasi decide which PR to go forward with, add both of you as maintainers, and then close the other PR and then we can proceed.
-
-Thanks for your hard work so far! We're almost there.
+I notice the other PR didn't have need to add this `.third-party` directory.
