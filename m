@@ -1,19 +1,38 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "tokudan" <tokudan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Docs] Add a hint on Virtualbox machine setup
-Date: Wed, 09 Oct 2019 23:10:20 +0000
-Message-ID: <70886.c540244532@nixpkgs.nixlore.dev>
-In-Reply-To: <70886@nixpkgs.nixlore.dev>
-References: <70886@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: Add documentation for the new option to the Automatic Upgrades section
+Date: Wed, 09 Oct 2019 23:10:56 +0000
+Message-ID: <70887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70886#issuecomment-540244532
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70887
+X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding docs is definitely good, ~but I’d also like to understand why VMSVGA doesn’t work.~ Update: probably missing drivers
+###### Motivation for this change
 
-You may want to try out the preconfigured .ova file we provide:
+Add information to the release notes for 19.09
+Backport to 19.09: #71056
 
-https://releases.nixos.org/nixos/19.09/nixos-19.09.716.88bbb3c8096/nixos-19.09.716.88bbb3c8096-x86_64-linux.ova
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70887
+base-commit: 68e753d0d945db271a0f20e258c595359a26e7d5
