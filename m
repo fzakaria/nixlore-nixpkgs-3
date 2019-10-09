@@ -1,37 +1,30 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9-Patrick_Bubel?= <code@andre-bubel.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ntfs3g: enable extra utilities
-Date: Wed, 09 Oct 2019 10:22:53 +0000
-Message-ID: <70847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ntfs3g: enable extra utilities
+Date: Wed, 09 Oct 2019 10:22:54 +0000
+Message-ID: <70847.patch.0bcb0015a532@nixpkgs.nixlore.dev>
+In-Reply-To: <70847@nixpkgs.nixlore.dev>
+References: <70847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70847/commits/0bcb0015a532fc33f83d05f18badeedbe12207ce
 X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Several utils aren't currently available, e.g. 'ntfswipe'.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @dezgeg
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70847
-base-commit: c5daa2cb3b77a138feefdad3833f390331cd781e
+ pkgs/tools/filesystems/ntfs-3g/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/tools/filesystems/ntfs-3g/default.nix b/pkgs/tools/filesystems/ntfs-3g/default.nix
+index 3660649553d5..531e87efcff5 100644
+--- a/pkgs/tools/filesystems/ntfs-3g/default.nix
++++ b/pkgs/tools/filesystems/ntfs-3g/default.nix
+@@ -26,6 +26,7 @@ stdenv.mkDerivation rec {
+   configureFlags = [
+     "--disable-ldconfig"
+     "--exec-prefix=\${prefix}"
++    "--enable-extras"
+     "--enable-mount-helper"
+     "--enable-posix-acls"
+     "--enable-xattr-mappings"
