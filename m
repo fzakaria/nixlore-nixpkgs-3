@@ -1,16 +1,27 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "fx-chun" <fx-chun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] criterion: init at 2.3.3
-Date: Wed, 09 Oct 2019 00:12:57 +0000
-Message-ID: <70403.c539756466@nixpkgs.nixlore.dev>
-In-Reply-To: <70403@nixpkgs.nixlore.dev>
-References: <70403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] leap-motion: init at 2.3.1
+Date: Wed, 09 Oct 2019 01:16:58 +0000
+Message-ID: <70522.rc332795452@nixpkgs.nixlore.dev>
+In-Reply-To: <70522.rc331900050@nixpkgs.nixlore.dev>
+References: <70522@nixpkgs.nixlore.dev> <70522.rc331900050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70403#issuecomment-539756466
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70522#discussion_r332795452
+X-GitHub-Login: fx-chun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess you forgot to add your package to `pkgs/top-level/all-packages.nix`? On reviewing your PR
-(`nix-review pr 70403`) the result is that no packages have been build. Please look into this :)
+> diff --git a/pkgs/misc/leap-motion/default.nix b/pkgs/misc/leap-motion/default.nix
+> @@ -0,0 +1,90 @@
+> [...]
+> +  nativeBuildInputs = [
+> +    autoPatchelfHook
+> +    dpkg
+> +  ];
+> +
+> +  unpackPhase = ''
+> +    tar xvf $src 
+> +    dpkg-deb -x Leap_Motion_Installer_Packages_release_public_linux/Leap-2.3.1+31549-x64.deb .
+
+Fixed!
