@@ -1,49 +1,31 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] truvari: switch to buildPythonApplication
-Date: Wed, 09 Oct 2019 19:08:54 +0000
-Message-ID: <70877.patch.deb5a5e3805c@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] ! fixup
+Date: Wed, 09 Oct 2019 19:08:55 +0000
+Message-ID: <70877.patch.bf0e220f3c09@nixpkgs.nixlore.dev>
 In-Reply-To: <70877@nixpkgs.nixlore.dev>
 References: <70877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70877/commits/deb5a5e3805c7f9d1ed02ff69a772b4561ea19fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70877/commits/bf0e220f3c091457b7b6c266208655cefc8f55e8
 X-GitHub-Login: scalavision
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/science/biology/truvari/default.nix | 12 +++---------
- 1 file changed, 3 insertions(+), 9 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/science/biology/truvari/default.nix b/pkgs/applications/science/biology/truvari/default.nix
-index 2c90279b627c..c88ca41c1bec 100644
---- a/pkgs/applications/science/biology/truvari/default.nix
-+++ b/pkgs/applications/science/biology/truvari/default.nix
-@@ -1,15 +1,9 @@
- { lib
- , fetchFromGitHub
--, buildPythonPackage
--, pyvcf
--, python-Levenshtein
--, progressbar2
--, pysam
--, pyfaidx
--, intervaltree
-+, python3Packages
- }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6bc5099bf2ca..6ec2c01f6f71 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23124,7 +23124,7 @@ in
  
--buildPythonPackage rec {
-+buildPythonApplication rec {
-   pname = "truvari";
-   version = "1.3.2";
+   trimal = callPackage ../applications/science/biology/trimal { };
  
-@@ -20,7 +14,7 @@ buildPythonPackage rec {
-     sha256 = "0wmjz8nzibvj0ixky1m0qi7iyd204prk7glbvig1cvaab33k19f1";
-   };
+-  truvari = python3Packages.callPackage ../applications/science/biology/truvari { };
++  truvari = callPackage ../applications/science/biology/truvari { };
  
--  propagatedBuildInputs = [
-+  propagatedBuildInputs = with python3Packages; [
-     pyvcf
-     python-Levenshtein
-     progressbar2
+   varscan = callPackage ../applications/science/biology/varscan { };
+ 
