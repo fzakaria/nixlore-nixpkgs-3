@@ -1,17 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lightlocker: broken on second lock activation with systemd 243
-Date: Wed, 09 Oct 2019 15:00:04 +0000
-Message-ID: <69399.c540041214@nixpkgs.nixlore.dev>
-In-Reply-To: <69399@nixpkgs.nixlore.dev>
-References: <69399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 19.1.5 -> 19.2.0
+Date: Wed, 09 Oct 2019 18:25:29 +0000
+Message-ID: <69537.c540127900@nixpkgs.nixlore.dev>
+In-Reply-To: <69537@nixpkgs.nixlore.dev>
+References: <69537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69399#issuecomment-540041214
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69537#issuecomment-540127900
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ElvishJerricco Yeah, my point was is it's completely broken on systemd 243. And on latest master, instead of being trapped with the non-functioning locker it simply doesn't work :rofl: 
+looks like there's already a bugfix release for 19.2:
 
-The thing with `loginctl` should work fine though in its current state.
+https://lists.freedesktop.org/archives/mesa-announce/2019-October/000548.html
