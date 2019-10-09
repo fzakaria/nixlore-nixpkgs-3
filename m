@@ -1,27 +1,16 @@
 From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] criterion: init at 2.3.3
-Date: Wed, 09 Oct 2019 00:02:19 +0000
-Message-ID: <70403.rc332783280@nixpkgs.nixlore.dev>
-In-Reply-To: <70403.patch.b76cfafa8edb@nixpkgs.nixlore.dev>
-References: <70403@nixpkgs.nixlore.dev> <70403.patch.b76cfafa8edb@nixpkgs.nixlore.dev>
+Date: Wed, 09 Oct 2019 00:12:57 +0000
+Message-ID: <70403.c539756466@nixpkgs.nixlore.dev>
+In-Reply-To: <70403@nixpkgs.nixlore.dev>
+References: <70403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70403#discussion_r332783280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70403#issuecomment-539756466
 X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/criterion/default.nix b/pkgs/development/libraries/criterion/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  checkInputs = with python37Packages; [
-> +    cram
-> +  ];
-> +  cmakeFlags = [ "-DCTESTS=ON" ];
-> +  doCheck = true;
-> +  preCheck = ''
-> +    export LD_LIBRARY_PATH=`pwd`:$LD_LIBRARY_PATH
-> +    '';
-
-Fix spacing: remove two spaces please
+I guess you forgot to add your package to `pkgs/top-level/all-packages.nix`? On reviewing your PR
+(`nix-review pr 70403`) the result is that no packages have been build. Please look into this :)
