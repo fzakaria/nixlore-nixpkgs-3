@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "samdoshi" <samdoshi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add mutter nvidiga eglstream support
-Date: Thu, 03 Oct 2019 00:22:50 +0000
-Message-ID: <60100.closed.1570062170@nixpkgs.nixlore.dev>
-In-Reply-To: <60100@nixpkgs.nixlore.dev>
-References: <60100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chromaprint: 1.3.2 -> 1.4.3
+Date: Wed, 09 Oct 2019 11:00:17 +0000
+Message-ID: <60137.c539951489@nixpkgs.nixlore.dev>
+In-Reply-To: <60137@nixpkgs.nixlore.dev>
+References: <60137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60100
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60137#issuecomment-539951489
+X-GitHub-Login: samdoshi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@hhm0 are you able to rebase this PR?
+
+The current version of Picard doesn't work with `fpcalc` from `chromaprint` 1.3.2. It would be nice to be able to get this merged.
