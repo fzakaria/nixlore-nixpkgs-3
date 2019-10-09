@@ -1,37 +1,81 @@
-From: "alexbakker" <alexbakker@users.noreply.github.com>
+From: "Alexander Bakker" <ab@alexbakker.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] android-studio: add new emulator dependencies
-Date: Wed, 09 Oct 2019 12:52:40 +0000
-Message-ID: <70857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] android-studio: add new emulator dependencies
+Date: Wed, 09 Oct 2019 12:52:41 +0000
+Message-ID: <70857.patch.4b0a16edf3e0@nixpkgs.nixlore.dev>
+In-Reply-To: <70857@nixpkgs.nixlore.dev>
+References: <70857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70857/commits/4b0a16edf3e053d9d2edd9b2828bac957006eb42
 X-GitHub-Login: alexbakker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Android emulator has gotten a few new dependencies. Without those present, it won't start.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @primeos
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70857
-base-commit: 5e716c80f284a4f04f3a3218b4fe7aad600c907e
+ .../editors/android-studio/common.nix         | 24 ++++++++++++++++++-
+ 1 file changed, 23 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/android-studio/common.nix b/pkgs/applications/editors/android-studio/common.nix
+index 0d406ad2d360..93c9b4c04fb5 100644
+--- a/pkgs/applications/editors/android-studio/common.nix
++++ b/pkgs/applications/editors/android-studio/common.nix
+@@ -1,8 +1,11 @@
+ { channel, pname, version, build, sha256Hash }:
+ 
+-{ bash
++{ alsaLib
++, bash
+ , buildFHSUserEnv
+ , coreutils
++, dbus
++, expat
+ , fetchurl
+ , findutils
+ , file
+@@ -19,16 +22,24 @@
+ , libpulseaudio
+ , libGL
+ , libX11
++, libxcb
++, libXcomposite
++, libXcursor
++, libXdamage
+ , libXext
++, libXfixes
+ , libXi
+ , libXrandr
+ , libXrender
+ , libXtst
+ , makeWrapper
++, nspr
++, nss
+ , pciutils
+ , pkgsi686Linux
+ , setxkbmap
+ , stdenv
++, systemd
+ , unzip
+ , which
+ , runCommand
+@@ -99,9 +110,20 @@ let
+           libXrandr
+ 
+           # For Android emulator
++          alsaLib
++          dbus
++          expat
+           libpulseaudio
+           libX11
++          libxcb
++          libXcomposite
++          libXcursor
++          libXdamage
++          libXfixes
+           libGL
++          nspr
++          nss
++          systemd
+ 
+           # For GTKLookAndFeel
+           gtk2
