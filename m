@@ -1,40 +1,61 @@
-From: "manveru" <manveru@users.noreply.github.com>
+From: "Michael Fellinger" <michael.fellinger@iohk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nginx: add map_hash_*_size options
-Date: Wed, 09 Oct 2019 13:59:21 +0000
-Message-ID: <70858@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nginx: add map_hash_*_size options
+Date: Wed, 09 Oct 2019 13:59:22 +0000
+Message-ID: <70858.patch.2d0b34aa1cb3@nixpkgs.nixlore.dev>
+In-Reply-To: <70858@nixpkgs.nixlore.dev>
+References: <70858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70858/commits/2d0b34aa1cb36f0af8479602ae149c59e4f0fbf3
 X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-My server is currently not starting, because the default sizes chosen by nginx are too small.
-The problem is that you can only set the sizes before calling `map` the first time, and there is no configuration hook that allows for it before. That means I either have to replace the whole http section with my own, or do some ugly hacks by doing a "injection attack" in the upstreams config. Both of which I would love to avoid.
-
-https://nginx.org/en/docs/http/ngx_http_map_module.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70858
-base-commit: 1544d7df695564218321088727b1186282f6545f
+ .../services/web-servers/nginx/default.nix    | 25 +++++++++++++++++++
+ 1 file changed, 25 insertions(+)
+
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index e597f34700ae..9d7780137aa4 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -119,6 +119,14 @@ let
+         include ${recommendedProxyConfig};
+       ''}
+ 
++      ${optionalString (cfg.mapHashBucketSize != null) ''
++        map_hash_bucket_size ${toString cfg.mapHashBucketSize};
++      ''}
++
++      ${optionalString (cfg.mapHashMaxSize != null) ''
++        map_hash_max_size ${toString cfg.mapHashMaxSize};
++      ''}
++
+       # $connection_upgrade is used for websocket proxying
+       map $http_upgrade $connection_upgrade {
+           default upgrade;
+@@ -507,6 +515,23 @@ in
+         '';
+       };
+ 
++      mapHashBucketSize = mkOption {
++        type = types.nullOr (types.enum [ 32 64 128 ]);
++        default = null;
++        description = ''
++            Sets the bucket size for the map variables hash tables. Default
++            value depends on the processor’s cache line size.
++          '';
++      };
++
++      mapHashMaxSize = mkOption {
++        type = types.nullOr types.ints.positive;
++        default = null;
++        description = ''
++            Sets the maximum size of the map variables hash tables.
++          '';
++      };
++
+       resolver = mkOption {
+         type = types.submodule {
+           options = {
