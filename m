@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "edude03" <edude03@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/boot: rename network interfaces already in stage 1
-Date: Mon, 16 Sep 2019 15:38:44 +0000
-Message-ID: <39329.c531833446@nixpkgs.nixlore.dev>
-In-Reply-To: <39329@nixpkgs.nixlore.dev>
-References: <39329@nixpkgs.nixlore.dev>
+Subject: Re: kubernetes support is missing some documentation
+Date: Wed, 09 Oct 2019 08:44:36 +0000
+Message-ID: <39327.c539902545@nixpkgs.nixlore.dev>
+In-Reply-To: <39327@nixpkgs.nixlore.dev>
+References: <39327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39329#issuecomment-531833446
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39327#issuecomment-539902545
+X-GitHub-Login: edude03
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/predictable-network-interface-names-in-initrd/4055/1
+[I found this](https://discourse.nixos.org/t/kubernetes-using-multiple-nodes-with-latest-unstable/3936/2) for those who are still looking for documentation maybe we can clean it up and put it in the wiki. I'm willing to once I try it myself :)
