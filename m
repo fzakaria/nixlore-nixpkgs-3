@@ -1,41 +1,40 @@
-From: "siscia" <siscia@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc-iconv does not build using a custom store location
-Date: Wed, 09 Oct 2019 13:32:37 +0000
-Message-ID: <70856.c540002452@nixpkgs.nixlore.dev>
-In-Reply-To: <70856@nixpkgs.nixlore.dev>
-References: <70856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nginx: add map_hash_*_size options
+Date: Wed, 09 Oct 2019 13:59:21 +0000
+Message-ID: <70858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70856#issuecomment-540002452
-X-GitHub-Login: siscia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70858
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Simpler step to reproduce::
+###### Motivation for this change
 
-1. Start the docker image, is a little big but contains the GCC alredy:
-`docker run -it siscia/nix-ubuntu-gcc:latest`
-2. Use the `ubuntu` user:
-`su - ubuntu`
-3. check that is actually able to install stuff, indeed we installed gcc:
-`nix-env -q`
-4. Try to install libiconv:
-`nix-env -i libiconv`
-5. Having it fails with something like:
+My server is currently not starting, because the default sizes chosen by nginx are too small.
+The problem is that you can only set the sizes before calling `map` the first time, and there is no configuration hook that allows for it before. That means I either have to replace the whole http section with my own, or do some ugly hacks by doing a "injection attack" in the upstreams config. Both of which I would love to avoid.
 
-```
-checking for references to /build/ in /cvmfs/packages.redbeardlab.com/nix/store/achg5k3vsdi98qk9ydh0sbrsq2b508nw-bootstrap-stage4-gcc-wrapper-7.4.0...
-building '/cvmfs/packages.redbeardlab.com/nix/store/fa010zi44ghgaksx32bzginmipplka82-glibc-iconv-2.27.drv'...
-unpacking sources
-variable $src or $srcs should point to the source
-builder for '/cvmfs/packages.redbeardlab.com/nix/store/fa010zi44ghgaksx32bzginmipplka82-glibc-iconv-2.27.drv' failed with exit code 1
-building '/cvmfs/packages.redbeardlab.com/nix/store/88rn21amffzvj156n9r4jnpxqzk28km7-bootstrap-stage4-stdenv-linux.drv'...
-cannot build derivation '/cvmfs/packages.redbeardlab.com/nix/store/1z99w75jq7zp61zfmwa004cv0ysgbafr-gnugrep-3.3.drv': 1 dependencies couldn't be built
-cannot build derivation '/cvmfs/packages.redbeardlab.com/nix/store/kly2gfcv9d6ckr0ls44rzad6d5cxzyf0-gcc-wrapper-7.4.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/cvmfs/packages.redbeardlab.com/nix/store/99nnlfn2rwvwa4i3nmhvwjdc4a0x917g-stdenv-linux.drv': 1 dependencies couldn't be built
-cannot build derivation '/cvmfs/packages.redbeardlab.com/nix/store/zv63miikwbsr5sqpm8qchlndkn0p59f1-stdenv-linux.drv': 1 dependencies couldn't be built
-cannot build derivation '/cvmfs/packages.redbeardlab.com/nix/store/bydvww6rxh4bglbnjqh6iws4pl15ix36-libiconv-1.15.drv': 1 dependencies couldn't be built
-error: build of '/cvmfs/packages.redbeardlab.com/nix/store/bydvww6rxh4bglbnjqh6iws4pl15ix36-libiconv-1.15.drv' failed
+https://nginx.org/en/docs/http/ngx_http_map_module.html
 
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70858
+base-commit: 1544d7df695564218321088727b1186282f6545f
