@@ -1,24 +1,19 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Android emulator crashes when launched from Android Studio FHS environment
-Date: Wed, 09 Oct 2019 23:05:43 +0000
-Message-ID: <70844.c540243423@nixpkgs.nixlore.dev>
-In-Reply-To: <70844@nixpkgs.nixlore.dev>
-References: <70844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Docs] Add a hint on Virtualbox machine setup
+Date: Wed, 09 Oct 2019 23:10:20 +0000
+Message-ID: <70886.c540244532@nixpkgs.nixlore.dev>
+In-Reply-To: <70886@nixpkgs.nixlore.dev>
+References: <70886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70844#issuecomment-540243423
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70886#issuecomment-540244532
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alapshin thank you very much for the detailed bug report, that's very useful :)
+Adding docs is definitely good, ~but I’d also like to understand why VMSVGA doesn’t work.~ Update: probably missing drivers
 
-@alexbakker created a PR that should address this issue: #70857
-But unfortunately I didn't have time to test it yet (I don't use Android-Studio anymore and did only test the builds on my Desktop-PC where the Emulator doesn't run (IIRC due to the AMD CPU, possibly also due to the incompatible GPU)).
+You may want to try out the preconfigured .ova file we provide:
 
-Comparing your patch with #70857 I've noticed that you've added some additional dependencies:
-- dbus
-- libxcb
-
-Maybe we should add those in #70857 as well.
+https://releases.nixos.org/nixos/19.09/nixos-19.09.716.88bbb3c8096/nixos-19.09.716.88bbb3c8096-x86_64-linux.ova
