@@ -1,31 +1,31 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] truvari: fix eval
-Date: Wed, 09 Oct 2019 19:08:56 +0000
-Message-ID: <70877.patch.60bb288b402a@nixpkgs.nixlore.dev>
-In-Reply-To: <70877@nixpkgs.nixlore.dev>
-References: <70877@nixpkgs.nixlore.dev>
+Subject: jtc
+Date: Wed, 09 Oct 2019 19:17:01 +0000
+Message-ID: <70878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70877/commits/60bb288b402a6418bc51fea29a8302521773e7e5
-X-GitHub-Login: scalavision
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70878
+X-GitHub-Login: matthew-piziak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/truvari/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+**Project description**
+A CLI tool to extract, manipulate and transform source JSON.
 
-diff --git a/pkgs/applications/science/biology/truvari/default.nix b/pkgs/applications/science/biology/truvari/default.nix
-index c88ca41c1bec..bee43da6719d 100644
---- a/pkgs/applications/science/biology/truvari/default.nix
-+++ b/pkgs/applications/science/biology/truvari/default.nix
-@@ -3,7 +3,7 @@
- , python3Packages
- }:
- 
--buildPythonApplication rec {
-+python3Packages.buildPythonApplication rec {
-   pname = "truvari";
-   version = "1.3.2";
- 
+`jtc` offers a powerful way to select one or multiple elements from a source JSON and apply various actions on the selected elements at once (wrap selected elements into a new JSON, filter in/out, update elements, insert new elements, remove, copy, move, compare, transform and swap around).
+
+Utility ideology:
+    - `jq` is a stateful processor with own DSL, variables, operations, control flow logic, IO system, etc., etc.
+    - `jtc` is a Unix utility confining its functionality to operation types with its data model only (as per Unix ideology). `jtc` performs one operation at a time and if successive operations required, then CLI to be daisy-chained over the pipe symbol `|`.
+
+
+**Metadata**
+
+* homepage URL: https://github.com/ldn-softdev/jtc
+* source URL: https://github.com/ldn-softdev/jtc
+* license: MIT
+* platforms: Unix
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/70878
