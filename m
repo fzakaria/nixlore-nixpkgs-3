@@ -1,31 +1,34 @@
-From: "Dan Callahan" <dan.callahan@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mariadb-client: create symlinks for libmariadb
-Date: Wed, 09 Oct 2019 20:05:33 +0000
-Message-ID: <70879.patch.3b80ea33f2dd@nixpkgs.nixlore.dev>
-In-Reply-To: <70879@nixpkgs.nixlore.dev>
-References: <70879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ispc: use cmake for building.
+Date: Wed, 09 Oct 2019 20:08:53 +0000
+Message-ID: <70851.rc333208767@nixpkgs.nixlore.dev>
+In-Reply-To: <70851.patch.4b4b7fdb4c22@nixpkgs.nixlore.dev>
+References: <70851@nixpkgs.nixlore.dev> <70851.patch.4b4b7fdb4c22@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70879/commits/3b80ea33f2dd5061a1398b7f54f252d067149ce2
-X-GitHub-Login: callahad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70851#discussion_r333208767
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #67144
----
- pkgs/servers/sql/mariadb/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/development/compilers/ispc/default.nix b/pkgs/development/compilers/ispc/default.nix
+> @@ -42,25 +40,26 @@ stdenv.mkDerivation rec {
+>  
+>    installPhase = ''
+>      mkdir -p $out/bin
+> -    cp ispc $out/bin
+> +    cp bin/ispc $out/bin
 
-diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-index ebd9938f12f4..1938c72a6329 100644
---- a/pkgs/servers/sql/mariadb/default.nix
-+++ b/pkgs/servers/sql/mariadb/default.nix
-@@ -144,6 +144,7 @@ client = stdenv.mkDerivation (common // {
-     rm "$out"/lib/{libmariadb${libExt},libmysqlclient${libExt},libmysqlclient_r${libExt}}
-     mv "$libmysqlclient_path" "$out"/lib/libmysqlclient${libExt}
-     ln -sv libmysqlclient${libExt} "$out"/lib/libmysqlclient_r${libExt}
-+    ln -sv libmysqlclient${libExt} "$out"/lib/libmariadb${libExt}
-   '';
- });
- 
+this is making it fail for me
+```
+  cp: cannot stat 'bin/ispc': No such file or directory
+cannot build derivation '/nix/store/02npn6n2amdq38j9ngfm1363n26kz2g0-embree-2.17.4.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/pcgvbqi8bkv7dpz7wj97clmm9b2h73ly-luxcorerender-2.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/fx5cdsq1rbmwjw510lhdhp49mva1dyzs-env.drv': 3 dependencies couldn't be built
+[0 built (1 failed)]
+error: build of '/nix/store/fx5cdsq1rbmwjw510lhdhp49mva1dyzs-env.drv' failed
+https://github.com/NixOS/nixpkgs/pull/70851
+3 package failed to build:
+embree2 ispc luxcorerender
+```
