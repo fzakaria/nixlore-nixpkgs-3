@@ -1,46 +1,34 @@
-From: "Stig Palmquist" <stig@stig.io>
+From: "clojurians-org" <clojurians-org@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.AuthenOATH: init at 2.0.1
-Date: Wed, 09 Oct 2019 01:54:31 +0000
-Message-ID: <70824.patch.4504da73928f@nixpkgs.nixlore.dev>
-In-Reply-To: <70824@nixpkgs.nixlore.dev>
-References: <70824@nixpkgs.nixlore.dev>
+Subject: scylladb build produce huge file size.
+Date: Wed, 09 Oct 2019 01:57:40 +0000
+Message-ID: <70825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70824/commits/4504da73928f48d4509dcd0870dae7d4b84e8a93
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70825
+X-GitHub-Login: clojurians-org
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+i build scylladb under redhat7(3.10.0-693.17.1.el7.x86_64)
+it fail with following information:
+```
+$ nix-env -f '<nixpkgs-unstable>' -iA scylladb
+...
+[576/577] LINK (stripped) build/release/tests/perf/perf_checksum
+[577/577] LINK (strippe) build/release/tests/perf/perf_idl
+installing
+cp: error writing '/nix/store/ckj609hn6clxk9nh5d7dwjqvzfzg608a-scylladb-3.0.5/build/release/tests/partitioner_tests.o': No space left on device
+```
+i have enough disk for it, but i don't understand why it occupy so huge size.
+```
+$ df -h
+FileSystem                            Size    Used    Avail
+/dev/mapper/rhel-root                  50G     33G     18G
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index eabcff964b9f..1779173cf7ff 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -743,6 +743,23 @@ let
-     };
-   };
- 
-+  AuthenOATH = buildPerlPackage {
-+    pname = "Authen-OATH";
-+    version = "2.0.1";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/O/OA/OALDERS/Authen-OATH-2.0.1.tar.gz";
-+      sha256 = "1a813dbdc05c3fbd9dd39dbcfd85e2cfb0ba3d0f652cf6b26ec83ab8146ddc77";
-+    };
-+    buildInputs = [ TestNeeds ];
-+    propagatedBuildInputs = [ DigestHMAC Moo TypeTiny ];
-+    meta = {
-+      homepage = "https://github.com/oalders/authen-oath";
-+      description = "OATH One Time Passwords";
-+      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
-+      maintainers = [ maintainers.sgo ];
-+    };
-+  };
-+
-   AuthenPassphrase = buildPerlModule {
-     pname = "Authen-Passphrase";
-     version = "0.008";
+$ du -sh /nix/store/ckj609hn6clxk9nh5d7dwjqvzfzg608a-scylladb-3.0.5/build/release
+6.1G /nix/store/ckj609hn6clxk9nh5d7dwjqvzfzg608a-scylladb-3.0.5
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/70825
