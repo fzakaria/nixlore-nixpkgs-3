@@ -1,17 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "rbrewer123" <rbrewer123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb-connector-c: fix socket path
-Date: Wed, 09 Oct 2019 10:56:58 +0000
-Message-ID: <70010.c539950489@nixpkgs.nixlore.dev>
-In-Reply-To: <70010@nixpkgs.nixlore.dev>
-References: <70010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyznap: 1.2.1 -> 1.4.3
+Date: Wed, 09 Oct 2019 11:28:14 +0000
+Message-ID: <69909.c539959718@nixpkgs.nixlore.dev>
+In-Reply-To: <69909@nixpkgs.nixlore.dev>
+References: <69909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70010#issuecomment-539950489
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69909#issuecomment-539959718
+X-GitHub-Login: rbrewer123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Turns out `wordpress` isn't a good test to show this works.
-
-I assume this was mentioned in release notes at some point? Maybe we can link that? If @Izorkin approves this PR and @mmilata confirms this fixes his issue I would consider that adequate testing, review, and peer review for merge.
+@Lassulus, thanks for letting me know, I'll try to reproduce.
