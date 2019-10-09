@@ -1,37 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dovecot_pigeonhole: 0.5.7.2 -> 0.5.8
-Date: Wed, 09 Oct 2019 15:16:53 +0000
-Message-ID: <70862.patch.395cdd7d4c9b@nixpkgs.nixlore.dev>
-In-Reply-To: <70862@nixpkgs.nixlore.dev>
-References: <70862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heroku: 7.27.1 -> 7.33.1
+Date: Wed, 09 Oct 2019 15:16:58 +0000
+Message-ID: <70827.c540048628@nixpkgs.nixlore.dev>
+In-Reply-To: <70827@nixpkgs.nixlore.dev>
+References: <70827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70862/commits/395cdd7d4c9bd768d65c41fee4bda531e8cbf0d5
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70827#issuecomment-540048628
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://dovecot.org/pipermail/dovecot-news/2019-October/000420.html
----
- pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix b/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
-index b7d791f34166..4184771f8a80 100644
---- a/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
-+++ b/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dovecot-pigeonhole";
--  version = "0.5.7.2";
-+  version = "0.5.8";
- 
-   src = fetchurl {
-     url = "https://pigeonhole.dovecot.org/releases/2.3/dovecot-2.3-pigeonhole-${version}.tar.gz";
--    sha256 = "1c0ijjmdskxydmvfk8ixxgg8ndnxx1smvycbp7jjd895a9f0r7fm";
-+    sha256 = "08lhfl877xm790f1mqdhvz74xqr2kkl8wpz2m6p0j6hv1kan1f4g";
-   };
- 
-   buildInputs = [ dovecot openssl ];
+@GrahamcOfBorg build heroku
