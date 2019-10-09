@@ -1,31 +1,27 @@
-From: "Liam Diprose" <ldi30@uclive.ac.nz>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Add ciso8601 to top-level
-Date: Wed, 09 Oct 2019 08:08:12 +0000
-Message-ID: <70837.patch.80c31121517d@nixpkgs.nixlore.dev>
-In-Reply-To: <70837@nixpkgs.nixlore.dev>
-References: <70837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfarranger: init at 1.3.1
+Date: Wed, 09 Oct 2019 08:11:54 +0000
+Message-ID: <70784.rc332880479@nixpkgs.nixlore.dev>
+In-Reply-To: <70784.patch.226207d7b194@nixpkgs.nixlore.dev>
+References: <70784@nixpkgs.nixlore.dev> <70784.patch.226207d7b194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70837/commits/80c31121517ddacebc0a78467d83d7ef98105535
-X-GitHub-Login: liamdiprose
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70784#discussion_r332880479
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/applications/misc/pdfarranger/default.nix b/pkgs/applications/misc/pdfarranger/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  ];
+> +
+> +  # incompatible with wrapGAppsHook
+> +  strictDeps = false;
+> +
+> +  doCheck = false; # no tests
+> +
+> +  meta = with stdenv.lib; {
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 670a7179bad9..3420e1733af4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1610,6 +1610,8 @@ in {
- 
-   circus = callPackage ../development/python-modules/circus {};
- 
-+  ciso8601 = callPackage ../development/python-modules/ciso8601 { };
-+
-   colorcet = callPackage ../development/python-modules/colorcet { };
- 
-   coloredlogs = callPackage ../development/python-modules/coloredlogs { };
+You could import lib instead of stdenv.lib here
