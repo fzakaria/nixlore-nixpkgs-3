@@ -1,32 +1,35 @@
-From: "allgreed" <allgreed@users.noreply.github.com>
+From: "Olgierd \"Allgreed\" Kasprowicz" <olixem@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Docs] Add a hint on Virtualbox machine setup
-Date: Wed, 09 Oct 2019 22:52:39 +0000
-Message-ID: <70886@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add a hint on Virtualbox machine setup
+Date: Wed, 09 Oct 2019 22:52:40 +0000
+Message-ID: <70886.patch.3fd657f421f8@nixpkgs.nixlore.dev>
+In-Reply-To: <70886@nixpkgs.nixlore.dev>
+References: <70886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70886/commits/3fd657f421f87820b926e0acf629a4905c8b330a
 X-GitHub-Login: allgreed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 By default VMSVGA is set, which causes failure upon X startup.
-
-###### Motivation for this change
-I've wasted too much time on this while trying out NixOS on Virtualbox. Hope no one else will.
-
-###### Things done
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70886
-base-commit: 1f5fa9a8298ec7411431da981b4f1a79e10f2a8e
+ .../doc/manual/installation/installing-virtualbox-guest.xml  | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/nixos/doc/manual/installation/installing-virtualbox-guest.xml b/nixos/doc/manual/installation/installing-virtualbox-guest.xml
+index 5c86eacfbf45..0ba909fa953f 100644
+--- a/nixos/doc/manual/installation/installing-virtualbox-guest.xml
++++ b/nixos/doc/manual/installation/installing-virtualbox-guest.xml
+@@ -47,6 +47,11 @@
+     acceleration
+    </para>
+   </listitem>
++  <listitem>
++   <para>
++    Click on Settings / Display / Screen and select VBoxVGA as Graphics Controller
++   </para>
++  </listitem>
+   <listitem>
+    <para>
+     Save the settings, start the virtual machine, and continue installation
