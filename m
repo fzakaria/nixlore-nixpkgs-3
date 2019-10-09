@@ -1,15 +1,15 @@
-From: "ashgillman" <ashgillman@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] truvari: init at 1.3.2
-Date: Wed, 09 Oct 2019 21:37:02 +0000
-Message-ID: <70877.c540211577@nixpkgs.nixlore.dev>
-In-Reply-To: <70877@nixpkgs.nixlore.dev>
-References: <70877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.09] gitea: 1.9.3 -> 1.9.4
+Date: Wed, 09 Oct 2019 21:48:48 +0000
+Message-ID: <70865.merged.1570657728@nixpkgs.nixlore.dev>
+In-Reply-To: <70865@nixpkgs.nixlore.dev>
+References: <70865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70877#issuecomment-540211577
-X-GitHub-Login: ashgillman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70865
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You've used an older version of progressbar2 (note that progressbar and progressbar2 are separate projects, despite the latter being at major release 3.x 🙄 ). Can you try with the existing progressbar2 3.4.2?
+Merged into release-19.09 as 9d2eec3c599c8f2b7536e7dbdb900d9f79e8ebcd.
