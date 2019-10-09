@@ -1,17 +1,27 @@
-From: "vvs-" <vvs-@users.noreply.github.com>
+From: "Yumasi" <Yumasi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hibernate acts the same as shut down
-Date: Wed, 09 Oct 2019 12:15:19 +0000
-Message-ID: <70548.c539974126@nixpkgs.nixlore.dev>
-In-Reply-To: <70548@nixpkgs.nixlore.dev>
-References: <70548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] criterion: init at 2.3.3
+Date: Wed, 09 Oct 2019 12:50:40 +0000
+Message-ID: <70403.rc332993933@nixpkgs.nixlore.dev>
+In-Reply-To: <70403.rc332970960@nixpkgs.nixlore.dev>
+References: <70403@nixpkgs.nixlore.dev> <70403.rc332970960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70548#issuecomment-539974126
-X-GitHub-Login: vvs-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70403#discussion_r332993933
+X-GitHub-Login: Yumasi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure. In some sense this could be an issue with NixOS kernel. AFAIK every distribution has its own kernel variant. Is there any distribution that uses vanilla kernel? Different versions, different patches, even different compiler versions. And vanilla kernel has its own set of bugs, of course, which might have some unofficial patches somewhere.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -7152,6 +7152,12 @@
+> [...]
+>      name = "Eric Bailey";
+>    };
+> +  Yumasi = {
+> +    email = "gpagnoux@gmail.com";
+> +    github = "Yumasi";
+> +    githubId = 24368641;
+> +    name = "Guillaume Pagnoux";
+> +  };
 
-And don't forget about different configs. There are plenty alternatives to choose from and some may be more buggy than others.
+Thanks for the suggestion, I added it. Actually, it is on a PGP keyserver already (pgp.mit.edu)
