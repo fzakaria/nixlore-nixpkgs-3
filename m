@@ -1,30 +1,32 @@
-From: "Eric Dallo" <ericdallo06@hotmail.com>
+From: "allgreed" <allgreed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Add support to linux only
-Date: Wed, 09 Oct 2019 22:44:33 +0000
-Message-ID: <70885.patch.a0ab2b3072e9@nixpkgs.nixlore.dev>
-In-Reply-To: <70885@nixpkgs.nixlore.dev>
-References: <70885@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Docs] Add a hint on Virtualbox machine setup
+Date: Wed, 09 Oct 2019 22:52:39 +0000
+Message-ID: <70886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70885/commits/a0ab2b3072e9227b593ac96a925908e56021eef6
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70886
+X-GitHub-Login: allgreed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Evils-Devils <30512529+Evils-Devils@users.noreply.github.com>
----
- pkgs/tools/cd-dvd/srt-to-vtt-cl/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+By default VMSVGA is set, which causes failure upon X startup.
 
-diff --git a/pkgs/tools/cd-dvd/srt-to-vtt-cl/default.nix b/pkgs/tools/cd-dvd/srt-to-vtt-cl/default.nix
-index ffe5e38d5807..94cd09674dac 100644
---- a/pkgs/tools/cd-dvd/srt-to-vtt-cl/default.nix
-+++ b/pkgs/tools/cd-dvd/srt-to-vtt-cl/default.nix
-@@ -27,5 +27,6 @@ stdenv.mkDerivation rec {
-     license = licenses.mit;
-     maintainers = with maintainers; [ ericdallo ];
-     homepage = https://github.com/nwoltman/srt-to-vtt-cl;
-+    platforms = platforms.linux;
-   };
- }
+###### Motivation for this change
+I've wasted too much time on this while trying out NixOS on Virtualbox. Hope no one else will.
+
+###### Things done
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70886
+base-commit: 1f5fa9a8298ec7411431da981b4f1a79e10f2a8e
