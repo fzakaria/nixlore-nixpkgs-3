@@ -1,37 +1,49 @@
-From: "cameronbriar" <cameronbriar@users.noreply.github.com>
+From: "Cameron Briar" <github+terraformwavefrontprovider@cameronbriar.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform-provider-wavefront: init at 2.1.0
-Date: Wed, 09 Oct 2019 16:42:05 +0000
-Message-ID: <70869@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraform-provider-wavefront: init at 2.1.0
+Date: Wed, 09 Oct 2019 16:42:06 +0000
+Message-ID: <70869.patch.fcfa6f2cf1ee@nixpkgs.nixlore.dev>
+In-Reply-To: <70869@nixpkgs.nixlore.dev>
+References: <70869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70869/commits/fcfa6f2cf1ee97adc322651c6833591ea6568285
 X-GitHub-Login: cameronbriar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Introduces https://github.com/spaceapegames/terraform-provider-wavefront to the existing
 set of Terraform providers. Leverages the existing pattern for including
 community-driven Terraform providers not mentioned here: https://www.terraform.io/docs/providers
-
-Resolves https://github.com/NixOS/nixpkgs/issues/70868
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions (https://github.com/NixOS/docker)
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox-review --run "nox-review wip"` 
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70869
-base-commit: 4aac0e422f4b5d113362a8bf80e878605b26fbbf
+ .../networking/cluster/terraform-providers/data.nix        | 7 +++++++
+ .../networking/cluster/terraform-providers/providers.txt   | 3 +++
+ 2 files changed, 10 insertions(+)
+
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/data.nix b/pkgs/applications/networking/cluster/terraform-providers/data.nix
+index 16056d9185b5..fcc55c5e1d05 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/data.nix
++++ b/pkgs/applications/networking/cluster/terraform-providers/data.nix
+@@ -714,4 +714,11 @@
+       version = "0.2.0";
+       sha256  = "0ic5b9djhnb1bs2bz3zdprgy3r55dng09xgc4d9l9fyp85g2amaz";
+     };
++  wavefront =
++    {
++      owner   = "spaceapegames";
++      repo    = "terraform-provider-wavefront";
++      version = "2.1.0";
++      sha256  = "1ir2wkg5mfng7h5544kar1arkjb5ffjhki5qr25a5x0rpwlg99sx";
++    };
+ }
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.txt b/pkgs/applications/networking/cluster/terraform-providers/providers.txt
+index 286e3d6efe04..d04f85fe455a 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.txt
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.txt
+@@ -20,3 +20,6 @@ tweag/terraform-provider-secret
+ 
+ # include terraform-provider-segment
+ ajbosco/terraform-provider-segment
++
++# include terraform-provider-wavefront
++spaceapegames/terraform-provider-wavefront
