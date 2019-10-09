@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 19.09: Fixup kea for unique 19.09 mariadb changes
-Date: Wed, 09 Oct 2019 07:23:35 +0000
-Message-ID: <70832.c539874442@nixpkgs.nixlore.dev>
-In-Reply-To: <70832@nixpkgs.nixlore.dev>
-References: <70832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rdma-core: 25.0 -> 26.0
+Date: Wed, 09 Oct 2019 07:29:19 +0000
+Message-ID: <70773.merged.1570606159@nixpkgs.nixlore.dev>
+In-Reply-To: <70773@nixpkgs.nixlore.dev>
+References: <70773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70832#issuecomment-539874442
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70773
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lheckemann Thank you for explaining this! I could probably have found the explanation with a bit more searching. :sweat_smile:
+Merged into master as e92e17069270b02f2dc4892f0863fbbab5149286.
