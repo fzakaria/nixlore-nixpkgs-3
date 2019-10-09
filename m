@@ -1,40 +1,37 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "Antoine Eiche" <lewo@abesis.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hydra-cli: fix the cargoSha256 hash
-Date: Wed, 09 Oct 2019 12:18:08 +0000
-Message-ID: <70855@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hydra-cli: update the cargoSha256 hash
+Date: Wed, 09 Oct 2019 12:18:09 +0000
+Message-ID: <70855.patch.0a7c50e0e0bc@nixpkgs.nixlore.dev>
+In-Reply-To: <70855@nixpkgs.nixlore.dev>
+References: <70855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70855/commits/0a7c50e0e0bce5578ae568b1b4e0fb66792e26a9
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-It seems some Rust dependencies has been udpated between the initial PR
-submission and the Hydra build.
+This might be related to the way cargo fetches sources since the old
+hash still works on the original PR (before being rebased onto master by
+the merge action).
 See
 - https://github.com/NixOS/nixpkgs/pull/67680
 - https://hydra.nixos.org/build/102205464/nixlog/2
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @gilligan
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70855
-base-commit: 4aac0e422f4b5d113362a8bf80e878605b26fbbf
+ pkgs/development/tools/misc/hydra-cli/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/misc/hydra-cli/default.nix b/pkgs/development/tools/misc/hydra-cli/default.nix
+index 24ca98118bdc..79ef81d09e1c 100644
+--- a/pkgs/development/tools/misc/hydra-cli/default.nix
++++ b/pkgs/development/tools/misc/hydra-cli/default.nix
+@@ -11,7 +11,7 @@ rustPlatform.buildRustPackage rec {
+     sha256 = "1jdlmc45hwblcxs6hvy3gi2dr7qyzs1sg5zr26jrpxrbvqqzrdhc";
+   };
+ 
+-  cargoSha256 = "0dqj2pdqfbgg8r3h2s07p3m9zgl9xl4vislbqs6a0f1ahrczlda5";
++  cargoSha256 = "11y82np52f7lgfzhzs24kkawcfzzc6070x4rj5d6iv5csf6c03ny";
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Security ];
+ 
