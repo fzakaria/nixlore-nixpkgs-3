@@ -1,46 +1,37 @@
-From: "Stig Palmquist" <stig@stig.io>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.DBIxClassInflateColumnSerializer: init at 0.09
-Date: Wed, 09 Oct 2019 01:48:41 +0000
-Message-ID: <70821.patch.5db820cba356@nixpkgs.nixlore.dev>
-In-Reply-To: <70821@nixpkgs.nixlore.dev>
-References: <70821@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.MojoJWT: init at 0.08
+Date: Wed, 09 Oct 2019 01:50:50 +0000
+Message-ID: <70822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70821/commits/5db820cba356a7f0a844b29d9774a53fe445b812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70822
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+##### Motivation for this change
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index eabcff964b9f..02021f9eb896 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -4692,6 +4692,23 @@ let
-     };
-   };
- 
-+  DBIxClassInflateColumnSerializer = buildPerlPackage {
-+    pname = "DBIx-Class-InflateColumn-Serializer";
-+    version = "0.09";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/M/MR/MRUIZ/DBIx-Class-InflateColumn-Serializer-0.09.tar.gz";
-+      sha256 = "6262b4871db6a6c45a0cbe7cde8f1b890b22c291add4ecc40caaeeab5a3a6f50";
-+    };
-+    buildInputs = [ DBDSQLite TestException ];
-+    propagatedBuildInputs = [ DBIxClass JSONMaybeXS YAML namespaceclean ];
-+    meta = {
-+      homepage = "https://metacpan.org/pod/DBIx::Class::InflateColumn::Serializer";
-+      description = "Inflators to serialize data structures for DBIx::Class";
-+      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
-+      maintainers = [ maintainers.sgo ];
-+    };
-+  };
-+
-   DBIxClassIntrospectableM2M = buildPerlPackage {
-     pname = "DBIx-Class-IntrospectableM2M";
-     version = "0.001002";
+Adds the Mojo::JWT Perl module.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @volth
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70822
+base-commit: c67a7b0e00a204a81864bfe911c72adc28247648
