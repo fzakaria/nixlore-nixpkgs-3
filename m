@@ -1,12 +1,12 @@
 From: "Liam Diprose" <ldi30@uclive.ac.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pythonPackages.ciso8601: init at 2.1.1
-Date: Wed, 09 Oct 2019 08:08:09 +0000
-Message-ID: <70837.patch.4237c29bfdb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pythonPackages.ciso8601: init at 2.1.1
+Date: Wed, 09 Oct 2019 08:08:10 +0000
+Message-ID: <70837.patch.c11de1d4cc58@nixpkgs.nixlore.dev>
 In-Reply-To: <70837@nixpkgs.nixlore.dev>
 References: <70837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70837/commits/4237c29bfdb41ee4eb6b0b1e791155498897b930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70837/commits/c11de1d4cc58838666ca3db29a98fe7152422c78
 X-GitHub-Login: liamdiprose
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -37,7 +37,7 @@ index 7be726592f08..39f51bf27499 100644
      github = "liff";
 diff --git a/pkgs/development/python-modules/ciso8601/default.nix b/pkgs/development/python-modules/ciso8601/default.nix
 new file mode 100644
-index 000000000000..b6490c171180
+index 000000000000..192f12eb2995
 --- /dev/null
 +++ b/pkgs/development/python-modules/ciso8601/default.nix
 @@ -0,0 +1,32 @@
@@ -67,7 +67,7 @@ index 000000000000..b6490c171180
 +
 +  meta = with lib; {
 +    description = "Fast ISO8601 date time parser for Python written in C";
-+    homepage = https://github.com/closeio/ciso8601
++    homepage = https://github.com/closeio/ciso8601;
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ liamdiprose ];
 +  };
