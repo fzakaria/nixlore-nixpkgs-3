@@ -1,16 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Backport Rust 1.38 to 19.09
-Date: Wed, 09 Oct 2019 15:19:22 +0000
-Message-ID: <70735.c540049663@nixpkgs.nixlore.dev>
-In-Reply-To: <70735@nixpkgs.nixlore.dev>
-References: <70735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.braintree: 3.56.0 -> 3.57.1
+Date: Wed, 09 Oct 2019 16:27:09 +0000
+Message-ID: <70711.merged.1570638429@nixpkgs.nixlore.dev>
+In-Reply-To: <70711@nixpkgs.nixlore.dev>
+References: <70711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70735#issuecomment-540049663
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70711
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I can see Firefox 70 will still be fine with 1.36: https://hg.mozilla.org/mozilla-central/rev/f82b4a26b4e46d2586972b71e25439470e14117a
-That being said I am usually lost in the mercurial interface of mozilla and might likely have missed a bump.
+Merged into master as 4aac0e422f4b5d113362a8bf80e878605b26fbbf.
