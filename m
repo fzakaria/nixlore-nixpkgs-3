@@ -1,48 +1,15 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "alexbakker" <alexbakker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python.pkgs.google_cloud_storage: propagate setuptools
-Date: Thu, 10 Oct 2019 09:06:34 +0000
-Message-ID: <70900.patch.83e58687baa9@nixpkgs.nixlore.dev>
-In-Reply-To: <70900@nixpkgs.nixlore.dev>
-References: <70900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-studio: add new emulator dependencies
+Date: Thu, 10 Oct 2019 09:06:35 +0000
+Message-ID: <70857.c540474989@nixpkgs.nixlore.dev>
+In-Reply-To: <70857@nixpkgs.nixlore.dev>
+References: <70857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70900/commits/83e58687baa9ee03b5216f6e69e4d7e1bfb85006
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70857#issuecomment-540474989
+X-GitHub-Login: alexbakker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is used during runtime.
-
-cc #68314
----
- .../python-modules/google_cloud_storage/default.nix       | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/google_cloud_storage/default.nix b/pkgs/development/python-modules/google_cloud_storage/default.nix
-index efb0c6aacd8c..bdd9049e7d40 100644
---- a/pkgs/development/python-modules/google_cloud_storage/default.nix
-+++ b/pkgs/development/python-modules/google_cloud_storage/default.nix
-@@ -6,6 +6,7 @@
- , google_cloud_core
- , pytest
- , mock
-+, setuptools
- }:
- 
- buildPythonPackage rec {
-@@ -17,8 +18,13 @@ buildPythonPackage rec {
-     sha256 = "8032e576e2f91a1d3de2355118040c3bcd9916e0453a6b3f64c1b42ed151690a";
-   };
- 
-+  propagatedBuildInputs = [
-+    google_resumable_media
-+    google_api_core
-+    google_cloud_core
-+    setuptools
-+  ];
-   checkInputs = [ pytest mock ];
--  propagatedBuildInputs = [ google_resumable_media google_api_core google_cloud_core ];
- 
-   checkPhase = ''
-    pytest tests/unit
+Nice! I'll update my PR with your patch tonight. If you want to beat me to it and submit a PR that supersedes this one, that's fine by me too.
