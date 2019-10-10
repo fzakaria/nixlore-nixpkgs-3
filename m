@@ -1,12 +1,12 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] add documentation for booting ISO image via grub
-Date: Thu, 10 Oct 2019 21:08:29 +0000
-Message-ID: <70859.rc333736148@nixpkgs.nixlore.dev>
-In-Reply-To: <70859.patch.0f72b0890089@nixpkgs.nixlore.dev>
-References: <70859@nixpkgs.nixlore.dev> <70859.patch.0f72b0890089@nixpkgs.nixlore.dev>
+Date: Thu, 10 Oct 2019 21:10:16 +0000
+Message-ID: <70859.rc333736865@nixpkgs.nixlore.dev>
+In-Reply-To: <70859.rc333736148@nixpkgs.nixlore.dev>
+References: <70859@nixpkgs.nixlore.dev> <70859.rc333736148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70859#discussion_r333736148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70859#discussion_r333736865
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +<prompt>$ </prompt>mkdir -p iso; cd iso
 > +<prompt>$ </prompt>wget https://releases.nixos.org/nixos/unstable/nixos-20.03pre196201.07d4df59626/nixos-graphical-20.03pre196201.07d4df59626-x86_64-linux.iso
 
-wget is not installed by default on NixOS, use ```curl -O``` instead
+Might also want to add a comment to get the URL themselves
