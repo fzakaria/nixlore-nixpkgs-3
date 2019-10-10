@@ -1,67 +1,39 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] pythonPackages.face_recognition: 1.2.2 -> 1.2.3
-Date: Thu, 10 Oct 2019 22:25:07 +0000
-Message-ID: <70938.patch.f32f452cdb32@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] postfix: 3.4.3 -> 3.4.4
+Date: Thu, 10 Oct 2019 22:25:08 +0000
+Message-ID: <70938.patch.3b61951b6757@nixpkgs.nixlore.dev>
 In-Reply-To: <70938@nixpkgs.nixlore.dev>
 References: <70938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70938/commits/f32f452cdb32256311f7935ed49893041af61840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70938/commits/3b61951b67571e724228f826c597ca631a03c4a4
 X-GitHub-Login: nixkoenner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's no git tag for 1.2.3, hence we need to pin to the corresponding
-revision because we build from a git source.
-
-After recent breakage on Hydra[1], the tests were disabled. Although
-some build machines don't support AVX, we shouldn't use a DLib without
-AVX as the builder's result is also used on modern machines with AVX
-support. Before merging changes, maintainers should run the check phase
-locally in a `nix-shell`.
-
-[1] https://hydra.nixos.org/build/89533530
-
-(cherry picked from commit 6fec5aac83e7ad4206050fab82d8e913a8f657bf)
+http://www.postfix.org/announcements/postfix-3.4.4.html
+(cherry picked from commit 2cfe129d653b0fe7623550aadfdc258c5ab29cfb)
+Signed-off-by: Maximilian Bosch <maximilian@mbosch.me>
 ---
- .../python-modules/face_recognition/default.nix   | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ pkgs/servers/mail/postfix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/face_recognition/default.nix b/pkgs/development/python-modules/face_recognition/default.nix
-index b532c7d19f73..2856eeeab1b9 100644
---- a/pkgs/development/python-modules/face_recognition/default.nix
-+++ b/pkgs/development/python-modules/face_recognition/default.nix
-@@ -4,13 +4,13 @@
+diff --git a/pkgs/servers/mail/postfix/default.nix b/pkgs/servers/mail/postfix/default.nix
+index 4c1420b1ae20..b16738cb68b4 100644
+--- a/pkgs/servers/mail/postfix/default.nix
++++ b/pkgs/servers/mail/postfix/default.nix
+@@ -26,11 +26,11 @@ in stdenv.mkDerivation rec {
  
- buildPythonPackage rec {
-   pname = "face_recognition";
--  version = "1.2.2";
-+  version = "1.2.3";
+   name = "postfix-${version}";
  
-   src = fetchFromGitHub {
-     repo = pname;
-     owner = "ageitgey";
--    rev = "v${version}";
--    sha256 = "17jnyr80j1p74gyvh1jabvwd3zsxvip2y7cjhh2g6gsjv2dpvrjv";
-+    rev = "634db2e4309a365cee2503cb65d6f2e88f519d1e";
-+    sha256 = "06zw5hq417d5yp17zynhxhb73074lx2qy64fqfzf711rw5vrn2mx";
+-  version = "3.4.3";
++  version = "3.4.4";
+ 
+   src = fetchurl {
+     url = "ftp://ftp.cs.uu.nl/mirror/postfix/postfix-release/official/${name}.tar.gz";
+-    sha256 = "1c4ga3p0jshs9xyfq07j6jl9hj42p47q6nbmy42cijax90bhayz3";
++    sha256 = "0d0yc2j5gr36j2r9dzd5bwlp0n8y52wnvp5f0bh40sln39ispwi7";
    };
  
-   postPatch = ''
-@@ -19,6 +19,15 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [ pillow click dlib numpy face_recognition_models ];
- 
-+  # Our dlib is compiled with AVX instructions by default which breaks
-+  # with "Illegal instruction" on some builders due to missing hardware features.
-+  #
-+  # As this makes the build fairly unreliable, it's better to skip the test and to ensure that
-+  # the build is working and after each change to the package, manual testing should be done.
-+  doCheck = false;
-+
-+  # Although tests are disabled by default, checkPhase still exists, so
-+  # maintainers can check the package's functionality locally before modifying it.
-   checkInputs = [ flake8 pytest glibcLocales ];
-   checkPhase = ''
-     LC_ALL="en_US.UTF-8" py.test
+   nativeBuildInputs = [ makeWrapper m4 ];
