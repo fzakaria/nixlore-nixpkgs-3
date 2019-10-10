@@ -1,46 +1,38 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "David Meister" <thedavidmeister@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] Merge pull request #58431 from alexbiehl/alex/nix-layers
-Date: Thu, 10 Oct 2019 22:24:04 +0000
-Message-ID: <70938.patch.0000bf730b94@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] monero: 0.13.0.4 -> 0.14.0.2
+Date: Thu, 10 Oct 2019 22:24:05 +0000
+Message-ID: <70938.patch.9c2efe92028e@nixpkgs.nixlore.dev>
 In-Reply-To: <70938@nixpkgs.nixlore.dev>
 References: <70938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70938/commits/0000bf730b94c299b586b36cd73b2c25d5d7f0e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70938/commits/9c2efe92028eb748d789dc3ca401e9698deeb06e
 X-GitHub-Login: nixkoenner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dockerTools: align generated layer archives with docker's output
-(cherry picked from commit 6af317616e2a771793a58c7eda6822691f3500e6)
+(cherry picked from commit a0a1dc0a5506f5bd441c52d6e17c819c7a1465ad)
 ---
- pkgs/build-support/docker/default.nix            | 2 +-
- pkgs/build-support/docker/store-path-to-layer.sh | 1 +
- 2 files changed, 2 insertions(+), 1 deletion(-)
+ pkgs/applications/altcoins/monero/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-index c5465d365a23..dc7e56bc90c8 100644
---- a/pkgs/build-support/docker/default.nix
-+++ b/pkgs/build-support/docker/default.nix
-@@ -343,7 +343,7 @@ rec {
-       # Tar up the layer and throw it into 'layer.tar'.
-       echo "Packing layer..."
-       mkdir $out
--      tar -C layer --sort=name --mtime="@$SOURCE_DATE_EPOCH" --owner=${toString uid} --group=${toString gid} -cf $out/layer.tar .
-+      tar --transform='s|^\./||' -C layer --sort=name --mtime="@$SOURCE_DATE_EPOCH" --owner=${toString uid} --group=${toString gid} -cf $out/layer.tar .
+diff --git a/pkgs/applications/altcoins/monero/default.nix b/pkgs/applications/altcoins/monero/default.nix
+index 3a962458632e..94c277f63eb0 100644
+--- a/pkgs/applications/altcoins/monero/default.nix
++++ b/pkgs/applications/altcoins/monero/default.nix
+@@ -11,12 +11,12 @@ with stdenv.lib;
  
-       # Compute a checksum of the tarball.
-       echo "Computing layer checksum..."
-diff --git a/pkgs/build-support/docker/store-path-to-layer.sh b/pkgs/build-support/docker/store-path-to-layer.sh
-index ff814c1f6130..4cf338b9b252 100755
---- a/pkgs/build-support/docker/store-path-to-layer.sh
-+++ b/pkgs/build-support/docker/store-path-to-layer.sh
-@@ -9,6 +9,7 @@ layerPath="./layers/$layerNumber"
- echo "Creating layer #$layerNumber for $@"
+ stdenv.mkDerivation rec {
+   name    = "monero-${version}";
+-  version = "0.13.0.4";
++  version = "0.14.0.2";
  
- mkdir -p "$layerPath"
-+tar --no-recursion -rf "$layerPath/layer.tar" /nix /nix/store
- tar -rpf "$layerPath/layer.tar" --hard-dereference --sort=name \
-     --mtime="@$SOURCE_DATE_EPOCH" \
-     --owner=0 --group=0 "$@"
+   src = fetchgit {
+     url    = "https://github.com/monero-project/monero.git";
+     rev    = "v${version}";
+-    sha256 = "1ambgakapijhsi1pd70vw8vvnlwa3nid944lqkbfq3wl25lmc70d";
++    sha256 = "1471iy6c8dfdqcmcwcp0m7fp9xl74dcm5hqlfdfi217abhawfs8k";
+   };
+ 
+   nativeBuildInputs = [ cmake pkgconfig git ];
