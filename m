@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubernetes: 1.15.4 -> 1.16.3
-Date: Thu, 10 Oct 2019 19:54:19 +0000
-Message-ID: <70905.c540757804@nixpkgs.nixlore.dev>
-In-Reply-To: <70905@nixpkgs.nixlore.dev>
-References: <70905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lm_sensors: add fancontrol module
+Date: Thu, 10 Oct 2019 20:07:24 +0000
+Message-ID: <70933.r300320772@nixpkgs.nixlore.dev>
+In-Reply-To: <70933@nixpkgs.nixlore.dev>
+References: <70933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70905#issuecomment-540757804
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70933#pullrequestreview-300320772
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll give it a spin tomorrow! :)
+Isn't this a duplicate of https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/hardware/fancontrol.nix ?
