@@ -1,33 +1,37 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.tensorflow: 1.15.0 -> 2.0.0
-Date: Thu, 10 Oct 2019 16:58:42 +0000
-Message-ID: <70910.c540678648@nixpkgs.nixlore.dev>
-In-Reply-To: <70910@nixpkgs.nixlore.dev>
-References: <70910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aioinflux: init at 0.9.0
+Date: Thu, 10 Oct 2019 17:01:59 +0000
+Message-ID: <70840.rc333633365@nixpkgs.nixlore.dev>
+In-Reply-To: <70840.rc333272475@nixpkgs.nixlore.dev>
+References: <70840@nixpkgs.nixlore.dev> <70840.rc333272475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70910#issuecomment-540678648
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70840#discussion_r333633365
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > A lot of users cannot switch to TF 2.0's compat mode.
-> 
-> Why is that? If I understand the release notes correctly (I haven't tested this yet) you should be able to just set the environment variable `TF2_BEVHAVIOR=0` and have it act like tf1.
+> diff --git a/pkgs/development/python-modules/aioinflux/default.nix b/pkgs/development/python-modules/aioinflux/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +# , lz4
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "aioinflux";
+> +  version = "0.9.0";
+> +
+> +  disabled = !(pythonAtLeast "3.6");
 
-As I mentioned, TF 2.0 with compat does not have `tf.contrib`. First sentence from the TF2 migration pages:
+no, for nixpkgs, the commits should make sense when you cherry-pick them to another branch. We should consolidate as many package changes into their related commits.
 
-> It is still possible to run 1.X code, unmodified (except for contrib), in TensorFlow 2.0:
+But, if you had one commit that fixed a build, and another that bumped it... then it might make sense to do 2 commits, but in this case as the first addition, it should all be rolled up into one.
 
-https://www.tensorflow.org/guide/migrate
-
-We are currently migrating code to Tensorflow 2.0, but it will take a while before all the contrib functionality is rewritten.
-
-> Keeping multiple versions with python is not simple, since the python interpreter will not be able to deal with different versions.
-
-I am not sure if I understand. If we had a 1.14 bin version besides 2.0 bin/Bazel versions, that would be fine as long as people do not use both packages at the same time, right?
-
-> Also there would need to be duplicates for all reverse deps etc.
-
-Don't 1.14/2.0 largely share the same dependencies?
+to append changes to the last commit:
+```
+# do changes ...
+git add pkgs/
+git commit --amend --no-edit
+git push <remote> <branch> --force
+```
