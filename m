@@ -1,44 +1,38 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: munin-node cannot start
-Date: Thu, 10 Oct 2019 19:05:41 +0000
-Message-ID: <70930@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] system-config-printer: 1.5.11 -> 1.5.12
+Date: Thu, 10 Oct 2019 19:05:48 +0000
+Message-ID: <70931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70930
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70931
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-`services.munin-node` is broken (cannot start). It seems due to a perl change in v5.30.
-
-Ref.
-https://github.com/munin-monitoring/munin/issues/1202
-https://rt.perl.org/Public/Bug/Display.html?id=134194
-https://github.com/Perl/perl5/pull/23/commits/15dbe1afb2073e311b185cf095649621e6a4bfbf
-
-**To Reproduce**
+Fixes some dialogs with our version of gtk like
 ```
-  services = {
-    munin-node.enable = true;
-
-    munin-cron = {
-      enable = true;
-      hosts = ''
-        [${config.networking.hostName}]
-        address localhost
-      '';
-    };
-  };
+ grid.attach (entry, 1, 2, i, i + 1, 0, 0)
+TypeError: Gtk.Grid.attach() takes exactly 6 arguments (8 given)
 ```
-After activating the configuration, `systemctl --failed` shows `munin-node.service` in failed status.
+###### Things done
 
-**Expected behavior**
-Munin would generate some plugins in /etc/munin/plugins and `munin-node.service` should be working.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Metadata**
-NixOS 19.09 (regression from 19.03).
+###### Notify maintainers
+
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/70930
+GitHub: https://github.com/NixOS/nixpkgs/pull/70931
+base-commit: 018bba85bfc7ea4ac1b3694e0c302faf8cb2a050
