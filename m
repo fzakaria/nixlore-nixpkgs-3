@@ -1,64 +1,67 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] mopidy-iris: 3.32.5 -> 3.33.0
-Date: Thu, 10 Oct 2019 22:25:04 +0000
-Message-ID: <70938.patch.0e906e20b332@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] peek: build with vala_0_40
+Date: Thu, 10 Oct 2019 22:25:05 +0000
+Message-ID: <70938.patch.a4ae8ceec303@nixpkgs.nixlore.dev>
 In-Reply-To: <70938@nixpkgs.nixlore.dev>
 References: <70938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70938/commits/0e906e20b332f900d256749ab864d9e4dbbd9dec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70938/commits/a4ae8ceec303bffdad0f24e38f8a880dd1a832c8
 X-GitHub-Login: nixkoenner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The removed dependencies were dropped in the following commits:
-https://github.com/jaedb/Iris/commit/0c134459ea46799f535a56fb5908629856f2f6e5
-https://github.com/jaedb/Iris/commit/4d649809007ab3ac9078af9c5e3022f6fd87eac6
-https://github.com/jaedb/Iris/commit/c9861bc79cc65eb7a775fe35eda48d0c8115e9cb
+Fixes https://github.com/NixOS/nixpkgs/issues/58433
 
-Requests was added in:
-https://github.com/jaedb/Iris/commit/28b5f69333f5769e5959df550f04ba6350e3ef9f
-
-(cherry picked from commit 11f0d3673714b1a555665cf9fedd112be76ae793)
-Fixed build.
-
-ZHF: https://github.com/NixOS/nixpkgs/issues/56826
+(cherry picked from commit b556663201f06468226f98ddb28eaeff1f098210)
 ---
- pkgs/applications/audio/mopidy/iris.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+ pkgs/applications/video/peek/default.nix | 22 +++++++++++++++++-----
+ 1 file changed, 17 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/audio/mopidy/iris.nix b/pkgs/applications/audio/mopidy/iris.nix
-index 3e89101e0420..b8ae2d4a8998 100644
---- a/pkgs/applications/audio/mopidy/iris.nix
-+++ b/pkgs/applications/audio/mopidy/iris.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/applications/video/peek/default.nix b/pkgs/applications/video/peek/default.nix
+index 728f6387ffa9..374ea08816f7 100644
+--- a/pkgs/applications/video/peek/default.nix
++++ b/pkgs/applications/video/peek/default.nix
+@@ -1,14 +1,14 @@
+-{ stdenv, fetchFromGitHub, cmake, gettext, libxml2, pkgconfig, txt2man, vala, wrapGAppsHook
++{ stdenv, fetchFromGitHub, cmake, gettext, libxml2, pkgconfig, txt2man, vala_0_40, wrapGAppsHook
+ , gsettings-desktop-schemas, gtk3, keybinder3, ffmpeg
+ }:
  
- pythonPackages.buildPythonApplication rec {
-   pname = "Mopidy-Iris";
--  version = "3.32.5";
-+  version = "3.33.0";
+ stdenv.mkDerivation rec {
+-  name = "peek-${version}";
++  pname = "peek";
+   version = "1.3.1";
  
-   src = pythonPackages.fetchPypi {
-     inherit pname version;
--    sha256 = "0vs8x26zcakk6c31sc774h2lcdw3syp236vyymmx1jnfsh1jaqpn";
-+    sha256 = "0g00rjkmsnza4gjjdm0cwrpw3gqvmjj58157dvrh7f8k7j0gdvdm";
+   src = fetchFromGitHub {
+     owner = "phw";
+-    repo = "peek";
++    repo = pname;
+     rev = version;
+     sha256 = "1fnvlklmg6s5rs3ql74isa5fgdkqqrpsyf8k2spxj520239l4vgb";
    };
+@@ -17,9 +17,21 @@ stdenv.mkDerivation rec {
+     gappsWrapperArgs+=(--prefix PATH : ${stdenv.lib.makeBinPath [ ffmpeg ]})
+   '';
  
-   propagatedBuildInputs = [
-@@ -14,14 +14,10 @@ pythonPackages.buildPythonApplication rec {
-     mopidy-local-images
-   ] ++ (with pythonPackages; [
-     configobj
--    pylast
--    spotipy
--    raven
-+    requests
-     tornado_4
-   ]);
+-  nativeBuildInputs = [ cmake gettext pkgconfig libxml2.bin txt2man vala wrapGAppsHook ];
++  nativeBuildInputs = [
++    cmake
++    gettext
++    pkgconfig
++    libxml2.bin
++    txt2man
++    vala_0_40 # See https://github.com/NixOS/nixpkgs/issues/58433
++    wrapGAppsHook
++  ];
  
--  postPatch = "sed -i /tornado/d setup.py";
--
-   # no tests implemented
-   doCheck = false;
+-  buildInputs = [ gsettings-desktop-schemas gtk3 keybinder3 ];
++  buildInputs = [
++    gsettings-desktop-schemas
++    gtk3
++    keybinder3
++  ];
+ 
+   enableParallelBuilding = true;
  
