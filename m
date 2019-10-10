@@ -1,35 +1,32 @@
-From: "Uli Baum" <xeji@cat3.de>
+From: "Ethan Glasser-Camp" <ethan@betacantrips.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] qtikz: fix build
-Date: Thu, 10 Oct 2019 22:24:20 +0000
-Message-ID: <70938.patch.26c8ce0bf8fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] virtualenv: Update patch for 16.2.0 (#57533)
+Date: Thu, 10 Oct 2019 22:24:21 +0000
+Message-ID: <70938.patch.0bf6a85d36e7@nixpkgs.nixlore.dev>
 In-Reply-To: <70938@nixpkgs.nixlore.dev>
 References: <70938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70938/commits/26c8ce0bf8fe43eac1d838fa3b1f199c060d4c4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70938/commits/0bf6a85d36e7d3577b583b141ea36bd9af2132f7
 X-GitHub-Login: nixkoenner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qcollectiongenerator was merged into qhelpgenerator in qt 5.12,
-see https://blog.qt.io/blog/2018/11/02/whats-new-qt-help/
-
-(cherry picked from commit 0b8d40a7541f2d9f462cdf056f4f6aa40eb44d93)
+(Cherry-picked from 2556b7bfad8341aa25fa4a3f9a2d4e4c8c85f67f)
 ---
- pkgs/applications/graphics/ktikz/default.nix | 2 +-
+ .../python-modules/virtualenv/virtualenv-change-prefix.patch    | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/graphics/ktikz/default.nix b/pkgs/applications/graphics/ktikz/default.nix
-index 4b3a423a8ce2..25abcd9d41d7 100644
---- a/pkgs/applications/graphics/ktikz/default.nix
-+++ b/pkgs/applications/graphics/ktikz/default.nix
-@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
-     # lrelease command:
-     LRELEASECOMMAND = lrelease
-     # qcollectiongenerator command:
--    #QCOLLECTIONGENERATORCOMMAND = qcollectiongenerator
-+    QCOLLECTIONGENERATORCOMMAND = qhelpgenerator
- 
-     # TikZ documentation default file path:
-     TIKZ_DOCUMENTATION_DEFAULT = @out@/share/doc/texmf/pgf/pgfmanual.pdf.gz
+diff --git a/pkgs/development/python-modules/virtualenv/virtualenv-change-prefix.patch b/pkgs/development/python-modules/virtualenv/virtualenv-change-prefix.patch
+index 934426bf6ca2..4378e00bb1fc 100644
+--- a/pkgs/development/python-modules/virtualenv/virtualenv-change-prefix.patch
++++ b/pkgs/development/python-modules/virtualenv/virtualenv-change-prefix.patch
+@@ -52,7 +52,7 @@ index bcf3225..3530997 100755
+      site_filename_dst = change_prefix(site_filename, home_dir)
+      site_dir = os.path.dirname(site_filename_dst)
+      writefile(site_filename_dst, SITE_PY)
+-+    wrapper_path = join(prefix, "lib", py_version, "site-packages")
+++    wrapper_path = join(prefix, "lib", PY_VERSION, "site-packages")
+ +    writefile(
+ +        join(site_dir, 'sitecustomize.py',),
+ +        "import sys; sys.path.append('%s')" % wrapper_path
