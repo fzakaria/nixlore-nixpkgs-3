@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unstable channel hasn't updated for 2 weeks
-Date: Thu, 10 Oct 2019 16:48:22 +0000
-Message-ID: <70732.c540674666@nixpkgs.nixlore.dev>
-In-Reply-To: <70732@nixpkgs.nixlore.dev>
-References: <70732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swipl: 8.1.4 -> 8.1.15
+Date: Thu, 10 Oct 2019 16:48:54 +0000
+Message-ID: <70720.c540674923@nixpkgs.nixlore.dev>
+In-Reply-To: <70720@nixpkgs.nixlore.dev>
+References: <70720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70732#issuecomment-540674666
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70720#issuecomment-540674923
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to be a new issue with the ipv6 test https://hydra.nixos.org/build/102794246 failing non-deterministically.
+I'm not a darwin guy. cc @marsam @risicle
