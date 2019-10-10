@@ -1,32 +1,31 @@
-From: "guibou" <guibou@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Bazel does not read /etc/bazelrc
-Date: Thu, 10 Oct 2019 13:25:57 +0000
-Message-ID: <70911@nixpkgs.nixlore.dev>
+Subject: Re: Bazel does not read /etc/bazelrc
+Date: Thu, 10 Oct 2019 13:37:04 +0000
+Message-ID: <70911.c540586133@nixpkgs.nixlore.dev>
+In-Reply-To: <70911@nixpkgs.nixlore.dev>
+References: <70911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70911
-X-GitHub-Login: guibou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70911#issuecomment-540586133
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+I'll be in favour of keeping support for all paths specified in the documentation - having a system-wide `/etc/bazel.bazelrc` is something people might want to make use of, so we shouldn't take away that possibility.
 
-By default and according to bazel documentation (https://docs.bazel.build/versions/master/guide.html#where-are-the-bazelrc-files), bazel is looking for a system-wide configuration is `/etc/bazel.bazelrc`.
+We currently set the following options in bazelrc:
+```
+      build --distdir=${distDir}
+      fetch --distdir=${distDir}
+      build --copt="$(echo $NIX_CFLAGS_COMPILE | sed -e 's/ /" --copt="/g')"
+      build --host_copt="$(echo $NIX_CFLAGS_COMPILE | sed -e 's/ /" --host_copt="/g')"
+      build --linkopt="-Wl,$(echo $NIX_LDFLAGS | sed -e 's/ /" --linkopt="-Wl,/g')"
+      build --host_linkopt="-Wl,$(echo $NIX_LDFLAGS | sed -e 's/ /" --host_linkopt="-Wl,/g')"
+      build --host_javabase='@local_jdk//:jdk'
+      build --host_java_toolchain='${javaToolchain}'
+```
 
-In ba327a54b67732a715cc4237f5de20411b635319 I decided to override this path and make it point in `$out/etc/bazelrc`. It was the easiest solution to pass arguments to bazel in order to fix a few runtime issues.
+We should either patch these as defaults into nixos, or introduce reading from a distro-provided location (should be coordinated with bazel upstream).
 
-However it breaks the assumption that user can configure bazel using `/etc/bazel.bazelrc`.
-
-**To Reproduce**
-
-- Use bazel from nixpkgs with `nix run nixpkgs.bazel`.
-- Set some bazel settings in your `/etc/bazel.bazelrc` file
-- Observe that bazel ignores this file
-
-**Expected behavior**
-
-I'm opening this bug report to discuss what should be the expected behavior here? Should we respect the `/etc/bazel.bazelrc`? If yes, I'll open a pull request to restore the previous behavior.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/70911
+I think adding a wrapper is a bit too much for all these options.
