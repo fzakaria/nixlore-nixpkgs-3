@@ -1,107 +1,68 @@
 From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] haskell: allow separate bin output, disable by default
-Date: Thu, 10 Oct 2019 22:24:47 +0000
-Message-ID: <70938.patch.b19ae16be6d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] cachix: use separate bin output to prove it's useful
+Date: Thu, 10 Oct 2019 22:24:48 +0000
+Message-ID: <70938.patch.72ad1ebda9e0@nixpkgs.nixlore.dev>
 In-Reply-To: <70938@nixpkgs.nixlore.dev>
 References: <70938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70938/commits/b19ae16be6d1b86ca8060c84985c84814802d396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70938/commits/72ad1ebda9e00d43897898c20e4d2ce66066c611
 X-GitHub-Login: nixkoenner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bd06834d5eb9b13b77e065ee5dd1a0dab28f838e)
+Spares compilation time by not compiling the package twice.
+
+(cherry picked from commit b06201bf6f427f3316a53518b87606532a888e6f)
 Signed-off-by: Domen Kožar <domen@dev.si>
 ---
- .../haskell-modules/generic-builder.nix       | 20 ++++++++++++++-----
- pkgs/development/haskell-modules/lib.nix      |  2 ++
- 2 files changed, 17 insertions(+), 5 deletions(-)
+ pkgs/development/haskell-modules/configuration-nix.nix | 2 ++
+ pkgs/development/tools/cachix/default.nix              | 7 +------
+ pkgs/top-level/all-packages.nix                        | 6 +-----
+ 3 files changed, 4 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index a6fd7bb0ba96..083dee9cf94a 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -73,6 +73,7 @@ in
- , coreSetup ? false # Use only core packages to build Setup.hs.
- , useCpphs ? false
- , hardeningDisable ? stdenv.lib.optional (ghc.isHaLVM or false) "all"
-+, enableSeparateBinOutput ? false
- , enableSeparateDataOutput ? false
- , enableSeparateDocOutput ? doHaddock
- , # Don't fail at configure time if there are multiple versions of the
-@@ -111,6 +112,8 @@ let
-   # the target dir for haddock documentation
-   docdir = docoutput: docoutput + "/share/doc/" + pname + "-" + version;
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 11cede5771a9..0a3f13e147bd 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -94,6 +94,8 @@ self: super: builtins.intersectAttrs super {
+   # Won't find it's header files without help.
+   sfml-audio = appendConfigureFlag super.sfml-audio "--extra-include-dirs=${pkgs.openal}/include/AL";
  
-+  binDir = if enableSeparateBinOutput then "$bin/bin" else "$out/bin";
++  cachix = enableSeparateBinOutput super.cachix;
 +
-   newCabalFileUrl = "http://hackage.haskell.org/package/${pname}-${version}/revision/${revision}.cabal";
-   newCabalFile = fetchurl {
-     url = newCabalFileUrl;
-@@ -143,7 +146,10 @@ let
-   buildFlagsString = optionalString (buildFlags != []) (" " + concatStringsSep " " buildFlags);
+   hzk = overrideCabal super.hzk (drv: {
+     preConfigure = "sed -i -e /include-dirs/d hzk.cabal";
+     configureFlags =  "--extra-include-dirs=${pkgs.zookeeper_mt}/include/zookeeper";
+diff --git a/pkgs/development/tools/cachix/default.nix b/pkgs/development/tools/cachix/default.nix
+index 94527c8a4b50..a127fb137f67 100644
+--- a/pkgs/development/tools/cachix/default.nix
++++ b/pkgs/development/tools/cachix/default.nix
+@@ -1,8 +1,3 @@
+ { haskellPackages, haskell }:
  
-   defaultConfigureFlags = [
--    "--verbose" "--prefix=$out" "--libdir=\\$prefix/lib/\\$compiler" "--libsubdir=\\$abi/\\$libname"
-+    "--verbose"
-+    "--prefix=$out"
-+    "--libdir=\\$prefix/lib/\\$compiler"
-+    "--libsubdir=\\$abi/\\$libname"
-     (optionalString enableSeparateDataOutput "--datadir=$data/share/${ghc.name}")
-     (optionalString enableSeparateDocOutput "--docdir=${docdir "$doc"}")
-     "--with-gcc=$CC" # Clang won't work without that extra information.
-@@ -173,7 +179,8 @@ let
-     "--ghcjs"
-   ] ++ optionals isCross ([
-     "--configure-option=--host=${stdenv.hostPlatform.config}"
--  ] ++ crossCabalFlags);
-+  ] ++ crossCabalFlags
-+  ) ++ optionals enableSeparateBinOutput ["--bindir=${binDir}"];
+-(haskellPackages.override {
+-  overrides = self: super: {
+-    cachix = haskell.lib.justStaticExecutables (super.callPackage ./cachix.nix {});
+-    cachix-api = super.callPackage ./cachix-api.nix {};
+-  };
+-}).cachix
++(haskell.lib.doDistribute haskellPackages.cachix).bin
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 62f31818f2b3..b143e4e70594 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9498,11 +9498,7 @@ in
  
-   setupCompileFlags = [
-     (optionalString (!coreSetup) "-${nativePackageDbFlag}=$setupPackageConfDir")
-@@ -233,7 +240,10 @@ assert allPkgconfigDepends != [] -> pkgconfig != null;
- stdenv.mkDerivation ({
-   name = "${pname}-${version}";
+   c-blosc = callPackage ../development/libraries/c-blosc { };
  
--  outputs = [ "out" ] ++ (optional enableSeparateDataOutput "data") ++ (optional enableSeparateDocOutput "doc");
-+  outputs = [ "out" ]
-+         ++ (optional enableSeparateDataOutput "data")
-+         ++ (optional enableSeparateDocOutput "doc")
-+         ++ (optional enableSeparateBinOutput "bin");
-   setOutputFlags = false;
+-  cachix = (callPackage ../development/tools/cachix { }).overrideAttrs (drv: {
+-    meta = drv.meta // {
+-      hydraPlatforms = stdenv.lib.platforms.unix;
+-    };
+-  });
++  cachix = callPackage ../development/tools/cachix { };
  
-   pos = builtins.unsafeGetAttrPos "pname" args;
-@@ -414,7 +424,7 @@ stdenv.mkDerivation ({
-       find $packageConfDir -maxdepth 0 -empty -delete;
-     ''}
-     ${optionalString isGhcjs ''
--      for exeDir in "$out/bin/"*.jsexe; do
-+      for exeDir in "${binDir}/"*.jsexe; do
-         exe="''${exeDir%.jsexe}"
-         printWords '#!${nodejs}/bin/node' > "$exe"
-         echo >> "$exe"
-@@ -424,7 +434,7 @@ stdenv.mkDerivation ({
-     ''}
-     ${optionalString doCoverage "mkdir -p $out/share && cp -r dist/hpc $out/share"}
-     ${optionalString (enableSharedExecutables && isExecutable && !isGhcjs && stdenv.isDarwin && stdenv.lib.versionOlder ghc.version "7.10") ''
--      for exe in "$out/bin/"* ; do
-+      for exe in "${binDir}/"* ; do
-         install_name_tool -add_rpath "$out/lib/ghc-${ghc.version}/${pname}-${version}" "$exe"
-       done
-     ''}
-diff --git a/pkgs/development/haskell-modules/lib.nix b/pkgs/development/haskell-modules/lib.nix
-index 9f18db1e6e95..41ce20373d62 100644
---- a/pkgs/development/haskell-modules/lib.nix
-+++ b/pkgs/development/haskell-modules/lib.nix
-@@ -181,6 +181,8 @@ rec {
-   enableStaticLibraries = drv: overrideCabal drv (drv: { enableStaticLibraries = true; });
-   disableStaticLibraries = drv: overrideCabal drv (drv: { enableStaticLibraries = false; });
- 
-+  enableSeparateBinOutput = drv: overrideCabal drv (drv: { enableSeparateBinOutput = true; });
-+
-   appendPatch = drv: x: appendPatches drv [x];
-   appendPatches = drv: xs: overrideCabal drv (drv: { patches = (drv.patches or []) ++ xs; });
+   capnproto = callPackage ../development/libraries/capnproto { };
  
