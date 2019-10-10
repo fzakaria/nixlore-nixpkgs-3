@@ -1,49 +1,45 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] libqmi: 1.20.2 -> 1.22.2
-Date: Thu, 10 Oct 2019 22:23:43 +0000
-Message-ID: <70938.patch.4cec8a5fcb9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] libmbim: 1.16.2 -> 1.18.0
+Date: Thu, 10 Oct 2019 22:23:44 +0000
+Message-ID: <70938.patch.65028ce1c916@nixpkgs.nixlore.dev>
 In-Reply-To: <70938@nixpkgs.nixlore.dev>
 References: <70938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70938/commits/4cec8a5fcb9b2802c3cad03101b221778994c091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70938/commits/65028ce1c91613dab293b1a9cf7a02bc97b3956c
 X-GitHub-Login: nixkoenner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Drop --enable-mbim-qmux because we have libmbim >= 1.14.0 [0]
-
-[0]: https://gitlab.freedesktop.org/mobile-broadband/libqmi/blob/1.16.0/NEWS#L5
-
-(cherry picked from commit fd5c74c25c7cf7f1ac0a898c95940db3e29c7f2e)
+(cherry picked from commit 005c3cffc15c1f15bb72d9bef25002f8027ca1c8)
 ---
- pkgs/development/libraries/libqmi/default.nix | 31 ++++++++++++-------
- 1 file changed, 20 insertions(+), 11 deletions(-)
+ .../development/libraries/libmbim/default.nix | 31 +++++++++++++------
+ 1 file changed, 21 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/libraries/libqmi/default.nix b/pkgs/development/libraries/libqmi/default.nix
-index 99383fe6450c..083b5c8bc851 100644
---- a/pkgs/development/libraries/libqmi/default.nix
-+++ b/pkgs/development/libraries/libqmi/default.nix
-@@ -1,26 +1,35 @@
--{ stdenv, fetchurl, pkgconfig, glib, python, libgudev, libmbim }:
-+{ stdenv, fetchurl, pkgconfig, glib, python3, libgudev, libmbim }:
+diff --git a/pkgs/development/libraries/libmbim/default.nix b/pkgs/development/libraries/libmbim/default.nix
+index 17632c678c46..021cfbb1bb48 100644
+--- a/pkgs/development/libraries/libmbim/default.nix
++++ b/pkgs/development/libraries/libmbim/default.nix
+@@ -1,24 +1,35 @@
+-{ stdenv, fetchurl, pkgconfig, glib, python, udev, libgudev }:
++{ stdenv, fetchurl, pkgconfig, glib, python3, systemd, libgudev }:
  
  stdenv.mkDerivation rec {
--  name = "libqmi-1.20.2";
-+  pname = "libqmi";
-+  version = "1.22.2";
+-  name = "libmbim-1.16.2";
++  pname = "libmbim";
++  version = "1.18.0";
  
    src = fetchurl {
--    url = "https://www.freedesktop.org/software/libqmi/${name}.tar.xz";
--    sha256 = "0i6aw8jyxv84d5x8lj2g9lb8xxf1dyad8n3q0kw164pyig55jd67";
-+    url = "https://www.freedesktop.org/software/libqmi/${pname}-${version}.tar.xz";
-+    sha256 = "09w20dsgr16bgbqw5ds7r6j2s6ihwyalh9zpbjhcn7cvm0afbwgi";
+-    url = "https://www.freedesktop.org/software/libmbim/${name}.tar.xz";
+-    sha256 = "0qmjvjbgs9m8qsaiq5arikzglgaas9hh1968bi7sy3905kp4yjgb";
++    url = "https://www.freedesktop.org/software/libmbim/${pname}-${version}.tar.xz";
++    sha256 = "10mjjy860aakfd3h1yaj9l1jw816amrpwmyqlx37j21xv0l03x3c";
    };
  
-   outputs = [ "out" "dev" "devdoc" ];
+   outputs = [ "out" "dev" "man" ];
  
--  preBuild = ''
+-  preConfigure = ''
 -    patchShebangs .
 -  '';
 +  configureFlags = [
@@ -51,24 +47,23 @@ index 99383fe6450c..083b5c8bc851 100644
 +  ];
  
 -  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ glib python libgudev libmbim ];
+-  buildInputs = [ glib udev libgudev python ];
 +  nativeBuildInputs = [
 +    pkgconfig
 +    python3
 +  ];
- 
--  configureFlags = ["--enable-mbim-qmux" ];
++
 +  buildInputs = [
 +    glib
 +    libgudev
-+    libmbim
++    systemd
 +  ];
 +
 +  doCheck = true;
  
    meta = with stdenv.lib; {
--    homepage = http://www.freedesktop.org/wiki/Software/libqmi/;
-+    homepage = https://www.freedesktop.org/wiki/Software/libqmi/;
-     description = "Modem protocol helper library";
+-    homepage = http://www.freedesktop.org/software/libmbim/;
++    homepage = https://www.freedesktop.org/wiki/Software/libmbim/;
+     description = "Library for talking to WWAN modems and devices which speak the Mobile Interface Broadband Model (MBIM) protocol";
      platforms = platforms.linux;
      license = licenses.gpl2;
