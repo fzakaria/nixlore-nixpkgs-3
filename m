@@ -1,45 +1,43 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] pantheon.switchboard-plug-sound: 2.1.3 -> 2.2.0
-Date: Thu, 10 Oct 2019 22:24:57 +0000
-Message-ID: <70938.patch.1bcd04f9ad00@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] nixos/gitlab: Install and fixup vendorised gitlab-shell
+Date: Thu, 10 Oct 2019 22:24:58 +0000
+Message-ID: <70938.patch.2f2cb4e276b8@nixpkgs.nixlore.dev>
 In-Reply-To: <70938@nixpkgs.nixlore.dev>
 References: <70938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70938/commits/1bcd04f9ad0021e00cfbd77798cc9ee73eedb0eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70938/commits/2f2cb4e276b85317c96b4a0d2c584d1b2ee1cff4
 X-GitHub-Login: nixkoenner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has a major overhaul of output devices logic [0]
+gitaly now ships its own vendorised version of gitlab-shell. Previously
+we failed to install this, resulting in
+https://gitlab.com/gitlab-org/gitlab-ce/issues/59403.
 
-https://github.com/elementary/switchboard-plug-sound/releases/tag/2.2.0
-
-[0]: https://github.com/elementary/switchboard-plug-sound/commit/ebf0ad5991a5effe050c0d4675175f5d5c8d4d9c
-
-(cherry picked from commit b1cc594ca86c4a9ec275f0c5b2f6db5d8bc52eff)
+(cherry picked from commit 50a4de732684a818e8231ee02d2972af0b690626)
 ---
- .../pantheon/apps/switchboard-plugs/sound/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../version-management/gitlab/gitaly/default.nix         | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/sound/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/sound/default.nix
-index e4d0db46923b..baf5becd3477 100644
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/sound/default.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/sound/default.nix
-@@ -4,13 +4,13 @@
+diff --git a/pkgs/applications/version-management/gitlab/gitaly/default.nix b/pkgs/applications/version-management/gitlab/gitaly/default.nix
+index 2981f299e924..abdbffc810bc 100644
+--- a/pkgs/applications/version-management/gitlab/gitaly/default.nix
++++ b/pkgs/applications/version-management/gitlab/gitaly/default.nix
+@@ -27,7 +27,14 @@ in buildGoPackage rec {
  
- stdenv.mkDerivation rec {
-   pname = "switchboard-plug-sound";
--  version = "2.1.3";
-+  version = "2.2.0";
+   postInstall = ''
+     mkdir -p $ruby
+-    cp -rv $src/ruby/{bin,lib} $ruby
++    cp -rv $src/ruby/{bin,lib,git-hooks,vendor} $ruby
++
++    # gitlab-shell will try to read its config relative to the source
++    # code by default which doesn't work in nixos because it's a
++    # read-only filesystem
++    substituteInPlace $ruby/vendor/gitlab-shell/lib/gitlab_config.rb --replace \
++       "File.join(ROOT_PATH, 'config.yml')" \
++       "'/run/gitlab/shell-config.yml'"
+   '';
  
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = pname;
-     rev = version;
--    sha256 = "0dvxmjziifffa2rm7h43ca5grhlcpih3rgik50mz808mqfxr4l1q";
-+    sha256 = "101a39v8fssc7s56cpi60zsggvw66y9gaxwjvawds928cll0yiy9";
-   };
- 
-   passthru = {
+   outputs = [ "bin" "out" "ruby" ];
