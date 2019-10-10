@@ -1,20 +1,23 @@
-From: "ysndr" <ysndr@users.noreply.github.com>
+From: "scalavision" <scalavision@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atom, atom-beta: 1.36.1 -> 1.40.0, 1.37.0-beta0 -> 1.41.0-beta0
-Date: Thu, 10 Oct 2019 12:50:17 +0000
-Message-ID: <70895.r300039963@nixpkgs.nixlore.dev>
-In-Reply-To: <70895@nixpkgs.nixlore.dev>
-References: <70895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] delly: init at 0.8.1
+Date: Thu, 10 Oct 2019 13:02:53 +0000
+Message-ID: <70871.rc333505766@nixpkgs.nixlore.dev>
+In-Reply-To: <70871.rc333309537@nixpkgs.nixlore.dev>
+References: <70871@nixpkgs.nixlore.dev> <70871.rc333309537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70895#pullrequestreview-300039963
-X-GitHub-Login: ysndr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70871#discussion_r333505766
+X-GitHub-Login: scalavision
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/science/biology/delly/default.nix b/pkgs/applications/science/biology/delly/default.nix
+> @@ -0,0 +1,44 @@
+> +{ stdenv, fetchgit, htslib, zlib, bzip2, lzma, ncurses, boost }:
+> +
+> +stdenv.mkDerivation rec {
+> +
+> +  name = "${pname}-${version}";
 
-Looks good to me, can't try it out right now though.
-Have you tried running `atom`/`atom-beta` in a pure nix-shell?
-
-Reviewed-by: ysndr <ysndr@users.noreply.github.com>
+I removed the `name` attribute, is this the reason why the build failed?
