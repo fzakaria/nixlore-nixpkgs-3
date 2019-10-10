@@ -1,30 +1,36 @@
-From: "judaew" <judaew@users.noreply.github.com>
+From: "Vadim-Valdis Yudaev" <41125715+judaew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Update Keybase 4.3.1 -> 4.6.0
-Date: Thu, 10 Oct 2019 19:27:26 +0000
-Message-ID: <70932@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] keybase 4.3.1 -> 4.6.0
+Date: Thu, 10 Oct 2019 19:27:27 +0000
+Message-ID: <70932.patch.02579f07f80c@nixpkgs.nixlore.dev>
+In-Reply-To: <70932@nixpkgs.nixlore.dev>
+References: <70932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70932/commits/02579f07f80c30357721216ffc98c1cb70a4fc3e
 X-GitHub-Login: judaew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Motivation for this change
-Update to version 4.6.0
-### Things done
-- [ ]  Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option sandbox in nix.conf on non-NixOS)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] macOS
-  - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70932
-base-commit: dbe6e52150688fcea041e9d827893a531d2f78b6
+ pkgs/tools/security/keybase/gui.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/keybase/gui.nix b/pkgs/tools/security/keybase/gui.nix
+index 944e73dd46c5..051236f3c41b 100644
+--- a/pkgs/tools/security/keybase/gui.nix
++++ b/pkgs/tools/security/keybase/gui.nix
+@@ -9,11 +9,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "keybase-gui";
+-  version = "4.3.1"; # Find latest version from https://prerelease.keybase.io/deb/dists/stable/main/binary-amd64/Packages
++  version = "4.6.0"; # Find latest version from https://prerelease.keybase.io/deb/dists/stable/main/binary-amd64/Packages
+ 
+   src = fetchurl {
+     url = "https://s3.amazonaws.com/prerelease.keybase.io/linux_binaries/deb/keybase_${version + "-" + versionSuffix}_amd64.deb";
+-    sha256 = "1mbbfy1aijqr8209jjja6dm2nzw721qqw94839df047rcwnd38pg";
++    sha256 = "a25f0c676c00d306859d32e4dad7a23dd4955fa0b352be50c281081f2cf000ae";
+   };
+ 
+   nativeBuildInputs = [
