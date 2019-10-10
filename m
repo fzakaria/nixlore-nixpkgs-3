@@ -1,17 +1,37 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "rbrewer123" <rbrewer123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atom, atom-beta: 1.36.1 -> 1.40.0, 1.37.0-beta0 -> 1.41.0-beta0
-Date: Thu, 10 Oct 2019 11:36:44 +0000
-Message-ID: <70895.c540530023@nixpkgs.nixlore.dev>
-In-Reply-To: <70895@nixpkgs.nixlore.dev>
-References: <70895@nixpkgs.nixlore.dev>
+Subject: vixie crontab(5) man page does not mention @reboot
+Date: Thu, 10 Oct 2019 11:37:40 +0000
+Message-ID: <70906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70895#issuecomment-540530023
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70906
+X-GitHub-Login: rbrewer123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The commit msg is off, since the stable update goes to 1.40, not 1.41, but otherwise things seem OK
+**Describe the bug**
+The man page for vixie cron's crontab format in nixos 19.03 does not mention the `@reboot` frequency directive, even though cron supports it.
 
-Fixed that now.
+**To Reproduce**
+Steps to reproduce the behavior:
+1. man 5 crontab
+2. Search for reboot
+3. Nothing found
+
+**Expected behavior**
+The man page should document `@reboot` and any other `@` frequency directives that are supported by the underlying cron.
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+- cron
+```
+
+cc @aanderse
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/70906
