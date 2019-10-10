@@ -1,24 +1,33 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pantheon: use latest vala
-Date: Thu, 10 Oct 2019 13:56:53 +0000
-Message-ID: <70890.c540597542@nixpkgs.nixlore.dev>
-In-Reply-To: <70890@nixpkgs.nixlore.dev>
-References: <70890@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plano-theme: 3.32-1 -> 3.34-1
+Date: Thu, 10 Oct 2019 14:04:52 +0000
+Message-ID: <70913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70890#issuecomment-540597542
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70913
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It seems like a good idea.
-> 
-> I just need a clarification: let's say a curated application don't compile with the latest vala, should we submit it with a specific vala version (e.g. vala_0_40) or should we try to fix it to work with the latest vala ?
+###### Motivation for this change
 
-So if it doesn't compile with latest vala we should firstly submit an issue upstream with the issues.
-A lot of them are pretty simple breaks and I'd be happy submit patches for them.
-And yes, if the particular applications just fails the proper LTS `vala_0_40` should be used.
-Any greater issues and I'd just pause the PR and wait for upstream's action.
+Update to version [3.34-1](https://github.com/lassekongo83/plano-theme/releases/tag/v3.34-1)
 
-And that really depends if the particular author wants to take action to support third-parties, i.e they won't get revenue directly from Appcenter. Though I've never ran into that being an issue.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70913
+base-commit: 8b46dcb3db505aa026ab6773ec34aa60a0c7e3fe
