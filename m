@@ -1,27 +1,24 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] srt-vtt: init at 2019-01-03
-Date: Thu, 10 Oct 2019 13:12:59 +0000
-Message-ID: <70885.rc333510641@nixpkgs.nixlore.dev>
-In-Reply-To: <70885.rc333409146@nixpkgs.nixlore.dev>
-References: <70885@nixpkgs.nixlore.dev> <70885.rc333409146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python.pkgs.tensorflow: 1.15.0 -> 2.0.0
+Date: Thu, 10 Oct 2019 13:13:20 +0000
+Message-ID: <70910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70885#discussion_r333510641
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70910
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/cd-dvd/srt-to-vtt-cl/default.nix b/pkgs/tools/cd-dvd/srt-to-vtt-cl/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "srt-to-vtt-cl";
-> +  version = "1.2.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "nwoltman";
-> +    repo = "srt-to-vtt-cl";
-> +    rev = "ce3d0776906eb847c129d99a85077b5082f74724";
+###### Motivation for this change
 
-I realized that version 1.2.0 is broken and not updated with the master branch. So i will keep version to `ce3d0776906eb847c129d99a85077b5082f74724` and change version name to commit date `2019-01-03`
+Tensorflow 2.0 was released. This is WIP. The only testing I did for now was to build the py3, non-cuda variant on aarch64 using the community builder. Things to do:
+
+- more testing
+- fill in cuda hash
+- think about whether or not we want to enable cuda by default, as upstream seems to do now. Least surprise for users, easiest to handle. But annoying since cuda is unfree, thereby "infecting" tensorflow.
+- somehow keep 1.14? It is problematic to mix python versions, so maybe we shouldn't do it. I think users could just use tf 2 in its compatibility mode instead.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70910
+base-commit: 783184f7724c7f340c2b76a555b42ea67c5ff670
