@@ -1,21 +1,17 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "korayal" <korayal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Afterburn module
-Date: Wed, 09 Oct 2019 22:27:23 +0000
-Message-ID: <68702.rc333260365@nixpkgs.nixlore.dev>
-In-Reply-To: <68702.rc333258482@nixpkgs.nixlore.dev>
-References: <68702@nixpkgs.nixlore.dev> <68702.rc333258482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackage.datatable: 0.8.0 -> 0.9.0
+Date: Thu, 10 Oct 2019 07:44:55 +0000
+Message-ID: <68716.c540441350@nixpkgs.nixlore.dev>
+In-Reply-To: <68716@nixpkgs.nixlore.dev>
+References: <68716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68702#discussion_r333260365
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68716#issuecomment-540441350
+X-GitHub-Login: korayal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/afterburn/default.nix b/pkgs/tools/admin/afterburn/default.nix
-> @@ -0,0 +1,39 @@
-> +{ stdenv, lib, openssl, pkg-config, fetchCrate, rustPlatform }:
-> +
-> +(rustPlatform.buildRustPackage rec {
+Was this tested for darwin? 
 
-Is there some kind of   cargo2nix tool I can use instead?
+I had to make some changes ( https://github.com/korayal/nixpkgs/commit/9580b8d199a94053ee6436d7dffc536dd1713ec3 ) to make this work on  Mac OS X 10.14.6
