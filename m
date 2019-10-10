@@ -1,15 +1,22 @@
-From: "pille" <pille@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add documentation for booting ISO image via grub
-Date: Thu, 10 Oct 2019 10:39:09 +0000
-Message-ID: <70859.reopened.1570703949@nixpkgs.nixlore.dev>
-In-Reply-To: <70859@nixpkgs.nixlore.dev>
-References: <70859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad: 2019.7 -> 2019.8
+Date: Thu, 10 Oct 2019 10:45:40 +0000
+Message-ID: <70766.rc333451237@nixpkgs.nixlore.dev>
+In-Reply-To: <70766.rc333411218@nixpkgs.nixlore.dev>
+References: <70766@nixpkgs.nixlore.dev> <70766.rc333411218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70859
-X-GitHub-Login: pille
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70766#discussion_r333451237
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -6958,6 +6958,12 @@
+>      githubId = 36407913;
+>      name = "Uli Baum";
+>    };
+> +  xfix = {
+
+Done.
