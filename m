@@ -1,15 +1,34 @@
-From: "alapshin" <alapshin@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-studio: add new emulator dependencies
-Date: Thu, 10 Oct 2019 06:07:58 +0000
-Message-ID: <70857.c540392968@nixpkgs.nixlore.dev>
-In-Reply-To: <70857@nixpkgs.nixlore.dev>
-References: <70857@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.spelll: init at 0.3
+Date: Thu, 10 Oct 2019 06:27:21 +0000
+Message-ID: <70893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70857#issuecomment-540392968
-X-GitHub-Login: alapshin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70893
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`dbus` and `libxcb` are needed if we want to use emulator toolbar, without them emulator crashes if we press any toolbar button. However it is not enough by itself there are missing qt dependencies/resources that cause crash (see original issue #70844 for stacktrace). I tried to add qtbase and qtwebengine to LD_LIBRARY_PATH but it didn't help. Probably need to specify path to qtwebengine's resources, but I'm not sure how.
+Fuzzy string searching, using Levenshtein automaton. Can be used for
+spell-checking.
+
+Homepage: https://github.com/c-cube/spelll
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70893
+base-commit: ea79abaaa3a45774ce7713c4d5cf2cdd36e0cfb8
