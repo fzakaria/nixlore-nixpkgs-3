@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "callahad" <callahad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mariadb-client: create symlinks for libmariadb
-Date: Thu, 10 Oct 2019 09:40:46 +0000
-Message-ID: <70879.c540488427@nixpkgs.nixlore.dev>
+Date: Thu, 10 Oct 2019 09:53:20 +0000
+Message-ID: <70879.c540493390@nixpkgs.nixlore.dev>
 In-Reply-To: <70879@nixpkgs.nixlore.dev>
 References: <70879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70879#issuecomment-540488427
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70879#issuecomment-540493390
+X-GitHub-Login: callahad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It’s better to use libmysql
+Yep, everything also works fine with `mariadb-connector-c`.
