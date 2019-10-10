@@ -1,17 +1,48 @@
-From: "andrewrk" <andrewrk@users.noreply.github.com>
+From: "ThibaultLemaire" <ThibaultLemaire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GTK2 / XFCE 4.14 Adwaita and Adwaita-dark theme has colors mixed up
-Date: Thu, 10 Oct 2019 18:43:09 +0000
-Message-ID: <70922.c540719728@nixpkgs.nixlore.dev>
-In-Reply-To: <70922@nixpkgs.nixlore.dev>
-References: <70922@nixpkgs.nixlore.dev>
+Subject: libtcod is missing a pkgconfig declaration
+Date: Thu, 10 Oct 2019 18:43:47 +0000
+Message-ID: <70926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70922#issuecomment-540719728
-X-GitHub-Login: andrewrk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70926
+X-GitHub-Login: ThibaultLemaire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If 19.09beta644.4382a143214 is after 19.09pre192418.e19054ab3cd, then I think it regressed between the version you are on and 20.03pre196201.07d4df59626. Something changed recently which broke this; I did not make any changes to my configuration besides upgrading.
+I'd like to use `pkg-config` to discover the `libtcod` library, but it doesn't pick up anything.
 
-I also note that the Adwaita (light) theme has the same problem.
+**To Reproduce**
+``` fish
+nix-shell -p pkg-config libtcod --run 'echo $PKG_CONFIG_PATH'
+```
+
+**Expected behavior**
+``` fish
+❯ nix-shell -p pkg-config libtcod --run 'echo $PKG_CONFIG_PATH'
+/nix/store/7wa3n1p2vd9789jdw9f7l3szdqmgc8x9-libtcod-1.5.1/lib/pkgconfig
+```
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.75, NixOS, 20.03pre194293.2436c27541b (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3`
+ - channels(root): `"nixos-20.03pre194293.2436c27541b, home-manager, nur"`
+ - channels(█████████): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+ - libtcod
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/70926
