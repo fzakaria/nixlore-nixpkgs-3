@@ -1,102 +1,74 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] modemmanager: 1.7.990 -> 1.10.0
-Date: Thu, 10 Oct 2019 22:23:42 +0000
-Message-ID: <70938.patch.2b1ee54b873e@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] libqmi: 1.20.2 -> 1.22.2
+Date: Thu, 10 Oct 2019 22:23:43 +0000
+Message-ID: <70938.patch.4cec8a5fcb9b@nixpkgs.nixlore.dev>
 In-Reply-To: <70938@nixpkgs.nixlore.dev>
 References: <70938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70938/commits/2b1ee54b873e3e5777ed92cdefbffa86f044ffe2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70938/commits/4cec8a5fcb9b2802c3cad03101b221778994c091
 X-GitHub-Login: nixkoenner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Add flags for systemd [0]
+Drop --enable-mbim-qmux because we have libmbim >= 1.14.0 [0]
 
-* Enable tests
-  Though I actually didn't look to see how they're
-  performed, only effort done was to get a success-
-  ful build.
+[0]: https://gitlab.freedesktop.org/mobile-broadband/libqmi/blob/1.16.0/NEWS#L5
 
-* Enable vala bindings
-
-[0]: https://gitlab.freedesktop.org/mobile-broadband/ModemManager/blob/1.8.0/NEWS#L21
-
-(cherry picked from commit cb962e829cc91b3ad04c837cd4a4e71b4713475e)
+(cherry picked from commit fd5c74c25c7cf7f1ac0a898c95940db3e29c7f2e)
 ---
- .../networking/modem-manager/default.nix      | 42 +++++++------------
- 1 file changed, 15 insertions(+), 27 deletions(-)
+ pkgs/development/libraries/libqmi/default.nix | 31 ++++++++++++-------
+ 1 file changed, 20 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/tools/networking/modem-manager/default.nix b/pkgs/tools/networking/modem-manager/default.nix
-index 15ec2ef41cd7..cb63b2be1525 100644
---- a/pkgs/tools/networking/modem-manager/default.nix
-+++ b/pkgs/tools/networking/modem-manager/default.nix
-@@ -1,52 +1,40 @@
- { stdenv, fetchurl, glib, udev, libgudev, polkit, ppp, gettext, pkgconfig
--, libmbim, libqmi, systemd, fetchpatch }:
-+, libmbim, libqmi, systemd, vala, gobject-introspection, dbus }:
+diff --git a/pkgs/development/libraries/libqmi/default.nix b/pkgs/development/libraries/libqmi/default.nix
+index 99383fe6450c..083b5c8bc851 100644
+--- a/pkgs/development/libraries/libqmi/default.nix
++++ b/pkgs/development/libraries/libqmi/default.nix
+@@ -1,26 +1,35 @@
+-{ stdenv, fetchurl, pkgconfig, glib, python, libgudev, libmbim }:
++{ stdenv, fetchurl, pkgconfig, glib, python3, libgudev, libmbim }:
  
  stdenv.mkDerivation rec {
--  name = "modem-manager-${version}";
--  version = "1.7.990";
-+  pname = "modem-manager";
-+  version = "1.10.0";
+-  name = "libqmi-1.20.2";
++  pname = "libqmi";
++  version = "1.22.2";
  
-   package = "ModemManager";
    src = fetchurl {
-     url = "https://www.freedesktop.org/software/${package}/${package}-${version}.tar.xz";
--    sha256 = "1v4hixmghlrw7w4ajq2x4k62js0594h223d0yma365zwqr7hjrfl";
-+    sha256 = "1qkfnxqvaraz1npahqvm5xc73mbxxic8msnsjmlwkni5c2ckj3zx";
+-    url = "https://www.freedesktop.org/software/libqmi/${name}.tar.xz";
+-    sha256 = "0i6aw8jyxv84d5x8lj2g9lb8xxf1dyad8n3q0kw164pyig55jd67";
++    url = "https://www.freedesktop.org/software/libqmi/${pname}-${version}.tar.xz";
++    sha256 = "09w20dsgr16bgbqw5ds7r6j2s6ihwyalh9zpbjhcn7cvm0afbwgi";
    };
  
--  nativeBuildInputs = [ gettext pkgconfig ];
-+  nativeBuildInputs = [ vala gobject-introspection gettext pkgconfig ];
+   outputs = [ "out" "dev" "devdoc" ];
  
-   buildInputs = [ glib udev libgudev polkit ppp libmbim libqmi systemd ];
- 
--  patches = [
--    # Patch dependency on glib headers, this breaks packages using core headers (networkmanager-qt)
--    (fetchpatch {
--      url = "https://cgit.freedesktop.org/ModemManager/ModemManager/patch/?id=0f377f943eeb81472fd73189f2c3d8fc65b8c609";
--      sha256 = "0av0sqdvbhwjnhqqylkc7rmqcj6awqmz5693l9x93nlwp7zya95j";
--    })
--  ];
--
-   configureFlags = [
-     "--with-polkit"
--    "--with-udev-base-dir=$(out)/lib/udev"
--    "--with-systemdsystemunitdir=$(out)/etc/systemd/system"
+-  preBuild = ''
+-    patchShebangs .
+-  '';
++  configureFlags = [
 +    "--with-udev-base-dir=${placeholder ''out''}/lib/udev"
-+    "--with-dbus-sys-dir=${placeholder ''out''}/etc/dbus-1/system.d"
-+    "--with-systemdsystemunitdir=${placeholder ''out''}/etc/systemd/system"
-     "--sysconfdir=/etc"
-     "--localstatedir=/var"
--    "--with-suspend-resume=systemd"
-+    "--with-systemd-suspend-resume"
-+    "--with-systemd-journal"
-   ];
++  ];
  
--  installFlags = [ "DESTDIR=\${out}" ];
--
--  preInstall = ''
--    mkdir -p $out/etc/systemd/system
-+  preCheck = ''
-+    export G_TEST_DBUS_DAEMON="${dbus.daemon}/bin/dbus-daemon"
-   '';
+-  nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ glib python libgudev libmbim ];
++  nativeBuildInputs = [
++    pkgconfig
++    python3
++  ];
  
-+  doCheck = true;
+-  configureFlags = ["--enable-mbim-qmux" ];
++  buildInputs = [
++    glib
++    libgudev
++    libmbim
++  ];
 +
-   postInstall = ''
-     # rename to modem-manager to be in style
--    mv $out/$out/etc/systemd/system/ModemManager.service $out/etc/systemd/system/modem-manager.service
--    rm -rf $out/$out/etc
--    mv $out/$out/* $out
--    DIR=$out/$out
--    while rmdir $DIR 2>/dev/null; do
--      DIR="$(dirname "$DIR")"
--    done
-+    mv $out/etc/systemd/system/ModemManager.service $out/etc/systemd/system/modem-manager.service
++  doCheck = true;
  
-     # systemd in NixOS doesn't use `systemctl enable`, so we need to establish
-     # aliases ourselves.
+   meta = with stdenv.lib; {
+-    homepage = http://www.freedesktop.org/wiki/Software/libqmi/;
++    homepage = https://www.freedesktop.org/wiki/Software/libqmi/;
+     description = "Modem protocol helper library";
+     platforms = platforms.linux;
+     license = licenses.gpl2;
