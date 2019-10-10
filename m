@@ -1,15 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Backport Rust 1.38 to 19.09
-Date: Thu, 10 Oct 2019 13:29:28 +0000
-Message-ID: <70735.c540581849@nixpkgs.nixlore.dev>
-In-Reply-To: <70735@nixpkgs.nixlore.dev>
-References: <70735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swipl: 8.1.4 -> 8.1.15
+Date: Thu, 10 Oct 2019 16:14:29 +0000
+Message-ID: <70720.c540661031@nixpkgs.nixlore.dev>
+In-Reply-To: <70720@nixpkgs.nixlore.dev>
+References: <70720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70735#issuecomment-540581849
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70720#issuecomment-540661031
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This might have broke tor-browser: cc @oxij
+this isn't able to build on darwin
+```
+/tmp/nix-build-swi-prolog-8.1.15.drv-0/swipl-devel/packages/ssl/cryptolib.c:60:25: error: invalid application of 'sizeof' to an incomplete type 'EVP_MD_CTX' (aka 'struct evp_md_ctx_st')
+{ return OPENSSL_zalloc(sizeof(EVP_MD_CTX));
+```
+I wonder if we should mark it linux only, or use a gcc toolchain...
