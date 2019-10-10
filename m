@@ -1,24 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "aespinosa" <aespinosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spotifyd: 0.2.18 -> 0.2.19
-Date: Thu, 10 Oct 2019 02:00:47 +0000
-Message-ID: <70697.c540292804@nixpkgs.nixlore.dev>
-In-Reply-To: <70697@nixpkgs.nixlore.dev>
-References: <70697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dpic: 2016.01.12 -> 2019.08.30
+Date: Thu, 10 Oct 2019 02:49:49 +0000
+Message-ID: <70565.r299795076@nixpkgs.nixlore.dev>
+In-Reply-To: <70565@nixpkgs.nixlore.dev>
+References: <70565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70697#issuecomment-540292804
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70565#pullrequestreview-299795076
+X-GitHub-Login: aespinosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for reviewing
->spotifyd --version outputs spotifyd 0.2.18. As far as I can tell upstream forgot to bump the version before release.
+Approved.
 
-yeah, it seems like the version is behind of the released tag https://github.com/Spotifyd/spotifyd/compare/v0.2.18...v0.2.19
->Did you check that the spotifyd service module still works as expected?
+tested and lgtm
 
-yes, it seem to work
->Perhaps add yourself as maintainer for the spotifyd service module as well (if you do use it)?
-
-I don't use the module (yet)
+Reviewed-by: aespinosa <aespinosa@users.noreply.github.com>
