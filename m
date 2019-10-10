@@ -1,37 +1,42 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-bloat: 0.8.3 -> 0.9.0
-Date: Thu, 10 Oct 2019 11:01:19 +0000
-Message-ID: <70902@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-bloat: 0.8.3 -> 0.9.0
+Date: Thu, 10 Oct 2019 11:01:20 +0000
+Message-ID: <70902.patch.bbed65d0a050@nixpkgs.nixlore.dev>
+In-Reply-To: <70902@nixpkgs.nixlore.dev>
+References: <70902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70902/commits/bbed65d0a050459f87635f538cc9cd084dcb2ebf
 X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update `cargo-bloat` to the latest release.
-- https://github.com/RazrFalcon/cargo-bloat/releases/tag/v0.9.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70902
-base-commit: 3596c4c53ce62939542ba6c2c85d8ac70a6dde37
+ pkgs/development/tools/rust/cargo-bloat/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-bloat/default.nix b/pkgs/development/tools/rust/cargo-bloat/default.nix
+index b5c6f19ddc3d..0c1af58221b9 100644
+--- a/pkgs/development/tools/rust/cargo-bloat/default.nix
++++ b/pkgs/development/tools/rust/cargo-bloat/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-bloat";
+-  version = "0.8.3";
++  version = "0.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "RazrFalcon";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "088px2kdcfjdb8zfmk7g409h7ij9dngywz336hj2ny82lrdjzazc";
++    sha256 = "03pzp5d9kzbx62jpjzgww0x3qv9f08blvl8f4yg5hrlyaaa06xsd";
+   };
+ 
+-  cargoSha256 = "11q8j8y7m59gc8047qhz6pp2825qjcpg9xwgj09l8a5aijf25avb";
++  cargoSha256 = "1jc1lx0yk8galkyc4a67d39ywsfrgc2sjjsz08p47gpz7228d64w";
+ 
+   meta = with lib; {
+     description = "A tool and Cargo subcommand that helps you find out what takes most of the space in your executable";
