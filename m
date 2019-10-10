@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pim-data-exporter: Add missing dependencies (backport)
-Date: Thu, 10 Oct 2019 09:53:12 +0000
-Message-ID: <69823.closed.1570701192@nixpkgs.nixlore.dev>
-In-Reply-To: <69823@nixpkgs.nixlore.dev>
-References: <69823@nixpkgs.nixlore.dev>
+Subject: Re: scylladb don't compile on nixos
+Date: Thu, 10 Oct 2019 10:39:25 +0000
+Message-ID: <70049.closed.1570703965@nixpkgs.nixlore.dev>
+In-Reply-To: <70049@nixpkgs.nixlore.dev>
+References: <70049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69823
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70049
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
