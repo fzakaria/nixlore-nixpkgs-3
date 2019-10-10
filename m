@@ -1,33 +1,47 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stilo-themes: 3.32-3 -> 3.34-1
-Date: Thu, 10 Oct 2019 14:55:41 +0000
-Message-ID: <70916@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stilo-themes: 3.32-3 -> 3.34-1
+Date: Thu, 10 Oct 2019 14:55:42 +0000
+Message-ID: <70916.patch.f1930f6483d5@nixpkgs.nixlore.dev>
+In-Reply-To: <70916@nixpkgs.nixlore.dev>
+References: <70916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70916/commits/f1930f6483d5ba4ab038f130b5b029a2aa990f45
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [3.34-1](https://github.com/lassekongo83/stilo-themes/releases/tag/v3.34-1)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70916
-base-commit: e8bc181154e310d81fc5f1cf11356b50bcffd303
+ pkgs/data/themes/stilo/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/data/themes/stilo/default.nix b/pkgs/data/themes/stilo/default.nix
+index 61ec697d841a..65c0f309fbdd 100644
+--- a/pkgs/data/themes/stilo/default.nix
++++ b/pkgs/data/themes/stilo/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "stilo-themes";
+-  version = "3.32-3";
++  version = "3.34-1";
+ 
+   src = fetchFromGitHub {
+     owner = "lassekongo83";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0xcndr5mfa91f0ln0az3m79pidjy882v65w5fi5w05kykrmvv81z";
++    sha256 = "1qwz7i32jk7wm7m9ah6g1pxldz0rnviancndsr2lqmg55x36rs01";
+   };
+ 
+   nativeBuildInputs = [ meson ninja sassc ];
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+   propagatedUserEnvPkgs = [ gtk-engine-murrine ];
+ 
+   meta = with stdenv.lib; {
+-    description = "Minimalistic GTK themes";
++    description = "Minimalistic GTK, gnome shell and Xfce themes";
+     homepage = https://github.com/lassekongo83/stilo-themes;
+     license = licenses.gpl3;
+     platforms = platforms.linux;
