@@ -1,17 +1,15 @@
-From: "korayal" <korayal@users.noreply.github.com>
+From: "Thra11" <Thra11@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackage.datatable: 0.8.0 -> 0.9.0
-Date: Thu, 10 Oct 2019 07:44:55 +0000
-Message-ID: <68716.c540441350@nixpkgs.nixlore.dev>
-In-Reply-To: <68716@nixpkgs.nixlore.dev>
-References: <68716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Wacomtablet kcm
+Date: Thu, 10 Oct 2019 11:45:03 +0000
+Message-ID: <68836.c540532951@nixpkgs.nixlore.dev>
+In-Reply-To: <68836@nixpkgs.nixlore.dev>
+References: <68836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68716#issuecomment-540441350
-X-GitHub-Login: korayal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68836#issuecomment-540532951
+X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was this tested for darwin? 
-
-I had to make some changes ( https://github.com/korayal/nixpkgs/commit/9580b8d199a94053ee6436d7dffc536dd1713ec3 ) to make this work on  Mac OS X 10.14.6
+@aanderse If you have time, that would be most appreciated.
