@@ -1,17 +1,19 @@
-From: "vvs-" <vvs-@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hibernate acts the same as shut down
-Date: Thu, 10 Oct 2019 21:18:05 +0000
-Message-ID: <70548.c540802207@nixpkgs.nixlore.dev>
-In-Reply-To: <70548@nixpkgs.nixlore.dev>
-References: <70548@nixpkgs.nixlore.dev>
+Subject: Re: systemd installation of docker is incomplete.
+Date: Thu, 10 Oct 2019 23:34:41 +0000
+Message-ID: <70407.c540840454@nixpkgs.nixlore.dev>
+In-Reply-To: <70407@nixpkgs.nixlore.dev>
+References: <70407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70548#issuecomment-540802207
-X-GitHub-Login: vvs-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70407#issuecomment-540840454
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Congrats. Then your bug is different from mine because according to my log above my swap _was_ used to restore hibernated image but the data were corrupt.
+I don't see any harm shipping the socket unit file in the package directly.
 
-BTW, while testing you could use `resume=/dev/sda2` on a kernel command line even without specifying it explicitly in `configuration.nix`. This won't persist, though.
+Probably means we will have to change the docker NixOS module to not define this itself though. Instead you just set `systemd.packages = [ pkgs.docker ];` in the docker module on NixOS and I think stuff should then work.
+
+Could you send a PR for at least the package fix? And I can then give you pointers on how to do the module fix too.
