@@ -1,39 +1,39 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] postfix: 3.4.3 -> 3.4.4
-Date: Thu, 10 Oct 2019 22:25:08 +0000
-Message-ID: <70938.patch.3b61951b6757@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] [cpan2nix] perlPackages.FileSlurp: 9999.25 -> 9999.26
+Date: Thu, 10 Oct 2019 22:25:09 +0000
+Message-ID: <70938.patch.0afebda8f5c4@nixpkgs.nixlore.dev>
 In-Reply-To: <70938@nixpkgs.nixlore.dev>
 References: <70938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70938/commits/3b61951b67571e724228f826c597ca631a03c4a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70938/commits/0afebda8f5c49c7b58c18d68731c407b71355681
 X-GitHub-Login: nixkoenner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-http://www.postfix.org/announcements/postfix-3.4.4.html
-(cherry picked from commit 2cfe129d653b0fe7623550aadfdc258c5ab29cfb)
-Signed-off-by: Maximilian Bosch <maximilian@mbosch.me>
+(cherry picked from commit bba2eb9993470886576bdeb125d42cd65a1f31a9)
 ---
- pkgs/servers/mail/postfix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/mail/postfix/default.nix b/pkgs/servers/mail/postfix/default.nix
-index 4c1420b1ae20..b16738cb68b4 100644
---- a/pkgs/servers/mail/postfix/default.nix
-+++ b/pkgs/servers/mail/postfix/default.nix
-@@ -26,11 +26,11 @@ in stdenv.mkDerivation rec {
- 
-   name = "postfix-${version}";
- 
--  version = "3.4.3";
-+  version = "3.4.4";
- 
-   src = fetchurl {
-     url = "ftp://ftp.cs.uu.nl/mirror/postfix/postfix-release/official/${name}.tar.gz";
--    sha256 = "1c4ga3p0jshs9xyfq07j6jl9hj42p47q6nbmy42cijax90bhayz3";
-+    sha256 = "0d0yc2j5gr36j2r9dzd5bwlp0n8y52wnvp5f0bh40sln39ispwi7";
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 32498592392e..1306fb7f5afe 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -5988,12 +5988,12 @@ let
    };
  
-   nativeBuildInputs = [ makeWrapper m4 ];
+   FileSlurp = buildPerlPackage {
+-    name = "File-Slurp-9999.25";
++    name = "File-Slurp-9999.26";
+     # WARNING: check on next update if deprecation warning is gone
+     patches = [ ../development/perl-modules/File-Slurp/silence-deprecation.patch ];
+     src = fetchurl {
+-      url = mirror://cpan/authors/id/C/CA/CAPOEIRAB/File-Slurp-9999.25.tar.gz;
+-      sha256 = "1hg3bhf5m78d77p4174cnldd75ppyrvr5rkc8w289ihvwsx9gsn7";
++      url = mirror://cpan/authors/id/C/CA/CAPOEIRAB/File-Slurp-9999.26.tar.gz;
++      sha256 = "0c09ivl50sg9j75si6cahfp1wgvhqawakb6h5j6hlca6vwjqs9qy";
+     };
+     meta = {
+       description = "Simple and Efficient Reading/Writing/Modifying of Complete Files";
