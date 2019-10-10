@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "wkral" <wkral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] macvim: Add sandboxProfile
-Date: Wed, 09 Oct 2019 20:41:29 +0000
-Message-ID: <69576.merged.1570653689@nixpkgs.nixlore.dev>
-In-Reply-To: <69576@nixpkgs.nixlore.dev>
-References: <69576@nixpkgs.nixlore.dev>
+Subject: Re: CUPS Printers not found in GTK applications
+Date: Thu, 10 Oct 2019 00:30:22 +0000
+Message-ID: <69559.c540266723@nixpkgs.nixlore.dev>
+In-Reply-To: <69559@nixpkgs.nixlore.dev>
+References: <69559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69576
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69559#issuecomment-540266723
+X-GitHub-Login: wkral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 586208204ece03fae0b68e5d2b5235671c54629c.
+Since 19.09 was released today I tried switching to that channel off of `unstable` and it fixes the issue for me. It would seem something is different between the two channels. Maybe that helps narrow things down but there is already quite a difference between the two. Nothing jumps out doing a `git diff 19.09 --stat` maybe it would for someone with a bit more knowledge.
