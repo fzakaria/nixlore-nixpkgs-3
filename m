@@ -1,94 +1,40 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] typora: 0.9.64 -> 0.9.68
-Date: Thu, 10 Oct 2019 22:25:16 +0000
-Message-ID: <70938.patch.986561f31ca3@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] pythonPackages.jupyterhub: Fix running locally
+Date: Thu, 10 Oct 2019 22:25:17 +0000
+Message-ID: <70938.patch.a05b0cf8b4e2@nixpkgs.nixlore.dev>
 In-Reply-To: <70938@nixpkgs.nixlore.dev>
 References: <70938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70938/commits/986561f31ca3a411f9d5315c16ff0b54861fbe3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70938/commits/a05b0cf8b4e2e3ecdf3f007ebcb7d8003809ad16
 X-GitHub-Login: nixkoenner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make the wrapping happen in postFixup
-or else the wrapper is incomplete.
-That was noted in #56533
-
-Closes https://github.com/NixOS/nixpkgs/pull/56533
-
-(cherry picked from commit f54b4963cfece19d461c07952fdb27985a8efe12)
-Fixes crash on in certain places due to an incomplete wrapper.
+(cherry picked from commit 0b31827e5e39badfccbd5c29dc692e402cc568e2)
 ---
- pkgs/applications/editors/typora/default.nix | 34 +++++++++++++-------
- 1 file changed, 23 insertions(+), 11 deletions(-)
+ pkgs/development/python-modules/jupyterhub/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/editors/typora/default.nix b/pkgs/applications/editors/typora/default.nix
-index ebd7c77f678c..deb4974a9b14 100644
---- a/pkgs/applications/editors/typora/default.nix
-+++ b/pkgs/applications/editors/typora/default.nix
-@@ -1,32 +1,44 @@
--{ stdenv, fetchurl, makeWrapper, electron_3, dpkg, gtk3, glib, gnome3, wrapGAppsHook }:
-+{ stdenv, fetchurl, makeWrapper, electron_3, dpkg, gtk3, glib, gsettings-desktop-schemas, wrapGAppsHook }:
+diff --git a/pkgs/development/python-modules/jupyterhub/default.nix b/pkgs/development/python-modules/jupyterhub/default.nix
+index 0478d59c7085..978ed150ef45 100644
+--- a/pkgs/development/python-modules/jupyterhub/default.nix
++++ b/pkgs/development/python-modules/jupyterhub/default.nix
+@@ -13,6 +13,7 @@
+ , tornado
+ , traitlets
+ , requests
++, notebook
+ , pythonOlder
+ , nodePackages
+ }:
+@@ -106,7 +107,7 @@ buildPythonPackage rec {
  
- stdenv.mkDerivation rec {
-   pname = "typora";
--  version = "0.9.64";
-+  version = "0.9.68";
+   propagatedBuildInputs = [
+     alembic ipython jinja2 pamela python-oauth2 requests sqlalchemy tornado
+-    traitlets prometheus_client async_generator
++    traitlets prometheus_client async_generator notebook
+   ];
  
-   src = fetchurl {
-     url = "https://www.typora.io/linux/typora_${version}_amd64.deb";
--    sha256 = "0dffydc11ys2i38gdy8080ph1xlbbzhcdcc06hyfv0dr0nf58a09";
-+    sha256 = "09hkmnh9avzb7nc8i67vhbv6nc1v90kk88aq01mpmyibpdqp03zp";
-   };
- 
--  nativeBuildInputs = [ dpkg makeWrapper wrapGAppsHook ];
-+  nativeBuildInputs = [
-+    dpkg
-+    makeWrapper
-+    wrapGAppsHook
-+  ];
- 
--  buildInputs = [ gtk3 glib gnome3.gsettings-desktop-schemas ];
-+  buildInputs = [
-+    glib
-+    gsettings-desktop-schemas
-+    gtk3
-+  ];
- 
-   unpackPhase = "dpkg-deb -x $src .";
- 
-   dontWrapGApps = true;
- 
-   installPhase = ''
--    mkdir -p $out/bin $out/share/typora
-+    runHook preInstall
-+
-+    mkdir -p $out/bin $out/share
-     {
-       cd usr
--      mv share/typora/resources/app/* $out/share/typora
--      mv share/applications $out/share
--      mv share/icons $out/share
--      mv share/doc $out/share
-+      mv share/typora/resources/app $out/share/typora
-+      mv share/{applications,icons,doc} $out/share/
-     }
- 
-+    runHook postInstall
-+  '';
-+
-+  postFixup = ''
-     makeWrapper ${electron_3}/bin/electron $out/bin/typora \
-       --add-flags $out/share/typora \
-       "''${gappsWrapperArgs[@]}" \
-@@ -37,7 +49,7 @@ stdenv.mkDerivation rec {
-     description = "A minimal Markdown reading & writing app";
-     homepage = https://typora.io;
-     license = licenses.unfree;
--    maintainers = with maintainers; [ jensbin ];
-+    maintainers = with maintainers; [ jensbin worldofpeace ];
-     inherit (electron_3.meta) platforms;
-   };
- }
+   # Disable tests because they take an excessive amount of time to complete.
