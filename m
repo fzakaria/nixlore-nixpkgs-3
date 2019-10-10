@@ -1,38 +1,38 @@
 From: "Averell Dalton" <averell+nixpkgs@rxd4.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] jetbrains.datagrip: 2018.3.2 -> 2018.3.4
-Date: Thu, 10 Oct 2019 22:24:23 +0000
-Message-ID: <70938.patch.dd9a78c4aeff@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] jetbrains.goland: 2018.3.3 -> 2019.1
+Date: Thu, 10 Oct 2019 22:24:24 +0000
+Message-ID: <70938.patch.686016b5e4d2@nixpkgs.nixlore.dev>
 In-Reply-To: <70938@nixpkgs.nixlore.dev>
 References: <70938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70938/commits/dd9a78c4aeff45635c152f64bd6055465c850f86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70938/commits/686016b5e4d2993aca9f4523bf53c55d3a411199
 X-GitHub-Login: nixkoenner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 43d0137dc8dbb7d59a7664f083ec8f31a3034d27)
+(cherry picked from commit 862b211788933441d7683c164ee8db5637746744)
 ---
  pkgs/applications/editors/jetbrains/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index 08a8b28117e7..04066c1e8f43 100644
+index 04066c1e8f43..0d03519a17a4 100644
 --- a/pkgs/applications/editors/jetbrains/default.nix
 +++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -263,12 +263,12 @@ in
+@@ -276,12 +276,12 @@ in
  
-   datagrip = buildDataGrip rec {
-     name = "datagrip-${version}";
--    version = "2018.3.2"; /* updated by script */
-+    version = "2018.3.4"; /* updated by script */
-     description = "Your Swiss Army Knife for Databases and SQL";
+   goland = buildGoland rec {
+     name = "goland-${version}";
+-    version = "2018.3.3"; /* updated by script */
++    version = "2019.1"; /* updated by script */
+     description = "Up and Coming Go IDE";
      license = stdenv.lib.licenses.unfree;
      src = fetchurl {
-       url = "https://download.jetbrains.com/datagrip/${name}.tar.gz";
--      sha256 = "0vj1cgmg33626i38x9wmh5hqr1lf0x3m23gzq30rp4q4cbi38806"; /* updated by script */
-+      sha256 = "10sw41kkf2k60xjpwgc73i182y7px3dmqz2awnrl4gffdb9jgzmy"; /* updated by script */
+       url = "https://download.jetbrains.com/go/${name}.tar.gz";
+-      sha256 = "065z8084xkv6w8m7pq98rgls1avzrqm23mrxdq5172rs5p1c5r9f"; /* updated by script */
++      sha256 = "0aq3x5aixh86h1zvvwrbr2f1nnqdpfvlsadd2ckmf5s5kghvg5r9"; /* updated by script */
      };
-     wmClass = "jetbrains-datagrip";
-     update-channel = "DataGrip RELEASE";
+     wmClass = "jetbrains-goland";
+     update-channel = "GoLand RELEASE";
