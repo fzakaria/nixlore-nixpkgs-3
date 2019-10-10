@@ -1,37 +1,25 @@
-From: "rbrewer123" <rbrewer123@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vixie crontab(5) man page does not mention @reboot
-Date: Thu, 10 Oct 2019 11:37:40 +0000
-Message-ID: <70906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubernetes: 1.15.4 -> 1.16.3
+Date: Thu, 10 Oct 2019 11:40:13 +0000
+Message-ID: <70905.c540531244@nixpkgs.nixlore.dev>
+In-Reply-To: <70905@nixpkgs.nixlore.dev>
+References: <70905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70906
-X-GitHub-Login: rbrewer123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70905#issuecomment-540531244
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The man page for vixie cron's crontab format in nixos 19.03 does not mention the `@reboot` frequency directive, even though cron supports it.
+@saschagrunert Thank you! 
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. man 5 crontab
-2. Search for reboot
-3. Nothing found
+Looks like this breaks something in the CNI components:
 
-**Expected behavior**
-The man page should document `@reboot` and any other `@` frequency directives that are supported by the underlying cron.
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-- cron
+```
+machine2# [  406.457500] kubelet[1126]: W1010 11:36:36.841528    1126 cni.go:202] Error validating CNI config &{mynet  false [0xc000fb2740] [123 34 99 110 105 86 101 114 115 105 111 110 34 58 34 34 44 34 110 97 109 101 34 58 34 109 121 110 101 116 34 44 34 112 108 117 103 105 110 115 34 58 91 123 34 100 101 108 101 103 97 116 101 34 58 123 34 98 114 105 100 103 101 34 58 34 100 111 99 107 101 114 48 34 44 34 105 115 68 101 102 97 117 108 116 71 97 116 101 119 97 121 34 58 116 114 117 101 125 44 34 110 97 109 101 34 58 34 109 121 110 101 116 34 44 34 116 121 112 101 34 58 34 102 108 97 110 110 101 108 34 125 93 125]}: [plugin flannel does not support config version ""]
 ```
 
-cc @aanderse
+Maybe it's just related to the empty version string, but at least we know that this is not a drop-in PR.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/70906
+You can run the tests yourself with `nix-build nixos/tests/kubernetes -A dns -A rbac` in order to debug the problem further. :smile:
