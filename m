@@ -1,38 +1,21 @@
-From: "Markus Schmidl" <markus.schmidl@mailbox.tu-dresden.de>
+From: "andrewrk" <andrewrk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.rcfile: do not run tests
-Date: Thu, 10 Oct 2019 18:36:21 +0000
-Message-ID: <70925.patch.472380979d8d@nixpkgs.nixlore.dev>
-In-Reply-To: <70925@nixpkgs.nixlore.dev>
-References: <70925@nixpkgs.nixlore.dev>
+Subject: Re: GTK2 / XFCE 4.14 Adwaita and Adwaita-dark theme has colors mixed up
+Date: Thu, 10 Oct 2019 18:36:28 +0000
+Message-ID: <70922.c540716809@nixpkgs.nixlore.dev>
+In-Reply-To: <70922@nixpkgs.nixlore.dev>
+References: <70922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70925/commits/472380979d8d8663ad65ecb339c4f4e993958c5d
-X-GitHub-Login: marenz2569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70922#issuecomment-540716809
+X-GitHub-Login: andrewrk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rcfile/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+I get the same behavior as you with thunar. I tried deleting `.config/hexchat/colors.conf` and restarting hexchat, and now it has black text that turns white when selecting, but the black text is difficult to see because of the incorrect blue color.
 
-diff --git a/pkgs/development/python-modules/rcfile/default.nix b/pkgs/development/python-modules/rcfile/default.nix
-index 0435628023e5..c2360cbc20f7 100644
---- a/pkgs/development/python-modules/rcfile/default.nix
-+++ b/pkgs/development/python-modules/rcfile/default.nix
-@@ -6,14 +6,12 @@ buildPythonPackage rec {
-   pname = "rcfile";
-   version = "0.1.4";
- 
--  disabled = pythonOlder "2.6" || (isPy3k && pythonOlder "3.3");
--
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "1ycbbzx3lshdjjin1lnypknhk7iy2vhr1z7g31y2g9l23dzapg91";
-   };
- 
--  checkInputs = [ nose ];
-+  doCheck = false;
- 
-   meta = with stdenv.lib; {
-     description = "Configuration file loader for Python projects";
+![Screenshot_2019-10-10_14-34-48](https://user-images.githubusercontent.com/106511/66596575-25d11c00-eb6b-11e9-98e1-3b81b718db1b.png)
+
+Here I have selected the second half of the input box. The problem goes away when the box is not focused.
+
+Did you try the CPU Graph plugin?
