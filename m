@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dvc: init at 0.24.3
-Date: Wed, 09 Oct 2019 21:12:41 +0000
-Message-ID: <54530.rc333236064@nixpkgs.nixlore.dev>
+Date: Thu, 10 Oct 2019 06:46:41 +0000
+Message-ID: <54530.rc333352828@nixpkgs.nixlore.dev>
 In-Reply-To: <54530.rc252581188@nixpkgs.nixlore.dev>
 References: <54530@nixpkgs.nixlore.dev> <54530.rc252581188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54530#discussion_r333236064
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54530#discussion_r333352828
+X-GitHub-Login: Rakesh4G
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,24 +24,13 @@ Content-Transfer-Encoding: 8bit
 > +-    env['PYTHONPATH'] = os.path.dirname(os.path.dirname(file_path))
 > ++    cmd = ["dvc", "daemon", "-q"] + args
 
-In patch
-```
-@dvc@ # a placeholder for substituteAll
-```
+Can we do something like this: 
+In default.nix :
+add
+`postPatch = ''
+    substituteInPlace dvc/daemon.py --subst-var-by dvc "$out/bin/dvc"
+  '';`
 
-in expression
-```
-patches = [
-  (substituteAll {
-    src = ./path_to_patch;
-    dvc = "${placeholder "out"}/bin/dvc";
-  })
-];
-
-postPatch = ''
-  substituteInPlace path_to_file_that_was_patched_dvc_placeholder \
-    --subst-var-by $out
-'';
-```
-
-> example https://github.com/NixOS/nixpkgs/blob/master/pkgs/desktops/gnome-3/core/evolution-data-server/default.nix#L27
+in patch file
+modify
+`cmd = [ "dvc" , "daemon", "-q"] + args to cmd = [ "@dvc@" , "daemon", "-q"] + args`
