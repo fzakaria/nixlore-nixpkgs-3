@@ -1,38 +1,50 @@
-From: "Averell Dalton" <averell+nixpkgs@rxd4.com>
+From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] jetbrains-jdk: 152b1248.6 -> 202b1483.37
-Date: Thu, 10 Oct 2019 22:24:34 +0000
-Message-ID: <70938.patch.9ebce7f02375@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] syslinux: change serial bit rate to 115200
+Date: Thu, 10 Oct 2019 22:24:35 +0000
+Message-ID: <70938.patch.970b97ffdf64@nixpkgs.nixlore.dev>
 In-Reply-To: <70938@nixpkgs.nixlore.dev>
 References: <70938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70938/commits/9ebce7f02375549b2149be575904509e2b46d18d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70938/commits/970b97ffdf64e7cc05e599757eb2af4600dff6eb
 X-GitHub-Login: nixkoenner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6c011a0f2fc5037a47d443e3d606e4097d17720c)
----
- pkgs/development/compilers/jetbrains-jdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Prior to this commit an installation over serial via syslinux would
+involve:
+1. setting bitrate to BIOS's bitrate (typically 115200)
+2. setting bitrate to syslinux's bitrate (38400)
+3. setting bitrate to stty's bitrate (115200)
 
-diff --git a/pkgs/development/compilers/jetbrains-jdk/default.nix b/pkgs/development/compilers/jetbrains-jdk/default.nix
-index 876e474bed97..62934dd9eeb3 100644
---- a/pkgs/development/compilers/jetbrains-jdk/default.nix
-+++ b/pkgs/development/compilers/jetbrains-jdk/default.nix
-@@ -7,12 +7,12 @@
+By changing syslinux's bitrate to 115200, an installation over serial
+is a smoother experience, and consistent with the GRUB2 installation
+which is also 115200 bps.
+
+    [root@nixos:~]# stty
+    speed 115200 baud; line = 0;
+    -brkint ixoff iutf8
+    -iexten
+
+In a future commit I will add default serial terminals to the syslinux
+kernel lines.
+
+(cherry picked from commit 0d67c6a52bcfab9bcc1ac4eac00ba8bca826c0c3)
+---
+ nixos/modules/installer/cd-dvd/iso-image.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
+index e78e290e7438..ab7dc8424697 100644
+--- a/nixos/modules/installer/cd-dvd/iso-image.nix
++++ b/nixos/modules/installer/cd-dvd/iso-image.nix
+@@ -88,7 +88,7 @@ let
+   #     result in incorrect boot entries.
  
- let drv = stdenv.mkDerivation rec {
-   pname = "jetbrainsjdk";
--  version = "152b1248.6";
-+  version = "202b1483.37";
-   name = pname + "-" + version;
- 
-   src = if stdenv.hostPlatform.system == "x86_64-linux" then
-     fetchurl {
--      url = "https://bintray.com/jetbrains/intellij-jdk/download_file?file_path=jbsdk8u${version}_linux_x64.tar.gz";
-+      url = "https://bintray.com/jetbrains/intellij-jdk/download_file?file_path=jbrsdk8u${version}_linux_x64.tar.gz";
-       sha256 = "12l81g8zhaymh4rzyfl9nyzmpkgzc7wrphm3j4plxx129yn9i7d7";
-     }
-   else
+   baseIsolinuxCfg = ''
+-    SERIAL 0 38400
++    SERIAL 0 115200
+     TIMEOUT ${builtins.toString syslinuxTimeout}
+     UI vesamenu.c32
+     MENU TITLE NixOS
