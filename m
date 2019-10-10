@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "dguibert" <dguibert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] nix: Replace busybox-sandbox-shell with Bash
-Date: Sat, 05 Oct 2019 20:37:28 +0000
-Message-ID: <36669.closed.1570307848@nixpkgs.nixlore.dev>
-In-Reply-To: <36669@nixpkgs.nixlore.dev>
-References: <36669@nixpkgs.nixlore.dev>
+Subject: Re: tmux module broken
+Date: Thu, 10 Oct 2019 05:44:06 +0000
+Message-ID: <36648.closed.1570686246@nixpkgs.nixlore.dev>
+In-Reply-To: <36648@nixpkgs.nixlore.dev>
+References: <36648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36669
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36648
+X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
