@@ -1,48 +1,35 @@
-From: "samdoshi" <samdoshi@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picard: 2.2.1 -> 2.2.2
-Date: Thu, 10 Oct 2019 06:49:02 +0000
-Message-ID: <70854.c540413211@nixpkgs.nixlore.dev>
-In-Reply-To: <70854@nixpkgs.nixlore.dev>
-References: <70854@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] atom, atom-beta: 1.36.1 -> 1.40.0, 1.37.0-beta0 -> 1.41.0-beta0
+Date: Thu, 10 Oct 2019 07:03:38 +0000
+Message-ID: <70895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70854#issuecomment-540413211
-X-GitHub-Login: samdoshi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70895
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, thanks for taking the time to review, that error is related to the experimental built-in player, the warning also exists with the current version:
+###### Motivation for this change
 
-```
-$ nix-shell -p picard --run picard
-Warning: config file 2.2.2.final0 was created by a more recent version of Picard (current is 2.2.1.final0)
-W: 07:31:26,001 /nix/store/09zh7ygsg93157r8fdk4jgjp0l81l0mp-picard-2.2.1/lib/python3.7/site-packages/picard/ui/playertoolbar.__init__:98: Internal player: unavailable, cannot import name 'QtMultimedia' from 'PyQt5' (/nix/store/6hd6aqf18cw3gsmmfaypdn6ldd8ygk86-python3.7-PyQt5.sip-4.19.18/lib/python3.7/site-packages/PyQt5/__init__.py)
-```
+###### Things done
 
-It is easy enough to get rid of the warning by adding `qtmultimedia` to the derivation:
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```diff --git a/pkgs/applications/audio/picard/default.nix b/pkgs/applications/audio/picard/default.nix
-index dc1118f47e0..fc49e91d414 100644
---- a/pkgs/applications/audio/picard/default.nix
-+++ b/pkgs/applications/audio/picard/default.nix
-@@ -13,10 +13,10 @@ in pythonPackages.buildPythonApplication rec {
-     sha256 = "1iibkvwpj862wcrl0fmyi6qhcgx4q5ay63yr0zyg0bkqgcka0gpr";
-   };
- 
--  nativeBuildInputs = [ gettext qt5.wrapQtAppsHook qt5.qtbase ];
-+  nativeBuildInputs = [ gettext qt5.wrapQtAppsHook qt5.qtbase qt5.qtmultimedia ];
- 
-   propagatedBuildInputs = with pythonPackages; [
--    pyqt5
-+    pyqt5_with_qtmultimedia
-     mutagen
-     chromaprint
-     discid
-```
+###### Notify maintainers
 
-Then you'll be able to enable the player toolbar, however it doesn't work properly (no-audio, no progress bar). I can't tell if this is an issue with NixOS, or with Picard. Either way, it is explicitly an optional feature (e.g. Debian and Arch Linux both list the dependency on `qtmultimedia` as optional).
+cc @offlinehacker @NeQuissimus @ysndr
 
-There is some info on the player toolbar here: https://tickets.metabrainz.org/browse/PICARD-1488
-
-At some point I might try debugging the feature to get it to work, but so far it's not even producing anything in the debug logs, so it might be a while...
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70895
+base-commit: f8785965595f1fe320d9910b41fc22ce476ddc5d
