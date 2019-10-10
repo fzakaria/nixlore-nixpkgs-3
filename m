@@ -1,15 +1,15 @@
-From: "nixkoenner" <nixkoenner@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] 19.03 with nordlicht
-Date: Thu, 10 Oct 2019 22:48:10 +0000
-Message-ID: <70938.closed.1570747690@nixpkgs.nixlore.dev>
-In-Reply-To: <70938@nixpkgs.nixlore.dev>
-References: <70938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aioinflux: init at 0.9.0
+Date: Thu, 10 Oct 2019 22:48:33 +0000
+Message-ID: <70840.c540830056@nixpkgs.nixlore.dev>
+In-Reply-To: <70840@nixpkgs.nixlore.dev>
+References: <70840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70938
-X-GitHub-Login: nixkoenner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70840#issuecomment-540830056
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+good catches @risicle  :)
