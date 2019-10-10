@@ -1,84 +1,87 @@
-From: "Antoine Eiche" <lewo@abesis.fr>
+From: "siscia" <siscia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] next: 1.3.1 -> 1.3.4
-Date: Thu, 10 Oct 2019 07:54:20 +0000
-Message-ID: <70898.patch.6e8e34485fad@nixpkgs.nixlore.dev>
-In-Reply-To: <70898@nixpkgs.nixlore.dev>
-References: <70898@nixpkgs.nixlore.dev>
+Subject: Re: glibc-iconv does not build using a custom store location
+Date: Thu, 10 Oct 2019 07:54:46 +0000
+Message-ID: <70856.c540446400@nixpkgs.nixlore.dev>
+In-Reply-To: <70856@nixpkgs.nixlore.dev>
+References: <70856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70898/commits/6e8e34485fadd3fb246c3f709e1ba5587da9a147
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70856#issuecomment-540446400
+X-GitHub-Login: siscia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/next/default.nix      | 24 ++++++++++++-------
- 1 file changed, 15 insertions(+), 9 deletions(-)
+Hi there,
 
-diff --git a/pkgs/applications/networking/browsers/next/default.nix b/pkgs/applications/networking/browsers/next/default.nix
-index 2b2e173342c5..9b537c553376 100644
---- a/pkgs/applications/networking/browsers/next/default.nix
-+++ b/pkgs/applications/networking/browsers/next/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-     pname = "next";
--    version = "1.3.1";
-+    version = "1.3.4";
- 
-     src = fetchFromGitHub {
-       owner = "atlas-engineer";
-       repo = "next";
-       rev = version;
--      sha256 = "01fn1f080ydk0wj1bwkyakqz93bdq9xb5x8qz820jpl9id17bqgj";
-+      sha256 = "00iqv4xarabl98gdl1rzqkc5v0vfljx1nawsxqsx9x3a9mnxmgxi";
-     };
- 
-     # Stripping destroys the generated SBCL image
-@@ -25,32 +25,38 @@ stdenv.mkDerivation rec {
-         --replace "next-gtk-webkit" "${next-gtk-webkit}/bin/next-gtk-webkit"
-     '';
- 
--    nativeBuildInputs = [ sbcl makeWrapper ];
-+    nativeBuildInputs =
-+      [ sbcl makeWrapper ] ++ (with lispPackages;
-+      [ prove-asdf trivial-features ]);
-+
-     buildInputs = with lispPackages; [
--      trivial-features
--      trivial-garbage
-       alexandria
-       bordeaux-threads
-+      cl-annot
-+      cl-ansi-text
-+      cl-css
-+      cl-hooks
-       cl-json
-       cl-markup
-       cl-ppcre
-       cl-ppcre-unicode
-+      cl-prevalence
-       closer-mop
-+      dbus
-       dexador
-       ironclad
-+      local-time
-+      log4cl
-       lparallel
-+      mk-string-metrics
-       parenscript
-       quri
--      cl-css
--      log4cl
--      mk-string-metrics
-       sqlite
-       str
-       swank
-       trivia
-       trivial-clipboard
-       unix-opts
--      dbus
-     ];
-     propagatedBuildInputs = [ next-gtk-webkit ];
- 
+surely.
+
+```
+$ nix show-derivation /cvmfs/packages.redbeardlab.com/nix/store/fa010zi44ghgaksx32bzginmipplka82-glibc-iconv-2.27.drv
+{
+  "/cvmfs/packages.redbeardlab.com/nix/store/fa010zi44ghgaksx32bzginmipplka82-glibc-iconv-2.27.drv": {
+    "outputs": {
+      "out": {
+        "path": "/cvmfs/packages.redbeardlab.com/nix/store/s4ngz2ldi99w6akynd2q8v9rw828xy61-glibc-iconv-2.27"
+      }
+    },
+    "inputSrcs": [
+      "/cvmfs/packages.redbeardlab.com/nix/store/hsh249gg9vw61kg2czbw53f66wshn95f-default-builder.sh"
+    ],
+    "inputDrvs": {
+      "/cvmfs/packages.redbeardlab.com/nix/store/20njp15bqm4j9fyx6yl7rjs2haija33a-glibc-2.27.drv": [
+        "dev"
+      ],
+      "/cvmfs/packages.redbeardlab.com/nix/store/7vb2ng9qqrakllzq3xlzh3x1pjx0pgrg-bootstrap-tools.drv": [
+        "out"
+      ],
+      "/cvmfs/packages.redbeardlab.com/nix/store/i0bxhaym4vnykrgl89g2apl2d8wqnx19-bootstrap-stage4-stdenv-linux.drv": [
+        "out"
+      ]
+    },
+    "platform": "x86_64-linux",
+    "builder": "/cvmfs/packages.redbeardlab.com/nix/store/h7qkq8vh4xnm0d3r23l08f10nqx2yylv-bootstrap-tools/bin/bash",
+    "args": [
+      "-e",
+      "/cvmfs/packages.redbeardlab.com/nix/store/hsh249gg9vw61kg2czbw53f66wshn95f-default-builder.sh"
+    ],
+    "env": {
+      "buildCommand": "mkdir -p $out/include\nln -sv /cvmfs/packages.redbeardlab.com/nix/store/b6qgg8bag7cn1yn4dnhn30svi1p3gzr3-glibc-2.27-dev/include/iconv.h $out/include\n",
+      "buildInputs": "",
+      "builder": "/cvmfs/packages.redbeardlab.com/nix/store/h7qkq8vh4xnm0d3r23l08f10nqx2yylv-bootstrap-tools/bin/bash",
+      "configureFlags": "",
+      "depsBuildBuild": "",
+      "depsBuildBuildPropagated": "",
+      "depsBuildTarget": "",
+      "depsBuildTargetPropagated": "",
+      "depsHostHost": "",
+      "depsHostHostPropagated": "",
+      "depsTargetTarget": "",
+      "depsTargetTargetPropagated": "",
+      "doCheck": "",
+      "doInstallCheck": "",
+      "name": "glibc-iconv-2.27",
+      "nativeBuildInputs": "",
+      "out": "/cvmfs/packages.redbeardlab.com/nix/store/s4ngz2ldi99w6akynd2q8v9rw828xy61-glibc-iconv-2.27",
+      "outputs": "out",
+      "passAsFile": "buildCommand",
+      "propagatedBuildInputs": "",
+      "propagatedNativeBuildInputs": "",
+      "stdenv": "/cvmfs/packages.redbeardlab.com/nix/store/0af07q9zna7mdyqk0nkyhpmv27dn7yf9-bootstrap-stage4-stdenv-linux",
+      "strictDeps": "",
+      "system": "x86_64-linux"
+    }
+  }
+}
+$ nix-store -r /cvmfs/packages.redbeardlab.com/nix/store/fa010zi44ghgaksx32bzginmipplka82-glibc-iconv-2.27.drv
+these derivations will be built:
+  /cvmfs/packages.redbeardlab.com/nix/store/fa010zi44ghgaksx32bzginmipplka82-glibc-iconv-2.27.drv
+building '/cvmfs/packages.redbeardlab.com/nix/store/fa010zi44ghgaksx32bzginmipplka82-glibc-iconv-2.27.drv'...
+unpacking sources
+variable $src or $srcs should point to the source
+builder for '/cvmfs/packages.redbeardlab.com/nix/store/fa010zi44ghgaksx32bzginmipplka82-glibc-iconv-2.27.drv' failed with exit code 1
+error: build of '/cvmfs/packages.redbeardlab.com/nix/store/fa010zi44ghgaksx32bzginmipplka82-glibc-iconv-2.27.drv' failed
+
+```
+
+But I can't see anything wrong on it...
