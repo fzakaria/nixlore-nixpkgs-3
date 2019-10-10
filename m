@@ -1,68 +1,56 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] cachix: use separate bin output to prove it's useful
-Date: Thu, 10 Oct 2019 22:24:48 +0000
-Message-ID: <70938.patch.72ad1ebda9e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] nixos/nextcloud: fix escapings and ocm-provider
+Date: Thu, 10 Oct 2019 22:24:49 +0000
+Message-ID: <70938.patch.df8fa2c415df@nixpkgs.nixlore.dev>
 In-Reply-To: <70938@nixpkgs.nixlore.dev>
 References: <70938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70938/commits/72ad1ebda9e00d43897898c20e4d2ce66066c611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70938/commits/df8fa2c415dfe0f104d1acd4d533ab0666452692
 X-GitHub-Login: nixkoenner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Spares compilation time by not compiling the package twice.
-
-(cherry picked from commit b06201bf6f427f3316a53518b87606532a888e6f)
-Signed-off-by: Domen Kožar <domen@dev.si>
+(cherry picked from commit 415b92765351aa44a698c866c2eb5a3dd60c036c)
 ---
- pkgs/development/haskell-modules/configuration-nix.nix | 2 ++
- pkgs/development/tools/cachix/default.nix              | 7 +------
- pkgs/top-level/all-packages.nix                        | 6 +-----
- 3 files changed, 4 insertions(+), 11 deletions(-)
+ nixos/modules/services/web-apps/nextcloud.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 11cede5771a9..0a3f13e147bd 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -94,6 +94,8 @@ self: super: builtins.intersectAttrs super {
-   # Won't find it's header files without help.
-   sfml-audio = appendConfigureFlag super.sfml-audio "--extra-include-dirs=${pkgs.openal}/include/AL";
- 
-+  cachix = enableSeparateBinOutput super.cachix;
-+
-   hzk = overrideCabal super.hzk (drv: {
-     preConfigure = "sed -i -e /include-dirs/d hzk.cabal";
-     configureFlags =  "--extra-include-dirs=${pkgs.zookeeper_mt}/include/zookeeper";
-diff --git a/pkgs/development/tools/cachix/default.nix b/pkgs/development/tools/cachix/default.nix
-index 94527c8a4b50..a127fb137f67 100644
---- a/pkgs/development/tools/cachix/default.nix
-+++ b/pkgs/development/tools/cachix/default.nix
-@@ -1,8 +1,3 @@
- { haskellPackages, haskell }:
- 
--(haskellPackages.override {
--  overrides = self: super: {
--    cachix = haskell.lib.justStaticExecutables (super.callPackage ./cachix.nix {});
--    cachix-api = super.callPackage ./cachix-api.nix {};
--  };
--}).cachix
-+(haskell.lib.doDistribute haskellPackages.cachix).bin
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 62f31818f2b3..b143e4e70594 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9498,11 +9498,7 @@ in
- 
-   c-blosc = callPackage ../development/libraries/c-blosc { };
- 
--  cachix = (callPackage ../development/tools/cachix { }).overrideAttrs (drv: {
--    meta = drv.meta // {
--      hydraPlatforms = stdenv.lib.platforms.unix;
--    };
--  });
-+  cachix = callPackage ../development/tools/cachix { };
- 
-   capnproto = callPackage ../development/libraries/capnproto { };
- 
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index 498e3fdb23af..5ad241ace5c8 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -427,19 +427,19 @@ in {
+                 priority = 210;
+                 extraConfig = "return 301 $scheme://$host/remote.php/dav;";
+               };
+-              "~ ^/(?:build|tests|config|lib|3rdparty|templates|data)/" = {
++              "~ ^\\/(?:build|tests|config|lib|3rdparty|templates|data)\\/" = {
+                 priority = 300;
+                 extraConfig = "deny all;";
+               };
+-              "~ ^/(?:\\.|autotest|occ|issue|indie|db_|console)" = {
++              "~ ^\\/(?:\\.|autotest|occ|issue|indie|db_|console)" = {
+                 priority = 300;
+                 extraConfig = "deny all;";
+               };
+-              "~ ^/(?:index|remote|public|cron|core/ajax/update|status|ocs/v[12]|updater/.+|ocs-provider/.+)\\.php(?:$|/)" = {
++              "~ ^\\/(?:index|remote|public|cron|core/ajax\\/update|status|ocs\\/v[12]|updater\\/.+|ocs-provider\\/.+|ocm-provider\\/.+)\\.php(?:$|\\/)" = {
+                 priority = 500;
+                 extraConfig = ''
+                   include ${config.services.nginx.package}/conf/fastcgi.conf;
+-                  fastcgi_split_path_info ^(.+\.php)(/.*)$;
++                  fastcgi_split_path_info ^(.+\.php)(\\/.*)$;
+                   fastcgi_param PATH_INFO $fastcgi_path_info;
+                   fastcgi_param HTTPS ${if cfg.https then "on" else "off"};
+                   fastcgi_param modHeadersAvailable true;
+@@ -450,7 +450,7 @@ in {
+                   fastcgi_read_timeout 120s;
+                 '';
+               };
+-              "~ ^/(?:updater|ocs-provider|ocm-provider)(?:$|\/)".extraConfig = ''
++              "~ ^\\/(?:updater|ocs-provider|ocm-provider)(?:$|\\/)".extraConfig = ''
+                 try_files $uri/ =404;
+                 index index.php;
+               '';
