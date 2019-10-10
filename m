@@ -1,17 +1,19 @@
-From: "scalavision" <scalavision@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] truvari: init at 1.3.2
-Date: Thu, 10 Oct 2019 15:30:18 +0000
-Message-ID: <70877.c540642075@nixpkgs.nixlore.dev>
-In-Reply-To: <70877@nixpkgs.nixlore.dev>
-References: <70877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python.pkgs.tensorflow: 1.15.0 -> 2.0.0
+Date: Thu, 10 Oct 2019 15:46:09 +0000
+Message-ID: <70910.c540649090@nixpkgs.nixlore.dev>
+In-Reply-To: <70910@nixpkgs.nixlore.dev>
+References: <70910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70877#issuecomment-540642075
-X-GitHub-Login: scalavision
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70910#issuecomment-540649090
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ashgillman , thanks a lot for your help, finally I have been able to test this again locally, and now it works, also with this version of progressbar. Do you have any idea why the metaCheck is failing? I also get this failure in my other PR: 
+> A lot of users cannot switch to TF 2.0's compat mode.
 
-https://github.com/NixOS/nixpkgs/pull/70871
+Why is that? If I understand the release notes correctly (I haven't tested this yet) you should be able to just set the environment variable `TF2_BEVHAVIOR=0` and have it act like tf1.
+
+Keeping multiple versions with python is not simple, since the python interpreter will not be able to deal with different versions. Also there would need to be duplicates for all reverse deps etc.
