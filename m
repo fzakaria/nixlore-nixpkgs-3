@@ -1,31 +1,47 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bazel does not read /etc/bazelrc
-Date: Thu, 10 Oct 2019 13:37:04 +0000
-Message-ID: <70911.c540586133@nixpkgs.nixlore.dev>
-In-Reply-To: <70911@nixpkgs.nixlore.dev>
-References: <70911@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] diceware: add missing 'setuptools' to propagatedBuildInputs
+Date: Thu, 10 Oct 2019 13:46:13 +0000
+Message-ID: <70912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70911#issuecomment-540586133
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70912
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll be in favour of keeping support for all paths specified in the documentation - having a system-wide `/etc/bazel.bazelrc` is something people might want to make use of, so we shouldn't take away that possibility.
+(cherry picked from commit f641fca688c8be93bcb1c0f54920ce16e9b0e631)
 
-We currently set the following options in bazelrc:
+###### Motivation for this change
+
+Currently fails with:
 ```
-      build --distdir=${distDir}
-      fetch --distdir=${distDir}
-      build --copt="$(echo $NIX_CFLAGS_COMPILE | sed -e 's/ /" --copt="/g')"
-      build --host_copt="$(echo $NIX_CFLAGS_COMPILE | sed -e 's/ /" --host_copt="/g')"
-      build --linkopt="-Wl,$(echo $NIX_LDFLAGS | sed -e 's/ /" --linkopt="-Wl,/g')"
-      build --host_linkopt="-Wl,$(echo $NIX_LDFLAGS | sed -e 's/ /" --host_linkopt="-Wl,/g')"
-      build --host_javabase='@local_jdk//:jdk'
-      build --host_java_toolchain='${javaToolchain}'
+[grahamc@Petunia:~]$ nix-shell -p diceware --run diceware
+Traceback (most recent call last):
+  File "/nix/store/izqgibxvwydd4yg29p2hym1zsfq4sxfy-diceware-0.9.6/bin/.diceware-wrapped", line 7, in <module>
+    from diceware import main
+  File "/nix/store/izqgibxvwydd4yg29p2hym1zsfq4sxfy-diceware-0.9.6/lib/python2.7/site-packages/diceware/__init__.py", line 19, in <module>
+    import pkg_resources
+ImportError: No module named pkg_resources
 ```
+###### Things done
 
-We should either patch these as defaults into nixos, or introduce reading from a distro-provided location (should be coordinated with bazel upstream).
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I think adding a wrapper is a bit too much for all these options.
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70912
+base-commit: 9bbad4c6254513fa62684da57886c4f988a92092
