@@ -1,27 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x11spice: init at 2019-08-20
-Date: Thu, 10 Oct 2019 16:17:13 +0000
-Message-ID: <69887.rc333613354@nixpkgs.nixlore.dev>
-In-Reply-To: <69887.rc331703366@nixpkgs.nixlore.dev>
-References: <69887@nixpkgs.nixlore.dev> <69887.rc331703366@nixpkgs.nixlore.dev>
+Subject: Re: CUPS Printers not found in GTK applications
+Date: Thu, 10 Oct 2019 18:17:35 +0000
+Message-ID: <69559.c540709035@nixpkgs.nixlore.dev>
+In-Reply-To: <69559@nixpkgs.nixlore.dev>
+References: <69559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69887#discussion_r333613354
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69559#issuecomment-540709035
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/x11spice/default.nix b/pkgs/tools/X11/x11spice/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  version = "2019-08-20";
-> +
-> +  src = fetchFromGitLab {
-> +    domain = "gitlab.freedesktop.org";
-> +    owner  = "spice";
-> +    repo   = "x11spice";
-> +    rev    = "51d2a8ba3813469264959bb3ba2fc6fe08097be6";
-> +    sha256 = "0va5ix14vnqch59gq8wvrhw6q0w0n27sy70xx5kvfj2cl0h1xpg8";
-
-Done.
+@wkral this issue bothers me sincerely. I have a strong suspicion this has to do something with dbus, as @matthewbauer has suggested. I'd be glad to compare our configurations - from `/etc/nixos/configuration.nix` up to your `.xinitrc` and general environment. Would you be willing to chat on IRC / Riot / Keybase?
