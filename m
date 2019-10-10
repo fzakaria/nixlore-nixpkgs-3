@@ -1,37 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "woopla" <woopla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aioinflux: init at 0.9.0
-Date: Thu, 10 Oct 2019 17:01:59 +0000
-Message-ID: <70840.rc333633365@nixpkgs.nixlore.dev>
-In-Reply-To: <70840.rc333272475@nixpkgs.nixlore.dev>
-References: <70840@nixpkgs.nixlore.dev> <70840.rc333272475@nixpkgs.nixlore.dev>
+Subject: Re: glibc-iconv does not build using a custom store location
+Date: Thu, 10 Oct 2019 17:06:18 +0000
+Message-ID: <70856.c540681407@nixpkgs.nixlore.dev>
+In-Reply-To: <70856@nixpkgs.nixlore.dev>
+References: <70856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70840#discussion_r333633365
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70856#issuecomment-540681407
+X-GitHub-Login: woopla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aioinflux/default.nix b/pkgs/development/python-modules/aioinflux/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +# , lz4
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "aioinflux";
-> +  version = "0.9.0";
-> +
-> +  disabled = !(pythonAtLeast "3.6");
+I was actually going to open an issue for the very same problem. I'm trying to deploy on RHEL6, with a non-standard location on NFS (_enterprise_, mmmkay? 😺 )
 
-no, for nixpkgs, the commits should make sense when you cherry-pick them to another branch. We should consolidate as many package changes into their related commits.
-
-But, if you had one commit that fixed a build, and another that bumped it... then it might make sense to do 2 commits, but in this case as the first addition, it should all be rolled up into one.
-
-to append changes to the last commit:
-```
-# do changes ...
-git add pkgs/
-git commit --amend --no-edit
-git push <remote> <branch> --force
-```
+I'm also able to build everything up to that point, so it's not the build environment per se. I tried both the `nixpkgs-unstable` channel and the 19.03 pre-packaged archive, it stops at the exact same package, `glibc-iconv-2.27`, with the exact same error message. My `4hi2rfdj4vz8kdxak76bj8rihb403z5c-glibc-iconv-2.27.drv` file looks very similar to @siscia's
