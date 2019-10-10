@@ -1,39 +1,44 @@
-From: =?utf-8?q?Milan_P=C3=A4ssler?= <me@pbb.lc>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] gitea: 1.7.1 -> 1.7.3
-Date: Thu, 10 Oct 2019 22:25:00 +0000
-Message-ID: <70938.patch.602c2b40e7c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] gitea: 1.7.3 -> 1.7.5
+Date: Thu, 10 Oct 2019 22:25:01 +0000
+Message-ID: <70938.patch.ff9c6cb100b5@nixpkgs.nixlore.dev>
 In-Reply-To: <70938@nixpkgs.nixlore.dev>
 References: <70938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70938/commits/602c2b40e7c039e8de73accfb1a31f287bb4973b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70938/commits/ff9c6cb100b57992d9651bfcf53d4ba80679d0a0
 X-GitHub-Login: nixkoenner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1246a736b16816d4a323443adc0095e90b08fad6)
+Changelogs:
+https://github.com/go-gitea/gitea/releases/tag/v1.7.5
+https://github.com/go-gitea/gitea/releases/tag/v1.7.4
+(cherry picked from commit c94d027510c2c89828445acc8bbf594b6b2b637a)
 ---
- pkgs/applications/version-management/gitea/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/version-management/gitea/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
-index 366314490966..54b7272b0d43 100644
+index 54b7272b0d43..71a2e83d9875 100644
 --- a/pkgs/applications/version-management/gitea/default.nix
 +++ b/pkgs/applications/version-management/gitea/default.nix
-@@ -7,13 +7,13 @@ with stdenv.lib;
+@@ -6,14 +6,14 @@
+ with stdenv.lib;
  
  buildGoPackage rec {
-   name = "gitea-${version}";
--  version = "1.7.1";
-+  version = "1.7.3";
+-  name = "gitea-${version}";
+-  version = "1.7.3";
++  pname = "gitea";
++  version = "1.7.5";
  
    src = fetchFromGitHub {
      owner = "go-gitea";
      repo = "gitea";
      rev = "v${version}";
--    sha256 = "1r13l7h4146729lwif45bkzn36sgg6an0qbhgvj8w3zp035c00k3";
-+    sha256 = "0q33xn2l2ii8vd3hxr0f6ipk8mv2ahb3p8fzdzylhgg9w15snvsr";
+-    sha256 = "0q33xn2l2ii8vd3hxr0f6ipk8mv2ahb3p8fzdzylhgg9w15snvsr";
++    sha256 = "063rfb0jwxfq91cw7gp0achqsgi3dpj1pqfi7k5md67bhp2i2si3";
      # Required to generate the same checksum on MacOS due to unicode encoding differences
      # More information: https://github.com/NixOS/nixpkgs/pull/48128
      extraPostFetch = ''
