@@ -1,48 +1,35 @@
-From: "ThibaultLemaire" <ThibaultLemaire@users.noreply.github.com>
+From: "marenz2569" <marenz2569@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libtcod is missing a pkgconfig declaration
-Date: Thu, 10 Oct 2019 18:43:47 +0000
-Message-ID: <70926@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pySMART_smartx: init at 0.3.10
+Date: Thu, 10 Oct 2019 18:44:25 +0000
+Message-ID: <70927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70926
-X-GitHub-Login: ThibaultLemaire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70927
+X-GitHub-Login: marenz2569
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to use `pkg-config` to discover the `libtcod` library, but it doesn't pick up anything.
+###### Motivation for this change
 
-**To Reproduce**
-``` fish
-nix-shell -p pkg-config libtcod --run 'echo $PKG_CONFIG_PATH'
-```
+###### Things done
 
-**Expected behavior**
-``` fish
-❯ nix-shell -p pkg-config libtcod --run 'echo $PKG_CONFIG_PATH'
-/nix/store/7wa3n1p2vd9789jdw9f7l3szdqmgc8x9-libtcod-1.5.1/lib/pkgconfig
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.75, NixOS, 20.03pre194293.2436c27541b (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3`
- - channels(root): `"nixos-20.03pre194293.2436c27541b, home-manager, nur"`
- - channels(█████████): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+###### Notify maintainers
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
- - libtcod
-```
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/70926
+GitHub: https://github.com/NixOS/nixpkgs/pull/70927
+base-commit: 668a8aa81158e2e2cb331f5f634faaa173094440
