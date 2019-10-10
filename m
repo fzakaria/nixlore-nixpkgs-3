@@ -1,89 +1,106 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] qt5.qtwebengine: refactor more things to use patches instead of substituteInPlace
-Date: Thu, 10 Oct 2019 22:24:02 +0000
-Message-ID: <70938.patch.abbe01b4844f@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] qt59.qtwebengine: fix on darwin
+Date: Thu, 10 Oct 2019 22:24:03 +0000
+Message-ID: <70938.patch.ecca42f0a2f4@nixpkgs.nixlore.dev>
 In-Reply-To: <70938@nixpkgs.nixlore.dev>
 References: <70938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70938/commits/abbe01b4844f0c01423e0726fc4f63b6d1688126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70938/commits/ecca42f0a2f418076f82c1e400e697e75b0a57e4
 X-GitHub-Login: nixkoenner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qt59.qtwebengine doesn't need those fixes (probably since the recent
-minor version bump)
+This ports a patch that is already used in 5.11. Also one of the
+substituteInPlace call fails because a file doesn't exist.
 
-(cherry picked from commit ccd1bf610d50fa754bbb9b7467184de5cc1f67aa)
+(cherry picked from commit 0624deb5dfc8176db33cd44914e724ec801e756e)
 ---
- .../libraries/qt-5/5.11/default.nix           |  1 +
- .../5.11/qtwebengine-darwin-old-sdk.patch     | 21 +++++++++++++++++++
- .../libraries/qt-5/modules/qtwebengine.nix    | 14 -------------
- 3 files changed, 22 insertions(+), 14 deletions(-)
- create mode 100644 pkgs/development/libraries/qt-5/5.11/qtwebengine-darwin-old-sdk.patch
+ .../libraries/qt-5/5.9/default.nix            |  1 +
+ .../qt-5/5.9/qtwebengine-clang-fix.patch      | 38 +++++++++++++++++++
+ .../libraries/qt-5/modules/qtwebengine.nix    |  7 ++--
+ 3 files changed, 43 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/development/libraries/qt-5/5.9/qtwebengine-clang-fix.patch
 
-diff --git a/pkgs/development/libraries/qt-5/5.11/default.nix b/pkgs/development/libraries/qt-5/5.11/default.nix
-index 30197c04dfd0..daa5684a72e1 100644
---- a/pkgs/development/libraries/qt-5/5.11/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.11/default.nix
-@@ -67,6 +67,7 @@ let
-       ++ optionals stdenv.isDarwin [
-         ./qtwebengine-darwin-no-platform-check.patch
-         ./qtwebengine-darwin-sdk-10.10.patch
-+        ./qtwebengine-darwin-old-sdk.patch
-       ];
-     qtwebkit = [ ./qtwebkit.patch ]
-       ++ optionals stdenv.isDarwin [
-diff --git a/pkgs/development/libraries/qt-5/5.11/qtwebengine-darwin-old-sdk.patch b/pkgs/development/libraries/qt-5/5.11/qtwebengine-darwin-old-sdk.patch
+diff --git a/pkgs/development/libraries/qt-5/5.9/default.nix b/pkgs/development/libraries/qt-5/5.9/default.nix
+index 5f28a29dd60d..be84691e6c33 100644
+--- a/pkgs/development/libraries/qt-5/5.9/default.nix
++++ b/pkgs/development/libraries/qt-5/5.9/default.nix
+@@ -44,6 +44,7 @@ let
+     qtserialport = [ ./qtserialport.patch ];
+     qttools = [ ./qttools.patch ];
+     qtwebengine = [ ./qtwebengine-no-build-skip.patch ]
++      ++ optional stdenv.cc.isClang ./qtwebengine-clang-fix.patch
+       ++ optional stdenv.isDarwin ./qtwebengine-darwin-no-platform-check.patch;
+     qtwebkit = [ ./qtwebkit.patch ];
+     qtvirtualkeyboard = [
+diff --git a/pkgs/development/libraries/qt-5/5.9/qtwebengine-clang-fix.patch b/pkgs/development/libraries/qt-5/5.9/qtwebengine-clang-fix.patch
 new file mode 100644
-index 000000000000..b065c2211017
+index 000000000000..cf082cddd11a
 --- /dev/null
-+++ b/pkgs/development/libraries/qt-5/5.11/qtwebengine-darwin-old-sdk.patch
-@@ -0,0 +1,21 @@
-+diff --git a/src/3rdparty/chromium/third_party/webrtc/sdk/objc/Framework/Classes/Common/RTCFieldTrials.mm b/src/3rdparty/chromium/third_party/webrtc/sdk/objc/Framework/Classes/Common/RTCFieldTrials.mm
-+--- a/src/3rdparty/chromium/third_party/webrtc/sdk/objc/Framework/Classes/Common/RTCFieldTrials.mm
-++++ b/src/3rdparty/chromium/third_party/webrtc/sdk/objc/Framework/Classes/Common/RTCFieldTrials.mm
-+@@ -45,7 +45,7 @@ NSString *RTCFieldTrialTrendlineFilterValue(
-+   return [NSString stringWithFormat:format, windowSize, smoothingCoeff, thresholdGain];
++++ b/pkgs/development/libraries/qt-5/5.9/qtwebengine-clang-fix.patch
+@@ -0,0 +1,38 @@
++Fix a following build error:
++
++In file included from ../../3rdparty/chromium/device/bluetooth/bluetooth_remote_gatt_characteristic_mac.mm:7:
++In file included from ../../3rdparty/chromium/base/bind.h:8:
++../../3rdparty/chromium/base/bind_internal.h:214:31: error: cannot initialize a parameter of type 'NSError *' with an lvalue of type 'const long'
++    return (receiver.*method)(std::forward<RunArgs>(args)...);
++                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~
++../../3rdparty/chromium/base/bind_internal.h:285:20: note: in instantiation of function template specialization 'base::internal::FunctorTraits<void (device::BluetoothRemoteGat
++tCharacteristicMac::*)(NSError *), void>::Invoke<device::BluetoothRemoteGattCharacteristicMac *, const long &>' requested here
++    return Traits::Invoke(std::forward<Functor>(functor),
++                   ^
++../../3rdparty/chromium/base/bind_internal.h:361:43: note: in instantiation of function template specialization 'base::internal::InvokeHelper<false, void>::MakeItSo<void (devi
++ce::BluetoothRemoteGattCharacteristicMac::*const &)(NSError *), device::BluetoothRemoteGattCharacteristicMac *, const long &>' requested here
++    return InvokeHelper<is_weak_call, R>::MakeItSo(
++                                          ^
++../../3rdparty/chromium/base/bind_internal.h:339:12: note: in instantiation of function template specialization 'base::internal::Invoker<base::internal::BindState<void (device::BluetoothRemoteGattCharacteristicMac::*)(NSError *), base::internal::UnretainedWrapper<device::BluetoothRemoteGattCharacteristicMac>, long>, void ()>::RunImpl<void (device::BluetoothRemoteGattCharacteristicMac::*const &)(NSError *), const std::__1::tuple<base::internal::UnretainedWrapper<device::BluetoothRemoteGattCharacteristicMac>, long> &, 0, 1>' requested here
++    return RunImpl(storage->functor_,
++           ^
++../../3rdparty/chromium/base/bind.h:62:45: note: in instantiation of member function 'base::internal::Invoker<base::internal::BindState<void (device::BluetoothRemoteGattCharacteristicMac::*)(NSError *), base::internal::UnretainedWrapper<device::BluetoothRemoteGattCharacteristicMac>, long>, void ()>::Run' requested here
++  PolymorphicInvoke invoke_func = &Invoker::Run;
++                                            ^
++../../3rdparty/chromium/base/bind.h:77:10: note: in instantiation of function template specialization 'base::BindRepeating<void (device::BluetoothRemoteGattCharacteristicMac::*)(NSError *), base::internal::UnretainedWrapper<device::BluetoothRemoteGattCharacteristicMac>, long>' requested here
++  return BindRepeating(std::forward<Functor>(functor),
++         ^
++../../3rdparty/chromium/device/bluetooth/bluetooth_remote_gatt_characteristic_mac.mm:241:15: note: in instantiation of function template specialization 'base::Bind<void (device::BluetoothRemoteGattCharacteristicMac::*)(NSError *), base::internal::UnretainedWrapper<device::BluetoothRemoteGattCharacteristicMac>, long>' requested here
++        base::Bind(&BluetoothRemoteGattCharacteristicMac::DidWriteValue,
++
++--- a/src/3rdparty/chromium/device/bluetooth/bluetooth_remote_gatt_characteristic_mac.mm
+++++ b/src/3rdparty/chromium/device/bluetooth/bluetooth_remote_gatt_characteristic_mac.mm
++@@ -239,7 +239,7 @@ void BluetoothRemoteGattCharacteristicMac::WriteRemoteCharacteristic(
++     base::ThreadTaskRunnerHandle::Get()->PostTask(
++         FROM_HERE,
++         base::Bind(&BluetoothRemoteGattCharacteristicMac::DidWriteValue,
++-                   base::Unretained(this), nil));
+++                   base::Unretained(this), nullptr));
++   }
 + }
 + 
-+-void RTCInitFieldTrialDictionary(NSDictionary<NSString *, NSString *> *fieldTrials) {
-++void RTCInitFieldTrialDictionary(NSDictionary *fieldTrials) {
-+   if (!fieldTrials) {
-+     RTCLogWarning(@"No fieldTrials provided.");
-+     return;
-+diff --git a/src/3rdparty/chromium/third_party/webrtc/sdk/objc/Framework/Headers/WebRTC/RTCFieldTrials.h b/src/3rdparty/chromium/third_party/webrtc/sdk/objc/Framework/Headers/WebRTC/RTCFieldTrials.h
-+--- a/src/3rdparty/chromium/third_party/webrtc/sdk/objc/Framework/Headers/WebRTC/RTCFieldTrials.h
-++++ b/src/3rdparty/chromium/third_party/webrtc/sdk/objc/Framework/Headers/WebRTC/RTCFieldTrials.h
-+@@ -40,4 +40,4 @@ RTC_EXTERN NSString *RTCFieldTrialTrendlineFilterValue(
-+  *  Must be called before any other call into WebRTC. See:
-+  *  webrtc/system_wrappers/include/field_trial_default.h
-+  */
-+-RTC_EXTERN void RTCInitFieldTrialDictionary(NSDictionary<NSString *, NSString *> *fieldTrials);
-++RTC_EXTERN void RTCInitFieldTrialDictionary(NSDictionary *fieldTrials);
 diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
-index 35d7b2c09f66..f1fee7da48e6 100644
+index f1fee7da48e6..91b7acf43654 100644
 --- a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
 +++ b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
-@@ -70,20 +70,6 @@ qtModule {
+@@ -70,6 +70,10 @@ qtModule {
        substituteInPlace src/core/config/mac_osx.pri \
          --replace /usr ${stdenv.cc}
      ''
--    # TODO remove when new Apple SDK is in
--    + (if lib.versionOlder qtCompatVersion "5.11" then ''
--    substituteInPlace src/3rdparty/chromium/base/mac/foundation_util.mm \
--      --replace "NSArray<NSString*>*" "NSArray*"
--    substituteInPlace src/3rdparty/chromium/base/mac/sdk_forward_declarations.h \
--      --replace "NSDictionary<VNImageOption, id>*" "NSDictionary*" \
--      --replace "NSArray<VNRequest*>*" "NSArray*" \
--      --replace "typedef NSString* VNImageOption NS_STRING_ENUM" "typedef NSString* VNImageOption"
--    '' else ''
--    substituteInPlace src/3rdparty/chromium/third_party/webrtc/sdk/objc/Framework/Classes/Common/RTCFieldTrials.mm \
--      --replace "NSDictionary<NSString *, NSString *> *" "NSDictionary*"
--    substituteInPlace src/3rdparty/chromium/third_party/webrtc/sdk/objc/Framework/Headers/WebRTC/RTCFieldTrials.h \
--      --replace "NSDictionary<NSString *, NSString *> *" "NSDictionary*"
--    '')
++    + (optionalString (lib.versionAtLeast qtCompatVersion "5.11") ''
++      substituteInPlace src/3rdparty/chromium/third_party/crashpad/crashpad/util/BUILD.gn \
++        --replace '$sysroot/usr' "${darwin.xnu}"
++    '')
      + ''
  
      cat <<EOF > src/3rdparty/chromium/build/mac/find_sdk.py
+@@ -90,9 +94,6 @@ print('sdk_platform_path=""')
+ print('sdk_build="17B41"')
+ EOF
+ 
+-    substituteInPlace src/3rdparty/chromium/third_party/crashpad/crashpad/util/BUILD.gn \
+-      --replace '$sysroot/usr' "${darwin.xnu}"
+-
+     # Apple has some secret stuff they don't share with OpenBSM
+     substituteInPlace src/3rdparty/chromium/base/mac/mach_port_broker.mm \
+       --replace "audit_token_to_pid(msg.trailer.msgh_audit)" "msg.trailer.msgh_audit.val[5]"
