@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb-connector-c: fix socket path
-Date: Thu, 10 Oct 2019 11:35:05 +0000
-Message-ID: <70010.merged.1570707305@nixpkgs.nixlore.dev>
-In-Reply-To: <70010@nixpkgs.nixlore.dev>
-References: <70010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leftwm: 0.1.9 -> 0.1.10
+Date: Thu, 10 Oct 2019 11:35:34 +0000
+Message-ID: <69773.c540529603@nixpkgs.nixlore.dev>
+In-Reply-To: <69773@nixpkgs.nixlore.dev>
+References: <69773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70010
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69773#issuecomment-540529603
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8785965595f1fe320d9910b41fc22ce476ddc5d.
+@GrahamcOfBorg build leftwm
