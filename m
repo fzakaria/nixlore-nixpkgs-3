@@ -1,40 +1,42 @@
 From: "Vadim-Valdis Yudaev" <41125715+judaew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] default.nix update keybase 4.3.1 to 4.6.0
-Date: Thu, 10 Oct 2019 22:37:25 +0000
-Message-ID: <70940.patch.751e91de70e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gui.nix update keybase 4.3.1 to 4.6.0
+Date: Thu, 10 Oct 2019 22:37:26 +0000
+Message-ID: <70940.patch.080266fc7fa7@nixpkgs.nixlore.dev>
 In-Reply-To: <70940@nixpkgs.nixlore.dev>
 References: <70940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70940/commits/751e91de70e6b4b44281e8c0f1fa1156cfb23fbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70940/commits/080266fc7fa78e3b8811b31145c7b568b096b5bb
 X-GitHub-Login: judaew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/keybase/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/security/keybase/gui.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/security/keybase/default.nix b/pkgs/tools/security/keybase/default.nix
-index 1a2b06ea41f9..559ba0383bd8 100644
---- a/pkgs/tools/security/keybase/default.nix
-+++ b/pkgs/tools/security/keybase/default.nix
-@@ -5,7 +5,7 @@
+diff --git a/pkgs/tools/security/keybase/gui.nix b/pkgs/tools/security/keybase/gui.nix
+index 944e73dd46c5..aa4db75cef13 100644
+--- a/pkgs/tools/security/keybase/gui.nix
++++ b/pkgs/tools/security/keybase/gui.nix
+@@ -4,16 +4,16 @@
+ , runtimeShell, gsettings-desktop-schemas }:
  
- buildGoPackage rec {
-   pname = "keybase";
--  version = "4.3.1";
-+  version = "4.6.0";
+ let
+-  versionSuffix = "20190813132700.6f497ec371";
++  versionSuffix = "20191010154240.134c2d892b";
+ in
  
-   goPackagePath = "github.com/keybase/client";
-   subPackages = [ "go/keybase" ];
-@@ -16,7 +16,7 @@ buildGoPackage rec {
-     owner = "keybase";
-     repo = "client";
-     rev = "v${version}";
--    sha256 = "1743d7a7ix882yxz9pk230vdvdj46sbscqv4wqyhb0la2pl9jqdp";
-+    sha256 = "1aqj5s3vfji1zl7xdzphnsw3b8pnbg22n9rzdxkcdjf7via5wz2k";
+ stdenv.mkDerivation rec {
+   pname = "keybase-gui";
+-  version = "4.3.1"; # Find latest version from https://prerelease.keybase.io/deb/dists/stable/main/binary-amd64/Packages
++  version = "4.6.0"; # Find latest version from https://prerelease.keybase.io/deb/dists/stable/main/binary-amd64/Packages
+ 
+   src = fetchurl {
+     url = "https://s3.amazonaws.com/prerelease.keybase.io/linux_binaries/deb/keybase_${version + "-" + versionSuffix}_amd64.deb";
+-    sha256 = "1mbbfy1aijqr8209jjja6dm2nzw721qqw94839df047rcwnd38pg";
++    sha256 = "a25f0c676c00d306859d32e4dad7a23dd4955fa0b352be50c281081f2cf000ae";
    };
  
-   buildInputs = lib.optionals stdenv.isDarwin [ AVFoundation AudioToolbox ImageIO CoreMedia Foundation CoreGraphics MediaToolbox ];
+   nativeBuildInputs = [
