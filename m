@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firmware-linux-nonfree: 2019-08-15 -> 2019-09-23
-Date: Thu, 10 Oct 2019 14:13:55 +0000
-Message-ID: <70817.merged.1570716835@nixpkgs.nixlore.dev>
-In-Reply-To: <70817@nixpkgs.nixlore.dev>
-References: <70817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diceware: add missing 'setuptools' to propagatedBuildInputs
+Date: Thu, 10 Oct 2019 14:16:09 +0000
+Message-ID: <70912.merged.1570716969@nixpkgs.nixlore.dev>
+In-Reply-To: <70912@nixpkgs.nixlore.dev>
+References: <70912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70817
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70912
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f01ad3efdeb04f04a03a5442224b4f009d58a060.
+Merged into release-19.09 as 654a95b672b678ec528536fd89d4bea3d407eac0.
