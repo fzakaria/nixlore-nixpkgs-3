@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "rbrewer123" <rbrewer123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Scylladb: fix build under sandboxing
-Date: Thu, 10 Oct 2019 10:55:18 +0000
-Message-ID: <70576.c540515535@nixpkgs.nixlore.dev>
-In-Reply-To: <70576@nixpkgs.nixlore.dev>
-References: <70576@nixpkgs.nixlore.dev>
+Subject: Re: vixie cron email not accepted by gmail
+Date: Thu, 10 Oct 2019 11:29:11 +0000
+Message-ID: <70562.c540527265@nixpkgs.nixlore.dev>
+In-Reply-To: <70562@nixpkgs.nixlore.dev>
+References: <70562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70576#issuecomment-540515535
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70562#issuecomment-540527265
+X-GitHub-Login: rbrewer123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed yesterday and used de513680.  It would be possible to, say, use half of `--cores`, but such approaches seem relatively hacky.  2 GB seem still borderline-acceptable to me, as we have other builds eating a lot &ndash; when I started with Hydra's small nodes (`t4a` and `t4b`), I found that 8 GB was not enough for `--max-jobs 4 --cores 4` in our case and 12-16 seemed OK (with `/tmp/` _outside_ RAM, at least).
+@aanderse The nicest solution I've seen is that some crons support a `MAILFROM` environment variable, analogous to `MAILTO`, which is simply filled in as the `From:` email address. NixOS could expose a `mailfrom` attribute on cron similar to the existing `mailto` attribute.
+
+My patch above is sufficient but obviously not as flexible as `MAILFROM`.
