@@ -1,13 +1,13 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] plasma-chili: init at 0.5.5
-Date: Thu, 10 Oct 2019 12:31:45 +0000
-Message-ID: <70495.rc333491404@nixpkgs.nixlore.dev>
+Date: Thu, 10 Oct 2019 12:36:13 +0000
+Message-ID: <70495.rc333493318@nixpkgs.nixlore.dev>
 In-Reply-To: <70495.rc331787780@nixpkgs.nixlore.dev>
 References: <70495@nixpkgs.nixlore.dev> <70495.rc331787780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70495#discussion_r333491404
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70495#discussion_r333493318
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +
 
-Didn't have success with the `propagatedBuildInputs` since there seemed to be changes to the build process for qt. Settled for `propagatedUserEnvPkgs` on a local derivation.
+Or should it be using `qt.mkDerivation`? As is apparently now [the way](https://nixos.org/nixpkgs/manual/#sec-language-qt).
