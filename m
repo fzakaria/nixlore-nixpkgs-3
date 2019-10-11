@@ -1,25 +1,17 @@
-From: "courajs" <courajs@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nginx's enableACME fails because of ACMEv1 EOL
-Date: Fri, 11 Oct 2019 14:51:51 +0000
-Message-ID: <70966.c541097158@nixpkgs.nixlore.dev>
-In-Reply-To: <70966@nixpkgs.nixlore.dev>
-References: <70966@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] VM test closure checks
+Date: Fri, 11 Oct 2019 14:52:10 +0000
+Message-ID: <70981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70966#issuecomment-541097158
-X-GitHub-Login: courajs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70981
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-More information here: https://community.letsencrypt.org/t/end-of-life-plan-for-acmev1/88430/3
+This adds checks to ensure that the `config.system.build.toplevel` derivation of a VM does not have `-dev` outputs or `gcc` in its closure, and that the size of the closure is not unexpectedly high. (The default is 1 GiB, but this can be overriden per test.)
 
-This actually happened as part of a warning "brownout period"- they'll be disabling v1 account creation in November, and this is a tactic to get people to notice and upgrade. I was hit by this yesterday too. The brownout period should be over later today; you can check status here: https://letsencrypt.status.io
-
-Preferably this upgrade should happen by the 16th (five days from now), and it should really happen before November, as the feature will stop working for all new users and will be really confusing.
-
-New deployments will not be able to create the acme account or register domains after October 31, or during the October brownout period of 16th -18th.
-
-Anyone with a deployment will be able to provision certificates for new domains until June of 2020 on that same server (using the same ACME "account").
-
-Deployments + domains that have already provisioned a cert should be able to renew until June of 2021
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70981
+base-commit: 03423f467f904717a97a2677ce00e5b8927b8932
