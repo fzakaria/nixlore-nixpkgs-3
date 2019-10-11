@@ -1,15 +1,19 @@
-From: "BrianHicks" <BrianHicks@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update elm nodepackages
-Date: Fri, 11 Oct 2019 19:45:31 +0000
-Message-ID: <70962.c541199725@nixpkgs.nixlore.dev>
-In-Reply-To: <70962@nixpkgs.nixlore.dev>
-References: <70962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] system-config-printer: 1.5.11 -> 1.5.12
+Date: Fri, 11 Oct 2019 19:49:43 +0000
+Message-ID: <70931.r300894285@nixpkgs.nixlore.dev>
+In-Reply-To: <70931@nixpkgs.nixlore.dev>
+References: <70931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70962#issuecomment-541199725
-X-GitHub-Login: BrianHicks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70931#pullrequestreview-300894285
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-right, that's all ready to review then :)
+Changes requested.
+
+Can we update the `homepage` and document the source url change (in commit message)?
+And what purpose can adding packagekit support be in nixos? I'm not sure it looks like it needs it as a buildtime dependency 
+* https://github.com/OpenPrinting/system-config-printer/blob/4fd9952fe83757a8592d4e07848367930a4888db/ppdsloader.py#L216
