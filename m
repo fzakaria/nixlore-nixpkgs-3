@@ -1,22 +1,59 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.3.1 -> 1.4.0
-Date: Fri, 11 Oct 2019 16:27:58 +0000
-Message-ID: <70469.rc334074201@nixpkgs.nixlore.dev>
-In-Reply-To: <70469.rc334026096@nixpkgs.nixlore.dev>
-References: <70469@nixpkgs.nixlore.dev> <70469.rc334026096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gdm: start on tty7 possibly fixing reload switch
+Date: Fri, 11 Oct 2019 17:43:12 +0000
+Message-ID: <70357.c541158594@nixpkgs.nixlore.dev>
+In-Reply-To: <70357@nixpkgs.nixlore.dev>
+References: <70357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70469#discussion_r334074201
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70357#issuecomment-541158594
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/matrix-synapse.nix b/nixos/modules/services/misc/matrix-synapse.nix
-> @@ -562,6 +571,20 @@ in {
->            The list of identity servers trusted to verify third party identifiers by this server.
->          '';
->        };
-> +      account_threepid_delegates_email = mkOption {
+@hedning I can confirm, at least in my testing, this change fixes switching plainly and I believe by changing anything else.
+So maybe 3.34.1 made a difference here.
 
-(currently working on it btw).
+I've been testing with
+```
+
+{ pkgs, ... }: {
+  name = "gnome-gdm-switch";
+
+  nodes = rec {
+    machine = { nodes, ... }: {
+      imports = [ ./common.nix ];
+
+      environment.etc."other-system".source = nodes.other.config.system.build.toplevel;
+    };
+    other = { ... }: {
+      imports = [ ./common.nix ];
+      # Have some different options set to play with
+      # services.sysprof.enable = true;
+    };
+  };
+
+  testScript = {nodes, ...}: let
+    originalSystem = nodes.machine.config.system.build.toplevel;
+    otherSystem = nodes.other.config.system.build.toplevel;
+
+    # Ensures failures pass through using pipefail, otherwise failing to
+    # switch-to-configuration is hidden by the success of `tee`.
+    stderrRunner = pkgs.writeScript "stderr-runner" ''
+      #! ${pkgs.stdenv.shell}
+      set -e
+      set -o pipefail
+      exec env -i "$@" | tee /dev/stderr
+    '';
+  in ''
+    $machine->succeed("${stderrRunner} ${originalSystem}/bin/switch-to-configuration test");
+    $machine->succeed("${stderrRunner} ${otherSystem}/bin/switch-to-configuration test");
+  '';
+}
+```
+
+which is just copied from the switch test, and running `/etc/other-system/bin/switch-to-configuration` with the test interactively.
+
+It's really weird that just running the switch script with no changes before this causes an issue.
+Not sure where to pin-point the issue.
