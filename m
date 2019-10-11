@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Wacomtablet kcm
-Date: Fri, 11 Oct 2019 09:52:38 +0000
-Message-ID: <68836.merged.1570787558@nixpkgs.nixlore.dev>
-In-Reply-To: <68836@nixpkgs.nixlore.dev>
-References: <68836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/boot: Make sure interfaces are renamed in stage-1
+Date: Fri, 11 Oct 2019 11:22:28 +0000
+Message-ID: <68953.c541024227@nixpkgs.nixlore.dev>
+In-Reply-To: <68953@nixpkgs.nixlore.dev>
+References: <68953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68836
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68953#issuecomment-541024227
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b6067f93e366d77a02ab74e3eebcd87c6c406ea.
+@fpletz has a branch lying around that is a better implementation of this one. We worked on it at All Systems Go.  @fpletz did you push this work somewhere?
