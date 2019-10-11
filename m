@@ -1,17 +1,39 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-studio: add new emulator dependencies
-Date: Fri, 11 Oct 2019 11:12:10 +0000
-Message-ID: <70857.c541021560@nixpkgs.nixlore.dev>
-In-Reply-To: <70857@nixpkgs.nixlore.dev>
-References: <70857@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [19.09] signal-desktop: 1.27.3 -> 1.27.4 (backport)
+Date: Fri, 11 Oct 2019 11:19:36 +0000
+Message-ID: <70963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70857#issuecomment-541021560
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70963
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+(cherry picked from commit 64a247a580d36f5a61ce19c319b586accf0b1f04)
+Reason: Avoid an expired (unusable) release in the stable release
+(Signal-Desktop releases expire after 90 days).
 
-https://discourse.nixos.org/t/android-studio-emulator-not-working/4316/2
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70963
+base-commit: ab5877bd2636c8a5e712a8532b4781e815545d5e
