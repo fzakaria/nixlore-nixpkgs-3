@@ -1,15 +1,15 @@
-From: "madhukar93" <madhukar93@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kazam on Linux throws error on first run
-Date: Thu, 10 Oct 2019 08:07:09 +0000
-Message-ID: <57660.c540451814@nixpkgs.nixlore.dev>
-In-Reply-To: <57660@nixpkgs.nixlore.dev>
-References: <57660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] mpd: 0.20.13 -> 0.21.16
+Date: Fri, 11 Oct 2019 13:13:14 +0000
+Message-ID: <57608.c541059125@nixpkgs.nixlore.dev>
+In-Reply-To: <57608@nixpkgs.nixlore.dev>
+References: <57608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57660#issuecomment-540451814
-X-GitHub-Login: madhukar93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57608#issuecomment-541059125
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm still getting this on the latest unstable channel, does not seem fixed
+I've rebased @rycee's `mpd-0.21` branch to master and tested with MPD configured as a module and it works fine. It had to do an update to my music library and it took a while but besides the upgrade was clean. I think `nixos-unstable` users will handle this.
