@@ -1,15 +1,19 @@
-From: "lambda-11235" <lambda-11235@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taisei: init at 1.3
-Date: Thu, 10 Oct 2019 02:02:11 +0000
-Message-ID: <66003.c540293307@nixpkgs.nixlore.dev>
-In-Reply-To: <66003@nixpkgs.nixlore.dev>
-References: <66003@nixpkgs.nixlore.dev>
+Subject: Re: CVE-2019-9848: libreoffice
+Date: Fri, 11 Oct 2019 19:04:46 +0000
+Message-ID: <65684.c541186991@nixpkgs.nixlore.dev>
+In-Reply-To: <65684@nixpkgs.nixlore.dev>
+References: <65684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66003#issuecomment-540293307
-X-GitHub-Login: lambda-11235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65684#issuecomment-541186991
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1.3.1 is out, but https://github.com/NixOS/nixpkgs/pull/68767 must be dealt with before it can be made to compile.
+What's the status of this?
+
+`libreoffice-fresh` is at 6.3.0.4 in 19.09 by now, `libreoffice` at 6.2.6.2.
+
+According to https://nvd.nist.gov/vuln/detail/CVE-2019-9848, upgrading to 6.2.5 should be enough, but we might want to bump `libreoffice` to a 6.3.x just to be sure.
