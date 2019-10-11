@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python37Packages.starlette: 0.12.4 -> 0.12.7
-Date: Fri, 11 Oct 2019 09:59:36 +0000
-Message-ID: <67092.merged.1570787976@nixpkgs.nixlore.dev>
-In-Reply-To: <67092@nixpkgs.nixlore.dev>
-References: <67092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Pivx wallet pivx: 3.2.0 -> 3.4.0
+Date: Fri, 11 Oct 2019 13:26:53 +0000
+Message-ID: <67412.c541064042@nixpkgs.nixlore.dev>
+In-Reply-To: <67412@nixpkgs.nixlore.dev>
+References: <67412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67092
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67412#issuecomment-541064042
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52dd64fb575525a611ffcab6cad352e9f32031a5.
+tested with nix-review, started pivx-qt and clicked around a little bit, everything looked fine
