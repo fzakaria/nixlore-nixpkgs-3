@@ -1,23 +1,35 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.bigstringaf:_0.3.0_=E2=86=92_0.6.?= =?utf-8?q?0?=
-Date: Fri, 11 Oct 2019 20:01:07 +0000
-Message-ID: <70955.rc334153783@nixpkgs.nixlore.dev>
-In-Reply-To: <70955.patch.d206931bfe88@nixpkgs.nixlore.dev>
-References: <70955@nixpkgs.nixlore.dev> <70955.patch.d206931bfe88@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vivaldi: fix build on latest snapshot
+Date: Fri, 11 Oct 2019 20:01:31 +0000
+Message-ID: <70989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70955#discussion_r334153783
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70989
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/httpaf/default.nix b/pkgs/development/ocaml-modules/httpaf/default.nix
-> @@ -11,14 +11,14 @@ buildDunePackage rec {
->      sha256 = "0i2r004ihj00hd97475y8nhjqjln58xx087zcjl0dfp0n7q80517";
->    };
->  
-> -  buildInputs = [ alcotest ];
-> +  buildInputs = lib.optional doCheck alcotest;
+###### Motivation for this change
 
-put into checkInputs? also avoids having alcotest in the closure.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @otwieracz @nequissimus
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70989
+base-commit: b6237fb589b564a3461c845b2b5c820f5d2d80c2
