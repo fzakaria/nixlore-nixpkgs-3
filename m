@@ -1,57 +1,68 @@
-From: "karolchmist" <karolchmist@users.noreply.github.com>
+From: "Karol Chmist" <karol@chmist.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] devilutionx: unstable-2019-07-28 -> 0.5.0
-Date: Fri, 11 Oct 2019 12:05:14 +0000
-Message-ID: <70971@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] devilutionx: unstable-2019-07-28 -> 0.5.0
+Date: Fri, 11 Oct 2019 12:05:15 +0000
+Message-ID: <70971.patch.334c821f866b@nixpkgs.nixlore.dev>
+In-Reply-To: <70971@nixpkgs.nixlore.dev>
+References: <70971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70971/commits/334c821f866b88f763f9b458a971e081cb14be74
 X-GitHub-Login: karolchmist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-DevilutionX 0.5.0 release:
-https://github.com/diasurgical/devilutionX/releases/tag/0.5.0
-
-Based on Devilution 0.10.0
-
-Features
-- Sound is now accurate to the original
-- All in-game issues fixed
-- Delete hero, inline dialogs and scrollbars are now implemented
-- Screenshots now have different names
-- Multiple simultaneous dialogs fixed
-- All builds are now 64bit (except for Windows and Raspberry Pi)
-- Memory leaks and crashes fixed
-- All keys are now mapped
-- UI text now has correct shadows
-- Much lower CPU usage
-
-Known issues
-- Error dialogs not implemented in main UI
-- The game must restart after hosting multiplayer
-
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @karolchmist  (myself :P )
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70971
-base-commit: a97259b067fdbb6fa7af68f58b20c4210e10bcdf
+ pkgs/games/devilutionx/default.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/games/devilutionx/default.nix b/pkgs/games/devilutionx/default.nix
+index 117ebcc1ac18..d20ad96764c3 100644
+--- a/pkgs/games/devilutionx/default.nix
++++ b/pkgs/games/devilutionx/default.nix
+@@ -1,28 +1,30 @@
+ { stdenv, fetchFromGitHub, cmake, SDL2, SDL2_mixer, SDL2_ttf, libsodium, pkg-config }:
+-stdenv.mkDerivation {
+-  version = "unstable-2019-07-28";
++stdenv.mkDerivation rec {
++  version = "0.5.0";
+   pname = "devilutionx";
+ 
+   src = fetchFromGitHub {
+     owner = "diasurgical";
+     repo = "devilutionX";
+-    rev = "b2f358874705598ec139f290b21e340c73d250f6";
+-    sha256 = "0s812km118qq5pzlzvzfndvag0mp6yzvm69ykc97frdiq608zw4f";
++    rev = version;
++    sha256 = "010hxj129zmsynvizk89vm2y29dcxsfi585czh3f03wfr38rxa6b";
+   };
+ 
+   NIX_CFLAGS_COMPILE = "-I${SDL2_ttf}/include/SDL2";
+ 
+-  # compilation will fail due to -Werror=format-security
+-  hardeningDisable = [ "format" ];
+-
+   nativeBuildInputs = [ pkg-config cmake ];
+   buildInputs = [ libsodium SDL2 SDL2_mixer SDL2_ttf ];
+ 
+   installPhase = ''
+     runHook preInstall
+ 
++  '' + (if stdenv.isDarwin then ''
++    mkdir -p $out/Applications
++    mv devilutionx.app $out/Applications
++  '' else ''
+     mkdir -p $out/bin
+     cp devilutionx $out/bin
++  '') + ''
+ 
+     runHook postInstall
+   '';
+@@ -30,6 +32,7 @@ stdenv.mkDerivation {
+   meta = with stdenv.lib; {
+     homepage = "https://github.com/diasurgical/devilutionX";
+     description = "Diablo build for modern operating systems";
++    longDescription = "To make it work, it is necessary to put diabdat.mpq file in ~/.local/share/diasurgical/devilution";
+     license = licenses.unlicense;
+     maintainers = [ maintainers.karolchmist ];
+     platforms = platforms.linux ++ platforms.darwin ++ platforms.windows;
