@@ -1,30 +1,65 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "twhitehead" <twhitehead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pwntools: init at unstable-2019-10-09
-Date: Fri, 11 Oct 2019 18:46:33 +0000
-Message-ID: <70982.rc334127826@nixpkgs.nixlore.dev>
-In-Reply-To: <70982.rc334096062@nixpkgs.nixlore.dev>
-References: <70982@nixpkgs.nixlore.dev> <70982.rc334096062@nixpkgs.nixlore.dev>
+Subject: spyder exec python processes which don't inherit the python path
+Date: Fri, 11 Oct 2019 18:46:54 +0000
+Message-ID: <70986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70982#discussion_r334127826
-X-GitHub-Login: Pamplemousse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70986
+X-GitHub-Login: twhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pwntools/python3.nix b/pkgs/development/python-modules/pwntools/python3.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    sha256 = "130qar90i0vl3s1yqahf3m31mlsmbgj1lnqhdmncwyzhjzbp0x33";
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +		Mako packaging pysocks pygments ROPGadget capstone paramiko pip psutil pyelftools pyserial dateutil requests sortedcontainers tox unicorn intervaltree
-> +	];
-> +
-> +  doCheck = false; # no unit tests for the package
+**Describe the bug**
 
-*c.f.* [powtools/TESTING.md#test-suite](https://github.com/Gallopsled/pwntools/blob/dev3/TESTING.md#test-suite)
+Spyder is unable to start IPython console because it cannot find the `spyder_kernel` module.
 
-They say they have unit tests, but still require a complete environment (with user creation) to run the tests...
-Smells like heavy integration tests.
+The exact error message is
+
+```
+/nix/store/...‑python3𔂭.7.4/bin/python3.7: Error while finding module specification for 'spyder_kernels.console' (ModuleNotFoundError: No module named 'spyder_kernels')
+```
+
+Digging into this reveals the issue is that the python module path for spyder3 is set by the injection of some python specific code at the start of it
+
+```
+import sys
+import site
+import functools
+sys.argv[0] = '/nix/store/...-spyder-3.3.3/bin/spyder3'
+functools.reduce(lambda k, p: site.addsitedir(p, k), [...big long list of paths...], site._init_pathinfo())
+```
+
+Paths set this way are not inherited by the python processes that the spyder3 program executes python process. Specifically, `strace -o log -ff -s 4096 spyder3` reveals
+
+```
+execve("/nix/store/...-python3-3.7.4/bin/python3.7", ["/nix/store/...-python3-3.7.4/bin/python3.7", "-m", "spyder_kernels.console", "-f", "/run/user/1000/jupyter/kernel-5a6e5c644048.json"], 0x4b2f4b0 /* 104 vars */) = 0
+```
+
+**To Reproduce**
+
+```
+$ nix run nixpkgs.spyder
+$ spyder3
+```
+
+The IPython console window will come up with a bright red box with the error message
+
+```
+/nix/store/...‑python3𔂭.7.4/bin/python3.7: Error while finding module specification for 'spyder_kernels.console' (ModuleNotFoundError: No module named 'spyder_kernels')
+```
+
+
+**Metadata**
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.69, NixOS, 19.03.173408.bd6ba87381e (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(root): `"nixos-19.03.173408.bd6ba87381e, unstable-19.09pre182724.3674ff05ecd"`
+ - channels(tyson): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/70986
