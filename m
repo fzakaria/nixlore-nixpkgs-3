@@ -1,72 +1,67 @@
 From: "scalavision" <scalavision@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pythonPackages.pybigwig: init at 0.3.17
-Date: Fri, 11 Oct 2019 21:17:20 +0000
-Message-ID: <70995.patch.97d4cd148729@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] pythonPackages.deeptoolsIntervals: init at 0.1.9
+Date: Fri, 11 Oct 2019 21:17:21 +0000
+Message-ID: <70995.patch.3ba856b5f866@nixpkgs.nixlore.dev>
 In-Reply-To: <70995@nixpkgs.nixlore.dev>
 References: <70995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70995/commits/97d4cd14872936e81491e016886282e343776ad8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70995/commits/3ba856b5f866c96a5a764b119e58960f5293c9ff
 X-GitHub-Login: scalavision
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pybigwig/default.nix       | 33 +++++++++++++++++++
+ .../deeptoolsintervals/default.nix            | 28 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/pybigwig/default.nix
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/deeptoolsintervals/default.nix
 
-diff --git a/pkgs/development/python-modules/pybigwig/default.nix b/pkgs/development/python-modules/pybigwig/default.nix
+diff --git a/pkgs/development/python-modules/deeptoolsintervals/default.nix b/pkgs/development/python-modules/deeptoolsintervals/default.nix
 new file mode 100644
-index 000000000000..be54a38cd996
+index 000000000000..eef8d51ae911
 --- /dev/null
-+++ b/pkgs/development/python-modules/pybigwig/default.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/development/python-modules/deeptoolsintervals/default.nix
+@@ -0,0 +1,28 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
 +, pytest
-+, numpy
 +, zlib
++, lzma
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyBigWig";
-+  version = "0.3.17";
++  pname = "deeptoolsintervals";
++  version = "0.1.9";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "157x6v48y299zm382krf1dw08fdxg95im8lnabhp5vc94s04zxj1";
++    sha256 = "1xnl80nblysj6dylj4683wgrfa425rkx4dp5k65hvwdns9pw753x";
 +  };
 +
-+  buildInputs = [ zlib ];
++  buildInputs = [ zlib lzma ];
 +
-+  checkInputs = [ numpy pytest ];
++  checkInputs = [ pytest ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/deeptools/pyBigWig";
-+    description = "File access to bigBed files, and read and write access to bigWig files";
-+    longDescription = ''
-+      A python extension, written in C, for quick access to bigBed files
-+      and access to and creation of bigWig files. This extension uses
-+      libBigWig for local and remote file access.
-+    '';
++    homepage = "https://deeptools.readthedocs.io/en/develop";
++    description = "Helper library for deeptools";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ scalavision ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e6e410f39011..e652066eeff1 100644
+index e652066eeff1..5bb4b206f865 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4412,6 +4412,8 @@ in {
+@@ -521,6 +521,8 @@ in {
  
-   pybfd = callPackage ../development/python-modules/pybfd { };
+   deap = callPackage ../development/python-modules/deap { };
  
-+  pybigwig = callPackage ../development/python-modules/pybigwig { };
++  deeptoolsintervals = callPackage ../development/python-modules/deeptoolsintervals { };
 +
-   py2bit = callPackage ../development/python-modules/py2bit { };
+   dkimpy = callPackage ../development/python-modules/dkimpy { };
  
-   pyblock = callPackage ../development/python-modules/pyblock { };
+   dictionaries = callPackage ../development/python-modules/dictionaries { };
