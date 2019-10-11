@@ -1,15 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "BrianHicks" <BrianHicks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] babeld: name -> pname
-Date: Fri, 11 Oct 2019 19:37:35 +0000
-Message-ID: <70988.merged.1570822655@nixpkgs.nixlore.dev>
-In-Reply-To: <70988@nixpkgs.nixlore.dev>
-References: <70988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update elm nodepackages
+Date: Fri, 11 Oct 2019 19:38:27 +0000
+Message-ID: <70962.rc334146487@nixpkgs.nixlore.dev>
+In-Reply-To: <70962.rc333943649@nixpkgs.nixlore.dev>
+References: <70962@nixpkgs.nixlore.dev> <70962.rc333943649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70988
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70962#discussion_r334146487
+X-GitHub-Login: BrianHicks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0592798d55b272a7e2a7ceeccc61b7efa2e7055.
+> diff --git a/pkgs/development/compilers/elm/packages/node-packages.json b/pkgs/development/compilers/elm/packages/node-packages.json
+> @@ -1,10 +1,10 @@
+> [...]
+> +    { "elm-upgrade": "0.19.6" },
+>      { "elm-analyse": "0.16.3" },
+> -    "elm-live",
+> -    "elm-xref",
+> -    "@elm-tooling/elm-language-server"
+> +    { "elm-live": "4.0.1" },
+> +    { "elm-xref": "4.0.0" },
+> +    { "@elm-tooling/elm-language-server": "1.4.1" }
+
+I've built them all locally too—I'll squish it all down again and wildcard 'em. 😄
