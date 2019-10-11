@@ -1,28 +1,25 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] potrace: 1.15 -> 1.16
-Date: Fri, 11 Oct 2019 09:44:23 +0000
-Message-ID: <69748.r300577386@nixpkgs.nixlore.dev>
-In-Reply-To: <69748@nixpkgs.nixlore.dev>
-References: <69748@nixpkgs.nixlore.dev>
+Subject: Re: CUPS Printers not found in GTK applications
+Date: Fri, 11 Oct 2019 09:47:37 +0000
+Message-ID: <69559.c540996882@nixpkgs.nixlore.dev>
+In-Reply-To: <69559@nixpkgs.nixlore.dev>
+References: <69559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69748#pullrequestreview-300577386
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69559#issuecomment-540996882
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for the info.
 
-I can build most direct reverse-deps successfully:
+It seems that with either one of the following options:
 
-Result of `nix-review pr 69748` [1](https://github.com/Mic92/nix-review)
+- `services.xserver.updateDbusEnvironment`
+- `services.xserver.displayManager.startx.enable`
+- `services.xserver.desktopManager.plasma5.enable`
 
-  5 package were build:
-- emojione (asciidoc-full ,digikam5 ,enblend-enfuse ,python27Packages.rivet ,sagemath)
-  - inkscape (asciidoc-full ,digikam5 ,enblend-enfuse ,python27Packages.rivet ,sagemath)
-  - potrace (asciidoc-full ,digikam5 ,enblend-enfuse ,python27Packages.rivet ,sagemath)
-  - texlive.combined.scheme-minimal (asciidoc-full ,digikam5 ,enblend-enfuse ,python27Packages.rivet ,sagemath)
-  - twemoji-color-font (asciidoc-full ,digikam5 ,enblend-enfuse ,python27Packages.rivet ,sagemath)
+set or unset, We get the same behavior of `$DBUS_SESSION_BUS_ADDRESS`.
 
-Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
+@matthewbauer What is the value of  your `$DBUS_SESSION_BUS_ADDRESS`? In a bare tty and outside of it? Do you have anything set in your `.xinitrc`? What other settings do you use with `services.xserver`?
