@@ -1,27 +1,19 @@
 From: "scalavision" <scalavision@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] truvari: init at 1.3.2
-Date: Fri, 11 Oct 2019 20:14:26 +0000
-Message-ID: <70877.rc334157983@nixpkgs.nixlore.dev>
-In-Reply-To: <70877.rc333813503@nixpkgs.nixlore.dev>
-References: <70877@nixpkgs.nixlore.dev> <70877.rc333813503@nixpkgs.nixlore.dev>
+Date: Fri, 11 Oct 2019 20:17:27 +0000
+Message-ID: <70877.c541209459@nixpkgs.nixlore.dev>
+In-Reply-To: <70877@nixpkgs.nixlore.dev>
+References: <70877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70877#discussion_r334157983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70877#issuecomment-541209459
 X-GitHub-Login: scalavision
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyvcf/default.nix b/pkgs/development/python-modules/pyvcf/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +buildPythonPackage rec {
-> +
-> +  pname = "PyVCF";
-> +  version = "0.6.8";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    extension = "tar.gz";
+It was not possible to track what version of pyvcf on pypi matched the github repo, because there where no releases after 0.6.0. I've checked out from the last commit. From what I could see, the last changes are only test enhancements and bug fixes. I've tested truvari locally and it works.
 
-Thanks, I didn't know that. Removed it.
+Thanks a lot for helping out! I have learned a lot from this :-)
+
+edit: I also added Spiral Genetics (the maker of the tool) to the long description in meta.
