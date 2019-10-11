@@ -1,46 +1,35 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.asyncpg: 0.18.3 -> 0.19.0
-Date: Fri, 11 Oct 2019 20:01:47 +0000
-Message-ID: <70990.patch.c1af5f36f603@nixpkgs.nixlore.dev>
-In-Reply-To: <70990@nixpkgs.nixlore.dev>
-References: <70990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscodium: 1.38.1 -> 1.39.1
+Date: Fri, 11 Oct 2019 20:02:01 +0000
+Message-ID: <70991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70990/commits/c1af5f36f603fdbe58cbb70912d904dbe1e61fe2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70991
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/asyncpg/default.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/asyncpg/default.nix b/pkgs/development/python-modules/asyncpg/default.nix
-index 6722d3ee0fd6..8bcfb2d84a28 100644
---- a/pkgs/development/python-modules/asyncpg/default.nix
-+++ b/pkgs/development/python-modules/asyncpg/default.nix
-@@ -3,21 +3,14 @@
- 
- buildPythonPackage rec {
-   pname = "asyncpg";
--  version = "0.18.3";
-+  version = "0.19.0";
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0rrch478ww6ipmh3617sb2jzwsq4w7pjcck869p35zb0mk5fr9aq";
-+    sha256 = "0sp3m6sgw83rhvg87y78lhk4xxx58ffzyf9rsq5f1a7b8azbnlxj";
-   };
- 
--  patches = [
--    (fetchpatch {
--      url = "https://github.com/MagicStack/asyncpg/commit/aaeb7076e5acb045880b46155014c0640624797e.patch";
--      sha256 = "0l420cmk7469wgb1xq2rxinvja1f2brb5cm4smj2s2wqgymbrf6h";
--    })
--  ];
--
-   checkInputs = [
-     uvloop
-     postgresql
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70991
+base-commit: b6237fb589b564a3461c845b2b5c820f5d2d80c2
