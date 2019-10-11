@@ -1,42 +1,33 @@
-From: "multun" <multun@users.noreply.github.com>
+From: "BrianHicks" <BrianHicks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nginx's enableACME fails because of ACMEv1 EOL
-Date: Fri, 11 Oct 2019 11:29:55 +0000
-Message-ID: <70966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update elm nodepackages
+Date: Fri, 11 Oct 2019 11:31:10 +0000
+Message-ID: <70962.rc333946924@nixpkgs.nixlore.dev>
+In-Reply-To: <70962.rc333943649@nixpkgs.nixlore.dev>
+References: <70962@nixpkgs.nixlore.dev> <70962.rc333943649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70966
-X-GitHub-Login: multun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70962#discussion_r333946924
+X-GitHub-Login: BrianHicks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When enabling a new ACME site:
+> diff --git a/pkgs/development/compilers/elm/packages/node-packages.json b/pkgs/development/compilers/elm/packages/node-packages.json
+> @@ -1,10 +1,10 @@
+> [...]
+> +    { "elm-upgrade": "0.19.6" },
+>      { "elm-analyse": "0.16.3" },
+> -    "elm-live",
+> -    "elm-xref",
+> -    "@elm-tooling/elm-language-server"
+> +    { "elm-live": "4.0.1" },
+> +    { "elm-xref": "4.0.0" },
+> +    { "@elm-tooling/elm-language-server": "1.4.1" }
 
-```
-{
-  "type": "urn:acme:error:unauthorized",
-  "detail": "Account creation on ACMEv1 is disabled. Please upgrade your ACME client to a version that supports ACMEv2 / RFC 8555. See https://community.letsencrypt.org/t/end-of-life-plan-for-acmev1/88430 for details.",
-  "status": 403
-}
-```
+from the commit message:
 
-I *think* it would be fixed by an upgrade of simp_le
+> I'm trying to upgrade a single Elm package version and can't without
+> doing all of them. This pins the sources in NPM. Not perfect, but a
+> start.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. add a new acme domain
-2. nixos-rebuild switch
-
-**Metadata**
-Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: nginx
-# a list of nixos modules affected by the problem
-module: nginx
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/70966
+Is there a better way? I couldn't figure out which upgrades to npm deps were necessary for which upgrade and this is the only way I could figure out to separate them.
