@@ -1,42 +1,26 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscodium: 1.38.1 -> 1.39.1
-Date: Fri, 11 Oct 2019 20:02:02 +0000
-Message-ID: <70991.patch.340b252d4b67@nixpkgs.nixlore.dev>
-In-Reply-To: <70991@nixpkgs.nixlore.dev>
-References: <70991@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.bigstringaf:_0.3.0_=E2=86=92_0.6.?= =?utf-8?q?0?=
+Date: Fri, 11 Oct 2019 20:03:37 +0000
+Message-ID: <70955.rc334154586@nixpkgs.nixlore.dev>
+In-Reply-To: <70955.patch.d206931bfe88@nixpkgs.nixlore.dev>
+References: <70955@nixpkgs.nixlore.dev> <70955.patch.d206931bfe88@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70991/commits/340b252d4b67572ccece3641e09235bd4fa1a374
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70955#discussion_r334154586
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/vscodium.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/ocaml-modules/httpaf/default.nix b/pkgs/development/ocaml-modules/httpaf/default.nix
+> @@ -11,14 +11,14 @@ buildDunePackage rec {
+>      sha256 = "0i2r004ihj00hd97475y8nhjqjln58xx087zcjl0dfp0n7q80517";
+>    };
+>  
+> -  buildInputs = [ alcotest ];
+> +  buildInputs = lib.optional doCheck alcotest;
+>    propagatedBuildInputs = [ angstrom faraday ];
+> -  doCheck = true;
+> +  doCheck = lib.versions.majorMinor ocaml.version != "4.07";
 
-diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
-index 3024ea107999..0f7c10558bd8 100644
---- a/pkgs/applications/editors/vscode/vscodium.nix
-+++ b/pkgs/applications/editors/vscode/vscodium.nix
-@@ -11,8 +11,8 @@ let
-   archive_fmt = if system == "x86_64-darwin" then "zip" else "tar.gz";
- 
-   sha256 = {
--    x86_64-linux = "15m7mfb8gmx3pwydc37blj0rxwgmkrnqfj6y79rpqlr2dg92gwlb";
--    x86_64-darwin = "080k4fnfa5ylmmya6zprgci3gld9mrbqsfnk53hgcny91ykl5xj5";
-+    x86_64-linux = "1vhrfz36ay67laa5159jcnxyl4prgm8v1mp6anv1s7bppazigg2n";
-+    x86_64-darwin = "0cxsl0qpk223khndfwwgxl8az4rz4ap657yrkvws9bh8k4vv473h";
-   }.${system};
- 
-   sourceRoot = {
-@@ -23,7 +23,7 @@ in
-   callPackage ./generic.nix rec {
-     inherit sourceRoot;
- 
--    version = "1.38.1";
-+    version = "1.39.1";
-     pname = "vscodium";
- 
-     executableName = "codium";
+don't you want to do a range check?
