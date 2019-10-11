@@ -1,51 +1,37 @@
-From: "wizzup" <wizzup@users.noreply.github.com>
+From: "xbreak" <xbreak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: haskell.packages.ghc844.Diff: build failed
-Date: Fri, 11 Oct 2019 10:47:52 +0000
-Message-ID: <70961@nixpkgs.nixlore.dev>
+Subject: Re: SSL peer certificate or SSH remote key was not OK (60)
+Date: Fri, 11 Oct 2019 10:51:02 +0000
+Message-ID: <70939.c541015879@nixpkgs.nixlore.dev>
+In-Reply-To: <70939@nixpkgs.nixlore.dev>
+References: <70939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70961
-X-GitHub-Login: wizzup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70939#issuecomment-541015879
+X-GitHub-Login: xbreak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-```
-$ nix-build '<nixpkgs>' -A haskell.packages.ghc844.Diff -I nixpkgs=https://github.com/NixOS/nixpkgs/tarball/master
-these derivations will be built:
-  /nix/store/kc94k53cnhd0mrzj5r6616br68caff1i-Diff-0.3.4.drv
+Thanks for that link. The initial problem in that thread was solved with this:
+> My initial guess is that NIX_SSL_CERT_FILE isn’t set properly in your shell. Did you make sure to create a new shell that sources the Nix profile setup, instead of just manipulating your PATH to include nix?
 
-.......
+Which didn't solve things for me.
 
-test/Test.hs:137:16: error:
-    • Couldn't match expected type ‘Double’ with actual type ‘Bool’
-    • In the first argument of ‘cover’, namely ‘(haskDiff == utilDiff)’
-      In the expression: cover (haskDiff == utilDiff) 90 "exact match"
-      In the expression:
-        cover (haskDiff == utilDiff) 90 "exact match"
-          $ classify
-              (haskDiff == utilDiff)
-              "exact match"
-              (div ((length haskDiff) * 100) (length utilDiff) < 110)
-    |
-137 |     in  cover (haskDiff == utilDiff) 90 "exact match" $
-    |                ^^^^^^^^^^^^^^^^^^^^
-
-builder for '/nix/store/kc94k53cnhd0mrzj5r6616br68caff1i-Diff-0.3.4.drv' failed with exit code 1
-error: build of '/nix/store/kc94k53cnhd0mrzj5r6616br68caff1i-Diff-0.3.4.drv' failed
-
-```
-My current workaround is `overrideCabal` with `doCheck = false` but this mean no binary cached, I have to rebuild lot's of haskell package dependencies (`hlint`, for example, take a very long time to build)
-
-Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.78, NixOS, 20.03pre-git (Markhor)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.1`
- - channels(root): `"nixos-20.03pre194293.2436c27541b"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
+I started a new login shell after installing nix and my environment seems ok:
+```sh
+$ echo $NIX_SSL_CERT_FILE
+/etc/ssl/certs/ca-bundle.crt
+$ SSL_CERT_DIR="" SSL_CERT_FILE="" /usr/bin/openssl s_client -CAfile $NIX_SSL_CERT_FILE -connect cache.nixos.org:443
+...
+SSL-Session:
+    Protocol  : TLSv1.2
+    Cipher    : ECDHE-RSA-AES128-GCM-SHA256
+    Session-ID: 42DC7AFC5AED14C286E7E3098E43758DB5C9D422D7EAF7A84258C174FADE5E03
+    Session-ID-ctx:
+    ...
+    Start Time: 1570787548
+    Timeout   : 300 (sec)
+    Verify return code: 0 (ok)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/70961
+```
+Without `-CAfile` the verification fails as expected.
