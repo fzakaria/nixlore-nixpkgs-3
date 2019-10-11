@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.avro: 1.9.0 -> 1.9.1
-Date: Fri, 11 Oct 2019 09:58:39 +0000
-Message-ID: <69452.merged.1570787919@nixpkgs.nixlore.dev>
-In-Reply-To: <69452@nixpkgs.nixlore.dev>
-References: <69452@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[wip]_wafHook:_don=E2=80=99t_depend_directly_on?= =?utf-8?q?_python?=
+Date: Fri, 11 Oct 2019 11:18:13 +0000
+Message-ID: <69310.c541023141@nixpkgs.nixlore.dev>
+In-Reply-To: <69310@nixpkgs.nixlore.dev>
+References: <69310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69452
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69310#issuecomment-541023141
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89aebb998baf9f2bd69de990485145bf49b7e186.
+what's the status of this ? I would like to convince ns-3 folks to try nix (they have lots of problem with the different dependency interactions that could be solved with nix) and this is kinda blocking.
