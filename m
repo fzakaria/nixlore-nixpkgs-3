@@ -1,16 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] systemd: add systemd-importd
-Date: Fri, 11 Oct 2019 09:48:30 +0000
-Message-ID: <70352.c540997168@nixpkgs.nixlore.dev>
-In-Reply-To: <70352@nixpkgs.nixlore.dev>
-References: <70352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.prompt_toolkit: 2.0.9 -> 2.0.10
+Date: Fri, 11 Oct 2019 10:02:19 +0000
+Message-ID: <70367.merged.1570788139@nixpkgs.nixlore.dev>
+In-Reply-To: <70367@nixpkgs.nixlore.dev>
+References: <70367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70352#issuecomment-540997168
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70367
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-isn't the gnupg build here build without guiSupport, so the x11 dependency would go away?
-also, can't we hide this feature behind an enable flag in the systemd derivation and people could enable it via an option?
+Merged into master as a06d98933eafeb39cf4bbd24ea7f6b18e96bd475.
