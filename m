@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "spiderbit" <spiderbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue for wrapQtAppsHook
-Date: Fri, 11 Oct 2019 13:59:42 +0000
-Message-ID: <65399.c541076520@nixpkgs.nixlore.dev>
-In-Reply-To: <65399@nixpkgs.nixlore.dev>
-References: <65399@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.cherrypy fails to build on 19.03
+Date: Fri, 11 Oct 2019 15:46:21 +0000
+Message-ID: <65333.c541117926@nixpkgs.nixlore.dev>
+In-Reply-To: <65333@nixpkgs.nixlore.dev>
+References: <65333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65399#issuecomment-541076520
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65333#issuecomment-541117926
+X-GitHub-Login: spiderbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there really no way we can do without a custom deriver? I mean, Qt in the end are "just" libraries, its not its own build system. I get there are issues, but, using custom derivers prevents composition.
+Bump here can't rebuild my server since 3 months because of this bug? Really nobody trying to solve this?
