@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bazel: 0.29.0 -> 1.0.0
-Date: Fri, 11 Oct 2019 20:57:42 +0000
-Message-ID: <69252.c541221596@nixpkgs.nixlore.dev>
-In-Reply-To: <69252@nixpkgs.nixlore.dev>
-References: <69252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solo-python: init at 0.0.15
+Date: Fri, 11 Oct 2019 20:58:40 +0000
+Message-ID: <69433.c541221873@nixpkgs.nixlore.dev>
+In-Reply-To: <69433@nixpkgs.nixlore.dev>
+References: <69433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69252#issuecomment-541221596
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69433#issuecomment-541221873
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened a follow-up issue for the broken MacOS tests in https://github.com/NixOS/nixpkgs/issues/70994.
+We had the 19.09 release, and 2 rounds of the bot updates, i think there's been ~2000 PRs in the past 2 weeks
