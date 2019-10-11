@@ -1,38 +1,37 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dovecot_pigeonhole: 0.5.7.2 -> 0.5.8
-Date: Fri, 11 Oct 2019 11:43:44 +0000
-Message-ID: <70968.patch.3641789e4282@nixpkgs.nixlore.dev>
-In-Reply-To: <70968@nixpkgs.nixlore.dev>
-References: <70968@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cups: 2.2.12 -> 2.3.0
+Date: Fri, 11 Oct 2019 11:44:24 +0000
+Message-ID: <70969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70968/commits/3641789e428281f19182884859813bc90105848d
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70969
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://dovecot.org/pipermail/dovecot-news/2019-October/000420.html
-(cherry picked from commit 395cdd7d4c9bd768d65c41fee4bda531e8cbf0d5)
----
- pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix b/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
-index b7d791f34166..4184771f8a80 100644
---- a/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
-+++ b/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dovecot-pigeonhole";
--  version = "0.5.7.2";
-+  version = "0.5.8";
- 
-   src = fetchurl {
-     url = "https://pigeonhole.dovecot.org/releases/2.3/dovecot-2.3-pigeonhole-${version}.tar.gz";
--    sha256 = "1c0ijjmdskxydmvfk8ixxgg8ndnxx1smvycbp7jjd895a9f0r7fm";
-+    sha256 = "08lhfl877xm790f1mqdhvz74xqr2kkl8wpz2m6p0j6hv1kan1f4g";
-   };
- 
-   buildInputs = [ dovecot openssl ];
+~(Maybe) Fix https://github.com/NixOS/nixpkgs/issues/69559~ Just a normal update.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @matthewbauer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70969
+base-commit: e2e3861d6b57a53fd7774a7c31d0295bbd256930
