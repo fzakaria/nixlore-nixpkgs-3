@@ -1,15 +1,15 @@
 From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Android emulator crashes when launched from Android Studio FHS environment
-Date: Fri, 11 Oct 2019 10:57:45 +0000
-Message-ID: <70844.closed.1570791465@nixpkgs.nixlore.dev>
-In-Reply-To: <70844@nixpkgs.nixlore.dev>
-References: <70844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-studio: add new emulator dependencies
+Date: Fri, 11 Oct 2019 10:58:47 +0000
+Message-ID: <70857.c541017975@nixpkgs.nixlore.dev>
+In-Reply-To: <70857@nixpkgs.nixlore.dev>
+References: <70857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70857#issuecomment-541017975
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thanks @alexbakker and @alapshin :)
