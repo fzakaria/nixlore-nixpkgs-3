@@ -1,15 +1,29 @@
-From: "Ninlives" <Ninlives@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Switch to another configuration crashes X server
-Date: Fri, 11 Oct 2019 13:18:36 +0000
-Message-ID: <70954.c541061099@nixpkgs.nixlore.dev>
-In-Reply-To: <70954@nixpkgs.nixlore.dev>
-References: <70954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update elm nodepackages
+Date: Fri, 11 Oct 2019 13:26:07 +0000
+Message-ID: <70962.rc333989492@nixpkgs.nixlore.dev>
+In-Reply-To: <70962.rc333943649@nixpkgs.nixlore.dev>
+References: <70962@nixpkgs.nixlore.dev> <70962.rc333943649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70954#issuecomment-541061099
-X-GitHub-Login: Ninlives
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70962#discussion_r333989492
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately that doesn't work. I tried change to tty7, tty9, tty11, tty17, the issue is not gone. :(
+> diff --git a/pkgs/development/compilers/elm/packages/node-packages.json b/pkgs/development/compilers/elm/packages/node-packages.json
+> @@ -1,10 +1,10 @@
+> [...]
+> +    { "elm-upgrade": "0.19.6" },
+>      { "elm-analyse": "0.16.3" },
+> -    "elm-live",
+> -    "elm-xref",
+> -    "@elm-tooling/elm-language-server"
+> +    { "elm-live": "4.0.1" },
+> +    { "elm-xref": "4.0.0" },
+> +    { "@elm-tooling/elm-language-server": "1.4.1" }
+
+Yes you're right I was dealing with exactly the same issue. The best thing I come up with was to name PR something like `elmPackages.*: update packages`. Anyway I feel we need an some input from one of the commiters on this.
+
+@domenkozar Can you point us to the right direction with this by any chance?
