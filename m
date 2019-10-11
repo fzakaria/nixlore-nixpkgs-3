@@ -1,51 +1,57 @@
-From: "pacien" <pacien.trangirard@pacien.net>
+From: "karolchmist" <karolchmist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] riot-desktop: 1.4.1 -> 1.4.2
-Date: Fri, 11 Oct 2019 12:04:56 +0000
-Message-ID: <70970.patch.28853bc838da@nixpkgs.nixlore.dev>
-In-Reply-To: <70970@nixpkgs.nixlore.dev>
-References: <70970@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] devilutionx: unstable-2019-07-28 -> 0.5.0
+Date: Fri, 11 Oct 2019 12:05:14 +0000
+Message-ID: <70971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70970/commits/28853bc838da1793d41fa5a3e6a34bf29e1b3c91
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70971
+X-GitHub-Login: karolchmist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/riot/riot-desktop-package.json         | 2 +-
- .../networking/instant-messengers/riot/riot-desktop.nix       | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-desktop-package.json b/pkgs/applications/networking/instant-messengers/riot/riot-desktop-package.json
-index d305fade0382..f7a70bce61a0 100644
---- a/pkgs/applications/networking/instant-messengers/riot/riot-desktop-package.json
-+++ b/pkgs/applications/networking/instant-messengers/riot/riot-desktop-package.json
-@@ -2,7 +2,7 @@
-   "name": "riot-web",
-   "productName": "Riot",
-   "main": "src/electron-main.js",
--  "version": "1.4.1",
-+  "version": "1.4.2",
-   "description": "A feature-rich client for Matrix.org",
-   "author": "New Vector Ltd.",
-   "dependencies": {
-diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix b/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix
-index 7b5bb1e04f33..f03849a9cd6f 100644
---- a/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix
-+++ b/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix
-@@ -6,12 +6,12 @@
- 
- let
-   executableName = "riot-desktop";
--  version = "1.4.1";
-+  version = "1.4.2";
-   riot-web-src = fetchFromGitHub {
-     owner = "vector-im";
-     repo = "riot-web";
-     rev = "v${version}";
--    sha256 = "0w4w39smak6hp65vam5rrz6l48rb4yzszzyn1yjhr1m8w8j9bvfl";
-+    sha256 = "1s1m2jbcax92pql9yzw3kxdmn97a2xnas49rw3n1vldkla2wx4zx";
-   };
- 
- in yarn2nix-moretea.mkYarnPackage rec {
+DevilutionX 0.5.0 release:
+https://github.com/diasurgical/devilutionX/releases/tag/0.5.0
+
+Based on Devilution 0.10.0
+
+Features
+- Sound is now accurate to the original
+- All in-game issues fixed
+- Delete hero, inline dialogs and scrollbars are now implemented
+- Screenshots now have different names
+- Multiple simultaneous dialogs fixed
+- All builds are now 64bit (except for Windows and Raspberry Pi)
+- Memory leaks and crashes fixed
+- All keys are now mapped
+- UI text now has correct shadows
+- Much lower CPU usage
+
+Known issues
+- Error dialogs not implemented in main UI
+- The game must restart after hosting multiplayer
+
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @karolchmist  (myself :P )
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70971
+base-commit: a97259b067fdbb6fa7af68f58b20c4210e10bcdf
