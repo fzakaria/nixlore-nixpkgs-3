@@ -1,22 +1,22 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gdm: start on tty7 possibly fixing reload switch
-Date: Fri, 11 Oct 2019 19:15:08 +0000
-Message-ID: <70357.c541190194@nixpkgs.nixlore.dev>
-In-Reply-To: <70357@nixpkgs.nixlore.dev>
-References: <70357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thelounge: Set THELOUNGE_HOME environment variable
+Date: Fri, 11 Oct 2019 19:21:20 +0000
+Message-ID: <70318.c541192059@nixpkgs.nixlore.dev>
+In-Reply-To: <70318@nixpkgs.nixlore.dev>
+References: <70318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70357#issuecomment-541190194
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70318#issuecomment-541192059
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, for what's its worth, tried to reproduce @jtojnar failure with dconf-editor without the session crashing:
+Hmm, I wouldn't suggest to set this environment variable globally.
+
+Instead, we might want to patch the CLI to use the used state directory location as a default. Reading its [function definition](https://github.com/thelounge/thelounge/blob/9ef5c6c67e463c1f401e33b21dfb5641636e5ed1/src/command-line/utils.js#L56), this could be accomplished by adding a
 ```
-reloading user units for hed...
-setting up tmpfiles
-reloading the following units: dbus.service
-restarting the following units: polkit.service
-starting the following units: accounts-daemon.service
+echo /var/lib/thelounge > $out/lib/node_modules/thelounge/.thelounge_home
 ```
+
+to the `thelounge` `postInstall` in `pkgs/development/node-packages/default-v10.nix`.
