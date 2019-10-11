@@ -1,36 +1,15 @@
-From: "Tadeo Kondrak" <me@tadeo.ca>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] discord-canary: 0.0.97 -> 0.0.98
-Date: Fri, 11 Oct 2019 14:29:37 +0000
-Message-ID: <70979.patch.4ac29c3b241c@nixpkgs.nixlore.dev>
-In-Reply-To: <70979@nixpkgs.nixlore.dev>
-References: <70979@nixpkgs.nixlore.dev>
+Subject: Re: Switch to another configuration crashes X server
+Date: Fri, 11 Oct 2019 14:32:24 +0000
+Message-ID: <70954.c541089634@nixpkgs.nixlore.dev>
+In-Reply-To: <70954@nixpkgs.nixlore.dev>
+References: <70954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70979/commits/4ac29c3b241c042b4b841c32aabc5176d38cda0b
-X-GitHub-Login: tadeokondrak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70954#issuecomment-541089634
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2e6498332463c435076878be2f9685db22cdb00e)
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index a54c4f4955aa..70b36c663873 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -27,10 +27,10 @@ in {
-     pname = "discord-canary";
-     binaryName = "DiscordCanary";
-     desktopName = "Discord Canary";
--    version = "0.0.97";
-+    version = "0.0.98";
-     src = fetchurl {
-       url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
--      sha256 = "17kwgk2kwrfqgjqmfv055gvlqq144gz7bywwrs6i2x7mimz4345x";
-+      sha256 = "0raqsfakjbcsh7g280yi7sg2jsrmy2q4jldg73wb868z35radld4";
-     };
-   };
- }.${branch}
+The output of `switch-to-configuration dry-activate` might be interesting. It's possible that a relevant systemd service is being restarted or even stopped (depending on how much the configurations differ).
