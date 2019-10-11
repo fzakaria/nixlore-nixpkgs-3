@@ -1,17 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jonafato" <jonafato@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aioinflux: init at 0.9.0
-Date: Thu, 10 Oct 2019 23:46:43 +0000
-Message-ID: <70840.c540843152@nixpkgs.nixlore.dev>
-In-Reply-To: <70840@nixpkgs.nixlore.dev>
-References: <70840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cawbird: 1.0.1 -> 1.0.2
+Date: Fri, 11 Oct 2019 00:01:03 +0000
+Message-ID: <70935.r300412374@nixpkgs.nixlore.dev>
+In-Reply-To: <70935@nixpkgs.nixlore.dev>
+References: <70935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70840#issuecomment-540843152
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70935#pullrequestreview-300412374
+X-GitHub-Login: jonafato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I honestly don't know either, but nixos tests allow for you to have many vm's on a virtual network, so they should in theory be able to do cross computer network communication. However, this is probably overkill for just the package, as it would also require nixos modules to configure the VMs initially.
+Approved.
 
-For python packages, you will want to just run the unit tests, this should give a good indication that the package is valid with it's dependencies, without requiring too much setup or compute.
+Everything seems to work for me :+1:.
+
+Reviewed-by: jonafato <jonafato@users.noreply.github.com>
