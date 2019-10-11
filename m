@@ -1,52 +1,51 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "wizzup" <wizzup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: race conditions from simultaneous autologin of nixos user in the install ISO
-Date: Fri, 11 Oct 2019 10:46:42 +0000
-Message-ID: <70945.c541014721@nixpkgs.nixlore.dev>
-In-Reply-To: <70945@nixpkgs.nixlore.dev>
-References: <70945@nixpkgs.nixlore.dev>
+Subject: haskell.packages.ghc844.Diff: build failed
+Date: Fri, 11 Oct 2019 10:47:52 +0000
+Message-ID: <70961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70945#issuecomment-541014721
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70961
+X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the report @CMB.
-
-## Analysis
-
-I can see the race condition in my [/etc/profile](https://gist.github.com/zimbatm/991883c07704f9c5f47c83a581812b3b). For example here:
-```sh
-  if ! [ -L "$HOME/.nix-profile" ]; then
-      if [ "$USER" != root ]; then
-          ln -s "$NIX_USER_PROFILE_DIR/profile" "$HOME/.nix-profile"
-      else
-          # Root installs in the system-wide profile by default.
-          ln -s /nix/var/nix/profiles/default "$HOME/.nix-profile"
-      fi
-  fi
+**Describe the bug**
 ```
-it's possible for two concurrent login shells to not have `$HOME/.nix-profile`, and then rate to create the symlink.
+$ nix-build '<nixpkgs>' -A haskell.packages.ghc844.Diff -I nixpkgs=https://github.com/NixOS/nixpkgs/tarball/master
+these derivations will be built:
+  /nix/store/kc94k53cnhd0mrzj5r6616br68caff1i-Diff-0.3.4.drv
 
-Same here:
-```sh
-  # Set up a default Nix expression from which to install stuff.
-  if [ ! -e "$HOME/.nix-defexpr" -o -L "$HOME/.nix-defexpr" ]; then
-      rm -f "$HOME/.nix-defexpr"
-      mkdir -p "$HOME/.nix-defexpr"
-      if [ "$USER" != root ]; then
-          ln -s /nix/var/nix/profiles/per-user/root/channels "$HOME/.nix-defexpr/channels_root"
-      fi
-  fi
+.......
+
+test/Test.hs:137:16: error:
+    • Couldn't match expected type ‘Double’ with actual type ‘Bool’
+    • In the first argument of ‘cover’, namely ‘(haskDiff == utilDiff)’
+      In the expression: cover (haskDiff == utilDiff) 90 "exact match"
+      In the expression:
+        cover (haskDiff == utilDiff) 90 "exact match"
+          $ classify
+              (haskDiff == utilDiff)
+              "exact match"
+              (div ((length haskDiff) * 100) (length utilDiff) < 110)
+    |
+137 |     in  cover (haskDiff == utilDiff) 90 "exact match" $
+    |                ^^^^^^^^^^^^^^^^^^^^
+
+builder for '/nix/store/kc94k53cnhd0mrzj5r6616br68caff1i-Diff-0.3.4.drv' failed with exit code 1
+error: build of '/nix/store/kc94k53cnhd0mrzj5r6616br68caff1i-Diff-0.3.4.drv' failed
+
 ```
+My current workaround is `overrideCabal` with `doCheck = false` but this mean no binary cached, I have to rebuild lot's of haskell package dependencies (`hlint`, for example, take a very long time to build)
 
-The source of this file seems to be coming from nix itself: https://github.com/NixOS/nix/blob/7d5716aeb9509615eb344d9d305902bfa8ee22f2/scripts/nix-profile.sh.in#L18-L52
+Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.78, NixOS, 20.03pre-git (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.3.1`
+ - channels(root): `"nixos-20.03pre194293.2436c27541b"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 
-And has been removed entirely in master as part of https://github.com/NixOS/nix/pull/3136
-
-## Conclusion
-
-Luckily the race-conditions only seem to cause error outputs but still produce correct results in both cases. I believe that this will be fixed automatically on the next nix 2.3 release.
-
-/cc @grahamc
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/70961
