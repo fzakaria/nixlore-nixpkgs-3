@@ -1,26 +1,23 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x265: 3.1.1 -> 3.2
-Date: Fri, 11 Oct 2019 15:36:37 +0000
-Message-ID: <70805.r300768247@nixpkgs.nixlore.dev>
-In-Reply-To: <70805@nixpkgs.nixlore.dev>
-References: <70805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nordlicht: init at 0.4.5
+Date: Fri, 11 Oct 2019 15:37:52 +0000
+Message-ID: <70944.rc334053537@nixpkgs.nixlore.dev>
+In-Reply-To: <70944.rc333798653@nixpkgs.nixlore.dev>
+References: <70944@nixpkgs.nixlore.dev> <70944.rc333798653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70805#pullrequestreview-300768247
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70944#discussion_r334053537
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/video/nordlicht/default.nix b/pkgs/tools/video/nordlicht/default.nix
+> @@ -0,0 +1,34 @@
+> +{ stdenv, fetchFromGitHub, cmake, ffmpeg, popt, help2man }:
+> +    with cmake;
+> +    stdenv.mkDerivation rec {
+> +        name = "nordlicht-${version}";
+> +        version = "0.4.5-git.7ad3f008.4b1751bd";
 
-```shell
-$ nix-review pr 70805 -p x265 -p handbrake -p libheif -p ffmpeg-full -p gst_all_1.gst-plugins-bad
-[...]
-5 package were build:
-ffmpeg-full gst_all_1.gst-plugins-bad handbrake libheif x265
-```
-
-Then I transcoded a small video from H.264 to H.265 with `handbrake` without issue.
-
-Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
+if that's the case, then it sould be `rev = version` in the src attr set
