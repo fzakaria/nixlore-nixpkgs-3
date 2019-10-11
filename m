@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[wip]_wafHook:_don=E2=80=99t_depend_directly_on?= =?utf-8?q?_python?=
-Date: Fri, 11 Oct 2019 11:18:13 +0000
-Message-ID: <69310.c541023141@nixpkgs.nixlore.dev>
-In-Reply-To: <69310@nixpkgs.nixlore.dev>
-References: <69310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bazel: 0.29.0 -> 1.0.0
+Date: Fri, 11 Oct 2019 12:02:16 +0000
+Message-ID: <69252.c541035473@nixpkgs.nixlore.dev>
+In-Reply-To: <69252@nixpkgs.nixlore.dev>
+References: <69252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69310#issuecomment-541023141
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69252#issuecomment-541035473
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-what's the status of this ? I would like to convince ns-3 folks to try nix (they have lots of problem with the different dependency interactions that could be solved with nix) and this is kinda blocking.
+@GrahamcOfBorg build bazel
