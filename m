@@ -1,46 +1,36 @@
-From: "Philip Kranz" <pk@pmlk.net>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python.pkgs.pyglet: Fix missing libraries
-Date: Fri, 11 Oct 2019 11:43:40 +0000
-Message-ID: <70967.patch.57341588eced@nixpkgs.nixlore.dev>
-In-Reply-To: <70967@nixpkgs.nixlore.dev>
-References: <70967@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [19.09] dovecot: 2.3.7.2 -> 2.3.8
+Date: Fri, 11 Oct 2019 11:43:42 +0000
+Message-ID: <70968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70967/commits/57341588eceda03326a0c77a54845c876c1c9171
-X-GitHub-Login: talanis85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70968
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add the paths for Xext, fontconfig and freetype to the hardcoded library
-paths in load_library.
----
- pkgs/development/python-modules/pyglet/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+###### Motivation for this change
+backport of https://github.com/NixOS/nixpkgs/pull/70862
 
-diff --git a/pkgs/development/python-modules/pyglet/default.nix b/pkgs/development/python-modules/pyglet/default.nix
-index e303f3415d7f..16484cb1211e 100644
---- a/pkgs/development/python-modules/pyglet/default.nix
-+++ b/pkgs/development/python-modules/pyglet/default.nix
-@@ -8,6 +8,8 @@
- , glibc
- , gtk2-x11
- , gdk-pixbuf
-+, fontconfig
-+, freetype
- }:
- 
- buildPythonPackage rec {
-@@ -43,6 +45,12 @@ buildPythonPackage rec {
-                 path = '${gtk2-x11}/lib/libgdk-x11-2.0${ext}'
-             elif name == 'gdk_pixbuf-2.0':
-                 path = '${gdk-pixbuf}/lib/libgdk_pixbuf-2.0${ext}'
-+            elif name == 'Xext':
-+                path = '${xorg.libXext}/lib/libXext${ext}'
-+            elif name == 'fontconfig':
-+                path = '${fontconfig.lib}/lib/libfontconfig${ext}'
-+            elif name == 'freetype':
-+                path = '${freetype}/lib/libfreetype${ext}'
-             if path is not None:
-                 return ctypes.cdll.LoadLibrary(path)
-         raise Exception("Could not load library {}".format(names))
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @fpletz @peti
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70968
+base-commit: ab5877bd2636c8a5e712a8532b4781e815545d5e
