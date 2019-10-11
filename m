@@ -1,17 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] openjdk: 12.0.2 -> 13.0.2
-Date: Fri, 11 Oct 2019 22:20:57 +0000
-Message-ID: <70983.c541243182@nixpkgs.nixlore.dev>
-In-Reply-To: <70983@nixpkgs.nixlore.dev>
-References: <70983@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] networkmanager: fix udev rule warning
+Date: Fri, 11 Oct 2019 22:42:05 +0000
+Message-ID: <71001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70983#issuecomment-541243182
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71001
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jerith666 Try adding `NIX_CFLAGS_COMPILE = [ "-DGLIB_DISABLE_DEPRECATION_WARNINGS" ];`. 
-They moved a lot of things into deprecation and usually these warnings get treated as compile errors.
-And yes that glib updated happened in https://github.com/NixOS/nixpkgs/pull/68608 so it's directly related.
+Apply upstream patch to fix an annoying warning:
+
+    /nix/store/hj3g05ypn2a6iwd1qdv8cysbbkhp1apj-udev-rules/84-nm-drivers.rules:10 Invalid value "/nix/store/l6h4ya0wzb4b8mr0y58k2gh2nhfql4sn-bash-4.4-p23/bin/bash -c '/nix/store/qv79j3glsdmfhdzwjwa5ys3s7k0kary5-ethtool-5.2/bin/ethtool -i $1 | /nix/store/5pwj1q9zbs89xv9wlmp554p4fixz9im4-gnused-4.7/bin/sed -n s/^driver:\ //p' -- $env{INTERFACE}" for PROGRAM (char 142: invalid substitution type), ignoring, but please fix it.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71001
+base-commit: e2e3861d6b57a53fd7774a7c31d0295bbd256930
