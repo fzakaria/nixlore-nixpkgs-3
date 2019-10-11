@@ -1,16 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: difference package version between nix-shell and nix-env
-Date: Fri, 11 Oct 2019 19:04:45 +0000
-Message-ID: <70959.c541186987@nixpkgs.nixlore.dev>
-In-Reply-To: <70959@nixpkgs.nixlore.dev>
-References: <70959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] re2c: 1.0.3 -> 1.2.1
+Date: Fri, 11 Oct 2019 19:13:00 +0000
+Message-ID: <70946.c541189588@nixpkgs.nixlore.dev>
+In-Reply-To: <70946@nixpkgs.nixlore.dev>
+References: <70946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70959#issuecomment-541186987
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70946#issuecomment-541189588
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@clojurians-org
-I believe nix-shell ignores the path argument and always uses `<nixpkgs>` for the "-p" option.
+The large rebuild impact makes sense. Rebased on to of `staging`.
