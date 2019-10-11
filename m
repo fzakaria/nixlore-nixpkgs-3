@@ -1,10 +1,12 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cmake: process -iframework in setup-hook
-Date: Fri, 11 Oct 2019 21:27:55 +0000
-Message-ID: <70997@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cmake: process -iframework in setup-hook
+Date: Fri, 11 Oct 2019 21:27:56 +0000
+Message-ID: <70997.patch.c8041d97a54a@nixpkgs.nixlore.dev>
+In-Reply-To: <70997@nixpkgs.nixlore.dev>
+References: <70997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70997/commits/c8041d97a54ab743412952f7f8f558384877b819
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,23 +15,39 @@ Content-Transfer-Encoding: 8bit
 This fixes a regression in #26197
 
 Fixes: f496357585 ('cc-wrapper: use -iframework instead of -F')
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70997
-base-commit: a7c52c451e541514fe324bec2916758c031d3af8
+ pkgs/development/tools/build-managers/cmake/setup-hook.sh | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/tools/build-managers/cmake/setup-hook.sh b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
+index 29fe6fd79de4..b8716c5251eb 100755
+--- a/pkgs/development/tools/build-managers/cmake/setup-hook.sh
++++ b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
+@@ -124,12 +124,17 @@ addEnvHooks "$targetOffset" addCMakeParams
+ 
+ makeCmakeFindLibs(){
+   isystem_seen=
++  iframework_seen=
+   for flag in $NIX_CFLAGS_COMPILE $NIX_LDFLAGS; do
+     if test -n "$isystem_seen" && test -d "$flag"; then
+       isystem_seen=
+       export CMAKE_INCLUDE_PATH="$CMAKE_INCLUDE_PATH${CMAKE_INCLUDE_PATH:+:}${flag}"
++    elif test -n "$iframework_seen" && test -d "$flag"; then
++      iframework_seen=
++      export CMAKE_FRAMEWORK_PATH="$CMAKE_FRAMEWORK_PATH${CMAKE_FRAMEWORK_PATH:+:}${flag}"
+     else
+       isystem_seen=
++      iframework_seen=
+       case $flag in
+         -I*)
+           export CMAKE_INCLUDE_PATH="$CMAKE_INCLUDE_PATH${CMAKE_INCLUDE_PATH:+:}${flag:2}"
+@@ -143,6 +148,9 @@ makeCmakeFindLibs(){
+         -isystem)
+           isystem_seen=1
+           ;;
++        -iframework)
++          iframework_seen=1
++          ;;
+       esac
+     fi
+   done
