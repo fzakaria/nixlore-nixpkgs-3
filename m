@@ -1,40 +1,47 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ocamlPackages.faraday: disable tests with OCaml 4.07
-Date: Fri, 11 Oct 2019 06:27:19 +0000
-Message-ID: <70955.patch.e02facf6fc90@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ocamlPackages.httpaf: disable tests with OCaml 4.07
+Date: Fri, 11 Oct 2019 06:27:20 +0000
+Message-ID: <70955.patch.d206931bfe88@nixpkgs.nixlore.dev>
 In-Reply-To: <70955@nixpkgs.nixlore.dev>
 References: <70955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70955/commits/e02facf6fc908422ea7918247381e07a5c32c91c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70955/commits/d206931bfe880ed311030ecc73e1203f7eb039b6
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/faraday/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/httpaf/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/faraday/default.nix b/pkgs/development/ocaml-modules/faraday/default.nix
-index d739b33c8fab..0c3eb5459cb2 100644
---- a/pkgs/development/ocaml-modules/faraday/default.nix
-+++ b/pkgs/development/ocaml-modules/faraday/default.nix
+diff --git a/pkgs/development/ocaml-modules/httpaf/default.nix b/pkgs/development/ocaml-modules/httpaf/default.nix
+index bec4f947ce30..42e7c1eac1b6 100644
+--- a/pkgs/development/ocaml-modules/httpaf/default.nix
++++ b/pkgs/development/ocaml-modules/httpaf/default.nix
 @@ -1,4 +1,4 @@
--{ lib, fetchFromGitHub, buildDunePackage, alcotest, bigstringaf }:
-+{ lib, fetchFromGitHub, buildDunePackage, ocaml, alcotest, bigstringaf }:
+-{ stdenv, fetchFromGitHub, buildDunePackage, angstrom, faraday, alcotest }:
++{ lib, fetchFromGitHub, buildDunePackage, ocaml, angstrom, faraday, alcotest }:
  
  buildDunePackage rec {
-   pname = "faraday";
-@@ -13,9 +13,9 @@ buildDunePackage rec {
-     sha256 = "0z6ikwlqad91iac0q5z88p3wzq5k15y86ckzmhdq1aqwrcm14bq2";
+   pname = "httpaf";
+@@ -11,14 +11,14 @@ buildDunePackage rec {
+     sha256 = "0i2r004ihj00hd97475y8nhjqjln58xx087zcjl0dfp0n7q80517";
    };
  
 -  buildInputs = [ alcotest ];
 +  checkInputs = lib.optional doCheck alcotest;
-   propagatedBuildInputs = [ bigstringaf ];
+   propagatedBuildInputs = [ angstrom faraday ];
 -  doCheck = true;
 +  doCheck = lib.versions.majorMinor ocaml.version != "4.07";
  
    meta = {
-     description = "Serialization library built for speed and memory efficiency";
+     description = "A high-performance, memory-efficient, and scalable web server for OCaml";
+-    license = stdenv.lib.licenses.bsd3;
+-    maintainers = [ stdenv.lib.maintainers.vbgl ];
++    license = lib.licenses.bsd3;
++    maintainers = [ lib.maintainers.vbgl ];
+     inherit (src.meta) homepage;
+   };
+ }
