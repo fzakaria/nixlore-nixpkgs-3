@@ -1,35 +1,32 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vivaldi: fix build on latest snapshot
-Date: Fri, 11 Oct 2019 20:01:31 +0000
-Message-ID: <70989@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vivaldi: fix build on latest snapshot
+Date: Fri, 11 Oct 2019 20:01:32 +0000
+Message-ID: <70989.patch.e2771bfac397@nixpkgs.nixlore.dev>
+In-Reply-To: <70989@nixpkgs.nixlore.dev>
+References: <70989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70989/commits/e2771bfac397c4e1abacbd8b88130a0c677383df
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @otwieracz @nequissimus
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70989
-base-commit: b6237fb589b564a3461c845b2b5c820f5d2d80c2
+ pkgs/applications/networking/browsers/vivaldi/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/vivaldi/default.nix b/pkgs/applications/networking/browsers/vivaldi/default.nix
+index 51a9cc9aec07..c95a996abeba 100644
+--- a/pkgs/applications/networking/browsers/vivaldi/default.nix
++++ b/pkgs/applications/networking/browsers/vivaldi/default.nix
+@@ -82,8 +82,7 @@ in stdenv.mkDerivation rec {
+       --suffix XDG_DATA_DIRS : ${gtk3}/share/gsettings-schemas/${gtk3.name}/ \
+       ${stdenv.lib.optionalString enableWidevine "--suffix LD_LIBRARY_PATH : ${libPath}"}
+   '' + stdenv.lib.optionalString enableWidevine ''
+-    rm $out/opt/${vivaldiName}/libwidevinecdm.so
+-    ln -s ${vivaldi-widevine}/lib/libwidevinecdm.so $out/opt/${vivaldiName}/libwidevinecdm.so
++    ln -sf ${vivaldi-widevine}/lib/libwidevinecdm.so $out/opt/${vivaldiName}/libwidevinecdm.so
+   '';
+ 
+   meta = with stdenv.lib; {
