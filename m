@@ -1,39 +1,95 @@
-From: "mkf" <mkf@users.noreply.github.com>
+From: =?utf-8?q?Micha=C5=82_Krzysztof_Feiler?= <m@mikf.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [WIP] [Very WIP] nixos/desktop-managers: cfg.fallbackXsetrootParam to customize fallback from lack of wallpaper
-Date: Fri, 11 Oct 2019 18:08:33 +0000
-Message-ID: <70985@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fallbackXsetrootParam (WIP)
+Date: Fri, 11 Oct 2019 18:08:34 +0000
+Message-ID: <70985.patch.9c5bf856b5c2@nixpkgs.nixlore.dev>
+In-Reply-To: <70985@nixpkgs.nixlore.dev>
+References: <70985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70985/commits/9c5bf856b5c2881b9443b144d097060111c5d925
 X-GitHub-Login: mkf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-nixos/desktop-managers: cfg.fallbackXsetrootParam to customize xsetroot fallback from lack of wallpaper (WIP)
-
-###### Things done
-
-Not even syntax checked. Not even braces and semicolons aligned bc unconfigured editor. Totally WIP. Yet to be force-pushed into, and squashed.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70985
-base-commit: 5b7c90019251437ec8692ca8102613614a70b3bd
+ .../services/x11/desktop-managers/default.nix | 59 ++++++++++++++++++-
+ 1 file changed, 58 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/x11/desktop-managers/default.nix b/nixos/modules/services/x11/desktop-managers/default.nix
+index dfb84113e130..b64aa62f96f9 100644
+--- a/nixos/modules/services/x11/desktop-managers/default.nix
++++ b/nixos/modules/services/x11/desktop-managers/default.nix
+@@ -53,6 +53,63 @@ in
+             When set to <literal>false</literal> the wallpaper is duplicated to all screens.
+           '';
+         };
++
++        fallbackXsetrootParam = mkOption {
++          type = types.oneOf
++            (types.submodule { options = {
++              solidColor = mkOption {
++                type = types.string;
++                default = "black";
++                example = "red";
++                description = ''
++                  See man 1 xsetroot option -solid.
++                '';
++              };
++            };})
++            (types.submodule { options = {
++              fgColor = mkOption {
++                type = types.string;
++                default = "black";
++                example = "#444";
++                description = ''
++                  See man 1 xsetroot option -fg and -mod.
++                '';
++              };
++              bgColor = mkOption {
++                type = types.string;
++                default = "white";
++                example = "#555";
++                description = ''
++                  See man 1 xsetroot option -bg and -mod.
++                '';
++              };
++              mod = mkOption {
++                type = types.submodule { options = let
++                  xy = mkOption {
++                    type = types.ints.between 1 16;
++                    default = 1;
++                    example = 4;
++                    description = ''
++                      See man 1 xsetroot option -mod.
++                    '';
++                  }; in { x = xy; y=xy; };
++              };
++            })
++            types.path
++            (types.enum [ "gray" ]);
++          default = { solidColor = "black"; };
++          example = {
++            fgColor = "#444";
++            bgColor = "#555";
++            mod = { x = 4; y = 4; };
++          };
++          description = ''
++            See man 1 xsetroot.
++
++            If a path, then it's -bitmap option.
++          '';
++          # apply = # convert to "-solid color"/"-fg color -bg color -mod x y"/"-bitmap filename"/"-gray"
++        };
+       };
+ 
+       session = mkOption {
+@@ -77,7 +134,7 @@ in
+                 ${pkgs.feh}/bin/feh --bg-${cfg.wallpaper.mode} ${optionalString cfg.wallpaper.combineScreens "--no-xinerama"} $HOME/.background-image
+               else
+                 # Use a solid black background as fallback
+-                ${pkgs.xorg.xsetroot}/bin/xsetroot -solid black
++                ${pkgs.xorg.xsetroot}/bin/xsetroot ${cfg.fallbackXsetrootParam.apply}
+               fi
+             '';
+           }) list;
