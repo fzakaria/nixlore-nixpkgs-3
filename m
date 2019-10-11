@@ -1,37 +1,37 @@
-From: "xbreak" <xbreak@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SSL peer certificate or SSH remote key was not OK (60)
-Date: Fri, 11 Oct 2019 19:33:25 +0000
-Message-ID: <70939.c541195841@nixpkgs.nixlore.dev>
-In-Reply-To: <70939@nixpkgs.nixlore.dev>
-References: <70939@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] babeld: name -> pname
+Date: Fri, 11 Oct 2019 19:36:35 +0000
+Message-ID: <70988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70939#issuecomment-541195841
-X-GitHub-Login: xbreak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70988
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran `openssl` from nixpkgs now and it also works as expected:
-```sh
-$ echo $NIX_SSL_CERT_FILE
-/etc/ssl/certs/ca-bundle.crt
-$ SSL_CERT_DIR="" SSL_CERT_FILE="" /nix/store/k27q3yjvqn56axwycvyzivl49qhfj15v-openssl-1.1.1d-bin/bin/openssl s_client -CAfile $NIX_SSL_CERT_FILE -connect cache.nixos.org:443
-CONNECTED(00000003)
-depth=2 C = BE, O = GlobalSign nv-sa, OU = Root CA, CN = GlobalSign Root CA
-verify return:1
-depth=1 C = BE, O = GlobalSign nv-sa, CN = GlobalSign CloudSSL CA - SHA256 - G3
-verify return:1
-depth=0 C = US, ST = California, L = San Francisco, O = "Fastly, Inc.", CN = v2.shared.global.fastly.net
-verify return:1
-...
-    Verify return code: 0 (ok)
-    Extended master secret: yes
+###### Motivation for this change
+
+https://github.com/NixOS/nixpkgs/issues/61691
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @fpletz @Fuuzetsu
+
 ---
-```
-Using empty `$NIX_SSL_CERT_FILE` fails as expected:
-```sh
-$ NIX_SSL_CERT_FILE="" /nix/store/k27q3yjvqn56axwycvyzivl49qhfj15v-openssl-1.1.1d-bin/bin/openssl s_client -connect cache.nixos.org:443
-...
-    Verify return code: 20 (unable to get local issuer certificate)
-```
+GitHub: https://github.com/NixOS/nixpkgs/pull/70988
+base-commit: 83f231a0f2b41d4b5a7c9660cf8c527f6db3fdc6
