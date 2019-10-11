@@ -1,15 +1,15 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/boot: Make sure interfaces are renamed in stage-1
-Date: Fri, 11 Oct 2019 17:32:07 +0000
-Message-ID: <68953.c541155003@nixpkgs.nixlore.dev>
-In-Reply-To: <68953@nixpkgs.nixlore.dev>
-References: <68953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixopsUnstable: 1.7pre2764_932bf43 -> 1.7pre2844_b7cac11
+Date: Fri, 11 Oct 2019 20:05:22 +0000
+Message-ID: <69000.closed.1570824322@nixpkgs.nixlore.dev>
+In-Reply-To: <69000@nixpkgs.nixlore.dev>
+References: <69000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68953#issuecomment-541155003
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69000
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like even with my changes, one of my machines still failed to rename the network interface, even in stage 2. I don't know what's different about this machine that causes this to fail...
+Closed without merging.
