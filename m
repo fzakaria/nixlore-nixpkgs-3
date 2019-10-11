@@ -1,27 +1,39 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "LouisDK1" <LouisDK1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: process -iframework in setup-hook
-Date: Fri, 11 Oct 2019 22:49:48 +0000
-Message-ID: <70997.rc334198147@nixpkgs.nixlore.dev>
-In-Reply-To: <70997.rc334183700@nixpkgs.nixlore.dev>
-References: <70997@nixpkgs.nixlore.dev> <70997.rc334183700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] MythTV 29.1 -> 30.0
+Date: Fri, 11 Oct 2019 22:52:54 +0000
+Message-ID: <71002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70997#discussion_r334198147
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71002
+X-GitHub-Login: LouisDK1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/cmake/setup-hook.sh b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
-> @@ -124,10 +124,14 @@ addEnvHooks "$targetOffset" addCMakeParams
-> [...]
->      if test -n "$isystem_seen" && test -d "$flag"; then
->        isystem_seen=
->        export CMAKE_INCLUDE_PATH="$CMAKE_INCLUDE_PATH${CMAKE_INCLUDE_PATH:+:}${flag}"
-> +    elif test -n "$iframework_seen" && test -d "$flag"; then
-> +      iframework_seen=
-> +      export CMAKE_FRAMEWORK_PATH="$CMAKE_FRAMEWORK_PATH${CMAKE_FRAMEWORK_PATH:+:}${flag}"
->      else
->        isystem_seen=
+Restoration of this pull request: https://github.com/NixOS/nixpkgs/pull/67191
 
-I see, that's important. Thank you!
+#### Motivation for this change
+
+https://github.com/NixOS/nixpkgs/issues/54596
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+Jonathan Rudenberg <jonathan@titanous.com>
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71002
+base-commit: dcbcabc4d20095d4a29883162c553fef869a76cd
