@@ -1,23 +1,23 @@
 From: "spiderbit" <spiderbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: python3Packages.cherrypy fails to build on 19.03
-Date: Fri, 11 Oct 2019 16:44:26 +0000
-Message-ID: <65333.c541138813@nixpkgs.nixlore.dev>
+Date: Fri, 11 Oct 2019 16:52:40 +0000
+Message-ID: <65333.c541141596@nixpkgs.nixlore.dev>
 In-Reply-To: <65333@nixpkgs.nixlore.dev>
 References: <65333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65333#issuecomment-541138813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65333#issuecomment-541141596
 X-GitHub-Login: spiderbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if Nixos would use a good programming language like lisp in a eyeblink but this very strange Programming language and project structure makes it very hard to contribute to.
+If somebody guarantees that if I find the commit that introduced that bug and revert it and send that as PR it get's accepted I do it. But I doubt that you let me revert a Python upgrade :D
 
-Also I don't understand that 
-1. I never got such requests when I reported bugs in other distros
-2. I don't get why people update something when it just brakes it, why not keep it intact instead of doing work to create a regression? 
-3. As far as I understand everybody that tries to build it will become the same error so how could that go through any quality control system?
-4. why does nobody just revert the commit that upgraded that package to the defect version?
-5. isn't that the point of maintainers? Somebody should be responsible for that package?
-6. whats the point in a stable branch if you break random stuff inside of it?
+So is stable less supported than master/unstable? again if so I don't get what the point in this branch is if you have to wait 3-x months before you get fixes backported.
+
+Is that official now:
+  | nixos-19.09 | 2019-10-11 01:29 | 66 |  
+  | nixos-19.09-small | 2019-10-11 12:46 | 72 |  
+
+That should fix the problem I guess...   should be, so I test that and report back, maybe that bug got just fixed by having a new stable branch just today
