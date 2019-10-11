@@ -1,85 +1,39 @@
-From: "Alexander Bakker" <ab@alexbakker.me>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] android-studio: add new emulator dependencies (#70857)
-Date: Fri, 11 Oct 2019 11:26:16 +0000
-Message-ID: <70964.patch.7aedcacbabfb@nixpkgs.nixlore.dev>
-In-Reply-To: <70964@nixpkgs.nixlore.dev>
-References: <70964@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luaPackages.luacov: init at 0.13.0-1
+Date: Fri, 11 Oct 2019 11:26:41 +0000
+Message-ID: <70965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70964/commits/7aedcacbabfb8c427e76b56cff5cb46bc3351c13
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70965
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix #70844.
+It is needed to run luarocks test.
 
-(cherry picked from commit a7e87bcc5bb89486ce563092ae4dfca69f15902b)
-Reason: Should be required for newer emulator versions on 19.09 as well.
+I have made some changes to luarocks2nix that should make it possible to enable `doCheck = true;`  for the lua packages that support test (none I know as of now, but that can only increase :) ).
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
 ---
- .../editors/android-studio/common.nix         | 24 ++++++++++++++++++-
- 1 file changed, 23 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/editors/android-studio/common.nix b/pkgs/applications/editors/android-studio/common.nix
-index 0d406ad2d360..93c9b4c04fb5 100644
---- a/pkgs/applications/editors/android-studio/common.nix
-+++ b/pkgs/applications/editors/android-studio/common.nix
-@@ -1,8 +1,11 @@
- { channel, pname, version, build, sha256Hash }:
- 
--{ bash
-+{ alsaLib
-+, bash
- , buildFHSUserEnv
- , coreutils
-+, dbus
-+, expat
- , fetchurl
- , findutils
- , file
-@@ -19,16 +22,24 @@
- , libpulseaudio
- , libGL
- , libX11
-+, libxcb
-+, libXcomposite
-+, libXcursor
-+, libXdamage
- , libXext
-+, libXfixes
- , libXi
- , libXrandr
- , libXrender
- , libXtst
- , makeWrapper
-+, nspr
-+, nss
- , pciutils
- , pkgsi686Linux
- , setxkbmap
- , stdenv
-+, systemd
- , unzip
- , which
- , runCommand
-@@ -99,9 +110,20 @@ let
-           libXrandr
- 
-           # For Android emulator
-+          alsaLib
-+          dbus
-+          expat
-           libpulseaudio
-           libX11
-+          libxcb
-+          libXcomposite
-+          libXcursor
-+          libXdamage
-+          libXfixes
-           libGL
-+          nspr
-+          nss
-+          systemd
- 
-           # For GTKLookAndFeel
-           gtk2
+GitHub: https://github.com/NixOS/nixpkgs/pull/70965
+base-commit: 1739d34904601ce9be8a0dea50ffd3644b81f54b
