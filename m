@@ -1,28 +1,30 @@
 From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pwntools: init at unstable-2019-10-09
-Date: Fri, 11 Oct 2019 18:42:57 +0000
-Message-ID: <70982.rc334126301@nixpkgs.nixlore.dev>
-In-Reply-To: <70982.rc334095504@nixpkgs.nixlore.dev>
-References: <70982@nixpkgs.nixlore.dev> <70982.rc334095504@nixpkgs.nixlore.dev>
+Date: Fri, 11 Oct 2019 18:46:33 +0000
+Message-ID: <70982.rc334127826@nixpkgs.nixlore.dev>
+In-Reply-To: <70982.rc334096062@nixpkgs.nixlore.dev>
+References: <70982@nixpkgs.nixlore.dev> <70982.rc334096062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70982#discussion_r334126301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70982#discussion_r334127826
 X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -6011,7 +6011,10 @@ in {
->  
->    packet-python = callPackage ../development/python-modules/packet-python { };
->  
-> -  pwntools = callPackage ../development/python-modules/pwntools { };
-> +  pwntools = if isPy3k then
-> +       callPackage ../development/python-modules/pwntools/python3.nix { }
+> diff --git a/pkgs/development/python-modules/pwntools/python3.nix b/pkgs/development/python-modules/pwntools/python3.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    sha256 = "130qar90i0vl3s1yqahf3m31mlsmbgj1lnqhdmncwyzhjzbp0x33";
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +		Mako packaging pysocks pygments ROPGadget capstone paramiko pip psutil pyelftools pyserial dateutil requests sortedcontainers tox unicorn intervaltree
+> +	];
+> +
+> +  doCheck = false; # no unit tests for the package
 
-Hmmm, this convention seems to be for the package version, not the supported Python version...
+*c.f.* [powtools/TESTING.md#test-suite](https://github.com/Gallopsled/pwntools/blob/dev3/TESTING.md#test-suite)
 
-Example:
-  * `pkgs/development/python-modules/pygobject/3.nix` for `pyobject@3.32.1`
-  * `pkgs/development/python-modules/pygobject/default.nix` for `pyobject@2.28.6`
+They say they have unit tests, but still require a complete environment (with user creation) to run the tests...
+Smells like heavy integration tests.
