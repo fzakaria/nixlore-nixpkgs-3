@@ -1,16 +1,17 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: QEMU segfault when a test VM is interactively started
-Date: Fri, 11 Oct 2019 16:33:11 +0000
-Message-ID: <69158.c541134905@nixpkgs.nixlore.dev>
-In-Reply-To: <69158@nixpkgs.nixlore.dev>
-References: <69158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bazel: 0.29.0 -> 1.0.0
+Date: Fri, 11 Oct 2019 17:02:57 +0000
+Message-ID: <69252.c541145113@nixpkgs.nixlore.dev>
+In-Reply-To: <69252@nixpkgs.nixlore.dev>
+References: <69252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69158#issuecomment-541134905
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69252#issuecomment-541145113
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, it works well when I `unset GDK_PIXBUF_MODULE_FILE`.
-It seems to be the same kind of issue than https://github.com/NixOS/nixpkgs/issues/54278.
+This smells like the same error as in https://github.com/NixOS/nixpkgs/pull/66723#issuecomment-529590629, so pinging @aherrmann here - this might already be halfway broken in master on Darwin, the version bump now just exercises more  code paths.
+
+What do you think about merging this PR into master as-is, rebasing #66723 on top of it, and fix the darwin problems in there too?
