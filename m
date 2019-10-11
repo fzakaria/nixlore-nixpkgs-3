@@ -1,35 +1,66 @@
-From: "scalavision" <scalavision@users.noreply.github.com>
+From: "scalavisison" <scalavision@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] deeptools: init at 3.3.1
-Date: Fri, 11 Oct 2019 21:17:18 +0000
-Message-ID: <70995@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pythonPackages.py2bit: init at 0.3.0
+Date: Fri, 11 Oct 2019 21:17:19 +0000
+Message-ID: <70995.patch.d4fe16b92507@nixpkgs.nixlore.dev>
+In-Reply-To: <70995@nixpkgs.nixlore.dev>
+References: <70995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70995/commits/d4fe16b925075ec34500b0e13000c767edb16fe4
 X-GitHub-Login: scalavision
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ x] Ensured that relevant documentation is up to date
-- [ x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/70995
-base-commit: 7cd83236b91c2da03c1651689e825b40260786fa
+ .../python-modules/py2bit/default.nix         | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/py2bit/default.nix
+
+diff --git a/pkgs/development/python-modules/py2bit/default.nix b/pkgs/development/python-modules/py2bit/default.nix
+new file mode 100644
+index 000000000000..7699ccab3a2e
+--- /dev/null
++++ b/pkgs/development/python-modules/py2bit/default.nix
+@@ -0,0 +1,27 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pytest
++}:
++
++buildPythonPackage rec {
++  pname = "py2bit";
++  version = "0.3.0";
++
++  checkInput = [ pytest ];
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1vw2nvw1yrl7ikkqsqs1pg239yr5nspvd969r1x9arms1k25a1a5";
++  };
++
++  meta = with lib; {
++    homepage = "https://github.com/deeptools/py2bit";
++    description = "File access to 2bit files";
++    longDescription = ''
++        A python extension, written in C, for quick access to 2bit files. The extension uses lib2bit for file access.
++    '';
++    license = licenses.mit;
++    maintainers = with maintainers; [ scalavision ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9ba179fcad04..e6e410f39011 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4412,6 +4412,8 @@ in {
+ 
+   pybfd = callPackage ../development/python-modules/pybfd { };
+ 
++  py2bit = callPackage ../development/python-modules/py2bit { };
++
+   pyblock = callPackage ../development/python-modules/pyblock { };
+ 
+   pyblosxom = callPackage ../development/python-modules/pyblosxom { };
