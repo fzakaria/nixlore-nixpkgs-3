@@ -1,15 +1,24 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitlab: Don't print sensitive data to log on startup
-Date: Fri, 11 Oct 2019 16:11:02 +0000
-Message-ID: <70861.c541127145@nixpkgs.nixlore.dev>
-In-Reply-To: <70861@nixpkgs.nixlore.dev>
-References: <70861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unetbootin: 661 -> 675
+Date: Fri, 11 Oct 2019 16:13:54 +0000
+Message-ID: <70799.r300789248@nixpkgs.nixlore.dev>
+In-Reply-To: <70799@nixpkgs.nixlore.dev>
+References: <70799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70861#issuecomment-541127145
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70799#pullrequestreview-300789248
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported to 19.09 in f0ed3dfe9c2b73d8b38dd826f1b8831e28f53c0e
+Approved.
+
+Builds and runs
+
+Result of `nix-review pr 70799` [1](https://github.com/Mic92/nix-review)
+
+  1 package were build:
+- unetbootin
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
