@@ -1,27 +1,40 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update elm nodepackages
-Date: Fri, 11 Oct 2019 11:20:33 +0000
-Message-ID: <70962.rc333943649@nixpkgs.nixlore.dev>
-In-Reply-To: <70962@nixpkgs.nixlore.dev>
-References: <70962@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [19.09] android-studio: add new emulator dependencies (#70857)
+Date: Fri, 11 Oct 2019 11:26:15 +0000
+Message-ID: <70964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70962#discussion_r333943649
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70964
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/elm/packages/node-packages.json b/pkgs/development/compilers/elm/packages/node-packages.json
-> @@ -1,10 +1,10 @@
-> [...]
-> +    { "elm-upgrade": "0.19.6" },
->      { "elm-analyse": "0.16.3" },
-> -    "elm-live",
-> -    "elm-xref",
-> -    "@elm-tooling/elm-language-server"
-> +    { "elm-live": "4.0.1" },
-> +    { "elm-xref": "4.0.0" },
-> +    { "@elm-tooling/elm-language-server": "1.4.1" }
+Fix #70844.
 
-just a question: Any reason why we need to pin those dependecies to these specific versions?
+(cherry picked from commit a7e87bcc5bb89486ce563092ae4dfca69f15902b)
+Reason: Should be required for newer emulator versions on 19.09 as well.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/70964
+base-commit: ab5877bd2636c8a5e712a8532b4781e815545d5e
