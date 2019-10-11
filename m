@@ -1,22 +1,15 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad: 2019.7 -> 2019.8
-Date: Fri, 11 Oct 2019 10:00:02 +0000
-Message-ID: <70766.rc333917530@nixpkgs.nixlore.dev>
-In-Reply-To: <70766.rc333411218@nixpkgs.nixlore.dev>
-References: <70766@nixpkgs.nixlore.dev> <70766.rc333411218@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.bigstringaf:_0.3.0_=E2=86=92_0.6.?= =?utf-8?q?0?=
+Date: Fri, 11 Oct 2019 10:01:30 +0000
+Message-ID: <70955.c541001619@nixpkgs.nixlore.dev>
+In-Reply-To: <70955@nixpkgs.nixlore.dev>
+References: <70955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70766#discussion_r333917530
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70955#issuecomment-541001619
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -6958,6 +6958,12 @@
->      githubId = 36407913;
->      name = "Uli Baum";
->    };
-> +  xfix = {
-
-That's because adding myself as a maintainer is already on master, so I simply removed this commit.
+@GrahamcOfBorg build ocamlPackages.httpaf
