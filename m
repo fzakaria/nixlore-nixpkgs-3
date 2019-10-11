@@ -1,27 +1,25 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "courajs" <courajs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update elm nodepackages
-Date: Fri, 11 Oct 2019 14:49:30 +0000
-Message-ID: <70962.rc334030103@nixpkgs.nixlore.dev>
-In-Reply-To: <70962.rc333943649@nixpkgs.nixlore.dev>
-References: <70962@nixpkgs.nixlore.dev> <70962.rc333943649@nixpkgs.nixlore.dev>
+Subject: Re: nginx's enableACME fails because of ACMEv1 EOL
+Date: Fri, 11 Oct 2019 14:51:51 +0000
+Message-ID: <70966.c541097158@nixpkgs.nixlore.dev>
+In-Reply-To: <70966@nixpkgs.nixlore.dev>
+References: <70966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70962#discussion_r334030103
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70966#issuecomment-541097158
+X-GitHub-Login: courajs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/elm/packages/node-packages.json b/pkgs/development/compilers/elm/packages/node-packages.json
-> @@ -1,10 +1,10 @@
-> [...]
-> +    { "elm-upgrade": "0.19.6" },
->      { "elm-analyse": "0.16.3" },
-> -    "elm-live",
-> -    "elm-xref",
-> -    "@elm-tooling/elm-language-server"
-> +    { "elm-live": "4.0.1" },
-> +    { "elm-xref": "4.0.0" },
-> +    { "@elm-tooling/elm-language-server": "1.4.1" }
+More information here: https://community.letsencrypt.org/t/end-of-life-plan-for-acmev1/88430/3
 
-Using a wildcard seems fine to me.
+This actually happened as part of a warning "brownout period"- they'll be disabling v1 account creation in November, and this is a tactic to get people to notice and upgrade. I was hit by this yesterday too. The brownout period should be over later today; you can check status here: https://letsencrypt.status.io
+
+Preferably this upgrade should happen by the 16th (five days from now), and it should really happen before November, as the feature will stop working for all new users and will be really confusing.
+
+New deployments will not be able to create the acme account or register domains after October 31, or during the October brownout period of 16th -18th.
+
+Anyone with a deployment will be able to provision certificates for new domains until June of 2020 on that same server (using the same ACME "account").
+
+Deployments + domains that have already provisioned a cert should be able to renew until June of 2021
