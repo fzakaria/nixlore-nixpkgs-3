@@ -1,20 +1,28 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "siscia" <siscia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: RFE(nixos): Add generic target for internet accessibility
-Date: Fri, 11 Oct 2019 08:21:39 +0000
-Message-ID: <70960@nixpkgs.nixlore.dev>
+Subject: Re: glibc-iconv does not build using a custom store location
+Date: Fri, 11 Oct 2019 08:25:35 +0000
+Message-ID: <70856.c540967817@nixpkgs.nixlore.dev>
+In-Reply-To: <70856@nixpkgs.nixlore.dev>
+References: <70856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70960
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70856#issuecomment-540967817
+X-GitHub-Login: siscia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a laptop, which connects to WiFi-router. The connection takes some time (up to 30s). I also have a service which depends on internet access (backup). On laptop lid-close/open, when backup timer fires during latop sleep, I have backup process started, but it fails immediately because internet is not yet accessible.
+Hi!
 
-Would be great to have a systemd target (like `network-online.target`) that can be used in `wants = [ "internet-accessible.target" ];`, to simplify service definition. This target is non-trivial to implement correctly.
+Yes I can definitely, but you can do it as well using the docker images mentioned above!
 
-Or, if this is too specialized, what is a better solution? Keep restarting backup process until succeeded?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/70960
+```
+$ nix-shell /cvmfs/packages.redbeardlab.com/nix/store/fa010zi44ghgaksx32bzginmipplka82-glibc-iconv-2.27.drv --run 'echo $buildCommandPath'
+warning: file 'nixpkgs' was not found in the Nix search path (add it using $NIX_PATH or -I), at (string):1:9; will use bash from your environment
+/tmp/nix-shell-16-0/.attr-0
+$ cat /tmp/nix-shell-16-0/.attr-0
+mkdir -p $out/include
+ln -sv /cvmfs/packages.redbeardlab.com/nix/store/b6qgg8bag7cn1yn4dnhn30svi1p3gzr3-glibc-2.27-dev/include/iconv.h $out/include
+$ cat /tmp/nix-shell-16-0/rc 
+[ -n "$PS1" ] && [ -e ~/.bashrc ] && source ~/.bashrc; p=$PATH; dontAddDisableDepTrack=1; [ -e $stdenv/setup ] && source $stdenv/setup; PATH=$PATH:$p; unset p; PATH=".:$PATH"; SHELL=bash; set +e; [ -n "$PS1" ] && PS1='\n\[\033[1;32m\][nix-shell:\w]\$\[\033[0m\] '; if [ "$(type -t runHook)" = function ]; then runHook shellHook; fi; unset NIX_ENFORCE_PURITY; shopt -u nullglob; unset TZ; echo $buildCommandPath
+```
