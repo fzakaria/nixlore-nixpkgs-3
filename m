@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/boot: Make sure interfaces are renamed in stage-1
-Date: Fri, 11 Oct 2019 00:36:22 +0000
-Message-ID: <68953.c540852501@nixpkgs.nixlore.dev>
-In-Reply-To: <68953@nixpkgs.nixlore.dev>
-References: <68953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Wacomtablet kcm
+Date: Fri, 11 Oct 2019 07:24:31 +0000
+Message-ID: <68836.c540947987@nixpkgs.nixlore.dev>
+In-Reply-To: <68836@nixpkgs.nixlore.dev>
+References: <68836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68953#issuecomment-540852501
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68836#issuecomment-540947987
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+@GrahamcOfBorg build wacomtablet
 
-https://discourse.nixos.org/t/predictable-network-interface-names-in-initrd/4055/9
+(The attribute name was changed from wacomtablet-kcm to just wacomtablet)
