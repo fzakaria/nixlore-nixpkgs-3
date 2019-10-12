@@ -1,18 +1,48 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "c00w" <c00w@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python.pkgs.google_cloud_storage: propagate setuptools
-Date: Sat, 12 Oct 2019 19:47:09 +0000
-Message-ID: <70900.c541356023@nixpkgs.nixlore.dev>
-In-Reply-To: <70900@nixpkgs.nixlore.dev>
-References: <70900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule: disable default go module proxy
+Date: Sat, 12 Oct 2019 19:52:29 +0000
+Message-ID: <71049.c541356427@nixpkgs.nixlore.dev>
+In-Reply-To: <71049@nixpkgs.nixlore.dev>
+References: <71049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70900#issuecomment-541356023
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71049#issuecomment-541356427
+X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> python.pkgs.google_cloud_storage requires setuptools at runtime.
-> This looks like a pattern used in other parts of the google bindings aswell, so we might want to fix those too
+Which repo are you seeing this with? I need to go file a bug with the go
+team, but I'm only aware of a problem with contest. Another example could
+help figure this out :D
 
-@flokli Whatever depends on `google_cloud_storage` that also needs `setuptools` will have this requirement satiated transitively because it's propagated here. So likely we won't notice it being an issue. Can we fix them all here?
+On Sat, Oct 12, 2019, 15:09 Wael Nasreddine <notifications@github.com>
+wrote:
+
+> *@kalbasit* commented on this pull request.
+> ------------------------------
+>
+> In pkgs/development/go-modules/generic/default.nix
+> <https://github.com/NixOS/nixpkgs/pull/71049#discussion_r334249859>:
+>
+> > @@ -48,6 +48,13 @@ let
+>
+>      GO111MODULE = "on";
+>
+> +    # Disable proxying to checksum database. Since Golang 1.13, go uses
+> +    # proxy.golang.org as default GOPROXY, and it will cache the latest signed
+> +    # tree size and tree hash in $GOPATH/pkg/sumdb/<sumdb-name>/latest, hence
+>
+> Have you tried simply removing the entire $GOPATH/pkg/sumdb directory
+> instead? If we turn off caching, we might end up with a diverging result
+> from Go 1.13 used outside of nixpkgs. Context: kubernetes/test-infra#13918
+> <https://github.com/kubernetes/test-infra/pull/13918>
+>
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/71049?email_source=notifications&email_token=AADWWNYGCCXOYDEW67ZXFKDQOIOHTA5CNFSM4JAD7HA2YY3PNVWWK3TUL52HS4DFWFIHK3DMKJSXC5LFON2FEZLWNFSXPKTDN5WW2ZLOORPWSZGOCHYS5WY#pullrequestreview-301018843>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AADWWN4RFHYUGCIUUFD3C3DQOIOHTANCNFSM4JAD7HAQ>
+> .
+>
