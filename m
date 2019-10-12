@@ -1,12 +1,12 @@
 From: "Joe Hermaszewski" <git@monoid.al>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] vimPlugins.vim-tmux-focus-events: init at 2019-04-19
-Date: Sat, 12 Oct 2019 10:52:28 +0000
-Message-ID: <71026.patch.651a2342b441@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] vimPlugins.vim-togglelist: init at 2013-04-07
+Date: Sat, 12 Oct 2019 10:52:29 +0000
+Message-ID: <71026.patch.e5a558a74881@nixpkgs.nixlore.dev>
 In-Reply-To: <71026@nixpkgs.nixlore.dev>
 References: <71026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71026/commits/651a2342b4418138c67a6bf0ead0b398d2781873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71026/commits/e5a558a748810a22a30542e6f6e27bb321d0871a
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,36 +18,36 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 12 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 4ae58490ab56..4a3d8946b069 100644
+index 4a3d8946b069..4bfba9ff3035 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -4920,6 +4920,17 @@ let
+@@ -4942,6 +4942,17 @@ let
      };
    };
  
-+  vim-tmux-focus-events = buildVimPluginFrom2Nix {
-+    pname = "vim-tmux-focus-events";
-+    version = "2019-04-19";
++  vim-togglelist = buildVimPluginFrom2Nix {
++    pname = "vim-togglelist";
++    version = "2013-04-07";
 +    src = fetchFromGitHub {
-+      owner = "tmux-plugins";
-+      repo = "vim-tmux-focus-events";
-+      rev = "0f89b1ada151e22882a5a47a1ee2b6d6135bc5c1";
-+      sha256 = "0rx1615wlsl62y62l217vgjd5vjfzf3zjwq43fflpc6bixikqc6j";
++      owner = "milkypostman";
++      repo = "vim-togglelist";
++      rev = "cafedc49860950200f28f2e1d95ab6a87b79d113";
++      sha256 = "17y4ply2irz81gjv5hb51dy7wzv3l3sq6qaska31lswd5dgh1ifg";
 +    };
 +  };
 +
-   vim-tmux-navigator = buildVimPluginFrom2Nix {
-     pname = "vim-tmux-navigator";
-     version = "2019-01-29";
+   vim-toml = buildVimPluginFrom2Nix {
+     pname = "vim-toml";
+     version = "2019-08-28";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 2c512103bd9f..bab77bda4c5d 100644
+index bab77bda4c5d..3b807aa649d5 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -393,6 +393,7 @@ thirtythreeforty/lessspace.vim
- thosakwe/vim-flutter
- tikhomirov/vim-glsl
- tmux-plugins/vim-tmux
-+tmux-plugins/vim-tmux-focus-events
- tomasr/molokai
- tomlion/vim-solidity
- tommcdo/vim-exchange
+@@ -236,6 +236,7 @@ mhinz/vim-signify
+ mhinz/vim-startify
+ michaeljsmith/vim-indent-object
+ mileszs/ack.vim
++milkypostman/vim-togglelist
+ mindriot101/vim-yapf
+ mk12/vim-lean
+ mkasa/lushtags
