@@ -1,15 +1,37 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "seqizz" <seqizz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [r19.09] libsoup: 2.66.2 -> 2.66.4, fixing CVE-2019-17266
-Date: Sat, 12 Oct 2019 12:53:12 +0000
-Message-ID: <71029.c541322290@nixpkgs.nixlore.dev>
-In-Reply-To: <71029@nixpkgs.nixlore.dev>
-References: <71029@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] passExtensions.pass-genphrase: 0.1 -> 0.2
+Date: Sat, 12 Oct 2019 12:55:04 +0000
+Message-ID: <71032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71029#issuecomment-541322290
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71032
+X-GitHub-Login: seqizz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-19.03 has libsoup-2.64.2, so that shouldn't be affected, by reading the CVE.
+###### Motivation for this change
+
+Package upgrade
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71032
+base-commit: 92bd7a76506fe133fe185de42cf58ca5436d4114
