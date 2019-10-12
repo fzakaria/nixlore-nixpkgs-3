@@ -1,15 +1,15 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] groonga: 9.0.6 -> 9.0.7
-Date: Sat, 12 Oct 2019 20:10:05 +0000
-Message-ID: <69581.merged.1570911005@nixpkgs.nixlore.dev>
-In-Reply-To: <69581@nixpkgs.nixlore.dev>
-References: <69581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libabw: 0.1.2 -> 0.1.3
+Date: Sat, 12 Oct 2019 20:16:46 +0000
+Message-ID: <69614.c541358100@nixpkgs.nixlore.dev>
+In-Reply-To: <69614@nixpkgs.nixlore.dev>
+References: <69614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69614#issuecomment-541358100
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e46d3bcbd983cf40ae55f215fd539958319a576.
+@GrahamcOfBorg build libreoffice-still
