@@ -1,40 +1,33 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] poppler_0_61: 0.61.0 -> 0.61.1
-Date: Sat, 12 Oct 2019 16:52:56 +0000
-Message-ID: <71042.patch.b9593f1a20bc@nixpkgs.nixlore.dev>
-In-Reply-To: <71042@nixpkgs.nixlore.dev>
-References: <71042@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_compcert:_3.5_=E2=86=92_3.6;_ocamlPackages.menhir:_?= =?utf-8?q?20181113_=E2=86=92_20190626?=
+Date: Sat, 12 Oct 2019 16:55:43 +0000
+Message-ID: <71043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71042/commits/b9593f1a20bcb7f91488afbc11b5b1fb715a711b
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71043
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/poppler/0.61.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Things done
 
-diff --git a/pkgs/development/libraries/poppler/0.61.nix b/pkgs/development/libraries/poppler/0.61.nix
-index cf247339716f..cb9cf16531c5 100644
---- a/pkgs/development/libraries/poppler/0.61.nix
-+++ b/pkgs/development/libraries/poppler/0.61.nix
-@@ -8,7 +8,7 @@
- }:
- 
- let
--  version = "0.61.0";
-+  version = "0.61.1";
-   mkFlag = optset: flag: "-DENABLE_${flag}=${if optset then "on" else "off"}";
- in
- stdenv.mkDerivation rec {
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "${meta.homepage}/poppler-${version}.tar.xz";
--    sha256 = "0zrbb1b77k6bm2qdnra08jnbyllv6vj29790igmp6fzs59xf3kak";
-+    sha256 = "1afdrxxkaivvviazxkg5blsf2x24sjkfj92ib0d3q5pm8dihjrhj";
-   };
- 
-   outputs = [ "out" "dev" ];
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @maggesi (menhir) @thoughtpolice @jwiegley (CompCert)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71043
+base-commit: e1b9556f87ba339b2cee43905286ab559e5fc402
