@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.ed25519: 1.4 -> 1.5
-Date: Sat, 12 Oct 2019 03:23:34 +0000
-Message-ID: <70725.merged.1570850614@nixpkgs.nixlore.dev>
-In-Reply-To: <70725@nixpkgs.nixlore.dev>
-References: <70725@nixpkgs.nixlore.dev>
+Subject: Re: Unstable channel hasn't updated for 2 weeks
+Date: Sat, 12 Oct 2019 07:13:52 +0000
+Message-ID: <70732.c541295028@nixpkgs.nixlore.dev>
+In-Reply-To: <70732@nixpkgs.nixlore.dev>
+References: <70732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70725
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70732#issuecomment-541295028
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d14040e68d9ad34c44eb938f8238700dca624e2.
+I commented directly there: https://github.com/NixOS/nixpkgs/commit/5ea4c9184b#commitcomment-35470680
+
+... but it's a different channel really, as Peter clearly meant nixos-unstable which is considered of much higher importance.
