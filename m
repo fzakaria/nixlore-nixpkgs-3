@@ -1,63 +1,37 @@
-From: "WilliButz" <wbutz@cyberfnord.de>
+From: "tokudan" <tokudan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/tests/prometheus-exporters: add nextcloud exporter
-Date: Sat, 12 Oct 2019 21:19:15 +0000
-Message-ID: <71058.patch.91b2c844dffc@nixpkgs.nixlore.dev>
-In-Reply-To: <71058@nixpkgs.nixlore.dev>
-References: <71058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kicad-512 aarch64 building test - do not merge
+Date: Sat, 12 Oct 2019 22:09:13 +0000
+Message-ID: <71059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71058/commits/91b2c844dffc2ee57dcf5121714d295652251f7c
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71059
+X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/prometheus-exporters.nix | 34 ++++++++++++++++++++++++++++
- 1 file changed, 34 insertions(+)
+###### Motivation for this change
 
-diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
-index 9826b56b74d7..676183f6356f 100644
---- a/nixos/tests/prometheus-exporters.nix
-+++ b/nixos/tests/prometheus-exporters.nix
-@@ -229,6 +229,40 @@ let
-       '';
-     };
- 
-+    nextcloud = {
-+      exporterConfig = {
-+        enable = true;
-+        passwordFile = "/var/nextcloud-pwfile";
-+        url = "http://localhost/negative-space.xml";
-+      };
-+      metricProvider = {
-+        systemd.services.nc-pwfile = let
-+          passfile = (pkgs.writeText "pwfile" "snakeoilpw");
-+        in {
-+          requiredBy = [ "prometheus-nextcloud-exporter.service" ];
-+          before = [ "prometheus-nextcloud-exporter.service" ];
-+          serviceConfig.ExecStart = ''
-+            ${pkgs.coreutils}/bin/install -o nextcloud-exporter -m 0400 ${passfile} /var/nextcloud-pwfile
-+          '';
-+        };
-+        services.nginx = {
-+          enable = true;
-+          virtualHosts."localhost" = {
-+            basicAuth.nextcloud-exporter = "snakeoilpw";
-+            locations."/" = {
-+              root = "${pkgs.prometheus-nextcloud-exporter.src}/serverinfo/testdata";
-+            };
-+          };
-+        };
-+      };
-+      exporterTest = ''
-+        waitForUnit("nginx.service")
-+        waitForUnit("prometheus-nextcloud-exporter.service")
-+        waitForOpenPort(9205)
-+        succeed("curl -sSf http://localhost:9205/metrics | grep -q 'nextcloud_up 1'")
-+      '';
-+    };
-+
-     nginx = {
-       exporterConfig = {
-         enable = true;
+Only intended as a build-test for aarch64
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71059
+base-commit: 018bba85bfc7ea4ac1b3694e0c302faf8cb2a050
