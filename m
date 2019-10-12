@@ -1,37 +1,36 @@
-From: "tokudan" <tokudan@users.noreply.github.com>
+From: "Daniel Frank" <git@danielfrank.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Update to PR #64267, add missing release notes and documentation [19.09]
-Date: Sat, 12 Oct 2019 20:29:08 +0000
-Message-ID: <71056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Update to PR #64267, add missing release notes.
+Date: Sat, 12 Oct 2019 20:29:09 +0000
+Message-ID: <71056.patch.df208d14250d@nixpkgs.nixlore.dev>
+In-Reply-To: <71056@nixpkgs.nixlore.dev>
+References: <71056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71056/commits/df208d14250d84a0dc1a8c5b7b8df873fb606cbb
 X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport of #70887 for the 19.09 release.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+(cherry picked from commit 8a2555132e0afeded544e90cc3990fab0c63093a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71056
-base-commit: 322a2732e406e9b33704844318ed8d8152a050c3
+ nixos/doc/manual/release-notes/rl-1909.xml | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
+index 446597e74fe9..6016d5d76688 100644
+--- a/nixos/doc/manual/release-notes/rl-1909.xml
++++ b/nixos/doc/manual/release-notes/rl-1909.xml
+@@ -867,6 +867,12 @@
+       in their docs.</link>
+      </para>
+     </listitem>
++    <listitem>
++     <para>
++      <literal>system.autoUpgrade.allowReboot</literal> triggers an automatic reboot if the kernel, its modules or the initrd is different to the booted system.
++      It is off by default.
++     </para>
++    </listitem>
+   </itemizedlist>
+  </section>
+ </section>
