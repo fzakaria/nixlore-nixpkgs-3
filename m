@@ -1,36 +1,37 @@
-From: "Daniel Frank" <git@danielfrank.net>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Update to PR #64267, add missing release notes.
+Subject: [PATCH 0/1] renderdoc: 1.4 -> 1.5
 Date: Sat, 12 Oct 2019 20:29:09 +0000
-Message-ID: <71056.patch.df208d14250d@nixpkgs.nixlore.dev>
-In-Reply-To: <71056@nixpkgs.nixlore.dev>
-References: <71056@nixpkgs.nixlore.dev>
+Message-ID: <71057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71056/commits/df208d14250d84a0dc1a8c5b7b8df873fb606cbb
-X-GitHub-Login: tokudan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71057
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8a2555132e0afeded544e90cc3990fab0c63093a)
----
- nixos/doc/manual/release-notes/rl-1909.xml | 6 ++++++
- 1 file changed, 6 insertions(+)
+###### Motivation for this change
 
-diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
-index 446597e74fe9..6016d5d76688 100644
---- a/nixos/doc/manual/release-notes/rl-1909.xml
-+++ b/nixos/doc/manual/release-notes/rl-1909.xml
-@@ -867,6 +867,12 @@
-       in their docs.</link>
-      </para>
-     </listitem>
-+    <listitem>
-+     <para>
-+      <literal>system.autoUpgrade.allowReboot</literal> triggers an automatic reboot if the kernel, its modules or the initrd is different to the booted system.
-+      It is off by default.
-+     </para>
-+    </listitem>
-   </itemizedlist>
-  </section>
- </section>
+Upstream version update + added OpenGL RUNPATH fix + overall cleanup
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71057
+base-commit: 463eb7daffcb09d659643609edeee7f88f3887d8
