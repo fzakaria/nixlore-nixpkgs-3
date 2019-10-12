@@ -1,24 +1,58 @@
 From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Why don't apple_sdk frameworks use __propagatedImpureHostDeps?
-Date: Sat, 12 Oct 2019 02:36:29 +0000
-Message-ID: <67166.c541275732@nixpkgs.nixlore.dev>
+Date: Sat, 12 Oct 2019 03:04:32 +0000
+Message-ID: <67166.c541277824@nixpkgs.nixlore.dev>
 In-Reply-To: <67166@nixpkgs.nixlore.dev>
 References: <67166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67166#issuecomment-541275732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67166#issuecomment-541277824
 X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like `__propagatedImpureHostDeps` only comes from `propagatedBuildInputs`, but does not come from `buildInputs`. I'm inclined to think that `__propagatedImpureHostDeps` just doesn't fit well into the model here, because there's two different reasons for needing impure host deps:
+Not only do we need to change how `__propagatedImpureHostDeps` works for libraries to propagate more than one level up, it also turns out that our propagation of impure host deps and sandbox profile was also just completely broken since it used `lib.concatLists` instead of `lib.flatten`.
 
-1. The derivation is a binary tool and needs impure host deps to run, and therefore any build step that invokes it needs the impure host deps too.
-2. The derivation is a library so anything that links to it needs impure host deps.
+Fixing the `concatLists` vs `flatten` causes e.g. `cargo` to sprout reasonable `__impureHostDeps`, but it won't fix nested cases (e.g. binary A requires library B which requires Security.framework). Changing propagation should fix it, but either way we can end up with some pretty large `__impureHostDeps` lists, and this will cause pretty much the entire world to be rebuilt on darwin.
 
-For the first, only the immediate consumer needs the `__impureHostDeps`. For the second, everything that uses this derivation, directly or indirectly, may need it.
+Given all that, my proposed patch looks like
 
-We could just optimize for the second and live with the sandbox being overly relaxed by including `__propagatedImpureHostDeps` from all `buildInputs`. Alternatively we could define a second set of host deps that distinguishes between the two cases.
+```diff
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index a11b280b047..f392f9dffa1 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -164,21 +164,25 @@ in rec {
+         lib.concatMap (input: input.__propagatedSandboxProfile or [])
+           (stdenv.extraNativeBuildInputs
+            ++ stdenv.extraBuildInputs
+-           ++ lib.concatLists dependencies);
++           ++ lib.flatten dependencies);
+ 
+       computedPropagatedSandboxProfile =
+         lib.concatMap (input: input.__propagatedSandboxProfile or [])
+-          (lib.concatLists propagatedDependencies);
++          (lib.flatten propagatedDependencies);
+ 
+       computedImpureHostDeps =
+         lib.unique (lib.concatMap (input: input.__propagatedImpureHostDeps or [])
+           (stdenv.extraNativeBuildInputs
+            ++ stdenv.extraBuildInputs
+-           ++ lib.concatLists dependencies));
++           ++ lib.flatten dependencies));
+ 
++      # Unlike other propagations, we may need impureHostDeps to be made available on all indirect
++      # dependents. In particular, if the current derivation is a library, anything that indirectly
++      # links to it will need these.
+       computedPropagatedImpureHostDeps =
+         lib.unique (lib.concatMap (input: input.__propagatedImpureHostDeps or [])
+-          (lib.concatLists propagatedDependencies));
++          (lib.flatten propagatedDependencies
++          ++ lib.flatten dependencies));
+ 
+       derivationArg =
+         (removeAttrs attrs
+```
 
-That said, `__propagatedImpureHostDeps` is used so rarely that I'm inclined to just go with the first approach. In fact, outside of frameworks, it seems the only paths that are added is `/usr/lib/libobjc.dylib`, `/usr/lib/libobjc.A.dylib`, and `/usr/lib/libc.dylib`, which is pretty tame.
+This does unfortunately mean that e.g. any frameworks used by `cargo` will end up propagating into the impure host deps of every single rust package, but AFAICT the only way to fix that is to explicitly denote which derivations are libraries and which are build tools.
