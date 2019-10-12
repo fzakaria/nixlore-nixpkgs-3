@@ -1,53 +1,49 @@
-From: "Samuel Evans-Powell" <mail@sevanspowell.net>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tasty-tap: fix tests
-Date: Sat, 12 Oct 2019 04:04:04 +0000
-Message-ID: <71017.patch.1e40b6985f06@nixpkgs.nixlore.dev>
-In-Reply-To: <71017@nixpkgs.nixlore.dev>
-References: <71017@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] utsushi: 3.57.0 -> 3.59.2
+Date: Sat, 12 Oct 2019 04:23:34 +0000
+Message-ID: <71018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71017/commits/1e40b6985f06c9718213b759ad7a86909cae445a
-X-GitHub-Login: sevanspowell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71018
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- The golden test for tasty-tap is out-of-date with the current TAP
-  format. An issue has been submitted upstream here:
-  https://github.com/MichaelXavier/tasty-tap/issues/2.
-- I've created a pull request that makes the (minor) changes to the
-  golden test file and applied the patch for that pull request here.
-- Remove tasty-tap from broken-packages
----
- pkgs/development/haskell-modules/configuration-common.nix  | 7 +++++++
- .../haskell-modules/configuration-hackage2nix.yaml         | 1 -
- 2 files changed, 7 insertions(+), 1 deletion(-)
++ building from gitlab source
++ reorderd dependencies to be in logical/alphabetical order
++ replaced patches with substituteInPlace, as patches broke the installChecks
+  and substituteInPlace may be more robust than making new patches for each
+  release. Also the compiled source is now closer to upstream than
+  before.
++ added installChecks
++ added all supported devices as listed on epson.net
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 4505c73c9f91..34e7295b3135 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1254,4 +1254,11 @@ self: super: {
-   # https://github.com/bitnomial/prometheus/issues/34
-   prometheus = doJailbreak super.prometheus;
- 
-+  # Tasty-tap tests are out-of-date with TAP format
-+  # https://github.com/MichaelXavier/tasty-tap/issues/2
-+  tasty-tap = appendPatch super.tasty-tap (pkgs.fetchpatch {
-+    url = https://patch-diff.githubusercontent.com/raw/MichaelXavier/tasty-tap/pull/3.diff;
-+    sha256 = "0l8zbc56dy8ilxl3k49aiknmfhgpcg3jhs72lh3dk51d0a09d9sv";
-+  });
-+
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 1b20a0b5b208..eb983f5d52ed 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -9349,7 +9349,6 @@ broken-packages:
-   - tasty-laws
-   - tasty-lens
-   - tasty-stats
--  - tasty-tap
-   - Taxonomy
-   - TaxonomyTools
-   - TBC
+(cherry picked from commit 9eb00acbbee63d20a6ac7c124005089a8bebcfba)
+
+Reference: https://github.com/NixOS/nixpkgs/pull/70160#issuecomment-541270534
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @grahamc
+Please try to build with @GrahamcOfBorg . I did not test this build for a lack of time.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71018
+base-commit: 5000b1478a11acbff7d95519c7300f3e6691885d
