@@ -1,43 +1,50 @@
-From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-du: 0.3.0 -> 0.3.1
-Date: Sat, 12 Oct 2019 22:15:13 +0000
-Message-ID: <71060.patch.04b2c195f03c@nixpkgs.nixlore.dev>
-In-Reply-To: <71060@nixpkgs.nixlore.dev>
-References: <71060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/lightdm: do not lock up with plymouth
+Date: Sat, 12 Oct 2019 22:26:20 +0000
+Message-ID: <71061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71060/commits/04b2c195f03c875b6dc43c3f3e0e822902e3dabd
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71061
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/nix-du/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/package-management/nix-du/default.nix b/pkgs/tools/package-management/nix-du/default.nix
-index 870e6ce67b92..74543cef83b1 100644
---- a/pkgs/tools/package-management/nix-du/default.nix
-+++ b/pkgs/tools/package-management/nix-du/default.nix
-@@ -1,15 +1,16 @@
- { stdenv, fetchFromGitHub, rustPlatform, nix, boost, graphviz, darwin }:
- rustPlatform.buildRustPackage rec {
-   pname = "nix-du";
--  version = "unstable-2019-07-15";
-+  version = "0.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "symphorien";
-     repo = "nix-du";
--    rev = "e6e927c15e75f7c2e63f7f3c181dc6b257f6fd9e";
--    sha256 = "08jyp078h9jpb9qfqg5mdbq29rl8a006n94hqk3yk6gv1s57cfic";
-+    rev = "v${version}";
-+    sha256 = "149d60mid29s5alv5m3d7jrhyzc6cj7b6hpiq399gsdwzgxr00wq";
-   };
--  cargoSha256 = "071gbhxbvnwi7n3zpy7bmlprzir0sl0f0pb191xg2ynw678prd7v";
-+  cargoSha256 = "18kb4car5nzch3vpl6z1499silhs3fyn8c6xj3rzk94mm2m9srg4";
-+  verifyCargoDeps = true;
- 
-   doCheck = true;
-   checkInputs = [ graphviz ];
+###### Motivation for this change
+
+Having `display-manager` conflict with plymouth causes this lock up:
+
+ - `plymouth-quit-wait` starts up, waiting for plymouth-quit to run
+ - `lightdm` starts up
+ - `plymouth-quit` can't start, it conflicts with lightdm
+ - `plymouth-quit-wait` keeps waiting on plymouth-quit to kill plymouthd
+
+This config was borrowed from GDM, but doesn't work with LightDM as GDM fixes
+the lock by killing plymouth itself.
+
+fixes #71034
+
+###### Things done
+
+Confirmed in a VM that `lightdm` + `plymouth` works.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71061
+base-commit: 7f48c50ec8ccdaaa914601923ba006fbaff2a665
