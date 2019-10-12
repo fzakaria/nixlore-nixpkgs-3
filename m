@@ -1,42 +1,15 @@
-From: "Ivan Kozik" <ivan@ludios.org>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-audit: 0.9.1 -> 0.9.3
-Date: Sat, 12 Oct 2019 17:22:49 +0000
-Message-ID: <71044.patch.f898aae9cad6@nixpkgs.nixlore.dev>
-In-Reply-To: <71044@nixpkgs.nixlore.dev>
-References: <71044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netdata: 1.17.1 -> 1.18.0
+Date: Sat, 12 Oct 2019 17:22:52 +0000
+Message-ID: <71038.merged.1570900972@nixpkgs.nixlore.dev>
+In-Reply-To: <71038@nixpkgs.nixlore.dev>
+References: <71038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71044/commits/f898aae9cad6d5a751009abfa0fe8f122b746d49
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71038
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/cargo-audit/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/package-management/cargo-audit/default.nix b/pkgs/tools/package-management/cargo-audit/default.nix
-index 45422f613d0d..8935519f835d 100644
---- a/pkgs/tools/package-management/cargo-audit/default.nix
-+++ b/pkgs/tools/package-management/cargo-audit/default.nix
-@@ -1,16 +1,16 @@
- { stdenv, lib, rustPlatform, fetchFromGitHub, openssl, pkg-config, Security, libiconv }:
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-audit";
--  version = "0.9.1";
-+  version = "0.9.3";
- 
-   src = fetchFromGitHub {
-     owner = "RustSec";
-     repo = "cargo-audit";
-     rev = "v${version}";
--    sha256 = "0j556dh0lf2l8nq7pfl5bbypgsvp00fh6ckms9wr4dgb8xvpf2r1";
-+    sha256 = "0yd3qj475hh394f1ya0hwki3pbzkfyz5cssy28cq9bimibxhyfd8";
-   };
- 
--  cargoSha256 = "0200x0bdllq7mpxmp7ly5jarpkc3gpg22gxq8qvdbnmyd39b7wx0";
-+  cargoSha256 = "0ba4xrjrh8cbi4pksax3gs7jaiw5mrb9hdrdwaghkikmiza1c08g";
- 
-   buildInputs = [ openssl libiconv ] ++ lib.optionals stdenv.isDarwin [ Security ];
-   nativeBuildInputs = [ pkg-config ];
+Merged into master as ce1fe5d751921b662342bab48e94f9853c064560.
