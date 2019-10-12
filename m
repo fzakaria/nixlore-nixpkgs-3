@@ -1,15 +1,23 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] Add Go 1.13
-Date: Sat, 12 Oct 2019 00:01:52 +0000
-Message-ID: <68135.merged.1570838512@nixpkgs.nixlore.dev>
-In-Reply-To: <68135@nixpkgs.nixlore.dev>
-References: <68135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nextcloud: fix postgresql/redis test
+Date: Sat, 12 Oct 2019 00:39:38 +0000
+Message-ID: <68441.rc334211315@nixpkgs.nixlore.dev>
+In-Reply-To: <68441.rc323033769@nixpkgs.nixlore.dev>
+References: <68441@nixpkgs.nixlore.dev> <68441.rc323033769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68135
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68441#discussion_r334211315
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62e894b3007999d7449192f7ed8cb677349fa9c4.
+> diff --git a/nixos/tests/nextcloud/with-postgresql-and-redis.nix b/nixos/tests/nextcloud/with-postgresql-and-redis.nix
+> @@ -46,7 +46,7 @@ in {
+>        systemd.services.redis = {
+>          preStart = ''
+>            mkdir -p /var/run/redis
+> -          chown ${config.services.redis.user}:${config.services.nginx.group} /var/run/redis
+> +          chown redis:${config.services.nginx.group} /var/run/redis
+
+makes more sense, i don't dabble much with systemd, it's next on my plate. Thanks!
