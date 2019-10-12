@@ -1,43 +1,38 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildGoModule: disable default go module proxy
-Date: Sat, 12 Oct 2019 18:55:55 +0000
-Message-ID: <71049@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildGoModule: remove cached lookup results and tiles
+Date: Sat, 12 Oct 2019 18:55:56 +0000
+Message-ID: <71049.patch.589d4ff23266@nixpkgs.nixlore.dev>
+In-Reply-To: <71049@nixpkgs.nixlore.dev>
+References: <71049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71049/commits/589d4ff232665582b46730f0bf99a571e76eed7e
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since GO 1.13, the go command uses by default [1]
-GOPROXY="https://proxy.golang.org,direct" as module proxy, which caches
-the latest signed tree size and tree hash in $GOPATH[2], hence producing
-a different hash every time proxy.golang.org/latest changes.
+Since GO 1.13, the go command caches the lookup results and tiles in
+$GOPATH[1], hence making the module directory non-deterministic.
 
-[1] https://golang.org/cmd/go/#hdr-Module_downloading_and_verification
-[2] https://go.googlesource.com/proposal/+/master/design/25530-sumdb.md#command-client
+Use the `-f` flag when removing /sumdb, for compatibility with Go 1.12
+because in that version does not exists that directory.
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc: @kalbasit, @c00w, @rvolosatovs
-
+[1] https://go.googlesource.com/proposal/+/master/design/25530-sumdb.md#command-client
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71049
-base-commit: c7e1fde9dc0fa17fb09301f8db352bec7e54fac0
+ pkgs/development/go-modules/generic/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+index 55fda78b03e3..9adebe512471 100644
+--- a/pkgs/development/go-modules/generic/default.nix
++++ b/pkgs/development/go-modules/generic/default.nix
+@@ -73,6 +73,8 @@ let
+     installPhase = args.modInstallPhase or ''
+       runHook preInstall
+ 
++      # remove cached lookup results and tiles
++      rm -rf "''${GOPATH}/pkg/mod/cache/download/sumdb"
+       cp -r "''${GOPATH}/pkg/mod/cache/download" $out
+ 
+       runHook postInstall
