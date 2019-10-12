@@ -1,60 +1,37 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: plymouthd consumes 60% CPU on one core
-Date: Sat, 12 Oct 2019 14:06:15 +0000
-Message-ID: <71034@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tflint: 0.12.0 -> 0.12.1
+Date: Sat, 12 Oct 2019 14:06:33 +0000
+Message-ID: <71035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71034
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71035
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-`plymouthd` seems to be confused.
-I see a `@lymouthd --mode=boot --pid-file=/run/plymouth/pid --attach-to-session"` process constantly burning at around 60% of one cpu core - quite unpleasant on a laptop ;-)
 
-`strace` suggests its polling excessively, with some "A start job is running for Hold until boot process finishes up" messages in between. This seems to be `plymouth-quit-wait.service`.
+###### Motivation for this change
+Changelog: https://github.com/wata727/tflint/releases/tag/v0.12.1
 
-I'm not sure why the waiting service doesn't finish waiting (the system is powered on for quite some time), and also not why `@lymouthd` is handling this so badly
+###### Things done
 
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**To Reproduce**
-```
-services.xserver = {
-  enable = true;
-  desktopManager = {
-    gnome3.enable = true;
-  };
-  windowManager = {
-    default = "i3";
-    i3.enable = true;
-  };
-};
-boot.plymouth.enable = true;
-```
+###### Notify maintainers
 
-**Additional context**
-possibly related: https://github.com/NixOS/nixpkgs/pull/70357
-
-**Metadata**
-Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
-```
- - host os: `Linux 5.3.5, NixOS, 20.03.git.e24526 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.1`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: plymouth
-# a list of nixos modules affected by the problem
-module: plymouth
-```
-
-cc @worldofpeace @jtojnar @hedning
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/71034
+GitHub: https://github.com/NixOS/nixpkgs/pull/71035
+base-commit: e18646b7e3db565302226d6542e3b7b7d8c2de24
