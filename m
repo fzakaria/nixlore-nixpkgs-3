@@ -1,15 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] qtstyleplugin-kvantum: use wrapQtAppsHook
-Date: Sat, 12 Oct 2019 18:24:01 +0000
-Message-ID: <66551.merged.1570904641@nixpkgs.nixlore.dev>
+Date: Sat, 12 Oct 2019 22:10:28 +0000
+Message-ID: <66551.c541365502@nixpkgs.nixlore.dev>
 In-Reply-To: <66551@nixpkgs.nixlore.dev>
 References: <66551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66551
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66551#issuecomment-541365502
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7acfb5c2e869d59133a05d0d22e0c9fa43043406.
+Backported in a465b1fa808d40d058f82261753d064678f14671 and c1090cc3e4461578d9190c22d4ebd25974d74f83. This was needed for the `wrapQtAppsHook` fixes.
+
+Though a heads up: not using the custom deriver will break if https://github.com/NixOS/nixpkgs/pull/70691 is merged.
