@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "spiderbit" <spiderbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-bloat: 0.8.3 -> 0.9.0
-Date: Sat, 12 Oct 2019 01:46:57 +0000
-Message-ID: <70902.c541270918@nixpkgs.nixlore.dev>
-In-Reply-To: <70902@nixpkgs.nixlore.dev>
-References: <70902@nixpkgs.nixlore.dev>
+Subject: Re: Update to 19.09 breaks nixos-container with openvpn
+Date: Sat, 12 Oct 2019 01:47:19 +0000
+Message-ID: <71012.c541270947@nixpkgs.nixlore.dev>
+In-Reply-To: <71012@nixpkgs.nixlore.dev>
+References: <71012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70902#issuecomment-541270918
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71012#issuecomment-541270947
+X-GitHub-Login: spiderbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build cargo-bloat
+Besides a solution / fix to get that running in 19.09 I would be happy also as workaround how to pin that container down to 19.03 and control it's channel separately.
