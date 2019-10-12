@@ -1,48 +1,40 @@
-From: =?utf-8?q?Cyryl_P=C5=82otnicki?= <cyplo@cyplo.net>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update geekbench
-Date: Sat, 12 Oct 2019 19:13:55 +0000
-Message-ID: <71050.patch.446228ab7798@nixpkgs.nixlore.dev>
-In-Reply-To: <71050@nixpkgs.nixlore.dev>
-References: <71050@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [19.09] networkmanager: 1.18.2 -> 1.18.4
+Date: Sat, 12 Oct 2019 19:31:10 +0000
+Message-ID: <71051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71050/commits/446228ab7798413e489cbbf8a3438b0f3d0d9bd6
-X-GitHub-Login: cyplo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71051
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/geekbench/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
+Patch update is for [0], as they've backported this commit.
 
-diff --git a/pkgs/tools/misc/geekbench/default.nix b/pkgs/tools/misc/geekbench/default.nix
-index 0f32d1e63b1e..19fa7e547aef 100644
---- a/pkgs/tools/misc/geekbench/default.nix
-+++ b/pkgs/tools/misc/geekbench/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "geekbench";
--  version = "4.4.1";
-+  version = "5.0.2";
- 
-   src = fetchurl {
-     url = "https://cdn.geekbench.com/Geekbench-${version}-Linux.tar.gz";
--    sha256 = "0s3v8frflqqifyzq84xi6322wg8c9f5wcaic9zlpdf6wylqsiali";
-+    sha256 = "1vgq6dp22996y7llcij122idky92jgczliwm191yfc8b200xbx0p";
-   };
- 
-   dontConfigure = true;
-@@ -16,9 +16,9 @@ stdenv.mkDerivation rec {
- 
-   installPhase = ''
-     mkdir -p $out/bin
--    cp -r geekbench.plar geekbench4 geekbench_x86_64 $out/bin
-+    cp -r geekbench.plar geekbench5 geekbench_x86_64 $out/bin
- 
--    for f in geekbench4 geekbench_x86_64 ; do
-+    for f in geekbench5 geekbench_x86_64 ; do
-       patchelf --set-interpreter $(cat ${stdenv.cc}/nix-support/dynamic-linker) $out/bin/$f
-       wrapProgram $out/bin/$f --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [ stdenv.cc.cc.lib ]}"
-     done
+https://gitlab.freedesktop.org/NetworkManager/NetworkManager/blob/1.18.4/NEWS
+
+[0]: https://gitlab.freedesktop.org/NetworkManager/NetworkManager/commit/c162dc00e50431f3db2f560201051c0884ebbb1a
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+@NixOS/backports
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71051
+base-commit: 322a2732e406e9b33704844318ed8d8152a050c3
