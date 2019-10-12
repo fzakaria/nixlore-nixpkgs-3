@@ -1,17 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: process -iframework in setup-hook
-Date: Sat, 12 Oct 2019 16:24:09 +0000
-Message-ID: <70997.r301012376@nixpkgs.nixlore.dev>
-In-Reply-To: <70997@nixpkgs.nixlore.dev>
-References: <70997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spotify-tui: init at 0.5.0
+Date: Sat, 12 Oct 2019 16:28:58 +0000
+Message-ID: <71033.c541340322@nixpkgs.nixlore.dev>
+In-Reply-To: <71033@nixpkgs.nixlore.dev>
+References: <71033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70997#pullrequestreview-301012376
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71033#issuecomment-541340322
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Pushed a simple fix for darwin. Let's rebuild...
 
-Reviewed-by: matthewbauer <matthewbauer@users.noreply.github.com>
+@GrahamcOfBorg build spotify-tui
