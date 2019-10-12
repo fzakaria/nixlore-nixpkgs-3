@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.labltk:_init_at_8.06.7_for_OCaml_?= =?utf-8?q?=E2=89=A5_4.08?=
-Date: Sat, 12 Oct 2019 07:37:35 +0000
-Message-ID: <70505.merged.1570865855@nixpkgs.nixlore.dev>
-In-Reply-To: <70505@nixpkgs.nixlore.dev>
-References: <70505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.gnome-session: always run /etc/set-environment on startup
+Date: Sat, 12 Oct 2019 07:56:06 +0000
+Message-ID: <70501.c541298311@nixpkgs.nixlore.dev>
+In-Reply-To: <70501@nixpkgs.nixlore.dev>
+References: <70501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70505
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70501#issuecomment-541298311
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9435c8db818b69ad2607e12bb774536d8ca0298.
+So this didn't work completely. While crashing my session a bunch of times testing `nixos-rebuild switch` I noticed `sudo` not working again (ie. `/run/wrappers/bin` not being in the path`).
+
+So I'd say we should work towards getting the pam environment to work correctly and rely on that. Getting the environment sourced correctly from the shell just doesn't work it seems :/
