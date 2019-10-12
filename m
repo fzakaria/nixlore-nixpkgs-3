@@ -1,17 +1,16 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/lightdm: do not lock up with plymouth
-Date: Sat, 12 Oct 2019 22:26:20 +0000
-Message-ID: <71061@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/lightdm: do not conflict with plymouth
+Date: Sat, 12 Oct 2019 22:26:21 +0000
+Message-ID: <71061.patch.1cf6000a5ccc@nixpkgs.nixlore.dev>
+In-Reply-To: <71061@nixpkgs.nixlore.dev>
+References: <71061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71061/commits/1cf6000a5cccfdd756c26bdcf17b8eb861d49083
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-
-###### Motivation for this change
 
 Having `display-manager` conflict with plymouth causes this lock up:
 
@@ -20,31 +19,32 @@ Having `display-manager` conflict with plymouth causes this lock up:
  - `plymouth-quit` can't start, it conflicts with lightdm
  - `plymouth-quit-wait` keeps waiting on plymouth-quit to kill plymouthd
 
-This config was borrowed from GDM, but doesn't work with LightDM as GDM fixes
-the lock by killing plymouth itself.
+The idea is having LightDM control when plymouth quits, but communication with
+plymouth was broken: https://github.com/NixOS/nixpkgs/pull/71064
+
+Unfortunately having the conflict breaks switching to configurations with
+plymouth enabled. So we still need to remove the conflict.
 
 fixes #71034
-
-###### Things done
-
-Confirmed in a VM that `lightdm` + `plymouth` works.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71061
-base-commit: 7f48c50ec8ccdaaa914601923ba006fbaff2a665
+ nixos/modules/services/x11/display-managers/lightdm.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/x11/display-managers/lightdm.nix b/nixos/modules/services/x11/display-managers/lightdm.nix
+index aeee48de701d..cf4c05acbccd 100644
+--- a/nixos/modules/services/x11/display-managers/lightdm.nix
++++ b/nixos/modules/services/x11/display-managers/lightdm.nix
+@@ -220,10 +220,11 @@ in
+       exec ${lightdm}/sbin/lightdm
+     '';
+ 
+-    # Replaces getty and plymouth quit since it quits plymouth on it's own.
++    # Replaces getty
+     systemd.services.display-manager.conflicts = [
+       "getty@tty7.service"
+-      "plymouth-quit.service"
++      # TODO: Add "plymouth-quit.service" so LightDM can control when plymouth
++      # quits. Currently this breaks switching to configurations with plymouth.
+      ];
+ 
+     # Pull in dependencies of services we replace.
