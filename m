@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "tokudan" <tokudan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] catch2: 2.8.0 -> 2.9.2
-Date: Sat, 12 Oct 2019 17:33:32 +0000
-Message-ID: <63993.merged.1570901612@nixpkgs.nixlore.dev>
-In-Reply-To: <63993@nixpkgs.nixlore.dev>
-References: <63993@nixpkgs.nixlore.dev>
+Subject: Re: KiCad 5 Simulator Fails to run
+Date: Sat, 12 Oct 2019 21:53:13 +0000
+Message-ID: <63798.c541364415@nixpkgs.nixlore.dev>
+In-Reply-To: <63798@nixpkgs.nixlore.dev>
+References: <63798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63993
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63798#issuecomment-541364415
+X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0877ebd6d2e238f708bcf9dbfd2b013f641e0ace.
+I've got it working in #69584 now, only thing left is an aarch64 build issue.
