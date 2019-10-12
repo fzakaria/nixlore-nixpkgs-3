@@ -1,23 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/nextcloud: fix postgresql/redis test
-Date: Sat, 12 Oct 2019 17:16:53 +0000
-Message-ID: <68441.rc334246289@nixpkgs.nixlore.dev>
-In-Reply-To: <68441.rc323033769@nixpkgs.nixlore.dev>
-References: <68441@nixpkgs.nixlore.dev> <68441.rc323033769@nixpkgs.nixlore.dev>
+Date: Sat, 12 Oct 2019 22:13:17 +0000
+Message-ID: <68441.c541365645@nixpkgs.nixlore.dev>
+In-Reply-To: <68441@nixpkgs.nixlore.dev>
+References: <68441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68441#discussion_r334246289
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68441#issuecomment-541365645
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/nextcloud/with-postgresql-and-redis.nix b/nixos/tests/nextcloud/with-postgresql-and-redis.nix
-> @@ -46,7 +46,7 @@ in {
->        systemd.services.redis = {
->          preStart = ''
->            mkdir -p /var/run/redis
-> -          chown ${config.services.redis.user}:${config.services.nginx.group} /var/run/redis
-> +          chown redis:${config.services.nginx.group} /var/run/redis
-
-No worries :-)
+@flokli I really have no idea what I'm doing at this point. I tried getting the services to communicate over localhost and just hit a wall with it "not being able to find the nextcloud user"
