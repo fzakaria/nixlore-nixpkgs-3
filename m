@@ -1,22 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "druimalban" <druimalban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc-iconv does not build using a custom store location
-Date: Sat, 12 Oct 2019 22:37:55 +0000
-Message-ID: <70856.c541366978@nixpkgs.nixlore.dev>
-In-Reply-To: <70856@nixpkgs.nixlore.dev>
-References: <70856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diceware: add missing 'setuptools' to propagatedBuildInputs
+Date: Sat, 12 Oct 2019 23:18:22 +0000
+Message-ID: <70912.c541368969@nixpkgs.nixlore.dev>
+In-Reply-To: <70912@nixpkgs.nixlore.dev>
+References: <70912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70856#issuecomment-541366978
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70912#issuecomment-541368969
+X-GitHub-Login: druimalban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Appears to be some issue in sandboxing. You should be able to get around it by adding:
-
-
-```
-nix-env -i libiconv --option sandbox false
-```
-
-I'll look into the root cause.
+Can confirm this fixes the issue on darwin.
