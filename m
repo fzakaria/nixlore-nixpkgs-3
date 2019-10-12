@@ -1,15 +1,15 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] openjdk: 12.0.2 -> 13.0.2
-Date: Sat, 12 Oct 2019 03:33:41 +0000
-Message-ID: <70983.c541279963@nixpkgs.nixlore.dev>
-In-Reply-To: <70983@nixpkgs.nixlore.dev>
-References: <70983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-ethereum: 1.9.5 -> 1.9.6
+Date: Sat, 12 Oct 2019 03:35:36 +0000
+Message-ID: <70908.c541280101@nixpkgs.nixlore.dev>
+In-Reply-To: <70908@nixpkgs.nixlore.dev>
+References: <70908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70983#issuecomment-541279963
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70908#issuecomment-541280101
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #71016
+@adisbladis Thanks for the review. Could we merge this PR?
