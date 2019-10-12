@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spring-boot: init at 2.1.9
-Date: Sat, 12 Oct 2019 09:53:26 +0000
-Message-ID: <70282.merged.1570874006@nixpkgs.nixlore.dev>
-In-Reply-To: <70282@nixpkgs.nixlore.dev>
-References: <70282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/hardened: blacklist old filesystems
+Date: Sat, 12 Oct 2019 10:08:45 +0000
+Message-ID: <70482.merged.1570874925@nixpkgs.nixlore.dev>
+In-Reply-To: <70482@nixpkgs.nixlore.dev>
+References: <70482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70282
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70482
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5cc5ce8d60fe69c968582434fbfbf8f350555cb.
+Merged into master as 5bea2997fe9b08f76de5ae41dc2e300598bc9556.
