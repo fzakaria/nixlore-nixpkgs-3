@@ -1,38 +1,43 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] poppler: add patch for CVE-2019-9959
-Date: Sat, 12 Oct 2019 17:48:11 +0000
-Message-ID: <71046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] poppler: add patch for CVE-2019-9959
+Date: Sat, 12 Oct 2019 17:48:12 +0000
+Message-ID: <71046.patch.3fa2864aac8f@nixpkgs.nixlore.dev>
+In-Reply-To: <71046@nixpkgs.nixlore.dev>
+References: <71046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71046/commits/3fa2864aac8f48c9f4f7bfc5ae353594fad36b24
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nvd.nist.gov/vuln/detail/CVE-2019-9959
-
-~For the main poppler package, we should be looking at merging #60701.~
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71046
-base-commit: 3ba2580d4cf8ba81d09325da8a89086bae754b75
+ pkgs/development/libraries/poppler/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
+index 28408cb91f88..523e372996bc 100644
+--- a/pkgs/development/libraries/poppler/default.nix
++++ b/pkgs/development/libraries/poppler/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, cmake, ninja, pkgconfig, libiconv, libintl
++{ stdenv, lib, fetchurl, fetchpatch, cmake, ninja, pkgconfig, libiconv, libintl
+ , zlib, curl, cairo, freetype, fontconfig, lcms, libjpeg, openjpeg
+ , withData ? true, poppler_data
+ , qt5Support ? false, qtbase ? null
+@@ -21,6 +21,14 @@ stdenv.mkDerivation rec {
+ 
+   outputs = [ "out" "dev" ];
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2019-9959.patch";
++      url = "https://gitlab.freedesktop.org/poppler/poppler/commit/68ef84e5968a4249c2162b839ca6d7975048a557.patch";
++      sha256 = "17a3qs74fnnrhjys23f4aw5y7yfsk5d507jcj4hh1bndqv6dpwg1";
++    })
++  ];
++
+   buildInputs = [ libiconv libintl ] ++ lib.optional withData poppler_data;
+ 
+   # TODO: reduce propagation to necessary libs
