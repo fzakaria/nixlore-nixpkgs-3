@@ -1,15 +1,17 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get navi10 (RX 5700 XT) amdgpu working
-Date: Sat, 12 Oct 2019 16:06:38 +0000
-Message-ID: <68809.closed.1570896398@nixpkgs.nixlore.dev>
-In-Reply-To: <68809@nixpkgs.nixlore.dev>
-References: <68809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkl: include pkgconfig files
+Date: Sat, 12 Oct 2019 17:20:17 +0000
+Message-ID: <68927.r301014651@nixpkgs.nixlore.dev>
+In-Reply-To: <68927@nixpkgs.nixlore.dev>
+References: <68927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68809
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68927#pullrequestreview-301014651
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: matthewbauer <matthewbauer@users.noreply.github.com>
