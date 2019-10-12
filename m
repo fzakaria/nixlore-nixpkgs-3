@@ -1,28 +1,24 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc-iconv does not build using a custom store location
-Date: Sat, 12 Oct 2019 23:24:28 +0000
-Message-ID: <70856.c541369239@nixpkgs.nixlore.dev>
-In-Reply-To: <70856@nixpkgs.nixlore.dev>
-References: <70856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule: disable default go module proxy
+Date: Sat, 12 Oct 2019 23:29:35 +0000
+Message-ID: <71049.rc334256705@nixpkgs.nixlore.dev>
+In-Reply-To: <71049.rc334249859@nixpkgs.nixlore.dev>
+References: <71049@nixpkgs.nixlore.dev> <71049.rc334249859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70856#issuecomment-541369239
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71049#discussion_r334256705
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So it looks like a bug I originally introduced in Nix. The sandbox-fallback logic was not correctly handling things. This patch should resolve the issue:
+> diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+> @@ -48,6 +48,13 @@ let
+> 
+>      GO111MODULE = "on";
+> 
+> +    # Disable proxying to checksum database. Since Golang 1.13, go uses
+> +    # proxy.golang.org as default GOPROXY, and it will cache the latest signed
+> +    # tree size and tree hash in $GOPATH/pkg/sumdb/<sumdb-name>/latest, hence
 
-https://patch-diff.githubusercontent.com/raw/NixOS/nix/pull/3144.patch
-
-Successfully got it working with:
-
-```
-$ su - ubuntu
-$ cd ~/nix-2.3
-$ curl https://patch-diff.githubusercontent.com/raw/NixOS/nix/pull/3144.patch | patch -p1
-$ make
-$ sudo make install # password "ubuntu"
-$ nix-env -i glibc-iconv
-```
+Yes, that's correct. This will eventually happen again, but for those who are using Go 1.13 to develop their project will not notice the retag because of the proxy. If we then try to package their software, it will fail the build leading to confusion.
