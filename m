@@ -1,37 +1,47 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mtm: 1.1.0 -> 1.2.0
-Date: Sat, 12 Oct 2019 14:47:46 +0000
-Message-ID: <71039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mtm: 1.1.0 -> 1.2.0
+Date: Sat, 12 Oct 2019 14:47:47 +0000
+Message-ID: <71039.patch.ca4fb734c6b5@nixpkgs.nixlore.dev>
+In-Reply-To: <71039@nixpkgs.nixlore.dev>
+References: <71039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71039/commits/ca4fb734c6b5fb707810a80aa416f3a3054b78e2
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 Changelog: https://github.com/deadpixi/mtm/releases/tag/1.2.0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71039
-base-commit: a8b2e302c66f6e1c2186508aef58526976804ed3
+ pkgs/tools/misc/mtm/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/mtm/default.nix b/pkgs/tools/misc/mtm/default.nix
+index b518a159e913..5b45c0b712bf 100644
+--- a/pkgs/tools/misc/mtm/default.nix
++++ b/pkgs/tools/misc/mtm/default.nix
+@@ -2,17 +2,21 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mtm";
+-  version = "1.1.0";
++  version = "1.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "deadpixi";
+     repo = pname;
+     rev = version;
+-    sha256 = "0k9xachd9wnyhj8sh4yninckgwm3a7zdxnn490x65ikn4vqb7w8x";
++    sha256 = "0b2arkmbmabxmrqxlpvvvhll2qx0xgj7r4r6p0ymnm9p70idris4";
+   };
+ 
+   buildInputs = [ ncurses ];
+ 
++  preBuild = ''
++    substituteInPlace Makefile --replace "strip -s mtm" ""
++  '';
++
+   installPhase = ''
+     runHook preInstall
+ 
