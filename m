@@ -1,21 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plymouthd consumes 60% CPU on one core
-Date: Sat, 12 Oct 2019 18:14:45 +0000
-Message-ID: <71034.c541349051@nixpkgs.nixlore.dev>
-In-Reply-To: <71034@nixpkgs.nixlore.dev>
-References: <71034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] VM test closure checks
+Date: Sat, 12 Oct 2019 18:16:01 +0000
+Message-ID: <70981.rc334248187@nixpkgs.nixlore.dev>
+In-Reply-To: <70981.patch.84f7e76e8eed@nixpkgs.nixlore.dev>
+References: <70981@nixpkgs.nixlore.dev> <70981.patch.84f7e76e8eed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71034#issuecomment-541349051
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70981#discussion_r334248187
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hedning I've been running this with plymouth and haven't noticed such an issue. 
-And I think we have something similar going on with lightdm as well. 
+> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+> @@ -410,6 +410,27 @@ in
+> [...]
+> +        An extended regular expression that matches store paths that
+> +        should not appear in the system closure.
+> +      '';
+> +    };
+> +
+> +    system.maxClosureSize = mkOption {
+> +      default = null;
+> +      example = "-dev$";
 
-Not sure if I'll have time to get through this though, as I haven't noticed the issue.
-But as far as I can tell the plymouth bits in the service definition make sense and are used upstream.
-
-I'm thinking, shouldn't have `@lymouthd --mode=boot --pid-file=/run/plymouth/pid --attach-to-session` been ended? Probably should look at the plymouth documentation and how it should interact with GDM.
+Shouldn't this give an example for the closure size?
