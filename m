@@ -1,31 +1,17 @@
-From: "Jonathan Queiroz" <dev@johnjq.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Address comment
-Date: Sat, 12 Oct 2019 07:10:04 +0000
-Message-ID: <71019.patch.42738dbb9e88@nixpkgs.nixlore.dev>
-In-Reply-To: <71019@nixpkgs.nixlore.dev>
-References: <71019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] riot-{web,desktop}: 1.4.1 -> 1.4.2
+Date: Sat, 12 Oct 2019 07:17:05 +0000
+Message-ID: <70970.r300991234@nixpkgs.nixlore.dev>
+In-Reply-To: <70970@nixpkgs.nixlore.dev>
+References: <70970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71019/commits/42738dbb9e883ab7dffc884094e018eb77a3dadc
-X-GitHub-Login: jqueiroz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70970#pullrequestreview-300991234
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/sshping/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/tools/networking/sshping/default.nix b/pkgs/tools/networking/sshping/default.nix
-index 2bdc782227e9..20f0eaa7e471 100644
---- a/pkgs/tools/networking/sshping/default.nix
-+++ b/pkgs/tools/networking/sshping/default.nix
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
-     '';
- 
-   meta = with stdenv.lib; {
--    homepage = https://github.com/spook/sshping;
-+    homepage = "https://github.com/spook/sshping";
-     description = "Measure character-echo latency and bandwidth for an interactive ssh session";
-     license = licenses.mit;
-     platforms = platforms.unix;
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
