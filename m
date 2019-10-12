@@ -1,17 +1,26 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SRGOM" <SRGOM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unstable channel hasn't updated for 2 weeks
-Date: Sat, 12 Oct 2019 07:13:52 +0000
-Message-ID: <70732.c541295028@nixpkgs.nixlore.dev>
-In-Reply-To: <70732@nixpkgs.nixlore.dev>
-References: <70732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtcreator 4.9.1 -> 4.10.0
+Date: Sat, 12 Oct 2019 07:38:17 +0000
+Message-ID: <70573.c541296942@nixpkgs.nixlore.dev>
+In-Reply-To: <70573@nixpkgs.nixlore.dev>
+References: <70573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70732#issuecomment-541295028
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70573#issuecomment-541296942
+X-GitHub-Login: SRGOM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I commented directly there: https://github.com/NixOS/nixpkgs/commit/5ea4c9184b#commitcomment-35470680
+I thought I commented, not sure why it didn't get posted...
 
-... but it's a different channel really, as Peter clearly meant nixos-unstable which is considered of much higher importance.
+Recommenting now....
+
+
+So this is obviously a big changeset, and as I see- this has two components:
+
+1) The easy part- version and hash change.
+
+2) The crazy difficult part, which is the clang/clazy part. Since you introduced it, my guess would be that you've already tested it to your satisfaction. So probably good to go.
+
+That said, may I request that you mention some steps as to how to go about making these changes for the future versions. Or perhaps make the clazy version optional?
