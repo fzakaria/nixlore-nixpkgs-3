@@ -1,17 +1,21 @@
-From: "steve-chavez" <steve-chavez@users.noreply.github.com>
+From: "wizzup" <wizzup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-env -i fails due to "unsupported builtin function 'buildenv'"
-Date: Sun, 01 Sep 2019 19:51:12 +0000
-Message-ID: <42319.c526947963@nixpkgs.nixlore.dev>
-In-Reply-To: <42319@nixpkgs.nixlore.dev>
-References: <42319@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.mattermost-api fails to build
+Date: Sat, 12 Oct 2019 03:53:36 +0000
+Message-ID: <42392.c541281312@nixpkgs.nixlore.dev>
+In-Reply-To: <42392@nixpkgs.nixlore.dev>
+References: <42392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42319#issuecomment-526947963
-X-GitHub-Login: steve-chavez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42392#issuecomment-541281312
+X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fix for me whas to use `sudo nix-env -i` instead of `nix-env -i`.
+The issue is now resolved, please close this.
 
-Got the hint from https://discourse.nixos.org/t/is-nix-channel-update-broken-in-nix-2-1-on-darwin/873/3.
+To verify
+```
+$ nix-build '<nixpkgs>' -A haskellPackages.mattermost-api -I nixpkgs=https://github.com/NixOS/nixpkgs/tarball/master
+/nix/store/ara9ks42p1krb9c9dhgpd60270m3byh1-mattermost-api-50200.2.0
+```
