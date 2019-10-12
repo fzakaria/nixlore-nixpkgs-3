@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: Switch to system users
-Date: Sat, 12 Oct 2019 20:37:36 +0000
-Message-ID: <71055.c541359583@nixpkgs.nixlore.dev>
-In-Reply-To: <71055@nixpkgs.nixlore.dev>
-References: <71055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.gita: 0.9.2 -> 0.9.9
+Date: Sat, 12 Oct 2019 20:38:18 +0000
+Message-ID: <71030.merged.1570912698@nixpkgs.nixlore.dev>
+In-Reply-To: <71030@nixpkgs.nixlore.dev>
+References: <71030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71055#issuecomment-541359583
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71030
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well the system uid range isn't only for nixpkgs. People could define lots of services outside of nixpkgs. And 100 services being enabled over the lifetime of a system doesn't seem far fetched. So I'd like the PR for increasing this limit be merged first. Should be quick after the RFC is accepted, which will be in less than a week.
+Merged into master as 716ed59a3713fd77fe5f2fc347bda02d69476485.
