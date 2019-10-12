@@ -1,12 +1,12 @@
 From: "Joe Hermaszewski" <git@monoid.al>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] vimPlugins.vim-togglelist: init at 2013-04-07
-Date: Sat, 12 Oct 2019 10:52:29 +0000
-Message-ID: <71026.patch.e5a558a74881@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] vimPlugins.vim-visual-increment: init at 2015-07-02
+Date: Sat, 12 Oct 2019 10:52:30 +0000
+Message-ID: <71026.patch.f74b035ca7d0@nixpkgs.nixlore.dev>
 In-Reply-To: <71026@nixpkgs.nixlore.dev>
 References: <71026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71026/commits/e5a558a748810a22a30542e6f6e27bb321d0871a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71026/commits/f74b035ca7d0c7d95dc383f78c98637ceacb6d63
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,36 +18,36 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 12 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 4a3d8946b069..4bfba9ff3035 100644
+index 4bfba9ff3035..71fce6ec4e02 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -4942,6 +4942,17 @@ let
+@@ -5019,6 +5019,17 @@ let
      };
    };
  
-+  vim-togglelist = buildVimPluginFrom2Nix {
-+    pname = "vim-togglelist";
-+    version = "2013-04-07";
++  vim-visual-increment = buildVimPluginFrom2Nix {
++    pname = "vim-visual-increment";
++    version = "2015-07-02";
 +    src = fetchFromGitHub {
-+      owner = "milkypostman";
-+      repo = "vim-togglelist";
-+      rev = "cafedc49860950200f28f2e1d95ab6a87b79d113";
-+      sha256 = "17y4ply2irz81gjv5hb51dy7wzv3l3sq6qaska31lswd5dgh1ifg";
++      owner = "triglav";
++      repo = "vim-visual-increment";
++      rev = "e50e8f7c062cec759f665278eb58535df1611a23";
++      sha256 = "1gd6mxp9y80wf7nxcm02104l54gqz5k3dgv1h98jl9a7q9swb8y6";
 +    };
 +  };
 +
-   vim-toml = buildVimPluginFrom2Nix {
-     pname = "vim-toml";
-     version = "2019-08-28";
+   vim-visual-multi = buildVimPluginFrom2Nix {
+     pname = "vim-visual-multi";
+     version = "2019-09-26";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index bab77bda4c5d..3b807aa649d5 100644
+index 3b807aa649d5..d7efe2eea944 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -236,6 +236,7 @@ mhinz/vim-signify
- mhinz/vim-startify
- michaeljsmith/vim-indent-object
- mileszs/ack.vim
-+milkypostman/vim-togglelist
- mindriot101/vim-yapf
- mk12/vim-lean
- mkasa/lushtags
+@@ -425,6 +425,7 @@ tpope/vim-tbone
+ tpope/vim-unimpaired
+ tpope/vim-vinegar
+ travitch/hasksyn
++triglav/vim-visual-increment
+ troydm/zoomwintab.vim
+ twerth/ir_black
+ twinside/vim-haskellconceal
