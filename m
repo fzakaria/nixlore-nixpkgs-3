@@ -1,15 +1,27 @@
-From: "Gerschtli" <Gerschtli@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-edit: 0.3.3 -> 0.4.0
-Date: Sat, 12 Oct 2019 20:28:00 +0000
-Message-ID: <70917.c541358941@nixpkgs.nixlore.dev>
-In-Reply-To: <70917@nixpkgs.nixlore.dev>
-References: <70917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] system-config-printer: 1.5.11 -> 1.5.12
+Date: Sat, 12 Oct 2019 20:29:28 +0000
+Message-ID: <70931.rc334252300@nixpkgs.nixlore.dev>
+In-Reply-To: <70931.rc334248606@nixpkgs.nixlore.dev>
+References: <70931@nixpkgs.nixlore.dev> <70931.rc334248606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70917#issuecomment-541358941
-X-GitHub-Login: Gerschtli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70931#discussion_r334252300
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to do this update some weeks ago, but couldn't figure it out either..
+> diff --git a/pkgs/tools/misc/system-config-printer/default.nix b/pkgs/tools/misc/system-config-printer/default.nix
+> @@ -54,20 +63,14 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+>        substituteInPlace $out/etc/udev/rules.d/70-printers.rules \
+>          --replace "udev-configure-printer" "$out/etc/udev/udev-configure-printer"
+>      '';
+>  
+>    meta = {
+> -    homepage = http://cyberelk.net/tim/software/system-config-printer/;
+> +    inherit (src.meta) homepage;
+
+I replaced this by the literal url.
