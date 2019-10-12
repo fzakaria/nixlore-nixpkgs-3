@@ -1,16 +1,39 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/python: clarify python nix tooling efforts
-Date: Sat, 12 Oct 2019 20:26:44 +0000
-Message-ID: <71053.c541358856@nixpkgs.nixlore.dev>
-In-Reply-To: <71053@nixpkgs.nixlore.dev>
-References: <71053@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: Switch to system users
+Date: Sat, 12 Oct 2019 20:27:10 +0000
+Message-ID: <71055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71053#issuecomment-541358856
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71055
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you update your commit message to match the contribution guidelines?
-So like `doc/python: clarify python nix tooling efforts`.
+Could somebody with Borg permission run the tests?
+
+###### Motivation for this change
+
+It's annoying to have users (actual people) with fixed UIDs and services clashing for UIDs.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71055
+base-commit: 6e46d3bcbd983cf40ae55f215fd539958319a576
