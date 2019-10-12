@@ -1,35 +1,35 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/pulseaudio: don't autospawn ever
-Date: Sat, 12 Oct 2019 01:46:12 +0000
-Message-ID: <71013@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/pulseaudio: don't autospawn ever
+Date: Sat, 12 Oct 2019 01:46:13 +0000
+Message-ID: <71013.patch.361b5f7f6533@nixpkgs.nixlore.dev>
+In-Reply-To: <71013@nixpkgs.nixlore.dev>
+References: <71013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71013/commits/361b5f7f6533c2b597057805b16bdf229d675d15
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 This is long been superseded by socket activation.
 Additonally using autospawn nudges some unpleasant
 GDM related issues.
-
-###### Things done
-Running this now :+1:
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71013
-base-commit: 9c19b7b2221073bc4a75b7c9191d6b827b1f623a
+ nixos/modules/config/pulseaudio.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/nixos/modules/config/pulseaudio.nix b/nixos/modules/config/pulseaudio.nix
+index 5c3e39302583..b3bc4a451aa0 100644
+--- a/nixos/modules/config/pulseaudio.nix
++++ b/nixos/modules/config/pulseaudio.nix
+@@ -51,8 +51,7 @@ let
+   # that we can disable the autospawn feature in programs that
+   # are built with PulseAudio support (like KDE).
+   clientConf = writeText "client.conf" ''
+-    autospawn=${if nonSystemWide then "yes" else "no"}
+-    ${optionalString nonSystemWide "daemon-binary=${binary}"}
++    autospawn=no
+     ${cfg.extraClientConf}
+   '';
+ 
