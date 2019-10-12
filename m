@@ -1,17 +1,37 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "dadada" <dadada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nginx's enableACME fails because of ACMEv1 EOL
-Date: Sat, 12 Oct 2019 11:39:30 +0000
-Message-ID: <70966.c541316778@nixpkgs.nixlore.dev>
-In-Reply-To: <70966@nixpkgs.nixlore.dev>
-References: <70966@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] managesieve: init at 0.6
+Date: Sat, 12 Oct 2019 11:40:07 +0000
+Message-ID: <71028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70966#issuecomment-541316778
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71028
+X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, bumping `simpl_le` to a version supporting v2 should work.
+###### Motivation for this change
 
-However, I'm a bit confused about [`0.15.1`](https://github.com/zenhack/simp_le#0151-upcoming) - this will probably include https://github.com/zenhack/simp_le/commit/cf0f006e0862ceea9e9259bd44a6382864db984f - We should probably wait for that `0.15.1` release (and maybe poke about it).
+Add managesieve python library and sieveshell script.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @htgoebel
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71028
+base-commit: 3a0d1543b4c438357c88352ce0751c78270738a0
