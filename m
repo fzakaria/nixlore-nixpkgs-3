@@ -1,33 +1,43 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-du: 0.3.0 -> 0.3.1
-Date: Sat, 12 Oct 2019 22:15:12 +0000
-Message-ID: <71060@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-du: 0.3.0 -> 0.3.1
+Date: Sat, 12 Oct 2019 22:15:13 +0000
+Message-ID: <71060.patch.04b2c195f03c@nixpkgs.nixlore.dev>
+In-Reply-To: <71060@nixpkgs.nixlore.dev>
+References: <71060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71060/commits/04b2c195f03c875b6dc43c3f3e0e822902e3dabd
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Support for nix 2.3
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71060
-base-commit: 018bba85bfc7ea4ac1b3694e0c302faf8cb2a050
+ pkgs/tools/package-management/nix-du/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/package-management/nix-du/default.nix b/pkgs/tools/package-management/nix-du/default.nix
+index 870e6ce67b92..74543cef83b1 100644
+--- a/pkgs/tools/package-management/nix-du/default.nix
++++ b/pkgs/tools/package-management/nix-du/default.nix
+@@ -1,15 +1,16 @@
+ { stdenv, fetchFromGitHub, rustPlatform, nix, boost, graphviz, darwin }:
+ rustPlatform.buildRustPackage rec {
+   pname = "nix-du";
+-  version = "unstable-2019-07-15";
++  version = "0.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "symphorien";
+     repo = "nix-du";
+-    rev = "e6e927c15e75f7c2e63f7f3c181dc6b257f6fd9e";
+-    sha256 = "08jyp078h9jpb9qfqg5mdbq29rl8a006n94hqk3yk6gv1s57cfic";
++    rev = "v${version}";
++    sha256 = "149d60mid29s5alv5m3d7jrhyzc6cj7b6hpiq399gsdwzgxr00wq";
+   };
+-  cargoSha256 = "071gbhxbvnwi7n3zpy7bmlprzir0sl0f0pb191xg2ynw678prd7v";
++  cargoSha256 = "18kb4car5nzch3vpl6z1499silhs3fyn8c6xj3rzk94mm2m9srg4";
++  verifyCargoDeps = true;
+ 
+   doCheck = true;
+   checkInputs = [ graphviz ];
