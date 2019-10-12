@@ -1,30 +1,43 @@
-From: "xbreak" <xbreak@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SSL peer certificate or SSH remote key was not OK (60)
-Date: Sat, 12 Oct 2019 01:11:46 +0000
-Message-ID: <70939.c541267840@nixpkgs.nixlore.dev>
-In-Reply-To: <70939@nixpkgs.nixlore.dev>
-References: <70939@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] networkmanager: 1.20.2 -> 1.20.4
+Date: Sat, 12 Oct 2019 01:45:15 +0000
+Message-ID: <71011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70939#issuecomment-541267840
-X-GitHub-Login: xbreak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71011
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I modify the `nix-daemon.service` systemd unit to include the following (`systemctl edit nix-daemon.service`), then it works!
-```ini
-[Service]
-Environment="NIX_SSL_CERT_FILE=/etc/ssl/certs/ca-bundle.crt"
-```
-~~But I don't understand why e,g, `nix-env` would work before for root and not my normal user?~~
-Apparently root doesn't connect to the daemon so the `NIX_SSL_CERT_FILE` is available to read.
+###### Motivation for this change
+* fix-paths.patch
+We had to add a diff to revert [0] as it makes it use the python
+from meson which won't be the specific pythonForDocs that
+has pygobject (breaking the build). Unfortunate that upstream
+made assumptions like "Of course, who needs a way to invoke
+the interpreter that works accross different distributions!"
 
-~~There seems to be a mechanism to propagate the invoking user environment to the daemon and builders? Is that what is not working?~~ Or is the `nix-daemon.service` unit missing the necessary environment variables?
+https://gitlab.freedesktop.org/NetworkManager/NetworkManager/blob/1.20.4/NEWS
 
-My mistake. No environment propagation takes place, which points to the fact that the installed `nix-daemon.service` is incomplete/incorrect. I'll close this and open a ticket in Nix instead.
-*Update:* See https://github.com/NixOS/nix/issues/3155.
+[0]: https://gitlab.freedesktop.org/NetworkManager/NetworkManager/commit/c162dc00e50431f3db2f560201051c0884ebbb1a
 
-*Edit*:
-Looks like NixOS `nix-daemon` unit file adds `CURL_CA_BUNDLE` to the environment. I tried the same and it didn't work on my system:
-https://github.com/NixOS/nixpkgs/blob/e8bc181154e310d81fc5f1cf11356b50bcffd303/nixos/modules/services/misc/nix-daemon.nix#L413-L415
+I've also enabled `polkit_agent` https://github.com/NixOS/nixpkgs/commit/ed5bd0024943800916446c837ffe16e286e0ec09.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS (on master)
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71011
+base-commit: 90be4c2c7875c9487508d95b5c638d97e2903ada
