@@ -1,23 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tflint: 0.12.0 -> 0.12.1
-Date: Sat, 12 Oct 2019 20:46:20 +0000
-Message-ID: <71035.c541360183@nixpkgs.nixlore.dev>
-In-Reply-To: <71035@nixpkgs.nixlore.dev>
-References: <71035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule: disable default go module proxy
+Date: Sat, 12 Oct 2019 21:01:58 +0000
+Message-ID: <71049.c541361193@nixpkgs.nixlore.dev>
+In-Reply-To: <71049@nixpkgs.nixlore.dev>
+References: <71049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71035#issuecomment-541360183
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71049#issuecomment-541361193
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build fails for me with the following issue:
+@c00w I'm getting different hashes on https://github.com/NixOS/nixpkgs/pull/71037, and https://github.com/NixOS/nixpkgs/pull/71037/
 
-```
-tflint> installing
-hash mismatch in fixed-output derivation '/nix/store/fk4ryzv2qbg6sxxy718vvbvz11hdvh0x-tflint-0.12.1-go-modules':
-  wanted: sha256:0adxqx4v3vasfhkfmc5h3l4f6fsxi1xp9h5p2xbgrqc256ix7hv9
-  got:    sha256:1k920ibxszm969z3bmbsaf9a28i49jhylpwcl52cifqkd6nx93k5
-cannot build derivation '/nix/store/dk0kvqiwyra6nsmmzangfbzmnyanp622-tflint-0.12.1.drv': 1 dependencies couldn't be built
-```
+tflint, for instance:
+
+| platform             | sha256                                               |
+|----------------------|------------------------------------------------------|
+| locally darwin/NixOS (no sandbox) | 0dx0yh6y2hrqzz8bbcsk9jb0wwiraq12labzd42hybxkwayp96sb |
+| ofborg aarch64       | [13yqa076mq0nhavh3lyq4p51lygxlfmlfs18lzapr9zpakgxkzs2](https://github.com/NixOS/nixpkgs/pull/71035/checks?check_run_id=257672735) |
+| ofborg x86_64        | [16dm6g7maclrb8hmn7bk4l5g0w7xzylx4fss550xsd5x2ql1kc3k](https://github.com/NixOS/nixpkgs/pull/71035/checks?check_run_id=257734693) |
