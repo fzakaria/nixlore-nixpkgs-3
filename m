@@ -1,40 +1,37 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [r19.09] libsoup: 2.66.2 -> 2.66.4, fixing CVE-2019-17266
-Date: Sat, 12 Oct 2019 12:13:30 +0000
-Message-ID: <71029@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libsoup: 2.66.2 -> 2.66.4 (security)
+Date: Sat, 12 Oct 2019 12:13:31 +0000
+Message-ID: <71029.patch.c3f0f743e910@nixpkgs.nixlore.dev>
+In-Reply-To: <71029@nixpkgs.nixlore.dev>
+References: <71029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71029/commits/c3f0f743e910e5b6eb95f164a61e3882e7b2c182
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nvd.nist.gov/vuln/detail/CVE-2019-17266
-
-Doesn't build on darwin but that's not new.
-
-And I don't have the capacity to rebuild all its reverse dependencies.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+Fixing CVE-2019-17266
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71029
-base-commit: 222004e52e82ae7b827b20184d25c1ce88b85da6
+ pkgs/development/libraries/libsoup/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libsoup/default.nix b/pkgs/development/libraries/libsoup/default.nix
+index 5f88ba80cd6a..e1a8871f197b 100644
+--- a/pkgs/development/libraries/libsoup/default.nix
++++ b/pkgs/development/libraries/libsoup/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libsoup";
+-  version = "2.66.2";
++  version = "2.66.4";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0amfw1yvy1kjrg41rfh2vvrw5gkwnyckqbw1fab50hm6xc1acbmx";
++    sha256 = "0yc749ismwgkm61crc0iv0drhbdjn9iig71s2664y77f3r7rh243";
+   };
+ 
+   postPatch = ''
