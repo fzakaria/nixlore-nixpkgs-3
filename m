@@ -1,15 +1,15 @@
-From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: New `nixos` executable
-Date: Fri, 04 Oct 2019 19:57:21 +0000
-Message-ID: <54188.c538539591@nixpkgs.nixlore.dev>
-In-Reply-To: <54188@nixpkgs.nixlore.dev>
-References: <54188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] retroshare: 0.6.2 -> 0.6.4
+Date: Sat, 12 Oct 2019 21:25:39 +0000
+Message-ID: <54213.c541362747@nixpkgs.nixlore.dev>
+In-Reply-To: <54213@nixpkgs.nixlore.dev>
+References: <54213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54188#issuecomment-538539591
-X-GitHub-Login: matthew-piziak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54213#issuecomment-541362747
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another thing I'd like to see supported is `-L/--print-build-logs` for `nixos-rebuild`, which already exists for `nix build`.
+ping @chkno @Reilithion - any decision?
