@@ -1,27 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttygif init at 1.4.0
-Date: Sat, 12 Oct 2019 01:54:25 +0000
-Message-ID: <71007.rc334215223@nixpkgs.nixlore.dev>
-In-Reply-To: <71007.rc334215085@nixpkgs.nixlore.dev>
-References: <71007@nixpkgs.nixlore.dev> <71007.rc334215085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] networkmanager: 1.20.2 -> 1.20.4
+Date: Sat, 12 Oct 2019 02:01:50 +0000
+Message-ID: <71011.c541272475@nixpkgs.nixlore.dev>
+In-Reply-To: <71011@nixpkgs.nixlore.dev>
+References: <71011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71007#discussion_r334215223
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71011#issuecomment-541272475
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/ttygif/default.nix b/pkgs/tools/misc/ttygif/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +    url = "https://github.com/icholy/ttygif/archive/1.4.0.tar.gz";
-> +    sha256 = "0apf7j6291rgv4s7c58cjq284ldc3scsws0003wdqayyr9fxr8vc";
-> +  };
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp ttygif $out/bin
-> +  '';
-
-then the default `make install` command will work as intended.
+What does the agent do? Would not the GNOME agent already be used on GNOME?
