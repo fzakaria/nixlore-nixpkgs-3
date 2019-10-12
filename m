@@ -1,15 +1,22 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faudio, wine, vkd3d: add faudio 19.10 and vkd3d 1.1 to wine
-Date: Sat, 12 Oct 2019 13:25:56 +0000
-Message-ID: <68952.c541324845@nixpkgs.nixlore.dev>
-In-Reply-To: <68952@nixpkgs.nixlore.dev>
-References: <68952@nixpkgs.nixlore.dev>
+Subject: Re: Get navi10 (RX 5700 XT) amdgpu working
+Date: Sat, 12 Oct 2019 14:40:40 +0000
+Message-ID: <68809.c541330825@nixpkgs.nixlore.dev>
+In-Reply-To: <68809@nixpkgs.nixlore.dev>
+References: <68809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68952#issuecomment-541324845
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68809#issuecomment-541330825
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is something we want, even when it doesn't fully work yet, since it's off by default.
+Just tested master with the following cherry-picked from staging
+
+2f25cca931b549510ba79d2bfe0bd03ec468df37 (mesa: 19.1.5 -> 19.2.0)
+f22e7f5de004195fb1398ab9605bfc93a7aa6412 (mesa: 19.2.0 -> 19.2.1)
+c0c69261dfdfe581f880d4eb3fd0f3aad7ce0715 (SDL2: patch build with mesa 19.2)
+53a97c34478e4790ddfa3540d754d87cf423fd81(mesa's llvm: 7 -> 9)
+
+and everything seems to be working fine.
