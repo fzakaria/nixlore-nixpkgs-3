@@ -1,31 +1,37 @@
-From: "spiderbit" <spiderbit@users.noreply.github.com>
+From: "ariutta" <ariutta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update to 19.09 breaks nixos-container with openvpn
-Date: Sat, 12 Oct 2019 20:13:47 +0000
-Message-ID: <71012.c541357856@nixpkgs.nixlore.dev>
-In-Reply-To: <71012@nixpkgs.nixlore.dev>
-References: <71012@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc/python: clarify python nix tooling efforts
+Date: Sat, 12 Oct 2019 20:14:38 +0000
+Message-ID: <71053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71012#issuecomment-541357856
-X-GitHub-Login: spiderbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71053
+X-GitHub-Login: ariutta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the bigger bug than the actual bug is that it's hard to understand or in the doku is not listed how I can separate the channel / state from the container and the Host system.
+###### Motivation for this change
+It appears @garbas forked `offlinehacker/pypi2nix` to `garbas/pypi2nix` and then handed off maintainership to @seppeljordan, transferring the repo to `nix-community/pypi2nix`.
 
-This seems to me the bigger problem because one of the if not the most important feature of container is that you don't have to upgrade the whole system with all it's components at once. And reverting my whole system is also not really a option because in 19.03 there is a bug that makes it impossible to rebuild again and that bug is open since months.
+###### Things done
+I removed `offlinehacker/pypi2nix` as an unmaintained ancestor of the current repo `nix-community/pypi2nix`, updated `garbas/pypi2nix` to `nix-community/pypi2nix` and clarified the relationship between pypi2nix and nixpkgs derivatives.
 
-I see that with `containers.<name>.path` there should be a way to define a different channel inside the containers but then you can't set a config value and there is nowhere any doku how you can configure your container otherwise. I would have to literally read hundredths of lines of code and understand it all perfectly to figure out how I would have to set it up.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-When you have options in nixos what's the point if you don't document it in a way that it's usable? I had now for several months a system I could not rebuild anymore because somebody introduced a regression in 19.03 now finally I can update my system to 19.09 and something else breaks and it looks like that might take weeks if not months again.
+###### Notify maintainers
 
-I am not interested really in a bugfix for this bug, I just want to have the normal nixos feature inside the container (versioning / reverting)  and use the old version that worked.
+cc @garbas and @seppeljordan
 
-Or maybe somebody can tell me how to setup a tun based network environment in a imperative nixos container I can't just have broken systems for months...
-
-It starts to become mocking from your site, in the other bugreport with 19.03 I got asked to fix it myself, so you don't need a bugtracker just to receive PRs as far as I know you can issue PRs without a bugtracker, at least people would not waste their time to write bug reports.
-
-I have 10 opened bug reports on this project the oldest from may 2017 so again what's the point in having a bugtracker. At least close em and say "wontfix" or something.
-
-Sorry for that rant, but it's very frustrating.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71053
+base-commit: 6e46d3bcbd983cf40ae55f215fd539958319a576
