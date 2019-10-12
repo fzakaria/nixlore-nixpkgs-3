@@ -1,15 +1,15 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: pi-hole
-Date: Sat, 05 Oct 2019 05:43:32 +0000
-Message-ID: <61617.c538619081@nixpkgs.nixlore.dev>
-In-Reply-To: <61617@nixpkgs.nixlore.dev>
-References: <61617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mysql: fix mysqlReplication test
+Date: Sat, 12 Oct 2019 10:56:57 +0000
+Message-ID: <61671.c541313714@nixpkgs.nixlore.dev>
+In-Reply-To: <61671@nixpkgs.nixlore.dev>
+References: <61671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61617#issuecomment-538619081
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61671#issuecomment-541313714
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@boredom101 Did you end up making anything?
+@Izorkin instead of granting mysql the ability to set resources limits as it likes via `CAP_SYS_RESOURCE`, could we set `LimitNOFILE=` to a sufficiently high value instead? (Maybe via a `mkDefault`), so people can still override it)
