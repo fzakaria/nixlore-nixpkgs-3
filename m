@@ -1,37 +1,42 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "Ivan Kozik" <ivan@ludios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-audit: 0.9.1 -> 0.9.3
-Date: Sat, 12 Oct 2019 17:22:48 +0000
-Message-ID: <71044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-audit: 0.9.1 -> 0.9.3
+Date: Sat, 12 Oct 2019 17:22:49 +0000
+Message-ID: <71044.patch.f898aae9cad6@nixpkgs.nixlore.dev>
+In-Reply-To: <71044@nixpkgs.nixlore.dev>
+References: <71044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71044/commits/f898aae9cad6d5a751009abfa0fe8f122b746d49
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version bump https://github.com/RustSec/cargo-audit/blob/master/CHANGES.md
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @basvandijk
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71044
-base-commit: 1c0e8b78bb2d3cc29dc12cfdb7a6c78266b1a116
+ pkgs/tools/package-management/cargo-audit/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/package-management/cargo-audit/default.nix b/pkgs/tools/package-management/cargo-audit/default.nix
+index 45422f613d0d..8935519f835d 100644
+--- a/pkgs/tools/package-management/cargo-audit/default.nix
++++ b/pkgs/tools/package-management/cargo-audit/default.nix
+@@ -1,16 +1,16 @@
+ { stdenv, lib, rustPlatform, fetchFromGitHub, openssl, pkg-config, Security, libiconv }:
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-audit";
+-  version = "0.9.1";
++  version = "0.9.3";
+ 
+   src = fetchFromGitHub {
+     owner = "RustSec";
+     repo = "cargo-audit";
+     rev = "v${version}";
+-    sha256 = "0j556dh0lf2l8nq7pfl5bbypgsvp00fh6ckms9wr4dgb8xvpf2r1";
++    sha256 = "0yd3qj475hh394f1ya0hwki3pbzkfyz5cssy28cq9bimibxhyfd8";
+   };
+ 
+-  cargoSha256 = "0200x0bdllq7mpxmp7ly5jarpkc3gpg22gxq8qvdbnmyd39b7wx0";
++  cargoSha256 = "0ba4xrjrh8cbi4pksax3gs7jaiw5mrb9hdrdwaghkikmiza1c08g";
+ 
+   buildInputs = [ openssl libiconv ] ++ lib.optionals stdenv.isDarwin [ Security ];
+   nativeBuildInputs = [ pkg-config ];
