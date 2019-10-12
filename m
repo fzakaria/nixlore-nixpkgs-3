@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: fix build on latest snapshot
-Date: Sat, 12 Oct 2019 15:23:52 +0000
-Message-ID: <70989.merged.1570893832@nixpkgs.nixlore.dev>
-In-Reply-To: <70989@nixpkgs.nixlore.dev>
-References: <70989@nixpkgs.nixlore.dev>
+Subject: Re: tor-browser-bundle-bin: Unable to connect, does not connect to Tor network
+Date: Sat, 12 Oct 2019 15:33:15 +0000
+Message-ID: <71005.c541335473@nixpkgs.nixlore.dev>
+In-Reply-To: <71005@nixpkgs.nixlore.dev>
+References: <71005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70989
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71005#issuecomment-541335473
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d86574b2e75af99678c0a3b29926b8d081a112d4.
+I'm unable to reproduce this. Can you try running `TBB_HOME=$(mktemp -d) tor-browser` to rule out the possibility of corrupt/stale profile (this should not happen but still ...).
