@@ -1,17 +1,15 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bcachefs/update-9
-Date: Sat, 12 Oct 2019 22:14:30 +0000
-Message-ID: <70528.c541365717@nixpkgs.nixlore.dev>
-In-Reply-To: <70528@nixpkgs.nixlore.dev>
-References: <70528@nixpkgs.nixlore.dev>
+Subject: Re: network-manager.service: Two services allocated for the same bus name org.freedesktop.NetworkManager, refusing operation.
+Date: Sat, 12 Oct 2019 23:55:45 +0000
+Message-ID: <70301.c541370941@nixpkgs.nixlore.dev>
+In-Reply-To: <70301@nixpkgs.nixlore.dev>
+References: <70301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70528#issuecomment-541365717
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70301#issuecomment-541370941
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm just following bcachefs-tools[1].
-
-[1] https://evilpiepirate.org/git/bcachefs-tools.git
+Is there a workaround? I'm kinda stuck not being able to update and without network.
