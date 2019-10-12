@@ -1,38 +1,41 @@
-From: "Red Davies" <red@infect.me>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ponyc: 0.31.0 -> 0.32.0
-Date: Sat, 12 Oct 2019 03:31:42 +0000
-Message-ID: <71015.patch.ad459ce5488e@nixpkgs.nixlore.dev>
-In-Reply-To: <71015@nixpkgs.nixlore.dev>
-References: <71015@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] adoptopenjdk-bin: add OpenJDK 13
+Date: Sat, 12 Oct 2019 03:33:28 +0000
+Message-ID: <71016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71015/commits/ad459ce5488ef7051cf95ecd48a91b4d707a92e3
-X-GitHub-Login: redvers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71016
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ponyc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/ponyc/default.nix b/pkgs/development/compilers/ponyc/default.nix
-index 6c9c9c77e6d8..f20a32acedde 100644
---- a/pkgs/development/compilers/ponyc/default.nix
-+++ b/pkgs/development/compilers/ponyc/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation ( rec {
-   pname = "ponyc";
--  version = "0.31.0";
-+  version = "0.32.0";
- 
-   src = fetchFromGitHub {
-     owner = "ponylang";
-     repo = pname;
-     rev = version;
--    sha256 = "0cchikwga59b3p7ip9d6kxz50w5yvk1dh1dcmbix4fwfwc3zdm75";
-+    sha256 = "07ai5lr0zdrcdmfjxsypp33fpj8lnak7y5177s7qd19163z0ia20";
-   };
- 
-   buildInputs = [ llvm makeWrapper which ];
+Adds AdoptOpenJDK builds of OpenJDK 13, as well as updating some of the other builds. AdoptOpenJDK provides 32-bit ARM builds of OpenJDK 8 now, so the update script added them as well. I tested that JDK 13 build was able to start JMeter on `x86_64-linux`, and that the `armv7l-linux` JDK 8 package builds, but did not do any runtime testing on that platform.
+
+I do not think the 32-bit ARM JDK 8 build will be able to bootstrap our `openjdk8` package (but I haven't tried), because I believe OpenJDK 8 requires some patches to build on ARM.
+
+The JDK 13 builds should be able to bootstrap our source build of OpenJDK 13 in #70983.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @jerith666
+cc @taku0
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71016
+base-commit: 8d0f535606ffba2c270997097d1de8b5f82e0c46
