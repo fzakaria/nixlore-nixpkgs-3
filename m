@@ -1,15 +1,16 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poppler: add patch for CVE-2019-9959
-Date: Sat, 12 Oct 2019 22:05:42 +0000
-Message-ID: <71046.c541365225@nixpkgs.nixlore.dev>
-In-Reply-To: <71046@nixpkgs.nixlore.dev>
-References: <71046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] envelope: init at 0.0.4
+Date: Sat, 12 Oct 2019 22:06:55 +0000
+Message-ID: <70763.c541365311@nixpkgs.nixlore.dev>
+In-Reply-To: <70763@nixpkgs.nixlore.dev>
+References: <70763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71046#issuecomment-541365225
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70763#issuecomment-541365311
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#60701 is not ready. It makes sense to apply this to master as well instead of rushing an upgrade.
+@Kjuvi Opened https://github.com/cjfloss/envelope/pull/59 for the issues with appdata validation.
+It was set to a strict validation, and it wanted network access which is disallowed in the nix sandbox.
