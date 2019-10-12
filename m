@@ -1,13 +1,13 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "tokudan" <tokudan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] kicad: 5.1.2 -> 5.1.4
-Date: Sat, 12 Oct 2019 22:56:52 +0000
-Message-ID: <69584.rc334256053@nixpkgs.nixlore.dev>
-In-Reply-To: <69584@nixpkgs.nixlore.dev>
-References: <69584@nixpkgs.nixlore.dev>
+Date: Sat, 12 Oct 2019 23:00:17 +0000
+Message-ID: <69584.rc334256103@nixpkgs.nixlore.dev>
+In-Reply-To: <69584.rc334256053@nixpkgs.nixlore.dev>
+References: <69584@nixpkgs.nixlore.dev> <69584.rc334256053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69584#discussion_r334256053
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69584#discussion_r334256103
+X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > ++    wxFileName dllFile( "", "libngspice.so" );
 > ++    const vector<string> dllPaths = { "", "__NIX_STORE_LIBNGSPICE_PATH__" };
 
-I have a suspicion this patch does nothing for you. You did not include a bit from https://github.com/NixOS/nixpkgs/issues/63798#issuecomment-539872139 that would actually substitute the __NIX_STORE_LIBNGSPICE_PATH__ with some actual path.
+That would mean that my previous fix is already complete, which does not explain why kicad reliably crashed for me when I tried it without that patch. I'm just going to revert ab0280e40925177301bbfad16a27da86501a9671 in my local copy and try again to see if it still crashes for me when running a simulation.
