@@ -1,12 +1,12 @@
 From: "Joe Hermaszewski" <git@monoid.al>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] vimPlugins.lessspace.vim: init at 2019-09-12
-Date: Sat, 12 Oct 2019 10:52:22 +0000
-Message-ID: <71026.patch.cc768f7d1fc2@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] vimPlugins.neovim-fuzzy: init at 2018-11-15
+Date: Sat, 12 Oct 2019 10:52:23 +0000
+Message-ID: <71026.patch.1b42193d4232@nixpkgs.nixlore.dev>
 In-Reply-To: <71026@nixpkgs.nixlore.dev>
 References: <71026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71026/commits/cc768f7d1fc2a38e264cb023f997a532dbf6677a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71026/commits/1b42193d42326dace1b546a5b50e42ca9fd25ee3
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,65 +14,40 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/misc/vim-plugins/generated.nix    | 11 +++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  5 +++--
- 2 files changed, 14 insertions(+), 2 deletions(-)
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 12 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index c3387f301758..61727c548d54 100644
+index 61727c548d54..ee55abe64f15 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -1497,6 +1497,17 @@ let
+@@ -1827,6 +1827,17 @@ let
      };
    };
  
-+  lessspace-vim = buildVimPluginFrom2Nix {
-+    pname = "lessspace-vim";
-+    version = "2019-09-12";
++  neovim-fuzzy = buildVimPluginFrom2Nix {
++    pname = "neovim-fuzzy";
++    version = "2018-11-15";
 +    src = fetchFromGitHub {
-+      owner = "thirtythreeforty";
-+      repo = "lessspace.vim";
-+      rev = "dc05cf6c3b67e3f8c87da2e565c5524872526316";
-+      sha256 = "154x6i2ncmcbc3snkzdcggq5m5zvlbjyry5lvr6n4qcvf65z5z44";
++      owner = "cloudhead";
++      repo = "neovim-fuzzy";
++      rev = "c177209678477d091ee4576e231c5b80b44514d0";
++      sha256 = "069phpy1p8dindi6whddsb9x5zyw1adzsnv7br7q955hf6x9bxxj";
 +    };
 +  };
 +
-   lh-brackets = buildVimPluginFrom2Nix {
-     pname = "lh-brackets";
-     version = "2019-05-23";
+   neovim-sensible = buildVimPluginFrom2Nix {
+     pname = "neovim-sensible";
+     version = "2017-09-20";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 0a32fff23fe2..25c8451ff908 100644
+index 25c8451ff908..248afa14253b 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -214,13 +214,13 @@ MarcWeber/vim-addon-sql
- MarcWeber/vim-addon-syntax-checker
- MarcWeber/vim-addon-toggle-buffer
- MarcWeber/vim-addon-xdebug
--MaxMEllon/vim-jsx-pretty
- markonm/traces.vim
- martinda/Jenkinsfile-vim-syntax
- mattn/emmet-vim
- mattn/gist-vim
- mattn/webapi-vim
- maximbaz/lightline-ale
-+MaxMEllon/vim-jsx-pretty
- mbbill/undotree
- megaannum/forms
- megaannum/self
-@@ -346,8 +346,8 @@ scrooloose/syntastic
- sebastianmarkow/deoplete-rust
- sheerun/vim-polyglot
- Shougo/context_filetype.vim
--Shougo/denite.nvim
- Shougo/defx.nvim
-+Shougo/denite.nvim
- Shougo/deol.nvim
- Shougo/deoplete-lsp
- Shougo/deoplete.nvim
-@@ -386,6 +386,7 @@ thinca/vim-quickrun
- thinca/vim-scouter
- thinca/vim-themis
- thinca/vim-visualstar
-+thirtythreeforty/lessspace.vim
- thosakwe/vim-flutter
- tikhomirov/vim-glsl
- tmux-plugins/vim-tmux
+@@ -43,6 +43,7 @@ chrisgeo/sparkup
+ chriskempson/base16-vim
+ christoomey/vim-sort-motion
+ christoomey/vim-tmux-navigator
++cloudhead/neovim-fuzzy
+ CoatiSoftware/vim-sourcetrail
+ cocopon/iceberg.vim
+ ctjhoa/spacevim
