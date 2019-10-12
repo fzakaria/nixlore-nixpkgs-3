@@ -1,60 +1,40 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] poppler_0_61: add patch for CVE-2019-9959
-Date: Sat, 12 Oct 2019 16:52:55 +0000
-Message-ID: <71042.patch.e6889d46e0ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] poppler_0_61: 0.61.0 -> 0.61.1
+Date: Sat, 12 Oct 2019 16:52:56 +0000
+Message-ID: <71042.patch.b9593f1a20bc@nixpkgs.nixlore.dev>
 In-Reply-To: <71042@nixpkgs.nixlore.dev>
 References: <71042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71042/commits/e6889d46e0ef40a5c2159347406f0a2e9e304e85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71042/commits/b9593f1a20bcb7f91488afbc11b5b1fb715a711b
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-custom adapted patch to accommodate the openjpeg1/openjpeg2 split that
-0.61 still has
 ---
- .../poppler/0.61-CVE-2019-9959.patch          | 20 +++++++++++++++++++
- pkgs/development/libraries/poppler/0.61.nix   |  1 +
- 2 files changed, 21 insertions(+)
- create mode 100644 pkgs/development/libraries/poppler/0.61-CVE-2019-9959.patch
+ pkgs/development/libraries/poppler/0.61.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/poppler/0.61-CVE-2019-9959.patch b/pkgs/development/libraries/poppler/0.61-CVE-2019-9959.patch
-new file mode 100644
-index 000000000000..5c2af7a2adc2
---- /dev/null
-+++ b/pkgs/development/libraries/poppler/0.61-CVE-2019-9959.patch
-@@ -0,0 +1,20 @@
-+diff --git a/poppler/JPEG2000Stream.cc b/poppler/JPEG2000Stream.cc
-+--- a/poppler/JPEG2000Stream.cc
-++++ b/poppler/JPEG2000Stream.cc
-+@@ -201,7 +201,7 @@ void JPXStream::init()
-+   if (getDict()) smaskInData = getDict()->lookup("SMaskInData");
-+ 
-+   int bufSize = BUFFER_INITIAL_SIZE;
-+-  if (oLen.isInt()) bufSize = oLen.getInt();
-++  if (oLen.isInt() && oLen.getInt() > 0) bufSize = oLen.getInt();
-+ 
-+   if (cspace.isArray() && cspace.arrayGetLength() > 0) {
-+
-+@@ -365,7 +365,7 @@ void JPXStream::init()
-+   }
-+ 
-+   int bufSize = BUFFER_INITIAL_SIZE;
-+-  if (oLen.isInt()) bufSize = oLen.getInt();
-++  if (oLen.isInt() && oLen.getInt() > 0) bufSize = oLen.getInt();
-+ 
-+   if (cspace.isArray() && cspace.arrayGetLength() > 0) {
 diff --git a/pkgs/development/libraries/poppler/0.61.nix b/pkgs/development/libraries/poppler/0.61.nix
-index 633c3d69618b..cf247339716f 100644
+index cf247339716f..cb9cf16531c5 100644
 --- a/pkgs/development/libraries/poppler/0.61.nix
 +++ b/pkgs/development/libraries/poppler/0.61.nix
-@@ -27,6 +27,7 @@ stdenv.mkDerivation rec {
-       url = "https://cgit.freedesktop.org/poppler/poppler/patch/?id=004e3c10df0abda214f0c293f9e269fdd979c5ee";
-       sha256 = "1l8713s57xc6g81bldw934rsfm140fqc7ggd50ha5mxdl1b3app2";
-     })
-+    ./0.61-CVE-2019-9959.patch
-   ];
+@@ -8,7 +8,7 @@
+ }:
  
-   buildInputs = [ libiconv libintl ] ++ lib.optional withData poppler_data;
+ let
+-  version = "0.61.0";
++  version = "0.61.1";
+   mkFlag = optset: flag: "-DENABLE_${flag}=${if optset then "on" else "off"}";
+ in
+ stdenv.mkDerivation rec {
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "${meta.homepage}/poppler-${version}.tar.xz";
+-    sha256 = "0zrbb1b77k6bm2qdnra08jnbyllv6vj29790igmp6fzs59xf3kak";
++    sha256 = "1afdrxxkaivvviazxkg5blsf2x24sjkfj92ib0d3q5pm8dihjrhj";
+   };
+ 
+   outputs = [ "out" "dev" ];
