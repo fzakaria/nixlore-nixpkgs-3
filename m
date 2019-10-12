@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] envelope: init at 0.0.4
-Date: Sat, 12 Oct 2019 22:06:59 +0000
-Message-ID: <70763.merged.1570918019@nixpkgs.nixlore.dev>
-In-Reply-To: <70763@nixpkgs.nixlore.dev>
-References: <70763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] system-config-printer: 1.5.11 -> 1.5.12
+Date: Sat, 12 Oct 2019 22:11:49 +0000
+Message-ID: <70931.c541365567@nixpkgs.nixlore.dev>
+In-Reply-To: <70931@nixpkgs.nixlore.dev>
+References: <70931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70763
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70931#issuecomment-541365567
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 018bba85bfc7ea4ac1b3694e0c302faf8cb2a050.
+done
