@@ -1,47 +1,38 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arcanist: 20180916 -> 20190905
-Date: Sun, 13 Oct 2019 11:21:36 +0000
-Message-ID: <71077.patch.955c16a88166@nixpkgs.nixlore.dev>
-In-Reply-To: <71077@nixpkgs.nixlore.dev>
-References: <71077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arcanist: fix broken package [19.09]
+Date: Sun, 13 Oct 2019 11:24:25 +0000
+Message-ID: <71078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71077/commits/955c16a8816628006ace7e5ea1dcfd00bed5eaf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71078
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/arcanist/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+###### Motivation for this change
+#70947
 
-diff --git a/pkgs/development/tools/misc/arcanist/default.nix b/pkgs/development/tools/misc/arcanist/default.nix
-index b3d380b0a0ad..3df5794e3870 100644
---- a/pkgs/development/tools/misc/arcanist/default.nix
-+++ b/pkgs/development/tools/misc/arcanist/default.nix
-@@ -4,19 +4,19 @@ let
-   libphutil = fetchFromGitHub {
-     owner = "phacility";
-     repo = "libphutil";
--    rev = "3215e4e291ed4468faeed4542d47a571b5bc559a";
--    sha256 = "0bbinaxny0j4iniz2grf0s9cysbl3x24yc32f3jra9mwsgh2v2zj";
-+    rev = "39ed96cd818aae761ec92613a9ba0800824d0ab0";
-+    sha256 = "1w55avn056kwa4gr25h09b7xhvyp397myrfzlmd1ggx7vj87vw1q";
-   };
-   arcanist = fetchFromGitHub {
-     owner = "phacility";
-     repo = "arcanist";
--    rev = "2650e8627a20e1bfe334a4a2b787f44ef5d6ebc5";
--    sha256 = "0x0xxiar202ypbgxh19swzjil546bbp8li4k5yrpvab55y8ymkd4";
-+    rev = "3cdfe1fff806d2b54a2df631cf90193e518f42b7";
-+    sha256 = "1dngq8p4y4hln87hhgdm6hv68ld626j57lifw0821rvpnnmspw6j";
-   };
- in
- stdenv.mkDerivation {
-   pname = "arcanist";
--  version = "20180916";
-+  version = "20190905";
- 
-   src = [ arcanist libphutil ];
-   buildInputs = [ php makeWrapper flex ];
+Related: https://github.com/NixOS/nixpkgs/pull/71077
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @zackelan...? As I have never used this program I would appreciate if you were to test it and confirm everything is working as expected.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71078
+base-commit: b727339726dada539d269c346a9a81a56b27faf1
