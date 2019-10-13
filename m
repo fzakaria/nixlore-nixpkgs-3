@@ -1,31 +1,17 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ripcord: init at 0.4.18
-Date: Sun, 13 Oct 2019 13:17:56 +0000
-Message-ID: <71066.rc334277686@nixpkgs.nixlore.dev>
-In-Reply-To: <71066.patch.9617cbdeb092@nixpkgs.nixlore.dev>
-References: <71066@nixpkgs.nixlore.dev> <71066.patch.9617cbdeb092@nixpkgs.nixlore.dev>
+Subject: Re: libbsd-0.10.0 broken on macOS
+Date: Sun, 13 Oct 2019 14:11:21 +0000
+Message-ID: <71081.c541421694@nixpkgs.nixlore.dev>
+In-Reply-To: <71081@nixpkgs.nixlore.dev>
+References: <71081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71066#discussion_r334277686
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71081#issuecomment-541421694
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/ripcord/default.nix b/pkgs/applications/networking/instant-messengers/ripcord/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +
-> +  extraInstallCommands = ''
-> +    mv $out/bin/${name} $out/bin/${pname}
-> +    install -m 444 -D ${appimageContents}/Ripcord.desktop $out/share/applications/Ripcord.desktop
-> +    install -m 444 -D ${appimageContents}/Ripcord_Icon.png $out/share/icons/hicolor/512x512/apps/Ripcord_Icon.png
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
+Indeed, my bad.  I've reverted it on master in 9e7582c for now.
 
-As far as I can see you do not use `stdenv` anywhere else so you could just import `lib` at the top instead
-
-```suggestion
-  meta = with lib; {
-```
+Maintaining the Darwin patch in nixpkgs is too much overhead but @matthewbauer [already sent it upstream](https://gitlab.freedesktop.org/libbsd/libbsd/merge_requests/3).
