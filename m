@@ -1,27 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Theming options for Gtk and Qt
-Date: Sun, 13 Oct 2019 17:25:29 +0000
-Message-ID: <71079.rc334287287@nixpkgs.nixlore.dev>
-In-Reply-To: <71079.rc334274143@nixpkgs.nixlore.dev>
-References: <71079@nixpkgs.nixlore.dev> <71079.rc334274143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lightdm: do not lock up with plymouth
+Date: Sun, 13 Oct 2019 17:28:00 +0000
+Message-ID: <71061.c541438473@nixpkgs.nixlore.dev>
+In-Reply-To: <71061@nixpkgs.nixlore.dev>
+References: <71061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71079#discussion_r334287287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71061#issuecomment-541438473
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/qt.nix b/nixos/modules/config/qt.nix
-> @@ -0,0 +1,249 @@
-> [...]
-> +          assertion = cfg.font == null && cfg.iconTheme == null;
-> +          message = "`qt.font` and `qt.iconTheme` are only supported by kde platform.";
-> +        }
-> +      ];
-> +      environment.variables.QT_QPA_PLATFORMTHEME = "qgnomeplatform";
-> +      # TODO: make this optional once https://github.com/NixOS/nixpkgs/issues/54150 is fixed
-> +      # qgnomeplatform reads theme and other settings from dconf db
-> +      environment.variables.QT_STYLE_OVERRIDE = cfg.theme.name;
-
-Are we sure, when I tested it by infinisil's request I got segfaults...
+@hedning I actually also tested using tty1 with lightdm and there wasn't issues. So perhaps there's something up in GDM's source or the service config.
