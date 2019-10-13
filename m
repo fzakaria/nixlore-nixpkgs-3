@@ -1,42 +1,39 @@
-From: "Vladyslav M" <dywedir@gra.red>
+From: "vvs-" <vvs-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyperfine: 1.6.0 -> 1.8.0
-Date: Sun, 13 Oct 2019 19:45:04 +0000
-Message-ID: <71090.patch.330b1c076baf@nixpkgs.nixlore.dev>
-In-Reply-To: <71090@nixpkgs.nixlore.dev>
-References: <71090@nixpkgs.nixlore.dev>
+Subject: CMake can't find gdkconfig.h and glibconfig.h
+Date: Sun, 13 Oct 2019 19:46:57 +0000
+Message-ID: <71091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71090/commits/330b1c076baf53389f0914d7df183df4b25ace42
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71091
+X-GitHub-Login: vvs-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/hyperfine/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Describe the bug**
+If you try to build any software that uses CMake and GTK2 you'll notice that CMake can't find all the required components. In particular it'll complain about GTK2_GDKCONFIG_INCLUDE_DIR and GTK2_GLIBCONFIG_INCLUDE_DIR not found. This bug is presently circumvented in Nixpkgs by using Nix expressions to substitute actual paths to CMake before configuring phase so it won't need to search for them.
 
-diff --git a/pkgs/tools/misc/hyperfine/default.nix b/pkgs/tools/misc/hyperfine/default.nix
-index c9489e37e25c..8f3d245280c9 100644
---- a/pkgs/tools/misc/hyperfine/default.nix
-+++ b/pkgs/tools/misc/hyperfine/default.nix
-@@ -4,16 +4,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "hyperfine";
--  version = "1.6.0";
-+  version = "1.8.0";
- 
-   src = fetchFromGitHub {
-     owner  = "sharkdp";
-     repo   = pname;
-     rev    = "refs/tags/v${version}";
--    sha256 = "0rwmigdnw2zgixzmif3wzw1adlyyk71jzvjfccqmgz840jkpvmcy";
-+    sha256 = "12bj5xifnpj5yni563b6b33lzmkgm7j1wk0c9859zw59b33ifd1l";
-   };
- 
--  cargoSha256 = "1j9ngbabg6vchgpiaqsbcvsm86syx2nbckzf9a4b29m69jv4pp1y";
-+  cargoSha256 = "1ias944wg55njjnap7w02b87bvb502vzkpjvsb704q5i9sr8hjry";
- 
-   buildInputs = stdenv.lib.optional stdenv.isDarwin Security;
- 
+While this works for Nixpkgs it makes it extremely difficult for newbies to compile such software from sources. Using just nix-shell won't suffice anymore. I believe that fixing CMake FindGTK2 module would make more sense.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Create a test `CMakeLists.txt` with just one line: `find_package(GTK2)`
+2. Run `nix-shell -p cmake pkgconfig gtk2`
+3. Run `cmake .`
+
+**Expected behavior**
+It should succeed without complaining about files not found.
+
+**Metadata**
+```
+ - system: `"i686-linux"`
+ - host os: `Linux 5.2.17, NixOS, 19.03.173553.6420e2649fa (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(root): `"nixos-19.03.173553.6420e2649fa"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/71091
