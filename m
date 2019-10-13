@@ -1,42 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RFE(nixos): Add generic target for internet accessibility
-Date: Sun, 13 Oct 2019 08:42:39 +0000
-Message-ID: <70960.c541399295@nixpkgs.nixlore.dev>
-In-Reply-To: <70960@nixpkgs.nixlore.dev>
-References: <70960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.hakyll: fix build on release-19.09
+Date: Sun, 13 Oct 2019 08:54:32 +0000
+Message-ID: <70936.c541400078@nixpkgs.nixlore.dev>
+In-Reply-To: <70936@nixpkgs.nixlore.dev>
+References: <70936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70960#issuecomment-541399295
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70936#issuecomment-541400078
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems there is a `network-online.target`:
+>  let us know how the `hackage-packages.nix` file is managed on the release branches?
 
-```
-$ systemctl cat network-online.target
-# /nix/store/y7lzgdv8qxmhca6nvdr4j1vrvx9vxxa3-systemd-243/example/systemd/system/network-online.target
-#  SPDX-License-Identifier: LGPL-2.1+
-#
-#  This file is part of systemd.
-#
-#  systemd is free software; you can redistribute it and/or modify it
-#  under the terms of the GNU Lesser General Public License as published by
-#  the Free Software Foundation; either version 2.1 of the License, or
-#  (at your option) any later version.
-
-[Unit]
-Description=Network is Online
-Documentation=man:systemd.special(7)
-Documentation=https://www.freedesktop.org/wiki/Software/systemd/NetworkTarget
-After=network.target
-
-# /nix/store/j24s99wahlrx5s4g8l5mm5ikf37wa1bh-system-units/network-online.target.d/overrides.conf
-[Unit]
-
-```
-
-Did you try using it?
-
-There's also the `networking.localCommands` option: https://nixos.org/nixos/options.html#network+local+commands
+On the release branches, no automatic updates takes place, so it's fine to edit the file manually. I do think it's a good idea to make the necessary changes in `configuration-hackage2nix.yaml ` too -- like this PR does -- so that we still *can* re-generate the file if we ever want to.
