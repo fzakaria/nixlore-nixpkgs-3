@@ -1,15 +1,19 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos.tests: silence getfacl absolute path message
-Date: Sun, 13 Oct 2019 09:41:00 +0000
-Message-ID: <70999.c541403166@nixpkgs.nixlore.dev>
-In-Reply-To: <70999@nixpkgs.nixlore.dev>
-References: <70999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] adoptopenjdk-bin: add OpenJDK 13
+Date: Sun, 13 Oct 2019 09:41:19 +0000
+Message-ID: <71016.r301040856@nixpkgs.nixlore.dev>
+In-Reply-To: <71016@nixpkgs.nixlore.dev>
+References: <71016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70999#issuecomment-541403166
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71016#pullrequestreview-301040856
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace can I ask you for a second look at this? As you maintain `pantheon` test. :)
+Approved.
+
+LGTM. It works on nixOS and macOS Catalina (10.15).
+
+Reviewed-by: taku0 <taku0@users.noreply.github.com>
