@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-du: 0.3.0 -> 0.3.1
-Date: Sun, 13 Oct 2019 06:59:14 +0000
-Message-ID: <71060.merged.1570949954@nixpkgs.nixlore.dev>
-In-Reply-To: <71060@nixpkgs.nixlore.dev>
-References: <71060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lightdm: do not lock up with plymouth
+Date: Sun, 13 Oct 2019 07:34:26 +0000
+Message-ID: <71061.c541394818@nixpkgs.nixlore.dev>
+In-Reply-To: <71061@nixpkgs.nixlore.dev>
+References: <71061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71060
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71061#issuecomment-541394818
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f48c50ec8ccdaaa914601923ba006fbaff2a665.
+Right, did a quick test of #71064 to see if lightdm had the same switch configuration issue as gdm, which was the case, so we really need to remove the conflict.
