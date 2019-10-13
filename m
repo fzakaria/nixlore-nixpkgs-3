@@ -1,47 +1,48 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sshfs: add ssh program to the environment
-Date: Sun, 13 Oct 2019 09:45:33 +0000
-Message-ID: <71072@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sshfs: add ssh program to the environment
+Date: Sun, 13 Oct 2019 09:45:34 +0000
+Message-ID: <71072.patch.6fe888466f56@nixpkgs.nixlore.dev>
+In-Reply-To: <71072@nixpkgs.nixlore.dev>
+References: <71072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71072/commits/6fe888466f5602dcd0d07b1ba0055e6b5db38786
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-sshfs calls the "ssh" program, without it being in the closure. For me, this makes the "sftp" plugin of kdeconnect work.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Result of `nix-review` [1](https://github.com/Mic92/nix-review)
-
-  6 package were build:
-- backintime-common (sshfsFuse)
-  - kdeconnect (sshfsFuse)
-  - rmount (sshfsFuse)
-  - sshfs (sshfsFuse)
-  - telepresence (sshfsFuse)
-  - x2goserver (sshfsFuse)
-
-###### Notify maintainers
-
-cc @primeos
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71072
-base-commit: 132413ed21b7872ee3a5c44f2fc2dba69c094a0d
+ pkgs/tools/filesystems/sshfs-fuse/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/sshfs-fuse/default.nix b/pkgs/tools/filesystems/sshfs-fuse/default.nix
+index 4a1215397be6..85cd06099200 100644
+--- a/pkgs/tools/filesystems/sshfs-fuse/default.nix
++++ b/pkgs/tools/filesystems/sshfs-fuse/default.nix
+@@ -1,6 +1,7 @@
+-{ stdenv, fetchFromGitHub, meson, pkgconfig, ninja, docutils
++{ stdenv, fetchFromGitHub, meson, pkgconfig, ninja, docutils, makeWrapper
+ , fuse3, glib
+ , which, python3Packages
++, openssh
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -14,7 +15,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0gvk8snivpi2sjidjnd9ypc66ny7lr0z9v4swl56rwjv539dkbx2";
+   };
+ 
+-  nativeBuildInputs = [ meson pkgconfig ninja docutils ];
++  nativeBuildInputs = [ meson pkgconfig ninja docutils makeWrapper ];
+   buildInputs = [ fuse3 glib ];
+   checkInputs = [ which python3Packages.pytest ];
+ 
+@@ -25,6 +26,7 @@ stdenv.mkDerivation rec {
+   postInstall = ''
+     mkdir -p $out/sbin
+     ln -sf $out/bin/sshfs $out/sbin/mount.sshfs
++    wrapProgram $out/bin/sshfs --prefix PATH : "${openssh}/bin"
+   '';
+ 
+   #doCheck = true;
