@@ -1,17 +1,23 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lightdm: do not lock up with plymouth
-Date: Sun, 13 Oct 2019 00:33:04 +0000
-Message-ID: <71061.c541373576@nixpkgs.nixlore.dev>
-In-Reply-To: <71061@nixpkgs.nixlore.dev>
-References: <71061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lightdm: hardcode path to plymouth
+Date: Sun, 13 Oct 2019 00:47:41 +0000
+Message-ID: <71064.rc334258122@nixpkgs.nixlore.dev>
+In-Reply-To: <71064.patch.9d857244d9f5@nixpkgs.nixlore.dev>
+References: <71064@nixpkgs.nixlore.dev> <71064.patch.9d857244d9f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71061#issuecomment-541373576
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71064#discussion_r334258122
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hedning with #71064 I think it's fine to merge this.
+> diff --git a/pkgs/applications/display-managers/lightdm/default.nix b/pkgs/applications/display-managers/lightdm/default.nix
+> @@ -78,6 +110,10 @@ stdenv.mkDerivation rec {
+>        --replace /bin/rm ${busybox}/bin/rm
+>    '';
+>  
+> +  postInstall = ''
+> +    rm -rf $out/share/apparmor.d $out/share/init
 
-Can you also edit your commit message to clarify this issue was triggered because plymouth handling in lightdm was already broken in nixos?
+These directories don't look like they exist?
