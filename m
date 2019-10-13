@@ -1,27 +1,24 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Split pinentry flavors and enable udisks2 on install media again
-Date: Sun, 13 Oct 2019 22:36:39 +0000
-Message-ID: <71095.rc334300725@nixpkgs.nixlore.dev>
-In-Reply-To: <71095.rc334299252@nixpkgs.nixlore.dev>
-References: <71095@nixpkgs.nixlore.dev> <71095.rc334299252@nixpkgs.nixlore.dev>
+Date: Sun, 13 Oct 2019 22:36:54 +0000
+Message-ID: <71095.rc334300739@nixpkgs.nixlore.dev>
+In-Reply-To: <71095.rc334298509@nixpkgs.nixlore.dev>
+References: <71095@nixpkgs.nixlore.dev> <71095.rc334298509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71095#discussion_r334300725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71095#discussion_r334300739
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/pinentry/default.nix b/pkgs/tools/security/pinentry/default.nix
-> @@ -1,40 +1,67 @@
-> [...]
->    '';
+> diff --git a/nixos/modules/programs/gnupg.nix b/nixos/modules/programs/gnupg.nix
+> @@ -54,6 +67,21 @@ in
+>        '';
+>      };
 >  
->    patches = [
->      ./autoconf-ar.patch
-> -  ] ++ lib.optionals (gtk2 != null) [
-> +  ] ++ optionals (elem "gtk2" enabledFlavours) [
->      (fetchpatch {
->        url = "https://salsa.debian.org/debian/pinentry/raw/debian/1.1.0-1/debian/patches/"
+> +    agent.pinentryFlavour = mkOption {
+> +      type = types.nullOr (types.enum pkgs.pinentry.flavours);
+> +      example = "gtk2";
 
 done.
