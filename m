@@ -1,17 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poppler: add patch for CVE-2019-9959
-Date: Sun, 13 Oct 2019 15:59:01 +0000
-Message-ID: <71046.c541431006@nixpkgs.nixlore.dev>
-In-Reply-To: <71046@nixpkgs.nixlore.dev>
-References: <71046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] utsushi: 3.57.0 -> 3.59.2
+Date: Sun, 13 Oct 2019 16:01:41 +0000
+Message-ID: <71018.c541431214@nixpkgs.nixlore.dev>
+In-Reply-To: <71018@nixpkgs.nixlore.dev>
+References: <71018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71046#issuecomment-541431006
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71018#issuecomment-541431214
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Due to the security implications, I am going to merge this pull request into staging despite the breakage; we can fix that in staging-next. We should merge the patches into master for quicker turnaround.
-
-So I rebased this to `master`. Beware large rebuild though.
+@grahamc what's going on with the branches here?
