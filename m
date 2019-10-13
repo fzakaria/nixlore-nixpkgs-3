@@ -1,36 +1,54 @@
 From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] nixos/qt5: refactor to support more platform themes
-Date: Sun, 13 Oct 2019 11:26:19 +0000
-Message-ID: <71079.patch.23107a32c4c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] nixos/qt5: extend qt5 theming support
+Date: Sun, 13 Oct 2019 11:26:20 +0000
+Message-ID: <71079.patch.379c3f685c92@nixpkgs.nixlore.dev>
 In-Reply-To: <71079@nixpkgs.nixlore.dev>
 References: <71079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71079/commits/23107a32c4c637dc1091cfb89ae2fce443ce21cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71079/commits/379c3f685c925f57dc38805a602a96d2f35db130
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/config/qt5.nix | 136 +++++++++++++++++++----------------
- 1 file changed, 74 insertions(+), 62 deletions(-)
+ nixos/modules/config/qt5.nix | 120 ++++++++++++++++++++++++++++++++++-
+ 1 file changed, 119 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/config/qt5.nix b/nixos/modules/config/qt5.nix
-index d9dec74f1552..bc3be7068a0e 100644
+index bc3be7068a0e..fb3e03c4b3fe 100644
 --- a/nixos/modules/config/qt5.nix
 +++ b/nixos/modules/config/qt5.nix
-@@ -6,13 +6,63 @@ let
+@@ -6,6 +6,43 @@ let
  
    cfg = config.qt5;
  
--  isQGnome = cfg.platformTheme == "gnome" && cfg.style == "adwaita";
--  isQtStyle = cfg.platformTheme == "gtk2" && cfg.style != "adwaita";
--
--  packages = if isQGnome then [ pkgs.qgnomeplatform pkgs.adwaita-qt ]
--    else if isQtStyle then [ pkgs.libsForQt5.qtstyleplugins ]
--    else throw "`qt5.platformTheme` ${cfg.platformTheme} and `qt5.style` ${cfg.style} are not compatible.";
-+  themeType = types.submodule {
++  toQtIni = generators.toINI {
++    mkKeyValue = key: value:
++      let
++        value' =
++          if isBool value then (if value then "true" else "false")
++          else toString value;
++      in
++        "${key}=${value'}";
++  };
++
++  general =
++    optionalAttrs (cfg.font != null)
++      {
++        font = cfg.font.name;
++        menuFont = cfg.font.name;
++        toolBarFont = cfg.font.name;
++      }
++    //
++    optionalAttrs (cfg.style != null)
++      { widgetStyle = cfg.style.name; };
++  icons =
++    optionalAttrs (cfg.iconTheme != null)
++      { Theme = cfg.iconTheme.name; };
++
++  fontType = types.submodule {
 +    options = {
 +      package = mkOption {
 +        internal = true;
@@ -43,149 +61,125 @@ index d9dec74f1552..bc3be7068a0e 100644
 +      };
 +    };
 +  };
+   themeType = types.submodule {
+     options = {
+       package = mkOption {
+@@ -40,6 +77,10 @@ let
+           assertion = cfg.style != null && any (name: name == cfg.style.name) styles;
+           message = "`qt5.style.name` is not one of [ ${toString styles} ].";
+         }
++        {
++          assertion = cfg.font == null && cfg.iconTheme == null;
++          message = "`qt5.font` and `qt5.iconTheme` are only supported by kde platform.";
++        }
+       ];
+       environment.variables.QT_QPA_PLATFORMTHEME = "gtk2";
+       environment.variables.QT_STYLE_OVERRIDE = cfg.style.name;
+@@ -55,6 +96,12 @@ let
+         </varlistentry>
+       '';
  
-+  optionalPackage = opt:
-+    optional (opt != null && opt.package != null) opt.package;
-+
-+  platforms = {
-+    gtk2 = rec {
++      assertions = [
++        {
++          assertion = cfg.font == null && cfg.iconTheme == null;
++          message = "`qt5.font` and `qt5.iconTheme` are only supported by kde platform.";
++        }
++      ];
+       environment.variables.QT_QPA_PLATFORMTHEME = "qgnomeplatform";
+       # TODO: make this optional once https://github.com/NixOS/nixpkgs/issues/54150 is fixed
+       # qgnomeplatform reads theme and other settings from dconf db
+@@ -62,6 +109,47 @@ let
+       environment.variables.XDG_DATA_DIRS = [ "${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}" ];
+       environment.systemPackages = [ pkgs.qgnomeplatform ];
+     };
++    gtk3 = {
 +      description = ''
 +        <varlistentry>
-+          <term><literal>gtk2</literal></term>
-+          <listitem><para>Use GTK2 theme with
-+            <link xlink:href="https://github.com/qt/qtstyleplugins">qtstyleplugins</link>
++          <term><literal>gtk3</literal></term>
++          <listitem><para>Use GNOME theme with
++            <link xlink:href="https://code.qt.io/cgit/qt/qtbase.git/tree/src/plugins/platformthemes/gtk3">gtk3</link>
 +          </para></listitem>
 +        </varlistentry>
 +      '';
-+      styles = [ "cleanlooks" "gtk2" "cde" "motif" "plastique" ];
 +
 +      assertions = [
 +        {
-+          assertion = cfg.style != null && any (name: name == cfg.style.name) styles;
-+          message = "`qt5.style.name` is not one of [ ${toString styles} ].";
++          assertion = cfg.style != null;
++          message = "`qt5.platformTheme` gtk3 requires `qt5.style` to be set.";
++        }
++        {
++          assertion = cfg.font == null && cfg.iconTheme == null;
++          message = "`qt5.font` and `qt5.iconTheme` are only supported by kde platform.";
 +        }
 +      ];
-+      environment.variables.QT_QPA_PLATFORMTHEME = "gtk2";
++      environment.variables.QT_QPA_PLATFORMTHEME = "gtk3";
 +      environment.variables.QT_STYLE_OVERRIDE = cfg.style.name;
-+      environment.systemPackages = [ pkgs.libsForQt5.qtstyleplugins ];
 +    };
-+    qgnomeplatform = {
++    kde = {
 +      description = ''
 +        <varlistentry>
-+          <term><literal>qgnomeplatform</literal></term>
-+          <listitem><para>Use GNOME theme with
-+            <link xlink:href="https://github.com/FedoraQt/QGnomePlatform">qgnomeplatform</link>
++          <term><literal>kde</literal></term>
++          <listitem><para>Use Qt theme with
++            <link xlink:href="https://code.qt.io/cgit/qt/qtbase.git/tree/src/platformsupport/themes/genericunix">qkdetheme</link>
 +          </para></listitem>
 +        </varlistentry>
 +      '';
 +
-+      environment.variables.QT_QPA_PLATFORMTHEME = "qgnomeplatform";
-+      # TODO: make this optional once https://github.com/NixOS/nixpkgs/issues/54150 is fixed
-+      # qgnomeplatform reads theme and other settings from dconf db
-+      environment.variables.QT_STYLE_OVERRIDE = cfg.style.name;
-+      environment.variables.XDG_DATA_DIRS = [ "${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}" ];
-+      environment.systemPackages = [ pkgs.qgnomeplatform ];
++      environment.variables.XDG_CURRENT_DESKTOP = mkForce "KDE";
++      environment.variables.KDE_SESSION_VERSION = "5";
++      environment.etc."xdg/kdeglobals".text =
++        toQtIni {
++          General = general;
++          Icons = icons;
++        };
 +    };
-+  };
+   };
  in
  
- {
-@@ -23,80 +73,42 @@ in
-       enable = mkEnableOption "Qt5 theming configuration";
- 
-       platformTheme = mkOption {
--        type = types.enum [
--          "gtk2"
--          "gnome"
--        ];
--        example = "gnome";
--        relatedPackages = [
--          "qgnomeplatform"
--          ["libsForQt5" "qtstyleplugins"]
--        ];
-+        type = types.enum (attrNames platforms);
-+        example = head (attrNames platforms);
-         description = ''
-           Selects the platform theme to use for Qt5 applications.</para>
-           <para>The options are
-           <variablelist>
--            <varlistentry>
--              <term><literal>gtk</literal></term>
--              <listitem><para>Use GTK theme with
--                <link xlink:href="https://github.com/qt/qtstyleplugins">qtstyleplugins</link>
--              </para></listitem>
--            </varlistentry>
--            <varlistentry>
--              <term><literal>gnome</literal></term>
--              <listitem><para>Use GNOME theme with
--                <link xlink:href="https://github.com/FedoraQt/QGnomePlatform">qgnomeplatform</link>
--              </para></listitem>
--            </varlistentry>
-+            ${concatStrings (mapAttrsToList (name: value: value.description) platforms)}
-           </variablelist>
+@@ -84,6 +172,32 @@ in
          '';
        };
  
-       style = mkOption {
--        type = types.enum [
--          "adwaita"
--          "cleanlooks"
--          "gtk2"
--          "motif"
--          "plastique"
--        ];
--        example = "adwaita";
--        relatedPackages = [
--          "adwaita-qt"
--          ["libsForQt5" "qtstyleplugins"]
--        ];
--        description = ''
--          Selects the style to use for Qt5 applications.</para>
--          <para>The options are
--          <variablelist>
--            <varlistentry>
--              <term><literal>adwaita</literal></term>
--              <listitem><para>Use Adwaita Qt style with
--                <link xlink:href="https://github.com/FedoraQt/adwaita-qt">adwaita</link>
--              </para></listitem>
--            </varlistentry>
--            <varlistentry>
--              <term><literal>cleanlooks</literal></term>
--              <term><literal>gtk2</literal></term>
--              <term><literal>motif</literal></term>
--              <term><literal>plastique</literal></term>
--              <listitem><para>Use styles from
--                <link xlink:href="https://github.com/qt/qtstyleplugins">qtstyleplugins</link>
--              </para></listitem>
--            </varlistentry>
--          </variablelist>
++      font = mkOption {
++        type = types.nullOr fontType;
++        default = null;
++        example = literalExample ''
++          {
++            name = "Noto Sans,10,-1,5,50,0,0,0,0,0,Regular";
++            package = pkgs.noto-fonts;
++          }
++        '';
++        description = ''
++          The font to use in Qt applications.
++        '';
++      };
++
++      iconTheme = mkOption {
 +        type = types.nullOr themeType;
 +        default = null;
 +        example = literalExample ''
 +          {
-+            name = "Breeze";
-+            package = pkgs.breeze-qt5;
-+          };
-         '';
-+        description = "The Qt style to use.";
-       };
++            name = "breeze";
++            package = pkgs.breeze-icons;
++          }
++        '';
++        description = "The icon theme to use.";
++      };
 +
-     };
+       style = mkOption {
+         type = types.nullOr themeType;
+         default = null;
+@@ -105,8 +219,12 @@ in
+ 
+     environment.variables = attrByPath [ cfg.platformTheme "environment" "variables" ] {} platforms;
+ 
++    environment.etc = attrByPath [ cfg.platformTheme "environment" "etc" ] {} platforms;
++
+     environment.systemPackages = attrByPath [ cfg.platformTheme "environment" "systemPackages" ] [] platforms
+-      ++ optionalPackage cfg.style;
++      ++ optionalPackage cfg.font
++      ++ optionalPackage cfg.style
++      ++ optionalPackage cfg.iconTheme;
+ 
    };
  
-   config = mkIf cfg.enable {
- 
--    environment.variables.QT_QPA_PLATFORMTHEME = cfg.platformTheme;
-+    assertions = attrByPath [ cfg.platformTheme "assertions" ] [] platforms;
- 
--    environment.variables.QT_STYLE_OVERRIDE = cfg.style;
-+    environment.variables = attrByPath [ cfg.platformTheme "environment" "variables" ] {} platforms;
- 
--    environment.systemPackages = packages;
-+    environment.systemPackages = attrByPath [ cfg.platformTheme "environment" "systemPackages" ] [] platforms
-+      ++ optionalPackage cfg.style;
- 
-   };
-+
-+  meta.maintainers = with maintainers; [ worldofpeace gnidorah ];
- }
