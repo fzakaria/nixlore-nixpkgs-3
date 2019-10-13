@@ -1,20 +1,19 @@
-From: "LouisDK1" <LouisDK1@users.noreply.github.com>
+From: "spiderbit" <spiderbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] MythTV 29.1 -> 30.0
-Date: Sun, 13 Oct 2019 20:35:31 +0000
-Message-ID: <71002.c541456983@nixpkgs.nixlore.dev>
-In-Reply-To: <71002@nixpkgs.nixlore.dev>
-References: <71002@nixpkgs.nixlore.dev>
+Subject: Re: Update to 19.09 breaks nixos-container with openvpn
+Date: Sun, 13 Oct 2019 21:01:45 +0000
+Message-ID: <71012.c541459474@nixpkgs.nixlore.dev>
+In-Reply-To: <71012@nixpkgs.nixlore.dev>
+References: <71012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71002#issuecomment-541456983
-X-GitHub-Login: LouisDK1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71012#issuecomment-541459474
+X-GitHub-Login: spiderbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have to combine these two call packages in all-packages.nix:
-mythtv = libsForQt5.callPackage ../applications/video/mythtv { };
+Well I think the problem was not nixos but changed configs / certs on the vpn provider site. After updating those the container worked in the new system.
 
-mythtv = callPackage  ../applications/video/mythtv {    libXNVCtrl = linuxPackages.nvidia_x11.settings.libXNVCtrl;  };
+But if somebody has some similar issues as a workaround I can suggest informing yourself about nix-channel --rollback because (even it's hard to figure out the correct version) it can safe you from regressions introduced inside a channel which happend to me in 19.03 because flexget was unwilling to build and therefor I could not rebuild my system.
 
-However I don't know how to do this.
+But this bug is no bug, and I misdiagnosed it apparently.
