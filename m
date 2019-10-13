@@ -1,60 +1,42 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Switching to 19.09 produces unpredictable interface names
-Date: Sun, 13 Oct 2019 12:52:33 +0000
-Message-ID: <71082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] testing: Configure the login shell of the backdoor service
+Date: Sun, 13 Oct 2019 12:54:38 +0000
+Message-ID: <71083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71082
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71083
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-I recently switched from `nixos-19.03` to `nixos-19.09`, and my wireless network interface got renamed from `wlp3s0` to `wlan0`.
+This change allows tests to pass a specific login shell to the backdoor
+service. This is relevant for tests of modules that rely on specific
+login / interactive shell behavior that is hard to replicate otherwise.
 
-Wireless networking via `iwctl` stopped working after the switch.
+###### Motivation for this change
 
-Notice I didn't reboot, don't know if this would've helped things. Instead I reverted back to 19.03.  
+While trying to write a module and a test for #67670 I noticed it was quite difficult to emulate the desired behavior of a specific interactive login shell in a test environment as the backdoor is hardwired to `/bin/sh`.
+This patch contains the approach I came up with to remedy that as it allows the test author to define the login shell used by the backdoor service himself.
 
-**To Reproduce**
-Steps to reproduce the behavior:
+###### Things done
 
-0. `ip l`
-1. `nix-channel --remove nixos`
-2. `nix-channel --add https://nixos.org/channels/nixos-19.09 nixos`
-3. `nixos-rebuild --upgrade test`
-4. `ip l`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Expected behavior**
-The interface retains its predictable name.
+###### Notify maintainers
 
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
-
-**Additional context**
-Add any other context about the problem here.
-
-**Metadata**
-```
-[root@foobar:/home/asymmetric/code/nixpkgs]# nix run nixpkgs.nix-info -c nix-info -m
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.78, NixOS, 19.03.173592.e758436f986 (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(root): `"nixos-19.03.173592.e758436f986, nixos-hardware"`
- - channels(asymmetric): `"home-manager-19.03"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/71082
+GitHub: https://github.com/NixOS/nixpkgs/pull/71083
+base-commit: 3ba2580d4cf8ba81d09325da8a89086bae754b75
