@@ -1,27 +1,27 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Split pinentry flavors and enable udisks2 on install media again
-Date: Sun, 13 Oct 2019 22:36:31 +0000
-Message-ID: <71095.rc334300722@nixpkgs.nixlore.dev>
-In-Reply-To: <71095.rc334298983@nixpkgs.nixlore.dev>
-References: <71095@nixpkgs.nixlore.dev> <71095.rc334298983@nixpkgs.nixlore.dev>
+Date: Sun, 13 Oct 2019 22:36:39 +0000
+Message-ID: <71095.rc334300725@nixpkgs.nixlore.dev>
+In-Reply-To: <71095.rc334299252@nixpkgs.nixlore.dev>
+References: <71095@nixpkgs.nixlore.dev> <71095.rc334299252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71095#discussion_r334300722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71095#discussion_r334300725
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -5525,32 +5527,14 @@ in
+> diff --git a/pkgs/tools/security/pinentry/default.nix b/pkgs/tools/security/pinentry/default.nix
+> @@ -1,40 +1,67 @@
 > [...]
-> -    inherit qt4;
-> -  };
-> -
-> -  pinentry_qt5 = res.pinentry.override {
-> -    gtk2 = null;
-> -    inherit qt5;
-> -  };
-> +  pinentry_curses = pinentry.curses;
+>    '';
+>  
+>    patches = [
+>      ./autoconf-ar.patch
+> -  ] ++ lib.optionals (gtk2 != null) [
+> +  ] ++ optionals (elem "gtk2" enabledFlavours) [
+>      (fetchpatch {
+>        url = "https://salsa.debian.org/debian/pinentry/raw/debian/1.1.0-1/debian/patches/"
 
 done.
