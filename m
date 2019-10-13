@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RaspberryPi 3 aarch64 image doesn't boot
-Date: Sun, 13 Oct 2019 08:24:13 +0000
-Message-ID: <70320.c541397982@nixpkgs.nixlore.dev>
-In-Reply-To: <70320@nixpkgs.nixlore.dev>
-References: <70320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/steam-hardware: add uinput to boot.kernelModules
+Date: Sun, 13 Oct 2019 08:24:31 +0000
+Message-ID: <70499.merged.1570955071@nixpkgs.nixlore.dev>
+In-Reply-To: <70499@nixpkgs.nixlore.dev>
+References: <70499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70320#issuecomment-541397982
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70499
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So is this resolved now?
+Merged into master as 1137ac77858d55a8bf0ff5f378b53b6d7080e3f9.
