@@ -1,24 +1,24 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Increase the system user id range
-Date: Sun, 13 Oct 2019 01:44:53 +0000
-Message-ID: <65698.rc334259376@nixpkgs.nixlore.dev>
-In-Reply-To: <65698.patch.23d920c8f0d8@nixpkgs.nixlore.dev>
-References: <65698@nixpkgs.nixlore.dev> <65698.patch.23d920c8f0d8@nixpkgs.nixlore.dev>
+Date: Sun, 13 Oct 2019 03:06:48 +0000
+Message-ID: <65698.rc334260888@nixpkgs.nixlore.dev>
+In-Reply-To: <65698.rc334259336@nixpkgs.nixlore.dev>
+References: <65698@nixpkgs.nixlore.dev> <65698.rc334259336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65698#discussion_r334259376
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65698#discussion_r334260888
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/shadow.nix b/nixos/modules/programs/shadow.nix
-> @@ -6,17 +6,18 @@ with lib;
->  
->  let
->  
-> +  # Note that these id ranges are duplicated in update-users-groups.pl
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -83,8 +83,8 @@ stdenv.mkDerivation rec {
+>      "-Dldconfig=false"
+>      "-Dsmack=true"
+>      "-Db_pie=true"
+> -    "-Dsystem-uid-max=499" #TODO: debug why awking around in /etc/login.defs doesn't work
+> -    "-Dsystem-gid-max=499"
+> +    "-Dsystem-uid-max=999" #TODO: debug why awking around in /etc/login.defs doesn't work
 
-Is there a place where we document when `login.defs` gets used, and when `update-users-groups.pl`?
-
-If not, this could be an opportunity to do it. Maybe even just expanding the inline comment a bit could be enough, explaining why the duplication is in place.
+I kind of took it as "debug why login.defs settings aren't used", but I am a bit confused about the "awking", what does `awk` have to do with this??
