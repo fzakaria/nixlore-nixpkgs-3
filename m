@@ -1,17 +1,27 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Why don't apple_sdk frameworks use __propagatedImpureHostDeps?
-Date: Sun, 13 Oct 2019 04:10:21 +0000
-Message-ID: <67166.c541384365@nixpkgs.nixlore.dev>
-In-Reply-To: <67166@nixpkgs.nixlore.dev>
-References: <67166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] 3proxy: init at 0.8.13
+Date: Sun, 13 Oct 2019 08:47:23 +0000
+Message-ID: <67507.rc334268725@nixpkgs.nixlore.dev>
+In-Reply-To: <67507.patch.823d6698bb18@nixpkgs.nixlore.dev>
+References: <67507@nixpkgs.nixlore.dev> <67507.patch.823d6698bb18@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67166#issuecomment-541384365
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67507#discussion_r334268725
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok this is still hurting my head, but I'm pretty sure our propagation logic is still wrong. Instead of propagating from all inputs, we need to only propagate from some. Rather, all inputs should probably go into `__impureHostDeps` but only some inputs should go into `__propgatedImpureHostDeps`. In particular, anything that's a build tool doesn't need to be propagated further upwards.
+> diff --git a/nixos/modules/services/networking/3proxy.nix b/nixos/modules/services/networking/3proxy.nix
+> @@ -0,0 +1,427 @@
+> [...]
+> +  pkg = pkgs._3proxy;
+> +  cfg = config.services._3proxy;
+> +  optionalList = list:
+> +    if list == [ ] then "*" else concatMapStringsSep "," toString list;
+> +  configFile = if cfg.confFile != null then
+> +    cfg.confFile
+> +  else
+> +    (pkgs.writeText "3proxy.conf" ''
 
-But I still don't understand the various dependency types well enough to tease apart which ones get propagated upwards and which don't.
+I'm getting ```error: attribute 'configFile' missing``` when it's like that.
