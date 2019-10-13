@@ -1,12 +1,12 @@
 From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] 3proxy: init at 0.8.13
-Date: Sun, 13 Oct 2019 10:04:08 +0000
-Message-ID: <67507.rc334271309@nixpkgs.nixlore.dev>
-In-Reply-To: <67507.rc334229716@nixpkgs.nixlore.dev>
-References: <67507@nixpkgs.nixlore.dev> <67507.rc334229716@nixpkgs.nixlore.dev>
+Date: Sun, 13 Oct 2019 10:04:22 +0000
+Message-ID: <67507.rc334271319@nixpkgs.nixlore.dev>
+In-Reply-To: <67507.rc334229819@nixpkgs.nixlore.dev>
+References: <67507@nixpkgs.nixlore.dev> <67507.rc334229819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67507#discussion_r334271309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67507#discussion_r334271319
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/networking/3proxy.nix b/nixos/modules/services/networking/3proxy.nix
 > @@ -0,0 +1,460 @@
 > [...]
-> +        Use this option to configure name resolution and DNS caching.
-> +      '';
-> +    };
-> +    extraConfig = mkOption {
-> +      type = types.nullOr types.lines;
-> +      default = null;
-> +      description = ''
-> +        Extra configuration, appended to the 3proxy configuration file.
+> +              Use this option to limit user access to resources.
+> +            '';
+> +          };
+> +          extraArguments = mkOption {
+> +            type = types.nullOr types.str;
+> +            default = null;
+> +            description = ''
+> +              Extra arguments for service.
 
 Done.
