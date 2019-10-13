@@ -1,22 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/stdenv.xml: wrapProgram buildInput requirement
-Date: Sun, 13 Oct 2019 12:10:30 +0000
-Message-ID: <71074.c541413135@nixpkgs.nixlore.dev>
-In-Reply-To: <71074@nixpkgs.nixlore.dev>
-References: <71074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Theming options for Gtk and Qt
+Date: Sun, 13 Oct 2019 12:37:41 +0000
+Message-ID: <71079.rc334276429@nixpkgs.nixlore.dev>
+In-Reply-To: <71079.patch.193e2ed86ea1@nixpkgs.nixlore.dev>
+References: <71079@nixpkgs.nixlore.dev> <71079.patch.193e2ed86ea1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71074#issuecomment-541413135
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71079#discussion_r334276429
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`makeWrapper` would be a `nativeBuildInput`.
+> diff --git a/nixos/modules/config/gtk/gtk.nix b/nixos/modules/config/gtk/gtk.nix
+> @@ -0,0 +1,146 @@
+> [...]
+> +    let
+> +      value' =
+> +        if isBool value then (if value then "true" else "false")
+> +        else if isString value then "\"${value}\""
+> +        else toString value;
+> +    in
+> +      "${key} = ${value'}";
+> +  toGtk3Ini = generators.toINI {
 
-But I think the paragraph before that
-> The standard environment provides a number of useful functions
-
-is already confusing - it'd suggest it should already be available.
-
-@worldofpeace, WDTY?
+GTK3 uses GKeyFile, not ini: https://gitlab.gnome.org/GNOME/gtk/blob/3.24.12/gtk/gtksettings.c#L75-86
