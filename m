@@ -1,17 +1,33 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoom-us: use regular qt5
-Date: Sun, 13 Oct 2019 14:16:55 +0000
-Message-ID: <71076.r301050333@nixpkgs.nixlore.dev>
-In-Reply-To: <71076@nixpkgs.nixlore.dev>
-References: <71076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] reuse: 0.4.1 -> 0.5.0
+Date: Sun, 13 Oct 2019 14:59:38 +0000
+Message-ID: <71084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71076#pullrequestreview-301050333
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71084
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Things done
 
-Reviewed-by: NeQuissimus <NeQuissimus@users.noreply.github.com>
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @FlorianFranzen
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71084
+base-commit: 804b243779f67ad6aa28411e5b46f6f693d61d67
