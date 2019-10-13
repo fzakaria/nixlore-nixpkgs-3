@@ -1,31 +1,44 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/14] qtbase-setup-hook.sh: do not use NIX_CFLAGS_COMPILE uninitialized
-Date: Sun, 13 Oct 2019 18:59:45 +0000
-Message-ID: <71089.patch.fa30df12c330@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/14] qtbase-setup-hook.sh: do not process paths multiple times
+Date: Sun, 13 Oct 2019 18:59:46 +0000
+Message-ID: <71089.patch.b43de62adda8@nixpkgs.nixlore.dev>
 In-Reply-To: <71089@nixpkgs.nixlore.dev>
 References: <71089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71089/commits/fa30df12c3309bef841f1aa9325b79c3cce490ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71089/commits/b43de62adda8b83296373a549f8cc39b649f5da8
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh b/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh
-index 3af0b3594994..b44b43376763 100644
+index b44b43376763..ccf54c18c969 100644
 --- a/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh
 +++ b/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh
-@@ -19,7 +19,7 @@ qtDocPrefix=@qtDocPrefix@
- # Disable debug symbols if qtbase was built without debugging.
- # This stops -dev paths from leaking into other outputs.
- if [ -z "@debug@" ]; then
--    NIX_CFLAGS_COMPILE="${NIX_CFLAGS_COMPILE}${NIX_CFLAGS_COMPILE:+ }-DQT_NO_DEBUG"
-+    NIX_CFLAGS_COMPILE="${NIX_CFLAGS_COMPILE-}${NIX_CFLAGS_COMPILE:+ }-DQT_NO_DEBUG"
- fi
+@@ -44,7 +44,10 @@ export QMAKEPATH
+ QMAKEMODULES=
+ export QMAKEMODULES
  
- # Integration with CMake:
++declare -A qmakePathSeen
+ qmakePathHook() {
++    [ -n "${qmakePathSeen[$1]}" ] || return 0
++    qmakePathSeen[$1]=1
+     if [ -d "$1/mkspecs" ]
+     then
+         QMAKEMODULES="${QMAKEMODULES}${QMAKEMODULES:+:}/mkspecs"
+@@ -59,7 +62,10 @@ envBuildHostHooks+=(qmakePathHook)
+ # package depending on the building package. (This is necessary in case
+ # the building package does not provide runtime dependencies itself and so
+ # would not be propagated to the user environment.)
++declare -A qtEnvHostTargetSeen
+ qtEnvHostTargetHook() {
++    [ -n "${qtEnvHostTargetSeen[$1]}" ] || return 0
++    qtEnvHostTargetSeen[$1]=1
+     if providesQtRuntime "$1" && [ "z${!outputBin}" != "z${!outputDev}" ]
+     then
+         propagatedBuildInputs+=" $1"
