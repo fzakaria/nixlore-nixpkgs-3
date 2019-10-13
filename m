@@ -1,15 +1,23 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] testdisk: deduplicating testdisk/photorec
-Date: Sun, 13 Oct 2019 08:51:37 +0000
-Message-ID: <69945.c541399902@nixpkgs.nixlore.dev>
-In-Reply-To: <69945@nixpkgs.nixlore.dev>
-References: <69945@nixpkgs.nixlore.dev>
+Date: Sun, 13 Oct 2019 09:12:09 +0000
+Message-ID: <69945.rc334269579@nixpkgs.nixlore.dev>
+In-Reply-To: <69945.patch.b2b29d4398fd@nixpkgs.nixlore.dev>
+References: <69945@nixpkgs.nixlore.dev> <69945.patch.b2b29d4398fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69945#issuecomment-541399902
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69945#discussion_r334269579
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there anything left to do before this can be merged?
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -6409,7 +6409,7 @@ in
+>  
+>    termplay = callPackage ../tools/misc/termplay { };
+>  
+> -  testdisk-photorec = callPackage ../tools/system/testdisk-photorec { };
+> +  testdisk-photorec = throw "This package was a duplicate, please use testdisk or testdisk-qt instead";
+
+Nitpick: perhaps use the usual `pkgs/top-level/aliases.nix`?
