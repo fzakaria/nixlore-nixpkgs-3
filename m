@@ -1,13 +1,13 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Increase the system user id range
-Date: Sun, 13 Oct 2019 05:25:51 +0000
-Message-ID: <65698.rc334263399@nixpkgs.nixlore.dev>
+Date: Sun, 13 Oct 2019 12:39:19 +0000
+Message-ID: <65698.rc334276475@nixpkgs.nixlore.dev>
 In-Reply-To: <65698.rc334259336@nixpkgs.nixlore.dev>
 References: <65698@nixpkgs.nixlore.dev> <65698.rc334259336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65698#discussion_r334263399
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65698#discussion_r334276475
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,6 @@ Content-Transfer-Encoding: 8bit
 > -    "-Dsystem-gid-max=499"
 > +    "-Dsystem-uid-max=999" #TODO: debug why awking around in /etc/login.defs doesn't work
 
-Yeah, I also think it’s referring to that. In that case, should we replace the `TODO` with a link to the systemd issue?
+Agreed. Apparently there's a couple issues on that: https://github.com/systemd/systemd/issues/3855, https://github.com/systemd/systemd/issues/4850, https://github.com/systemd/systemd/issues/9769, https://github.com/systemd/systemd/issues/9843, https://github.com/systemd/systemd/issues/10184
+
+Guess I'll link to https://github.com/systemd/systemd/issues/9769
