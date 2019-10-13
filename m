@@ -1,15 +1,17 @@
-From: "siscia" <siscia@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc-iconv does not build using a custom store location
-Date: Sun, 13 Oct 2019 10:27:41 +0000
-Message-ID: <70856.c541406200@nixpkgs.nixlore.dev>
-In-Reply-To: <70856@nixpkgs.nixlore.dev>
-References: <70856@nixpkgs.nixlore.dev>
+Subject: Re: Arcanist broken after 19.03 -> 19.09 upgrade due to PHP 7.2 -> 7.3 upgrade
+Date: Sun, 13 Oct 2019 10:47:16 +0000
+Message-ID: <70947.c541407559@nixpkgs.nixlore.dev>
+In-Reply-To: <70947@nixpkgs.nixlore.dev>
+References: <70947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70856#issuecomment-541406200
-X-GitHub-Login: siscia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70947#issuecomment-541407559
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! It actually worked!
+Fixes incoming. Thanks for reporting.
+
+@zackelan are you interested in becoming a maintainer for this package?
