@@ -1,15 +1,19 @@
-From: "tkerber" <tkerber@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] u-boot: Add Raspberry Pi 4 build
-Date: Sun, 13 Oct 2019 15:11:29 +0000
-Message-ID: <70796.c541426773@nixpkgs.nixlore.dev>
-In-Reply-To: <70796@nixpkgs.nixlore.dev>
-References: <70796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pivx: 3.2.0 -> 3.4.0
+Date: Sun, 13 Oct 2019 15:51:39 +0000
+Message-ID: <71025.r301054024@nixpkgs.nixlore.dev>
+In-Reply-To: <71025@nixpkgs.nixlore.dev>
+References: <71025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70796#issuecomment-541426773
-X-GitHub-Login: tkerber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71025#pullrequestreview-301054024
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just gave this a whirl, changing `nixos/modules/system/boot/loader/raspberrypi/uboot-builder.{nix,sh}` to accommodate it. Unfortunately, I got stuck at the rainbow boot screen, so I cannot confirm this working.
+Approved.
+
+tested with nix-review, on top of 19.09
+
+Reviewed-by: lassulus <lassulus@users.noreply.github.com>
