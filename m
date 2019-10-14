@@ -1,38 +1,38 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pipenv: do not export PYTHONPATH in wrapper
-Date: Mon, 14 Oct 2019 10:42:36 +0000
-Message-ID: <71110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux: remove deprecated kernel config options
+Date: Mon, 14 Oct 2019 10:43:50 +0000
+Message-ID: <71111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71110
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71111
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The `pipenv` wrapper exports `PYTHONPATH` which is passed on to virtualenv shells.
+Our oldest kernel is 4.4. That's why we can remove configurations that only
+applies to kernels older than that.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix run nixpkgs.pipenv`
-2. `pipenv install attrs`
-3. `pipenv shell`
-4. `env | grep PYTHONPATH`
+###### Motivation for this change
 
-**Expected behavior**
-Our `PYTHONPATH` should not be passed through, but that of a user should (if they want to break things, let them).
+###### Things done
 
-**Additional context**
-Generally, we should get rid of the `export PYTHONPATH` in wrappers. Either we should use `NIX_PYTHONPATH` (~although that would not solve the issue here~) or we should rely only on the magical sed expression (the `rpath` like substitution in the Python code).
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: `pipenv`
-# a list of nixos modules affected by the problem
-module:
-```
+###### Notify maintainers
+
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/71110
+GitHub: https://github.com/NixOS/nixpkgs/pull/71111
+base-commit: d633ec9787a7060d0f9bc42941759a3573a1d14b
