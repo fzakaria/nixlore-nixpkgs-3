@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP Python: use NIX_PYTHONPATH everywhere instead of PYTHONPATH
-Date: Mon, 14 Oct 2019 14:44:01 +0000
-Message-ID: <71118.c541721304@nixpkgs.nixlore.dev>
-In-Reply-To: <71118@nixpkgs.nixlore.dev>
-References: <71118@nixpkgs.nixlore.dev>
+Subject: Re: GitLab backups fail
+Date: Mon, 14 Oct 2019 14:49:40 +0000
+Message-ID: <71124.c541724353@nixpkgs.nixlore.dev>
+In-Reply-To: <71124@nixpkgs.nixlore.dev>
+References: <71124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71118#issuecomment-541721304
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71124#issuecomment-541724353
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can `export NIX_PYTHONPATH` without breaking support for `PYTHONPATH`.
+I could not reproduce it in a VM either, so it's probably state corruption or something, I'll try to find out what caused it.
