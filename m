@@ -1,15 +1,16 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 76: wpa_supplicant-2.8: 1 advisory
-Date: Mon, 14 Oct 2019 21:00:41 +0000
-Message-ID: <70133.closed.1571086841@nixpkgs.nixlore.dev>
-In-Reply-To: <70133@nixpkgs.nixlore.dev>
-References: <70133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/system-environment: prepend wrapperDir to PATH
+Date: Mon, 14 Oct 2019 21:03:56 +0000
+Message-ID: <70430.c541920471@nixpkgs.nixlore.dev>
+In-Reply-To: <70430@nixpkgs.nixlore.dev>
+References: <70430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70133
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70430#issuecomment-541920471
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@hedning :+1: to this, been rolling with this patch for a bit.
+Can you add a comment at the site?
