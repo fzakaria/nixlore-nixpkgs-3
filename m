@@ -1,38 +1,42 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/15] networkmanagerapplet: 1.8.22 -> 1.8.24
-Date: Mon, 14 Oct 2019 21:27:11 +0000
-Message-ID: <71147.patch.ec8d2a311357@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/15] gnome3.gnome-notes: 3.34.0 -> 3.34.1
+Date: Mon, 14 Oct 2019 21:27:12 +0000
+Message-ID: <71147.patch.c2f6196c5d81@nixpkgs.nixlore.dev>
 In-Reply-To: <71147@nixpkgs.nixlore.dev>
 References: <71147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71147/commits/ec8d2a3113572fc5598d7dfc1a1a0443caf12f76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71147/commits/c2f6196c5d81026c6a5bdcb51cc431062497d851
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Just translations [0]
+
+[0]: https://download.gnome.org/sources/bijiben/3.34/bijiben-3.34.1.news
 ---
- pkgs/tools/networking/network-manager/applet.nix | 4 ++--
+ pkgs/desktops/gnome-3/apps/gnome-notes/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/network-manager/applet.nix b/pkgs/tools/networking/network-manager/applet.nix
-index 1a6538ad1044..947ede5372a1 100644
---- a/pkgs/tools/networking/network-manager/applet.nix
-+++ b/pkgs/tools/networking/network-manager/applet.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/desktops/gnome-3/apps/gnome-notes/default.nix b/pkgs/desktops/gnome-3/apps/gnome-notes/default.nix
+index a6bc54fd86b1..434a72341f66 100644
+--- a/pkgs/desktops/gnome-3/apps/gnome-notes/default.nix
++++ b/pkgs/desktops/gnome-3/apps/gnome-notes/default.nix
+@@ -5,14 +5,14 @@
+ , gnome3, libxml2, gsettings-desktop-schemas, tracker }:
  
  let
-   pname = "network-manager-applet";
--  version = "1.8.22";
-+  version = "1.8.24";
- in stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
+-  version = "3.34.0";
++  version = "3.34.1";
+ in stdenv.mkDerivation {
+   pname = "gnome-notes";
+   inherit version;
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "1vbyhxknixyrf75pbjl3rxcy32m8y9cx5s30s3598vgza081rvzb";
-+    sha256 = "1gzvz4wfqfsfclqg56y954al8x6fmz71cnxlx1i4nqr7a25bp2qi";
+     url = "mirror://gnome/sources/bijiben/${stdenv.lib.versions.majorMinor version}/bijiben-${version}.tar.xz";
+-    sha256 = "0wrnsspcg4s0vdfc23cc84xy02k3b19yim9s4k0vv23b69n37n1l";
++    sha256 = "0yf2scjnn2qi40g4iqg11qc4bnspd3qcnvg5b11ign5fa3qcihzv";
    };
  
-   mesonFlags = [
+   doCheck = true;
