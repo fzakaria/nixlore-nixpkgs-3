@@ -1,15 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "cransom" <cransom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 6.9.9-34 -> 6.9.10-68, fixing numerous CVEs
-Date: Mon, 14 Oct 2019 19:40:12 +0000
-Message-ID: <71099.c541879264@nixpkgs.nixlore.dev>
-In-Reply-To: <71099@nixpkgs.nixlore.dev>
-References: <71099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/smokeping: replace smokeping.fcgi with a symlink
+Date: Mon, 14 Oct 2019 19:43:36 +0000
+Message-ID: <71137.r301504012@nixpkgs.nixlore.dev>
+In-Reply-To: <71137@nixpkgs.nixlore.dev>
+References: <71137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71099#issuecomment-541879264
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71137#pullrequestreview-301504012
+X-GitHub-Login: cransom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All good :-) Thanks a lot :+1:
+Approved.
+
+ok by me. cool to know someone uses it.
+
+Reviewed-by: cransom <cransom@users.noreply.github.com>
