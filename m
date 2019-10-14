@@ -1,17 +1,29 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CUPS Printers not found in GTK applications
-Date: Sun, 13 Oct 2019 23:56:56 +0000
-Message-ID: <69559.c541471945@nixpkgs.nixlore.dev>
-In-Reply-To: <69559@nixpkgs.nixlore.dev>
-References: <69559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kicad: 5.1.2 -> 5.1.4
+Date: Mon, 14 Oct 2019 02:24:40 +0000
+Message-ID: <69584.rc334313093@nixpkgs.nixlore.dev>
+In-Reply-To: <69584.patch.8d91afe67c6e@nixpkgs.nixlore.dev>
+References: <69584@nixpkgs.nixlore.dev> <69584.patch.8d91afe67c6e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69559#issuecomment-541471945
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69584#discussion_r334313093
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So it turns out we were setting environment variables completely unnecessarily.
-I've unset them in https://github.com/NixOS/nixpkgs/commit/dd050270c78a0e214ed7cb9e25bae43b45406473, as I forgot we had a patch to gtk2 for themes.
-Can someone verify this fixes this issue? If `GTK_EXE_PREFIX` isn't set it should just try to load the printer module from gtk's compiled prefix.
+> diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
+> @@ -73,22 +73,22 @@ in stdenv.mkDerivation rec {
+> [...]
+>        meta.license = licenses.cc-by-sa-40;
+>      };
+> -    templates = mkLib version "templates" "1nva4ckq0l2lrah0l05355cawlwd7qfxcagcv32m8hcrn781455q" {
+> +    templates = mkLib version "templates" "1bagb0b94cjh7zp9z0h23b60j45kwxbsbb7b2bdk98dmph8lmzbb" {
+>        meta.license = licenses.cc-by-sa-40;
+>      };
+> -    packages3d = mkLib version "packages3d" "0xla9k1rnrs00fink90y9qz766iks5lyqwnf1h2i508djqhqm5zi" {
+> +    packages3d = mkLib version "packages3d" "1xla9k1rnrs00fink90y9qz766iks5lyqwnf1h2i508djqhqm5zi" {
+
+```suggestion
+    packages3d = mkLib version "packages3d" "0h2qjj8vf33jz6jhqdz90c80h5i1ydgfqnns7rn0fqphlnscb45g" {
+```
