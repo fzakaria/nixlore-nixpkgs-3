@@ -1,57 +1,64 @@
-From: "Eric Culp" <eculperic@gmail.com>
+From: "madhukar93" <madhukar93@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.setuptools: transition from egg to wheel
-Date: Mon, 14 Oct 2019 02:51:04 +0000
-Message-ID: <71101.patch.a60638572ddd@nixpkgs.nixlore.dev>
-In-Reply-To: <71101@nixpkgs.nixlore.dev>
-References: <71101@nixpkgs.nixlore.dev>
+Subject: Brightness control broken in kde plasma on master
+Date: Mon, 14 Oct 2019 03:04:05 +0000
+Message-ID: <71102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71101/commits/a60638572ddd257b974ecf0afbf4106d99f2e232
-X-GitHub-Login: singron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71102
+X-GitHub-Login: madhukar93
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The egg is a zip file. setuptools leaves timestamps in the egg,
-which makes the build unreproducible. Unfortunately the files aren't
-compressed so the size of setuptools increases to 2.3M from 0.8M
-according to `nix path-info -sh`.
+# Missing brightness control in KDE
+I can't control screen brightness in KDE(power management is enabled, but I don't see the brightness control in the power management widget. The brightness keys used to work as well, but now they aren't).
+https://user-images.githubusercontent.com/7714050/66727419-9f635580-ee5c-11e9-9e4c-9a6eeb9dc484.png
+```
+ powerManagement.enable = true;
+ services.xserver.desktopManager.plasma5.enable = true;
+```
+Powerdevil, upower seem to be running without errors, although on startup -
+```
+journalctl -xb | grep brightness
+Oct 09 08:47:25 blackbox kernel: thinkpad_acpi: This ThinkPad has standard ACPI backlight brightness control, supported by the ACPI video driver
+Oct 09 08:47:25 blackbox kernel: thinkpad_acpi: Disabling thinkpad-acpi brightness events by default...
+Oct 09 08:47:43 blackbox xsession[1343]: invalid metadata "/run/current-system/sw/lib/qt-5.12.3/plugins/powerdevilkeyboardbrightnesscontrolaction_config.so"
+Oct 09 08:47:43 blackbox xsession[1343]: invalid metadata "/run/current-system/sw/lib/qt-5.12.3/plugins/powerdevilbrightnesscontrolaction_config.so"
+Oct 09 08:47:45 blackbox xsession[1343]: powerdevil: Falling back to helper to get brightness
+Oct 09 08:47:45 blackbox xsession[1343]: powerdevil: "DBus Backend error: service start org.kde.powerdevil.backlighthelper failed: Bus name not found in system service directory"
 
-With this change, setuptools is reproducible according to
+```
+This seems like the relevant bit -
+**powerdevil: "DBus Backend error: service start org.kde.powerdevil.backlighthelper failed: Bus name not found in system service directory"**
 
-    nix-build -A python37Packages.setuptools --check
+A **workaround** is to just specifically install powerdevil as a system package which installs a different version of the package that works
+
+**system information**
+```
+nix-info
+system: "x86_64-linux",
+multi-user?: yes, 
+version: nix-env (Nix) 2.3,
+channels(root):
+"nixos-20.03pre196201.07d4df59626, home-manager, nixos-hardware"
+
+neofetch --stdout
+xxx@blackbox
+-----------------
+OS: NixOS 20.03pre196201.07d4df59626 (Markhor) x86_64
+Host: 20KGSBP200 ThinkPad X1 Carbon 6th
+Kernel: 4.19.75
+Uptime: 1 day, 4 hours, 16 mins
+Packages: 1005 (nix-system), 1152 (nix-user)
+Shell: zsh 5.7.1
+Resolution: 2560x1440
+DE: Plasma
+WM: KWin
+Theme: Breeze [GTK2]
+Icons: breeze [GTK2]
+CPU: Intel i5-8350U (8) @ 3.600GHz
+Memory: 3920MiB / 15919MiB
+```
+
 ---
- .../python-modules/setuptools/default.nix          | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/python-modules/setuptools/default.nix b/pkgs/development/python-modules/setuptools/default.nix
-index 7bbcb772322d..4e61800fc764 100644
---- a/pkgs/development/python-modules/setuptools/default.nix
-+++ b/pkgs/development/python-modules/setuptools/default.nix
-@@ -20,18 +20,20 @@ buildPythonPackage rec {
-     sha256 = "66b86bbae7cc7ac2e867f52dc08a6bd064d938bac59dfec71b9b565dd36d6012";
-   };
- 
--  # There is nothing to build
--  dontBuild = true;
--
-   nativeBuildInputs = [ bootstrapped-pip ];
- 
-+  buildPhase = ''
-+      ${lib.strings.optionalString (!stdenv.hostPlatform.isWindows)
-+        "export SETUPTOOLS_INSTALL_WINDOWS_SPECIFIC_FILES=0"}
-+      pip wheel --no-cache --no-index .
-+  '';
-+
-   installPhase = ''
-       dst=$out/${python.sitePackages}
-       mkdir -p $dst
-       export PYTHONPATH="$dst:$PYTHONPATH"
--      ${lib.strings.optionalString (!stdenv.hostPlatform.isWindows)
--        "export SETUPTOOLS_INSTALL_WINDOWS_SPECIFIC_FILES=0"}
--      ${python.pythonForBuild.interpreter} setup.py install --prefix=$out
-+      mkdir build-tmp
-+      pip install --prefix "$out" --ignore-installed --no-cache --no-index --build ./build-tmp ./*.whl
-       wrapPythonPrograms
-   '';
- 
+GitHub: https://github.com/NixOS/nixpkgs/issues/71102
