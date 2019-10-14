@@ -1,15 +1,20 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 19.09 upgrade may change network interface naming
-Date: Mon, 14 Oct 2019 11:03:17 +0000
-Message-ID: <71086.c541613464@nixpkgs.nixlore.dev>
-In-Reply-To: <71086@nixpkgs.nixlore.dev>
-References: <71086@nixpkgs.nixlore.dev>
+Subject: fwupd fails to build on master
+Date: Mon, 14 Oct 2019 11:04:13 +0000
+Message-ID: <71114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71086#issuecomment-541613464
-X-GitHub-Login: michaelpj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71114
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If they keep the old scheme around indefinitely, can't we just set the old one conditional on `stateVersion`?
+**Describe the bug**
+
+ad6aada7e2c3ece14e5ab0e34acdcf35f11e4014 broke fwupd, as the added patch from upstream is from 1.3 and doesn't apply on 1.2
+
+cc @worldofpeace
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/71114
