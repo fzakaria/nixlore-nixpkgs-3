@@ -1,22 +1,27 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Various software refuses to bind to it's listenaddress
-Date: Mon, 14 Oct 2019 17:05:21 +0000
-Message-ID: <71106.c541798684@nixpkgs.nixlore.dev>
-In-Reply-To: <71106@nixpkgs.nixlore.dev>
-References: <71106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Theming options for Gtk and Qt
+Date: Mon, 14 Oct 2019 17:29:45 +0000
+Message-ID: <71079.rc334586887@nixpkgs.nixlore.dev>
+In-Reply-To: <71079.rc334276429@nixpkgs.nixlore.dev>
+References: <71079@nixpkgs.nixlore.dev> <71079.rc334276429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71106#issuecomment-541798684
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71079#discussion_r334586887
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting. Could you show your `networking` config section of your nixos configuration? I'm kind of surprised it generated a file with `DHCP=yes` on all interfaces.    I thought we removed this from `19.09`. It should've given you an evaluation error.   I wonder if this is also what is causing the issues.  Asking for a DHCP lease on loopback is a bit weird.
+> diff --git a/nixos/modules/config/gtk/gtk.nix b/nixos/modules/config/gtk/gtk.nix
+> @@ -0,0 +1,146 @@
+> [...]
+> +    let
+> +      value' =
+> +        if isBool value then (if value then "true" else "false")
+> +        else if isString value then "\"${value}\""
+> +        else toString value;
+> +    in
+> +      "${key} = ${value'}";
+> +  toGtk3Ini = generators.toINI {
 
-as per release notes:
-
-> The networking.useDHCP option is unsupported in combination with networking.useNetworkd in anticipation of defaulting to it by default. It has to be set to false and enabled per interface with networking.interfaces.<name>.useDHCP = true;
-
-The origianl PR:
-https://github.com/NixOS/nixpkgs/pull/69302
+@jtojnar Renamed. If you're about implementation, it was borrowed from @rycee https://github.com/rycee/home-manager/blob/master/modules/misc/gtk.nix `home-manager` gtk module and works fine for people
