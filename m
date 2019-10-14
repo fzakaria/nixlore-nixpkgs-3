@@ -1,15 +1,15 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: network-manager.service: Two services allocated for the same bus name org.freedesktop.NetworkManager, refusing operation.
-Date: Mon, 14 Oct 2019 20:54:43 +0000
-Message-ID: <70301.closed.1571086483@nixpkgs.nixlore.dev>
-In-Reply-To: <70301@nixpkgs.nixlore.dev>
-References: <70301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpa_supplicant: apply patch for CVE-2019-16275
+Date: Mon, 14 Oct 2019 21:00:05 +0000
+Message-ID: <70266.merged.1571086805@nixpkgs.nixlore.dev>
+In-Reply-To: <70266@nixpkgs.nixlore.dev>
+References: <70266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70266
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as ac1aeb4fbbeda940792c9c319c89badd36598705.
