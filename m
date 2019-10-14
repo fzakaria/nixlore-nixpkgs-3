@@ -1,45 +1,41 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wpa_supplicant: install d-bus conf correctly to share/dbus/system.d
-Date: Mon, 14 Oct 2019 11:01:37 +0000
-Message-ID: <71113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wpa_supplicant: install d-bus conf correctly to share/dbus/system.d
+Date: Mon, 14 Oct 2019 11:01:38 +0000
+Message-ID: <71113.patch.fa5f13c0cd68@nixpkgs.nixlore.dev>
+In-Reply-To: <71113@nixpkgs.nixlore.dev>
+References: <71113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71113/commits/fa5f13c0cd68b1928e48cd9802a35560b32abbb8
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 Fixes 40dda7383b4a2fe7d0012f90bd653f83d6b88737 which inadvertently installed to
 a file as the directory didn't exist.
 
 Also blocked up the postInstall script for readability.
-
-cc @worldofpeace
-
-###### Things done
-
-Running my system with this fix on top of dd050270c78a0e214ed7cb9e25bae43b45406473.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71113
-base-commit: d633ec9787a7060d0f9bc42941759a3573a1d14b
+ pkgs/os-specific/linux/wpa_supplicant/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/wpa_supplicant/default.nix b/pkgs/os-specific/linux/wpa_supplicant/default.nix
+index f54366201fff..81a9d36972a7 100644
+--- a/pkgs/os-specific/linux/wpa_supplicant/default.nix
++++ b/pkgs/os-specific/linux/wpa_supplicant/default.nix
+@@ -85,11 +85,13 @@ stdenv.mkDerivation rec {
+     mkdir -p $out/share/man/man5 $out/share/man/man8
+     cp -v "doc/docbook/"*.5 $out/share/man/man5/
+     cp -v "doc/docbook/"*.8 $out/share/man/man8/
+-    mkdir -p $out/etc/dbus-1/system.d $out/share/dbus-1/system-services $out/etc/systemd/system
++
++    mkdir -p $out/share/dbus-1/system.d $out/share/dbus-1/system-services $out/etc/systemd/system
+     cp -v "dbus/"*service $out/share/dbus-1/system-services
+     sed -e "s@/sbin/wpa_supplicant@$out&@" -i "$out/share/dbus-1/system-services/"*
+     cp -v dbus/dbus-wpa_supplicant.conf $out/share/dbus-1/system.d
+     cp -v "systemd/"*.service $out/etc/systemd/system
++
+     rm $out/share/man/man8/wpa_priv.8
+     install -Dm444 wpa_supplicant.conf $out/share/doc/wpa_supplicant/wpa_supplicant.conf.example
+   '';
