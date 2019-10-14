@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] testdisk: deduplicating testdisk/photorec
-Date: Mon, 14 Oct 2019 11:15:32 +0000
-Message-ID: <69945.rc334432081@nixpkgs.nixlore.dev>
-In-Reply-To: <69945.patch.bda58c465d57@nixpkgs.nixlore.dev>
-References: <69945@nixpkgs.nixlore.dev> <69945.patch.bda58c465d57@nixpkgs.nixlore.dev>
+Date: Mon, 14 Oct 2019 11:17:29 +0000
+Message-ID: <69945.rc334432677@nixpkgs.nixlore.dev>
+In-Reply-To: <69945.rc334432081@nixpkgs.nixlore.dev>
+References: <69945@nixpkgs.nixlore.dev> <69945.rc334432081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69945#discussion_r334432081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69945#discussion_r334432677
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -, enableExtFs ? false, e2fsprogs ? null
 > +, enableNtfs ? stdenv.isDarwin, ntfs3g ? null
 
-Oh. This should be the opposite actually.
+fixed in b731394033435002ea3f93df7bfe9d05ed6e674f
