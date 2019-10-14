@@ -1,19 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lxd: 3.13 -> 3.18
-Date: Mon, 14 Oct 2019 17:28:55 +0000
-Message-ID: <70209.r301442858@nixpkgs.nixlore.dev>
-In-Reply-To: <70209@nixpkgs.nixlore.dev>
-References: <70209@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 76: imagemagick-6.9.9-34: 19 advisories
+Date: Mon, 14 Oct 2019 18:53:18 +0000
+Message-ID: <70099.c541855882@nixpkgs.nixlore.dev>
+In-Reply-To: <70099@nixpkgs.nixlore.dev>
+References: <70099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70209#pullrequestreview-301442858
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70099#issuecomment-541855882
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-tested with  `nixos-generators` and this PR checked out as nixpkgs, created an alpine container and looked around it with `lxc exec` everything looked fine
-
-Reviewed-by: lassulus <lassulus@users.noreply.github.com>
+No that would be far too helpful.
