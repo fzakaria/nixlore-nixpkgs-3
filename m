@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nftables: enable all features in kernel
-Date: Mon, 14 Oct 2019 10:28:35 +0000
-Message-ID: <66841.rc334416730@nixpkgs.nixlore.dev>
-In-Reply-To: <66841.patch.c1fd98f6267e@nixpkgs.nixlore.dev>
-References: <66841@nixpkgs.nixlore.dev> <66841.patch.c1fd98f6267e@nixpkgs.nixlore.dev>
+Date: Mon, 14 Oct 2019 13:56:03 +0000
+Message-ID: <66841.rc334494821@nixpkgs.nixlore.dev>
+In-Reply-To: <66841.rc334416730@nixpkgs.nixlore.dev>
+References: <66841@nixpkgs.nixlore.dev> <66841.rc334416730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66841#discussion_r334416730
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66841#discussion_r334494821
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,9 @@ Content-Transfer-Encoding: 8bit
 > +      NF_FLOW_TABLE_IPV4          = whenAtLeast "5.2" module;
 > +      NF_LOG_ARP                  = whenAtLeast "5.2" module;
 
-Have you checked if any options are not already enabled by default:
-i.e. this one: https://cateee.net/lkddb/web-lkddb/NF_LOG_ARP.html
-Is there any option you want that was not enabled as a module?
-To me it seems like the linux kernel already has sane defaults regarding what nftables enables by default so I would like to see your motivation behind this PR.
+First saved default.config, then added the nftables options.
+`diff -Nuar default.config default_nft.config`
+
+I suggested that a full replacement iptables firewall requires all the features of nftables.
+
+Rechecked PR.
