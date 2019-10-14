@@ -1,15 +1,19 @@
-From: "athas" <athas@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ispc: add x86_64-darwin to platforms.
-Date: Mon, 14 Oct 2019 20:00:50 +0000
-Message-ID: <70846.c541889374@nixpkgs.nixlore.dev>
-In-Reply-To: <70846@nixpkgs.nixlore.dev>
-References: <70846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] networkmanager: 1.20.2 -> 1.20.4
+Date: Mon, 14 Oct 2019 20:02:01 +0000
+Message-ID: <71011.c541889972@nixpkgs.nixlore.dev>
+In-Reply-To: <71011@nixpkgs.nixlore.dev>
+References: <71011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70846#issuecomment-541889374
-X-GitHub-Login: athas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71011#issuecomment-541889972
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, but what happens next time this flaky test suite fails?  It's already been reduced to pointlessness, since to work reliably on Hydra, it only uses SSE2 instructions, and *nobody* interested in using ISPC is going to stick to SSE2.
+@jtojnar Moved that commit out, will PR it. It also seems our documentation on networkmanager needs updating.
+
+
+Edit: think something is up with staging because this fails to build.
+Edit Edit: fixed dnsmasq's build.
