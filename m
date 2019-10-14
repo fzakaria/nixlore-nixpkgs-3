@@ -1,73 +1,43 @@
-From: "redvers" <redvers@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: icu-config package reports wrong location for --incpkgdatafile
-Date: Mon, 14 Oct 2019 21:07:25 +0000
-Message-ID: <71142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-rebuild: support sudo + --target-host
+Date: Mon, 14 Oct 2019 21:07:28 +0000
+Message-ID: <71143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71142
-X-GitHub-Login: redvers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71143
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-
-While attempting to build some software, I have discovered that icu-config --incpkgdatafile returns the wrong location which causes my downstream build to fail.
-
-**To Reproduce**
-Steps to reproduce the behavior:
-
+###### Motivation for this change
+This adds support for deploying to remote hosts without being root:
 ```
-[red@apophenia:~/projects/ltfs]$ nix-shell -p icu
-
-[nix-shell:~/projects/ltfs]$ icu-config --incpkgdatafile
-/nix/store/vb7zl9wdbmgkkfdkzvklh87lv29mxbds-icu4c-64.2/lib/icu/64.2/pkgdata.inc 
-
-[nix-shell:~/projects/ltfs]$ ls -la /nix/store/vb7zl9wdbmgkkfdkzvklh87lv29mxbds-icu4c-64.2/lib/icu/64.2/pkgdata.inc 
-ls: cannot access '/nix/store/vb7zl9wdbmgkkfdkzvklh87lv29mxbds-icu4c-64.2/lib/icu/64.2/pkgdata.inc': No such file or directory
+sudo nixos-rebuild --target-host non-root@host
 ```
+Without this change, only root@host is able to deploy.
 
-**Expected behavior**
-Either:
-* icu-config --incpkgdatafile should return the correct location.  EG:
+The idea is that if the local command is run with sudo, so should the
+remote one, thus there is no need for adding any CLI options.
 
-```
-[nix-shell:~/projects/ltfs]$ ls -la /nix/store/2g1qxnckp2di0bffznas0ncm93m7dw9v-icu4c-64.2-dev/lib/icu/64.2/pkgdata.inc
--r--r--r-- 1 root root 724 Dec 31  1969 /nix/store/2g1qxnckp2di0bffznas0ncm93m7dw9v-icu4c-64.2-dev/lib/icu/64.2/pkgdata.inc
-```
+###### Things done
 
-or
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)): `nix-build ./nixos/tests/installer.nix` passes
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-* File should not have been moved from the known location in $out.
+###### Notify maintainers
 
-The offending line in the expression:
-
-```
-postFixup = ''moveToOutput lib/icu "$dev" '';
-```
-
-**Screenshots**
-N/A
-
-**Metadata**
-Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
-```
-[red@apophenia:~/projects/ltfs]$ nix run nixpkgs.nix-info -c nix-info -m
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.79, NixOS, 20.03.git.dd05027 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.1`
- - channels(red): `"nixpkgs-20.03pre196811.7818f30cc4b"`
- - channels(root): `"nixos-20.03pre196201.07d4df59626"`
- - nixpkgs: `/home/red/.nix-defexpr/channels/nixpkgs`
-```
-
-Maintainer information:
-
-@shlevy notated in the commit that it was to fix a cross-compilation issue.
-@raskin is listed as the maintainer.
-(EDIT: I should probably check the rest of the flags too to ensure they go to the right place as well)
+cc @jtojnar @matthewbauer @LnL7 @Mic92  (last few people to touch nixos-rebuild)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/71142
+GitHub: https://github.com/NixOS/nixpkgs/pull/71143
+base-commit: ac1aeb4fbbeda940792c9c319c89badd36598705
