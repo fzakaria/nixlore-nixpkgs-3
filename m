@@ -1,44 +1,57 @@
 From: "Eric Culp" <eculperic@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.setuptools: exclude windows files
-Date: Mon, 14 Oct 2019 02:51:03 +0000
-Message-ID: <71101.patch.38858b71ffbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.setuptools: transition from egg to wheel
+Date: Mon, 14 Oct 2019 02:51:04 +0000
+Message-ID: <71101.patch.a60638572ddd@nixpkgs.nixlore.dev>
 In-Reply-To: <71101@nixpkgs.nixlore.dev>
 References: <71101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71101/commits/38858b71ffbb6a203586bef1bd2b149d90c8b6be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71101/commits/a60638572ddd257b974ecf0afbf4106d99f2e232
 X-GitHub-Login: singron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are various *.exe and *.xml files used only on windows. setuptools
-includes them by default since it normally creates a single release for
-all operating systems.
+The egg is a zip file. setuptools leaves timestamps in the egg,
+which makes the build unreproducible. Unfortunately the files aren't
+compressed so the size of setuptools increases to 2.3M from 0.8M
+according to `nix path-info -sh`.
 
-This reduces the size from 1020.0K to 801.6K according to `nix-path -sh`.
+With this change, setuptools is reproducible according to
+
+    nix-build -A python37Packages.setuptools --check
 ---
- pkgs/development/python-modules/setuptools/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ .../python-modules/setuptools/default.nix          | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/python-modules/setuptools/default.nix b/pkgs/development/python-modules/setuptools/default.nix
-index 569ff017ea9b..7bbcb772322d 100644
+index 7bbcb772322d..4e61800fc764 100644
 --- a/pkgs/development/python-modules/setuptools/default.nix
 +++ b/pkgs/development/python-modules/setuptools/default.nix
-@@ -6,6 +6,7 @@
- , unzip
- , callPackage
- , bootstrapped-pip
-+, lib
- }:
+@@ -20,18 +20,20 @@ buildPythonPackage rec {
+     sha256 = "66b86bbae7cc7ac2e867f52dc08a6bd064d938bac59dfec71b9b565dd36d6012";
+   };
  
- buildPythonPackage rec {
-@@ -28,6 +29,8 @@ buildPythonPackage rec {
+-  # There is nothing to build
+-  dontBuild = true;
+-
+   nativeBuildInputs = [ bootstrapped-pip ];
+ 
++  buildPhase = ''
++      ${lib.strings.optionalString (!stdenv.hostPlatform.isWindows)
++        "export SETUPTOOLS_INSTALL_WINDOWS_SPECIFIC_FILES=0"}
++      pip wheel --no-cache --no-index .
++  '';
++
+   installPhase = ''
        dst=$out/${python.sitePackages}
        mkdir -p $dst
        export PYTHONPATH="$dst:$PYTHONPATH"
-+      ${lib.strings.optionalString (!stdenv.hostPlatform.isWindows)
-+        "export SETUPTOOLS_INSTALL_WINDOWS_SPECIFIC_FILES=0"}
-       ${python.pythonForBuild.interpreter} setup.py install --prefix=$out
+-      ${lib.strings.optionalString (!stdenv.hostPlatform.isWindows)
+-        "export SETUPTOOLS_INSTALL_WINDOWS_SPECIFIC_FILES=0"}
+-      ${python.pythonForBuild.interpreter} setup.py install --prefix=$out
++      mkdir build-tmp
++      pip install --prefix "$out" --ignore-installed --no-cache --no-index --build ./build-tmp ./*.whl
        wrapPythonPrograms
    '';
+ 
