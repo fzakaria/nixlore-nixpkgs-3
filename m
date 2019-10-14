@@ -1,17 +1,16 @@
-From: "philandstuff" <philandstuff@users.noreply.github.com>
+From: "Philip Potter" <philip.g.potter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ssh-agent: add agentPKCS11Whitelist option
-Date: Mon, 14 Oct 2019 19:51:39 +0000
-Message-ID: <71139@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ssh-agent: add agentPKCS11Whitelist option
+Date: Mon, 14 Oct 2019 19:51:40 +0000
+Message-ID: <71139.patch.8120184bf176@nixpkgs.nixlore.dev>
+In-Reply-To: <71139@nixpkgs.nixlore.dev>
+References: <71139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71139/commits/8120184bf176fc34707f4504c8d1d91716d1e22d
 X-GitHub-Login: philandstuff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-
-###### Motivation for this change
 
 If you want to be able to use OpenSC with ssh-agent, you need to be able
 to add it to the ssh-agent whitelist.  This adds an option,
@@ -23,21 +22,36 @@ the agentTimeout option:
     programs.ssh.agentTimeout = "1h -P ${pkgs.opensc}/lib/opensc-pkcs11.so";
 
 but I feel that a proper option would be better :)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71139
-base-commit: bd58bdcf5fd1de0f4193882c6c304b092601fc99
+ nixos/modules/programs/ssh.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/nixos/modules/programs/ssh.nix b/nixos/modules/programs/ssh.nix
+index 733b8f7636fd..703975fd06c9 100644
+--- a/nixos/modules/programs/ssh.nix
++++ b/nixos/modules/programs/ssh.nix
+@@ -115,6 +115,16 @@ in
+         '';
+       };
+ 
++      agentPKCS11Whitelist = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        example = "\${pkgs.opensc}/lib/opensc-pkcs11.so";
++        description = ''
++          A pattern-list of acceptable paths for PKCS#11 shared libraries
++          that may be used with the -s option to ssh-add.
++        '';
++      };
++
+       package = mkOption {
+         type = types.package;
+         default = pkgs.openssh;
+@@ -241,6 +251,7 @@ in
+             ExecStart =
+                 "${cfg.package}/bin/ssh-agent " +
+                 optionalString (cfg.agentTimeout != null) ("-t ${cfg.agentTimeout} ") +
++                optionalString (cfg.agentPKCS11Whitelist != null) ("-P ${cfg.agentPKCS11Whitelist} ")
+                 "-a %t/ssh-agent";
+             StandardOutput = "null";
+             Type = "forking";
