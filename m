@@ -1,15 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP Python: use NIX_PYTHONPATH everywhere instead of PYTHONPATH
-Date: Mon, 14 Oct 2019 14:35:44 +0000
-Message-ID: <71118.c541716413@nixpkgs.nixlore.dev>
-In-Reply-To: <71118@nixpkgs.nixlore.dev>
-References: <71118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] virtualbox: discover extension packs at runtime
+Date: Mon, 14 Oct 2019 14:36:03 +0000
+Message-ID: <71127.rc334513717@nixpkgs.nixlore.dev>
+In-Reply-To: <71127.patch.ca985837e76c@nixpkgs.nixlore.dev>
+References: <71127@nixpkgs.nixlore.dev> <71127.patch.ca985837e76c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71118#issuecomment-541716413
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71127#discussion_r334513717
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I know that having to rely on PYTHONPATH has been a constant source of pain, but what problems does this solve? (I honestly don't know :))
+> diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
+> @@ -7,7 +7,7 @@
+>  , javaBindings ? true, jdk ? null # Almost doesn't affect closure size
+>  , pythonBindings ? false, python3 ? null
+>  , extensionPack ? null, fakeroot ? null
+> -, pulseSupport ? config.pulseaudio or stdenv.isLinux, libpulseaudio ? null
+> +, pulseSupport ? false, libpulseaudio ? null
+
+Was this change intentionally?
