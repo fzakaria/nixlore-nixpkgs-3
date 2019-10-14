@@ -1,17 +1,31 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arion: init at 0.1.0.0
-Date: Mon, 14 Oct 2019 13:58:10 +0000
-Message-ID: <71092.c541693935@nixpkgs.nixlore.dev>
-In-Reply-To: <71092@nixpkgs.nixlore.dev>
-References: <71092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] idris2: init at unstable-2019-10-13
+Date: Mon, 14 Oct 2019 14:00:13 +0000
+Message-ID: <71125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71092#issuecomment-541693935
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71125
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cdepillabout, thanks for the extensive review!
+###### Motivation for this change
 
-The reason for the split is that I can use the same `arion.nix` both here and in the arion source project. I'll try to make it more like a `callPackage` package, but since most things are Haskell related, it's not going to be a big difference. For instance I can only inject `pkgs.haskell`, not `pkgs.haskell.lib` directly, let alone `pkgs.haskell.lib.justStaticExecutables`.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71125
+base-commit: d2c13034fb158bc8d72d42a817f8370ab3940156
