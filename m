@@ -1,395 +1,201 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] envoy: remove
-Date: Mon, 14 Oct 2019 16:05:47 +0000
-Message-ID: <71131.patch.e880a7624cb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bazel_0_4: remove
+Date: Mon, 14 Oct 2019 16:05:48 +0000
+Message-ID: <71131.patch.f7b2396f6a1f@nixpkgs.nixlore.dev>
 In-Reply-To: <71131@nixpkgs.nixlore.dev>
 References: <71131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71131/commits/e880a7624cb2e0bb2ddbebf6d2a4e5fbd11c9cbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71131/commits/f7b2396f6a1f46aed82b68472f1dd7a8c847363b
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bazel_0_4 fails to build since 2018-04-29, so envoy can't build anymore
-too.
+bazel_0_4 fails to build since 2018-04-29, so clearly nobody is using
+it.
 ---
- pkgs/tools/networking/envoy/default.nix | 303 ------------------------
- pkgs/tools/networking/envoy/nixos.patch |  41 ----
- pkgs/top-level/all-packages.nix         |   4 -
- 3 files changed, 348 deletions(-)
- delete mode 100644 pkgs/tools/networking/envoy/default.nix
- delete mode 100644 pkgs/tools/networking/envoy/nixos.patch
+ .../tools/build-managers/bazel/0.4.nix        | 100 ------------------
+ .../build-managers/bazel/nix-hacks-0.4.patch  |  51 ---------
+ pkgs/top-level/all-packages.nix               |   3 -
+ 3 files changed, 154 deletions(-)
+ delete mode 100644 pkgs/development/tools/build-managers/bazel/0.4.nix
+ delete mode 100644 pkgs/development/tools/build-managers/bazel/nix-hacks-0.4.patch
 
-diff --git a/pkgs/tools/networking/envoy/default.nix b/pkgs/tools/networking/envoy/default.nix
+diff --git a/pkgs/development/tools/build-managers/bazel/0.4.nix b/pkgs/development/tools/build-managers/bazel/0.4.nix
 deleted file mode 100644
-index f35a90273530..000000000000
---- a/pkgs/tools/networking/envoy/default.nix
+index 334d09622530..000000000000
+--- a/pkgs/development/tools/build-managers/bazel/0.4.nix
 +++ /dev/null
-@@ -1,303 +0,0 @@
--{ stdenv, lib, fetchFromGitHub, pkgconfig, bazel, c-ares, backward-cpp
--, libevent, gtest, gperftools, http-parser, lightstep-tracer-cpp
--, nghttp2, protobuf, tclap, rapidjson, spdlog, boringssl, buildEnv
+@@ -1,100 +0,0 @@
+-{ stdenv, lib, fetchurl, jdk, zip, unzip, bash, makeWrapper, which, coreutils
+-# Always assume all markers valid (don't redownload dependencies).
+-# Also, don't clean up environment variables.
+-, enableNixHacks ? false
 -}:
 -
--let
--  protobuf_bzl =
--    fetchFromGitHub {
--      owner = "htuch";
--      repo = "protobuf";
--      rev = "d490587268931da78c942a6372ef57bb53db80da";
--      sha256 = "100494s66xclw88bdnpb6d386vgw0gwz90sni37q7fqmi9w99z6v";
--    };
--
--  # Based on ci/prebuilt/BUILD
--  #
--  # The paths have been fixed up, and the static archives have been replaced
--  # with dynamic libraries where presently possible.
--  #
--  # At the moment, this doesn't _need_ to be a map that we dynamically create a
--  # BUILD file from (we could instead just include the contents directly);
--  # however, this sets us up to be ready if we (or upstream) decide to split
--  # things into multiple bazel repos, instead of one.
--  ccTargets = {
--    ares = {
--      pkg = c-ares;
--      srcs = ''["lib/libcares.so"]'';
--      hdrs = ''glob(["include/ares*.h"])'';
--      includes = ''["include"]'';
--    };
--
--    backward = {
--      pkg = backward-cpp;
--      hdrs = ''["include/backward.hpp"]'';
--      includes = ''["include"]'';
--    };
--
--    crypto = {
--      pkg = boringssl;
--      srcs = ''["lib/libcrypto.a"]'';
--      hdrs = ''glob(["include/openssl/**/*.h"])'';
--      includes = ''["include"]'';
--    };
--
--    event = {
--      pkg = libevent;
--      srcs = ''["lib/libevent.so"]'';
--      hdrs = ''glob(["include/event2/**/*.h"])'';
--      includes = ''["include"]'';
--    };
--
--    event_pthreads = {
--      pkg = libevent;
--      srcs = ''["lib/libevent_pthreads.so"]'';
--      deps = ''[":event"]'';
--    };
--
--    googletest = {
--      pkg = gtest;
--      srcs = ''[ "lib/libgmock.so", "lib/libgtest.so" ]'';
--      hdrs = ''glob(["include/gmock/**/*.h", "include/gtest/**/*.h"])'';
--      includes = ''["include"]'';
--    };
--
--    http_parser = {
--      pkg = http-parser;
--      srcs = ''["lib/libhttp_parser.so"]'';
--      hdrs = ''glob(["include/http_parser.h"])'';
--      includes = ''["include"]'';
--    };
--
--    lightstep = {
--      pkg = lightstep-tracer-cpp;
--      srcs = ''["lib/liblightstep_core_cxx11.a"]'';
--      hdrs = ''glob([ "include/lightstep/**/*.h", "include/mapbox_variant/**/*.hpp" ]) + [ "include/collector.pb.h", "include/lightstep_carrier.pb.h" ]'';
--      includes = ''["include"]'';
--      deps = ''[":protobuf"]'';
--    };
--
--    nghttp2 = {
--      pkg = nghttp2;
--      srcs = ''["lib/libnghttp2.so"]'';
--      hdrs = ''glob(["include/nghttp2/**/*.h"])'';
--      includes = ''["include"]'';
--    };
--
--    protobuf = {
--      pkg = protobuf;
--      srcs = ''glob(["lib/libproto*.so"])'';
--      hdrs = ''glob(["include/google/protobuf/**/*.h"])'';
--      includes = ''["include"]'';
--    };
--
--    rapidjson = {
--      pkg = rapidjson;
--      hdrs = ''glob(["include/rapidjson/**/*.h"])'';
--      includes = ''["include"]'';
--    };
--
--    spdlog = {
--      pkg = spdlog;
--      name = "spdlog";
--      hdrs = ''glob([ "include/spdlog/**/*.cc", "include/spdlog/**/*.h" ])'';
--      includes = ''["include"]'';
--    };
--
--    ssl = {
--      pkg = boringssl;
--      srcs = ''["lib/libssl.a"]'';
--      deps = ''[":crypto"]'';
--    };
--
--    tclap = {
--      pkg = tclap;
--      hdrs = ''glob(["include/tclap/**/*.h"])'';
--      includes = ''["include"]'';
--    };
--
--    tcmalloc_and_profiler = {
--      pkg = gperftools;
--      srcs = ''["lib/libtcmalloc_and_profiler.so"]'';
--      hdrs = ''glob(["include/gperftools/**/*.h"])'';
--      strip_include_prefix = ''"include"'';
--    };
--  };
--
--  # Generate the BUILD file.
--  buildFile =
--    let field = name: attrs:
--      if attrs ? ${name} then "    ${name} = ${attrs.${name}},\n" else "";
--    in
--    ''
--    licenses(["notice"])  # Apache 2
--
--    package(default_visibility = ["//visibility:public"])
--
--    '' +
--    lib.concatStringsSep "\n\n" (
--      lib.mapAttrsToList (name: value:
--          "cc_library(\n"
--        + "    name = \"${name}\",\n"
--        + field "srcs" value
--        + field "hdrs" value
--        + field "deps" value
--        + field "includes" value
--        + field "strip_include_prefix" value
--        + ")"
--      ) ccTargets
--    ) + ''
--
--    filegroup(
--        name = "protoc",
--        srcs = ["bin/protoc"],
--    )
--    '';
--
--  workspaceFile = 
--    ''
--    workspace(name = "nix")
--
--    load("//bazel:repositories.bzl", "envoy_dependencies")
--    load("//bazel:cc_configure.bzl", "cc_configure")
--
--    new_local_repository(
--        name = "nix_envoy_deps",
--        path = "${repoEnv}",
--        build_file = "nix_envoy_deps.BUILD"
--    )
--
--    envoy_dependencies(
--        path = "@nix_envoy_deps//",
--        skip_protobuf_bzl = True,
--    )
--
--    new_local_repository(
--        name = "protobuf_bzl",
--        path = "${protobuf_bzl}",
--        # We only want protobuf.bzl, so don't support building out of this repo.
--        build_file_content = "",
--    )
--
--    cc_configure()
--    '';
--
--  # The tree we'll use for our new_local_repository in our generated WORKSPACE.
--  repoEnv = buildEnv {
--    name = "repo-env";
--    paths = lib.concatMap (p:
--      lib.unique [(lib.getBin p) (lib.getLib p) (lib.getDev p)]
--    ) allDeps;
--  };
--
--  rpath = stdenv.lib.makeLibraryPath (allDeps ++ [ stdenv.cc.cc ]);
--
--  allDeps = [
--    c-ares
--    backward-cpp
--    libevent
--    gtest
--    gperftools
--    http-parser
--    lightstep-tracer-cpp
--    nghttp2
--    protobuf
--    tclap
--    rapidjson
--    spdlog
--    boringssl
--  ];
--
--  # Envoy checks at runtime that the git sha is valid,
--  # so we really can't avoid putting some sort of sha here.
--  rev = "3afc7712a04907ffd25ed497626639febfe65735";
--
--in
--
 -stdenv.mkDerivation rec {
--  pname = "envoy";
--  version = "1.3.0";
 -
--  src = fetchFromGitHub {
--    owner = "lyft";
--    repo = "envoy";
--    rev = "v${version}";
--    sha256 = "0j1c9lyvncyhiq3kyhx91ckcjd2h68x56js7xb6ni6bzxinv6zb6";
+-  version = "0.4.5";
+-
+-  meta = with stdenv.lib; {
+-    homepage = https://github.com/bazelbuild/bazel/;
+-    description = "Build tool that builds code quickly and reliably";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ cstrahan philandstuff ];
+-    platforms = platforms.linux;
+-    broken = true; # 2018-08-07
 -  };
 -
--  nativeBuildInputs = [
--    pkgconfig bazel
+-  pname = "bazel";
+-
+-  src = fetchurl {
+-    url = "https://github.com/bazelbuild/bazel/releases/download/${version}/bazel-${version}-dist.zip";
+-    sha256 = "0asmq3kxnl4326zhgh13mvcrc8jvmiswjj4ymrq0943q4vj7nwrb";
+-  };
+-
+-  preUnpack = ''
+-    mkdir bazel
+-    cd bazel
+-  '';
+-  sourceRoot = ".";
+-
+-  patches = lib.optional enableNixHacks ./nix-hacks-0.4.patch;
+-
+-  postPatch = ''
+-    for f in $(grep -l -r '/bin/bash'); do
+-      substituteInPlace "$f" --replace '/bin/bash' '${bash}/bin/bash'
+-    done
+-    for f in $(grep -l -r '/usr/bin/env'); do
+-      substituteInPlace "$f" --replace '/usr/bin/env' '${coreutils}/bin/env'
+-    done
+-  '' + lib.optionalString stdenv.isDarwin ''
+-    sed -i 's,/usr/bin/xcrun clang,clang,g' \
+-      scripts/bootstrap/compile.sh \
+-      src/tools/xcode/realpath/BUILD \
+-      src/tools/xcode/stdredirect/BUILD \
+-      src/tools/xcode/xcrunwrapper/xcrunwrapper.sh
+-    sed -i 's,/usr/bin/xcrun "''${TOOLNAME}","''${TOOLNAME}",g' \
+-      src/tools/xcode/xcrunwrapper/xcrunwrapper.sh
+-    sed -i 's/"xcrun", "clang"/"clang"/g' tools/osx/xcode_configure.bzl
+-  '';
+-
+-  buildInputs = [
+-    jdk
+-    zip
+-    unzip
+-    makeWrapper
+-    which
 -  ];
 -
--  buildInputs = allDeps;
+-  # These must be propagated since the dependency is hidden in a compressed
+-  # archive.
 -
--  patches = [ ./nixos.patch ];
--
--  hardeningDisable = [ "all" ];
--  dontPatchELF = true;
--  dontStrip = true;
--
--  # set up our workspace,
--  # and prevent an error where bazel/get_workspace_status tries to determine the
--  # version by invoking git.
--  postUnpack = ''
--    cat <<'EOF' > $sourceRoot/WORKSPACE
--    ${workspaceFile}
--    EOF
--
--    cat <<'EOF' > $sourceRoot/nix_envoy_deps.BUILD
--    ${buildFile}
--    EOF
--
--    cat <<'EOF' > $sourceRoot/bazel/get_workspace_status
--    #!${stdenv.shell}
--    echo "BUILD_SCM_REVISION ${rev}"
--    echo "BUILD_SCM_STATUS Modified"
--    EOF
--  '';
+-  propagatedBuildInputs = [
+-    bash
+-  ];
 -
 -  buildPhase = ''
--    runHook preBuild
--
--    mkdir .home
--    export HOME=$PWD/.home
--
--    BAZEL_OPTIONS="--package_path %workspace%:$PWD"
--    BAZEL_BUILD_OPTIONS="\
--      --strategy=Genrule=standalone \
+-    export TMPDIR=/tmp/.bazel-$UID
+-    ./compile.sh
+-    ./output/bazel --output_user_root=$TMPDIR/.bazel build //scripts:bash_completion \
 -      --spawn_strategy=standalone \
--      --verbose_failures \
--      $BAZEL_OPTIONS \
--      --action_env=HOME \
--      --action_env=PYTHONUSERBASE \
--      --show_task_finish"
--
--    bazel \
--      --batch \
--      build \
--      -s --verbose_failures \
--      --experimental_ui \
--      $BAZEL_BUILD_OPTIONS \
--      -c opt \
--      //source/exe:envoy-static
--
--    exe=bazel-bin/source/exe/envoy-static
--    chmod +w $exe
--    patchelf --set-rpath ${rpath} $exe
--
--    runHook postBuild
+-      --genrule_strategy=standalone
+-    cp bazel-bin/scripts/bazel-complete.bash output/
 -  '';
+-
+-  # Build the CPP and Java examples to verify that Bazel works.
+-
+-  doCheck = true;
+-  checkPhase = ''
+-    export TEST_TMPDIR=$(pwd)
+-    ./output/bazel test --test_output=errors \
+-        examples/cpp:hello-success_test \
+-        examples/java-native/src/test/java/com/example/myproject:hello
+-  '';
+-
+-  # Bazel expects gcc and java to be in the path.
 -
 -  installPhase = ''
 -    mkdir -p $out/bin
--    mv $exe $out/bin/envoy
+-    mv output/bazel $out/bin
+-    wrapProgram "$out/bin/bazel" --prefix PATH : "${stdenv.cc}/bin:${jdk}/bin"
+-    mkdir -p $out/share/bash-completion/completions $out/share/zsh/site-functions
+-    mv output/bazel-complete.bash $out/share/bash-completion/completions/
+-    cp scripts/zsh_completion/_bazel $out/share/zsh/site-functions/
 -  '';
 -
--  meta = with lib; {
--    description = "L7 proxy and communication bus designed for large modern service oriented architectures";
--    homepage = "https://lyft.github.io/envoy/";
--    license = licenses.asl20;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ cstrahan ];
--  };
+-  dontStrip = true;
+-  dontPatchELF = true;
 -}
-diff --git a/pkgs/tools/networking/envoy/nixos.patch b/pkgs/tools/networking/envoy/nixos.patch
+diff --git a/pkgs/development/tools/build-managers/bazel/nix-hacks-0.4.patch b/pkgs/development/tools/build-managers/bazel/nix-hacks-0.4.patch
 deleted file mode 100644
-index 04b63a2dde92..000000000000
---- a/pkgs/tools/networking/envoy/nixos.patch
+index 563fe635e6b0..000000000000
+--- a/pkgs/development/tools/build-managers/bazel/nix-hacks-0.4.patch
 +++ /dev/null
-@@ -1,41 +0,0 @@
--diff --git a/bazel/cc_configure.bzl b/bazel/cc_configure.bzl
--index 8a7a69c4f..75526520c 100644
----- a/bazel/cc_configure.bzl
--+++ b/bazel/cc_configure.bzl
--@@ -292,6 +292,8 @@ def _crosstool_content(repository_ctx, cc, cpu_value, darwin):
--           "-fstack-protector",
--           # All warnings are enabled. Maybe enable -Werror as well?
--           "-Wall",
--+
--+          "-Wno-error=strict-aliasing"
--           # Enable a few more warnings that aren't part of -Wall.
--       ] + (["-Wthread-safety", "-Wself-assign"] if darwin else [
--           "-B" + str(repository_ctx.path(cc).dirname),
--@@ -365,10 +367,6 @@ def _opt_content(darwin):
--           # Profile first and / or use FDO if you need better performance than this.
--           "-O2",
+@@ -1,51 +0,0 @@
+-diff --git a/src/main/java/com/google/devtools/build/lib/rules/repository/RepositoryDelegatorFunction.java b/src/main/java/com/google/devtools/build/lib/rules/repository/RepositoryDelegatorFunction.java
+-index eafa09fb5..d2d5e40e8 100644
+---- a/src/main/java/com/google/devtools/build/lib/rules/repository/RepositoryDelegatorFunction.java
+-+++ b/src/main/java/com/google/devtools/build/lib/rules/repository/RepositoryDelegatorFunction.java
+-@@ -287,21 +287,8 @@ public final class RepositoryDelegatorFunction implements SkyFunction {
+-           markerData.put(key, value);
+-         }
+-       }
+--      boolean result = false;
+--      if (markerRuleKey.equals(ruleKey)) {
+--        result = handler.verifyMarkerData(rule, markerData, env);
+--        if (env.valuesMissing()) {
+--          return null;
+--        }
+--      }
 - 
---          # Security hardening on by default.
---          # Conservative choice; -D_FORTIFY_SOURCE=2 may be unsafe in some cases.
---          "-D_FORTIFY_SOURCE=1",
---
--           # Disable assertions
--           "-DNDEBUG",
+--      if (result) {
+--        return new Fingerprint().addString(content).digestAndReset();
+--      } else {
+--        // So that we are in a consistent state if something happens while fetching the repository
+--        markerPath.delete();
+--        return null;
+--      }
+-+      return new Fingerprint().addString(content).digestAndReset();
 - 
--diff --git a/bazel/envoy_build_system.bzl b/bazel/envoy_build_system.bzl
--index f17671035..7938047bd 100644
----- a/bazel/envoy_build_system.bzl
--+++ b/bazel/envoy_build_system.bzl
--@@ -131,11 +131,9 @@ def envoy_cc_binary(name,
--             # --build-id and avoid doing the following.
--             '-Wl,--build-id=md5',
--             '-Wl,--hash-style=gnu',
---            "-static-libstdc++",
---            "-static-libgcc",
--         ],
--         testonly = testonly,
---        linkstatic = 1,
--+        linkstatic = 0,
--         visibility = visibility,
--         malloc = tcmalloc_external_dep(repository),
--         # See above comment on MD5 hash, this is another "force MD5 stamps" to make sure our
+-     } catch (IOException e) {
+-       throw new RepositoryFunctionException(e, Transience.TRANSIENT);
+-diff --git a/src/main/java/com/google/devtools/build/lib/shell/JavaSubprocessFactory.java b/src/main/java/com/google/devtools/build/lib/shell/JavaSubprocessFactory.java
+-index a7ebc8f7a..40f2049fa 100644
+---- a/src/main/java/com/google/devtools/build/lib/shell/JavaSubprocessFactory.java
+-+++ b/src/main/java/com/google/devtools/build/lib/shell/JavaSubprocessFactory.java
+-@@ -129,7 +129,6 @@ public class JavaSubprocessFactory implements SubprocessFactory {
+-     ProcessBuilder builder = new ProcessBuilder();
+-     builder.command(params.getArgv());
+-     if (params.getEnv() != null) {
+--      builder.environment().clear();
+-       builder.environment().putAll(params.getEnv());
+-     }
+- 
+-diff --git a/src/main/java/com/google/devtools/build/lib/worker/Worker.java b/src/main/java/com/google/devtools/build/lib/worker/Worker.java
+-index 0268d1b2b..637364657 100644
+---- a/src/main/java/com/google/devtools/build/lib/worker/Worker.java
+-+++ b/src/main/java/com/google/devtools/build/lib/worker/Worker.java
+-@@ -77,7 +77,6 @@ class Worker {
+-         new ProcessBuilder(command)
+-             .directory(workDir.getPathFile())
+-             .redirectError(Redirect.appendTo(logFile.getPathFile()));
+--    processBuilder.environment().clear();
+-     processBuilder.environment().putAll(workerKey.getEnv());
+- 
+-     this.process = processBuilder.start();
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4822e8fc4b0d..ed0d98dd7c72 100644
+index ed0d98dd7c72..230d0418cf20 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2968,10 +2968,6 @@ in
+@@ -9290,9 +9290,6 @@ in
  
-   entr = callPackage ../tools/misc/entr { };
+   bam = callPackage ../development/tools/build-managers/bam {};
  
--  envoy = callPackage ../tools/networking/envoy {
--    bazel = bazel_0_4;
+-  bazel_0_4 = callPackage ../development/tools/build-managers/bazel/0.4.nix {
+-    stdenv = if stdenv.cc.isClang then llvmPackages_6.stdenv else stdenv;
 -  };
--
-   eot_utilities = callPackage ../tools/misc/eot-utilities { };
- 
-   eplot = callPackage ../tools/graphics/eplot { };
+   bazel = callPackage ../development/tools/build-managers/bazel {
+     inherit (darwin) cctools;
+     inherit (darwin.apple_sdk.frameworks) CoreFoundation CoreServices Foundation;
