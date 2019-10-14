@@ -1,42 +1,38 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/15] gnome3.gnome-notes: 3.34.0 -> 3.34.1
-Date: Mon, 14 Oct 2019 21:27:12 +0000
-Message-ID: <71147.patch.c2f6196c5d81@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/15] gnome3.gnome-screenshot: 3.33.90 -> 3.34.0
+Date: Mon, 14 Oct 2019 21:27:13 +0000
+Message-ID: <71147.patch.04f5aee2f085@nixpkgs.nixlore.dev>
 In-Reply-To: <71147@nixpkgs.nixlore.dev>
 References: <71147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71147/commits/c2f6196c5d81026c6a5bdcb51cc431062497d851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71147/commits/04f5aee2f085197f7c5b511c2bbde14e63aaaf10
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just translations [0]
-
-[0]: https://download.gnome.org/sources/bijiben/3.34/bijiben-3.34.1.news
 ---
- pkgs/desktops/gnome-3/apps/gnome-notes/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/core/gnome-screenshot/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/apps/gnome-notes/default.nix b/pkgs/desktops/gnome-3/apps/gnome-notes/default.nix
-index a6bc54fd86b1..434a72341f66 100644
---- a/pkgs/desktops/gnome-3/apps/gnome-notes/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/gnome-notes/default.nix
-@@ -5,14 +5,14 @@
- , gnome3, libxml2, gsettings-desktop-schemas, tracker }:
+diff --git a/pkgs/desktops/gnome-3/core/gnome-screenshot/default.nix b/pkgs/desktops/gnome-3/core/gnome-screenshot/default.nix
+index bf57fb809c61..34ff87932247 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-screenshot/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-screenshot/default.nix
+@@ -4,13 +4,13 @@
  
  let
--  version = "3.34.0";
-+  version = "3.34.1";
- in stdenv.mkDerivation {
-   pname = "gnome-notes";
-   inherit version;
+   pname = "gnome-screenshot";
+-  version = "3.33.90";
++  version = "3.34.0";
+ in stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/bijiben/${stdenv.lib.versions.majorMinor version}/bijiben-${version}.tar.xz";
--    sha256 = "0wrnsspcg4s0vdfc23cc84xy02k3b19yim9s4k0vv23b69n37n1l";
-+    sha256 = "0yf2scjnn2qi40g4iqg11qc4bnspd3qcnvg5b11ign5fa3qcihzv";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "0bki99lkp20jvp1yjymy8y56k378vivpvqvfwfx9dwl8r3qal7i2";
++    sha256 = "1rmiq890j7gfn5mcz31xy6jfnnxgc17dq67bhn2k9m5ylbvza2n8";
    };
  
    doCheck = true;
