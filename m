@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] MythTV 29.1 -> 30.0
-Date: Mon, 14 Oct 2019 20:46:13 +0000
-Message-ID: <71002.c541911514@nixpkgs.nixlore.dev>
-In-Reply-To: <71002@nixpkgs.nixlore.dev>
-References: <71002@nixpkgs.nixlore.dev>
+Subject: Re: Kazam package broken on unstable
+Date: Mon, 14 Oct 2019 21:57:50 +0000
+Message-ID: <71031.c541946000@nixpkgs.nixlore.dev>
+In-Reply-To: <71031@nixpkgs.nixlore.dev>
+References: <71031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71002#issuecomment-541911514
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71031#issuecomment-541946000
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+The issue I ran into was 
+* https://github.com/hzbd/kazam/issues/20#issuecomment-449975842
 
-https://discourse.nixos.org/t/multiple-callpackage-for-one-package/4373/1
+Fix was https://github.com/hzbd/kazam/pull/21/, but it appears this tool is abandoned
+* https://aur.archlinux.org/packages/kazam#comment-675562
+
+And I don't particularly have patience for abandonware in nixpkgs, especially maintaining them.
