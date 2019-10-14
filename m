@@ -1,20 +1,29 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] MythTV 29.1 -> 30.0
-Date: Mon, 14 Oct 2019 23:20:33 +0000
-Message-ID: <71002.c541970968@nixpkgs.nixlore.dev>
-In-Reply-To: <71002@nixpkgs.nixlore.dev>
-References: <71002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamlit: init at 0.49.0
+Date: Mon, 14 Oct 2019 23:29:05 +0000
+Message-ID: <70909.rc334699781@nixpkgs.nixlore.dev>
+In-Reply-To: <70909.patch.bb553bb87eff@nixpkgs.nixlore.dev>
+References: <70909@nixpkgs.nixlore.dev> <70909.patch.bb553bb87eff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71002#issuecomment-541970968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70909#discussion_r334699781
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-` { libXNVCtrl = linuxPackages.nvidia_x11.settings.libXNVCtrl; };` is just an attribute set (think dictionary in other languages) that is being passed to a function. Just fill the parameter with the values you need.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -25048,4 +25048,5 @@ in
+>  
+>    keycard-cli = callPackage ../tools/security/keycard-cli {};
+>  
+> +  streamlit = callPackage ../applications/science/machine-learning/streamlit { };
 
+python2 is EOL in 2.5 months, just take care of this now.
+
+Also, I would use the python3Packages.callPackage, it will be as if it was being installed from the python-modules directory
+```suggestion
+  streamlit = python3Packages.callPackage ../applications/science/machine-learning/streamlit { };
 ```
-mythtv = libsForQt5.callPackage ../applications/video/mythtv {
-  libXNVCtrl = linuxPackages.nvidia_x11.settings.libXNVCtrl;
- };
+
+if you do this, then you will have to list the python packages individually in your expression.
