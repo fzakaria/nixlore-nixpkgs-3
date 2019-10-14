@@ -1,31 +1,40 @@
-From: "Arian van Putten" <arian.vanputten@gmail.com>
+From: "vvs-" <vvs-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix typo in 19.09 release notes
-Date: Mon, 14 Oct 2019 21:30:45 +0000
-Message-ID: <71148.patch.8fb23f6117b0@nixpkgs.nixlore.dev>
-In-Reply-To: <71148@nixpkgs.nixlore.dev>
-References: <71148@nixpkgs.nixlore.dev>
+Subject: Re: CMake can't find gdkconfig.h and glibconfig.h
+Date: Mon, 14 Oct 2019 21:37:05 +0000
+Message-ID: <71091.c541936440@nixpkgs.nixlore.dev>
+In-Reply-To: <71091@nixpkgs.nixlore.dev>
+References: <71091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71148/commits/8fb23f6117b086e98a4931fd8f6ce97f87184d04
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71091#issuecomment-541936440
+X-GitHub-Login: vvs-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-1909.xml | 2 ++
- 1 file changed, 2 insertions(+)
+Ok. But what others should do when confronted by this problem? Every man for himself?
 
-diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
-index 446597e74fe9..1b7ca76c2f05 100644
---- a/nixos/doc/manual/release-notes/rl-1909.xml
-+++ b/nixos/doc/manual/release-notes/rl-1909.xml
-@@ -532,6 +532,8 @@
-        is set to <literal>/var/lib/gitlab/state</literal>, <literal>gitlab</literal> and all parent directories
-        must be owned by either <literal>root</literal> or the user specified in <option>services.gitlab.user</option>.
-      </para>
-+   </listitem>
-+   <listitem>
-      <para>
-       The <option>networking.useDHCP</option> option is unsupported in combination with
-       <option>networking.useNetworkd</option> in anticipation of defaulting to it by default.
+Here is what I've found. Create `default.nix` expression with the following contents:
+```
+with import <nixpkgs> { };
+
+stdenv.mkDerivation {
+        name = "project";
+        buildInputs = [ cmake gtk2 glib ];
+        cmakeFlags = [
+                "-DGTK2_GDKCONFIG_INCLUDE_DIR=${gtk2.out}/lib/gtk-2.0/include"
+                "-DGTK2_GLIBCONFIG_INCLUDE_DIR=${glib.out}/lib/glib-2.0/include"
+        ];
+}
+```
+Add other required inputs and CMake flags. Put it in the same folder where top CMakeLists.txt resides. Run `nix-shell` and inside its prompt `cmakeConfigurePhase`. After that everything should work as expected.
+
+For GTK3 change `default.nix` to the following contents:
+```
+with import <nixpkgs> { };
+
+stdenv.mkDerivation {
+        name = "project";
+        buildInputs = [ cmake pkgconfig gtk3 glib pcre xorg.libpthreadstubs xorg.libXdmcp libuuid libselinux libsepol libxkbcommon epoxy at_spi2_core dbus ];
+}
+```
