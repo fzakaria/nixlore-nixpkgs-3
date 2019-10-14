@@ -1,17 +1,15 @@
-From: "dpaetzel" <dpaetzel@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CUPS Printers not found in GTK applications
-Date: Mon, 14 Oct 2019 09:00:49 +0000
-Message-ID: <69559.c541563947@nixpkgs.nixlore.dev>
-In-Reply-To: <69559@nixpkgs.nixlore.dev>
-References: <69559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] testdisk: deduplicating testdisk/photorec
+Date: Mon, 14 Oct 2019 09:53:10 +0000
+Message-ID: <69945.merged.1571046790@nixpkgs.nixlore.dev>
+In-Reply-To: <69945@nixpkgs.nixlore.dev>
+References: <69945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69559#issuecomment-541563947
-X-GitHub-Login: dpaetzel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69945
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed, unsetting `GTK_EXE_PREFIX` makes my printers appear in the dialog again as well! :tada: This seems to be the best solution so far.
-
-I'm sorry but I'm currently not able to build my complete system from master to test your specific commit (however, I cannot see why it would not work).
+Merged into master as 4d28337d57311bfa57adcbed2d3a24b916b64e3a.
