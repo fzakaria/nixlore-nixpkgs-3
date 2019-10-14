@@ -1,23 +1,30 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubernetes: 1.15.4 -> 1.16.3
-Date: Mon, 14 Oct 2019 16:37:21 +0000
-Message-ID: <70905.c541784770@nixpkgs.nixlore.dev>
-In-Reply-To: <70905@nixpkgs.nixlore.dev>
-References: <70905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pwntools: init at unstable-2019-10-09
+Date: Mon, 14 Oct 2019 16:41:20 +0000
+Message-ID: <70982.rc334568629@nixpkgs.nixlore.dev>
+In-Reply-To: <70982.rc334095504@nixpkgs.nixlore.dev>
+References: <70982@nixpkgs.nixlore.dev> <70982.rc334095504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70905#issuecomment-541784770
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70982#discussion_r334568629
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [ ... ] has to be cfg.clusterDomain instead of just domain, right?
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -6011,7 +6011,10 @@ in {
+>  
+>    packet-python = callPackage ../development/python-modules/packet-python { };
+>  
+> -  pwntools = callPackage ../development/python-modules/pwntools { };
+> +  pwntools = if isPy3k then
+> +       callPackage ../development/python-modules/pwntools/python3.nix { }
 
-I think `domain` is actually correct right now, though either could work. In fact, things would be easier if we weren't using the FQDN at all right now, because of how hostname lookups work in NixOS... That's something to keep in mind for the new module.
+currently you have default.nix for the python2 version, but it should be for the one which is expected to be bumped which is the python3 version.
 
-> I would generally add this hostname option to the kube-proxy, since I think this can also fail in other usage scenarios. WDYT? I added it on top of another commit that I can easily revert it.
-
-I think this may be the best way to go right now, though I'm sad about adding yet another ad-hoc option as needs arise. We really should generalize all those command lines in time, so that module updates aren't as necessary again. Also something to keep in mind. :smile: 
-
-@johanot care to weigh in on that addition?
+Essentialy what is being asked is:
+```
+python3.nix -> default.nix
+default.nix -> 2.nix
+```
