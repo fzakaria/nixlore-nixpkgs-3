@@ -1,29 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pwntools: init at unstable-2019-10-09
-Date: Mon, 14 Oct 2019 17:11:47 +0000
-Message-ID: <70982.rc334579878@nixpkgs.nixlore.dev>
-In-Reply-To: <70982.patch.387b8c3b1d19@nixpkgs.nixlore.dev>
-References: <70982@nixpkgs.nixlore.dev> <70982.patch.387b8c3b1d19@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubernetes: 1.15.4 -> 1.16.3
+Date: Mon, 14 Oct 2019 17:33:00 +0000
+Message-ID: <70905.c541813363@nixpkgs.nixlore.dev>
+In-Reply-To: <70905@nixpkgs.nixlore.dev>
+References: <70905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70982#discussion_r334579878
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70905#issuecomment-541813363
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pwntools/default.nix b/pkgs/development/python-modules/pwntools/default.nix
-> @@ -1,36 +1,32 @@
-> [...]
->    pname = "pwntools";
->  
-> -  src = fetchPypi {
-> -    inherit pname version;
-> -    sha256 = "09a7yhsyqxb4xf2r6mbn3p5zx1wp89lxq7lj34y4zbin6ns5929s";
-> +  src = fetchFromGitHub {
-> +    owner = "Gallopsled";
-> +    repo = "${pname}";
-
-```suggestion
-    repo = pname;
-```
+With these changes and appropriate reconfiguration of the test suite, I think we're almost there. The coredns deployment needs to be updated to take into account the deprecated beta APIs, but it still doesn't come up.
