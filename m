@@ -1,36 +1,395 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bazel_0_4, envoy: remove
-Date: Mon, 14 Oct 2019 16:05:46 +0000
-Message-ID: <71131@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] envoy: remove
+Date: Mon, 14 Oct 2019 16:05:47 +0000
+Message-ID: <71131.patch.e880a7624cb2@nixpkgs.nixlore.dev>
+In-Reply-To: <71131@nixpkgs.nixlore.dev>
+References: <71131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71131/commits/e880a7624cb2e0bb2ddbebf6d2a4e5fbd11c9cbf
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This old version of envoy is the only reason we ship `bazel_0_4`. `bazel_0_4` however fails to build since 2018-04-29 (and was marked as broken due to that) - so nobody seems to be using envoy.
-
-It might be the best to just remove that package instead of keeping broken stuff.
-
-Closes #49574.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+bazel_0_4 fails to build since 2018-04-29, so envoy can't build anymore
+too.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71131
-base-commit: 104b93eef0089cfced0d392c21efcd333eceefdb
+ pkgs/tools/networking/envoy/default.nix | 303 ------------------------
+ pkgs/tools/networking/envoy/nixos.patch |  41 ----
+ pkgs/top-level/all-packages.nix         |   4 -
+ 3 files changed, 348 deletions(-)
+ delete mode 100644 pkgs/tools/networking/envoy/default.nix
+ delete mode 100644 pkgs/tools/networking/envoy/nixos.patch
+
+diff --git a/pkgs/tools/networking/envoy/default.nix b/pkgs/tools/networking/envoy/default.nix
+deleted file mode 100644
+index f35a90273530..000000000000
+--- a/pkgs/tools/networking/envoy/default.nix
++++ /dev/null
+@@ -1,303 +0,0 @@
+-{ stdenv, lib, fetchFromGitHub, pkgconfig, bazel, c-ares, backward-cpp
+-, libevent, gtest, gperftools, http-parser, lightstep-tracer-cpp
+-, nghttp2, protobuf, tclap, rapidjson, spdlog, boringssl, buildEnv
+-}:
+-
+-let
+-  protobuf_bzl =
+-    fetchFromGitHub {
+-      owner = "htuch";
+-      repo = "protobuf";
+-      rev = "d490587268931da78c942a6372ef57bb53db80da";
+-      sha256 = "100494s66xclw88bdnpb6d386vgw0gwz90sni37q7fqmi9w99z6v";
+-    };
+-
+-  # Based on ci/prebuilt/BUILD
+-  #
+-  # The paths have been fixed up, and the static archives have been replaced
+-  # with dynamic libraries where presently possible.
+-  #
+-  # At the moment, this doesn't _need_ to be a map that we dynamically create a
+-  # BUILD file from (we could instead just include the contents directly);
+-  # however, this sets us up to be ready if we (or upstream) decide to split
+-  # things into multiple bazel repos, instead of one.
+-  ccTargets = {
+-    ares = {
+-      pkg = c-ares;
+-      srcs = ''["lib/libcares.so"]'';
+-      hdrs = ''glob(["include/ares*.h"])'';
+-      includes = ''["include"]'';
+-    };
+-
+-    backward = {
+-      pkg = backward-cpp;
+-      hdrs = ''["include/backward.hpp"]'';
+-      includes = ''["include"]'';
+-    };
+-
+-    crypto = {
+-      pkg = boringssl;
+-      srcs = ''["lib/libcrypto.a"]'';
+-      hdrs = ''glob(["include/openssl/**/*.h"])'';
+-      includes = ''["include"]'';
+-    };
+-
+-    event = {
+-      pkg = libevent;
+-      srcs = ''["lib/libevent.so"]'';
+-      hdrs = ''glob(["include/event2/**/*.h"])'';
+-      includes = ''["include"]'';
+-    };
+-
+-    event_pthreads = {
+-      pkg = libevent;
+-      srcs = ''["lib/libevent_pthreads.so"]'';
+-      deps = ''[":event"]'';
+-    };
+-
+-    googletest = {
+-      pkg = gtest;
+-      srcs = ''[ "lib/libgmock.so", "lib/libgtest.so" ]'';
+-      hdrs = ''glob(["include/gmock/**/*.h", "include/gtest/**/*.h"])'';
+-      includes = ''["include"]'';
+-    };
+-
+-    http_parser = {
+-      pkg = http-parser;
+-      srcs = ''["lib/libhttp_parser.so"]'';
+-      hdrs = ''glob(["include/http_parser.h"])'';
+-      includes = ''["include"]'';
+-    };
+-
+-    lightstep = {
+-      pkg = lightstep-tracer-cpp;
+-      srcs = ''["lib/liblightstep_core_cxx11.a"]'';
+-      hdrs = ''glob([ "include/lightstep/**/*.h", "include/mapbox_variant/**/*.hpp" ]) + [ "include/collector.pb.h", "include/lightstep_carrier.pb.h" ]'';
+-      includes = ''["include"]'';
+-      deps = ''[":protobuf"]'';
+-    };
+-
+-    nghttp2 = {
+-      pkg = nghttp2;
+-      srcs = ''["lib/libnghttp2.so"]'';
+-      hdrs = ''glob(["include/nghttp2/**/*.h"])'';
+-      includes = ''["include"]'';
+-    };
+-
+-    protobuf = {
+-      pkg = protobuf;
+-      srcs = ''glob(["lib/libproto*.so"])'';
+-      hdrs = ''glob(["include/google/protobuf/**/*.h"])'';
+-      includes = ''["include"]'';
+-    };
+-
+-    rapidjson = {
+-      pkg = rapidjson;
+-      hdrs = ''glob(["include/rapidjson/**/*.h"])'';
+-      includes = ''["include"]'';
+-    };
+-
+-    spdlog = {
+-      pkg = spdlog;
+-      name = "spdlog";
+-      hdrs = ''glob([ "include/spdlog/**/*.cc", "include/spdlog/**/*.h" ])'';
+-      includes = ''["include"]'';
+-    };
+-
+-    ssl = {
+-      pkg = boringssl;
+-      srcs = ''["lib/libssl.a"]'';
+-      deps = ''[":crypto"]'';
+-    };
+-
+-    tclap = {
+-      pkg = tclap;
+-      hdrs = ''glob(["include/tclap/**/*.h"])'';
+-      includes = ''["include"]'';
+-    };
+-
+-    tcmalloc_and_profiler = {
+-      pkg = gperftools;
+-      srcs = ''["lib/libtcmalloc_and_profiler.so"]'';
+-      hdrs = ''glob(["include/gperftools/**/*.h"])'';
+-      strip_include_prefix = ''"include"'';
+-    };
+-  };
+-
+-  # Generate the BUILD file.
+-  buildFile =
+-    let field = name: attrs:
+-      if attrs ? ${name} then "    ${name} = ${attrs.${name}},\n" else "";
+-    in
+-    ''
+-    licenses(["notice"])  # Apache 2
+-
+-    package(default_visibility = ["//visibility:public"])
+-
+-    '' +
+-    lib.concatStringsSep "\n\n" (
+-      lib.mapAttrsToList (name: value:
+-          "cc_library(\n"
+-        + "    name = \"${name}\",\n"
+-        + field "srcs" value
+-        + field "hdrs" value
+-        + field "deps" value
+-        + field "includes" value
+-        + field "strip_include_prefix" value
+-        + ")"
+-      ) ccTargets
+-    ) + ''
+-
+-    filegroup(
+-        name = "protoc",
+-        srcs = ["bin/protoc"],
+-    )
+-    '';
+-
+-  workspaceFile = 
+-    ''
+-    workspace(name = "nix")
+-
+-    load("//bazel:repositories.bzl", "envoy_dependencies")
+-    load("//bazel:cc_configure.bzl", "cc_configure")
+-
+-    new_local_repository(
+-        name = "nix_envoy_deps",
+-        path = "${repoEnv}",
+-        build_file = "nix_envoy_deps.BUILD"
+-    )
+-
+-    envoy_dependencies(
+-        path = "@nix_envoy_deps//",
+-        skip_protobuf_bzl = True,
+-    )
+-
+-    new_local_repository(
+-        name = "protobuf_bzl",
+-        path = "${protobuf_bzl}",
+-        # We only want protobuf.bzl, so don't support building out of this repo.
+-        build_file_content = "",
+-    )
+-
+-    cc_configure()
+-    '';
+-
+-  # The tree we'll use for our new_local_repository in our generated WORKSPACE.
+-  repoEnv = buildEnv {
+-    name = "repo-env";
+-    paths = lib.concatMap (p:
+-      lib.unique [(lib.getBin p) (lib.getLib p) (lib.getDev p)]
+-    ) allDeps;
+-  };
+-
+-  rpath = stdenv.lib.makeLibraryPath (allDeps ++ [ stdenv.cc.cc ]);
+-
+-  allDeps = [
+-    c-ares
+-    backward-cpp
+-    libevent
+-    gtest
+-    gperftools
+-    http-parser
+-    lightstep-tracer-cpp
+-    nghttp2
+-    protobuf
+-    tclap
+-    rapidjson
+-    spdlog
+-    boringssl
+-  ];
+-
+-  # Envoy checks at runtime that the git sha is valid,
+-  # so we really can't avoid putting some sort of sha here.
+-  rev = "3afc7712a04907ffd25ed497626639febfe65735";
+-
+-in
+-
+-stdenv.mkDerivation rec {
+-  pname = "envoy";
+-  version = "1.3.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "lyft";
+-    repo = "envoy";
+-    rev = "v${version}";
+-    sha256 = "0j1c9lyvncyhiq3kyhx91ckcjd2h68x56js7xb6ni6bzxinv6zb6";
+-  };
+-
+-  nativeBuildInputs = [
+-    pkgconfig bazel
+-  ];
+-
+-  buildInputs = allDeps;
+-
+-  patches = [ ./nixos.patch ];
+-
+-  hardeningDisable = [ "all" ];
+-  dontPatchELF = true;
+-  dontStrip = true;
+-
+-  # set up our workspace,
+-  # and prevent an error where bazel/get_workspace_status tries to determine the
+-  # version by invoking git.
+-  postUnpack = ''
+-    cat <<'EOF' > $sourceRoot/WORKSPACE
+-    ${workspaceFile}
+-    EOF
+-
+-    cat <<'EOF' > $sourceRoot/nix_envoy_deps.BUILD
+-    ${buildFile}
+-    EOF
+-
+-    cat <<'EOF' > $sourceRoot/bazel/get_workspace_status
+-    #!${stdenv.shell}
+-    echo "BUILD_SCM_REVISION ${rev}"
+-    echo "BUILD_SCM_STATUS Modified"
+-    EOF
+-  '';
+-
+-  buildPhase = ''
+-    runHook preBuild
+-
+-    mkdir .home
+-    export HOME=$PWD/.home
+-
+-    BAZEL_OPTIONS="--package_path %workspace%:$PWD"
+-    BAZEL_BUILD_OPTIONS="\
+-      --strategy=Genrule=standalone \
+-      --spawn_strategy=standalone \
+-      --verbose_failures \
+-      $BAZEL_OPTIONS \
+-      --action_env=HOME \
+-      --action_env=PYTHONUSERBASE \
+-      --show_task_finish"
+-
+-    bazel \
+-      --batch \
+-      build \
+-      -s --verbose_failures \
+-      --experimental_ui \
+-      $BAZEL_BUILD_OPTIONS \
+-      -c opt \
+-      //source/exe:envoy-static
+-
+-    exe=bazel-bin/source/exe/envoy-static
+-    chmod +w $exe
+-    patchelf --set-rpath ${rpath} $exe
+-
+-    runHook postBuild
+-  '';
+-
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    mv $exe $out/bin/envoy
+-  '';
+-
+-  meta = with lib; {
+-    description = "L7 proxy and communication bus designed for large modern service oriented architectures";
+-    homepage = "https://lyft.github.io/envoy/";
+-    license = licenses.asl20;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ cstrahan ];
+-  };
+-}
+diff --git a/pkgs/tools/networking/envoy/nixos.patch b/pkgs/tools/networking/envoy/nixos.patch
+deleted file mode 100644
+index 04b63a2dde92..000000000000
+--- a/pkgs/tools/networking/envoy/nixos.patch
++++ /dev/null
+@@ -1,41 +0,0 @@
+-diff --git a/bazel/cc_configure.bzl b/bazel/cc_configure.bzl
+-index 8a7a69c4f..75526520c 100644
+---- a/bazel/cc_configure.bzl
+-+++ b/bazel/cc_configure.bzl
+-@@ -292,6 +292,8 @@ def _crosstool_content(repository_ctx, cc, cpu_value, darwin):
+-           "-fstack-protector",
+-           # All warnings are enabled. Maybe enable -Werror as well?
+-           "-Wall",
+-+
+-+          "-Wno-error=strict-aliasing"
+-           # Enable a few more warnings that aren't part of -Wall.
+-       ] + (["-Wthread-safety", "-Wself-assign"] if darwin else [
+-           "-B" + str(repository_ctx.path(cc).dirname),
+-@@ -365,10 +367,6 @@ def _opt_content(darwin):
+-           # Profile first and / or use FDO if you need better performance than this.
+-           "-O2",
+- 
+--          # Security hardening on by default.
+--          # Conservative choice; -D_FORTIFY_SOURCE=2 may be unsafe in some cases.
+--          "-D_FORTIFY_SOURCE=1",
+--
+-           # Disable assertions
+-           "-DNDEBUG",
+- 
+-diff --git a/bazel/envoy_build_system.bzl b/bazel/envoy_build_system.bzl
+-index f17671035..7938047bd 100644
+---- a/bazel/envoy_build_system.bzl
+-+++ b/bazel/envoy_build_system.bzl
+-@@ -131,11 +131,9 @@ def envoy_cc_binary(name,
+-             # --build-id and avoid doing the following.
+-             '-Wl,--build-id=md5',
+-             '-Wl,--hash-style=gnu',
+--            "-static-libstdc++",
+--            "-static-libgcc",
+-         ],
+-         testonly = testonly,
+--        linkstatic = 1,
+-+        linkstatic = 0,
+-         visibility = visibility,
+-         malloc = tcmalloc_external_dep(repository),
+-         # See above comment on MD5 hash, this is another "force MD5 stamps" to make sure our
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4822e8fc4b0d..ed0d98dd7c72 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2968,10 +2968,6 @@ in
+ 
+   entr = callPackage ../tools/misc/entr { };
+ 
+-  envoy = callPackage ../tools/networking/envoy {
+-    bazel = bazel_0_4;
+-  };
+-
+   eot_utilities = callPackage ../tools/misc/eot-utilities { };
+ 
+   eplot = callPackage ../tools/graphics/eplot { };
