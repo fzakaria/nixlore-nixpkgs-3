@@ -1,69 +1,38 @@
-From: "d-xo" <d-xo@users.noreply.github.com>
+From: "SRGOM" <SRGOM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-containers: dhcpcd not present even when explicity enabled in config
-Date: Mon, 14 Oct 2019 11:58:15 +0000
-Message-ID: <71119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: nixos.configuration.abstractions: Explore
+Date: Mon, 14 Oct 2019 12:00:54 +0000
+Message-ID: <71120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71119
-X-GitHub-Login: d-xo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71120
+X-GitHub-Login: SRGOM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+Explore nixos options using nix repl.
+From: https://discourse.nixos.org/t/how-do-you-explore-a-nix-expression/4088/3
 
-The following container definition produces a container that does not have a running instance of `dhcpcd`:
+###### Motivation for this change
 
-```nix
-containers.test = {
-  autoStart = true;
-  privateNetwork = true;
-  config = {config, pkgs, ...}: {
-    networking.dhcpcd.enable = true;
-  }
-};
-```
+###### Things done
 
-**To Reproduce**
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-1. build the container shown above
-2. login to the container (`nixos-container root-login test`)
-3. check the status of the `dhcpcd` service (`systemctl status dhcpcd`)
+###### Notify maintainers
 
-**Expected behavior**
-
-3. `dhcpcd` is running
-
-**Additional context**
-
-output from the container:
-
-```
-❯ sudo nixos-container root-login test
-
-[root@test:~]# systemctl status dhcpcd
-Unit dhcpcd.service could not be found.
-
-[root@test:~]# ps aux | grep dhcp
-root       409  0.0  0.0 128996  2316 pts/1    S+   11:53   0:00 grep dhcp
-```
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.78, NixOS, 20.03.git.b943338ea58 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.1`
- - channels(me): `""`
- - channels(root): `"nixos-19.03pre169895.fa82ebccf66"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-module:
-- virtualisation/containers.nix 
-- services/networking/dhcpcd.nix
-```
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/71119
+GitHub: https://github.com/NixOS/nixpkgs/pull/71120
+base-commit: 2a254635ecce3039529acb787312bfa273ed216d
