@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] virtualbox: discover extension packs at runtime
-Date: Mon, 14 Oct 2019 19:37:21 +0000
-Message-ID: <71127.c541877918@nixpkgs.nixlore.dev>
-In-Reply-To: <71127@nixpkgs.nixlore.dev>
-References: <71127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: 6.9.9-34 -> 6.9.10-68, fixing numerous CVEs
+Date: Mon, 14 Oct 2019 19:40:12 +0000
+Message-ID: <71099.c541879264@nixpkgs.nixlore.dev>
+In-Reply-To: <71099@nixpkgs.nixlore.dev>
+References: <71099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71127#issuecomment-541877918
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71099#issuecomment-541879264
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TBH, what's really gained in hardening if it's from an imperative location? Isn't that just as poor as the environment variable?
+All good :-) Thanks a lot :+1:
