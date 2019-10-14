@@ -1,38 +1,42 @@
 From: "root" <francesco.carzaniga@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] dask: 2.2.0->2.5.2
-Date: Mon, 14 Oct 2019 20:36:22 +0000
-Message-ID: <71141.patch.d4e8670489a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] dask-ml: 0.11.0->1.0.0
+Date: Mon, 14 Oct 2019 20:36:23 +0000
+Message-ID: <71141.patch.354ecd10b32a@nixpkgs.nixlore.dev>
 In-Reply-To: <71141@nixpkgs.nixlore.dev>
 References: <71141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71141/commits/d4e8670489a93ec3d2e8c28620db9f2535d7872a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71141/commits/354ecd10b32ac362ea5e93647021495f61d3e1e5
 X-GitHub-Login: francescocarzaniga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dask/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/dask-ml/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
-index ba8c06f73f2e..5f3eff16c666 100644
---- a/pkgs/development/python-modules/dask/default.nix
-+++ b/pkgs/development/python-modules/dask/default.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/development/python-modules/dask-ml/default.nix b/pkgs/development/python-modules/dask-ml/default.nix
+index 48a545789db8..8ff3418f95d9 100644
+--- a/pkgs/development/python-modules/dask-ml/default.nix
++++ b/pkgs/development/python-modules/dask-ml/default.nix
+@@ -19,16 +19,16 @@
+ }:
  
  buildPythonPackage rec {
-   pname = "dask";
--  version = "2.2.0";
-+  version = "2.5.2";
- 
-   disabled = pythonOlder "3.5";
+-  version = "0.11.0";
++  version = "1.0.0";
+   pname = "dask-ml";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0wkiqkckwy7fv6m86cs3m3g6jdikkkw84ki9hiwp60xpk5xngnf0";
-+    sha256 = "21a228d6f7d1506cd032161670483dd1f119820a9be879a95aebb284b425c843";
+-    sha256 = "a9e8e69494560dc23534adb236e88b3b21dc30a156648453c9c6e4b27ff2df96";
++    sha256 = "dde926478653bd03a3fbc501d3873a1534836608217b94d04320d1e1c07e59dc";
    };
  
-   checkInputs = [ pytest ];
+   checkInputs = [ pytest xgboost tensorflow joblib distributed ];
+-  propagatedBuildInputs = [ dask numpy toolz numba pandas scikitlearn scipy dask-glm six multipledispatch packaging ];
++  propagatedBuildInputs = [ distributed dask numpy toolz numba pandas scikitlearn scipy dask-glm six multipledispatch packaging ];
+ 
+   # dask-ml has some heavy test requirements
+   # and requires some very new packages
