@@ -1,15 +1,21 @@
-From: "ambrop72" <ambrop72@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] virtualbox: discover extension packs at runtime
-Date: Mon, 14 Oct 2019 20:01:18 +0000
-Message-ID: <71127.c541889613@nixpkgs.nixlore.dev>
-In-Reply-To: <71127@nixpkgs.nixlore.dev>
-References: <71127@nixpkgs.nixlore.dev>
+Subject: Re: `No module named 'pkg_resources'` when running pwndbg
+Date: Mon, 14 Oct 2019 20:08:48 +0000
+Message-ID: <71071.c541893314@nixpkgs.nixlore.dev>
+In-Reply-To: <71071@nixpkgs.nixlore.dev>
+References: <71071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71127#issuecomment-541889613
-X-GitHub-Login: ambrop72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71071#issuecomment-541893314
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace It can still be secure if we are careful that both with and without the extension pack, the trusted wrapper always sets `VBOX_EXTPACK_DIR`. This way no matter what `VBOX_EXTPACK_DIR` is when calling the setuid program, it will be overwritten with the hardcoded value by wrapper.
+It seems `pwndbg` is normally used by adding a `source $pwndbg/gdbinit.py` to `~/.gdbinit`, or calling `gdb` with `-q -x path/to/gdbinit.py` (what the wrapper registered in `installPhase` does).
+
+This script then just does some `sys.path` addition calculations to register itself (we probably don't that at all) and some python 2 specific fixups, and then calls `import pwndbg`, which starts executing some code on import.
+
+I'd suggest to package it as a regular python application first (via `buildPythonApplication`), so you can successfully import it inside a `python3.withPackages (ps: with ps; [ pwndbg ])`.
+
+The python tooling should automatically take care of patching the python shebang properly if you make `$out/share/pwndbg/gdbinit.py` script executable.
