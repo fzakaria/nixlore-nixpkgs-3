@@ -1,46 +1,25 @@
-From: "Stig Palmquist" <stig@stig.io>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.CryptScryptKDF: init at 0.010
-Date: Mon, 14 Oct 2019 15:16:46 +0000
-Message-ID: <71128.patch.0486eacdbb24@nixpkgs.nixlore.dev>
-In-Reply-To: <71128@nixpkgs.nixlore.dev>
-References: <71128@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Execline replace bash wrapper
+Date: Mon, 14 Oct 2019 15:18:37 +0000
+Message-ID: <71129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71128/commits/0486eacdbb24f901347acb76bf5a3646fd2c29cd
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71129
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+Followup to the issue raised in https://github.com/NixOS/nixpkgs/commit/b64d25c44782027414509460c1900646dee57db1#commitcomment-35482293 cc @luke-clifton.
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 8f5b3b0a5522..36dcacd08837 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -3451,6 +3451,23 @@ let
-     };
-   };
- 
-+  CryptScryptKDF = buildPerlModule {
-+    pname = "Crypt-ScryptKDF";
-+    version = "0.010";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/M/MI/MIK/Crypt-ScryptKDF-0.010.tar.gz";
-+      sha256 = "7d16ee95cce3eb54c174673a7299f4c086fba3ac85f847d0e134feed5f776017";
-+    };
-+    propagatedBuildInputs = [ CryptOpenSSLRandom ];
-+    perlPreHook = "export LD=$CC";
-+    meta = {
-+      description = "Scrypt password based key derivation function";
-+      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
-+      homepage = "https://github.com/DCIT/perl-Crypt-ScryptKDF";
-+      maintainers = [ maintainers.sgo ];
-+    };
-+  };
-+
-   CryptSmbHash = buildPerlPackage {
-     pname = "Crypt-SmbHash";
-     version = "0.12";
+It solves the problem of having the intermediate script invoke bash, just to execute execline. 
+
+This does *not* solve the macOS problem with nested shebangs, but it provides an option to disable the `execlineb` wrapper (`execline.override { execlineb-with-builtins = false; }`) to work around that in the meantime.
+
+Sorry for the crappy diff, it’s mainly because I indented the original expression; the original derivation is unchanged.
+
+Tested the resulting `execlineb` wrapper manually.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71129
+base-commit: f7e558e0cdb3eea6e5ab3f819ed47aac52911184
