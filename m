@@ -1,27 +1,21 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Split pinentry flavors and enable udisks2 on install media again
-Date: Mon, 14 Oct 2019 12:14:00 +0000
-Message-ID: <71095.rc334451293@nixpkgs.nixlore.dev>
-In-Reply-To: <71095.rc334425029@nixpkgs.nixlore.dev>
-References: <71095@nixpkgs.nixlore.dev> <71095.rc334425029@nixpkgs.nixlore.dev>
+Date: Mon, 14 Oct 2019 12:17:40 +0000
+Message-ID: <71095.rc334452632@nixpkgs.nixlore.dev>
+In-Reply-To: <71095.rc334305759@nixpkgs.nixlore.dev>
+References: <71095@nixpkgs.nixlore.dev> <71095.rc334305759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71095#discussion_r334451293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71095#discussion_r334452632
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/gnupg.nix b/nixos/modules/programs/gnupg.nix
-> @@ -54,6 +67,20 @@ in
-> [...]
-> +      example = "gnome3";
-> +      description = ''
-> +        Which pinentry interface to use. If not null, the path to the
-> +        pinentry binary will be passed to gpg-agent via commandline and
-> +        thus overrides the pinentry option in gpg-agent.conf in the user's
-> +        home directory.
-> +        If not set at all, it'll pick an appropriate flavor depending on the
-> +        system configuration (qt3 flavor for lxqt and plasma5, gtk2 for xfce
+> diff --git a/pkgs/tools/security/kwalletcli/default.nix b/pkgs/tools/security/kwalletcli/default.nix
+> @@ -1,5 +1,5 @@
+>  { mkDerivation, fetchFromGitHub, lib, makeWrapper, pkgconfig
+> -, kcoreaddons, ki18n, kwallet, mksh, pinentry_qt5 }:
+> +, kcoreaddons, ki18n, kwallet, mksh, pinentry-qt5 }:
 
-`qt` in fact :-)
+Fixed. TBH, I don't understand why `kwalletcli` was pointed that hard to a specific pinentry flavor in 899e95582eefcfdaef156723f825a94c267de5f2, @peterhoeg can you elaborate?
