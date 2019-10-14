@@ -1,20 +1,17 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] meli: init at pre-alpha-0.3.2
-Date: Mon, 14 Oct 2019 17:46:47 +0000
-Message-ID: <69169.c541820434@nixpkgs.nixlore.dev>
-In-Reply-To: <69169@nixpkgs.nixlore.dev>
-References: <69169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] envoy: 1.3.0 -> 1.11.1
+Date: Mon, 14 Oct 2019 19:48:11 +0000
+Message-ID: <69279.c541883093@nixpkgs.nixlore.dev>
+In-Reply-To: <69279@nixpkgs.nixlore.dev>
+References: <69279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69169#issuecomment-541820434
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69279#issuecomment-541883093
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The source branch *aarch64* vanished.
-So I rebased the commit "meli: fix for aarch64" to [meli/51bb50abf3](https://git.meli.delivery/meli/meli/commit/51bb50abf38b4a6fc16acdb350fa3a889c6330da)
+@uri-canva the old and broken `envoy` and `bazel_0_4` were removed in #71131.
 
-@matthiasbeyer Your commit is similar to "meli: init at pre-alpha-0.3.2", sans cargoPatches.
-
-We might wait for the next release and thus get rid of cargoPatches and have aarch64 support?
+Can you rebase this on top of latest master?
