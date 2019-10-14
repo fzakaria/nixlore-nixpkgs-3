@@ -1,17 +1,28 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libbsd-0.10.0 broken on macOS
-Date: Mon, 14 Oct 2019 20:12:21 +0000
-Message-ID: <71081.c541894971@nixpkgs.nixlore.dev>
-In-Reply-To: <71081@nixpkgs.nixlore.dev>
-References: <71081@nixpkgs.nixlore.dev>
+Subject: Update Fwupd
+Date: Mon, 14 Oct 2019 20:15:35 +0000
+Message-ID: <71140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71081#issuecomment-541894971
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71140
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the state of this issue?
+**Describe the bug**
+We had to revert a patch because it doesn't apply to the current version https://github.com/NixOS/nixpkgs/commit/283ef6bc6d075f85f049299b11c0f5ef417a9553. 
+And it's probably a good idea to do this anyway, fwupd moves pretty quickly.
 
-Was it broken on 19.09 too? If yes, was the revert already backported?
+Newest looking tag is https://github.com/fwupd/fwupd/releases/tag/1.3.2, though I don't I've seen them doing release simultaneously to https://github.com/fwupd/fwupd/releases/tag/1.2.11.
+
+Changes can be found at https://github.com/fwupd/fwupd/blob/master/data/org.freedesktop.fwupd.metainfo.xml.
+
+**Additional info**
+Current Version: 1.2.10
+Version to update to: 1.3.2
+
+As previously mentioned, not sure what's going on with the `1.2.*` series.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/71140
