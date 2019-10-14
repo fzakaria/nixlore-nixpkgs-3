@@ -1,16 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/system-environment: prepend wrapperDir to PATH
-Date: Mon, 14 Oct 2019 21:03:56 +0000
-Message-ID: <70430.c541920471@nixpkgs.nixlore.dev>
-In-Reply-To: <70430@nixpkgs.nixlore.dev>
-References: <70430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.3.1 -> 1.4.0
+Date: Mon, 14 Oct 2019 21:15:30 +0000
+Message-ID: <70469.c541926185@nixpkgs.nixlore.dev>
+In-Reply-To: <70469@nixpkgs.nixlore.dev>
+References: <70469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70430#issuecomment-541920471
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70469#issuecomment-541926185
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hedning :+1: to this, been rolling with this patch for a bit.
-Can you add a comment at the site?
+@pacien @Ekleog would you mind taking another look? After that I'd merge/backport :)
