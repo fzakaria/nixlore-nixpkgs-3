@@ -1,29 +1,25 @@
-From: "kristoff3r" <kristoff3r@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pwntools: init at unstable-2019-10-09
-Date: Mon, 14 Oct 2019 08:34:01 +0000
-Message-ID: <70982.rc334372730@nixpkgs.nixlore.dev>
-In-Reply-To: <70982.rc334096459@nixpkgs.nixlore.dev>
-References: <70982@nixpkgs.nixlore.dev> <70982.rc334096459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.DBIxClassDynamicDefault: init at 0.04
+Date: Mon, 14 Oct 2019 08:36:46 +0000
+Message-ID: <70820.r301164990@nixpkgs.nixlore.dev>
+In-Reply-To: <70820@nixpkgs.nixlore.dev>
+References: <70820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70982#discussion_r334372730
-X-GitHub-Login: kristoff3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70820#pullrequestreview-301164990
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pwntools/python3.nix b/pkgs/development/python-modules/pwntools/python3.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    owner = "Gallopsled";
-> +    repo = "${pname}";
-> +    rev = "${version}";
-> +    sha256 = "130qar90i0vl3s1yqahf3m31mlsmbgj1lnqhdmncwyzhjzbp0x33";
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +		Mako packaging pysocks pygments ROPGadget capstone paramiko pip psutil pyelftools pyserial dateutil requests sortedcontainers tox unicorn intervaltree
+Approved.
 
-Pwntools assumes a normal Ubuntu/Debian-like setup, so afaik the dependencies aren't really looked at much except when they don't work.
+Result of `nix-review pr 70820` [1](https://github.com/Mic92/nix-review)
 
-Some of those packages are only in nixpkgs because they are used as dependencies for pwntools, so it might be worthwhile going through and updating them as well.
+  4 package were build:
+- perl528Packages.DBICxTestDatabase
+  - perl528Packages.DBIxClassDynamicDefault
+  - perl530Packages.DBICxTestDatabase
+  - perl530Packages.DBIxClassDynamicDefault
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
