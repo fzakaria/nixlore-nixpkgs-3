@@ -1,13 +1,13 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dynomite: init at 0.6.15
-Date: Mon, 14 Oct 2019 16:25:44 +0000
-Message-ID: <67243.rc334562642@nixpkgs.nixlore.dev>
+Date: Mon, 14 Oct 2019 19:49:27 +0000
+Message-ID: <67243.rc334636509@nixpkgs.nixlore.dev>
 In-Reply-To: <67243.rc334254696@nixpkgs.nixlore.dev>
 References: <67243@nixpkgs.nixlore.dev> <67243.rc334254696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67243#discussion_r334562642
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67243#discussion_r334636509
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    $machine->succeed('redis-cli -p 8102 ping') =~ /is valid/ or die;
 > +    $machine->succeed('dynomite --test-conf -c $(systemctl cat dynomite | grep ExecStart | cut -d"=" -f3) ') =~ /is valid/ or die;
 
-Is there another way to access the filepath of a config file for a modul? I could not find any
+No, I guess not... I guess most modules just have their configuration file available to be referenced outside the module either through a `configFile` option, `/etc/module/config.file`, etc... OK.
