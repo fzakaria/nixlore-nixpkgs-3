@@ -1,64 +1,48 @@
-From: "druimalban" <druimalban@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: applications/editors/mg is broken on darwin
-Date: Mon, 14 Oct 2019 19:11:33 +0000
-Message-ID: <71136@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/smokeping: replace smokeping.fcgi with a symlink
+Date: Mon, 14 Oct 2019 19:25:19 +0000
+Message-ID: <71137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71136
-X-GitHub-Login: druimalban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71137
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The package `mg` is broken on darwin
+###### Motivation for this change
 
-**To Reproduce**
-1. nix-env -iA nixpkgs.mg
-
-**Expected behavior**
-The package should install, but it attempts to build the derivation from source (as it obviously isn't cached), and then fails.
-
-**Build log**
+This fixes a regression from bb649d96b038ab2c567439987bc182f6797bae5a.
+There were permission problems, when the preStart script tried to copy the smokeping.fcgi file over the old file.
 ```
-building '/nix/store/cfnfqnwiwwnb8c6hzfnfkrmwxwvi2xly-mg-20171014.drv'...
-unpacking sources
-unpacking source archive /nix/store/5nypk0lfxqx8xwkpd27qma01568zlrpf-mg-20171014.tar.gz
-source root is mg-20171014
-setting SOURCE_DATE_EPOCH to timestamp 1507982513 of file mg-20171014/README.md
-patching sources
-configuring
-no configure script, doing nothing
-building
-build flags: -j4 -l4 SHELL=/nix/store/5cxnav5r00f9w7kh1nyfv55vajqzwyyy-bash-4.4-p23/bin/bash PKG_CONFIG=/nix/store/xms65ifdiaxd45paqwmh9hig4yzrj9zj-pkg-config-0.29.2/bin/pkg-config
-clang -O2 -pipe -g -Wall -Wno-strict-aliasing -Wno-deprecated-declarations -DREGEX -D_GNU_SOURCE -DLIBBSD_OVERLAY -isystem /nix/store/a9zswhinyrzmqc560qk9sfj6a4c7m3n5-libbsd-0.9.1/include/bsd -D__dead=__dead2 -c autoexec.c
-In file included from autoexec.c:10:
-In file included from /nix/store/a9zswhinyrzmqc560qk9sfj6a4c7m3n5-libbsd-0.9.1/include/bsd/string.h:28:
-In file included from /nix/store/3j24bxhc35hwcby810ah2khihk4pl2ia-Libsystem-osx-10.12.6/include/string.h:182:
-In file included from /nix/store/3j24bxhc35hwcby810ah2khihk4pl2ia-Libsystem-osx-10.12.6/include/strings.h:92:
-/nix/store/a9zswhinyrzmqc560qk9sfj6a4c7m3n5-libbsd-0.9.1/include/bsd/string.h:57:6: error: conflicting types for 'strmode'
-void strmode(mode_t mode, char *str);
-     ^
-/nix/store/3j24bxhc35hwcby810ah2khihk4pl2ia-Libsystem-osx-10.12.6/include/string.h:164:7: note: previous declaration is here
-void     strmode(int __mode, char *__bp);
-         ^
-1 error generated.
-make: *** [GNUmakefile:63: autoexec.o] Error 1
-builder for '/nix/store/cfnfqnwiwwnb8c6hzfnfkrmwxwvi2xly-mg-20171014.drv' failed with exit code 2
-error: build of '/nix/store/cfnfqnwiwwnb8c6hzfnfkrmwxwvi2xly-mg-20171014.drv' failed
+834fi85dzixkalmk383gp0v9ps6rd4gy-unit-script-smokeping-pre-start[1545]: cp: cannot create regular file '/var/lib/smokeping/smokeping.fcgi': Permission denied
 ```
+###### Things done
 
-**Additional context**
-I did manage to build this some months ago from the source repo - there are at least two portable `mg` versions that I know of, both being similar apart from a few patches and build changes. I believe this is related to the two definitions of the same function, in libbsd and in the system libraries.
+As I don't see any reason why `smokeping.fcgi` should be writable, I replaced it with a symlink from `/nix/store`.
 
-Homebrew and macports carry https://github.com/ibara/mg. Fink does not package it. Debian and many Linux distributions carry https://github.com/hboetes/mg. NetBSD pkgsrc carries the hboetes version albeit from 2011 (!). 
+**Warning**: If you experience this problem, applying this patch and rebuilding your system is not enough:
+- You need to manually remove the old file with higher privileges than `smokeping` user has.
+- I also needed to restart `thttpd.service`.
 
-This applies to the same version in 19.09 and nixpkgs-unstable.
+This needs to be **backported** to `nixos-19.09`.
 
-Maintainer information:
-```yaml: 
-- nixpkgs.mg
-```
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @cransom as they introduced the module.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/71136
+GitHub: https://github.com/NixOS/nixpkgs/pull/71137
+base-commit: 67effde499ffb60da484ebbbd643c6dc69f8eb77
