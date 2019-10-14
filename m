@@ -1,63 +1,24 @@
-From: "wedens" <wedens@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vaapi doesn't work on intel (nixos 19.09)
-Date: Mon, 14 Oct 2019 09:46:22 +0000
-Message-ID: <71109@nixpkgs.nixlore.dev>
+Subject: Re: Various software refuses to bind to it's listenaddress
+Date: Mon, 14 Oct 2019 09:50:35 +0000
+Message-ID: <71106.c541584463@nixpkgs.nixlore.dev>
+In-Reply-To: <71106@nixpkgs.nixlore.dev>
+References: <71106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71109
-X-GitHub-Login: wedens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71106#issuecomment-541584463
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-vaapi doesn't work on Intel iGPU (Ivy Bridge). `vainfo` fails with:
-```
-libva info: VA-API version 1.1.0
-libva info: va_getDriverName() returns 0
-libva info: Trying to open /run/opengl-driver/lib/dri/i965_drv_video.so
-libva info: Trying to open /usr/lib/dri/i965_drv_video.so
-libva info: Trying to open /usr/lib32/dri/i965_drv_video.so
-libva error: /run/opengl-driver/lib/dri/i965_drv_video.so has no function __vaDriverInit_1_0
-libva info: va_openDriver() returns -1
-vaInitialize failed with error code -1 (unknown libva error),exit
-```
-There is indeed no symbol `__vaDriverInit_1_0` in this i965_drv_video.so, but there is `__vaDriverInit_1_5`.
+> are you running any large server workloads on this box? First thing I was thining of is that perhaps your file descriptor pool is exhausted?
 
-I have those lines in my nixos config:
-```nix
-hardware.opengl.enable = true;
-hardware.opengl.driSupport32Bit = true;
-hardware.opengl.extraPackages = [
-  pkgs.vaapiIntel
-  pkgs.vaapiVdpau
-  pkgs.libvdpau-va-gl
-];
-```
+Nope, one of the machines is my laptop with few services.
 
-This CPU is pretty old, so I won't be able to try/switch to `intel-media-driver`.
+> Could you show the output of $ strace zola serve (Or any other cli tool that tries to bind to a port?)
+I want to know what syscall is failing and with what error code
 
-https://github.com/NixOS/nixpkgs/issues/45508 might be realated.
+Sure! [trace.txt](https://github.com/NixOS/nixpkgs/files/3723876/trace.txt)
 
-**Metadata**
-- system: "x86_64-linux"
-- host os: Linux 5.3.5, NixOS, 19.09.741.dbad7c7d59f (Loris)
-- multi-user?: yes
-- sandbox: yes
-- version: nix-env (Nix) 2.3
-- channels(root): "nixos-19.09.741.dbad7c7d59f"
-- channels(gurkan): "nixos1909-19.09.741.dbad7c7d59f"
-- nixpkgs: /nix/var/nix/profiles/per-user/root/channels/nixos
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-- vaapiIntel
-# a list of nixos modules affected by the problem
-module:
-- hardware.opengl
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/71109
+At least for `zola serve`, the `systemctl suspend` seems to be a reliable  way to reproduce this behavior.
