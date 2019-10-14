@@ -1,19 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] networkmanager: 1.20.2 -> 1.20.4
-Date: Mon, 14 Oct 2019 20:02:01 +0000
-Message-ID: <71011.c541889972@nixpkgs.nixlore.dev>
-In-Reply-To: <71011@nixpkgs.nixlore.dev>
-References: <71011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plex: 1.17.0.1841 -> 1.18.0.1944
+Date: Mon, 14 Oct 2019 20:15:07 +0000
+Message-ID: <71045.c541896203@nixpkgs.nixlore.dev>
+In-Reply-To: <71045@nixpkgs.nixlore.dev>
+References: <71045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71011#issuecomment-541889972
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71045#issuecomment-541896203
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar Moved that commit out, will PR it. It also seems our documentation on networkmanager needs updating.
-
-
-Edit: think something is up with staging because this fails to build.
-Edit Edit: fixed dnsmasq's build.
+@elseym I found it on https://www.plex.tv/media-server-downloads/ I currently see the same version for both plex pass and non plex pass version. Maybe a glitch in the website if logged in?
