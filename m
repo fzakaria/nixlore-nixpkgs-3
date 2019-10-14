@@ -1,15 +1,25 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Split pinentry flavors and enable udisks2 on install media again
-Date: Mon, 14 Oct 2019 10:24:46 +0000
-Message-ID: <71095.c541599482@nixpkgs.nixlore.dev>
-In-Reply-To: <71095@nixpkgs.nixlore.dev>
-References: <71095@nixpkgs.nixlore.dev>
+Subject: Re: Various software refuses to bind to it's listenaddress
+Date: Mon, 14 Oct 2019 10:33:08 +0000
+Message-ID: <71106.c541602330@nixpkgs.nixlore.dev>
+In-Reply-To: <71106@nixpkgs.nixlore.dev>
+References: <71106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71095#issuecomment-541599482
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71106#issuecomment-541602330
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Weak -1 on flavour → flavor. British spelling isn't the exception in writing it with a U, US spelling is in writing it without one ;)  and we use non-US spelling in various places already. That said, my preference would be to use the same terminology as upstream (though what that is isn't immediately clear to me).
+Thanks. could you also show the output of `$ ip link` when this issue happens?
+
+From the logs it seems like your loopback interface is not available (which is odd)
+
+```
+socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_IP) = 3
+setsockopt(3, SOL_SOCKET, SO_REUSEADDR, [1], 4) = 0
+bind(3, {sa_family=AF_INET, sin_port=htons(8995), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EADDRNOTAVAIL (Cannot assign requested address)
+close(3)                                = 0
+
+``
