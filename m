@@ -1,15 +1,28 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/pppd: init
-Date: Mon, 14 Oct 2019 12:54:20 +0000
-Message-ID: <71105.c541660179@nixpkgs.nixlore.dev>
-In-Reply-To: <71105@nixpkgs.nixlore.dev>
-References: <71105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arion: init at 0.1.0.0
+Date: Mon, 14 Oct 2019 12:56:34 +0000
+Message-ID: <71092.rc334468251@nixpkgs.nixlore.dev>
+In-Reply-To: <71092@nixpkgs.nixlore.dev>
+References: <71092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71105#issuecomment-541660179
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71092#discussion_r334468251
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@danderson can you also add a small nixos test with 2 vms ping each other through a ppp(d) connection?
+> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+> @@ -30842,7 +30842,6 @@ self: {
+>         description = "Run docker-compose with help from Nix/NixOS";
+>         license = stdenv.lib.licenses.asl20;
+>         hydraPlatforms = stdenv.lib.platforms.none;
+> -       broken = true;
+
+This file is generated automatically, so if you edit it, there is a chance it will cause a build conflict.
+
+Can you remove this change?  It will be marked as unbroken next time the file is automatically generated (which happens quite frequently).
+
+You might be interested in this video which explains the process:
+
+https://discourse.nixos.org/t/video-tutorial-how-to-fix-broken-haskell-packages-in-nix/3968
