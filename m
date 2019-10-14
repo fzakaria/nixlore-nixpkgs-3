@@ -1,37 +1,37 @@
-From: "francescocarzaniga" <francescocarzaniga@users.noreply.github.com>
+From: "root" <francesco.carzaniga@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] dask: 2.2.0 -> 2.5.2, distributed: 2.4.0 -> 2.5.2, dask-ml: 0.11.0 -> 1.0.0, dask-jobqueue: 0.4.1 -> 0.7.0
-Date: Mon, 14 Oct 2019 20:36:20 +0000
-Message-ID: <71141@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] distributed: 2.4.0->2.5.2
+Date: Mon, 14 Oct 2019 20:36:21 +0000
+Message-ID: <71141.patch.cae24fa65c4d@nixpkgs.nixlore.dev>
+In-Reply-To: <71141@nixpkgs.nixlore.dev>
+References: <71141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71141/commits/cae24fa65c4d4e5bf3c90aec320a574b6955fa67
 X-GitHub-Login: francescocarzaniga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Dask and relative packages were quite outdated.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @FRidh @costrouc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71141
-base-commit: c9ff78150b1119da3445629fa28647744a221bd4
+ pkgs/development/python-modules/distributed/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/distributed/default.nix b/pkgs/development/python-modules/distributed/default.nix
+index b8383ec3daf5..8c8019fae374 100644
+--- a/pkgs/development/python-modules/distributed/default.nix
++++ b/pkgs/development/python-modules/distributed/default.nix
+@@ -28,12 +28,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "distributed";
+-  version = "2.4.0";
++  version = "2.5.2";
+ 
+   # get full repository need conftest.py to run tests
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1cz7n84g8dgx3cs28qnrh1sd6lka9lx8llysxa6mxyz6wf3ngl9h";
++    sha256 = "77672869c46ea9bb4b2e26a0e9d5ce24d2cb9ad3810166f496ac4d2a1beff6c9";
+   };
+ 
+   checkInputs = [ pytest pytest-repeat pytest-faulthandler pytest-timeout mock joblib ];
