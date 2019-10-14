@@ -1,70 +1,96 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] virtualbox: add patch to allow overriding vboxExtpackDir from VBOX_EXTPACK_DIR
-Date: Mon, 14 Oct 2019 14:32:51 +0000
-Message-ID: <71127.patch.9987965c3016@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] virtualbox: stop building extension pack inside
+Date: Mon, 14 Oct 2019 14:32:52 +0000
+Message-ID: <71127.patch.ca985837e76c@nixpkgs.nixlore.dev>
 In-Reply-To: <71127@nixpkgs.nixlore.dev>
 References: <71127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71127/commits/9987965c30162e1fb935cb3f1a530e6e4046ceab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71127/commits/ca985837e76c641240b348dc99559400c200fb53
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also, always build with pulseaudio support if we're not building
+headless.
 ---
- ...pl-read-vboxExtpackDir-from-VBOX_EXT.patch | 32 +++++++++++++++++++
- .../virtualization/virtualbox/default.nix     |  1 +
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/applications/virtualization/virtualbox/0001-ExtPackManagerImpl-read-vboxExtpackDir-from-VBOX_EXT.patch
+ .../virtualization/virtualbox/default.nix     | 25 ++++---------------
+ 1 file changed, 5 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/virtualbox/0001-ExtPackManagerImpl-read-vboxExtpackDir-from-VBOX_EXT.patch b/pkgs/applications/virtualization/virtualbox/0001-ExtPackManagerImpl-read-vboxExtpackDir-from-VBOX_EXT.patch
-new file mode 100644
-index 000000000000..1898bbea80f5
---- /dev/null
-+++ b/pkgs/applications/virtualization/virtualbox/0001-ExtPackManagerImpl-read-vboxExtpackDir-from-VBOX_EXT.patch
-@@ -0,0 +1,32 @@
-+From 568f46e8b1667ae7e3bd46714a050b238b7255fe Mon Sep 17 00:00:00 2001
-+From: Florian Klink <flokli@flokli.de>
-+Date: Sat, 27 Oct 2018 18:07:59 +0100
-+Subject: [PATCH] ExtPackManagerImpl: read vboxExtpackDir from VBOX_EXTPACK_DIR
-+ if set
-+
-+---
-+ src/VBox/Main/src-all/ExtPackManagerImpl.cpp | 8 +++++++-
-+ 1 file changed, 7 insertions(+), 1 deletion(-)
-+
-+diff --git a/src/VBox/Main/src-all/ExtPackManagerImpl.cpp b/src/VBox/Main/src-all/ExtPackManagerImpl.cpp
-+index 739efc34b9..6179ac6bab 100644
-+--- a/src/VBox/Main/src-all/ExtPackManagerImpl.cpp
-++++ b/src/VBox/Main/src-all/ExtPackManagerImpl.cpp
-+@@ -2094,7 +2094,13 @@ HRESULT ExtPackManager::initExtPackManager(VirtualBox *a_pVirtualBox, VBOXEXTPAC
-+     char szBaseDir[RTPATH_MAX];
-+     int rc = RTPathAppPrivateArchTop(szBaseDir, sizeof(szBaseDir));
-+     AssertLogRelRCReturn(rc, E_FAIL);
-+-    rc = RTPathAppend(szBaseDir, sizeof(szBaseDir), VBOX_EXTPACK_INSTALL_DIR);
-++    const char* vboxExtpackDir = getenv("VBOX_EXTPACK_DIR");
-++    if(vboxExtpackDir == NULL) {
-++        rc = RTPathAppend(szBaseDir, sizeof(szBaseDir), VBOX_EXTPACK_INSTALL_DIR);
-++    }
-++    else {
-++        rc = vboxExtpackDir;
-++    }
-+     AssertLogRelRCReturn(rc, E_FAIL);
-+ 
-+     char szCertificatDir[RTPATH_MAX];
-+-- 
-+2.18.1
-+
 diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
-index addcf125e27e..980fd4e62561 100644
+index 980fd4e62561..1e1500905ad8 100644
 --- a/pkgs/applications/virtualization/virtualbox/default.nix
 +++ b/pkgs/applications/virtualization/virtualbox/default.nix
-@@ -95,6 +95,7 @@ in stdenv.mkDerivation {
-     # Kernel 5.3 fix, should be fixed with VirtualBox 6.0.14
-     # https://www.virtualbox.org/ticket/18911
-     ./kernel-5.3-fix.patch
-+    ./0001-ExtPackManagerImpl-read-vboxExtpackDir-from-VBOX_EXT.patch
-   ];
+@@ -1,13 +1,12 @@
+-{ config, stdenv, fetchurl, lib, iasl, dev86, pam, libxslt, libxml2, wrapQtAppsHook
++{ stdenv, fetchurl, lib, iasl, dev86, pam, libxslt, libxml2, wrapQtAppsHook
+ , libX11, xorgproto, libXext, libXcursor, libXmu, libIDL, SDL, libcap, libGL
+ , libpng, glib, lvm2, libXrandr, libXinerama, libopus, qtbase, qtx11extras
+ , qttools, qtsvg, qtwayland, pkgconfig, which, docbook_xsl, docbook_xml_dtd_43
+ , alsaLib, curl, libvpx, nettools, dbus, substituteAll
+-, makeself, perl
++, makeself, perl, libpulseaudio
+ , javaBindings ? true, jdk ? null # Almost doesn't affect closure size
+ , pythonBindings ? false, python3 ? null
+ , extensionPack ? null, fakeroot ? null
+-, pulseSupport ? config.pulseaudio or stdenv.isLinux, libpulseaudio ? null
+ , enableHardening ? false
+ , headless ? false
+ , enable32bitGuests ? true
+@@ -46,9 +45,8 @@ in stdenv.mkDerivation {
+       libXmu libpng libopus python ]
+     ++ optional javaBindings jdk
+     ++ optional pythonBindings python # Python is needed even when not building bindings
+-    ++ optional pulseSupport libpulseaudio
+     ++ optionals (headless) [ libXrandr libGL ]
+-    ++ optionals (!headless) [ qtbase qtx11extras libXinerama SDL ];
++    ++ optionals (!headless) [ qtbase qtx11extras libpulseaudio libXinerama SDL ];
  
-   postPatch = ''
+   hardeningDisable = [ "format" "fortify" "pic" "stackprotector" ];
+ 
+@@ -64,7 +62,7 @@ in stdenv.mkDerivation {
+     ls kBuild/bin/linux.amd64/k* tools/linux.amd64/bin/* | xargs -n 1 patchelf --set-interpreter ${stdenv.glibc.out}/lib/ld-linux-x86-64.so.2
+ 
+     grep 'libpulse\.so\.0'      src include -rI --files-with-match | xargs sed -i -e '
+-      ${optionalString pulseSupport
++      ${optionalString (!headless)
+         ''s@"libpulse\.so\.0"@"${libpulseaudio.out}/lib/libpulse.so.0"@g''}'
+ 
+     grep 'libdbus-1\.so\.3'     src include -rI --files-with-match | xargs sed -i -e '
+@@ -135,7 +133,7 @@ in stdenv.mkDerivation {
+       ${optionalString headless "--build-headless"} \
+       ${optionalString (!javaBindings) "--disable-java"} \
+       ${optionalString (!pythonBindings) "--disable-python"} \
+-      ${optionalString (!pulseSupport) "--disable-pulse"} \
++      ${optionalString (headless) "--disable-pulse"} \
+       ${optionalString (!enableHardening) "--disable-hardening"} \
+       ${optionalString (!enable32bitGuests) "--disable-vmmraw"} \
+       --disable-kmods
+@@ -169,18 +167,6 @@ in stdenv.mkDerivation {
+         ln -s "$libexec/$file" $out/bin/$file
+     done
+ 
+-    ${optionalString (extensionPack != null) ''
+-      mkdir -p "$share"
+-      "${fakeroot}/bin/fakeroot" "${stdenv.shell}" <<EXTHELPER
+-      "$libexec/VBoxExtPackHelperApp" install \
+-        --base-dir "$share/ExtensionPacks" \
+-        --cert-dir "$share/ExtPackCertificates" \
+-        --name "Oracle VM VirtualBox Extension Pack" \
+-        --tarball "${extensionPack}" \
+-        --sha-256 "${extensionPack.outputHash}"
+-      EXTHELPER
+-    ''}
+-
+     ${optionalString (!headless) ''
+       # Create and fix desktop item
+       mkdir -p $out/share/applications
+@@ -208,7 +194,6 @@ in stdenv.mkDerivation {
+ 
+   passthru = {
+     inherit version;       # for guest additions
+-    inherit extensionPack; # for inclusion in profile to prevent gc
+   };
+ 
+   meta = {
