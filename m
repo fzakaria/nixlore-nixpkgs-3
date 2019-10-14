@@ -1,15 +1,33 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/smokeping: replace smokeping.fcgi with a symlink
-Date: Mon, 14 Oct 2019 19:45:23 +0000
-Message-ID: <71137.c541881731@nixpkgs.nixlore.dev>
-In-Reply-To: <71137@nixpkgs.nixlore.dev>
-References: <71137@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mate.mate-netbook: 1.22.1 -> 1.22.2
+Date: Mon, 14 Oct 2019 19:51:16 +0000
+Message-ID: <71138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71137#issuecomment-541881731
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71138
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the module ;)
+###### Motivation for this change
+
+Update to version [1.22.2](https://github.com/mate-desktop/mate-netbook/releases/tag/v1.22.2)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71138
+base-commit: bd58bdcf5fd1de0f4193882c6c304b092601fc99
