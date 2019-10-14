@@ -1,38 +1,61 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] arion-compose: Enable without tests
-Date: Mon, 14 Oct 2019 17:36:45 +0000
-Message-ID: <71132@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] arion-compose: Enable without tests
+Date: Mon, 14 Oct 2019 17:36:46 +0000
+Message-ID: <71132.patch.755ac13a05da@nixpkgs.nixlore.dev>
+In-Reply-To: <71132@nixpkgs.nixlore.dev>
+References: <71132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71132/commits/755ac13a05dab6a4f55b63dd946e8afc043ad202
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This adds me as a maintainer of arion-compose, which provides the
+executable for the arion package (#71092).
 
-###### Motivation for this change
-
-This packages a component of the arion tool for docker deployments with Nix.
-It is a prerequisite to #71092
-
-Note that it has a different name "arion-compose" because "arion" was already taken on
+Note that it has a different name because it was already taken on
 Hackage before arion switched to Haskell.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71132
-base-commit: 67effde499ffb60da484ebbbd643c6dc69f8eb77
+ pkgs/development/haskell-modules/configuration-common.nix    | 5 +++++
+ .../haskell-modules/configuration-hackage2nix.yaml           | 3 ++-
+ 2 files changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 4505c73c9f91..78abbd407a03 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -15,6 +15,11 @@ with haskellLib;
+ 
+ self: super: {
+ 
++  # Arion's test suite needs a Nixpkgs, which is cumbersome to do from Nixpkgs
++  # itself. For instance, pkgs.path has dirty sources and puts a huge .git in the
++  # store. Testing is done upstream.
++  arion-compose = dontCheck super.arion-compose;
++
+   # This used to be a core package provided by GHC, but then the compiler
+   # dropped it. We define the name here to make sure that old packages which
+   # depend on this library still evaluate (even though they won't compile
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 1b20a0b5b208..dcb1b434d14f 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -2584,6 +2584,8 @@ package-maintainers:
+     - shakespeare
+   abbradar:
+     - Agda
++  roberth:
++    - arion-compose
+ 
+ unsupported-platforms:
+   alsa-mixer:                                   [ x86_64-darwin ]
+@@ -2972,7 +2974,6 @@ broken-packages:
+   - arguedit
+   - ariadne
+   - arion
+-  - arion-compose
+   - arith-encode
+   - armada
+   - armor
