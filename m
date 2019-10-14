@@ -1,15 +1,15 @@
-From: "woopla" <woopla@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc-iconv does not build using a custom store location
-Date: Mon, 14 Oct 2019 20:29:19 +0000
-Message-ID: <70856.c541903190@nixpkgs.nixlore.dev>
-In-Reply-To: <70856@nixpkgs.nixlore.dev>
-References: <70856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] utsushi: 3.57.0 -> 3.59.2
+Date: Mon, 14 Oct 2019 20:39:24 +0000
+Message-ID: <71018.c541908188@nixpkgs.nixlore.dev>
+In-Reply-To: <71018@nixpkgs.nixlore.dev>
+References: <71018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70856#issuecomment-541903190
-X-GitHub-Login: woopla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71018#issuecomment-541908188
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just to confirm, it worked for me too. Thanks!
+@ofborg build utsushi
