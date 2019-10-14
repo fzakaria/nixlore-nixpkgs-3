@@ -1,16 +1,23 @@
-From: "madhukar93" <madhukar93@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kazam package broken on unstable
-Date: Mon, 14 Oct 2019 05:48:13 +0000
-Message-ID: <71031.c541510130@nixpkgs.nixlore.dev>
-In-Reply-To: <71031@nixpkgs.nixlore.dev>
-References: <71031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.CLASS: init at 1.00
+Date: Mon, 14 Oct 2019 07:50:29 +0000
+Message-ID: <70818.r301145004@nixpkgs.nixlore.dev>
+In-Reply-To: <70818@nixpkgs.nixlore.dev>
+References: <70818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71031#issuecomment-541510130
-X-GitHub-Login: madhukar93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70818#pullrequestreview-301145004
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Then it is probably beyond my abilities to fix :grimacing: 
-What sort of update?
+Approved.
+
+Result of `nix-review pr 70818` [1](https://github.com/Mic92/nix-review)
+
+  2 package were build:
+- perl528Packages.CLASS
+  - perl530Packages.CLASS
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
