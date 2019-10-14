@@ -1,64 +1,85 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] virtualboxExtpack: update to be a drv with required directory structure
-Date: Mon, 14 Oct 2019 14:32:53 +0000
-Message-ID: <71127.patch.4181d4d5f8ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] virtualbox module: handle using wrapper if extensionPack is enabled
+Date: Mon, 14 Oct 2019 14:32:54 +0000
+Message-ID: <71127.patch.5c710139bde8@nixpkgs.nixlore.dev>
 In-Reply-To: <71127@nixpkgs.nixlore.dev>
 References: <71127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71127/commits/4181d4d5f8ea26c1e1aeca7c044ef2e41aff085b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71127/commits/5c710139bde8c32cb0ef10d330d9bb4894ea6656
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../virtualization/virtualbox/extpack.nix     | 34 ++++++++++++-------
- 1 file changed, 21 insertions(+), 13 deletions(-)
+ .../modules/virtualisation/virtualbox-host.nix | 10 +++++++---
+ .../virtualization/virtualbox/wrapper.nix      | 18 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix                |  4 +---
+ 3 files changed, 26 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/applications/virtualization/virtualbox/wrapper.nix
 
-diff --git a/pkgs/applications/virtualization/virtualbox/extpack.nix b/pkgs/applications/virtualization/virtualbox/extpack.nix
-index 56400a759457..6d1f1f8e24af 100644
---- a/pkgs/applications/virtualization/virtualbox/extpack.nix
-+++ b/pkgs/applications/virtualization/virtualbox/extpack.nix
-@@ -1,20 +1,28 @@
--{fetchurl, lib}:
-+{ stdenv, fetchurl, lib }:
+diff --git a/nixos/modules/virtualisation/virtualbox-host.nix b/nixos/modules/virtualisation/virtualbox-host.nix
+index 6081d4153a6c..f4d2f1d9de4c 100644
+--- a/nixos/modules/virtualisation/virtualbox-host.nix
++++ b/nixos/modules/virtualisation/virtualbox-host.nix
+@@ -5,13 +5,17 @@ with lib;
+ let
+   cfg = config.virtualisation.virtualbox.host;
  
- with lib;
+-  virtualbox = cfg.package.override {
++  virtualboxUnwrapped = cfg.package.override {
+     inherit (cfg) enableHardening headless;
+-    extensionPack = if cfg.enableExtensionPack then pkgs.virtualboxExtpack else null;
+   };
++  virtualbox = if cfg.enableExtensionPack then
++    pkgs.callPackage ../../../pkgs/applications/virtualization/virtualbox/wrapper.nix {
++      virtualbox = virtualboxUnwrapped;
++    }
++  else virtualboxUnwrapped;
  
--let version = "6.0.12";
--in
--fetchurl rec {
--  name = "Oracle_VM_VirtualBox_Extension_Pack-${version}.vbox-extpack";
--  url = "https://download.virtualbox.org/virtualbox/${version}/${name}";
--  sha256 =
--    # Manually sha256sum the extensionPack file, must be hex!
--    # Thus do not use `nix-prefetch-url` but instead plain old `sha256sum`.
--    # Checksums can also be found at https://www.virtualbox.org/download/hashes/${version}/SHA256SUMS
--    let value = "27a0956940654b0accf4d79692078bd496d9f062e4ed3da69e5421cba8d1e444";
--    in assert (builtins.stringLength value) == 64; value;
-+stdenv.mkDerivation rec {
-+  pname = "Oracle_VM_VirtualBox_Extension_Pack";
-+  version = "6.0.12";
+   kernelModules = config.boot.kernelPackages.virtualbox.override {
+-    inherit virtualbox;
++    virtualbox = virtualboxUnwrapped;
+   };
  
--  meta = {
-+  src = fetchurl {
-+    url = "http://download.virtualbox.org/virtualbox/${version}/${pname}-${version}.vbox-extpack";
-+    sha256 = "0i74s6lcn8alksk3vvg4cbqdk5nlic3r55npyk60ljv581lrb817";
-+  };
+ in
+diff --git a/pkgs/applications/virtualization/virtualbox/wrapper.nix b/pkgs/applications/virtualization/virtualbox/wrapper.nix
+new file mode 100644
+index 000000000000..7bf6d188ddfc
+--- /dev/null
++++ b/pkgs/applications/virtualization/virtualbox/wrapper.nix
+@@ -0,0 +1,18 @@
++{ stdenv, symlinkJoin, makeWrapper, virtualbox, virtualboxExtpack }:
 +
-+  unpackCmd = ''
-+    mkdir -p out
-+    tar xf $curSrc -C out
++symlinkJoin {
++  name = "virtualbox-wrapped-${virtualbox.version}";
++
++  paths = [ virtualbox ];
++  nativeBuildInputs = [ makeWrapper ];
++
++  postBuild = ''\
++    for file in $(find $out/bin/*); do
++      # skip non-executables
++      patchelf --print-interpreter "$file" >/dev/null 2>&1 || continue
++      wrapProgram $file --set VBOX_EXTPACK_DIR ${virtualboxExtpack}
++    done
 +  '';
-+  dontBuild = true;
 +
-+  installPhase = ''
-+    mkdir -p $out/${pname}
-+    cp -R * $out/${pname}
-+  '';
-+
-+  meta = with stdenv.lib; {
-     description = "Oracle Extension pack for VirtualBox";
-     license = licenses.virtualbox-puel;
-     homepage = https://www.virtualbox.org/;
++  inherit (virtualbox) meta version;
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4822e8fc4b0d..2e4714e80602 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21326,9 +21326,7 @@ in
+ 
+   virtualboxExtpack = callPackage ../applications/virtualization/virtualbox/extpack.nix { };
+ 
+-  virtualboxWithExtpack = lowPrio (virtualbox.override {
+-    extensionPack = virtualboxExtpack;
+-  });
++  virtualboxWithExtpack = callPackage ../applications/virtualization/virtualbox/wrapper.nix { };
+ 
+   virtualglLib = callPackage ../tools/X11/virtualgl/lib.nix {
+     fltk = fltk13;
