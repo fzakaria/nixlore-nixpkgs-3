@@ -1,34 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How do I access SELinux Python bindings?
-Date: Mon, 14 Oct 2019 18:48:30 +0000
-Message-ID: <70980.c541853488@nixpkgs.nixlore.dev>
-In-Reply-To: <70980@nixpkgs.nixlore.dev>
-References: <70980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] networkmanager: 1.20.2 -> 1.20.4
+Date: Mon, 14 Oct 2019 19:04:44 +0000
+Message-ID: <71011.c541861871@nixpkgs.nixlore.dev>
+In-Reply-To: <71011@nixpkgs.nixlore.dev>
+References: <71011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70980#issuecomment-541853488
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71011#issuecomment-541861871
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`libselinux` build Python 2 bindings by default for some reason. We should probably add something like
-```patch
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2537,6 +2537,11 @@ in {
- 
-   latexcodec = callPackage ../development/python-modules/latexcodec {};
- 
-+  libselinux = (toPythonModule (pkgs.libselinux.override {
-+    enablePython = true;
-+    inherit python;
-+  })).py;
-+
-   libsexy = callPackage ../development/python-modules/libsexy {
-     inherit (pkgs) libsexy pkgconfig;
-   };
-```
-so that users can use `nix-shell -p python3 python3.pkgs.libselinux --run "python3 -c 'import selinux; print(selinux)'"`.
+> The [Debian’s rules file](https://salsa.debian.org/utopia-team/network-manager/blob/master/debian/60-network-manager.rules) is much different than ours. I asked on [`#nm`](https://matrix.to/#/#freenode_#nm:matrix.org) about it and the agent.
 
-I am not sure how to make it work with `buildEnv`, though, so `nix-shell -E '(with import <nixpkgs> {}; python3.withPackages (pp: [ pp.libselinux ]))' --run "python3 -c 'import selinux; print(selinux)'"`  will still fail.
+Thanks, I know at least the arch wiki has many many references for why you'd need a polkit rule and alternates.
