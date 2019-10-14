@@ -1,26 +1,31 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Split pinentry flavors and enable udisks2 on install media again
-Date: Mon, 14 Oct 2019 12:17:58 +0000
-Message-ID: <71095.rc334452747@nixpkgs.nixlore.dev>
-In-Reply-To: <71095.rc334304832@nixpkgs.nixlore.dev>
-References: <71095@nixpkgs.nixlore.dev> <71095.rc334304832@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jormungandr: 0.5.6 -> 0.6.0-rc1+1
+Date: Mon, 14 Oct 2019 12:21:39 +0000
+Message-ID: <71121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71095#discussion_r334452747
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71121
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
-> @@ -120,7 +120,11 @@ in
->          # Some programs need SUID wrappers, can be configured further or are
->          # started in user sessions.
->          # programs.mtr.enable = true;
-> -        # programs.gnupg.agent = { enable = true; enableSSHSupport = true; };
-> +        # programs.gnupg.agent = {
-> +        #   enable = true;
-> +        #   enableSSHSupport = true;
-> +        #   flavour = "gnome3";
+#### Motivation for this change
 
-fixed.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71121
+base-commit: 385908abd1a7d1c4a65d6c3e6febb70547127860
