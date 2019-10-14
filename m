@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elixir_1_9: 1.9.1 -> 1.9.2
-Date: Mon, 14 Oct 2019 15:22:43 +0000
-Message-ID: <71103.r301377614@nixpkgs.nixlore.dev>
-In-Reply-To: <71103@nixpkgs.nixlore.dev>
-References: <71103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyznap: 1.2.1 -> 1.4.3
+Date: Mon, 14 Oct 2019 15:34:52 +0000
+Message-ID: <71097.r301385113@nixpkgs.nixlore.dev>
+In-Reply-To: <71097@nixpkgs.nixlore.dev>
+References: <71097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71103#pullrequestreview-301377614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71097#pullrequestreview-301385113
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,13 +16,13 @@ Approved.
 
 `nix-review` passes on NixOS
 diff LGTM
-executables seem to work
+executable seems to work
 
 ```
-[3 built, 95 copied (744.3 MiB), 150.6 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/71103
+[3 built, 42 copied (89.4 MiB), 18.9 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/71097
 1 package were build:
-elixir
+pyznap
 ```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
