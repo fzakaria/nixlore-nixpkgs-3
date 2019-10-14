@@ -1,28 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos testing for NetworkManager
-Date: Mon, 14 Oct 2019 23:11:18 +0000
-Message-ID: <71151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix typo in 19.09 release notes
+Date: Mon, 14 Oct 2019 23:14:50 +0000
+Message-ID: <71148.c541969715@nixpkgs.nixlore.dev>
+In-Reply-To: <71148@nixpkgs.nixlore.dev>
+References: <71148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71151
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71148#issuecomment-541969715
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-NetworkManager is a particularly important component and we don't have any tests for it that could block a channel advance.  
-
-In particular, a change can happen on nixos-unstable leaving users without functioning networking, and while rollbacks are possible it isn't an excuse to allow that to reach production systems. NixOS doesn't produce [a failsafe generation](https://github.com/cleverca22/nixos-configs/blob/5a52e0f94081361fa9d2cbfcd4f7722d442486c7/rescue_boot.nix) either.
-
-Manual testing is also cumbersome if we want to make a new stable release.
-
-Upstream NetworkManager does have some integration testing
-* https://github.com/NetworkManager/NetworkManager-ci
-
-but obviously not useful to us.
-
-I think to start, if we at least had a test that verifies the services start without issues would be great.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/71151
+Cherry picked in 88b859926a077e283271ec9cbde04b1506e73249
