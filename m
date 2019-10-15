@@ -1,19 +1,35 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/digital-ocean-image: init (rebase)
-Date: Tue, 15 Oct 2019 15:55:19 +0000
-Message-ID: <66978.c542282799@nixpkgs.nixlore.dev>
-In-Reply-To: <66978@nixpkgs.nixlore.dev>
-References: <66978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nftables: enable all features in kernel
+Date: Tue, 15 Oct 2019 16:12:29 +0000
+Message-ID: <66841.rc335048056@nixpkgs.nixlore.dev>
+In-Reply-To: <66841.rc334875794@nixpkgs.nixlore.dev>
+References: <66841@nixpkgs.nixlore.dev> <66841.rc334875794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66978#issuecomment-542282799
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66841#discussion_r335048056
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, fair, it's easy enough to add `networking.interfaces.ens3.useDHCP = true;` to your own config and making any changes for it right now seems out of scope of this PR. So what's left outstanding here, if anything?
+> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+> @@ -145,12 +143,24 @@ let
+> [...]
+> +      NF_TABLES_NETDEV            = whenAtLeast "4.19" yes;
+> +      # IP: Netfilter Configuration
+> +      NF_TABLES_IPV4              = yes;
+> +      NF_TABLES_ARP               = whenAtLeast "4.19" yes;
+> +      # IPv6: Netfilter Configuration
+> +      NF_TABLES_IPV6              = yes;
+> +      # Bridge Netfilter Configuration
+> +      NF_TABLES_BRIDGE            = whenBetween "4.19" "5.3" yes;
 
-(also I'm at least not confident enough in including a change like that without going with a more flexible `[Match]` block because I do not trust the "predictable" names if some other config or DO can subtly change things)
+This works:
 
-EDIT: just pushed a rebase because the last time I did so master was broken
+```  
+   NF_TABLES_BRIDGE            = mkMerge [
+        (whenBetween "4.19" "5.3" yes)
+        # on 5.3 this is automatically module
+        (whenAtLeast "5.3" module)
+   ];
+```
