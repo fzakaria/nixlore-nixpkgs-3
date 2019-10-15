@@ -1,15 +1,15 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ocrmypdf doesn't find tesseract4 ghostscript unpaper qpdf
-Date: Mon, 14 Oct 2019 21:44:59 +0000
-Message-ID: <67497.closed.1571089499@nixpkgs.nixlore.dev>
-In-Reply-To: <67497@nixpkgs.nixlore.dev>
-References: <67497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dynomite: init at 0.6.15
+Date: Tue, 15 Oct 2019 20:22:49 +0000
+Message-ID: <67243.c542388271@nixpkgs.nixlore.dev>
+In-Reply-To: <67243@nixpkgs.nixlore.dev>
+References: <67243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67497
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67243#issuecomment-542388271
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@Scriptkiddi it looks like you forgot to push.
