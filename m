@@ -1,17 +1,16 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluentd: add cloudwatchlogs plugin
-Date: Tue, 15 Oct 2019 06:00:09 +0000
-Message-ID: <68028.c542050871@nixpkgs.nixlore.dev>
-In-Reply-To: <68028@nixpkgs.nixlore.dev>
-References: <68028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] zsh-history: init at unstable-2019-08-29
+Date: Tue, 15 Oct 2019 09:46:58 +0000
+Message-ID: <67670.c542131584@nixpkgs.nixlore.dev>
+In-Reply-To: <67670@nixpkgs.nixlore.dev>
+References: <67670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68028#issuecomment-542050871
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67670#issuecomment-542131584
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems a bit weird to me that plugins are all bundled into this one package, and since I don’t know anything about the package, I don’t know what criteria we should be using to decide whether to include a plug-in or not.
-
-I’d like to hear from @nicknovitski, the maintainer of the package.
+@worldofpeace backported the patch from upstream
+If this fixes the issue for you I think this should be good to merge.
