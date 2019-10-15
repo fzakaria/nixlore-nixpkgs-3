@@ -1,40 +1,15 @@
-From: "sevanspowell" <sevanspowell@users.noreply.github.com>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: polysemy-plugin: Make plugin available to doctest
-Date: Tue, 15 Oct 2019 04:27:20 +0000
-Message-ID: <71164.c542030582@nixpkgs.nixlore.dev>
-In-Reply-To: <71164@nixpkgs.nixlore.dev>
-References: <71164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/pppd: init
+Date: Tue, 15 Oct 2019 04:29:36 +0000
+Message-ID: <71105.c542031080@nixpkgs.nixlore.dev>
+In-Reply-To: <71105@nixpkgs.nixlore.dev>
+References: <71105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71164#issuecomment-542030582
-X-GitHub-Login: sevanspowell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71105#issuecomment-542031080
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Notes:
-
-Results of adding ":show" flags to doctest (test/TypeErrors.hs):
-
-**:show packages**
-```
-active package flags: none
-```
-
-**:show linker**
-```
------ Linker state -----
-          Pkgs: [base-4.12.0.0, integer-gmp-1.0.2.0, ghc-prim-0.5.3, rts-1.0]
-          Objs: []
-          BCOs: []
-```
-
-**:show imports**
-```
-import TypeErrors -- added automatically
-import Prelude -- implicit
-```
-
-I would expect that these would need to at least have `polysemy-plugin`.
-
-Suggests to me that maybe doctests exe isn't loading the package-db.
+I've added a test as requested. One VM runs a PPPoE server, and the other uses this pppd module to connect as a client. Test verifies bidirectional ping reachability through the PPP link. PTAL?
