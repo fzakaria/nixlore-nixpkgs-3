@@ -1,25 +1,39 @@
-From: "anderslundstedt" <anderslundstedt@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: PyWebDAV's davserver binary not working
-Date: Tue, 15 Oct 2019 21:52:09 +0000
-Message-ID: <71209@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/gnome3: fix gnome-flashback
+Date: Tue, 15 Oct 2019 22:20:13 +0000
+Message-ID: <71210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71209
-X-GitHub-Login: anderslundstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71210
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The binary `davserver` from the package `python2Packages.PyWebDAV` does not work on 19.09 nor does it work on unstable. It worked on 19.03. Running `davserver` after installing the package gives
+###### Motivation for this change
+This session would fail to start because we didn't have it in systemd.packages
+(as we've switched to systemd gnome-session).
 
-    pywebdav.lib package not found! Please install into site-packages or set PYTHONPATH!
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Be on 19.09 or unstable.
-2. Install `python2Packages.PyWebDAV`.
-3. Run `davserver`.
+Haven't tested custom sessions.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/71209
+
+Also investigating a gnome-flashback test as a part of gnome3-xorg test and gnome-classic.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71210
+base-commit: b0081a26e5fb245f64b8b609a8c4b4c7039c879a
