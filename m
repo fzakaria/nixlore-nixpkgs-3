@@ -1,19 +1,17 @@
-From: "Taneb" <Taneb@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metamath: 0.172 -> 0.178
-Date: Tue, 15 Oct 2019 12:37:36 +0000
-Message-ID: <71177.rc334923799@nixpkgs.nixlore.dev>
-In-Reply-To: <71177.rc334922713@nixpkgs.nixlore.dev>
-References: <71177@nixpkgs.nixlore.dev> <71177.rc334922713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbt: 1.3.2 -> 1.3.3
+Date: Tue, 15 Oct 2019 12:42:11 +0000
+Message-ID: <71171.r301874274@nixpkgs.nixlore.dev>
+In-Reply-To: <71171@nixpkgs.nixlore.dev>
+References: <71171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71177#discussion_r334923799
-X-GitHub-Login: Taneb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71171#pullrequestreview-301874274
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/metamath/default.nix b/pkgs/development/interpreters/metamath/default.nix
-> @@ -11,12 +11,18 @@ stdenv.mkDerivation {
->    # no permanent link. See discussion at
+Approved.
 
-I've removed the comment, thanks for spotting it.
+Reviewed-by: NeQuissimus <NeQuissimus@users.noreply.github.com>
