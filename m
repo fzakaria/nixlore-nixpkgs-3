@@ -1,21 +1,25 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "anderslundstedt" <anderslundstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CMake can't find gdkconfig.h and glibconfig.h
-Date: Tue, 15 Oct 2019 21:42:27 +0000
-Message-ID: <71091.c542417422@nixpkgs.nixlore.dev>
-In-Reply-To: <71091@nixpkgs.nixlore.dev>
-References: <71091@nixpkgs.nixlore.dev>
+Subject: PyWebDAV's davserver binary not working
+Date: Tue, 15 Oct 2019 21:52:09 +0000
+Message-ID: <71209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71091#issuecomment-542417422
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71209
+X-GitHub-Login: anderslundstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure if I understand the problem.
+**Describe the bug**
+The binary `davserver` from the package `python2Packages.PyWebDAV` does not work on 19.09 nor does it work on unstable. It worked on 19.03. Running `davserver` after installing the package gives
 
-If you add `gtk2` to `buildInputs`, and also added `pkgconfig` to `nativeBuildInputs`, the tooling will add the directory of `.pc` files from the corresponding `dev` output to `PKG_CONFIG_PATH` - so pkgconfig will be able to provide these locations if the build system of the package you're building asks it.
+    pywebdav.lib package not found! Please install into site-packages or set PYTHONPATH!
 
-This is also (somewhat) documented in the [nixpkgs manual](https://nixos.org/nixpkgs/manual/) and [NixOS wiki](https://nixos.wiki/wiki/FAQ/I_installed_a_library_but_my_compiler_is_not_finding_it._Why%3F).
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Be on 19.09 or unstable.
+2. Install `python2Packages.PyWebDAV`.
+3. Run `davserver`.
 
-If the buildsystem doesn't use pkgconfig, but hardcodes this to some FHS paths, or requires you to set other variables, there's not much nix can do, how should it know how to configure the build system?
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/71209
