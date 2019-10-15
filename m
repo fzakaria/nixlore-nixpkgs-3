@@ -1,18 +1,30 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cura: fix #71184
-Date: Tue, 15 Oct 2019 15:09:54 +0000
-Message-ID: <71188.c542261254@nixpkgs.nixlore.dev>
-In-Reply-To: <71188@nixpkgs.nixlore.dev>
-References: <71188@nixpkgs.nixlore.dev>
+Subject: Package request: LibreDWG
+Date: Tue, 15 Oct 2019 15:15:49 +0000
+Message-ID: <71192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71188#issuecomment-542261254
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71192
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-that was my guess too
-but it seems their last commit under that tag is 1 day older than #69435
-atm i'm guessing the hash of a previously cached derivation ended up being used, somehow
-maybe @esclear knows better
+**Project description**
+> LibreDWG is a free C library to read and write DWG files.  This program is
+part of the GNU project, released under the aegis of GNU.  
+>  
+> DWG is a file format created in the 70's for the emerging CAD applications.
+Currently it is the native file format of AutoCAD, a proprietary CAD program 
+developed by AutoDesk.
+
+**Metadata**
+
+* homepage URL: https://www.gnu.org/software/libredwg/  
+* source URL: https://github.com/LibreDWG/libredwg/releases/tag/
+* changelog: https://raw.githubusercontent.com/LibreDWG/libredwg/master/NEWS
+* license: gplv3
+* platforms: unix, linux, darwin, windows
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/71192
