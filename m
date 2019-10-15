@@ -1,27 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/pppd: init
-Date: Tue, 15 Oct 2019 09:26:48 +0000
-Message-ID: <71105.rc334843671@nixpkgs.nixlore.dev>
-In-Reply-To: <71105.patch.997a6f6f1eee@nixpkgs.nixlore.dev>
-References: <71105@nixpkgs.nixlore.dev> <71105.patch.997a6f6f1eee@nixpkgs.nixlore.dev>
+Subject: Re: GitLab backups fail
+Date: Tue, 15 Oct 2019 09:46:02 +0000
+Message-ID: <71124.c542131247@nixpkgs.nixlore.dev>
+In-Reply-To: <71124@nixpkgs.nixlore.dev>
+References: <71124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71105#discussion_r334843671
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71124#issuecomment-542131247
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/pppd.nix b/nixos/modules/services/networking/pppd.nix
-> @@ -0,0 +1,141 @@
-> [...]
-> +    mkSystemd = peerCfg: {
-> +      "pppd-${peerCfg.name}" = {
-> +        restartTriggers = [ config.environment.etc."ppp/peers/${peerCfg.name}".source ];
-> +        before = [ "network.target" ];
-> +        wants = [ "network.target" ];
-> +        after = [ "network-pre.target" ];
-> +        serviceConfig = {
-> +          ExecStart = "${getBin pppd-wrapped}/sbin/pppd call ${peerCfg.name} nodetach nolog";
-
-`pppd-wrapped` can be removed, by setting `"${peerCfg.name}".environment` - we don't use pppd-wrapped outside the systemd unit anyway.
+It seems like the state directory was somehow poisoned on the upgrade path from 12.1.x to 12.3.x, when creating a fresh state the backups work just fine.
