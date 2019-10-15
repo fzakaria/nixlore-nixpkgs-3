@@ -1,15 +1,21 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubernetes: 1.15.4 -> 1.16.3
-Date: Tue, 15 Oct 2019 21:55:50 +0000
-Message-ID: <70905.c542421915@nixpkgs.nixlore.dev>
-In-Reply-To: <70905@nixpkgs.nixlore.dev>
-References: <70905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python.pkgs.google_cloud_storage: propagate setuptools
+Date: Tue, 15 Oct 2019 22:07:30 +0000
+Message-ID: <70900.c542425648@nixpkgs.nixlore.dev>
+In-Reply-To: <70900@nixpkgs.nixlore.dev>
+References: <70900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70905#issuecomment-542421915
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70900#issuecomment-542425648
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, 1.16.2 has arrived (https://github.com/kubernetes/kubernetes/releases/tag/v1.16.2). The changelog is not really useful, but.. afaik, most notably: CVE-2019-11253.
+hrm, it's not really inspectable.
+
+@FRidh I wonder if we could add some script in fixup phase warning/failing on non-progated setuptools, but code like `pkg_resources.declare_namespace(__name__)` present.
+
+But out of the scope for this PR.
+
+I looked at the python google package dependencies of `google_cloud_storage` (only those, not all, as it's a lot), and added setuptools manually where used (it was needed everywhere).
