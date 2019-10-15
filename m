@@ -1,37 +1,71 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Spidermonkey 60 bump
-Date: Tue, 15 Oct 2019 10:46:18 +0000
-Message-ID: <71174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] spidermonkey_60: 60.4.0 -> 60.9.0
+Date: Tue, 15 Oct 2019 10:46:19 +0000
+Message-ID: <71174.patch.231432e93c67@nixpkgs.nixlore.dev>
+In-Reply-To: <71174@nixpkgs.nixlore.dev>
+References: <71174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71174/commits/231432e93c677bfd5d780d16491e168551945f7a
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This is the last 60-esr I believe.
 
-Bump spidermonkey 60, and drop unused 52.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+- fixed multiple outputs (saves $out 2MB from $out)
+- updated the only patch we carry
+- symlinked `js` to `js60`, some packages using spidermonkey expects `js`. Might
+  make it possible to drop 38 in the future.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71174
-base-commit: 12441bdf9f09a4d355f927f9b2957a90d5c98822
+ pkgs/development/interpreters/spidermonkey/60.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/interpreters/spidermonkey/60.nix b/pkgs/development/interpreters/spidermonkey/60.nix
+index f62638dd8386..f6a4483edba7 100644
+--- a/pkgs/development/interpreters/spidermonkey/60.nix
++++ b/pkgs/development/interpreters/spidermonkey/60.nix
+@@ -4,23 +4,28 @@
+ with stdenv.lib;
+ 
+ let
+-  version = "60.4.0";
++  version = "60.9.0";
+ in stdenv.mkDerivation {
+   pname = "spidermonkey";
+   inherit version;
+ 
+   src = fetchurl {
+     url = "mirror://mozilla/firefox/releases/${version}esr/source/firefox-${version}esr.source.tar.xz";
+-    sha256 = "11gzxd82grc3kg1ha4yni6ag6b97n46qycvv6x15s91ziia5hli0";
++    sha256 = "0gy5x2rnnbkqmjd9sq93s3q5na9nkba68xwpizild7k6qn63qicz";
+   };
+ 
++  outputs = [ "out" "dev" ];
++  setOutputFlags = false; # Configure script only understands --includedir
++
+   buildInputs = [ readline zlib icu ];
+   nativeBuildInputs = [ autoconf213 pkgconfig perl which python2 zip ];
+ 
+   patches = [
++    # Fixed in 62.0
++    # https://bugzilla.mozilla.org/show_bug.cgi?id=1415202
+     (fetchpatch {
+-      url = https://bug1415202.bmoattachments.org/attachment.cgi?id=8926363;
+-      sha256 = "082ryrvqa3lvs67v3sq9kf2jshf4qp1fpi195wffc40jdrl8fnin";
++      url = "https://src.fedoraproject.org/rpms/mozjs60/raw/a1b605c73f382db25977cb2d4d70a3ba2ff85b92/f/Always-use-the-equivalent-year-to-determine-the-time-zone.patch";
++      sha256 = "12i225qbzlyfj2disms50zrr5jy8zgn2cc4rgsg58sfgf1bn7150";
+     })
+   ];
+ 
+@@ -61,7 +66,9 @@ in stdenv.mkDerivation {
+ 
+   # Remove unnecessary static lib
+   preFixup = ''
++    moveToOutput bin/js60-config "$dev"
+     rm $out/lib/libjs_static.ajs
++    ln -s $out/bin/js60 $out/bin/js
+   '';
+ 
+   enableParallelBuilding = true;
