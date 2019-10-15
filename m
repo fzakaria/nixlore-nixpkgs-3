@@ -1,15 +1,15 @@
 From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scummvm: 2.0.0 -> 2.1.0
-Date: Tue, 15 Oct 2019 21:11:35 +0000
-Message-ID: <71054.c542406784@nixpkgs.nixlore.dev>
-In-Reply-To: <71054@nixpkgs.nixlore.dev>
-References: <71054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.09] networkmanager: 1.18.2 -> 1.18.4
+Date: Tue, 15 Oct 2019 21:13:11 +0000
+Message-ID: <71051.merged.1571173991@nixpkgs.nixlore.dev>
+In-Reply-To: <71051@nixpkgs.nixlore.dev>
+References: <71051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71054#issuecomment-542406784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71051
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build scummvm
+Merged into release-19.09 as 8bf142e001b6876b021c8ee90c2c7cec385fe8e9.
