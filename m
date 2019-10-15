@@ -1,44 +1,43 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.elementpath: 1.1.8 -> 1.3.0
-Date: Tue, 15 Oct 2019 01:55:39 +0000
-Message-ID: <71156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.elementpath: 1.1.8 -> 1.3.0
+Date: Tue, 15 Oct 2019 01:55:40 +0000
+Message-ID: <71156.patch.5a61c5169c28@nixpkgs.nixlore.dev>
+In-Reply-To: <71156@nixpkgs.nixlore.dev>
+References: <71156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71156/commits/5a61c5169c28e705f418ce997d6f46c7cddf0b54
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed it was out of date on repology
-
-bumped xmlschema, as it was no longer compatible with old version.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-```
-[5 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/71156
-6 package were build:
-python27Packages.elementpath python27Packages.xmlschema python37Packages.elementpath python37Packages.fints python37Packages.sepaxml python37Packages.xmlschema
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71156
-base-commit: 981abce3e260f9edea4141f908a480cf0a7b85b0
+ pkgs/development/python-modules/elementpath/default.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/elementpath/default.nix b/pkgs/development/python-modules/elementpath/default.nix
+index 1d2d34541fa6..697ea742adae 100644
+--- a/pkgs/development/python-modules/elementpath/default.nix
++++ b/pkgs/development/python-modules/elementpath/default.nix
+@@ -1,17 +1,14 @@
+-{ buildPythonPackage
+-, lib
+-, fetchFromGitHub
+-}:
++{ lib, buildPythonPackage, fetchFromGitHub }:
+ 
+ buildPythonPackage rec {
+-  version = "1.1.8";
++  version = "1.3.0";
+   pname = "elementpath";
+ 
+   src = fetchFromGitHub {
+     owner = "sissaschool";
+     repo = "elementpath";
+     rev = "v${version}";
+-    sha256 = "0krczvf8r6pb3hb8qaxl9h2b4qwg180xk66gyxjf002im7ri75aj";
++    sha256 = "0ahqqqpcf3fd6xcdhiwwscincyj6h5xyjaacnqxwph1y1b8mnzyw";
+   };
+ 
+   # avoid circular dependency with xmlschema which directly depends on this
