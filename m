@@ -1,15 +1,19 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Gnome 3.34.1 staging
-Date: Tue, 15 Oct 2019 11:23:40 +0000
-Message-ID: <71022.c542165096@nixpkgs.nixlore.dev>
-In-Reply-To: <71022@nixpkgs.nixlore.dev>
-References: <71022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picard: 2.2.1 -> 2.2.2
+Date: Tue, 15 Oct 2019 11:39:48 +0000
+Message-ID: <70854.r301839823@nixpkgs.nixlore.dev>
+In-Reply-To: <70854@nixpkgs.nixlore.dev>
+References: <70854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71022#issuecomment-542165096
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70854#pullrequestreview-301839823
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Took a last pass over issues and commits in upstream for glib and gtk3. Nothing that really popped out.
+Approved.
+
+tested with nix-review, clicked around a little bit
+
+Reviewed-by: lassulus <lassulus@users.noreply.github.com>
