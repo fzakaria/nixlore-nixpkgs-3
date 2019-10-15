@@ -1,33 +1,28 @@
-From: "c00w" <c00w@users.noreply.github.com>
+From: "LouisDK1" <LouisDK1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGoModule: disable default go module proxy
-Date: Tue, 15 Oct 2019 21:04:28 +0000
-Message-ID: <71049.c542404170@nixpkgs.nixlore.dev>
-In-Reply-To: <71049@nixpkgs.nixlore.dev>
-References: <71049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] MythTV 29.1 -> 30.0
+Date: Tue, 15 Oct 2019 21:07:03 +0000
+Message-ID: <71002.c542405161@nixpkgs.nixlore.dev>
+In-Reply-To: <71002@nixpkgs.nixlore.dev>
+References: <71002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71049#issuecomment-542404170
-X-GitHub-Login: c00w
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71002#issuecomment-542405161
+X-GitHub-Login: LouisDK1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is perhaps a subtle bug here, since the modules are a fixed output
-point, nix may reuse the cached module despite a change to how it is
-generated, since the fixed output hash has not changed. If you rename the
-derivation - it may show failures.
+_building '/nix/store/z7p5knmsrif1l9zf1m46h91ng3zpjnnn-mythtv-30.0.drv'...
+unpacking sources
+unpacking source archive /nix/store/fkm3d0yvrd4cq5y0aam4lsm32j6hqf2z-source
+source root is source/mythtv
+patching sources
+applying patch /nix/store/2hsa4z1kqsk53lcg405pj2hq47yxlkrn-004-exiv2.patch
+patching file libs/libmythmetadata/imagemetadata.cpp
+applying patch /nix/store/m6jzly65il7xkpdkh0h522y2p7fwj9gf-disable_xnvctrl_detection.patch
+patching file configure
+Hunk #1 FAILED at 6641.
+1 out of 1 hunk FAILED -- saving rejects to file configure.rej
+builder for '/nix/store/z7p5knmsrif1l9zf1m46h91ng3zpjnnn-mythtv-30.0.drv' failed with exit code 1_
 
-On Tue, Oct 15, 2019, 16:37 Wael Nasreddine <notifications@github.com>
-wrote:
-
-> The modSha256sum has not changed for gcsfuse, jx or pet. Are you sure
-> this is needed?
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/71049?email_source=notifications&email_token=AADWWN53VBELYJN23HDFEGDQOYSXZA5CNFSM4JAD7HA2YY3PNVWWK3TUL52HS4DFVREXG43VMVBW63LNMVXHJKTDN5WW2ZLOORPWSZGOEBKELHQ#issuecomment-542393758>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AADWWN5EH572HZAPJQM7NO3QOYSXZANCNFSM4JAD7HAQ>
-> .
->
+I'm a bit unsure if I have disabled enough stuff in disable_xnvctrl_detection.patch - is enough to comment line from line 6644 (if enabled xnvctrl; then) or should I start at line 6640 (if enabled x11; then) ?
