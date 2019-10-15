@@ -1,37 +1,35 @@
 From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cargo-deps: init at 1.1.1
-Date: Tue, 15 Oct 2019 17:50:50 +0000
-Message-ID: <71199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add arcnmx
+Date: Tue, 15 Oct 2019 17:50:51 +0000
+Message-ID: <71199.patch.e59b60310a0f@nixpkgs.nixlore.dev>
+In-Reply-To: <71199@nixpkgs.nixlore.dev>
+References: <71199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71199/commits/e59b60310a0f2921a2e9fb689e35a7182bd6f25c
 X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Describes itself as "an improvement on the unmaintained and buggy cargo-graph," which is in nixpkgs.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71199
-base-commit: c2092f6f385d24d0f4cb0bc3a73131d04c1a54fd
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3dbd6282df4e..b8dd6d9020ed 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -546,6 +546,12 @@
+     githubId = 56009;
+     name = "Arcadio Rubio García";
+   };
++  arcnmx = {
++    email = "arcnmx@users.noreply.github.com";
++    github = "arcnmx";
++    githubId = 13426784;
++    name = "arcnmx";
++  };
+   ardumont = {
+     email = "eniotna.t@gmail.com";
+     github = "ardumont";
