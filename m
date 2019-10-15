@@ -1,34 +1,21 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] modemmanager: use polkit permissive
-Date: Tue, 15 Oct 2019 21:37:00 +0000
-Message-ID: <71208.patch.45bd404036df@nixpkgs.nixlore.dev>
-In-Reply-To: <71208@nixpkgs.nixlore.dev>
-References: <71208@nixpkgs.nixlore.dev>
+Subject: Re: CMake can't find gdkconfig.h and glibconfig.h
+Date: Tue, 15 Oct 2019 21:42:27 +0000
+Message-ID: <71091.c542417422@nixpkgs.nixlore.dev>
+In-Reply-To: <71091@nixpkgs.nixlore.dev>
+References: <71091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71208/commits/45bd404036df19fb4290641905caf72cf5b4d105
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71091#issuecomment-542417422
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes MM_DEFAULT_USER_POLICY = "yes" [0] [1]
+I'm not sure if I understand the problem.
 
-[0]: https://gitlab.freedesktop.org/mobile-broadband/ModemManager/blob/8a652179deb5d0e496dd084d0a18ac457c833f62/data/org.freedesktop.ModemManager1.policy.in.in#L26
-[1]: https://gitlab.freedesktop.org/mobile-broadband/ModemManager/blob/8a652179deb5d0e496dd084d0a18ac457c833f62/configure.ac#L298
----
- pkgs/tools/networking/modem-manager/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+If you add `gtk2` to `buildInputs`, and also added `pkgconfig` to `nativeBuildInputs`, the tooling will add the directory of `.pc` files from the corresponding `dev` output to `PKG_CONFIG_PATH` - so pkgconfig will be able to provide these locations if the build system of the package you're building asks it.
 
-diff --git a/pkgs/tools/networking/modem-manager/default.nix b/pkgs/tools/networking/modem-manager/default.nix
-index 221e873387f1..becf8dbbdf78 100644
---- a/pkgs/tools/networking/modem-manager/default.nix
-+++ b/pkgs/tools/networking/modem-manager/default.nix
-@@ -24,6 +24,7 @@ stdenv.mkDerivation rec {
-     "--localstatedir=/var"
-     "--with-systemd-suspend-resume"
-     "--with-systemd-journal"
-+    "--with-polkit=permissive"
-   ];
- 
-   preCheck = ''
+This is also (somewhat) documented in the [nixpkgs manual](https://nixos.org/nixpkgs/manual/) and [NixOS wiki](https://nixos.wiki/wiki/FAQ/I_installed_a_library_but_my_compiler_is_not_finding_it._Why%3F).
+
+If the buildsystem doesn't use pkgconfig, but hardcodes this to some FHS paths, or requires you to set other variables, there's not much nix can do, how should it know how to configure the build system?
