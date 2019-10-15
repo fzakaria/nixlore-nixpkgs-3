@@ -1,102 +1,73 @@
 From: "Matthew Glazar" <strager.nds@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] graphql-core: 2.3.1 -> 3.1.0
-Date: Tue, 15 Oct 2019 05:02:26 +0000
-Message-ID: <71166.patch.115fbc39edf0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] pythonPackages.rx: 1.6 -> 3.0.1
+Date: Tue, 15 Oct 2019 05:02:27 +0000
+Message-ID: <71166.patch.da472273e8bc@nixpkgs.nixlore.dev>
 In-Reply-To: <71166@nixpkgs.nixlore.dev>
 References: <71166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71166/commits/115fbc39edf01c69a7ed624419e78f8eca093c5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71166/commits/da472273e8bc09252b44d7cd8b3b0f77c2fd4e55
 X-GitHub-Login: strager
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I want to upgrade rx (a Python library) from version 1.6 to version 3.0.
-graphql-core version 2.3.1 requires rx version <2. This prevents me from
-upgrading rx.
+Rx version 1.6 is incompatible with Rx version 3.x. I want to add a
+package which depends on Rx version 3.x (twitch-python). Upgrade Rx
+to version 3.0.1.
 
-Upgrade graphql-core to the latest release, removing its dependency on
-rx entirely.
-
-Unfortunately, graphql-server-core (which depends on graphql-core) does
-not have a release which works with this latest version of graphql-core.
-Because graphql-server-core isn't used anywhere yet [1], disable the
-package to unblock me upgrading rx.
-
-[1] https://github.com/NixOS/nixpkgs/pull/80828#issuecomment-630508526
+From what I can tell, no packages use Rx version 1.6, so this commit
+shouldn't break any existing builds (aside from possibly Rx itself).
 ---
- .../python-modules/graphql-core/default.nix   | 25 +++----------------
- .../graphql-server-core/default.nix           |  3 +++
- 2 files changed, 7 insertions(+), 21 deletions(-)
+ .../development/python-modules/rx/default.nix | 26 ++++++++++++-------
+ 1 file changed, 16 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/graphql-core/default.nix b/pkgs/development/python-modules/graphql-core/default.nix
-index 21cc58e67fcd..dee67d201f28 100644
---- a/pkgs/development/python-modules/graphql-core/default.nix
-+++ b/pkgs/development/python-modules/graphql-core/default.nix
-@@ -1,48 +1,31 @@
- { buildPythonPackage
- , fetchFromGitHub
-+, isPy3k
- , lib
- 
--, coveralls
--, promise
- , pytest
- , pytest-benchmark
--, pytest-mock
--, rx
--, six
- }:
+diff --git a/pkgs/development/python-modules/rx/default.nix b/pkgs/development/python-modules/rx/default.nix
+index fd57a8013c1f..ef65439df748 100644
+--- a/pkgs/development/python-modules/rx/default.nix
++++ b/pkgs/development/python-modules/rx/default.nix
+@@ -1,28 +1,34 @@
+-{ lib, fetchFromGitHub, buildPythonPackage, nose }:
++{ buildPythonPackage
++, fetchFromGitHub
++, lib
++, pytest
++, pytest-asyncio
++, pythonOlder
++}:
  
  buildPythonPackage rec {
-   pname = "graphql-core";
--  version = "2.3.1";
-+  version = "3.1.0";
-+  disabled = !isPy3k;
+-  pname = "rx";
+-  version = "1.6.1";
++  pname = "Rx";
++  version = "3.0.1";
++
++  disabled = pythonOlder "3.6";
  
+   # There are no tests on the pypi source
    src = fetchFromGitHub {
-     owner = "graphql-python";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "029jnwy6zbj4x7f3ffpn1gyx0w9ala9cj2g115g6aa7im3xd2jma";
-+    sha256 = "058318j1c1g26bgm10sf89iqi6c0wvkwpk8v2fybs53zy062xlwx";
+     owner = "ReactiveX";
+     repo = "rxpy";
+-    rev = version;
+-    sha256 = "14bca67a26clzcf2abz2yb8g9lfxffjs2l236dp966sp0lfbpsn5";
++    rev = "v${version}";
++    sha256 = "15flv8vdd8j1v58m3bhlnvmi1hfj2vz0ir6vk7z4wq613hyrx7ix";
    };
  
--  propagatedBuildInputs = [
--    promise
--    rx
--    six
--  ];
--
-   checkInputs = [
--    coveralls
-     pytest
-     pytest-benchmark
--    pytest-mock
-   ];
+-  checkInputs = [ nose ];
++  checkInputs = [ pytest pytest-asyncio ];
  
-   checkPhase = "pytest";
+   # Some tests are nondeterministic. (`grep sleep -r tests`)
+-  # test_timeout_schedule_action_cancel: https://hydra.nixos.org/build/74954646
+-  # test_new_thread_scheduler_timeout: https://hydra.nixos.org/build/74949851
+   doCheck = false;
  
--  configurePhase = ''
--    substituteInPlace setup.py \
--      --replace 'pytest-mock==1.2' 'pytest-mock==1.13.0' \
--      --replace 'pytest-benchmark==3.0.0' 'pytest-benchmark==3.2.2'
--  '';
--
-   meta = with lib; {
-     description = "Port of graphql-js to Python";
-     homepage = "https://github.com/graphql-python/graphql-core";
-diff --git a/pkgs/development/python-modules/graphql-server-core/default.nix b/pkgs/development/python-modules/graphql-server-core/default.nix
-index e12d71836f18..fbd30f4551ab 100644
---- a/pkgs/development/python-modules/graphql-server-core/default.nix
-+++ b/pkgs/development/python-modules/graphql-server-core/default.nix
-@@ -36,5 +36,8 @@ buildPythonPackage rec {
-     maintainers = with maintainers; [
-       kamadorueda
-     ];
-+    # Broken because no release of graphql-server-core
-+    # supports graphql-core >=3.
-+    broken = true;
+   meta = {
+-    homepage = "https://github.com/ReactiveX/RxPY";
++    homepage = "https://rxpy.rtfd.io";
+     description = "Reactive Extensions for Python";
+     maintainers = with lib.maintainers; [ thanegill ];
+-    license = lib.licenses.asl20;
++    license = lib.licenses.mit;
    };
  }
