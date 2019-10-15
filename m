@@ -1,39 +1,27 @@
-From: "Filipe Regadas" <filiperegadas@gmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sbt: 1.3.2 -> 1.3.3
-Date: Tue, 15 Oct 2019 09:22:09 +0000
-Message-ID: <71171.patch.f416e8cc5ebe@nixpkgs.nixlore.dev>
-In-Reply-To: <71171@nixpkgs.nixlore.dev>
-References: <71171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/pppd: init
+Date: Tue, 15 Oct 2019 09:26:48 +0000
+Message-ID: <71105.rc334843671@nixpkgs.nixlore.dev>
+In-Reply-To: <71105.patch.997a6f6f1eee@nixpkgs.nixlore.dev>
+References: <71105@nixpkgs.nixlore.dev> <71105.patch.997a6f6f1eee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71171/commits/f416e8cc5ebe0b4a29b0d2fb340f5ab9a497d2b5
-X-GitHub-Login: regadas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71105#discussion_r334843671
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/sbt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/pppd.nix b/nixos/modules/services/networking/pppd.nix
+> @@ -0,0 +1,141 @@
+> [...]
+> +    mkSystemd = peerCfg: {
+> +      "pppd-${peerCfg.name}" = {
+> +        restartTriggers = [ config.environment.etc."ppp/peers/${peerCfg.name}".source ];
+> +        before = [ "network.target" ];
+> +        wants = [ "network.target" ];
+> +        after = [ "network-pre.target" ];
+> +        serviceConfig = {
+> +          ExecStart = "${getBin pppd-wrapped}/sbin/pppd call ${peerCfg.name} nodetach nolog";
 
-diff --git a/pkgs/development/tools/build-managers/sbt/default.nix b/pkgs/development/tools/build-managers/sbt/default.nix
-index 9c5543cff580..bb2f000f606a 100644
---- a/pkgs/development/tools/build-managers/sbt/default.nix
-+++ b/pkgs/development/tools/build-managers/sbt/default.nix
-@@ -2,14 +2,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sbt";
--  version = "1.3.2";
-+  version = "1.3.3";
- 
-   src = fetchurl {
-     urls = [
-       "https://piccolo.link/sbt-${version}.tgz"
-       "https://github.com/sbt/sbt/releases/download/v${version}/sbt-${version}.tgz"
-     ];
--    sha256 = "0vrj9wlw5kf6w7nzhf58dyik0n7rnc9aivjpsz85m299j4wyz37d";
-+    sha256 = "0v27i8pd9ss53ipi1cs40426mnyppdjgcdjk8nn05bi6rm7a4r7y";
-   };
- 
-   patchPhase = ''
+`pppd-wrapped` can be removed, by setting `"${peerCfg.name}".environment` - we don't use pppd-wrapped outside the systemd unit anyway.
