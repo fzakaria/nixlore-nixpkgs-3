@@ -1,75 +1,88 @@
 From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.tasklib: init at 1.2.1
-Date: Tue, 15 Oct 2019 17:19:28 +0000
-Message-ID: <71197.patch.a104aad1a660@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vit: 1.3 -> 2.0.0
+Date: Tue, 15 Oct 2019 17:19:29 +0000
+Message-ID: <71197.patch.eb591521369a@nixpkgs.nixlore.dev>
 In-Reply-To: <71197@nixpkgs.nixlore.dev>
 References: <71197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71197/commits/a104aad1a6608c2740b605cf3919d1887dc12375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71197/commits/eb591521369aa708b2ebee9993cae2d7151b31cd
 X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tasklib/default.nix        | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/tasklib/default.nix
+ pkgs/applications/misc/vit/default.nix | 53 ++++++++++++--------------
+ 1 file changed, 25 insertions(+), 28 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tasklib/default.nix b/pkgs/development/python-modules/tasklib/default.nix
-new file mode 100644
-index 000000000000..73b92ea6d4b6
---- /dev/null
-+++ b/pkgs/development/python-modules/tasklib/default.nix
-@@ -0,0 +1,36 @@
-+{ lib, pythonPackages, taskwarrior, writeShellScriptBin }:
+diff --git a/pkgs/applications/misc/vit/default.nix b/pkgs/applications/misc/vit/default.nix
+index 3eb797f182e7..9953af19d90d 100644
+--- a/pkgs/applications/misc/vit/default.nix
++++ b/pkgs/applications/misc/vit/default.nix
+@@ -1,40 +1,37 @@
+-{ stdenv, fetchFromGitHub
+-, makeWrapper, which
+-, taskwarrior, ncurses, perlPackages }:
++{ lib
++, python3Packages
++, taskwarrior }:
+ 
+-stdenv.mkDerivation rec {
++with python3Packages;
 +
-+with pythonPackages;
-+
-+let
-+
-+wsl_stub = writeShellScriptBin "wsl" "true";
-+
-+in buildPythonPackage rec {
-+  pname = "tasklib";
-+  version = "1.2.1";
-+
++buildPythonApplication rec {
+   pname = "vit";
+-  version = "1.3";
++  version = "2.0.0";
++  disabled = lib.versionOlder python.version "3.6";
+ 
+-  src = fetchFromGitHub {
+-    owner = "scottkosty";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "0a34rh5w8393wf7jwwr0f74rp1zv2vz606z5j8sr7w19k352ijip";
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "3964fb7e87f86dc5e2708addb67e69d0932534991991b6bae2e37a0c2059273f";
-+  };
-+
++    sha256 = "5282d8076d9814d9248071aec8784cffbd968601542533ccb28ca61d1d08205e";
+   };
+ 
+-  preConfigure = ''
+-    substituteInPlace Makefile.in \
+-      --replace sudo ""
+-    substituteInPlace configure \
+-      --replace /usr/bin/perl ${perlPackages.perl}/bin/perl
+-    substituteInPlace cmdline.pl \
+-      --replace "view " "vim -R "
+-  '';
 +  propagatedBuildInputs = [
-+    six
 +    pytz
++    tasklib
 +    tzlocal
++    urwid
 +  ];
-+
-+  checkInputs = [
-+    taskwarrior
-+    wsl_stub
-+  ];
-+
+ 
+-  postInstall = ''
+-    wrapProgram $out/bin/vit --prefix PERL5LIB : $PERL5LIB
+-  '';
++  makeWrapperArgs = [ "--suffix" "PATH" ":" "${taskwarrior}/bin" ];
+ 
+-  nativeBuildInputs = [ makeWrapper which ];
+-  buildInputs = [ taskwarrior ncurses ]
+-    ++ (with perlPackages; [ perl Curses TryTiny TextCharWidth ]);
++  preCheck = ''
++    export TERM=''${TERM-linux}
++  '';
+ 
+-  meta = with stdenv.lib; {
 +  meta = with lib; {
-+    homepage = https://github.com/robgolding/tasklib;
-+    description = "A library for interacting with taskwarrior databases";
-+    maintainers = with maintainers; [ arcnmx ];
-+    platforms = platforms.all;
-+    license = licenses.bsd3;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1614c92808ff..53fc04c93f8a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5001,6 +5001,8 @@ in {
- 
-   tadasets = callPackage ../development/python-modules/tadasets { };
- 
-+  tasklib = callPackage ../development/python-modules/tasklib { };
-+
-   tempita = callPackage ../development/python-modules/tempita { };
- 
-   terminado = callPackage ../development/python-modules/terminado { };
++    homepage = https://github.com/scottkosty/vit;
+     description = "Visual Interactive Taskwarrior";
+-    maintainers = with maintainers; [ dtzWill ];
++    maintainers = with maintainers; [ dtzWill arcnmx ];
+     platforms = platforms.all;
+-    license = licenses.gpl3;
++    license = licenses.mit;
+   };
+ }
+-
