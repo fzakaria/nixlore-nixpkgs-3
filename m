@@ -1,39 +1,75 @@
 From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vit 2.0.0
-Date: Tue, 15 Oct 2019 17:19:27 +0000
-Message-ID: <71197@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.tasklib: init at 1.2.1
+Date: Tue, 15 Oct 2019 17:19:28 +0000
+Message-ID: <71197.patch.a104aad1a660@nixpkgs.nixlore.dev>
+In-Reply-To: <71197@nixpkgs.nixlore.dev>
+References: <71197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71197/commits/a104aad1a6608c2740b605cf3919d1887dc12375
 X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-https://groups.google.com/forum/#!topic/taskwarrior-user/0dTbvFOOZY0
-
-I'm not sure whether I should remove the previous `vit` package and replace the attr with this, or keep it around as `vit1`, or?
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @dtzWill as maintainer of the existing vit 1.3 package, also do you want to be on this version too?
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71197
-base-commit: 4d726f6f67c04c00e98d9b06f93f9b871bde89b9
+ .../python-modules/tasklib/default.nix        | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tasklib/default.nix
+
+diff --git a/pkgs/development/python-modules/tasklib/default.nix b/pkgs/development/python-modules/tasklib/default.nix
+new file mode 100644
+index 000000000000..73b92ea6d4b6
+--- /dev/null
++++ b/pkgs/development/python-modules/tasklib/default.nix
+@@ -0,0 +1,36 @@
++{ lib, pythonPackages, taskwarrior, writeShellScriptBin }:
++
++with pythonPackages;
++
++let
++
++wsl_stub = writeShellScriptBin "wsl" "true";
++
++in buildPythonPackage rec {
++  pname = "tasklib";
++  version = "1.2.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "3964fb7e87f86dc5e2708addb67e69d0932534991991b6bae2e37a0c2059273f";
++  };
++
++  propagatedBuildInputs = [
++    six
++    pytz
++    tzlocal
++  ];
++
++  checkInputs = [
++    taskwarrior
++    wsl_stub
++  ];
++
++  meta = with lib; {
++    homepage = https://github.com/robgolding/tasklib;
++    description = "A library for interacting with taskwarrior databases";
++    maintainers = with maintainers; [ arcnmx ];
++    platforms = platforms.all;
++    license = licenses.bsd3;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1614c92808ff..53fc04c93f8a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5001,6 +5001,8 @@ in {
+ 
+   tadasets = callPackage ../development/python-modules/tadasets { };
+ 
++  tasklib = callPackage ../development/python-modules/tasklib { };
++
+   tempita = callPackage ../development/python-modules/tempita { };
+ 
+   terminado = callPackage ../development/python-modules/terminado { };
