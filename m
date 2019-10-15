@@ -1,33 +1,51 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lxqt.qps: 1.10.20 -> 2.0.0
-Date: Tue, 15 Oct 2019 02:43:38 +0000
-Message-ID: <71158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lxqt.qps: 1.10.20 -> 2.0.0
+Date: Tue, 15 Oct 2019 02:43:39 +0000
+Message-ID: <71158.patch.9100741ce12e@nixpkgs.nixlore.dev>
+In-Reply-To: <71158@nixpkgs.nixlore.dev>
+References: <71158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71158/commits/9100741ce12ef72d43beb37b94848017acc81aa9
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [2.0.0](https://blog.lxqt.org/2019/10/release-qps-2-0-0/)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71158
-base-commit: 1c4b13bb5b248f4760e1ef2dae68a54a70dbeb39
+ pkgs/desktops/lxqt/qps/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/desktops/lxqt/qps/default.nix b/pkgs/desktops/lxqt/qps/default.nix
+index 942c9257c25d..985d702b0b41 100644
+--- a/pkgs/desktops/lxqt/qps/default.nix
++++ b/pkgs/desktops/lxqt/qps/default.nix
+@@ -3,13 +3,13 @@
+ 
+ mkDerivation rec {
+   pname = "qps";
+-  version = "1.10.20";
++  version = "2.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "lxqt";
+     repo = pname;
+     rev = version;
+-    sha256 = "1g8j4cjy5x33jzjkx6vwyl5qbf9i2z2w01ipgk7nrik5drf9crbf";
++    sha256 = "03rl59yk3b24j0y0k8dpdpb3yi4f1l642zn5pp5br3s2vwx1vzkg";
+   };
+ 
+   nativeBuildInputs = [ cmake lxqt-build-tools ];
+@@ -17,10 +17,10 @@ mkDerivation rec {
+   buildInputs = [ qtbase qtx11extras qttools ];
+ 
+   meta = with lib; {
+-    description = "The Qt process manager";
++    description = "Qt based process manager";
+     homepage = https://github.com/lxqt/qps;
+     license = licenses.gpl2;
+-    maintainers = with maintainers; [ romildo ];
+     platforms = with platforms; unix;
++    maintainers = with maintainers; [ romildo ];
+   };
+ }
