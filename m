@@ -1,67 +1,53 @@
-From: "Matt Huszagh" <huszaghmatt@gmail.com>
+From: "liamdiprose" <liamdiprose@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackage.RPCEPCService: Init at 0.0.11
-Date: Tue, 15 Oct 2019 00:35:06 +0000
-Message-ID: <71153.patch.b740642b6102@nixpkgs.nixlore.dev>
-In-Reply-To: <71153@nixpkgs.nixlore.dev>
-References: <71153@nixpkgs.nixlore.dev>
+Subject: scribusUnstable: PDF import fails
+Date: Tue, 15 Oct 2019 00:55:41 +0000
+Message-ID: <71154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71153/commits/b740642b61022e2b4764110e2b252165a4ff14d4
-X-GitHub-Login: matthuszagh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71154
+X-GitHub-Login: liamdiprose
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add the RPCEPCService perl package, and its
-dependency DataSExpression.
----
- pkgs/top-level/perl-packages.nix | 29 +++++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
+**Describe the bug**
+Scribus allows PDF's to be imported into image frames, but running inside `nix-shell --pure` leads to no PDF appearing.
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index bb6c7b31d0ff..98b85a7dcef1 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -3975,6 +3975,20 @@ let
-     };
-   };
- 
-+  DataSExpression = buildPerlPackage {
-+    pname = "Data-SExpression";
-+    version = "0.41";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/N/NE/NELHAGE/Data-SExpression-0.41.tar.gz";
-+      sha256 = "8162426a4285a094385fdfaf6d09ced106d5af57553f953acb1d56867dd0149b";
-+    };
-+    buildInputs = [ TestDeep ];
-+    propagatedBuildInputs = [ ClassAccessor ];
-+    meta = {
-+      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
-+    };
-+  };
-+
-   DataSpreadPagination = buildPerlPackage {
-     pname = "Data-SpreadPagination";
-     version = "0.1.2";
-@@ -15140,6 +15154,21 @@ let
-     };
-   };
- 
-+  RPCEPCService = buildPerlPackage {
-+    pname = "RPC-EPC-Service";
-+    version = "0.0.11";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/K/KI/KIWANAMI/RPC-EPC-Service-v0.0.11.tar.gz";
-+      sha256 = "975f4134365258fb47fa921919053513adb9101f2bd420fcefe345f209128be3";
-+    };
-+    buildInputs = [ ModuleBuild ];
-+    propagatedBuildInputs = [ AnyEvent DataSExpression ];
-+    meta = {
-+      description = "An Asynchronous Remote Procedure Stack";
-+      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
-+    };
-+  };
-+
-   RSSParserLite = buildPerlPackage {
-     pname = "RSS-Parser-Lite";
-     version = "0.12";
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `nix-shell --pure -p scribusUnstable`
+2. `scribus`
+3. Create a new 'Single Page'
+4. Create an image frame (Next to 'T' on top toolbar, `i` on the keyboard)
+5. Double click the empty Image frame
+6. Select any PDF
+7. Image frame remains blank
+
+**Expected behavior**
+The top left portion of the imported PDF should appear in Image frame.
+
+**Workaround**
+- Copying the PATH variable from an impure scribusUnstable shell on Ubuntu to the pure shell fixes the problem. 
+
+**Metadata**
+
+```yaml
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.15.0-62-generic, Ubuntu, 18.04.3 LTS (Bionic Beaver)`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(liam): `"nixpkgs-20.03pre196811.7818f30cc4b"`
+ - nixpkgs: `/home/liam/.nix-defexpr/channels/nixpkgs`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: scribusUnstable
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/71154
