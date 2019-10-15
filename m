@@ -1,15 +1,19 @@
-From: "alexbakker" <alexbakker@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Various software refuses to bind to it's listenaddress
-Date: Tue, 15 Oct 2019 08:13:10 +0000
-Message-ID: <71106.c542094377@nixpkgs.nixlore.dev>
-In-Reply-To: <71106@nixpkgs.nixlore.dev>
-References: <71106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38: fix build on macOS
+Date: Tue, 15 Oct 2019 08:13:31 +0000
+Message-ID: <71165.r301723895@nixpkgs.nixlore.dev>
+In-Reply-To: <71165@nixpkgs.nixlore.dev>
+References: <71165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71106#issuecomment-542094377
-X-GitHub-Login: alexbakker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71165#pullrequestreview-301723895
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would personally much rather have the option to have networkd not touch any network interfaces by default, except for the ones that have a config in ``configuration.nix``.
+Approved.
+
+Builds on NixOS, built with `nix-review pr`, checked all executables.
+
+Reviewed-by: sugar700 <sugar700@users.noreply.github.com>
