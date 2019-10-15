@@ -1,106 +1,78 @@
 From: "Matthew Glazar" <strager.nds@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] pythonPackages.twitch-python: init at 0.0.17
-Date: Tue, 15 Oct 2019 05:02:29 +0000
-Message-ID: <71166.patch.a1d215635084@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] Twitch-Chat-Downloader: init at 3.2.0
+Date: Tue, 15 Oct 2019 05:02:30 +0000
+Message-ID: <71166.patch.97e110915eed@nixpkgs.nixlore.dev>
 In-Reply-To: <71166@nixpkgs.nixlore.dev>
 References: <71166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71166/commits/a1d215635084cce9300aeabd230c84cc54d27f58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71166/commits/97e110915eed700bc345abc637f198900186a0aa
 X-GitHub-Login: strager
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I want to add Twitch-Chat-Downloader to Nixpkgs. Twitch-Chat-Downloader
-depends on the twitch-python package. Add its dependency.
----
- .../python-modules/twitch-python/default.nix  | 32 +++++++++++++++++++
- .../twitch-python/setup-no-pipenv.patch       | 25 +++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 3 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/twitch-python/default.nix
- create mode 100644 pkgs/development/python-modules/twitch-python/setup-no-pipenv.patch
+Add Petter Kraabøl's Twitch-Chat-Downloader tool to Nixpkgs, enabling
+people to archive Twitch [1] messaging history.
 
-diff --git a/pkgs/development/python-modules/twitch-python/default.nix b/pkgs/development/python-modules/twitch-python/default.nix
+[1] https://www.twitch.tv/
+---
+ .../twitch-chat-downloader/default.nix        | 35 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/tools/networking/twitch-chat-downloader/default.nix
+
+diff --git a/pkgs/tools/networking/twitch-chat-downloader/default.nix b/pkgs/tools/networking/twitch-chat-downloader/default.nix
 new file mode 100644
-index 000000000000..8b60a5b5916f
+index 000000000000..7bb4a5401849
 --- /dev/null
-+++ b/pkgs/development/python-modules/twitch-python/default.nix
-@@ -0,0 +1,32 @@
-+{ buildPythonPackage
-+, fetchPypi
++++ b/pkgs/tools/networking/twitch-chat-downloader/default.nix
+@@ -0,0 +1,35 @@
++{ fetchFromGitHub
 +, lib
-+, pythonOlder
-+, requests
-+, responses
-+, rx
++, python3Packages
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "twitch-python";
-+  version = "0.0.17";
++python3Packages.buildPythonApplication rec {
++  pname = "Twitch-Chat-Downloader";
++  version = "3.2.0";
 +
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "11cfvj2smq6nqyngdlwkdzq6ikcb2wadzavigbd83fma9v714x0k";
++  src = fetchFromGitHub {
++    owner = "PetterKraabol";
++    repo = "Twitch-Chat-Downloader";
++    rev = version;
++    sha256 = "1fh5h2nsn2lwkn8wkr3b9zxwwnd3arcqcf51h6lwcflgv4n39m1j";
 +  };
 +
-+  patches = [ ./setup-no-pipenv.patch ];
++  propagatedBuildInputs = with python3Packages; [
++    python-dateutil
++    pytz
++    requests
++    twitch-python
++  ];
 +
-+  propagatedBuildInputs =  [ requests rx ];
-+  checkInputs = [ responses ];
++  # Twitch-Chat-Download has no tests at all. Sanity check the command manually.
++  checkPhase = ''
++    "$out"/bin/tcd --help >/dev/null
++  '';
 +
 +  meta = with lib; {
-+    description = "Object-oriented Twitch API for Python developers";
-+    homepage = "https://github.com/PetterKraabol/Twitch-Python";
++    description = "Download chat messages from past broadcasts on Twitch";
 +    license = licenses.mit;
++    homepage = "https://github.com/PetterKraabol/Twitch-Chat-Downloader";
 +    maintainers = with maintainers; [ strager ];
 +  };
 +}
-diff --git a/pkgs/development/python-modules/twitch-python/setup-no-pipenv.patch b/pkgs/development/python-modules/twitch-python/setup-no-pipenv.patch
-new file mode 100644
-index 000000000000..611afa9a6914
---- /dev/null
-+++ b/pkgs/development/python-modules/twitch-python/setup-no-pipenv.patch
-@@ -0,0 +1,25 @@
-+diff --git a/setup.py b/setup.py
-+index ecb8f0d..4201bac 100644
-+--- a/setup.py
-++++ b/setup.py
-+@@ -2,17 +2,15 @@
-+
-+ import os
-+
-+-from pipenv.project import Project
-+-from pipenv.utils import convert_deps_to_pip
-+ from setuptools import setup, find_packages
-+
-+ this_directory = os.path.abspath(os.path.dirname(__file__))
-+ with open(os.path.join(this_directory, 'readme.md'), encoding='utf-8') as f:
-+     readme = f.read()
-+
-+-pipfile = Project(chdir=False).parsed_pipfile
-+-requirements = convert_deps_to_pip(pipfile['packages'], r=False)
-+-test_requirements = convert_deps_to_pip(pipfile['dev-packages'], r=False)
-++requirements = ['requests', 'rx>=3.0.0']
-++test_requirements = ['pipenv', 'twine', 'pytest-cov', 'pytest', 'responses', 'wheel']
-++
-+ setup_requirements = ['pipenv', 'setuptools']
-+
-+ setup(
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 513b5876bf0f..064562ec28b2 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5943,6 +5943,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e87f34a02842..302632156ba7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7164,6 +7164,8 @@ in
+     libX11 = xorg.libX11;
+   };
  
-   twisted = callPackage ../development/python-modules/twisted { };
- 
-+  twitch-python = callPackage ../development/python-modules/twitch-python { };
++  twitch-chat-downloader = callPackage ../tools/networking/twitch-chat-downloader { };
 +
-   txtorcon = callPackage ../development/python-modules/txtorcon { };
+   twitterBootstrap = callPackage ../development/web/twitter-bootstrap {};
  
-   tzlocal = callPackage ../development/python-modules/tzlocal { };
+   txr = callPackage ../tools/misc/txr { stdenv = clangStdenv; };
