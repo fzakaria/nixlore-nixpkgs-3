@@ -1,19 +1,22 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: azure-cli is broken on 19.09
-Date: Tue, 15 Oct 2019 08:37:07 +0000
-Message-ID: <71096.c542103622@nixpkgs.nixlore.dev>
-In-Reply-To: <71096@nixpkgs.nixlore.dev>
-References: <71096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/pppd: init
+Date: Tue, 15 Oct 2019 08:39:16 +0000
+Message-ID: <71105.rc334820152@nixpkgs.nixlore.dev>
+In-Reply-To: <71105.patch.ae02b3dd1f45@nixpkgs.nixlore.dev>
+References: <71105@nixpkgs.nixlore.dev> <71105.patch.ae02b3dd1f45@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71096#issuecomment-542103622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71105#discussion_r334820152
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.npmjs.com/package/azure-cli warns pretty loudly that one should migrate to Azure CLI 2.0 from https://github.com/Azure/azure-cli, and there's also https://github.com/NixOS/nixpkgs/issues/39638 asking for removal.
+> diff --git a/nixos/tests/pppd.nix b/nixos/tests/pppd.nix
+> @@ -0,0 +1,62 @@
+> +import ./make-test.nix (
+> +  let
+> +    chap-secrets = {
+> +      text = ''"flynn" * "reindeerflotilla" *'';
 
-As the old node based `azure-cli` is entirely broken by now, I opened #71170 to remove it.
-
-Work on adding version 2 is happening in https://github.com/NixOS/nixpkgs/issues/40073.
+I assume this is not a real password :-)
