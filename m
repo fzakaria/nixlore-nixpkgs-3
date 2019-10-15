@@ -1,28 +1,16 @@
 From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nftables: enable all features in kernel
-Date: Tue, 15 Oct 2019 17:01:07 +0000
-Message-ID: <66841.rc335070672@nixpkgs.nixlore.dev>
-In-Reply-To: <66841.rc334875794@nixpkgs.nixlore.dev>
-References: <66841@nixpkgs.nixlore.dev> <66841.rc334875794@nixpkgs.nixlore.dev>
+Date: Tue, 15 Oct 2019 17:15:33 +0000
+Message-ID: <66841.c542315918@nixpkgs.nixlore.dev>
+In-Reply-To: <66841@nixpkgs.nixlore.dev>
+References: <66841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66841#discussion_r335070672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66841#issuecomment-542315918
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-> @@ -145,12 +143,24 @@ let
-> [...]
-> +      NF_TABLES_NETDEV            = whenAtLeast "4.19" yes;
-> +      # IP: Netfilter Configuration
-> +      NF_TABLES_IPV4              = yes;
-> +      NF_TABLES_ARP               = whenAtLeast "4.19" yes;
-> +      # IPv6: Netfilter Configuration
-> +      NF_TABLES_IPV6              = yes;
-> +      # Bridge Netfilter Configuration
-> +      NF_TABLES_BRIDGE            = whenBetween "4.19" "5.3" yes;
-
-In kernel 5.2
-`CONFIG_NF_TABLES_BRIDGE=y`
+Need this option - SCTP load balancing support?
+`Networking support > Networking options > Network packet filtering framework (Netfilter) > IP virtual server support on > SCTP load balancing support`
