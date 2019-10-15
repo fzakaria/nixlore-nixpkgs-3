@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "cko" <cko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tengine: 2.3.1 -> 2.3.2
-Date: Tue, 15 Oct 2019 18:48:20 +0000
-Message-ID: <70574.c542352664@nixpkgs.nixlore.dev>
-In-Reply-To: <70574@nixpkgs.nixlore.dev>
-References: <70574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite: 3.28.0 -> 3.30.0, sqlite-analyzer: 3.28.0 -> 3.30.0, resolves #70127 and #68583
+Date: Tue, 15 Oct 2019 18:58:24 +0000
+Message-ID: <70593.c542356728@nixpkgs.nixlore.dev>
+In-Reply-To: <70593@nixpkgs.nixlore.dev>
+References: <70593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70574#issuecomment-542352664
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70593#issuecomment-542356728
+X-GitHub-Login: cko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marsam would you mind rebasing on current master and removing `meta.broken` if this is fixing the build?
+@d-goldin that's a good idea, thank you! Done.
