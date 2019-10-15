@@ -1,47 +1,25 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Various software refuses to bind to it's listenaddress
-Date: Tue, 15 Oct 2019 07:46:28 +0000
-Message-ID: <71106.c542084629@nixpkgs.nixlore.dev>
-In-Reply-To: <71106@nixpkgs.nixlore.dev>
-References: <71106@nixpkgs.nixlore.dev>
+Subject: Re: utsushi fails to scan with ES-60W
+Date: Tue, 15 Oct 2019 07:53:04 +0000
+Message-ID: <71070.c542087020@nixpkgs.nixlore.dev>
+In-Reply-To: <71070@nixpkgs.nixlore.dev>
+References: <71070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71106#issuecomment-542084629
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71070#issuecomment-542087020
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ```
-    "99-main" = {
-      MatchConfig.Name = "en* wl*"; 
-      DHCP = "yes";
-      extraConfig = ''
-        IPv6AcceptRA=no
-        DNSSEC=no
-      '';
-    };
+device `utsushi:esci:usb:/sys/devices/pci0000:00/0000:00:14.0/usb1/1-3/1-3:1.0' is a EPSON Epson_ES-60W 
+device `v4l:/dev/video0' is a Noname BisonCam, NB Pro: BisonCam, NB  virtual device
 ```
-Should do the job in your case.  Explicitly only match interfaces for which you want to actually do DHCP.
++ [x] correct permissions on scanner
++ [x] udev for scanner loaded
++ [x] utsushi backend loaded
++ [x] utsushi recognises scanner
 
-
-Or you could add `lo` to your `Umanaged` list:
-
-```
-  networks = {
-    "10-unmanaged" = {
-      matchConfig.Name = "lo docker* nlmon* tun* virbr* zt*";
-      linkConfig.Unmanaged = true;
-    };
-    "99-main" = {
-      matchConfig.Name = "*";
-      DHCP = "yes";
-      extraConfig = ''
-        IPv6AcceptRA=no
-        DNSSEC=no
-      '';
-    };
-  };
-```
-
-Both will work.  One is blacklist based, the other whitelist based.  Note that we'll probably move to a model where all interfaces are `unmanaged` by default in 20.03, so I would say method 1 is a bit more idiomatic.
+To this point, I'm desperate. I'm not sure what could cause this problem. Maybe an upstream regression introduced with the update from 57 to 59.2, but I don't want to point at others :laughing: . Does utsushi output anything on the console? 
+What about `utsushi-scan-cli` from utsushis libexec directory?
