@@ -1,17 +1,15 @@
-From: "sevanspowell" <sevanspowell@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: polysemy-plugin: Make plugin available to doctest
-Date: Tue, 15 Oct 2019 05:04:33 +0000
-Message-ID: <71164.c542038267@nixpkgs.nixlore.dev>
-In-Reply-To: <71164@nixpkgs.nixlore.dev>
-References: <71164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkmanager: enable polkit_agent
+Date: Tue, 15 Oct 2019 05:38:32 +0000
+Message-ID: <71163.c542045480@nixpkgs.nixlore.dev>
+In-Reply-To: <71163@nixpkgs.nixlore.dev>
+References: <71163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71164#issuecomment-542038267
-X-GitHub-Login: sevanspowell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71163#issuecomment-542045480
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Additionally, does this issue need to be pushed upstream?
-
-If so, is there a more general way we can do it? The package.conf is going to be in different locations for different users/different versions of cabal/ghc/etc.
+What is the closure size effect on packages depending on libnm? Polkit depends on mozjs, doesn't it?
