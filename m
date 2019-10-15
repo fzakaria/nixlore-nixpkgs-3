@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libcxx: fix build on linux musl
-Date: Tue, 15 Oct 2019 03:24:07 +0000
-Message-ID: <70244.c542019172@nixpkgs.nixlore.dev>
-In-Reply-To: <70244@nixpkgs.nixlore.dev>
-References: <70244@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 76: go-1.11.13: 1 advisory
+Date: Tue, 15 Oct 2019 08:39:32 +0000
+Message-ID: <70094.c542104617@nixpkgs.nixlore.dev>
+In-Reply-To: <70094@nixpkgs.nixlore.dev>
+References: <70094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70244#issuecomment-542019172
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70094#issuecomment-542104617
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(do we have a musl team (@nixos/musl? no?)? Regardless, and no worries for new folks, but please cc me on musl issues :).  I don't always have time, maybe less time than I'd like, but I would definitely fix something like this should it break again in the future! Sorry folks!)
+This appears to be a CVE for an external package that is not being used by any of Go programs that are being included in nixpkgs.
