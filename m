@@ -1,23 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] barrier: 2.3.1 -> 2.3.2
-Date: Tue, 15 Oct 2019 17:24:24 +0000
-Message-ID: <70681.c542319449@nixpkgs.nixlore.dev>
-In-Reply-To: <70681@nixpkgs.nixlore.dev>
-References: <70681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sysstat: fix source url
+Date: Tue, 15 Oct 2019 17:57:18 +0000
+Message-ID: <70628.merged.1571162238@nixpkgs.nixlore.dev>
+In-Reply-To: <70628@nixpkgs.nixlore.dev>
+References: <70628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70681#issuecomment-542319449
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70628
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Double apologies, sorry all!
-
-On Tue, 15 Oct 2019 16:55:03 +0000 (UTC), Renaud <notifications@github.com> wrote:
-> Closed #70681.
->
-> --
-> You are receiving this because you authored the thread.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/70681#event-2714736435Non-text part: text/html
+Merged into master as 5b9fa24cefbc87d9d7a7de535c09195cd1c497c2.
