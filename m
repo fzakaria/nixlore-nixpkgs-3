@@ -1,17 +1,33 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] networkmanager: enable polkit_agent
-Date: Tue, 15 Oct 2019 06:04:27 +0000
-Message-ID: <71163.c542051944@nixpkgs.nixlore.dev>
-In-Reply-To: <71163@nixpkgs.nixlore.dev>
-References: <71163@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] ocamlPackages.doc-ock: remove at 1.2.1
+Date: Tue, 15 Oct 2019 06:06:25 +0000
+Message-ID: <71167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71163#issuecomment-542051944
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71167
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What is the closure size effect on packages depending on libnm? Polkit depends on mozjs, doesn't it?
+###### Motivation for this change
 
-I believe we already have polkit in buildInputs.
+These libraries have been deprecated since they are part of “odoc”. Also, they can’t be built with OCaml 4.08.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71167
+base-commit: 983df8cd7952495728db2c38fe33191bb99f1379
