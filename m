@@ -1,15 +1,15 @@
 From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.cx_Freeze: 5.1.1 -> 6.0
-Date: Tue, 15 Oct 2019 22:11:21 +0000
-Message-ID: <70713.merged.1571177481@nixpkgs.nixlore.dev>
-In-Reply-To: <70713@nixpkgs.nixlore.dev>
-References: <70713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnutls: 3.6.9 -> 3.6.10
+Date: Tue, 15 Oct 2019 22:15:25 +0000
+Message-ID: <70596.merged.1571177725@nixpkgs.nixlore.dev>
+In-Reply-To: <70596@nixpkgs.nixlore.dev>
+References: <70596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70596
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b0732779481ddb4926885f30dcea376e6a7b825.
+Merged into staging as 04fac845a4932f387c7c83dc42e7a0d33a1a34c4.
