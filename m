@@ -1,12 +1,12 @@
 From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nftables: enable all features in kernel
-Date: Tue, 15 Oct 2019 16:41:53 +0000
-Message-ID: <66841.rc335062036@nixpkgs.nixlore.dev>
+Date: Tue, 15 Oct 2019 17:01:07 +0000
+Message-ID: <66841.rc335070672@nixpkgs.nixlore.dev>
 In-Reply-To: <66841.rc334875794@nixpkgs.nixlore.dev>
 References: <66841@nixpkgs.nixlore.dev> <66841.rc334875794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66841#discussion_r335062036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66841#discussion_r335070672
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,5 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +      # Bridge Netfilter Configuration
 > +      NF_TABLES_BRIDGE            = whenBetween "4.19" "5.3" yes;
 
-In kernel 5.3
-`CONFIG_NF_TABLES_BRIDGE=m`
+In kernel 5.2
+`CONFIG_NF_TABLES_BRIDGE=y`
