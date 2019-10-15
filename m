@@ -1,22 +1,29 @@
-From: "sevanspowell" <sevanspowell@users.noreply.github.com>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: polysemy-plugin: Make plugin available to doctest
-Date: Tue, 15 Oct 2019 04:41:15 +0000
-Message-ID: <71164.c542033349@nixpkgs.nixlore.dev>
-In-Reply-To: <71164@nixpkgs.nixlore.dev>
-References: <71164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/pppd: init
+Date: Tue, 15 Oct 2019 04:49:11 +0000
+Message-ID: <71105.rc334751271@nixpkgs.nixlore.dev>
+In-Reply-To: <71105.rc334380140@nixpkgs.nixlore.dev>
+References: <71105@nixpkgs.nixlore.dev> <71105.rc334380140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71164#issuecomment-542033349
-X-GitHub-Login: sevanspowell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71105#discussion_r334751271
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, adding to the doctest args:
-```
-  , "-package-db /nix/store/fa3n97826xlvbck75wgpsm7xc6crv966-ghc-8.6.5-with-packages/lib/ghc-8.6.5/package.conf.d" <- my packagedb for this drv
-  , "-package polysemy"
-```
-I can then see polysemy with `:show packages`.
+> diff --git a/nixos/modules/services/networking/pppd.nix b/nixos/modules/services/networking/pppd.nix
+> @@ -0,0 +1,137 @@
+> [...]
+> +              autostart = mkOption {
+> +                type = types.bool;
+> +                default = true;
+> +                example = false;
+> +                description = "Whether the PPP session is automatically started at boot time.";
+> +              };
+> +
+> +              config = mkOption {
 
-So I need to source a package-db with `polysemy-plugin` in it. Not sure how to do that at this stage.
+After reviewing the RFC, I believe there is no obvious mapping between pppd configs and nix. The format is just too weird and irregular.
+
+However, per the RFC's recommendations for "unsuitable formats", I changed the type of `config` to `types.lines`, so at least specifying additional configuration works reasonably.
