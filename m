@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "phryneas" <phryneas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exercism: 3.0.11 -> 3.0.12
-Date: Tue, 15 Oct 2019 15:48:17 +0000
-Message-ID: <70616.merged.1571154497@nixpkgs.nixlore.dev>
-In-Reply-To: <70616@nixpkgs.nixlore.dev>
-References: <70616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] barrier: 2.3.1 -> 2.3.2
+Date: Tue, 15 Oct 2019 16:13:51 +0000
+Message-ID: <70681.c542291206@nixpkgs.nixlore.dev>
+In-Reply-To: <70681@nixpkgs.nixlore.dev>
+References: <70681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70616
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70681#issuecomment-542291206
+X-GitHub-Login: phryneas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1299a4288f268ae9d1ff649e25b277b950177762.
+this has already been merged: #70552
