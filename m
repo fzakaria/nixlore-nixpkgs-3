@@ -1,15 +1,18 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lxqt.qps: 1.10.20 -> 2.0.0
-Date: Tue, 15 Oct 2019 02:43:58 +0000
-Message-ID: <71158.c542011154@nixpkgs.nixlore.dev>
-In-Reply-To: <71158@nixpkgs.nixlore.dev>
-References: <71158@nixpkgs.nixlore.dev>
+Subject: Re: nixos testing for NetworkManager
+Date: Tue, 15 Oct 2019 02:49:32 +0000
+Message-ID: <71151.c542012283@nixpkgs.nixlore.dev>
+In-Reply-To: <71151@nixpkgs.nixlore.dev>
+References: <71151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71158#issuecomment-542011154
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71151#issuecomment-542012283
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build lxqt.qps
+Agreed. While developing tests for the multipath TCP module https://github.com/NixOS/nixpkgs/pull/59342 I was surprised to see no networkmanager module.
+I had some difficulties with the nixos test infrastructure at first because the test infra will by default install a slirp interface (config.virtualisation.qemu.networkingOptions) and it messed up the interface naming. Like I would clear config.virtualisation.qemu.networkingOptions but interfaces would still be named starting from `eth1` instead of `eth0`.
+Just thought I would mention it in case the brave soul writing the test is interested in multihoming. 
+(but that's more a concern I have with the test infra).
