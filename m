@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pySMART_smartx: init at 0.3.10
-Date: Tue, 15 Oct 2019 18:11:02 +0000
-Message-ID: <70927.r302099645@nixpkgs.nixlore.dev>
-In-Reply-To: <70927@nixpkgs.nixlore.dev>
-References: <70927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flashplayer: 32.0.0.255 -> 32.0.0.270 [Critical security fixes]
+Date: Tue, 15 Oct 2019 18:20:20 +0000
+Message-ID: <70853.c542341476@nixpkgs.nixlore.dev>
+In-Reply-To: <70853@nixpkgs.nixlore.dev>
+References: <70853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70927#pullrequestreview-302099645
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70853#issuecomment-542341476
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Backported to releases 19.09 and 19.03
