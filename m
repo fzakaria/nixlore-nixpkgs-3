@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swipl: 8.1.4 -> 8.1.15
-Date: Tue, 15 Oct 2019 03:16:22 +0000
-Message-ID: <70720.c542017726@nixpkgs.nixlore.dev>
-In-Reply-To: <70720@nixpkgs.nixlore.dev>
-References: <70720@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.digestif:_0.5_=E2=86=92_0.8.0?=
+Date: Tue, 15 Oct 2019 05:08:14 +0000
+Message-ID: <70722.merged.1571116094@nixpkgs.nixlore.dev>
+In-Reply-To: <70722@nixpkgs.nixlore.dev>
+References: <70722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70720#issuecomment-542017726
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70722
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, LGTM. I'm going to fix the darwin build in another PR
+Merged into master as 0feb4e8729e2117200ce30e63981e4de078a8e86.
