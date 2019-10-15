@@ -1,39 +1,32 @@
-From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
+From: "Kai Wohlfahrt" <kai.wohlfahrt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [19.09] device-tree_rpi: Rename dtb source
-Date: Tue, 15 Oct 2019 13:46:30 +0000
-Message-ID: <71183@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] device-tree_rpi: Rename dtb source
+Date: Tue, 15 Oct 2019 13:46:31 +0000
+Message-ID: <71183.patch.d80b685c5fe1@nixpkgs.nixlore.dev>
+In-Reply-To: <71183@nixpkgs.nixlore.dev>
+References: <71183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71183/commits/d80b685c5fe1809ed193afec186c85df10964df0
 X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Upstream raspberrypifw has changed
-
-###### Motivation for this change
-
-Upstream has renamed their `.dtb` files, so `device-tree_rpi` no longer builds. This is fixed on master due to #68265 but this bit needs backporting to stable.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @lheckemann @disassembler I think you're the right people for backports as release managers?
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71183
-base-commit: e1607586a995d653f0d5b98036d4443b4ae6714b
+ pkgs/os-specific/linux/device-tree/raspberrypi.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/device-tree/raspberrypi.nix b/pkgs/os-specific/linux/device-tree/raspberrypi.nix
+index a77200a68f7d..9e852f629632 100644
+--- a/pkgs/os-specific/linux/device-tree/raspberrypi.nix
++++ b/pkgs/os-specific/linux/device-tree/raspberrypi.nix
+@@ -11,7 +11,7 @@ stdenvNoCC.mkDerivation {
+ 
+     cp ${raspberrypifw}/share/raspberrypi/boot/bcm*.dtb .
+ 
+-    cp bcm2708-rpi-0-w.dtb bcm2835-rpi-zero-w.dtb
++    cp bcm2708-rpi-zero-w.dtb bcm2835-rpi-zero-w.dtb
+     cp bcm2708-rpi-b.dtb bcm2835-rpi-a.dtb
+     cp bcm2708-rpi-b.dtb bcm2835-rpi-b.dtb
+     cp bcm2708-rpi-b.dtb bcm2835-rpi-b-rev2.dtb
