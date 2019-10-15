@@ -1,17 +1,18 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "wizzup" <wizzup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pytorch: 1.0.0 -> 1.2.0
-Date: Thu, 10 Oct 2019 17:35:46 +0000
-Message-ID: <65041.r300236606@nixpkgs.nixlore.dev>
-In-Reply-To: <65041@nixpkgs.nixlore.dev>
-References: <65041@nixpkgs.nixlore.dev>
+Subject: Re: Ensure coc extension plugins work out of the box
+Date: Tue, 15 Oct 2019 09:13:57 +0000
+Message-ID: <64560.c542118266@nixpkgs.nixlore.dev>
+In-Reply-To: <64560@nixpkgs.nixlore.dev>
+References: <64560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65041#pullrequestreview-300236606
-X-GitHub-Login: teh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64560#issuecomment-542118266
+X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Solved! ~~I having a duplicated message problem. Have no idea what to do next~~
 
-Reviewed-by: teh <teh@users.noreply.github.com>
+https://discourse.nixos.org/t/coc-nvim-nvim-stuff/2974/14?u=wizzup
+https://github.com/neoclide/coc.nvim/issues/1270
