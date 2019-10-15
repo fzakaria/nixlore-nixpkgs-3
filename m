@@ -1,36 +1,47 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lxqt.lxqt-globalkeys: 0.14.1 -> 0.14.3
-Date: Tue, 15 Oct 2019 02:57:02 +0000
-Message-ID: <71159@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lxqt.lxqt-globalkeys: 0.14.1 -> 0.14.3
+Date: Tue, 15 Oct 2019 02:57:03 +0000
+Message-ID: <71159.patch.a9de4a3a09a0@nixpkgs.nixlore.dev>
+In-Reply-To: <71159@nixpkgs.nixlore.dev>
+References: <71159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71159/commits/a9de4a3a09a0c5f0fe1f75ab707c3fa65ddd4c00
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version 0.14.3
-
-https://blog.lxqt.org/2019/10/release-lxqt-globalkeys-0-14-2/
-https://blog.lxqt.org/2019/10/release-lxqt-globalkeys-0-14-3/
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71159
-base-commit: c51a4801f47512402e7d6ea2ba67b9ff405d34dc
+ pkgs/desktops/lxqt/lxqt-globalkeys/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/desktops/lxqt/lxqt-globalkeys/default.nix b/pkgs/desktops/lxqt/lxqt-globalkeys/default.nix
+index d836ddeea38f..43db6b39c674 100644
+--- a/pkgs/desktops/lxqt/lxqt-globalkeys/default.nix
++++ b/pkgs/desktops/lxqt/lxqt-globalkeys/default.nix
+@@ -2,13 +2,13 @@
+ 
+ mkDerivation rec {
+   pname = "lxqt-globalkeys";
+-  version = "0.14.1";
++  version = "0.14.3";
+ 
+   src = fetchFromGitHub {
+     owner = "lxqt";
+     repo = pname;
+     rev = version;
+-    sha256 = "0q7hfbs4dhsgyzch2msq2hsfzzfgbc611ki9x1x132n7zqk76pmp";
++    sha256 = "1ij9abjnqbnkcb7qqk3x7y4amr6l7kkmwhdpc0x2qk4yikn5ijdg";
+   };
+ 
+   nativeBuildInputs = [
+@@ -27,7 +27,7 @@ mkDerivation rec {
+   ];
+ 
+   meta = with lib; {
+-    description = "Daemon used to register global keyboard shortcuts";
++    description = "LXQt service for global keyboard shortcuts registration";
+     homepage = https://github.com/lxqt/lxqt-globalkeys;
+     license = licenses.lgpl21;
+     platforms = with platforms; unix;
