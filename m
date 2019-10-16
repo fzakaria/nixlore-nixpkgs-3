@@ -1,27 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "acairncross" <acairncross@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Split pinentry flavors and enable udisks2 on install media again
-Date: Wed, 16 Oct 2019 18:47:08 +0000
-Message-ID: <71095.c542839664@nixpkgs.nixlore.dev>
-In-Reply-To: <71095@nixpkgs.nixlore.dev>
-References: <71095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.onnx: init at version 1.6.0
+Date: Wed, 16 Oct 2019 19:02:40 +0000
+Message-ID: <71211.c542845944@nixpkgs.nixlore.dev>
+In-Reply-To: <71211@nixpkgs.nixlore.dev>
+References: <71211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71095#issuecomment-542839664
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71211#issuecomment-542845944
+X-GitHub-Login: acairncross
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To compare closure size increase, I built minimal installer isos (`nix-build nixos/release.nix -A iso_minimal.x86_64-linux`)
-
-
-```
-# Current master (without udisks, 334921ad31539786eb2aaaf71e258f51b9f4acbc):
-492M	/nix/store/07pv3r2n73rj2nvksqwghh9rkqbw9my5-nixos-minimal-20.03pre130979.gfedcba-x86_64-linux.iso
-
-# With udisks enabled as-is:
-511M	/nix/store/xj1wdhhk9bv1rbh64jgw74l00fm4b4vb-nixos-minimal-20.03pre130979.gfedcba-x86_64-linux.iso
-
-# This PR:
-501M	/nix/store/1lbvisrk1nkfhmi24h2ks8ksbkbvbpqg-nixos-minimal-20.03pre130979.gfedcba-x86_64-linux.iso
-```
+Seems to be a problem with the protobuf installation. In particular because Python 2 doesn't support [implicit namespace packages](https://www.python.org/dev/peps/pep-0420/). Chucking `__init__.py`s into the `google` and `google/protobuf` directories of the installation seems to "fix" the problem, although I doubt that's the proper/clean solution (that's certainly not what pip does). What I don't understand is why the pip-installed version doesn't have the same issue. Also I wonder why this hasn't been a (reported) issue for any other Python packages using protobuf.
