@@ -1,94 +1,68 @@
 From: "Henri Bourcereau" <henri.bourcereau@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/18] pythonPackages.channels-redis: init at 2.4.0
-Date: Wed, 16 Oct 2019 21:10:46 +0000
-Message-ID: <71262.patch.35bf79478790@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/18] pythonPackages.aioredis: init at 1.2.0
+Date: Wed, 16 Oct 2019 21:10:47 +0000
+Message-ID: <71262.patch.93ab2aedfa39@nixpkgs.nixlore.dev>
 In-Reply-To: <71262@nixpkgs.nixlore.dev>
 References: <71262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71262/commits/35bf794787902c594ba3c37be119e400d85a9b58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71262/commits/93ab2aedfa390044d0bd087dbe260f14de7f7d9d
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/channels-redis/default.nix | 55 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/channels-redis/default.nix
+ .../python-modules/aioredis/default.nix       | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aioredis/default.nix
 
-diff --git a/pkgs/development/python-modules/channels-redis/default.nix b/pkgs/development/python-modules/channels-redis/default.nix
+diff --git a/pkgs/development/python-modules/aioredis/default.nix b/pkgs/development/python-modules/aioredis/default.nix
 new file mode 100644
-index 000000000000..8812e4097ab8
+index 000000000000..7b391a5b42f1
 --- /dev/null
-+++ b/pkgs/development/python-modules/channels-redis/default.nix
-@@ -0,0 +1,55 @@
-+{ stdenv, buildPythonPackage, fetchPypi, pythonOlder
-+, redis, channels, msgpack, aioredis, hiredis, asgiref
-+# , fetchFromGitHub, async_generator, async-timeout, cryptography, pytest, pytest-asyncio
++++ b/pkgs/development/python-modules/aioredis/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, buildPythonPackage, fetchPypi
++, pkgs, async-timeout, hiredis, isPyPy, isPy27
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "channels-redis";
-+  version = "2.4.0";
++  pname = "aioredis";
++  version = "1.2.0";
 +
-+  disabled = pythonOlder "3.6";
++  disabled = isPy27;
 +
 +  src = fetchPypi {
-+    inherit version;
-+    pname = "channels_redis";
-+    sha256 = "1g4izdf8237pwxn85bv5igc2bajrvck1p2a7q448qmjfznrbrk5p";
++    inherit pname version;
++    sha256 = "06i53xpz4x6qrmdxqwvkpd17lbgmwfq20v0jrwc73f5y57kjpml4";
 +  };
 +
-+  buildInputs = [ redis hiredis ];
++  propagatedBuildInputs = [
++    async-timeout
++  ] ++ stdenv.lib.optional (!isPyPy) hiredis;
 +
-+  propagatedBuildInputs = [ channels msgpack aioredis asgiref ];
-+
-+  # Fetch from github (no tests files on pypi)
-+  # src = fetchFromGitHub {
-+  #   rev = version;
-+  #   owner = "django";
-+  #   repo = "channels_redis";
-+  #   sha256 = "05niaqjv790mnrvca26kbnvb50fgnk2zh0k4np60cn6ilp4nl0kc";
-+  # };
-+  #
-+  # checkInputs = [
-+  #   async_generator
-+  #   async-timeout
-+  #   cryptography
-+  #   pytest
-+  #   pytest-asyncio
-+  # ];
-+  # 
-+  # # Fails with : ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 6379)
-+  # # (even with a local redis instance running)
-+  # checkPhase = ''
-+  #   pytest -p no:django tests/
-+  # '';
-+
-+  postPatch = ''
-+    sed -i "s/msgpack~=0.6.0/msgpack/" setup.py
-+    sed -i "s/aioredis~=1.0/aioredis/" setup.py
-+  '';
++  # Wants to run redis-server, hardcoded FHS paths, too much trouble.
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/django/channels_redis/;
-+    description = "Redis-backed ASGI channel layer implementation";
-+    license = licenses.bsd3;
++    description = "Asyncio (PEP 3156) Redis client library";
++    homepage = https://github.com/aio-libs/aioredis;
++    license = licenses.mit;
 +    maintainers = with maintainers; [ mmai ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2d6b3c537e22..36892d60d302 100644
+index 36892d60d302..e1e6a62d2062 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -471,6 +471,8 @@ in {
+@@ -163,6 +163,8 @@ in {
  
-   chalice = callPackage ../development/python-modules/chalice { };
+   aioamqp = callPackage ../development/python-modules/aioamqp { };
  
-+  channels-redis = callPackage ../development/python-modules/channels-redis { };
++  aioredis = callPackage ../development/python-modules/aioredis { };
 +
-   cleo = callPackage ../development/python-modules/cleo { };
+   ansicolor = callPackage ../development/python-modules/ansicolor { };
  
-   clikit = callPackage ../development/python-modules/clikit { };
+   ansi2html = callPackage ../development/python-modules/ansi2html { };
