@@ -1,23 +1,35 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Wine series3
-Date: Wed, 16 Oct 2019 13:18:29 +0000
-Message-ID: <71216.c542696039@nixpkgs.nixlore.dev>
-In-Reply-To: <71216@nixpkgs.nixlore.dev>
-References: <71216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gxmatcheq-lv2: init at 0.1
+Date: Wed, 16 Oct 2019 13:20:10 +0000
+Message-ID: <71231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71216#issuecomment-542696039
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71231
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What do you mean by keeping it out of nixpkgs?
+###### Motivation for this change
 
-https://github.com/nix-community/NUR is one good option for this
+###### Things done
 
-> We can already choose different "versions" of wine
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Still, we keep with the announced versions from https://www.winehq.org/
+###### Notify maintainers
 
-I'm all for pinning an older version, if it fixes a problem, especially if it doesn't require any separate configuration. A demonstration / documentation of the problem would be really helpful, though, ideally as an automated test.
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71231
+base-commit: 334921ad31539786eb2aaaf71e258f51b9f4acbc
