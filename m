@@ -1,71 +1,73 @@
 From: "Henri Bourcereau" <henri.bourcereau@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/18] pythonPackages.requests-http-signature: init at 0.1.0
-Date: Wed, 16 Oct 2019 21:10:38 +0000
-Message-ID: <71262.patch.704b80fb9ee2@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/18] pythonPackages.django-filter: init at 2.1.0
+Date: Wed, 16 Oct 2019 21:10:39 +0000
+Message-ID: <71262.patch.316402e4e64a@nixpkgs.nixlore.dev>
 In-Reply-To: <71262@nixpkgs.nixlore.dev>
 References: <71262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71262/commits/704b80fb9ee2044b5568963ceb91c819ca627560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71262/commits/316402e4e64a2e793d3a4fc08a207464c0126024
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../requests-http-signature/default.nix       | 32 +++++++++++++++++++
+ .../python-modules/django-filter/default.nix  | 34 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/requests-http-signature/default.nix
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-filter/default.nix
 
-diff --git a/pkgs/development/python-modules/requests-http-signature/default.nix b/pkgs/development/python-modules/requests-http-signature/default.nix
+diff --git a/pkgs/development/python-modules/django-filter/default.nix b/pkgs/development/python-modules/django-filter/default.nix
 new file mode 100644
-index 000000000000..992c54930ca6
+index 000000000000..496ccd268f95
 --- /dev/null
-+++ b/pkgs/development/python-modules/requests-http-signature/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/python-modules/django-filter/default.nix
+@@ -0,0 +1,34 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchFromGitHub
-+, requests
-+, python
++, fetchPypi
++, django
++, djangorestframework, python, mock
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "requests-http-signature";
-+  version = "0.1.0";
++  pname = "django-filter";
++  version = "2.2.0";
 +
-+  # .pem files for tests aren't present on PyPI
-+  src = fetchFromGitHub {
-+    owner = "pyauth";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0y96wsbci296m1rcxx0ybx8r44rdvyb59p1jl27p7rgz7isr3kx1";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "057xiijig8r2nxrd9gj1nki168422rsh8ap5vkbr9zyp1mzvbpn3";
 +  };
 +
-+  propagatedBuildInputs = [ requests ];
++  propagatedBuildInputs = [ django ];
 +
++  # Tests fail (needs the 'crispy_forms' module not packaged on nixos)
++  doCheck = false;
++  checkInputs = [ djangorestframework django mock ];
 +  checkPhase = ''
-+    ${python.interpreter} test/test.py
++    runHook preCheck
++    ${python.interpreter} runtests.py tests
++    runHook postCheck
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "A Requests auth module for HTTP Signature";
-+    homepage = "https://github.com/kislyuk/requests-http-signature";
-+    license = licenses.asl20;
++    description = "Reusable Django application for allowing users to filter querysets dynamically";
++    homepage = "https://pypi.org/project/django-filter/";
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ mmai ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ac79c0a97a3c..429ded4b3c11 100644
+index 429ded4b3c11..dd426da62f3e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4781,6 +4781,8 @@ in {
+@@ -2933,6 +2933,8 @@ in {
  
-   readthedocs-sphinx-ext = callPackage ../development/python-modules/readthedocs-sphinx-ext { };
+   django_extensions = callPackage ../development/python-modules/django-extensions { };
  
-+  requests-http-signature = callPackage ../development/python-modules/requests-http-signature { };
++  django-filter = callPackage ../development/python-modules/django-filter { };
 +
-   resampy = callPackage ../development/python-modules/resampy { };
+   django-gravatar2 = callPackage ../development/python-modules/django-gravatar2 { };
  
-   restructuredtext_lint = callPackage ../development/python-modules/restructuredtext_lint { };
+   django_guardian = callPackage ../development/python-modules/django_guardian { };
