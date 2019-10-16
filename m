@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get qt512.x86_64-darwin (and qt513.x86_64-darwin)
-Date: Sun, 06 Oct 2019 23:30:26 +0000
-Message-ID: <63528.reopened.1570404626@nixpkgs.nixlore.dev>
-In-Reply-To: <63528@nixpkgs.nixlore.dev>
-References: <63528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Deprecate types.loaOf
+Date: Wed, 16 Oct 2019 20:03:24 +0000
+Message-ID: <63103.c542868443@nixpkgs.nixlore.dev>
+In-Reply-To: <63103@nixpkgs.nixlore.dev>
+References: <63103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63528
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63103#issuecomment-542868443
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@rnhmjoj at this point you're just looking for people to review and test this to find any bugs that creep up?
