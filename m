@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.hcloud: 1.6.1 -> 1.6.2
-Date: Wed, 16 Oct 2019 04:35:01 +0000
-Message-ID: <71202.r302317144@nixpkgs.nixlore.dev>
-In-Reply-To: <71202@nixpkgs.nixlore.dev>
-References: <71202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.onnx: init at version 1.6.0
+Date: Wed, 16 Oct 2019 04:48:53 +0000
+Message-ID: <71211.r302319755@nixpkgs.nixlore.dev>
+In-Reply-To: <71211@nixpkgs.nixlore.dev>
+References: <71211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71202#pullrequestreview-302317144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71211#pullrequestreview-302319755
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,6 +23,21 @@ leaf package
 https://github.com/NixOS/nixpkgs/pull/71202
 2 package were build:
 python27Packages.hcloud python37Packages.hcloud
+```
+
+only thing is that it seems to install some test utilties which I don't think are too important:
+```
+[nix-shell:/home/jon/.cache/nix-review/pr-71211]$ tree ./results/python27Packages.onnx/bin/
+./results/python27Packages.onnx/bin/
+├── backend-test-tools
+├── check-model
+└── check-node
+```
+you can remove these with:
+```
+  postInstall = ''
+    rm -r $out/bin
+  '';
 ```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
