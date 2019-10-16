@@ -1,89 +1,63 @@
 From: "Melanie Sigl" <melanie.sigl@fau.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.confuse: init at 1.0.0
-Date: Wed, 16 Oct 2019 21:12:11 +0000
-Message-ID: <71263.patch.53ebe031dcf2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.nose-show-skipped: init at 0.1
+Date: Wed, 16 Oct 2019 21:12:12 +0000
+Message-ID: <71263.patch.879c198a5bbf@nixpkgs.nixlore.dev>
 In-Reply-To: <71263@nixpkgs.nixlore.dev>
 References: <71263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71263/commits/53ebe031dcf2bc14b607337043e172c0ffca4124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71263/commits/879c198a5bbf00f1bdcbf5389d429ab1b40a17e0
 X-GitHub-Login: melsigl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Jon <jonringer@users.noreply.github.com>
 ---
- .../python-modules/confuse/default.nix        | 49 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/confuse/default.nix
+ .../nose-show-skipped/default.nix             | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/nose-show-skipped/default.nix
 
-diff --git a/pkgs/development/python-modules/confuse/default.nix b/pkgs/development/python-modules/confuse/default.nix
+diff --git a/pkgs/development/python-modules/nose-show-skipped/default.nix b/pkgs/development/python-modules/nose-show-skipped/default.nix
 new file mode 100644
-index 000000000000..a59999f57a22
+index 000000000000..b0ca15b79834
 --- /dev/null
-+++ b/pkgs/development/python-modules/confuse/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/nose-show-skipped/default.nix
+@@ -0,0 +1,24 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
-+, pyyaml
-+, coverage
++, fetchPypi
 +, nose
-+, nose-show-skipped
-+, flake8
-+, flake8-future-import
-+, pep8-naming
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "confuse";
-+  version = "1.0.0";
++  pname = "nose-show-skipped";
++  version = "0.1";
 +
-+  # use fetchFromGitHub instead of fetchPypi because
-+  # "test/__init__.py" is missing in MANIFEST.in
-+  src = fetchFromGitHub {
-+    owner = "beetbox";
-+    repo = pname;
-+    rev = "1619d3ac33d2959cd5f4aa9ad725935b790ad12f";
-+    sha256 = "0my2f97da6d1l9xjg3i493xhngrx3d2n8i0hbb2la6d37i7kj5l2";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "a202f9c4b35107e9e1d6d8438eff4a930cb31a7e17517a69b319448f136815ce";
 +  };
 +
-+  propagatedBuildInputs = [ pyyaml ];
-+
-+  checkInputs = [
-+    pyyaml
-+    coverage
-+    nose
-+    nose-show-skipped
-+    flake8
-+    flake8-future-import
-+    pep8-naming
-+  ];
-+
-+  checkPhase = ''
-+  nosetests --with-coverage
-+  nosetests
-+  '';
++  propagatedBuildInputs = [ nose ];
 +
 +  meta = with lib; {
-+    description = "Painless YAML config files for Python";
-+    homepage = "https://github.com/beetbox/confuse";
++    description = "A nose plugin to show skipped tests and their messages";
++    homepage = "https://github.com/cpcloud/nose-show-skipped";
 +    maintainers = with maintainers; [ melsigl ];
-+    license = licenses.mit;
++    license = licenses.bsd3;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1cae92a2c2fe..fbca9db16bc3 100644
+index fbca9db16bc3..7c41a631b59d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1891,6 +1891,8 @@ in {
+@@ -3999,6 +3999,8 @@ in {
  
-   kafka-python = callPackage ../development/python-modules/kafka-python {};
+   nose-randomly = callPackage ../development/python-modules/nose-randomly { };
  
-+  confuse = callPackage ../development/python-modules/confuse {};
++  nose-show-skipped = callPackage ../development/python-modules/nose-show-skipped { };
 +
-   construct = callPackage ../development/python-modules/construct {};
+   nose2 = callPackage ../development/python-modules/nose2 { };
  
-   consul = callPackage ../development/python-modules/consul { };
+   nose-cover3 = callPackage ../development/python-modules/nose-cover3 { };
