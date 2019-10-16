@@ -1,45 +1,35 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "shreyanshk" <shreyanshk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: zathura: cannot open links
-Date: Wed, 16 Oct 2019 20:31:05 +0000
-Message-ID: <71249@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] anydesk: fix icons
+Date: Wed, 16 Oct 2019 20:36:55 +0000
+Message-ID: <71250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71249
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71250
+X-GitHub-Login: shreyanshk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-After my last nixos update (I'm on nixos-unstable) I cannot open hyperlinks anymore with zathura, I get this error on the console: 
-```
-xdg-open: no method available for opening 'http://www.amazon.com/'
-```
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Open a pdf with an hyperlink, e.g.: https://www.southcentralric.org/Downloads/Dos%20and%20Donts%20of%20ADA%20Compliant%20Hyperlinks.pdf
-2. Try to open the link (press `f` and then `1`)
-3. Nothing happens and there are some errors on the console
+###### Things done
 
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
+###### Notify maintainers
 
-**Additional context**
-Some months ago, I fixed the same issue on this PR:
-https://github.com/NixOS/nixpkgs/pull/57291
-but this time looks like the issue is cause for other reason and I don't know how to fix it
-
-**Metadata**
-Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.78, NixOS, 20.03.git.94500c9 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.1`
- - channels(root): `"nixos-16.09.1787.e1874d0"`
- - nixpkgs: `/etc/nixos/nixpkgs`
-```
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/71249
+GitHub: https://github.com/NixOS/nixpkgs/pull/71250
+base-commit: b02ae8e22c7ba341648fd3ed1a8ff7661c211025
