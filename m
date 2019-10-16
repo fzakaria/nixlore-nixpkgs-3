@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] python: imutils: 0.5.2 -> 0.5.3
-Date: Wed, 16 Oct 2019 10:17:59 +0000
-Message-ID: <71222.patch.d3c53cea4c73@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] python: ipykernel: 4.10.0 -> 4.10.1
+Date: Wed, 16 Oct 2019 10:18:00 +0000
+Message-ID: <71222.patch.647fc0c164c9@nixpkgs.nixlore.dev>
 In-Reply-To: <71222@nixpkgs.nixlore.dev>
 References: <71222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71222/commits/d3c53cea4c735e87d1ea511b4724b18aaeced4be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71222/commits/647fc0c164c9df9e4b499e662b24ba0ca4a2f0f2
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/imutils/default.nix | 4 ++--
+ pkgs/development/python-modules/ipykernel/4.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/imutils/default.nix b/pkgs/development/python-modules/imutils/default.nix
-index c5530d7c1d09..45e795cd616c 100644
---- a/pkgs/development/python-modules/imutils/default.nix
-+++ b/pkgs/development/python-modules/imutils/default.nix
-@@ -5,12 +5,12 @@
- }:
+diff --git a/pkgs/development/python-modules/ipykernel/4.nix b/pkgs/development/python-modules/ipykernel/4.nix
+index 49dfbf6ad8ec..9ef4a96366d5 100644
+--- a/pkgs/development/python-modules/ipykernel/4.nix
++++ b/pkgs/development/python-modules/ipykernel/4.nix
+@@ -13,11 +13,11 @@
  
  buildPythonPackage rec {
--  version = "0.5.2";
-+  version = "0.5.3";
-   pname = "imutils";
+   pname = "ipykernel";
+-  version = "4.10.0";
++  version = "4.10.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1d2bdf373e3e6cfbdc113d4e91547d3add3774d8722c8d4f225fa39586fb8076";
-+    sha256 = "857af6169d90e4a0a814130b9b107f5d611150ce440107e1c1233521c6fb1e2b";
+-    sha256 = "699103c8e64886e3ec7053f2a6aa83bb90426063526f63a818732ff385202bad";
++    sha256 = "eeb74b2bcfe0ced5a7900361f98fa1171288aa47ed4b522efe5acb167c6cf5fb";
    };
  
-   propagatedBuildInputs = [ opencv3 ];
+   checkInputs = [ nose ] ++ lib.optional isPy27 mock;
