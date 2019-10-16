@@ -1,40 +1,42 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] polkit: drop obsolete comments, whitespace
-Date: Wed, 16 Oct 2019 09:18:57 +0000
-Message-ID: <71221.patch.e570377f52c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] qt5.qtbase: Build all QPA backends by default
+Date: Wed, 16 Oct 2019 09:18:58 +0000
+Message-ID: <71221.patch.5ade6ec79ef9@nixpkgs.nixlore.dev>
 In-Reply-To: <71221@nixpkgs.nixlore.dev>
 References: <71221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71221/commits/e570377f52c91eb02e676c0f052dd07012808e56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71221/commits/5ade6ec79ef9af8ee5901f65394cb55f9ec74ddc
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/polkit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/qt-5/modules/qtbase.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/polkit/default.nix b/pkgs/development/libraries/polkit/default.nix
-index d9003d80750e..a04e67e0fd14 100644
---- a/pkgs/development/libraries/polkit/default.nix
-+++ b/pkgs/development/libraries/polkit/default.nix
-@@ -9,7 +9,7 @@
- let
+diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
+index 3a0c9085f540..d1ec209c95d0 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtbase.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtbase.nix
+@@ -221,7 +221,6 @@ stdenv.mkDerivation {
+   # To prevent these failures, we need to override PostgreSQL detection.
+   PSQL_LIBS = lib.optionalString (postgresql != null) "-L${postgresql.lib}/lib -lpq";
  
-   system = "/run/current-system/sw";
--  setuid = "/run/wrappers/bin"; #TODO: from <nixos> config.security.wrapperDir;
-+  setuid = "/run/wrappers/bin";
+-  # -no-eglfs, -no-directfb, -no-linuxfb and -no-kms because of the current minimalist mesa
+   # TODO Remove obsolete and useless flags once the build will be totally mastered
+   configureFlags =
+     [
+@@ -328,11 +327,6 @@ stdenv.mkDerivation {
  
- in
+           "-libinput"
  
-@@ -85,7 +85,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   inherit doCheck;
--  checkInputs = [dbus];
-+  checkInputs = [ dbus ];
-   checkPhase = ''
-     # tests need access to the system bus
-     dbus-run-session --config-file=${./system_bus.conf} -- sh -c 'DBUS_SYSTEM_BUS_ADDRESS=$DBUS_SESSION_BUS_ADDRESS make check'
+-          "-no-eglfs"
+-          "-no-gbm"
+-          "-no-kms"
+-          "-no-linuxfb"
+-
+           ''-${lib.optionalString (cups == null) "no-"}cups''
+           "-dbus-linked"
+           "-glib"
