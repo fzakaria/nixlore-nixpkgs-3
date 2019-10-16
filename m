@@ -1,33 +1,36 @@
-From: "danderson" <danderson@users.noreply.github.com>
+From: "David Anderson" <dave@natulte.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [19.09] nixos/pppd: init
-Date: Wed, 16 Oct 2019 23:43:54 +0000
-Message-ID: <71271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: add danderson
+Date: Wed, 16 Oct 2019 23:43:55 +0000
+Message-ID: <71271.patch.e7536956eebe@nixpkgs.nixlore.dev>
+In-Reply-To: <71271@nixpkgs.nixlore.dev>
+References: <71271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71271/commits/e7536956eebe505c64366c6043e63d3ec2c5434a
 X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is a backport of a standalone service module, which is disabled by default. It enables people who need PPP connections (i.e. me :) ) to use NixOS 19.09 as a router.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit c5c5baf5afbdc648bdf5beb67ec9acb5fcf9068b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71271
-base-commit: cc52180b3f8060cd41e981be79f1bada8fe536f6
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a5b7ce5eaa47..ad56c78e11a2 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1427,6 +1427,12 @@
+     githubId = 245394;
+     name = "Hannu Hartikainen";
+   };
++  danderson = {
++    email = "dave@natulte.net";
++    github = "danderson";
++    githubId = 1918;
++    name = "David Anderson";
++  };
+   danharaj = {
+     email = "dan@obsidian.systems";
+     github = "danharaj";
