@@ -1,46 +1,41 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.09] bepasty: add setuptools
-Date: Wed, 16 Oct 2019 14:11:38 +0000
-Message-ID: <71218.c542720982@nixpkgs.nixlore.dev>
-In-Reply-To: <71218@nixpkgs.nixlore.dev>
-References: <71218@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vcv-rack: Fix broken glfw fork issue
+Date: Wed, 16 Oct 2019 14:11:49 +0000
+Message-ID: <71233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71218#issuecomment-542720982
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71233
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I enable the service I get this error during startup
-```
-Oct 16 14:03:19 prism systemd[1]: Started Bepasty Server paste.krebsco.de.
-Oct 16 14:03:19 prism gunicorn[1317]: Traceback (most recent call last):
-Oct 16 14:03:19 prism gunicorn[1317]:   File "/nix/store/yqfr2j1ajcknvmxsbnvk93mas2764832-python2.7-gunicorn-19.9.0/bin/.gunicorn-wrapped", line 7, in <module>
-Oct 16 14:03:19 prism gunicorn[1317]:     from gunicorn.app.wsgiapp import run
-Oct 16 14:03:19 prism gunicorn[1317]:   File "/nix/store/yqfr2j1ajcknvmxsbnvk93mas2764832-python2.7-gunicorn-19.9.0/lib/python2.7/site-packages/gunicorn/app/wsgiapp.py", line 9, in <modul>
-Oct 16 14:03:19 prism gunicorn[1317]:     from gunicorn.app.base import Application
-Oct 16 14:03:19 prism gunicorn[1317]:   File "/nix/store/yqfr2j1ajcknvmxsbnvk93mas2764832-python2.7-gunicorn-19.9.0/lib/python2.7/site-packages/gunicorn/app/base.py", line 12, in <module>
-Oct 16 14:03:19 prism gunicorn[1317]:     from gunicorn import util
-Oct 16 14:03:19 prism gunicorn[1317]:   File "/nix/store/yqfr2j1ajcknvmxsbnvk93mas2764832-python2.7-gunicorn-19.9.0/lib/python2.7/site-packages/gunicorn/util.py", line 12, in <module>
-Oct 16 14:03:19 prism gunicorn[1317]:     import pkg_resources
-Oct 16 14:03:19 prism gunicorn[1317]: ImportError: No module named pkg_resources
-Oct 16 14:03:19 prism systemd[1]: bepasty-server-paste.krebsco.de.service: Main process exited, code=exited, status=1/FAILURE
-```
-also putting it in buildInputs yields the same result
+###### Motivation for this change
 
-also happening with python3
-```
-Oct 16 14:29:13 prism systemd[1]: Started Bepasty Server paste.krebsco.de.
-Oct 16 14:29:13 prism gunicorn[27850]: Traceback (most recent call last):
-Oct 16 14:29:13 prism gunicorn[27850]:   File "/nix/store/zg8xn39hkinhb4k7xqn4k9rix6s9rapn-python3.7-gunicorn-19.9.0/bin/.gunicorn-wrapped", line 7, in <module>
-Oct 16 14:29:13 prism gunicorn[27850]:     from gunicorn.app.wsgiapp import run
-Oct 16 14:29:13 prism gunicorn[27850]:   File "/nix/store/zg8xn39hkinhb4k7xqn4k9rix6s9rapn-python3.7-gunicorn-19.9.0/lib/python3.7/site-packages/gunicorn/app/wsgiapp.py", line 9, in <module>
-Oct 16 14:29:13 prism gunicorn[27850]:     from gunicorn.app.base import Application
-Oct 16 14:29:13 prism gunicorn[27850]:   File "/nix/store/zg8xn39hkinhb4k7xqn4k9rix6s9rapn-python3.7-gunicorn-19.9.0/lib/python3.7/site-packages/gunicorn/app/base.py", line 12, in <module>
-Oct 16 14:29:13 prism gunicorn[27850]:     from gunicorn import util
-Oct 16 14:29:13 prism gunicorn[27850]:   File "/nix/store/zg8xn39hkinhb4k7xqn4k9rix6s9rapn-python3.7-gunicorn-19.9.0/lib/python3.7/site-packages/gunicorn/util.py", line 12, in <module>
-Oct 16 14:29:13 prism gunicorn[27850]:     import pkg_resources
-Oct 16 14:29:13 prism gunicorn[27850]: ModuleNotFoundError: No module named 'pkg_resources'
-Oct 16 14:29:13 prism systemd[1]: bepasty-server-paste.krebsco.de.service: Main process exited, code=exited, status=1/FAILURE
-```
+The commit we previously used of the glfw fork for Rack disappeared. See https://github.com/NixOS/nixpkgs/issues/71189
+
+It looks like it is easier to patch out that function call, as it isn't needed on Linux. But we still need a newer version of glfw.
+
+Needs backport to 19.09, as Rack is broken there as well.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71233
+base-commit: de5f29336564ee55d117ea03f262784c62486520
