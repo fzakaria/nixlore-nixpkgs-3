@@ -1,20 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Split pinentry flavors and enable udisks2 on install media again
-Date: Wed, 16 Oct 2019 17:49:43 +0000
-Message-ID: <71095.c542816657@nixpkgs.nixlore.dev>
-In-Reply-To: <71095@nixpkgs.nixlore.dev>
-References: <71095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-blackbox-exporter: coercing cfg to path
+Date: Wed, 16 Oct 2019 17:50:45 +0000
+Message-ID: <71243.c542817118@nixpkgs.nixlore.dev>
+In-Reply-To: <71243@nixpkgs.nixlore.dev>
+References: <71243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71095#issuecomment-542816657
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71243#issuecomment-542817118
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-eval issue
-```
-anonymous function at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/eval-1-lassulus.ewr1.nix.ci/pkgs/tools/security/pinentry/default.nix:1:1 called with unexpected argument 'qt5', at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/eval-1-lassulus.ewr1.nix.ci/lib/customisation.nix:69:12
-```
+I'd like to add, that I'm a bit torn about this workaround, as it's not overly idiomatic and it might not be obvious to the user that the file that is actually being run against is a copy in the store. 
 
-That's in `all-packages.nix`. And don't we use `libsForQt5.callPackage` so we don't get mismatch qt versions?
+This could also lead to confusion when modifying the original out-of-store config file and restarting the service manually. Maybe there is some nifty way to get symlinks added to the sandbox that I'm not aware of yet.
+
+So maybe just throwing a meaningful error at the user is more straightforward overall.
