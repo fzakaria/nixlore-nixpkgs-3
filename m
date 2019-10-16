@@ -1,35 +1,19 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: freeoffice: unable to unlock
-Date: Wed, 16 Oct 2019 11:58:32 +0000
-Message-ID: <71228@nixpkgs.nixlore.dev>
+Subject: Re: CMake can't find gdkconfig.h and glibconfig.h
+Date: Wed, 16 Oct 2019 12:04:22 +0000
+Message-ID: <71091.c542667203@nixpkgs.nixlore.dev>
+In-Reply-To: <71091@nixpkgs.nixlore.dev>
+References: <71091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71228
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71091#issuecomment-542667203
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+@vvs- fixing `FindGTK2` in cmake would surely remove a lot of these usages.
 
-When `freeoffice` is run it asks to unlock the software, but the unlocking fails, as can be seen in the screenshots.
+I quickly skimmed cmake, seems these hardcoded paths are in `Modules/FindGTK2.cmake`. We can't hardcode gtk paths in there, as this would pull in a runtime dependency on gtk.
 
-cc @danieldk 
-
-**Screenshots**
-![unlock1](https://user-images.githubusercontent.com/1217934/66917874-97d6b480-eff4-11e9-8a58-b93a028fc871.png)
-
-![unlock2](https://user-images.githubusercontent.com/1217934/66917063-061a7780-eff3-11e9-8602-8bad94614d4f.png)
-
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.3.5, NixOS, 20.03pre196725.94500c93dc2 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.1`
- - channels(root): `"nixos-20.03pre196836.1c40ee6fc44"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/71228
+What we could do, would be replacing these calls by some `find_package(PkgConfig REQUIRED)` and `pkg_check_modules(…)` calls - but as @jtojnar mentioned, it probably isn't that pleasant to work through this…
