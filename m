@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elm.elmPackages: Cleanup code
-Date: Wed, 16 Oct 2019 09:07:30 +0000
-Message-ID: <70011.merged.1571216850@nixpkgs.nixlore.dev>
-In-Reply-To: <70011@nixpkgs.nixlore.dev>
-References: <70011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-client: 2.5.3 -> 2.6.0
+Date: Wed, 16 Oct 2019 16:50:53 +0000
+Message-ID: <69743.c542793312@nixpkgs.nixlore.dev>
+In-Reply-To: <69743@nixpkgs.nixlore.dev>
+References: <69743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70011
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69743#issuecomment-542793312
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2c13034fb158bc8d72d42a817f8370ab3940156.
+I lost my own instance during a nixpkgs update, I've registered to qcloud which worked yesterday but today, it shows "user disabled" when I try to login (in a browser). Otherwise the client builds and seems to run fine, I just couldn't test everything yet.
