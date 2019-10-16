@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] python: impacket: 0.9.15 -> 0.9.20
-Date: Wed, 16 Oct 2019 10:17:58 +0000
-Message-ID: <71222.patch.597a78d8cdb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] python: imutils: 0.5.2 -> 0.5.3
+Date: Wed, 16 Oct 2019 10:17:59 +0000
+Message-ID: <71222.patch.d3c53cea4c73@nixpkgs.nixlore.dev>
 In-Reply-To: <71222@nixpkgs.nixlore.dev>
 References: <71222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71222/commits/597a78d8cdb0d41ee5f4141f25dc499194a01817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71222/commits/d3c53cea4c735e87d1ea511b4724b18aaeced4be
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/impacket/default.nix | 4 ++--
+ pkgs/development/python-modules/imutils/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/impacket/default.nix b/pkgs/development/python-modules/impacket/default.nix
-index e4e14cf7bbf8..1d71b15137c7 100644
---- a/pkgs/development/python-modules/impacket/default.nix
-+++ b/pkgs/development/python-modules/impacket/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/imutils/default.nix b/pkgs/development/python-modules/imutils/default.nix
+index c5530d7c1d09..45e795cd616c 100644
+--- a/pkgs/development/python-modules/imutils/default.nix
++++ b/pkgs/development/python-modules/imutils/default.nix
+@@ -5,12 +5,12 @@
+ }:
  
  buildPythonPackage rec {
-   pname = "impacket";
--  version = "0.9.15";
-+  version = "0.9.20";
+-  version = "0.5.2";
++  version = "0.5.3";
+   pname = "imutils";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1sq1698g7wqj731h24f7gr4lc0fz0mxrqv6mm3j4hm2j6h3rrbr6";
-+    sha256 = "43ebdb62e179113a55ccd4297316532582be71857b85d85ba187cd6146757397";
+-    sha256 = "1d2bdf373e3e6cfbdc113d4e91547d3add3774d8722c8d4f225fa39586fb8076";
++    sha256 = "857af6169d90e4a0a814130b9b107f5d611150ce440107e1c1233521c6fb1e2b";
    };
  
-   disabled = isPy3k;
+   propagatedBuildInputs = [ opencv3 ];
