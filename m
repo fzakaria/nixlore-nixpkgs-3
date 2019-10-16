@@ -1,40 +1,36 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Tad Fisher" <tadfisher@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] mesa: 19.2.0 -> 19.2.1
-Date: Wed, 16 Oct 2019 09:19:26 +0000
-Message-ID: <71221.patch.f22e7f5de004@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] SDL2: patch build with mesa 19.2
+Date: Wed, 16 Oct 2019 09:19:27 +0000
+Message-ID: <71221.patch.c0c69261dfdf@nixpkgs.nixlore.dev>
 In-Reply-To: <71221@nixpkgs.nixlore.dev>
 References: <71221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71221/commits/f22e7f5de004195fb1398ab9605bfc93a7aa6412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71221/commits/c0c69261dfdfe581f880d4eb3fd0f3aad7ce0715
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/mesa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/SDL2/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index 464233e51a63..69360439c76f 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -27,7 +27,7 @@
- with stdenv.lib;
+diff --git a/pkgs/development/libraries/SDL2/default.nix b/pkgs/development/libraries/SDL2/default.nix
+index 37e38e03b8cf..8fe6bbe61130 100644
+--- a/pkgs/development/libraries/SDL2/default.nix
++++ b/pkgs/development/libraries/SDL2/default.nix
+@@ -36,6 +36,13 @@ stdenv.mkDerivation rec {
  
- let
--  version = "19.2.0";
-+  version = "19.2.1";
-   branch  = head (splitString "." version);
- in
+   patches = [ ./find-headers.patch ];
  
-@@ -42,7 +42,7 @@ stdenv.mkDerivation {
-       "ftp://ftp.freedesktop.org/pub/mesa/older-versions/${branch}.x/${version}/mesa-${version}.tar.xz"
-       "https://mesa.freedesktop.org/archive/mesa-${version}.tar.xz"
-     ];
--    sha256 = "0al5235xrsv5walyavn192mg4n4g1rykgxqg2qqn918gl2iclq5h";
-+    sha256 = "4cc53ca1a8d12c6ff0e5ea44a5213c05c88447ab50d7e28bb350cd29199f01e9";
-   };
++  # Fix with mesa 19.2: https://bugzilla.libsdl.org/show_bug.cgi?id=4797
++  postPatch = ''
++    substituteInPlace include/SDL_opengl_glext.h \
++      --replace "typedef ptrdiff_t GLsizeiptr;" "typedef signed long int khronos_ssize_t; typedef khronos_ssize_t GLsizeiptr;" \
++      --replace "typedef ptrdiff_t GLintptr;" "typedef signed long int khronos_intptr_t; typedef khronos_intptr_t GLintptr;"
++  '';
++
+   nativeBuildInputs = [ pkgconfig ];
  
-   prePatch = "patchShebangs .";
+   propagatedBuildInputs = dlopenPropagatedBuildInputs;
