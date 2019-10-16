@@ -1,27 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Split pinentry flavors and enable udisks2 on install media again
-Date: Wed, 16 Oct 2019 17:30:49 +0000
-Message-ID: <71095.rc335611523@nixpkgs.nixlore.dev>
-In-Reply-To: <71095.rc335608267@nixpkgs.nixlore.dev>
-References: <71095@nixpkgs.nixlore.dev> <71095.rc335608267@nixpkgs.nixlore.dev>
+Subject: Re: GitLab backups fail
+Date: Wed, 16 Oct 2019 17:35:55 +0000
+Message-ID: <71124.c542810840@nixpkgs.nixlore.dev>
+In-Reply-To: <71124@nixpkgs.nixlore.dev>
+References: <71124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71095#discussion_r335611523
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71124#issuecomment-542810840
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
-> @@ -85,7 +85,14 @@
-> [...]
-> +    <para>
-> +      GnuPG is now built without support for a graphical passphrase entry
-> +      by default. Please enable the <literal>gpg-agent</literal> user service
-> +      via the NixOS option <literal>programs.gnupg.agent.enable</literal>.
-> +      Note that upstream recommends using <literal>gpg-agent</literal> and
-> +      will spawn a <literal>gpg-agent</literal> on the first invocation of
-> +      GnuPG anyway.
-> +    </para>
-
-Correct, I meant as a change in the ISO's
+@petabyteboy Maybe there's something left over in the `/var/gitlab/state/config` directory that should be cleaned up? If you still have the broken state available, could you try removing only the `config` directory and see if that fixes the problem?
