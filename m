@@ -1,16 +1,36 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-with-extensions: fix insiders build
-Date: Wed, 16 Oct 2019 21:05:52 +0000
-Message-ID: <71251.c542891622@nixpkgs.nixlore.dev>
-In-Reply-To: <71251@nixpkgs.nixlore.dev>
-References: <71251@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/18] Merge funkwhale python packages
+Date: Wed, 16 Oct 2019 21:10:33 +0000
+Message-ID: <71262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71251#issuecomment-542891622
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71262
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-<s>Strange. Have you tried with the current Insiders build, and made sure you're actually passing extensions? It's not immediately obvious to me why others wouldn't hit this except for a lack of trying it.</s>
-The issue probably lies with not overriding the vscode passed to the extensions' derivations as well, the necessity of which is not very obvious. I don't tend to use overlays, which is why that was an issue for me.
+###### Motivation for this change
+No review needed, just for eval.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71262
+base-commit: 8f118b1fa30092f6de4ad8546c7b8b10832a714c
