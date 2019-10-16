@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] python: pathos: 0.2.3 -> 0.2.5
-Date: Wed, 16 Oct 2019 10:18:32 +0000
-Message-ID: <71222.patch.4b2b817cd47e@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] python: pdftotext: 2.1.1 -> 2.1.2
+Date: Wed, 16 Oct 2019 10:18:33 +0000
+Message-ID: <71222.patch.2cc6d0f1fc8e@nixpkgs.nixlore.dev>
 In-Reply-To: <71222@nixpkgs.nixlore.dev>
 References: <71222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71222/commits/4b2b817cd47ec616040a6715893f15d178240216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71222/commits/2cc6d0f1fc8e8902d5b6fd5f636e1455459de3d3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pathos/default.nix | 4 ++--
+ pkgs/development/python-modules/pdftotext/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pathos/default.nix b/pkgs/development/python-modules/pathos/default.nix
-index 814854596e9d..b121176c31bc 100644
---- a/pkgs/development/python-modules/pathos/default.nix
-+++ b/pkgs/development/python-modules/pathos/default.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/development/python-modules/pdftotext/default.nix b/pkgs/development/python-modules/pdftotext/default.nix
+index 6c3b1c0cb925..0a2427283f46 100644
+--- a/pkgs/development/python-modules/pdftotext/default.nix
++++ b/pkgs/development/python-modules/pdftotext/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "pathos";
--  version = "0.2.3";
-+  version = "0.2.5";
+   pname = "pdftotext";
+-  version = "2.1.1";
++  version = "2.1.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "954c5b0a8b257c375e35d311c65fa62a210a3d65269195557de38418ac9f61f9";
-+    sha256 = "21ae2cb1d5a76dcf57d5fe93ae8719c7339f467e246163650c08ccf35b87c846";
+-    sha256 = "1jwc2zpss0983wqqi0kpichasljsxar9c4ma8vycn8maw3pi3bg3";
++    sha256 = "c8bdc47b08baa17b8e03ba1f960fc6335b183d2644eaf7300e088516758a6090";
    };
  
-   propagatedBuildInputs = [ dill pox ppft multiprocess ];
+   buildInputs = [ poppler ];
