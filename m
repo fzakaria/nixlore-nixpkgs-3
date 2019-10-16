@@ -1,68 +1,63 @@
 From: "Henri Bourcereau" <henri.bourcereau@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/18] pythonPackages.unicode-slugify: init at 0.1.3
-Date: Wed, 16 Oct 2019 21:10:40 +0000
-Message-ID: <71262.patch.5417887d7a04@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/18] pythonPackages.persisting-theory: init at 0.2.1
+Date: Wed, 16 Oct 2019 21:10:41 +0000
+Message-ID: <71262.patch.1d88cddcbfb5@nixpkgs.nixlore.dev>
 In-Reply-To: <71262@nixpkgs.nixlore.dev>
 References: <71262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71262/commits/5417887d7a04e853d3f17e86d05ba44ca6a05f3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71262/commits/1d88cddcbfb5fe8010c8ae8f4998941c02856f67
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../unicode-slugify/default.nix               | 29 +++++++++++++++++++
+ .../persisting-theory/default.nix             | 24 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/python-modules/unicode-slugify/default.nix
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/persisting-theory/default.nix
 
-diff --git a/pkgs/development/python-modules/unicode-slugify/default.nix b/pkgs/development/python-modules/unicode-slugify/default.nix
+diff --git a/pkgs/development/python-modules/persisting-theory/default.nix b/pkgs/development/python-modules/persisting-theory/default.nix
 new file mode 100644
-index 000000000000..111ff6278eab
+index 000000000000..3e729c2149ed
 --- /dev/null
-+++ b/pkgs/development/python-modules/unicode-slugify/default.nix
-@@ -0,0 +1,29 @@
-+{ stdenv
-+, buildPythonPackage
-+, fetchPypi
++++ b/pkgs/development/python-modules/persisting-theory/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, buildPythonPackage, fetchPypi
 +, nose
-+, six
-+, unittest2
-+, unidecode
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "unicode-slugify";
-+  version = "0.1.3";
++  pname = "persisting-theory";
++  version = "0.2.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0l7nphfdq9rgiczbl8n3mra9gx7pxap0xz540pkyz034zbz3mkrl";
++    sha256 = "02hcg7js23yjyw6gwxqzvyv2b1wfjrypk98cfxfgf7s8iz67vzq0";
 +  };
 +
-+  propagatedBuildInputs = [ six unidecode ];
++  checkInputs = [ nose ];
 +
-+  checkInputs = [ nose unittest2 ];
++  checkPhase = "nosetests";
 +
 +  meta = with stdenv.lib; {
-+    description = "Generates unicode slugs";
-+    homepage = "https://pypi.org/project/unicode-slugify/";
++    homepage = https://code.eliotberriot.com/eliotberriot/persisting-theory;
++    description = "Automate data discovering and access inside a list of packages";
 +    license = licenses.bsd3;
 +    maintainers = with maintainers; [ mmai ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dd426da62f3e..a4f00f688699 100644
+index a4f00f688699..4e91373eedc4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5453,6 +5453,8 @@ in {
+@@ -3886,6 +3886,8 @@ in {
  
-   unicodecsv = callPackage ../development/python-modules/unicodecsv { };
+   neuronpy = callPackage ../development/python-modules/neuronpy { };
  
-+  unicode-slugify = callPackage ../development/python-modules/unicode-slugify { };
++  persisting-theory = callPackage ../development/python-modules/persisting-theory { };
 +
-   unidiff = callPackage ../development/python-modules/unidiff { };
+   pint = callPackage ../development/python-modules/pint { };
  
-   units = callPackage ../development/python-modules/units { };
+   pygal = callPackage ../development/python-modules/pygal { };
