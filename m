@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Split pinentry flavors and enable udisks2 on install media again
-Date: Wed, 16 Oct 2019 17:29:35 +0000
-Message-ID: <71095.rc335610898@nixpkgs.nixlore.dev>
+Date: Wed, 16 Oct 2019 17:30:49 +0000
+Message-ID: <71095.rc335611523@nixpkgs.nixlore.dev>
 In-Reply-To: <71095.rc335608267@nixpkgs.nixlore.dev>
 References: <71095@nixpkgs.nixlore.dev> <71095.rc335608267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71095#discussion_r335610898
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71095#discussion_r335611523
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      GnuPG anyway.
 > +    </para>
 
-It's already enabled for most desktop managers automatically. We just didn't enable it in the base installation device profile due to a big closure size.
+Correct, I meant as a change in the ISO's
