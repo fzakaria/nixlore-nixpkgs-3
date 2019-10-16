@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [staging]python3Packages.pytest: 5.1.0 -> 5.2.1
-Date: Wed, 16 Oct 2019 17:09:39 +0000
-Message-ID: <71240.c542800506@nixpkgs.nixlore.dev>
-In-Reply-To: <71240@nixpkgs.nixlore.dev>
-References: <71240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Split pinentry flavors and enable udisks2 on install media again
+Date: Wed, 16 Oct 2019 17:10:38 +0000
+Message-ID: <71095.c542800874@nixpkgs.nixlore.dev>
+In-Reply-To: <71095@nixpkgs.nixlore.dev>
+References: <71095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71240#issuecomment-542800506
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71095#issuecomment-542800874
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-networkx will release a new version any day now so lets ignore that its tests fail on 3.8.
+What tests can we run, can we verify the closure sizes?
+
+I'm also going to check on https://github.com/NixOS/nixpkgs/pull/27468#issuecomment-352144603, not sure what @fpletz meant by "dbus stuff". It could mean there's a particular service we need to enable. It's worth a check in a minimal environment anyway.
