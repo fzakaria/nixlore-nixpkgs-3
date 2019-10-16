@@ -1,16 +1,21 @@
-From: "praduca" <praduca@users.noreply.github.com>
+From: "shmish111" <shmish111@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS hangs on shutdown
-Date: Sat, 12 Oct 2019 20:39:00 +0000
-Message-ID: <44021.c541359684@nixpkgs.nixlore.dev>
-In-Reply-To: <44021@nixpkgs.nixlore.dev>
-References: <44021@nixpkgs.nixlore.dev>
+Subject: Re: Fully static Haskell executables - overview issue
+Date: Wed, 16 Oct 2019 09:59:45 +0000
+Message-ID: <43795.c542626276@nixpkgs.nixlore.dev>
+In-Reply-To: <43795@nixpkgs.nixlore.dev>
+References: <43795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44021#issuecomment-541359684
-X-GitHub-Login: praduca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43795#issuecomment-542626276
+X-GitHub-Login: shmish111
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Today I upgraded my system to 19.09 and installed ubuntu as dual boot... same issue on nixOS, ubuntu reboots... Ubuntu doesn't do it smoothly although. I'm not really sure if Ubuntu is hacking something for this to work or this behaviour is expected...
-Should I open a new bug report or we shoud reopen this one?
+I recently came up against an issue when trying to build a fully static binary (for deployment to AWS Lambda). My executable code was using template haskell and it seems that it's not possible to build a static binary in this case. This is due to the fact that you need to pass `optl=-static` but that GHC needs to build a dynamic library to evaluate the TH code at compile time. My workaround was to hand off the TH code to a library and create a very simple executable that was constructed from 1 file only:
+```haskell
+module Main where
+import qualified Lib
+main = Lib.main
+```
+I had heard rumours that it's possible to get GHC to compile code with TH without building this dynamic library but I couldn't manage it.
