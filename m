@@ -1,93 +1,45 @@
-From: "Melanie Sigl" <melanie.sigl@fau.de>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.phik: init at 0.9.8
-Date: Wed, 16 Oct 2019 20:13:38 +0000
-Message-ID: <71248.patch.e22d5c10edab@nixpkgs.nixlore.dev>
-In-Reply-To: <71248@nixpkgs.nixlore.dev>
-References: <71248@nixpkgs.nixlore.dev>
+Subject: zathura: cannot open links
+Date: Wed, 16 Oct 2019 20:31:05 +0000
+Message-ID: <71249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71248/commits/e22d5c10edabfd0231671e1bc78611c2d7596eff
-X-GitHub-Login: melsigl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71249
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/phik/default.nix           | 54 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/phik/default.nix
+**Describe the bug**
+After my last nixos update (I'm on nixos-unstable) I cannot open hyperlinks anymore with zathura, I get this error on the console: 
+```
+xdg-open: no method available for opening 'http://www.amazon.com/'
+```
 
-diff --git a/pkgs/development/python-modules/phik/default.nix b/pkgs/development/python-modules/phik/default.nix
-new file mode 100644
-index 000000000000..cef6173af3d9
---- /dev/null
-+++ b/pkgs/development/python-modules/phik/default.nix
-@@ -0,0 +1,54 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, isPy3k
-+, pytest
-+, pytest-pylint
-+, nbconvert
-+, jupyter_client
-+, numpy
-+, scipy
-+, pandas
-+, matplotlib
-+, numba
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "phik";
-+  version = "0.9.8";
-+  format = "wheel";
-+  disabled = !isPy3k;
-+
-+  src = fetchPypi {
-+    inherit pname version format;
-+    python = "py3";
-+    sha256 = "c398452c5c1eea153905666b289c6a153712cf3d58811fa41e2bbbd27a65d678";
-+  };
-+
-+  checkInputs = [
-+    pytest
-+    pytest-pylint
-+    nbconvert
-+    jupyter_client
-+  ];
-+
-+  propagatedBuildInputs = [
-+    numpy
-+    scipy
-+    pandas
-+    matplotlib
-+    numba
-+  ];
-+
-+  postInstall = ''
-+  rm -r $out/bin
-+  '';
-+
-+  meta = with lib; {
-+    description = "Phi_K correlation analyzer library";
-+    longDescription = "Phi_K is a new and practical correlation coefficient based on several refinements to Pearson’s hypothesis test of independence of two variables.";
-+    homepage = https://phik.readthedocs.io/en/latest/;
-+    maintainers = with maintainers; [ melsigl ];
-+    license = licenses.asl20;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8de4b638a06d..acfd32442554 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -848,6 +848,8 @@ in {
- 
-   phonopy = callPackage ../development/python-modules/phonopy { };
- 
-+  phik = callPackage ../development/python-modules/phik {};
-+
-   piccata = callPackage ../development/python-modules/piccata {};
- 
-   pims = callPackage ../development/python-modules/pims { };
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Open a pdf with an hyperlink, e.g.: https://www.southcentralric.org/Downloads/Dos%20and%20Donts%20of%20ADA%20Compliant%20Hyperlinks.pdf
+2. Try to open the link (press `f` and then `1`)
+3. Nothing happens and there are some errors on the console
+
+
+
+**Additional context**
+Some months ago, I fixed the same issue on this PR:
+https://github.com/NixOS/nixpkgs/pull/57291
+but this time looks like the issue is cause for other reason and I don't know how to fix it
+
+**Metadata**
+Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.78, NixOS, 20.03.git.94500c9 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.1`
+ - channels(root): `"nixos-16.09.1787.e1874d0"`
+ - nixpkgs: `/etc/nixos/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/71249
