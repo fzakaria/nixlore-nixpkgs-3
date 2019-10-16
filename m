@@ -1,39 +1,61 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] systemd: fix /sbin/modprobe usage in logind, nspawn@ service files
-Date: Wed, 16 Oct 2019 09:19:09 +0000
-Message-ID: <71221.patch.87b46091bf92@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] libpcap: 1.9.0 -> 1.9.1 (security!)
+Date: Wed, 16 Oct 2019 09:19:10 +0000
+Message-ID: <71221.patch.4db088d36ac0@nixpkgs.nixlore.dev>
 In-Reply-To: <71221@nixpkgs.nixlore.dev>
 References: <71221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71221/commits/87b46091bf92f71d0bf63efb041960f8a0d1df68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71221/commits/4db088d36ac05da15348ffd56b3e90c3169d4bba
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/systemd/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+http://www.tcpdump.org/libpcap-changes.txt
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 8c1dd904c3ba..1079d255c640 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -114,7 +114,7 @@ stdenv.mkDerivation {
-     export LC_ALL="en_US.UTF-8";
-     # FIXME: patch this in systemd properly (and send upstream).
-     # already fixed in f00929ad622c978f8ad83590a15a765b4beecac9: (u)mount
--    for i in src/remount-fs/remount-fs.c src/core/mount.c src/core/swap.c src/fsck/fsck.c units/emergency.service.in units/rescue.service.in src/journal/cat.c src/shutdown/shutdown.c src/nspawn/nspawn.c src/shared/generator.c; do
-+    for i in src/remount-fs/remount-fs.c src/core/mount.c src/core/swap.c src/fsck/fsck.c units/emergency.service.in units/rescue.service.in src/journal/cat.c src/shutdown/shutdown.c src/nspawn/nspawn.c src/shared/generator.c units/systemd-logind.service.in units/systemd-nspawn@.service.in; do
-       test -e $i
-       substituteInPlace $i \
-         --replace /usr/bin/getent ${getent}/bin/getent \
-@@ -124,6 +124,7 @@ stdenv.mkDerivation {
-         --replace /bin/echo ${coreutils}/bin/echo \
-         --replace /bin/cat ${coreutils}/bin/cat \
-         --replace /sbin/sulogin ${lib.getBin utillinux}/sbin/sulogin \
-+        --replace /sbin/modprobe ${lib.getBin kmod}/sbin/modprobe \
-         --replace /usr/lib/systemd/systemd-fsck $out/lib/systemd/systemd-fsck \
-         --replace /bin/plymouth /run/current-system/sw/bin/plymouth # To avoid dependency
-     done
+> Five CVE-2019-15161, CVE-2019-15162, CVE-2019-15163, CVE-2019-15164, CVE-2019-15165
+> Fixes for CVE-2018-16301,
+
+Drop the included patch as well.
+---
+ pkgs/development/libraries/libpcap/default.nix | 18 +++++-------------
+ 1 file changed, 5 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/libraries/libpcap/default.nix b/pkgs/development/libraries/libpcap/default.nix
+index f7cbfeab4709..b704878b1644 100644
+--- a/pkgs/development/libraries/libpcap/default.nix
++++ b/pkgs/development/libraries/libpcap/default.nix
+@@ -1,11 +1,12 @@
+-{ stdenv, fetchurl, fetchpatch, flex, bison }:
++{ stdenv, fetchurl, flex, bison }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "libpcap-1.9.0";
++  pname = "libpcap";
++  version = "1.9.1";
+ 
+   src = fetchurl {
+-    url = "https://www.tcpdump.org/release/${name}.tar.gz";
+-    sha256 = "06bhydl4vr4z9c3vahl76f2j96z1fbrcl7wwismgs4sris08inrf";
++    url = "https://www.tcpdump.org/release/${pname}-${version}.tar.gz";
++    sha256 = "153h1378diqyc27jjgz6gg5nxmb4ddk006d9xg69nqavgiikflk3";
+   };
+ 
+   nativeBuildInputs = [ flex bison ];
+@@ -27,15 +28,6 @@ stdenv.mkDerivation rec {
+     substituteInPlace configure --replace " -arch i386" ""
+   '';
+ 
+-  patches = [
+-    # https://github.com/the-tcpdump-group/libpcap/pull/735
+-    (fetchpatch {
+-      name = "add-missing-limits-h-include-pr735.patch";
+-      url = https://github.com/the-tcpdump-group/libpcap/commit/aafa3512b7b742f5e66a5543e41974cc5e7eebfa.patch;
+-      sha256 = "05zb4hx9g24gx07bi02rprk2rn7fdc1ss3249dv5x36qkasnfhvf";
+-    })
+-  ];
+-
+   meta = with stdenv.lib; {
+     homepage = https://www.tcpdump.org;
+     description = "Packet Capture Library";
