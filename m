@@ -1,60 +1,94 @@
 From: "Henri Bourcereau" <henri.bourcereau@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/18] pythonPackages.django-cleanup: init at 4.0.0
-Date: Wed, 16 Oct 2019 21:10:45 +0000
-Message-ID: <71262.patch.80dd6fb33bfa@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/18] pythonPackages.channels-redis: init at 2.4.0
+Date: Wed, 16 Oct 2019 21:10:46 +0000
+Message-ID: <71262.patch.35bf79478790@nixpkgs.nixlore.dev>
 In-Reply-To: <71262@nixpkgs.nixlore.dev>
 References: <71262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71262/commits/80dd6fb33bfa36e03e9fba23883bdd256d574b11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71262/commits/35bf794787902c594ba3c37be119e400d85a9b58
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/django-cleanup/default.nix | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-cleanup/default.nix
+ .../python-modules/channels-redis/default.nix | 55 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/channels-redis/default.nix
 
-diff --git a/pkgs/development/python-modules/django-cleanup/default.nix b/pkgs/development/python-modules/django-cleanup/default.nix
+diff --git a/pkgs/development/python-modules/channels-redis/default.nix b/pkgs/development/python-modules/channels-redis/default.nix
 new file mode 100644
-index 000000000000..6484fb8c5551
+index 000000000000..8812e4097ab8
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-cleanup/default.nix
-@@ -0,0 +1,21 @@
-+{ stdenv, buildPythonPackage, fetchPypi, django
-+, redis, async-timeout, hiredis
++++ b/pkgs/development/python-modules/channels-redis/default.nix
+@@ -0,0 +1,55 @@
++{ stdenv, buildPythonPackage, fetchPypi, pythonOlder
++, redis, channels, msgpack, aioredis, hiredis, asgiref
++# , fetchFromGitHub, async_generator, async-timeout, cryptography, pytest, pytest-asyncio
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "django-cleanup";
-+  version = "4.0.0";
++  pname = "channels-redis";
++  version = "2.4.0";
++
++  disabled = pythonOlder "3.6";
++
 +  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "195hkany3iwg4wb4cbdrdmanxcahjl87n8v03dbamanx2ya3yb21";
++    inherit version;
++    pname = "channels_redis";
++    sha256 = "1g4izdf8237pwxn85bv5igc2bajrvck1p2a7q448qmjfznrbrk5p";
 +  };
 +
-+  checkInputs = [ django ];
++  buildInputs = [ redis hiredis ];
++
++  propagatedBuildInputs = [ channels msgpack aioredis asgiref ];
++
++  # Fetch from github (no tests files on pypi)
++  # src = fetchFromGitHub {
++  #   rev = version;
++  #   owner = "django";
++  #   repo = "channels_redis";
++  #   sha256 = "05niaqjv790mnrvca26kbnvb50fgnk2zh0k4np60cn6ilp4nl0kc";
++  # };
++  #
++  # checkInputs = [
++  #   async_generator
++  #   async-timeout
++  #   cryptography
++  #   pytest
++  #   pytest-asyncio
++  # ];
++  # 
++  # # Fails with : ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 6379)
++  # # (even with a local redis instance running)
++  # checkPhase = ''
++  #   pytest -p no:django tests/
++  # '';
++
++  postPatch = ''
++    sed -i "s/msgpack~=0.6.0/msgpack/" setup.py
++    sed -i "s/aioredis~=1.0/aioredis/" setup.py
++  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Automatically deletes old file for FileField and ImageField. It also deletes files on models instance deletion";
-+    homepage = https://github.com/un1t/django-cleanup;
-+    license = licenses.mit;
++    homepage = https://github.com/django/channels_redis/;
++    description = "Redis-backed ASGI channel layer implementation";
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ mmai ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6240d6807fd5..2d6b3c537e22 100644
+index 2d6b3c537e22..36892d60d302 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2913,6 +2913,8 @@ in {
+@@ -471,6 +471,8 @@ in {
  
-   django-cache-url = callPackage ../development/python-modules/django-cache-url { };
+   chalice = callPackage ../development/python-modules/chalice { };
  
-+  django-cleanup = callPackage ../development/python-modules/django-cleanup { };
++  channels-redis = callPackage ../development/python-modules/channels-redis { };
 +
-   django-configurations = callPackage ../development/python-modules/django-configurations { };
+   cleo = callPackage ../development/python-modules/cleo { };
  
-   django_compressor = callPackage ../development/python-modules/django_compressor { };
+   clikit = callPackage ../development/python-modules/clikit { };
