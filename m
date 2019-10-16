@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] python: oauthlib: 3.0.1 -> 3.0.2
-Date: Wed, 16 Oct 2019 10:18:25 +0000
-Message-ID: <71222.patch.5e68955abeff@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] python: onkyo-eiscp: 1.2.5 -> 1.2.7
+Date: Wed, 16 Oct 2019 10:18:26 +0000
+Message-ID: <71222.patch.6530757af58f@nixpkgs.nixlore.dev>
 In-Reply-To: <71222@nixpkgs.nixlore.dev>
 References: <71222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71222/commits/5e68955abeff4ae61d9c0b9b26005e583bb5d31c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71222/commits/6530757af58ffd25523688d2858c32b756e07a29
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/oauthlib/default.nix | 4 ++--
+ pkgs/development/python-modules/onkyo-eiscp/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/oauthlib/default.nix b/pkgs/development/python-modules/oauthlib/default.nix
-index cdf88db632ca..ed533253390d 100644
---- a/pkgs/development/python-modules/oauthlib/default.nix
-+++ b/pkgs/development/python-modules/oauthlib/default.nix
-@@ -9,12 +9,12 @@
- }:
+diff --git a/pkgs/development/python-modules/onkyo-eiscp/default.nix b/pkgs/development/python-modules/onkyo-eiscp/default.nix
+index 7b5622cfeefb..39c987060605 100644
+--- a/pkgs/development/python-modules/onkyo-eiscp/default.nix
++++ b/pkgs/development/python-modules/onkyo-eiscp/default.nix
+@@ -3,11 +3,11 @@
  
  buildPythonPackage rec {
--  version = "3.0.1";
-+  version = "3.0.2";
-   pname = "oauthlib";
+   pname = "onkyo-eiscp";
+-  version = "1.2.5";
++  version = "1.2.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0ce32c5d989a1827e3f1148f98b9085ed2370fc939bf524c9c851d8714797298";
-+    sha256 = "b4d99ae8ccfb7d33ba9591b59355c64eef5241534aa3da2e4c0435346b84bc8e";
+-    sha256 = "cfcca6bc6c36992095f5aa4a15870a3ef89b9a26d991da2333891c2675d4ef1b";
++    sha256 = "761abb16c654a1136763b927d094174d41f282809e44ea32cd47e199dd79d9c9";
    };
  
-   checkInputs = [ mock pytest ];
+   propagatedBuildInputs = [ docopt netifaces ];
