@@ -1,15 +1,29 @@
 From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-audit: 0.9.1 -> 0.9.3
-Date: Wed, 16 Oct 2019 19:17:22 +0000
-Message-ID: <71044.c542851612@nixpkgs.nixlore.dev>
-In-Reply-To: <71044@nixpkgs.nixlore.dev>
-References: <71044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sshping: init at 0.1.4
+Date: Wed, 16 Oct 2019 19:17:44 +0000
+Message-ID: <71019.rc335662120@nixpkgs.nixlore.dev>
+In-Reply-To: <71019.patch.42738dbb9e88@nixpkgs.nixlore.dev>
+References: <71019@nixpkgs.nixlore.dev> <71019.patch.42738dbb9e88@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71044#issuecomment-542851612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71019#discussion_r335662120
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build cargo-audit
+> diff --git a/pkgs/tools/networking/sshping/default.nix b/pkgs/tools/networking/sshping/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "sshping";
+> +  version = "0.1.4";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "spook";
+> +    repo = "sshping";
+
+```suggestion
+    repo = name;
+```
