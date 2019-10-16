@@ -1,35 +1,33 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [19.09] Coq 8.10.0
-Date: Wed, 16 Oct 2019 03:00:51 +0000
-Message-ID: <71214@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] coq_8_10: do not build CoqIDE on darwin
+Date: Wed, 16 Oct 2019 03:00:52 +0000
+Message-ID: <71214.patch.bb75840f5908@nixpkgs.nixlore.dev>
+In-Reply-To: <71214@nixpkgs.nixlore.dev>
+References: <71214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71214/commits/bb75840f590890e3712873f3d7242f2eb9512bd0
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Ports to branch “release-19.09” commits from #70629, #68894, and #70642
-
-This also disables CoqIDE on darwin at version 8.10.0 as it cannot be built with GTK3 at version 3.24.10.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+See https://gitlab.gnome.org/GNOME/gtk/merge_requests/1004
+for details about the GTK3 issue
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71214
-base-commit: 04315358a93d67648978941680fbdf2a7cad0446
+ pkgs/applications/science/logic/coq/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
+index a04ec0bb16ce..c55a968f659b 100644
+--- a/pkgs/applications/science/logic/coq/default.nix
++++ b/pkgs/applications/science/logic/coq/default.nix
+@@ -7,7 +7,7 @@
+ 
+ { stdenv, fetchFromGitHub, writeText, pkgconfig
+ , ocamlPackages, ncurses
+-, buildIde ? true
++, buildIde ? !(stdenv.lib.versionAtLeast version "8.10" && stdenv.isDarwin) # GTK3 at version 3.24.10 on darwin has wrong gdkconfig.h
+ , glib, gnome3, wrapGAppsHook
+ , csdp ? null
+ , version
