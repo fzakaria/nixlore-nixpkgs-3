@@ -1,70 +1,68 @@
 From: "Henri Bourcereau" <henri.bourcereau@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/18] pythonPackages.django-versatileimagefield: init at 1.10
-Date: Wed, 16 Oct 2019 21:10:35 +0000
-Message-ID: <71262.patch.0e9169e44c7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/18] pythonPackages.hiredis: init at 1.0.0
+Date: Wed, 16 Oct 2019 21:10:36 +0000
+Message-ID: <71262.patch.f975f511ab8d@nixpkgs.nixlore.dev>
 In-Reply-To: <71262@nixpkgs.nixlore.dev>
 References: <71262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71262/commits/0e9169e44c7a48a41ff14a7051896b007c4cff59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71262/commits/f975f511ab8df1fdf36ca8fc31217e2f01fdb3b9
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-versatileimagefield/default.nix    | 31 +++++++++++++++++++
+ .../python-modules/hiredis/default.nix        | 29 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-versatileimagefield/default.nix
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/hiredis/default.nix
 
-diff --git a/pkgs/development/python-modules/django-versatileimagefield/default.nix b/pkgs/development/python-modules/django-versatileimagefield/default.nix
+diff --git a/pkgs/development/python-modules/hiredis/default.nix b/pkgs/development/python-modules/hiredis/default.nix
 new file mode 100644
-index 000000000000..d4f46e0355f7
+index 000000000000..4403071cb8fc
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-versatileimagefield/default.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/development/python-modules/hiredis/default.nix
+@@ -0,0 +1,29 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, django
++, redis
 +, python
-+, pillow
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "django-versatileimagefield";
-+  version = "1.10";
++  pname = "hiredis";
++  version = "1.0.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0y0r6ssxyg9x1rylpyxg2ha2hl18080k5xp308k4ankpjm50hvc8";
++    sha256 = "158pymdlnv4d218w66i8kzdn4ka30l1pdwa0wyjh16bj10zraz79";
 +  };
-+  propagatedBuildInputs = [ pillow ];
++  propagatedBuildInputs = [ redis ];
 +
-+  checkInputs = [ django ];
-+
-+  # tests not included with pypi release
-+  doCheck = false;
++  checkPhase = ''
++    ${python.interpreter} test.py
++  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Replaces django's ImageField with a more flexible interface";
-+    homepage = "https://github.com/respondcreate/django-versatileimagefield/";
-+    license = licenses.mit;
++    description = "Wraps protocol parsing code in hiredis, speeds up parsing of multi bulk replies";
++    homepage = "https://github.com/redis/hiredis-py";
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ mmai ];
 +  };
 +}
 +
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9a71f4073b6b..c16040b5cfa1 100644
+index c16040b5cfa1..18348b74edc4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2955,6 +2955,8 @@ in {
+@@ -3423,6 +3423,8 @@ in {
  
-   django-sampledatahelper = callPackage ../development/python-modules/django-sampledatahelper { };
+   hetzner = callPackage ../development/python-modules/hetzner { };
  
-+  django-versatileimagefield = callPackage ../development/python-modules/django-versatileimagefield  { };
++  hiredis = callPackage ../development/python-modules/hiredis { };
 +
-   django-sites = callPackage ../development/python-modules/django-sites { };
+   homeassistant-pyozw = callPackage ../development/python-modules/homeassistant-pyozw { };
  
-   django-sr = callPackage ../development/python-modules/django-sr { };
+   htmllaundry = callPackage ../development/python-modules/htmllaundry { };
