@@ -1,35 +1,19 @@
-From: "MicrosoftTakeover" <49256525+MicrosoftTakeover@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minetest 5.0.1 -> 5.1.0
-Date: Wed, 16 Oct 2019 20:44:08 +0000
-Message-ID: <71254.patch.8479d2b54d7a@nixpkgs.nixlore.dev>
-In-Reply-To: <71254@nixpkgs.nixlore.dev>
-References: <71254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-with-extensions: fix insiders build
+Date: Wed, 16 Oct 2019 20:48:45 +0000
+Message-ID: <71251.r302867251@nixpkgs.nixlore.dev>
+In-Reply-To: <71251@nixpkgs.nixlore.dev>
+References: <71251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71254/commits/8479d2b54d7a0c3c0da3030e846355b3bec4c493
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71251#pullrequestreview-302867251
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/minetest/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/games/minetest/default.nix b/pkgs/games/minetest/default.nix
-index 52a911655373..0f457cc688ba 100644
---- a/pkgs/games/minetest/default.nix
-+++ b/pkgs/games/minetest/default.nix
-@@ -73,9 +73,9 @@ let
-   };
- 
-   v5 = {
--    version = "5.0.1";
--    sha256 = "11i8fqjpdggqfdlx440k5758zy0nbf9phxan9r63mavc7mph88ay";
--    dataSha256 = "1hw3n7qqpasq6bivxhq01kr0d58w0gp46s0baxixp1fakd79p8a7";
-+    version = "5.1.0";
-+    sha256 = "184n9gxfa7yr0j85z2x736maaymsnppd5jzm326wlqri3c0qqy3z";
-+    dataSha256 = "1r9fxz2j24q74a9injvbxbf2xk67fzabv616i676zw2cvgv9hn39";
-   };
- 
- in {
+I don't seem to have this problem but change looks fine nonetheless.
+
+Reviewed-by: eadwu <eadwu@users.noreply.github.com>
