@@ -1,17 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Split pinentry flavors and enable udisks2 on install media again
-Date: Wed, 16 Oct 2019 17:43:43 +0000
-Message-ID: <71095.c542814125@nixpkgs.nixlore.dev>
-In-Reply-To: <71095@nixpkgs.nixlore.dev>
-References: <71095@nixpkgs.nixlore.dev>
+Subject: Re: Brightness control broken in kde plasma on master
+Date: Wed, 16 Oct 2019 17:45:15 +0000
+Message-ID: <71102.c542814764@nixpkgs.nixlore.dev>
+In-Reply-To: <71102@nixpkgs.nixlore.dev>
+References: <71102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71095#issuecomment-542814125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71102#issuecomment-542814764
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I tried the config https://github.com/NixOS/nixpkgs/pull/27468#issuecomment-352144603
-and I don't see anything wrong in the journal for gpg-agent.
-I tried adding some ssh secrets to the vm and making a connection, didn't seem to have an issue.
+I think that's expected @Vskilet if you're not in the video group. So I think your issue was different than this one.
