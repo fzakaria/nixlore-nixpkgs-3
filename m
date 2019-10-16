@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] python: panel: 0.6.2 -> 0.6.4
-Date: Wed, 16 Oct 2019 10:18:28 +0000
-Message-ID: <71222.patch.3faa6e98adc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] python: param: 1.9.1 -> 1.9.2
+Date: Wed, 16 Oct 2019 10:18:29 +0000
+Message-ID: <71222.patch.c394b23907e1@nixpkgs.nixlore.dev>
 In-Reply-To: <71222@nixpkgs.nixlore.dev>
 References: <71222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71222/commits/3faa6e98adc98eab1819ddde7f5c96fe7d1981f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71222/commits/c394b23907e13abdfd34689095ea182bafdaef93
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/panel/default.nix | 4 ++--
+ pkgs/development/python-modules/param/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/panel/default.nix b/pkgs/development/python-modules/panel/default.nix
-index 4c88f0e1e4b7..99575715d949 100644
---- a/pkgs/development/python-modules/panel/default.nix
-+++ b/pkgs/development/python-modules/panel/default.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/development/python-modules/param/default.nix b/pkgs/development/python-modules/param/default.nix
+index cb27fdb64e5f..d6b35725c76e 100644
+--- a/pkgs/development/python-modules/param/default.nix
++++ b/pkgs/development/python-modules/param/default.nix
+@@ -7,11 +7,11 @@
  
  buildPythonPackage rec {
-   pname = "panel";
--  version = "0.6.2";
-+  version = "0.6.4";
+   pname = "param";
+-  version = "1.9.1";
++  version = "1.9.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "04w8jjlf7yz3k84xnacahczc9mmddqyp756rj3n8hclks9c1ww40";
-+    sha256 = "9b86a827f24dcfd1b6d821836e691fca7aab21b79a293031297f83cf2f8d6cef";
+-    sha256 = "1dbnviszdq3d2k3dfwpimb0adf27yzwm4iyv42rk8xvd8c6p9gdi";
++    sha256 = "a2dcb07c6a4ff48bade69bb5d30d84a96911a7e9dcb76b6de975453f933332f8";
    };
  
-   propagatedBuildInputs = [
+   checkInputs = [ flake8 nose ];
