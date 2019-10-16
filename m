@@ -1,19 +1,43 @@
-From: "angerman" <angerman@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Wine series3
-Date: Wed, 16 Oct 2019 07:34:02 +0000
-Message-ID: <71216.c542565446@nixpkgs.nixlore.dev>
-In-Reply-To: <71216@nixpkgs.nixlore.dev>
-References: <71216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xournalpp: 1.0.12 -> 1.0.15
+Date: Wed, 16 Oct 2019 07:34:13 +0000
+Message-ID: <71217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71216#issuecomment-542565446
-X-GitHub-Login: angerman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71217
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> in my opinion it is known that wine doesn't always work and can break certain applications from version to version. Unless we get more reports that things don't work, how about just keeping version 3 outside of Nixpkgs?
+###### Motivation for this change
 
-@FRidh sorry, I'm confused. What do you mean by keeping it out of nixpkgs? wine used to be series 3 for long time, but was updated to wine 4 somewhere in 19.03 iirc; which magically started breaking infrastructure built on top of nixpkgs.
+[Changelog](https://github.com/xournalpp/xournalpp/blob/master/CHANGELOG.md)
 
-We can already choose different "versions" of wine, by setting the `wine.release` option to `stable` or `unstable`; all this does is add `series3` in addition. It doesn't even change the defaults.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+```sh
+$ nix path-info -Sh /nix/store/4fw7drb3amadqlh9khjylwisxsk3cx3f-xournalpp-1.0.12
+/nix/store/4fw7drb3amadqlh9khjylwisxsk3cx3f-xournalpp-1.0.12	 217.2M
+$ nix path-info -Sh /nix/store/97wyhgp655qgb8bwlsn74i1m7vgiy0ad-xournalpp-1.0.15
+/nix/store/97wyhgp655qgb8bwlsn74i1m7vgiy0ad-xournalpp-1.0.15	 189.1M
+```
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @andrew-d
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71217
+base-commit: b4136a8f5b1d5ee7f841d67917cb0d7f7acf6a5a
