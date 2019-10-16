@@ -1,86 +1,27 @@
-From: "Eric Culp" <eculperic@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] pythonPackages.setuptools: Remove windows files and make reproducible
-Date: Wed, 16 Oct 2019 09:19:55 +0000
-Message-ID: <71221.patch.90be4c2c7875@nixpkgs.nixlore.dev>
-In-Reply-To: <71221@nixpkgs.nixlore.dev>
-References: <71221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add support for libgda on darwin
+Date: Wed, 16 Oct 2019 10:13:32 +0000
+Message-ID: <71200.rc335390602@nixpkgs.nixlore.dev>
+In-Reply-To: <71200.patch.adc635f74e2d@nixpkgs.nixlore.dev>
+References: <71200@nixpkgs.nixlore.dev> <71200.patch.adc635f74e2d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71221/commits/90be4c2c7875c9487508d95b5c638d97e2903ada
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71200#discussion_r335390602
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- setuptools includes *.exe files by default, but can be excluded with an ENV variable.
-- setuptools was built as an egg, which had reproducibility problems. Instead use a wheel
+> diff --git a/pkgs/development/libraries/libgda/default.nix b/pkgs/development/libraries/libgda/default.nix
+> @@ -15,9 +15,17 @@ assert postgresSupport -> postgresql != null;
+> [...]
+> +  configureFlags = with stdenv.lib; [
+> +    "--enable-gi-system-install=no"
+> +    "--with-mysql=${if mysqlSupport then "yes" else "no"}"
+> +    "--with-postgres=${if postgresSupport then "yes" else "no"}"
+> +
+> +    # macOS builds use the sqlite source code that comes with libgda,
+> +    # as opposed to using the system or brewed sqlite3, which is not supported on macOS,
+> +    # as mentioned in https://github.com/GNOME/libgda/blob/95eeca4b0470f347c645a27f714c62aa6e59f820/libgda/sqlite/README#L31
 
-These are various *.exe and *.xml files used only on windows. setuptools
-includes them by default since it normally creates a single release for
-all operating systems.
-
-This reduces the size from 1020.0K to 801.6K according to `nix-path -sh`.
-
-The egg is a zip file. setuptools leaves timestamps in the egg,
-which makes the build unreproducible. Unfortunately the files aren't
-compressed so the size of setuptools increases to 2.3M from 0.8M
-according to `nix path-info -sh`.
-
-With this change, setuptools is reproducible according to
-
-    nix-build -A python37Packages.setuptools --check
----
- .../python-modules/setuptools/default.nix     | 25 +++++++++++--------
- 1 file changed, 15 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/development/python-modules/setuptools/default.nix b/pkgs/development/python-modules/setuptools/default.nix
-index 569ff017ea9b..c802d58a60a9 100644
---- a/pkgs/development/python-modules/setuptools/default.nix
-+++ b/pkgs/development/python-modules/setuptools/default.nix
-@@ -6,11 +6,17 @@
- , unzip
- , callPackage
- , bootstrapped-pip
-+, lib
-+, pipInstallHook
-+, setuptoolsBuildHook
- }:
- 
- buildPythonPackage rec {
-   pname = "setuptools";
-   version = "41.2.0";
-+  # Because of bootstrapping we don't use the setuptoolsBuildHook that comes with format="setuptools" directly.
-+  # Instead, we override it to remove setuptools to avoid a circular dependency.
-+  # The same is done for pip and the pipInstallHook.
-   format = "other";
- 
-   src = fetchPypi {
-@@ -19,19 +25,18 @@ buildPythonPackage rec {
-     sha256 = "66b86bbae7cc7ac2e867f52dc08a6bd064d938bac59dfec71b9b565dd36d6012";
-   };
- 
--  # There is nothing to build
--  dontBuild = true;
-+  nativeBuildInputs = [
-+    bootstrapped-pip
-+    (pipInstallHook.override{pip=null;})
-+    (setuptoolsBuildHook.override{setuptools=null; wheel=null;})
-+  ];
- 
--  nativeBuildInputs = [ bootstrapped-pip ];
--
--  installPhase = ''
--      dst=$out/${python.sitePackages}
--      mkdir -p $dst
--      export PYTHONPATH="$dst:$PYTHONPATH"
--      ${python.pythonForBuild.interpreter} setup.py install --prefix=$out
--      wrapPythonPrograms
-+  preBuild = lib.strings.optionalString (!stdenv.hostPlatform.isWindows) ''
-+    export SETUPTOOLS_INSTALL_WINDOWS_SPECIFIC_FILES=0
-   '';
- 
-+  pipInstallFlags = [ "--ignore-installed" ];
-+
-   # Adds setuptools to nativeBuildInputs causing infinite recursion.
-   catchConflicts = false;
- 
+Here is a backup of the linked paper: https://web.archive.org/web/20100610151539/http://lattice.umiacs.umd.edu/files/functions_tr.pdf
