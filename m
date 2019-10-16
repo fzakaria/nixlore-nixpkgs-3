@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] python: pathlib2: 2.3.3 -> 2.3.5
-Date: Wed, 16 Oct 2019 10:18:31 +0000
-Message-ID: <71222.patch.d01114e4a65f@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] python: pathos: 0.2.3 -> 0.2.5
+Date: Wed, 16 Oct 2019 10:18:32 +0000
+Message-ID: <71222.patch.4b2b817cd47e@nixpkgs.nixlore.dev>
 In-Reply-To: <71222@nixpkgs.nixlore.dev>
 References: <71222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71222/commits/d01114e4a65f1a6853605bd7757a59453ef305ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71222/commits/4b2b817cd47ec616040a6715893f15d178240216
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pathlib2/default.nix | 4 ++--
+ pkgs/development/python-modules/pathos/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pathlib2/default.nix b/pkgs/development/python-modules/pathlib2/default.nix
-index 7669e03cf6f0..a81c652075c9 100644
---- a/pkgs/development/python-modules/pathlib2/default.nix
-+++ b/pkgs/development/python-modules/pathlib2/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/development/python-modules/pathos/default.nix b/pkgs/development/python-modules/pathos/default.nix
+index 814854596e9d..b121176c31bc 100644
+--- a/pkgs/development/python-modules/pathos/default.nix
++++ b/pkgs/development/python-modules/pathos/default.nix
+@@ -9,11 +9,11 @@
  
  buildPythonPackage rec {
-   pname = "pathlib2";
--  version = "2.3.3";
-+  version = "2.3.5";
+   pname = "pathos";
+-  version = "0.2.3";
++  version = "0.2.5";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "25199318e8cc3c25dcb45cbe084cc061051336d5a9ea2a12448d3d8cb748f742";
-+    sha256 = "6cd9a47b597b37cc57de1c05e56fb1a1c9cc9fab04fe78c29acd090418529868";
+-    sha256 = "954c5b0a8b257c375e35d311c65fa62a210a3d65269195557de38418ac9f61f9";
++    sha256 = "21ae2cb1d5a76dcf57d5fe93ae8719c7339f467e246163650c08ccf35b87c846";
    };
  
-   propagatedBuildInputs = [ six ] ++ lib.optional (pythonOlder "3.5") scandir;
+   propagatedBuildInputs = [ dill pox ppft multiprocess ];
