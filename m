@@ -1,38 +1,37 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] gnome3: always use latest vala
-Date: Wed, 16 Oct 2019 09:19:32 +0000
-Message-ID: <71221.patch.1d906f0b5610@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] gsound: no aliases
+Date: Wed, 16 Oct 2019 09:19:33 +0000
+Message-ID: <71221.patch.a4f8fc960fd1@nixpkgs.nixlore.dev>
 In-Reply-To: <71221@nixpkgs.nixlore.dev>
 References: <71221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71221/commits/1d906f0b5610d0976f28d501c0730a9f47116e9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71221/commits/a4f8fc960fd1f0704511f96aafcef62b529f4342
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And add an alias.
 ---
- pkgs/desktops/gnome-3/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/gsound/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/default.nix b/pkgs/desktops/gnome-3/default.nix
-index 017ced6c98b7..aa50aa18c401 100644
---- a/pkgs/desktops/gnome-3/default.nix
-+++ b/pkgs/desktops/gnome-3/default.nix
-@@ -24,7 +24,6 @@ lib.makeScope pkgs.newScope (self: with self; {
-   libsoup = pkgs.libsoup.override { gnomeSupport = true; };
-   libchamplain = pkgs.libchamplain.override { libsoup = libsoup; };
-   gnome3 = self // { recurseForDerivations = false; };
--  vala = pkgs.vala_0_44;
-   gegl_0_4 = pkgs.gegl_0_4.override { gtk = pkgs.gtk3; };
+diff --git a/pkgs/development/libraries/gsound/default.nix b/pkgs/development/libraries/gsound/default.nix
+index 337a2472babd..b1869193a093 100644
+--- a/pkgs/development/libraries/gsound/default.nix
++++ b/pkgs/development/libraries/gsound/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pkgconfig, glib, libcanberra, gobject-introspection, libtool, gnome3 }:
++{ stdenv, fetchurl, pkgconfig, glib, vala, libcanberra, gobject-introspection, libtool, gnome3 }:
  
- # ISO installer
-@@ -358,4 +357,6 @@ lib.makeScope pkgs.newScope (self: with self; {
-   gamesPackages = throw "deprecated 2019-08-25: please use `services.gnome3.games.enable`";
+ stdenv.mkDerivation rec {
+   pname = "gsound";
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+     sha256 = "bba8ff30eea815037e53bee727bbd5f0b6a2e74d452a7711b819a7c444e78e53";
+   };
  
-   nautilus-sendto = throw "deprecated 2019-09-17: abandoned";
-+
-+  inherit (pkgs) vala; # added 2019-10-10
- })
+-  nativeBuildInputs = [ pkgconfig gobject-introspection libtool gnome3.vala ];
++  nativeBuildInputs = [ pkgconfig gobject-introspection libtool vala ];
+   buildInputs = [ glib libcanberra ];
+ 
+   passthru = {
