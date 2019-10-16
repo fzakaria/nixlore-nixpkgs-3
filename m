@@ -1,27 +1,23 @@
-From: "timothee-haudebourg" <timothee-haudebourg@users.noreply.github.com>
+From: "hexop" <hexop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Renoise version 3.2.0
-Date: Wed, 16 Oct 2019 16:30:35 +0000
-Message-ID: <70534.rc335581832@nixpkgs.nixlore.dev>
-In-Reply-To: <70534.rc332779297@nixpkgs.nixlore.dev>
-References: <70534@nixpkgs.nixlore.dev> <70534.rc332779297@nixpkgs.nixlore.dev>
+Subject: Re: raspberry pi doesn't boot without monitor attached
+Date: Wed, 16 Oct 2019 17:19:47 +0000
+Message-ID: <70230.c542804434@nixpkgs.nixlore.dev>
+In-Reply-To: <70230@nixpkgs.nixlore.dev>
+References: <70230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70534#discussion_r335581832
-X-GitHub-Login: timothee-haudebourg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70230#issuecomment-542804434
+X-GitHub-Login: hexop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/renoise/default.nix b/pkgs/applications/audio/renoise/default.nix
-> @@ -15,25 +14,17 @@ in
-> [...]
->      if stdenv.hostPlatform.system == "x86_64-linux" then
->          if releasePath == null then
-> -        fetchurl {
-> -          url = "https://files.renoise.com/demo/Renoise_${urlVersion version}_Demo_x86_64.tar.bz2";
-> -          sha256 = "0pan68fr22xbj7a930y29527vpry3f07q3i9ya4fp6g7aawffsga";
-> -        }
-> +		    fetchurl {
-> +		      url = "https://files.renoise.com/demo/Renoise_${urlVersion version}_Demo_Linux.tar.gz";
+I have a 3B (not plus), and I tried the workaround adding:
 
-Good idea. Done.
+~~~
+boot.loader.raspberryPi.firmwareConfig = ''
+    hdmi_force_hotplug=1
+  '';
+~~~
+
+But it still doesn't boot if there's no HDMI plugged in. I have to add that I'm an absolute newbie to NixOS and I just set up the machine.
