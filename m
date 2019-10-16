@@ -1,69 +1,70 @@
 From: "Henri Bourcereau" <henri.bourcereau@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/18] pythonPackages.django-auth-ldap: init at 1.7.0
-Date: Wed, 16 Oct 2019 21:10:34 +0000
-Message-ID: <71262.patch.177ed2f52081@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/18] pythonPackages.django-versatileimagefield: init at 1.10
+Date: Wed, 16 Oct 2019 21:10:35 +0000
+Message-ID: <71262.patch.0e9169e44c7a@nixpkgs.nixlore.dev>
 In-Reply-To: <71262@nixpkgs.nixlore.dev>
 References: <71262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71262/commits/177ed2f520816a1f04d13d85e62805c24a1a4512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71262/commits/0e9169e44c7a48a41ff14a7051896b007c4cff59
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-auth-ldap/default.nix              | 30 +++++++++++++++++++
+ .../django-versatileimagefield/default.nix    | 31 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-auth-ldap/default.nix
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-versatileimagefield/default.nix
 
-diff --git a/pkgs/development/python-modules/django-auth-ldap/default.nix b/pkgs/development/python-modules/django-auth-ldap/default.nix
+diff --git a/pkgs/development/python-modules/django-versatileimagefield/default.nix b/pkgs/development/python-modules/django-versatileimagefield/default.nix
 new file mode 100644
-index 000000000000..4e2377ffb0f9
+index 000000000000..d4f46e0355f7
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-auth-ldap/default.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/development/python-modules/django-versatileimagefield/default.nix
+@@ -0,0 +1,31 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchPypi, isPy27
-+, ldap , django_2_2 
-+, mock
++, fetchPypi
++, django
++, python
++, pillow
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "django-auth-ldap";
-+  version = "2.0.0";
-+  disabled = isPy27;
++  pname = "django-versatileimagefield";
++  version = "1.10";
++
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1samrxf8lic6a4c0lgw31b38s97l8hnaknd7ilyy2plahmm0h03i";
++    sha256 = "0y0r6ssxyg9x1rylpyxg2ha2hl18080k5xp308k4ankpjm50hvc8";
 +  };
++  propagatedBuildInputs = [ pillow ];
 +
-+  propagatedBuildInputs = [ ldap django_2_2 ]; 
-+  checkInputs = [ mock ]; 
++  checkInputs = [ django ];
 +
-+  # django.core.exceptions.ImproperlyConfigured: Requested setting INSTALLED_APPS, but settings are not configured. You must either define the environment variable DJANGO_SETTINGS_MODULE or call settings.configure() before accessing settings
++  # tests not included with pypi release
 +  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "Django authentication backend that authenticates against an LDAP service";
-+    homepage = https://github.com/django-auth-ldap/django-auth-ldap;
-+    license = licenses.bsd2;
++    description = "Replaces django's ImageField with a more flexible interface";
++    homepage = "https://github.com/respondcreate/django-versatileimagefield/";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ mmai ];
-+    platforms = platforms.linux;
 +  };
 +}
++
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 32a679d4ca0b..9a71f4073b6b 100644
+index 9a71f4073b6b..c16040b5cfa1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2907,6 +2907,8 @@ in {
+@@ -2955,6 +2955,8 @@ in {
  
-   django_appconf = callPackage ../development/python-modules/django_appconf { };
+   django-sampledatahelper = callPackage ../development/python-modules/django-sampledatahelper { };
  
-+  django-auth-ldap = callPackage ../development/python-modules/django-auth-ldap { };
++  django-versatileimagefield = callPackage ../development/python-modules/django-versatileimagefield  { };
 +
-   django_colorful = callPackage ../development/python-modules/django_colorful { };
+   django-sites = callPackage ../development/python-modules/django-sites { };
  
-   django-cache-url = callPackage ../development/python-modules/django-cache-url { };
+   django-sr = callPackage ../development/python-modules/django-sr { };
