@@ -1,27 +1,17 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Split pinentry flavors and enable udisks2 on install media again
-Date: Wed, 16 Oct 2019 18:13:11 +0000
-Message-ID: <71095.rc335633160@nixpkgs.nixlore.dev>
-In-Reply-To: <71095.rc335608267@nixpkgs.nixlore.dev>
-References: <71095@nixpkgs.nixlore.dev> <71095.rc335608267@nixpkgs.nixlore.dev>
+Date: Wed, 16 Oct 2019 18:14:54 +0000
+Message-ID: <71095.c542826924@nixpkgs.nixlore.dev>
+In-Reply-To: <71095@nixpkgs.nixlore.dev>
+References: <71095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71095#discussion_r335633160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71095#issuecomment-542826924
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
-> @@ -85,7 +85,14 @@
-> [...]
-> +    <para>
-> +      GnuPG is now built without support for a graphical passphrase entry
-> +      by default. Please enable the <literal>gpg-agent</literal> user service
-> +      via the NixOS option <literal>programs.gnupg.agent.enable</literal>.
-> +      Note that upstream recommends using <literal>gpg-agent</literal> and
-> +      will spawn a <literal>gpg-agent</literal> on the first invocation of
-> +      GnuPG anyway.
-> +    </para>
+Found the eval error, that was in `nixos/modules/config/no-x-libs.nix`. IMHO we can now remove this override, because `pinentry.out` now only contains `ncurses`.
 
-Only in the minimal iso - enabling plasma also enables udisks, and it defaults to true in the NixOS module system too.
+We use `qt5.mkDerivation` if `qt` is an enabled flavour - this has a similar effect with fixing in case of multiple qt versions - the `pinentry-qt` binary is wrapped.
