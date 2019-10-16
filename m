@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] python: plone.testing: 7.0.1 -> 7.0.2
-Date: Wed, 16 Oct 2019 10:18:40 +0000
-Message-ID: <71222.patch.a51f74034c63@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] python: plyfile: 0.7 -> 0.7.1
+Date: Wed, 16 Oct 2019 10:18:41 +0000
+Message-ID: <71222.patch.8d43d1e281c6@nixpkgs.nixlore.dev>
 In-Reply-To: <71222@nixpkgs.nixlore.dev>
 References: <71222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71222/commits/a51f74034c639f1ff2784d462e20037b06929273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71222/commits/8d43d1e281c640dc7bfc88517438bd48e08bb0ce
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/plone-testing/default.nix | 4 ++--
+ pkgs/development/python-modules/plyfile/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/plone-testing/default.nix b/pkgs/development/python-modules/plone-testing/default.nix
-index ff4020a920b9..37ca1a33d659 100644
---- a/pkgs/development/python-modules/plone-testing/default.nix
-+++ b/pkgs/development/python-modules/plone-testing/default.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/development/python-modules/plyfile/default.nix b/pkgs/development/python-modules/plyfile/default.nix
+index 3f6f3ab13bf3..0aa891cd5acf 100644
+--- a/pkgs/development/python-modules/plyfile/default.nix
++++ b/pkgs/development/python-modules/plyfile/default.nix
+@@ -3,11 +3,11 @@
  
  buildPythonPackage rec {
-   pname = "plone.testing";
--  version = "7.0.1";
-+  version = "7.0.2";
+   pname = "plyfile";
+-  version = "0.7";
++  version = "0.7.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "98a6e9ce8df1fdd33876e2d8c3ca3d8291612c20bd7e0811dac83b6ce10e984b";
-+    sha256 = "2533c48b7bd54ff19da2b4f0c3ccd0a8878c46f03fadbf5f933baaf749d17690";
+-    sha256 = "84ba5ee8c70a4924f64aa7edff5764b929f3b7842d53a3197d0b753818ad7089";
++    sha256 = "b119705dec157314cf504e9d2d6f7d5a76606495a778b673c2864ac92895dced";
    };
  
-   propagatedBuildInputs = [ six setuptools zope_testing ];
+   propagatedBuildInputs = [ numpy ];
