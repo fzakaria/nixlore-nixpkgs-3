@@ -1,57 +1,76 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] trellis: 2019.09.27 -> 2019.10.13
-Date: Wed, 16 Oct 2019 16:07:04 +0000
-Message-ID: <71238.patch.7717b6411446@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] nextpnr: 2019.09.28 -> 2019.10.13
+Date: Wed, 16 Oct 2019 16:07:05 +0000
+Message-ID: <71238.patch.eeae732903dc@nixpkgs.nixlore.dev>
 In-Reply-To: <71238@nixpkgs.nixlore.dev>
 References: <71238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71238/commits/7717b641144629ffecf3e97fbc59833fe18ae0f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71238/commits/eeae732903dca48d77fe53bc0abfbab6fe0b26fd
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/trellis/default.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ .../development/compilers/nextpnr/default.nix | 33 ++++++++++++++-----
+ 1 file changed, 24 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/tools/trellis/default.nix b/pkgs/development/tools/trellis/default.nix
-index d9ec787fc477..007f97753cdc 100644
---- a/pkgs/development/tools/trellis/default.nix
-+++ b/pkgs/development/tools/trellis/default.nix
-@@ -8,25 +8,25 @@ let
+diff --git a/pkgs/development/compilers/nextpnr/default.nix b/pkgs/development/compilers/nextpnr/default.nix
+index d9f6f9f65ddd..f0c1ba14c48a 100644
+--- a/pkgs/development/compilers/nextpnr/default.nix
++++ b/pkgs/development/compilers/nextpnr/default.nix
+@@ -14,15 +14,26 @@ let
  in
- stdenv.mkDerivation rec {
-   pname = "trellis";
--  version = "2019.09.27";
+ with stdenv; mkDerivation rec {
+   pname = "nextpnr";
+-  version = "2019.09.28";
 +  version = "2019.10.13";
-   # git describe --tags
-   realVersion = with stdenv.lib; with builtins;
--    "1.0-71-g${substring 0 7 (elemAt srcs 0).rev}";
-+    "1.0-95-g${substring 0 7 (elemAt srcs 0).rev}";
  
-   srcs = [
-     (fetchFromGitHub {
--       owner  = "symbiflow";
-+       owner  = "SymbiFlow";
-        repo   = "prjtrellis";
--       rev    = "06904938dfe8f52392e73f7c8b1e034327887c27";
--       sha256 = "1yk13pipj7wp2mma0qcss4sa0wx8h60x0l0x9awh8g2iyk1y8nfw";
-+       rev    = "e2e10bfdfaa29fed5d19e83dc7460be9880f5af4";
-+       sha256 = "0l59nliv75rdxnajl2plilib0r0bzbr3qqzc88cdal841x1m0izs";
-        name   = "trellis";
-      })
-     (fetchFromGitHub {
--      owner  = "symbiflow";
-+      owner  = "SymbiFlow";
-       repo   = "prjtrellis-db";
--      rev    = "b4d626b6402c131e9a035470ffe4cf33ccbe7986";
--      sha256 = "0k26lq6c049ja8hhqcljwjb1y5k4gcici23l2n86gyp83jr03ilx";
--      name   = "database";
-+      rev    = "5b5bb70bae13e6b8c971b4b2d26931f4a64b51bc";
-+      sha256 = "1fi963zdny3gxdvq564037qs22i7b4y7mxc3yij2a1ww8rzrnpdj";
-+      name   = "trellis-database";
-     })
-   ];
-   sourceRoot = "trellis";
+-  src = fetchFromGitHub {
+-    owner  = "yosyshq";
+-    repo   = "nextpnr";
+-    rev    = "7cd1e0495122847611b17a8d1f007d97a05b288c";
+-    sha256 = "13y739l92plb22g73jf35pyh3y94b2vq0i65r9c31r2rb7fw4bbl";
+-    fetchSubmodules = true;
+-  };
++  srcs = [
++    (fetchFromGitHub {
++      owner  = "YosysHQ";
++      repo   = "nextpnr";
++      rev    = "c365dd1cabc3a4308ab9110534918623622c246b";
++      sha256 = "1344pyq9xb5y1vxsnfgr488drfjsa6ls1jck0z9hwam6vg55s10r";
++      name   = "nextpnr";
++    })
++    (fetchFromGitHub {
++      owner  = "YosysHQ";
++      repo   = "nextpnr-tests";
++      rev    = "8f93e7e0f897b1b5da469919c9a43ba28b623b2a";
++      sha256 = "0zpd0w49k9l7rs3wmi2v8z5s4l4lad5rprs5l83w13667himpzyc";
++      name   = "nextpnr-tests";
++    })
++  ];
++
++  sourceRoot = "nextpnr";
+ 
+   nativeBuildInputs
+      = [ cmake ]
+@@ -51,13 +62,17 @@ with stdenv; mkDerivation rec {
+   # but works ok. We should probably make this overrideable upstream.
+   patchPhase = with builtins; ''
+     substituteInPlace ./CMakeLists.txt \
+-      --replace 'git log -1 --format=%h' 'echo ${substring 0 11 src.rev}'
++      --replace 'git log -1 --format=%h' 'echo ${substring 0 11 (elemAt srcs 0).rev}'
+ 
+     # use PyPy for icestorm if enabled
+     substituteInPlace ./ice40/family.cmake \
+       --replace ''\'''${PYTHON_EXECUTABLE}' '${icestorm.pythonInterp}'
+   '';
+ 
++  preBuild = ''
++    ln -s ../nextpnr-tests tests
++  '';
++
+   doCheck = true;
+ 
+   postFixup = lib.optionalString enableGui ''
