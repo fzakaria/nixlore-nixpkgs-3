@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] python: hopcroftkarp: 1.2.4 -> 1.2.5
-Date: Wed, 16 Oct 2019 10:17:55 +0000
-Message-ID: <71222.patch.f6d7058a41d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] python: httpretty: 0.9.6 -> 0.9.7
+Date: Wed, 16 Oct 2019 10:17:56 +0000
+Message-ID: <71222.patch.4d0c23db68b1@nixpkgs.nixlore.dev>
 In-Reply-To: <71222@nixpkgs.nixlore.dev>
 References: <71222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71222/commits/f6d7058a41d1b1f3a3e72958b2604f245599da7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71222/commits/4d0c23db68b1bb3789f339b1bd771c7997780157
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/hopcroftkarp/default.nix | 4 ++--
+ pkgs/development/python-modules/httpretty/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hopcroftkarp/default.nix b/pkgs/development/python-modules/hopcroftkarp/default.nix
-index 4acf05b41426..e6033aa347e9 100644
---- a/pkgs/development/python-modules/hopcroftkarp/default.nix
-+++ b/pkgs/development/python-modules/hopcroftkarp/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/python-modules/httpretty/default.nix b/pkgs/development/python-modules/httpretty/default.nix
+index 3a76bd9f148b..86b8ef13a7ae 100644
+--- a/pkgs/development/python-modules/httpretty/default.nix
++++ b/pkgs/development/python-modules/httpretty/default.nix
+@@ -16,11 +16,11 @@
  
  buildPythonPackage rec {
-   pname = "hopcroftkarp";
--  version = "1.2.4";
-+  version = "1.2.5";
+   pname = "httpretty";
+-  version = "0.9.6";
++  version = "0.9.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "cc6fc7ad348bbe5c9451f8116845c46ae26290c92b2dd14690aae2d55ba5e3a6";
-+    sha256 = "28a7887db81ad995ccd36a1b5164a4c542b16d2781e8c49334dc9d141968c0e7";
+-    sha256 = "01b52d45077e702eda491f4fe75328d3468fd886aed5dcc530003e7b2b5939dc";
++    sha256 = "66216f26b9d2c52e81808f3e674a6fb65d4bf719721394a1a9be926177e55fbe";
    };
  
-   # tests fail due to bad package name
+   propagatedBuildInputs = [ six ];
