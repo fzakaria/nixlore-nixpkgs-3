@@ -1,27 +1,27 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Split pinentry flavors and enable udisks2 on install media again
-Date: Wed, 16 Oct 2019 15:59:15 +0000
-Message-ID: <71095.rc335565855@nixpkgs.nixlore.dev>
-In-Reply-To: <71095.rc334299008@nixpkgs.nixlore.dev>
-References: <71095@nixpkgs.nixlore.dev> <71095.rc334299008@nixpkgs.nixlore.dev>
+Date: Wed, 16 Oct 2019 16:02:55 +0000
+Message-ID: <71095.rc335567862@nixpkgs.nixlore.dev>
+In-Reply-To: <71095.rc334298613@nixpkgs.nixlore.dev>
+References: <71095@nixpkgs.nixlore.dev> <71095.rc334298613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71095#discussion_r335565855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71095#discussion_r335567862
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/gnupg.nix b/nixos/modules/programs/gnupg.nix
-> @@ -6,6 +6,20 @@ let
+> diff --git a/pkgs/tools/security/pinentry/default.nix b/pkgs/tools/security/pinentry/default.nix
+> @@ -1,40 +1,67 @@
 > [...]
->    cfg = config.programs.gnupg;
+> +assert isList enabledFlavours && enabledFlavours != [];
 >  
-> +  xserverCfg = config.services.xserver;
-> +
-> +  defaultPinentryFlavour =
-> +    if xserverCfg.desktopManager.gnome3.enable
-> +    || xserverCfg.desktopManager.pantheon.enable then
-> +      "gnome3"
+>  let
+>    mkDerivation =
+> -    if qt5 != null
+> -      then qt5.mkDerivation
+> +    if (builtins.elem "qt" enabledFlavours)
+> +      then qt.mkDerivation
 
-The current state of the PR should do the right thing.
+I don't think these PRs really block each other - stopping to use `qt.mkDerivation` is really trivial.
