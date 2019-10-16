@@ -1,37 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] python: numba: 0.45.0 -> 0.45.1
-Date: Wed, 16 Oct 2019 10:18:24 +0000
-Message-ID: <71222.patch.71e4f9403a5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] python: oauthlib: 3.0.1 -> 3.0.2
+Date: Wed, 16 Oct 2019 10:18:25 +0000
+Message-ID: <71222.patch.5e68955abeff@nixpkgs.nixlore.dev>
 In-Reply-To: <71222@nixpkgs.nixlore.dev>
 References: <71222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71222/commits/71e4f9403a5d04b0da424f1b34f25b2f4ffed991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71222/commits/5e68955abeff4ae61d9c0b9b26005e583bb5d31c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/numba/default.nix | 4 ++--
+ pkgs/development/python-modules/oauthlib/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/numba/default.nix b/pkgs/development/python-modules/numba/default.nix
-index 78593e443b17..5eddde4b1af4 100644
---- a/pkgs/development/python-modules/numba/default.nix
-+++ b/pkgs/development/python-modules/numba/default.nix
-@@ -13,12 +13,12 @@
+diff --git a/pkgs/development/python-modules/oauthlib/default.nix b/pkgs/development/python-modules/oauthlib/default.nix
+index cdf88db632ca..ed533253390d 100644
+--- a/pkgs/development/python-modules/oauthlib/default.nix
++++ b/pkgs/development/python-modules/oauthlib/default.nix
+@@ -9,12 +9,12 @@
  }:
  
  buildPythonPackage rec {
--  version = "0.45.0";
-+  version = "0.45.1";
-   pname = "numba";
+-  version = "3.0.1";
++  version = "3.0.2";
+   pname = "oauthlib";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "fcea8dc6f9e0f1ddf7bd52a207858539bc14e893c5ee66d8730c3e5b9344c4b3";
-+    sha256 = "41376e8635fa43743ca7ff9b4fb503c0c3315a9243d523b5870207d6199bdfd9";
+-    sha256 = "0ce32c5d989a1827e3f1148f98b9085ed2370fc939bf524c9c851d8714797298";
++    sha256 = "b4d99ae8ccfb7d33ba9591b59355c64eef5241534aa3da2e4c0435346b84bc8e";
    };
  
-   NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.isDarwin "-I${libcxx}/include/c++/v1";
+   checkInputs = [ mock pytest ];
