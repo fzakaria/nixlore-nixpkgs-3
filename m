@@ -1,29 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "acairncross" <acairncross@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atheme: init at 7.2.10-r2
-Date: Wed, 16 Oct 2019 23:00:28 +0000
-Message-ID: <71247.rc335746392@nixpkgs.nixlore.dev>
-In-Reply-To: <71247@nixpkgs.nixlore.dev>
-References: <71247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.phik: init at 0.9.8
+Date: Wed, 16 Oct 2019 23:09:15 +0000
+Message-ID: <71248.rc335748613@nixpkgs.nixlore.dev>
+In-Reply-To: <71248.patch.e22d5c10edab@nixpkgs.nixlore.dev>
+References: <71248@nixpkgs.nixlore.dev> <71248.patch.e22d5c10edab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71247#discussion_r335746392
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71248#discussion_r335748613
+X-GitHub-Login: acairncross
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/atheme/default.nix b/pkgs/servers/atheme/default.nix
-> @@ -0,0 +1,24 @@
+> diff --git a/pkgs/development/python-modules/phik/default.nix b/pkgs/development/python-modules/phik/default.nix
+> @@ -0,0 +1,47 @@
 > [...]
-> +  };
+> +    nbconvert
+> +    pytest-pylint
+> +    numba
+> +    pandas
+> +    matplotlib
+> +  ];
 > +
-> +  meta = {
-> +    description = "A set of services for IRC networks";
-> +    homepage = https://atheme.github.io/;
-> +    license = stdenv.lib.licenses.isc;
-> +    platforms = stdenv.lib.platforms.unix;
-> +    maintainers = [ stdenv.lib.maintainers.leo60228 ];
+> +  # specify unpackPhase here to fix error when trying to unpack wheel file
 
-```suggestion
-    maintainers = with maintainers; [ leo60228 ];
-```
+I think specifying `format = "wheel";` as one of the attributes passed to `buildPythonPackage` (in addition to `fetchPypi`) fixes the problem you've tried to solve here.
