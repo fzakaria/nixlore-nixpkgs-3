@@ -1,36 +1,37 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "johnchildren" <johnchildren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] python: ppft: 1.6.4.9 -> 1.6.6.1
-Date: Wed, 16 Oct 2019 10:18:44 +0000
-Message-ID: <71222.patch.887f0ab4f987@nixpkgs.nixlore.dev>
-In-Reply-To: <71222@nixpkgs.nixlore.dev>
-References: <71222@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prototool: 1.8.0 -> 1.9.0
+Date: Wed, 16 Oct 2019 10:52:36 +0000
+Message-ID: <71224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71222/commits/887f0ab4f9872cab8a4bba6ac13a21486ce54734
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71224
+X-GitHub-Login: johnchildren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ppft/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/ppft/default.nix b/pkgs/development/python-modules/ppft/default.nix
-index 770b3a5a73e0..5beed26cb200 100644
---- a/pkgs/development/python-modules/ppft/default.nix
-+++ b/pkgs/development/python-modules/ppft/default.nix
-@@ -6,11 +6,11 @@
- 
- buildPythonPackage rec {
-   pname = "ppft";
--  version = "1.6.4.9";
-+  version = "1.6.6.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "5537b00afb7b247da0f59cc57ee5680178be61c8b2e21b5a0672b70a3d247791";
-+    sha256 = "9e2173042edd5cc9c7bee0d7731873f17fcdce0e42e4b7ab68857d0de7b631fc";
-   };
- 
-   checkPhase = ''
+Minor version update available
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @marsam
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71224
+base-commit: 0a4373a46d1caede9fc24074f386d05ee08d7dd2
