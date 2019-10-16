@@ -1,33 +1,36 @@
-From: "Shreyansh Khajanchi" <shreyansh_k@live.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neovim-qt: fix icons
-Date: Wed, 16 Oct 2019 20:42:45 +0000
-Message-ID: <71252.patch.a6f75746edd0@nixpkgs.nixlore.dev>
-In-Reply-To: <71252@nixpkgs.nixlore.dev>
-References: <71252@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python35Packages.sqlalchemy: fix tests
+Date: Wed, 16 Oct 2019 20:43:14 +0000
+Message-ID: <71253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71252/commits/a6f75746edd0fad358dea87710673b1f7266a8eb
-X-GitHub-Login: shreyanshk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71253
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/neovim/qt.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
+I know we don't support python35 as a teir 1 platform, but I still like to have the option to jump into a python35 env and not have to rely on virtualenv + pip :)
 
-diff --git a/pkgs/applications/editors/neovim/qt.nix b/pkgs/applications/editors/neovim/qt.nix
-index 83b14b4ea37d..3a46f68e7755 100644
---- a/pkgs/applications/editors/neovim/qt.nix
-+++ b/pkgs/applications/editors/neovim/qt.nix
-@@ -60,8 +60,9 @@ in
-         --prefix PATH : "${neovim}/bin"
- 
-       # link .desktop file
--      mkdir -p "$out/share"
-+      mkdir -p "$out/share/pixmaps"
-       ln -s '${unwrapped}/share/applications' "$out/share/applications"
-+      ln -s '${unwrapped}/share/pixmaps/nvim-qt.png' "$out/share/pixmaps/nvim-qt.png"
-     '';
- 
-     preferLocalBuild = true;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71253
+base-commit: 29b5aaeb5d8282f7bb4ce112aaae44309ec3410c
