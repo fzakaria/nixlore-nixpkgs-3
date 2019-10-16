@@ -1,35 +1,40 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Python: package set updates primarily for Python 3.8 support
-Date: Wed, 16 Oct 2019 10:17:04 +0000
-Message-ID: <71222@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python: bumps: 0.7.12 -> 0.7.13
+Date: Wed, 16 Oct 2019 10:17:05 +0000
+Message-ID: <71222.patch.f831efd7150c@nixpkgs.nixlore.dev>
+In-Reply-To: <71222@nixpkgs.nixlore.dev>
+References: <71222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71222/commits/f831efd7150cb70bdd2fc95f92201c01f6859437
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71222
-base-commit: 5b324c18255847fb1298799f23bffd0c4cf5bb59
+ pkgs/development/python-modules/bumps/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/bumps/default.nix b/pkgs/development/python-modules/bumps/default.nix
+index ccbbf67c596a..05506a12db00 100644
+--- a/pkgs/development/python-modules/bumps/default.nix
++++ b/pkgs/development/python-modules/bumps/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "bumps";
+-  version = "0.7.12";
++  version = "0.7.13";
+ 
+   propagatedBuildInputs = [six];
+ 
+@@ -12,7 +12,7 @@ buildPythonPackage rec {
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0a8m56bwyi0gdrf3kgkdw3cajyxlr40qrj1xlh5yn4qqjbz7ym02";
++    sha256 = "fdcf335b800d892edfdbc87fdd539cb45166d8667edbec3dfbb1a3b5c3a35547";
+   };
+ 
+   meta = with stdenv.lib; {
