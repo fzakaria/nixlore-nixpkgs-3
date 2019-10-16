@@ -1,27 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vit 2.0.0
-Date: Wed, 16 Oct 2019 18:44:57 +0000
-Message-ID: <71197.rc335648158@nixpkgs.nixlore.dev>
-In-Reply-To: <71197.patch.eb591521369a@nixpkgs.nixlore.dev>
-References: <71197@nixpkgs.nixlore.dev> <71197.patch.eb591521369a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Split pinentry flavors and enable udisks2 on install media again
+Date: Wed, 16 Oct 2019 18:47:08 +0000
+Message-ID: <71095.c542839664@nixpkgs.nixlore.dev>
+In-Reply-To: <71095@nixpkgs.nixlore.dev>
+References: <71095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71197#discussion_r335648158
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71095#issuecomment-542839664
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/vit/default.nix b/pkgs/applications/misc/vit/default.nix
-> @@ -1,40 +1,37 @@
-> [...]
-> +    tzlocal
-> +    urwid
-> +  ];
->  
-> -  postInstall = ''
-> -    wrapProgram $out/bin/vit --prefix PERL5LIB : $PERL5LIB
-> -  '';
-> +  makeWrapperArgs = [ "--prefix" "PATH" ":" "${taskwarrior}/bin" ];
+To compare closure size increase, I built minimal installer isos (`nix-build nixos/release.nix -A iso_minimal.x86_64-linux`)
 
-please --suffix so it can be overriden in PATH
+
+```
+# Current master (without udisks, 334921ad31539786eb2aaaf71e258f51b9f4acbc):
+492M	/nix/store/07pv3r2n73rj2nvksqwghh9rkqbw9my5-nixos-minimal-20.03pre130979.gfedcba-x86_64-linux.iso
+
+# With udisks enabled as-is:
+511M	/nix/store/xj1wdhhk9bv1rbh64jgw74l00fm4b4vb-nixos-minimal-20.03pre130979.gfedcba-x86_64-linux.iso
+
+# This PR:
+501M	/nix/store/1lbvisrk1nkfhmi24h2ks8ksbkbvbpqg-nixos-minimal-20.03pre130979.gfedcba-x86_64-linux.iso
+```
