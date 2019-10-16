@@ -1,28 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] keybase: 4.3.1 -> 4.6.0
-Date: Wed, 16 Oct 2019 20:45:13 +0000
-Message-ID: <70940.r302865281@nixpkgs.nixlore.dev>
+Date: Wed, 16 Oct 2019 21:51:23 +0000
+Message-ID: <70940.c542906670@nixpkgs.nixlore.dev>
 In-Reply-To: <70940@nixpkgs.nixlore.dev>
 References: <70940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70940#pullrequestreview-302865281
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70940#issuecomment-542906670
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`nix-review` passes on NixOS
-diff LGTM
-executables seem to work
-
+@judaew For your future contributions, keep in mind updates commit messages should be formatted like
 ```
-[6 built, 83 copied (370.3 MiB), 85.8 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/70940
-3 package were build:
-kbfs keybase keybase-gui
+keybase: 4.3.1 -> 4.6.0
+keybase-gui: 4.3.1 -> 4.6.0
 ```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
