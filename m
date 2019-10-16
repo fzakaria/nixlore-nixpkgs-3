@@ -1,15 +1,23 @@
-From: "redvers" <redvers@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: icu-config package reports wrong location for --incpkgdatafile
-Date: Wed, 16 Oct 2019 19:26:04 +0000
-Message-ID: <71142.c542854770@nixpkgs.nixlore.dev>
-In-Reply-To: <71142@nixpkgs.nixlore.dev>
-References: <71142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atheme: init at 7.2.10-r2
+Date: Wed, 16 Oct 2019 19:35:37 +0000
+Message-ID: <71247.rc335669700@nixpkgs.nixlore.dev>
+In-Reply-To: <71247@nixpkgs.nixlore.dev>
+References: <71247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71142#issuecomment-542854770
-X-GitHub-Login: redvers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71247#discussion_r335669700
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll test it.
+> diff --git a/pkgs/servers/atheme/default.nix b/pkgs/servers/atheme/default.nix
+> @@ -0,0 +1,24 @@
+> +{ stdenv, fetchgit, libmowgli, pkgconfig, git, gettext }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "atheme";
+> +  version = "7.2.9";
+
+That version is from 2017/02, the newest version is v7.2.10-r2 .
