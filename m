@@ -1,15 +1,15 @@
-From: "xbreak" <xbreak@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SSL peer certificate or SSH remote key was not OK (60)
-Date: Wed, 16 Oct 2019 19:28:28 +0000
-Message-ID: <70939.closed.1571254108@nixpkgs.nixlore.dev>
-In-Reply-To: <70939@nixpkgs.nixlore.dev>
-References: <70939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fs-uae: 2.8.4 -> 3.0.0
+Date: Wed, 16 Oct 2019 19:40:03 +0000
+Message-ID: <71041.c542859664@nixpkgs.nixlore.dev>
+In-Reply-To: <71041@nixpkgs.nixlore.dev>
+References: <71041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70939
-X-GitHub-Login: xbreak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71041#issuecomment-542859664
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@GrahamcOfBorg build fs-uae
