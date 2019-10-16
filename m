@@ -1,27 +1,35 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add support for libgda on darwin
-Date: Wed, 16 Oct 2019 10:13:32 +0000
-Message-ID: <71200.rc335390602@nixpkgs.nixlore.dev>
-In-Reply-To: <71200.patch.adc635f74e2d@nixpkgs.nixlore.dev>
-References: <71200@nixpkgs.nixlore.dev> <71200.patch.adc635f74e2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] Python: package set updates primarily for Python 3.8 support
+Date: Wed, 16 Oct 2019 10:17:04 +0000
+Message-ID: <71222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71200#discussion_r335390602
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71222
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libgda/default.nix b/pkgs/development/libraries/libgda/default.nix
-> @@ -15,9 +15,17 @@ assert postgresSupport -> postgresql != null;
-> [...]
-> +  configureFlags = with stdenv.lib; [
-> +    "--enable-gi-system-install=no"
-> +    "--with-mysql=${if mysqlSupport then "yes" else "no"}"
-> +    "--with-postgres=${if postgresSupport then "yes" else "no"}"
-> +
-> +    # macOS builds use the sqlite source code that comes with libgda,
-> +    # as opposed to using the system or brewed sqlite3, which is not supported on macOS,
-> +    # as mentioned in https://github.com/GNOME/libgda/blob/95eeca4b0470f347c645a27f714c62aa6e59f820/libgda/sqlite/README#L31
+###### Motivation for this change
 
-Here is a backup of the linked paper: https://web.archive.org/web/20100610151539/http://lattice.umiacs.umd.edu/files/functions_tr.pdf
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71222
+base-commit: 5b324c18255847fb1298799f23bffd0c4cf5bb59
