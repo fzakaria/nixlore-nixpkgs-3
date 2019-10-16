@@ -1,63 +1,64 @@
 From: "Henri Bourcereau" <henri.bourcereau@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/18] pythonPackages.persisting-theory: init at 0.2.1
-Date: Wed, 16 Oct 2019 21:10:41 +0000
-Message-ID: <71262.patch.1d88cddcbfb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/18] pythonPackages.django-storages: init at 1.7.2
+Date: Wed, 16 Oct 2019 21:10:42 +0000
+Message-ID: <71262.patch.61e8e9800fc5@nixpkgs.nixlore.dev>
 In-Reply-To: <71262@nixpkgs.nixlore.dev>
 References: <71262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71262/commits/1d88cddcbfb5fe8010c8ae8f4998941c02856f67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71262/commits/61e8e9800fc5fbbb380bd8f0ae18aeef37861a17
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../persisting-theory/default.nix             | 24 +++++++++++++++++++
+ .../django-storages/default.nix               | 25 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/persisting-theory/default.nix
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-storages/default.nix
 
-diff --git a/pkgs/development/python-modules/persisting-theory/default.nix b/pkgs/development/python-modules/persisting-theory/default.nix
+diff --git a/pkgs/development/python-modules/django-storages/default.nix b/pkgs/development/python-modules/django-storages/default.nix
 new file mode 100644
-index 000000000000..3e729c2149ed
+index 000000000000..a82f9d3fb9b6
 --- /dev/null
-+++ b/pkgs/development/python-modules/persisting-theory/default.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/development/python-modules/django-storages/default.nix
+@@ -0,0 +1,25 @@
 +{ stdenv, buildPythonPackage, fetchPypi
-+, nose
++, django
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "persisting-theory";
-+  version = "0.2.1";
++  pname = "django-storages";
++  version = "1.7.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "02hcg7js23yjyw6gwxqzvyv2b1wfjrypk98cfxfgf7s8iz67vzq0";
++    sha256 = "01xq232h321716r08rari9payas7fsiwwr5q6zgcrlwkckwxxczk";
 +  };
 +
-+  checkInputs = [ nose ];
++  propagatedBuildInputs = [ django ];
 +
-+  checkPhase = "nosetests";
++  # django.core.exceptions.ImproperlyConfigured: Requested setting DEFAULT_INDEX_TABLESPACE, but settings are not configured. You must either define the environment variable DJANGO_SETTINGS_MODULE or call settings.configure() before accessing settings.
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://code.eliotberriot.com/eliotberriot/persisting-theory;
-+    description = "Automate data discovering and access inside a list of packages";
++    description = "Collection of custom storage backends for Django";
++    homepage = https://django-storages.readthedocs.io;
 +    license = licenses.bsd3;
 +    maintainers = with maintainers; [ mmai ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a4f00f688699..4e91373eedc4 100644
+index 4e91373eedc4..623e1ee8eeb5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3886,6 +3886,8 @@ in {
+@@ -2957,6 +2957,8 @@ in {
  
-   neuronpy = callPackage ../development/python-modules/neuronpy { };
+   django-sampledatahelper = callPackage ../development/python-modules/django-sampledatahelper { };
  
-+  persisting-theory = callPackage ../development/python-modules/persisting-theory { };
++  django-storages = callPackage ../development/python-modules/django-storages { };
 +
-   pint = callPackage ../development/python-modules/pint { };
+   django-versatileimagefield = callPackage ../development/python-modules/django-versatileimagefield  { };
  
-   pygal = callPackage ../development/python-modules/pygal { };
+   django-sites = callPackage ../development/python-modules/django-sites { };
