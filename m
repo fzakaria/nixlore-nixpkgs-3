@@ -1,34 +1,27 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Split pinentry flavors and enable udisks2 on install media again
-Date: Wed, 16 Oct 2019 17:16:35 +0000
-Message-ID: <71095.rc335604280@nixpkgs.nixlore.dev>
+Date: Wed, 16 Oct 2019 17:24:34 +0000
+Message-ID: <71095.rc335608267@nixpkgs.nixlore.dev>
 In-Reply-To: <71095.patch.b5bea4ce32a2@nixpkgs.nixlore.dev>
 References: <71095@nixpkgs.nixlore.dev> <71095.patch.b5bea4ce32a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71095#discussion_r335604280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71095#discussion_r335608267
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/gnupg.nix b/nixos/modules/programs/gnupg.nix
-> @@ -6,6 +6,19 @@ let
+> diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
+> @@ -85,7 +85,14 @@
 > [...]
-> +
-> +  defaultPinentryFlavor =
-> +    if xserverCfg.desktopManager.lxqt.enable
-> +    || xserverCfg.desktopManager.plasma5.enable then
-> +      "qt"
-> +    else if xserverCfg.desktopManager.xfce.enable then
-> +      "gtk2"
-> +    else if xserverCfg.xserver.enable then
+> +    <para>
+> +      GnuPG is now built without support for a graphical passphrase entry
+> +      by default. Please enable the <literal>gpg-agent</literal> user service
+> +      via the NixOS option <literal>programs.gnupg.agent.enable</literal>.
+> +      Note that upstream recommends using <literal>gpg-agent</literal> and
+> +      will spawn a <literal>gpg-agent</literal> on the first invocation of
+> +      GnuPG anyway.
+> +    </para>
 
-```suggestion
-    else if xserverCfg.enable then
-```
-
-i was getting
-```
-error: attribute 'xserver' missing, at nixpkgs/nixos/modules/programs/gnupg.nix:17:13
-```
+Is udisks being re-enabled worth a note?
