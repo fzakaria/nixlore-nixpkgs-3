@@ -1,17 +1,15 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python37Packages.pathspec: 0.5.9 -> 0.6.0
-Date: Wed, 16 Oct 2019 08:44:18 +0000
-Message-ID: <70736.r302410125@nixpkgs.nixlore.dev>
+Date: Wed, 16 Oct 2019 08:44:29 +0000
+Message-ID: <70736.merged.1571215469@nixpkgs.nixlore.dev>
 In-Reply-To: <70736@nixpkgs.nixlore.dev>
 References: <70736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70736#pullrequestreview-302410125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70736
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
+Merged into master as 928698a2b3604649944cb5cb1eded873d86bad0e.
