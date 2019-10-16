@@ -1,36 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] python: django-q: 1.0.1 -> 1.0.2
-Date: Wed, 16 Oct 2019 10:17:23 +0000
-Message-ID: <71222.patch.7ee1098a978d@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] python: Django: 2.1.11 -> 2.1.13
+Date: Wed, 16 Oct 2019 10:17:24 +0000
+Message-ID: <71222.patch.a4b2ff6b87ec@nixpkgs.nixlore.dev>
 In-Reply-To: <71222@nixpkgs.nixlore.dev>
 References: <71222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71222/commits/7ee1098a978d78a01103d2691df27f0a6c8a7ccb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71222/commits/a4b2ff6b87ec7c86ae0196578811d0bf966b3b01
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/django-q/default.nix | 4 ++--
+ pkgs/development/python-modules/django/2_1.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-q/default.nix b/pkgs/development/python-modules/django-q/default.nix
-index f671674ffe2e..7ceee27e6f4e 100644
---- a/pkgs/development/python-modules/django-q/default.nix
-+++ b/pkgs/development/python-modules/django-q/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/development/python-modules/django/2_1.nix b/pkgs/development/python-modules/django/2_1.nix
+index 78d595082a46..f8598c1e819b 100644
+--- a/pkgs/development/python-modules/django/2_1.nix
++++ b/pkgs/development/python-modules/django/2_1.nix
+@@ -6,13 +6,13 @@
  
  buildPythonPackage rec {
-   pname = "django-q";
--  version = "1.0.1";
-+  version = "1.0.2";
+   pname = "Django";
+-  version = "2.1.11";
++  version = "2.1.13";
+ 
+   disabled = !isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "17mqxiacsp2yszak6j48fm7vx0w44pcg86flc63r9y5yhx490n5r";
-+    sha256 = "70081f58c6d78748d8664acbf028fb641687c36df38d3d31e9f1b6fcfac1079f";
+-    sha256 = "1m9bs78sh91slsjxkhxgkg715gbsgph9ky7d74czs0z2mhg86h8s";
++    sha256 = "7a28a4eb0167eba491ccfafd7006843b5cdd26d8c93b955a74c2ea74f94efc2c";
    };
  
-   propagatedBuildInputs = [
+   patches = stdenv.lib.optionals withGdal [
