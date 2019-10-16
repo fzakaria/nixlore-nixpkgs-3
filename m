@@ -1,29 +1,27 @@
-From: "acairncross" <acairncross@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.phik: init at 0.9.8
-Date: Wed, 16 Oct 2019 23:46:59 +0000
-Message-ID: <71248.rc335757443@nixpkgs.nixlore.dev>
-In-Reply-To: <71248.patch.e22d5c10edab@nixpkgs.nixlore.dev>
-References: <71248@nixpkgs.nixlore.dev> <71248.patch.e22d5c10edab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Split pinentry flavors and enable udisks2 on install media again
+Date: Wed, 16 Oct 2019 23:47:06 +0000
+Message-ID: <71095.rc335757474@nixpkgs.nixlore.dev>
+In-Reply-To: <71095.rc335608267@nixpkgs.nixlore.dev>
+References: <71095@nixpkgs.nixlore.dev> <71095.rc335608267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71248#discussion_r335757443
-X-GitHub-Login: acairncross
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71095#discussion_r335757474
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/phik/default.nix b/pkgs/development/python-modules/phik/default.nix
-> @@ -0,0 +1,47 @@
+> diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
+> @@ -85,7 +85,14 @@
 > [...]
-> +    python = "py3";
-> +    abi = "none";
-> +    platform = "any";
-> +    sha256 = "c398452c5c1eea153905666b289c6a153712cf3d58811fa41e2bbbd27a65d678";
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +    nbconvert
+> +    <para>
+> +      GnuPG is now built without support for a graphical passphrase entry
+> +      by default. Please enable the <literal>gpg-agent</literal> user service
+> +      via the NixOS option <literal>programs.gnupg.agent.enable</literal>.
+> +      Note that upstream recommends using <literal>gpg-agent</literal> and
+> +      will spawn a <literal>gpg-agent</literal> on the first invocation of
+> +      GnuPG anyway.
+> +    </para>
 
-These can probably be made `buildInputs` instead of `propagatedBuildInputs`. Really I don't think they should be needed at all, since they're seem to be just for the tests which aren't being run, but I think there is a mistake in the `setup.py` (I think this line shouldn't exist: https://github.com/KaveIO/PhiK/blob/v0.9.8/setup.py#L47) which makes them necessary. Maybe also add `jupyter_client` and `pytest` as `buildInputs`.
-
-Maybe someone more experienced has opinions on whether the 'mistake' I mentioned should be patched out/fixed upstream, or if it's fine as is?
+It's not really a backwards-incompatible change (so it wouldn't belong in the GnuPG paragraph, and I also wouldn't consider the minimal iso now shipping udisk a "Highlight", so no, I wouldn't add something to the release notes.
