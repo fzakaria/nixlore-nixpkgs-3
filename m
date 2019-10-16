@@ -1,39 +1,31 @@
-From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
+From: "Kai Wohlfahrt" <kai.wohlfahrt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dnsutils: add 'delv' binary, remove obsolete sigchase
-Date: Wed, 16 Oct 2019 12:59:57 +0000
-Message-ID: <71230@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dnsutils: add delv tool
+Date: Wed, 16 Oct 2019 12:59:58 +0000
+Message-ID: <71230.patch.39afb9458565@nixpkgs.nixlore.dev>
+In-Reply-To: <71230@nixpkgs.nixlore.dev>
+References: <71230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71230/commits/39afb945856563a5c5ea8aed98a4cdb8270f3585
 X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upstream has added [delv](https://kb.isc.org/docs/aa-01152), a replacement for `dig` with better DNSSEC support. It is already being built, just remember to copy it to the output `/bin` directory.
-
-Also I'm removing the `-DDIG_SIGCHASE=1` define, which is [removed upstream](https://gitlab.isc.org/isc-projects/bind9/commit/c4cfb0b4dc066b185b3ce3c9bb06075a106423d1) and I'm pretty sure doesn't have any effect (just `grep -ri sigchase` in the source).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @peti @globin
-
+delv is provided as a replacement for dig with better DNSSEC support.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71230
-base-commit: 334921ad31539786eb2aaaf71e258f51b9f4acbc
+ pkgs/servers/dns/bind/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/servers/dns/bind/default.nix b/pkgs/servers/dns/bind/default.nix
+index 31e1ac509427..e39dcb94d5ca 100644
+--- a/pkgs/servers/dns/bind/default.nix
++++ b/pkgs/servers/dns/bind/default.nix
+@@ -65,6 +65,7 @@ stdenv.mkDerivation rec {
+     moveToOutput bin/host $host
+ 
+     moveToOutput bin/dig $dnsutils
++    moveToOutput bin/delv $dnsutils
+     moveToOutput bin/nslookup $dnsutils
+     moveToOutput bin/nsupdate $dnsutils
+ 
