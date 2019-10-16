@@ -1,40 +1,42 @@
-From: "Marek Mahut" <marek.mahut@gmail.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] poppler: 0.76.1 -> 0.79.0
-Date: Wed, 16 Oct 2019 09:18:18 +0000
-Message-ID: <71221.patch.6b58b4672f82@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] libnl: 3.4.0 -> 3.5.0
+Date: Wed, 16 Oct 2019 09:18:19 +0000
+Message-ID: <71221.patch.725bf6f85f0d@nixpkgs.nixlore.dev>
 In-Reply-To: <71221@nixpkgs.nixlore.dev>
 References: <71221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71221/commits/6b58b4672f821f424b0f58792b644dc9c9d33342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71221/commits/725bf6f85f0d82a95a5ea4d255d79ef09860c332
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://lists.infradead.org/pipermail/libnl/2019-September/002415.html
+
+FWIW:
+> The previous 3.4.0 release was in October 2017
 ---
- pkgs/development/libraries/poppler/default.nix | 4 ++--
+ pkgs/os-specific/linux/libnl/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
-index b35e63716223..97006109ec8b 100644
---- a/pkgs/development/libraries/poppler/default.nix
-+++ b/pkgs/development/libraries/poppler/default.nix
-@@ -8,7 +8,7 @@
- }:
+diff --git a/pkgs/os-specific/linux/libnl/default.nix b/pkgs/os-specific/linux/libnl/default.nix
+index 0789d53b4344..2d42714403a7 100644
+--- a/pkgs/os-specific/linux/libnl/default.nix
++++ b/pkgs/os-specific/linux/libnl/default.nix
+@@ -3,13 +3,13 @@
  
- let # beware: updates often break cups-filters build
--  version = "0.76.1";
-+  version = "0.79.0";
-   mkFlag = optset: flag: "-DENABLE_${flag}=${if optset then "on" else "off"}";
- in
  stdenv.mkDerivation rec {
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+   pname = "libnl";
+-  version = "3.4.0";
++  version = "3.5.0";
  
-   src = fetchurl {
-     url = "${meta.homepage}/poppler-${version}.tar.xz";
--    sha256 = "1c8pqqy4hjbhmkmk22y6ndkivazv77bq2axalv2fq7l57w2x8b76";
-+    sha256 = "1j18jlv1q6h21azb939gqjsgcbsh5qcd8dwxdmad54p5ixha91gr";
+   src = fetchFromGitHub {
+     repo = "libnl";
+     owner = "thom311";
+     rev = "libnl${lib.replaceStrings ["."] ["_"] version}";
+-    sha256 = "1bqf1f5glwf285sa98k5pkj9gg79lliixk1jk85j63v5510fbagp";
++    sha256 = "1ak30jcx52gl5yz1691qq0b76ldbcp2z6vsvdr2mrrwqiplqbcs2";
    };
  
-   outputs = [ "out" "dev" ];
+   outputs = [ "bin" "dev" "out" "man" ] ++ lib.optional pythonSupport "py";
