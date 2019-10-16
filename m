@@ -1,25 +1,27 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vit 2.0.0
-Date: Wed, 16 Oct 2019 14:15:21 +0000
-Message-ID: <71197.c542722786@nixpkgs.nixlore.dev>
-In-Reply-To: <71197@nixpkgs.nixlore.dev>
-References: <71197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Spidermonkey 60 bump
+Date: Wed, 16 Oct 2019 14:17:31 +0000
+Message-ID: <71174.rc335503612@nixpkgs.nixlore.dev>
+In-Reply-To: <71174.patch.18d7929e95a7@nixpkgs.nixlore.dev>
+References: <71174@nixpkgs.nixlore.dev> <71174.patch.18d7929e95a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71197#issuecomment-542722786
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71174#discussion_r335503612
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> deprecation of pythonPackages.vit
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -344,6 +344,7 @@ mapAliases ({
+>    speedtest_cli = speedtest-cli;  # added 2015-02-17
+>    spice_gtk = spice-gtk; # added 2018-02-25
+>    spice_protocol = spice-protocol; # added 2018-02-25
+> +  spidermonkey_52 = throw "deprecrated 2019-10-16: use spidermonkey_60 instead";
 
-I'm not sure I follow, what does deprecation mean in the context of nixpkgs? I included `meta.broken = python.isPy2` to indicate that it only supports python 3, though I'm not sure if that's the canonical way to do so. `versionAtLeast python.version "3.5"` would also be a more precise way to express the version requirement.
+I'm not sure I like these messages formatted like this.
+It's confusing to people, was `spidermonkey_52` deprecated that date or did nixpkgs do this?
 
-To clarify the situation...
-- The previous 1.3 perl package is `pkgs.vit`, and works fine though is a now abandaned branch.
-- This PR introduces the 2.0 release as `python3Packages.vit` (and `pythonPackages.vit` though python 2 is unsupported)
-- I'm not sure which decision to make for the top-level attr:
-    1. Replace `pkgs.vit` and remove the old package.
-    2. Introduce this as `pkgs.vit` and rename the old package to `pkgs.vit1` or `vit1_3`?
-    3. Introduce this as `pkgs.vit2` and retain the previous one for now, or mark it deprecated, or...
+```suggestion
+  spidermonkey_52 = throw "spidermonkey_52 has been removed. Please use spidermonkey_60 instead."; # added 2019-10-16
+```
