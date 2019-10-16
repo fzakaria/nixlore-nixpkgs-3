@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "acairncross" <acairncross@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `No module named 'pkg_resources'` when running pwndbg
-Date: Wed, 16 Oct 2019 08:03:05 +0000
-Message-ID: <71071.c542576760@nixpkgs.nixlore.dev>
-In-Reply-To: <71071@nixpkgs.nixlore.dev>
-References: <71071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.onnx: init at version 1.6.0
+Date: Wed, 16 Oct 2019 08:09:36 +0000
+Message-ID: <71211.rc335331589@nixpkgs.nixlore.dev>
+In-Reply-To: <71211.rc335273474@nixpkgs.nixlore.dev>
+References: <71211@nixpkgs.nixlore.dev> <71211.rc335273474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71071#issuecomment-542576760
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71211#discussion_r335331589
+X-GitHub-Login: acairncross
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-proposed fix https://github.com/NixOS/nixpkgs/pull/71219
+> diff --git a/pkgs/development/python-modules/onnx/default.nix b/pkgs/development/python-modules/onnx/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +
+> +  # The setup.py does all the configuration (running CMake)
+> +  dontConfigure = true;
+> +
+> +  meta = {
+> +    homepage    = http://onnx.ai;
+> +    description = "Open Neural Network Exchange";
+> +    license     = lib.licenses.mit;
+
+Done
