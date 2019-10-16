@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "jul1u5" <jul1u5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: postgres: call initdb on macOS
-Date: Sun, 25 Aug 2019 18:31:05 +0000
-Message-ID: <21253.c524653264@nixpkgs.nixlore.dev>
-In-Reply-To: <21253@nixpkgs.nixlore.dev>
-References: <21253@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild switch/test issue with GNOME
+Date: Wed, 16 Oct 2019 16:46:18 +0000
+Message-ID: <21439.c542791507@nixpkgs.nixlore.dev>
+In-Reply-To: <21439@nixpkgs.nixlore.dev>
+References: <21439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21253#issuecomment-524653264
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21439#issuecomment-542791507
+X-GitHub-Login: jul1u5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are there any updates on this issue, please?
+Still happens on nixos-unstable (20.03pre196586.b943338e)
