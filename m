@@ -1,34 +1,39 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Marco Maggesi" <1809783+maggesi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/5]_coq=5F8=5F10:_do_not_take_=E2=80=9Ccamlp5=E2=80=9D_?= =?utf-8?q?as_input?=
-Date: Wed, 16 Oct 2019 03:00:54 +0000
-Message-ID: <71214.patch.090dccf0de2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] elpi: 1.6.0 -> 1.7.0
+Date: Wed, 16 Oct 2019 03:00:55 +0000
+Message-ID: <71214.patch.46b2ba1ee507@nixpkgs.nixlore.dev>
 In-Reply-To: <71214@nixpkgs.nixlore.dev>
 References: <71214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71214/commits/090dccf0de2d01f8f8c3e97546abf1fd3ba5de98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71214/commits/46b2ba1ee5077ff5a26687ddf279b46d6cbf266c
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1292f49a3777d7c1bcdbc2c9f320d15921d74503)
+(cherry picked from commit c70d7fa7603c7c4ea64211dd2be5995a55310245)
 ---
- pkgs/applications/science/logic/coq/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/ocaml-modules/elpi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
-index 2a12d28cb3f6..3db03a45ff24 100644
---- a/pkgs/applications/science/logic/coq/default.nix
-+++ b/pkgs/applications/science/logic/coq/default.nix
-@@ -101,7 +101,9 @@ self = stdenv.mkDerivation {
+diff --git a/pkgs/development/ocaml-modules/elpi/default.nix b/pkgs/development/ocaml-modules/elpi/default.nix
+index 2542b5dd9138..b69a4900f6f1 100644
+--- a/pkgs/development/ocaml-modules/elpi/default.nix
++++ b/pkgs/development/ocaml-modules/elpi/default.nix
+@@ -4,13 +4,13 @@
+ 
+ buildDunePackage rec {
+   pname = "elpi";
+-  version = "1.6.0";
++  version = "1.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "LPCIC";
+     repo = "elpi";
+     rev = "v${version}";
+-    sha256 = "0740a9bg33g7r3injpalmn2jd0h586481vrrkdw46nsaspwcjhza";
++    sha256 = "1q6s3x4gba0hdymlgj4rf1bny4v7ac4jj7q134cwd3sxiwqcyhww";
    };
  
-   nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ ncurses ] ++ (with ocamlPackages; [ ocaml findlib camlp5 num ])
-+  buildInputs = [ ncurses ocamlPackages.ocaml ocamlPackages.findlib ]
-+  ++ stdenv.lib.optional (!versionAtLeast "8.10") ocamlPackages.camlp5
-+  ++ [ ocamlPackages.num ]
-   ++ stdenv.lib.optionals buildIde
-     (if versionAtLeast "8.10"
-      then [ ocamlPackages.lablgtk3-sourceview3 glib gnome3.defaultIconTheme wrapGAppsHook ]
+   minimumOCamlVersion = "4.04";
