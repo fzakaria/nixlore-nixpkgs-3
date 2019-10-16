@@ -1,44 +1,39 @@
-From: "John Children" <john.a.children@gmail.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prototool: 1.8.0 -> 1.9.0
-Date: Wed, 16 Oct 2019 10:52:37 +0000
-Message-ID: <71224.patch.d8928f835348@nixpkgs.nixlore.dev>
-In-Reply-To: <71224@nixpkgs.nixlore.dev>
-References: <71224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freeoffice: 970 -> 971
+Date: Wed, 16 Oct 2019 11:02:25 +0000
+Message-ID: <71225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71224/commits/d8928f835348d48db85fd4203b260250341405e1
-X-GitHub-Login: johnchildren
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71225
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/prototool/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/prototool/default.nix b/pkgs/development/tools/prototool/default.nix
-index 277944488936..37b0f1fdf8db 100644
---- a/pkgs/development/tools/prototool/default.nix
-+++ b/pkgs/development/tools/prototool/default.nix
-@@ -2,18 +2,18 @@
- 
- buildGoModule rec {
-   pname = "prototool";
--  version = "1.8.0";
-+  version = "1.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "uber";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0m6g5p3jyf0ja5j9rqmw8mhipdqxk7rcxm0plmh65bxk1n22fzjc";
-+    sha256 = "1ssgvhcnqffhhdx8hnk4lmklip2f6g9i7ifblywfjylb08y7iqgd";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
--  modSha256 = "0l4nqb1c1lqqk70l9qwib1azavxlwghi2fv5siwrr5zw4jysz5ml";
-+  modSha256 = "1gc8kc9mbi3mlh48zx4lcgpsrf8z879f1qj9wfyr66s7wd1ljazg";
- 
-   postInstall = ''
-     wrapProgram "$out/bin/prototool" \
+The sha256 sum has changed upstream.
+
+_Edit_: Upstream has replaced the source for version 970 with the source for version 971. Therefore this is a version bump. See comments below.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @danieldk
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71225
+base-commit: 7b512c15570c17b688c59f7bf2277a72bab035d6
