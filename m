@@ -1,15 +1,32 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "melsigl" <melsigl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: /etc/sane.d/net.conf path collision
-Date: Wed, 16 Oct 2019 20:04:09 +0000
-Message-ID: <71236.c542868747@nixpkgs.nixlore.dev>
-In-Reply-To: <71236@nixpkgs.nixlore.dev>
-References: <71236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.phik: init at 0.9.8
+Date: Wed, 16 Oct 2019 20:13:37 +0000
+Message-ID: <71248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71236#issuecomment-542868747
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71248
+X-GitHub-Login: melsigl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is really just us being noisy about collisions, this one is harmless.
+###### Motivation for this change
+Phi_K is a new and practical correlation coefficient based on several refinements to Pearson’s hypothesis test of independence of two variables.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71248
+base-commit: 8d04355d877ecb38f0fd0725629ba3dfa4d3adf6
