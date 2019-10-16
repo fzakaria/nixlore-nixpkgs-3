@@ -1,35 +1,36 @@
-From: "Shreyansh Khajanchi" <shreyansh_k@live.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor-browser-bundle-bin: fix icons
-Date: Wed, 16 Oct 2019 20:50:01 +0000
-Message-ID: <71255.patch.0b424ec3cf56@nixpkgs.nixlore.dev>
-In-Reply-To: <71255@nixpkgs.nixlore.dev>
-References: <71255@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neteria: init at 1.0.3.160123.05
+Date: Wed, 16 Oct 2019 20:54:08 +0000
+Message-ID: <71256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71255/commits/0b424ec3cf56c27aaedd5754318104e1062b8fcd
-X-GitHub-Login: shreyanshk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71256
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/tor-browser-bundle-bin/default.nix  | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+###### Motivation for this change
+This PR adds the [Neteria](https://github.com/ShadowBlip/Neteria) framework for Python.
 
-diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-index 5dfda424acfc..34372cb29d98 100644
---- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-@@ -379,7 +379,11 @@ stdenv.mkDerivation rec {
-     cp $desktopItem/share/applications"/"* $out/share/applications
-     sed -i $out/share/applications/torbrowser.desktop \
-         -e "s,Exec=.*,Exec=$out/bin/tor-browser," \
--        -e "s,Icon=.*,Icon=web-browser,"
-+        -e "s,Icon=.*,Icon=tor-browser,"
-+    for i in 16 32 48 64 128; do
-+      mkdir -p $out/share/icons/hicolor/''${i}x''${i}/apps/
-+      ln -s $out/share/tor-browser/browser/chrome/icons/default/default$i.png $out/share/icons/hicolor/''${i}x''${i}/apps/tor-browser.png
-+    done
- 
-     # Check installed apps
-     echo "Checking bundled Tor ..."
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71256
+base-commit: 8f118b1fa30092f6de4ad8546c7b8b10832a714c
