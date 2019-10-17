@@ -1,37 +1,34 @@
-From: "ehamberg" <ehamberg@users.noreply.github.com>
+From: "Erlend Hamberg" <erlend@hamberg.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] erlangR21: 22.0.4 -> 22.1.3
-Date: Thu, 17 Oct 2019 13:24:12 +0000
-Message-ID: <71285@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] erlangR21: 22.0.4 -> 22.1.3
+Date: Thu, 17 Oct 2019 13:24:13 +0000
+Message-ID: <71285.patch.34ee9a3e529a@nixpkgs.nixlore.dev>
+In-Reply-To: <71285@nixpkgs.nixlore.dev>
+References: <71285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71285/commits/34ee9a3e529ad2cebc4e5d01f711c8549d49c543
 X-GitHub-Login: ehamberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Update Erlang/OTP 22 to the latest version.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71285
-base-commit: 0256080d11b53acef115d7547ad3e33e7a879e10
+ pkgs/development/interpreters/erlang/R22.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/erlang/R22.nix b/pkgs/development/interpreters/erlang/R22.nix
+index 8b471f632471..593d99c751b9 100644
+--- a/pkgs/development/interpreters/erlang/R22.nix
++++ b/pkgs/development/interpreters/erlang/R22.nix
+@@ -1,8 +1,8 @@
+ { mkDerivation }:
+ 
+ mkDerivation {
+-  version = "22.0.4";
+-  sha256 = "1aqkhd6nwdn4xp5yz02zbymd4x8ij8fjw9ji8kh860n1a513k9ai";
++  version = "22.1.3";
++  sha256 = "02n7x208frbym63m1lpm3hscq6464gbmzqmf910m6fjpsyrxm8s2";
+ 
+   prePatch = ''
+     substituteInPlace make/configure.in --replace '`sw_vers -productVersion`' "''${MACOSX_DEPLOYMENT_TARGET:-10.12}"
