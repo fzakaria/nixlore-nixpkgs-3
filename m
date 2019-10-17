@@ -1,37 +1,38 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] phpPackages.phpc(bf|s): 3.5.0 -> 3.5.1
-Date: Thu, 17 Oct 2019 16:49:01 +0000
-Message-ID: <71293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] phpPackages.phpcbf: 3.5.0 -> 3.5.1
+Date: Thu, 17 Oct 2019 16:49:02 +0000
+Message-ID: <71293.patch.0d8f2eca320d@nixpkgs.nixlore.dev>
+In-Reply-To: <71293@nixpkgs.nixlore.dev>
+References: <71293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71293/commits/0d8f2eca320d9a140c4f5c632e98a07a8aef966e
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Changelog:
-https://github.com/squizlabs/PHP_CodeSniffer/releases/tag/3.5.1
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+Changelog: https://github.com/squizlabs/PHP_CodeSniffer/releases/tag/3.5.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71293
-base-commit: fa2e8fc13634d188be490520936fb4393b704867
+ pkgs/top-level/php-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index 74c4d202f373..a398013d1863 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -338,12 +338,12 @@ let
+   };
+ 
+   phpcbf = mkDerivation rec {
+-    version = "3.5.0";
++    version = "3.5.1";
+     pname = "phpcbf";
+ 
+     src = pkgs.fetchurl {
+       url = "https://github.com/squizlabs/PHP_CodeSniffer/releases/download/${version}/phpcbf.phar";
+-      sha256 = "15n3r3sc62ar1kq38idw22y7gasvy747bix99zs0l0paapcbxz6n";
++      sha256 = "1b68cmdvg356s2vk5q0jkk8sizza7r7pbcl9v5s0944wi0apsj0r";
+     };
+ 
+     phases = [ "installPhase" ];
