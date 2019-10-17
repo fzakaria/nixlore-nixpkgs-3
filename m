@@ -1,15 +1,15 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "craigem" <craigem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wrong documentation for non-free packages
-Date: Thu, 17 Oct 2019 00:24:24 +0000
-Message-ID: <67830.c542944140@nixpkgs.nixlore.dev>
-In-Reply-To: <67830@nixpkgs.nixlore.dev>
-References: <67830@nixpkgs.nixlore.dev>
+Subject: Re: /boot/config.txt related questions for Raspberry Pi
+Date: Thu, 17 Oct 2019 04:22:51 +0000
+Message-ID: <67792.c542993786@nixpkgs.nixlore.dev>
+In-Reply-To: <67792@nixpkgs.nixlore.dev>
+References: <67792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67830#issuecomment-542944140
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67792#issuecomment-542993786
+X-GitHub-Login: craigem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder though: Is checking the names the right approach at all for whitelisting a known set of packages? Wouldn't it better refer to them by their attribute path, e.g. `pkgs.steam`? If so, what is the attribute path of packages that are nested into other packages, such as [`steam-runtime`](https://github.com/NixOS/nixpkgs/blob/d3a928f30d216dd6627e7c7da24c43851b86d156/pkgs/games/steam/default.nix#L11) and [`steam-original`](https://github.com/NixOS/nixpkgs/blob/d3a928f30d216dd6627e7c7da24c43851b86d156/pkgs/games/steam/default.nix#L13)?
+I can confirm that in 19.09, for [my config](https://source.mcwhirter.io/craige/mio-ops/src/branch/master/Hardware/raspberry_pi_3_model_B.nix#L30) at least,  `boot.loader.raspberryPi.firmwareConfig` is not writing `config.txt` on any of the Pi 3's.
