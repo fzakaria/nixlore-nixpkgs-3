@@ -1,12 +1,12 @@
 From: "dpaetzel" <dpaetzel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.mesa: init at 0.8.6
-Date: Thu, 17 Oct 2019 15:23:23 +0000
-Message-ID: <71244.rc336072226@nixpkgs.nixlore.dev>
+Date: Thu, 17 Oct 2019 15:24:15 +0000
+Message-ID: <71244.rc336072698@nixpkgs.nixlore.dev>
 In-Reply-To: <71244.rc335911573@nixpkgs.nixlore.dev>
 References: <71244@nixpkgs.nixlore.dev> <71244.rc335911573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71244#discussion_r336072226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71244#discussion_r336072698
 X-GitHub-Login: dpaetzel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  checkInputs = [ pytest ];
 
-So it's OK, if the tests for the examples aren't checked? (I'm fine with it.)
+And, correspondingly, I don't use `pytestCheckHook`?
