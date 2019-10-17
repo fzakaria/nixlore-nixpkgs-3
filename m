@@ -1,32 +1,37 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pythonPackages.cocotb: fix build on darwin
-Date: Thu, 17 Oct 2019 14:30:06 +0000
-Message-ID: <71288.patch.2924904d95e9@nixpkgs.nixlore.dev>
-In-Reply-To: <71288@nixpkgs.nixlore.dev>
-References: <71288@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glib: don't build docs on darwin
+Date: Thu, 17 Oct 2019 14:38:35 +0000
+Message-ID: <71289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71288/commits/2924904d95e9fa845ee271a51a06d7a8650267be
-X-GitHub-Login: matthuszagh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71289
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cocotb/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/cocotb/default.nix b/pkgs/development/python-modules/cocotb/default.nix
-index 228ac7904ec4..e10ecd8e840a 100644
---- a/pkgs/development/python-modules/cocotb/default.nix
-+++ b/pkgs/development/python-modules/cocotb/default.nix
-@@ -24,6 +24,9 @@ buildPythonPackage rec {
-       cocotb/share/makefiles/simulators/Makefile.*
-     do
-       substituteInPlace $f --replace 'shell which' 'shell command -v'
-+      # replace hardcoded gcc. Remove once https://github.com/cocotb/cocotb/pull/1137 gets merged
-+      substituteInPlace $f --replace 'gcc' '$(CC)'
-+      substituteInPlace $f --replace 'g++' '$(CXX)'
-     done
-   '';
- 
+Checking if this fixes the darwin build on staging next: https://hydra.nixos.org/build/103356655
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71289
+base-commit: d2c1c51ebca30f89ebb22945b5e27468049554c6
