@@ -1,27 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.mesa: init at 0.8.6
-Date: Thu, 17 Oct 2019 22:10:33 +0000
-Message-ID: <71244.rc336249374@nixpkgs.nixlore.dev>
-In-Reply-To: <71244.patch.0a6d8d93027e@nixpkgs.nixlore.dev>
-References: <71244@nixpkgs.nixlore.dev> <71244.patch.0a6d8d93027e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkmanager-fortisslvpn: create the local state directory
+Date: Thu, 17 Oct 2019 22:17:37 +0000
+Message-ID: <71298.c543384718@nixpkgs.nixlore.dev>
+In-Reply-To: <71298@nixpkgs.nixlore.dev>
+References: <71298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71244#discussion_r336249374
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71298#issuecomment-543384718
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mesa/default.nix b/pkgs/development/python-modules/mesa/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  pname = "mesa";
-> +  version = "0.8.6";
-> +
-> +  # According to their docs, this library is for Python 3+.
-> +  disabled = isPy27;
-> +
-> +  src = fetchFromGitHub {
-> +    repo = "mesa";
-
-can you flip owner and repo? Usually, it's the other way round :-D
+@symphorien I asked @grahamc about it. I've been seeing stuff like this with a high frequency this week.
