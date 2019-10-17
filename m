@@ -1,35 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Thu, 17 Oct 2019 21:39:47 +0000
-Message-ID: <71221.c543372945@nixpkgs.nixlore.dev>
-In-Reply-To: <71221@nixpkgs.nixlore.dev>
-References: <71221@nixpkgs.nixlore.dev>
+Subject: Re: GitLab backups fail
+Date: Thu, 17 Oct 2019 21:42:19 +0000
+Message-ID: <71124.c543373696@nixpkgs.nixlore.dev>
+In-Reply-To: <71124@nixpkgs.nixlore.dev>
+References: <71124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71221#issuecomment-543372945
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71124#issuecomment-543373696
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So there's a distinct difference in the shebangs on darwin after the update
+There seems to be both a tmpfiles rule and a gitlab `preStart` trying to empty `${cfg.statePath}/config/initializers`
 
-###### Before
-```
-#!/nix/store/gaascisqfmxckzhvs5q1wbx6ycsbk4fi-python3-3.7.4/bin/python3.7
-```
+As systemd-tmpfiles is run on every nixos-rebuild switch, it might clean the directory after gitlab is restarted. We should only let one thing take care of doing that - maybe the gitlab service, as it also copies in the smtp initializer.
 
-##### After
-```
-#!/nix/store/p2jiplya6d80vnr7kpj3dmfn9d06qysm-python3-3.7.5-env/bin/python3
-```
-
-I overlooked that python.withPackages creates a wrapper and scripts are not allowed in shebangs.
-That's why the package links into sys.path. Interesting that it's only an issue for darwin though.
-
-I believe if I satiate 
-* https://gitlab.gnome.org/GNOME/gtk-doc/blob/GTK_DOC_1_32/meson.build#L42 
-
-in any other way the issue will be fixed :+1: 
-
-(pr incoming once I test on darwin)
+The tmpfiles rule could be reduced to only create the directory, but not empty it.
