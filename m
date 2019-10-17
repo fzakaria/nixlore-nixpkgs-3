@@ -1,28 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zookeeper: Fix wrong paths in startup script
-Date: Thu, 17 Oct 2019 09:58:58 +0000
-Message-ID: <70314.r303139580@nixpkgs.nixlore.dev>
-In-Reply-To: <70314@nixpkgs.nixlore.dev>
-References: <70314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] systemd: add systemd-importd
+Date: Thu, 17 Oct 2019 18:08:55 +0000
+Message-ID: <70352.rc336151546@nixpkgs.nixlore.dev>
+In-Reply-To: <70352.rc335909455@nixpkgs.nixlore.dev>
+References: <70352@nixpkgs.nixlore.dev> <70352.rc335909455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70314#pullrequestreview-303139580
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70352#discussion_r336151546
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -1,5 +1,5 @@
+> -{ stdenv, lib, fetchFromGitHub, fetchpatch, pkgconfig, intltool, gperf, libcap, kmod
+> -, xz, pam, acl, libuuid, m4, utillinux, libffi
+> +{ stdenv, lib, fetchFromGitHub, fetchpatch, pkgconfig, intltool, gperf, libcap
+> +, curl, dbus, kmod, gnupg, gnutar, xz, pam, acl, libuuid, m4, utillinux, libffi
 
-`nix-review` passes on NixOS
-diff LGTM
-patch LGTM
-
-```
-[1 built]
-https://github.com/NixOS/nixpkgs/pull/70314
-5 package were build:
-perl528Packages.NetZooKeeper perl530Packages.NetZooKeeper zkfuse zookeeper zookeeper_mt
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Will adjust soon, thank you for the notice!
