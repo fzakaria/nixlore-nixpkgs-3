@@ -1,22 +1,29 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Split pinentry flavors and enable udisks2 on install media again
-Date: Wed, 16 Oct 2019 23:58:29 +0000
-Message-ID: <71095.r302941456@nixpkgs.nixlore.dev>
-In-Reply-To: <71095@nixpkgs.nixlore.dev>
-References: <71095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.confuse: init at 1.0.0
+Date: Thu, 17 Oct 2019 00:05:04 +0000
+Message-ID: <71263.rc335761180@nixpkgs.nixlore.dev>
+In-Reply-To: <71263.patch.53ebe031dcf2@nixpkgs.nixlore.dev>
+References: <71263@nixpkgs.nixlore.dev> <71263.patch.53ebe031dcf2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71095#pullrequestreview-302941456
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71263#discussion_r335761180
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/confuse/default.nix b/pkgs/development/python-modules/confuse/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  };
+> +
+> +  propagatedBuildInputs = [ pyyaml ];
+> +
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    description = "painless YAML config files for Python";
 
-Tested on my local system, migrating from home-manager's gpg-agent to nixos gpg.agent without issues.
-And this was using gnome3`s pinentry.
-
-Also tested in a VM with a Gnome config.
-
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+```suggestion
+    description = "Painless YAML config files for Python";
+```
