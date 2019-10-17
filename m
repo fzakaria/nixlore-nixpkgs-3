@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "cko" <cko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] managesieve: init at 0.6
-Date: Thu, 17 Oct 2019 07:30:05 +0000
-Message-ID: <71028.c543045486@nixpkgs.nixlore.dev>
-In-Reply-To: <71028@nixpkgs.nixlore.dev>
-References: <71028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flamegraph: 2017-07-01 -> 2019-02-16
+Date: Thu, 17 Oct 2019 07:42:52 +0000
+Message-ID: <70876.c543049716@nixpkgs.nixlore.dev>
+In-Reply-To: <70876@nixpkgs.nixlore.dev>
+References: <70876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71028#issuecomment-543045486
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70876#issuecomment-543049716
+X-GitHub-Login: cko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+@c0bw3b I implemented the proposed changes and updated the PR.
