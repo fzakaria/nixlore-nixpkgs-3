@@ -1,15 +1,15 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-appservice-slack: init at 1.0.1
-Date: Thu, 17 Oct 2019 17:15:15 +0000
-Message-ID: <70753.merged.1571332515@nixpkgs.nixlore.dev>
-In-Reply-To: <70753@nixpkgs.nixlore.dev>
-References: <70753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intecture-cli: use openssl 1.0.2
+Date: Thu, 17 Oct 2019 18:45:43 +0000
+Message-ID: <70614.c543310339@nixpkgs.nixlore.dev>
+In-Reply-To: <70614@nixpkgs.nixlore.dev>
+References: <70614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70753
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70614#issuecomment-543310339
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c51a4801f47512402e7d6ea2ba67b9ff405d34dc.
+`nix-review` passes on NixOS :+1:
