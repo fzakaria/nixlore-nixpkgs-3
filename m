@@ -1,16 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GitLab backups fail
-Date: Thu, 17 Oct 2019 19:52:42 +0000
-Message-ID: <71124.c543335056@nixpkgs.nixlore.dev>
-In-Reply-To: <71124@nixpkgs.nixlore.dev>
-References: <71124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python.pkgs.tensorflow: 1.14.0 -> 1.15.0
+Date: Thu, 17 Oct 2019 20:00:43 +0000
+Message-ID: <71282.c543337998@nixpkgs.nixlore.dev>
+In-Reply-To: <71282@nixpkgs.nixlore.dev>
+References: <71282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71124#issuecomment-543335056
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71282#issuecomment-543337998
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When comparing a broken installation with a fresh one, I saw that all files in /var/gitlab/state/config/initializers/ were missing, except extra-gitlab.rb, which is empty.
-Copying the files from the fresh install fixes the broken one. What could cause them to go missing and how can we ensure that these file stay consistent?
+Unfortunately the build still doesn't quite work with bazel 1.0. Upstream is tracking this here: https://github.com/tensorflow/tensorflow/pull/33240
