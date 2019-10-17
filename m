@@ -1,27 +1,24 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "angerman" <angerman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.mesa: init at 0.8.6
-Date: Thu, 17 Oct 2019 14:06:09 +0000
-Message-ID: <71244.rc336025510@nixpkgs.nixlore.dev>
-In-Reply-To: <71244.rc335911573@nixpkgs.nixlore.dev>
-References: <71244@nixpkgs.nixlore.dev> <71244.rc335911573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Wine series3
+Date: Thu, 17 Oct 2019 14:09:49 +0000
+Message-ID: <71216.c543192750@nixpkgs.nixlore.dev>
+In-Reply-To: <71216@nixpkgs.nixlore.dev>
+References: <71216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71244#discussion_r336025510
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71216#issuecomment-543192750
+X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mesa/default.nix b/pkgs/development/python-modules/mesa/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    repo = "mesa";
-> +    owner = "projectmesa";
-> +    rev = "v${version}";
-> +    sha256 = "0d8c636zhswxd91ldlmdxxlyym2fj3bk1iqmpc1jp3hg7vvc7w03";
-> +  };
-> +
-> +  checkInputs = [ pytest ];
+@bendlas here's the error that wine keeps reporting with wine4 on macOS:
 
-@FRidh, wdyt?
+```
+preloader: Warning: failed to reserve range 0000000000010000-0000000000110000
+preloader: Warning: failed to reserve range 0000000000110000-0000000068000000
+preloader: Warning: failed to reserve range 00007fff40000000-00007fff41ff0000
+wine: Invalid address.
+```
+
+same derivation with wine3 does not produce this error.
