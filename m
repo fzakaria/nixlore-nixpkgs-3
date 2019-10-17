@@ -1,44 +1,54 @@
-From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
+From: "ethorsoe" <ethorsoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-du: 0.3.0 -> 0.3.1
-Date: Thu, 17 Oct 2019 18:36:49 +0000
-Message-ID: <71295.patch.65b5fc20d6f3@nixpkgs.nixlore.dev>
-In-Reply-To: <71295@nixpkgs.nixlore.dev>
-References: <71295@nixpkgs.nixlore.dev>
+Subject: po4a build stuck in busyloop with services.sssd.enable
+Date: Thu, 17 Oct 2019 18:40:44 +0000
+Message-ID: <71296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71295/commits/65b5fc20d6f356325084c35e712a6d05ba4f11ed
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71296
+X-GitHub-Login: ethorsoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 04b2c195f03c875b6dc43c3f3e0e822902e3dabd)
----
- pkgs/tools/package-management/nix-du/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+**Describe the bug**
+A clear and concise description of what the bug is.
+when doing 
+nixos-rebuild build -I nixos-config=./nix-vmhost.nix -I nixpkgs=/mnt/vmpool/jkarlson/repos/nixpkgs
+po4a-0.55 build gets stuck in a busyloop in command 
+perl po4a --previous --no-translations --msgid-bugs-address devel@lists.po4a.org --package-name po4a --package-version 0.55 po/pod.cfg
 
-diff --git a/pkgs/tools/package-management/nix-du/default.nix b/pkgs/tools/package-management/nix-du/default.nix
-index 870e6ce67b92..74543cef83b1 100644
---- a/pkgs/tools/package-management/nix-du/default.nix
-+++ b/pkgs/tools/package-management/nix-du/default.nix
-@@ -1,15 +1,16 @@
- { stdenv, fetchFromGitHub, rustPlatform, nix, boost, graphviz, darwin }:
- rustPlatform.buildRustPackage rec {
-   pname = "nix-du";
--  version = "unstable-2019-07-15";
-+  version = "0.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "symphorien";
-     repo = "nix-du";
--    rev = "e6e927c15e75f7c2e63f7f3c181dc6b257f6fd9e";
--    sha256 = "08jyp078h9jpb9qfqg5mdbq29rl8a006n94hqk3yk6gv1s57cfic";
-+    rev = "v${version}";
-+    sha256 = "149d60mid29s5alv5m3d7jrhyzc6cj7b6hpiq399gsdwzgxr00wq";
-   };
--  cargoSha256 = "071gbhxbvnwi7n3zpy7bmlprzir0sl0f0pb191xg2ynw678prd7v";
-+  cargoSha256 = "18kb4car5nzch3vpl6z1499silhs3fyn8c6xj3rzk94mm2m9srg4";
-+  verifyCargoDeps = true;
- 
-   doCheck = true;
-   checkInputs = [ graphviz ];
+This dependency is caused by enabling services.sssd.enable = true;
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. checkout master or release-19.09 to nixpkgs path
+2. get attached config
+3. run  nixos-rebuild build -I nixos-config=./nix-vmhost.nix -I nixpkgs=/path/to/nixpkgs
+
+**Expected behavior**
+build to complete
+
+**Additional context**
+Installing po4a as a normal package just fetches the binary cache, I am not sure where this package actually builds.
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.76, NixOS, 19.09beta606.3ba0d9f75cc (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.3`
+ - channels(root): `"nixos-19.09.840.8bf142e001b"`
+ - channels(jkarlson): `"nixos-19.09beta277.21be1354d29"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+po4a
+# a list of nixos modules affected by the problem
+module:
+services.sssd
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/71296
