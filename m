@@ -1,27 +1,34 @@
-From: "dpaetzel" <dpaetzel@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.mesa: init at 0.8.6
-Date: Thu, 17 Oct 2019 11:48:19 +0000
-Message-ID: <71244.rc335957696@nixpkgs.nixlore.dev>
-In-Reply-To: <71244.rc335911573@nixpkgs.nixlore.dev>
-References: <71244@nixpkgs.nixlore.dev> <71244.rc335911573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] python.pkgs.tensorflow: 1.14.0 -> 1.15.0
+Date: Thu, 17 Oct 2019 11:52:14 +0000
+Message-ID: <71282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71244#discussion_r335957696
-X-GitHub-Login: dpaetzel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71282
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mesa/default.nix b/pkgs/development/python-modules/mesa/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    repo = "mesa";
-> +    owner = "projectmesa";
-> +    rev = "v${version}";
-> +    sha256 = "0d8c636zhswxd91ldlmdxxlyym2fj3bk1iqmpc1jp3hg7vvc7w03";
-> +  };
-> +
-> +  checkInputs = [ pytest ];
+###### Motivation for this change
 
-I think it might have something to do with having tests in the `tests` directory as well as in the `examples` directory?
+Continuation of  https://github.com/NixOS/nixpkgs/pull/70910.
+fixes #71578.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71282
+base-commit: faa4b27923840c56beacb98aa47ee7bedc5ed73c
