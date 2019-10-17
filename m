@@ -1,27 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "magenbluten" <magenbluten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.mesa: init at 0.8.6
-Date: Thu, 17 Oct 2019 15:24:47 +0000
-Message-ID: <71244.rc336073024@nixpkgs.nixlore.dev>
-In-Reply-To: <71244.rc335911573@nixpkgs.nixlore.dev>
-References: <71244@nixpkgs.nixlore.dev> <71244.rc335911573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] suricata: 4.1.5 -> 5.0.0
+Date: Thu, 17 Oct 2019 15:24:57 +0000
+Message-ID: <71281.rc336073114@nixpkgs.nixlore.dev>
+In-Reply-To: <71281.patch.cdd0f3d704db@nixpkgs.nixlore.dev>
+References: <71281@nixpkgs.nixlore.dev> <71281.patch.cdd0f3d704db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71244#discussion_r336073024
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71281#discussion_r336073114
+X-GitHub-Login: magenbluten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mesa/default.nix b/pkgs/development/python-modules/mesa/default.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/pkgs/applications/networking/ids/suricata/default.nix b/pkgs/applications/networking/ids/suricata/default.nix
+> @@ -1,13 +1,18 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    repo = "mesa";
-> +    owner = "projectmesa";
-> +    rev = "v${version}";
-> +    sha256 = "0d8c636zhswxd91ldlmdxxlyym2fj3bk1iqmpc1jp3hg7vvc7w03";
-> +  };
-> +
-> +  checkInputs = [ pytest ];
+>  , lib
+>  , fetchurl
+> +, clang
+> +, llvm
+>  , pkgconfig
+>  , makeWrapper
+>  , file
+>  , geoip
 
-correct to both
+if `geoip` isn't needed anymore remove it from the imports (`libmaxminddb` is used instead?)
