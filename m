@@ -1,15 +1,29 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neteria: init at 1.0.3.160123.05
-Date: Thu, 17 Oct 2019 00:16:34 +0000
-Message-ID: <71256.c542942724@nixpkgs.nixlore.dev>
-In-Reply-To: <71256@nixpkgs.nixlore.dev>
-References: <71256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.phik: init at 0.9.8
+Date: Thu, 17 Oct 2019 00:18:03 +0000
+Message-ID: <71248.rc335763865@nixpkgs.nixlore.dev>
+In-Reply-To: <71248.patch.e22d5c10edab@nixpkgs.nixlore.dev>
+References: <71248@nixpkgs.nixlore.dev> <71248.patch.e22d5c10edab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71256#issuecomment-542942724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71248#discussion_r335763865
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This repo hasn't received any love in 3+ years, what's the motivation on adding it?
+> diff --git a/pkgs/development/python-modules/phik/default.nix b/pkgs/development/python-modules/phik/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  pname = "phik";
+> +  version = "0.9.8";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    format = "wheel";
+> +    python = "py3";
+> +    abi = "none";
+
+this is the default, you can remove
+```suggestion
+```
