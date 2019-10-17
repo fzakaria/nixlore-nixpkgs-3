@@ -1,13 +1,13 @@
-From: "dpaetzel" <dpaetzel@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.mesa: init at 0.8.6
-Date: Thu, 17 Oct 2019 06:27:06 +0000
-Message-ID: <71244.rc335827226@nixpkgs.nixlore.dev>
+Date: Thu, 17 Oct 2019 06:36:10 +0000
+Message-ID: <71244.rc335829679@nixpkgs.nixlore.dev>
 In-Reply-To: <71244.rc335765439@nixpkgs.nixlore.dev>
 References: <71244@nixpkgs.nixlore.dev> <71244.rc335765439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71244#discussion_r335827226
-X-GitHub-Login: dpaetzel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71244#discussion_r335829679
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  propagatedBuildInputs = [ cookiecutter networkx pandas tornado tqdm ];
 > +
 
-Ah, OK, thanks a lot. I did not know that simply disabling the problematic test was a viable option.
+it is if it's something out of our control. Since nixpkgs builds in a sandbox environment, a lot of system changing things may fail. Which is fine. 
+
+At the very least, we should be trying to enable as many tests as we can.
