@@ -1,23 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.mesa: init at 0.8.6
-Date: Thu, 17 Oct 2019 00:21:17 +0000
-Message-ID: <71244.rc335764496@nixpkgs.nixlore.dev>
-In-Reply-To: <71244@nixpkgs.nixlore.dev>
-References: <71244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Split pinentry flavors and enable udisks2 on install media again
+Date: Thu, 17 Oct 2019 00:24:16 +0000
+Message-ID: <71095.merged.1571271856@nixpkgs.nixlore.dev>
+In-Reply-To: <71095@nixpkgs.nixlore.dev>
+References: <71095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71244#discussion_r335764496
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71095
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -1736,7 +1736,7 @@
->      name = "Chris Double";
->    };
->    dpaetzel = {
-> -    email = "david.a.paetzel@gmail.com";
-> +    email = "david.paetzel@posteo.de";
-
-this should be a separate commit, and probably a different PR
+Merged into master as 823da4d492b8b4ad46bf812db8421d99ff17a8fc.
