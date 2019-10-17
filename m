@@ -1,15 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: race conditions from simultaneous autologin of nixos user in the install ISO
-Date: Thu, 17 Oct 2019 18:42:37 +0000
-Message-ID: <70945.closed.1571337757@nixpkgs.nixlore.dev>
-In-Reply-To: <70945@nixpkgs.nixlore.dev>
-References: <70945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Gnome 3.34.1 staging
+Date: Thu, 17 Oct 2019 21:25:47 +0000
+Message-ID: <71022.c543368705@nixpkgs.nixlore.dev>
+In-Reply-To: <71022@nixpkgs.nixlore.dev>
+References: <71022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70945
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71022#issuecomment-543368705
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Pretty much expect gtk-doc releases to break something, though I did caution to test glib docs because of last release, though just not on darwin :smile: 
+
+https://github.com/NixOS/nixpkgs/pull/71221#issuecomment-543361719
