@@ -1,17 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "angerman" <angerman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dask: 2.2.0 -> 2.5.2, distributed: 2.4.0 -> 2.5.2, dask-ml: 0.11.0 -> 1.0.0, dask-jobqueue: 0.4.1 -> 0.7.0
-Date: Thu, 17 Oct 2019 12:44:14 +0000
-Message-ID: <71141.c543156852@nixpkgs.nixlore.dev>
-In-Reply-To: <71141@nixpkgs.nixlore.dev>
-References: <71141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Wine series3
+Date: Thu, 17 Oct 2019 12:46:27 +0000
+Message-ID: <71216.c543157701@nixpkgs.nixlore.dev>
+In-Reply-To: <71216@nixpkgs.nixlore.dev>
+References: <71216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71141#issuecomment-543156852
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71216#issuecomment-543157701
+X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> apologies, one more commit style change suggestion: `distributed: 2.4.0->2.5.2` to `distributed: 2.4.0 -> 2.5.2` (check the git commit log of nixpkgs for other examples). LGTM otherwise, thanks!
+@bendlas well, the way the current wine package is structured with all it's nested `callPackage` calls, it's rather hard to replace just the sources with something else without having to replace the whole package.
 
-Even better, prefix with the package set so it is an actual attribute path. That way the bot can pick it up.
+If we `sources.nix` was exposed in a way that could be overridden with an option that situation would look different.
+
+I'll try to run the builds with `stable` again and see if I can get the error message; but this will take quite a few hours of recompiling packages.
