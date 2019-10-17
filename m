@@ -1,15 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python: package set updates primarily for Python 3.8 support
-Date: Thu, 17 Oct 2019 10:01:21 +0000
-Message-ID: <71222.c543102119@nixpkgs.nixlore.dev>
-In-Reply-To: <71222@nixpkgs.nixlore.dev>
-References: <71222@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackage.blas-ffi: wrong dependency of blas package
+Date: Thu, 17 Oct 2019 10:01:38 +0000
+Message-ID: <71182.c543102241@nixpkgs.nixlore.dev>
+In-Reply-To: <71182@nixpkgs.nixlore.dev>
+References: <71182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71222#issuecomment-543102119
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71182#issuecomment-543102241
+X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`zope_testrunner` is not failing. I am now collecting for all our zope packages the methods they use. Also consider writing a zope hook that will force the `pkg_util` approach instead.
+True, but when I try to build it, I still get the error : 
+`Setup: The pkg-config package 'blas' is required but it could not be found.`
+When I replace `{inherit (pkgs) blas;}` with `{blas = pkgs.openblas;}` it compiles.
+
+Maybe the header files are missing in `pkgs.blas` or not at the expected place.
