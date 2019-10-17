@@ -1,50 +1,15 @@
-From: "Flakebi" <flakebi@t-online.de>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skrooge: Fix build
-Date: Thu, 17 Oct 2019 23:31:23 +0000
-Message-ID: <71303.patch.1d5661cd808a@nixpkgs.nixlore.dev>
-In-Reply-To: <71303@nixpkgs.nixlore.dev>
-References: <71303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.09] nix-du: 0.3.0 -> 0.3.1
+Date: Thu, 17 Oct 2019 23:37:58 +0000
+Message-ID: <71295.merged.1571355478@nixpkgs.nixlore.dev>
+In-Reply-To: <71295@nixpkgs.nixlore.dev>
+References: <71295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71303/commits/1d5661cd808aaaa3931f3de85633d0a35fedce2a
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71295
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/skrooge/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/office/skrooge/default.nix b/pkgs/applications/office/skrooge/default.nix
-index dfa08b1924ef..fd68896ca673 100644
---- a/pkgs/applications/office/skrooge/default.nix
-+++ b/pkgs/applications/office/skrooge/default.nix
-@@ -1,4 +1,4 @@
--{ mkDerivation, lib, fetchurl,
-+{ mkDerivation, lib, fetchpatch, fetchurl,
-   cmake, extra-cmake-modules, qtwebengine, qtscript, grantlee,
-   kxmlgui, kwallet, kparts, kdoctools, kjobwidgets, kdesignerplugin,
-   kiconthemes, knewstuff, sqlcipher, qca-qt5, kactivities, karchive,
-@@ -14,6 +14,14 @@ mkDerivation rec {
-     sha256 = "0rakfngp7j2x7h1isg6lbc5kva6k1kg99dz0zl43dc28s15can1w";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "skrooge-2.20.0-missing-header.patch";
-+      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/app-office/skrooge/files/skrooge-2.20.0-missing-header.patch?id=cb8c91474b0ae2f9e889f89afe2d9114dbd1784f";
-+      sha256 = "154zsidx45h6qrcqjh6czjxrcwrcmbyv3yh2k1s40v8pzvjwzrld";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     cmake extra-cmake-modules kdoctools shared-mime-info
-   ];
-@@ -37,6 +45,5 @@ mkDerivation rec {
-     license = with licenses; [ gpl3 ];
-     maintainers = with maintainers; [ joko ];
-     homepage = https://skrooge.org/;
--    broken = true;
-   };
- }
+Merged into release-19.09 as dbcc393720831a1edf18240560211b948bc9117f.
