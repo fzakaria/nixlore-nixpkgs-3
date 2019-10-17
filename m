@@ -1,39 +1,27 @@
-From: "Alan Pearce" <alan@alanpearce.eu>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.7-trezor_agent: fix startup error
-Date: Thu, 17 Oct 2019 15:24:35 +0000
-Message-ID: <71290.patch.be6a20aa8bb7@nixpkgs.nixlore.dev>
-In-Reply-To: <71290@nixpkgs.nixlore.dev>
-References: <71290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.mesa: init at 0.8.6
+Date: Thu, 17 Oct 2019 15:24:47 +0000
+Message-ID: <71244.rc336073024@nixpkgs.nixlore.dev>
+In-Reply-To: <71244.rc335911573@nixpkgs.nixlore.dev>
+References: <71244@nixpkgs.nixlore.dev> <71244.rc335911573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71290/commits/be6a20aa8bb7d1a771adb2c6789a8fa2cdef0c16
-X-GitHub-Login: alinnow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71244#discussion_r336073024
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/trezor_agent/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/mesa/default.nix b/pkgs/development/python-modules/mesa/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    repo = "mesa";
+> +    owner = "projectmesa";
+> +    rev = "v${version}";
+> +    sha256 = "0d8c636zhswxd91ldlmdxxlyym2fj3bk1iqmpc1jp3hg7vvc7w03";
+> +  };
+> +
+> +  checkInputs = [ pytest ];
 
-diff --git a/pkgs/development/python-modules/trezor_agent/default.nix b/pkgs/development/python-modules/trezor_agent/default.nix
-index 17ecd369136e..ea941f0e7cab 100644
---- a/pkgs/development/python-modules/trezor_agent/default.nix
-+++ b/pkgs/development/python-modules/trezor_agent/default.nix
-@@ -8,6 +8,7 @@
- , mnemonic
- , keepkey
- , semver
-+, setuptools
- , wheel
- , pinentry
- }:
-@@ -21,7 +22,7 @@ buildPythonPackage rec{
-     sha256 = "e82bf000c1178b1a7612f2a90487eb34c6234d2edb15dc8e310ad875d8298690";
-   };
- 
--  propagatedBuildInputs = [ trezor libagent ecdsa ed25519 mnemonic keepkey semver wheel pinentry ];
-+  propagatedBuildInputs = [ setuptools trezor libagent ecdsa ed25519 mnemonic keepkey semver wheel pinentry ];
- 
-   meta = with stdenv.lib; {
-     description = "Using Trezor as hardware SSH agent";
+correct to both
