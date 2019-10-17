@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Python: package set updates primarily for Python 3.8 support
-Date: Thu, 17 Oct 2019 08:18:32 +0000
-Message-ID: <71222.c543062278@nixpkgs.nixlore.dev>
+Date: Thu, 17 Oct 2019 08:19:04 +0000
+Message-ID: <71222.c543062481@nixpkgs.nixlore.dev>
 In-Reply-To: <71222@nixpkgs.nixlore.dev>
 References: <71222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71222#issuecomment-543062278
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71222#issuecomment-543062481
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-im working on textacy, aiohttp, numpydoc, pybind11 right now. Just a heads up
+ok, thanks
