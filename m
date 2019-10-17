@@ -1,15 +1,15 @@
-From: "alexbakker" <alexbakker@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: raspberry pi doesn't boot without monitor attached
-Date: Thu, 17 Oct 2019 20:22:28 +0000
-Message-ID: <70230.c543346043@nixpkgs.nixlore.dev>
-In-Reply-To: <70230@nixpkgs.nixlore.dev>
-References: <70230@nixpkgs.nixlore.dev>
+Subject: Re: Nautilus: all files in sftp mountpoint are application/octet-stream
+Date: Thu, 17 Oct 2019 21:42:29 +0000
+Message-ID: <70236.c543373749@nixpkgs.nixlore.dev>
+In-Reply-To: <70236@nixpkgs.nixlore.dev>
+References: <70236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70230#issuecomment-543346043
-X-GitHub-Login: alexbakker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70236#issuecomment-543373749
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try mounting ``mmcblk0p1`` and changing the ``config.txt`` that's there, instead of the one on ``mmcblk0p2``.
+I've tried this with a host that was not linux and I could reproduce the issue.
