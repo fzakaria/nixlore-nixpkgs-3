@@ -1,26 +1,15 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zookeeper: Fix wrong paths in startup script
-Date: Thu, 17 Oct 2019 09:21:30 +0000
-Message-ID: <70314.rc335898335@nixpkgs.nixlore.dev>
-In-Reply-To: <70314.patch.e1e2be166944@nixpkgs.nixlore.dev>
-References: <70314@nixpkgs.nixlore.dev> <70314.patch.e1e2be166944@nixpkgs.nixlore.dev>
+Date: Thu, 17 Oct 2019 09:21:54 +0000
+Message-ID: <70314.r303116275@nixpkgs.nixlore.dev>
+In-Reply-To: <70314@nixpkgs.nixlore.dev>
+References: <70314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70314#discussion_r335898335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70314#pullrequestreview-303116275
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/zookeeper/default.nix b/pkgs/servers/zookeeper/default.nix
-> @@ -19,14 +19,14 @@ stdenv.mkDerivation rec {
->      mkdir -p $out/bin
->      cp -R bin/{zkCli,zkCleanup,zkEnv,zkServer}.sh $out/bin
->      patchShebangs $out/bin
-> +    substituteInPlace $out/bin/zkServer.sh \
-> +        --replace /bin/echo ${coreutils}/bin/echo \
-> +        --replace "/usr/bin/env bash" ${bash}/bin/bash
-
-this one should be fine, and I don't see it in the script
-```suggestion
-```
+i did find a /bin/echo on the start command, please take a look at my comments :)
