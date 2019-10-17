@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "stites" <stites@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] pythonPackages.apache-airflow: init at 1.10.3
-Date: Tue, 15 Oct 2019 22:47:17 +0000
-Message-ID: <65026.c542436549@nixpkgs.nixlore.dev>
-In-Reply-To: <65026@nixpkgs.nixlore.dev>
-References: <65026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pytorch: 1.0.0 -> 1.2.0
+Date: Thu, 17 Oct 2019 21:19:08 +0000
+Message-ID: <65041.c543366278@nixpkgs.nixlore.dev>
+In-Reply-To: <65041@nixpkgs.nixlore.dev>
+References: <65041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65026#issuecomment-542436549
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65041#issuecomment-543366278
+X-GitHub-Login: stites
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh Does the PR still have the controversial multiple versions? Or anything else you want changed? I might take this over so just tell me what to do :)
+Rebased! After this PR, I'll start on 1.3.0
