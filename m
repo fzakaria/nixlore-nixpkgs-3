@@ -1,15 +1,37 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "xiorcale" <xiorcale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python: package set updates primarily for Python 3.8 support
-Date: Thu, 17 Oct 2019 08:35:08 +0000
-Message-ID: <71222.c543068897@nixpkgs.nixlore.dev>
-In-Reply-To: <71222@nixpkgs.nixlore.dev>
-References: <71222@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ephemeral: 5.4.0 -> 6.0.0
+Date: Thu, 17 Oct 2019 08:45:46 +0000
+Message-ID: <71280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71222#issuecomment-543068897
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71280
+X-GitHub-Login: xiorcale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Correct, packages need to fix that for 3.8.
+###### Motivation for this change
+
+see: https://github.com/cassidyjames/ephemeral/releases/tag/6.0.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71280
+base-commit: 3a0d1543b4c438357c88352ce0751c78270738a0
