@@ -1,15 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] networkmanager-fortisslvpn: create the local state directory
-Date: Thu, 17 Oct 2019 22:08:34 +0000
-Message-ID: <71298.c543382185@nixpkgs.nixlore.dev>
-In-Reply-To: <71298@nixpkgs.nixlore.dev>
-References: <71298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.mesa: init at 0.8.6
+Date: Thu, 17 Oct 2019 22:10:33 +0000
+Message-ID: <71244.rc336249374@nixpkgs.nixlore.dev>
+In-Reply-To: <71244.patch.0a6d8d93027e@nixpkgs.nixlore.dev>
+References: <71244@nixpkgs.nixlore.dev> <71244.patch.0a6d8d93027e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71298#issuecomment-543382185
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71244#discussion_r336249374
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Me either @symphorien, the checks have been having weird failures all the time this week (all seemingly unrelated).
+> diff --git a/pkgs/development/python-modules/mesa/default.nix b/pkgs/development/python-modules/mesa/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  pname = "mesa";
+> +  version = "0.8.6";
+> +
+> +  # According to their docs, this library is for Python 3+.
+> +  disabled = isPy27;
+> +
+> +  src = fetchFromGitHub {
+> +    repo = "mesa";
+
+can you flip owner and repo? Usually, it's the other way round :-D
