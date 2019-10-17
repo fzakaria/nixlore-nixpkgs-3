@@ -1,29 +1,27 @@
-From: "Gonzih" <Gonzih@users.noreply.github.com>
+From: "melsigl" <melsigl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: po4a build stuck in busyloop with services.sssd.enable
-Date: Thu, 17 Oct 2019 21:13:02 +0000
-Message-ID: <71296.c543364134@nixpkgs.nixlore.dev>
-In-Reply-To: <71296@nixpkgs.nixlore.dev>
-References: <71296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.phik: init at 0.9.8
+Date: Thu, 17 Oct 2019 21:18:30 +0000
+Message-ID: <71248.rc336231705@nixpkgs.nixlore.dev>
+In-Reply-To: <71248.rc336217123@nixpkgs.nixlore.dev>
+References: <71248@nixpkgs.nixlore.dev> <71248.rc336217123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71296#issuecomment-543364134
-X-GitHub-Login: Gonzih
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71248#discussion_r336231705
+X-GitHub-Login: melsigl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is inlined config that @jkarlson  posted above
+> diff --git a/pkgs/development/python-modules/phik/default.nix b/pkgs/development/python-modules/phik/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  };
+> +
+> +  checkInputs = [
+> +    pytest
+> +    pytest-pylint
+> +  ];
+> +
+> +  buildInputs = [
 
-```nix
-{ pkgs, lib, ... }:
-{
-  imports = [ /etc/nixos/hardware-configuration.nix ];
-  services.sssd.enable = true;
-  boot.loader.grub = {
-    enable = true;
-    version = 2;
-    devices = ["/dev/disk/by-id/ata-WDC_WD2003FYYS-02W0B0_WD-WMAY00609086"];
-  };
-  system.stateVersion = "19.03";
-}
-```
+Should be indeed `buildInputs`.
