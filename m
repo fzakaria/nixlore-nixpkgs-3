@@ -1,23 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluez: 5.50 -> 5.51
-Date: Wed, 16 Oct 2019 16:31:44 +0000
-Message-ID: <69460.rc335582414@nixpkgs.nixlore.dev>
-In-Reply-To: <69460.patch.1ec1fc26eb82@nixpkgs.nixlore.dev>
-References: <69460@nixpkgs.nixlore.dev> <69460.patch.1ec1fc26eb82@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.tensorflow: fix for bazel settings for intel mkl, dnnl
+Date: Thu, 17 Oct 2019 20:10:44 +0000
+Message-ID: <69454.c543341611@nixpkgs.nixlore.dev>
+In-Reply-To: <69454@nixpkgs.nixlore.dev>
+References: <69454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69460#discussion_r335582414
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69454#issuecomment-543341611
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/bluez/default.nix b/pkgs/os-specific/linux/bluez/default.nix
-> @@ -23,20 +23,6 @@ stdenv.mkDerivation rec {
->  
->    outputs = [ "out" "dev" "test" ];
->  
-> -  patches = [
-> -    ./bluez-5.37-obexd_without_systemd-1.patch
+This is blocked on #68014, which has already been reviewed by people with commit access but for some  reason not merged. I don't have time to review that right now.
 
-If it's not necessary to apply this anymore please also delete it.
+This PR looks good to me, as long as mkl and dnnl are open source this should be a clear improvement :)
