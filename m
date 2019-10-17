@@ -1,29 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.mesa: init at 0.8.6
-Date: Thu, 17 Oct 2019 06:36:10 +0000
-Message-ID: <71244.rc335829679@nixpkgs.nixlore.dev>
-In-Reply-To: <71244.rc335765439@nixpkgs.nixlore.dev>
-References: <71244@nixpkgs.nixlore.dev> <71244.rc335765439@nixpkgs.nixlore.dev>
+Subject: document how to install dictionaries
+Date: Thu, 17 Oct 2019 06:40:34 +0000
+Message-ID: <71278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71244#discussion_r335829679
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71278
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mesa/default.nix b/pkgs/development/python-modules/mesa/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +    sha256 = "0d8c636zhswxd91ldlmdxxlyym2fj3bk1iqmpc1jp3hg7vvc7w03";
-> +  };
-> +
-> +  # According to their docs, this library is for Python 3+.
-> +  disabled = isPy27;
-> +
-> +  propagatedBuildInputs = [ cookiecutter networkx pandas tornado tqdm ];
-> +
+I was looking to install a dictionary and as usual I had to grep to find how to do it. I feel like it would deserve an entry in the documentation as it's a cross applications thing (there is none apart from a mention in the release notes about hunspellDicts.fr-any and a short ibus mention).
+There seems to be some subtleties too as to what applications see what dictionaries (this is what I read on older issues)
 
-it is if it's something out of our control. Since nixpkgs builds in a sandbox environment, a lot of system changing things may fail. Which is fine. 
-
-At the very least, we should be trying to enable as many tests as we can.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/71278
