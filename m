@@ -1,17 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atheme: init at 7.2.10-r2
-Date: Thu, 17 Oct 2019 13:52:37 +0000
-Message-ID: <71247.r303272823@nixpkgs.nixlore.dev>
-In-Reply-To: <71247@nixpkgs.nixlore.dev>
-References: <71247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.mesa: init at 0.8.6
+Date: Thu, 17 Oct 2019 14:06:09 +0000
+Message-ID: <71244.rc336025510@nixpkgs.nixlore.dev>
+In-Reply-To: <71244.rc335911573@nixpkgs.nixlore.dev>
+References: <71244@nixpkgs.nixlore.dev> <71244.rc335911573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71247#pullrequestreview-303272823
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71244#discussion_r336025510
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/mesa/default.nix b/pkgs/development/python-modules/mesa/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    repo = "mesa";
+> +    owner = "projectmesa";
+> +    rev = "v${version}";
+> +    sha256 = "0d8c636zhswxd91ldlmdxxlyym2fj3bk1iqmpc1jp3hg7vvc7w03";
+> +  };
+> +
+> +  checkInputs = [ pytest ];
 
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+@FRidh, wdyt?
