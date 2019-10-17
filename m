@@ -1,37 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.mesa: init at 0.8.6
-Date: Thu, 17 Oct 2019 05:56:35 +0000
-Message-ID: <71244.rc335820318@nixpkgs.nixlore.dev>
-In-Reply-To: <71244.rc335765439@nixpkgs.nixlore.dev>
-References: <71244@nixpkgs.nixlore.dev> <71244.rc335765439@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coqPackages_8_10.ltac2: init at 0.3
+Date: Thu, 17 Oct 2019 06:11:52 +0000
+Message-ID: <71277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71244#discussion_r335820318
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71277
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mesa/default.nix b/pkgs/development/python-modules/mesa/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +    sha256 = "0d8c636zhswxd91ldlmdxxlyym2fj3bk1iqmpc1jp3hg7vvc7w03";
-> +  };
-> +
-> +  # According to their docs, this library is for Python 3+.
-> +  disabled = isPy27;
-> +
-> +  propagatedBuildInputs = [ cookiecutter networkx pandas tornado tqdm ];
-> +
+###### Motivation for this change
 
-actually, i did it for you:
+Bring Ltac2 to users of Coq 8.10.
 
-```
-checkInputs = [ pytest ];
+###### Things done
 
-  checkPhase = ''
-    pytest tests -k 'not scaffold'
-  '';
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-with pytest, you can use the `-k` option to specify a predicate on test case names, or you can use `--ignore=path/to/test/file.py` to ignore entire files/directories.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71277
+base-commit: 7264e96053d857bf9e9b78b38f29cfb261a7ec3a
