@@ -1,28 +1,15 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] suricata: 4.1.5 -> 5.0.0
-Date: Thu, 17 Oct 2019 19:32:42 +0000
-Message-ID: <71281.rc336187956@nixpkgs.nixlore.dev>
-In-Reply-To: <71281.rc336073114@nixpkgs.nixlore.dev>
-References: <71281@nixpkgs.nixlore.dev> <71281.rc336073114@nixpkgs.nixlore.dev>
+Subject: Re: GitLab backups fail
+Date: Thu, 17 Oct 2019 19:34:58 +0000
+Message-ID: <71124.c543328289@nixpkgs.nixlore.dev>
+In-Reply-To: <71124@nixpkgs.nixlore.dev>
+References: <71124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71281#discussion_r336187956
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71124#issuecomment-543328289
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/ids/suricata/default.nix b/pkgs/applications/networking/ids/suricata/default.nix
-> @@ -1,13 +1,18 @@
-> [...]
->  , lib
->  , fetchurl
-> +, clang
-> +, llvm
->  , pkgconfig
->  , makeWrapper
->  , file
->  , geoip
-
-It is.
-Done and moved `libmaxminddb` to maintain alphabetic order.
+Oh, that's interesting. The only thing in that list that I haven't done on my instance is adding a trial licence, so I'll try that and see what happens.
