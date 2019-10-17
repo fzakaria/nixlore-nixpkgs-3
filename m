@@ -1,17 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zero Hydra Failures: 19.09 edition
-Date: Thu, 17 Oct 2019 20:44:11 +0000
-Message-ID: <68361.c543353930@nixpkgs.nixlore.dev>
-In-Reply-To: <68361@nixpkgs.nixlore.dev>
-References: <68361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Blink + dependencies: update 3.0.3 -> 3.2.0
+Date: Thu, 17 Oct 2019 21:58:17 +0000
+Message-ID: <68405.c543378962@nixpkgs.nixlore.dev>
+In-Reply-To: <68405@nixpkgs.nixlore.dev>
+References: <68405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68361#issuecomment-543353930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68405#issuecomment-543378962
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's usually closed at one of the end of support, or the branch-off or the release of the next version.
-
-Ah, feel free to re-open then.
+@aanderse I did try backporting this, but I didn't have time to review the python changes because it needs them to build. (and it does take a while to build)
