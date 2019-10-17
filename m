@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python35Packages.sqlalchemy: fix tests
-Date: Thu, 17 Oct 2019 03:54:20 +0000
-Message-ID: <71253.c542987863@nixpkgs.nixlore.dev>
-In-Reply-To: <71253@nixpkgs.nixlore.dev>
-References: <71253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-with-extensions: fix insiders build
+Date: Thu, 17 Oct 2019 04:33:40 +0000
+Message-ID: <71251.c542996277@nixpkgs.nixlore.dev>
+In-Reply-To: <71251@nixpkgs.nixlore.dev>
+References: <71251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71253#issuecomment-542987863
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71251#issuecomment-542996277
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace thanks :)
+Seems fine to me. A nice cleanup / simplification too.
