@@ -1,27 +1,23 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "AmandaCameron" <AmandaCameron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.praw: 6.3.1 -> 6.4.0
-Date: Thu, 17 Oct 2019 12:01:39 +0000
-Message-ID: <71276.rc335962824@nixpkgs.nixlore.dev>
-In-Reply-To: <71276.patch.7590bf4f78d5@nixpkgs.nixlore.dev>
-References: <71276@nixpkgs.nixlore.dev> <71276.patch.7590bf4f78d5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: Fix vscode-with-extensions with #70486
+Date: Thu, 17 Oct 2019 12:02:44 +0000
+Message-ID: <71264.rc335963214@nixpkgs.nixlore.dev>
+In-Reply-To: <71264.rc335730114@nixpkgs.nixlore.dev>
+References: <71264@nixpkgs.nixlore.dev> <71264.rc335730114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71276#discussion_r335962824
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71264#discussion_r335963214
+X-GitHub-Login: AmandaCameron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/praw/6.3.nix b/pkgs/development/python-modules/praw/6.3.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +    six
-> +  ];
+> diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+> @@ -71,6 +71,8 @@ in
+>        if system == "x86_64-darwin" then ''
+>          mkdir -p "$out/Applications/${longName}.app" $out/bin
+>          cp -r ./* "$out/Applications/${longName}.app"
 > +
-> +  meta = with stdenv.lib; {
-> +    description = "Python Reddit API wrapper";
-> +    homepage = "https://praw.readthedocs.org/";
-> +    license = licenses.bsd2;
-> +    platforms = platforms.all;
+> +        # vscodium's macOS release zip dosn't rename the code exectuable properly.
 
-please remove platforms
+vscode also has the executable named `code` yes.
