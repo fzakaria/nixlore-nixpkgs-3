@@ -1,15 +1,28 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] putty: 0.71 -> 0.73, fixing CVE-2019-17069
-Date: Thu, 17 Oct 2019 19:30:16 +0000
-Message-ID: <71270.c543326637@nixpkgs.nixlore.dev>
-In-Reply-To: <71270@nixpkgs.nixlore.dev>
-References: <71270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] suricata: 4.1.5 -> 5.0.0
+Date: Thu, 17 Oct 2019 19:32:42 +0000
+Message-ID: <71281.rc336187956@nixpkgs.nixlore.dev>
+In-Reply-To: <71281.rc336073114@nixpkgs.nixlore.dev>
+References: <71281@nixpkgs.nixlore.dev> <71281.rc336073114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71270#issuecomment-543326637
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71281#discussion_r336187956
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cool. Thanks for checking - I'll have to look at it at the weekend...
+> diff --git a/pkgs/applications/networking/ids/suricata/default.nix b/pkgs/applications/networking/ids/suricata/default.nix
+> @@ -1,13 +1,18 @@
+> [...]
+>  , lib
+>  , fetchurl
+> +, clang
+> +, llvm
+>  , pkgconfig
+>  , makeWrapper
+>  , file
+>  , geoip
+
+It is.
+Done and moved `libmaxminddb` to maintain alphabetic order.
