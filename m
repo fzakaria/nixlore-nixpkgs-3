@@ -1,29 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cocotb: init at 1.2.0
-Date: Fri, 18 Oct 2019 16:02:39 +0000
-Message-ID: <71288.rc336564102@nixpkgs.nixlore.dev>
-In-Reply-To: <71288.patch.2924904d95e9@nixpkgs.nixlore.dev>
-References: <71288@nixpkgs.nixlore.dev> <71288.patch.2924904d95e9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk-doc: fix on darwin
+Date: Fri, 18 Oct 2019 16:02:45 +0000
+Message-ID: <71299.c543811347@nixpkgs.nixlore.dev>
+In-Reply-To: <71299@nixpkgs.nixlore.dev>
+References: <71299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71288#discussion_r336564102
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71299#issuecomment-543811347
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cocotb/default.nix b/pkgs/development/python-modules/cocotb/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  checkInputs = [ swig verilog ];
-> +
-> +  installCheckPhase = ''
-> +    export PATH=$out/bin:$PATH
-> +    make test
-> +  '';
-> +
-> +  meta = {
-
-```suggestion
-  meta = with stdenv.lib; {
-```
+@FRidh I was short on time so it was a quick fix. Updated the commit message and merging.
