@@ -1,88 +1,27 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.cryptography: 2.7 -> 2.8
-Date: Fri, 18 Oct 2019 17:37:14 +0000
-Message-ID: <71352.patch.b1c72a757e7d@nixpkgs.nixlore.dev>
-In-Reply-To: <71352@nixpkgs.nixlore.dev>
-References: <71352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] simp_le: 0.9.0 -> 0.16.0
+Date: Fri, 18 Oct 2019 17:37:52 +0000
+Message-ID: <71291.rc336601099@nixpkgs.nixlore.dev>
+In-Reply-To: <71291.patch.38e84151e04f@nixpkgs.nixlore.dev>
+References: <71291@nixpkgs.nixlore.dev> <71291.patch.38e84151e04f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71352/commits/b1c72a757e7dc4fa2e241f9bf7ea6f3b0a9f4c7d
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71291#discussion_r336601099
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://cryptography.io/en/latest/changelog/#v2-8
+> diff --git a/pkgs/tools/admin/certbot/default.nix b/pkgs/tools/admin/certbot/default.nix
+> @@ -40,7 +71,15 @@ python3Packages.buildPythonApplication rec {
+>      done
+>    '';
+>  
+> -  doCheck = !stdenv.isDarwin; # On Hydra Darwin tests fail with "Too many open files".
+> +  # tests currently time out, because they're trying to do network access
+> +  # Upstream issue: https://github.com/certbot/certbot/issues/7450
+> +  doCheck = false
 
-Important changes:
-- Deprecated support for OpenSSL 1.0.1. Support will be removed in
-  cryptography 2.9.
-- cryptography no longer depends on asn1crypto.
-- Added support for Python 3.8.
----
- .../python-modules/cryptography/default.nix         | 13 ++-----------
- .../python-modules/cryptography/vectors.nix         |  2 +-
- 2 files changed, 3 insertions(+), 12 deletions(-)
-
-diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
-index 2a5d4fa47573..82d0b43bc350 100644
---- a/pkgs/development/python-modules/cryptography/default.nix
-+++ b/pkgs/development/python-modules/cryptography/default.nix
-@@ -5,7 +5,6 @@
- , openssl
- , cryptography_vectors
- , darwin
--, asn1crypto
- , packaging
- , six
- , pythonOlder
-@@ -22,11 +21,11 @@
- 
- buildPythonPackage rec {
-   pname = "cryptography";
--  version = "2.7"; # Also update the hash in vectors.nix
-+  version = "2.8"; # Also update the hash in vectors.nix
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1inlnr36kl36551c9rcad99jmhk81v33by3glkadwdcgmi17fd76";
-+    sha256 = "0l8nhw14npknncxdnp7n4hpmjyscly6g7fbivyxkjwvlv071zniw";
-   };
- 
-   outputs = [ "out" "dev" ];
-@@ -34,7 +33,6 @@ buildPythonPackage rec {
-   buildInputs = [ openssl ]
-              ++ stdenv.lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Security;
-   propagatedBuildInputs = [
--    asn1crypto
-     packaging
-     six
-   ] ++ stdenv.lib.optional (pythonOlder "3.4") enum34
-@@ -55,13 +53,6 @@ buildPythonPackage rec {
-     py.test --disable-pytest-warnings tests -k 'not load_ecdsa_no_named_curve'
-   '';
- 
--  patches = [
--    (fetchpatch {
--      url = "https://github.com/pyca/cryptography/commit/e575e3d482f976c4a1f3203d63ea0f5007a49a2a.patch";
--      sha256 = "0vg9prqsizd6gzh5j7lscsfxzxlhz7pacvzhgqmj1vhdhjwbblcp";
--    })
--  ];
--
-   # IOKit's dependencies are inconsistent between OSX versions, so this is the best we
-   # can do until nix 1.11's release
-   __impureHostDeps = [ "/usr/lib" ];
-diff --git a/pkgs/development/python-modules/cryptography/vectors.nix b/pkgs/development/python-modules/cryptography/vectors.nix
-index ea24ed908016..86cc195b05b3 100644
---- a/pkgs/development/python-modules/cryptography/vectors.nix
-+++ b/pkgs/development/python-modules/cryptography/vectors.nix
-@@ -7,7 +7,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1g38zw90510azyfrj6mxbslx2gp9yrnv5dac0w2819k9ssdznbgi";
-+    sha256 = "05pi3shqz0fgvy0d5yazza67bbnam8fkrx2ayrrclgkaqms23lvc";
-   };
- 
-   # No tests included
+```suggestion
+  doCheck = false;
+```
