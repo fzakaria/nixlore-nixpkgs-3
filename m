@@ -1,31 +1,39 @@
-From: "multun" <multun@users.noreply.github.com>
+From: "arthurl" <arthurl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renderdoc: 1.4 -> 1.5
-Date: Fri, 18 Oct 2019 08:37:40 +0000
-Message-ID: <71057.rc336377555@nixpkgs.nixlore.dev>
-In-Reply-To: <71057.patch.392b36cc9fe5@nixpkgs.nixlore.dev>
-References: <71057@nixpkgs.nixlore.dev> <71057.patch.392b36cc9fe5@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wt: Permit overriding of optional libraries
+Date: Fri, 18 Oct 2019 08:44:44 +0000
+Message-ID: <71317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71057#discussion_r336377555
-X-GitHub-Login: multun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71317
+X-GitHub-Login: arthurl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/renderdoc/default.nix b/pkgs/applications/graphics/renderdoc/default.nix
-> @@ -1,32 +1,34 @@
-> [...]
-> -    rev = "renderdoc-modified-6";
-> -    sha256 = "00ykqlzx1k9iwqjlc54kfch7cnzsj53hxn7ql70dj3rxqzrnadc0";
-> +    rev = "renderdoc-modified-7";
-> +    sha256 = "15r2m5kcs0id64pa2fsw58qll3jyh71jzc04wy20pgsh2326zis6";
->    };
-> +  pythonPackages = python3Packages;
->  in
->  stdenv.mkDerivation rec {
+###### Motivation for this change
 
-`s/stdenv.mkDerivation/mkDerivation/`
+Many of the dependencies in webtoolkit are actually optional (c.f. https://github.com/emweb/wt#dependencies). This change allows the user to opt-out of these optional dependencies by overriding the package with null.
 
-see [the manual](https://hydra.nixos.org/build/96804884/download/1/nixpkgs/manual.html#sec-language-qt)
+Reason: firebird (one of the optional dependencies) does not build on armv7l. I did not investigate why, because I had no use for it.
 
-The build otherwise fails for me with `/nix/store/[...]-stdenv-linux/setup: line 97: wrapQtApp: command not found`
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71317
+base-commit: f702ae151685e0b29f73e71dfbf8fcdcb7d903b0
