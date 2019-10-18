@@ -1,19 +1,15 @@
-From: "thorstenweber83" <thorstenweber83@users.noreply.github.com>
+From: "Abbie5" <Abbie5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kmymoney: 5.0.5 -> 5.0.7
-Date: Fri, 18 Oct 2019 00:29:07 +0000
-Message-ID: <69616.r303614327@nixpkgs.nixlore.dev>
-In-Reply-To: <69616@nixpkgs.nixlore.dev>
-References: <69616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gtk3-nocsd: init at 3.0.1
+Date: Fri, 18 Oct 2019 10:21:57 +0000
+Message-ID: <70030.closed.1571394117@nixpkgs.nixlore.dev>
+In-Reply-To: <70030@nixpkgs.nixlore.dev>
+References: <70030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69616#pullrequestreview-303614327
-X-GitHub-Login: thorstenweber83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70030
+X-GitHub-Login: Abbie5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested the binary and it looks good from what i've seen!
-
-Reviewed-by: thorstenweber83 <thorstenweber83@users.noreply.github.com>
+Closed without merging.
