@@ -1,12 +1,12 @@
 From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] simp_le: 0.9.0 -> 0.16.0
-Date: Fri, 18 Oct 2019 11:17:04 +0000
-Message-ID: <71291.rc336440674@nixpkgs.nixlore.dev>
+Date: Fri, 18 Oct 2019 11:20:40 +0000
+Message-ID: <71291.rc336441843@nixpkgs.nixlore.dev>
 In-Reply-To: <71291.rc336439588@nixpkgs.nixlore.dev>
 References: <71291@nixpkgs.nixlore.dev> <71291.rc336439588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71291#discussion_r336440674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71291#discussion_r336441843
 X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    sed -ri "s/'(acme>=[^,]+),<[^']+'/'\1'/" setup.py
 > +    # drop acme bounds
 
-You're right. I did that in an attempt to quickly have something working. On it.
+Fixed, thanks for the heads up.
