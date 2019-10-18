@@ -1,10 +1,12 @@
-From: "ryanfitzsimon" <ryanfitzsimon@users.noreply.github.com>
+From: "Ryan Fitzsimon" <ryanfitzsimon@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rrsync: Make perl a run-time dependency
-Date: Fri, 18 Oct 2019 13:20:18 +0000
-Message-ID: <71344@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rrsync: Make perl a run-time dependency
+Date: Fri, 18 Oct 2019 13:20:19 +0000
+Message-ID: <71344.patch.6142b68741c5@nixpkgs.nixlore.dev>
+In-Reply-To: <71344@nixpkgs.nixlore.dev>
+References: <71344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71344/commits/6142b68741c5b78f214e1617a78236dfcbe7e614
 X-GitHub-Login: ryanfitzsimon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,27 +20,21 @@ patching the /usr/bin/perl interpreter shebang in $out/bin/rrsync since
 61bc03c017f18e2fe54d209ae8ba8a42033b9564.
 
 Resolves #71198
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @andir @vcunat @kampfschlaefer
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71344
-base-commit: 925cc2de1f7a2ec972f88c8d5c32f5af7186d3ac
+ pkgs/applications/networking/sync/rsync/rrsync.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/sync/rsync/rrsync.nix b/pkgs/applications/networking/sync/rsync/rrsync.nix
+index 19e2eaa5fa23..19be478b0f1e 100644
+--- a/pkgs/applications/networking/sync/rsync/rrsync.nix
++++ b/pkgs/applications/networking/sync/rsync/rrsync.nix
+@@ -8,8 +8,7 @@ stdenv.mkDerivation {
+ 
+   src = base.src;
+ 
+-  buildInputs = [ rsync ];
+-  nativeBuildInputs = [perl];
++  buildInputs = [ rsync perl ];
+ 
+   # Skip configure and build phases.
+   # We just want something from the support directory
