@@ -1,15 +1,17 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] netcdfcxx4: 4.3.0 -> 4.3.1
-Date: Fri, 18 Oct 2019 18:42:47 +0000
-Message-ID: <69692.c543882506@nixpkgs.nixlore.dev>
-In-Reply-To: <69692@nixpkgs.nixlore.dev>
-References: <69692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rsyslog: 8.1907.0 -> 8.1910.0
+Date: Fri, 18 Oct 2019 20:42:02 +0000
+Message-ID: <69954.c543934898@nixpkgs.nixlore.dev>
+In-Reply-To: <69954@nixpkgs.nixlore.dev>
+References: <69954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69692#issuecomment-543882506
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69954#issuecomment-543934898
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yup, now there is a second Darwin-only linking issue with `hdf5`
+This should be skipped in favour of a bump to 8.1910.0, which has been fixed for CVE-2019-17040.
+
+https://nvd.nist.gov/vuln/detail/CVE-2019-17040
