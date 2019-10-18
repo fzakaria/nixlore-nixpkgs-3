@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mandelbulber: init at 2.20
-Date: Fri, 18 Oct 2019 08:32:50 +0000
-Message-ID: <66390.rc336375643@nixpkgs.nixlore.dev>
-In-Reply-To: <66390.rc320017644@nixpkgs.nixlore.dev>
-References: <66390@nixpkgs.nixlore.dev> <66390.rc320017644@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_=F0=9F=90=89=F0=9F=94=A5=F0=9F=92=80_(draft)_(W?= =?utf-8?q?IP)_wireguard:_allow_whole-internet_VPN_configuration_(do_not_m?= =?utf-8?q?erge)_=F0=9F=92=80=F0=9F=94=A5=F0=9F=90=89?=
+Date: Fri, 18 Oct 2019 21:47:39 +0000
+Message-ID: <66300.c543966108@nixpkgs.nixlore.dev>
+In-Reply-To: <66300@nixpkgs.nixlore.dev>
+References: <66300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66390#discussion_r336375643
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66300#issuecomment-543966108
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/mandelbulber2/default.nix b/pkgs/applications/graphics/mandelbulber2/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +        "$out/share/mandelbulber2/examples/gradients - reflectance and transparency.fract" \
-> +        "$out/share/mandelbulber2/examples/gradients - specular highlights.fract" \
-> +        "$out/share/mandelbulber2/examples/transparency reflectance roughness textures.fract" \
-> +        "$out/share/mandelbulber2/examples/Sebastian Jennen collection - license Creative Commons  (CC-BY 4.0)/aexion blue-sky-two-suns.fract" \
-> +        "$out/share/mandelbulber2/examples/Krzysztof Marczak collection - license Creative Commons (CC-BY 4.0)/Construct by Ectoplaz 2.fract" \
-> +        "$out/share/mandelbulber2/data/mandelbulber_1.21_defaults.fract" \
-> +        "$out/share/doc/mandelbulber2/NEWS"; do
-> +      substituteInPlace "$f" --replace "/usr" "$out"
-
-Could you add a comment linking to the upstream issue?
+@grahamc although I'm not 100% convinced whether this is the right approach (well, I really don't consider myself a network expert tbh), may I ask if there's anything missing to get this merged? In the end I think that a lot more users would start trying/using WireGuard if stuff like whole-internet-support tasks can be automated in the WireGuard module :)
