@@ -1,19 +1,21 @@
-From: "jmillerpdt" <jmillerpdt@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.tensorflow: fix for bazel settings for intel mkl, dnnl
-Date: Fri, 18 Oct 2019 13:33:54 +0000
-Message-ID: <69454.c543749045@nixpkgs.nixlore.dev>
+Date: Fri, 18 Oct 2019 14:17:32 +0000
+Message-ID: <69454.c543767986@nixpkgs.nixlore.dev>
 In-Reply-To: <69454@nixpkgs.nixlore.dev>
 References: <69454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69454#issuecomment-543749045
-X-GitHub-Login: jmillerpdt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69454#issuecomment-543767986
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@timokau It looks like Google pulled that page since releasing Tensorflow 2.0 and now is redirecting it.  It's possible to use wayback to look at the historical page, but here is [Intel's page](https://software.intel.com/en-us/articles/maximize-tensorflow-performance-on-cpu-considerations-and-recommendations-for-inference) on the same topic.  And, FWIW, it seems Anaconda now [defaults](https://software.intel.com/en-us/forums/intel-distribution-for-python/topic/783502) to using MKL.
+Ah right, I was in a bit of a hurry and didn't realize that users have to opt-in for mkl. Then the only downside I see here is that people opting in for mkl will have to rebuild tensorflow from source, which can take quite some time. Its probably a reasonable assumption that people that care enough for performance to enable mkl are willing to do this, but we should still give people that only want mkl for numpy (which doesn't take quite as long to rebuild) a way out.
 
-Having these libraries should generally improve performance for those using CPUs.  While the MKL-DNN would generally qualify under most definitions of free (>= 1.x), the core MKL is shipped as binary so would not be available in Nix by default and has to be enabled per the [documentation](https://nixos.org/nixpkgs/manual/#how-to-use-intels-mkl-with-numpy-and-scipy).  For many people and Hydra, this change will be a no-op.  But for those performance focused, it would be easily available in a similar way to PyTorch and other libraries once they enable MKL in their site configuration.
+So I suggest that instead of directly depending on `numpy.blasImplementation`, you instead add a new parameter `mklSupport` that defaults to `numpy.blasImplementation = "mkl"`. That way people can still make an overlay and unconditionally enable or disable it.
 
-It looks like you have 1.15 and 2.0 PR updates in progress, so I'm fine with this being rolled into those (I just don't want it to get lost).  Tensorflow 2.0 now enables Cuda by default and I'm unsure of the interaction with MKL and the Cuda piece, so it may be that MKL should only be enabled when Cuda is not enabled.  How you want to handle this depends on how you're planning to approach the "enabled by default" for Tensorflow 2.0 in Nix.
+Once that is done and the dnnl PR is merged I see no reason to hold this back. Doesn't have to be merged with the 1.15 update. That update could be blocked for as long as upstream needs to adjust tensorflow for bazel 1.0. Its a mystery to me why bazel would make its first major release without making sure that at least its biggest public consumers don't break, but that is a different question.
+
+I think there should be no bad interaction with cuda, although if you have the hardware it would be nice if you could test that. The "cuda enabled by default" question is a difficult one, which I'll postpone to the actual 2.0 update (keeping it disabled for now).
