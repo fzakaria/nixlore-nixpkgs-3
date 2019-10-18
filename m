@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openssl: Fix Windows cross compilation
-Date: Fri, 18 Oct 2019 12:22:46 +0000
-Message-ID: <68398.c543712383@nixpkgs.nixlore.dev>
-In-Reply-To: <68398@nixpkgs.nixlore.dev>
-References: <68398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix binutils on darwin when cross compiling
+Date: Fri, 18 Oct 2019 14:28:38 +0000
+Message-ID: <68399.c543773005@nixpkgs.nixlore.dev>
+In-Reply-To: <68399@nixpkgs.nixlore.dev>
+References: <68399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68398#issuecomment-543712383
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68399#issuecomment-543773005
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem was that nixpkgs can no longer evaluate in 16g of ram.
+Can we do this for all platforms against the `staging` branch?
