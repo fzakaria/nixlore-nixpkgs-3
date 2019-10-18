@@ -1,19 +1,27 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update aqbanking
-Date: Fri, 18 Oct 2019 15:58:50 +0000
-Message-ID: <71304.r303984314@nixpkgs.nixlore.dev>
-In-Reply-To: <71304@nixpkgs.nixlore.dev>
-References: <71304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.trezor_agent: fix startup error
+Date: Fri, 18 Oct 2019 15:59:25 +0000
+Message-ID: <71290.rc336562737@nixpkgs.nixlore.dev>
+In-Reply-To: <71290.patch.be6a20aa8bb7@nixpkgs.nixlore.dev>
+References: <71290@nixpkgs.nixlore.dev> <71290.patch.be6a20aa8bb7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71304#pullrequestreview-303984314
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71290#discussion_r336562737
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/trezor_agent/default.nix b/pkgs/development/python-modules/trezor_agent/default.nix
+> @@ -8,11 +8,12 @@
+> [...]
+>  , semver
+> +, setuptools
+>  , wheel
+>  , pinentry
+>  }:
+>  
+> -buildPythonPackage rec{
+> +buildPythonApplication rec{
 
-Thanks for your pull request.
-
-As mentioned, I'm against using third-party mirrors for the sources, except when we can check that its contents are equal to the actual release tarball. Using the Git repository instead of the tarball makes this harder.
+I would keep this as buildPythonPackages while it's in the python-modules directory. If you wanted to do a top-level export, then you can just do `toPythonApplication python3Packages.trezor_agent`
