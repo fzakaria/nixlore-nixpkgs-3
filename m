@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codeowners: add jonringer as python packages codeowner
-Date: Fri, 18 Oct 2019 21:36:38 +0000
-Message-ID: <71349.c543960931@nixpkgs.nixlore.dev>
-In-Reply-To: <71349@nixpkgs.nixlore.dev>
-References: <71349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Clean up git-series packaging, use OpenSSL 1.1
+Date: Fri, 18 Oct 2019 21:40:18 +0000
+Message-ID: <71334.c543962606@nixpkgs.nixlore.dev>
+In-Reply-To: <71334@nixpkgs.nixlore.dev>
+References: <71334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71349#issuecomment-543960931
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71334#issuecomment-543962606
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's fine, i usually check github like 10x a day now... so the spam shouldn't be too overwhelming
+Perhaps, but this patch is strictly more conservative than that. I have more confidence in this version than in an unreleased version that upgrades major versions of more complex dependencies.
