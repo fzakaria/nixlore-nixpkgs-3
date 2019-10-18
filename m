@@ -1,27 +1,31 @@
-From: "tokudan" <tokudan@users.noreply.github.com>
+From: "va1entin" <va1entin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rngd: Start early during boot and encrypted swap entropy fix
-Date: Fri, 18 Oct 2019 16:56:51 +0000
-Message-ID: <71302.rc336584889@nixpkgs.nixlore.dev>
-In-Reply-To: <71302.rc336569408@nixpkgs.nixlore.dev>
-References: <71302@nixpkgs.nixlore.dev> <71302.rc336569408@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.geographiclib: init at 1.50
+Date: Fri, 18 Oct 2019 17:08:35 +0000
+Message-ID: <71350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71302#discussion_r336584889
-X-GitHub-Login: tokudan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71350
+X-GitHub-Login: va1entin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/rngd.nix b/nixos/modules/security/rngd.nix
-> @@ -39,12 +39,12 @@ in
-> [...]
->  
-> +      unitConfig.DefaultDependencies = false;
->        serviceConfig = {
->          ExecStart = "${pkgs.rng-tools}/sbin/rngd -f"
->            + optionalString cfg.debug " -d";
->          NoNewPrivileges = true;
->          PrivateNetwork = true;
-> -        PrivateTmp = true;
+###### Motivation for this change
 
-Added the explanation in the code.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71350
+base-commit: b54d23a3c081968ad22d4c48a1b1e130bc995ded
