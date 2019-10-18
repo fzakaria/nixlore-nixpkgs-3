@@ -1,15 +1,17 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Abbie5" <Abbie5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] odamex: 0.7.0 -> 0.8.1
-Date: Fri, 18 Oct 2019 16:27:05 +0000
-Message-ID: <69718.merged.1571416025@nixpkgs.nixlore.dev>
-In-Reply-To: <69718@nixpkgs.nixlore.dev>
-References: <69718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gtk3-nocsd: init at 3.0.1
+Date: Fri, 18 Oct 2019 17:35:01 +0000
+Message-ID: <70030.c543852756@nixpkgs.nixlore.dev>
+In-Reply-To: <70030@nixpkgs.nixlore.dev>
+References: <70030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69718
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70030#issuecomment-543852756
+X-GitHub-Login: Abbie5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a0b29992a4e0a00e8d58b20be6f8dcfb50f15fa.
+I closed it because 1. I don't use the library any more and 2. I don't want to maintain it.
+
+Sorry for closing without explanation.
