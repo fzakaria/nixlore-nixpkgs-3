@@ -1,29 +1,21 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spotifyd service doesn't work
-Date: Fri, 18 Oct 2019 23:40:26 +0000
-Message-ID: <71362.c544008809@nixpkgs.nixlore.dev>
-In-Reply-To: <71362@nixpkgs.nixlore.dev>
-References: <71362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kazam: fix package
+Date: Fri, 18 Oct 2019 23:46:37 +0000
+Message-ID: <71367.r304179702@nixpkgs.nixlore.dev>
+In-Reply-To: <71367@nixpkgs.nixlore.dev>
+References: <71367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71362#issuecomment-544008809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71367#pullrequestreview-304179702
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I guess it might be a good idea to try adding
-```
-StateDirectory = "spotifyd";
-RuntimeDirectory = "spotifyd";
-```
+Approved.
 
-to the [systemd service config](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/audio/spotifyd.nix#L30).
+LGTM, thanks for applying my suggestions.
 
-If I was accepting a PR I'd want to add 
-```
-ProtectHome=true 
-PrivateTmp=true
-```
+##### Though tbh, there's applications up-to-date and maintained with just as nice gtk3 ui's and use csd...
 
-as well.
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
