@@ -1,15 +1,15 @@
-From: "multun" <multun@users.noreply.github.com>
+From: "tsusanka" <tsusanka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add pstreams library
-Date: Fri, 18 Oct 2019 11:44:49 +0000
-Message-ID: <71320.c543694272@nixpkgs.nixlore.dev>
-In-Reply-To: <71320@nixpkgs.nixlore.dev>
-References: <71320@nixpkgs.nixlore.dev>
+Subject: Re: Difficulty using pip in a venv
+Date: Fri, 18 Oct 2019 11:54:05 +0000
+Message-ID: <71178.c543698592@nixpkgs.nixlore.dev>
+In-Reply-To: <71178@nixpkgs.nixlore.dev>
+References: <71178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71320#issuecomment-543694272
-X-GitHub-Login: multun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71178#issuecomment-543698592
+X-GitHub-Login: tsusanka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would you mind fixing [the commit message format](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes)?
+I'm also experiencing this and I can confirm that @mawis' hotfix works.
