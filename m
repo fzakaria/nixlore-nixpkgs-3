@@ -1,36 +1,31 @@
-From: "edef1c" <edef1c@users.noreply.github.com>
+From: "edef" <edef@edef.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Add missing Plover deps
-Date: Fri, 18 Oct 2019 12:16:02 +0000
-Message-ID: <71335@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] plover.stable: add missing dbus dependency
+Date: Fri, 18 Oct 2019 12:16:03 +0000
+Message-ID: <71335.patch.0f93c22626a6@nixpkgs.nixlore.dev>
+In-Reply-To: <71335@nixpkgs.nixlore.dev>
+References: <71335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71335/commits/0f93c22626a675ddfe987b5d4f1680d404305f97
 X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This fixes plover.dev crashing at startup due to missing `pkg_resources` and `qtbase`, and adds the optional `dbus-python` dependency to plover.stable.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @twey @KoviRobi
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71335
-base-commit: f203d50d09052792866f926e7c2d3b3bf76d3388
+ pkgs/applications/misc/plover/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/plover/default.nix b/pkgs/applications/misc/plover/default.nix
+index 8021ffdc8f51..d8b9ae7add58 100644
+--- a/pkgs/applications/misc/plover/default.nix
++++ b/pkgs/applications/misc/plover/default.nix
+@@ -19,7 +19,7 @@
+     nativeBuildInputs     = [ setuptools_scm ];
+     buildInputs           = [ pytest mock ];
+     propagatedBuildInputs = [
+-      six setuptools pyserial appdirs hidapi wxPython xlib wmctrl
++      six setuptools pyserial appdirs hidapi wxPython xlib wmctrl dbus-python
+     ];
+   };
+ 
