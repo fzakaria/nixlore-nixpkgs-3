@@ -1,15 +1,24 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "NilsIrl" <NilsIrl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Building open-vm-tools fails with error: Deprecated pre-processor symbol [-Werror]
-Date: Fri, 18 Oct 2019 22:14:14 +0000
-Message-ID: <71311.c543976517@nixpkgs.nixlore.dev>
-In-Reply-To: <71311@nixpkgs.nixlore.dev>
-References: <71311@nixpkgs.nixlore.dev>
+Subject: Re: Spotifyd service doesn't work
+Date: Fri, 18 Oct 2019 22:15:22 +0000
+Message-ID: <71362.c543977009@nixpkgs.nixlore.dev>
+In-Reply-To: <71362@nixpkgs.nixlore.dev>
+References: <71362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71311#issuecomment-543976517
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71362#issuecomment-543977009
+X-GitHub-Login: NilsIrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch upstream fixes this https://github.com/vmware/open-vm-tools/commit/a7c141fc5278146b86c71502f60767962b752af7.
+I am not using unstable
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.79, NixOS, 19.09.840.8bf142e001b (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3`
+ - channels(nils): `"nixos-unstable-20.03pre194293.2436c27541b"`
+ - channels(root): `"nixos-19.09.840.8bf142e001b"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
