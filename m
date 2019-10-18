@@ -1,15 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkmanager: use tmpfiles to setup state directories
-Date: Fri, 18 Oct 2019 15:58:46 +0000
-Message-ID: <71322.merged.1571414326@nixpkgs.nixlore.dev>
-In-Reply-To: <71322@nixpkgs.nixlore.dev>
-References: <71322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update aqbanking
+Date: Fri, 18 Oct 2019 15:58:50 +0000
+Message-ID: <71304.r303984314@nixpkgs.nixlore.dev>
+In-Reply-To: <71304@nixpkgs.nixlore.dev>
+References: <71304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71322
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71304#pullrequestreview-303984314
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c41b37ef25eca512f2ec7195c80658e11f769ac4.
+Changes requested.
+
+Thanks for your pull request.
+
+As mentioned, I'm against using third-party mirrors for the sources, except when we can check that its contents are equal to the actual release tarball. Using the Git repository instead of the tarball makes this harder.
