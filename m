@@ -1,15 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "thorstenweber83" <thorstenweber83@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-client: 2.5.3 -> 2.6.0
-Date: Thu, 17 Oct 2019 10:05:27 +0000
-Message-ID: <69743.merged.1571306727@nixpkgs.nixlore.dev>
-In-Reply-To: <69743@nixpkgs.nixlore.dev>
-References: <69743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kmymoney: 5.0.5 -> 5.0.7
+Date: Fri, 18 Oct 2019 00:29:07 +0000
+Message-ID: <69616.r303614327@nixpkgs.nixlore.dev>
+In-Reply-To: <69616@nixpkgs.nixlore.dev>
+References: <69616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69743
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69616#pullrequestreview-303614327
+X-GitHub-Login: thorstenweber83
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f842ba385effd2a44bf7223bbfc50b5a32be99be.
+Approved.
+
+Tested the binary and it looks good from what i've seen!
+
+Reviewed-by: thorstenweber83 <thorstenweber83@users.noreply.github.com>
