@@ -1,19 +1,35 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Fri, 18 Oct 2019 10:20:04 +0000
-Message-ID: <71221.c543655706@nixpkgs.nixlore.dev>
-In-Reply-To: <71221@nixpkgs.nixlore.dev>
-References: <71221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] boulder: init at release-2019-10-13
+Date: Fri, 18 Oct 2019 10:24:01 +0000
+Message-ID: <71324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71221#issuecomment-543655706
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71324
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @hedning gtk3 keeps timing out causing the majority of newly failing builds
+###### Motivation for this change
 
-Bisected it to libsass ugrade: e4b4ff8099685dea7e82ae6ccd3899337a121632. Pretty sure it's this https://github.com/sass/libsass/issues/3006, as the timed out logs doesn't contain `Generating Adwaita with a custom command`, while good builds do. I guess there's two options:
-- revert `libsass` upgrade
-- temporarily disable custom genaration of themes in `gtk3` (they're shipped in the tarball by default)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71324
+base-commit: f702ae151685e0b29f73e71dfbf8fcdcb7d903b0
