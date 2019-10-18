@@ -1,19 +1,27 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awesome: Make sure it compiles with luajit
-Date: Fri, 18 Oct 2019 19:53:18 +0000
-Message-ID: <71292.r304105164@nixpkgs.nixlore.dev>
-In-Reply-To: <71292@nixpkgs.nixlore.dev>
-References: <71292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/trivial: add `pipe` function
+Date: Fri, 18 Oct 2019 19:54:20 +0000
+Message-ID: <71348.rc336652633@nixpkgs.nixlore.dev>
+In-Reply-To: <71348.rc336578490@nixpkgs.nixlore.dev>
+References: <71348@nixpkgs.nixlore.dev> <71348.rc336578490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71292#pullrequestreview-304105164
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71348#discussion_r336652633
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+> @@ -18,6 +18,26 @@ runTests {
+> [...]
+> +      concatStrings
+> +    ];
+> +    expected = ''
+> +      3
+> +      4
+> +    '';
+> +  };
+> +
 
-Looks good to me.
-
-Reviewed-by: rasendubi <rasendubi@users.noreply.github.com>
+Thanks, I added the empty pipe test as you suggested.
