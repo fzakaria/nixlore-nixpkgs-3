@@ -1,62 +1,78 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "alexvorobiev" <alexvorobiev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snore: init at 0.1
-Date: Fri, 18 Oct 2019 03:01:50 +0000
-Message-ID: <71310.patch.8f4e51b0c669@nixpkgs.nixlore.dev>
-In-Reply-To: <71310@nixpkgs.nixlore.dev>
-References: <71310@nixpkgs.nixlore.dev>
+Subject: Building open-vm-tools fails with error: Deprecated pre-processor symbol [-Werror]
+Date: Fri, 18 Oct 2019 03:15:57 +0000
+Message-ID: <71311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71310/commits/8f4e51b0c669d858fafff9381363ab32677b5705
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71311
+X-GitHub-Login: alexvorobiev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/snore/default.nix | 23 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/tools/misc/snore/default.nix
+**Describe the bug**
+Compilation of open-vm-tools started failing:
 
-diff --git a/pkgs/tools/misc/snore/default.nix b/pkgs/tools/misc/snore/default.nix
-new file mode 100644
-index 000000000000..f6f177811b02
---- /dev/null
-+++ b/pkgs/tools/misc/snore/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, fetchFromGitHub }:
-+
-+stdenv.mkDerivation rec {
-+  version = "0.1";
-+  pname = "snore";
-+
-+  src = fetchFromGitHub {
-+    owner = "clamiax";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "1ic1qy6ybnjlkz5rb1hpvq6dcdmxw5xcx34qcadrsfdjizxcv8pp";
-+  };
-+
-+  makeFlags = [ "PREFIX=${placeholder "out"}" ];
-+
-+  meta = with stdenv.lib; {
-+    description = "sleep with feedback";
-+    homepage = "https://github.com/clamiax/snore";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.marsam ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e239164a5c45..940117f02355 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10160,6 +10160,8 @@ in
- 
-   snakemake = callPackage ../applications/science/misc/snakemake { python = python3Packages; };
- 
-+  snore = callPackage ../tools/misc/snore { };
-+
-   snowman = qt5.callPackage ../development/tools/analysis/snowman { };
- 
-   sparse = callPackage ../development/tools/analysis/sparse { };
+```
+fileLogger.c: In function 'FileLoggerLog':
+fileLogger.c:351:13: error: Deprecated pre-processor symbol [-Werror]
+    g_static_mutex_lock(&logger->lock);
+             ^~~~~~~~~~~~~~~~~~~~~~~~~~
+fileLogger.c:351:13: error: g_mutex_lock [-Werror]
+    g_static_mutex_lock(&logger->lock);
+             ^~~~~~~~~~~~~~
+fileLogger.c:390:13: error: Deprecated pre-processor symbol [-Werror]
+    g_static_mutex_unlock(&logger->lock);
+             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+fileLogger.c:390:13: error: g_mutex_unlock [-Werror]
+    g_static_mutex_unlock(&logger->lock);
+             ^~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+make[2]: *** [Makefile:510: libGlibUtils_la-fileLogger.lo] Error 1
+```
+
+**To Reproduce**
+Enable vmware guest in `configuration.nix`
+
+```
+virtualisation.vmware.guest.enable = true;
+```
+**Expected behavior**
+Works without errors
+
+**Additional context**
+I tried adding an overlay to use older gcc:
+
+```
+nixpkgs.overlays =
+    [ (self: super:
+      {
+        # override with older gcc
+        open-vm-tools = super.open-vm-tools.override { stdenv = super.gcc7Stdenv; };
+      })
+    ];
+```
+but it didn't help.
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.75, NixOS, 20.03pre194293.2436c27541b (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3`
+ - channels(alex): `"home-manager"`
+ - channels(root): `"nixos-20.03pre196836.1c40ee6fc44, home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+open-vm-tools
+# a list of nixos modules affected by the problem
+virtualisation.vmware
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/71311
