@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ntfs-3g: enable extras
-Date: Thu, 10 Oct 2019 20:53:15 +0000
-Message-ID: <51514.merged.1570740795@nixpkgs.nixlore.dev>
-In-Reply-To: <51514@nixpkgs.nixlore.dev>
-References: <51514@nixpkgs.nixlore.dev>
+Subject: Re: Haskell mkDerivation env attribute sucks in the source
+Date: Fri, 18 Oct 2019 07:30:32 +0000
+Message-ID: <51079.c543568115@nixpkgs.nixlore.dev>
+In-Reply-To: <51079@nixpkgs.nixlore.dev>
+References: <51079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51514
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51079#issuecomment-543568115
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb1e6c993684a1bd9b342f64e21b233ab1142781.
+I am unsure about the state of this issue. Is this still relevant?
