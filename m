@@ -1,13 +1,13 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cocotb: init at 1.2.0
-Date: Fri, 18 Oct 2019 17:25:05 +0000
-Message-ID: <71288.rc336595732@nixpkgs.nixlore.dev>
-In-Reply-To: <71288.patch.2924904d95e9@nixpkgs.nixlore.dev>
-References: <71288@nixpkgs.nixlore.dev> <71288.patch.2924904d95e9@nixpkgs.nixlore.dev>
+Date: Fri, 18 Oct 2019 17:26:31 +0000
+Message-ID: <71288.rc336596278@nixpkgs.nixlore.dev>
+In-Reply-To: <71288.rc336595732@nixpkgs.nixlore.dev>
+References: <71288@nixpkgs.nixlore.dev> <71288.rc336595732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71288#discussion_r336595732
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71288#discussion_r336596278
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    done
 > +  '';
 
-another option could be
-```
-  nativeBuildInputs = [ which ];
-```
-this will add which to PATH during build
+If it was just tests, then I would agree, but this would force every external use of cocotb to run simulations using Nix to include `which` as a dependency, which I think is undesirable (they already have to add an appropriate Verilog/VHDL simulator to the PATH).
