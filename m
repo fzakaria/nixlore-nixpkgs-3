@@ -1,15 +1,19 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] execlineb: change execlineb wrapper to C script
-Date: Fri, 18 Oct 2019 19:51:42 +0000
-Message-ID: <71357.c543911442@nixpkgs.nixlore.dev>
-In-Reply-To: <71357@nixpkgs.nixlore.dev>
-References: <71357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awesome: Make sure it compiles with luajit
+Date: Fri, 18 Oct 2019 19:53:18 +0000
+Message-ID: <71292.r304105164@nixpkgs.nixlore.dev>
+In-Reply-To: <71292@nixpkgs.nixlore.dev>
+References: <71292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71357#issuecomment-543911442
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71292#pullrequestreview-304105164
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a followup to https://github.com/NixOS/nixpkgs/pull/71129#issuecomment-542047471
+Approved.
+
+Looks good to me.
+
+Reviewed-by: rasendubi <rasendubi@users.noreply.github.com>
