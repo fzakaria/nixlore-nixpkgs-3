@@ -1,39 +1,17 @@
-From: "edef" <edef@edef.eu>
+From: "rickynils" <rickynils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/rabbitmq: use a literalExample for example configItems
-Date: Fri, 18 Oct 2019 12:36:48 +0000
-Message-ID: <71341.patch.32c7f772f75b@nixpkgs.nixlore.dev>
-In-Reply-To: <71341@nixpkgs.nixlore.dev>
-References: <71341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkmanager: use tmpfiles to setup state directories
+Date: Fri, 18 Oct 2019 12:39:16 +0000
+Message-ID: <71322.c543720804@nixpkgs.nixlore.dev>
+In-Reply-To: <71322@nixpkgs.nixlore.dev>
+References: <71322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71341/commits/32c7f772f75bdbd848147aea640686fcb01c0ca5
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71322#issuecomment-543720804
+X-GitHub-Login: rickynils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/amqp/rabbitmq.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+@flokli The `dynamicHosts` config was merged to master in d80292dbd24ab860f30fded9a4e6e21d213eb89f, no PR created.
 
-diff --git a/nixos/modules/services/amqp/rabbitmq.nix b/nixos/modules/services/amqp/rabbitmq.nix
-index 38d109234946..697732426ccf 100644
---- a/nixos/modules/services/amqp/rabbitmq.nix
-+++ b/nixos/modules/services/amqp/rabbitmq.nix
-@@ -80,10 +80,12 @@ in {
-       configItems = mkOption {
-         default = {};
-         type = types.attrsOf types.str;
--        example = {
--          "auth_backends.1.authn" = "rabbit_auth_backend_ldap";
--          "auth_backends.1.authz" = "rabbit_auth_backend_internal";
--        };
-+        example = literalExample ''
-+          {
-+            "auth_backends.1.authn" = "rabbit_auth_backend_ldap";
-+            "auth_backends.1.authz" = "rabbit_auth_backend_internal";
-+          }
-+        '';
-         description = ''
-           Configuration options in RabbitMQ's new config file format,
-           which is a simple key-value format that can not express nested
+I'm fine with removing the `nm-setup-hostsdirs` service and the use of `/run/NetworkManager/hostsdirs`, and instead adding an option for configuring which host dirs NetworkManager/dnsmasq should look at. I guess a more sensible name for the option would then be `networking.networkmanager.extraHostsDirs`. It would then be up to the user to configure the directories and their permissions.
