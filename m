@@ -1,15 +1,15 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "SRGOM" <SRGOM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intecture-cli: use openssl 1.0.2
-Date: Thu, 17 Oct 2019 18:45:43 +0000
-Message-ID: <70614.c543310339@nixpkgs.nixlore.dev>
-In-Reply-To: <70614@nixpkgs.nixlore.dev>
-References: <70614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtcreator 4.9.1 -> 4.10.0
+Date: Fri, 18 Oct 2019 08:50:30 +0000
+Message-ID: <70573.c543608712@nixpkgs.nixlore.dev>
+In-Reply-To: <70573@nixpkgs.nixlore.dev>
+References: <70573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70614#issuecomment-543310339
-X-GitHub-Login: Pamplemousse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70573#issuecomment-543608712
+X-GitHub-Login: SRGOM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix-review` passes on NixOS :+1:
+Thank you. Btw, I don't have approved permissions or would have approved a week back :)
