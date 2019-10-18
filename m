@@ -1,27 +1,33 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "dpaetzel" <dpaetzel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rngd: Start early during boot and encrypted swap entropy fix
+Subject: Re: [PATCH 0/3] Update aqbanking
 Date: Fri, 18 Oct 2019 16:16:17 +0000
-Message-ID: <71302.rc336569408@nixpkgs.nixlore.dev>
-In-Reply-To: <71302.patch.d14ba1e1add6@nixpkgs.nixlore.dev>
-References: <71302@nixpkgs.nixlore.dev> <71302.patch.d14ba1e1add6@nixpkgs.nixlore.dev>
+Message-ID: <71304.rc336569406@nixpkgs.nixlore.dev>
+In-Reply-To: <71304.rc336560701@nixpkgs.nixlore.dev>
+References: <71304@nixpkgs.nixlore.dev> <71304.rc336560701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71302#discussion_r336569408
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71304#discussion_r336569406
+X-GitHub-Login: dpaetzel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/rngd.nix b/nixos/modules/security/rngd.nix
-> @@ -39,12 +39,12 @@ in
+> diff --git a/pkgs/development/libraries/aqbanking/default.nix b/pkgs/development/libraries/aqbanking/default.nix
+> @@ -1,31 +1,45 @@
 > [...]
->  
-> +      unitConfig.DefaultDependencies = false;
->        serviceConfig = {
->          ExecStart = "${pkgs.rng-tools}/sbin/rngd -f"
->            + optionalString cfg.debug " -d";
->          NoNewPrivileges = true;
->          PrivateNetwork = true;
-> -        PrivateTmp = true;
+> -    inherit sha256;
+> +  version = "5.99.40beta";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "aqbanking";
+> +    repo = "aqbanking";
+> +    rev = version;
+> +    sha256 = "1p80cmzy2c0k17vknpsywr9ywimak09y3lvyhvc3dyqfcr0xnbm9";
 
-why the removal?
+I would really like to have this PR go through, too :wink: 
+
+The link per se is stable but their server is down pretty often (multiple times per hour, each for several minutes—at least when I tried to create this PR myself two week ago).
+
+We need the beta because of PSD2 being in effect; IIRC the non-beta builds do not yet support the new interface (which makes them entirely unusable, as in, you can't connect to any bank).
+
+EDIT: I misread, didn't know that 5.99.41 is out already. Sorry!
