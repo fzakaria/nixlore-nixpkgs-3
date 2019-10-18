@@ -1,17 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gtk3-nocsd: init at 3.0.1
-Date: Fri, 18 Oct 2019 16:22:49 +0000
-Message-ID: <70030.c543819741@nixpkgs.nixlore.dev>
-In-Reply-To: <70030@nixpkgs.nixlore.dev>
-References: <70030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] odamex: 0.7.0 -> 0.8.1
+Date: Fri, 18 Oct 2019 16:27:05 +0000
+Message-ID: <69718.merged.1571416025@nixpkgs.nixlore.dev>
+In-Reply-To: <69718@nixpkgs.nixlore.dev>
+References: <69718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70030#issuecomment-543819741
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69718
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you close this due to my non-response @peanutbutter144? My apologies if that caused you to not want to pursue this. nixpkgs is kinda busy, and my notifications are rather hard to parse.
-
-Do you still want to maintain this?
+Merged into master as 2a0b29992a4e0a00e8d58b20be6f8dcfb50f15fa.
