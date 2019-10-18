@@ -1,27 +1,19 @@
-From: "alinnow" <alinnow@users.noreply.github.com>
+From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.trezor_agent: fix startup error
-Date: Fri, 18 Oct 2019 18:49:20 +0000
-Message-ID: <71290.rc336630200@nixpkgs.nixlore.dev>
-In-Reply-To: <71290.rc336562737@nixpkgs.nixlore.dev>
-References: <71290@nixpkgs.nixlore.dev> <71290.rc336562737@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/make-iso9660-image: Fix storeContents documentation
+Date: Fri, 18 Oct 2019 18:50:50 +0000
+Message-ID: <71355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71290#discussion_r336630200
-X-GitHub-Login: alinnow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71355
+X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/trezor_agent/default.nix b/pkgs/development/python-modules/trezor_agent/default.nix
-> @@ -8,11 +8,12 @@
-> [...]
->  , semver
-> +, setuptools
->  , wheel
->  , pinentry
->  }:
->  
-> -buildPythonPackage rec{
-> +buildPythonApplication rec{
+`packages` was renamed to `storeContents` in
+668c146e33291e933ccfb19fd39fab9cd2b7900d, but this comment
+describing its purpose was not updated to match.
 
-Done.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71355
+base-commit: a45785a7b39895c51e69ef39eb9ae8c997ac282f
