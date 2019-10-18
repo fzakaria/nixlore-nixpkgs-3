@@ -1,22 +1,31 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boulder: init at release-2019-10-13
-Date: Fri, 18 Oct 2019 12:02:35 +0000
-Message-ID: <71324.rc336455979@nixpkgs.nixlore.dev>
-In-Reply-To: <71324.patch.88c80893baba@nixpkgs.nixlore.dev>
-References: <71324@nixpkgs.nixlore.dev> <71324.patch.88c80893baba@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kak-lsp: 6.2.1 -> 7.0.0
+Date: Fri, 18 Oct 2019 12:02:50 +0000
+Message-ID: <71333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71324#discussion_r336455979
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71333
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -10518,6 +10518,8 @@ in
->    botan = callPackage ../development/libraries/botan { openssl = openssl_1_0_2; };
->    botan2 = callPackage ../development/libraries/botan/2.0.nix { };
->  
-> +  boulder = callPackage ../tools/admin/boulder { };
+###### Motivation for this change
 
-(nitpick) it should rather be in the `### TOOLS` section, between bonfire and buildbot
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71333
+base-commit: f702ae151685e0b29f73e71dfbf8fcdcb7d903b0
