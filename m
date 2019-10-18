@@ -1,78 +1,39 @@
-From: "alexvorobiev" <alexvorobiev@users.noreply.github.com>
+From: "dylex" <dylex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Building open-vm-tools fails with error: Deprecated pre-processor symbol [-Werror]
-Date: Fri, 18 Oct 2019 03:15:57 +0000
-Message-ID: <71311@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.netcdf4: fix hdf5 dependency
+Date: Fri, 18 Oct 2019 03:32:58 +0000
+Message-ID: <71312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71311
-X-GitHub-Login: alexvorobiev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71312
+X-GitHub-Login: dylex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Compilation of open-vm-tools started failing:
+After 6cbf0b4bd split hdf5 dev output, pythonPackages.netcdf4 broke:
+```
+ValueError: did not find HDF5 headers in /nix/store/1cxjxca3r2vd1r5s8bhcccjhricsq10a-hdf5-1.10.5/include
+```
+This fixes the `HDF5_DIR` setting for netcdf4 to use `hdf5.dev` instead.
 
-```
-fileLogger.c: In function 'FileLoggerLog':
-fileLogger.c:351:13: error: Deprecated pre-processor symbol [-Werror]
-    g_static_mutex_lock(&logger->lock);
-             ^~~~~~~~~~~~~~~~~~~~~~~~~~
-fileLogger.c:351:13: error: g_mutex_lock [-Werror]
-    g_static_mutex_lock(&logger->lock);
-             ^~~~~~~~~~~~~~
-fileLogger.c:390:13: error: Deprecated pre-processor symbol [-Werror]
-    g_static_mutex_unlock(&logger->lock);
-             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
-fileLogger.c:390:13: error: g_mutex_unlock [-Werror]
-    g_static_mutex_unlock(&logger->lock);
-             ^~~~~~~~~~~~~~~~
-cc1: all warnings being treated as errors
-make[2]: *** [Makefile:510: libGlibUtils_la-fileLogger.lo] Error 1
-```
+###### Things done
 
-**To Reproduce**
-Enable vmware guest in `configuration.nix`
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-virtualisation.vmware.guest.enable = true;
-```
-**Expected behavior**
-Works without errors
+###### Notify maintainers
 
-**Additional context**
-I tried adding an overlay to use older gcc:
-
-```
-nixpkgs.overlays =
-    [ (self: super:
-      {
-        # override with older gcc
-        open-vm-tools = super.open-vm-tools.override { stdenv = super.gcc7Stdenv; };
-      })
-    ];
-```
-but it didn't help.
-
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.75, NixOS, 20.03pre194293.2436c27541b (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3`
- - channels(alex): `"home-manager"`
- - channels(root): `"nixos-20.03pre196836.1c40ee6fc44, home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-open-vm-tools
-# a list of nixos modules affected by the problem
-virtualisation.vmware
-```
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/71311
+GitHub: https://github.com/NixOS/nixpkgs/pull/71312
+base-commit: 5617886b16ccf0b5e9bf6c7f93d79162cc14fad3
