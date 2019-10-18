@@ -1,31 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "alinnow" <alinnow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pylibftdi: init at 0.18.1
-Date: Fri, 18 Oct 2019 18:45:09 +0000
-Message-ID: <71286.rc336628604@nixpkgs.nixlore.dev>
-In-Reply-To: <71286.patch.cbecbe7674e8@nixpkgs.nixlore.dev>
-References: <71286@nixpkgs.nixlore.dev> <71286.patch.cbecbe7674e8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.trezor_agent: fix startup error
+Date: Fri, 18 Oct 2019 18:45:13 +0000
+Message-ID: <71290.rc336628629@nixpkgs.nixlore.dev>
+In-Reply-To: <71290.rc336562737@nixpkgs.nixlore.dev>
+References: <71290@nixpkgs.nixlore.dev> <71290.rc336562737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71286#discussion_r336628604
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71290#discussion_r336628629
+X-GitHub-Login: alinnow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pylibftdi/default.nix b/pkgs/development/python-modules/pylibftdi/default.nix
-> @@ -0,0 +1,52 @@
+> diff --git a/pkgs/development/python-modules/trezor_agent/default.nix b/pkgs/development/python-modules/trezor_agent/default.nix
+> @@ -8,11 +8,12 @@
 > [...]
-> +, libftdi1
-> +, libusb1
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "pylibftdi";
-> +  version = "0.17.0";
-> +  pythonAtLeast = "3"; # compatibility with httpserver
+>  , semver
+> +, setuptools
+>  , wheel
+>  , pinentry
+>  }:
+>  
+> -buildPythonPackage rec{
+> +buildPythonApplication rec{
 
-I think you want,
-```suggestion
-  disabled = pythonOlder "3"; # compatibility with httpserver
-```
- pythonAtLeast is a function of shape `string -> bool`
+Alright, sure. I'll revert that part.
