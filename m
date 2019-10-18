@@ -1,39 +1,43 @@
-From: "arthurl" <arthurl@users.noreply.github.com>
+From: "Arthur Lee" <me@arthur.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wt: Permit overriding of optional libraries
-Date: Fri, 18 Oct 2019 08:44:44 +0000
-Message-ID: <71317@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wt: Permit overriding of optional libraries
+Date: Fri, 18 Oct 2019 08:44:45 +0000
+Message-ID: <71317.patch.25a0f5a4dbad@nixpkgs.nixlore.dev>
+In-Reply-To: <71317@nixpkgs.nixlore.dev>
+References: <71317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71317/commits/25a0f5a4dbadbf3d387a6bdb30b72f051b3b1506
 X-GitHub-Login: arthurl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Many of the dependencies in webtoolkit are actually optional (c.f. https://github.com/emweb/wt#dependencies). This change allows the user to opt-out of these optional dependencies by overriding the package with null.
-
-Reason: firebird (one of the optional dependencies) does not build on armv7l. I did not investigate why, because I had no use for it.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71317
-base-commit: f702ae151685e0b29f73e71dfbf8fcdcb7d903b0
+ pkgs/development/libraries/wt/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/wt/default.nix b/pkgs/development/libraries/wt/default.nix
+index 31fa104fb059..b5a7bae68ead 100644
+--- a/pkgs/development/libraries/wt/default.nix
++++ b/pkgs/development/libraries/wt/default.nix
+@@ -27,13 +27,16 @@ let
+       ];
+ 
+       cmakeFlags = [
+-        "-DWT_WRASTERIMAGE_IMPLEMENTATION=GraphicsMagick"
+         "-DWT_CPP_11_MODE=-std=c++11"
+-        "-DGM_PREFIX=${graphicsmagick}"
+-        "-DMYSQL_PREFIX=${libmysqlclient}"
+         "-DHARFBUZZ_INCLUDE_DIR=${harfbuzz.dev}/include"
+         "--no-warn-unused-cli"
+-      ];
++      ]
++      ++ stdenv.lib.optionals (graphicsmagick != null) [
++        "-DWT_WRASTERIMAGE_IMPLEMENTATION=GraphicsMagick"
++        "-DGM_PREFIX=${graphicsmagick}"
++      ]
++      ++ stdenv.lib.optional (libmysqlclient != null)
++        "-DMYSQL_PREFIX=${libmysqlclient}";
+ 
+       meta = with stdenv.lib; {
+         homepage = "https://www.webtoolkit.eu/wt";
