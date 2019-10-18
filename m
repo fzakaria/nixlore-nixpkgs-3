@@ -1,37 +1,45 @@
-From: "edef1c" <edef1c@users.noreply.github.com>
+From: "edef" <edef@edef.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Clean up git-series packaging, use OpenSSL 1.1
-Date: Fri, 18 Oct 2019 12:11:50 +0000
-Message-ID: <71334@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] git-series: use cargoPatches rather than cargoDepsHook
+Date: Fri, 18 Oct 2019 12:11:51 +0000
+Message-ID: <71334.patch.88d4b40bb2ec@nixpkgs.nixlore.dev>
+In-Reply-To: <71334@nixpkgs.nixlore.dev>
+References: <71334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71334/commits/88d4b40bb2ecd3448db3bdd59474a75398a5f622
 X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This cleans up the git-series packaging to use fewer vendored native libraries, and minimally upgrades some of the Cargo dependencies to allow using recent versions of OpenSSL.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @vmandela
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71334
-base-commit: 8b0f365582ee53628788b864b946965e6ccf3a7e
+ pkgs/development/tools/git-series/default.nix | 16 ++++++----------
+ 1 file changed, 6 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/tools/git-series/default.nix b/pkgs/development/tools/git-series/default.nix
+index 5faceca57166..0f46fb804e66 100644
+--- a/pkgs/development/tools/git-series/default.nix
++++ b/pkgs/development/tools/git-series/default.nix
+@@ -15,16 +15,12 @@ buildRustPackage rec {
+ 
+   cargoSha256 = "07b25pcndhwvpwa5khdh8y1fl44hdv6ff2pfj1mjc0wchbspqm6q";
+ 
+-  cargoDepsHook = ''
+-    (
+-      cd */
+-      # see https://github.com/git-series/git-series/pull/56
+-      patch -p1 < ${fetchpatch {
+-        url = "https://github.com/Mic92/git-series/commit/3aa30a47d74ebf90b444dccdf8c153f07f119483.patch";
+-        sha256 = "06v8br9skvy75kcw2zgbswxyk82sqzc8smkbqpzmivxlc2i9rnh0";
+-      }}
+-    )
+-  '';
++  cargoPatches = [
++    (fetchpatch {
++      url = "https://github.com/Mic92/git-series/commit/3aa30a47d74ebf90b444dccdf8c153f07f119483.patch";
++      sha256 = "06v8br9skvy75kcw2zgbswxyk82sqzc8smkbqpzmivxlc2i9rnh0";
++    })
++  ];
+ 
+   nativeBuildInputs = [ cmake pkgconfig perl ];
+   buildInputs = [ openssl_1_0_2 zlib ];
