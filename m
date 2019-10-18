@@ -1,40 +1,19 @@
-From: "Ryan Fitzsimon" <ryanfitzsimon@outlook.com>
+From: "rickynils" <rickynils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rrsync: Make perl a run-time dependency
-Date: Fri, 18 Oct 2019 13:20:19 +0000
-Message-ID: <71344.patch.6142b68741c5@nixpkgs.nixlore.dev>
-In-Reply-To: <71344@nixpkgs.nixlore.dev>
-References: <71344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkmanager: remove networking.networkmanager.dynamicHosts
+Date: Fri, 18 Oct 2019 13:39:05 +0000
+Message-ID: <71337.c543751859@nixpkgs.nixlore.dev>
+In-Reply-To: <71337@nixpkgs.nixlore.dev>
+References: <71337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71344/commits/6142b68741c5b78f214e1617a78236dfcbe7e614
-X-GitHub-Login: ryanfitzsimon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71337#issuecomment-543751859
+X-GitHub-Login: rickynils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-perl is a run-time dependency, so it should be in buildInputs rather
-than nativeBuildInputs.
+My use case is for development/testing. It is a very simple way to dynamically update DNS entries to point to temporary VMs and containers.
 
-This has been preventing patchShebangsAuto() in fixupOutputHooks from
-patching the /usr/bin/perl interpreter shebang in $out/bin/rrsync since
-61bc03c017f18e2fe54d209ae8ba8a42033b9564.
+I'm completely fine with removing it from nixpkgs, if it is not wanted there. It is simple enough for me to use a local NixOS module for this.
 
-Resolves #71198
----
- pkgs/applications/networking/sync/rsync/rrsync.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/sync/rsync/rrsync.nix b/pkgs/applications/networking/sync/rsync/rrsync.nix
-index 19e2eaa5fa23..19be478b0f1e 100644
---- a/pkgs/applications/networking/sync/rsync/rrsync.nix
-+++ b/pkgs/applications/networking/sync/rsync/rrsync.nix
-@@ -8,8 +8,7 @@ stdenv.mkDerivation {
- 
-   src = base.src;
- 
--  buildInputs = [ rsync ];
--  nativeBuildInputs = [perl];
-+  buildInputs = [ rsync perl ];
- 
-   # Skip configure and build phases.
-   # We just want something from the support directory
+Maybe you should just mention the `environment.etc = ...` snippet in the release notes, instead of mentioning `networking.networkmanager.appendNameservers`, since piggy-backing the already running NM-controlled `dnsmasq` instance is much easier than configure an additional one.
