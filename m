@@ -1,32 +1,40 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [WIP]: NixOS: (Jack / Pro) Audio Infrastructure
-Date: Fri, 18 Oct 2019 09:13:07 +0000
-Message-ID: <71283.c543620446@nixpkgs.nixlore.dev>
-In-Reply-To: <71283@nixpkgs.nixlore.dev>
-References: <71283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openconnect: Add darwin support
+Date: Fri, 18 Oct 2019 09:15:52 +0000
+Message-ID: <71318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71283#issuecomment-543620446
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71318
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I choose NixOS for that same exact reason: it's the perfect DAW OS.
-I've been happily using it as such since 2014.
+###### Motivation for this change
+So far the derivation had no Darwin support. The build was failing on darwin because yubikey needs the PCSC framework dependency so I added it. I also upgraded to the latest `vpnc-script` as recommended on the openconnect homepage (see: https://www.infradead.org/openconnect/platforms.html) because with the old `vpnc-script` openconnect did not work properly. Lastly, I moved all dependencies which are not used at runtime from propagatedBuildInputs to buildInputs (Please correct me if that is wrong).
 
-Could you say a bit more about what you mean by:
+###### Things done
 
-- re-invent a more unified but also more flexible sound configuration?
-  I don't see anything in that list that could or should be depreciated.
-- which zita tools are we missing or can be upgraded?
-- I'd also like musnix to be integrated, but even though I started it, @henrytill did most of the work, and he feels it's not ready for integration. Maybe open an issue over there?
-- explain: improve nixpkgs.config.jack, nixpkgs.config.pulseaudio, etc.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-As for your advice questions:
+###### Things to do
 
-- What's wrong with the musnix rt kernel, appart from no support for unfree?
-- afaik there's not html5 browser with jack support in any linux distro, so that's not really a nixpkgs issue, is it?
-- Mac OSX: very general question, so I'm gonna give a very general advice:
-Don't use closed source software, at all!  ;)
-- What does a discord client have to do with a DAW?
+Would be nice if someone could test it on NixOS and linux (Maybe @trobert in combination with your pkcs11 support).
+
+###### Notify maintainers
+
+cc @pradeepchhetri
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71318
+base-commit: f702ae151685e0b29f73e71dfbf8fcdcb7d903b0
