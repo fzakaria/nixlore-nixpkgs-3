@@ -1,47 +1,32 @@
-From: "edef" <edef@edef.eu>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] i3blocks: handle multiple XDG_CONFIG_DIRS elements correctly
-Date: Fri, 18 Oct 2019 12:31:58 +0000
-Message-ID: <71339.patch.e674377177de@nixpkgs.nixlore.dev>
-In-Reply-To: <71339@nixpkgs.nixlore.dev>
-References: <71339@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.pgsanity: add missing postgresql checkInput
+Date: Fri, 18 Oct 2019 12:35:30 +0000
+Message-ID: <71340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71339/commits/e674377177de850aef7b317e646e54f336a5c2be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71340
 X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On NixOS, $XDG_CONFIG_DIRS always has multiple elements.
-Without this patch, it'll try to open() a rather nonsensical
-path full of colons.
----
- pkgs/applications/window-managers/i3/blocks.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+###### Motivation for this change
+Without this, the package doesn't build because all the tests fail.
 
-diff --git a/pkgs/applications/window-managers/i3/blocks.nix b/pkgs/applications/window-managers/i3/blocks.nix
-index ef03216d499b..15bd5e74cdc8 100644
---- a/pkgs/applications/window-managers/i3/blocks.nix
-+++ b/pkgs/applications/window-managers/i3/blocks.nix
-@@ -1,4 +1,4 @@
--{ fetchFromGitHub, stdenv, autoreconfHook }:
-+{ fetchFromGitHub, fetchpatch, stdenv, autoreconfHook }:
- 
- with stdenv.lib;
- 
-@@ -13,6 +13,15 @@ stdenv.mkDerivation {
-     sha256 = "1fx4230lmqa5rpzph68dwnpcjfaaqv5gfkradcr85hd1z8d1qp1b";
-   };
- 
-+  patches = [
-+    # XDG_CONFIG_DIRS can contain multiple elements separated by colons, which should be searched in order.
-+    (fetchpatch {
-+      # https://github.com/vivien/i3blocks/pull/405
-+      url = https://github.com/edef1c/i3blocks/commit/d57b32f9a364aeaf36869efdd54240433c737e57.patch;
-+      sha256 = "102xb0ax0hmg82dz2gzfag470dkckzf2yizai0izacvrz0d3ngj1";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ autoreconfHook ];
- 
-   meta = {
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71340
+base-commit: f702ae151685e0b29f73e71dfbf8fcdcb7d903b0
