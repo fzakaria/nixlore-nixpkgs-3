@@ -1,34 +1,44 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pylibftdi: init at 0.18.1
-Date: Fri, 18 Oct 2019 18:53:03 +0000
-Message-ID: <71286.rc336631568@nixpkgs.nixlore.dev>
-In-Reply-To: <71286.patch.cbecbe7674e8@nixpkgs.nixlore.dev>
-References: <71286@nixpkgs.nixlore.dev> <71286.patch.cbecbe7674e8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.trezor_agent: fix startup error
+Date: Fri, 18 Oct 2019 19:00:29 +0000
+Message-ID: <71290.r304081410@nixpkgs.nixlore.dev>
+In-Reply-To: <71290@nixpkgs.nixlore.dev>
+References: <71290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71286#discussion_r336631568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71290#pullrequestreview-304081410
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pylibftdi/default.nix b/pkgs/development/python-modules/pylibftdi/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +
-> +    substituteInPlace pylibftdi/examples/serial_transfer.py --replace \
-> +      ", ReadTimeout" ""
-> +
-> +    substituteInPlace pylibftdi/driver.py --replace \
-> +      "find_library(dll)" \
-> +      "'${libftdi1.out}/lib/libftdi1.so' if dll in self._lib_search['libftdi'] else '${libusb1.out}/lib/libusb-1.0.so' if dll in self._lib_search['libusb'] else find_library(dll)"
-> +  '';
+Approved.
 
-I'm not the biggest fan of the nested if, I think it would be slightly better to create a patch and just have 
+`nix-review` passes on NixOS (python38.cytoolz is broken on master)
+diff LGTM
+executable is fixed
 
 ```
-  patches = [
-    ./make-python3-compatible.patch
-    ./fix-search-paths.patch
-  ];
+[2 built (4 failed), 144 copied (342.9 MiB), 69.2 MiB DL]
+error: build of '/nix/store/466m47fbkqcl76l9w1i2nlqfgggpw73x-env.drv' failed
+https://github.com/NixOS/nixpkgs/pull/71290
+1 package failed to build:
+python38Packages.trezor_agent
+
+1 package were build:
+python37Packages.trezor_agent
 ```
+
+```
+[nix-shell:~/.cache/nix-review/pr-71290]$ ./results/python37Packages.trezor_agent/bin/trezor-agent --help
+usage: trezor-agent [-h] [-v] [--version] [-e CURVE] [--timeout TIMEOUT]
+                    [--debug] [--log-file LOG_FILE] [--sock-path SOCK_PATH]
+                    [--pin-entry-binary PIN_ENTRY_BINARY]
+                    [--passphrase-entry-binary PASSPHRASE_ENTRY_BINARY]
+                    [--cache-expiry-seconds CACHE_EXPIRY_SECONDS]
+                    [-d | -f | -s | -c | --mosh]
+                    identity [ARGUMENT [ARGUMENT ...]]
+...
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
