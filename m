@@ -1,30 +1,17 @@
-From: "edef" <edef@edef.eu>
+From: "danielstaleiny" <danielstaleiny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] git-series: add edef as maintainer
-Date: Fri, 18 Oct 2019 12:11:55 +0000
-Message-ID: <71334.patch.67b8f4e0a76d@nixpkgs.nixlore.dev>
-In-Reply-To: <71334@nixpkgs.nixlore.dev>
-References: <71334@nixpkgs.nixlore.dev>
+Subject: Re: Failed to build missing attribute vala_0_42 (sway)
+Date: Fri, 18 Oct 2019 12:13:44 +0000
+Message-ID: <71330.c543707856@nixpkgs.nixlore.dev>
+In-Reply-To: <71330@nixpkgs.nixlore.dev>
+References: <71330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71334/commits/67b8f4e0a76dbc54f5310167d15a8edc8e663ae5
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71330#issuecomment-543707856
+X-GitHub-Login: danielstaleiny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/git-series/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Do I need to run `nix-channel --add https://nixos.org/channels/nixos-unstable nixos` to change the channel ? can I do it in the configuration.nix ? I would like to do as much as possible there. 
 
-diff --git a/pkgs/development/tools/git-series/default.nix b/pkgs/development/tools/git-series/default.nix
-index 09691aecb93d..d2bc539860b3 100644
---- a/pkgs/development/tools/git-series/default.nix
-+++ b/pkgs/development/tools/git-series/default.nix
-@@ -45,6 +45,6 @@ buildRustPackage rec {
-     homepage = https://github.com/git-series/git-series;
- 
-     license = licenses.mit;
--    maintainers = [ maintainers.vmandela ];
-+    maintainers = with maintainers; [ edef vmandela ];
-   };
- }
+I can see that my `nix-channel` version is still 19.03 but I haven't added unstable with console yet.
