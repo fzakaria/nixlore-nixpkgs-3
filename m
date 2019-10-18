@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome session randomly crashes on unlock
-Date: Fri, 18 Oct 2019 10:31:34 +0000
-Message-ID: <71305.c543661046@nixpkgs.nixlore.dev>
-In-Reply-To: <71305@nixpkgs.nixlore.dev>
-References: <71305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk3: temporarily disable stalled theme genaration
+Date: Fri, 18 Oct 2019 10:35:28 +0000
+Message-ID: <71325.c543662917@nixpkgs.nixlore.dev>
+In-Reply-To: <71325@nixpkgs.nixlore.dev>
+References: <71325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71305#issuecomment-543661046
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71325#issuecomment-543662917
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One thing that irks me is that when session crashes, we get many secondary crashes as well due to projects not handling session disappearing gracefully. I always mean to report that upstream but never get to it.
-
-I don't know what pasystray is, but could you try rebuilding it with debugging symbols and sharing a backtrack?
+Yeah saw :laughing:, probably better that way, as the newer libsass would probably break a bunch of other themes.
