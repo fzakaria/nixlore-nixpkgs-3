@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.clash-{ghc,lib,prelude}: mark unbroken
-Date: Fri, 18 Oct 2019 20:04:30 +0000
-Message-ID: <71332.merged.1571429070@nixpkgs.nixlore.dev>
-In-Reply-To: <71332@nixpkgs.nixlore.dev>
-References: <71332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.pgsanity: add missing postgresql checkInput
+Date: Fri, 18 Oct 2019 20:04:43 +0000
+Message-ID: <71340.c543916745@nixpkgs.nixlore.dev>
+In-Reply-To: <71340@nixpkgs.nixlore.dev>
+References: <71340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71332
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71340#issuecomment-543916745
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as .
+backported in e5cc98f1fd02075767868d7b8b3f522f81412b6f 7cb8176842798c799839cd542fd8735e18a582c9
