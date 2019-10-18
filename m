@@ -1,79 +1,72 @@
 From: "David Terry" <me@xwvvvvwx.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/containers: allow spawning containers in an existing netns
-Date: Fri, 18 Oct 2019 10:46:12 +0000
-Message-ID: <71328.patch.b6d0a66bb15f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] tests: add test for containers.<name>.networkNamespace
+Date: Fri, 18 Oct 2019 10:46:13 +0000
+Message-ID: <71328.patch.2ea771c1d4e5@nixpkgs.nixlore.dev>
 In-Reply-To: <71328@nixpkgs.nixlore.dev>
 References: <71328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71328/commits/b6d0a66bb15ffced619c832148d6c43b22642535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71328/commits/2ea771c1d4e54b396abbc0971829cc44a345d100
 X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allow nixos containers to be launched in a pre-existing named network
-namespace
 ---
- nixos/modules/virtualisation/containers.nix | 27 +++++++++++++++++++++
- 1 file changed, 27 insertions(+)
+ nixos/tests/containers-network-namespace.nix | 47 ++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
+ create mode 100644 nixos/tests/containers-network-namespace.nix
 
-diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
-index 09678ce9ea71..df0cdcd9c71c 100644
---- a/nixos/modules/virtualisation/containers.nix
-+++ b/nixos/modules/virtualisation/containers.nix
-@@ -89,6 +89,10 @@ let
-         extraFlags+=" --private-network"
-       fi
- 
-+      if [ -n "$NETWORK_NAMESPACE" ]; then
-+        extraFlags+=" --network-namespace-path=/run/netns/$NETWORK_NAMESPACE"
-+      fi
+diff --git a/nixos/tests/containers-network-namespace.nix b/nixos/tests/containers-network-namespace.nix
+new file mode 100644
+index 000000000000..5429c483a397
+--- /dev/null
++++ b/nixos/tests/containers-network-namespace.nix
+@@ -0,0 +1,47 @@
++import ./make-test-python.nix {
 +
-       if [ -n "$HOST_ADDRESS" ]  || [ -n "$LOCAL_ADDRESS" ] ||
-          [ -n "$HOST_ADDRESS6" ] || [ -n "$LOCAL_ADDRESS6" ]; then
-         extraFlags+=" --network-veth"
-@@ -490,6 +494,12 @@ in
-                                 This might be fixed in the future. See https://github.com/NixOS/nixpkgs/issues/38509
-                               '';
-                             }
-+                            {
-+                              assertion =  (config.privateNetwork || length config.interfaces != 0) -> config.networkNamespace == null;
-+                              message = ''
-+                                `networkNamespace` cannot be set if `privateNetwork` is enabled, or if `interfaces` is not empty
-+                              '';
-+                            }
-                           ];
-                         };
-                       };
-@@ -564,6 +574,20 @@ in
-               '';
-             };
- 
-+            networkNamespace = mkOption {
-+              type = types.nullOr types.str;
-+              default = null;
-+              example = "physical";
-+              description = ''
-+                The name of the network namespace that the container will be
-+                run in. The namespace must have already been created (e.g. with
-+                <option>networking.namespaces</option> or <literal>ip netns
-+                add</literal>. Note that this option is incompatible with
-+                <option>containers.&lt;name&gt;.privateNetwork</option> and
-+                <option>containers.&lt;name&gt;.interfaces</option>.
-+              '';
-+            };
++  machine = {
++    networking.namespaces = [ "alice" "bob" ];
 +
-             interfaces = mkOption {
-               type = types.listOf types.str;
-               default = [];
-@@ -799,6 +823,9 @@ in
-                 LOCAL_ADDRESS6=${cfg.localAddress6}
-               ''}
-             ''}
-+            ${optionalString (cfg.networkNamespace != null) ''
-+              NETWORK_NAMESPACE="${cfg.networkNamespace}"
-+            ''}
-             INTERFACES="${toString cfg.interfaces}"
-             MACVLANS="${toString cfg.macvlans}"
-             ${optionalString cfg.autoStart ''
++    containers.alice = {
++      autoStart = true;
++      networkNamespace = "alice";
++      config = { };
++    };
++
++    containers.bob = {
++      autoStart = true;
++      networkNamespace = "bob";
++      config = { };
++    };
++  };
++
++  testScript =
++    ''
++      import json
++
++
++      def link_exists(name, links):
++          return len([link for link in json.loads(links) if link["ifname"] == name]) == 1
++
++
++      machine.wait_for_unit("default.target")
++
++
++      with subtest("namespaces created"):
++          assert "alice" in machine.succeed("ip netns"), "alice: missing network namespace"
++          assert "bob" in machine.succeed("ip netns"), "bob: missing network namespace"
++
++
++      with subtest("alice is created in the correct netns"):
++          machine.succeed("ip -n alice link add alice_nic type dummy")
++          links = machine.succeed("nixos-container run alice -- ip -j link")
++          assert link_exists("alice_nic", links)
++
++
++      with subtest("bob is created in the correct netns"):
++          machine.succeed("ip -n bob link add bob_nic type dummy")
++          links = machine.succeed("nixos-container run bob -- ip -j link")
++          assert link_exists("bob_nic", links)
++    '';
++}
