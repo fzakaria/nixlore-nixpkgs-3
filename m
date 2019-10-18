@@ -1,15 +1,41 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/make-iso9660-image: Fix storeContents documentation
-Date: Fri, 18 Oct 2019 21:49:47 +0000
-Message-ID: <71355.merged.1571435387@nixpkgs.nixlore.dev>
-In-Reply-To: <71355@nixpkgs.nixlore.dev>
-References: <71355@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wireguard-tools: 0.0.20190913 -> 0.0.20191012
+Date: Fri, 18 Oct 2019 21:54:21 +0000
+Message-ID: <71364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71355
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71364
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 676a988b8ccaea5f4ac4501791a932336967d0b2.
+
+###### Motivation for this change
+https://lists.zx2c4.com/pipermail/wireguard/2019-October/004594.html
+
+Also decided to add myself to the maintainers list as I use WireGuard
+pretty heavily for private/work-related stuff and I intend to help taking care
+of the WireGuard ecosystem in NixOS as well.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71364
+base-commit: 676a988b8ccaea5f4ac4501791a932336967d0b2
