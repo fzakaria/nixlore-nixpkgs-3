@@ -1,19 +1,19 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "d-xo" <d-xo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boulder: init at release-2019-10-13
-Date: Fri, 18 Oct 2019 10:46:59 +0000
-Message-ID: <71324.c543668353@nixpkgs.nixlore.dev>
-In-Reply-To: <71324@nixpkgs.nixlore.dev>
-References: <71324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/containers: custom network namespaces
+Date: Fri, 18 Oct 2019 10:47:51 +0000
+Message-ID: <71328.rc336430950@nixpkgs.nixlore.dev>
+In-Reply-To: <71328.patch.18a38433b773@nixpkgs.nixlore.dev>
+References: <71328@nixpkgs.nixlore.dev> <71328.patch.18a38433b773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71324#issuecomment-543668353
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71328#discussion_r336430950
+X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+> diff --git a/nixos/modules/tasks/network-namespaces.nix b/nixos/modules/tasks/network-namespaces.nix
+> @@ -0,0 +1,44 @@
+> +{ config, lib, pkgs, ... }:
 
-Several patches are applied to the current boulder derivation ( https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/common/letsencrypt/default.nix#L153 ). Are those patches obsolete?
-
-cc @aszlig who wrote the original `boulder` derivation.
+I wasn't sure whether to put this in it's own file or in `network-interfaces.nix`. Happy to move it there if people prefer :slightly_smiling_face:
