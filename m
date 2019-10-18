@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.pgsanity: add missing postgresql checkInput
-Date: Fri, 18 Oct 2019 15:57:17 +0000
-Message-ID: <71340.c543809185@nixpkgs.nixlore.dev>
-In-Reply-To: <71340@nixpkgs.nixlore.dev>
-References: <71340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkmanager: use tmpfiles to setup state directories
+Date: Fri, 18 Oct 2019 15:58:46 +0000
+Message-ID: <71322.merged.1571414326@nixpkgs.nixlore.dev>
+In-Reply-To: <71322@nixpkgs.nixlore.dev>
+References: <71322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71340#issuecomment-543809185
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71322
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can you remove the `meta.broken = true;`  :)
+Merged into master as c41b37ef25eca512f2ec7195c80658e11f769ac4.
