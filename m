@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 66: zziplib-0.13.69: 1 advisory
-Date: Sun, 13 Oct 2019 19:51:35 +0000
-Message-ID: <60110.closed.1570996295@nixpkgs.nixlore.dev>
-In-Reply-To: <60110@nixpkgs.nixlore.dev>
-References: <60110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chromaprint: 1.3.2 -> 1.4.3
+Date: Fri, 18 Oct 2019 18:28:33 +0000
+Message-ID: <60137.c543875571@nixpkgs.nixlore.dev>
+In-Reply-To: <60137@nixpkgs.nixlore.dev>
+References: <60137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60110
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60137#issuecomment-543875571
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Superseded by #70658
