@@ -1,27 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "multun" <multun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pylibftdi: init at 0.18.1
-Date: Fri, 18 Oct 2019 16:05:09 +0000
-Message-ID: <71286.rc336565110@nixpkgs.nixlore.dev>
-In-Reply-To: <71286.patch.cbecbe7674e8@nixpkgs.nixlore.dev>
-References: <71286@nixpkgs.nixlore.dev> <71286.patch.cbecbe7674e8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus: 2.13.0 -> 2.13.1
+Date: Fri, 18 Oct 2019 16:07:10 +0000
+Message-ID: <71306.r303991328@nixpkgs.nixlore.dev>
+In-Reply-To: <71306@nixpkgs.nixlore.dev>
+References: <71306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71286#discussion_r336565110
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71306#pullrequestreview-303991328
+X-GitHub-Login: multun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -995,6 +995,8 @@ in {
->  
->    pylev = callPackage ../development/python-modules/pylev { };
->  
-> +  pylibftdi = callPackage ../development/python-modules/pylibftdi { };
+Approved.
 
-use this area to pass the individual packages, instead of the entire pkgs namespace, makes it easier to override
-```suggestion
-  pylibftdi = callPackage ../development/python-modules/pylibftdi { 
-    inherit (pkgs) libusb1;
-  };
-```
+Reviewed-by: multun <multun@users.noreply.github.com>
