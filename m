@@ -1,36 +1,31 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] terraform: 0.12.10 -> 0.12.12
-Date: Fri, 18 Oct 2019 02:03:36 +0000
-Message-ID: <71307.patch.bb0a4bf05dd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] terraform: add marsam as maintainer
+Date: Fri, 18 Oct 2019 02:03:37 +0000
+Message-ID: <71307.patch.dd78c00970ec@nixpkgs.nixlore.dev>
 In-Reply-To: <71307@nixpkgs.nixlore.dev>
 References: <71307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71307/commits/bb0a4bf05dd8f0408d2c2411e6d6f5a6e57e7988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71307/commits/dd78c00970ec6cc895c73537d2ae1dc03b92335d
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-+ https://github.com/hashicorp/terraform/releases/tag/v0.12.11
-+ https://github.com/hashicorp/terraform/releases/tag/v0.12.12
 ---
- pkgs/applications/networking/cluster/terraform/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/cluster/terraform/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
-index e0bc882c4221..e3a5d1e36650 100644
+index e3a5d1e36650..5d4a60b4c6bc 100644
 --- a/pkgs/applications/networking/cluster/terraform/default.nix
 +++ b/pkgs/applications/networking/cluster/terraform/default.nix
-@@ -97,8 +97,8 @@ in rec {
-   terraform_0_11-full = terraform_0_11.full;
+@@ -43,7 +43,7 @@ let
+         description = "Tool for building, changing, and versioning infrastructure";
+         homepage = https://www.terraform.io/;
+         license = licenses.mpl20;
+-        maintainers = with maintainers; [ zimbatm peterhoeg kalbasit ];
++        maintainers = with maintainers; [ zimbatm peterhoeg kalbasit marsam ];
+       };
+     } // attrs');
  
-   terraform_0_12 = pluggable (generic {
--    version = "0.12.10";
--    sha256 = "0bmqcmzjsrpvvnd9pn40f774c8jy6j810qz0njxqh60yh27f5rhx";
-+    version = "0.12.12";
-+    sha256 = "04qvzbm33ngkbkh45jbcv06c9s1lkgjk39sxvfxw7y6ygxzsrqq5";
-     patches = [ ./provider-path.patch ];
-     passthru = { inherit plugins; };
-   });
