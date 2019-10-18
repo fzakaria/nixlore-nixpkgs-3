@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "multun" <multun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [19.03] LiteCLI fails to build
-Date: Sat, 12 Oct 2019 00:40:24 +0000
-Message-ID: <58983.closed.1570840824@nixpkgs.nixlore.dev>
-In-Reply-To: <58983@nixpkgs.nixlore.dev>
-References: <58983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk: disable hotspot os version check
+Date: Fri, 18 Oct 2019 11:20:09 +0000
+Message-ID: <58720.r303823942@nixpkgs.nixlore.dev>
+In-Reply-To: <58720@nixpkgs.nixlore.dev>
+References: <58720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58983
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58720#pullrequestreview-303823942
+X-GitHub-Login: multun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: multun <multun@users.noreply.github.com>
