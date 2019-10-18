@@ -1,15 +1,17 @@
-From: "jsamsa" <jsamsa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] devilutionx: unstable-2019-07-28 -> 0.5.0
-Date: Fri, 18 Oct 2019 14:55:12 +0000
-Message-ID: <70971.c543783773@nixpkgs.nixlore.dev>
-In-Reply-To: <70971@nixpkgs.nixlore.dev>
-References: <70971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule: disable default go module proxy
+Date: Fri, 18 Oct 2019 17:59:21 +0000
+Message-ID: <71049.c543862792@nixpkgs.nixlore.dev>
+In-Reply-To: <71049@nixpkgs.nixlore.dev>
+References: <71049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70971#issuecomment-543783773
-X-GitHub-Login: jsamsa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71049#issuecomment-543862792
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There might be a binary that could (should) be moved to $out/bin as well. I'm not familiar with this package so, not sure myself. Have a look at `pkgs/development/tools/electron/default.nix` as an example
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/make-buildgomodule-failsafe/4425/2
