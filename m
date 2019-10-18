@@ -1,21 +1,42 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkmanager: use tmpfiles to setup state directories
-Date: Fri, 18 Oct 2019 10:14:13 +0000
-Message-ID: <71322.c543652961@nixpkgs.nixlore.dev>
-In-Reply-To: <71322@nixpkgs.nixlore.dev>
-References: <71322@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] samba3, fusesmb: removing
+Date: Fri, 18 Oct 2019 10:14:51 +0000
+Message-ID: <71323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71322#issuecomment-543652961
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71323
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~Note: I didn't update `nm-setup-hostsdirs`, which creates directories in `/run/NetworkManager/hostsdirs/`, each of these allowing a configured user to drop in `host` files, and reconfigures the NM-provided dnsmasq to watch these directories.~
+###### Motivation for this change
 
-~It seems to be a purely nixos-specific feature introduced in https://github.com/NixOS/nixpkgs/pull/41715 - I couldn't the PR to master.~
+Samba 3 has been discontinued since Q1/2015. So I think it's time
+to just wipe it from the pkgs. FuseSMB is pretty much abandoned,
+upstream does not exist and it's also not as useful as it used to
+be anyways.
 
-~While I find such a feature by itself pretty scary and would rather not see it in nixpkgs (we have `networking.extraHosts` and `nss` for that) - according to systemd's terminilogy, `/run/NetworkManager` would be considered a `RuntimeDirectory`, subject to cleanup on each restart of `NetworkManager` - so it's probably not the right location for "local overrides" anyways. @rickynils, what are your thoughts?~
+Let's see if this is controversial.
 
-I opened up https://github.com/NixOS/nixpkgs/pull/71337 to discuss `networking.networkmanager.dynamicHosts`.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @aneeshusa as samba 4 maintainer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71323
+base-commit: f702ae151685e0b29f73e71dfbf8fcdcb7d903b0
