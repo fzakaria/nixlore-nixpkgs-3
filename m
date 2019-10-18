@@ -1,27 +1,22 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "multun" <multun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] simp_le: 0.9.0 -> 0.16.0
-Date: Fri, 18 Oct 2019 11:20:40 +0000
-Message-ID: <71291.rc336441843@nixpkgs.nixlore.dev>
-In-Reply-To: <71291.rc336439588@nixpkgs.nixlore.dev>
-References: <71291@nixpkgs.nixlore.dev> <71291.rc336439588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add pstreams library
+Date: Fri, 18 Oct 2019 11:23:12 +0000
+Message-ID: <71320.rc336442717@nixpkgs.nixlore.dev>
+In-Reply-To: <71320.patch.39e280208791@nixpkgs.nixlore.dev>
+References: <71320@nixpkgs.nixlore.dev> <71320.patch.39e280208791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71291#discussion_r336441843
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71320#discussion_r336442717
+X-GitHub-Login: multun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/simp_le/default.nix b/pkgs/tools/admin/simp_le/default.nix
-> @@ -2,16 +2,16 @@
-> [...]
-> -    sha256 = "1yxfznd78zkg2f657v520zj5w4dvq5n594d0kpm4lra8xnpg4zcv";
-> +    sha256 = "17azqlb1xsnh9p0m75apb19j7pramgj00cf5k6fwzz2zqz0x0hpp";
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -591,6 +591,12 @@
+>        fingerprint = "3D2B B230 F9FA F0C5 1832  46DD 4FDC 96F1 61E7 BA8A";
+>      }];
 >    };
-> 
->    postPatch = ''
-> -    # drop upper bound of acme requirement
-> -    sed -ri "s/'(acme>=[^,]+),<[^']+'/'\1'/" setup.py
-> +    # drop acme bounds
+> +  arthur = {
 
-Fixed, thanks for the heads up.
+Can you move it to a separate commit ?
