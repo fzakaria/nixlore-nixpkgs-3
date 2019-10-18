@@ -1,35 +1,21 @@
 From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib/trivial: add `pipe` function
-Date: Fri, 18 Oct 2019 16:40:08 +0000
-Message-ID: <71348.rc336578490@nixpkgs.nixlore.dev>
-In-Reply-To: <71348.patch.b278733fb67e@nixpkgs.nixlore.dev>
-References: <71348@nixpkgs.nixlore.dev> <71348.patch.b278733fb67e@nixpkgs.nixlore.dev>
+Date: Fri, 18 Oct 2019 16:42:04 +0000
+Message-ID: <71348.r304008848@nixpkgs.nixlore.dev>
+In-Reply-To: <71348@nixpkgs.nixlore.dev>
+References: <71348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71348#discussion_r336578490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71348#pullrequestreview-304008848
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-> @@ -18,6 +18,26 @@ runTests {
-> [...]
-> +      concatStrings
-> +    ];
-> +    expected = ''
-> +      3
-> +      4
-> +    '';
-> +  };
-> +
+Approved.
 
-Maybe you could add a test that an empty pipe works as expected:
+This LGTM, although personally I'd like a `compose = flip pipe` function.
 
-```suggestion
+I can understand the argument that it is confusing which order the functions will be applied, but there are a few places in our code-base at work I would like to use the `compose` function in a point-free manner.
 
-  testEmptyPipe = {
-    expr = pipe 2 [];
-    expected = 2;
-  };
-```
+Reviewed-by: cdepillabout <cdepillabout@users.noreply.github.com>
