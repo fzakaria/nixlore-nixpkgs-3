@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "danielstaleiny" <danielstaleiny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gitkraken: 6.2.1 -> 6.3.0
-Date: Fri, 18 Oct 2019 16:26:13 +0000
-Message-ID: <71294.merged.1571415973@nixpkgs.nixlore.dev>
-In-Reply-To: <71294@nixpkgs.nixlore.dev>
-References: <71294@nixpkgs.nixlore.dev>
+Subject: Re: Failed to build missing attribute vala_0_42 (sway)
+Date: Fri, 18 Oct 2019 16:30:22 +0000
+Message-ID: <71330.c543823633@nixpkgs.nixlore.dev>
+In-Reply-To: <71330@nixpkgs.nixlore.dev>
+References: <71330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71294
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71330#issuecomment-543823633
+X-GitHub-Login: danielstaleiny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9deca47b3320eae2b19bbea896770084e4e679cc.
+replacing and updating nixos-channel to unstable and rebuilding the system fixed the issue.
