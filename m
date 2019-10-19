@@ -1,20 +1,19 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support launching gnome-shell with RT scheduling
-Date: Sat, 19 Oct 2019 12:55:34 +0000
-Message-ID: <71381.c544140816@nixpkgs.nixlore.dev>
-In-Reply-To: <71381@nixpkgs.nixlore.dev>
-References: <71381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] execlineb: change execlineb wrapper to C script
+Date: Sat, 19 Oct 2019 12:58:47 +0000
+Message-ID: <71357.c544141108@nixpkgs.nixlore.dev>
+In-Reply-To: <71357@nixpkgs.nixlore.dev>
+References: <71357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71381#issuecomment-544140816
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71357#issuecomment-544141108
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No it shouldn't. We only drop inheritable to prevent the ambient set being passed on, while keeping effective and permitted for gnome-shell. (it might be possible to drop the ambient set with `prctl`, but I went with just clearing inheritable): 
-```
-  capng_clear(CAPNG_SELECT_BOTH);
-  capng_update(CAPNG_ADD, CAPNG_EFFECTIVE|CAPNG_PERMITTED, CAP_SYS_NICE);
-  capng_apply(CAPNG_SELECT_BOTH);
-```
+>> I still think this should be the only execline attribute we offer. There’s no need for `execline-with-builtins`, IMO.
+>
+> You mean there is no need to export the unwrapped one?
+
+Correct.
