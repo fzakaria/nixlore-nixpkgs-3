@@ -1,15 +1,19 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cdrtools: 3.02a06 -> 3.02a09
-Date: Sat, 19 Oct 2019 21:33:42 +0000
-Message-ID: <71405.c544199121@nixpkgs.nixlore.dev>
-In-Reply-To: <71405@nixpkgs.nixlore.dev>
-References: <71405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Sat, 19 Oct 2019 21:47:34 +0000
+Message-ID: <71221.r304232699@nixpkgs.nixlore.dev>
+In-Reply-To: <71221@nixpkgs.nixlore.dev>
+References: <71221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71405#issuecomment-544199121
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71221#pullrequestreview-304232699
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm adding the WIP label only because ofBorg Darwin builder seems offline and I don't want to add any more jobs to its waiting queue.
+poppler bump breaks poppler (trivially) and texlive.bin.core (non-trivially)
+
+I had some progress with fixing texlive by applying
+https://git.archlinux.org/svntogit/packages.git/plain/texlive-bin/trunk/pdftex-poppler0.76.patch?id=8cb784073cfd2299a6c301ce7bb0d89126a47f4e
+But then I'm stuck at a luatex build failure that archlinux doesn't address.
