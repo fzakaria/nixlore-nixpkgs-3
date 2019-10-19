@@ -1,43 +1,35 @@
-From: "Thomas Bereknyei" <tomberek@gmail.com>
+From: "groodt" <groodt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pythonPackages.grpcio: inherit src from grpc
-Date: Sat, 19 Oct 2019 00:42:01 +0000
-Message-ID: <71371.patch.6b09e24bba6e@nixpkgs.nixlore.dev>
-In-Reply-To: <71371@nixpkgs.nixlore.dev>
-References: <71371@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubecfg: 0.12.5 -> 0.13.1
+Date: Sat, 19 Oct 2019 00:58:33 +0000
+Message-ID: <71372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71371/commits/6b09e24bba6e7ae42d8c2231741955c83f455f73
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71372
+X-GitHub-Login: groodt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/grpcio/default.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/grpcio/default.nix b/pkgs/development/python-modules/grpcio/default.nix
-index 65e9e3fb5995..60bfae8dca5b 100644
---- a/pkgs/development/python-modules/grpcio/default.nix
-+++ b/pkgs/development/python-modules/grpcio/default.nix
-@@ -1,18 +1,10 @@
--{ stdenv, buildPythonPackage, fetchFromGitHub, darwin
-+{ stdenv, buildPythonPackage, darwin, grpc
- , six, protobuf, enum34, futures, isPy27, pkgconfig
- , cython}:
- 
- buildPythonPackage rec {
-+  inherit (grpc) src version;
-   pname = "grpcio";
--  version = "1.23.0";
--
--  src = fetchFromGitHub {
--    owner = "grpc";
--    repo = "grpc";
--    rev = "v${version}";
--    fetchSubmodules = true;
--    sha256 = "18hf794frncqvq3n4j5n8kip0gp6ch4pf5b3n6809q0c1paf6rp5";
--  };
- 
-   nativeBuildInputs = [ cython pkgconfig ]
-                     ++ stdenv.lib.optional stdenv.isDarwin darwin.cctools;
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71372
+base-commit: cf05f707d88dd4b028e9269bee70406af982187e
