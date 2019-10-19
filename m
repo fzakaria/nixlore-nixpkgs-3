@@ -1,36 +1,40 @@
-From: "Tom Bereknyei" <tomberek@gmail.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.grpcio-tools: 1.23.0 -> 1.24.3
-Date: Sat, 19 Oct 2019 00:41:59 +0000
-Message-ID: <71371.patch.d368f8cfe6ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] grpc: 1.23.0 -> 1.24.3
+Date: Sat, 19 Oct 2019 00:42:00 +0000
+Message-ID: <71371.patch.e90d7e7a6236@nixpkgs.nixlore.dev>
 In-Reply-To: <71371@nixpkgs.nixlore.dev>
 References: <71371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71371/commits/d368f8cfe6ba25df74b2f92036f4a84d91b24846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71371/commits/e90d7e7a623659bff27808bea86f1e03c5f75d59
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Tom Bereknyei <tomberek@users.noreply.github.com>
 ---
- pkgs/development/python-modules/grpcio-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/grpc/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/grpcio-tools/default.nix b/pkgs/development/python-modules/grpcio-tools/default.nix
-index cb6e47a60026..919283fb04f9 100644
---- a/pkgs/development/python-modules/grpcio-tools/default.nix
-+++ b/pkgs/development/python-modules/grpcio-tools/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/libraries/grpc/default.nix b/pkgs/development/libraries/grpc/default.nix
+index d45aba1cb378..5d6a10ff1132 100644
+--- a/pkgs/development/libraries/grpc/default.nix
++++ b/pkgs/development/libraries/grpc/default.nix
+@@ -1,13 +1,14 @@
+ { stdenv, fetchFromGitHub, cmake, zlib, c-ares, pkgconfig, openssl, protobuf, gflags }:
  
- buildPythonPackage rec {
-   pname = "grpcio-tools";
--  version = "1.23.0";
-+  version = "1.24.3";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "cbc35031ec2b29af36947d085a7fbbcd8b79b84d563adf6156103d82565f78db";
-+    sha256 = "5efc92721a364e049ad3a174d5b20a21009fae9db04b3e5020ed0b534d9c022f";
+ stdenv.mkDerivation rec {
+-  version = "1.23.0"; # N.B: if you change this, change pythonPackages.grpcio and pythonPackages.grpcio-tools to a matching version too
++  version = "1.24.3"; # N.B: if you change this, change pythonPackages.grpcio and pythonPackages.grpcio-tools to a matching version too
+   pname = "grpc";
+   src = fetchFromGitHub {
+     owner = "grpc";
+     repo = "grpc";
+     rev = "v${version}";
+-    sha256 = "14svfy7lvz8lf6b7zg1fbypj2n46n9gq0ldgnv85jm0ikv72cgv6";
++    sha256 = "19g3fihds9rih2ciypkwi4jahjaymyqnjhd9id397fgj1qkw4w69";
++    fetchSubmodules = true;
    };
- 
-   enableParallelBuilding = true;
+   nativeBuildInputs = [ cmake pkgconfig ];
+   buildInputs = [ zlib c-ares c-ares.cmake-config openssl protobuf gflags ];
