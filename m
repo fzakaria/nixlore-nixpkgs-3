@@ -1,25 +1,27 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Enable soft real time for gnome shell
-Date: Sat, 19 Oct 2019 21:09:44 +0000
-Message-ID: <71390.c544197529@nixpkgs.nixlore.dev>
-In-Reply-To: <71390@nixpkgs.nixlore.dev>
-References: <71390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: fix icons
+Date: Sat, 19 Oct 2019 21:12:02 +0000
+Message-ID: <71255.rc336754039@nixpkgs.nixlore.dev>
+In-Reply-To: <71255.rc336736818@nixpkgs.nixlore.dev>
+References: <71255@nixpkgs.nixlore.dev> <71255.rc336736818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71390#issuecomment-544197529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71255#discussion_r336754039
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hedning Could it be possible to do similar without security wrappers and systemd?
-Or is that not supported well in nixos?
+> diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+> @@ -379,7 +379,11 @@ stdenv.mkDerivation rec {
+>      cp $desktopItem/share/applications"/"* $out/share/applications
+>      sed -i $out/share/applications/torbrowser.desktop \
+>          -e "s,Exec=.*,Exec=$out/bin/tor-browser," \
+> -        -e "s,Icon=.*,Icon=web-browser,"
+> +        -e "s,Icon=.*,Icon=tor-browser,"
+> +    for i in 16 32 48 64 128; do
+> +      mkdir -p $out/share/icons/hicolor/''${i}x''${i}/apps/
+> +      ln -s $out/share/tor-browser/browser/chrome/icons/default/default$i.png $out/share/icons/hicolor/''${i}x''${i}/apps/tor-browser.png
 
-I also believe this is an experimental feature, so I don't think it's on by default.
-So perhaps we should respect this and just make it easily configurable for the user.
-
-Could you add an option `services.gnome3.core-shell.realtimeScheduling` (not sure how we feel about camel case there), and optional gsettings override?
-```
-[org.gnome.mutter]
-experimental-features=['rt-scheduler']
-```
+Lots of packages where I've used similar code like this (like brave), use symlinks.
+Not sure if it's used internally, but I think copying it to another place is wasteful.
