@@ -1,41 +1,45 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "Norbert Melzer" <nmelzer@nobbz.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Exercism module no proxy
-Date: Sat, 19 Oct 2019 15:42:41 +0000
-Message-ID: <71391@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] exercism: buildGoPackage => buildGoModule
+Date: Sat, 19 Oct 2019 15:42:42 +0000
+Message-ID: <71391.patch.3af0cfb4656f@nixpkgs.nixlore.dev>
+In-Reply-To: <71391@nixpkgs.nixlore.dev>
+References: <71391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71391/commits/3af0cfb4656fd613b0a78ed4d6445ca82afdec81
 X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Somewhere inbetween 3.0.11 and 3.0.12 the exercism team changed from a thirdparty dependency manager to go modules.
-
-This PR reflects this change.
-
-Please be aware of the fact, that this PR is based on #71049 and should not get merged before that. Though without it beeing merged, build will fail eventually because of the reasons explained in the other PR.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions (Arch Linux)
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @rbasso
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71391
-base-commit: 1f02f7cf6090d25c6c84dcbe6dc3beba243ce2c3
+ pkgs/applications/misc/exercism/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/misc/exercism/default.nix b/pkgs/applications/misc/exercism/default.nix
+index 590e4cdc4cba..382713d19a99 100644
+--- a/pkgs/applications/misc/exercism/default.nix
++++ b/pkgs/applications/misc/exercism/default.nix
+@@ -1,11 +1,9 @@
+-{ stdenv, buildGoPackage, fetchFromGitHub }:
++{ stdenv, buildGoModule, fetchFromGitHub }:
+ 
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "exercism";
+   version = "3.0.12";
+ 
+-  goPackagePath = "github.com/exercism/cli";
+-
+   src = fetchFromGitHub {
+     owner  = "exercism";
+     repo   = "cli";
+@@ -13,7 +11,7 @@ buildGoPackage rec {
+     sha256 = "1xvxcl7j5izx5lgmjd97zd28lg2sydwgbgn2cnisz5r0d27pj3ra";
+   };
+ 
+-  goDeps = ./deps.nix;
++  modSha256 = "1p4xjm2zb2xc1qpprj5wlcc9pangbxpx16hx3nbr2caa5gdll5y8";
+ 
+   meta = with stdenv.lib; {
+    inherit (src.meta) homepage;
