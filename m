@@ -1,20 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "thorstenweber83" <thorstenweber83@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "perl-modules: do not create perllocal.pod, for determinism"
-Date: Sat, 19 Oct 2019 12:41:08 +0000
-Message-ID: <70317.c544139608@nixpkgs.nixlore.dev>
-In-Reply-To: <70317@nixpkgs.nixlore.dev>
-References: <70317@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 76: wavpack-5.1.0: 1 advisory
+Date: Sat, 19 Oct 2019 13:57:20 +0000
+Message-ID: <70132.c544146628@nixpkgs.nixlore.dev>
+In-Reply-To: <70132@nixpkgs.nixlore.dev>
+References: <70132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70317#issuecomment-544139608
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70132#issuecomment-544146628
+X-GitHub-Login: thorstenweber83
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't have any insight into the perl stuff either, so not sure if
-> there's a better way to fix the few failures than just adding
-> `installTargets`. Just came across this when I saw a bunch of gnome3
-> stuff failing due to XMLSAXExpat.
-
-That sounds like the way to go to me.
+It seems like the commit in question (4c0faba32fddbd0745cbfaf1e1aeb3da5d35b9fc) is already applied as part of the fix for CVE-2019-11498
