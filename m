@@ -1,29 +1,32 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixosTests.gnome3-flashback: init
-Date: Sat, 19 Oct 2019 21:15:03 +0000
-Message-ID: <71212.rc336754131@nixpkgs.nixlore.dev>
-In-Reply-To: <71212.rc336733684@nixpkgs.nixlore.dev>
-References: <71212@nixpkgs.nixlore.dev> <71212.rc336733684@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chit: 0.1.14 -> 0.1.15
+Date: Sat, 19 Oct 2019 21:15:57 +0000
+Message-ID: <71403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71212#discussion_r336754131
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71403
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/gnome3/flashback.nix b/nixos/tests/gnome3/flashback.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +let
-> +
-> +  baseConfig = {
-> +    imports = [ ../common/user-account.nix ];
-> +
-> +    services.xserver.enable = true;
-> +
-> +    services.xserver.displayManager.gdm.enable = false;
+###### Motivation for this change
+https://github.com/peterheesterman/chit/releases/tag/0.1.15
 
-Hmm, it seems in the `gnome3-xorg` test, and in the past gnome3 module enabled gdm and then it got removed and this got added. And I've copied it here.
+###### Things done
 
-Actual issue with why we don't test with gdm is https://github.com/NixOS/nixpkgs/issues/66443.
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71403
+base-commit: 430e5ce04c7943323e573c40d15c0e7e109cc72a
