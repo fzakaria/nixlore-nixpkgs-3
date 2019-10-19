@@ -1,36 +1,35 @@
-From: "mschuwalow" <mschuwalow@users.noreply.github.com>
+From: "Maxim Schuwalow" <maxim.schuwalow@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] stups: init at 1.1.21
-Date: Sat, 19 Oct 2019 15:18:54 +0000
-Message-ID: <71389@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: add mschuwalow
+Date: Sat, 19 Oct 2019 15:18:55 +0000
+Message-ID: <71389.patch.7516a673446d@nixpkgs.nixlore.dev>
+In-Reply-To: <71389@nixpkgs.nixlore.dev>
+References: <71389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71389/commits/7516a673446db08ac6c2d4096b91161f787b2db9
 X-GitHub-Login: mschuwalow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add derivations for https://github.com/zalando-stups/stups-cli
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71389
-base-commit: 1b13a8f2e74780f788201b502eba57a32cefcd19
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5cf709241d01..40bd3b542071 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4508,6 +4508,12 @@
+     githubId = 437005;
+     name = "Mikkel Christiansen";
+   };
++  mschuwalow = {
++    github = "mschuwalow";
++    githubId = 16665913;
++    name = "Maxim Schuwalow";
++    email = "maxim.schuwalow@gmail.com";
++  };
+   msiedlarek = {
+     email = "mikolaj@siedlarek.pl";
+     github = "msiedlarek";
