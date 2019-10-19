@@ -1,19 +1,33 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] execlineb: change execlineb wrapper to C script
-Date: Sat, 19 Oct 2019 12:58:47 +0000
-Message-ID: <71357.c544141108@nixpkgs.nixlore.dev>
-In-Reply-To: <71357@nixpkgs.nixlore.dev>
-References: <71357@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jormungandr: 0.6.1 -> 0.6.5
+Date: Sat, 19 Oct 2019 13:03:44 +0000
+Message-ID: <71384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71357#issuecomment-544141108
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71384
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->> I still think this should be the only execline attribute we offer. There’s no need for `execline-with-builtins`, IMO.
->
-> You mean there is no need to export the unwrapped one?
+###### Motivation for this change
 
-Correct.
+Upstream update
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71384
+base-commit: cc997f28d154e6bc47eacbe3632859090fedd616
