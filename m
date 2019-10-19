@@ -1,21 +1,17 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: Switch to system users
-Date: Sat, 19 Oct 2019 08:25:35 +0000
-Message-ID: <71055.r304202428@nixpkgs.nixlore.dev>
-In-Reply-To: <71055@nixpkgs.nixlore.dev>
-References: <71055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] devilutionx: unstable-2019-07-28 -> 0.5.0
+Date: Sat, 19 Oct 2019 11:14:51 +0000
+Message-ID: <70971.c544130492@nixpkgs.nixlore.dev>
+In-Reply-To: <70971@nixpkgs.nixlore.dev>
+References: <70971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71055#pullrequestreview-304202428
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70971#issuecomment-544130492
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thank you for your detailed explanation @lilyball! You are exceptional, as always! Generally how these open source forks/remakes of proprietary games work is that they ask you to put the game data in a predefined location like `~/.local/share/GAME`.
 
-Could you share how you applied the change treewide?
-
-Also, is `treewide` the correct prefix, as opposed to e.g. `*`?
-
-Reviewed-by: asymmetric <asymmetric@users.noreply.github.com>
+@karolchmist at this point @lilyball has handed us the solution... If you don't mind can you **please** keep `darwin` support?
