@@ -1,17 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/trivial: add `pipe` function
-Date: Sat, 19 Oct 2019 23:32:32 +0000
-Message-ID: <71348.r304235225@nixpkgs.nixlore.dev>
-In-Reply-To: <71348@nixpkgs.nixlore.dev>
-References: <71348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixosTests.gnome3-flashback: init
+Date: Sat, 19 Oct 2019 23:32:54 +0000
+Message-ID: <71212.c544205909@nixpkgs.nixlore.dev>
+In-Reply-To: <71212@nixpkgs.nixlore.dev>
+References: <71212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71348#pullrequestreview-304235225
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71212#issuecomment-544205909
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I don't really get why things have to be done in this way, can't you just do `gnome-flashback+wm` with x11?
 
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+The idea of https://github.com/NixOS/nixpkgs/issues/39871 was we would get rid of the old xserver module and just use DMs with session files.
