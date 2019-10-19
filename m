@@ -1,32 +1,42 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "Lily Ballard" <lily@sb.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chit: 0.1.14 -> 0.1.15
-Date: Sat, 19 Oct 2019 21:15:57 +0000
-Message-ID: <71403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chit: 0.1.14 -> 0.1.15
+Date: Sat, 19 Oct 2019 21:15:58 +0000
+Message-ID: <71403.patch.7be6ba2ccaf6@nixpkgs.nixlore.dev>
+In-Reply-To: <71403@nixpkgs.nixlore.dev>
+References: <71403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71403/commits/7be6ba2ccaf6498eff1eb59db807a0191a0772cf
 X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/peterheesterman/chit/releases/tag/0.1.15
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71403
-base-commit: 430e5ce04c7943323e573c40d15c0e7e109cc72a
+ pkgs/development/tools/chit/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/chit/default.nix b/pkgs/development/tools/chit/default.nix
+index b312b888e908..e939ddb1334e 100644
+--- a/pkgs/development/tools/chit/default.nix
++++ b/pkgs/development/tools/chit/default.nix
+@@ -6,16 +6,16 @@ with rustPlatform;
+ 
+ buildRustPackage rec {
+   pname = "chit";
+-  version = "0.1.14";
++  version = "0.1.15";
+ 
+   src = fetchFromGitHub {
+     owner = "peterheesterman";
+     repo = pname;
+     rev = version;
+-    sha256 = "1rzy15xwlf87c8kpy9pwvir6s9z3qc8d9iz4pk0gfdj2il3vmjwv";
++    sha256 = "0iixczy3cad44j2d7zzj8f3lnmp4jwnb0snmwfgiq3vj9wrn28pz";
+   };
+ 
+-  cargoSha256 = "1jqnnf4jgjpm1i310hda15423nxfw9frgpmc2kbrs66qcsj7avaw";
++  cargoSha256 = "0k6z69a09ps55w2rdgnf92yscw6rlbcpb4q9yf3rsav15pgpqvw8";
+ 
+   nativeBuildInputs = stdenv.lib.optionals stdenv.isLinux [ pkgconfig ];
+   buildInputs = []
