@@ -1,28 +1,28 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Support launching gnome-shell with RT scheduling
-Date: Sat, 19 Oct 2019 09:32:11 +0000
-Message-ID: <71381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rrsync: Make perl a run-time dependency
+Date: Sat, 19 Oct 2019 09:33:15 +0000
+Message-ID: <71344.r304204850@nixpkgs.nixlore.dev>
+In-Reply-To: <71344@nixpkgs.nixlore.dev>
+References: <71344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71381
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71344#pullrequestreview-304204850
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#### Background
+Approved.
 
-Capability wrappers are somewhat limited. They require the capability be part of the ambient set for it to survive execv's, ie. when the wrapper executes the source binary (https://github.com/NixOS/nixpkgs/pull/16654). This means any program spawned from a wrapped binary will also inherit the capabilities.
+Result of `nix-review pr 71344` [1](https://github.com/Mic92/nix-review)
 
-We really don't want programs launched from gnome-shell to inherit cap_sys_nice obviously. In particular bubblewrap fails to work if it possess any extra caps, breaking at least flatpaks and epiphany.
-
-#### Our options
-So as far as I can see we have two options:
-
-- Actually copy `.gnome-shell-wrapped` to wrapperDir and set cap_sys_nic=+ep. This should be pretty easy, but also quite ugly (see [this comment](https://github.com/NixOS/nixpkgs/issues/6768#issuecomment-84016619) for context).
-- Patch mutter to drop inheritable, we could probably adopt [this unmerged commit](https://gitlab.gnome.org/GNOME/mutter/merge_requests/460/diffs?commit_id=c53c47ae123b03cc66044d2b846342123ecb3a01). This should probably work as the ambient set only propagates if inheritable is set.
-
-cc @jtojnar @worldofpeace
+  1 package were build:
+- rrsync
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/71381
+```sh
+$ head -n 1 results/rrsync/bin/rrsync 
+#!/nix/store/939gkqx4mbpf5df0s4vx57ii3n79ppm9-perl-5.30.0/bin/perl
+```
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
