@@ -1,27 +1,26 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] simp_le: 0.9.0 -> 0.16.0
-Date: Sat, 19 Oct 2019 14:13:31 +0000
-Message-ID: <71291.rc336738858@nixpkgs.nixlore.dev>
-In-Reply-To: <71291.patch.0c0af28cd597@nixpkgs.nixlore.dev>
-References: <71291@nixpkgs.nixlore.dev> <71291.patch.0c0af28cd597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: fix icons
+Date: Sat, 19 Oct 2019 14:27:25 +0000
+Message-ID: <71255.rc336739339@nixpkgs.nixlore.dev>
+In-Reply-To: <71255.rc336736818@nixpkgs.nixlore.dev>
+References: <71255@nixpkgs.nixlore.dev> <71255.rc336736818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71291#discussion_r336738858
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71255#discussion_r336739339
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/common/letsencrypt/default.nix b/nixos/tests/common/letsencrypt/default.nix
-> @@ -135,47 +135,15 @@ let
-> [...]
->      '';
-> 
-> -    # Until vendored pkcs11 is go 1.9 compatible
-> -    preBuild = ''
-> -      rm -r go/src/github.com/letsencrypt/boulder/vendor/github.com/miekg/pkcs11
-> -    '';
-> -
-> -    # XXX: Temporarily brought back putting the source code in the output,
+> diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+> @@ -379,7 +379,11 @@ stdenv.mkDerivation rec {
+>      cp $desktopItem/share/applications"/"* $out/share/applications
+>      sed -i $out/share/applications/torbrowser.desktop \
+>          -e "s,Exec=.*,Exec=$out/bin/tor-browser," \
+> -        -e "s,Icon=.*,Icon=web-browser,"
+> +        -e "s,Icon=.*,Icon=tor-browser,"
+> +    for i in 16 32 48 64 128; do
+> +      mkdir -p $out/share/icons/hicolor/''${i}x''${i}/apps/
+> +      ln -s $out/share/tor-browser/browser/chrome/icons/default/default$i.png $out/share/icons/hicolor/''${i}x''${i}/apps/tor-browser.png
 
-Do not remove the explanation. Or maybe change it to the first paragraph of https://github.com/NixOS/nixpkgs/commit/c21b1ede95de8bead6a83b8f182fd17f2c6a0ee0 to be even clearer.
+It could be used internally, which makes moving brittle. I don't see why a copy is better than a symlink.
