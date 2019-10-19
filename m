@@ -1,20 +1,15 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse service: blacklist local IPv6 addresses by default
-Date: Fri, 18 Oct 2019 21:20:06 +0000
-Message-ID: <70336.r304143043@nixpkgs.nixlore.dev>
-In-Reply-To: <70336@nixpkgs.nixlore.dev>
-References: <70336@nixpkgs.nixlore.dev>
+Subject: Re: glibc doesn't cross-compile to AArch64 on 19.09
+Date: Sat, 19 Oct 2019 05:12:47 +0000
+Message-ID: <70406.c544101719@nixpkgs.nixlore.dev>
+In-Reply-To: <70406@nixpkgs.nixlore.dev>
+References: <70406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70336#pullrequestreview-304143043
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70406#issuecomment-544101719
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Matches [upstream default config](https://github.com/matrix-org/synapse/blob/master/docs/sample_config.yaml#L126-L128).
-Thanks for the update!
-
-Reviewed-by: pacien <pacien@users.noreply.github.com>
+@bgamari is this still an issue for you?
