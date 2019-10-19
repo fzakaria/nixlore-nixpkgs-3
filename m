@@ -1,29 +1,29 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] openems: init at 0.35.0
-Date: Sat, 19 Oct 2019 16:05:28 +0000
-Message-ID: <69262.rc336743159@nixpkgs.nixlore.dev>
-In-Reply-To: <69262.patch.762364baaee5@nixpkgs.nixlore.dev>
-References: <69262@nixpkgs.nixlore.dev> <69262.patch.762364baaee5@nixpkgs.nixlore.dev>
+Date: Sat, 19 Oct 2019 16:07:14 +0000
+Message-ID: <69262.rc336743225@nixpkgs.nixlore.dev>
+In-Reply-To: <69262.patch.b99ce3e251f8@nixpkgs.nixlore.dev>
+References: <69262@nixpkgs.nixlore.dev> <69262.patch.b99ce3e251f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69262#discussion_r336743159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69262#discussion_r336743225
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/openems/default.nix b/pkgs/applications/science/electronics/openems/default.nix
-> @@ -0,0 +1,66 @@
+> diff --git a/pkgs/development/python-modules/python-csxcad/default.nix b/pkgs/development/python-modules/python-csxcad/default.nix
+> @@ -0,0 +1,40 @@
 > [...]
-> +    sha256 = "1c8wlv0caxlhpicji26k93i9797f1alz6g2kc3fi18id0b0bjgha";
+> +  src = fetchFromGitHub {
+> +    owner = "thliebig";
+> +    repo = "CSXCAD";
+> +    rev = "55899d0fc3dbfc2eb3ec60af9783925926e661a9";
+> +    sha256 = "18h10575c8k0bx7l0pk5ksqfc1vvnsg98br2987y8x4jmrw2jy50";
 > +  };
 > +
-> +  nativeBuildInputs = [
-> +    cmake
-> +  ];
-> +
-> +  cmakeFlags = (if withMPI then [ "-DWITH_MPI=ON" ] else []);
+> +  postUnpack = "sourceRoot+=/python; echo source root reset to $sourceRoot";
 
 ```suggestion
-  cmakeFlags = stdenv.lib.optionals withMPI [ "-DWITH_MPI=ON" ];
+  sourceRoot = "source/python";
 ```
