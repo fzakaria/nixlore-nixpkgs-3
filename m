@@ -1,31 +1,31 @@
-From: "bb010g" <bb010g@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jq: build from Git tag (instead of dist tarball)
-Date: Sat, 19 Oct 2019 02:07:55 +0000
-Message-ID: <71375.c544051707@nixpkgs.nixlore.dev>
-In-Reply-To: <71375@nixpkgs.nixlore.dev>
-References: <71375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cocotb: init at 1.2.0
+Date: Sat, 19 Oct 2019 02:11:42 +0000
+Message-ID: <71288.r304190867@nixpkgs.nixlore.dev>
+In-Reply-To: <71288@nixpkgs.nixlore.dev>
+References: <71288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71375#issuecomment-544051707
-X-GitHub-Login: bb010g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71288#pullrequestreview-304190867
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This file contains what the Python transition will likely look like, the meat being:
+Approved.
 
-https://github.com/bb010g/nur-packages/blob/d212b8f1bf018754b515efd979dca9e5df6e8e16/pkgs/development/tools/jq/default.nix#L19-L25
+`nix-review` passes on NixOS
+diff LGTM
+executable seems to work
 
-```nix
-let
-  # from ./docs/Pipfile{,.lock}
-  docsPythonPackages = ps: [
-    ps.jinja2
-    ps.lxml
-    ps.markdown
-    ps.pyyaml_3 or ps.pyyaml
-  ];
-in
+```
+https://github.com/NixOS/nixpkgs/pull/71288
+3 package were build:
+python27Packages.cocotb python37Packages.cocotb python38Packages.cocotb
+```
+```
+[nix-shell:/home/jon/.cache/nix-review/pr-71288-1]$ nix path-info -Sh ./results/python37Packages.cocotb
+/nix/store/58fll0a5dwag12is7sbjhgz5wlzfh94h-python3.7-cocotb-1.2.0        98.1M
 ```
 
-(I'm not sure how to do this like with Ruby and respect the Pipenv.lock.)
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
