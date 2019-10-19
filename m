@@ -1,27 +1,29 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: fix icons
-Date: Sat, 19 Oct 2019 21:12:02 +0000
-Message-ID: <71255.rc336754039@nixpkgs.nixlore.dev>
-In-Reply-To: <71255.rc336736818@nixpkgs.nixlore.dev>
-References: <71255@nixpkgs.nixlore.dev> <71255.rc336736818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixosTests.gnome3-flashback: init
+Date: Sat, 19 Oct 2019 21:15:03 +0000
+Message-ID: <71212.rc336754131@nixpkgs.nixlore.dev>
+In-Reply-To: <71212.rc336733684@nixpkgs.nixlore.dev>
+References: <71212@nixpkgs.nixlore.dev> <71212.rc336733684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71255#discussion_r336754039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71212#discussion_r336754131
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-> @@ -379,7 +379,11 @@ stdenv.mkDerivation rec {
->      cp $desktopItem/share/applications"/"* $out/share/applications
->      sed -i $out/share/applications/torbrowser.desktop \
->          -e "s,Exec=.*,Exec=$out/bin/tor-browser," \
-> -        -e "s,Icon=.*,Icon=web-browser,"
-> +        -e "s,Icon=.*,Icon=tor-browser,"
-> +    for i in 16 32 48 64 128; do
-> +      mkdir -p $out/share/icons/hicolor/''${i}x''${i}/apps/
-> +      ln -s $out/share/tor-browser/browser/chrome/icons/default/default$i.png $out/share/icons/hicolor/''${i}x''${i}/apps/tor-browser.png
+> diff --git a/nixos/tests/gnome3/flashback.nix b/nixos/tests/gnome3/flashback.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +let
+> +
+> +  baseConfig = {
+> +    imports = [ ../common/user-account.nix ];
+> +
+> +    services.xserver.enable = true;
+> +
+> +    services.xserver.displayManager.gdm.enable = false;
 
-Lots of packages where I've used similar code like this (like brave), use symlinks.
-Not sure if it's used internally, but I think copying it to another place is wasteful.
+Hmm, it seems in the `gnome3-xorg` test, and in the past gnome3 module enabled gdm and then it got removed and this got added. And I've copied it here.
+
+Actual issue with why we don't test with gdm is https://github.com/NixOS/nixpkgs/issues/66443.
