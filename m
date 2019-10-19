@@ -1,17 +1,39 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "matthuszagh" <matthuszagh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] release-notes 19.09: removal of non-LTS kernel attrs
-Date: Sat, 19 Oct 2019 20:26:00 +0000
-Message-ID: <71397.r304230141@nixpkgs.nixlore.dev>
-In-Reply-To: <71397@nixpkgs.nixlore.dev>
-References: <71397@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] symbiyosys: add smt solver backends as optional deps
+Date: Sat, 19 Oct 2019 20:45:14 +0000
+Message-ID: <71402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71397#pullrequestreview-304230141
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71402
+X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Symbioyosys requires at least one of these backends to provide useful functionality.
 
-Reviewed-by: NeQuissimus <NeQuissimus@users.noreply.github.com>
+The super_prove backend has been omitted since it has not yet been packaged.
+
+###### Things done
+I've defaulted the dependencies to true, but let me know if it would be better to have these default to false. Yices is the default backend if we'd prefer to just default one of them to true.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71402
+base-commit: a216a37898f80c27cb4839a0a068cc8653a7591d
