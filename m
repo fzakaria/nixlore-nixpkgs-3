@@ -1,32 +1,31 @@
-From: "Evils" <evils.devils@protonmail.com>
+From: "bb010g" <bb010g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] krita: doInstallCheck = true;
-Date: Sat, 19 Oct 2019 01:51:14 +0000
-Message-ID: <71376.patch.3dca1b40f34a@nixpkgs.nixlore.dev>
-In-Reply-To: <71376@nixpkgs.nixlore.dev>
-References: <71376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jq: build from Git tag (instead of dist tarball)
+Date: Sat, 19 Oct 2019 02:07:55 +0000
+Message-ID: <71375.c544051707@nixpkgs.nixlore.dev>
+In-Reply-To: <71375@nixpkgs.nixlore.dev>
+References: <71375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71376/commits/3dca1b40f34a0c211230390f1d89d700d159a751
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71375#issuecomment-544051707
+X-GitHub-Login: bb010g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks to clever on IRC
----
- pkgs/applications/graphics/krita/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+This file contains what the Python transition will likely look like, the meat being:
 
-diff --git a/pkgs/applications/graphics/krita/default.nix b/pkgs/applications/graphics/krita/default.nix
-index 30f7739167ca..2f647e1d4e6f 100644
---- a/pkgs/applications/graphics/krita/default.nix
-+++ b/pkgs/applications/graphics/krita/default.nix
-@@ -36,6 +36,8 @@ mkDerivation rec {
-     "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
-   ];
- 
-+  doInstallCheck = true;
-+
-   postInstall = ''
-     for i in $out/bin/*; do
-       wrapProgram $i --prefix PYTHONPATH : "$PYTHONPATH"
+https://github.com/bb010g/nur-packages/blob/d212b8f1bf018754b515efd979dca9e5df6e8e16/pkgs/development/tools/jq/default.nix#L19-L25
+
+```nix
+let
+  # from ./docs/Pipfile{,.lock}
+  docsPythonPackages = ps: [
+    ps.jinja2
+    ps.lxml
+    ps.markdown
+    ps.pyyaml_3 or ps.pyyaml
+  ];
+in
+```
+
+(I'm not sure how to do this like with Ruby and respect the Pipenv.lock.)
