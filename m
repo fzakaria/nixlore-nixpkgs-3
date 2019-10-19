@@ -1,10 +1,12 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] skawarePackages.skalibs: empty default path
-Date: Sat, 19 Oct 2019 14:31:58 +0000
-Message-ID: <71388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] skawarePackages.skalibs: empty default path
+Date: Sat, 19 Oct 2019 14:31:59 +0000
+Message-ID: <71388.patch.ebf256c55469@nixpkgs.nixlore.dev>
+In-Reply-To: <71388@nixpkgs.nixlore.dev>
+References: <71388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71388/commits/ebf256c554690ae99a3c8368029df0d3fc14e136
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,25 +22,21 @@ picked up again, especially on non-NixOS.
 Even on NixOS, /bin/sh provides another escape hatch if it’s available
 from PATH. But on systems like Ubuntu or MacOS (which most CI systems
 run on), this picks up all the non-nix binaries.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @pmahoney
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71388
-base-commit: fc62890f2d952787cb0c6595ec36b38c6861c567
+ pkgs/development/libraries/skalibs/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/libraries/skalibs/default.nix b/pkgs/development/libraries/skalibs/default.nix
+index c885f00a33c5..492bfe2963cb 100644
+--- a/pkgs/development/libraries/skalibs/default.nix
++++ b/pkgs/development/libraries/skalibs/default.nix
+@@ -18,6 +18,9 @@ buildPackage {
+     "--dynlibdir=\${lib}/lib"
+     "--includedir=\${dev}/include"
+     "--sysdepdir=\${lib}/lib/skalibs/sysdeps"
++    # Empty the default path, which would be "/usr/bin:bin".
++    # It would be set when PATH is empty. This hurts hermeticity.
++    "--with-default-path="
+   ];
+ 
+   postInstall = ''
