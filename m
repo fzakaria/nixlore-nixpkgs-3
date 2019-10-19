@@ -1,28 +1,47 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "bb010g" <bb010g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: fix icons
-Date: Sat, 19 Oct 2019 01:10:04 +0000
-Message-ID: <71255.rc336715826@nixpkgs.nixlore.dev>
-In-Reply-To: <71255.patch.0b424ec3cf56@nixpkgs.nixlore.dev>
-References: <71255@nixpkgs.nixlore.dev> <71255.patch.0b424ec3cf56@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] edbrowse: Include documentation and allow for ODBC
+Date: Sat, 19 Oct 2019 01:14:03 +0000
+Message-ID: <71373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71255#discussion_r336715826
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71373
+X-GitHub-Login: bb010g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-> @@ -379,7 +379,11 @@ stdenv.mkDerivation rec {
->      cp $desktopItem/share/applications"/"* $out/share/applications
->      sed -i $out/share/applications/torbrowser.desktop \
->          -e "s,Exec=.*,Exec=$out/bin/tor-browser," \
-> -        -e "s,Icon=.*,Icon=web-browser,"
-> +        -e "s,Icon=.*,Icon=tor-browser,"
-> +    for i in 16 32 48 64 128; do
-> +      mkdir -p $out/share/icons/hicolor/''${i}x''${i}/apps/
-> +      ln -s $out/browser/chrome/icons/default/default$i.png $out/share/icons/hicolor/''${i}x''${i}/apps/tor-browser.png
+Also, reformat the expression to fit current conventions.
 
-```suggestion
-      ln -s $out/share/tor-browser/browser/chrome/icons/default/default$i.png $out/share/icons/hicolor/''${i}x''${i}/apps/tor-browser.png
-```
+This could have been done while avoiding CMake if we manually walked around the directories, but running CMake ourselves fits better with Nixpkgs conventions (NixOS/nixpkgs#31236).
+
+###### Motivation for this change
+
+I can't remember how to use edbrowse half the time, so docs are really nice. Allowing for ODBC was a nice benefit while I was there.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+  - before: 47_409_664
+  - after (`{ odbcSupport = false; }`): 47_924_704 (+515_040)
+  - after: 47_924_704 (+515_040)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @fkz @vrthra
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/71373)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71373
+base-commit: 66239bcbea1a934d07161971484376e0188c23f6
