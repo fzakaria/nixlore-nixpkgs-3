@@ -1,46 +1,37 @@
-From: "Thomas Depierre" <depierre.thomas@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beam-modules/hex-snapshot: remove
-Date: Sat, 19 Oct 2019 15:46:52 +0000
-Message-ID: <71393.patch.8de4654d4b10@nixpkgs.nixlore.dev>
-In-Reply-To: <71393@nixpkgs.nixlore.dev>
-References: <71393@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] steam: add at_spi2_atk to chrootenv
+Date: Sat, 19 Oct 2019 15:49:57 +0000
+Message-ID: <71394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71393/commits/8de4654d4b108ae11a02dc39bdf0366202fe113b
-X-GitHub-Login: DianaOlympos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71394
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package set is not maintained. It is also not used by most of the
-BEAM community. Removing it to allow a more useful set of tools fit to
-the BEAM community in Nixpkgs.
+###### Motivation for this change
+
+This is required for the new Stellaris 2.4 series launcher
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @abbradar @hrdinka @jagajaga
+
 ---
- doc/languages-frameworks/beam.xml             |   307 +-
- nixos/doc/manual/release-notes/rl-2003.xml    |     5 +
- pkgs/development/beam-modules/build-mix.nix   |     4 +-
- pkgs/development/beam-modules/default.nix     |    10 +-
- .../development/beam-modules/hex-packages.nix | 37751 ----------------
- .../beam-modules/hex-registry-snapshot.nix    |    27 -
- pkgs/development/beam-modules/mix-bootstrap   |     6 +-
- .../tools/build-managers/rebar3/default.nix   |    10 +-
- .../rebar3/rebar3-nix-bootstrap               |    45 +-
- pkgs/top-level/all-packages.nix               |     6 +-
- 10 files changed, 41 insertions(+), 38130 deletions(-)
- delete mode 100644 pkgs/development/beam-modules/hex-packages.nix
- delete mode 100644 pkgs/development/beam-modules/hex-registry-snapshot.nix
-
-[nixlore: this patch is 1235624 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/doc/languages-frameworks/beam.xml b/doc/languages-frameworks/beam.xml
-diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
-diff --git a/pkgs/development/beam-modules/build-mix.nix b/pkgs/development/beam-modules/build-mix.nix
-diff --git a/pkgs/development/beam-modules/default.nix b/pkgs/development/beam-modules/default.nix
-diff --git a/pkgs/development/beam-modules/hex-packages.nix b/pkgs/development/beam-modules/hex-packages.nix
-diff --git a/pkgs/development/beam-modules/hex-registry-snapshot.nix b/pkgs/development/beam-modules/hex-registry-snapshot.nix
-diff --git a/pkgs/development/beam-modules/mix-bootstrap b/pkgs/development/beam-modules/mix-bootstrap
-diff --git a/pkgs/development/tools/build-managers/rebar3/default.nix b/pkgs/development/tools/build-managers/rebar3/default.nix
-diff --git a/pkgs/development/tools/build-managers/rebar3/rebar3-nix-bootstrap b/pkgs/development/tools/build-managers/rebar3/rebar3-nix-bootstrap
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/8de4654d4b108ae11a02dc39bdf0366202fe113b.patch
+GitHub: https://github.com/NixOS/nixpkgs/pull/71394
+base-commit: fc62890f2d952787cb0c6595ec36b38c6861c567
