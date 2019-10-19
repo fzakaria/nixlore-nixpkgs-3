@@ -1,31 +1,22 @@
-From: "ft" <git@f-t.me>
+From: "Shou" <Shou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/widnow-managers/xmonad: fix systemd identifier for xmonad
-Date: Sat, 19 Oct 2019 23:38:35 +0000
-Message-ID: <71408.patch.1390ed10e7ba@nixpkgs.nixlore.dev>
-In-Reply-To: <71408@nixpkgs.nixlore.dev>
-References: <71408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etcher: init at 1.5.60
+Date: Sat, 19 Oct 2019 23:39:52 +0000
+Message-ID: <71404.rc336757413@nixpkgs.nixlore.dev>
+In-Reply-To: <71404.rc336754510@nixpkgs.nixlore.dev>
+References: <71404@nixpkgs.nixlore.dev> <71404.rc336754510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71408/commits/1390ed10e7ba0b62f1fc7a263b054abc780614d3
-X-GitHub-Login: f--t
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71404#discussion_r336757413
+X-GitHub-Login: Shou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/x11/window-managers/xmonad.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/tools/misc/etcher/default.nix b/pkgs/tools/misc/etcher/default.nix
+> @@ -0,0 +1,99 @@
+> +{ lib
+> +, stdenv
+> +, fetchurl
+> +, patchelf
 
-diff --git a/nixos/modules/services/x11/window-managers/xmonad.nix b/nixos/modules/services/x11/window-managers/xmonad.nix
-index 0e1314122767..30c59b88f82f 100644
---- a/nixos/modules/services/x11/window-managers/xmonad.nix
-+++ b/nixos/modules/services/x11/window-managers/xmonad.nix
-@@ -86,7 +86,7 @@ in
-           ${xmonadBin}
-           waitPID=$!
-         '' else ''
--          ${xmonad}/bin/xmonad &
-+          systemd-cat -t xmonad ${xmonad}/bin/xmonad &
-           waitPID=$!
-         '';
-       }];
+Thanks, I've fixed that now
