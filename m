@@ -1,39 +1,19 @@
-From: "Matt Huszagh" <huszaghmatt@gmail.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] symbiyosys: add yices dependency
-Date: Sat, 19 Oct 2019 20:45:15 +0000
-Message-ID: <71402.patch.24783cecbe0c@nixpkgs.nixlore.dev>
-In-Reply-To: <71402@nixpkgs.nixlore.dev>
-References: <71402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.evil-escape: fix build
+Date: Sat, 19 Oct 2019 20:50:45 +0000
+Message-ID: <71351.r304230938@nixpkgs.nixlore.dev>
+In-Reply-To: <71351@nixpkgs.nixlore.dev>
+References: <71351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71402/commits/24783cecbe0cfc9e9f730eded5915d0254570170
-X-GitHub-Login: matthuszagh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71351#pullrequestreview-304230938
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Symbioyosys requires at least smt solver backend
-to work out of the box.
----
- pkgs/applications/science/logic/symbiyosys/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/applications/science/logic/symbiyosys/default.nix b/pkgs/applications/science/logic/symbiyosys/default.nix
-index 8e100716c874..ddefcf1b3aa2 100644
---- a/pkgs/applications/science/logic/symbiyosys/default.nix
-+++ b/pkgs/applications/science/logic/symbiyosys/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, yosys, bash, python3 }:
-+{ stdenv, fetchFromGitHub, yosys, bash, python3, yices }:
- 
- stdenv.mkDerivation {
-   pname = "symbiyosys";
-@@ -13,6 +13,8 @@ stdenv.mkDerivation {
- 
-   buildInputs = [ python3 yosys ];
- 
-+  propagatedBuildInputs = [ yices ];
-+
-   buildPhase = "true";
-   installPhase = ''
-     mkdir -p $out/bin $out/share/yosys/python3
+I've been using @BrianHicks' fork of this package for a little over a year now; would be nice if it could be merged to master upstream, but in leui of that it's nice to at least have it working out of the box in Nix.
+
+Reviewed-by: bhipple <bhipple@users.noreply.github.com>
