@@ -1,15 +1,22 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "arthurl" <arthurl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rrsync: Make perl a run-time dependency
-Date: Sat, 19 Oct 2019 09:33:29 +0000
-Message-ID: <71344.merged.1571477609@nixpkgs.nixlore.dev>
-In-Reply-To: <71344@nixpkgs.nixlore.dev>
-References: <71344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add pstreams library
+Date: Sat, 19 Oct 2019 09:45:29 +0000
+Message-ID: <71320.rc336730213@nixpkgs.nixlore.dev>
+In-Reply-To: <71320.rc336442717@nixpkgs.nixlore.dev>
+References: <71320@nixpkgs.nixlore.dev> <71320.rc336442717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71344
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71320#discussion_r336730213
+X-GitHub-Login: arthurl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f203d50d09052792866f926e7c2d3b3bf76d3388.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -591,6 +591,12 @@
+>        fingerprint = "3D2B B230 F9FA F0C5 1832  46DD 4FDC 96F1 61E7 BA8A";
+>      }];
+>    };
+> +  arthur = {
+
+done.
