@@ -1,16 +1,28 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] WIP: grpcio: 1.23.0 -> 1.24.2
-Date: Sat, 19 Oct 2019 09:27:22 +0000
-Message-ID: <71371.c544119695@nixpkgs.nixlore.dev>
-In-Reply-To: <71371@nixpkgs.nixlore.dev>
-References: <71371@nixpkgs.nixlore.dev>
+Subject: Support launching gnome-shell with RT scheduling
+Date: Sat, 19 Oct 2019 09:32:11 +0000
+Message-ID: <71381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71371#issuecomment-544119695
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71381
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would you mind also updating [`grpc`](https://github.com/marsam/nixpkgs/blob/2dca619a073cd7e5e35454979d37b93131ded499/pkgs/development/libraries/grpc/default.nix#L4), and [`pythonPackages.grpcio-tools`](https://github.com/marsam/nixpkgs/blob/2dca619a073cd7e5e35454979d37b93131ded499/pkgs/development/python-modules/grpcio-tools/default.nix#L5)? those packages need to be in-sync.
-Also, can you change the commit message to `pythonPackages.grpcio: 1.23.0 -> 1.24.2`
+#### Background
+
+Capability wrappers are somewhat limited. They require the capability be part of the ambient set for it to survive execv's, ie. when the wrapper executes the source binary (https://github.com/NixOS/nixpkgs/pull/16654). This means any program spawned from a wrapped binary will also inherit the capabilities.
+
+We really don't want programs launched from gnome-shell to inherit cap_sys_nice obviously. In particular bubblewrap fails to work if it possess any extra caps, breaking at least flatpaks and epiphany.
+
+#### Our options
+So as far as I can see we have two options:
+
+- Actually copy `.gnome-shell-wrapped` to wrapperDir and set cap_sys_nic=+ep. This should be pretty easy, but also quite ugly (see [this comment](https://github.com/NixOS/nixpkgs/issues/6768#issuecomment-84016619) for context).
+- Patch mutter to drop inheritable, we could probably adopt [this unmerged commit](https://gitlab.gnome.org/GNOME/mutter/merge_requests/460/diffs?commit_id=c53c47ae123b03cc66044d2b846342123ecb3a01). This should probably work as the ambient set only propagates if inheritable is set.
+
+cc @jtojnar @worldofpeace
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/71381
