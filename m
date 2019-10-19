@@ -1,27 +1,27 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.MojoliciousPluginOpenAPI: init at 2.17
-Date: Sat, 19 Oct 2019 15:23:20 +0000
-Message-ID: <71377.rc336741521@nixpkgs.nixlore.dev>
-In-Reply-To: <71377.patch.f82d733d7712@nixpkgs.nixlore.dev>
-References: <71377@nixpkgs.nixlore.dev> <71377.patch.f82d733d7712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stups: init at 1.1.21
+Date: Sat, 19 Oct 2019 15:33:04 +0000
+Message-ID: <71389.rc336741861@nixpkgs.nixlore.dev>
+In-Reply-To: <71389.r304218598@nixpkgs.nixlore.dev>
+References: <71389@nixpkgs.nixlore.dev> <71389.r304218598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71377#discussion_r336741521
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71389#discussion_r336741861
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -11444,6 +11444,22 @@ let
+> diff --git a/pkgs/development/python-modules/stups-berry/default.nix b/pkgs/development/python-modules/stups-berry/default.nix
+> @@ -0,0 +1,39 @@
 > [...]
-> +  MojoliciousPluginOpenAPI = buildPerlPackage {
-> +    pname = "Mojolicious-Plugin-OpenAPI";
-> +    version = "2.17";
-> +    src = fetchurl {
-> +      url = "mirror://cpan/authors/id/J/JH/JHTHORSEN/Mojolicious-Plugin-OpenAPI-2.17.tar.gz";
-> +      sha256 = "c20f8b07fb8582fdbf0b540f4cfc5fe95f262743522a160526024342a7f0a1f0";
-> +    };
-> +    propagatedBuildInputs = [ JSONValidator Mojolicious ];
+> +    sha256 = "1qk15wligwzxfappajiby682np0ndvn0zvgq0b0lsn71adw82x2j";
+> +  };
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "STUPS-related agent to retrieve application credentials.";
+> +    homepage = "https://github.com/zalando-stups/berry";
+> +    license = licenses.apl2;
+> +    maintainers = [ maintainers.mschuwalow ];
 
-Thx. Fixed.
+please add an entry into `maintainers/maintainer-list.nix`, and add that commit before the other packages, or else it will fail to evaluate at certain points in time
