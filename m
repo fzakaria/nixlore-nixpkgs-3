@@ -1,17 +1,38 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "endgame" <endgame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awesome: Make sure it compiles with luajit
-Date: Sat, 19 Oct 2019 10:57:42 +0000
-Message-ID: <71292.c544128519@nixpkgs.nixlore.dev>
-In-Reply-To: <71292@nixpkgs.nixlore.dev>
-References: <71292@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.grammatical-parsers: unmark broken
+Date: Sat, 19 Oct 2019 11:31:28 +0000
+Message-ID: <71383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71292#issuecomment-544128519
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71383
+X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As long as we keep the awesome module API stable, I'm fine with the wrapper approach. As a bonus, it could remove a minor duplication between nixpkgs awesome module and [home-manager's one][1].
+###### Motivation for this change
 
-[1]: https://github.com/rycee/home-manager/blob/b1d8c0f9c38589dc777699425b3952452c8165eb/modules/services/window-managers/awesome.nix
+haskellPackages.grammatical-parsers builds with `config.allowBroken = true`.
+Fixes #68468
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @peti
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71383
+base-commit: cc669779ea674fadbc2aada9d1a9695d31d0d7df
