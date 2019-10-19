@@ -1,32 +1,35 @@
-From: "NilsIrl" <NilsIrl@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spotifyd service doesn't work
-Date: Sat, 19 Oct 2019 01:24:57 +0000
-Message-ID: <71362.c544039005@nixpkgs.nixlore.dev>
-In-Reply-To: <71362@nixpkgs.nixlore.dev>
-References: <71362@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.Gtk2: disable tests
+Date: Sat, 19 Oct 2019 01:30:41 +0000
+Message-ID: <71374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71362#issuecomment-544039005
-X-GitHub-Login: NilsIrl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71374
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These didn't fix anything.
+works around #70829
 
-`spotifyd` has no need of `StateDirectory` and `RuntimeDirectory`.
+test failure reported upstream as https://rt.cpan.org/Public/Bug/Display.html?id=130742
 
-What did change stuff:
+###### Motivation for this change
 
-* removing `DynamicUser`
-* set `hardware.pulseaudio.systemWide` to `true`
+###### Things done
 
-However none fix the problem
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-For example, without `DynamicUser` and with `hardware.pulseaudio.systemWide`, I get:
-
-```
-Oct 19 02:22:49 nixos spotifyd[14965]: ALSA lib pulse.c:243:(pulse_connect) PulseAudio: Unable to connect: Access denied
-Oct 19 02:22:49 nixos spotifyd[14965]: 02:22:49 [ERROR] Alsa error PCM open ALSA function 'snd_pcm_open' failed with error 'ECONNREFUSED: Connection refused'
-Oct 19 02:22:49 nixos spotifyd[14965]: 02:22:49 [ERROR] Could not start audio: Alsa error: PCM open failed
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71374
+base-commit: 66239bcbea1a934d07161971484376e0188c23f6
