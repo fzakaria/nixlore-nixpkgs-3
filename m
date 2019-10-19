@@ -1,21 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "juselius" <juselius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] openems: init at 0.35.0
-Date: Sat, 19 Oct 2019 16:09:29 +0000
-Message-ID: <69262.r304219959@nixpkgs.nixlore.dev>
-In-Reply-To: <69262@nixpkgs.nixlore.dev>
-References: <69262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet-sdk_3: init at 3.0.100
+Date: Sat, 19 Oct 2019 16:27:54 +0000
+Message-ID: <69392.c544168545@nixpkgs.nixlore.dev>
+In-Reply-To: <69392@nixpkgs.nixlore.dev>
+References: <69392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69262#pullrequestreview-304219959
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69392#issuecomment-544168545
+X-GitHub-Login: juselius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-to conform to CONTRIBUTING.md, please make it so that roughly 1 commit = 1 package.
-
-```
-appcsxcad: init at 0.2.2
-csxcad: init at 0.6.2
-....
-```
+Perhaps. I'm not a super fan of FHSenv, but I can give it a try.
