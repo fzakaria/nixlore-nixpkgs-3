@@ -1,31 +1,41 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.grammatical-parsers: unmark broken
-Date: Sat, 19 Oct 2019 23:00:00 +0000
-Message-ID: <71383.c544204137@nixpkgs.nixlore.dev>
-In-Reply-To: <71383@nixpkgs.nixlore.dev>
-References: <71383@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] collectd: plugins configuration, buildMinimalPackage
+Date: Sat, 19 Oct 2019 23:05:39 +0000
+Message-ID: <71406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71383#issuecomment-544204137
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71406
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@endgame Can you change the merge base into the `haskell-updates` branch, instead of `master`?  Also, you might want to go ahead and just rebase your commit on top of `haskell-updates`.  That should make it a little easier for peti.
+###### Motivation for this change
 
-If you haven't seen it, you might want to check out the video on updating Haskell packages:
+Allows configuration of collectd plugins in `services.collectd.plugins`.
 
-https://discourse.nixos.org/t/video-tutorial-how-to-fix-broken-haskell-packages-in-nix/3968
+Using this set of desired plugins, the user can now enable `services.collectd.buildMinimalPackage` to build only these plugins. This way is more obvious to users compared to overriding the packages input set with `null` values.
 
-> there's a nondeterministic test failure that I haven't been able to replicate
+This feature is optional and backwards compatible.
 
-As far as I am aware, non-deterministic test failures are generally not accepted into nixpkgs.  If you're sure this isn't actually a problem, you could mark the package `dontCheck`.  Here's an example of another package being marked like this:
+###### Things done
 
-https://github.com/NixOS/nixpkgs/blob/abf263fed7870e3b8cc6ecc115d778aad595ab89/pkgs/development/haskell-modules/configuration-common.nix#L51-L53
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Please also report this test failure upstream and leave a link to it in a comment in the above file.  This will help the nixpkgs maintainers know when `dontCheck` can be removed.
+###### Notify maintainers
 
-(I tried compiling this and I ran into the test failing.)
+cc @bjornfor @fpletz
 
-Also, one last thing, as long as you'll be rebasing your changes on top of `haskell-updates`, you may want to change the commit message (and PR title) to be something like `haskellPackages.grammatical-parsers: mark unbroken`.  This is the recommended style in the [`CONTRIBUTING.md`](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes) file.  Although some maintainers aren't strict about this at all.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71406
+base-commit: abf263fed7870e3b8cc6ecc115d778aad595ab89
