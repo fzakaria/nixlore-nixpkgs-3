@@ -1,27 +1,17 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dnnl: init at 1.0.2
-Date: Sat, 19 Oct 2019 08:35:04 +0000
-Message-ID: <68014.rc336727915@nixpkgs.nixlore.dev>
-In-Reply-To: <68014.patch.533af7346088@nixpkgs.nixlore.dev>
-References: <68014@nixpkgs.nixlore.dev> <68014.patch.533af7346088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arx-libertatis: 2019-02-16 -> 2019-07-22
+Date: Sat, 19 Oct 2019 13:39:22 +0000
+Message-ID: <67806.c544144836@nixpkgs.nixlore.dev>
+In-Reply-To: <67806@nixpkgs.nixlore.dev>
+References: <67806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68014#discussion_r336727915
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67806#issuecomment-544144836
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/dnnl/default.nix b/pkgs/development/libraries/dnnl/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  patches = [ (substituteAll {
-> +    src = ./bash-to-sh.patch;
-> +    inherit bash;
-> +  }) ];
-> +
-> +  nativeBuildInputs = [ cmake ];
-> +
-> +  buildInputs = lib.optional (mkl != null) mkl;
+> We need to use libsForQt5.callPackage specifically, because we need to ensure that all dependencies are built with the same version of Qt.
 
-Would something like [this](https://github.com/NixOS/nixpkgs/pull/69454/files#diff-4c48ecaa454daa000c372b8b2ca7cfbeR143) be appropriate here?
+Ok, I understand. Is this ok, now?
