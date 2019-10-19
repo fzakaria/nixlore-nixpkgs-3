@@ -1,15 +1,17 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/plymouth: do not order `plymouth-quit` after `display-manager`
-Date: Sat, 19 Oct 2019 10:30:40 +0000
-Message-ID: <71115.c544125455@nixpkgs.nixlore.dev>
-In-Reply-To: <71115@nixpkgs.nixlore.dev>
-References: <71115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awesome: Make sure it compiles with luajit
+Date: Sat, 19 Oct 2019 10:57:42 +0000
+Message-ID: <71292.c544128519@nixpkgs.nixlore.dev>
+In-Reply-To: <71292@nixpkgs.nixlore.dev>
+References: <71292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71115#issuecomment-544125455
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71292#issuecomment-544128519
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just got a display-manager failure on a regular boot, so I'll merge this pretty soon, cc @worldofpeace.
+As long as we keep the awesome module API stable, I'm fine with the wrapper approach. As a bonus, it could remove a minor duplication between nixpkgs awesome module and [home-manager's one][1].
+
+[1]: https://github.com/rycee/home-manager/blob/b1d8c0f9c38589dc777699425b3952452c8165eb/modules/services/window-managers/awesome.nix
