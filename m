@@ -1,38 +1,32 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "Jack Kelly" <jack@jackkelly.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.grammatical-parsers: unmark broken
-Date: Sat, 19 Oct 2019 11:31:28 +0000
-Message-ID: <71383@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.grammatical-parsers: mark unbroken
+Date: Sat, 19 Oct 2019 11:31:29 +0000
+Message-ID: <71383.patch.fef2a72e7c52@nixpkgs.nixlore.dev>
+In-Reply-To: <71383@nixpkgs.nixlore.dev>
+References: <71383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71383/commits/fef2a72e7c52f7bd4911d50c0278223c0c227d7c
 X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-haskellPackages.grammatical-parsers builds with `config.allowBroken = true`.
-Fixes #68468
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @peti
-
+I did see a timeout in the test suite, in the mconcat property test
+provided by checkers, but lost the seed.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71383
-base-commit: cc669779ea674fadbc2aada9d1a9695d31d0d7df
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 657fc791cafc..03205e1b4cd7 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -5108,7 +5108,6 @@ broken-packages:
+   - grakn
+   - grammar-combinators
+   - GrammarProducts
+-  - grammatical-parsers
+   - grapefruit-examples
+   - grapefruit-frp
+   - grapefruit-records
