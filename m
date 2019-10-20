@@ -1,37 +1,61 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/lidarr: Add dataDir option
-Date: Sun, 20 Oct 2019 19:24:15 +0000
-Message-ID: <71461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/lidarr: Add dataDir option
+Date: Sun, 20 Oct 2019 19:24:16 +0000
+Message-ID: <71461.patch.9319dd17d803@nixpkgs.nixlore.dev>
+In-Reply-To: <71461@nixpkgs.nixlore.dev>
+References: <71461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71461/commits/9319dd17d8037d7d56922617ff952ef9b2d4d61c
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 This will bring this module to a state to be consistent with how the
 other forks (sonarr & radarr) works.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71461
-base-commit: 89c0e5b332f9aa0f6697bf94dd139d1be9956299
+ nixos/modules/services/misc/lidarr.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/services/misc/lidarr.nix b/nixos/modules/services/misc/lidarr.nix
+index 40755c162171..8ff1adadcf23 100644
+--- a/nixos/modules/services/misc/lidarr.nix
++++ b/nixos/modules/services/misc/lidarr.nix
+@@ -10,6 +10,12 @@ in
+     services.lidarr = {
+       enable = mkEnableOption "Lidarr";
+ 
++      dataDir = mkOption {
++        type = types.str;
++        default = "/var/lib/lidarr/.config/Lidarr";
++        description = "The directory where Lidarr stores its data files.";
++      };
++
+       package = mkOption {
+         type = types.package;
+         default = pkgs.lidarr;
+@@ -44,6 +50,10 @@ in
+   };
+ 
+   config = mkIf cfg.enable {
++    systemd.tmpfiles.rules = [
++      "d '${cfg.dataDir}' 0700 ${cfg.user} ${cfg.group} - -"
++    ];
++
+     systemd.services.lidarr = {
+       description = "Lidarr";
+       after = [ "network.target" ];
+@@ -53,11 +63,8 @@ in
+         Type = "simple";
+         User = cfg.user;
+         Group = cfg.group;
+-        ExecStart = "${cfg.package}/bin/Lidarr";
++        ExecStart = "${cfg.package}/bin/Lidarr -nobrowser -data='${cfg.dataDir}'";
+         Restart = "on-failure";
+-
+-        StateDirectory = "lidarr";
+-        StateDirectoryMode = "0770";
+       };
+     };
+ 
