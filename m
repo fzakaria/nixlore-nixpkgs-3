@@ -1,61 +1,31 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/lidarr: Add dataDir option
-Date: Sun, 20 Oct 2019 19:24:16 +0000
-Message-ID: <71461.patch.9319dd17d803@nixpkgs.nixlore.dev>
-In-Reply-To: <71461@nixpkgs.nixlore.dev>
-References: <71461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kustomize: 3.1.0 -> 3.3.1
+Date: Sun, 20 Oct 2019 19:27:14 +0000
+Message-ID: <71453.rc336792964@nixpkgs.nixlore.dev>
+In-Reply-To: <71453.patch.d012adcea251@nixpkgs.nixlore.dev>
+References: <71453@nixpkgs.nixlore.dev> <71453.patch.d012adcea251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71461/commits/9319dd17d8037d7d56922617ff952ef9b2d4d61c
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71453#discussion_r336792964
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will bring this module to a state to be consistent with how the
-other forks (sonarr & radarr) works.
----
- nixos/modules/services/misc/lidarr.nix | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/tools/kustomize/default.nix b/pkgs/development/tools/kustomize/default.nix
+> @@ -1,29 +1,29 @@
+> [...]
+>      repo = pname;
+>      owner = "kubernetes-sigs";
+>    };
+>  
+> -  modSha256 = "0w8sp73pmj2wqrg7x7z8diglyfq6c6gn9mmck0k1gk90nv7s8rf1";
+> +  sourceRoot = "source/kustomize";
+> +
+> +  modSha256 = "0yypvhc4ain2zf1zc0g2jk2rng3c7js2nn31rf358s46r2q5f31g";
 
-diff --git a/nixos/modules/services/misc/lidarr.nix b/nixos/modules/services/misc/lidarr.nix
-index 40755c162171..8ff1adadcf23 100644
---- a/nixos/modules/services/misc/lidarr.nix
-+++ b/nixos/modules/services/misc/lidarr.nix
-@@ -10,6 +10,12 @@ in
-     services.lidarr = {
-       enable = mkEnableOption "Lidarr";
- 
-+      dataDir = mkOption {
-+        type = types.str;
-+        default = "/var/lib/lidarr/.config/Lidarr";
-+        description = "The directory where Lidarr stores its data files.";
-+      };
-+
-       package = mkOption {
-         type = types.package;
-         default = pkgs.lidarr;
-@@ -44,6 +50,10 @@ in
-   };
- 
-   config = mkIf cfg.enable {
-+    systemd.tmpfiles.rules = [
-+      "d '${cfg.dataDir}' 0700 ${cfg.user} ${cfg.group} - -"
-+    ];
-+
-     systemd.services.lidarr = {
-       description = "Lidarr";
-       after = [ "network.target" ];
-@@ -53,11 +63,8 @@ in
-         Type = "simple";
-         User = cfg.user;
-         Group = cfg.group;
--        ExecStart = "${cfg.package}/bin/Lidarr";
-+        ExecStart = "${cfg.package}/bin/Lidarr -nobrowser -data='${cfg.dataDir}'";
-         Restart = "on-failure";
--
--        StateDirectory = "lidarr";
--        StateDirectoryMode = "0770";
-       };
-     };
- 
+This doesn't match for me locally. Instead this seems to be correct checksum.
+
+```suggestion
+  modSha256 = "0f8h8ipg7miaz5waniybl2wnp3pfv59yrd065nz418ckj1a21qw2";
+```
