@@ -1,33 +1,29 @@
-From: "Gabriel Gonzalez" <Gabriel439@gmail.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix description for services.kubernetes.addonManager.enable
-Date: Sun, 20 Oct 2019 15:49:17 +0000
-Message-ID: <71448.patch.5ea0989b6cf8@nixpkgs.nixlore.dev>
-In-Reply-To: <71448@nixpkgs.nixlore.dev>
-References: <71448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cdrtools: 3.02a06 -> 3.02a09
+Date: Sun, 20 Oct 2019 16:03:59 +0000
+Message-ID: <71405.c544265897@nixpkgs.nixlore.dev>
+In-Reply-To: <71405@nixpkgs.nixlore.dev>
+References: <71405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71448/commits/5ea0989b6cf8039af53ff18e0682b1dcbc5b4eb7
-X-GitHub-Login: Gabriella439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71405#issuecomment-544265897
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`mkEnableOption` already prefixes the description with
-"Whether to enable"
----
- nixos/modules/services/cluster/kubernetes/addon-manager.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+One has to eval locally because ofBorg eval ignores packages with `hydraPlatforms = [];` so:
 
-diff --git a/nixos/modules/services/cluster/kubernetes/addon-manager.nix b/nixos/modules/services/cluster/kubernetes/addon-manager.nix
-index 17f2dde31a71..639748503e37 100644
---- a/nixos/modules/services/cluster/kubernetes/addon-manager.nix
-+++ b/nixos/modules/services/cluster/kubernetes/addon-manager.nix
-@@ -62,7 +62,7 @@ in
-       '';
-     };
- 
--    enable = mkEnableOption "Whether to enable Kubernetes addon manager.";
-+    enable = mkEnableOption "Kubernetes addon manager.";
-   };
- 
-   ###### implementation
+```console
+$ nix-review pr 71405 -p cdrtools --eval local
+[...]
+1 package were build:
+cdrtools
+[...]
+
+$ ./results/cdrtools/bin/mkisofs --version
+mkisofs 3.02a09 (x86_64-unknown-linux-gnu)
+
+$ ./results/cdrtools/bin/cdrecord --version
+Cdrecord-ProDVD-ProBD-Clone 3.02a09 (x86_64-unknown-linux-gnu) Copyright (C) 1995-2016 Joerg Schilling
+```
