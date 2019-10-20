@@ -1,40 +1,33 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cdrtools: 3.02a06 -> 3.02a09
-Date: Sun, 20 Oct 2019 15:19:33 +0000
-Message-ID: <71405.c544261875@nixpkgs.nixlore.dev>
-In-Reply-To: <71405@nixpkgs.nixlore.dev>
-References: <71405@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-generate: 0.3.0 -> 0.4.0
+Date: Sun, 20 Oct 2019 15:28:19 +0000
+Message-ID: <71446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71405#issuecomment-544261875
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71446
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @risicle
+ruoutine update.
 
-Locally on nixos:
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
----
-Result of `nix-review pr 71405` [1](https://github.com/Mic92/nix-review)
+###### Notify maintainers
 
-  1 package are marked as broken and were skipped:
-- k9copy (kdeApplications.k3b)
-
-  12 package were build:
-- bashburn (kdeApplications.k3b)
-  - bombono (kdeApplications.k3b)
-  - brasero (kdeApplications.k3b)
-  - dvd-slideshow (kdeApplications.k3b)
-  - dvdplusrwtools (kdeApplications.k3b)
-  - dvdstyler (kdeApplications.k3b)
-  - k3b (kdeApplications.k3b)
-  - sound-juicer (kdeApplications.k3b)
-  - terraform-full (kdeApplications.k3b)
-  - terraform-providers.libvirt (kdeApplications.k3b)
-  - terraform_0_11-full (kdeApplications.k3b)
-  - terragrunt (kdeApplications.k3b)
+cc @
 
 ---
-And I can't reproduce ofborg failure when building `cdrtools`  :confused:
+GitHub: https://github.com/NixOS/nixpkgs/pull/71446
+base-commit: bd42bcd2404245f926089069a07268e594ff50af
