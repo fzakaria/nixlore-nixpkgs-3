@@ -1,36 +1,36 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "Benjamin Hipple" <bhipple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] botocore, boto3, awscli: upgrade to latest release
-Date: Sun, 20 Oct 2019 21:09:51 +0000
-Message-ID: <71470@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] botocore: 1.12.205 -> 1.12.253
+Date: Sun, 20 Oct 2019 21:09:52 +0000
+Message-ID: <71470.patch.94ac96569b00@nixpkgs.nixlore.dev>
+In-Reply-To: <71470@nixpkgs.nixlore.dev>
+References: <71470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71470/commits/94ac96569b00f294311d69feeab5a801606a79f8
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update the core AWS Python packages for the latest features/bugfixes.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71470
-base-commit: 463eb7daffcb09d659643609edeee7f88f3887d8
+ pkgs/development/python-modules/botocore/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/botocore/default.nix b/pkgs/development/python-modules/botocore/default.nix
+index e1465e86b0e7..ed4f7c8cb12c 100644
+--- a/pkgs/development/python-modules/botocore/default.nix
++++ b/pkgs/development/python-modules/botocore/default.nix
+@@ -12,11 +12,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "botocore";
+-  version = "1.12.205"; # N.B: if you change this, change boto3 and awscli to a matching version
++  version = "1.12.253"; # N.B: if you change this, change boto3 and awscli to a matching version
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "19ls7hdmcaqrrq8przqy05s8chsy8315ic2zg185k6m64pvr0qhd";
++    sha256 = "12y44x5r8w627wqyn3qd4ly2f0idv1k52vwjm6nh4mjp328i5brv";
+   };
+ 
+   outputs = [ "out" "dev" ];
