@@ -1,80 +1,51 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] docs/release-notes: document console related changes
-Date: Sun, 20 Oct 2019 21:42:57 +0000
-Message-ID: <71473.patch.bce143749355@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] docs/release-notes: fix indentation
+Date: Sun, 20 Oct 2019 21:42:58 +0000
+Message-ID: <71473.patch.9802bc5b3229@nixpkgs.nixlore.dev>
 In-Reply-To: <71473@nixpkgs.nixlore.dev>
 References: <71473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71473/commits/bce143749355b61c9f2218ccf377b7cb48ace794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71473/commits/9802bc5b32291639e3b189ded2c0fa61666bb54e
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2003.xml | 51 ++++++++++++++++++++++
- 1 file changed, 51 insertions(+)
+ nixos/doc/manual/release-notes/rl-2003.xml | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
 diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
-index 247e9cd063c6..b4367dd2fc17 100644
+index b4367dd2fc17..1c9d6b957155 100644
 --- a/nixos/doc/manual/release-notes/rl-2003.xml
 +++ b/nixos/doc/manual/release-notes/rl-2003.xml
-@@ -264,6 +264,57 @@ services.xserver.displayManager.defaultSession = "xfce+icewm";
-      in container config.
+@@ -140,18 +140,18 @@ services.xserver.displayManager.defaultSession = "xfce+icewm";
+    </listitem>
+    <listitem>
+     <para>
+-      The <literal>99-main.network</literal> file was removed. Maching all
+-      network interfaces caused many breakages, see
+-      <link xlink:href="https://github.com/NixOS/nixpkgs/pull/18962">#18962</link>
+-        and <link xlink:href="https://github.com/NixOS/nixpkgs/pull/71106">#71106</link>.
++     The <literal>99-main.network</literal> file was removed. Maching all
++     network interfaces caused many breakages, see
++     <link xlink:href="https://github.com/NixOS/nixpkgs/pull/18962">#18962</link>
++       and <link xlink:href="https://github.com/NixOS/nixpkgs/pull/71106">#71106</link>.
+     </para>
+     <para>
+-      We already don't support the global <link linkend="opt-networking.useDHCP">networking.useDHCP</link>,
+-      <link linkend="opt-networking.defaultGateway">networking.defaultGateway</link> and
+-      <link linkend="opt-networking.defaultGateway6">networking.defaultGateway6</link> options
+-      if <link linkend="opt-networking.useNetworkd">networking.useNetworkd</link> is enabled,
+-      but direct users to configure the per-device
+-      <link linkend="opt-networking.interfaces">networking.interfaces.&lt;name&gt;.…</link> options.
++     We already don't support the global <link linkend="opt-networking.useDHCP">networking.useDHCP</link>,
++     <link linkend="opt-networking.defaultGateway">networking.defaultGateway</link> and
++     <link linkend="opt-networking.defaultGateway6">networking.defaultGateway6</link> options
++     if <link linkend="opt-networking.useNetworkd">networking.useNetworkd</link> is enabled,
++     but direct users to configure the per-device
++     <link linkend="opt-networking.interfaces">networking.interfaces.&lt;name&gt;.…</link> options.
      </para>
     </listitem>
-+   <listitem>
-+    <para>
-+     Virtual console options have been reorganized and can be found under
-+     a single top-level attribute: <literal>console</literal>.
-+     The full set of changes is as follows:
-+    </para>
-+    <itemizedlist>
-+      <listitem>
-+       <para>
-+         <literal>i18n.consoleFont</literal> renamed to
-+         <link linkend="opt-console.font">console.font</link>
-+       </para>
-+      </listitem>
-+      <listitem>
-+       <para>
-+         <literal>i18n.consoleKeyMap</literal> renamed to
-+         <link linkend="opt-console.keyMap">console.keyMap</link>
-+       </para>
-+      </listitem>
-+      <listitem>
-+       <para>
-+         <literal>i18n.consoleColors</literal> renamed to
-+         <link linkend="opt-console.colors">console.colors</link>
-+       </para>
-+      </listitem>
-+      <listitem>
-+       <para>
-+         <literal>i18n.consolePackages</literal> renamed to
-+         <link linkend="opt-console.packages">console.packages</link>
-+       </para>
-+      </listitem>
-+      <listitem>
-+       <para>
-+         <literal>i18n.consoleUseXkbConfig</literal> renamed to
-+         <link linkend="opt-console.useXkbConfig">console.useXkbConfig</link>
-+       </para>
-+      </listitem>
-+      <listitem>
-+       <para>
-+         <literal>boot.earlyVconsoleSetup</literal> renamed to
-+         <link linkend="opt-console.earlySetup">console.earlySetup</link>
-+       </para>
-+      </listitem>
-+      <listitem>
-+       <para>
-+         <literal>boot.extraTTYs</literal> renamed to
-+         <link linkend="opt-console.extraTTYs">console.extraTTYs</link>
-+       </para>
-+      </listitem>
-+    </itemizedlist>
-+   </listitem>
-   </itemizedlist>
-  </section>
- 
+    <listitem>
