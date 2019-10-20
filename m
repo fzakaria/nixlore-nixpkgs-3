@@ -1,56 +1,74 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libnfc: 1.7.1 -> 2019-08-21
-Date: Sun, 20 Oct 2019 01:00:31 +0000
-Message-ID: <71412.patch.9ee642755029@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ykchalresp-nfc: init at 0.1.0
+Date: Sun, 20 Oct 2019 01:00:32 +0000
+Message-ID: <71412.patch.32e012fa0372@nixpkgs.nixlore.dev>
 In-Reply-To: <71412@nixpkgs.nixlore.dev>
 References: <71412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71412/commits/9ee64275502968d51ab593dd9905179a91865c0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71412/commits/32e012fa03729961e11d3900e354bad09ec3a14a
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also builds from source now
 ---
- pkgs/development/libraries/libnfc/default.nix | 24 +++++++++++++------
- 1 file changed, 17 insertions(+), 7 deletions(-)
+ .../ykchalresp-nfc.nix                        | 35 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/tools/misc/yubikey-personalization/ykchalresp-nfc.nix
 
-diff --git a/pkgs/development/libraries/libnfc/default.nix b/pkgs/development/libraries/libnfc/default.nix
-index 3d069d7a168d..639d800069c2 100644
---- a/pkgs/development/libraries/libnfc/default.nix
-+++ b/pkgs/development/libraries/libnfc/default.nix
-@@ -1,15 +1,25 @@
--{ stdenv, fetchurl, libusb, readline }:
+diff --git a/pkgs/tools/misc/yubikey-personalization/ykchalresp-nfc.nix b/pkgs/tools/misc/yubikey-personalization/ykchalresp-nfc.nix
+new file mode 100644
+index 000000000000..be519c16f9a0
+--- /dev/null
++++ b/pkgs/tools/misc/yubikey-personalization/ykchalresp-nfc.nix
+@@ -0,0 +1,35 @@
 +{ stdenv, fetchFromGitHub
-+, cmake, pkgconfig
-+, libusb, pcsclite, acsccid }:
- 
--stdenv.mkDerivation {
++, cmake, gengetopt
++, libnfc, libusb }:
++
 +stdenv.mkDerivation rec {
-   pname = "libnfc";
--  version = "1.7.1";
-+  version = "2019-08-21";
- 
--  src = fetchurl {
--    url = "http://dl.bintray.com/nfc-tools/sources/libnfc-1.7.1.tar.bz2";
--    sha256 = "0wj0iwwcpmpalyk61aa7yc6i4p9hgdajkrgnlswgk0vnwbc78pll";
++  pname = "ykchalresp-nfc";
++  version = "0.1.0";
++
 +  src = fetchFromGitHub {
-+    owner = "nfc-tools";
-+    repo = "libnfc";
-+    rev = "f8b28523d710c2354e1dc9094be5ebbaff494ea3";
-+    sha256 = "0kpm436cw5f1344fbgni0ak89kk29z2n25d847wd84qxwqpak27q";
-   };
- 
--  buildInputs = [ libusb readline ];
-+  buildInputs = [ libusb pcsclite acsccid ];
++    owner = "Frederick888";
++    repo = "ykchalresp-nfc";
++    rev = "v${version}";
++    sha256 = "0q5j4k88cbrpz9kypdhkf03m7wdhzpvs1zj4m7sdhyhgf5yvhqgr";
++  };
 +
-+  nativeBuildInputs = [ cmake pkgconfig ];
++  buildInputs = [ libnfc libusb ];
 +
-+  cmakeFlags = [
-+    "-DLIBNFC_DRIVER_ACR122_PCSC=ON"
-+  ];
++  nativeBuildInputs = [ cmake gengetopt ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    cp --target-directory=$out/bin ykchalresp-nfc
++
++    runHook postInstall
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Perform challenge response using YubiKey via NFC.";
++    homepage = https://github.com/Frederick888/ykchalresp-nfc;
++    platforms = platforms.linux;
++    license = licenses.gpl3;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e66e829d5e92..0825d0ae0a9d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14364,6 +14364,8 @@ in
  
-   meta = with stdenv.lib; {
-     description = "Open source library libnfc for Near Field Communication";
+   yubikey-personalization-gui = libsForQt5.callPackage ../tools/misc/yubikey-personalization-gui { };
+ 
++  ykchalresp-nfc = callPackage ../tools/misc/yubikey-personalization/ykchalresp-nfc.nix { };
++
+   zeitgeist = callPackage ../development/libraries/zeitgeist { };
+ 
+   zlib = callPackage ../development/libraries/zlib { };
