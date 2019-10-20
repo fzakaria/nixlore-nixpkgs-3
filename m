@@ -1,15 +1,15 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.grammatical-parsers: unmark broken
-Date: Sun, 20 Oct 2019 11:28:16 +0000
-Message-ID: <71383.c544243712@nixpkgs.nixlore.dev>
-In-Reply-To: <71383@nixpkgs.nixlore.dev>
-References: <71383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkmanager-fortisslvpn: create the local state directory
+Date: Sun, 20 Oct 2019 11:37:13 +0000
+Message-ID: <71298.c544244259@nixpkgs.nixlore.dev>
+In-Reply-To: <71298@nixpkgs.nixlore.dev>
+References: <71298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71383#issuecomment-544243712
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71298#issuecomment-544244259
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Confirmed timeouts outside of nixpkgs, reported upstream.
+@symphorien sorry for causing you trouble, I indeed should have waited for this PR to be merged in first.
