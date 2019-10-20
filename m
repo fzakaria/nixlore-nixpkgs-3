@@ -1,15 +1,37 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: High CPU utilization in Blueman 2.1.1 and no tray-icon
-Date: Sun, 20 Oct 2019 19:18:56 +0000
-Message-ID: <71421.c544283024@nixpkgs.nixlore.dev>
-In-Reply-To: <71421@nixpkgs.nixlore.dev>
-References: <71421@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/lidarr: Add dataDir option
+Date: Sun, 20 Oct 2019 19:24:15 +0000
+Message-ID: <71461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71421#issuecomment-544283024
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71461
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have also seen a lot of errors in console when the module wasn't enabled. Should we open an upstream issue?
+###### Motivation for this change
+This will bring this module to a state to be consistent with how the
+other forks (sonarr & radarr) works.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71461
+base-commit: 89c0e5b332f9aa0f6697bf94dd139d1be9956299
