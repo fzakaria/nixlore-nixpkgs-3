@@ -1,15 +1,27 @@
-From: "bb010g" <bb010g@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jq: build from Git tag (instead of dist tarball)
-Date: Sun, 20 Oct 2019 23:48:04 +0000
-Message-ID: <71375.c544305237@nixpkgs.nixlore.dev>
-In-Reply-To: <71375@nixpkgs.nixlore.dev>
-References: <71375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mkl: 2019.3 -> 2019.5
+Date: Sun, 20 Oct 2019 23:48:15 +0000
+Message-ID: <71476.rc336805563@nixpkgs.nixlore.dev>
+In-Reply-To: <71476.patch.5671f6e00ac6@nixpkgs.nixlore.dev>
+References: <71476@nixpkgs.nixlore.dev> <71476.patch.5671f6e00ac6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71375#issuecomment-544305237
-X-GitHub-Login: bb010g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71476#discussion_r336805563
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@risicle Could you build with `{-K | --keep-failed}` and paste the relevant test log output? (If it's long, GitHub lets you surround it in a [``](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details) block (with empty one-line buffers between the HTML opening & closing tags and the contained Markdown fenced code blocks for the parser).) I'm guessing Valgrind isn't happy, and we never ran into this before?
+> diff --git a/pkgs/development/libraries/science/math/mkl/default.nix b/pkgs/development/libraries/science/math/mkl/default.nix
+> @@ -82,12 +90,12 @@ stdenvNoCC.mkDerivation rec {
+> [...]
+> -      install_name_tool -change @rpath/libtbb.dylib $out/lib/libtbb.dylib $out/lib/libmkl_tbb_thread.dylib
+> -      install_name_tool -change @rpath/libtbbmalloc.dylib $out/lib/libtbbmalloc.dylib $out/lib/libtbbmalloc_proxy.dylib
+> +    for f in $out/lib/*.dylib; do
+> +      install_name_tool -id $out/lib/$(basename $f) $f || true
+> +    done
+> +    install_name_tool -change @rpath/libiomp5.dylib $out/lib/libiomp5.dylib $out/lib/libmkl_intel_thread.dylib
+> +    install_name_tool -change @rpath/libtbb.dylib $out/lib/libtbb.dylib $out/lib/libmkl_tbb_thread.dylib
+> +    install_name_tool -change @rpath/libtbbmalloc.dylib $out/lib/libtbbmalloc.dylib $out/lib/libtbbmalloc_proxy.dylib
+
+Just consistently indenting this.
