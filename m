@@ -1,27 +1,37 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "ashkitten" <ashkitten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renderdoc: 1.4 -> 1.5
-Date: Sun, 20 Oct 2019 21:56:39 +0000
-Message-ID: <71057.rc336799899@nixpkgs.nixlore.dev>
-In-Reply-To: <71057.rc336377555@nixpkgs.nixlore.dev>
-References: <71057@nixpkgs.nixlore.dev> <71057.rc336377555@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] gmrender-resurrect: cc96ede -> 0.0.8
+Date: Sun, 20 Oct 2019 22:14:33 +0000
+Message-ID: <71474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71057#discussion_r336799899
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71474
+X-GitHub-Login: ashkitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/renderdoc/default.nix b/pkgs/applications/graphics/renderdoc/default.nix
-> @@ -1,32 +1,34 @@
-> [...]
-> -    rev = "renderdoc-modified-6";
-> -    sha256 = "00ykqlzx1k9iwqjlc54kfch7cnzsj53hxn7ql70dj3rxqzrnadc0";
-> +    rev = "renderdoc-modified-7";
-> +    sha256 = "15r2m5kcs0id64pa2fsw58qll3jyh71jzc04wy20pgsh2326zis6";
->    };
-> +  pythonPackages = python3Packages;
->  in
->  stdenv.mkDerivation rec {
+###### Motivation for this change
 
-Fixed
+was marked broken, now updated with https://github.com/hzeller/gmrender-resurrect/pull/190 and tested to work. also, added myself as a maintainer because i plan to keep this up to date in the future as i use it
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @k0ral
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71474
+base-commit: 4800a71e2ef8aa78638981b8eca231804ff8f40b
