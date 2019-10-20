@@ -1,15 +1,17 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Gonzih" <Gonzih@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.CryptScryptKDF: init at 0.010
-Date: Sun, 20 Oct 2019 16:07:21 +0000
-Message-ID: <71128.c544266214@nixpkgs.nixlore.dev>
-In-Reply-To: <71128@nixpkgs.nixlore.dev>
-References: <71128@nixpkgs.nixlore.dev>
+Subject: Re: po4a build stuck in busyloop with services.sssd.enable
+Date: Sun, 20 Oct 2019 16:08:10 +0000
+Message-ID: <71296.c544266283@nixpkgs.nixlore.dev>
+In-Reply-To: <71296@nixpkgs.nixlore.dev>
+References: <71296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71128#issuecomment-544266214
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71296#issuecomment-544266283
+X-GitHub-Login: Gonzih
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build perl528Packages.CryptScryptKDF perl530Packages.CryptScryptKDF
+Problem still exists on latest `https://nixos.org/channels/nixos-19.09` channel.
+
+@e-user cc you in to this as an original package maintainer, maybe you have some ideas on why this is happening.
