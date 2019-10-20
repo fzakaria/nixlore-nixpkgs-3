@@ -1,101 +1,62 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/19] ibus-engines.anthy: clean up
-Date: Sun, 20 Oct 2019 14:11:28 +0000
-Message-ID: <71442.patch.c1e498514ab2@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_05/19]_ibus-engines.hangul:_1.5.1_=E2=86=92_1.5.3?=
+Date: Sun, 20 Oct 2019 14:11:29 +0000
+Message-ID: <71442.patch.c86b5ea0fffc@nixpkgs.nixlore.dev>
 In-Reply-To: <71442@nixpkgs.nixlore.dev>
 References: <71442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71442/commits/c1e498514ab24e6eba717c4a76153f727db197bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71442/commits/c86b5ea0fffc5ba95c6b7b60435d66136a109eaf
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* format the expression and reorder to canonical order
-* gobject-introspection is used for setup hooks so it should be in native inputs
-* wrapPython is not necessary
-* 1.5.11 switched from intltool to gettext
+* https://github.com/libhangul/ibus-hangul/releases/tag/1.5.2
+* https://github.com/libhangul/ibus-hangul/releases/tag/1.5.3
+* switch to gettext (https://github.com/libhangul/ibus-hangul/commit/8745e3f2630cdad6b1715b4a074e4efc4db14534)
+* drop wrapPython, patch shebangs hook will take care of that
 ---
- .../ibus-engines/ibus-anthy/default.nix       | 56 +++++++++++++------
- 1 file changed, 39 insertions(+), 17 deletions(-)
+ .../inputmethods/ibus-engines/ibus-hangul/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-anthy/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-anthy/default.nix
-index d2f68fd5269e..cfdfa85ad9f6 100644
---- a/pkgs/tools/inputmethods/ibus-engines/ibus-anthy/default.nix
-+++ b/pkgs/tools/inputmethods/ibus-engines/ibus-anthy/default.nix
-@@ -1,35 +1,57 @@
--{ stdenv, fetchurl, intltool, pkgconfig
--, anthy, ibus, glib, gobject-introspection, gtk3, python3
-+{ stdenv
-+, fetchurl
+diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-hangul/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-hangul/default.nix
+index 0a38ccfa3bd8..d5e2f50299e3 100644
+--- a/pkgs/tools/inputmethods/ibus-engines/ibus-hangul/default.nix
++++ b/pkgs/tools/inputmethods/ibus-engines/ibus-hangul/default.nix
+@@ -1,7 +1,8 @@
+ { stdenv
+ , fetchurl
+ , substituteAll
+-, intltool
++, appstream-glib
 +, gettext
-+, pkgconfig
-+, wrapGAppsHook
-+, anthy
-+, ibus
-+, glib
-+, gobject-introspection
-+, gtk3
-+, python3
- }:
+ , pkgconfig
+ , wrapGAppsHook
+ , gtk3
+@@ -12,11 +13,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "ibus-anthy";
-   version = "1.5.11";
+   pname = "ibus-hangul";
+-  version = "1.5.1";
++  version = "1.5.3";
  
--  meta = with stdenv.lib; {
--    isIbusEngine = true;
--    description  = "IBus interface to the anthy input method";
--    homepage     = https://github.com/fujiwarat/ibus-anthy;
--    license      = licenses.gpl2Plus;
--    platforms    = platforms.linux;
--    maintainers  = with maintainers; [ gebner ericsagnes ];
-+  src = fetchurl {
-+    url = "https://github.com/ibus/ibus-anthy/releases/download/${version}/${pname}-${version}.tar.gz";
-+    sha256 = "1zwgswpibh67sgbza8kvg03v06maxc08ihkgm5hmh333sjq9d5c0";
+   src = fetchurl {
+     url = "https://github.com/choehwanjin/ibus-hangul/releases/download/${version}/${pname}-${version}.tar.gz";
+-    sha256 = "0gha8dfdf54rx8fv3yfikbgdg6lqq6l883lhg7q68ybvkjx9bwbs";
++    sha256 = "1400ba2p34vr9q285lqvjm73f6m677cgfdymmjpiwyrjgbbiqrjy";
    };
  
--  configureFlags = [ "--with-anthy-zipcode=${anthy}/share/anthy/zipcode.t" ];
--
-   buildInputs = [
--    anthy glib gobject-introspection gtk3 ibus (python3.withPackages (ps: [ps.pygobject3]))
-+    anthy
-+    glib
-+    gtk3
-+    ibus
-+    (python3.withPackages (ps: [
-+      ps.pygobject3
-+      (ps.toPythonModule ibus)
-+    ]))
-+  ];
-+
-+  nativeBuildInputs = [
-+    gettext
-+    gobject-introspection
-+    pkgconfig
-+    wrapGAppsHook
+   patches = [
+@@ -27,9 +28,9 @@ stdenv.mkDerivation rec {
    ];
  
--  nativeBuildInputs = [ intltool pkgconfig python3.pkgs.wrapPython ];
-+  configureFlags = [
-+    "--with-anthy-zipcode=${anthy}/share/anthy/zipcode.t"
-+  ];
+   nativeBuildInputs = [
+-    intltool
++    appstream-glib
++    gettext
+     pkgconfig
+-    python3.pkgs.wrapPython
+     wrapGAppsHook
+   ];
  
-   postFixup = ''
--    wrapPythonPrograms
-     substituteInPlace $out/share/ibus/component/anthy.xml --replace \$\{exec_prefix\} $out
-   '';
- 
--  src = fetchurl {
--    url = "https://github.com/ibus/ibus-anthy/releases/download/${version}/${pname}-${version}.tar.gz";
--    sha256 = "1zwgswpibh67sgbza8kvg03v06maxc08ihkgm5hmh333sjq9d5c0";
-+  meta = with stdenv.lib; {
-+    isIbusEngine = true;
-+    description = "IBus interface to the anthy input method";
-+    homepage = https://github.com/fujiwarat/ibus-anthy;
-+    license = licenses.gpl2Plus;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ gebner ericsagnes ];
-   };
- }
