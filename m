@@ -1,19 +1,18 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "jacereda" <jacereda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk3: Enable separated debug info on Linux
-Date: Sun, 20 Oct 2019 09:39:32 +0000
-Message-ID: <71426.r304250311@nixpkgs.nixlore.dev>
-In-Reply-To: <71426@nixpkgs.nixlore.dev>
-References: <71426@nixpkgs.nixlore.dev>
+Subject: emacs package clang-format can't be installed (disappeared from archived versions).
+Date: Sun, 20 Oct 2019 09:39:47 +0000
+Message-ID: <71433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71426#pullrequestreview-304250311
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71433
+X-GitHub-Login: jacereda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Looks like the history has been wiped and there's only a single version:
 
-:+1: gtk is absolutely a major library which should have this enabled (https://github.com/NixOS/nixpkgs/issues/18530)
+https://github.com/emacsmirror/clang-format/commits/master
 
-Reviewed-by: hedning <hedning@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/71433
