@@ -1,17 +1,17 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wrapper machinery should produce a tiny compiled binary
-Date: Sun, 22 Sep 2019 20:37:48 +0000
-Message-ID: <23018.c533916534@nixpkgs.nixlore.dev>
-In-Reply-To: <23018@nixpkgs.nixlore.dev>
-References: <23018@nixpkgs.nixlore.dev>
+Subject: Re: emacsWithPackages ignores Applications dir on darwin
+Date: Sun, 20 Oct 2019 17:07:27 +0000
+Message-ID: <22893.c544271320@nixpkgs.nixlore.dev>
+In-Reply-To: <22893@nixpkgs.nixlore.dev>
+References: <22893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23018#issuecomment-533916534
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22893#issuecomment-544271320
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I’d strongly suggest against binary wrappers, from experience I have needed to debug them in many instances, which would have been a lot harder if they were non-readable.
+@matthewbauer The solution you've given for this issue prevents me from being able to wrap Emacs using a different executable name -- essential if I'm to effectively run two copies of Emacs on my machine, one for ERC (for example) and one for editing.
 
-We could just include a string constant that documents what the binary is doing, and then you could open the wrapper in a text editor to check (or run it through `strings`).
+All I need is an ability to specify the name of the app, rather than assuming it is "Emacs". I'll create a PR and link to this issue.
