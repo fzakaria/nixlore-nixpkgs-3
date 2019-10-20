@@ -1,298 +1,779 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] doc: organize chapters into parts, and reduce toc depth
-Date: Sun, 20 Oct 2019 10:28:55 +0000
-Message-ID: <71434.patch.95dfbe2d632b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] doc: merge package notes and package-specific notes
+Date: Sun, 20 Oct 2019 10:28:56 +0000
+Message-ID: <71434.patch.115018ff1552@nixpkgs.nixlore.dev>
 In-Reply-To: <71434@nixpkgs.nixlore.dev>
 References: <71434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71434/commits/95dfbe2d632b71a72634d2d65e3f738f500ee5ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71434/commits/115018ff15528f51235a8ac45c4261b7bd6a8173
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reorganize the chapters into parts and reduce the TOC depth to make the
-TOC useful again. The top-level TOC is very brief, but that is fine
-because every part will have its own TOC.
-
-Section titles of languages/frameworks are also simplified to just
-the name of the language/framework.
+Maybe there was an idea behind this separation, but looking at the
+contents I don't see any reason for these being separate.
 ---
- doc/contributing-to-documentation.xml         | 30 +++++++++++++
- doc/contributing.xml                          | 30 -------------
- doc/doc-support/parameters.xml                |  2 +-
- .../emscripten.section.md                     |  2 +-
- doc/languages-frameworks/haskell.section.md   |  2 +-
- doc/languages-frameworks/idris.section.md     |  2 +-
- doc/languages-frameworks/index.xml            |  2 +-
- doc/languages-frameworks/node.section.md      |  4 +-
- doc/languages-frameworks/r.section.md         |  4 +-
- doc/languages-frameworks/rust.section.md      |  2 +-
- doc/languages-frameworks/vim.section.md       |  2 +-
- doc/manual.xml                                | 44 ++++++++++++-------
- doc/platform-notes.xml                        |  2 +-
- doc/reviewing-contributions.xml               |  2 +-
- 14 files changed, 71 insertions(+), 59 deletions(-)
- create mode 100644 doc/contributing-to-documentation.xml
- delete mode 100644 doc/contributing.xml
+ doc/languages-frameworks/index.xml  |   4 +-
+ doc/manual.xml                      |   1 -
+ doc/package-notes.xml               | 351 +++++++++++++++++++++++++++
+ doc/package-specific-user-notes.xml | 357 ----------------------------
+ 4 files changed, 353 insertions(+), 360 deletions(-)
+ delete mode 100644 doc/package-specific-user-notes.xml
 
-diff --git a/doc/contributing-to-documentation.xml b/doc/contributing-to-documentation.xml
-new file mode 100644
-index 000000000000..b0266043775f
---- /dev/null
-+++ b/doc/contributing-to-documentation.xml
-@@ -0,0 +1,30 @@
-+<chapter xmlns="http://docbook.org/ns/docbook"
-+         xmlns:xlink="http://www.w3.org/1999/xlink"
-+         xml:id="chap-contributing">
-+ <title>Contributing to this documentation</title>
-+ <para>
-+  The DocBook sources of the Nixpkgs manual are in the <filename
-+xlink:href="https://github.com/NixOS/nixpkgs/tree/master/doc">doc</filename> subdirectory of the Nixpkgs repository.
-+ </para>
-+ <para>
-+  You can quickly check your edits with <command>make</command>:
-+ </para>
-+<screen>
-+<prompt>$ </prompt>cd /path/to/nixpkgs/doc
-+<prompt>$ </prompt>nix-shell
-+<prompt>[nix-shell]$ </prompt>make
-+</screen>
-+ <para>
-+  If you experience problems, run <command>make debug</command> to help understand the docbook errors.
-+ </para>
-+ <para>
-+  After making modifications to the manual, it's important to build it before committing. You can do that as follows:
-+<screen>
-+<prompt>$ </prompt>cd /path/to/nixpkgs/doc
-+<prompt>$ </prompt>nix-shell
-+<prompt>[nix-shell]$ </prompt>make clean
-+<prompt>[nix-shell]$ </prompt>nix-build .
-+</screen>
-+  If the build succeeds, the manual will be in <filename>./result/share/doc/nixpkgs/manual.html</filename>.
-+ </para>
-+</chapter>
-diff --git a/doc/contributing.xml b/doc/contributing.xml
-deleted file mode 100644
-index b0266043775f..000000000000
---- a/doc/contributing.xml
-+++ /dev/null
-@@ -1,30 +0,0 @@
--<chapter xmlns="http://docbook.org/ns/docbook"
--         xmlns:xlink="http://www.w3.org/1999/xlink"
--         xml:id="chap-contributing">
-- <title>Contributing to this documentation</title>
-- <para>
--  The DocBook sources of the Nixpkgs manual are in the <filename
--xlink:href="https://github.com/NixOS/nixpkgs/tree/master/doc">doc</filename> subdirectory of the Nixpkgs repository.
-- </para>
-- <para>
--  You can quickly check your edits with <command>make</command>:
-- </para>
--<screen>
--<prompt>$ </prompt>cd /path/to/nixpkgs/doc
--<prompt>$ </prompt>nix-shell
--<prompt>[nix-shell]$ </prompt>make
--</screen>
-- <para>
--  If you experience problems, run <command>make debug</command> to help understand the docbook errors.
-- </para>
-- <para>
--  After making modifications to the manual, it's important to build it before committing. You can do that as follows:
--<screen>
--<prompt>$ </prompt>cd /path/to/nixpkgs/doc
--<prompt>$ </prompt>nix-shell
--<prompt>[nix-shell]$ </prompt>make clean
--<prompt>[nix-shell]$ </prompt>nix-build .
--</screen>
--  If the build succeeds, the manual will be in <filename>./result/share/doc/nixpkgs/manual.html</filename>.
-- </para>
--</chapter>
-diff --git a/doc/doc-support/parameters.xml b/doc/doc-support/parameters.xml
-index bc13e2b70dec..e4b33e66ee4d 100644
---- a/doc/doc-support/parameters.xml
-+++ b/doc/doc-support/parameters.xml
-@@ -8,7 +8,7 @@
-  <xsl:param name="html.script" select="'./highlightjs/highlight.pack.js ./highlightjs/loader.js'" />
-  <xsl:param name="xref.with.number.and.title" select="1" />
-  <xsl:param name="use.id.as.filename" select="1" />
-- <xsl:param name="toc.section.depth" select="3" />
-+ <xsl:param name="toc.section.depth" select="0" />
-  <xsl:param name="admon.style" select="''" />
-  <xsl:param name="callout.graphics.extension" select="'.svg'" />
- </xsl:stylesheet>
-diff --git a/doc/languages-frameworks/emscripten.section.md b/doc/languages-frameworks/emscripten.section.md
-index 24c49ec1409c..80e1094809ad 100644
---- a/doc/languages-frameworks/emscripten.section.md
-+++ b/doc/languages-frameworks/emscripten.section.md
-@@ -1,4 +1,4 @@
--# User's Guide to Emscripten in Nixpkgs
-+# Emscripten
- 
- [Emscripten](https://github.com/kripken/emscripten): An LLVM-to-JavaScript Compiler
- 
-diff --git a/doc/languages-frameworks/haskell.section.md b/doc/languages-frameworks/haskell.section.md
-index 48d22831cd9b..1e677450aa19 100644
---- a/doc/languages-frameworks/haskell.section.md
-+++ b/doc/languages-frameworks/haskell.section.md
-@@ -3,7 +3,7 @@ title: User's Guide for Haskell in Nixpkgs
- author: Peter Simons
- date: 2015-06-01
- ---
--# User's Guide to the Haskell Infrastructure
-+# Haskell
- 
- 
- ## How to install Haskell packages
-diff --git a/doc/languages-frameworks/idris.section.md b/doc/languages-frameworks/idris.section.md
-index e88015f08e3f..8d7962d7fb9b 100644
---- a/doc/languages-frameworks/idris.section.md
-+++ b/doc/languages-frameworks/idris.section.md
-@@ -1,4 +1,4 @@
--# Idris packages
-+# Idris
- 
- ## Installing Idris
- 
 diff --git a/doc/languages-frameworks/index.xml b/doc/languages-frameworks/index.xml
-index cd0b48adb14a..86076085799e 100644
+index 86076085799e..9364c764bbf9 100644
 --- a/doc/languages-frameworks/index.xml
 +++ b/doc/languages-frameworks/index.xml
-@@ -1,7 +1,7 @@
- <chapter xmlns="http://docbook.org/ns/docbook"
-          xmlns:xi="http://www.w3.org/2001/XInclude"
-          xml:id="chap-language-support">
-- <title>Support for specific programming languages and frameworks</title>
-+ <title>Languages and frameworks</title>
-  <para>
-   The <link linkend="chap-stdenv">standard build environment</link> makes it easy to build typical Autotools-based packages with very little code. Any other kind of package can be accomodated by overriding the appropriate phases of <literal>stdenv</literal>. However, there are specialised functions in Nixpkgs to easily build packages for other programming languages, such as Perl or Haskell. These are described in this chapter.
-  </para>
-diff --git a/doc/languages-frameworks/node.section.md b/doc/languages-frameworks/node.section.md
-index c6dce04c7b8b..4dc95fc1dd98 100644
---- a/doc/languages-frameworks/node.section.md
-+++ b/doc/languages-frameworks/node.section.md
-@@ -1,5 +1,5 @@
--Node.js packages
--================
-+Node.js
-+=======
- The `pkgs/development/node-packages` folder contains a generated collection of
- [NPM packages](https://npmjs.com/) that can be installed with the Nix package
- manager.
-diff --git a/doc/languages-frameworks/r.section.md b/doc/languages-frameworks/r.section.md
-index c8f02bd14780..d4e1617779ce 100644
---- a/doc/languages-frameworks/r.section.md
-+++ b/doc/languages-frameworks/r.section.md
-@@ -1,5 +1,5 @@
--R packages
--==========
-+R
-+=
- 
- ## Installation
- 
-diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
-index 83b7b159bd63..31f1abd197b5 100644
---- a/doc/languages-frameworks/rust.section.md
-+++ b/doc/languages-frameworks/rust.section.md
-@@ -4,7 +4,7 @@ author: Matthias Beyer
- date: 2017-03-05
- ---
- 
--# User's Guide to the Rust Infrastructure
-+# Rust
- 
- To install the rust compiler and cargo put
- 
-diff --git a/doc/languages-frameworks/vim.section.md b/doc/languages-frameworks/vim.section.md
-index 537e7b93e523..05a23d26cf2f 100644
---- a/doc/languages-frameworks/vim.section.md
-+++ b/doc/languages-frameworks/vim.section.md
-@@ -3,7 +3,7 @@ title: User's Guide for Vim in Nixpkgs
- author: Marc Weber
- date: 2016-06-25
- ---
--# User's Guide to Vim Plugins/Addons/Bundles/Scripts in Nixpkgs
-+# Vim
- 
- Both Neovim and Vim can be configured to include your favorite plugins
- and additional libraries.
+@@ -9,6 +9,8 @@
+  <xi:include href="beam.xml" />
+  <xi:include href="bower.xml" />
+  <xi:include href="coq.xml" />
++ <xi:include href="crystal.section.xml" />
++ <xi:include href="emscripten.section.xml" />
+  <xi:include href="gnome.xml" />
+  <xi:include href="go.xml" />
+  <xi:include href="haskell.section.xml" />
+@@ -27,6 +29,4 @@
+  <xi:include href="texlive.xml" />
+  <xi:include href="titanium.section.xml" />
+  <xi:include href="vim.section.xml" />
+- <xi:include href="emscripten.section.xml" />
+- <xi:include href="crystal.section.xml" />
+ </chapter>
 diff --git a/doc/manual.xml b/doc/manual.xml
-index ab845e1a1086..7015e18d1e97 100644
+index 7015e18d1e97..1083af3cdd84 100644
 --- a/doc/manual.xml
 +++ b/doc/manual.xml
-@@ -6,20 +6,32 @@
-   </subtitle>
-  </info>
-  <xi:include href="introduction.chapter.xml" />
-- <xi:include href="quick-start.xml" />
-- <xi:include href="package-specific-user-notes.xml" />
-- <xi:include href="stdenv.xml" />
-- <xi:include href="multiple-output.xml" />
-- <xi:include href="cross-compilation.xml" />
-- <xi:include href="configuration.xml" />
-- <xi:include href="functions.xml" />
-- <xi:include href="meta.xml" />
-- <xi:include href="languages-frameworks/index.xml" />
-- <xi:include href="platform-notes.xml" />
-- <xi:include href="package-notes.xml" />
-- <xi:include href="overlays.xml" />
-- <xi:include href="coding-conventions.xml" />
-- <xi:include href="submitting-changes.xml" />
-- <xi:include href="reviewing-contributions.xml" />
-- <xi:include href="contributing.xml" />
-+ <part>
-+  <title>Using Nixpkgs</title>
-+  <xi:include href="configuration.xml" />
-+  <xi:include href="overlays.xml" />
-+  <xi:include href="functions.xml" />
-+ </part>
-+ <part>
-+  <title>Standard environment</title>
-+  <xi:include href="stdenv.xml" />
-+  <xi:include href="meta.xml" />
-+  <xi:include href="multiple-output.xml" />
-+  <xi:include href="cross-compilation.xml" />
-+  <xi:include href="platform-notes.xml" />
-+ </part>
-+ <part>
-+  <title>Languages, frameworks and packages</title>
-+  <xi:include href="languages-frameworks/index.xml" />
-+  <xi:include href="package-specific-user-notes.xml" />
-+  <xi:include href="package-notes.xml" />
-+ </part>
-+ <part>
-+  <title>Contributing to Nixpkgs</title>
-+  <xi:include href="quick-start.xml" />
-+  <xi:include href="coding-conventions.xml" />
-+  <xi:include href="submitting-changes.xml" />
-+  <xi:include href="reviewing-contributions.xml" />
-+  <xi:include href="contributing-to-documentation.xml" />
-+ </part>
- </book>
-diff --git a/doc/platform-notes.xml b/doc/platform-notes.xml
-index d8d7692fc9a7..5a266fdc0eea 100644
---- a/doc/platform-notes.xml
-+++ b/doc/platform-notes.xml
-@@ -1,6 +1,6 @@
- <chapter xmlns="http://docbook.org/ns/docbook"
-          xmlns:xlink="http://www.w3.org/1999/xlink"
--         xml:id="chap-platform-nodes">
-+         xml:id="chap-platform-notes">
-  <title>Platform Notes</title>
-  <section xml:id="sec-darwin">
-   <title>Darwin (macOS)</title>
-diff --git a/doc/reviewing-contributions.xml b/doc/reviewing-contributions.xml
-index 5a14684f9b1e..c6fb62567815 100644
---- a/doc/reviewing-contributions.xml
-+++ b/doc/reviewing-contributions.xml
-@@ -2,7 +2,7 @@
-         xmlns:xlink="http://www.w3.org/1999/xlink"
-         xmlns:xi="http://www.w3.org/2001/XInclude"
-         version="5.0"
--        xml:id="sec-reviewing-contributions">
-+        xml:id="chap-reviewing-contributions">
-  <title>Reviewing contributions</title>
-  <warning>
-   <para>
+@@ -23,7 +23,6 @@
+  <part>
+   <title>Languages, frameworks and packages</title>
+   <xi:include href="languages-frameworks/index.xml" />
+-  <xi:include href="package-specific-user-notes.xml" />
+   <xi:include href="package-notes.xml" />
+  </part>
+  <part>
+diff --git a/doc/package-notes.xml b/doc/package-notes.xml
+index 770b277cd909..84b7e232eab6 100644
+--- a/doc/package-notes.xml
++++ b/doc/package-notes.xml
+@@ -419,4 +419,355 @@ stdenv.mkDerivation {
+    </para>
+   </section>
+  </section>
++ <section xml:id="opengl">
++  <title>OpenGL</title>
++
++  <para>
++   Packages that use OpenGL have NixOS desktop as their primary target. The current solution for loading the GPU-specific drivers is based on <literal>libglvnd</literal> and looks for the driver implementation in <literal>LD_LIBRARY_PATH</literal>. If you are using a non-NixOS GNU/Linux/X11 desktop with free software video drivers, consider launching OpenGL-dependent programs from Nixpkgs with Nixpkgs versions of <literal>libglvnd</literal> and <literal>mesa_drivers</literal> in <literal>LD_LIBRARY_PATH</literal>. For proprietary video drivers you might have luck with also adding the corresponding video driver package.
++  </para>
++ </section>
++ <section xml:id="locales">
++  <title>Locales</title>
++
++  <para>
++   To allow simultaneous use of packages linked against different versions of <literal>glibc</literal> with different locale archive formats Nixpkgs patches <literal>glibc</literal> to rely on <literal>LOCALE_ARCHIVE</literal> environment variable.
++  </para>
++
++  <para>
++   On non-NixOS distributions this variable is obviously not set. This can cause regressions in language support or even crashes in some Nixpkgs-provided programs. The simplest way to mitigate this problem is exporting the <literal>LOCALE_ARCHIVE</literal> variable pointing to <literal>${glibcLocales}/lib/locale/locale-archive</literal>. The drawback (and the reason this is not the default) is the relatively large (a hundred MiB) size of the full set of locales. It is possible to build a custom set of locales by overriding parameters <literal>allLocales</literal> and <literal>locales</literal> of the package.
++  </para>
++ </section>
++ <section xml:id="sec-emacs">
++  <title>Emacs</title>
++
++  <section xml:id="sec-emacs-config">
++   <title>Configuring Emacs</title>
++
++   <para>
++    The Emacs package comes with some extra helpers to make it easier to configure. <varname>emacsWithPackages</varname> allows you to manage packages from ELPA. This means that you will not have to install that packages from within Emacs. For instance, if you wanted to use <literal>company</literal>, <literal>counsel</literal>, <literal>flycheck</literal>, <literal>ivy</literal>, <literal>magit</literal>, <literal>projectile</literal>, and <literal>use-package</literal> you could use this as a <filename>~/.config/nixpkgs/config.nix</filename> override:
++   </para>
++
++<screen>
++{
++  packageOverrides = pkgs: with pkgs; {
++    myEmacs = emacsWithPackages (epkgs: (with epkgs.melpaStablePackages; [
++      company
++      counsel
++      flycheck
++      ivy
++      magit
++      projectile
++      use-package
++    ]));
++  }
++}
++</screen>
++
++   <para>
++    You can install it like any other packages via <command>nix-env -iA myEmacs</command>. However, this will only install those packages. It will not <literal>configure</literal> them for us. To do this, we need to provide a configuration file. Luckily, it is possible to do this from within Nix! By modifying the above example, we can make Emacs load a custom config file. The key is to create a package that provide a <filename>default.el</filename> file in <filename>/share/emacs/site-start/</filename>. Emacs knows to load this file automatically when it starts.
++   </para>
++
++<screen>
++{
++  packageOverrides = pkgs: with pkgs; rec {
++    myEmacsConfig = writeText "default.el" ''
++;; initialize package
++
++(require 'package)
++(package-initialize 'noactivate)
++(eval-when-compile
++  (require 'use-package))
++
++;; load some packages
++
++(use-package company
++  :bind ("&lt;C-tab&gt;" . company-complete)
++  :diminish company-mode
++  :commands (company-mode global-company-mode)
++  :defer 1
++  :config
++  (global-company-mode))
++
++(use-package counsel
++  :commands (counsel-descbinds)
++  :bind (([remap execute-extended-command] . counsel-M-x)
++         ("C-x C-f" . counsel-find-file)
++         ("C-c g" . counsel-git)
++         ("C-c j" . counsel-git-grep)
++         ("C-c k" . counsel-ag)
++         ("C-x l" . counsel-locate)
++         ("M-y" . counsel-yank-pop)))
++
++(use-package flycheck
++  :defer 2
++  :config (global-flycheck-mode))
++
++(use-package ivy
++  :defer 1
++  :bind (("C-c C-r" . ivy-resume)
++         ("C-x C-b" . ivy-switch-buffer)
++         :map ivy-minibuffer-map
++         ("C-j" . ivy-call))
++  :diminish ivy-mode
++  :commands ivy-mode
++  :config
++  (ivy-mode 1))
++
++(use-package magit
++  :defer
++  :if (executable-find "git")
++  :bind (("C-x g" . magit-status)
++         ("C-x G" . magit-dispatch-popup))
++  :init
++  (setq magit-completing-read-function 'ivy-completing-read))
++
++(use-package projectile
++  :commands projectile-mode
++  :bind-keymap ("C-c p" . projectile-command-map)
++  :defer 5
++  :config
++  (projectile-global-mode))
++    '';
++    myEmacs = emacsWithPackages (epkgs: (with epkgs.melpaStablePackages; [
++      (runCommand "default.el" {} ''
++mkdir -p $out/share/emacs/site-lisp
++cp ${myEmacsConfig} $out/share/emacs/site-lisp/default.el
++'')
++      company
++      counsel
++      flycheck
++      ivy
++      magit
++      projectile
++      use-package
++    ]));
++  };
++}
++</screen>
++
++   <para>
++    This provides a fairly full Emacs start file. It will load in addition to the user's presonal config. You can always disable it by passing <command>-q</command> to the Emacs command.
++   </para>
++
++   <para>
++    Sometimes <varname>emacsWithPackages</varname> is not enough, as this package set has some priorities imposed on packages (with the lowest priority assigned to Melpa Unstable, and the highest for packages manually defined in <filename>pkgs/top-level/emacs-packages.nix</filename>). But you can't control this priorities when some package is installed as a dependency. You can override it on per-package-basis, providing all the required dependencies manually - but it's tedious and there is always a possibility that an unwanted dependency will sneak in through some other package. To completely override such a package you can use <varname>overrideScope'</varname>.
++   </para>
++
++<screen>
++overrides = self: super: rec {
++  haskell-mode = self.melpaPackages.haskell-mode;
++  ...
++};
++((emacsPackagesGen emacs).overrideScope' overrides).emacsWithPackages (p: with p; [
++  # here both these package will use haskell-mode of our own choice
++  ghc-mod
++  dante
++])
++</screen>
++  </section>
++ </section>
++ <section xml:id="dlib">
++  <title>DLib</title>
++
++  <para>
++   <link xlink:href="http://dlib.net/">DLib</link> is a modern, C++-based toolkit which provides several machine learning algorithms.
++  </para>
++
++  <section xml:id="compiling-without-avx-support">
++   <title>Compiling without AVX support</title>
++
++   <para>
++    Especially older CPUs don't support <link xlink:href="https://en.wikipedia.org/wiki/Advanced_Vector_Extensions">AVX</link> (<abbrev>Advanced Vector Extensions</abbrev>) instructions that are used by DLib to optimize their algorithms.
++   </para>
++
++   <para>
++    On the affected hardware errors like <literal>Illegal instruction</literal> will occur. In those cases AVX support needs to be disabled:
++<programlisting>self: super: {
++  dlib = super.dlib.override { avxSupport = false; };
++}</programlisting>
++   </para>
++  </section>
++ </section>
++ <section xml:id="unfree-software">
++  <title>Unfree software</title>
++
++  <para>
++   All users of Nixpkgs are free software users, and many users (and developers) of Nixpkgs want to limit and tightly control their exposure to unfree software. At the same time, many users need (or want) to run some specific pieces of proprietary software. Nixpkgs includes some expressions for unfree software packages. By default unfree software cannot be installed and doesn’t show up in searches. To allow installing unfree software in a single Nix invocation one can export <literal>NIXPKGS_ALLOW_UNFREE=1</literal>. For a persistent solution, users can set <literal>allowUnfree</literal> in the Nixpkgs configuration.
++  </para>
++
++  <para>
++   Fine-grained control is possible by defining <literal>allowUnfreePredicate</literal> function in config; it takes the <literal>mkDerivation</literal> parameter attrset and returns <literal>true</literal> for unfree packages that should be allowed.
++  </para>
++ </section>
++ <section xml:id="sec-steam">
++  <title>Steam</title>
++
++  <section xml:id="sec-steam-nix">
++   <title>Steam in Nix</title>
++
++   <para>
++    Steam is distributed as a <filename>.deb</filename> file, for now only as an i686 package (the amd64 package only has documentation). When unpacked, it has a script called <filename>steam</filename> that in Ubuntu (their target distro) would go to <filename>/usr/bin </filename>. When run for the first time, this script copies some files to the user's home, which include another script that is the ultimate responsible for launching the steam binary, which is also in $HOME.
++   </para>
++
++   <para>
++    Nix problems and constraints:
++    <itemizedlist>
++     <listitem>
++      <para>
++       We don't have <filename>/bin/bash</filename> and many scripts point there. Similarly for <filename>/usr/bin/python</filename> .
++      </para>
++     </listitem>
++     <listitem>
++      <para>
++       We don't have the dynamic loader in <filename>/lib </filename>.
++      </para>
++     </listitem>
++     <listitem>
++      <para>
++       The <filename>steam.sh</filename> script in $HOME can not be patched, as it is checked and rewritten by steam.
++      </para>
++     </listitem>
++     <listitem>
++      <para>
++       The steam binary cannot be patched, it's also checked.
++      </para>
++     </listitem>
++    </itemizedlist>
++   </para>
++
++   <para>
++    The current approach to deploy Steam in NixOS is composing a FHS-compatible chroot environment, as documented <link xlink:href="http://sandervanderburg.blogspot.nl/2013/09/composing-fhs-compatible-chroot.html">here</link>. This allows us to have binaries in the expected paths without disrupting the system, and to avoid patching them to work in a non FHS environment.
++   </para>
++  </section>
++
++  <section xml:id="sec-steam-play">
++   <title>How to play</title>
++
++   <para>
++    For 64-bit systems it's important to have
++<programlisting>hardware.opengl.driSupport32Bit = true;</programlisting>
++    in your <filename>/etc/nixos/configuration.nix</filename>. You'll also need
++<programlisting>hardware.pulseaudio.support32Bit = true;</programlisting>
++    if you are using PulseAudio - this will enable 32bit ALSA apps integration. To use the Steam controller or other Steam supported controllers such as the DualShock 4 or Nintendo Switch Pro, you need to add
++<programlisting>hardware.steam-hardware.enable = true;</programlisting>
++    to your configuration.
++   </para>
++  </section>
++
++  <section xml:id="sec-steam-troub">
++   <title>Troubleshooting</title>
++
++   <para>
++    <variablelist>
++     <varlistentry>
++      <term>
++       Steam fails to start. What do I do?
++      </term>
++      <listitem>
++       <para>
++        Try to run
++<programlisting>strace steam</programlisting>
++        to see what is causing steam to fail.
++       </para>
++      </listitem>
++     </varlistentry>
++     <varlistentry>
++      <term>
++       Using the FOSS Radeon or nouveau (nvidia) drivers
++      </term>
++      <listitem>
++       <itemizedlist>
++        <listitem>
++         <para>
++          The <literal>newStdcpp</literal> parameter was removed since NixOS 17.09 and should not be needed anymore.
++         </para>
++        </listitem>
++        <listitem>
++         <para>
++          Steam ships statically linked with a version of libcrypto that conflics with the one dynamically loaded by radeonsi_dri.so. If you get the error
++<programlisting>steam.sh: line 713: 7842 Segmentation fault (core dumped)</programlisting>
++          have a look at <link xlink:href="https://github.com/NixOS/nixpkgs/pull/20269">this pull request</link>.
++         </para>
++        </listitem>
++       </itemizedlist>
++      </listitem>
++     </varlistentry>
++     <varlistentry>
++      <term>
++       Java
++      </term>
++      <listitem>
++       <orderedlist>
++        <listitem>
++         <para>
++          There is no java in steam chrootenv by default. If you get a message like
++<programlisting>/home/foo/.local/share/Steam/SteamApps/common/towns/towns.sh: line 1: java: command not found</programlisting>
++          You need to add
++<programlisting> steam.override { withJava = true; };</programlisting>
++          to your configuration.
++         </para>
++        </listitem>
++       </orderedlist>
++      </listitem>
++     </varlistentry>
++    </variablelist>
++   </para>
++  </section>
++
++  <section xml:id="sec-steam-run">
++   <title>steam-run</title>
++
++   <para>
++    The FHS-compatible chroot used for steam can also be used to run other linux games that expect a FHS environment. To do it, add
++<programlisting>pkgs.(steam.override {
++          nativeOnly = true;
++          newStdcpp = true;
++        }).run</programlisting>
++    to your configuration, rebuild, and run the game with
++<programlisting>steam-run ./foo</programlisting>
++   </para>
++  </section>
++ </section>
++ <section xml:id="sec-citrix">
++  <title>Citrix Receiver &amp; Citrix Workspace App</title>
++
++  <para>
++   <note>
++    <para>
++     Please note that the <literal>citrix_receiver</literal> package has been deprecated since its development was <link xlink:href="https://docs.citrix.com/en-us/citrix-workspace-app.html">discontinued by upstream</link> and has been replaced by <link xlink:href="https://www.citrix.com/products/workspace-app/">the citrix workspace app</link>.
++    </para>
++   </note>
++   <link xlink:href="https://www.citrix.com/products/receiver/">Citrix Receiver</link> and <link xlink:href="https://www.citrix.com/products/workspace-app/">Citrix Workspace App</link> are a remote desktop viewers which provide access to <link xlink:href="https://www.citrix.com/products/xenapp-xendesktop/">XenDesktop</link> installations.
++  </para>
++
++  <section xml:id="sec-citrix-base">
++   <title>Basic usage</title>
++
++   <para>
++    The tarball archive needs to be downloaded manually as the license agreements of the vendor for <link xlink:href="https://www.citrix.com/downloads/citrix-receiver/">Citrix Receiver</link> or <link xlink:href="https://www.citrix.de/downloads/workspace-app/linux/workspace-app-for-linux-latest.html">Citrix Workspace</link> need to be accepted first. Then run <command>nix-prefetch-url file://$PWD/linuxx64-$version.tar.gz</command>. With the archive available in the store the package can be built and installed with Nix.
++   </para>
++
++   <warning>
++    <title>Caution with <command>nix-shell</command> installs</title>
++    <para>
++     It's recommended to install <literal>Citrix Receiver</literal> and/or <literal>Citrix Workspace</literal> using <literal>nix-env -i</literal> or globally to ensure that the <literal>.desktop</literal> files are installed properly into <literal>$XDG_CONFIG_DIRS</literal>. Otherwise it won't be possible to open <literal>.ica</literal> files automatically from the browser to start a Citrix connection.
++    </para>
++   </warning>
++  </section>
++
++  <section xml:id="sec-citrix-custom-certs">
++   <title>Custom certificates</title>
++
++   <para>
++    The <literal>Citrix Workspace App</literal> in <literal>nixpkgs</literal> trust several certificates <link xlink:href="https://curl.haxx.se/docs/caextract.html">from the Mozilla database</link> by default. However several companies using Citrix might require their own corporate certificate. On distros with imperative packaging these certs can be stored easily in <link xlink:href="https://developer-docs.citrix.com/projects/receiver-for-linux-command-reference/en/13.7/"><literal>$ICAROOT</literal></link>, however this directory is a store path in <literal>nixpkgs</literal>. In order to work around this issue the package provides a simple mechanism to add custom certificates without rebuilding the entire package using <literal>symlinkJoin</literal>:
++<programlisting>
++<![CDATA[with import <nixpkgs> { config.allowUnfree = true; };
++let extraCerts = [ ./custom-cert-1.pem ./custom-cert-2.pem /* ... */ ]; in
++citrix_workspace.override {
++  inherit extraCerts;
++}]]>
++</programlisting>
++   </para>
++  </section>
++ </section>
+ </chapter>
+diff --git a/doc/package-specific-user-notes.xml b/doc/package-specific-user-notes.xml
+deleted file mode 100644
+index a3ee42dc7fa0..000000000000
+--- a/doc/package-specific-user-notes.xml
++++ /dev/null
+@@ -1,357 +0,0 @@
+-<chapter xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="package-specific-user-notes">
+- <title>Package-specific usage notes</title>
+- <para>
+-  These chapters includes some notes that apply to specific packages and should answer some of the frequently asked questions related to Nixpkgs use. Some useful information related to package use can be found in <link linkend="chap-package-notes">package-specific development notes</link>.
+- </para>
+- <section xml:id="opengl">
+-  <title>OpenGL</title>
+-
+-  <para>
+-   Packages that use OpenGL have NixOS desktop as their primary target. The current solution for loading the GPU-specific drivers is based on <literal>libglvnd</literal> and looks for the driver implementation in <literal>LD_LIBRARY_PATH</literal>. If you are using a non-NixOS GNU/Linux/X11 desktop with free software video drivers, consider launching OpenGL-dependent programs from Nixpkgs with Nixpkgs versions of <literal>libglvnd</literal> and <literal>mesa_drivers</literal> in <literal>LD_LIBRARY_PATH</literal>. For proprietary video drivers you might have luck with also adding the corresponding video driver package.
+-  </para>
+- </section>
+- <section xml:id="locales">
+-  <title>Locales</title>
+-
+-  <para>
+-   To allow simultaneous use of packages linked against different versions of <literal>glibc</literal> with different locale archive formats Nixpkgs patches <literal>glibc</literal> to rely on <literal>LOCALE_ARCHIVE</literal> environment variable.
+-  </para>
+-
+-  <para>
+-   On non-NixOS distributions this variable is obviously not set. This can cause regressions in language support or even crashes in some Nixpkgs-provided programs. The simplest way to mitigate this problem is exporting the <literal>LOCALE_ARCHIVE</literal> variable pointing to <literal>${glibcLocales}/lib/locale/locale-archive</literal>. The drawback (and the reason this is not the default) is the relatively large (a hundred MiB) size of the full set of locales. It is possible to build a custom set of locales by overriding parameters <literal>allLocales</literal> and <literal>locales</literal> of the package.
+-  </para>
+- </section>
+- <section xml:id="sec-emacs">
+-  <title>Emacs</title>
+-
+-  <section xml:id="sec-emacs-config">
+-   <title>Configuring Emacs</title>
+-
+-   <para>
+-    The Emacs package comes with some extra helpers to make it easier to configure. <varname>emacsWithPackages</varname> allows you to manage packages from ELPA. This means that you will not have to install that packages from within Emacs. For instance, if you wanted to use <literal>company</literal>, <literal>counsel</literal>, <literal>flycheck</literal>, <literal>ivy</literal>, <literal>magit</literal>, <literal>projectile</literal>, and <literal>use-package</literal> you could use this as a <filename>~/.config/nixpkgs/config.nix</filename> override:
+-   </para>
+-
+-<screen>
+-{
+-  packageOverrides = pkgs: with pkgs; {
+-    myEmacs = emacsWithPackages (epkgs: (with epkgs.melpaStablePackages; [
+-      company
+-      counsel
+-      flycheck
+-      ivy
+-      magit
+-      projectile
+-      use-package
+-    ]));
+-  }
+-}
+-</screen>
+-
+-   <para>
+-    You can install it like any other packages via <command>nix-env -iA myEmacs</command>. However, this will only install those packages. It will not <literal>configure</literal> them for us. To do this, we need to provide a configuration file. Luckily, it is possible to do this from within Nix! By modifying the above example, we can make Emacs load a custom config file. The key is to create a package that provide a <filename>default.el</filename> file in <filename>/share/emacs/site-start/</filename>. Emacs knows to load this file automatically when it starts.
+-   </para>
+-
+-<screen>
+-{
+-  packageOverrides = pkgs: with pkgs; rec {
+-    myEmacsConfig = writeText "default.el" ''
+-;; initialize package
+-
+-(require 'package)
+-(package-initialize 'noactivate)
+-(eval-when-compile
+-  (require 'use-package))
+-
+-;; load some packages
+-
+-(use-package company
+-  :bind ("&lt;C-tab&gt;" . company-complete)
+-  :diminish company-mode
+-  :commands (company-mode global-company-mode)
+-  :defer 1
+-  :config
+-  (global-company-mode))
+-
+-(use-package counsel
+-  :commands (counsel-descbinds)
+-  :bind (([remap execute-extended-command] . counsel-M-x)
+-         ("C-x C-f" . counsel-find-file)
+-         ("C-c g" . counsel-git)
+-         ("C-c j" . counsel-git-grep)
+-         ("C-c k" . counsel-ag)
+-         ("C-x l" . counsel-locate)
+-         ("M-y" . counsel-yank-pop)))
+-
+-(use-package flycheck
+-  :defer 2
+-  :config (global-flycheck-mode))
+-
+-(use-package ivy
+-  :defer 1
+-  :bind (("C-c C-r" . ivy-resume)
+-         ("C-x C-b" . ivy-switch-buffer)
+-         :map ivy-minibuffer-map
+-         ("C-j" . ivy-call))
+-  :diminish ivy-mode
+-  :commands ivy-mode
+-  :config
+-  (ivy-mode 1))
+-
+-(use-package magit
+-  :defer
+-  :if (executable-find "git")
+-  :bind (("C-x g" . magit-status)
+-         ("C-x G" . magit-dispatch-popup))
+-  :init
+-  (setq magit-completing-read-function 'ivy-completing-read))
+-
+-(use-package projectile
+-  :commands projectile-mode
+-  :bind-keymap ("C-c p" . projectile-command-map)
+-  :defer 5
+-  :config
+-  (projectile-global-mode))
+-    '';
+-    myEmacs = emacsWithPackages (epkgs: (with epkgs.melpaStablePackages; [
+-      (runCommand "default.el" {} ''
+-mkdir -p $out/share/emacs/site-lisp
+-cp ${myEmacsConfig} $out/share/emacs/site-lisp/default.el
+-'')
+-      company
+-      counsel
+-      flycheck
+-      ivy
+-      magit
+-      projectile
+-      use-package
+-    ]));
+-  };
+-}
+-</screen>
+-
+-   <para>
+-    This provides a fairly full Emacs start file. It will load in addition to the user's presonal config. You can always disable it by passing <command>-q</command> to the Emacs command.
+-   </para>
+-
+-   <para>
+-    Sometimes <varname>emacsWithPackages</varname> is not enough, as this package set has some priorities imposed on packages (with the lowest priority assigned to Melpa Unstable, and the highest for packages manually defined in <filename>pkgs/top-level/emacs-packages.nix</filename>). But you can't control this priorities when some package is installed as a dependency. You can override it on per-package-basis, providing all the required dependencies manually - but it's tedious and there is always a possibility that an unwanted dependency will sneak in through some other package. To completely override such a package you can use <varname>overrideScope'</varname>.
+-   </para>
+-
+-<screen>
+-overrides = self: super: rec {
+-  haskell-mode = self.melpaPackages.haskell-mode;
+-  ...
+-};
+-((emacsPackagesGen emacs).overrideScope' overrides).emacsWithPackages (p: with p; [
+-  # here both these package will use haskell-mode of our own choice
+-  ghc-mod
+-  dante
+-])
+-</screen>
+-  </section>
+- </section>
+- <section xml:id="dlib">
+-  <title>DLib</title>
+-
+-  <para>
+-   <link xlink:href="http://dlib.net/">DLib</link> is a modern, C++-based toolkit which provides several machine learning algorithms.
+-  </para>
+-
+-  <section xml:id="compiling-without-avx-support">
+-   <title>Compiling without AVX support</title>
+-
+-   <para>
+-    Especially older CPUs don't support <link xlink:href="https://en.wikipedia.org/wiki/Advanced_Vector_Extensions">AVX</link> (<abbrev>Advanced Vector Extensions</abbrev>) instructions that are used by DLib to optimize their algorithms.
+-   </para>
+-
+-   <para>
+-    On the affected hardware errors like <literal>Illegal instruction</literal> will occur. In those cases AVX support needs to be disabled:
+-<programlisting>self: super: {
+-  dlib = super.dlib.override { avxSupport = false; };
+-}</programlisting>
+-   </para>
+-  </section>
+- </section>
+- <section xml:id="unfree-software">
+-  <title>Unfree software</title>
+-
+-  <para>
+-   All users of Nixpkgs are free software users, and many users (and developers) of Nixpkgs want to limit and tightly control their exposure to unfree software. At the same time, many users need (or want) to run some specific pieces of proprietary software. Nixpkgs includes some expressions for unfree software packages. By default unfree software cannot be installed and doesn’t show up in searches. To allow installing unfree software in a single Nix invocation one can export <literal>NIXPKGS_ALLOW_UNFREE=1</literal>. For a persistent solution, users can set <literal>allowUnfree</literal> in the Nixpkgs configuration.
+-  </para>
+-
+-  <para>
+-   Fine-grained control is possible by defining <literal>allowUnfreePredicate</literal> function in config; it takes the <literal>mkDerivation</literal> parameter attrset and returns <literal>true</literal> for unfree packages that should be allowed.
+-  </para>
+- </section>
+- <section xml:id="sec-steam">
+-  <title>Steam</title>
+-
+-  <section xml:id="sec-steam-nix">
+-   <title>Steam in Nix</title>
+-
+-   <para>
+-    Steam is distributed as a <filename>.deb</filename> file, for now only as an i686 package (the amd64 package only has documentation). When unpacked, it has a script called <filename>steam</filename> that in Ubuntu (their target distro) would go to <filename>/usr/bin </filename>. When run for the first time, this script copies some files to the user's home, which include another script that is the ultimate responsible for launching the steam binary, which is also in $HOME.
+-   </para>
+-
+-   <para>
+-    Nix problems and constraints:
+-    <itemizedlist>
+-     <listitem>
+-      <para>
+-       We don't have <filename>/bin/bash</filename> and many scripts point there. Similarly for <filename>/usr/bin/python</filename> .
+-      </para>
+-     </listitem>
+-     <listitem>
+-      <para>
+-       We don't have the dynamic loader in <filename>/lib </filename>.
+-      </para>
+-     </listitem>
+-     <listitem>
+-      <para>
+-       The <filename>steam.sh</filename> script in $HOME can not be patched, as it is checked and rewritten by steam.
+-      </para>
+-     </listitem>
+-     <listitem>
+-      <para>
+-       The steam binary cannot be patched, it's also checked.
+-      </para>
+-     </listitem>
+-    </itemizedlist>
+-   </para>
+-
+-   <para>
+-    The current approach to deploy Steam in NixOS is composing a FHS-compatible chroot environment, as documented <link xlink:href="http://sandervanderburg.blogspot.nl/2013/09/composing-fhs-compatible-chroot.html">here</link>. This allows us to have binaries in the expected paths without disrupting the system, and to avoid patching them to work in a non FHS environment.
+-   </para>
+-  </section>
+-
+-  <section xml:id="sec-steam-play">
+-   <title>How to play</title>
+-
+-   <para>
+-    For 64-bit systems it's important to have
+-<programlisting>hardware.opengl.driSupport32Bit = true;</programlisting>
+-    in your <filename>/etc/nixos/configuration.nix</filename>. You'll also need
+-<programlisting>hardware.pulseaudio.support32Bit = true;</programlisting>
+-    if you are using PulseAudio - this will enable 32bit ALSA apps integration. To use the Steam controller or other Steam supported controllers such as the DualShock 4 or Nintendo Switch Pro, you need to add
+-<programlisting>hardware.steam-hardware.enable = true;</programlisting>
+-    to your configuration.
+-   </para>
+-  </section>
+-
+-  <section xml:id="sec-steam-troub">
+-   <title>Troubleshooting</title>
+-
+-   <para>
+-    <variablelist>
+-     <varlistentry>
+-      <term>
+-       Steam fails to start. What do I do?
+-      </term>
+-      <listitem>
+-       <para>
+-        Try to run
+-<programlisting>strace steam</programlisting>
+-        to see what is causing steam to fail.
+-       </para>
+-      </listitem>
+-     </varlistentry>
+-     <varlistentry>
+-      <term>
+-       Using the FOSS Radeon or nouveau (nvidia) drivers
+-      </term>
+-      <listitem>
+-       <itemizedlist>
+-        <listitem>
+-         <para>
+-          The <literal>newStdcpp</literal> parameter was removed since NixOS 17.09 and should not be needed anymore.
+-         </para>
+-        </listitem>
+-        <listitem>
+-         <para>
+-          Steam ships statically linked with a version of libcrypto that conflics with the one dynamically loaded by radeonsi_dri.so. If you get the error
+-<programlisting>steam.sh: line 713: 7842 Segmentation fault (core dumped)</programlisting>
+-          have a look at <link xlink:href="https://github.com/NixOS/nixpkgs/pull/20269">this pull request</link>.
+-         </para>
+-        </listitem>
+-       </itemizedlist>
+-      </listitem>
+-     </varlistentry>
+-     <varlistentry>
+-      <term>
+-       Java
+-      </term>
+-      <listitem>
+-       <orderedlist>
+-        <listitem>
+-         <para>
+-          There is no java in steam chrootenv by default. If you get a message like
+-<programlisting>/home/foo/.local/share/Steam/SteamApps/common/towns/towns.sh: line 1: java: command not found</programlisting>
+-          You need to add
+-<programlisting> steam.override { withJava = true; };</programlisting>
+-          to your configuration.
+-         </para>
+-        </listitem>
+-       </orderedlist>
+-      </listitem>
+-     </varlistentry>
+-    </variablelist>
+-   </para>
+-  </section>
+-
+-  <section xml:id="sec-steam-run">
+-   <title>steam-run</title>
+-
+-   <para>
+-    The FHS-compatible chroot used for steam can also be used to run other linux games that expect a FHS environment. To do it, add
+-<programlisting>pkgs.(steam.override {
+-          nativeOnly = true;
+-          newStdcpp = true;
+-        }).run</programlisting>
+-    to your configuration, rebuild, and run the game with
+-<programlisting>steam-run ./foo</programlisting>
+-   </para>
+-  </section>
+- </section>
+- <section xml:id="sec-citrix">
+-  <title>Citrix Receiver &amp; Citrix Workspace App</title>
+-
+-  <para>
+-   <note>
+-    <para>
+-     Please note that the <literal>citrix_receiver</literal> package has been deprecated since its development was <link xlink:href="https://docs.citrix.com/en-us/citrix-workspace-app.html">discontinued by upstream</link> and has been replaced by <link xlink:href="https://www.citrix.com/products/workspace-app/">the citrix workspace app</link>.
+-    </para>
+-   </note>
+-   <link xlink:href="https://www.citrix.com/products/receiver/">Citrix Receiver</link> and <link xlink:href="https://www.citrix.com/products/workspace-app/">Citrix Workspace App</link> are a remote desktop viewers which provide access to <link xlink:href="https://www.citrix.com/products/xenapp-xendesktop/">XenDesktop</link> installations.
+-  </para>
+-
+-  <section xml:id="sec-citrix-base">
+-   <title>Basic usage</title>
+-
+-   <para>
+-    The tarball archive needs to be downloaded manually as the license agreements of the vendor for <link xlink:href="https://www.citrix.com/downloads/citrix-receiver/">Citrix Receiver</link> or <link xlink:href="https://www.citrix.de/downloads/workspace-app/linux/workspace-app-for-linux-latest.html">Citrix Workspace</link> need to be accepted first. Then run <command>nix-prefetch-url file://$PWD/linuxx64-$version.tar.gz</command>. With the archive available in the store the package can be built and installed with Nix.
+-   </para>
+-
+-   <warning>
+-    <title>Caution with <command>nix-shell</command> installs</title>
+-    <para>
+-     It's recommended to install <literal>Citrix Receiver</literal> and/or <literal>Citrix Workspace</literal> using <literal>nix-env -i</literal> or globally to ensure that the <literal>.desktop</literal> files are installed properly into <literal>$XDG_CONFIG_DIRS</literal>. Otherwise it won't be possible to open <literal>.ica</literal> files automatically from the browser to start a Citrix connection.
+-    </para>
+-   </warning>
+-  </section>
+-
+-  <section xml:id="sec-citrix-custom-certs">
+-   <title>Custom certificates</title>
+-
+-   <para>
+-    The <literal>Citrix Workspace App</literal> in <literal>nixpkgs</literal> trust several certificates <link xlink:href="https://curl.haxx.se/docs/caextract.html">from the Mozilla database</link> by default. However several companies using Citrix might require their own corporate certificate. On distros with imperative packaging these certs can be stored easily in <link xlink:href="https://developer-docs.citrix.com/projects/receiver-for-linux-command-reference/en/13.7/"><literal>$ICAROOT</literal></link>, however this directory is a store path in <literal>nixpkgs</literal>. In order to work around this issue the package provides a simple mechanism to add custom certificates without rebuilding the entire package using <literal>symlinkJoin</literal>:
+-<programlisting>
+-<![CDATA[with import <nixpkgs> { config.allowUnfree = true; };
+-let extraCerts = [ ./custom-cert-1.pem ./custom-cert-2.pem /* ... */ ]; in
+-citrix_workspace.override {
+-  inherit extraCerts;
+-}]]>
+-</programlisting>
+-   </para>
+-  </section>
+- </section>
+-</chapter>
