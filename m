@@ -1,27 +1,17 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixosTests.gnome3-flashback: init
-Date: Sun, 20 Oct 2019 23:22:50 +0000
-Message-ID: <71212.rc336804246@nixpkgs.nixlore.dev>
-In-Reply-To: <71212.rc336733684@nixpkgs.nixlore.dev>
-References: <71212@nixpkgs.nixlore.dev> <71212.rc336733684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] plasma-5: 5.16.5 -> 5.17.0
+Date: Sun, 20 Oct 2019 23:30:52 +0000
+Message-ID: <71232.c544304011@nixpkgs.nixlore.dev>
+In-Reply-To: <71232@nixpkgs.nixlore.dev>
+References: <71232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71212#discussion_r336804246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71232#issuecomment-544304011
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/gnome3/flashback.nix b/nixos/tests/gnome3/flashback.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +let
-> +
-> +  baseConfig = {
-> +    imports = [ ../common/user-account.nix ];
-> +
-> +    services.xserver.enable = true;
-> +
-> +    services.xserver.displayManager.gdm.enable = false;
+I've actually noticed plasma's startuptime regress since using qt wrappers, not sure how that produces an overhead, but if you look at any of the screenshots of the vm tests it rarely draws the desktop upon completion. Not sure if a C++ startup script would assist in that regard.
 
-Yeah, I wasn't sure why I was seeing `error: unable to open display ":0.0"` when using `xwininfo`. Only thing I thought of was it using wayland? But it was explicitly disabled.
+@ttuegel, right it's essentially a rewrite. So the C++ files should probably be substituted with rewritten one's during the build, if that's the route chosen.
