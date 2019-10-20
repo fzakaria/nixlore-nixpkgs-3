@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] git-my: init at 1.1.2
-Date: Sun, 20 Oct 2019 18:28:35 +0000
-Message-ID: <71378.rc336790498@nixpkgs.nixlore.dev>
-In-Reply-To: <71378.patch.ddb272bf1d73@nixpkgs.nixlore.dev>
-References: <71378@nixpkgs.nixlore.dev> <71378.patch.ddb272bf1d73@nixpkgs.nixlore.dev>
+Date: Sun, 20 Oct 2019 18:30:04 +0000
+Message-ID: <71378.rc336790571@nixpkgs.nixlore.dev>
+In-Reply-To: <71378.rc336790498@nixpkgs.nixlore.dev>
+References: <71378@nixpkgs.nixlore.dev> <71378.rc336790498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71378#discussion_r336790498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71378#discussion_r336790571
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = https://github.com/davidosomething/git-my;
 > +    license = lib.licenses.free;
 
-```suggestion
-    license = licenses.free;
-```
+added an issue for him to add a proper license https://github.com/davidosomething/git-my/issues/3
