@@ -1,13 +1,13 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kustomize: 3.1.0 -> 3.3.1
 Date: Sun, 20 Oct 2019 19:56:31 +0000
-Message-ID: <71453.rc336794266@nixpkgs.nixlore.dev>
-In-Reply-To: <71453.rc336794073@nixpkgs.nixlore.dev>
-References: <71453@nixpkgs.nixlore.dev> <71453.rc336794073@nixpkgs.nixlore.dev>
+Message-ID: <71453.rc336794269@nixpkgs.nixlore.dev>
+In-Reply-To: <71453.rc336792964@nixpkgs.nixlore.dev>
+References: <71453@nixpkgs.nixlore.dev> <71453.rc336792964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71453#discussion_r336794266
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71453#discussion_r336794269
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,18 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/tools/kustomize/default.nix b/pkgs/development/tools/kustomize/default.nix
 > @@ -1,29 +1,29 @@
 > [...]
-> -  '';
-> +  # they changed how the version is injected, not sure how to bump the version
-> +  #buildFlagsArray = let t = "sigs.k8s.io/kustomize/v3/pkg/commands/misc"; in ''
-> +  #  -ldflags=
-> +  #    -s -X sigs.k8s.io/kustomize/kustomize/v3/internal/commands.version=${version}
-> +  #       -X ${t}.gitCommit=${rev}
-> +  #       -X ${t}.buildDate=unknown
-> +  #'';
+>      repo = pname;
+>      owner = "kubernetes-sigs";
+>    };
+>  
+> -  modSha256 = "0w8sp73pmj2wqrg7x7z8diglyfq6c6gn9mmck0k1gk90nv7s8rf1";
+> +  sourceRoot = "source/kustomize";
+> +
+> +  modSha256 = "0yypvhc4ain2zf1zc0g2jk2rng3c7js2nn31rf358s46r2q5f31g";
 
-still wrong though:
-```
-[12:55:59] jon@jon-desktop /home/jon/projects/nixpkgs (bump-kustomize)
-$ ./result/bin/kustomize version
-Version: {Version:unknown GitCommit:$Format:%H$ BuildDate:1970-01-01T00:00:00Z GoOs:linux GoArch:amd64}
-```
+I'm honesly not really sure. I have not enough go on nix experience. I'm not the biggest fan of golang myself :speak_no_evil: I'm just trying to repay you for reviews on my PRs :heart:  in a role of rubber :duck:
