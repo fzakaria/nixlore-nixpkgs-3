@@ -1,40 +1,27 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpPackages.phpstan: 0.11.16 -> 0.11.19
-Date: Sun, 20 Oct 2019 20:07:38 +0000
-Message-ID: <71465.patch.e9de202d1486@nixpkgs.nixlore.dev>
-In-Reply-To: <71465@nixpkgs.nixlore.dev>
-References: <71465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waon: init at 0.11
+Date: Sun, 20 Oct 2019 20:08:54 +0000
+Message-ID: <71462.rc336794876@nixpkgs.nixlore.dev>
+In-Reply-To: <71462.rc336794047@nixpkgs.nixlore.dev>
+References: <71462@nixpkgs.nixlore.dev> <71462.rc336794047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71465/commits/e9de202d14866f944a56dfbbd2b3dbfd1dda8aeb
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71462#discussion_r336794876
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/phpstan/phpstan/releases/tag/0.11.17
-Changelog: https://github.com/phpstan/phpstan/releases/tag/0.11.18
-Changelog: https://github.com/phpstan/phpstan/releases/tag/0.11.19
----
- pkgs/top-level/php-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/audio/waon/default.nix b/pkgs/applications/audio/waon/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    install -Dt $out/bin waon pv gwaon
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "A Wave-to-Notes transcriber";
+> +    homepage = https://kichiki.github.io/WaoN/;
 
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index e106c6a05f66..357a2bc5a45b 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -392,12 +392,12 @@ let
-   };
- 
-   phpstan = mkDerivation rec {
--    version = "0.11.16";
-+    version = "0.11.19";
-     pname = "phpstan";
- 
-     src = pkgs.fetchurl {
-       url = "https://github.com/phpstan/phpstan/releases/download/${version}/phpstan.phar";
--      sha256 = "0c2417kwkj3nf1zya1flw7g1mz0dwhh27hjs3wz04b0kgnv4syzs";
-+      sha256 = "0b04d2x07vipx1850v3d2hga3s6ssv7g21x58dhcjrg35i1bvq71";
-     };
- 
-     phases = [ "installPhase" ];
+We don't have a style guide requirement for this, and I'm yet to see anyone calling for deprecation of this syntax. At most, I'd drop the trailing slash for style reasons.
