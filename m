@@ -1,15 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Deprecate types.loaOf
-Date: Thu, 17 Oct 2019 07:12:54 +0000
-Message-ID: <63103.c543039767@nixpkgs.nixlore.dev>
-In-Reply-To: <63103@nixpkgs.nixlore.dev>
-References: <63103@nixpkgs.nixlore.dev>
+Subject: Re: Python: handle circular test dependencies
+Date: Sun, 20 Oct 2019 18:26:28 +0000
+Message-ID: <63168.c544278390@nixpkgs.nixlore.dev>
+In-Reply-To: <63168@nixpkgs.nixlore.dev>
+References: <63168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63103#issuecomment-543039767
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63168#issuecomment-544278390
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse Yes, basically that.
+@FRidh bump
+
+I've seen the `otherpackage.overrideAttrs(oldAttrs: { doCheck = false; });` hack, but is there another solution to this?
