@@ -1,27 +1,20 @@
-From: "bb010g" <bb010g@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jq: build from Git tag (instead of dist tarball)
-Date: Sun, 20 Oct 2019 23:41:51 +0000
-Message-ID: <71375.rc336805218@nixpkgs.nixlore.dev>
-In-Reply-To: <71375.rc336724389@nixpkgs.nixlore.dev>
-References: <71375@nixpkgs.nixlore.dev> <71375.rc336724389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkmanager: remove networking.networkmanager.dynamicHosts
+Date: Sun, 20 Oct 2019 23:43:10 +0000
+Message-ID: <71337.r304287920@nixpkgs.nixlore.dev>
+In-Reply-To: <71337@nixpkgs.nixlore.dev>
+References: <71337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71375#discussion_r336805218
-X-GitHub-Login: bb010g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71337#pullrequestreview-304287920
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/jq/default.nix b/pkgs/development/tools/jq/default.nix
-> @@ -1,27 +1,83 @@
-> [...]
-> +{ stdenv, buildPackages, fetchFromGitHub
-> +, oniguruma
-> +# installCheck inputs
-> +, bundlerApp ? null
-> +# features
-> +, enableAsan ? false
-> +, enableUbsan ? false
-> +, enableValgrindChecks ? true
+Approved.
 
-Dropping `enableAsan` and `enableUbsan` sounds good. I'd still be for keeping `enableValgrindChecks` despite the bit of added complexity due to the speedup when debugging the derivation?
+Fine with me :+1: 
+I believe you supported your claim particularly well, the initial change could have used a PR. Changes to networkmanager in NixOS should have lots of review.
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
