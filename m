@@ -1,40 +1,36 @@
-From: "ash lea" <ashlea@protonmail.com>
+From: "DzmitrySudnik" <DzmitrySudnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] gmrender-resurrect: fix version number format for nix
-Date: Sun, 20 Oct 2019 22:14:38 +0000
-Message-ID: <71474.patch.4c17cccf8880@nixpkgs.nixlore.dev>
-In-Reply-To: <71474@nixpkgs.nixlore.dev>
-References: <71474@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hadoop: do not trigger cmake hook for maven deps derivation
+Date: Sun, 20 Oct 2019 22:15:59 +0000
+Message-ID: <71475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71474/commits/4c17cccf88806986cf6c9701afe15cad55879661
-X-GitHub-Login: ashkitten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71475
+X-GitHub-Login: DzmitrySudnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/gmrender-resurrect/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Without it nix fails to build hadoop package from scratch (if not using any caches) with an error "CMake Error: The source directory "/build/hadoop-2.7.7-src" does not appear to contain CMakeLists.txt."
 
-diff --git a/pkgs/tools/networking/gmrender-resurrect/default.nix b/pkgs/tools/networking/gmrender-resurrect/default.nix
-index a586a4739576..d942dce6a197 100644
---- a/pkgs/tools/networking/gmrender-resurrect/default.nix
-+++ b/pkgs/tools/networking/gmrender-resurrect/default.nix
-@@ -2,7 +2,7 @@
- , gst-plugins-base, gst-plugins-good, gst-plugins-bad, gst-plugins-ugly, gst-libav, libupnp }:
- 
- let
--  version = "v0.0.8";
-+  version = "0.0.8";
- 
-   makePluginPath = plugins: builtins.concatStringsSep ":" (map (p: p + "/lib/gstreamer-1.0") plugins);
- 
-@@ -15,7 +15,7 @@ in
-     src = fetchFromGitHub {
-       owner = "hzeller";
-       repo = "gmrender-resurrect";
--      rev = version;
-+      rev = "v${version}";
-       sha256 = "14i5jrry6qiap5l2x2jqj7arymllajl3wgnk29ccvr8d45zp4jn1";
-     };
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @volth
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71475
+base-commit: 463eb7daffcb09d659643609edeee7f88f3887d8
