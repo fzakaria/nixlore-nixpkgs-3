@@ -1,17 +1,24 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: language package management tooling missing hashes
-Date: Sat, 19 Oct 2019 21:27:18 +0000
-Message-ID: <65275.c544198684@nixpkgs.nixlore.dev>
-In-Reply-To: <65275@nixpkgs.nixlore.dev>
-References: <65275@nixpkgs.nixlore.dev>
+Subject: Re: Tracking issue for wrapQtAppsHook
+Date: Sun, 20 Oct 2019 01:36:33 +0000
+Message-ID: <65399.c544211812@nixpkgs.nixlore.dev>
+In-Reply-To: <65399@nixpkgs.nixlore.dev>
+References: <65399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65275#issuecomment-544198684
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65399#issuecomment-544211812
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When there's something I can try and maybe an example of how to use it, I would love to start experimenting with it to get rid of all the yarn.nix files, where possible. 
+You can do 
+```
+dontWrapQtApps = true;
+makeWrapperArgs = [
+  "\${qtWrapperArgs[@]}"
+];
+```
 
-However, I do not see how this could solve the issue for example with ruby tooling, where the hashes are not included in the lockfile.
+I've documented to do the something like this for gtk applications recently
+> https://nixos.org/nixpkgs/manual/#ssec-gnome-common-issues
