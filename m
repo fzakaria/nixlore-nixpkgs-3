@@ -1,15 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/gitlab: properly clear out initializers"
-Date: Sun, 20 Oct 2019 11:38:34 +0000
-Message-ID: <71319.c544244337@nixpkgs.nixlore.dev>
-In-Reply-To: <71319@nixpkgs.nixlore.dev>
-References: <71319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] release-notes 19.09: removal of non-LTS kernel attrs
+Date: Sun, 20 Oct 2019 11:38:35 +0000
+Message-ID: <71397.rc336775017@nixpkgs.nixlore.dev>
+In-Reply-To: <71397.rc336762697@nixpkgs.nixlore.dev>
+References: <71397@nixpkgs.nixlore.dev> <71397.rc336762697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71319#issuecomment-544244337
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71397#discussion_r336775017
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+> diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
+> @@ -563,6 +563,15 @@
+> [...]
+>     </listitem>
+> +   <listitem>
+> +     <para>
+> +       <literal>linux_5_1</literal>, <literal>linux_5_2</literal> and <literal>linux_5_3</literal> package
+> +       attributes have been removed to discourage dependence on specific non-LTS kernel versions in stable
+> +       NixOS releases. Please use an LTS kernel package, <literal>linux_latest</literal> or
+> +       <literal>linux_testing</literal>. For more details see
+> +       <link xlink:href="https://github.com/NixOS/nixpkgs/pull/70202">PR #70202</link>
+
+@NeQuissimus @worldofpeace: I tried to elaborate a little bit on the intention and improve phrasing. Let me know what you think. If this happens to be more confusing, we can just go back to the previous version minus PR link.
