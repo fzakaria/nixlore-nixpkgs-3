@@ -1,361 +1,391 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] doc: move overrides into separate chapter
-Date: Sun, 20 Oct 2019 10:29:00 +0000
-Message-ID: <71434.patch.24b1ef51337c@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] doc: move fhs and mkShell under builders/special
+Date: Sun, 20 Oct 2019 10:29:01 +0000
+Message-ID: <71434.patch.2b9713c2815a@nixpkgs.nixlore.dev>
 In-Reply-To: <71434@nixpkgs.nixlore.dev>
 References: <71434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71434/commits/24b1ef51337cc8267955eedda818cfccb222f2ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71434/commits/2b9713c2815aafaa410acca8600da5dbf7ca6821
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+In my opinion Functions should only contain pure functions. These are
+both meant to provide derivations so I put them under Builders. Don't
+know exactly *where* to put them so "special" it is...
 ---
- doc/functions.xml           |   1 -
- doc/functions/overrides.xml | 151 ------------------------------------
- doc/manual.xml              |   1 +
- doc/overrides.xml           | 151 ++++++++++++++++++++++++++++++++++++
- 4 files changed, 152 insertions(+), 152 deletions(-)
- delete mode 100644 doc/functions/overrides.xml
- create mode 100644 doc/overrides.xml
+ doc/builders/special.xml                  |  12 +++
+ doc/builders/special/fhs-environments.xml | 122 ++++++++++++++++++++++
+ doc/builders/special/mkshell.xml          |  24 +++++
+ doc/functions.xml                         |   2 -
+ doc/functions/fhs-environments.xml        | 122 ----------------------
+ doc/functions/shell.xml                   |  24 -----
+ doc/manual.xml                            |   1 +
+ 7 files changed, 159 insertions(+), 148 deletions(-)
+ create mode 100644 doc/builders/special.xml
+ create mode 100644 doc/builders/special/fhs-environments.xml
+ create mode 100644 doc/builders/special/mkshell.xml
+ delete mode 100644 doc/functions/fhs-environments.xml
+ delete mode 100644 doc/functions/shell.xml
 
+diff --git a/doc/builders/special.xml b/doc/builders/special.xml
+new file mode 100644
+index 000000000000..56d98f025278
+--- /dev/null
++++ b/doc/builders/special.xml
+@@ -0,0 +1,12 @@
++<chapter xmlns="http://docbook.org/ns/docbook"
++         xmlns:xi="http://www.w3.org/2001/XInclude"
++         xml:id="chap-special">
++ <title>Special builders</title>
++ <para>
++  This chapter describes several special builders.
++ </para>
++ <xi:include href="special/fhs-environments.xml" />
++ <xi:include href="special/mkshell.xml" />
++</chapter>
++
++
+diff --git a/doc/builders/special/fhs-environments.xml b/doc/builders/special/fhs-environments.xml
+new file mode 100644
+index 000000000000..e7b81e97a23f
+--- /dev/null
++++ b/doc/builders/special/fhs-environments.xml
+@@ -0,0 +1,122 @@
++<section xmlns="http://docbook.org/ns/docbook"
++         xmlns:xlink="http://www.w3.org/1999/xlink"
++         xmlns:xi="http://www.w3.org/2001/XInclude"
++         xml:id="sec-fhs-environments">
++ <title>buildFHSUserEnv</title>
++
++ <para>
++  <function>buildFHSUserEnv</function> provides a way to build and run FHS-compatible lightweight sandboxes. It creates an isolated root with bound <filename>/nix/store</filename>, so its footprint in terms of disk space needed is quite small. This allows one to run software which is hard or unfeasible to patch for NixOS -- 3rd-party source trees with FHS assumptions, games distributed as tarballs, software with integrity checking and/or external self-updated binaries. It uses Linux namespaces feature to create temporary lightweight environments which are destroyed after all child processes exit, without root user rights requirement. Accepted arguments are:
++ </para>
++
++ <variablelist>
++  <varlistentry>
++   <term>
++    <literal>name</literal>
++   </term>
++   <listitem>
++    <para>
++     Environment name.
++    </para>
++   </listitem>
++  </varlistentry>
++  <varlistentry>
++   <term>
++    <literal>targetPkgs</literal>
++   </term>
++   <listitem>
++    <para>
++     Packages to be installed for the main host's architecture (i.e. x86_64 on x86_64 installations). Along with libraries binaries are also installed.
++    </para>
++   </listitem>
++  </varlistentry>
++  <varlistentry>
++   <term>
++    <literal>multiPkgs</literal>
++   </term>
++   <listitem>
++    <para>
++     Packages to be installed for all architectures supported by a host (i.e. i686 and x86_64 on x86_64 installations). Only libraries are installed by default.
++    </para>
++   </listitem>
++  </varlistentry>
++  <varlistentry>
++   <term>
++    <literal>extraBuildCommands</literal>
++   </term>
++   <listitem>
++    <para>
++     Additional commands to be executed for finalizing the directory structure.
++    </para>
++   </listitem>
++  </varlistentry>
++  <varlistentry>
++   <term>
++    <literal>extraBuildCommandsMulti</literal>
++   </term>
++   <listitem>
++    <para>
++     Like <literal>extraBuildCommands</literal>, but executed only on multilib architectures.
++    </para>
++   </listitem>
++  </varlistentry>
++  <varlistentry>
++   <term>
++    <literal>extraOutputsToInstall</literal>
++   </term>
++   <listitem>
++    <para>
++     Additional derivation outputs to be linked for both target and multi-architecture packages.
++    </para>
++   </listitem>
++  </varlistentry>
++  <varlistentry>
++   <term>
++    <literal>extraInstallCommands</literal>
++   </term>
++   <listitem>
++    <para>
++     Additional commands to be executed for finalizing the derivation with runner script.
++    </para>
++   </listitem>
++  </varlistentry>
++  <varlistentry>
++   <term>
++    <literal>runScript</literal>
++   </term>
++   <listitem>
++    <para>
++     A command that would be executed inside the sandbox and passed all the command line arguments. It defaults to <literal>bash</literal>.
++    </para>
++   </listitem>
++  </varlistentry>
++ </variablelist>
++
++ <para>
++  One can create a simple environment using a <literal>shell.nix</literal> like that:
++ </para>
++
++<programlisting><![CDATA[
++{ pkgs ? import <nixpkgs> {} }:
++
++(pkgs.buildFHSUserEnv {
++  name = "simple-x11-env";
++  targetPkgs = pkgs: (with pkgs;
++    [ udev
++      alsaLib
++    ]) ++ (with pkgs.xorg;
++    [ libX11
++      libXcursor
++      libXrandr
++    ]);
++  multiPkgs = pkgs: (with pkgs;
++    [ udev
++      alsaLib
++    ]);
++  runScript = "bash";
++}).env
++]]></programlisting>
++
++ <para>
++  Running <literal>nix-shell</literal> would then drop you into a shell with these libraries and binaries available. You can use this to run closed-source applications which expect FHS structure without hassles: simply change <literal>runScript</literal> to the application path, e.g. <filename>./bin/start.sh</filename> -- relative paths are supported.
++ </para>
++</section>
+diff --git a/doc/builders/special/mkshell.xml b/doc/builders/special/mkshell.xml
+new file mode 100644
+index 000000000000..cef65d06b882
+--- /dev/null
++++ b/doc/builders/special/mkshell.xml
+@@ -0,0 +1,24 @@
++<section xmlns="http://docbook.org/ns/docbook"
++         xmlns:xlink="http://www.w3.org/1999/xlink"
++         xmlns:xi="http://www.w3.org/2001/XInclude"
++         xml:id="sec-pkgs-mkShell">
++ <title>pkgs.mkShell</title>
++
++ <para>
++  <function>pkgs.mkShell</function> is a special kind of derivation that is only useful when using it combined with <command>nix-shell</command>. It will in fact fail to instantiate when invoked with <command>nix-build</command>.
++ </para>
++
++ <section xml:id="sec-pkgs-mkShell-usage">
++  <title>Usage</title>
++
++<programlisting><![CDATA[
++{ pkgs ? import <nixpkgs> {} }:
++pkgs.mkShell {
++  # this will make all the build inputs from hello and gnutar
++  # available to the shell environment
++  inputsFrom = with pkgs; [ hello gnutar ];
++  buildInputs = [ pkgs.gnumake ];
++}
++]]></programlisting>
++ </section>
++</section>
 diff --git a/doc/functions.xml b/doc/functions.xml
-index 29b27d7d0dea..970367870eed 100644
+index 970367870eed..5a9240ec800e 100644
 --- a/doc/functions.xml
 +++ b/doc/functions.xml
-@@ -7,7 +7,6 @@
-   The nixpkgs repository has several utility functions to manipulate Nix expressions.
-  </para>
+@@ -9,8 +9,6 @@
   <xi:include href="functions/library.xml" />
-- <xi:include href="functions/overrides.xml" />
   <xi:include href="functions/generators.xml" />
   <xi:include href="functions/debug.xml" />
-  <xi:include href="functions/fhs-environments.xml" />
-diff --git a/doc/functions/overrides.xml b/doc/functions/overrides.xml
+- <xi:include href="functions/fhs-environments.xml" />
+- <xi:include href="functions/shell.xml" />
+  <xi:include href="functions/prefer-remote-fetch.xml" />
+  <xi:include href="functions/nix-gitignore.xml" />
+ </chapter>
+diff --git a/doc/functions/fhs-environments.xml b/doc/functions/fhs-environments.xml
 deleted file mode 100644
-index 4ba4283c6094..000000000000
---- a/doc/functions/overrides.xml
+index e7b81e97a23f..000000000000
+--- a/doc/functions/fhs-environments.xml
 +++ /dev/null
-@@ -1,151 +0,0 @@
+@@ -1,122 +0,0 @@
 -<section xmlns="http://docbook.org/ns/docbook"
 -         xmlns:xlink="http://www.w3.org/1999/xlink"
 -         xmlns:xi="http://www.w3.org/2001/XInclude"
--         xml:id="sec-overrides">
-- <title>Overriding</title>
+-         xml:id="sec-fhs-environments">
+- <title>buildFHSUserEnv</title>
 -
 - <para>
--  Sometimes one wants to override parts of <literal>nixpkgs</literal>, e.g. derivation attributes, the results of derivations.
+-  <function>buildFHSUserEnv</function> provides a way to build and run FHS-compatible lightweight sandboxes. It creates an isolated root with bound <filename>/nix/store</filename>, so its footprint in terms of disk space needed is quite small. This allows one to run software which is hard or unfeasible to patch for NixOS -- 3rd-party source trees with FHS assumptions, games distributed as tarballs, software with integrity checking and/or external self-updated binaries. It uses Linux namespaces feature to create temporary lightweight environments which are destroyed after all child processes exit, without root user rights requirement. Accepted arguments are:
 - </para>
+-
+- <variablelist>
+-  <varlistentry>
+-   <term>
+-    <literal>name</literal>
+-   </term>
+-   <listitem>
+-    <para>
+-     Environment name.
+-    </para>
+-   </listitem>
+-  </varlistentry>
+-  <varlistentry>
+-   <term>
+-    <literal>targetPkgs</literal>
+-   </term>
+-   <listitem>
+-    <para>
+-     Packages to be installed for the main host's architecture (i.e. x86_64 on x86_64 installations). Along with libraries binaries are also installed.
+-    </para>
+-   </listitem>
+-  </varlistentry>
+-  <varlistentry>
+-   <term>
+-    <literal>multiPkgs</literal>
+-   </term>
+-   <listitem>
+-    <para>
+-     Packages to be installed for all architectures supported by a host (i.e. i686 and x86_64 on x86_64 installations). Only libraries are installed by default.
+-    </para>
+-   </listitem>
+-  </varlistentry>
+-  <varlistentry>
+-   <term>
+-    <literal>extraBuildCommands</literal>
+-   </term>
+-   <listitem>
+-    <para>
+-     Additional commands to be executed for finalizing the directory structure.
+-    </para>
+-   </listitem>
+-  </varlistentry>
+-  <varlistentry>
+-   <term>
+-    <literal>extraBuildCommandsMulti</literal>
+-   </term>
+-   <listitem>
+-    <para>
+-     Like <literal>extraBuildCommands</literal>, but executed only on multilib architectures.
+-    </para>
+-   </listitem>
+-  </varlistentry>
+-  <varlistentry>
+-   <term>
+-    <literal>extraOutputsToInstall</literal>
+-   </term>
+-   <listitem>
+-    <para>
+-     Additional derivation outputs to be linked for both target and multi-architecture packages.
+-    </para>
+-   </listitem>
+-  </varlistentry>
+-  <varlistentry>
+-   <term>
+-    <literal>extraInstallCommands</literal>
+-   </term>
+-   <listitem>
+-    <para>
+-     Additional commands to be executed for finalizing the derivation with runner script.
+-    </para>
+-   </listitem>
+-  </varlistentry>
+-  <varlistentry>
+-   <term>
+-    <literal>runScript</literal>
+-   </term>
+-   <listitem>
+-    <para>
+-     A command that would be executed inside the sandbox and passed all the command line arguments. It defaults to <literal>bash</literal>.
+-    </para>
+-   </listitem>
+-  </varlistentry>
+- </variablelist>
 -
 - <para>
--  These functions are used to make changes to packages, returning only single packages. <link xlink:href="#chap-overlays">Overlays</link>, on the other hand, can be used to combine the overridden packages across the entire package set of Nixpkgs.
+-  One can create a simple environment using a <literal>shell.nix</literal> like that:
 - </para>
 -
-- <section xml:id="sec-pkg-override">
--  <title>&lt;pkg&gt;.override</title>
+-<programlisting><![CDATA[
+-{ pkgs ? import <nixpkgs> {} }:
 -
--  <para>
--   The function <varname>override</varname> is usually available for all the derivations in the nixpkgs expression (<varname>pkgs</varname>).
--  </para>
+-(pkgs.buildFHSUserEnv {
+-  name = "simple-x11-env";
+-  targetPkgs = pkgs: (with pkgs;
+-    [ udev
+-      alsaLib
+-    ]) ++ (with pkgs.xorg;
+-    [ libX11
+-      libXcursor
+-      libXrandr
+-    ]);
+-  multiPkgs = pkgs: (with pkgs;
+-    [ udev
+-      alsaLib
+-    ]);
+-  runScript = "bash";
+-}).env
+-]]></programlisting>
 -
--  <para>
--   It is used to override the arguments passed to a function.
--  </para>
+- <para>
+-  Running <literal>nix-shell</literal> would then drop you into a shell with these libraries and binaries available. You can use this to run closed-source applications which expect FHS structure without hassles: simply change <literal>runScript</literal> to the application path, e.g. <filename>./bin/start.sh</filename> -- relative paths are supported.
+- </para>
+-</section>
+diff --git a/doc/functions/shell.xml b/doc/functions/shell.xml
+deleted file mode 100644
+index cef65d06b882..000000000000
+--- a/doc/functions/shell.xml
++++ /dev/null
+@@ -1,24 +0,0 @@
+-<section xmlns="http://docbook.org/ns/docbook"
+-         xmlns:xlink="http://www.w3.org/1999/xlink"
+-         xmlns:xi="http://www.w3.org/2001/XInclude"
+-         xml:id="sec-pkgs-mkShell">
+- <title>pkgs.mkShell</title>
 -
--  <para>
--   Example usages:
--<programlisting>pkgs.foo.override { arg1 = val1; arg2 = val2; ... }</programlisting>
--<!-- TODO: move below programlisting to a new section about extending and overlays
--           and reference it
--  -->
--<programlisting>
--import pkgs.path { overlays = [ (self: super: {
--  foo = super.foo.override { barSupport = true ; };
--  })]};
--</programlisting>
--<programlisting>
--mypkg = pkgs.callPackage ./mypkg.nix {
--  mydep = pkgs.mydep.override { ... };
--  }
--</programlisting>
--  </para>
+- <para>
+-  <function>pkgs.mkShell</function> is a special kind of derivation that is only useful when using it combined with <command>nix-shell</command>. It will in fact fail to instantiate when invoked with <command>nix-build</command>.
+- </para>
 -
--  <para>
--   In the first example, <varname>pkgs.foo</varname> is the result of a function call with some default arguments, usually a derivation. Using <varname>pkgs.foo.override</varname> will call the same function with the given new arguments.
--  </para>
-- </section>
+- <section xml:id="sec-pkgs-mkShell-usage">
+-  <title>Usage</title>
 -
-- <section xml:id="sec-pkg-overrideAttrs">
--  <title>&lt;pkg&gt;.overrideAttrs</title>
--
--  <para>
--   The function <varname>overrideAttrs</varname> allows overriding the attribute set passed to a <varname>stdenv.mkDerivation</varname> call, producing a new derivation based on the original one. This function is available on all derivations produced by the <varname>stdenv.mkDerivation</varname> function, which is most packages in the nixpkgs expression <varname>pkgs</varname>.
--  </para>
--
--  <para>
--   Example usage:
--<programlisting>
--helloWithDebug = pkgs.hello.overrideAttrs (oldAttrs: rec {
--  separateDebugInfo = true;
--});
--</programlisting>
--  </para>
--
--  <para>
--   In the above example, the <varname>separateDebugInfo</varname> attribute is overridden to be true, thus building debug info for <varname>helloWithDebug</varname>, while all other attributes will be retained from the original <varname>hello</varname> package.
--  </para>
--
--  <para>
--   The argument <varname>oldAttrs</varname> is conventionally used to refer to the attr set originally passed to <varname>stdenv.mkDerivation</varname>.
--  </para>
--
--  <note>
--   <para>
--    Note that <varname>separateDebugInfo</varname> is processed only by the <varname>stdenv.mkDerivation</varname> function, not the generated, raw Nix derivation. Thus, using <varname>overrideDerivation</varname> will not work in this case, as it overrides only the attributes of the final derivation. It is for this reason that <varname>overrideAttrs</varname> should be preferred in (almost) all cases to <varname>overrideDerivation</varname>, i.e. to allow using <varname>stdenv.mkDerivation</varname> to process input arguments, as well as the fact that it is easier to use (you can use the same attribute names you see in your Nix code, instead of the ones generated (e.g. <varname>buildInputs</varname> vs <varname>nativeBuildInputs</varname>), and it involves less typing).
--   </para>
--  </note>
-- </section>
--
-- <section xml:id="sec-pkg-overrideDerivation">
--  <title>&lt;pkg&gt;.overrideDerivation</title>
--
--  <warning>
--   <para>
--    You should prefer <varname>overrideAttrs</varname> in almost all cases, see its documentation for the reasons why. <varname>overrideDerivation</varname> is not deprecated and will continue to work, but is less nice to use and does not have as many abilities as <varname>overrideAttrs</varname>.
--   </para>
--  </warning>
--
--  <warning>
--   <para>
--    Do not use this function in Nixpkgs as it evaluates a Derivation before modifying it, which breaks package abstraction and removes error-checking of function arguments. In addition, this evaluation-per-function application incurs a performance penalty, which can become a problem if many overrides are used. It is only intended for ad-hoc customisation, such as in <filename>~/.config/nixpkgs/config.nix</filename>.
--   </para>
--  </warning>
--
--  <para>
--   The function <varname>overrideDerivation</varname> creates a new derivation based on an existing one by overriding the original's attributes with the attribute set produced by the specified function. This function is available on all derivations defined using the <varname>makeOverridable</varname> function. Most standard derivation-producing functions, such as <varname>stdenv.mkDerivation</varname>, are defined using this function, which means most packages in the nixpkgs expression, <varname>pkgs</varname>, have this function.
--  </para>
--
--  <para>
--   Example usage:
--<programlisting>
--mySed = pkgs.gnused.overrideDerivation (oldAttrs: {
--  name = "sed-4.2.2-pre";
--  src = fetchurl {
--    url = ftp://alpha.gnu.org/gnu/sed/sed-4.2.2-pre.tar.bz2;
--    sha256 = "11nq06d131y4wmf3drm0yk502d2xc6n5qy82cg88rb9nqd2lj41k";
--  };
--  patches = [];
--});
--</programlisting>
--  </para>
--
--  <para>
--   In the above example, the <varname>name</varname>, <varname>src</varname>, and <varname>patches</varname> of the derivation will be overridden, while all other attributes will be retained from the original derivation.
--  </para>
--
--  <para>
--   The argument <varname>oldAttrs</varname> is used to refer to the attribute set of the original derivation.
--  </para>
--
--  <note>
--   <para>
--    A package's attributes are evaluated *before* being modified by the <varname>overrideDerivation</varname> function. For example, the <varname>name</varname> attribute reference in <varname>url = "mirror://gnu/hello/${name}.tar.gz";</varname> is filled-in *before* the <varname>overrideDerivation</varname> function modifies the attribute set. This means that overriding the <varname>name</varname> attribute, in this example, *will not* change the value of the <varname>url</varname> attribute. Instead, we need to override both the <varname>name</varname> *and* <varname>url</varname> attributes.
--   </para>
--  </note>
-- </section>
--
-- <section xml:id="sec-lib-makeOverridable">
--  <title>lib.makeOverridable</title>
--
--  <para>
--   The function <varname>lib.makeOverridable</varname> is used to make the result of a function easily customizable. This utility only makes sense for functions that accept an argument set and return an attribute set.
--  </para>
--
--  <para>
--   Example usage:
--<programlisting>
--f = { a, b }: { result = a+b; };
--c = lib.makeOverridable f { a = 1; b = 2; };
--</programlisting>
--  </para>
--
--  <para>
--   The variable <varname>c</varname> is the value of the <varname>f</varname> function applied with some default arguments. Hence the value of <varname>c.result</varname> is <literal>3</literal>, in this example.
--  </para>
--
--  <para>
--   The variable <varname>c</varname> however also has some additional functions, like <link linkend="sec-pkg-override">c.override</link> which can be used to override the default arguments. In this example the value of <varname>(c.override { a = 4; }).result</varname> is 6.
--  </para>
+-<programlisting><![CDATA[
+-{ pkgs ? import <nixpkgs> {} }:
+-pkgs.mkShell {
+-  # this will make all the build inputs from hello and gnutar
+-  # available to the shell environment
+-  inputsFrom = with pkgs; [ hello gnutar ];
+-  buildInputs = [ pkgs.gnumake ];
+-}
+-]]></programlisting>
 - </section>
 -</section>
 diff --git a/doc/manual.xml b/doc/manual.xml
-index 525373a34272..31c507178a8a 100644
+index 31c507178a8a..de2c70eaf352 100644
 --- a/doc/manual.xml
 +++ b/doc/manual.xml
-@@ -10,6 +10,7 @@
-   <title>Using Nixpkgs</title>
-   <xi:include href="configuration.xml" />
-   <xi:include href="overlays.xml" />
-+  <xi:include href="overrides.xml" />
-   <xi:include href="functions.xml" />
-  </part>
-  <part>
-diff --git a/doc/overrides.xml b/doc/overrides.xml
-new file mode 100644
-index 000000000000..991e13a1b828
---- /dev/null
-+++ b/doc/overrides.xml
-@@ -0,0 +1,151 @@
-+<chapter xmlns="http://docbook.org/ns/docbook"
-+         xmlns:xlink="http://www.w3.org/1999/xlink"
-+         xmlns:xi="http://www.w3.org/2001/XInclude"
-+         xml:id="chap-overrides">
-+ <title>Overriding</title>
-+
-+ <para>
-+  Sometimes one wants to override parts of <literal>nixpkgs</literal>, e.g. derivation attributes, the results of derivations.
-+ </para>
-+
-+ <para>
-+  These functions are used to make changes to packages, returning only single packages. <link xlink:href="#chap-overlays">Overlays</link>, on the other hand, can be used to combine the overridden packages across the entire package set of Nixpkgs.
-+ </para>
-+
-+ <section xml:id="sec-pkg-override">
-+  <title>&lt;pkg&gt;.override</title>
-+
-+  <para>
-+   The function <varname>override</varname> is usually available for all the derivations in the nixpkgs expression (<varname>pkgs</varname>).
-+  </para>
-+
-+  <para>
-+   It is used to override the arguments passed to a function.
-+  </para>
-+
-+  <para>
-+   Example usages:
-+<programlisting>pkgs.foo.override { arg1 = val1; arg2 = val2; ... }</programlisting>
-+<!-- TODO: move below programlisting to a new section about extending and overlays
-+           and reference it
-+  -->
-+<programlisting>
-+import pkgs.path { overlays = [ (self: super: {
-+  foo = super.foo.override { barSupport = true ; };
-+  })]};
-+</programlisting>
-+<programlisting>
-+mypkg = pkgs.callPackage ./mypkg.nix {
-+  mydep = pkgs.mydep.override { ... };
-+  }
-+</programlisting>
-+  </para>
-+
-+  <para>
-+   In the first example, <varname>pkgs.foo</varname> is the result of a function call with some default arguments, usually a derivation. Using <varname>pkgs.foo.override</varname> will call the same function with the given new arguments.
-+  </para>
-+ </section>
-+
-+ <section xml:id="sec-pkg-overrideAttrs">
-+  <title>&lt;pkg&gt;.overrideAttrs</title>
-+
-+  <para>
-+   The function <varname>overrideAttrs</varname> allows overriding the attribute set passed to a <varname>stdenv.mkDerivation</varname> call, producing a new derivation based on the original one. This function is available on all derivations produced by the <varname>stdenv.mkDerivation</varname> function, which is most packages in the nixpkgs expression <varname>pkgs</varname>.
-+  </para>
-+
-+  <para>
-+   Example usage:
-+<programlisting>
-+helloWithDebug = pkgs.hello.overrideAttrs (oldAttrs: rec {
-+  separateDebugInfo = true;
-+});
-+</programlisting>
-+  </para>
-+
-+  <para>
-+   In the above example, the <varname>separateDebugInfo</varname> attribute is overridden to be true, thus building debug info for <varname>helloWithDebug</varname>, while all other attributes will be retained from the original <varname>hello</varname> package.
-+  </para>
-+
-+  <para>
-+   The argument <varname>oldAttrs</varname> is conventionally used to refer to the attr set originally passed to <varname>stdenv.mkDerivation</varname>.
-+  </para>
-+
-+  <note>
-+   <para>
-+    Note that <varname>separateDebugInfo</varname> is processed only by the <varname>stdenv.mkDerivation</varname> function, not the generated, raw Nix derivation. Thus, using <varname>overrideDerivation</varname> will not work in this case, as it overrides only the attributes of the final derivation. It is for this reason that <varname>overrideAttrs</varname> should be preferred in (almost) all cases to <varname>overrideDerivation</varname>, i.e. to allow using <varname>stdenv.mkDerivation</varname> to process input arguments, as well as the fact that it is easier to use (you can use the same attribute names you see in your Nix code, instead of the ones generated (e.g. <varname>buildInputs</varname> vs <varname>nativeBuildInputs</varname>), and it involves less typing).
-+   </para>
-+  </note>
-+ </section>
-+
-+ <section xml:id="sec-pkg-overrideDerivation">
-+  <title>&lt;pkg&gt;.overrideDerivation</title>
-+
-+  <warning>
-+   <para>
-+    You should prefer <varname>overrideAttrs</varname> in almost all cases, see its documentation for the reasons why. <varname>overrideDerivation</varname> is not deprecated and will continue to work, but is less nice to use and does not have as many abilities as <varname>overrideAttrs</varname>.
-+   </para>
-+  </warning>
-+
-+  <warning>
-+   <para>
-+    Do not use this function in Nixpkgs as it evaluates a Derivation before modifying it, which breaks package abstraction and removes error-checking of function arguments. In addition, this evaluation-per-function application incurs a performance penalty, which can become a problem if many overrides are used. It is only intended for ad-hoc customisation, such as in <filename>~/.config/nixpkgs/config.nix</filename>.
-+   </para>
-+  </warning>
-+
-+  <para>
-+   The function <varname>overrideDerivation</varname> creates a new derivation based on an existing one by overriding the original's attributes with the attribute set produced by the specified function. This function is available on all derivations defined using the <varname>makeOverridable</varname> function. Most standard derivation-producing functions, such as <varname>stdenv.mkDerivation</varname>, are defined using this function, which means most packages in the nixpkgs expression, <varname>pkgs</varname>, have this function.
-+  </para>
-+
-+  <para>
-+   Example usage:
-+<programlisting>
-+mySed = pkgs.gnused.overrideDerivation (oldAttrs: {
-+  name = "sed-4.2.2-pre";
-+  src = fetchurl {
-+    url = ftp://alpha.gnu.org/gnu/sed/sed-4.2.2-pre.tar.bz2;
-+    sha256 = "11nq06d131y4wmf3drm0yk502d2xc6n5qy82cg88rb9nqd2lj41k";
-+  };
-+  patches = [];
-+});
-+</programlisting>
-+  </para>
-+
-+  <para>
-+   In the above example, the <varname>name</varname>, <varname>src</varname>, and <varname>patches</varname> of the derivation will be overridden, while all other attributes will be retained from the original derivation.
-+  </para>
-+
-+  <para>
-+   The argument <varname>oldAttrs</varname> is used to refer to the attribute set of the original derivation.
-+  </para>
-+
-+  <note>
-+   <para>
-+    A package's attributes are evaluated *before* being modified by the <varname>overrideDerivation</varname> function. For example, the <varname>name</varname> attribute reference in <varname>url = "mirror://gnu/hello/${name}.tar.gz";</varname> is filled-in *before* the <varname>overrideDerivation</varname> function modifies the attribute set. This means that overriding the <varname>name</varname> attribute, in this example, *will not* change the value of the <varname>url</varname> attribute. Instead, we need to override both the <varname>name</varname> *and* <varname>url</varname> attributes.
-+   </para>
-+  </note>
-+ </section>
-+
-+ <section xml:id="sec-lib-makeOverridable">
-+  <title>lib.makeOverridable</title>
-+
-+  <para>
-+   The function <varname>lib.makeOverridable</varname> is used to make the result of a function easily customizable. This utility only makes sense for functions that accept an argument set and return an attribute set.
-+  </para>
-+
-+  <para>
-+   Example usage:
-+<programlisting>
-+f = { a, b }: { result = a+b; };
-+c = lib.makeOverridable f { a = 1; b = 2; };
-+</programlisting>
-+  </para>
-+
-+  <para>
-+   The variable <varname>c</varname> is the value of the <varname>f</varname> function applied with some default arguments. Hence the value of <varname>c.result</varname> is <literal>3</literal>, in this example.
-+  </para>
-+
-+  <para>
-+   The variable <varname>c</varname> however also has some additional functions, like <link linkend="sec-pkg-override">c.override</link> which can be used to override the default arguments. In this example the value of <varname>(c.override { a = 4; }).result</varname> is 6.
-+  </para>
-+ </section>
-+</chapter>
+@@ -25,6 +25,7 @@
+   <title>Builders</title>
+   <xi:include href="builders/fetchers.xml" />
+   <xi:include href="builders/trivial-builders.xml" />
++  <xi:include href="builders/special.xml" />
+   <xi:include href="builders/images.xml" />
+   <xi:include href="languages-frameworks/index.xml" />
+   <xi:include href="packages/index.xml" />
