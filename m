@@ -1,55 +1,54 @@
 From: "Norbert Melzer" <nmelzer@nobbz.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] add gleam
-Date: Sun, 20 Oct 2019 09:26:27 +0000
-Message-ID: <71432.patch.e24e87eeea7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] add NobbZ as maintainer
+Date: Sun, 20 Oct 2019 09:26:28 +0000
+Message-ID: <71432.patch.474c34eca00c@nixpkgs.nixlore.dev>
 In-Reply-To: <71432@nixpkgs.nixlore.dev>
 References: <71432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71432/commits/e24e87eeea7aec3e0790df76cd314abc23121ca5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71432/commits/474c34eca00cdbd7fa21ec3e52f6688f454f22d1
 X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/gleam/default.nix | 15 +++++++++++++++
- pkgs/top-level/all-packages.nix              |  3 +++
- 2 files changed, 18 insertions(+)
- create mode 100644 pkgs/development/compilers/gleam/default.nix
+ maintainers/maintainer-list.nix | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/compilers/gleam/default.nix b/pkgs/development/compilers/gleam/default.nix
-new file mode 100644
-index 000000000000..3ead6a066150
---- /dev/null
-+++ b/pkgs/development/compilers/gleam/default.nix
-@@ -0,0 +1,15 @@
-+{ pkgs, rustPlatform, fetchFromGitHub }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "gleam";
-+  version = "0.4.1";
-+
-+  src = "${fetchFromGitHub {
-+    owner = "lpil";
-+    repo = "gleam";
-+    rev = "v${version}";
-+    sha256 = "0d341aqgvnx5881wbwlb7r5l5ybfw69cq7jv25f1wac2cfhzl4xh";
-+  }}/gleam";
-+
-+  cargoSha256 = "06dr5p5qin48d9bjai6l46xg14hvhzlwk7fykbjdv7il9z5lpc8v";
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 38b8b521248e..35fe9e50b3b5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7904,6 +7904,9 @@ in
- 
-   gtk-server = callPackage ../development/interpreters/gtk-server {};
- 
-+  # Gleam
-+  gleam = callPackage ../development/compilers/gleam {};
-+
-   # Haskell and GHC
- 
-   haskell = callPackage ./haskell-packages.nix { };
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b301b2d284dc..17e0e27aaf29 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3974,12 +3974,12 @@
+     githubId = 34086;
+     name = "Marc Weber";
+   };
+-	marenz = {
+-		email = "marenz@arkom.men";
+-		github = "marenz2569";
+-		githubId = 12773269;
+-		name = "Markus Schmidl";
+-	};
++  marenz = {
++    email = "marenz@arkom.men";
++    github = "marenz2569";
++    githubId = 12773269;
++    name = "Markus Schmidl";
++  };
+   markus1189 = {
+     email = "markus1189@gmail.com";
+     github = "markus1189";
+@@ -4708,6 +4708,12 @@
+     githubId = 6930756;
+     name = "Nicolas Mattia";
+   };
++  nobbz = {
++    name = "Norbert Melzer";
++    email = "timmelzer@gmail.com";
++    github = "NobbZ";
++    githubId = 58951;
++  };
+   nocent = {
+     email = "nocent@protonmail.ch";
+     github = "nocent";
