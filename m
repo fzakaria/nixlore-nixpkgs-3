@@ -1,37 +1,31 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "Kirill Elagin" <kirelagin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] androidenv: Install platform-tools binaries on all OSes
-Date: Sun, 20 Oct 2019 07:11:05 +0000
-Message-ID: <71429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] android: Install platform-tools binaries on all OSes
+Date: Sun, 20 Oct 2019 07:11:06 +0000
+Message-ID: <71429.patch.9a140794b741@nixpkgs.nixlore.dev>
+In-Reply-To: <71429@nixpkgs.nixlore.dev>
+References: <71429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71429/commits/9a140794b741c08d9ffed51583e4e46e5c052a86
 X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-macOS users want adb too.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @svanderburg
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71429
-base-commit: be3f40bb99c5316070fa6e10ecf3438efcdc3dee
+ pkgs/development/mobile/androidenv/platform-tools.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/mobile/androidenv/platform-tools.nix b/pkgs/development/mobile/androidenv/platform-tools.nix
+index 9d2f6eb6075e..5b4cad1f264f 100644
+--- a/pkgs/development/mobile/androidenv/platform-tools.nix
++++ b/pkgs/development/mobile/androidenv/platform-tools.nix
+@@ -8,7 +8,7 @@ deployAndroidPackage {
+     addAutoPatchelfSearchPath $packageBaseDir/lib64
+     autoPatchelf --no-recurse $packageBaseDir/lib64
+     autoPatchelf --no-recurse $packageBaseDir
+-
++  '' + ''
+     mkdir -p $out/bin
+     cd $out/bin
+     find $out/libexec/android-sdk/platform-tools -type f -executable -mindepth 1 -maxdepth 1 -not -name sqlite3 | while read i
