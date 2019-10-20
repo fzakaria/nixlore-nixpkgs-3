@@ -1,15 +1,15 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] release-notes 19.09: removal of non-LTS kernel attrs
-Date: Sun, 20 Oct 2019 14:36:59 +0000
-Message-ID: <71397.c544258209@nixpkgs.nixlore.dev>
-In-Reply-To: <71397@nixpkgs.nixlore.dev>
-References: <71397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cdrtools: 3.02a06 -> 3.02a09
+Date: Sun, 20 Oct 2019 14:37:49 +0000
+Message-ID: <71405.c544258284@nixpkgs.nixlore.dev>
+In-Reply-To: <71405@nixpkgs.nixlore.dev>
+References: <71405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71397#issuecomment-544258209
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71405#issuecomment-544258284
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NeQuissimus: Thanks! Could you please also take care of throwing this one on master too, so that we don't get inconsistencies with future releases of the manual?
+`nix-review` builds happily macos 10.13, all binaries appear to execute.
