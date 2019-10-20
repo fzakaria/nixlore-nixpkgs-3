@@ -1,27 +1,29 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] texlive: 2018 -> 2019, poppler: 0.74.0 -> 0.81.0
-Date: Sun, 20 Oct 2019 18:30:24 +0000
-Message-ID: <71419.rc336790579@nixpkgs.nixlore.dev>
-In-Reply-To: <71419.rc336789247@nixpkgs.nixlore.dev>
-References: <71419@nixpkgs.nixlore.dev> <71419.rc336789247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] git-my: init at 1.1.2
+Date: Sun, 20 Oct 2019 18:30:27 +0000
+Message-ID: <71378.rc336790582@nixpkgs.nixlore.dev>
+In-Reply-To: <71378.patch.ddb272bf1d73@nixpkgs.nixlore.dev>
+References: <71378@nixpkgs.nixlore.dev> <71378.patch.ddb272bf1d73@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71419#discussion_r336790579
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71378#discussion_r336790582
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
-> @@ -271,10 +264,13 @@ dvipng = stdenv.mkDerivation {
+> diff --git a/pkgs/applications/version-management/git-and-tools/git-my/default.nix b/pkgs/applications/version-management/git-and-tools/git-my/default.nix
+> @@ -0,0 +1,29 @@
 > [...]
-> -  nativeBuildInputs = [ pkgconfig ];
-> +  nativeBuildInputs = [ perl pkgconfig ];
->    buildInputs = [ core/*kpathsea*/ zlib libpng freetype gd ghostscript makeWrapper ];
->  
-> -  preConfigure = "cd texk/dvipng";
-> +  preConfigure = ''
-> +    cd texk/dvipng
-> +    patchShebangs .
+> +  '';
+> +
+> +  meta = let inherit (stdenv) lib; in {
+> +    description =
+> +      "List remote branches if they're merged and/or available locally";
+> +    homepage = https://github.com/davidosomething/git-my;
+> +    license = lib.licenses.free;
+> +    maintainers = let m = lib.maintainers; in [ m.bb010g ];
 
-Well, if there are new files in need of patching, the build will fail, letting us know. If we patch files that need to be patched with a host path with a build path, it will break at run time and we will not know until someone runs it.
+```suggestion
+    maintainers = with maintainers; [ bb010g ];
+```
