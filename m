@@ -1,39 +1,39 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/gnome3: add sound-theme-freedesktop
-Date: Sun, 20 Oct 2019 02:01:30 +0000
-Message-ID: <71416@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/gnome3: add sound-theme-freedesktop
+Date: Sun, 20 Oct 2019 02:01:31 +0000
+Message-ID: <71416.patch.4bdbbc1b339d@nixpkgs.nixlore.dev>
+In-Reply-To: <71416@nixpkgs.nixlore.dev>
+References: <71416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71416/commits/4bdbbc1b339d3e74d13c964e120fd27ad6bf3303
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 I've noticed a similar issue in Pantheon, without this
 sound theme installed there's no system sounds.
 I believe it's because the gnome theme and the pantheon
 theme inherit this one.
-
-###### Things done
-
-Running on my machine currently. Its effects may not be seen right away. i.e, on this particular machine
-I had flip a few dconf switches. I'd want to check if the sound theme is working in a VM, but I'm not sure
-how to get sounds from a NixOS qemu machine.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71416
-base-commit: 458964dea2ccdc65c245bc22af0e3b55687e9d6b
+ nixos/modules/services/x11/desktop-managers/gnome3.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+index 5ad31e5b9d00..0aae25662c64 100644
+--- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
++++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+@@ -217,6 +217,12 @@ in
+ 
+       services.xserver.updateDbusEnvironment = true;
+ 
++      # gnome has a custom alert theme but it still
++      # inherits from the freedesktop theme.
++      environment.systemPackages = with pkgs; [
++        sound-theme-freedesktop
++      ];
++
+       # Needed for themes and backgrounds
+       environment.pathsToLink = [
+         "/share" # TODO: https://github.com/NixOS/nixpkgs/issues/47173
