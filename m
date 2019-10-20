@@ -1,27 +1,34 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] git-my: init at 1.1.2
-Date: Sun, 20 Oct 2019 01:25:42 +0000
-Message-ID: <71378.rc336759573@nixpkgs.nixlore.dev>
-In-Reply-To: <71378.rc336724924@nixpkgs.nixlore.dev>
-References: <71378@nixpkgs.nixlore.dev> <71378.rc336724924@nixpkgs.nixlore.dev>
+Subject: Redis module fails to disable Transparent Huge Pages (THP) in container
+Date: Sun, 20 Oct 2019 01:28:51 +0000
+Message-ID: <71414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71378#discussion_r336759573
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71414
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/default.nix b/pkgs/applications/version-management/git-and-tools/default.nix
-> @@ -147,39 +149,43 @@ let
-> [...]
->    };
->  
-> -  svn-all-fast-export = libsForQt5.callPackage ./svn-all-fast-export { };
-> -
->    tig = callPackage ./tig { };
->  
-> -  topGit = callPackage ./topgit { };
-> +  top-git = callPackage ./topgit { };
+**Describe the bug**
+Since 19.09 redis ships a unit called `disable-transparent-huge-pages.service` this oneshot unit fails on every start of a container with redis, because containers have a read-only sysfs.
 
-oh, i skipped over the aliases at the bottom, LGTM now
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Enable `redis` in nixos-container
+2. start container
+
+See something like
+`Oct 20 03:14:11 chor-cloud wivy2sp6fn5bwj8q7b92w2d6wbhx606l-unit-script-disable-transparent-huge-pages-start[660]: /nix/store/wivy2sp6fn5bwj8q7b92w2d6wbhx606l-unit-script-disable-transparent-huge-pages-start: line 2: /sys/kernel/mm/transparent_hugepage/enabled: Read-only file system`
+in the journal of the container.
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: 
+# a list of nixos modules affected by the problem
+module: services.redis.enable
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/71414
