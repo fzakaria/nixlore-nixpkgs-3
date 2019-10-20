@@ -1,35 +1,49 @@
-From: "chessai" <chessai@users.noreply.github.com>
+From: "chessai" <chessai1996@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] arrayfire: do not use cudatoolkit at all on darwin
-Date: Sun, 20 Oct 2019 16:57:14 +0000
-Message-ID: <71454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] arrayfire: do not use cudatoolkit at all on darwin
+Date: Sun, 20 Oct 2019 16:57:15 +0000
+Message-ID: <71454.patch.3b8c8120c4c3@nixpkgs.nixlore.dev>
+In-Reply-To: <71454@nixpkgs.nixlore.dev>
+References: <71454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71454/commits/3b8c8120c4c3ec994b8664cf2abf5e9935aee3e8
 X-GitHub-Login: chessai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @chessai @dmjio
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71454
-base-commit: 7c6f46511d310936f509535d59656fe47c88f18f
+ pkgs/development/libraries/arrayfire/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/arrayfire/default.nix b/pkgs/development/libraries/arrayfire/default.nix
+index 17f43a9ddfae..9fc6fc1f0515 100644
+--- a/pkgs/development/libraries/arrayfire/default.nix
++++ b/pkgs/development/libraries/arrayfire/default.nix
+@@ -7,6 +7,8 @@
+ let
+   version = "3.6.4";
+ 
++  cudaOnLinux = str: stdenv.lib.optionalString stdenv.isLinux str;
++
+   clfftSource = fetchFromGitHub {
+     owner = "arrayfire";
+     repo = "clFFT";
+@@ -41,7 +43,7 @@ in stdenv.mkDerivation {
+     "-DAF_BUILD_OPENCL=OFF"
+     "-DAF_BUILD_EXAMPLES=OFF"
+     "-DBUILD_TESTING=OFF"
+-    "-DCMAKE_LIBRARY_PATH=${cudatoolkit}/lib/stubs"
++    (cudaOnLinux "-DCMAKE_LIBRARY_PATH=${cudatoolkit}/lib/stubs")
+   ];
+ 
+   patches = [ ./no-download.patch ];
+@@ -55,7 +57,7 @@ in stdenv.mkDerivation {
+     cp -R --no-preserve=mode,ownership ${cl2hppSource} ./build/include/CL/cl2.hpp
+   '';
+ 
+-  preBuild = ''
++  preBuild = cudaOnLinux ''
+     export CUDA_PATH="${cudatoolkit}"
+   '';
+ 
