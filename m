@@ -1,15 +1,15 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.grammatical-parsers: unmark broken
-Date: Sun, 20 Oct 2019 22:20:00 +0000
-Message-ID: <71383.c544298892@nixpkgs.nixlore.dev>
-In-Reply-To: <71383@nixpkgs.nixlore.dev>
-References: <71383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlangR21: 22.0.4 -> 22.1.3
+Date: Sun, 20 Oct 2019 22:46:38 +0000
+Message-ID: <71285.c544300857@nixpkgs.nixlore.dev>
+In-Reply-To: <71285@nixpkgs.nixlore.dev>
+References: <71285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71383#issuecomment-544298892
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71285#issuecomment-544300857
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-grammatical-parsers-0.4.1.2 just got pushed to hackage, with a max test size and raised time limit. I'm only here because I'm N levels into a yakshave and I don't think many people are using the package, so let's wait for the package set updates to pull grammatical-parsers-0.4.1.2, then merge this. That way we don't have to do the `dontCheck`/remove `dontCheck` dance.
+`nix-review` successful macos 10.13
