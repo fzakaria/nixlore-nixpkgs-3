@@ -1,27 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkmanager: remove networking.networkmanager.dynamicHosts
-Date: Sun, 20 Oct 2019 14:37:59 +0000
-Message-ID: <71337.rc336781515@nixpkgs.nixlore.dev>
-In-Reply-To: <71337.rc336690254@nixpkgs.nixlore.dev>
-References: <71337@nixpkgs.nixlore.dev> <71337.rc336690254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stups: init at 1.1.21
+Date: Sun, 20 Oct 2019 14:46:48 +0000
+Message-ID: <71389.c544259024@nixpkgs.nixlore.dev>
+In-Reply-To: <71389@nixpkgs.nixlore.dev>
+References: <71389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71337#discussion_r336781515
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71389#issuecomment-544259024
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
-> @@ -338,55 +335,20 @@ in {
-> [...]
-> +    (mkRemovedOptionModule ["networking" "networkmanager" "dynamicHosts"] ''
-> +      This option was removed because allowing (multiple) regular users to
-> +      override host entries affecting the whole system opens up a huge attack
-> +      vector. There seem to be very rare cases where this might be useful.
-> +      Consider setting system-wide host entries using networking.hosts, provide
-> +      them via the DNS server in your network, or use environment.etc
-> +      to add a file into /etc/NetworkManager/dnsmasq.d reconfiguring hostsdir.
-> +      '')
-
-done.
+The test phases for all 3 packages go downloading random dependencies from pypi, certainly on macos 10.13. These dependencies instead need to be provided through nix via `checkInputs`.
