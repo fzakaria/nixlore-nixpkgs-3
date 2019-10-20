@@ -1,43 +1,72 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitlab: Get rid of most 'already initialized constant'-warnings
-Date: Sun, 20 Oct 2019 07:05:34 +0000
-Message-ID: <71428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitlab: Get rid of most 'already initialized constant'-warnings
+Date: Sun, 20 Oct 2019 07:05:35 +0000
+Message-ID: <71428.patch.ed4a09c6f362@nixpkgs.nixlore.dev>
+In-Reply-To: <71428@nixpkgs.nixlore.dev>
+References: <71428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71428/commits/ed4a09c6f362bdbb1a25d16078dde7580c933663
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-On start, unicorn, sidekiq and other parts running ruby code emits quite a few warnings similar to
-```
+On start, unicorn, sidekiq and other parts running ruby code emits
+quite a few warnings similar to
+
 /var/gitlab/state/config/application.rb:202: warning: already initialized constant Gitlab::Application::LOOSE_EE_APP_ASSETS
 /nix/store/ysb0lgbzxp7a9y4yl8d4f9wrrzy9kafc-gitlab-ee-12.3.5/share/gitlab/config/application.rb:202: warning: previous definition of LOOSE_EE_APP_ASSETS was here
 /var/gitlab/state/lib/gitlab.rb:38: warning: already initialized constant Gitlab::COM_URL
 /nix/store/ysb0lgbzxp7a9y4yl8d4f9wrrzy9kafc-gitlab-ee-12.3.5/share/gitlab/lib/gitlab.rb:38: warning: previous definition of COM_URL was here
-```
-This seems to be caused by the same ruby files being evaluated multiple times due to the paths being different - sometimes they're loaded using the direct path and sometimes through a symlink, due to our split between config and package data. To fix this, we make sure that the offending files in the state directory always reference the store path, regardless of that being the real file or a symlink.
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @globin @fpletz @flokli
-
+This seems to be caused by the same ruby files being evaluated
+multiple times due to the paths being different - sometimes they're
+loaded using the direct path and sometimes through a symlink, due to
+our split between config and package data. To fix this, we make sure
+that the offending files in the state directory always reference the
+store path, regardless of that being the real file or a symlink.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71428
-base-commit: be3f40bb99c5316070fa6e10ecf3438efcdc3dee
+ nixos/modules/services/misc/gitlab.nix                  | 1 -
+ pkgs/applications/version-management/gitlab/default.nix | 9 ++++++++-
+ 2 files changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+index 20b87af23a5a..f5d37172a101 100644
+--- a/nixos/modules/services/misc/gitlab.nix
++++ b/nixos/modules/services/misc/gitlab.nix
+@@ -666,7 +666,6 @@ in {
+       "d ${gitlabConfig.production.shared.path}/artifacts 0750 ${cfg.user} ${cfg.group} -"
+       "d ${gitlabConfig.production.shared.path}/lfs-objects 0750 ${cfg.user} ${cfg.group} -"
+       "d ${gitlabConfig.production.shared.path}/pages 0750 ${cfg.user} ${cfg.group} -"
+-      "L+ ${cfg.statePath}/lib - - - - ${cfg.packages.gitlab}/share/gitlab/lib"
+       "L+ /run/gitlab/config - - - - ${cfg.statePath}/config"
+       "L+ /run/gitlab/log - - - - ${cfg.statePath}/log"
+       "L+ /run/gitlab/tmp - - - - ${cfg.statePath}/tmp"
+diff --git a/pkgs/applications/version-management/gitlab/default.nix b/pkgs/applications/version-management/gitlab/default.nix
+index 99b408bcef32..e6ed0ef53a22 100644
+--- a/pkgs/applications/version-management/gitlab/default.nix
++++ b/pkgs/applications/version-management/gitlab/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, lib, fetchurl, fetchFromGitLab, bundlerEnv
+ , ruby, tzdata, git, nettools, nixosTests, nodejs
+ , gitlabEnterprise ? false, callPackage, yarn
+-, yarn2nix-moretea
++, yarn2nix-moretea, replace
+ }:
+ 
+ let
+@@ -118,6 +118,13 @@ stdenv.mkDerivation {
+ 
+     sed -i '/ask_to_continue/d' lib/tasks/gitlab/two_factor.rake
+     sed -ri -e '/log_level/a config.logger = Logger.new(STDERR)' config/environments/production.rb
++
++    # Always require lib-files and application.rb through their store
++    # path, not their relative state directory path. This gets rid of
++    # warnings and means we don't have to link back to lib from the
++    # state directory.
++    ${replace}/bin/replace-literal -f -r -e '../lib' "$out/share/gitlab/lib" config
++    ${replace}/bin/replace-literal -f -r -e "require_relative 'application'" "require_relative '$out/share/gitlab/config/application'" config
+   '';
+ 
+   buildPhase = ''
