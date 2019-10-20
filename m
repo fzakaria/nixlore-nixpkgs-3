@@ -1,27 +1,31 @@
-From: "puckipedia" <puckipedia@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waon: init at 0.11
-Date: Sun, 20 Oct 2019 20:01:37 +0000
-Message-ID: <71462.rc336794508@nixpkgs.nixlore.dev>
-In-Reply-To: <71462.rc336794061@nixpkgs.nixlore.dev>
-References: <71462@nixpkgs.nixlore.dev> <71462.rc336794061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kustomize: 3.1.0 -> 3.3.1
+Date: Sun, 20 Oct 2019 20:04:04 +0000
+Message-ID: <71453.rc336794630@nixpkgs.nixlore.dev>
+In-Reply-To: <71453.patch.d012adcea251@nixpkgs.nixlore.dev>
+References: <71453@nixpkgs.nixlore.dev> <71453.patch.d012adcea251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71462#discussion_r336794508
-X-GitHub-Login: puckipedia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71453#discussion_r336794630
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/waon/default.nix b/pkgs/applications/audio/waon/default.nix
-> @@ -0,0 +1,30 @@
+> diff --git a/pkgs/development/tools/kustomize/default.nix b/pkgs/development/tools/kustomize/default.nix
+> @@ -1,29 +1,29 @@
 > [...]
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "A Wave-to-Notes transcriber";
-> +    homepage = https://kichiki.github.io/WaoN/;
-> +    license = licenses.gpl2;
-> +    maintainers = [ maintainers.puckipedia ];
-> +    platforms = platforms.unix;
+> +  # rev is the 3.3.1 commit, mainly for kustomize version command output
+> +  rev = "f2ac5a2d0df13c047fb20cbc12ef1a3b41ce2dad";
+>  
+> -  goPackagePath = "sigs.k8s.io/kustomize";
+> -  subPackages = [ "cmd/kustomize" ];
+> -
+> -  buildFlagsArray = let t = "${goPackagePath}/v3/pkg/commands/misc"; in ''
+> +  buildFlagsArray = let t = "sigs.k8s.iokustomize/v3/provenance"; in ''
 
-The author seems to have ran it on MinGW;  I'll drop the platform requirement (it's limited to places that GTK2 can run either way)
+@jonringer sorry there is a typo. I can't write when I'm outside of my editor... My bad, sorry.
+
+```suggestion
+  buildFlagsArray = let t = "sigs.k8s.io/kustomize/v3/provenance"; in ''
+```
