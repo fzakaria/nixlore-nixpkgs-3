@@ -1,10 +1,12 @@
-From: "Gabriella439" <Gabriella439@users.noreply.github.com>
+From: "Gabriel Gonzalez" <Gabriel439@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix description for services.kubernetes.addonManager.enable
-Date: Sun, 20 Oct 2019 15:49:16 +0000
-Message-ID: <71448@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix description for services.kubernetes.addonManager.enable
+Date: Sun, 20 Oct 2019 15:49:17 +0000
+Message-ID: <71448.patch.5ea0989b6cf8@nixpkgs.nixlore.dev>
+In-Reply-To: <71448@nixpkgs.nixlore.dev>
+References: <71448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71448/commits/5ea0989b6cf8039af53ff18e0682b1dcbc5b4eb7
 X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,25 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 `mkEnableOption` already prefixes the description with
 "Whether to enable"
-
-###### Motivation for this change
-
-Fix the generated NixOS option documentation
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71448
-base-commit: b7594c2a86b52b5947ab55bd6ebf1d634312ca37
+ nixos/modules/services/cluster/kubernetes/addon-manager.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/cluster/kubernetes/addon-manager.nix b/nixos/modules/services/cluster/kubernetes/addon-manager.nix
+index 17f2dde31a71..639748503e37 100644
+--- a/nixos/modules/services/cluster/kubernetes/addon-manager.nix
++++ b/nixos/modules/services/cluster/kubernetes/addon-manager.nix
+@@ -62,7 +62,7 @@ in
+       '';
+     };
+ 
+-    enable = mkEnableOption "Whether to enable Kubernetes addon manager.";
++    enable = mkEnableOption "Kubernetes addon manager.";
+   };
+ 
+   ###### implementation
