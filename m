@@ -1,27 +1,38 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obinskit: init at 1.1.1
-Date: Sun, 20 Oct 2019 20:07:26 +0000
-Message-ID: <71259.rc336794812@nixpkgs.nixlore.dev>
-In-Reply-To: <71259.patch.e0ec7b7359ff@nixpkgs.nixlore.dev>
-References: <71259@nixpkgs.nixlore.dev> <71259.patch.e0ec7b7359ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phpPackages.phpstan: 0.11.16 -> 0.11.19
+Date: Sun, 20 Oct 2019 20:07:37 +0000
+Message-ID: <71465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71259#discussion_r336794812
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71465
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/obinskit/default.nix b/pkgs/applications/misc/obinskit/default.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +    patchelf \
-> +      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-> +      --set-rpath "$out/lib:${atomEnv.libPath}:${libPath}" \
-> +      $out/opt/obinskit/obinskit
-> +
-> +    wrapProgram $out/opt/obinskit/obinskit \
-> +      --prefix LD_LIBRARY_PATH : "${atomEnv.libPath}:${libPath}"
-> +  '';
+###### Motivation for this change
+Changelog: https://github.com/phpstan/phpstan/releases/tag/0.11.17
+Changelog: https://github.com/phpstan/phpstan/releases/tag/0.11.18
+Changelog: https://github.com/phpstan/phpstan/releases/tag/0.11.19
 
-this is a little redundant with the patchelf command you have, you should be able to remove this
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71465
+base-commit: 5e0663493f3d7224dd0374094985d738e6f8d926
