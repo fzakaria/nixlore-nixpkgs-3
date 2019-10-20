@@ -1,121 +1,77 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/19] ibus-engines.uniemoji: modernize
-Date: Sun, 20 Oct 2019 14:11:31 +0000
-Message-ID: <71442.patch.ed4ed5869aa3@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/19] unicode-character-database: init at 12.1.0
+Date: Sun, 20 Oct 2019 14:11:32 +0000
+Message-ID: <71442.patch.2d405f907816@nixpkgs.nixlore.dev>
 In-Reply-To: <71442@nixpkgs.nixlore.dev>
 References: <71442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71442/commits/ed4ed5869aa3889503b3f6144d380865db26ca95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71442/commits/2d405f907816a9dd2eceed89d805e0ad714db8fc
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Rely on patchShebangsHook instead of wrapPython
-* Format the expression
 ---
- .../ibus-uniemoji/allow-wrapping.patch        | 13 +++++
- .../ibus-engines/ibus-uniemoji/default.nix    | 57 +++++++++++++------
- 2 files changed, 54 insertions(+), 16 deletions(-)
- create mode 100644 pkgs/tools/inputmethods/ibus-engines/ibus-uniemoji/allow-wrapping.patch
+ .../unicode-character-database/default.nix    | 38 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/data/misc/unicode-character-database/default.nix
 
-diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-uniemoji/allow-wrapping.patch b/pkgs/tools/inputmethods/ibus-engines/ibus-uniemoji/allow-wrapping.patch
+diff --git a/pkgs/data/misc/unicode-character-database/default.nix b/pkgs/data/misc/unicode-character-database/default.nix
 new file mode 100644
-index 000000000000..434c85d3dbea
+index 000000000000..5f50049856f3
 --- /dev/null
-+++ b/pkgs/tools/inputmethods/ibus-engines/ibus-uniemoji/allow-wrapping.patch
-@@ -0,0 +1,13 @@
-+diff --git a/uniemoji.xml.in b/uniemoji.xml.in
-+index 5fbfd0f..6fb8ad3 100644
-+--- a/uniemoji.xml.in
-++++ b/uniemoji.xml.in
-+@@ -7,7 +7,7 @@
-+     <license>GPL</license>
-+     <author>Lalo Martins &lt;lalo.martins@gmail.com&gt;</author>
-+     <homepage>https://github.com/salty-horse/ibus-uniemoji</homepage>
-+-    <exec>@PYTHON@ @DATADIR@/ibus-uniemoji/uniemoji.py --ibus</exec>
-++    <exec>@DATADIR@/ibus-uniemoji/uniemoji.py --ibus</exec>
-+     <textdomain>uniemoji</textdomain>
-+     <engines>
-+         <engine>
-diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-uniemoji/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-uniemoji/default.nix
-index 107c8c60271e..435d1154d4ad 100644
---- a/pkgs/tools/inputmethods/ibus-engines/ibus-uniemoji/default.nix
-+++ b/pkgs/tools/inputmethods/ibus-engines/ibus-uniemoji/default.nix
-@@ -1,8 +1,19 @@
--{ stdenv, fetchFromGitHub
--, python3Packages
++++ b/pkgs/data/misc/unicode-character-database/default.nix
+@@ -0,0 +1,38 @@
 +{ stdenv
-+, fetchFromGitHub
-+, gobject-introspection
-+, wrapGAppsHook
-+, python3
-+, ibus
- }:
- 
--stdenv.mkDerivation rec {
-+let
-+  python = python3.withPackages (ps: with ps; [
-+    pygobject3
-+    (toPythonModule ibus)
-+    pyxdg
-+    python-Levenshtein
-+  ]);
-+in stdenv.mkDerivation rec {
-   pname = "ibus-uniemoji";
-   version = "0.6.0";
- 
-@@ -13,25 +24,39 @@ stdenv.mkDerivation rec {
-     sha256 = "121zh3q0li1k537fcvbd4ns4jgl9bbb9gm9ihy8cfxgirv38lcfa";
-   };
- 
--  propagatedBuildInputs = with python3Packages; [ pyxdg python-Levenshtein pygobject3 ];
-+  patches = [
-+    # Do not run wrapper script with Python,
-+    # the wrapped script will have Python in shebang anyway.
-+    ./allow-wrapping.patch
-+  ];
- 
--  nativeBuildInputs = [ python3Packages.wrapPython ];
++, fetchurl
++, unzip
++}:
++
++stdenv.mkDerivation rec {
++  pname = "unicode-character-database";
++  version = "12.1.0";
++
++  src = fetchurl {
++    url = "https://www.unicode.org/Public/zipped/${version}/UCD.zip";
++    sha256 = "19m06iw0jl7lhlggcmghi12p6jld0qrmfpksgc243yn6sjh53fi5";
++  };
 +
 +  nativeBuildInputs = [
-+    wrapGAppsHook
-+    gobject-introspection
++    unzip
 +  ];
 +
-+  buildInputs = [
-+    python
-+    ibus
-+  ];
++  setSourceRoot = ''
++    sourceRoot=$PWD
++  '';
 +
-+  makeFlags = [
-+    "PREFIX=${placeholder ''out''}"
-+    "SYSCONFDIR=${placeholder ''out''}/etc"
-+    "PYTHON=${python.interpreter}"
-+  ];
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share/unicode
++    cp -r * $out/share/unicode
++
++    runHook postInstall
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Unicode Character Database";
++    homepage = "https://www.unicode.org/";
++    license = licenses.free; # https://www.unicode.org/license.html
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ae495eb019ba..c508bf0ee9a9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17737,6 +17737,8 @@ in
  
-   postFixup = ''
--    buildPythonPath $out
--    patchPythonScript $out/share/ibus-uniemoji/uniemoji.py
-+    wrapGApp $out/share/ibus-uniemoji/uniemoji.py
-   '';
+   uni-vga = callPackage ../data/fonts/uni-vga { };
  
--  makeFlags = [ "PREFIX=$(out)" "SYSCONFDIR=$(out)/etc"
--                "PYTHON=${python3Packages.python.interpreter}"
--              ];
--
-   meta = with stdenv.lib; {
-     isIbusEngine = true;
--    description  = "Input method (ibus) for entering unicode symbols and emoji by name";
--    homepage     = "https://github.com/salty-horse/ibus-uniemoji";
--    license      = with licenses; [ gpl3 mit ];
--    platforms    = platforms.linux;
--    maintainers  = with maintainers; [ aske ];
-+    description = "Input method (ibus) for entering unicode symbols and emoji by name";
-+    homepage = "https://github.com/salty-horse/ibus-uniemoji";
-+    license = with licenses; [ gpl3 mit ];
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ aske ];
-   };
- }
++  unicode-character-database = callPackage ../data/misc/unicode-character-database { };
++
+   unifont = callPackage ../data/fonts/unifont { };
+ 
+   unifont_upper = callPackage ../data/fonts/unifont_upper { };
