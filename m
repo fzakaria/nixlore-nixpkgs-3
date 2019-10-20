@@ -1,97 +1,121 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/19] ibus-engines.m17n: fix setup
-Date: Sun, 20 Oct 2019 14:11:30 +0000
-Message-ID: <71442.patch.6bc71fb30ec6@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/19] ibus-engines.uniemoji: modernize
+Date: Sun, 20 Oct 2019 14:11:31 +0000
+Message-ID: <71442.patch.ed4ed5869aa3@nixpkgs.nixlore.dev>
 In-Reply-To: <71442@nixpkgs.nixlore.dev>
 References: <71442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71442/commits/6bc71fb30ec66b87c9bf487032865da520e142ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71442/commits/ed4ed5869aa3889503b3f6144d380865db26ca95
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* add setup again
-* patch shebangs instead of wrapping
-* format the expression
+* Rely on patchShebangsHook instead of wrapPython
+* Format the expression
 ---
- .../ibus-engines/ibus-m17n/default.nix        | 53 +++++++++++++------
- 1 file changed, 37 insertions(+), 16 deletions(-)
+ .../ibus-uniemoji/allow-wrapping.patch        | 13 +++++
+ .../ibus-engines/ibus-uniemoji/default.nix    | 57 +++++++++++++------
+ 2 files changed, 54 insertions(+), 16 deletions(-)
+ create mode 100644 pkgs/tools/inputmethods/ibus-engines/ibus-uniemoji/allow-wrapping.patch
 
-diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-m17n/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-m17n/default.nix
-index 01b227f6f1b4..c026a9d1a813 100644
---- a/pkgs/tools/inputmethods/ibus-engines/ibus-m17n/default.nix
-+++ b/pkgs/tools/inputmethods/ibus-engines/ibus-m17n/default.nix
-@@ -1,6 +1,14 @@
+diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-uniemoji/allow-wrapping.patch b/pkgs/tools/inputmethods/ibus-engines/ibus-uniemoji/allow-wrapping.patch
+new file mode 100644
+index 000000000000..434c85d3dbea
+--- /dev/null
++++ b/pkgs/tools/inputmethods/ibus-engines/ibus-uniemoji/allow-wrapping.patch
+@@ -0,0 +1,13 @@
++diff --git a/uniemoji.xml.in b/uniemoji.xml.in
++index 5fbfd0f..6fb8ad3 100644
++--- a/uniemoji.xml.in
+++++ b/uniemoji.xml.in
++@@ -7,7 +7,7 @@
++     <license>GPL</license>
++     <author>Lalo Martins &lt;lalo.martins@gmail.com&gt;</author>
++     <homepage>https://github.com/salty-horse/ibus-uniemoji</homepage>
++-    <exec>@PYTHON@ @DATADIR@/ibus-uniemoji/uniemoji.py --ibus</exec>
+++    <exec>@DATADIR@/ibus-uniemoji/uniemoji.py --ibus</exec>
++     <textdomain>uniemoji</textdomain>
++     <engines>
++         <engine>
+diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-uniemoji/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-uniemoji/default.nix
+index 107c8c60271e..435d1154d4ad 100644
+--- a/pkgs/tools/inputmethods/ibus-engines/ibus-uniemoji/default.nix
++++ b/pkgs/tools/inputmethods/ibus-engines/ibus-uniemoji/default.nix
+@@ -1,8 +1,19 @@
 -{ stdenv, fetchFromGitHub
--, autoreconfHook, pkgconfig
--, ibus, m17n_lib, m17n_db, gettext, python3
+-, python3Packages
 +{ stdenv
 +, fetchFromGitHub
-+, autoreconfHook
-+, pkgconfig
-+, ibus
-+, gtk3
-+, m17n_lib
-+, m17n_db
-+, gettext
-+, python3
++, gobject-introspection
 +, wrapGAppsHook
++, python3
++, ibus
  }:
  
- stdenv.mkDerivation rec {
-@@ -8,27 +16,40 @@ stdenv.mkDerivation rec {
-   version = "1.4.1";
+-stdenv.mkDerivation rec {
++let
++  python = python3.withPackages (ps: with ps; [
++    pygobject3
++    (toPythonModule ibus)
++    pyxdg
++    python-Levenshtein
++  ]);
++in stdenv.mkDerivation rec {
+   pname = "ibus-uniemoji";
+   version = "0.6.0";
  
-   src = fetchFromGitHub {
--    owner  = "ibus";
--    repo   = "ibus-m17n";
--    rev    = version;
-+    owner = "ibus";
-+    repo = "ibus-m17n";
-+    rev = version;
-     sha256 = "1xl7swqn46nhi43rka0zx666mpk667ykag3sz07x0zqrwi41frps";
+@@ -13,25 +24,39 @@ stdenv.mkDerivation rec {
+     sha256 = "121zh3q0li1k537fcvbd4ns4jgl9bbb9gm9ihy8cfxgirv38lcfa";
    };
  
--  buildInputs = [
--    ibus m17n_lib m17n_db gettext
--    python3
+-  propagatedBuildInputs = with python3Packages; [ pyxdg python-Levenshtein pygobject3 ];
++  patches = [
++    # Do not run wrapper script with Python,
++    # the wrapped script will have Python in shebang anyway.
++    ./allow-wrapping.patch
++  ];
+ 
+-  nativeBuildInputs = [ python3Packages.wrapPython ];
++
 +  nativeBuildInputs = [
-+    autoreconfHook
-+    gettext
-+    pkgconfig
 +    wrapGAppsHook
-   ];
- 
--  nativeBuildInputs = [ autoreconfHook pkgconfig python3.pkgs.wrapPython ];
++    gobject-introspection
++  ];
++
 +  buildInputs = [
++    python
 +    ibus
-+    gtk3
-+    m17n_lib
-+    m17n_db
-+    (python3.withPackages (ps: [
-+      ps.pygobject3
-+      (ps.toPythonModule ibus)
-+    ]))
++  ];
++
++  makeFlags = [
++    "PREFIX=${placeholder ''out''}"
++    "SYSCONFDIR=${placeholder ''out''}/etc"
++    "PYTHON=${python.interpreter}"
 +  ];
  
--  postFixup = "wrapPythonPrograms";
-+  configureFlags = [
-+    "--with-gtk=3.0"
-+  ];
+   postFixup = ''
+-    buildPythonPath $out
+-    patchPythonScript $out/share/ibus-uniemoji/uniemoji.py
++    wrapGApp $out/share/ibus-uniemoji/uniemoji.py
+   '';
  
+-  makeFlags = [ "PREFIX=$(out)" "SYSCONFDIR=$(out)/etc"
+-                "PYTHON=${python3Packages.python.interpreter}"
+-              ];
+-
    meta = with stdenv.lib; {
      isIbusEngine = true;
--    description  = "m17n engine for ibus";
--    homepage     = https://github.com/ibus/ibus-m17n;
--    license      = licenses.gpl2;
+-    description  = "Input method (ibus) for entering unicode symbols and emoji by name";
+-    homepage     = "https://github.com/salty-horse/ibus-uniemoji";
+-    license      = with licenses; [ gpl3 mit ];
 -    platforms    = platforms.linux;
--    maintainers  = with maintainers; [ ericsagnes ];
-+    description = "m17n engine for ibus";
-+    homepage = https://github.com/ibus/ibus-m17n;
-+    license = licenses.gpl2;
+-    maintainers  = with maintainers; [ aske ];
++    description = "Input method (ibus) for entering unicode symbols and emoji by name";
++    homepage = "https://github.com/salty-horse/ibus-uniemoji";
++    license = with licenses; [ gpl3 mit ];
 +    platforms = platforms.linux;
-+    maintainers = with maintainers; [ ericsagnes ];
++    maintainers = with maintainers; [ aske ];
    };
  }
