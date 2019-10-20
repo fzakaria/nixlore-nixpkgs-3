@@ -1,15 +1,27 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waon: init at 0.11
-Date: Sun, 20 Oct 2019 19:52:48 +0000
-Message-ID: <71462.c544286063@nixpkgs.nixlore.dev>
-In-Reply-To: <71462@nixpkgs.nixlore.dev>
-References: <71462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kustomize: 3.1.0 -> 3.3.1
+Date: Sun, 20 Oct 2019 19:53:40 +0000
+Message-ID: <71453.rc336794126@nixpkgs.nixlore.dev>
+In-Reply-To: <71453.rc336794073@nixpkgs.nixlore.dev>
+References: <71453@nixpkgs.nixlore.dev> <71453.rc336794073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71462#issuecomment-544286063
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71453#discussion_r336794126
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build waon
+> diff --git a/pkgs/development/tools/kustomize/default.nix b/pkgs/development/tools/kustomize/default.nix
+> @@ -1,29 +1,29 @@
+> [...]
+> -  '';
+> +  # they changed how the version is injected, not sure how to bump the version
+> +  #buildFlagsArray = let t = "sigs.k8s.io/kustomize/v3/pkg/commands/misc"; in ''
+> +  #  -ldflags=
+> +  #    -s -X sigs.k8s.io/kustomize/kustomize/v3/internal/commands.version=${version}
+> +  #       -X ${t}.gitCommit=${rev}
+> +  #       -X ${t}.buildDate=unknown
+> +  #'';
+
+![image](https://user-images.githubusercontent.com/2130305/67165344-111f3000-f384-11e9-9d65-e3b715427c34.png)
