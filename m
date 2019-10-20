@@ -1,28 +1,15 @@
-From: "caadar" <caadar@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terminus-font: enable characters variants switching
-Date: Fri, 18 Oct 2019 05:56:22 +0000
-Message-ID: <63724.c543526003@nixpkgs.nixlore.dev>
-In-Reply-To: <63724@nixpkgs.nixlore.dev>
-References: <63724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] facter: 3.13.2 -> 3.14.5
+Date: Sun, 20 Oct 2019 15:30:36 +0000
+Message-ID: <64019.c544262879@nixpkgs.nixlore.dev>
+In-Reply-To: <64019@nixpkgs.nixlore.dev>
+References: <64019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63724#issuecomment-543526003
-X-GitHub-Login: caadar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64019#issuecomment-544262879
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-May be users should use something like
-```nix
-  nixpkgs.overlays = [(self: super: {
-    terminus_font = super.terminus_font.overrideAttrs (_: {
-      patchPhase = super.terminus_font.patchPhase + ''
-        patch -p1 -i alt/ge2.diff
-        patch -p1 -i alt/ij1.diff
-        patch -p1 -i alt/ll2.diff
-        patch -p1 -i alt/td1.diff
-      '';
-    });
-  })];
-```
-and options for Terminus font not needed?
+@GrahamcOfBorg build facter
