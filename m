@@ -1,15 +1,23 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picard: 2.2.1 -> 2.2.2
-Date: Sun, 20 Oct 2019 19:39:00 +0000
-Message-ID: <70854.merged.1571600340@nixpkgs.nixlore.dev>
-In-Reply-To: <70854@nixpkgs.nixlore.dev>
-References: <70854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] srt-vtt: init at 2019-01-03
+Date: Sun, 20 Oct 2019 19:46:00 +0000
+Message-ID: <70885.rc336793789@nixpkgs.nixlore.dev>
+In-Reply-To: <70885.patch.9c6bd6f50f66@nixpkgs.nixlore.dev>
+References: <70885@nixpkgs.nixlore.dev> <70885.patch.9c6bd6f50f66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70854
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70885#discussion_r336793789
+X-GitHub-Login: charles-dyfis-net
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8ef6e5f7d9525be46baf36778072bc538a7098d.
+> diff --git a/pkgs/tools/cd-dvd/srt-to-vtt-cl/fix-which-command.patch b/pkgs/tools/cd-dvd/srt-to-vtt-cl/fix-which-command.patch
+> @@ -0,0 +1,8 @@
+> +--- a/Makefile
+> ++++ b/Makefile
+> +@@ -1,4 +1,4 @@
+> +-ERR = $(shell which clang++ >/dev/null; echo $$?)
+> ++ERR = $(shell @which@/bin/which clang++ >/dev/null; echo $$?)
+
+Is the code even necessary? The purpose of using `which`, as far as I can tell, is to generate an error message when `clang++` isn't found. If we substitute an absolute path to a `/nix/store/...` copy of `clang++`, that should be impossible.
