@@ -1,34 +1,30 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Redis module fails to disable Transparent Huge Pages (THP) in container
-Date: Sun, 20 Oct 2019 01:28:51 +0000
-Message-ID: <71414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cutecom: 0.50.0 -> 0.51.0
+Date: Sun, 20 Oct 2019 01:31:08 +0000
+Message-ID: <71385.rc336759668@nixpkgs.nixlore.dev>
+In-Reply-To: <71385.patch.2435d4b9613e@nixpkgs.nixlore.dev>
+References: <71385@nixpkgs.nixlore.dev> <71385.patch.2435d4b9613e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71414
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71385#discussion_r336759668
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Since 19.09 redis ships a unit called `disable-transparent-huge-pages.service` this oneshot unit fails on every start of a container with redis, because containers have a read-only sysfs.
+> diff --git a/pkgs/tools/misc/cutecom/default.nix b/pkgs/tools/misc/cutecom/default.nix
+> @@ -1,25 +1,33 @@
+> [...]
+>  
+>    preConfigure = ''
+> -    substituteInPlace CMakeLists.txt --replace "#find_package(Serialport REQUIRED)" "find_package(Qt5SerialPort REQUIRED)"
+> +    substituteInPlace CMakeLists.txt \
+> +      --replace "#find_package(Serialport REQUIRED)" "find_package(Qt5SerialPort REQUIRED)"
+> +  '';
+> +
+> +  buildInputs = [ qtbase qtserialport cmake makeWrapper ];
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Enable `redis` in nixos-container
-2. start container
-
-See something like
-`Oct 20 03:14:11 chor-cloud wivy2sp6fn5bwj8q7b92w2d6wbhx606l-unit-script-disable-transparent-huge-pages-start[660]: /nix/store/wivy2sp6fn5bwj8q7b92w2d6wbhx606l-unit-script-disable-transparent-huge-pages-start: line 2: /sys/kernel/mm/transparent_hugepage/enabled: Read-only file system`
-in the journal of the container.
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: 
-# a list of nixos modules affected by the problem
-module: services.redis.enable
+cmake should be a nativeBuildInputs, everything else should be taken care of by the libsForQt5.callPackage
+```suggestion
+  nativeBuildInputs = [ cmake ];
 ```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/71414
