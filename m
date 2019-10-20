@@ -1,41 +1,43 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [r19.09] putty: add patch for CVE-2019-17069
-Date: Sun, 20 Oct 2019 00:35:33 +0000
-Message-ID: <71411@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] putty: add patch for CVE-2019-17069
+Date: Sun, 20 Oct 2019 00:35:34 +0000
+Message-ID: <71411.patch.7370dddd6ff3@nixpkgs.nixlore.dev>
+In-Reply-To: <71411@nixpkgs.nixlore.dev>
+References: <71411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71411/commits/7370dddd6ff376a968e901a2b08cbf53d02edc39
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nvd.nist.gov/vuln/detail/CVE-2019-17069
-
-Added a build fix for darwin while I was at it.
-
-https://nvd.nist.gov/vuln/detail/CVE-2019-17068 is also a thing but I'm quite convinced that vulnerability was only added in 0.72.
-
-See #71270 for master.
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71411
-base-commit: f63a24b8b7b8002086c43407ad4464e679bde578
+ pkgs/applications/networking/remote/putty/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/remote/putty/default.nix b/pkgs/applications/networking/remote/putty/default.nix
+index 3b7db7075bb5..a9c42db8265d 100644
+--- a/pkgs/applications/networking/remote/putty/default.nix
++++ b/pkgs/applications/networking/remote/putty/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, autoconf, automake, pkgconfig, libtool
++{ stdenv, lib, fetchurl, fetchpatch, autoconf, automake, pkgconfig, libtool
+ , gtk2, halibut, ncurses, perl
+ }:
+ 
+@@ -14,6 +14,14 @@ stdenv.mkDerivation rec {
+     sha256 = "1f66iss0kqk982azmxbk4xfm2i1csby91vdvly6cr04pz3i1r4rg";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2019-17069.patch";
++      url = "https://git.tartarus.org/?p=simon/putty.git;a=patch;h=69201ad8936fe0ff1b8723b7a43accb5e9f1c888";
++      sha256 = "1gblwc2r26ikb26b22f2r61b2lkjf80pbclfb5dhhkkqal6kbvga";
++    })
++  ];
++
+   preConfigure = lib.optionalString stdenv.hostPlatform.isUnix ''
+     perl mkfiles.pl
+     ( cd doc ; make );
