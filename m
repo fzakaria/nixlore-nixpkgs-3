@@ -1,27 +1,15 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "johnchildren" <johnchildren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] release-notes 19.09: removal of non-LTS kernel attrs
-Date: Sun, 20 Oct 2019 11:38:35 +0000
-Message-ID: <71397.rc336775017@nixpkgs.nixlore.dev>
-In-Reply-To: <71397.rc336762697@nixpkgs.nixlore.dev>
-References: <71397@nixpkgs.nixlore.dev> <71397.rc336762697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prototool: 1.8.0 -> 1.9.0
+Date: Sun, 20 Oct 2019 11:58:15 +0000
+Message-ID: <71224.c544245687@nixpkgs.nixlore.dev>
+In-Reply-To: <71224@nixpkgs.nixlore.dev>
+References: <71224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71397#discussion_r336775017
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71224#issuecomment-544245687
+X-GitHub-Login: johnchildren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
-> @@ -563,6 +563,15 @@
-> [...]
->     </listitem>
-> +   <listitem>
-> +     <para>
-> +       <literal>linux_5_1</literal>, <literal>linux_5_2</literal> and <literal>linux_5_3</literal> package
-> +       attributes have been removed to discourage dependence on specific non-LTS kernel versions in stable
-> +       NixOS releases. Please use an LTS kernel package, <literal>linux_latest</literal> or
-> +       <literal>linux_testing</literal>. For more details see
-> +       <link xlink:href="https://github.com/NixOS/nixpkgs/pull/70202">PR #70202</link>
-
-@NeQuissimus @worldofpeace: I tried to elaborate a little bit on the intention and improve phrasing. Let me know what you think. If this happens to be more confusing, we can just go back to the previous version minus PR link.
+Thank you, have rebased and fixed the modSha256!
