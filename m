@@ -1,36 +1,39 @@
-From: "Red Davies" <red@infect.me>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mediawiki: 1.33.0 -> 1.33.1
-Date: Sun, 20 Oct 2019 01:48:42 +0000
-Message-ID: <71415.patch.39138150d9c2@nixpkgs.nixlore.dev>
-In-Reply-To: <71415@nixpkgs.nixlore.dev>
-References: <71415@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/gnome3: add sound-theme-freedesktop
+Date: Sun, 20 Oct 2019 02:01:30 +0000
+Message-ID: <71416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71415/commits/39138150d9c25a7dd336b21989c44fc669717f3b
-X-GitHub-Login: redvers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71416
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/mediawiki/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+I've noticed a similar issue in Pantheon, without this
+sound theme installed there's no system sounds.
+I believe it's because the gnome theme and the pantheon
+theme inherit this one.
 
-diff --git a/pkgs/servers/web-apps/mediawiki/default.nix b/pkgs/servers/web-apps/mediawiki/default.nix
-index e526afe661cf..490459f2e250 100644
---- a/pkgs/servers/web-apps/mediawiki/default.nix
-+++ b/pkgs/servers/web-apps/mediawiki/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mediawiki";
--  version = "1.33.0";
-+  version = "1.33.1";
- 
-   src = with stdenv.lib; fetchurl {
-     url = "https://releases.wikimedia.org/mediawiki/${versions.majorMinor version}/${pname}-${version}.tar.gz";
--    sha256 = "0rydzmr64r3p5n6g8v9rifk277z1v31p82s8ka8xap8cfkca4dc3";
-+    sha256 = "19x10vsgg2fhcpmfvdswwilqwa65byrsmzvhk2v8bsxzhp6s95vx";
-   };
- 
-   prePatch = ''
+###### Things done
+
+Running on my machine currently. Its effects may not be seen right away. i.e, on this particular machine
+I had flip a few dconf switches. I'd want to check if the sound theme is working in a VM, but I'm not sure
+how to get sounds from a NixOS qemu machine.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71416
+base-commit: 458964dea2ccdc65c245bc22af0e3b55687e9d6b
