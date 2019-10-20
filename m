@@ -1,25 +1,27 @@
-From: "chessai" <chessai@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arrayfire: add
-Date: Sun, 20 Oct 2019 01:23:46 +0000
-Message-ID: <71413.c544211214@nixpkgs.nixlore.dev>
-In-Reply-To: <71413@nixpkgs.nixlore.dev>
-References: <71413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] git-my: init at 1.1.2
+Date: Sun, 20 Oct 2019 01:25:42 +0000
+Message-ID: <71378.rc336759573@nixpkgs.nixlore.dev>
+In-Reply-To: <71378.rc336724924@nixpkgs.nixlore.dev>
+References: <71378@nixpkgs.nixlore.dev> <71378.rc336724924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71413#issuecomment-544211214
-X-GitHub-Login: chessai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71378#discussion_r336759573
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not tested on MacOS or other linux distributions.
+> diff --git a/pkgs/applications/version-management/git-and-tools/default.nix b/pkgs/applications/version-management/git-and-tools/default.nix
+> @@ -147,39 +149,43 @@ let
+> [...]
+>    };
+>  
+> -  svn-all-fast-export = libsForQt5.callPackage ./svn-all-fast-export { };
+> -
+>    tig = callPackage ./tig { };
+>  
+> -  topGit = callPackage ./topgit { };
+> +  top-git = callPackage ./topgit { };
 
-No nixos tests available for this package.
-
-No packages in nixpkgs depend on the previously-unavailable arrayfire nixpkg, so no packages should be affected.
-
-There are no binary files, but @dmjio has confirmed that he can link against this in his haskell bindings and run the code.
-
-There can be no change to the closure size of a new package.
-
-All documentation is new.
+oh, i skipped over the aliases at the bottom, LGTM now
