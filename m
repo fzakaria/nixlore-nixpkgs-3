@@ -1,27 +1,15 @@
-From: "chessai" <chessai@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clfft: init at 2.12.2
-Date: Mon, 21 Oct 2019 06:51:26 +0000
-Message-ID: <71494.rc336858861@nixpkgs.nixlore.dev>
-In-Reply-To: <71494.rc336855828@nixpkgs.nixlore.dev>
-References: <71494@nixpkgs.nixlore.dev> <71494.rc336855828@nixpkgs.nixlore.dev>
+Subject: Re: High CPU utilization in Blueman 2.1.1 and no tray-icon
+Date: Mon, 21 Oct 2019 06:55:20 +0000
+Message-ID: <71421.c544375696@nixpkgs.nixlore.dev>
+In-Reply-To: <71421@nixpkgs.nixlore.dev>
+References: <71421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71494#discussion_r336858861
-X-GitHub-Login: chessai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71421#issuecomment-544375696
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/clFFT/default.nix b/pkgs/development/libraries/clFFT/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  nativeBuildInputs = [
-> +    cmake
-> +  ];
-> +
-> +  buildInputs = [ fftw fftwFloat boost166 opencl-clhpp ocl-icd ];
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Library containing FFT functions written in OpenCL. In addition to GPU devices, the library also supports running on CPU devices to facilitate debugging and heterogeneous programming";
-
-The nixpkgs manual states that description should not begin with the name of the package. Does this also apply to longDescription?
+Yeah. It is a broken installation but IMHO, well written software should handle everything up to hardware failure gracefully. There might be also other reasons why the service might not be available, being accidentally disabled comes to mind.
