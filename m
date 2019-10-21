@@ -1,40 +1,38 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] linux_testing_bcachefs: 5.2.2019.10.12 -> 5.3.2020.03.25
-Date: Mon, 21 Oct 2019 01:58:11 +0000
-Message-ID: <71481.patch.00e7a675f77a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] bcachefs: 2020-03-25 -> 2020-04-04
+Date: Mon, 21 Oct 2019 01:58:12 +0000
+Message-ID: <71481.patch.b4e12243b4f1@nixpkgs.nixlore.dev>
 In-Reply-To: <71481@nixpkgs.nixlore.dev>
 References: <71481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71481/commits/00e7a675f77a11c7a42c7b94fc95feb645f317c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71481/commits/b4e12243b4f1c02984ad795063cec297f9315d98
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/filesystems/bcachefs-tools/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-index f4b9e5b8da63..8d3e182c17e2 100644
---- a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-@@ -1,13 +1,13 @@
- { stdenv, buildPackages, fetchgit, fetchpatch, perl, buildLinux, ... } @ args:
+diff --git a/pkgs/tools/filesystems/bcachefs-tools/default.nix b/pkgs/tools/filesystems/bcachefs-tools/default.nix
+index 4c004e95e245..ad159f08872d 100644
+--- a/pkgs/tools/filesystems/bcachefs-tools/default.nix
++++ b/pkgs/tools/filesystems/bcachefs-tools/default.nix
+@@ -6,12 +6,12 @@ assert fuseSupport -> fuse3 != null;
  
- buildLinux (args // {
--  version = "5.2.2019.10.12";
--  modDirVersion = "5.2.0";
-+  version = "5.3.2020.03.25";
-+  modDirVersion = "5.3.0";
+ stdenv.mkDerivation {
+   pname = "bcachefs-tools";
+-  version = "2020-03-25";
++  version = "2020-04-04";
  
    src = fetchgit {
-     url = "https://evilpiepirate.org/git/bcachefs.git";
--    rev = "de906c3e2eddad291d46bd0e7c81c68eaadcd08a";
--    sha256 = "1ahabp8pd9slf4lchkbyfkagg9vhic0cw3kwvwryzaxxxjmf2hkk";
-+    rev = "96b991466ac851ea3c7adbd2e30184837573e2a0";
-+    sha256 = "1x6h2p8j8n727jywyc24k81i169xj645pb5wav3hvn57qja1z3b3";
+     url = "https://evilpiepirate.org/git/bcachefs-tools.git";
+-    rev = "2aed686c235a7d08adf601f147f823eb62e697a1";
+-    sha256 = "0prr8m6lwsabflslvi9j906wlm6m052zgi480y3gbkdm1sqcfjcs";
++    rev = "5d6e237b728cfb7c3bf2cb1a613e64bdecbd740d";
++    sha256 = "1syym9k3njb0bk2mg6832cbf6r42z6y8b6hjv7dg4gmv2h7v7l7g";
    };
  
-   extraConfig = "BCACHEFS_FS m";
+   postPatch = ''
