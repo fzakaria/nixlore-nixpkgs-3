@@ -1,17 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.mesa: init at 0.8.6
-Date: Mon, 21 Oct 2019 17:29:49 +0000
-Message-ID: <71244.c544621730@nixpkgs.nixlore.dev>
-In-Reply-To: <71244@nixpkgs.nixlore.dev>
-References: <71244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] pythonPackages.lxml: 4.3.3 -> 4.4.1, reduce closure size
+Date: Mon, 21 Oct 2019 17:30:34 +0000
+Message-ID: <71553.rc337144655@nixpkgs.nixlore.dev>
+In-Reply-To: <71553.rc337106806@nixpkgs.nixlore.dev>
+References: <71553@nixpkgs.nixlore.dev> <71553.rc337106806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71244#issuecomment-544621730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71553#discussion_r337144655
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ofborg finally built everything :), merging.
+> diff --git a/pkgs/development/python-modules/lxml/default.nix b/pkgs/development/python-modules/lxml/default.nix
+> @@ -1,28 +1,34 @@
+> [...]
+> +  pythonImportsCheck = [ "lxml" "lxml.etree" ];
+> +
+> +  meta = with stdenv.lib; {
+>      description = "Pythonic binding for the libxml2 and libxslt libraries";
+> -    homepage = https://lxml.de;
+> -    license = stdenv.lib.licenses.bsd3;
+> -    maintainers = with stdenv.lib.maintainers; [ sjourdois ];
+> +    homepage = "https://lxml.de";
 
-Thanks for sticking through all the pain
+that's fair, I'll revert
