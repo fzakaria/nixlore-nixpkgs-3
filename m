@@ -1,17 +1,28 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zabbix: init at 4.4.0 [19.09 backport]
-Date: Mon, 21 Oct 2019 23:22:43 +0000
-Message-ID: <71600.c544748692@nixpkgs.nixlore.dev>
-In-Reply-To: <71600@nixpkgs.nixlore.dev>
-References: <71600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sphinxcontrib-qthelp init at 1.0.2
+Date: Mon, 21 Oct 2019 23:22:50 +0000
+Message-ID: <71598.rc337282317@nixpkgs.nixlore.dev>
+In-Reply-To: <71598.patch.f8713e8cab7c@nixpkgs.nixlore.dev>
+References: <71598@nixpkgs.nixlore.dev> <71598.patch.f8713e8cab7c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71600#issuecomment-544748692
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71598#discussion_r337282317
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build zabbix44.agent zabbix44.web
-@GrahamcOfBorg build zabbix44.proxy-mysql zabbix44.proxy-pgsql zabbix44.proxy-sqlite
-@GrahamcOfBorg build zabbix44.server-mysql zabbix44.server-pgsql
+> diff --git a/pkgs/development/python-modules/sphinxcontrib-qthelp/default.nix b/pkgs/development/python-modules/sphinxcontrib-qthelp/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  version = "1.0.2";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "79465ce11ae5694ff165becda529a600c754f4bc459778778c7017374d4d406f";
+> +  };
+> +
+> +  propagatedBuildInputs = [  ];
+
+```suggestion
+```
