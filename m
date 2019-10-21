@@ -1,17 +1,39 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xserver: auto-enable preferred display managers for DE's
-Date: Mon, 21 Oct 2019 08:47:13 +0000
-Message-ID: <71515.c544414559@nixpkgs.nixlore.dev>
-In-Reply-To: <71515@nixpkgs.nixlore.dev>
-References: <71515@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Doc: fix language
+Date: Mon, 21 Oct 2019 08:48:47 +0000
+Message-ID: <71516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71515#issuecomment-544414559
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71516
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @Infinisil, maybe you could suggest what's up with the infinite recursion?
-Trace isn't helpful. 
-(or maybe I've overlooked something in a drowsy state).
+it was doubled
+
+please also backport to 19.09
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71516
+base-commit: 7474d9c3bfc4e6485d61a44e385a1f5384ea7468
