@@ -1,24 +1,23 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] systemd: add systemd-importd
-Date: Mon, 21 Oct 2019 08:16:34 +0000
-Message-ID: <70352.rc336886776@nixpkgs.nixlore.dev>
-In-Reply-To: <70352.rc336808173@nixpkgs.nixlore.dev>
-References: <70352@nixpkgs.nixlore.dev> <70352.rc336808173@nixpkgs.nixlore.dev>
+Date: Mon, 21 Oct 2019 08:38:33 +0000
+Message-ID: <70352.c544411032@nixpkgs.nixlore.dev>
+In-Reply-To: <70352@nixpkgs.nixlore.dev>
+References: <70352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70352#discussion_r336886776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70352#issuecomment-544411032
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -3504,6 +3504,7 @@ in
->    gnupg22 = callPackage ../tools/security/gnupg/22.nix {
->      pinentry = if stdenv.isDarwin then pinentry_mac else pinentry;
->    };
-> +  gnupg-minimal = callPackage ../tools/security/gnupg/minimal.nix { };
+We don't have network access in the container, so just running above script during the test won't work.
 
-personally, I'd go with defining an overridden gnupg in a let-expression inside the systemd derivation to not clutter `all-packages.nix` further…
+We could use `fetchurl` and a known-hash to fetch images upfront, but it doesn't look like the image on that path is stable, but regularily updated, right?
+Using `mkosi` would also be hard - because the bootstrapping tools it calls need network access. I guess we should just fill a bunch of random numbers like the systemd testsuite does, and sign it with a dummy key which we also configure put at systemd's `import-pubring.gpg.` We can't start this bunch of random numbers, but we can at least check the import and verification phase worked. 
 
-However, people might want to pass another gnupg to build systemd, so it might make sense to do the override in `all-packages.nix`, and pass the overridden `gnupg =` down to `callPackage`.
+In addition to the `image.tar.xz`, nspawn downloads `SHA256SUMS` and `SHA256SUMS.gpg`. I'm not sure if that's also the case if we import locally.
+If it isn't, we could still cheat by enabling an nginx, creating the "image" there, and point `machinectl pull-tar` to localhost.
+
+It might be a good idea to put these tests in a new `nixos/tests/systemd-nspawn.nix` - I think @arianvp also also has some nspawn-specific tests in the pipeline too.
