@@ -1,18 +1,15 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Elm 0.19.1
-Date: Mon, 21 Oct 2019 18:05:23 +0000
-Message-ID: <71538.c544636236@nixpkgs.nixlore.dev>
-In-Reply-To: <71538@nixpkgs.nixlore.dev>
-References: <71538@nixpkgs.nixlore.dev>
+Subject: Re: libcutl fails to evaluate
+Date: Mon, 21 Oct 2019 18:13:57 +0000
+Message-ID: <71544.c544639671@nixpkgs.nixlore.dev>
+In-Reply-To: <71544@nixpkgs.nixlore.dev>
+References: <71544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71538#issuecomment-544636236
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71544#issuecomment-544639671
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] compiles on nixos
-- [x] binary works
-
-Thanks for doing this :tada:
+OfBorg evals and darwin builds are successful on most recent PRs so master should be fine on Darwin now
