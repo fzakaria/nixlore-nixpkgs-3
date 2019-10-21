@@ -1,54 +1,82 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/xserver: auto-enable preferred display managers for DE's
-Date: Mon, 21 Oct 2019 08:43:49 +0000
-Message-ID: <71515@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/xserver: auto-enable preferred display managers for DE's
+Date: Mon, 21 Oct 2019 08:43:50 +0000
+Message-ID: <71515.patch.e05acd343ecb@nixpkgs.nixlore.dev>
+In-Reply-To: <71515@nixpkgs.nixlore.dev>
+References: <71515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71515/commits/e05acd343ecbf33213d0f151ea0ae80da3723c3d
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 When Gnome 3 is enabled we should use GDM over lightdm,
 and similarly for Plasma5 we should be using SDDM.
 This doesn't change the default of lightdm, however
 if someone were to enable multiple desktops the previous rules
 for Gnome and Plasma don't apply, and lightdm is used.
-
-Really a follow for what we wanted in #48080
-
-###### Todo's
-This is opened as a draft because I get an infinite recursion and I'm not sure why.
-
-- [ ] Add release note describing change
-- [ ] Actually test the thing
-
-In all situations the user defined display-manager should be used.
-
-###### Further motivations
-I've actually opened this in the hopes of very soon not using slim as a display-manager
-in the installer ISO.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71515
-base-commit: 7474d9c3bfc4e6485d61a44e385a1f5384ea7468
+ nixos/modules/services/x11/xserver.nix | 41 ++++++++++++++++++++------
+ 1 file changed, 32 insertions(+), 9 deletions(-)
+
+diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
+index a8406544a72f..4696f232b776 100644
+--- a/nixos/modules/services/x11/xserver.nix
++++ b/nixos/modules/services/x11/xserver.nix
+@@ -139,7 +139,35 @@ let
+         echo 'EndSection' >> $out
+ 
+         echo "$config" >> $out
+-      ''; # */
++      '';
++
++  multipleDesktopManagersEnabled = let
++    cleanedDesktopManagers = filterAttrs
++      (n: v: hasAttrByPath ["enable"] v)
++      cfg.desktopManager;
++
++    desktopManagerEnabledValues = forEach
++      (attrNames cleanedDesktopManagers)
++      (x: cleanedDesktopManagers.${x}.enable);
++  in (count (x: x == true) desktopManagerEnabledValues) > 1;
++
++  displayManagerEnabled = let
++    displayManagerEnabledValues = with cfg.displayManager; [
++      auto.enable
++      gdm.enable
++      sddm.enable
++      slim.enable
++      xpra.enable
++      startx.enable
++      lightdm.enable
++    ];
++  in (count (x: x == true) displayManagerEnabledValues) > 0;
++
++  defaultDisplayManager =
++    if displayManagerEnabled then null
++    else if cfg.desktopManager.gnome3.enable == true && !(multipleDesktopManagersEnabled) then "gdm"
++    else if cfg.desktopManager.plasma5.enable == true && !(multipleDesktopManagersEnabled) then "sddm"
++    else "lightdm";
+ 
+ in
+ 
+@@ -552,14 +580,9 @@ in
+ 
+   config = mkIf cfg.enable {
+ 
+-    services.xserver.displayManager.lightdm.enable =
+-      let dmconf = cfg.displayManager;
+-          default = !( dmconf.auto.enable
+-                    || dmconf.gdm.enable
+-                    || dmconf.sddm.enable
+-                    || dmconf.slim.enable
+-                    || dmconf.xpra.enable );
+-      in mkIf (default) true;
++    services.xserver.displayManager.gdm.enable = mkIf (defaultDisplayManager == "gdm") true;
++    services.xserver.displayManager.lightdm.enable = mkIf (defaultDisplayManager == "lightdm") true;
++    services.xserver.displayManager.sddm.enable = mkIf (defaultDisplayManager == "sddm") true;
+ 
+     hardware.opengl.enable = mkDefault true;
+ 
