@@ -1,81 +1,54 @@
-From: "Kim Burgess" <kim@acaprojects.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ameba: init at 0.10.1
-Date: Mon, 21 Oct 2019 08:39:54 +0000
-Message-ID: <71514.patch.9394be649196@nixpkgs.nixlore.dev>
-In-Reply-To: <71514@nixpkgs.nixlore.dev>
-References: <71514@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/xserver: auto-enable preferred display managers for DE's
+Date: Mon, 21 Oct 2019 08:43:49 +0000
+Message-ID: <71515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71514/commits/9394be649196f17d37899b5f7c8f220e689de99d
-X-GitHub-Login: kimburgess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71515
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ameba/default.nix | 42 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/tools/ameba/default.nix
+###### Motivation for this change
+When Gnome 3 is enabled we should use GDM over lightdm,
+and similarly for Plasma5 we should be using SDDM.
+This doesn't change the default of lightdm, however
+if someone were to enable multiple desktops the previous rules
+for Gnome and Plasma don't apply, and lightdm is used.
 
-diff --git a/pkgs/development/tools/ameba/default.nix b/pkgs/development/tools/ameba/default.nix
-new file mode 100644
-index 000000000000..1361dedde3c2
---- /dev/null
-+++ b/pkgs/development/tools/ameba/default.nix
-@@ -0,0 +1,42 @@
-+{ stdenv, lib, fetchFromGitHub, crystal, shards }:
-+
-+stdenv.mkDerivation {
-+  pname = "ameba";
-+  version = "0.10.1";
-+
-+  src = fetchFromGitHub {
-+    owner  = "crystal-ameba";
-+    repo   = "ameba";
-+    rev    = "v0.10.1";
-+    sha256 = "0dcw7px7g0c5pxpdlirhirqzhcc7gdwdfiwb9kgm4x1k74ghjgxq";
-+  };
-+
-+  nativeBuildInputs = [ crystal shards ];
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    shards build --release
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm755 -t $out/bin bin/ameba
-+    runHook postInstall
-+  '';
-+
-+  doCheck = true;
-+
-+  checkPhase = ''
-+    runHook preCheck
-+    crystal spec
-+    runHook postCheck
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "A static code analysis tool for Crystal";
-+    homepage = https://crystal-ameba.github.io;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ kimburgess ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bb4abbfc270d..d5f49522aac5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9220,6 +9220,8 @@ in
-     alloy5
-     alloy;
- 
-+  ameba = callPackage ../development/tools/ameba { };
-+
-   augeas = callPackage ../tools/system/augeas { };
- 
-   inherit (callPackage ../tools/admin/ansible { })
+Really a follow for what we wanted in #48080
+
+###### Todo's
+This is opened as a draft because I get an infinite recursion and I'm not sure why.
+
+- [ ] Add release note describing change
+- [ ] Actually test the thing
+
+In all situations the user defined display-manager should be used.
+
+###### Further motivations
+I've actually opened this in the hopes of very soon not using slim as a display-manager
+in the installer ISO.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71515
+base-commit: 7474d9c3bfc4e6485d61a44e385a1f5384ea7468
