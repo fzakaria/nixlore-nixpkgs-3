@@ -1,27 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] pythonPackages.lxml: 4.3.3 -> 4.4.1, reduce closure size
-Date: Mon, 21 Oct 2019 16:29:54 +0000
-Message-ID: <71553.rc337116503@nixpkgs.nixlore.dev>
-In-Reply-To: <71553.rc337106806@nixpkgs.nixlore.dev>
-References: <71553@nixpkgs.nixlore.dev> <71553.rc337106806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Elm 0.19.1
+Date: Mon, 21 Oct 2019 16:30:51 +0000
+Message-ID: <71538.c544597235@nixpkgs.nixlore.dev>
+In-Reply-To: <71538@nixpkgs.nixlore.dev>
+References: <71538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71553#discussion_r337116503
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71538#issuecomment-544597235
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/lxml/default.nix b/pkgs/development/python-modules/lxml/default.nix
-> @@ -1,28 +1,34 @@
-> [...]
-> +  pythonImportsCheck = [ "lxml" "lxml.etree" ];
-> +
-> +  meta = with stdenv.lib; {
->      description = "Pythonic binding for the libxml2 and libxslt libraries";
-> -    homepage = https://lxml.de;
-> -    license = stdenv.lib.licenses.bsd3;
-> -    maintainers = with stdenv.lib.maintainers; [ sjourdois ];
-> +    homepage = "https://lxml.de";
-
-It's not been accepted yet.
+@GrahamcOfBorg build elmPackages
