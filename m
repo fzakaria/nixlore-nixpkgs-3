@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] essentia: init at 2.1_beta5
-Date: Mon, 21 Oct 2019 10:24:36 +0000
-Message-ID: <70389.c544451878@nixpkgs.nixlore.dev>
-In-Reply-To: <70389@nixpkgs.nixlore.dev>
-References: <70389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [WIP] beets: use new essentia package for absubmit plugin
+Date: Mon, 21 Oct 2019 10:24:37 +0000
+Message-ID: <70392.c544451882@nixpkgs.nixlore.dev>
+In-Reply-To: <70392@nixpkgs.nixlore.dev>
+References: <70392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70389#issuecomment-544451878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70392#issuecomment-544451882
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
