@@ -1,16 +1,15 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Gnome 3.34
-Date: Mon, 21 Oct 2019 15:27:51 +0000
-Message-ID: <68608.c544568386@nixpkgs.nixlore.dev>
-In-Reply-To: <68608@nixpkgs.nixlore.dev>
-References: <68608@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 75: patch-2.7.6: 1 advisory
+Date: Mon, 21 Oct 2019 17:00:02 +0000
+Message-ID: <68581.c544609556@nixpkgs.nixlore.dev>
+In-Reply-To: <68581@nixpkgs.nixlore.dev>
+References: <68581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68608#issuecomment-544568386
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68581#issuecomment-544609556
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar Thank you for the quick answer and insightful explanation.
-I'll consider making the channel switch.
+Confirmed
