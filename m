@@ -1,17 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] softmaker-office: fix product unlock error
-Date: Mon, 21 Oct 2019 01:39:36 +0000
-Message-ID: <71460.c544317233@nixpkgs.nixlore.dev>
-In-Reply-To: <71460@nixpkgs.nixlore.dev>
-References: <71460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/trivial: add `pipe` function
+Date: Mon, 21 Oct 2019 01:45:08 +0000
+Message-ID: <71348.c544318031@nixpkgs.nixlore.dev>
+In-Reply-To: <71348@nixpkgs.nixlore.dev>
+References: <71348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71460#issuecomment-544317233
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71348#issuecomment-544318031
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @romildo Any chance you could try if this fixes the problem for you?
-
-Yes, it fixes the problem for me.
+Yeah I have to say, putting functions in lists which then get composed together somehow doesn't feel very intuitive. Composing functions manually much more so.
