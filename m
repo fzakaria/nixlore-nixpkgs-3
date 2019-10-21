@@ -1,47 +1,67 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cups: enable compiling with musl
-Date: Mon, 21 Oct 2019 19:17:48 +0000
-Message-ID: <71575@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cups: enable compiling with musl
+Date: Mon, 21 Oct 2019 19:17:49 +0000
+Message-ID: <71575.patch.8cf8f83d4e35@nixpkgs.nixlore.dev>
+In-Reply-To: <71575@nixpkgs.nixlore.dev>
+References: <71575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71575/commits/8cf8f83d4e35e86f69b890fa90defb3262040451
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR enables `cups` to be able to be compiled with `pkgsMusl`.
-
-`cups` can't depend on `systemd` when being compiled with `pkgsMusl`, because it is not possible to build `systemd` with `pkgsMusl`.
-
-###### Motivation for this change
-
-This is for https://github.com/nh2/static-haskell-nix/issues/50.  I'd like to get GTK compiling with `pkgsMusl`, and GTK has a dependency on `cups`.
-
-This can be tested like the following:
-```console
-$ nix-build -A pkgsMusl.cups
-...
-/nix/store/mw3v16g8qbyr10dwz18krpssilpap67c-cups-2.2.12
-```
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @nh2 @domenkozar @matthewbauer
-
+When compiling `cups` with `pkgsMusl`, `cups` can't depend on `systemd`
+because `systemd` is not able to be built with musl.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71575
-base-commit: 33cb21574be025f7782faf7315c6647025e02c39
+ pkgs/misc/cups/default.nix | 29 +++++++++++++++++++++++++----
+ 1 file changed, 25 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/misc/cups/default.nix b/pkgs/misc/cups/default.nix
+index c7df3f333b65..ffac9a97b281 100644
+--- a/pkgs/misc/cups/default.nix
++++ b/pkgs/misc/cups/default.nix
+@@ -1,9 +1,27 @@
+-{ stdenv, fetchurl, pkgconfig, removeReferencesTo
+-, zlib, libjpeg, libpng, libtiff, pam, dbus, systemd, acl, gmp, darwin
+-, libusb ? null, gnutls ? null, avahi ? null, libpaper ? null
++{ stdenv
++, fetchurl
++, pkgconfig
++, removeReferencesTo
++, zlib
++, libjpeg
++, libpng
++, libtiff
++, pam
++, dbus
++, enableSystemd ? stdenv.isLinux && !stdenv.hostPlatform.isMusl
++, systemd ? null
++, acl
++, gmp
++, darwin
++, libusb ? null
++, gnutls ? null
++, avahi ? null
++, libpaper ? null
+ , coreutils
+ }:
+ 
++assert enableSystemd -> systemd != null;
++
+ ### IMPORTANT: before updating cups, make sure the nixos/tests/printing.nix test
+ ### works at least for your platform.
+ 
+@@ -33,7 +51,10 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkgconfig removeReferencesTo ];
+ 
+   buildInputs = [ zlib libjpeg libpng libtiff libusb gnutls libpaper ]
+-    ++ optionals stdenv.isLinux [ avahi pam dbus systemd acl ]
++    ++ optionals stdenv.isLinux [ avahi pam dbus ]
++    ++ optional enableSystemd systemd
++    # Separate from above only to not modify order, to avoid mass rebuilds; merge this with the above at next big change.
++    ++ optionals stdenv.isLinux [ acl ]
+     ++ optionals stdenv.isDarwin (with darwin; [
+       configd apple_sdk.frameworks.ApplicationServices
+     ]);
