@@ -1,12 +1,12 @@
 From: "Markus Wamser" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Update pkgs/development/python-modules/sphinxcontrib-serializinghtml/default.nix
-Date: Mon, 21 Oct 2019 23:19:55 +0000
-Message-ID: <71599.patch.2bf80de17886@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Update pkgs/development/python-modules/sphinxcontrib-serializinghtml/default.nix
+Date: Mon, 21 Oct 2019 23:19:56 +0000
+Message-ID: <71599.patch.824eb29f7341@nixpkgs.nixlore.dev>
 In-Reply-To: <71599@nixpkgs.nixlore.dev>
 References: <71599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71599/commits/2bf80de17886f08fe838a6f5312431680f5af64a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71599/commits/824eb29f73416e80bc29a627371a4d98fde55c0c
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,14 +18,14 @@ Co-Authored-By: Jon <jonringer@users.noreply.github.com>
  1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/sphinxcontrib-serializinghtml/default.nix b/pkgs/development/python-modules/sphinxcontrib-serializinghtml/default.nix
-index 46a29c464ad1..2ddf3b36088a 100644
+index 2ddf3b36088a..76fba6e1b3a0 100644
 --- a/pkgs/development/python-modules/sphinxcontrib-serializinghtml/default.nix
 +++ b/pkgs/development/python-modules/sphinxcontrib-serializinghtml/default.nix
-@@ -13,7 +13,6 @@ buildPythonPackage rec {
-     sha256 = "c0efb33f8052c04fd7a26c0a07f1678e8512e0faec19f4aa8f2473a8b81d5227";
-   };
+@@ -1,7 +1,6 @@
+ { stdenv
+ , buildPythonPackage
+ , fetchPypi
+-, sphinx
+ }:
  
--  propagatedBuildInputs = [  ];
- 
-   # Check is disabled due to circular dependency of sphinx
-   doCheck = false;
+ buildPythonPackage rec {
