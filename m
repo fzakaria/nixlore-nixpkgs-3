@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: Get rid of most 'already initialized constant'-warnings
-Date: Mon, 21 Oct 2019 18:52:55 +0000
-Message-ID: <71428.merged.1571683975@nixpkgs.nixlore.dev>
-In-Reply-To: <71428@nixpkgs.nixlore.dev>
-References: <71428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Elm 0.19.1
+Date: Mon, 21 Oct 2019 19:00:31 +0000
+Message-ID: <71538.c544658676@nixpkgs.nixlore.dev>
+In-Reply-To: <71538@nixpkgs.nixlore.dev>
+References: <71538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71428
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71538#issuecomment-544658676
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1125fb02ccfca1a0cf63622d090b43c7e985c9ae.
+> looks like https://hackage.haskell.org/package/json does not support base-4.14 (ghc 8.8) yet
+
+@avh4 there is a patch within this very PR https://github.com/NixOS/nixpkgs/pull/71538/files#diff-619e3c6e5466f1bc8925c9b62778d871R113-R118
