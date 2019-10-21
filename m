@@ -1,27 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Shou" <Shou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] pythonPackages.lxml: 4.3.3 -> 4.4.1, reduce closure size
-Date: Mon, 21 Oct 2019 17:31:30 +0000
-Message-ID: <71553.rc337145080@nixpkgs.nixlore.dev>
-In-Reply-To: <71553.rc337106806@nixpkgs.nixlore.dev>
-References: <71553@nixpkgs.nixlore.dev> <71553.rc337106806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etcher: init at 1.5.60
+Date: Mon, 21 Oct 2019 17:35:06 +0000
+Message-ID: <71404.c544624000@nixpkgs.nixlore.dev>
+In-Reply-To: <71404@nixpkgs.nixlore.dev>
+References: <71404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71553#discussion_r337145080
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71404#issuecomment-544624000
+X-GitHub-Login: Shou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/lxml/default.nix b/pkgs/development/python-modules/lxml/default.nix
-> @@ -1,28 +1,34 @@
-> [...]
-> +  pythonImportsCheck = [ "lxml" "lxml.etree" ];
-> +
-> +  meta = with stdenv.lib; {
->      description = "Pythonic binding for the libxml2 and libxslt libraries";
-> -    homepage = https://lxml.de;
-> -    license = stdenv.lib.licenses.bsd3;
-> -    maintainers = with stdenv.lib.maintainers; [ sjourdois ];
-> +    homepage = "https://lxml.de";
-
-revereted
+@mmahut sure, I've squashed them now
