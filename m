@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dminuoso" <dminuoso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 18.09: python.pkgs.pip 18.1 breaks pipenv before 2018.10.9
-Date: Mon, 14 Oct 2019 10:33:21 +0000
-Message-ID: <51970.closed.1571049201@nixpkgs.nixlore.dev>
-In-Reply-To: <51970@nixpkgs.nixlore.dev>
-References: <51970@nixpkgs.nixlore.dev>
+Subject: Re: Fail2ban is not adding iptables rules
+Date: Mon, 21 Oct 2019 15:30:32 +0000
+Message-ID: <51584.c544569631@nixpkgs.nixlore.dev>
+In-Reply-To: <51584@nixpkgs.nixlore.dev>
+References: <51584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51970
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51584#issuecomment-544569631
+X-GitHub-Login: dminuoso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I cannot reproduce a working fail2ban with this. The logs suggest IPs get banned (using iptables-multiport banaction), but nothing gets added to iptables.
