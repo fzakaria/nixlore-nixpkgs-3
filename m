@@ -1,17 +1,29 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix binutils on darwin when cross compiling
-Date: Mon, 21 Oct 2019 07:04:46 +0000
-Message-ID: <68399.c544378447@nixpkgs.nixlore.dev>
-In-Reply-To: <68399@nixpkgs.nixlore.dev>
-References: <68399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mysql: add authentication option
+Date: Mon, 21 Oct 2019 11:08:25 +0000
+Message-ID: <68353.c544465873@nixpkgs.nixlore.dev>
+In-Reply-To: <68353@nixpkgs.nixlore.dev>
+References: <68353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68399#issuecomment-544378447
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68353#issuecomment-544465873
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Change the target branch to `staging` rather than `master`. Rebase accordingly to not drag in unrelated commits.
+I am joining the discussion, because I needed to extend the postgresql module to run a script after the creation of a database specified in ensureDatabases. I implemented this option in https://github.com/petabyteboy/nixpkgs/commit/d86208eb4ee23ca1f345c96b04bb0f7ce3a5d0bf and was made aware of this discussion by @aanderse 
 
-2. Delete the `} // lib.optionalAttrs (stdenv.targetPlatform != stdenv.hostPlatform && stdenv.buildPlatform.isDarwin) {` line so `CXXFLAGS` is always set.
+> * manual intervention needed
+
+Fine for me, this was my initial approach, but others did request that the database is created automatically and the schema is loaded into the database after initial creation, which required this change
+
+> * dropping the modules requiring a database
+
+...
+
+> * all modules are responsible for provisioning their own database
+
+I definitely prefer less duplication of code in the modules
+
+=> Maybe we can make it an internal option so that it is not directly exposed to users?
