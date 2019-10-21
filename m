@@ -1,43 +1,33 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] firefox 70
-Date: Mon, 21 Oct 2019 20:05:57 +0000
-Message-ID: <71580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] buildRustPackage: support checkFlags and checkFlagsArray
+Date: Mon, 21 Oct 2019 20:05:58 +0000
+Message-ID: <71580.patch.7391a7d58471@nixpkgs.nixlore.dev>
+In-Reply-To: <71580@nixpkgs.nixlore.dev>
+References: <71580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71580/commits/7391a7d584716f06e99c41d610c5c4306630b890
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Firefox 70 is about to be released / has been released.
-
-This bump depends on a bump of nss, sqlite & rust-cbindgen.
-
-I made a separate PR to drop the abuse of `RUSTC_BOOSTRAP=1` that has been merged into master already. Since this work depends on it I've included it here as well.
-
-cc @vcunat @FRidh because they usually handle the staging workflow.
-
-I targeted `staging-next` on purpose since this is likely to have a few Firefox security fixes (again). The reasoning for staging should be obvious. We have a pretty large rebuild due to `sqlite` and `nss` being touched.
-
-I did build firefox on this branch and it looked fine for a while. I've not yet done intensive tests of the other things that will be rebuild in this branch. Usually the impact isn't that bad.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71580
-base-commit: a456fbfeed62794a5b31839b37417d40c0890c71
+ pkgs/build-support/rust/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
+index 27601e481c68..8b41d992d1ef 100644
+--- a/pkgs/build-support/rust/default.nix
++++ b/pkgs/build-support/rust/default.nix
+@@ -149,8 +149,8 @@ stdenv.mkDerivation (args // {
+ 
+   checkPhase = args.checkPhase or ''
+     runHook preCheck
+-    echo "Running cargo test"
+-    cargo test
++    echo "Running cargo cargo test -- ''${checkFlags} ''${checkFlagsArray+''${checkFlagsArray[@]}}"
++    cargo test -- ''${checkFlags} ''${checkFlagsArray+"''${checkFlagsArray[@]}"}
+     runHook postCheck
+   '';
+ 
