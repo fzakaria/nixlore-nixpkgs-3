@@ -1,13 +1,13 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] services.xserver.imwheel: add module
-Date: Mon, 21 Oct 2019 10:33:31 +0000
-Message-ID: <71052.rc336945969@nixpkgs.nixlore.dev>
+Date: Mon, 21 Oct 2019 10:39:12 +0000
+Message-ID: <71052.rc336947949@nixpkgs.nixlore.dev>
 In-Reply-To: <71052.rc336804449@nixpkgs.nixlore.dev>
 References: <71052@nixpkgs.nixlore.dev> <71052.rc336804449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71052#discussion_r336945969
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71052#discussion_r336947949
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +
 > +      nixpkgs.overlays = singleton (self: super: {
 
-yes that would be an option but it requires change in the definition of the package.
+Correct, I believe this change is needed for this to function correctly.
+All packages that read a config from /etc in nixpkgs are compiled with sysconfdir = /etc and if they have a configuration in the package installed to `$out/etc`. This is because they're configured with a nixos module.
