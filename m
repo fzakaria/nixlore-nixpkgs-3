@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "username1001101" <username1001101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openshot-qt icons do not appear
-Date: Tue, 03 Sep 2019 15:48:30 +0000
-Message-ID: <17964.closed.1567525710@nixpkgs.nixlore.dev>
-In-Reply-To: <17964@nixpkgs.nixlore.dev>
-References: <17964@nixpkgs.nixlore.dev>
+Subject: Re: Add Apache Guacamole
+Date: Mon, 21 Oct 2019 06:34:53 +0000
+Message-ID: <17879.c544369953@nixpkgs.nixlore.dev>
+In-Reply-To: <17879@nixpkgs.nixlore.dev>
+References: <17879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17964
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17879#issuecomment-544369953
+X-GitHub-Login: username1001101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'd also be interested in native nix expression. Currently I just run it in docker.
