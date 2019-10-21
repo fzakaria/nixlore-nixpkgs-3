@@ -1,25 +1,35 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] botocore, boto3, awscli: upgrade to latest release
-Date: Mon, 21 Oct 2019 01:56:11 +0000
-Message-ID: <71470.c544319700@nixpkgs.nixlore.dev>
-In-Reply-To: <71470@nixpkgs.nixlore.dev>
-References: <71470@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] bcachefs: update 10
+Date: Mon, 21 Oct 2019 01:58:09 +0000
+Message-ID: <71481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71470#issuecomment-544319700
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71481
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-most of these are broken on master:
-```
-[197 built (24 failed), 829 copied (3553.9 MiB), 1122.2 MiB DL]
-error: build of '/nix/store/mv21z4gpc61wl6rd8adl3icw2h72yxvg-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/71470
-117 package failed to build:
-aws_shell python37Packages.acoustics python37Packages.blaze python37Packages.caffe python37Packages.datashader python37Packages.ibis-framework python37Packages.odo python37Packages.optuna python37Packages.rl-coach python37Packages.sunpy python37Packages.wrf-python python38Packages.Quandl python38Packages.acoustics python38Packages.altair python38Packages.aplpy python38Packages.atomman python38Packages.awkward python38Packages.aws-adfs python38Packages.aws-sam-translator python38Packages.aws-xray-sdk python38Packages.bkcharts python38Packages.blaze python38Packages.boto3 python38Packages.botocore python38Packages.buildbot python38Packages.buildbot-full python38Packages.buildbot-plugins.console-view python38Packages.buildbot-plugins.grid-view python38Packages.buildbot-plugins.waterfall-view python38Packages.buildbot-plugins.wsgi-dashboards python38Packages.buildbot-plugins.www python38Packages.buildbot-ui python38Packages.caffe python38Packages.cartopy python38Packages.celery python38Packages.cfn-lint python38Packages.chalice python38Packages.cnvkit python38Packages.credstash python38Packages.csvs-to-sqlite python38Packages.cufflinks python38Packages.dask python38Packages.dask-glm python38Packages.dask-image python38Packages.dask-jobqueue python38Packages.dask-ml python38Packages.dask-mpi python38Packages.dask-xgboost python38Packages.datashader python38Packages.dftfit python38Packages.distributed python38Packages.djmail python38Packages.drms python38Packages.fastparquet python38Packages.fiona python38Packages.flowlogs_reader python38Packages.fs-s3fs python38Packages.gensim python38Packages.geopandas python38Packages.glymur python38Packages.google_cloud_bigquery python38Packages.google_cloud_monitoring python38Packages.histbook python38Packages.holoviews python38Packages.hvplot python38Packages.ibis-framework python38Packages.image-match python38Packages.imbalanced-learn python38Packages.intake python38Packages.lammps-cython python38Packages.moto python38Packages.nipype python38Packages.odo python38Packages.optuna python38Packages.osmnx python38Packages.pandas python38Packages.partd python38Packages.pims python38Packages.pvlib python38Packages.pyarrow python38Packages.pybids python38Packages.pyfftw python38Packages.pymatgen python38Packages.pymatgen-lammps python38Packages.pymc3 python38Packages.pynamodb python38Packages.pytrends python38Packages.rasterio python38Packages.rl-coach python38Packages.s3fs python38Packages.s3transfer python38Packages.scikit-bio python38Packages.scikitimage python38Packages.scrapy python38Packages.seaborn python38Packages.sentry-sdk python38Packages.serverlessrepo python38Packages.slicedimage python38Packages.smart_open python38Packages.starfish python38Packages.statsmodels python38Packages.streamz python38Packages.stumpy python38Packages.sumo python38Packages.sunpy python38Packages.tablib python38Packages.tiros python38Packages.trackpy python38Packages.uproot python38Packages.uproot-methods python38Packages.vega python38Packages.vega_datasets python38Packages.vidstab python38Packages.warrant python38Packages.wrf-python python38Packages.xarray python38Packages.xgboost
+###### Motivation for this change
 
-177 package were build:
-aws-adfs aws-google-auth aws-sam-cli awscli awsebcli awslogs buildbot buildbot-full buildbot-ui credstash csvs-to-sqlite elasticsearch-curator iceshelf luigi nixops nixopsUnstable nixops_1_6_1 poretools python27Packages.PyLTI python27Packages.Quandl python27Packages.altair python27Packages.atomman python27Packages.awkward python27Packages.aws-adfs python27Packages.aws-sam-translator python27Packages.aws-xray-sdk python27Packages.bkcharts python27Packages.boto3 python27Packages.botocore python27Packages.cartopy python27Packages.celery python27Packages.cfn-lint python27Packages.chalice python27Packages.cnvkit python27Packages.credstash python27Packages.cufflinks python27Packages.djmail python27Packages.drms python27Packages.fastparquet python27Packages.fiona python27Packages.flowlogs_reader python27Packages.fs-s3fs python27Packages.geopandas python27Packages.google_cloud_bigquery python27Packages.google_cloud_monitoring python27Packages.histbook python27Packages.holoviews python27Packages.hvplot python27Packages.imbalanced-learn python27Packages.mapsplotlib python27Packages.moto python27Packages.nipype python27Packages.pandas python27Packages.partd python27Packages.pyarrow python27Packages.pybids python27Packages.pymatgen python27Packages.pytrends python27Packages.rasterio python27Packages.s3fs python27Packages.s3transfer python27Packages.scrapy python27Packages.seaborn python27Packages.serverlessrepo python27Packages.smart_open python27Packages.statsmodels python27Packages.sumo python27Packages.tablib python27Packages.tiros python27Packages.trackpy python27Packages.uproot python27Packages.uproot-methods python27Packages.vega python27Packages.vega_datasets python27Packages.vidstab python27Packages.warrant python37Packages.Quandl python37Packages.altair python37Packages.aplpy python37Packages.atomman python37Packages.awkward python37Packages.aws-sam-translator python37Packages.aws-xray-sdk python37Packages.bkcharts python37Packages.boto3 python37Packages.botocore python37Packages.buildbot-plugins.console-view python37Packages.buildbot-plugins.grid-view python37Packages.buildbot-plugins.waterfall-view python37Packages.buildbot-plugins.wsgi-dashboards python37Packages.buildbot-plugins.www python37Packages.cartopy python37Packages.celery python37Packages.cfn-lint python37Packages.chalice python37Packages.cnvkit python37Packages.cufflinks python37Packages.dask python37Packages.dask-glm python37Packages.dask-image python37Packages.dask-jobqueue python37Packages.dask-ml python37Packages.dask-mpi python37Packages.dask-xgboost python37Packages.dftfit python37Packages.distributed python37Packages.djmail python37Packages.drms python37Packages.fastparquet python37Packages.fiona python37Packages.flowlogs_reader python37Packages.fs-s3fs python37Packages.gensim python37Packages.geopandas python37Packages.glymur python37Packages.google_cloud_bigquery python37Packages.google_cloud_monitoring python37Packages.histbook python37Packages.holoviews python37Packages.hvplot python37Packages.image-match python37Packages.imbalanced-learn python37Packages.intake python37Packages.lammps-cython python37Packages.moto python37Packages.nipype python37Packages.osmnx python37Packages.pandas python37Packages.partd python37Packages.pims python37Packages.pvlib python37Packages.pyarrow python37Packages.pybids python37Packages.pyfftw python37Packages.pymatgen python37Packages.pymatgen-lammps python37Packages.pymc3 python37Packages.pynamodb python37Packages.pytrends python37Packages.rasterio python37Packages.s3fs python37Packages.s3transfer python37Packages.scikit-bio python37Packages.scikitimage python37Packages.scrapy python37Packages.seaborn python37Packages.sentry-sdk python37Packages.serverlessrepo python37Packages.slicedimage python37Packages.smart_open python37Packages.starfish python37Packages.statsmodels python37Packages.streamz python37Packages.stumpy python37Packages.sumo python37Packages.tablib python37Packages.tiros python37Packages.trackpy python37Packages.uproot python37Packages.uproot-methods python37Packages.vega python37Packages.vega_datasets python37Packages.vidstab python37Packages.warrant python37Packages.xarray python37Packages.xgboost s4cmd sourcehut.buildsrht sourcehut.dispatchsrht sourcehut.gitsrht sourcehut.hgsrht sourcehut.listssrht sourcehut.mansrht sourcehut.metasrht sourcehut.pastesrht sourcehut.todosrht visidata
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71481
+base-commit: e003ae18745ba1d68eeded53ac962268a33b207e
