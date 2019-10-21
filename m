@@ -1,15 +1,16 @@
-From: "NilsIrl" <NilsIrl@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spotifyd service doesn't work
-Date: Mon, 21 Oct 2019 11:59:05 +0000
-Message-ID: <71362.c544481614@nixpkgs.nixlore.dev>
-In-Reply-To: <71362@nixpkgs.nixlore.dev>
-References: <71362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arrayfire: do not use cudatoolkit at all on darwin
+Date: Mon, 21 Oct 2019 11:59:33 +0000
+Message-ID: <71454.c544481759@nixpkgs.nixlore.dev>
+In-Reply-To: <71454@nixpkgs.nixlore.dev>
+References: <71454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71362#issuecomment-544481614
-X-GitHub-Login: NilsIrl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71454#issuecomment-544481759
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace have you managed to get it working (for you)?
+Couldn't you use `opencl-clhpp`, `clblas` from nixpkgs as build inputs ?
+And `clfft` too now. :)
