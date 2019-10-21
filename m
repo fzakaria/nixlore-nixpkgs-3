@@ -1,22 +1,19 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/2]_=F0=9F=90=89=F0=9F=94=A5=F0=9F=92=80_(draft)_(W?= =?utf-8?q?IP)_wireguard:_allow_whole-internet_VPN_configuration_(do_not_m?= =?utf-8?q?erge)_=F0=9F=92=80=F0=9F=94=A5=F0=9F=90=89?=
-Date: Mon, 21 Oct 2019 12:48:16 +0000
-Message-ID: <66300.r304534219@nixpkgs.nixlore.dev>
+Date: Mon, 21 Oct 2019 13:07:57 +0000
+Message-ID: <66300.c544506289@nixpkgs.nixlore.dev>
 In-Reply-To: <66300@nixpkgs.nixlore.dev>
 References: <66300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66300#pullrequestreview-304534219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66300#issuecomment-544506289
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> There are multiple ways to achieve 0.0.0.0/0 VPNs besides fwmark, e.g. setting a separate route to your endpoint or using network namespaces, why did you decide on this one?
 
-This PR and the functionality it implements is not ready and should not be merged in the current state.
+The problem is that separate routes only reliably work for static default gateway configurations. If you use DHCP, the DHCP client has to set the explicit route to your endpoint via the acquired default gateway which is not an option found in most DHCP clients. While dhcpcd can do this if you add a shell script hook that adds and removes the routes, it's not an ideal solution in general. (See @WilliButz's comment)
 
-  - IPv6 is not implemented (needs the same rules with `ip -6 rule`)
-  - As @zx2c4 and @flokli mentioned, policy routing with `ip rule` should not be automatically used if only `fwmark` is set.
-  - If policy routing is used either with another new option or by matching default routes in `allowedIPs` (see previous point), please make it possible to configure the `pref` of the rules so that other policy routing rules can still be added and all can work together without issues.
-  - Both added policy routing rules IMHO do not make any sense because they unconditionally (either with or without fwmark) route packets via the routing table for traffic inside the VPN. AFAIK `fwmark` is only applied to outgoing packets that are not inside the VPN (Wireguards UDP packets), so the correct rule should be something like `ip rule add fwmark ${values.fwmark} pref 42 table main` for traffic to the wireguard vpn endpoint and all other traffic should go to the wg routing table, like `ip rule add pref 43 table ${values.table}`, shouldn't it? Those rules can, depending on preference, also be negated but the target routing tables need to be exchanged.
+Using network namespaces adds another layer of complexity because patching of systemd units is needed. @orivej's solution in https://github.com/NixOS/nixpkgs/issues/52411#issuecomment-450634952 is nice to understand what's needed but it is not a general solution because IMHO for this feature the default network namespace should be the one that only routes via the VPN. Also note that our networking module is not aware of multiple network namespaces so the abstractions for network interface configurations cannot be used for interfaces on other netns than the default. This would need a lot of work to get right.
