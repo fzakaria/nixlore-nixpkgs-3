@@ -1,15 +1,16 @@
-From: "matthuszagh" <matthuszagh@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] openems: init at 0.35.0
-Date: Mon, 21 Oct 2019 01:57:13 +0000
-Message-ID: <69262.c544319856@nixpkgs.nixlore.dev>
-In-Reply-To: <69262@nixpkgs.nixlore.dev>
-References: <69262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet-sdk_3: init at 3.0.100
+Date: Mon, 21 Oct 2019 11:51:49 +0000
+Message-ID: <69392.c544479399@nixpkgs.nixlore.dev>
+In-Reply-To: <69392@nixpkgs.nixlore.dev>
+References: <69392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69262#issuecomment-544319856
-X-GitHub-Login: matthuszagh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69392#issuecomment-544479399
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes implemented. This currently fails to build because of qscintilla/octave, so just waiting on [this pr](https://github.com/NixOS/nixpkgs/pull/70391).
+I also agree with postponing the SDK release.
+But I was just wondering what about an updated version of `omnisharp-roslyn` in the mean time?
