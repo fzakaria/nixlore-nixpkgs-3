@@ -1,15 +1,25 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chromaprint: 1.3.2 -> 1.4.3
-Date: Fri, 18 Oct 2019 18:28:34 +0000
-Message-ID: <60137.closed.1571423314@nixpkgs.nixlore.dev>
-In-Reply-To: <60137@nixpkgs.nixlore.dev>
-References: <60137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grip-0.8: indexed grip
+Date: Mon, 21 Oct 2019 00:19:56 +0000
+Message-ID: <60182.rc336807638@nixpkgs.nixlore.dev>
+In-Reply-To: <60182.r304290412@nixpkgs.nixlore.dev>
+References: <60182@nixpkgs.nixlore.dev> <60182.r304290412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60137
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60182#discussion_r336807638
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/tools/text/grip/default.nix b/pkgs/tools/text/grip/default.nix
+> @@ -0,0 +1,31 @@
+> +{ stdenv, fetchFromGitHub, boost, pkgconfig, cmake }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "grip-search";
+> +  version = "v0.8";
+
+```suggestion
+  version = "0.8";
+```
