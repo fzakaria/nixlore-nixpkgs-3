@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "htgoebel" <htgoebel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] octave: build with gl2ps
-Date: Mon, 21 Oct 2019 05:41:43 +0000
-Message-ID: <70772.c544357205@nixpkgs.nixlore.dev>
-In-Reply-To: <70772@nixpkgs.nixlore.dev>
-References: <70772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] managesieve: init at 0.6
+Date: Mon, 21 Oct 2019 09:05:53 +0000
+Message-ID: <71028.c544421656@nixpkgs.nixlore.dev>
+In-Reply-To: <71028@nixpkgs.nixlore.dev>
+References: <71028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70772#issuecomment-544357205
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71028#issuecomment-544421656
+X-GitHub-Login: htgoebel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As is it seems to make `octave` marked as broken. Am I missing something in the ofBorg report?
+Congratulations and Thanks. AFAIK NixOs is the first distribution to integrate my managesieve.
