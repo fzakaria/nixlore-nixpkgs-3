@@ -1,40 +1,40 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] buildsrht: 0.47.8 -> 0.47.9
-Date: Mon, 21 Oct 2019 01:58:58 +0000
-Message-ID: <71483.patch.690ffc97610b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] gitsrht: 0.33.1 -> 0.34.2
+Date: Mon, 21 Oct 2019 01:58:59 +0000
+Message-ID: <71483.patch.d1f0cbd4feea@nixpkgs.nixlore.dev>
 In-Reply-To: <71483@nixpkgs.nixlore.dev>
 References: <71483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71483/commits/690ffc97610bd984a2d39ee83a4a8810463f0681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71483/commits/d1f0cbd4feea7b7fa5d625fcc87bade50e80c24f
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/version-management/sourcehut/builds.nix | 4 ++--
+ pkgs/applications/version-management/sourcehut/git.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/sourcehut/builds.nix b/pkgs/applications/version-management/sourcehut/builds.nix
-index 33297d6b2f04..9b6583d6cb84 100644
---- a/pkgs/applications/version-management/sourcehut/builds.nix
-+++ b/pkgs/applications/version-management/sourcehut/builds.nix
+diff --git a/pkgs/applications/version-management/sourcehut/git.nix b/pkgs/applications/version-management/sourcehut/git.nix
+index 24974aeb2e7e..9b0b5e2c8e45 100644
+--- a/pkgs/applications/version-management/sourcehut/git.nix
++++ b/pkgs/applications/version-management/sourcehut/git.nix
 @@ -4,7 +4,7 @@
- , srht, redis, celery, pyyaml, markdown }:
+ , srht, pygit2, scmsrht }:
  
  let
--  version = "0.47.8";
-+  version = "0.47.9";
+-  version = "0.33.1";
++  version = "0.34.2";
  
-   buildWorker = src: buildGoModule {
+   buildDispatcher = src: buildGoModule {
      inherit src version;
 @@ -20,7 +20,7 @@ in buildPythonPackage rec {
    src = fetchgit {
-     url = "https://git.sr.ht/~sircmpwn/builds.sr.ht";
+     url = "https://git.sr.ht/~sircmpwn/git.sr.ht";
      rev = version;
--    sha256 = "0agnxf118nlfykxbja8mnk4cal56rb2z8mhvyphnxm0ac28iq6jx";
-+    sha256 = "1zgaba58svhksxb1pzz8bym9p0pm7fnxsj5k6jz86095xmfijp34";
+-    sha256 = "0vwjkpvgscr01xhbzmhizqmg1wjhnj7jw9qcsv0s190fqach7ml8";
++    sha256 = "1z10r2d9x71n1n36g55j4cswh0dqnzmgj2qiy1h92wwgq8azpiyy";
    };
  
    patches = [
