@@ -1,15 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.mesa: init at 0.8.6
-Date: Mon, 21 Oct 2019 15:06:44 +0000
-Message-ID: <71244.c544558379@nixpkgs.nixlore.dev>
-In-Reply-To: <71244@nixpkgs.nixlore.dev>
-References: <71244@nixpkgs.nixlore.dev>
+Subject: pip2nix doesn't find pip module
+Date: Mon, 21 Oct 2019 15:08:26 +0000
+Message-ID: <71545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71244#issuecomment-544558379
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71545
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3Packages.mesa
+On NixOS 19.09 package pip2nix throws:
+ModuleNotFoundError: No module named 'pip'
+
+Steps to reproduce the behavior:
+$ nix-env --install python3.7-pip2nix-0.7.0
+$ echo requests > requirements.txt
+$ pip2nix generate -r requirements.txt
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/71545
