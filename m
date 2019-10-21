@@ -1,15 +1,27 @@
-From: "chessai" <chessai@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pifs: add
-Date: Mon, 21 Oct 2019 07:00:58 +0000
-Message-ID: <71504.closed.1571641258@nixpkgs.nixlore.dev>
-In-Reply-To: <71504@nixpkgs.nixlore.dev>
-References: <71504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forge: init at 1.0.4
+Date: Mon, 21 Oct 2019 07:03:01 +0000
+Message-ID: <71486.rc336861817@nixpkgs.nixlore.dev>
+In-Reply-To: <71486.patch.5ac9eed00ca0@nixpkgs.nixlore.dev>
+References: <71486@nixpkgs.nixlore.dev> <71486.patch.5ac9eed00ca0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71504
-X-GitHub-Login: chessai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71486#discussion_r336861817
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/libraries/forge/default.nix b/pkgs/development/libraries/forge/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +    glfw3
+> +    SDL2
+> +    cudatoolkit
+> +    arrayfire
+> +  ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "An OpenGL interop library that can be used with ArrayFire or any other application using CUDA or OpenCL compute backend. The goal of Forge is to provide high performance OpenGL visualizations for C/C++ applications that use CUDA/OpenCL. Forge uses OpenGL >=3.3 forward compatible contexts, so please make sure you have capable hardware before trying it out";
+
+Too long -> split it into a short `description` and a `longDescription`
