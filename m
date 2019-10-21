@@ -1,12 +1,12 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/redis: Disable hugepages for redis via sysctl and not via a systemd-oneshot
-Date: Mon, 21 Oct 2019 20:52:44 +0000
-Message-ID: <71584.c544702898@nixpkgs.nixlore.dev>
-In-Reply-To: <71584@nixpkgs.nixlore.dev>
-References: <71584@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/redis:_[19.09]_Disable_hugepages_for_redi?= =?utf-8?q?s_via_sysctl_and_not_via_a_sys=E2=80=A6?=
+Date: Mon, 21 Oct 2019 20:52:48 +0000
+Message-ID: <71585.c544702933@nixpkgs.nixlore.dev>
+In-Reply-To: <71585@nixpkgs.nixlore.dev>
+References: <71585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71584#issuecomment-544702898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71585#issuecomment-544702933
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
