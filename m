@@ -1,49 +1,63 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libusb1: enable compiling with musl
-Date: Mon, 21 Oct 2019 17:50:48 +0000
-Message-ID: <71563@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libusb1: enable compiling with musl
+Date: Mon, 21 Oct 2019 17:50:49 +0000
+Message-ID: <71563.patch.08c017205c4b@nixpkgs.nixlore.dev>
+In-Reply-To: <71563@nixpkgs.nixlore.dev>
+References: <71563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71563/commits/08c017205c4b061f1ade6a85c5d3022ff5d16752
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR enables compiling `libusb1` with musl.
+libusb1 can't depend on systemd in order to be compiling with musl,
+because systemd can't be built with musl.
 
-libusb1 can't depend on systemd in order to be compiled with musl, because systemd can't be built with musl.
-
-Since systemd provides udev, udev support also needs to be disabled when building libusb1.
-
-###### Motivation for this change
-
-This is motivated by https://github.com/nh2/static-haskell-nix/issues/50.  I'd like to build GTK apps with musl.  The `gtk3` library depends on `cups`, which depends on `libusb1`.
-
-You can try building this with the following command:
-```console
-$ nix-build -A pkgsMusl.libusb1
-...
-/nix/store/qqq6bgrsxd28wqy4cd6npwcv4hz1d3qv-libusb-1.0.23
-```
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @nh2 @domenkozar
-
+Since systemd provides udev, udev support needs to be disabled when
+building libusb1.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71563
-base-commit: 86ccc63008204a8ab5a7a52645bfb4ade3857818
+ .../development/libraries/libusb1/default.nix | 21 ++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/libusb1/default.nix b/pkgs/development/libraries/libusb1/default.nix
+index 19a8025359a0..9a08a7756c84 100644
+--- a/pkgs/development/libraries/libusb1/default.nix
++++ b/pkgs/development/libraries/libusb1/default.nix
+@@ -1,4 +1,14 @@
+-{ stdenv, fetchurl, pkgconfig, systemd ? null, libobjc, IOKit, withStatic ? false }:
++{ stdenv
++, fetchurl
++, pkgconfig
++, enableSystemd ? stdenv.isLinux && !stdenv.hostPlatform.isMusl
++, systemd ? null
++, libobjc
++, IOKit
++, withStatic ? false
++}:
++
++assert enableSystemd -> systemd != null;
+ 
+ stdenv.mkDerivation (rec {
+   pname = "libusb";
+@@ -13,12 +23,17 @@ stdenv.mkDerivation (rec {
+ 
+   nativeBuildInputs = [ pkgconfig ];
+   propagatedBuildInputs =
+-    stdenv.lib.optional stdenv.isLinux systemd ++
++    stdenv.lib.optional enableSystemd systemd ++
+     stdenv.lib.optionals stdenv.isDarwin [ libobjc IOKit ];
+ 
+   NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isLinux "-lgcc_s";
+ 
+-  preFixup = stdenv.lib.optionalString stdenv.isLinux ''
++  configureFlags =
++    # We use `isLinux` here only to avoid mass rebuilds for Darwin, where
++    # disabling udev happens automatically. Remove `isLinux` at next big change!
++    stdenv.lib.optional (stdenv.isLinux && !enableSystemd) "--disable-udev";
++
++  preFixup = stdenv.lib.optionalString enableSystemd ''
+     sed 's,-ludev,-L${systemd.lib}/lib -ludev,' -i $out/lib/libusb-1.0.la
+   '';
+ 
