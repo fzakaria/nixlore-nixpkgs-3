@@ -1,33 +1,33 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] vscode-extensions.ms-python.python: 2019.10.41019 -> 2019.10.44104
-Date: Mon, 21 Oct 2019 01:58:46 +0000
-Message-ID: <71482.patch.5d46fccbf8cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] vscode-extensions.WakaTime.vscode-wakatime: 2.2.0 -> 2.2.1
+Date: Mon, 21 Oct 2019 01:58:47 +0000
+Message-ID: <71482.patch.e72a6e5326b0@nixpkgs.nixlore.dev>
 In-Reply-To: <71482@nixpkgs.nixlore.dev>
 References: <71482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71482/commits/5d46fccbf8cb5cc0582651ba296eb898678a95d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71482/commits/e72a6e5326b0a9247519bdf4141b6179b8836087
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vscode-extensions/python/default.nix | 4 ++--
+ pkgs/misc/vscode-extensions/wakatime/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/vscode-extensions/python/default.nix b/pkgs/misc/vscode-extensions/python/default.nix
-index 3157686e6b6e..00f97f373072 100644
---- a/pkgs/misc/vscode-extensions/python/default.nix
-+++ b/pkgs/misc/vscode-extensions/python/default.nix
-@@ -41,8 +41,8 @@ in vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "python";
-     publisher = "ms-python";
--    version = "2019.10.41019";
--    sha256 = "0szikd76vy8mgv8zc0m90rx1jrnwwphx5bb8928drln65xwbzs1q";
-+    version = "2019.10.44104";
-+    sha256 = "1k0wws430psrl8zp9ky5mifbg02qmh2brjyqk5k9pn3y1dks5gns";
-   };
+diff --git a/pkgs/misc/vscode-extensions/wakatime/default.nix b/pkgs/misc/vscode-extensions/wakatime/default.nix
+index 371b224d11ab..da8d940f71c7 100644
+--- a/pkgs/misc/vscode-extensions/wakatime/default.nix
++++ b/pkgs/misc/vscode-extensions/wakatime/default.nix
+@@ -8,8 +8,8 @@ in
+     mktplcRef = {
+       name = "vscode-wakatime";
+       publisher = "WakaTime";
+-      version = "2.2.0";
+-      sha256 = "0mwn72cp8rd9zc527k9l08iyap1wyqzpvzbj8142fa7nsy64jd04";
++      version = "2.2.1";
++      sha256 = "18hdmx993wvhcv13z9p8ylp3lf480axv4lyl0qx52pw2y2jgj1z8";
+     };
  
-   buildInputs = [
+     postPatch = ''
