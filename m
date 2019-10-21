@@ -1,22 +1,17 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Connecting an Android MTP device fails
-Date: Mon, 21 Oct 2019 07:36:15 +0000
-Message-ID: <71509@nixpkgs.nixlore.dev>
+Subject: Re: High CPU utilization in Blueman 2.1.1 and no tray-icon
+Date: Mon, 21 Oct 2019 07:38:08 +0000
+Message-ID: <71421.c544388836@nixpkgs.nixlore.dev>
+In-Reply-To: <71421@nixpkgs.nixlore.dev>
+References: <71421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71509
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71421#issuecomment-544388836
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using Nixos 19.09 with KDE.
+> Yeah. It is a broken installation but IMHO, well written software should handle everything up to hardware failure gracefully. There might be also other reasons why the service might not be available, being accidentally disabled comes to mind.
 
-When trying to browse an android smartphone (MTP) via the KDE gui it fails with the error:
-"The file or folder udi=/org/kde/solid/udev/sys/devices/pci0000:00/0000:00:14.0/usb1/1-1/ does not exist."
-Same problem is already being discussed here since 2 years ago: https://bugs.kde.org/show_bug.cgi?id=387454
-
-I did not have this problem in NixOS version 19.03
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/71509
+Exactly, it should be failing gracefully instead of eating up your cpu like here. Currently doesn't communicate essential services are not running.
