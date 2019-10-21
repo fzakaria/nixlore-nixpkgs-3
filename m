@@ -1,37 +1,31 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/seahorse: Use seahorse's askpass by default
-Date: Mon, 21 Oct 2019 15:18:34 +0000
-Message-ID: <71547@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/seahorse: use seahorse's askpass by default
+Date: Mon, 21 Oct 2019 15:18:35 +0000
+Message-ID: <71547.patch.aa910d164d47@nixpkgs.nixlore.dev>
+In-Reply-To: <71547@nixpkgs.nixlore.dev>
+References: <71547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71547/commits/aa910d164d478dfb871bc6a8db416ca887cfc8f7
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Use a more pleasant ssh-askpass by default in gnome.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71547
-base-commit: db32ff033369349b55bbcd346139fade76dd99e7
+ nixos/modules/programs/seahorse.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/programs/seahorse.nix b/nixos/modules/programs/seahorse.nix
+index c08b0a85374c..b229d2a2c0db 100644
+--- a/nixos/modules/programs/seahorse.nix
++++ b/nixos/modules/programs/seahorse.nix
+@@ -31,6 +31,8 @@ with lib;
+ 
+   config = mkIf config.programs.seahorse.enable {
+ 
++    programs.ssh.askPassword = mkDefault "${pkgs.gnome3.seahorse}/libexec/seahorse/ssh-askpass";
++
+     environment.systemPackages = [
+       pkgs.gnome3.seahorse
+     ];
