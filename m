@@ -1,15 +1,15 @@
-From: "multun" <multun@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/doc: documentation angle bracket syntax
-Date: Fri, 18 Oct 2019 15:29:56 +0000
-Message-ID: <63033.c543798202@nixpkgs.nixlore.dev>
-In-Reply-To: <63033@nixpkgs.nixlore.dev>
-References: <63033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reredirect: init at 0.2
+Date: Mon, 21 Oct 2019 00:35:43 +0000
+Message-ID: <62868.c544309742@nixpkgs.nixlore.dev>
+In-Reply-To: <62868@nixpkgs.nixlore.dev>
+References: <62868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63033#issuecomment-543798202
-X-GitHub-Login: multun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62868#issuecomment-544309742
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM,would you mind only committing related changes ?
+@tobim looks like the bot is having some problems. Please resolve to continue.
