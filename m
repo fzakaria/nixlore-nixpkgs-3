@@ -1,36 +1,38 @@
-From: "c00w" <c00w@users.noreply.github.com>
+From: "Colin L Rice" <colin@daedrum.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] conftest: Remove sumdb override now that #34866 is merged
-Date: Mon, 21 Oct 2019 01:05:31 +0000
-Message-ID: <71479@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] conftest: Remove sumdb override now that #34866 is merged
+Date: Mon, 21 Oct 2019 01:05:32 +0000
+Message-ID: <71479.patch.5fc00b39e8a9@nixpkgs.nixlore.dev>
+In-Reply-To: <71479@nixpkgs.nixlore.dev>
+References: <71479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71479/commits/5fc00b39e8a9c578cb1e767fe5e16d367c9d0a4c
 X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-There was an override in place for conftest to disable the sumdb - with this change it is no longer needed.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71479
-base-commit: 1c4b13bb5b248f4760e1ef2dae68a54a70dbeb39
+ pkgs/development/tools/conftest/default.nix | 9 ---------
+ 1 file changed, 9 deletions(-)
+
+diff --git a/pkgs/development/tools/conftest/default.nix b/pkgs/development/tools/conftest/default.nix
+index a4a6a7998b06..17dbcc7ff1f1 100644
+--- a/pkgs/development/tools/conftest/default.nix
++++ b/pkgs/development/tools/conftest/default.nix
+@@ -4,15 +4,6 @@ buildGoModule rec {
+   pname = "conftest";
+   version = "0.14.0";
+ 
+-  # Something subtle in the go sum db is causing every download to
+-  # get a new sum (and thus breaking the hash). This disables the
+-  # fetching of the sum from the go sum database.
+-  modBuildPhase = ''
+-    runHook preBuild
+-    GONOSUMDB=* go mod download
+-    runHook postBuild
+-  '';
+-
+   src = fetchFromGitHub {
+     owner = "instrumenta";
+     repo = "conftest";
