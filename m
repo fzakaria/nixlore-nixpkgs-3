@@ -1,38 +1,27 @@
-From: "Colin L Rice" <colin@daedrum.net>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] conftest: Remove sumdb override now that #34866 is merged
-Date: Mon, 21 Oct 2019 01:05:32 +0000
-Message-ID: <71479.patch.5fc00b39e8a9@nixpkgs.nixlore.dev>
-In-Reply-To: <71479@nixpkgs.nixlore.dev>
-References: <71479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lxqt.qps: 1.10.20 -> 2.0.0
+Date: Mon, 21 Oct 2019 01:17:50 +0000
+Message-ID: <71158.rc336812190@nixpkgs.nixlore.dev>
+In-Reply-To: <71158.rc336788625@nixpkgs.nixlore.dev>
+References: <71158@nixpkgs.nixlore.dev> <71158.rc336788625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71479/commits/5fc00b39e8a9c578cb1e767fe5e16d367c9d0a4c
-X-GitHub-Login: c00w
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71158#discussion_r336812190
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/conftest/default.nix | 9 ---------
- 1 file changed, 9 deletions(-)
+> diff --git a/pkgs/desktops/lxqt/qps/default.nix b/pkgs/desktops/lxqt/qps/default.nix
+> @@ -3,24 +3,25 @@
+> [...]
+>    meta = with lib; {
+> -    description = "The Qt process manager";
+> +    description = "Qt based process manager
+> +";
+>      homepage = https://github.com/lxqt/qps;
+>      license = licenses.gpl2;
+> -    maintainers = with maintainers; [ romildo ];
+>      platforms = with platforms; unix;
 
-diff --git a/pkgs/development/tools/conftest/default.nix b/pkgs/development/tools/conftest/default.nix
-index a4a6a7998b06..17dbcc7ff1f1 100644
---- a/pkgs/development/tools/conftest/default.nix
-+++ b/pkgs/development/tools/conftest/default.nix
-@@ -4,15 +4,6 @@ buildGoModule rec {
-   pname = "conftest";
-   version = "0.14.0";
- 
--  # Something subtle in the go sum db is causing every download to
--  # get a new sum (and thus breaking the hash). This disables the
--  # fetching of the sum from the go sum database.
--  modBuildPhase = ''
--    runHook preBuild
--    GONOSUMDB=* go mod download
--    runHook postBuild
--  '';
--
-   src = fetchFromGitHub {
-     owner = "instrumenta";
-     repo = "conftest";
+Done.
