@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] sphinxcontrib-devhelp: init at 1.0.1
-Date: Mon, 21 Oct 2019 23:34:00 +0000
-Message-ID: <71593.c544751236@nixpkgs.nixlore.dev>
+Date: Mon, 21 Oct 2019 23:39:44 +0000
+Message-ID: <71593.c544752430@nixpkgs.nixlore.dev>
 In-Reply-To: <71593@nixpkgs.nixlore.dev>
 References: <71593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71593#issuecomment-544751236
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71593#issuecomment-544752430
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-right, but none of them really have tests, but that's okay if sphinx exercises those code paths, its just that a series of fragmented PRs are a little harder to track, not to mention that they are all highly aligned to bumping sphinx
+I deactivated the tests as they depend on sphinx. I'm pretty new to Nix, but in BitBake i would have made dependencies on the build stages on the packages (so sphinx would be built in between build of the sphinxcontrib-packages and test of the sphinxcontrib-packages). Any way to express this in Nix?
