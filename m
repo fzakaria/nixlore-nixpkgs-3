@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [staging] pythonPackages.lxml: 4.3.3 -> 4.4.1, reduce closure size
-Date: Mon, 21 Oct 2019 17:30:34 +0000
-Message-ID: <71553.rc337144655@nixpkgs.nixlore.dev>
+Date: Mon, 21 Oct 2019 17:31:30 +0000
+Message-ID: <71553.rc337145080@nixpkgs.nixlore.dev>
 In-Reply-To: <71553.rc337106806@nixpkgs.nixlore.dev>
 References: <71553@nixpkgs.nixlore.dev> <71553.rc337106806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71553#discussion_r337144655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71553#discussion_r337145080
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    maintainers = with stdenv.lib.maintainers; [ sjourdois ];
 > +    homepage = "https://lxml.de";
 
-that's fair, I'll revert
+revereted
