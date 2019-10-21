@@ -1,32 +1,27 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forge: init at 1.0.4
-Date: Mon, 21 Oct 2019 16:41:52 +0000
-Message-ID: <71486.rc337122158@nixpkgs.nixlore.dev>
-In-Reply-To: <71486.patch.5ac9eed00ca0@nixpkgs.nixlore.dev>
-References: <71486@nixpkgs.nixlore.dev> <71486.patch.5ac9eed00ca0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: Fix vscode-with-extensions with #70486
+Date: Mon, 21 Oct 2019 16:44:14 +0000
+Message-ID: <71264.rc337123296@nixpkgs.nixlore.dev>
+In-Reply-To: <71264.rc336823986@nixpkgs.nixlore.dev>
+References: <71264@nixpkgs.nixlore.dev> <71264.rc336823986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71486#discussion_r337122158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71264#discussion_r337123296
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/forge/default.nix b/pkgs/development/libraries/forge/default.nix
-> @@ -0,0 +1,54 @@
+> diff --git a/pkgs/applications/editors/vscode/with-extensions.nix b/pkgs/applications/editors/vscode/with-extensions.nix
+> @@ -61,15 +65,23 @@ runCommand "${wrappedPkgName}-with-extensions-${wrappedPkgVersion}" {
 > [...]
-> +    glfw3
-> +    SDL2
-> +    cudatoolkit
-> +    arrayfire
-> +  ];
+>    meta = vscode.meta;
+> -} ''
+> +} (if system == "x86_64-darwin" then ''
+> +  mkdir -p $out/bin/
+> +  mkdir -p "$out/Applications/${longName}.app/Contents/MacOS"
 > +
-> +  meta = with stdenv.lib; {
-> +    description = "An OpenGL interop library that can be used with ArrayFire or any other application using CUDA or OpenCL compute backend.";
+> +  for path in PkgInfo Frameworks Resources _CodeSignature Info.plist; do
+> +    cp -r "${vscode}/Applications/${longName}.app/Contents/$path" "$out/Applications/${longName}.app/Contents/"
 
-(nitpick)
-Manual recommends to remove any trailing dot in the short `description`
-
-```suggestion
-    description = "An OpenGL interop library that can be used with ArrayFire or any other application using CUDA or OpenCL compute backend";
-```
+@AmandaCameron are you still hitting the same error on `nix-review wip` ?
