@@ -1,25 +1,15 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Connecting an Android MTP device fails
-Date: Mon, 21 Oct 2019 12:42:30 +0000
-Message-ID: <71509.c544496649@nixpkgs.nixlore.dev>
-In-Reply-To: <71509@nixpkgs.nixlore.dev>
-References: <71509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bcachefs: update 10
+Date: Mon, 21 Oct 2019 12:42:34 +0000
+Message-ID: <71481.c544496688@nixpkgs.nixlore.dev>
+In-Reply-To: <71481@nixpkgs.nixlore.dev>
+References: <71481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71509#issuecomment-544496649
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71481#issuecomment-544496688
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm experiencing the same issue since 19.09 (I'm currently on unstable)
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.79, NixOS, 20.03pre196836.1c40ee6fc44 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.1`
- - channels(root): `"nixos-20.03pre196836.1c40ee6fc44"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+There's no actual "motivation" to say, I namely just check the bcachefs-tool repository for updates before manually generating a patch for the kernel I wish to use it on (upstream uses 5.0) and since it's along the way, I just update the nix expressions as well. So for building, at least for the current revision, I've built it upon `linux_latest` and `linux_testing`. `bcachefs-tools` is rebuilt as I have it as a package in `environment.systemPackages` but since I don't explicitly build `linux_testing_bcachefs` I don't check the boxes.
