@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/redis:_[19.09]_Disable_hugepages_for_redi?= =?utf-8?q?s_via_sysctl_and_not_via_a_sys=E2=80=A6?=
-Date: Mon, 21 Oct 2019 20:52:48 +0000
-Message-ID: <71585.c544702933@nixpkgs.nixlore.dev>
-In-Reply-To: <71585@nixpkgs.nixlore.dev>
-References: <71585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unixODBCDrivers.msodbcsql17: add missing openssl dependency
+Date: Mon, 21 Oct 2019 20:55:13 +0000
+Message-ID: <71573.merged.1571691313@nixpkgs.nixlore.dev>
+In-Reply-To: <71573@nixpkgs.nixlore.dev>
+References: <71573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71585#issuecomment-544702933
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71573
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build nixosTests.nextcloud.with-postgresql-and-redis
+Merged into master as 7defff80bf609592d4007e6599d61bcfe51babfc.
