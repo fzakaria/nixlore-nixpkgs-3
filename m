@@ -1,15 +1,38 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.sphinxcontrib-applehelp: init at 1.0.1
-Date: Mon, 21 Oct 2019 23:23:28 +0000
-Message-ID: <71591.r304900955@nixpkgs.nixlore.dev>
-In-Reply-To: <71591@nixpkgs.nixlore.dev>
-References: <71591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.sphinx: 1.8.3 -> 2.2.0
+Date: Mon, 21 Oct 2019 23:23:53 +0000
+Message-ID: <71601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71591#pullrequestreview-304900955
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71601
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-minor suggestions, otherwise LGTM
+###### Motivation for this change
+
+http://www.sphinx-doc.org/en/master/changes.html#release-2-2-0-released-aug-19-2019
+depends on https://github.com/NixOS/nixpkgs/pull/71591 https://github.com/NixOS/nixpkgs/pull/71593 https://github.com/NixOS/nixpkgs/pull/71594 https://github.com/NixOS/nixpkgs/pull/71597 https://github.com/NixOS/nixpkgs/pull/71598 https://github.com/NixOS/nixpkgs/pull/71599
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71601
+base-commit: 9d87889b3483eb53004b6cb77c2544bdfad8bab4
