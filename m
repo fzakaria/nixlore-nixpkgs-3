@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "matthuszagh" <matthuszagh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update to NetBeans 11.1
-Date: Sun, 20 Oct 2019 22:54:18 +0000
-Message-ID: <69124.c544301362@nixpkgs.nixlore.dev>
-In-Reply-To: <69124@nixpkgs.nixlore.dev>
-References: <69124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] openems: init at 0.35.0
+Date: Mon, 21 Oct 2019 01:57:13 +0000
+Message-ID: <69262.c544319856@nixpkgs.nixlore.dev>
+In-Reply-To: <69262@nixpkgs.nixlore.dev>
+References: <69262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69124#issuecomment-544301362
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69262#issuecomment-544319856
+X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/70
+Changes implemented. This currently fails to build because of qscintilla/octave, so just waiting on [this pr](https://github.com/NixOS/nixpkgs/pull/70391).
