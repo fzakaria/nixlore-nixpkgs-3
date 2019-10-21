@@ -1,15 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.mesa: init at 0.8.6
-Date: Mon, 21 Oct 2019 16:09:05 +0000
-Message-ID: <71244.c544587105@nixpkgs.nixlore.dev>
-In-Reply-To: <71244@nixpkgs.nixlore.dev>
-References: <71244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] pythonPackages.lxml: 4.3.3 -> 4.4.1, reduce closure size
+Date: Mon, 21 Oct 2019 16:09:35 +0000
+Message-ID: <71553.rc337106806@nixpkgs.nixlore.dev>
+In-Reply-To: <71553.patch.ee1d256c08d3@nixpkgs.nixlore.dev>
+References: <71553@nixpkgs.nixlore.dev> <71553.patch.ee1d256c08d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71244#issuecomment-544587105
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71553#discussion_r337106806
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it was fixed in staging, just hasn't made it's way to master yet
+> diff --git a/pkgs/development/python-modules/lxml/default.nix b/pkgs/development/python-modules/lxml/default.nix
+> @@ -1,28 +1,34 @@
+> [...]
+> +  pythonImportsCheck = [ "lxml" "lxml.etree" ];
+> +
+> +  meta = with stdenv.lib; {
+>      description = "Pythonic binding for the libxml2 and libxslt libraries";
+> -    homepage = https://lxml.de;
+> -    license = stdenv.lib.licenses.bsd3;
+> -    maintainers = with stdenv.lib.maintainers; [ sjourdois ];
+> +    homepage = "https://lxml.de";
+
+please undo this change, urls are their own type.
