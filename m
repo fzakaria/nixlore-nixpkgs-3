@@ -1,31 +1,37 @@
-From: "Markus Wamser" <wamserma@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/development/python-modules/sphinxcontrib-devhelp/default.nix
-Date: Mon, 21 Oct 2019 23:12:43 +0000
-Message-ID: <71593.patch.1e43e7503680@nixpkgs.nixlore.dev>
-In-Reply-To: <71593@nixpkgs.nixlore.dev>
-References: <71593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] sphinxcontrib-htmlhelp: init at 1.0.2
+Date: Mon, 21 Oct 2019 23:15:11 +0000
+Message-ID: <71594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71593/commits/1e43e75036808058305efd62af03aa2304e9c5fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71594
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Jon <jonringer@users.noreply.github.com>
----
- .../development/python-modules/sphinxcontrib-devhelp/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+build dep of sphinx 2.2.0
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib-devhelp/default.nix b/pkgs/development/python-modules/sphinxcontrib-devhelp/default.nix
-index 87b5c3858f18..dde8bfbb7dd2 100644
---- a/pkgs/development/python-modules/sphinxcontrib-devhelp/default.nix
-+++ b/pkgs/development/python-modules/sphinxcontrib-devhelp/default.nix
-@@ -1,7 +1,6 @@
- { stdenv
- , buildPythonPackage
- , fetchPypi
--, sphinx
- }:
- 
- buildPythonPackage rec {
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71594
+base-commit: 4f890f86fe05f08b4cf5e86e7d22878483bfd98c
