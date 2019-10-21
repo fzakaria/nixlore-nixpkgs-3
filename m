@@ -1,37 +1,27 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libcutl fails to evaluate
-Date: Mon, 21 Oct 2019 15:03:57 +0000
-Message-ID: <71544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: Fix vscode-with-extensions with #70486
+Date: Mon, 21 Oct 2019 15:04:39 +0000
+Message-ID: <71264.rc337071016@nixpkgs.nixlore.dev>
+In-Reply-To: <71264.rc336823986@nixpkgs.nixlore.dev>
+References: <71264@nixpkgs.nixlore.dev> <71264.rc336823986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71264#discussion_r337071016
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Cannot evaluate libcutl on HEAD(0ee02a9d42b5fe1825b0f7cee7a9986bb4ba975d)
+> diff --git a/pkgs/applications/editors/vscode/with-extensions.nix b/pkgs/applications/editors/vscode/with-extensions.nix
+> @@ -61,15 +65,23 @@ runCommand "${wrappedPkgName}-with-extensions-${wrappedPkgVersion}" {
+> [...]
+>    meta = vscode.meta;
+> -} ''
+> +} (if system == "x86_64-darwin" then ''
+> +  mkdir -p $out/bin/
+> +  mkdir -p "$out/Applications/${longName}.app/Contents/MacOS"
+> +
+> +  for path in PkgInfo Frameworks Resources _CodeSignature Info.plist; do
+> +    cp -r "${vscode}/Applications/${longName}.app/Contents/$path" "$out/Applications/${longName}.app/Contents/"
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. try to build `libcutl`
-```
-$ nix-build -A libcutl
-error: invalid regular expression '([[:digit:]].[[:digit:]]*+).*', at /Users/marsam/code/nix-config/nixpkgs/pkgs/development/libraries/libcutl/default.nix:21:28
-(use '--show-trace' to show detailed location information)
-```
-
-**Expected behavior**
-Able to build `libcutl`
-
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
-
-**Additional context**
-I think the offending commit is https://github.com/NixOS/nixpkgs/commit/67aa40139ba
-
-cc: @c0bw3b
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/71544
+it's an error unrelated to this PR. I've created another issue https://github.com/NixOS/nixpkgs/issues/71544.
