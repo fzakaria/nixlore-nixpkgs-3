@@ -1,27 +1,42 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lxqt.qps: 1.10.20 -> 2.0.0
-Date: Mon, 21 Oct 2019 01:17:50 +0000
-Message-ID: <71158.rc336812190@nixpkgs.nixlore.dev>
-In-Reply-To: <71158.rc336788625@nixpkgs.nixlore.dev>
-References: <71158@nixpkgs.nixlore.dev> <71158.rc336788625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glibc: Fix building with musl on GCC 8
+Date: Mon, 21 Oct 2019 01:22:21 +0000
+Message-ID: <71480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71158#discussion_r336812190
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71480
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/lxqt/qps/default.nix b/pkgs/desktops/lxqt/qps/default.nix
-> @@ -3,24 +3,25 @@
-> [...]
->    meta = with lib; {
-> -    description = "The Qt process manager";
-> +    description = "Qt based process manager
-> +";
->      homepage = https://github.com/lxqt/qps;
->      license = licenses.gpl2;
-> -    maintainers = with maintainers; [ romildo ];
->      platforms = with platforms; unix;
+###### Motivation for this change
 
-Done.
+See
+
+* https://github.com/NixOS/nixpkgs/pull/68244#issuecomment-544307798
+* https://github.com/nh2/static-haskell-nix/issues/56
+
+This commit takes care to not change the derivation for non-musl builds.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @matthewbauer @edolstra
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71480
+base-commit: 3bc76218a307a03f99c9123412e94e1c2666bb43
