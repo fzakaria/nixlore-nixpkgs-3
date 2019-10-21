@@ -1,29 +1,21 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] grip-0.8: indexed grip
-Date: Mon, 21 Oct 2019 00:22:08 +0000
-Message-ID: <60182.rc336807786@nixpkgs.nixlore.dev>
-In-Reply-To: <60182.r304290412@nixpkgs.nixlore.dev>
-References: <60182@nixpkgs.nixlore.dev> <60182.r304290412@nixpkgs.nixlore.dev>
+Date: Mon, 21 Oct 2019 00:25:26 +0000
+Message-ID: <60182.r304290412@nixpkgs.nixlore.dev>
+In-Reply-To: <60182@nixpkgs.nixlore.dev>
+References: <60182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60182#discussion_r336807786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60182#pullrequestreview-304290412
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/grip/default.nix b/pkgs/tools/text/grip/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  '';
-> +
-> +  meta = {
-> +    description = "Fast, indexed regexp search over large file trees";
-> +    homepage = https://github.com/sc0ty/grip;
-> +    license = stdenv.lib.licenses.gpl3;
-> +    platforms = stdenv.lib.platforms.linux ++ stdenv.lib.platforms.windows;
-> +    maintainers = with stdenv.lib.maintainers; [ tex ];
+Changes requested.
 
-```suggestion
-    maintainers = with maintainers; [ tex ];
-```
+I'm sorry this I haven't got back to this until now. This dropped off my radar.
+
+On top of the suggestions I have made you should probably rename the file from `grip.nix` to `grip-search.nix` so it matches the attribute name.
+
+After you're done with the changes please squash all commits into a single commit with message `grip-search: init at 0.8`.
