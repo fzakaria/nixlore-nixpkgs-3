@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tridactyl-native: 1.16.3 -> 1.17.0
-Date: Mon, 21 Oct 2019 20:44:09 +0000
-Message-ID: <71555.r304838637@nixpkgs.nixlore.dev>
-In-Reply-To: <71555@nixpkgs.nixlore.dev>
-References: <71555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duo-unix: 1.11.2 -> 1.11.3
+Date: Mon, 21 Oct 2019 20:45:24 +0000
+Message-ID: <71551.r304839376@nixpkgs.nixlore.dev>
+In-Reply-To: <71551@nixpkgs.nixlore.dev>
+References: <71551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71555#pullrequestreview-304838637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71551#pullrequestreview-304839376
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,29 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-`nix-revieww` passes on NixOS
+`nix-review` passes on NixOS
 diff LGTM
+executable seems to work
 
-output seems weird, but it matches master.... so it's not a regression
-
-```
-[nix-shell:~/.cache/nix-review/pr-71555]$ tree ./results/tridactyl-native/
-./results/tridactyl-native/
-├── lib
-│   └── mozilla
-│       └── native-messaging-hosts
-│           └── tridactyl.json
-└── share
-    └── tridactyl
-        └── native_main.py
-
-5 directories, 2 files
-```
 ```
 [3 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/71555
+https://github.com/NixOS/nixpkgs/pull/71551
 1 package were build:
-tridactyl-native
+duo-unix
+```
+```
+[nix-shell:~/.cache/nix-review/pr-71551]$ nix path-info -Sh ./results/duo-unix
+/nix/store/07pxhfnj7cr5db87azq5rgilncgalhv0-duo-unix-1.11.3       52.7M
 ```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
