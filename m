@@ -1,31 +1,29 @@
-From: "Markus Wamser" <wamserma@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/development/python-modules/sphinxcontrib-serializinghtml/default.nix
-Date: Mon, 21 Oct 2019 23:19:56 +0000
-Message-ID: <71599.patch.824eb29f7341@nixpkgs.nixlore.dev>
-In-Reply-To: <71599@nixpkgs.nixlore.dev>
-References: <71599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sphinxcontrib-devhelp: init at 1.0.1
+Date: Mon, 21 Oct 2019 23:21:19 +0000
+Message-ID: <71593.rc337281958@nixpkgs.nixlore.dev>
+In-Reply-To: <71593.patch.1e43e7503680@nixpkgs.nixlore.dev>
+References: <71593@nixpkgs.nixlore.dev> <71593.patch.1e43e7503680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71599/commits/824eb29f73416e80bc29a627371a4d98fde55c0c
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71593#discussion_r337281958
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Jon <jonringer@users.noreply.github.com>
----
- .../python-modules/sphinxcontrib-serializinghtml/default.nix     | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/sphinxcontrib-devhelp/default.nix b/pkgs/development/python-modules/sphinxcontrib-devhelp/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  version = "1.0.1";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "6c64b077937330a9128a4da74586e8c2130262f014689b4b89e2d08ee7294a34";
+> +  };
+> +
+> +  propagatedBuildInputs = [  ];
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib-serializinghtml/default.nix b/pkgs/development/python-modules/sphinxcontrib-serializinghtml/default.nix
-index 2ddf3b36088a..76fba6e1b3a0 100644
---- a/pkgs/development/python-modules/sphinxcontrib-serializinghtml/default.nix
-+++ b/pkgs/development/python-modules/sphinxcontrib-serializinghtml/default.nix
-@@ -1,7 +1,6 @@
- { stdenv
- , buildPythonPackage
- , fetchPypi
--, sphinx
- }:
- 
- buildPythonPackage rec {
+remove please 
+```suggestion
+```
