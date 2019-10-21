@@ -1,15 +1,15 @@
-From: "dpaetzel" <dpaetzel@users.noreply.github.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.mesa: init at 0.8.6
-Date: Mon, 21 Oct 2019 17:24:35 +0000
-Message-ID: <71244.c544619530@nixpkgs.nixlore.dev>
-In-Reply-To: <71244@nixpkgs.nixlore.dev>
-References: <71244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-runc: switch to OCI runc 1.0.0-rc8+dev (security)
+Date: Mon, 21 Oct 2019 17:27:18 +0000
+Message-ID: <71386.c544620685@nixpkgs.nixlore.dev>
+In-Reply-To: <71386@nixpkgs.nixlore.dev>
+References: <71386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71244#issuecomment-544619530
-X-GitHub-Login: dpaetzel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71386#issuecomment-544620685
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, that clarifies it. Nice work on the closure size!
+Thank you!
