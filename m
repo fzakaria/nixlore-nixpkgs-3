@@ -1,21 +1,16 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tracking issue for wrapQtAppsHook
-Date: Mon, 21 Oct 2019 10:16:42 +0000
-Message-ID: <65399.c544449041@nixpkgs.nixlore.dev>
+Date: Mon, 21 Oct 2019 10:22:31 +0000
+Message-ID: <65399.c544451135@nixpkgs.nixlore.dev>
 In-Reply-To: <65399@nixpkgs.nixlore.dev>
 References: <65399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65399#issuecomment-544449041
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65399#issuecomment-544451135
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've needed to use `"\"\${qtWrapperArgs[@]}\""`, which I assume is what you meant. I've been saving some PRs for after I figure out how to get rid of that. Seems like an escaping issue we should be able to fix.
-
-Oops, guess I misspelled. Updated the example.
-I've actually suggested this a while ago so there's examples in nixpkgs that work fine
-* https://github.com/NixOS/nixpkgs/blob/c9b85da380d4c15e3bec8b7d2124455e0fbae423/pkgs/applications/networking/browsers/webmacs/default.nix#L32
-
-Then afterwards documented it for gtk.
+Basically, this approach seems to break with GTK, because the array may contain empty elements (for environment variables that don't actually need prefixing with anything). Improving that (by excluding empty vars from being appended) causes a rather huge rebuild, so I decided against it.
+Frankly, I think the fix for that belongs in `buildPythonApplication`, since we shouldn't be doing word splitting on `makeWrapperArgs` anyway.
