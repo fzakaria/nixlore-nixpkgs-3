@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] gaia: init at 2.4.5
-Date: Mon, 21 Oct 2019 10:24:35 +0000
-Message-ID: <70372.c544451869@nixpkgs.nixlore.dev>
-In-Reply-To: <70372@nixpkgs.nixlore.dev>
-References: <70372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] essentia: init at 2.1_beta5
+Date: Mon, 21 Oct 2019 10:24:36 +0000
+Message-ID: <70389.c544451878@nixpkgs.nixlore.dev>
+In-Reply-To: <70389@nixpkgs.nixlore.dev>
+References: <70389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70372#issuecomment-544451869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70389#issuecomment-544451878
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
