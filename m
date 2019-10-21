@@ -1,57 +1,35 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] sqlite: 3.28.0 -> 3.30.0
-Date: Mon, 21 Oct 2019 20:06:02 +0000
-Message-ID: <71580.patch.61017517a34c@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] firefox: 69.0.2 -> 70.0
+Date: Mon, 21 Oct 2019 20:06:03 +0000
+Message-ID: <71580.patch.1b2b4768f680@nixpkgs.nixlore.dev>
 In-Reply-To: <71580@nixpkgs.nixlore.dev>
 References: <71580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71580/commits/61017517a34cfd7c542ba8b3a3d19ed8c2c120da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71580/commits/1b2b4768f6807523c1d26f86f89f974ca3a8a0b3
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also bumps sqlite3_analyze as those have to be kept in sync
 ---
- pkgs/development/libraries/sqlite/analyzer.nix | 4 ++--
- pkgs/development/libraries/sqlite/default.nix  | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/sqlite/analyzer.nix b/pkgs/development/libraries/sqlite/analyzer.nix
-index 3c5761b767ec..6de71d066ade 100644
---- a/pkgs/development/libraries/sqlite/analyzer.nix
-+++ b/pkgs/development/libraries/sqlite/analyzer.nix
-@@ -6,11 +6,11 @@ in
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index eabd3239586a..2b6949d4c344 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -17,10 +17,10 @@ rec {
  
- stdenv.mkDerivation rec {
-   pname = "sqlite-analyzer";
--  version = "3.28.0";
-+  version = "3.30.0";
+   firefox = common rec {
+     pname = "firefox";
+-    ffversion = "69.0.2";
++    ffversion = "70.0";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
+-      sha512 = "2ag1syrvlkch7vl151hkq8abf86p9v6b6gmgcbh26b8wfva1p1ss1x09h4w50zmcc6jq4q5mcxgf1sd9zna552jl90k1y4rqvrrzwl6";
++      sha512 = "1rjji7w0rf4b7h6hyllwav1xcbaiv37jmf5s0n0c3cwf9b76yhf8nhygm1a97m26f6rvbmhcv0dx4l8bh06cz9mcbbxy4lhsn43sr62";
+     };
  
-   src = assert version == sqlite.version; fetchurl {
-     url = "https://sqlite.org/2019/sqlite-src-${archiveVersion version}.zip";
--    sha256 = "15v57b113bpgcshfsx5jw93szar3da94rr03i053xhl15la7jllh";
-+    sha256 = "0d4i87q0f618pmrgax0mr5x7m8bywikrwjvixag3biyhgl5rx7fd";
-   };
- 
-   nativeBuildInputs = [ unzip ];
-diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
-index 9ba5da0c910c..529b3ba9e71f 100644
---- a/pkgs/development/libraries/sqlite/default.nix
-+++ b/pkgs/development/libraries/sqlite/default.nix
-@@ -10,12 +10,12 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "sqlite";
--  version = "3.28.0";
-+  version = "3.30.0";
- 
-   # NB! Make sure to update analyzer.nix src (in the same directory).
-   src = fetchurl {
-     url = "https://sqlite.org/2019/sqlite-autoconf-${archiveVersion version}.tar.gz";
--    sha256 = "1hxpi45crbqp6lacl7z611lna02k956m9bsy2bjzrbb2y23546yn";
-+    sha256 = "0n7w839y55dc3qqf2zv8xk6238cc6mpx24q4w5amwic7g96cza70";
-   };
- 
-   outputs = [ "bin" "dev" "out" ];
+     patches = [
