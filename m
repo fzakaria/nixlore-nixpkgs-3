@@ -1,17 +1,15 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unixODBCDrivers.msodbcsql17: add missing openssl dependency
-Date: Mon, 21 Oct 2019 19:46:28 +0000
-Message-ID: <71573.r304805833@nixpkgs.nixlore.dev>
-In-Reply-To: <71573@nixpkgs.nixlore.dev>
-References: <71573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cups: enable compiling with musl
+Date: Mon, 21 Oct 2019 19:46:47 +0000
+Message-ID: <71575.c544676982@nixpkgs.nixlore.dev>
+In-Reply-To: <71575@nixpkgs.nixlore.dev>
+References: <71575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71573#pullrequestreview-304805833
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71575#issuecomment-544676982
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: cleverca22 <cleverca22@users.noreply.github.com>
+Systemd /should/ build on Musl right? Perhaps some patch exists for it?
