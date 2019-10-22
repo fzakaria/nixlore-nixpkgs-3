@@ -1,28 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] josm: 15322 -> 15390
-Date: Tue, 22 Oct 2019 15:51:24 +0000
-Message-ID: <71623.r305318516@nixpkgs.nixlore.dev>
-In-Reply-To: <71623@nixpkgs.nixlore.dev>
-References: <71623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elmPackages: elm-format GHC 8.8.1 patch
+Date: Tue, 22 Oct 2019 15:52:59 +0000
+Message-ID: <71583.c545029950@nixpkgs.nixlore.dev>
+In-Reply-To: <71583@nixpkgs.nixlore.dev>
+References: <71583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71623#pullrequestreview-305318516
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71583#issuecomment-545029950
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`nix-review` passes on NixOS
-diff LGTM
-gui opens fine
-
-```
-[3 built, 1 copied, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/71623
-1 package were build:
-josm
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+@domenkozar I have an older macbook as well. I'll try it on that machine later just for that feeling that it's still useful for something to me.
