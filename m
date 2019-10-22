@@ -1,15 +1,36 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redmine: 3.4.11 -> 3.4.12, 4.0.4 -> 4.0.5 [19.09]
-Date: Tue, 22 Oct 2019 01:01:57 +0000
-Message-ID: <71604.c544768514@nixpkgs.nixlore.dev>
-In-Reply-To: <71604@nixpkgs.nixlore.dev>
-References: <71604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] redmine: drop 3.4.x package, 4.0.4 -> 4.0.5
+Date: Tue, 22 Oct 2019 01:15:39 +0000
+Message-ID: <71605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71604#issuecomment-544768514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71605
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test redmine.v3-mysql redmine.v4-mysql redmine.v4-pgsql
+###### Motivation for this change
+http://www.redmine.org/news/124
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71605
+base-commit: 5fd5403255891d49a492512da24c534fd5ecc0fd
