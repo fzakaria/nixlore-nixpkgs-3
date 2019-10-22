@@ -1,15 +1,28 @@
-From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.09] device-tree_rpi: Rename dtb source
-Date: Tue, 22 Oct 2019 20:47:07 +0000
-Message-ID: <71183.closed.1571777227@nixpkgs.nixlore.dev>
-In-Reply-To: <71183@nixpkgs.nixlore.dev>
-References: <71183@nixpkgs.nixlore.dev>
+Subject: Re: Building open-vm-tools fails with error: Deprecated pre-processor symbol [-Werror]
+Date: Tue, 22 Oct 2019 20:53:03 +0000
+Message-ID: <71311.c545149919@nixpkgs.nixlore.dev>
+In-Reply-To: <71311@nixpkgs.nixlore.dev>
+References: <71311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71183
-X-GitHub-Login: kwohlfahrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71311#issuecomment-545149919
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ilyaGotfryd It would be best if the package could be updated so everyone can have it fixed, and I believe it isn't extremely straightforward because there's a downstream patch that needs syncing.
+
+You could try the following, which is just applying the aforementioned patch in an overlay.
+```
+open-vm-tools = super.open-vm-tools.overrideAttrs (oldAttrs: {
+  patches = oldAttrs.patches ++ [ 
+    # Remove GLib 2.32 Deprecations 
+    (self.fetchpatch {
+      url = "https://github.com/vmware/open-vm-tools/commit/a7c141fc5278146b86c71502f60767962b752af7.patch";
+      sha256 = self.stdenv.lib.fakeSha256;
+    })
+  ];
+});
+```
