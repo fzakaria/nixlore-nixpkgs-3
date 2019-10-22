@@ -1,31 +1,57 @@
-From: "jqueiroz" <jqueiroz@users.noreply.github.com>
+From: "Jonathan Queiroz" <dev@johnjq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.LEPL: init at 5.1.3
-Date: Tue, 22 Oct 2019 08:18:23 +0000
-Message-ID: <71644@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.LEPL: init at 5.1.3
+Date: Tue, 22 Oct 2019 08:18:24 +0000
+Message-ID: <71644.patch.107ca9779fed@nixpkgs.nixlore.dev>
+In-Reply-To: <71644@nixpkgs.nixlore.dev>
+References: <71644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71644/commits/107ca9779fedab04876c8028ad77e37bf766b90f
 X-GitHub-Login: jqueiroz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71644
-base-commit: 3bcb069e1ffc9a972d3b7593a36ff1cfcf92b8a2
+ .../python-modules/lepl/default.nix            | 18 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix             |  2 ++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/development/python-modules/lepl/default.nix
+
+diff --git a/pkgs/development/python-modules/lepl/default.nix b/pkgs/development/python-modules/lepl/default.nix
+new file mode 100644
+index 000000000000..091fd1b453df
+--- /dev/null
++++ b/pkgs/development/python-modules/lepl/default.nix
+@@ -0,0 +1,18 @@
++{ stdenv, fetchPypi, buildPythonPackage }:
++
++buildPythonPackage rec {
++  pname = "LEPL";
++  version = "5.1.3";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "15qksjl1shj4gp47wf21h79qcs35h9b54pgdmzj0qd88jdq5qwd8";
++  };
++
++  meta = with stdenv.lib; {
++    homepage = "http://www.acooke.org/lepl/";
++    description = "A recursive descent parser for Python 2.6+";
++    license = licenses.lgpl3;
++    maintainers = with maintainers; [ jqueiroz ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 36c5c36ddc71..d3685460f16e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3635,6 +3635,8 @@ in {
+ 
+   le = callPackage ../development/python-modules/le { };
+ 
++  lepl = callPackage ../development/python-modules/lepl { };
++
+   lektor = callPackage ../development/python-modules/lektor { };
+ 
+   leveldb = callPackage ../development/python-modules/leveldb { };
