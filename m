@@ -1,50 +1,36 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fflas-ffpack: disable all avx versions by default
-Date: Tue, 22 Oct 2019 18:40:20 +0000
-Message-ID: <71706.patch.30987c800e84@nixpkgs.nixlore.dev>
-In-Reply-To: <71706@nixpkgs.nixlore.dev>
-References: <71706@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [backport] nixos-rebuild: support sudo + --target-host
+Date: Tue, 22 Oct 2019 19:06:47 +0000
+Message-ID: <71707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71706/commits/30987c800e84e50b81c57397dcdc409aeed0216d
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71707
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To fix a transient failure on hydra. See
-https://github.com/linbox-team/fflas-ffpack/issues/284 for more details.
+###### Motivation for this change
+I'd like to use `nixos-rebuild --target-host` with normal user and sudo instead of using root. Backport that feature from master branch to release-19.09. Also bring the related and dependent commit "nixos-rebuild: Fix target-host using fish".
 
-(cherry picked from commit 47bdb5f2ee9a6093911f3b3c035f99e057811d68)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
 ---
- .../libraries/fflas-ffpack/default.nix          | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/development/libraries/fflas-ffpack/default.nix b/pkgs/development/libraries/fflas-ffpack/default.nix
-index d46d997f6447..0636d2ecfc6f 100644
---- a/pkgs/development/libraries/fflas-ffpack/default.nix
-+++ b/pkgs/development/libraries/fflas-ffpack/default.nix
-@@ -30,14 +30,15 @@ stdenv.mkDerivation rec {
-     "--with-lapack-libs=-l${blas.linkName}"
-   ] ++ stdenv.lib.optionals stdenv.isx86_64 {
-     # disable SIMD instructions (which are enabled *when available* by default)
--    default        = [ "--disable-sse3" "--disable-ssse3" "--disable-sse41" "--disable-sse42" "--disable-avx" "--disable-avx2" "--disable-fma" "--disable-fma4" ];
--    westmere       = [                                                                        "--disable-avx" "--disable-avx2" "--disable-fma" "--disable-fma4" ];
--    sandybridge    = [                                                                                        "--disable-avx2" "--disable-fma" "--disable-fma4" ];
--    ivybridge      = [                                                                                        "--disable-avx2" "--disable-fma" "--disable-fma4" ];
--    haswell        = [                                                                                                                         "--disable-fma4" ];
--    broadwell      = [                                                                                                                         "--disable-fma4" ];
--    skylake        = [                                                                                                                         "--disable-fma4" ];
--    skylake-avx512 = [                                                                                                                         "--disable-fma4" ];
-+    # for now we need to be careful to disable *all* relevant versions of an instruction set explicitly (https://github.com/linbox-team/fflas-ffpack/issues/284)
-+    default        = [ "--disable-sse3" "--disable-ssse3" "--disable-sse41" "--disable-sse42" "--disable-avx" "--disable-avx2" "--disable-avx512f" "--disable-avx512dq" "--disable-avx512vl" "--disable-fma" "--disable-fma4" ];
-+    westmere       = [                                                                        "--disable-avx" "--disable-avx2" "--disable-avx512f" "--disable-avx512dq" "--disable-avx512vl" "--disable-fma" "--disable-fma4" ];
-+    sandybridge    = [                                                                                        "--disable-avx2" "--disable-avx512f" "--disable-avx512dq" "--disable-avx512vl" "--disable-fma" "--disable-fma4" ];
-+    ivybridge      = [                                                                                        "--disable-avx2" "--disable-avx512f" "--disable-avx512dq" "--disable-avx512vl" "--disable-fma" "--disable-fma4" ];
-+    haswell        = [                                                                                                                                                                       "--disable-fma4" ];
-+    broadwell      = [                                                                                                                                                                       "--disable-fma4" ];
-+    skylake        = [                                                                                                                                                                       "--disable-fma4" ];
-+    skylake-avx512 = [                                                                                                                                                                       "--disable-fma4" ];
-   }.${stdenv.hostPlatform.platform.gcc.arch or "default"};
- 
-   doCheck = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/71707
+base-commit: efe4afd0420e576571b4552a225642948a0f7040
