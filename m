@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "hlolli" <hlolli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] phpPackages.phpc(bf|s): 3.5.0 -> 3.5.1
-Date: Tue, 22 Oct 2019 11:23:34 +0000
-Message-ID: <71293.merged.1571743414@nixpkgs.nixlore.dev>
-In-Reply-To: <71293@nixpkgs.nixlore.dev>
-References: <71293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graalvm: Use lib.getVersion for stdenv.cc
+Date: Tue, 22 Oct 2019 11:33:52 +0000
+Message-ID: <71472.c544919469@nixpkgs.nixlore.dev>
+In-Reply-To: <71472@nixpkgs.nixlore.dev>
+References: <71472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71293
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71472#issuecomment-544919469
+X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc459bdc3028e0dd336850a892e3cfd33db50b96.
+Very nice, I'll try this, thanks!
