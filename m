@@ -1,34 +1,37 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemd: additional logind fixes
-Date: Tue, 22 Oct 2019 03:45:37 +0000
-Message-ID: <71615.patch.0c05c0a97db5@nixpkgs.nixlore.dev>
-In-Reply-To: <71615@nixpkgs.nixlore.dev>
-References: <71615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [19.09] systemd: additional logind fixes
+Date: Tue, 22 Oct 2019 03:46:29 +0000
+Message-ID: <71616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71615/commits/0c05c0a97db5aea117edc96664a30596239d8725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71616
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+###### Motivation for this change
 See: https://github.com/NixOS/systemd/pull/33
----
- pkgs/os-specific/linux/systemd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+(cherry picked from commit 0c05c0a97db5aea117edc96664a30596239d8725)
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 468a34b0f5a5..5a2c5dd504e0 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -24,8 +24,8 @@ stdenv.mkDerivation {
-   src = fetchFromGitHub {
-     owner = "NixOS";
-     repo = "systemd";
--    rev = "ccec67cab6c0fda85a1762eee7aeea422a0dc15e";
--    sha256 = "12nq2ah33amhyfma464a4ssf90wh2ai8c7w55j381cks8jliny40";
-+    rev = "d25cf413c6bff1b5a9d216a8830e3a90c9cad1de";
-+    sha256 = "0ilvrnh3m7g0yflxl16fk52gkb1z0fwwk9ba5gs4005nzpl0c7i0";
-   };
- 
-   outputs = [ "out" "lib" "man" "dev" ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71616
+base-commit: b8d9a047e6dca4757cf3c90bd8908956c22b936d
