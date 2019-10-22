@@ -1,73 +1,46 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS 19.09.891 breaks manually configured wired connection in NetworkManager
-Date: Tue, 22 Oct 2019 11:11:53 +0000
-Message-ID: <71655@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pipenv: fix dependencies
+Date: Tue, 22 Oct 2019 11:18:04 +0000
+Message-ID: <71656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71655
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71656
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+- setup_requires belong in nativeBuildInputs
+- requests is only for Python 2. We offer only a Python 3 version of
+pipenv
+- setting PYTHONPATH is not needed because the magical sed expression
+injects the dependencies in the executables. Otherwise, we would use
+NIX_PYTHONPATH.
+- PIP_IGNORE_INSTALLED was needed because of PYTHONPATH, but since we do
+not set that anymore we can remove.
 
-After my last `nixos-rebuild` on NixOS 19.09 (to `nixos-19.09.891.80b42e630b2`), NetwokManager is malfunctioning in a strange way, and in particular selecting a manually configured connection does not allow internet access in Firefox or Chromium.
+###### Motivation for this change
 
-Here are some symptoms:
+Fixes #71110
 
-1. When selecting a manually configured wired connection in NetworkManager (on Gnome 3 desktop), there is no Internet access in browsers. However, Openweather Gnome Shell extension succeeds in updating the current weather status. Running `ping` gives inconsistent results:
-    ```console
-    $ ping example.com
-    PING example.com (93.184.216.34) 56(84) bytes of data.
-    64 bytes from 93.184.216.34: icmp_seq=1 ttl=47 time=82.4 ms
-    From 169.254.19.230 icmp_seq=2 Destination Host Unreachable
-    From 169.254.19.230 icmp_seq=3 Destination Host Unreachable
-    ^C
-    --- example.com ping statistics ---
-    254 packets transmitted, 1 received, +2 errors, 99.6063% packet loss, time 282197ms
-    rtt min/avg/max/mdev = 82.380/82.380/82.380/0.000 ms, pipe 4
-    ```
-    on a different attempt:
-    ```console
-    $ ping example.com
-    ping: example.com: System error
-    ```
-2. When trying to turn off wired connection in the NetworkManager applet (Gnome 3), the wired connection is shown as Off for a short time, and then reconnects by itself to some `enp0s31f6` which was not there before. Internet still does not work.
+###### Things done
 
-**To Reproduce**
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Booting to `nixos-19.09.891.80b42e630b2` and selecting a manually configured connection in NetworkManager (manual IPv4, manual DNS) reproduces the problem each time for me.
+###### Notify maintainers
 
-For the second symptom (impossibility to turn wired connection off), just try to turn wired connection off.
-
-**Expected behavior**
-
-1. Internet connection should work.
-2. When wired connection is turned off, it should stay off.
-
-**Screenshots**
-
-![Screenshot from 2019-10-22 11-48-42](https://user-images.githubusercontent.com/712698/67279570-8f3a1e80-f4cb-11e9-8e3c-94e3e30b1b61.png)
-
-**Additional context**
-
-1. Automatic wired connection and WiFi work.
-2. Booting previous generation `19.09.840.8bf142e001b` solves the problem.
-
-**Metadata**
-
-```console
-$ nix run nixpkgs.nix-info -c nix-info -m
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.80-hardened, NixOS, 19.09.891.80b42e630b2 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3`
- - channels(alexey): `"nixos-17.03-17.03.1949.78e9665b48f, nixos-17.09-17.09.3238.e984f9e48e1"`
- - channels(root): `"nixos-19.09.891.80b42e630b2"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+cc @berdario
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/71655
+GitHub: https://github.com/NixOS/nixpkgs/pull/71656
+base-commit: f03558890739d833b5705e8ca3044d32fcc58d18
