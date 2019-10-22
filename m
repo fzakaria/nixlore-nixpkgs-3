@@ -1,19 +1,40 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sphinxcontrib-devhelp: init at 1.0.1
-Date: Mon, 21 Oct 2019 23:51:17 +0000
-Message-ID: <71593.c544754803@nixpkgs.nixlore.dev>
-In-Reply-To: <71593@nixpkgs.nixlore.dev>
-References: <71593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] youtube-dl: 2019.10.16 -> 2019.10.22
+Date: Tue, 22 Oct 2019 00:05:26 +0000
+Message-ID: <71602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71593#issuecomment-544754803
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71602
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> nix resolves the dependency graph into a direct-acyclic graph, so there's no way to have cycles. It's a known issue: #63168
+###### Motivation for this change
 
-Yes. That would need some way of snapshotting the derivations before running the tests, building sphinx and then running the tests from the snapshots. The derivations should not be influences by the test results. The important thing is that postponing the tests needs to be triggered by a nix expression so that the derivation does not change. 
+Update `youtube-dl` to the latest release.
+- https://github.com/ytdl-org/youtube-dl/releases/tag/2019.10.22
 
-We should stop the off-topic discussions here.
+**NOTE**: Updates to `youtube-dl` should be backported, thanks!
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @bluescreen303 @phreedom @AndersonTorres @fuuzetsu @fpletz @enzime
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71602
+base-commit: c0dd1e540035ebe88391ea59b0f6d410000c79fe
