@@ -1,27 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mopidy: 2.2.3 -> 2.3.1
-Date: Tue, 22 Oct 2019 19:42:04 +0000
-Message-ID: <71702.r305460386@nixpkgs.nixlore.dev>
-In-Reply-To: <71702@nixpkgs.nixlore.dev>
-References: <71702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] EZminc: 2017-08-29 -> 2019-07-25; unbreak ezminc and pyezminc
+Date: Tue, 22 Oct 2019 19:42:12 +0000
+Message-ID: <71708.rc337713015@nixpkgs.nixlore.dev>
+In-Reply-To: <71708.rc337710088@nixpkgs.nixlore.dev>
+References: <71708@nixpkgs.nixlore.dev> <71708.rc337710088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71702#pullrequestreview-305460386
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71708#discussion_r337713015
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/science/biology/EZminc/default.nix b/pkgs/applications/science/biology/EZminc/default.nix
+> @@ -1,16 +1,16 @@
+> -{ stdenv, fetchFromGitHub, cmake, libminc, bicpl, itk, fftwFloat, gsl }:
+> +{ stdenv, fetchFromGitHub, cmake, pkgconfig, libminc, bicpl, itk, fftwFloat, gsl }:
+>  
+>  stdenv.mkDerivation rec { pname = "EZminc";
 
-`nix-review` passes on NixOS
-diff LGTM
-
-```
-[16 built, 194 copied (831.7 MiB), 188.8 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/71702
-8 package were build:
-mopidy-iris mopidy-local-images mopidy-local-sqlite mopidy-mopify mopidy-musicbox-webclient mopidy-soundcloud mopidy-spotify-tunigo mopidy-youtube
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Both fixed, thanks.
