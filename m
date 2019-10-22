@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dcm2niix: 1.0.20190410 -> 1.0.20190902
-Date: Tue, 22 Oct 2019 23:30:30 +0000
-Message-ID: <71532.c545198870@nixpkgs.nixlore.dev>
-In-Reply-To: <71532@nixpkgs.nixlore.dev>
-References: <71532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] simp_le: 0.9.0 -> 0.16.0
+Date: Tue, 22 Oct 2019 23:35:30 +0000
+Message-ID: <71291.c545199999@nixpkgs.nixlore.dev>
+In-Reply-To: <71291@nixpkgs.nixlore.dev>
+References: <71291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71532#issuecomment-545198870
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71291#issuecomment-545199999
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it's a patch version, i don't think it's too high risk
+Fixed the test and made the tests run faster without rebuilding so many packages. See the messages in the individual commits.
+
+TODO: Squash the commits together. Will do that tomorrow if nobody beats me to it.
