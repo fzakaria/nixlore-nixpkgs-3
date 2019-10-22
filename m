@@ -1,17 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mupdf: 1.14.0 -> 1.16.1
-Date: Mon, 21 Oct 2019 17:25:58 +0000
-Message-ID: <68506.c544620096@nixpkgs.nixlore.dev>
-In-Reply-To: <68506@nixpkgs.nixlore.dev>
-References: <68506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libevdev: 1.7.0 -> 1.8.0, pname
+Date: Tue, 22 Oct 2019 08:02:33 +0000
+Message-ID: <68061.merged.1571731353@nixpkgs.nixlore.dev>
+In-Reply-To: <68061@nixpkgs.nixlore.dev>
+References: <68061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68506#issuecomment-544620096
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68061
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flokli doesn't seem so, the last real update was in December 2018:
-
-https://github.com/NixOS/nixpkgs/commits/release-19.09/pkgs/applications/misc/mupdf/default.nix
+Merged into staging as 34b3a314ca28b4f905bd1e4a21f2e59a83c78319.
