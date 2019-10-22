@@ -1,43 +1,34 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] [19.09] firefox 70 (staging)
-Date: Tue, 22 Oct 2019 20:39:08 +0000
-Message-ID: <71714@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] buildRustPackage: support checkFlags and checkFlagsArray
+Date: Tue, 22 Oct 2019 20:39:09 +0000
+Message-ID: <71714.patch.b22fe375ab74@nixpkgs.nixlore.dev>
+In-Reply-To: <71714@nixpkgs.nixlore.dev>
+References: <71714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71714/commits/b22fe375ab74af7555e87bf4ee4dcada90370384
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Port of #71580 & #71624
-
-This should through staging on 19.09 as it carries a rather large rebuild.
-
-This went into the master staging process earlier today and there doesn't seem to be much unexpected breakage. @FRidh seems to be aware of a python regression and is likely able to help out there.
-
-I compiled firefox from this branch and opened this PR using it.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc RMs @lheckemann @disassembler
-cc @FRidh as he might know about some python/sqlachemy breakage from the sqlite change
-
+(cherry picked from commit 7391a7d584716f06e99c41d610c5c4306630b890)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71714
-base-commit: 0141bd3bcf73fce467a50703569768cc2e0d01dc
+ pkgs/build-support/rust/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
+index ce1bf8002767..59025a0c1598 100644
+--- a/pkgs/build-support/rust/default.nix
++++ b/pkgs/build-support/rust/default.nix
+@@ -126,8 +126,8 @@ stdenv.mkDerivation (args // {
+ 
+   checkPhase = args.checkPhase or ''
+     runHook preCheck
+-    echo "Running cargo test"
+-    cargo test
++    echo "Running cargo cargo test -- ''${checkFlags} ''${checkFlagsArray+''${checkFlagsArray[@]}}"
++    cargo test -- ''${checkFlags} ''${checkFlagsArray+"''${checkFlagsArray[@]}"}
+     runHook postCheck
+   '';
+ 
