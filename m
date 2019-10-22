@@ -1,27 +1,37 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "cruegge" <cruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] deepin.dde-kwin: init at 5.0.0
-Date: Tue, 22 Oct 2019 13:54:27 +0000
-Message-ID: <71614.rc337530526@nixpkgs.nixlore.dev>
-In-Reply-To: <71614.patch.11a0602b3d95@nixpkgs.nixlore.dev>
-References: <71614@nixpkgs.nixlore.dev> <71614.patch.11a0602b3d95@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] texmaker: use wrapQtAppsHook
+Date: Tue, 22 Oct 2019 13:58:47 +0000
+Message-ID: <71675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71614#discussion_r337530526
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71675
+X-GitHub-Login: cruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/deepin/dde-kwin/default.nix b/pkgs/desktops/deepin/dde-kwin/default.nix
-> @@ -0,0 +1,124 @@
-> [...]
-> +  '';
-> +
-> +  enableParallelBuilding = true;
-> +
-> +  passthru.updateScript = deepin.updateScript { name = "${pname}-${version}"; };
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "KWin configures on DDE";
+###### Motivation for this change
 
-Maybe _KWin configuration for Deepin Desktop Environment_ is a better description. The upstream one seems grammatically wrong to me.
+Texmaker on NixOS 19.09 is currently broken due to missing `wrapQtAppsHook`. I successfully tested the patch on the `nixpkgs-channels/nixos-19.09` branch (at `80b42e6`), but it fails to compile on master, presumably for unrelated reasons. I still rebased it according to the guidelines.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @markuskowa @Chaddai
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71675
+base-commit: c941516f0dac445dba7f4d9e5e0e51a747b97ed1
