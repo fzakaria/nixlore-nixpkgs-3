@@ -1,21 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grip-0.8: indexed grip
-Date: Mon, 21 Oct 2019 00:25:26 +0000
-Message-ID: <60182.r304290412@nixpkgs.nixlore.dev>
-In-Reply-To: <60182@nixpkgs.nixlore.dev>
-References: <60182@nixpkgs.nixlore.dev>
+Subject: Re: Pantheon session crash after lock or suspend with multi-monitors
+Date: Tue, 22 Oct 2019 15:04:19 +0000
+Message-ID: <60082.c545007236@nixpkgs.nixlore.dev>
+In-Reply-To: <60082@nixpkgs.nixlore.dev>
+References: <60082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60182#pullrequestreview-304290412
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60082#issuecomment-545007236
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This is still reproducible.
 
-I'm sorry this I haven't got back to this until now. This dropped off my radar.
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.79, NixOS, 19.09.840.8bf142e001b (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3`
+ - channels(root): `"nixos-19.09.840.8bf142e001b, nixos-hardware, nixos-unstable-20.03pre196836.1c40ee6fc44"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 
-On top of the suggestions I have made you should probably rename the file from `grip.nix` to `grip-search.nix` so it matches the attribute name.
+Locked at Oct 22 16:50, trying to unlock some seconds after, then session crash, then login sucessfully.
 
-After you're done with the changes please squash all commits into a single commit with message `grip-search: init at 0.8`.
+See [syslog.txt](https://github.com/NixOS/nixpkgs/files/3756579/syslog.txt)
