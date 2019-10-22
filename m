@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] folly: 2019.09.16.00 -> 2019.10.14.00
-Date: Tue, 22 Oct 2019 02:48:41 +0000
-Message-ID: <71543.r304943833@nixpkgs.nixlore.dev>
-In-Reply-To: <71543@nixpkgs.nixlore.dev>
-References: <71543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cimg: 2.7.1 -> 2.7.4
+Date: Tue, 22 Oct 2019 02:50:49 +0000
+Message-ID: <71533.r304944180@nixpkgs.nixlore.dev>
+In-Reply-To: <71533@nixpkgs.nixlore.dev>
+References: <71533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71543#pullrequestreview-304943833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71533#pullrequestreview-304944180
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,13 +16,13 @@ Approved.
 
 `nix-review` passes on NixOS
 diff LGTM
-leaf package
+wxcam executables seem to still work
 
 ```
-[3 built, 2 copied (0.6 MiB), 0.1 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/71543
-1 package were build:
-folly
+[5 built, 7 copied (27.9 MiB), 5.8 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/71533
+3 package were build:
+cimg phash wxcam
 ```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
