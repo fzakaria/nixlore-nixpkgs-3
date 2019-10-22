@@ -1,38 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] redeclipse: fix src url
-Date: Tue, 22 Oct 2019 15:33:38 +0000
-Message-ID: <71686@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] redeclipse: fix src url
+Date: Tue, 22 Oct 2019 15:33:39 +0000
+Message-ID: <71686.patch.ec39360a7cc9@nixpkgs.nixlore.dev>
+In-Reply-To: <71686@nixpkgs.nixlore.dev>
+References: <71686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71686/commits/ec39360a7cc9b918bd61880152fd0da966a6559e
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed it was broken while reviewing another PR
-
-red-eclipse is a fork without the official releases, it was probably working due to a store cache.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71686
-base-commit: 7f63ecfff9f8b3f6c5c7138b6bedec90676a71cb
+ pkgs/games/redeclipse/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/games/redeclipse/default.nix b/pkgs/games/redeclipse/default.nix
+index fe8fb5243b84..3002fc75e632 100644
+--- a/pkgs/games/redeclipse/default.nix
++++ b/pkgs/games/redeclipse/default.nix
+@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
+   version = "1.6.0";
+ 
+   src = fetchurl {
+-    url = "https://github.com/red-eclipse/base/releases/download/v${version}/redeclipse_${version}_nix.tar.bz2";
++    url = "https://github.com/redeclipse/base/releases/download/v${version}/redeclipse_${version}_nix.tar.bz2";
+     sha256 = "0j98zk7nivdsap4y50dlqnql17hdila1ikvps6vicwaqb3l4gaa8";
+   };
+ 
