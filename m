@@ -1,21 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipenv: fix dependencies
-Date: Tue, 22 Oct 2019 11:21:49 +0000
-Message-ID: <71656.c544915295@nixpkgs.nixlore.dev>
-In-Reply-To: <71656@nixpkgs.nixlore.dev>
-References: <71656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodelife: 0.8.5.99 -> 0.8.6.101
+Date: Tue, 22 Oct 2019 11:25:32 +0000
+Message-ID: <71652.r305130822@nixpkgs.nixlore.dev>
+In-Reply-To: <71652@nixpkgs.nixlore.dev>
+References: <71652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71656#issuecomment-544915295
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71652#pullrequestreview-305130822
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Following works fine:
-```
-nix run -f . pipenv
-pipenv install pip==18.0
-pipenv shell
-pip --version
-```
+Approved.
+
+works on my machine
+
+Reviewed-by: prusnak <prusnak@users.noreply.github.com>
