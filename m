@@ -1,75 +1,15 @@
-From: "Robin Bate Boerop" <robin@engineml.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] awscli: 1.16.215 -> 1.16.263
-Date: Tue, 22 Oct 2019 21:59:30 +0000
-Message-ID: <71722.patch.5373de616a52@nixpkgs.nixlore.dev>
-In-Reply-To: <71722@nixpkgs.nixlore.dev>
-References: <71722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackage.jsonlines: init at 1.2.0
+Date: Tue, 22 Oct 2019 22:16:57 +0000
+Message-ID: <71705.c545179764@nixpkgs.nixlore.dev>
+In-Reply-To: <71705@nixpkgs.nixlore.dev>
+References: <71705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71722/commits/5373de616a52787ebacca2d5c25592fa64700d36
-X-GitHub-Login: robin-engineml
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71705#issuecomment-545179764
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update awscli.
----
- pkgs/development/python-modules/boto3/default.nix    | 4 ++--
- pkgs/development/python-modules/botocore/default.nix | 4 ++--
- pkgs/tools/admin/awscli/default.nix                  | 4 ++--
- 3 files changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/python-modules/boto3/default.nix b/pkgs/development/python-modules/boto3/default.nix
-index 34178befebe4..d69305b28bf9 100644
---- a/pkgs/development/python-modules/boto3/default.nix
-+++ b/pkgs/development/python-modules/boto3/default.nix
-@@ -13,11 +13,11 @@
- 
- buildPythonPackage rec {
-   pname =  "boto3";
--  version = "1.9.205"; # N.B: if you change this, change botocore too
-+  version = "1.9.253"; # N.B: if you change this, change botocore too
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1zxz1d6w3f4ip04bm26xplpxjhblc2vfmqcs5n63a9y1h43mk171";
-+    sha256 = "1qyb0hlsv0sznwy7adal0f5257nb38lnf86srlmf0rmwqis1fgyr";
-   };
- 
-   propagatedBuildInputs = [ botocore jmespath s3transfer ] ++ lib.optionals (!isPy3k) [ futures ];
-diff --git a/pkgs/development/python-modules/botocore/default.nix b/pkgs/development/python-modules/botocore/default.nix
-index e1465e86b0e7..ed4f7c8cb12c 100644
---- a/pkgs/development/python-modules/botocore/default.nix
-+++ b/pkgs/development/python-modules/botocore/default.nix
-@@ -12,11 +12,11 @@
- 
- buildPythonPackage rec {
-   pname = "botocore";
--  version = "1.12.205"; # N.B: if you change this, change boto3 and awscli to a matching version
-+  version = "1.12.253"; # N.B: if you change this, change boto3 and awscli to a matching version
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "19ls7hdmcaqrrq8przqy05s8chsy8315ic2zg185k6m64pvr0qhd";
-+    sha256 = "12y44x5r8w627wqyn3qd4ly2f0idv1k52vwjm6nh4mjp328i5brv";
-   };
- 
-   outputs = [ "out" "dev" ];
-diff --git a/pkgs/tools/admin/awscli/default.nix b/pkgs/tools/admin/awscli/default.nix
-index 7e3e0c9fff05..d4fdda28984d 100644
---- a/pkgs/tools/admin/awscli/default.nix
-+++ b/pkgs/tools/admin/awscli/default.nix
-@@ -28,11 +28,11 @@ let
- 
- in py.pkgs.buildPythonApplication rec {
-   pname = "awscli";
--  version = "1.16.215"; # N.B: if you change this, change botocore to a matching version too
-+  version = "1.16.263"; # N.B: if you change this, change botocore to a matching version too
- 
-   src = py.pkgs.fetchPypi {
-     inherit pname version;
--    sha256 = "13r32z8iyza4gvpf81l6l2ywv37yxi4bb08ry7cli5m6ny9xqlq8";
-+    sha256 = "1qqmw4fgdj8zvcl87q62sm0199j43b7y75rkls5dkxsydqsp4j2g";
-   };
- 
-   # No tests included
+@GrahamcOfBorg build python27Packages.jsonlines python37Packages.jsonlines
