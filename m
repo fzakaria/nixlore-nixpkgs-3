@@ -1,15 +1,15 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qscintilla: Fix qt4 build
-Date: Tue, 22 Oct 2019 08:45:44 +0000
-Message-ID: <70391.c544863653@nixpkgs.nixlore.dev>
-In-Reply-To: <70391@nixpkgs.nixlore.dev>
-References: <70391@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 76: go-1.11.13: 1 advisory
+Date: Tue, 22 Oct 2019 16:51:39 +0000
+Message-ID: <70094.c545054626@nixpkgs.nixlore.dev>
+In-Reply-To: <70094@nixpkgs.nixlore.dev>
+References: <70094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70391#issuecomment-544863653
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70094#issuecomment-545054626
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport to 19.09: #71646
+I agree. This does not look applicable.
