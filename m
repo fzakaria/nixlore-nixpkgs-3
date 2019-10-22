@@ -1,36 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging] mesa: fix build
-Date: Tue, 22 Oct 2019 22:47:37 +0000
-Message-ID: <71726@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mesa: fix build
+Date: Tue, 22 Oct 2019 22:47:38 +0000
+Message-ID: <71726.patch.5e89e07a09b9@nixpkgs.nixlore.dev>
+In-Reply-To: <71726@nixpkgs.nixlore.dev>
+References: <71726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71726/commits/5e89e07a09b9a58003f748ca8d69c679920e5c4d
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed it was broken while reviewing #71672
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+latest versions (>=19.1.0), no longer need to delete
+{,e}gl.pc after install
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71726
-base-commit: f1d46d094a19e57dd0b20193ace5a51479285a3c
+ pkgs/development/libraries/mesa/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index 8b61dd535e60..caeb8dba8a63 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -167,7 +167,7 @@ stdenv.mkDerivation {
+     substituteInPlace "$dev/lib/pkgconfig/dri.pc" --replace "$drivers" "${libglvnd.driverLink}"
+ 
+     # remove pkgconfig files for GL/EGL; they are provided by libGL.
+-    rm $dev/lib/pkgconfig/{gl,egl}.pc
++    rm -f $dev/lib/pkgconfig/{gl,egl}.pc
+ 
+     # Update search path used by pkg-config
+     for pc in $dev/lib/pkgconfig/{d3d,dri,xatracker}.pc; do
