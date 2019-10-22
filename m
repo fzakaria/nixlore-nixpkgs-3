@@ -1,15 +1,15 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jackett: 0.11.751 -> 0.12.907
-Date: Tue, 22 Oct 2019 09:22:15 +0000
-Message-ID: <71643.c544876613@nixpkgs.nixlore.dev>
-In-Reply-To: <71643@nixpkgs.nixlore.dev>
-References: <71643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gtk3: add devdoc
+Date: Tue, 22 Oct 2019 09:27:00 +0000
+Message-ID: <71648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71643#issuecomment-544876613
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71648
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build jackett
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71648
+base-commit: 12fd773ff058755237ebafe5f1c0bdd36f385eb6
