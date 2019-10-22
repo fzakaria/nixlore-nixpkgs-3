@@ -1,22 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "robin-engineml" <robin-engineml@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] deepin.dde-kwin: init at 5.0.0
-Date: Tue, 22 Oct 2019 21:39:36 +0000
-Message-ID: <71614.c545167687@nixpkgs.nixlore.dev>
-In-Reply-To: <71614@nixpkgs.nixlore.dev>
-References: <71614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Undo reversion of awscli update
+Date: Tue, 22 Oct 2019 21:41:17 +0000
+Message-ID: <71716.c545168295@nixpkgs.nixlore.dev>
+In-Reply-To: <71716@nixpkgs.nixlore.dev>
+References: <71716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71614#issuecomment-545167687
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71716#issuecomment-545168295
+X-GitHub-Login: robin-engineml
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > @romildo Do you have any idea what `-L/usr/X11R6/lib64` is supposed to be?
-> > > perhaps the X11R6 is a debianism?
-> 
-> Probably it refers to the location where X11 libraries used to be installed some years ago. As far as I known it is not used anymore and can be ignored. It does not exist in none of my linux installations, including Deepin Linux, Ubuntu, Archlinux, and Fedora.
-> 
-> See the section **The /usr/X11R6 directory** in https://wiki.debian.org/Xorg69To7
-
-I've removed it from the file at install. Also opened a PR to correct the .pc https://github.com/linuxdeepin/dde-kwin/pull/105 further.
+@jonringer Opened PR against wrong repo. (Proper PR for this work is coming for this repo.) Sorry for the noise. Was due to hasty button press on GitHub UI.
