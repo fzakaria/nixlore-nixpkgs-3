@@ -1,34 +1,38 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] buildRustPackage: support checkFlags and checkFlagsArray
-Date: Tue, 22 Oct 2019 20:39:09 +0000
-Message-ID: <71714.patch.b22fe375ab74@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] rust-cbindgen: skip expand tests
+Date: Tue, 22 Oct 2019 20:39:10 +0000
+Message-ID: <71714.patch.c8da23bb1366@nixpkgs.nixlore.dev>
 In-Reply-To: <71714@nixpkgs.nixlore.dev>
 References: <71714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71714/commits/b22fe375ab74af7555e87bf4ee4dcada90370384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71714/commits/c8da23bb13660087fb8a9b8c4d8858f9d3e50d85
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7391a7d584716f06e99c41d610c5c4306630b890)
----
- pkgs/build-support/rust/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The expand tests require unstable rust features.
 
-diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
-index ce1bf8002767..59025a0c1598 100644
---- a/pkgs/build-support/rust/default.nix
-+++ b/pkgs/build-support/rust/default.nix
-@@ -126,8 +126,8 @@ stdenv.mkDerivation (args // {
+(cherry picked from commit 2deef75624140ddf6d4dec59ab8e72098a026e44)
+---
+ pkgs/development/tools/rust/cbindgen/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cbindgen/default.nix b/pkgs/development/tools/rust/cbindgen/default.nix
+index d58b848c87e9..64b40bdecf34 100644
+--- a/pkgs/development/tools/rust/cbindgen/default.nix
++++ b/pkgs/development/tools/rust/cbindgen/default.nix
+@@ -15,8 +15,10 @@ rustPlatform.buildRustPackage rec {
  
-   checkPhase = args.checkPhase or ''
-     runHook preCheck
--    echo "Running cargo test"
--    cargo test
-+    echo "Running cargo cargo test -- ''${checkFlags} ''${checkFlagsArray+''${checkFlagsArray[@]}}"
-+    cargo test -- ''${checkFlags} ''${checkFlagsArray+"''${checkFlagsArray[@]}"}
-     runHook postCheck
-   '';
+   buildInputs = stdenv.lib.optional stdenv.isDarwin Security;
  
+-  # https://github.com/eqrion/cbindgen/issues/338
+-  RUSTC_BOOTSTRAP = 1;
++  checkFlags = [
++    # https://github.com/eqrion/cbindgen/issues/338
++    "--skip test_expand"
++  ];
+ 
+   meta = with stdenv.lib; {
+     description = "A project for generating C bindings from Rust code";
