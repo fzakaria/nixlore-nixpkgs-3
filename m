@@ -1,15 +1,17 @@
-From: "robin-engineml" <robin-engineml@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Undo reversion of awscli update
-Date: Tue, 22 Oct 2019 21:41:17 +0000
-Message-ID: <71716.c545168295@nixpkgs.nixlore.dev>
-In-Reply-To: <71716@nixpkgs.nixlore.dev>
-References: <71716@nixpkgs.nixlore.dev>
+Subject: Re: Pantheon session permanently locked
+Date: Tue, 22 Oct 2019 21:45:22 +0000
+Message-ID: <71679.c545169676@nixpkgs.nixlore.dev>
+In-Reply-To: <71679@nixpkgs.nixlore.dev>
+References: <71679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71716#issuecomment-545168295
-X-GitHub-Login: robin-engineml
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71679#issuecomment-545169676
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer Opened PR against wrong repo. (Proper PR for this work is coming for this repo.) Sorry for the noise. Was due to hasty button press on GitHub UI.
+You're in luck, because this just got fixed https://github.com/NixOS/nixpkgs/issues/69399 and will be in the channels soon.
+
+As a workaround you can switch to `tty1` and do `loginctl list-sessions` and do `loginctl unlock-session $number` to unlock it.
