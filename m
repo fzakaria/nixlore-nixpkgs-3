@@ -1,15 +1,27 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.09] fflas-ffpack: disable all avx versions by default
-Date: Tue, 22 Oct 2019 21:00:56 +0000
-Message-ID: <71706.merged.1571778056@nixpkgs.nixlore.dev>
-In-Reply-To: <71706@nixpkgs.nixlore.dev>
-References: <71706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] deepin.dde-kwin: init at 5.0.0
+Date: Tue, 22 Oct 2019 21:01:19 +0000
+Message-ID: <71614.rc337748230@nixpkgs.nixlore.dev>
+In-Reply-To: <71614.rc337530526@nixpkgs.nixlore.dev>
+References: <71614@nixpkgs.nixlore.dev> <71614.rc337530526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71706
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71614#discussion_r337748230
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.09 as 8d8277e000917fbae55793470d5543c4fd469460.
+> diff --git a/pkgs/desktops/deepin/dde-kwin/default.nix b/pkgs/desktops/deepin/dde-kwin/default.nix
+> @@ -0,0 +1,124 @@
+> [...]
+> +  '';
+> +
+> +  enableParallelBuilding = true;
+> +
+> +  passthru.updateScript = deepin.updateScript { name = "${pname}-${version}"; };
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "KWin configures on DDE";
+
+Ah nvm, they don't have issues enabled on the repo...
