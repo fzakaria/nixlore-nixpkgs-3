@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mdedetrich" <mdedetrich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libosmocore: 1.1.0 -> 1.2.0
-Date: Sat, 19 Oct 2019 06:04:48 +0000
-Message-ID: <66954.c544105848@nixpkgs.nixlore.dev>
-In-Reply-To: <66954@nixpkgs.nixlore.dev>
-References: <66954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nvidia: prime render offload
+Date: Tue, 22 Oct 2019 00:17:15 +0000
+Message-ID: <66601.c544760216@nixpkgs.nixlore.dev>
+In-Reply-To: <66601@nixpkgs.nixlore.dev>
+References: <66601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66954#issuecomment-544105848
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66601#issuecomment-544760216
+X-GitHub-Login: mdedetrich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pespin we no longer build libosmocore for macOS, only for linux-based systems.
+Is there anything else needed to merge the PR or are we good to go?
