@@ -1,15 +1,15 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] EZminc: 2017-08-29 -> 2019-07-25; unbreak ezminc and pyezminc
-Date: Tue, 22 Oct 2019 20:13:09 +0000
-Message-ID: <71708.c545133638@nixpkgs.nixlore.dev>
-In-Reply-To: <71708@nixpkgs.nixlore.dev>
-References: <71708@nixpkgs.nixlore.dev>
+Subject: Re: eagle package broken
+Date: Tue, 22 Oct 2019 20:14:27 +0000
+Message-ID: <71649.c545134109@nixpkgs.nixlore.dev>
+In-Reply-To: <71649@nixpkgs.nixlore.dev>
+References: <71649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71708#issuecomment-545133638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71649#issuecomment-545134109
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please edit the commit subject to be : ` pythonPackages.pyezminc: 2017-08-29 -> 2019-07-25 `
+I tried that, but it needs some non-qt libraries, and felt like i was wasting too much time on it, so i moved on
