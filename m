@@ -1,15 +1,23 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash-completion: do not change pkgconfig behaviour, fixes #71662
-Date: Tue, 22 Oct 2019 13:31:36 +0000
-Message-ID: <71672.c544963217@nixpkgs.nixlore.dev>
-In-Reply-To: <71672@nixpkgs.nixlore.dev>
-References: <71672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] deepin.dde-kwin: init at 5.0.0
+Date: Tue, 22 Oct 2019 13:43:18 +0000
+Message-ID: <71614.c544968594@nixpkgs.nixlore.dev>
+In-Reply-To: <71614@nixpkgs.nixlore.dev>
+References: <71614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71672#issuecomment-544963217
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71614#issuecomment-544968594
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build gnome3.dconf
+The installed file `$out/lib/pkgconfig/dde-kwin.pc` contains the line below where the prefix is repeated:
+```
+libdir=/nix/store/zgfgfak1sp8ahc87r9qs9qmwgd65yiqf-dde-kwin-5.0.0//nix/store/zgfgfak1sp8ahc87r9qs9qmwgd65yiqf-dde-kwin-5.0.0/lib
+```
+
+**Edited**: It also has a hard coded path: 
+```
+Libs.private: -L/usr/X11R6/lib64 -lQt5X11Extras -lKF5WindowSystem -lQt5Widgets -lQt5Gui -lKF5ConfigCore -lKF5CoreAddons -lQt5Core -lGL -lpthread   
+```
