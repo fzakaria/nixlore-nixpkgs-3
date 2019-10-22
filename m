@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lidarr: Add missing dependency chromaprint
-Date: Tue, 22 Oct 2019 15:29:20 +0000
-Message-ID: <71445.c545019244@nixpkgs.nixlore.dev>
-In-Reply-To: <71445@nixpkgs.nixlore.dev>
-References: <71445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] sourcehut: update 2
+Date: Tue, 22 Oct 2019 15:40:17 +0000
+Message-ID: <71483.c545024309@nixpkgs.nixlore.dev>
+In-Reply-To: <71483@nixpkgs.nixlore.dev>
+References: <71483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71445#issuecomment-545019244
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71483#issuecomment-545024309
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm seeing this afterwards: `makeWrapper` should rather be in `nativeBuildInputs`
+@GrahamcOfBorg build sourcehut.gitsrht sourcehut.mansrht sourcehut.hgsrht sourcehut.todosrht sourcehut.dispatchsrht sourcehut.pastesrht sourcehut.buildsrht sourcehut.listssrht sourcehut.metasrht
