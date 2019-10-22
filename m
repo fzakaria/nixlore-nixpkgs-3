@@ -1,15 +1,27 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nvidia: prime render offload
-Date: Tue, 22 Oct 2019 14:14:14 +0000
-Message-ID: <66601.c544983647@nixpkgs.nixlore.dev>
-In-Reply-To: <66601@nixpkgs.nixlore.dev>
-References: <66601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tclreadline: init at 2.3.8
+Date: Tue, 22 Oct 2019 14:34:58 +0000
+Message-ID: <66830.rc337555824@nixpkgs.nixlore.dev>
+In-Reply-To: <66830.rc334274634@nixpkgs.nixlore.dev>
+References: <66830@nixpkgs.nixlore.dev> <66830.rc334274634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66601#issuecomment-544983647
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66830#discussion_r337555824
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If anything, then just more testing. I only use this every now and then, since Chromium has issues with properly being offloaded and don't have time to run any CUDA stuff recently.
+> diff --git a/pkgs/development/interpreters/tclreadline/default.nix b/pkgs/development/interpreters/tclreadline/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +  version = "2.3.6";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "flightaware";
+> +    repo = "tclreadline";
+> +    rev = "v${version}";
+> +    sha256 = "0ik2nr6c9icgmx98zn2vginc89l87xn2d9rmxqjgpqpyfmj14dc3";
+> +  };
+
+They merged your pr and made a point release. I'm going to update to that
