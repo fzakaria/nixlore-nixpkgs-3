@@ -1,19 +1,35 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "sondr3" <sondr3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: On NixOS 19.09, users cannot log into gnome wayland session via GDM if user shell is zsh
-Date: Tue, 22 Oct 2019 18:35:10 +0000
-Message-ID: <71688.c545096092@nixpkgs.nixlore.dev>
-In-Reply-To: <71688@nixpkgs.nixlore.dev>
-References: <71688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackage.jsonlines: init at 1.2.0
+Date: Tue, 22 Oct 2019 18:35:11 +0000
+Message-ID: <71705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71688#issuecomment-545096092
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71705
+X-GitHub-Login: sondr3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should probably warn users about their shell not being in `/etc/shells`
+###### Motivation for this change
 
-> Actually, I first discovered this issue today moving to stable nixos, in fact this issue (or at least this specific symptom of my configuration error) doesn't seem to manifest in unstable. In any case, the slight statefulness of GDM in-between restarts is not so bad, it was only annoying really when trying to track down tihs issue.
+###### Things done
 
-Yep, the improvements I mentioned in nixos-unstable means we no longer are dependent on getting getting the environment from a shell. So the issue you ran into with 19.09 should indeed not happen on unstable :)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71705
+base-commit: ed145e8f2205572b4ff84e5a04eca6e18780cfee
