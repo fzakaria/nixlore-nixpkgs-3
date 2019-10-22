@@ -1,15 +1,20 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nixos: add python testing support
-Date: Tue, 22 Oct 2019 19:46:29 +0000
-Message-ID: <71684.c545123185@nixpkgs.nixlore.dev>
-In-Reply-To: <71684@nixpkgs.nixlore.dev>
-References: <71684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] EZminc: 2017-08-29 -> 2019-07-25; unbreak ezminc and pyezminc
+Date: Tue, 22 Oct 2019 19:46:47 +0000
+Message-ID: <71708.c545123300@nixpkgs.nixlore.dev>
+In-Reply-To: <71708@nixpkgs.nixlore.dev>
+References: <71708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71684#issuecomment-545123185
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71708#issuecomment-545123300
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer I fixed the commit messages according to your suggestions.
+please squash the commits
+
+should just have one
+```
+pythonPackages.pyezminc: 2017-08-29 -> 2019-07-25
+```
