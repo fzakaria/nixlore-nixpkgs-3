@@ -1,19 +1,25 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] firefox 70
-Date: Tue, 22 Oct 2019 10:16:58 +0000
-Message-ID: <71580.c544895025@nixpkgs.nixlore.dev>
-In-Reply-To: <71580@nixpkgs.nixlore.dev>
-References: <71580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbus: enable building with musl
+Date: Tue, 22 Oct 2019 10:17:36 +0000
+Message-ID: <71560.rc337434262@nixpkgs.nixlore.dev>
+In-Reply-To: <71560.patch.7ada1d95cf0a@nixpkgs.nixlore.dev>
+References: <71560@nixpkgs.nixlore.dev> <71560.patch.7ada1d95cf0a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71580#issuecomment-544895025
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71560#discussion_r337434262
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> .mil-domains won't be resolved from Russia and Iran
+> diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
+> @@ -3,6 +3,7 @@
+>  , fetchurl
+>  , pkgconfig
+>  , expat
+> +, enableSystemd ? stdenv.isLinux && !stdenv.hostPlatform.isMusl
+>  , systemd
 
-For now, Firefox should only default to Cloudflare in "North America", besides displaying some opt-out dialogue, and the default resolver can prevent this anytime by blocking [a canary domain](https://support.mozilla.org/en-US/kb/canary-domain-use-application-dnsnet).  _At least that's what I remember from discussions in relevant IETF places; I haven't investigated details of the defaults._
+Should I set `systemd` to `systemd ? null` as it is done for libusb1?
 
-I'm certainly not a fan of Mozilla choosing this weird combination of defaults, and we could disable that in nixpkgs somehow (perhaps later).  But in any case, the "war" is primarily about the masses who have no idea about DNS, and I don't think in _our_ case the default applies to that many people.
+https://github.com/NixOS/nixpkgs/pull/71563/files#diff-81a3f0c1548ebc7ea522eb8c443aaa01R5
