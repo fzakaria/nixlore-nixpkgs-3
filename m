@@ -1,20 +1,15 @@
 From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] texmaker: use wrapQtAppsHook
-Date: Tue, 22 Oct 2019 14:49:42 +0000
-Message-ID: <71675.rc337565199@nixpkgs.nixlore.dev>
-In-Reply-To: <71675.rc337564702@nixpkgs.nixlore.dev>
-References: <71675@nixpkgs.nixlore.dev> <71675.rc337564702@nixpkgs.nixlore.dev>
+Date: Tue, 22 Oct 2019 14:50:02 +0000
+Message-ID: <71675.c545000412@nixpkgs.nixlore.dev>
+In-Reply-To: <71675@nixpkgs.nixlore.dev>
+References: <71675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71675#discussion_r337565199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71675#issuecomment-545000412
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/texmaker/default.nix b/pkgs/applications/editors/texmaker/default.nix
-> @@ -1,6 +1,6 @@
-> -{ stdenv, fetchurl, qtbase, qtscript, qmake, zlib, pkgconfig, poppler }:
-> +{ stdenv, mkDerivation, fetchurl, qtbase, qtscript, qmake, zlib, pkgconfig, poppler }:
-
-(and  please fix the `meta = with stdenv.lib`)
+@GrahamcOfBorg build texmaker
