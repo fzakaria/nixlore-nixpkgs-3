@@ -1,37 +1,52 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elastix: 4.9.0 -> 5.0.0 (and mark unbroken)
-Date: Tue, 22 Oct 2019 19:27:47 +0000
-Message-ID: <71710@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elastix: 4.9.0 -> 5.0.0 (and mark unbroken)
+Date: Tue, 22 Oct 2019 19:27:48 +0000
+Message-ID: <71710.patch.b61873070882@nixpkgs.nixlore.dev>
+In-Reply-To: <71710@nixpkgs.nixlore.dev>
+References: <71710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71710/commits/b618730708828e6b6f249531186f9fa44560d39c
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-For ZHF (#68361).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [NA] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [NA] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71710
-base-commit: a6934e36534f8a87a78f877eee65c08fa9867ba5
+ .../libraries/science/biology/elastix/default.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/libraries/science/biology/elastix/default.nix b/pkgs/development/libraries/science/biology/elastix/default.nix
+index 9105b1c52acf..4cfc07c1cbaa 100644
+--- a/pkgs/development/libraries/science/biology/elastix/default.nix
++++ b/pkgs/development/libraries/science/biology/elastix/default.nix
+@@ -1,15 +1,15 @@
+-{ stdenv, fetchurl, cmake, itk, python }:
++{ stdenv, fetchFromGitHub, cmake, itk, python }:
+ 
+ stdenv.mkDerivation rec {
+   pname    = "elastix";
+-  pversion = "4.9.0";
+-  name  = "${pname}-${pversion}";
++  version = "5.0.0";
+ 
+-  src = fetchurl {
+-    url    = "https://github.com/SuperElastix/${pname}/archive/${pversion}.tar.gz";
+-    sha256 = "02pbln36nq98xxfyqwlxg7b6gmigdq4fgfqr9mym1qn58aj04shg";
++  src = fetchFromGitHub {
++    owner  = "SuperElastix";
++    repo   = pname;
++    rev    = version;
++    sha256 = "1zrl7rz4lwsx88b2shnl985f3a97lmp4ksbd437h9y0hfjq8l0lj";
+   };
+-
+   nativeBuildInputs = [ cmake python ];
+   buildInputs = [ itk ];
+ 
+@@ -19,6 +19,5 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ bcdarwin ];
+     platforms = platforms.linux;
+     license = licenses.asl20;
+-    broken = true;
+   };
+ }
