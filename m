@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] leatherman: 1.7.2 -> 1.8.0
-Date: Tue, 22 Oct 2019 14:54:24 +0000
-Message-ID: <71651.r305274223@nixpkgs.nixlore.dev>
-In-Reply-To: <71651@nixpkgs.nixlore.dev>
-References: <71651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipenv: fix dependencies
+Date: Tue, 22 Oct 2019 14:59:09 +0000
+Message-ID: <71656.r305278221@nixpkgs.nixlore.dev>
+In-Reply-To: <71656@nixpkgs.nixlore.dev>
+References: <71656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71651#pullrequestreview-305274223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71656#pullrequestreview-305278221
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,12 @@ Content-Transfer-Encoding: 8bit
 Approved.
 
 `nix-review` passes on NixOS
-facter executables seem to work
+executable seems to work (had to unset PYTHONPATH :) )
 
 ```
-[6 built, 6 copied (4.4 MiB), 0.7 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/71651
-4 package were build:
-cpp-hocon facter leatherman libwhereami
+https://github.com/NixOS/nixpkgs/pull/71656
+1 package were build:
+pipenv
 ```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
