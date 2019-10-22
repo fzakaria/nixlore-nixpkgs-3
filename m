@@ -1,76 +1,27 @@
-From: "Valentin Robert" <valentin.robert.42@gmail.com>
+From: "kyren" <kyren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coqPackages.coq-bits: init at 20190812
-Date: Tue, 22 Oct 2019 18:22:58 +0000
-Message-ID: <71704.patch.c9616d97e3f5@nixpkgs.nixlore.dev>
-In-Reply-To: <71704@nixpkgs.nixlore.dev>
-References: <71704@nixpkgs.nixlore.dev>
+Subject: Re: On NixOS 19.09, users cannot log into gnome wayland session via GDM if user shell is zsh
+Date: Tue, 22 Oct 2019 18:24:36 +0000
+Message-ID: <71688.c545091969@nixpkgs.nixlore.dev>
+In-Reply-To: <71688@nixpkgs.nixlore.dev>
+References: <71688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71704/commits/c9616d97e3f548d6bcacc840d71c1ec0cb765b6e
-X-GitHub-Login: Ptival
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71688#issuecomment-545091969
+X-GitHub-Login: kyren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../coq-modules/coq-bits/default.nix          | 38 +++++++++++++++++++
- pkgs/top-level/coq-packages.nix               |  1 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/coq-modules/coq-bits/default.nix
+> I'm able to reproduce this by setting the user shell to zsh without turning on programs.zsh.enable.
 
-diff --git a/pkgs/development/coq-modules/coq-bits/default.nix b/pkgs/development/coq-modules/coq-bits/default.nix
-new file mode 100644
-index 000000000000..ed6118dbb55d
---- /dev/null
-+++ b/pkgs/development/coq-modules/coq-bits/default.nix
-@@ -0,0 +1,38 @@
-+{ stdenv, fetchFromGitHub, coq, mathcomp-algebra }:
-+
-+let
-+  version = "20190812";
-+in
-+
-+stdenv.mkDerivation {
-+  name = "coq${coq.coq-version}-coq-bits-${version}";
-+
-+  src = fetchFromGitHub {
-+    owner = "coq-community";
-+    repo = "coq-bits";
-+    rev = "f74498a6c67e97d9565e139d62be8eaae7111f06";
-+    sha256 = "1ibg37qxgkmpbpvc78qcb179bcnzl149z1kzwdm8n98xk5ibavrf";
-+  };
-+
-+  buildInputs = [ coq ];
-+  propagatedBuildInputs = [ mathcomp-algebra ];
-+
-+  enableParallelBuilding = true;
-+
-+  installPhase = ''
-+    make -f Makefile CoqMakefile
-+    make -f CoqMakefile COQLIB=$out/lib/coq/${coq.coq-version}/ install
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/coq-community/coq-bits;
-+    description = "A formalization of bitset operations in Coq";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ ptival ];
-+    platforms = coq.meta.platforms;
-+  };
-+
-+  passthru = {
-+    compatibleCoqVersions = v: builtins.elem v [ "8.7" "8.8" "8.9" "8.10" ];
-+  };
-+}
-diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
-index 96880b15445f..7d17bf3d7167 100644
---- a/pkgs/top-level/coq-packages.nix
-+++ b/pkgs/top-level/coq-packages.nix
-@@ -16,6 +16,7 @@ let
-       category-theory = callPackage ../development/coq-modules/category-theory { };
-       Cheerios = callPackage ../development/coq-modules/Cheerios {};
-       CoLoR = callPackage ../development/coq-modules/CoLoR {};
-+      coq-bits = callPackage ../development/coq-modules/coq-bits {};
-       coq-elpi = callPackage ../development/coq-modules/coq-elpi {};
-       coq-ext-lib = callPackage ../development/coq-modules/coq-ext-lib {};
-       coq-extensible-records = callPackage ../development/coq-modules/coq-extensible-records {};
+> On wayland gnome-session sources the entire environment via a login shell, but only does this if it can find the shell in /etc/shells, which programs.zsh.enable is responsible for.
+
+Sure enough that fixes it!  Thank you so much for such a quick response!
+
+It's kind of weird, but I must have had that issue in my config for about a year or so now, and this is the first symptom I've actually noticed.  It makes perfect sense though, I wonder if there have been other issues related to that this whole time...
+
+> Somewhat off topic, but yeah, this really isn't ideal, but have become a lot better recently in nixos-unstable, primarily due to #68492 (there's basically been a lot of trouble getting gdm/gnome-session to source a clean environment from a shell). Not sure really sure if this is backportable or not tbh, though nixos-unstable is pretty stable and you get the newest gnome-shell too :).
+
+Actually, I first discovered this issue today moving *to* stable nixos, in fact this issue (or at least this specific symptom of my configuration error) doesn't seem to manifest in unstable.  In any case, the slight statefulness of GDM in-between restarts is not so bad, it was only annoying really when trying to track down tihs issue.
+
+Anyway, thanks for helping me track this down!
