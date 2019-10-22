@@ -1,15 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] lib.makeOverridable: Propagate function arguments
-Date: Tue, 22 Oct 2019 12:37:41 +0000
-Message-ID: <67809.merged.1571747861@nixpkgs.nixlore.dev>
-In-Reply-To: <67809@nixpkgs.nixlore.dev>
-References: <67809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slirp4netns: 0.3.0 -> 0.4.2
+Date: Tue, 22 Oct 2019 14:23:39 +0000
+Message-ID: <67692.r305248321@nixpkgs.nixlore.dev>
+In-Reply-To: <67692@nixpkgs.nixlore.dev>
+References: <67692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67809
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67692#pullrequestreview-305248321
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1230fc8674439df5a90fe4c1ea740256ef9906e4.
+Approved.
+
+LGTM :tiger:
+
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
