@@ -1,34 +1,55 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clojure: 1.10.1.469 -> 1.10.1.478
-Date: Tue, 22 Oct 2019 09:20:41 +0000
-Message-ID: <71647@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clojure: 1.10.1.469 -> 1.10.1.478
+Date: Tue, 22 Oct 2019 09:20:42 +0000
+Message-ID: <71647.patch.f171d95a77c5@nixpkgs.nixlore.dev>
+In-Reply-To: <71647@nixpkgs.nixlore.dev>
+References: <71647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71647/commits/f171d95a77c59b7039406ab75c969030fc525519
 X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-Updates clojure and removes the `prefix` output, since it is not really necessary.
-cc @yegortimoshenko since the `prefix` output was introduced in #35140, could you confirm if it looks good to you? or am I missing something?
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Also removes the `prefix` output, since it is not really necessary
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71647
-base-commit: 43a3d8dc29e475f1b05121eeb03fe793db6b21bc
+ pkgs/development/interpreters/clojure/default.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/interpreters/clojure/default.nix b/pkgs/development/interpreters/clojure/default.nix
+index b5a7c2b467ef..33d523462e99 100644
+--- a/pkgs/development/interpreters/clojure/default.nix
++++ b/pkgs/development/interpreters/clojure/default.nix
+@@ -2,25 +2,23 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "clojure";
+-  version = "1.10.1.469";
++  version = "1.10.1.478";
+ 
+   src = fetchurl {
+     url = "https://download.clojure.org/install/clojure-tools-${version}.tar.gz";
+-    sha256 = "0hpb6rixmgllss69vl9zlpb41svm4mx4xmfbq1q7y12jsxckzgpq";
++    sha256 = "0q30pxbrmapb1vv0abyagkfnm29h975wki3x94nmdrasxlgz6jac";
+   };
+ 
+   buildInputs = [ makeWrapper ];
+ 
+-  outputs = [ "out" "prefix" ];
+-
+   installPhase = let
+     binPath = stdenv.lib.makeBinPath [ rlwrap jdk11 ];
+   in ''
+-    mkdir -p $prefix/libexec
+-    cp clojure-tools-${version}.jar $prefix/libexec
+-    cp example-deps.edn $prefix
++    mkdir -p $out/libexec
++    cp clojure-tools-${version}.jar $out/libexec
++    cp example-deps.edn $out
+ 
+-    substituteInPlace clojure --replace PREFIX $prefix
++    substituteInPlace clojure --replace PREFIX $out
+ 
+     install -Dt $out/bin clj clojure
+     wrapProgram $out/bin/clj --prefix PATH : $out/bin:${binPath}
