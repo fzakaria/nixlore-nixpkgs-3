@@ -1,37 +1,53 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] EZminc: 2017-08-29 -> 2019-07-25; unbreak ezminc and pyezminc
-Date: Tue, 22 Oct 2019 19:15:16 +0000
-Message-ID: <71708@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] EZminc: 2017-08-29 -> 2019-07-25; mark unbroken
+Date: Tue, 22 Oct 2019 19:15:17 +0000
+Message-ID: <71708.patch.12518bf0ea19@nixpkgs.nixlore.dev>
+In-Reply-To: <71708@nixpkgs.nixlore.dev>
+References: <71708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71708/commits/12518bf0ea19dcdd09994151828f92de43442be5
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix these packages for ZHF (https://github.com/NixOS/nixpkgs/issues/68361).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [NA] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71708
-base-commit: 112436afc3a3a751a6e9500c08d321d2b910a3d2
+ .../science/biology/EZminc/default.nix             | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/science/biology/EZminc/default.nix b/pkgs/applications/science/biology/EZminc/default.nix
+index 696162d2dc53..978615fa4592 100644
+--- a/pkgs/applications/science/biology/EZminc/default.nix
++++ b/pkgs/applications/science/biology/EZminc/default.nix
+@@ -1,16 +1,17 @@
+-{ stdenv, fetchFromGitHub, cmake, libminc, bicpl, itk, fftwFloat, gsl }:
++{ stdenv, fetchFromGitHub, cmake, pkgconfig, libminc, bicpl, itk, fftwFloat, gsl }:
+ 
+-stdenv.mkDerivation rec { pname = "EZminc";
+-  name  = "${pname}-2017-08-29";
++stdenv.mkDerivation rec {
++  pname = "EZminc";
++  name  = "${pname}-unstable-2019-07-25";
+ 
+   src = fetchFromGitHub {
+     owner  = "BIC-MNI";
+     repo   = pname;
+-    rev    = "4e017236cb6e7f6e07507446b18b759c584b6fc3";
+-    sha256 = "1pg06x42pgsg7zy7dz9wf6ajakkm2n8by64lg9z64qi8qqy82b8v";
++    rev    = "9591edd5389a5bda2c1f606816c7cdb35c065adf";
++    sha256 = "02k87qbpx0f48l2lbcjmlqx82py684z3sfi29va5icfg3hjd6j7b";
+   };
+ 
+-  nativeBuildInputs = [ cmake ];
++  nativeBuildInputs = [ cmake pkgconfig ];
+   buildInputs = [ itk libminc bicpl fftwFloat gsl ];
+ 
+   cmakeFlags = [ "-DLIBMINC_DIR=${libminc}/lib/"
+@@ -26,6 +27,5 @@ stdenv.mkDerivation rec { pname = "EZminc";
+     maintainers = with maintainers; [ bcdarwin ];
+     platforms = platforms.unix;
+     license = licenses.free;
+-    broken = true;
+   };
+ }
