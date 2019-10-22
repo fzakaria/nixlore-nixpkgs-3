@@ -1,17 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glusterfs: 6.5 -> 7.0
-Date: Tue, 22 Oct 2019 15:18:14 +0000
-Message-ID: <71609.r305293507@nixpkgs.nixlore.dev>
-In-Reply-To: <71609@nixpkgs.nixlore.dev>
-References: <71609@nixpkgs.nixlore.dev>
+Subject: Re: `nix-channel --update && nix-env -u` caused one package to be replaced with another identically named one
+Date: Tue, 22 Oct 2019 15:20:05 +0000
+Message-ID: <71682.c545014595@nixpkgs.nixlore.dev>
+In-Reply-To: <71682@nixpkgs.nixlore.dev>
+References: <71682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71609#pullrequestreview-305293507
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71682#issuecomment-545014595
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
+`nix-env --upgrade` simply looks for packages with the same name unfortunately.
