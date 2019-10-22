@@ -1,37 +1,38 @@
-From: "bene1618" <bene1618@users.noreply.github.com>
+From: "Benedikt Hunger" <bene@aqtiv.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Repaired pythonModules.qscintilla-qt5
-Date: Tue, 22 Oct 2019 08:04:04 +0000
-Message-ID: <71641@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.qscintilla-qt5: fix build
+Date: Tue, 22 Oct 2019 08:04:05 +0000
+Message-ID: <71641.patch.9209dcf0303d@nixpkgs.nixlore.dev>
+In-Reply-To: <71641@nixpkgs.nixlore.dev>
+References: <71641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71641/commits/9209dcf0303d6e85ae5741943d009aa54a579173
 X-GitHub-Login: bene1618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-It seems that qmake does not automatically make QtWidgets header files visible. My change patches the configure.py file which in turn generates the Project file used with qmake, so that the relevant include files become visible at build time, and the package is no longer broken.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ x ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @lsix
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71641
-base-commit: d767d5dbde597410ee16391ce9ed9295e2698168
+ pkgs/development/python-modules/qscintilla-qt5/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/qscintilla-qt5/default.nix b/pkgs/development/python-modules/qscintilla-qt5/default.nix
+index 963ee82fedaa..96485bd1f062 100644
+--- a/pkgs/development/python-modules/qscintilla-qt5/default.nix
++++ b/pkgs/development/python-modules/qscintilla-qt5/default.nix
+@@ -27,6 +27,8 @@ buildPythonPackage {
+     lndir ${pyqt5} $out
+     rm -rf "$out/nix-support"
+     cd Python
++    substituteInPlace configure.py \
++      --replace "qmake = {'CONFIG': 'qscintilla2'}" "qmake = {'CONFIG': 'qscintilla2', 'QT': 'widgets printsupport'}"
+     ${python.executable} ./configure.py \
+       --pyqt=PyQt5 \
+       --destdir=$out/${python.sitePackages}/PyQt5 \
+@@ -45,6 +47,5 @@ buildPythonPackage {
+     license = licenses.lgpl21Plus;
+     maintainers = with maintainers; [ lsix ];
+     homepage = https://www.riverbankcomputing.com/software/qscintilla/;
+-    broken = true;
+   };
+ }
