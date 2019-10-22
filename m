@@ -1,27 +1,28 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nomad: 0.9.5 -> 0.10.0
-Date: Tue, 22 Oct 2019 23:29:43 +0000
-Message-ID: <71699.rc337793027@nixpkgs.nixlore.dev>
-In-Reply-To: <71699.rc337671865@nixpkgs.nixlore.dev>
-References: <71699@nixpkgs.nixlore.dev> <71699.rc337671865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mill: 0.5.1 -> 0.5.2
+Date: Tue, 22 Oct 2019 23:34:53 +0000
+Message-ID: <71723.r305564838@nixpkgs.nixlore.dev>
+In-Reply-To: <71723@nixpkgs.nixlore.dev>
+References: <71723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71699#discussion_r337793027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71723#pullrequestreview-305564838
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/nomad/default.nix b/pkgs/applications/networking/cluster/nomad/default.nix
-> @@ -1,8 +1,8 @@
-> -{ stdenv, buildGoPackage, fetchFromGitHub }:
-> +{ stdenv, buildGo112Package, fetchFromGitHub }:
->  
-> -buildGoPackage rec {
-> +buildGo112Package rec {
+Approved.
+
+`nix-review` passes on NixOS
+diff LGTM
+executable seems to work
 
 ```
-  nomad = callPackage ../applications/networking/cluster/nomad { 
-    buildGoPackage = buildGo112Package;
-  };
+[3 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/71723
+1 package were build:
+mill
 ```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
