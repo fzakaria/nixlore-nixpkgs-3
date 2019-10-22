@@ -1,167 +1,186 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] deepin.deepin-mutter: remove
-Date: Tue, 22 Oct 2019 03:40:31 +0000
-Message-ID: <71614.patch.d797361cc70e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] deepin.dde-kwin: init at 5.0.0
+Date: Tue, 22 Oct 2019 03:40:32 +0000
+Message-ID: <71614.patch.69e90bd1a7c2@nixpkgs.nixlore.dev>
 In-Reply-To: <71614@nixpkgs.nixlore.dev>
 References: <71614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71614/commits/d797361cc70e3a31b5190cea3b744a245052902d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71614/commits/69e90bd1a7c2bd65307b1db2192c621cbc0734be
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also obsolete.
 ---
- .../deepin-mutter.plugins-dir.patch           | 41 ----------
- .../desktops/deepin/deepin-mutter/default.nix | 79 -------------------
- pkgs/desktops/deepin/default.nix              |  1 -
- 3 files changed, 121 deletions(-)
- delete mode 100644 pkgs/desktops/deepin/deepin-mutter/deepin-mutter.plugins-dir.patch
- delete mode 100644 pkgs/desktops/deepin/deepin-mutter/default.nix
+ pkgs/desktops/deepin/dde-kwin/default.nix     | 124 ++++++++++++++++++
+ .../deepin/dde-kwin/plugin-paths.patch        |  16 +++
+ pkgs/desktops/deepin/default.nix              |   1 +
+ 3 files changed, 141 insertions(+)
+ create mode 100644 pkgs/desktops/deepin/dde-kwin/default.nix
+ create mode 100644 pkgs/desktops/deepin/dde-kwin/plugin-paths.patch
 
-diff --git a/pkgs/desktops/deepin/deepin-mutter/deepin-mutter.plugins-dir.patch b/pkgs/desktops/deepin/deepin-mutter/deepin-mutter.plugins-dir.patch
-deleted file mode 100644
-index 4a57b501e01e..000000000000
---- a/pkgs/desktops/deepin/deepin-mutter/deepin-mutter.plugins-dir.patch
-+++ /dev/null
-@@ -1,41 +0,0 @@
--From 8eeb4febcae517080d6638f8953e02335df79f01 Mon Sep 17 00:00:00 2001
--From: =?UTF-8?q?Jos=C3=A9=20Romildo=20Malaquias?= <malaquias@gmail.com>
--Date: Sat, 20 Apr 2019 00:28:47 -0300
--Subject: [PATCH] Get plugins dir from environment variable
--
-----
-- src/compositor/meta-plugin-manager.c | 12 ++++++++++--
-- 1 file changed, 10 insertions(+), 2 deletions(-)
--
--diff --git a/src/compositor/meta-plugin-manager.c b/src/compositor/meta-plugin-manager.c
--index ac5716db..d000100b 100644
----- a/src/compositor/meta-plugin-manager.c
--+++ b/src/compositor/meta-plugin-manager.c
--@@ -56,14 +56,22 @@ meta_plugin_manager_set_plugin_type (GType gtype)
-- void
-- meta_plugin_manager_load (const gchar       *plugin_name)
-- {
---  const gchar *dpath = MUTTER_PLUGIN_DIR "/";
--+  const gchar *env_var;
--+  const gchar *dpath;
--   gchar       *path;
--   MetaModule  *module;
-- 
--+  env_var = g_getenv ("DEEPIN_MUTTER_PLUGINS_DIR");
--+  g_debug ("$DEEPIN_MUTTER_PLUGINS_DIR: %s\n", env_var);
--+
--+  dpath = env_var == NULL || strlen (env_var) == 0 ? MUTTER_PLUGIN_DIR : env_var;
--+  g_debug ("dpath: %s\n", dpath);
--+
--   if (g_path_is_absolute (plugin_name))
--     path = g_strdup (plugin_name);
--   else
---    path = g_strconcat (dpath, plugin_name, ".so", NULL);
--+    path = g_strconcat (dpath, "/", plugin_name, ".so", NULL);
--+  g_debug ("path: %s\n", path);
-- 
--   module = g_object_new (META_TYPE_MODULE, "path", path, NULL);
--   if (!module || !g_type_module_use (G_TYPE_MODULE (module)))
---- 
--2.21.0
--
-diff --git a/pkgs/desktops/deepin/deepin-mutter/default.nix b/pkgs/desktops/deepin/deepin-mutter/default.nix
-deleted file mode 100644
-index 9f2e8068d555..000000000000
---- a/pkgs/desktops/deepin/deepin-mutter/default.nix
-+++ /dev/null
-@@ -1,79 +0,0 @@
--{ stdenv, fetchFromGitHub, pkgconfig, intltool, libtool, gnome3, gtk3,
--  xorg, libcanberra-gtk3, upower, xkeyboard_config, libxkbcommon,
--  libstartup_notification, libinput, libgudev, cogl, clutter, systemd,
--  gsettings-desktop-schemas, deepin-desktop-schemas, wrapGAppsHook,
--  deepin }:
--
--stdenv.mkDerivation rec {
--  pname = "deepin-mutter";
--  version = "3.20.38";
--
--  src = fetchFromGitHub {
--    owner = "linuxdeepin";
--    repo = pname;
--    rev = version;
--    sha256 = "1aq7606sgn2c6n8wfgxdryw3lprc4va0zjc0r65798w5656fdi31";
--  };
--
--  nativeBuildInputs = [
--    pkgconfig
--    intltool
--    libtool
--    gnome3.gnome-common
--    wrapGAppsHook
--    deepin.setupHook
--  ];
--
--  buildInputs = [
--    clutter
--    cogl
--    deepin-desktop-schemas
--    gnome3.gnome-desktop
--    gnome3.zenity
--    gsettings-desktop-schemas
--    gtk3
--    libcanberra-gtk3
--    libgudev
--    libinput
--    libstartup_notification
--    libxkbcommon
--    systemd
--    upower
--    xkeyboard_config
--    xorg.libxkbfile
--  ];
--
--  patches = [
--    ./deepin-mutter.plugins-dir.patch
--  ];
--
--  postPatch = ''
--    searchHardCodedPaths  # debugging
--    sed -i -e "s,Exec=deepin-mutter,Exec=$out/bin/deepin-mutter," data/mutter.desktop.in
--  '';
--
--  configureFlags = [
--    "--enable-native-backend"
--    "--enable-compile-warnings=minimum"
--  ];
--
--  preConfigure = ''
--    NOCONFIGURE=1 ./autogen.sh
--  '';
--
--  postFixup = ''
--    searchHardCodedPaths $out  # debugging
--  '';
--
--  enableParallelBuilding = true;
--
--  passthru.updateScript = deepin.updateScript { inherit ;name = "${pname}-${version}"; };
--
--  meta = with stdenv.lib; {
--    description = "Base window manager for deepin, fork of gnome mutter";
--    homepage = https://github.com/linuxdeepin/deepin-mutter;
--    license = licenses.gpl3;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ romildo ];
--  };
--}
+diff --git a/pkgs/desktops/deepin/dde-kwin/default.nix b/pkgs/desktops/deepin/dde-kwin/default.nix
+new file mode 100644
+index 000000000000..002971ca0770
+--- /dev/null
++++ b/pkgs/desktops/deepin/dde-kwin/default.nix
+@@ -0,0 +1,124 @@
++{ stdenv
++, mkDerivation
++, pkgconfig
++, fetchFromGitHub
++, deepin
++, cmake
++, extra-cmake-modules
++, qtbase
++, libxcb
++, kglobalaccel
++, kwindowsystem
++, kcoreaddons
++, kwin
++, dtkcore
++, gsettings-qt
++, fontconfig
++, deepin-desktop-schemas
++, glib
++, libXrender
++, mtdev
++, qttools
++, deepin-gettext-tools
++, kwayland
++, qtx11extras
++, qtquickcontrols2
++, epoxy
++, qt5integration
++, dde-session-ui
++, dbus
++, wrapGAppsHook
++}:
++
++mkDerivation rec {
++  pname = "dde-kwin";
++  version = "5.0.0";
++
++  src = fetchFromGitHub {
++    owner = "linuxdeepin";
++    repo = pname;
++    rev = version;
++    sha256 = "0bvkx9h5ygj46a0j76kfyq3gvk6zn4fx6clhrmcr40hbi2k33cbl";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    deepin-gettext-tools
++    deepin.setupHook
++    extra-cmake-modules
++    pkgconfig
++    wrapGAppsHook
++  ];
++
++  buildInputs = [
++    deepin-desktop-schemas
++    dtkcore
++    epoxy
++    fontconfig
++    glib
++    gsettings-qt
++    kcoreaddons
++    kglobalaccel
++    kwayland
++    kwin
++    kwindowsystem
++    libXrender
++    libxcb
++    mtdev
++    qtbase
++    qtquickcontrols2
++    qttools
++    qtx11extras
++    qt5integration
++  ];
++
++  NIX_CFLAGS_COMPILE = "-I${kwayland.dev}/include/KF5";
++
++  cmakeFlags = [
++    "-DKWIN_VERSION=${(builtins.parseDrvName kwin.name).version}"
++  ];
++
++  patches = [
++    ./plugin-paths.patch
++  ];
++
++  postPatch = ''
++    searchHardCodedPaths
++
++    patchShebangs translate_ts2desktop.sh \
++      translate_generation.sh \
++      translate_desktop2ts.sh \
++      plugins/kwin-xcb/plugin/translate_generation.sh
++
++    fixPath ${deepin-gettext-tools} /usr/bin/deepin-desktop-ts-convert translate_desktop2ts.sh translate_ts2desktop.sh
++
++    fixPath $out /etc/xdg configures/CMakeLists.txt deepin-wm-dbus/deepinwmfaker.cpp
++
++    # Need environmental patch
++    fixPath /run/current-system/sw /usr/lib plugins/kwin-xcb/plugin/main.cpp
++
++    substituteInPlace configures/kwin-wm-multitaskingview.desktop \
++      --replace "dbus-send" "${dbus}/bin/dbus-send"
++
++    fixPath ${dde-session-ui} /usr/lib/deepin-daemon/dde-warning-dialog deepin-wm-dbus/deepinwmfaker.cpp
++
++    substituteInPlace CMakeLists.txt \
++      --subst-var-by plugin_path "$out/$qtPluginPrefix"
++  '';
++
++  postFixup = ''
++    chmod +x $out/bin/kwin_no_scale
++  '';
++
++  enableParallelBuilding = true;
++
++  passthru.updateScript = deepin.updateScript { name = "${pname}-${version}"; };
++
++  meta = with stdenv.lib; {
++    description = "KWin configures on DDE";
++    homepage = "https://github.com/linuxdeepin/dde-kwin";
++    license = licenses.gpl3;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ romildo worldofpeace ];
++  };
++}
+diff --git a/pkgs/desktops/deepin/dde-kwin/plugin-paths.patch b/pkgs/desktops/deepin/dde-kwin/plugin-paths.patch
+new file mode 100644
+index 000000000000..1bf576e5c1a5
+--- /dev/null
++++ b/pkgs/desktops/deepin/dde-kwin/plugin-paths.patch
+@@ -0,0 +1,16 @@
++diff --git a/CMakeLists.txt b/CMakeLists.txt
++index feef49d..ecb7ed2 100644
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -26,9 +26,9 @@ macro(query_qmake args output)
++     endif()
++ endmacro()
++
++-query_qmake("QT_INSTALL_PLUGINS" QT_INSTALL_PLUGINS)
+++set(QT_INSTALL_PLUGINS @plugin_path@)
++
++-set(PLUGIN_INSTALL_PATH ${QT_INSTALL_PLUGINS}/platforms)
+++set(PLUGIN_INSTALL_PATH @plugin_path@/platforms)
++ # Find includes in corresponding build directories
++ set(CMAKE_INCLUDE_CURRENT_DIR ON)
++ # Instruct CMake to run moc automatically when needed
 diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
-index 24dc7212948b..cec6abca40b6 100644
+index cec6abca40b6..5d4b6f732448 100644
 --- a/pkgs/desktops/deepin/default.nix
 +++ b/pkgs/desktops/deepin/default.nix
-@@ -28,7 +28,6 @@ let
-     deepin-image-viewer = callPackage ./deepin-image-viewer { };
-     deepin-menu = callPackage ./deepin-menu { };
-     deepin-movie-reborn = callPackage ./deepin-movie-reborn { };
--    deepin-mutter = callPackage ./deepin-mutter { };
-     deepin-screenshot = callPackage ./deepin-screenshot { };
-     deepin-shortcut-viewer = callPackage ./deepin-shortcut-viewer { };
-     deepin-sound-theme = callPackage ./deepin-sound-theme { };
+@@ -13,6 +13,7 @@ let
+     dde-daemon = callPackage ./dde-daemon { };
+     dde-dock = callPackage ./dde-dock { };
+     dde-file-manager = callPackage ./dde-file-manager { };
++    dde-kwin = callPackage ./dde-kwin { };
+     dde-launcher = callPackage ./dde-launcher { };
+     dde-network-utils = callPackage ./dde-network-utils { };
+     dde-polkit-agent = callPackage ./dde-polkit-agent { };
