@@ -1,21 +1,19 @@
-From: "shazow" <shazow@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DNS: regular problems again (unknown/captive APs)
-Date: Mon, 21 Oct 2019 13:39:34 +0000
-Message-ID: <63754.c544519254@nixpkgs.nixlore.dev>
-In-Reply-To: <63754@nixpkgs.nixlore.dev>
-References: <63754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] deepin.startdde: init at 5.0.1
+Date: Tue, 22 Oct 2019 00:29:24 +0000
+Message-ID: <63813.c544762795@nixpkgs.nixlore.dev>
+In-Reply-To: <63813@nixpkgs.nixlore.dev>
+References: <63813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63754#issuecomment-544519254
-X-GitHub-Login: shazow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63813#issuecomment-544762795
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running into this also, particularly anytime my wifi drops and reconnects, Firefox continues to insist that I'm offline until I restart it. Chrome handles the transition fine.
+I think it's possible the aforementioned issue is fixed with the new PAM env.
+Additionally deepin has deprecated deepin-wm and now uses kwin. So any issues that bamf currently had will go away with the switch to kwin.
 
-> I very strongly suspect that edns is the culprit.
-
-FWIW, I use NetworkManager and resolveconf and I'm running with `networking.resolvconf.dnsExtensionMechanism = false;`, but it's possible firefox has its own edns thing internally?
-
-Switching to DNS over HTTPS in Firefox didn't help either.
+However deepin-wm is broken currently... and no fix in sight so I can't merge atm.
+Will open a PR trying to package deepin's kwin though.
