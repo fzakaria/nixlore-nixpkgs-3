@@ -1,17 +1,15 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qscintilla: Fix qt4 build
-Date: Tue, 22 Oct 2019 07:18:11 +0000
-Message-ID: <70391.c544835863@nixpkgs.nixlore.dev>
-In-Reply-To: <70391@nixpkgs.nixlore.dev>
-References: <70391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] groff: 1.22.3 -> 1.22.4
+Date: Tue, 22 Oct 2019 07:43:33 +0000
+Message-ID: <70500.merged.1571730213@nixpkgs.nixlore.dev>
+In-Reply-To: <70500@nixpkgs.nixlore.dev>
+References: <70500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70391#issuecomment-544835863
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70500
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can I trouble one of you to do a `git cherry-pick -x [commit]` and open a PR for the backport please?
-
-On it.
+Merged into staging as d0c1ee588fb915387989c6e0bdfbae3269e3056f.
