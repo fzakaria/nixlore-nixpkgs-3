@@ -2,14 +2,14 @@ From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sqlite: 3.28.0 -> 3.30.0, sqlite-analyzer: 3.28.0 -> 3.30.0, resolves #70127 and #68583
 Date: Tue, 22 Oct 2019 15:14:31 +0000
-Message-ID: <70593.c545012012@nixpkgs.nixlore.dev>
+Message-ID: <70593.closed.1571757271@nixpkgs.nixlore.dev>
 In-Reply-To: <70593@nixpkgs.nixlore.dev>
 References: <70593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70593#issuecomment-545012012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70593
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, 61017517a34cfd7c542ba8b3a3d19ed8c2c120da went in so closing.
+Closed without merging.
