@@ -1,67 +1,37 @@
-From: "Sondre Nilsen" <nilsen.sondre@gmail.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackage.jsonlines: init at 1.2.0
-Date: Tue, 22 Oct 2019 18:35:12 +0000
-Message-ID: <71705.patch.415ebe865074@nixpkgs.nixlore.dev>
-In-Reply-To: <71705@nixpkgs.nixlore.dev>
-References: <71705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [19.09] fflas-ffpack: disable all avx versions by default
+Date: Tue, 22 Oct 2019 18:40:19 +0000
+Message-ID: <71706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71705/commits/415ebe865074c752e4373b1002f9f56972582330
-X-GitHub-Login: sondr3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71706
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/jsonlines/default.nix      | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/jsonlines/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/jsonlines/default.nix b/pkgs/development/python-modules/jsonlines/default.nix
-new file mode 100644
-index 000000000000..eec4c6b38469
---- /dev/null
-+++ b/pkgs/development/python-modules/jsonlines/default.nix
-@@ -0,0 +1,28 @@
-+{ lib, fetchFromGitHub, buildPythonPackage, six
-+, flake8, pep8-naming, pytest, pytestcov, pytestpep8 }:
-+
-+buildPythonPackage rec {
-+  pname = "jsonlines";
-+  version = "1.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "wbolster";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "1f8zsqy8p9a41gqg2a5x7sppc5qhhq7gw58id2aigb270yxzs7jw";
-+  };
-+
-+  propagatedBuildInputs = [ six ];
-+
-+  checkInputs = [ flake8 pep8-naming pytest pytestcov pytestpep8 ];
-+  checkPhase = ''
-+    pytest
-+  '';
-+
-+  meta = with lib; {
-+    description = "Python library to simplify working with jsonlines and ndjson data";
-+    homepage = https://github.com/wbolster/jsonlines;
-+    maintainers = with maintainers; [ sondr3 ];
-+    license = licenses.bsd3;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 36c5c36ddc71..6f91112158e5 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1937,6 +1937,8 @@ in {
- 
-   impacket = callPackage ../development/python-modules/impacket { };
- 
-+  jsonlines = callPackage ../development/python-modules/jsonlines { };
-+
-   jsonrpc-async = callPackage ../development/python-modules/jsonrpc-async { };
- 
-   jsonrpc-base = callPackage ../development/python-modules/jsonrpc-base { };
+Backport of https://github.com/NixOS/nixpkgs/pull/69412.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71706
+base-commit: 56c4063ce6b7e2973f123f6552354a2a80dfc7d6
