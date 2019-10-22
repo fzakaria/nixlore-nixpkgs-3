@@ -1,30 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fwts: 19.08.00 -> 19.09.00
-Date: Tue, 22 Oct 2019 02:30:37 +0000
-Message-ID: <71568.r304940853@nixpkgs.nixlore.dev>
-In-Reply-To: <71568@nixpkgs.nixlore.dev>
-References: <71568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cups: enable compiling with musl
+Date: Tue, 22 Oct 2019 02:30:39 +0000
+Message-ID: <71575.c544782754@nixpkgs.nixlore.dev>
+In-Reply-To: <71575@nixpkgs.nixlore.dev>
+References: <71575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71568#pullrequestreview-304940853
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71575#issuecomment-544782754
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@cdepillabout Another request across your 4 PRs (not a blocker but a nice-to-have):
 
-`nix-review` passes on NixOS
-diff LGTM
+Could you make `enableSystemd ? (stdenv.isLinux && !stdenv.hostPlatform.isMusl)` a _parameter_ (top-level argument) of each package?
 
-```
-[17 built, 9 copied (439.7 MiB), 204.6 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/71568
-2 package are marked as broken and were skipped:
-linuxPackages_hardkernel_4_14.fwts-efi-runtime linuxPackages_hardkernel_latest.fwts-efi-runtime
-
-15 package were build:
-fwts linuxPackages-libre.fwts-efi-runtime linuxPackages.fwts-efi-runtime linuxPackages_4_14.fwts-efi-runtime linuxPackages_4_4.fwts-efi-runtime linuxPackages_4_9.fwts-efi-runtime linuxPackages_5_2.fwts-efi-runtime linuxPackages_5_3.fwts-efi-runtime linuxPackages_hardened.fwts-efi-runtime linuxPackages_latest-libre.fwts-efi-runtime linuxPackages_latest_hardened.fwts-efi-runtime linuxPackages_latest_xen_dom0.fwts-efi-runtime linuxPackages_testing_bcachefs.fwts-efi-runtime linuxPackages_testing_hardened.fwts-efi-runtime linuxPackages_xen_dom0.fwts-efi-runtime
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+That would allow us to easily turn off systemd deps even when using glibc, which would be convenient to quickly check whether things are fine with glibc in situations where the musl builds are broken. It would also be in line with how other packages are written.
