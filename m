@@ -1,25 +1,41 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb-connector-c: 3.1.2 -> 3.1.4
-Date: Wed, 23 Oct 2019 09:20:12 +0000
-Message-ID: <71776.rc337937136@nixpkgs.nixlore.dev>
-In-Reply-To: <71776.patch.ffae85819582@nixpkgs.nixlore.dev>
-References: <71776@nixpkgs.nixlore.dev> <71776.patch.ffae85819582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] openarena: add module and test
+Date: Wed, 23 Oct 2019 09:21:10 +0000
+Message-ID: <71789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71776#discussion_r337937136
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71789
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/mariadb/connector-c/default.nix b/pkgs/servers/sql/mariadb/connector-c/default.nix
-> @@ -39,10 +40,6 @@ stdenv.mkDerivation {
->      ln -sv mariadb_config $out/bin/mysql_config
->      ln -sv mariadb $out/lib/mysql
->      ln -sv mariadb $out/include/mysql
-> -    ln -sv libmariadbclient.a $out/lib/mariadb/libmysqlclient.a
-> -    ln -sv libmariadbclient.a $out/lib/mariadb/libmysqlclient_r.a
-> -    ln -sv libmariadb.so $out/lib/mariadb/libmysqlclient.so
-> -    ln -sv libmariadb.so $out/lib/mariadb/libmysqlclient_r.so
+###### Motivation for this change
 
-Why are you removing these, I'm pretty sure some software required them?
+A new NIxOS module and test for running a dedicated OpenArena server.
+
+Motivation is 🔫🚀💥, I suppose.
+
+###### Things done
+
+nix-build on the test passes. To observe the test failing, remove the "+map oa_dm1" flag, which will cause `openarena.service` to not respond to `getchallenge`.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+n/a
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71789
+base-commit: d6fc52b8caecdc7244aadd80e71597cc545e3f9b
