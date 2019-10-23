@@ -1,38 +1,69 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/42] azure-cli: init at 2.0.76
-Date: Wed, 23 Oct 2019 10:10:35 +0000
-Message-ID: <71797@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/42] pythonPackages.azure-functions-devops-build: init at 0.0.22
+Date: Wed, 23 Oct 2019 10:10:36 +0000
+Message-ID: <71797.patch.98e7b8c33961@nixpkgs.nixlore.dev>
+In-Reply-To: <71797@nixpkgs.nixlore.dev>
+References: <71797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71797/commits/98e7b8c339615639946efcb39663fa82dc965b7a
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add proper azure cli support back into nix after the node "v1.0" was deprecated.
-
-Still have some clean up to do, definitely not in a final state. Just wanted people to comment while still a draft PR.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71797
-base-commit: d3ac0e987cb6e566668f57923f8bb6d6e1e89572
+ .../azure-functions-devops-build/default.nix  | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/azure-functions-devops-build/default.nix
+
+diff --git a/pkgs/development/python-modules/azure-functions-devops-build/default.nix b/pkgs/development/python-modules/azure-functions-devops-build/default.nix
+new file mode 100644
+index 000000000000..03007ae3c236
+--- /dev/null
++++ b/pkgs/development/python-modules/azure-functions-devops-build/default.nix
+@@ -0,0 +1,30 @@
++{ lib, buildPythonPackage, fetchFromGitHub
++, jinja2
++, msrest
++, vsts
++}:
++
++buildPythonPackage rec {
++  version = "0.0.22";
++  pname = "azure-functions-devops-build";
++
++  src = fetchFromGitHub {
++    owner = "Azure";
++    repo = "azure-functions-devops-build";
++    # rev picked based on pypi release date
++    rev = "c8249670acc77333e3de8b21dec60faf7ecf0951";
++    sha256 = "1slc7jd92v9q1qg1yacnrpi2a7hi7iw61wzbzfd6wx9q63pw9yqi";
++  };
++
++  propagatedBuildInputs = [ jinja2 msrest vsts ];
++
++  # circular dependency with azure-cli-core
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Integrate Azure Functions with Azure DevOps. Specifically made for the Azure CLI";
++    homepage = "https://github.com/Azure/azure-functions-devops-build";
++    license = licenses.mit;
++    maintainers = with maintainers; [ jonringer ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7f1980d40daa..b8e821664059 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -271,6 +271,8 @@ in {
+ 
+   azure-eventgrid = callPackage ../development/python-modules/azure-eventgrid { };
+ 
++  azure-functions-devops-build = callPackage ../development/python-modules/azure-functions-devops-build { };
++
+   azure-graphrbac = callPackage ../development/python-modules/azure-graphrbac { };
+ 
+   azure-keyvault = callPackage ../development/python-modules/azure-keyvault { };
