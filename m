@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sage: use python3
-Date: Wed, 23 Oct 2019 15:34:36 +0000
-Message-ID: <71742.c545503079@nixpkgs.nixlore.dev>
-In-Reply-To: <71742@nixpkgs.nixlore.dev>
-References: <71742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: update
+Date: Wed, 23 Oct 2019 15:36:14 +0000
+Message-ID: <71819.merged.1571844974@nixpkgs.nixlore.dev>
+In-Reply-To: <71819@nixpkgs.nixlore.dev>
+References: <71819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71742#issuecomment-545503079
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71819
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-my issue was more with twisted not being able to be built, so it would always cause a rebuild :(, but it's fixed now, so :)
+Merged into master as 1e00a975771e44d113259e822947ca2028c18815.
