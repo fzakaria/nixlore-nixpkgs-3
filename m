@@ -1,69 +1,53 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] pythonPackages.networkx: freeze at 2.2
-Date: Wed, 23 Oct 2019 07:40:30 +0000
-Message-ID: <71780.patch.fa3287ec79ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] python3Packages.networkx: 2.2 -> 2.4
+Date: Wed, 23 Oct 2019 07:40:31 +0000
+Message-ID: <71780.patch.5725366c88ac@nixpkgs.nixlore.dev>
 In-Reply-To: <71780@nixpkgs.nixlore.dev>
 References: <71780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71780/commits/fa3287ec79ec3618db689ad7fbf585813b410fd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71780/commits/5725366c88ace6ecf78afacba2553970457cb74e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/networkx/2.2.nix           | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++-
- 2 files changed, 31 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/python-modules/networkx/2.2.nix
+ pkgs/development/python-modules/networkx/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/networkx/2.2.nix b/pkgs/development/python-modules/networkx/2.2.nix
-new file mode 100644
-index 000000000000..a4c66048953b
---- /dev/null
-+++ b/pkgs/development/python-modules/networkx/2.2.nix
-@@ -0,0 +1,28 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, nose
-+, decorator
-+, setuptools
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "networkx";
-+  # upgrade may break sage, please test the sage build or ping @timokau on upgrade
-+  version = "2.2";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    extension = "zip";
-+    sha256 = "12swxb15299v9vqjsq4z8rgh5sdhvpx497xwnhpnb0gynrx6zra5";
-+  };
-+
-+  checkInputs = [ nose ];
-+  propagatedBuildInputs = [ decorator setuptools ];
-+
-+  meta = {
-+    homepage = "https://networkx.github.io/";
-+    description = "Library for the creation, manipulation, and study of the structure, dynamics, and functions of complex networks";
-+    license = lib.licenses.bsd3;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e3ec44aefc72..954473592fc8 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5732,7 +5732,9 @@ in {
+diff --git a/pkgs/development/python-modules/networkx/default.nix b/pkgs/development/python-modules/networkx/default.nix
+index a4c66048953b..6075daf58467 100644
+--- a/pkgs/development/python-modules/networkx/default.nix
++++ b/pkgs/development/python-modules/networkx/default.nix
+@@ -2,6 +2,7 @@
+ , buildPythonPackage
+ , fetchPypi
+ , nose
++, pytest
+ , decorator
+ , setuptools
+ }:
+@@ -9,16 +10,18 @@
+ buildPythonPackage rec {
+   pname = "networkx";
+   # upgrade may break sage, please test the sage build or ping @timokau on upgrade
+-  version = "2.2";
++  version = "2.4";
  
-   parsimonious = callPackage ../development/python-modules/parsimonious { };
+   src = fetchPypi {
+     inherit pname version;
+-    extension = "zip";
+-    sha256 = "12swxb15299v9vqjsq4z8rgh5sdhvpx497xwnhpnb0gynrx6zra5";
++    sha256 = "0r2wr7aqay9fwjrgk35fkjzk8lvvb4i4df7ndaqzkr4ndw5zzx7q";
+   };
  
--  networkx = callPackage ../development/python-modules/networkx { };
-+  networkx = if isPy3k then callPackage ../development/python-modules/networkx { }
-+    else
-+      callPackage ../development/python-modules/networkx/2.2.nix { };
+-  checkInputs = [ nose ];
+   propagatedBuildInputs = [ decorator setuptools ];
++  checkInputs = [ nose pytest];
++  checkPhase = ''
++    pytest
++  '';
  
-   ofxclient = callPackage ../development/python-modules/ofxclient {};
- 
+   meta = {
+     homepage = "https://networkx.github.io/";
