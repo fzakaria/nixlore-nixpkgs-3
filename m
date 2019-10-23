@@ -1,28 +1,28 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/42] python3Packages.azure-mgmt-managedservices: init at 1.0.0
-Date: Wed, 23 Oct 2019 10:10:47 +0000
-Message-ID: <71797.patch.6e837dbaffc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/42] python3Packages.azure-mgmt-netapp: init at 0.6.0
+Date: Wed, 23 Oct 2019 10:10:48 +0000
+Message-ID: <71797.patch.702323f362c0@nixpkgs.nixlore.dev>
 In-Reply-To: <71797@nixpkgs.nixlore.dev>
 References: <71797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71797/commits/6e837dbaffc7e2e654c1f799ce213d6622719663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71797/commits/702323f362c08d6018eeb8207d538a4496ab79e8
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../azure-mgmt-managedservices/default.nix    | 31 +++++++++++++++++++
+ .../azure-mgmt-netapp/default.nix             | 31 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/azure-mgmt-managedservices/default.nix
+ create mode 100644 pkgs/development/python-modules/azure-mgmt-netapp/default.nix
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-managedservices/default.nix b/pkgs/development/python-modules/azure-mgmt-managedservices/default.nix
+diff --git a/pkgs/development/python-modules/azure-mgmt-netapp/default.nix b/pkgs/development/python-modules/azure-mgmt-netapp/default.nix
 new file mode 100644
-index 000000000000..4d059480c442
+index 000000000000..79a3a19778d1
 --- /dev/null
-+++ b/pkgs/development/python-modules/azure-mgmt-managedservices/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-netapp/default.nix
 @@ -0,0 +1,31 @@
 +{ lib, buildPythonPackage, fetchPypi, isPy27
 +, azure-common
@@ -31,13 +31,13 @@ index 000000000000..4d059480c442
 +}:
 +
 +buildPythonPackage rec {
-+  version = "1.0.0";
-+  pname = "azure-mgmt-managedservices";
++  version = "0.6.0";
++  pname = "azure-mgmt-netapp";
 +  disabled = isPy27;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "06ddfqriqlvwjsjhqka9r5vhshardyj9c10xgjissfkpqsgkkn7y";
++    sha256 = "10ymvyj386z9bjdm2g1b5a4vfnn87ig2zm6xn2xddvbpy0jxnyfv";
 +    extension = "zip";
 +  };
 +
@@ -46,25 +46,25 @@ index 000000000000..4d059480c442
 +  # no tests included
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "azure.common" "azure.mgmt.managedservices" ];
++  pythonImportsCheck = [ "azure.common" "azure.mgmt.netapp" ];
 +
 +  meta = with lib; {
-+    description = "Microsoft Azure Managed Services Client Library for Python";
++    description = "Microsoft Azure NetApp Files Management Client Library for Python";
 +    homepage = "https://github.com/Azure/azure-sdk-for-python";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ jonringer ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 052479e296f8..8ac77abd7397 100644
+index 8ac77abd7397..7adb363abce7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -381,6 +381,8 @@ in {
+@@ -397,6 +397,8 @@ in {
  
-   azure-mgmt-machinelearningcompute = callPackage ../development/python-modules/azure-mgmt-machinelearningcompute { };
+   azure-mgmt-msi = callPackage ../development/python-modules/azure-mgmt-msi { };
  
-+  azure-mgmt-managedservices = callPackage ../development/python-modules/azure-mgmt-managedservices { };
++  azure-mgmt-netapp = callPackage ../development/python-modules/azure-mgmt-netapp { };
 +
-   azure-mgmt-managementgroups = callPackage ../development/python-modules/azure-mgmt-managementgroups { };
+   azure-mgmt-network = callPackage ../development/python-modules/azure-mgmt-network { };
  
-   azure-mgmt-managementpartner = callPackage ../development/python-modules/azure-mgmt-managementpartner { };
+   azure-mgmt-notificationhubs = callPackage ../development/python-modules/azure-mgmt-notificationhubs { };
