@@ -1,31 +1,34 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "j0sh" <j0sh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.azure-mgmt-devspaces: 0.1.0 -> 0.2.0
-Date: Wed, 23 Oct 2019 07:03:10 +0000
-Message-ID: <71775.r305669508@nixpkgs.nixlore.dev>
-In-Reply-To: <71775@nixpkgs.nixlore.dev>
-References: <71775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srt: Fix wrong `srt.pc` include path
+Date: Wed, 23 Oct 2019 07:03:40 +0000
+Message-ID: <71669.c545300731@nixpkgs.nixlore.dev>
+In-Reply-To: <71669@nixpkgs.nixlore.dev>
+References: <71669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71775#pullrequestreview-305669508
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71669#issuecomment-545300731
+X-GitHub-Login: j0sh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for this! Can confirm with a quick test [1] that this fix works.
 
-`nix-review` passes on NixOS
-diff LGTM
-
+[1] Overriding the cmakeFlags attribute to insert the new flag:
+```nix
+let
+  nixpkgs = import <nixpkgs> {};
+  srt = nixpkgs.srt.overrideAttrs (oldAttrs: rec {  cmakeFlags = nixpkgs.srt.cmakeFlags ++ [ "-DCMAKE_INSTALL_INCLUDEDIR=include" ]; }) ;
+in
+  with nixpkgs;
+  stdenv.mkDerivation rec {
+    name = "SRT_Fixed";
+    env = buildEnv  { name = name; paths = buildInputs; };
+    buildInputs = [ pkg-config srt ];
+  }
 ```
-[3 built (3 failed), 0.0 MiB DL]
-error: build of '/nix/store/vvxvab1g044bk9j6j2xf1h70rd2xmg7s-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/71775
-1 package failed to build:
-python38Packages.azure-mgmt-devspaces
-
-2 package were build:
-python27Packages.azure-mgmt-devspaces python37Packages.azure-mgmt-devspaces
+Results in:
 ```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+$ pkg-config --cflags --libs srt
+-I/nix/store/82dkq0hb40ifgqm0kdg2mwkbpnsgjmip-srt-1.3.2/include -I/nix/store/82dkq0hb40ifgqm0kdg2mwkbpnsgjmip-srt-1.3.2/include/srt -L/nix/store/82dkq0hb40ifgqm0kdg2mwkbpnsgjmip-srt-1.3.2/lib -lsrt
+```
