@@ -1,28 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] streamlit: init at 0.49.0
-Date: Tue, 22 Oct 2019 21:45:23 +0000
-Message-ID: <70909.rc337765447@nixpkgs.nixlore.dev>
-In-Reply-To: <70909.patch.bb553bb87eff@nixpkgs.nixlore.dev>
-References: <70909@nixpkgs.nixlore.dev> <70909.patch.bb553bb87eff@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Added libvmaf + support for it in ffmpeg-full
+Date: Wed, 23 Oct 2019 00:30:40 +0000
+Message-ID: <70797.c545211756@nixpkgs.nixlore.dev>
+In-Reply-To: <70797@nixpkgs.nixlore.dev>
+References: <70797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70909#discussion_r337765447
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70797#issuecomment-545211756
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/machine-learning/streamlit/default.nix b/pkgs/applications/science/machine-learning/streamlit/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "0vc954pbw31f3hr3zfnn1a12rr6x6ib1pvahpwz2r6iwqjp7mvrp";
-> +    format = "wheel";
-> +  };
-> +
-> +  format = "wheel";
-
-```suggestion
-```
+@GrahamcOfBorg build libvmaf ffmpeg-full
