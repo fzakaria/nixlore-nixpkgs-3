@@ -1,34 +1,39 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pidgin-sipe: cleanup
-Date: Wed, 23 Oct 2019 06:11:33 +0000
-Message-ID: <71773.patch.483b1547cfc3@nixpkgs.nixlore.dev>
-In-Reply-To: <71773@nixpkgs.nixlore.dev>
-References: <71773@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [19.03] chromium: 77.0.3865.120 -> 78.0.3904.70
+Date: Wed, 23 Oct 2019 06:11:39 +0000
+Message-ID: <71774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71773/commits/483b1547cfc3b60fa5e63924786e73b6dda05f57
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71774
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/pidgin-plugins/sipe/default.nix       | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/instant-messengers/pidgin-plugins/sipe/default.nix b/pkgs/applications/networking/instant-messengers/pidgin-plugins/sipe/default.nix
-index 2ba44abe81cd..3d1a6ac534c5 100644
---- a/pkgs/applications/networking/instant-messengers/pidgin-plugins/sipe/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/pidgin-plugins/sipe/default.nix
-@@ -13,10 +13,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ pidgin gmime libxml2 nss ];
-   enableParallelBuilding = true;
- 
--  # glib-2.62 deprecations
--  NIX_CFLAGS_COMPILE = [ "-DGLIB_DISABLE_DEPRECATION_WARNINGS" ];
--
--  postInstall = "find $out -ls; ln -s \$out/lib/purple-2 \$out/share/pidgin-sipe";
-+  postInstall = "ln -s \$out/lib/purple-2 \$out/share/pidgin-sipe";
- 
-   meta = with stdenv.lib; {
-     description = "SIPE plugin for Pidgin IM";
+Backport #71749 to 19.03 because it's still supported until the end of October
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Untested, please test.
+
+###### Notify maintainers
+
+cc @bendlas
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71774
+base-commit: d15a31f88a261281cd7c79038ae860c5ed95507d
