@@ -1,53 +1,39 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] python3Packages.networkx: 2.2 -> 2.4
-Date: Wed, 23 Oct 2019 07:40:31 +0000
-Message-ID: <71780.patch.5725366c88ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] pythonPackages.multidict: disable tests for 3.8
+Date: Wed, 23 Oct 2019 07:40:32 +0000
+Message-ID: <71780.patch.8a37580fc7ce@nixpkgs.nixlore.dev>
 In-Reply-To: <71780@nixpkgs.nixlore.dev>
 References: <71780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71780/commits/5725366c88ace6ecf78afacba2553970457cb74e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71780/commits/8a37580fc7ce51bc376f68ea39dda99594e69f49
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/networkx/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/multidict/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/networkx/default.nix b/pkgs/development/python-modules/networkx/default.nix
-index a4c66048953b..6075daf58467 100644
---- a/pkgs/development/python-modules/networkx/default.nix
-+++ b/pkgs/development/python-modules/networkx/default.nix
-@@ -2,6 +2,7 @@
+diff --git a/pkgs/development/python-modules/multidict/default.nix b/pkgs/development/python-modules/multidict/default.nix
+index 76a494230066..1539592dc6be 100644
+--- a/pkgs/development/python-modules/multidict/default.nix
++++ b/pkgs/development/python-modules/multidict/default.nix
+@@ -3,6 +3,7 @@
  , buildPythonPackage
- , fetchPypi
- , nose
-+, pytest
- , decorator
- , setuptools
+ , pytest, pytestrunner, pytestcov
+ , isPy3k
++, isPy38
  }:
-@@ -9,16 +10,18 @@
+ 
  buildPythonPackage rec {
-   pname = "networkx";
-   # upgrade may break sage, please test the sage build or ping @timokau on upgrade
--  version = "2.2";
-+  version = "2.4";
+@@ -17,6 +18,8 @@ buildPythonPackage rec {
+   checkInputs = [ pytest pytestrunner pytestcov ];
  
-   src = fetchPypi {
-     inherit pname version;
--    extension = "zip";
--    sha256 = "12swxb15299v9vqjsq4z8rgh5sdhvpx497xwnhpnb0gynrx6zra5";
-+    sha256 = "0r2wr7aqay9fwjrgk35fkjzk8lvvb4i4df7ndaqzkr4ndw5zzx7q";
-   };
+   disabled = !isPy3k;
++  # pickle files needed for 3.8 https://github.com/aio-libs/multidict/pull/363
++  doCheck = !isPy38;
  
--  checkInputs = [ nose ];
-   propagatedBuildInputs = [ decorator setuptools ];
-+  checkInputs = [ nose pytest];
-+  checkPhase = ''
-+    pytest
-+  '';
- 
-   meta = {
-     homepage = "https://networkx.github.io/";
+   meta = with lib; {
+     description = "Multidict implementation";
