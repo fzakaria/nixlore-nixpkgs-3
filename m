@@ -1,41 +1,32 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] pythonPackages.lazy-object-proxy: fixup build
-Date: Wed, 23 Oct 2019 07:40:36 +0000
-Message-ID: <71780.patch.5533eaa2d4c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] ansible: drop boto dependency
+Date: Wed, 23 Oct 2019 07:40:37 +0000
+Message-ID: <71780.patch.4af94d0f5a73@nixpkgs.nixlore.dev>
 In-Reply-To: <71780@nixpkgs.nixlore.dev>
 References: <71780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71780/commits/5533eaa2d4c9855b132062973e494188e0090451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71780/commits/4af94d0f5a73fab5009319b7bda0b303236195cd
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Does not seem to be needed. Hasn't been updated in over a year either.
 ---
- .../development/python-modules/lazy-object-proxy/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/ansible/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/lazy-object-proxy/default.nix b/pkgs/development/python-modules/lazy-object-proxy/default.nix
-index 132e90eb775a..e0381642715a 100644
---- a/pkgs/development/python-modules/lazy-object-proxy/default.nix
-+++ b/pkgs/development/python-modules/lazy-object-proxy/default.nix
-@@ -2,6 +2,7 @@
- , buildPythonPackage
- , fetchPypi
- , pytest
-+, setuptools_scm
- }:
- 
- buildPythonPackage rec {
-@@ -13,7 +14,9 @@ buildPythonPackage rec {
-     sha256 = "fd135b8d35dfdcdb984828c84d695937e58cc5f49e1c854eb311c4d6aa03f4f1";
-   };
- 
--  buildInputs = [ pytest ];
-+  nativeBuildInputs = [ setuptools_scm ];
-+
-+  checkInputs = [ pytest ];
-   checkPhase = ''
-     py.test tests
+diff --git a/pkgs/development/python-modules/ansible/default.nix b/pkgs/development/python-modules/ansible/default.nix
+index fab3c0df58c5..fcc984faf8c2 100644
+--- a/pkgs/development/python-modules/ansible/default.nix
++++ b/pkgs/development/python-modules/ansible/default.nix
+@@ -38,7 +38,7 @@ buildPythonPackage rec {
    '';
+ 
+   propagatedBuildInputs = [
+-    pycrypto paramiko jinja2 pyyaml httplib2 boto
++    pycrypto paramiko jinja2 pyyaml httplib2
+     six netaddr dnspython jmespath dopy
+   ] ++ lib.optional windowsSupport pywinrm;
+ 
