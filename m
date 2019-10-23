@@ -1,23 +1,18 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "dunklecat" <dunklecat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] systemd: add systemd-importd
-Date: Wed, 23 Oct 2019 14:19:31 +0000
-Message-ID: <70352.rc338077547@nixpkgs.nixlore.dev>
-In-Reply-To: <70352.rc337162805@nixpkgs.nixlore.dev>
-References: <70352@nixpkgs.nixlore.dev> <70352.rc337162805@nixpkgs.nixlore.dev>
+Subject: Re: 19.09 TeXstudio doesn't start
+Date: Wed, 23 Oct 2019 15:46:40 +0000
+Message-ID: <70511.c545508638@nixpkgs.nixlore.dev>
+In-Reply-To: <70511@nixpkgs.nixlore.dev>
+References: <70511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70352#discussion_r338077547
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70511#issuecomment-545508638
+X-GitHub-Login: dunklecat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/gnupg/22.nix b/pkgs/tools/security/gnupg/22.nix
-> @@ -50,7 +50,14 @@ stdenv.mkDerivation rec {
->      "--with-npth-prefix=${npth}"
->    ] ++ optional guiSupport "--with-pinentry-pgm=${pinentry}/${pinentryBinaryPath}";
->  
-> -  postInstall = ''
-> +  postInstall = if enableMinimal
+Report:
 
-example for `optionalString` usage: https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/system/netdata/default.nix#L43
+On 19.03 the package works as expected
+On 19.09 the package works as expected if `qt5.full` is declared, too
