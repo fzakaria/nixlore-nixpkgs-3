@@ -1,35 +1,61 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Papis bump
-Date: Wed, 23 Oct 2019 04:23:08 +0000
-Message-ID: <71756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.python-doi: init at 0.1.1
+Date: Wed, 23 Oct 2019 04:23:09 +0000
+Message-ID: <71756.patch.6392a0eb838b@nixpkgs.nixlore.dev>
+In-Reply-To: <71756@nixpkgs.nixlore.dev>
+References: <71756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71756/commits/6392a0eb838b17fc5b217bbf1f78720194baf331
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+Required by the new papis 0.9
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71756
-base-commit: a4c8b2fa46b476e9f2780c45aa7da68f12cecdc3
+ .../python-modules/python-doi/default.nix     | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-doi/default.nix
+
+diff --git a/pkgs/development/python-modules/python-doi/default.nix b/pkgs/development/python-modules/python-doi/default.nix
+new file mode 100644
+index 000000000000..0cb6b2a7502d
+--- /dev/null
++++ b/pkgs/development/python-modules/python-doi/default.nix
+@@ -0,0 +1,21 @@
++{ stdenv, buildPythonPackage, fetchFromGitHub, isPy3k }:
++
++buildPythonPackage rec {
++  pname = "python-doi";
++  version = "0.1.1";
++
++  src = fetchFromGitHub {
++    owner = "papis";
++    repo = "python-doi";
++    rev = "v${version}";
++    sha256 = "1wa5inh2a0drjswrnhjv6m23mvbfdgqj2jb8fya7q0armzp7l6fr";
++  };
++
++  disabled = !isPy3k;
++
++  meta = with stdenv.lib; {
++    description = "Python library to work with Document Object Identifiers (doi)";
++    homepage = https://github.com/alejandrogallo/python-doi;
++    maintainers = with maintainers; [ teto ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4478b4e39dbf..47ea9a956529 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6184,6 +6184,8 @@ in {
+ 
+   python-docx = callPackage ../development/python-modules/python-docx { };
+ 
++  python-doi = callPackage ../development/python-modules/python-doi { };
++
+   aiohue = callPackage ../development/python-modules/aiohue { };
+ 
+   PyMVGLive = callPackage ../development/python-modules/pymvglive { };
