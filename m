@@ -1,54 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] pythonPackages.dbus-python: 1.2.4 -> 1.2.12
-Date: Wed, 23 Oct 2019 07:40:43 +0000
-Message-ID: <71780.patch.21e178a1fe24@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] awscli: 1.16.215 -> 1.16.261
+Date: Wed, 23 Oct 2019 07:40:44 +0000
+Message-ID: <71780.patch.b5623ef56f34@nixpkgs.nixlore.dev>
 In-Reply-To: <71780@nixpkgs.nixlore.dev>
 References: <71780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71780/commits/21e178a1fe24bc97dbf3692af4eccebfd389879f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71780/commits/b5623ef56f34fd4402b1695cee0eec80004ed4c7
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dbus/default.nix | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ pkgs/tools/admin/awscli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dbus/default.nix b/pkgs/development/python-modules/dbus/default.nix
-index 262c93878d3f..855ee930b772 100644
---- a/pkgs/development/python-modules/dbus/default.nix
-+++ b/pkgs/development/python-modules/dbus/default.nix
-@@ -1,22 +1,24 @@
--{ lib, fetchurl, buildPythonPackage, python, pkgconfig, dbus, dbus-glib, isPyPy
-+{ lib, fetchPypi, buildPythonPackage, python, pkgconfig, dbus, dbus-glib, isPyPy
- , ncurses, pygobject3 }:
+diff --git a/pkgs/tools/admin/awscli/default.nix b/pkgs/tools/admin/awscli/default.nix
+index 7e3e0c9fff05..268ffb5f9eea 100644
+--- a/pkgs/tools/admin/awscli/default.nix
++++ b/pkgs/tools/admin/awscli/default.nix
+@@ -28,11 +28,11 @@ let
  
--if isPyPy then throw "dbus-python not supported for interpreter ${python.executable}" else buildPythonPackage rec {
-+buildPythonPackage rec {
-   pname = "dbus-python";
--  version = "1.2.4";
-+  version = "1.2.12";
-   format = "other";
+ in py.pkgs.buildPythonApplication rec {
+   pname = "awscli";
+-  version = "1.16.215"; # N.B: if you change this, change botocore to a matching version too
++  version = "1.16.261"; # N.B: if you change this, change botocore to a matching version too
  
--  outputs = [ "out" "dev" "doc" ];
-+  outputs = [ "out" "dev" ];
- 
--  src = fetchurl {
--    url = "https://dbus.freedesktop.org/releases/dbus-python/${pname}-${version}.tar.gz";
--    sha256 = "1k7rnaqrk7mdkg0k6n2jn3d1mxsl7s3i07g5a8va5yvl3y3xdwg2";
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0q7jmldv0bxxqnbj63cd7i81vs6y85xys4r0n63z4n2y9wndxm6d";
+   src = py.pkgs.fetchPypi {
+     inherit pname version;
+-    sha256 = "13r32z8iyza4gvpf81l6l2ywv37yxi4bb08ry7cli5m6ny9xqlq8";
++    sha256 = "1mg4xhz6cpc52hpflqvbhq7ldwvg8kzixv9aj9w6gv60xvarwnm5";
    };
  
-   patches = [
-     ./fix-includedir.patch
-   ];
- 
-+  disabled = isPyPy;
-+
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ dbus dbus-glib ]
-     # My guess why it's sometimes trying to -lncurses.
+   # No tests included
