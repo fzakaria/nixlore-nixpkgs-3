@@ -1,38 +1,38 @@
-From: "davidtwco" <davidtwco@users.noreply.github.com>
+From: "David Wood" <david@davidtw.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] franz: 5.3.3 -> 5.4.1
-Date: Wed, 23 Oct 2019 21:04:51 +0000
-Message-ID: <71862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] franz: 5.3.3 -> 5.4.0
+Date: Wed, 23 Oct 2019 21:04:52 +0000
+Message-ID: <71862.patch.529f5b8bfcca@nixpkgs.nixlore.dev>
+In-Reply-To: <71862@nixpkgs.nixlore.dev>
+References: <71862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71862/commits/529f5b8bfcca927c62137d1bc95655db1da2035a
 X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[v5.4.0](https://github.com/meetfranz/franz/releases/tag/v5.4.0) of Franz was released.
-
-I've included a second commit which adds myself as an additional maintainer to this package, as I've submitted a handful of PRs to update this package: #68976, #68899, #68256, #65258 and #62586.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @gnidorah
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71862
-base-commit: 1dc24337766105ec40dba6d16fc7bd4e6631237e
+ .../networking/instant-messengers/franz/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/franz/default.nix b/pkgs/applications/networking/instant-messengers/franz/default.nix
+index 46a27737d23e..043a1a9610e5 100644
+--- a/pkgs/applications/networking/instant-messengers/franz/default.nix
++++ b/pkgs/applications/networking/instant-messengers/franz/default.nix
+@@ -3,13 +3,13 @@
+ , gnome2, dbus, nss, nspr, alsaLib, cups, expat, udev, libnotify, xdg_utils }:
+ 
+ let
+-  version = "5.3.3";
++  version = "5.4.0";
+ in stdenv.mkDerivation {
+   pname = "franz";
+   inherit version;
+   src = fetchurl {
+     url = "https://github.com/meetfranz/franz/releases/download/v${version}/franz_${version}_amd64.deb";
+-    sha256 = "03ii1gpc2wijy917565pqig1ihd4zhal12i2f5k916i7fp8912m1";
++    sha256 = "0jqxanihklb88igxs7ilnjlavag64mdj84zrhpr22km3m3c0agq5";
+   };
+ 
+   # don't remove runtime deps
