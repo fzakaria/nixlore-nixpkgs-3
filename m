@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x11spice: init at 2019-08-20
-Date: Wed, 23 Oct 2019 13:38:29 +0000
-Message-ID: <69887.c545448303@nixpkgs.nixlore.dev>
-In-Reply-To: <69887@nixpkgs.nixlore.dev>
-References: <69887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmysofa: 0.7 -> 0.8
+Date: Wed, 23 Oct 2019 14:36:47 +0000
+Message-ID: <69659.merged.1571841407@nixpkgs.nixlore.dev>
+In-Reply-To: <69659@nixpkgs.nixlore.dev>
+References: <69659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69887#issuecomment-545448303
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69659
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you.
+Merged into master as 862ef87ae71eab865eac4ae38ea7f8a1c717c79d.
