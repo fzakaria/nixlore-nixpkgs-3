@@ -1,36 +1,74 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] python: Pillow: 5.4.1 -> 6.2.0
-Date: Wed, 23 Oct 2019 07:40:38 +0000
-Message-ID: <71780.patch.b4ef5c479f56@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] python: pylint: 2.3.1 -> 2.4.2
+Date: Wed, 23 Oct 2019 07:40:39 +0000
+Message-ID: <71780.patch.fd5e7da1f8e5@nixpkgs.nixlore.dev>
 In-Reply-To: <71780@nixpkgs.nixlore.dev>
 References: <71780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71780/commits/b4ef5c479f56f306c10b6f475cb5756dba1f14d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71780/commits/fd5e7da1f8e59eaf9f804c48928e261ae8876362
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pillow/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pylint/default.nix         | 28 +++++++++----------
+ 1 file changed, 13 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pillow/default.nix b/pkgs/development/python-modules/pillow/default.nix
-index e0791248e266..7fea42f98079 100644
---- a/pkgs/development/python-modules/pillow/default.nix
-+++ b/pkgs/development/python-modules/pillow/default.nix
-@@ -6,11 +6,11 @@
- }:
+diff --git a/pkgs/development/python-modules/pylint/default.nix b/pkgs/development/python-modules/pylint/default.nix
+index 4faeb05280d0..44614e82e2a2 100644
+--- a/pkgs/development/python-modules/pylint/default.nix
++++ b/pkgs/development/python-modules/pylint/default.nix
+@@ -1,20 +1,20 @@
+ { stdenv, lib, buildPythonPackage, fetchPypi, pythonOlder, astroid,
+-  isort, mccabe, pytest, pytestrunner }:
++  isort, mccabe, pytestCheckHook, pytestrunner }:
+ 
  buildPythonPackage rec {
-   pname = "Pillow";
--  version = "5.4.1";
-+  version = "6.2.0";
+   pname = "pylint";
+-  version = "2.3.1";
++  version = "2.4.2";
+ 
+   disabled = pythonOlder "3.4";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "5233664eadfa342c639b9b9977190d64ad7aca4edc51a966394d7e08e7f38a9f";
-+    sha256 = "4548236844327a718ce3bb182ab32a16fa2050c61e334e959f554cac052fb0df";
+-    sha256 = "1wgzq0da87m7708hrc9h4bc5m4z2p7379i4xyydszasmjns3sgkj";
++    sha256 = "7edbae11476c2182708063ac387a8f97c760d9cfe36a5ede0ca996f90cf346c8";
    };
  
-   doCheck = !stdenv.isDarwin && !isPyPy;
+   nativeBuildInputs = [ pytestrunner ];
+ 
+-  checkInputs = [ pytest ];
++  checkInputs = [ pytestCheckHook ];
+ 
+   propagatedBuildInputs = [ astroid isort mccabe ];
+ 
+@@ -23,17 +23,15 @@ buildPythonPackage rec {
+     rm -vf pylint/test/test_functional.py
+   '';
+ 
+-  checkPhase = ''
+-    pytest pylint/test -k "not ${lib.concatStringsSep " and not " (
+-      # Broken tests
+-      [ "member_checks_py37" "iterable_context_py36" ] ++
+-      # Disable broken darwin tests
+-      lib.optionals stdenv.isDarwin [
+-        "test_parallel_execution"
+-        "test_py3k_jobs_option"
+-      ]
+-    )}"
+-  '';
++  disabledTests = [
++    # https://github.com/PyCQA/pylint/issues/3198
++    "test_by_module_statement_value"
++   ] ++ lib.optionals stdenv.isDarwin [
++      "test_parallel_execution"
++      "test_py3k_jobs_option"
++   ];
++
++  dontUseSetuptoolsCheck = true;
+ 
+   postInstall = ''
+     mkdir -p $out/share/emacs/site-lisp
