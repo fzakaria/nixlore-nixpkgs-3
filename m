@@ -1,16 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Difficulty using pip in a venv
-Date: Wed, 23 Oct 2019 06:27:52 +0000
-Message-ID: <71178.c545289191@nixpkgs.nixlore.dev>
-In-Reply-To: <71178@nixpkgs.nixlore.dev>
-References: <71178@nixpkgs.nixlore.dev>
+Subject: Re: Feature Request: Build applespi driver into the kernel
+Date: Wed, 23 Oct 2019 06:38:43 +0000
+Message-ID: <71552.c545292456@nixpkgs.nixlore.dev>
+In-Reply-To: <71552@nixpkgs.nixlore.dev>
+References: <71552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71178#issuecomment-545289191
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71552#issuecomment-545292456
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pipenv is fixed in 7f63ecfff9f8b3f6c5c7138b6bedec90676a71cb.
-The Nixpkgs manual has a huge section on how to use Python.
+Arch also builds it as a [module](https://git.archlinux.org/svntogit/packages.git/tree/trunk/config?h=packages/linux#n3834).
