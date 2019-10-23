@@ -1,10 +1,12 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pipenv: add back wrapper
-Date: Wed, 23 Oct 2019 07:10:06 +0000
-Message-ID: <71778@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pipenv: add back wrapper
+Date: Wed, 23 Oct 2019 07:10:07 +0000
+Message-ID: <71778.patch.48cec55566c8@nixpkgs.nixlore.dev>
+In-Reply-To: <71778@nixpkgs.nixlore.dev>
+References: <71778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71778/commits/48cec55566c84ba56d925b3d9c6535a74dca92be
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,27 +18,22 @@ not used.
 
 Likely a subprocess is invoked in which case both are no longer visible.
 That's the reason `PYTHONPATH` needs to be used.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @kaali
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71778
-base-commit: 51322d5b39ba4e140f0e84d4775d6ffcf66d4141
+ pkgs/development/tools/pipenv/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/tools/pipenv/default.nix b/pkgs/development/tools/pipenv/default.nix
+index 1b4815a8687d..b6c8c1decfec 100644
+--- a/pkgs/development/tools/pipenv/default.nix
++++ b/pkgs/development/tools/pipenv/default.nix
+@@ -33,6 +33,10 @@ buildPythonApplication rec {
+   ];
+ 
+   doCheck = false;
++  makeWrapperArgs = [
++    "--set PYTHONPATH \".:$PYTHONPATH\""
++    "--set PIP_IGNORE_INSTALLED 1"
++  ];
+ 
+   meta = with lib; {
+     description = "Python Development Workflow for Humans";
