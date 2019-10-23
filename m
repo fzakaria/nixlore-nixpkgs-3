@@ -1,16 +1,35 @@
-From: "danjuv" <danjuv@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bazel: 1.0 -> 1.1
-Date: Wed, 23 Oct 2019 07:30:43 +0000
-Message-ID: <71612.c545309908@nixpkgs.nixlore.dev>
-In-Reply-To: <71612@nixpkgs.nixlore.dev>
-References: <71612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] doc: organize chapters into parts, and reduce toc depth (19.09)
+Date: Wed, 23 Oct 2019 07:31:53 +0000
+Message-ID: <71779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71612#issuecomment-545309908
-X-GitHub-Login: danjuv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71779
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anyone have any ideas around why `x86_64-darwin` is failing with
-`error: build of '/nix/store/bl0bhqc50bjwlipq77zk6lygc5bgwdmy-bazel-test-shebangs.drv' failed`?
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71779
+base-commit: 37082f631a8c56765628b1508a96bb645a0289ce
