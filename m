@@ -1,46 +1,37 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] python3Packages.trio: 0.11.0 -> 0.12.1
-Date: Wed, 23 Oct 2019 07:40:52 +0000
-Message-ID: <71780.patch.8a08ebd0ad33@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] python: Twisted: 18.9.0 -> 19.7.0
+Date: Wed, 23 Oct 2019 07:40:53 +0000
+Message-ID: <71780.patch.039f36ac55af@nixpkgs.nixlore.dev>
 In-Reply-To: <71780@nixpkgs.nixlore.dev>
 References: <71780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71780/commits/8a08ebd0ad33895f4197533584c2e957dc300973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71780/commits/039f36ac55af5e5a0f9cce2f025cb2f89d8c938f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/trio/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/twisted/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/trio/default.nix b/pkgs/development/python-modules/trio/default.nix
-index bc9837dc23c8..b21157ec9486 100644
---- a/pkgs/development/python-modules/trio/default.nix
-+++ b/pkgs/development/python-modules/trio/default.nix
-@@ -12,19 +12,20 @@
- , stdenv
- , jedi
- , pylint
-+, astor
+diff --git a/pkgs/development/python-modules/twisted/default.nix b/pkgs/development/python-modules/twisted/default.nix
+index 249ddb4be863..1a78e3afd0d5 100644
+--- a/pkgs/development/python-modules/twisted/default.nix
++++ b/pkgs/development/python-modules/twisted/default.nix
+@@ -16,12 +16,12 @@
  }:
- 
  buildPythonPackage rec {
-   pname = "trio";
--  version = "0.11.0";
-+  version = "0.12.1";
-   disabled = pythonOlder "3.5";
+   pname = "Twisted";
+-  version = "18.9.0";
++  version = "19.7.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "3796774aedbf5be581c68f98c79b565654876de6e9a01c6a95e3ec6cd4e4b4c3";
-+    sha256 = "0wnnrs36arvimrfgrlbpjw3nx7lppx43yvk2b380ivv69h52i6hl";
+     extension = "tar.bz2";
+-    sha256 = "294be2c6bf84ae776df2fc98e7af7d6537e1c5e60a46d33c3ce2a197677da395";
++    sha256 = "d5db93026568f60cacdc0615fcd21d46f694a6bfad0ef3ff53cde2b4bb85a39d";
    };
  
--  checkInputs = [ pytest pyopenssl trustme jedi pylint ];
-+  checkInputs = [ astor pytest pyopenssl trustme jedi pylint ];
-   # It appears that the build sandbox doesn't include /etc/services, and these tests try to use it.
-   checkPhase = ''
-     HOME="$(mktemp -d)" py.test -k 'not test_getnameinfo and not test_SocketType_resolve and not test_getprotobyname and not test_waitpid'
+   propagatedBuildInputs = [ zope_interface incremental automat constantly hyperlink pyhamcrest attrs setuptools ];
