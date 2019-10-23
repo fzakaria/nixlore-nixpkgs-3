@@ -1,12 +1,12 @@
 From: "bene1618" <bene1618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Repaired pythonModules.qscintilla-qt5
-Date: Wed, 23 Oct 2019 12:27:23 +0000
-Message-ID: <71641.rc338015914@nixpkgs.nixlore.dev>
-In-Reply-To: <71641.rc337886199@nixpkgs.nixlore.dev>
-References: <71641@nixpkgs.nixlore.dev> <71641.rc337886199@nixpkgs.nixlore.dev>
+Date: Wed, 23 Oct 2019 12:30:28 +0000
+Message-ID: <71641.rc338017272@nixpkgs.nixlore.dev>
+In-Reply-To: <71641.rc337888352@nixpkgs.nixlore.dev>
+References: <71641@nixpkgs.nixlore.dev> <71641.rc337888352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71641#discussion_r338015914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71641#discussion_r338017272
 X-GitHub-Login: bene1618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,5 +18,6 @@ Content-Transfer-Encoding: 8bit
 >      rm -rf "$out/nix-support"
 >      cd Python
 > +    sed -i configure.py \
+> +      -e "s/qmake = {'CONFIG': 'qscintilla2'}/qmake = {'CONFIG': 'qscintilla2', 'QT': 'widgets', 'QT': 'printsupport'}/"
 
-OK, I used `substituteInPlace` instead.
+Yes, you are right; changed this now. I had not looked at the .pro file to see if the script does what I supposed it does, otherwise I would have noticed :)
