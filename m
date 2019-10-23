@@ -1,25 +1,25 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/42] pythonPackages.azure-mgmt-keyvault: fix python3 namespace
-Date: Wed, 23 Oct 2019 10:11:09 +0000
-Message-ID: <71797.patch.a252d1a1f9d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/42] pythonPackages.azure-mgmt-loganalytics: fix python3 namespace
+Date: Wed, 23 Oct 2019 10:11:10 +0000
+Message-ID: <71797.patch.26c0b64a806b@nixpkgs.nixlore.dev>
 In-Reply-To: <71797@nixpkgs.nixlore.dev>
 References: <71797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71797/commits/a252d1a1f9d3cf42d804d26dcfafcf569c1769f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71797/commits/26c0b64a806bff0e4825d667db4161d4fb858cb8
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-mgmt-keyvault/default.nix       | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ .../python-modules/azure-mgmt-loganalytics/default.nix     | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-keyvault/default.nix b/pkgs/development/python-modules/azure-mgmt-keyvault/default.nix
-index 99cdfdf922b9..e3529bda8d2f 100644
---- a/pkgs/development/python-modules/azure-mgmt-keyvault/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-keyvault/default.nix
+diff --git a/pkgs/development/python-modules/azure-mgmt-loganalytics/default.nix b/pkgs/development/python-modules/azure-mgmt-loganalytics/default.nix
+index 6d844117c9f5..a5e2829a930a 100644
+--- a/pkgs/development/python-modules/azure-mgmt-loganalytics/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-loganalytics/default.nix
 @@ -1,6 +1,8 @@
  { lib
  , buildPythonPackage
@@ -41,11 +41,3 @@ index 99cdfdf922b9..e3529bda8d2f 100644
    # has no tests
    doCheck = false;
  
-@@ -31,6 +38,6 @@ buildPythonPackage rec {
-     description = "This is the Microsoft Azure Key Vault Management Client Library";
-     homepage = "https://github.com/Azure/azure-sdk-for-python";
-     license = licenses.mit;
--    maintainers = with maintainers; [ mwilsoninsight ];
-+    maintainers = with maintainers; [ jonringer mwilsoninsight ];
-   };
- }
