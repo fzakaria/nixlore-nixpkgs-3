@@ -1,70 +1,47 @@
-From: "Kaali" <Kaali@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pipenv: missing module virtualenv
-Date: Wed, 23 Oct 2019 06:05:50 +0000
-Message-ID: <71771@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [19.09] chromium: 77.0.3865.120 -> 78.0.3904.70
+Date: Wed, 23 Oct 2019 06:10:15 +0000
+Message-ID: <71772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71771
-X-GitHub-Login: Kaali
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71772
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-`pipenv sync` fails because it cannot find Python module `virtualenv`.
+Backport #71749 to 19.09
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. On nixpkgs commit 8dc9d5ab5f8befec91a0ca5cd8b1c28994744bc2
-2. Run `nix run nixpkgs.pipenv -c pipenv --python 3.7`
+###### Things done
 
-**Expected behavior**
-I expected `pipenv` to create a working Python virtual environment. Instead it fails with this output:
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
+Tested stable: YouTube, audio output, Octane 2.0, WebGL, Widevine all OK
+I've been using stable for many hours and haven't seen any regressions.
+
+Tested dev: GPU acceleration not OK; YouTube, audio output OK, Widevine FAIL (still need an updated patch for 79+)
+dev GPU problems:
 ```
-Creating a virtualenv for this project…
-Pipfile: /Users/kaali/tmp/Pipfile
-Using /nix/store/lqg58f3cnjrgwdhr70hwcf6b555iqnsf-python3-3.7.5/bin/python3 (3.7.5) to create virtualenv…
-⠋ Creating virtual environment...
-✘ Failed creating virtual environment 
-[pipenv.exceptions.VirtualenvCreationException]:   File "/nix/store/i9ibbrq01phpkj41fjbxgr97zphd6s6b-pipenv-2018.11.26/lib/python3.7/site-packages/pipenv/vendor/click/decorators.py", line 17, in new_func
-[pipenv.exceptions.VirtualenvCreationException]:       return f(get_current_context(), *args, **kwargs)
-[pipenv.exceptions.VirtualenvCreationException]:   File "/nix/store/i9ibbrq01phpkj41fjbxgr97zphd6s6b-pipenv-2018.11.26/lib/python3.7/site-packages/pipenv/cli/command.py", line 208, in cli
-[pipenv.exceptions.VirtualenvCreationException]:       clear=state.clear,
-[pipenv.exceptions.VirtualenvCreationException]:   File "/nix/store/i9ibbrq01phpkj41fjbxgr97zphd6s6b-pipenv-2018.11.26/lib/python3.7/site-packages/pipenv/core.py", line 574, in ensure_project
-[pipenv.exceptions.VirtualenvCreationException]:       pypi_mirror=pypi_mirror,
-[pipenv.exceptions.VirtualenvCreationException]:   File "/nix/store/i9ibbrq01phpkj41fjbxgr97zphd6s6b-pipenv-2018.11.26/lib/python3.7/site-packages/pipenv/core.py", line 506, in ensure_virtualenv
-[pipenv.exceptions.VirtualenvCreationException]:       python=python, site_packages=site_packages, pypi_mirror=pypi_mirror
-[pipenv.exceptions.VirtualenvCreationException]:   File "/nix/store/i9ibbrq01phpkj41fjbxgr97zphd6s6b-pipenv-2018.11.26/lib/python3.7/site-packages/pipenv/core.py", line 935, in do_create_virtualenv
-[pipenv.exceptions.VirtualenvCreationException]:       extra=[crayons.blue("{0}".format(c.err)),]
-[pipenv.exceptions.VirtualenvCreationException]: /nix/store/lqg58f3cnjrgwdhr70hwcf6b555iqnsf-python3-3.7.5/bin/python3.7: No module named virtualenv
-
-Failed to create virtual environment.
-
+[20799:20799:1023/052939.953409:ERROR:gl_implementation.cc(282)] Failed to load /nix/store/z7w4yqr1npwbdl0s7bfckg1myz97ph3i-chromium-unwrapped-79.0.3941.4-wv/libexec/chromium/libGLESv2.so: /nix/store/z7w4yqr1npwbdl0s7bfckg1myz97ph3i-chromium-unwrapped-79.0.3941.4-wv/libexec/chromium/libGLESv2.so: cannot open shared object file: No such file or directory
+[20799:20799:1023/052939.954535:ERROR:viz_main_impl.cc(180)] Exiting GPU process due to errors during initialization
+[20821:20821:1023/052940.129480:ERROR:gpu_channel_manager.cc(397)] ContextResult::kFatalFailure: Failed to create shared context for virtualization.
 ```
+###### Notify maintainers
 
-**Additional context**
-Likely related to #71656
-
-**Metadata**
-```
- - system: `"x86_64-darwin"`
- - host os: `Darwin 18.7.0, macOS 10.14.6`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.2.1`
- - channels(kaali): `"nixpkgs-19.09pre172680.92ec809473e"`
- - nixpkgs: `/Users/kaali/dev/nix/nixpkgs`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: `pipenv`
-# a list of nixos modules affected by the problem
-module:
-```
+cc @bendlas
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/71771
+GitHub: https://github.com/NixOS/nixpkgs/pull/71772
+base-commit: 8d8277e000917fbae55793470d5543c4fd469460
