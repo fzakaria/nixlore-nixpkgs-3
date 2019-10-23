@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Wed, 23 Oct 2019 09:34:15 +0000
-Message-ID: <71780.c545357823@nixpkgs.nixlore.dev>
-In-Reply-To: <71780@nixpkgs.nixlore.dev>
-References: <71780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.apsw: 3.22.0-r1 -> 3.29.0-r1 + sqlite fix
+Date: Wed, 23 Oct 2019 09:40:07 +0000
+Message-ID: <71711.c545360103@nixpkgs.nixlore.dev>
+In-Reply-To: <71711@nixpkgs.nixlore.dev>
+References: <71711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71780#issuecomment-545357823
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71711#issuecomment-545360103
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Forgive the offtopic comment, but just wanted to say :+1: THANK YOU @FRidh for your constant work tackling these staging->staging-next->master monsters (well, sometimes monsters)! That's all! Your efforts are appreciated! :heart:
+@jonringer: Oh, good catch. Well, then it's where it belongs now. Thanks :)
