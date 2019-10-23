@@ -1,26 +1,26 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/42] pythonPackages.azure-mgmt-monitor: fix python3 namespace
-Date: Wed, 23 Oct 2019 10:11:12 +0000
-Message-ID: <71797.patch.3789fc53970d@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/42] pythonPackages.azure-mgmt-msi: fix python3 namespace
+Date: Wed, 23 Oct 2019 10:11:13 +0000
+Message-ID: <71797.patch.db0e383f86b8@nixpkgs.nixlore.dev>
 In-Reply-To: <71797@nixpkgs.nixlore.dev>
 References: <71797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71797/commits/3789fc53970d7e739deec4a5e1ae5ef9ffe1b699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71797/commits/db0e383f86b83d3c595aec472d876d494456285b
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-mgmt-monitor/default.nix         | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/azure-mgmt-msi/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-monitor/default.nix b/pkgs/development/python-modules/azure-mgmt-monitor/default.nix
-index b9a8b3c0158e..23e6bcf8cb4f 100644
---- a/pkgs/development/python-modules/azure-mgmt-monitor/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-monitor/default.nix
-@@ -1,11 +1,12 @@
+diff --git a/pkgs/development/python-modules/azure-mgmt-msi/default.nix b/pkgs/development/python-modules/azure-mgmt-msi/default.nix
+index 9b1d0bf5a2b2..87e70c2fdcc9 100644
+--- a/pkgs/development/python-modules/azure-mgmt-msi/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-msi/default.nix
+@@ -1,6 +1,8 @@
  { lib
  , buildPythonPackage
  , fetchPypi
@@ -29,12 +29,7 @@ index b9a8b3c0158e..23e6bcf8cb4f 100644
  , msrest
  , msrestazure
  , azure-common
- , azure-mgmt-nspkg
--, isPy3k
- }:
- 
- buildPythonPackage rec {
-@@ -26,6 +27,11 @@ buildPythonPackage rec {
+@@ -24,6 +26,11 @@ buildPythonPackage rec {
      azure-mgmt-nspkg
    ];
  
