@@ -1,24 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bazel: 1.0 -> 1.1
-Date: Wed, 23 Oct 2019 09:54:42 +0000
-Message-ID: <71612.c545365625@nixpkgs.nixlore.dev>
-In-Reply-To: <71612@nixpkgs.nixlore.dev>
-References: <71612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [19.09] firefox 70 (staging)
+Date: Wed, 23 Oct 2019 09:56:33 +0000
+Message-ID: <71714.c545366352@nixpkgs.nixlore.dev>
+In-Reply-To: <71714@nixpkgs.nixlore.dev>
+References: <71714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71612#issuecomment-545365625
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71714#issuecomment-545366352
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let’s see what it says when we only run that one.
-
-@GrahamcOfBorg build bazel.tests.shebang
-
-Btw, we have a million of these warnings:
-```
-/nix/store/rlwl76pcfzh9pmjx0mynpdb2spm49qmj-bash-4.4-p23/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.ISO-8859-1): No such file or directory
-```
-
-Maybe we should add the locale archive. But I wonder why ISO-8859-1 anyway. Maybe that’s a bug.
+If firefox moves this fast with its dependencies, then I see no way for us to build **the latest firefox on stable** from source using our Nixpkgs packages, without indeed using bundled/vendored/firefox-specific versions of packages. It's good then that they have ESR versions...
