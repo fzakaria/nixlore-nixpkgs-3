@@ -1,75 +1,53 @@
 From: "Martin Puppe" <dev@mpuppe.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] qtkeychain: correctly define buildInputs
-Date: Wed, 23 Oct 2019 23:26:25 +0000
-Message-ID: <71874.patch.143844e5128d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] owncloud-client: integrate with GNOME keyring
+Date: Wed, 23 Oct 2019 23:26:26 +0000
+Message-ID: <71874.patch.33bfba63db73@nixpkgs.nixlore.dev>
 In-Reply-To: <71874@nixpkgs.nixlore.dev>
 References: <71874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71874/commits/143844e5128d034b43396af244bf7e986fb03f70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71874/commits/33bfba63db73f3dbf34b30119d421ff046f93e37
 X-GitHub-Login: puppe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because of a small mistake in the use of lib.lists.optional [^1],
-libsecret was not being used during the build of qtkeychain. This commit
-fixes that mistake. But since including libsecret apparently breaks some
-packages, this commit makes the inclusion of libsecret optional via the
-withLibsecret option, which defaults to false. Therefore, this change
-should be free of any consequences.
+This change enables integration with the GNOME keyring. See commit
+c6913213ebe7f584e7398e0f245905e00a1c1e41 [^1] and the current derivation
+of nextcloud-client [^2] for comparison.
 
-Note that this commit also changes one occurrence of lib.lists.optional
-that is used for Darwin-specific buildInputs. I have tested (with
-nix-review) whether this breaks anything on macOS. Everything seems to
-be fine. The output of nix-review has been: “Nothing changed."
-
-[^1]: lib.lists.optional wraps its input in a list. Therefore, the argument to
-this function should usually not be a list because then the result is a
-nested list, which is, in most cases, not the desired output.
-lib.lists.optionals — note the ’s’ at the end — on the other hand does
-not wrap its input in a list.
+[^1]: https://github.com/puppe/nixpkgs/commit/c6913213ebe7f584e7398e0f245905e00a1c1e41
+[^2]: https://github.com/NixOS/nixpkgs/blob/8825940cec53cdd300186110acb6a51895ecd4f9/pkgs/applications/networking/nextcloud-client/default.nix
 ---
- pkgs/development/libraries/qtkeychain/default.nix | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ .../networking/owncloud-client/default.nix         | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/qtkeychain/default.nix b/pkgs/development/libraries/qtkeychain/default.nix
-index 3de84d859111..0a1807d1422c 100644
---- a/pkgs/development/libraries/qtkeychain/default.nix
-+++ b/pkgs/development/libraries/qtkeychain/default.nix
-@@ -1,9 +1,11 @@
- { stdenv, fetchFromGitHub, cmake, pkgconfig, qt4 ? null
- , withQt5 ? false, qtbase ? null, qttools ? null
- , darwin ? null
--, libsecret
-+, withLibsecret ? false, libsecret
- }:
- 
-+let useLibsecret = !stdenv.isDarwin && withLibsecret; in
+diff --git a/pkgs/applications/networking/owncloud-client/default.nix b/pkgs/applications/networking/owncloud-client/default.nix
+index c674956066ac..8e3fd7247299 100644
+--- a/pkgs/applications/networking/owncloud-client/default.nix
++++ b/pkgs/applications/networking/owncloud-client/default.nix
+@@ -1,4 +1,10 @@
+-{ stdenv, fetchurl, mkDerivation, cmake, pkgconfig, qtbase, qtwebkit, qtkeychain, sqlite }:
++{ stdenv, fetchurl, mkDerivation, cmake, libsecret, pkgconfig, qtbase, qtwebkit, qtkeychain, sqlite }:
 +
- assert withQt5 -> qtbase != null;
- assert withQt5 -> qttools != null;
- assert stdenv.isDarwin -> darwin != null;
-@@ -21,15 +23,18 @@ stdenv.mkDerivation rec {
++let
++  qtkeychainWithLibsecret = qtkeychain.override {
++    withLibsecret = true;
++  };
++in
  
-   patches = if withQt5 then null else [ ./0001-Fixes-build-with-Qt4.patch ];
+ mkDerivation rec {
+   pname = "owncloud-client";
+@@ -10,7 +16,11 @@ mkDerivation rec {
+   };
  
--  cmakeFlags = [ "-DQT_TRANSLATIONS_DIR=share/qt/translations" ];
-+  cmakeFlags = [
-+    "-DQT_TRANSLATIONS_DIR=share/qt/translations"
-+    ("-DLIBSECRET_SUPPORT=" + (if useLibsecret then "ON" else "OFF"))
+   nativeBuildInputs = [ pkgconfig cmake ];
+-  buildInputs = [ qtbase qtwebkit qtkeychain sqlite ];
++  buildInputs = [ qtbase qtwebkit qtkeychainWithLibsecret sqlite ];
++
++  qtWrapperArgs = [
++    "--prefix LD_LIBRARY_PATH : ${stdenv.lib.makeLibraryPath [ libsecret ]}"
 +  ];
  
-   nativeBuildInputs = [ cmake ]
--    ++ stdenv.lib.optional (!stdenv.isDarwin) [ pkgconfig ] # for finding libsecret
-+    ++ stdenv.lib.optionals useLibsecret [ pkgconfig ] # for finding libsecret
-   ;
- 
--  buildInputs = stdenv.lib.optional (!stdenv.isDarwin) [ libsecret ]
-+  buildInputs = stdenv.lib.optionals useLibsecret [ libsecret ]
-     ++ (if withQt5 then [ qtbase qttools ] else [ qt4 ])
--    ++ stdenv.lib.optional stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
-+    ++ stdenv.lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
-       CoreFoundation Security
-     ])
-   ;
+   cmakeFlags = [
+     "-UCMAKE_INSTALL_LIBDIR"
