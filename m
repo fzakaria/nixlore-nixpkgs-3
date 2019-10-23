@@ -1,51 +1,37 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "ruuda" <ruuda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] victor-mono: 1.2.5 -> 1.2.7
-Date: Wed, 23 Oct 2019 17:03:03 +0000
-Message-ID: <71834.patch.94794dae5bd4@nixpkgs.nixlore.dev>
-In-Reply-To: <71834@nixpkgs.nixlore.dev>
-References: <71834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] libressl_3_0: 3.0.1 -> 3.0.2
+Date: Wed, 23 Oct 2019 17:11:09 +0000
+Message-ID: <71835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71834/commits/94794dae5bd44425ff663e6214453369041df148
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71835
+X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/rubjo/victor-mono/releases/tag/v1.2.7
-https://github.com/rubjo/victor-mono/releases/tag/v1.2.6
----
- pkgs/data/fonts/victor-mono/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/data/fonts/victor-mono/default.nix b/pkgs/data/fonts/victor-mono/default.nix
-index e886ad7578e3..74f851d77b53 100644
---- a/pkgs/data/fonts/victor-mono/default.nix
-+++ b/pkgs/data/fonts/victor-mono/default.nix
-@@ -2,7 +2,7 @@
- 
- let
-   pname = "victor-mono";
--  version = "1.2.5";
-+  version = "1.2.7";
- in fetchFromGitHub rec {
-   name = "${pname}-${version}";
- 
-@@ -18,7 +18,7 @@ in fetchFromGitHub rec {
-   # Both methods produce the same file, but this way
-   # we can safely reason about what version it is.
-   postFetch = ''
--    tar xvf $downloadedFile --strip-components=2 ${name}/public/VictorMonoAll.zip
-+    tar xvf $downloadedFile --strip-components=2 ${pname}-${version}/public/VictorMonoAll.zip
- 
-     mkdir -p $out/share/fonts/{true,open}type/${pname}
- 
-@@ -26,7 +26,7 @@ in fetchFromGitHub rec {
-     unzip -j VictorMonoAll.zip \*.otf -d $out/share/fonts/opentype/${pname}
-   '';
- 
--  sha256 = "0dj5h45qk6abggj6mgm19sb0a7q0v4x41f2zds1ab79yd22gbjns";
-+  sha256 = "0x4ydp11ry94wkkspnmy1xpzqq3m45xg60z1hq4ll9gmlccaknj0";
- 
-   meta = with lib; {
-     description = "Free programming font with cursive italics and ligatures";
+LibreSSL 3.0.2 has been released upstream. [Changelog](https://ftp.openbsd.org/pub/OpenBSD/LibreSSL/libressl-3.0.2-relnotes.txt).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @thoughtpolice @fpletz
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71835
+base-commit: e9ca44e9c3a137be65b6c28dc9854f1c21e21bc9
