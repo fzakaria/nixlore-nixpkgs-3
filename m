@@ -1,34 +1,33 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] khal: fix build, help find sphinxcontrib_newsfeed
-Date: Wed, 23 Oct 2019 17:11:58 +0000
-Message-ID: <71836.patch.2c50765a6666@nixpkgs.nixlore.dev>
-In-Reply-To: <71836@nixpkgs.nixlore.dev>
-References: <71836@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] inter: 3.10 -> 3.11
+Date: Wed, 23 Oct 2019 17:12:48 +0000
+Message-ID: <71837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71836/commits/2c50765a66665162743933057dedebac79176d8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71837
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This isn't pretty but seems to do the job, improvements very welcome :)
+###### Motivation for this change
 
-An alternative approach (untested) would be buiding man pages separately
-and linking them into a unified result. FWIW.
+Bump! :)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/applications/misc/khal/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/applications/misc/khal/default.nix b/pkgs/applications/misc/khal/default.nix
-index 6aa94b2fecb8..756c8e259718 100644
---- a/pkgs/applications/misc/khal/default.nix
-+++ b/pkgs/applications/misc/khal/default.nix
-@@ -42,6 +42,7 @@ with python3.pkgs; buildPythonApplication rec {
-     install -D misc/__khal $out/share/zsh/site-functions/__khal
- 
-     # man page
-+    PATH="${python3.withPackages (ps: with ps; [ sphinx sphinxcontrib_newsfeed ])}/bin:$PATH" \
-     make -C doc man
-     install -Dm755 doc/build/man/khal.1 -t $out/share/man/man1
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/71837
+base-commit: e9ca44e9c3a137be65b6c28dc9854f1c21e21bc9
