@@ -1,32 +1,15 @@
-From: "Marek Mahut" <marek.mahut@gmail.com>
+From: "Taneb" <Taneb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qsampler: using mkDerivation
-Date: Wed, 23 Oct 2019 21:11:14 +0000
-Message-ID: <71863.patch.89a4607ac590@nixpkgs.nixlore.dev>
-In-Reply-To: <71863@nixpkgs.nixlore.dev>
-References: <71863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] q-text-as-data: 1.7.1 -> 1.7.4
+Date: Wed, 23 Oct 2019 21:13:40 +0000
+Message-ID: <71857.c545638911@nixpkgs.nixlore.dev>
+In-Reply-To: <71857@nixpkgs.nixlore.dev>
+References: <71857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71863/commits/89a4607ac590acad0a6cc0a206aaddd0754adf64
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71857#issuecomment-545638911
+X-GitHub-Login: Taneb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/qsampler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/audio/qsampler/default.nix b/pkgs/applications/audio/qsampler/default.nix
-index c1feebf626b6..69cc5e6e89f2 100644
---- a/pkgs/applications/audio/qsampler/default.nix
-+++ b/pkgs/applications/audio/qsampler/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchurl, autoconf, automake, libtool, pkgconfig, qttools
--, liblscp, libgig, qtbase }:
-+, liblscp, libgig, qtbase, mkDerivation }:
- 
--stdenv.mkDerivation rec {
-+mkDerivation rec {
-   pname = "qsampler";
-   version = "0.6.0";
- 
+I have confirmed this works.
