@@ -1,35 +1,35 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/42] pythonPackages.azure-mgmt-relay: fix python3 namespace
-Date: Wed, 23 Oct 2019 10:11:14 +0000
-Message-ID: <71797.patch.d338da3d0fd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/42] pythonPackages.azure-mgmt-servicefabric: fix python3 namespace
+Date: Wed, 23 Oct 2019 10:11:15 +0000
+Message-ID: <71797.patch.b3b46bc53745@nixpkgs.nixlore.dev>
 In-Reply-To: <71797@nixpkgs.nixlore.dev>
 References: <71797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71797/commits/d338da3d0fd88a611b85778dec73247c7ee24758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71797/commits/b3b46bc5374565fe9f53b01643ca135283081ab0
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-mgmt-relay/default.nix            | 7 +++++++
+ .../python-modules/azure-mgmt-servicefabric/default.nix    | 7 +++++++
  1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-relay/default.nix b/pkgs/development/python-modules/azure-mgmt-relay/default.nix
-index 718cd9854437..5046bf8740fd 100644
---- a/pkgs/development/python-modules/azure-mgmt-relay/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-relay/default.nix
+diff --git a/pkgs/development/python-modules/azure-mgmt-servicefabric/default.nix b/pkgs/development/python-modules/azure-mgmt-servicefabric/default.nix
+index a80c97ea377f..9c849829a127 100644
+--- a/pkgs/development/python-modules/azure-mgmt-servicefabric/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-servicefabric/default.nix
 @@ -1,6 +1,8 @@
  { lib
  , buildPythonPackage
  , fetchPypi
 +, python
 +, isPy3k
+ , msrest
  , msrestazure
  , azure-common
- , azure-mgmt-nspkg
-@@ -22,6 +24,11 @@ buildPythonPackage rec {
+@@ -24,6 +26,11 @@ buildPythonPackage rec {
      azure-mgmt-nspkg
    ];
  
