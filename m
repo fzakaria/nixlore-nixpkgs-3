@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "dingxiangfei2009" <dingxiangfei2009@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs-13_x: init at 13.0.0
-Date: Wed, 23 Oct 2019 12:52:24 +0000
-Message-ID: <71799.c545428575@nixpkgs.nixlore.dev>
-In-Reply-To: <71799@nixpkgs.nixlore.dev>
-References: <71799@nixpkgs.nixlore.dev>
+Subject: Re: pkgs.i686Linux.openssl_1_0_2 does not build
+Date: Wed, 23 Oct 2019 12:55:11 +0000
+Message-ID: <71786.c545429653@nixpkgs.nixlore.dev>
+In-Reply-To: <71786@nixpkgs.nixlore.dev>
+References: <71786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71799#issuecomment-545428575
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71786#issuecomment-545429653
+X-GitHub-Login: dingxiangfei2009
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build nodejs-12_x
+Thanks for catching the error! Many apologies for not testing this derivation.
+
+Currently I cannot fix this issue, as the upstream `musl` builds are failing fast at this moment. Packages like `gmp` are failing which prevents me from working on this problem.
