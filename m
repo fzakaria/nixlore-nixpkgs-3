@@ -1,15 +1,15 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "oneingan" <oneingan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 75: python-2.7.16: 1 advisory
-Date: Tue, 22 Oct 2019 17:36:39 +0000
-Message-ID: <68582.c545072596@nixpkgs.nixlore.dev>
-In-Reply-To: <68582@nixpkgs.nixlore.dev>
-References: <68582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] decred: 1.1.2 -> 1.5.0
+Date: Wed, 23 Oct 2019 14:01:29 +0000
+Message-ID: <68798.c545458777@nixpkgs.nixlore.dev>
+In-Reply-To: <68798@nixpkgs.nixlore.dev>
+References: <68798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68582#issuecomment-545072596
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68798#issuecomment-545458777
+X-GitHub-Login: oneingan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Addressed in https://github.com/NixOS/nixpkgs/commit/5b55013aa274c14df01982e4ed3e8c3c3581c744, currently on staging.
+do you need something to merge?
