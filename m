@@ -1,74 +1,19 @@
-From: "talyz" <kim.lindberger@gmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab: Get rid of most 'already initialized constant'-warnings
-Date: Wed, 23 Oct 2019 14:01:10 +0000
-Message-ID: <71816.patch.3e297373f68a@nixpkgs.nixlore.dev>
-In-Reply-To: <71816@nixpkgs.nixlore.dev>
-References: <71816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bazel: 1.0 -> 1.1
+Date: Wed, 23 Oct 2019 14:15:28 +0000
+Message-ID: <71612.c545465222@nixpkgs.nixlore.dev>
+In-Reply-To: <71612@nixpkgs.nixlore.dev>
+References: <71612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71816/commits/3e297373f68aee78f52bc8b8477fe69561b68e62
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71612#issuecomment-545465222
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On start, unicorn, sidekiq and other parts running ruby code emits
-quite a few warnings similar to
+@uri-canva I'm not sure if `hydra` is building `bazel.tests`, but https://github.com/NixOS/nixpkgs/issues/70994 was opened because it already was failing on master (according to ofborg's CI).
 
-/var/gitlab/state/config/application.rb:202: warning: already initialized constant Gitlab::Application::LOOSE_EE_APP_ASSETS
-/nix/store/ysb0lgbzxp7a9y4yl8d4f9wrrzy9kafc-gitlab-ee-12.3.5/share/gitlab/config/application.rb:202: warning: previous definition of LOOSE_EE_APP_ASSETS was here
-/var/gitlab/state/lib/gitlab.rb:38: warning: already initialized constant Gitlab::COM_URL
-/nix/store/ysb0lgbzxp7a9y4yl8d4f9wrrzy9kafc-gitlab-ee-12.3.5/share/gitlab/lib/gitlab.rb:38: warning: previous definition of COM_URL was here
+It might be this PR introduces another breakage on top of the existing one, since tests were already broken on macos, I don't think we should block other bazel PRs if tests on `x86_64-linux` and `aarch64-linux` still pass.
 
-This seems to be caused by the same ruby files being evaluated
-multiple times due to the paths being different - sometimes they're
-loaded using the direct path and sometimes through a symlink, due to
-our split between config and package data. To fix this, we make sure
-that the offending files in the state directory always reference the
-store path, regardless of that being the real file or a symlink.
-
-(cherry picked from commit ed4a09c6f362bdbb1a25d16078dde7580c933663)
----
- nixos/modules/services/misc/gitlab.nix                  | 1 -
- pkgs/applications/version-management/gitlab/default.nix | 9 ++++++++-
- 2 files changed, 8 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-index e95e49aac996..9314a37fb965 100644
---- a/nixos/modules/services/misc/gitlab.nix
-+++ b/nixos/modules/services/misc/gitlab.nix
-@@ -668,7 +668,6 @@ in {
-       "d ${gitlabConfig.production.shared.path}/artifacts 0750 ${cfg.user} ${cfg.group} -"
-       "d ${gitlabConfig.production.shared.path}/lfs-objects 0750 ${cfg.user} ${cfg.group} -"
-       "d ${gitlabConfig.production.shared.path}/pages 0750 ${cfg.user} ${cfg.group} -"
--      "L+ ${cfg.statePath}/lib - - - - ${cfg.packages.gitlab}/share/gitlab/lib"
-       "L+ /run/gitlab/config - - - - ${cfg.statePath}/config"
-       "L+ /run/gitlab/log - - - - ${cfg.statePath}/log"
-       "L+ /run/gitlab/tmp - - - - ${cfg.statePath}/tmp"
-diff --git a/pkgs/applications/version-management/gitlab/default.nix b/pkgs/applications/version-management/gitlab/default.nix
-index 99b408bcef32..e6ed0ef53a22 100644
---- a/pkgs/applications/version-management/gitlab/default.nix
-+++ b/pkgs/applications/version-management/gitlab/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, lib, fetchurl, fetchFromGitLab, bundlerEnv
- , ruby, tzdata, git, nettools, nixosTests, nodejs
- , gitlabEnterprise ? false, callPackage, yarn
--, yarn2nix-moretea
-+, yarn2nix-moretea, replace
- }:
- 
- let
-@@ -118,6 +118,13 @@ stdenv.mkDerivation {
- 
-     sed -i '/ask_to_continue/d' lib/tasks/gitlab/two_factor.rake
-     sed -ri -e '/log_level/a config.logger = Logger.new(STDERR)' config/environments/production.rb
-+
-+    # Always require lib-files and application.rb through their store
-+    # path, not their relative state directory path. This gets rid of
-+    # warnings and means we don't have to link back to lib from the
-+    # state directory.
-+    ${replace}/bin/replace-literal -f -r -e '../lib' "$out/share/gitlab/lib" config
-+    ${replace}/bin/replace-literal -f -r -e "require_relative 'application'" "require_relative '$out/share/gitlab/config/application'" config
-   '';
- 
-   buildPhase = ''
+Of course, https://github.com/NixOS/nixpkgs/issues/70994 should be fixed, but at least @Profpatsch and I don't have a MacOS around to interactively debug this - if you could fine some time to dig into it, that would be very much appreciated.
