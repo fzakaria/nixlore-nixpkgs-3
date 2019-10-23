@@ -1,49 +1,53 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/42] python3Packages.vsts-cd-manager: init at 1.0.2
-Date: Wed, 23 Oct 2019 10:10:55 +0000
-Message-ID: <71797.patch.51cdc87024b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/42] pythonPackages.javaproperties: init at 0.5.2
+Date: Wed, 23 Oct 2019 10:10:56 +0000
+Message-ID: <71797.patch.72ca7733f4e0@nixpkgs.nixlore.dev>
 In-Reply-To: <71797@nixpkgs.nixlore.dev>
 References: <71797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71797/commits/51cdc87024b0b9daa498e65907a85bdef6b52504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71797/commits/72ca7733f4e01a3da6c3b8b1e7aa6d4267468a12
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../vsts-cd-manager/default.nix               | 28 +++++++++++++++++++
+ .../python-modules/javaproperties/default.nix | 32 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/vsts-cd-manager/default.nix
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/javaproperties/default.nix
 
-diff --git a/pkgs/development/python-modules/vsts-cd-manager/default.nix b/pkgs/development/python-modules/vsts-cd-manager/default.nix
+diff --git a/pkgs/development/python-modules/javaproperties/default.nix b/pkgs/development/python-modules/javaproperties/default.nix
 new file mode 100644
-index 000000000000..5946fec05b75
+index 000000000000..a03aa9ec18bb
 --- /dev/null
-+++ b/pkgs/development/python-modules/vsts-cd-manager/default.nix
-@@ -0,0 +1,28 @@
-+{ lib, buildPythonPackage, fetchPypi, isPy27
-+, msrest
-+, mock
++++ b/pkgs/development/python-modules/javaproperties/default.nix
+@@ -0,0 +1,32 @@
++{ lib, buildPythonPackage, fetchFromGitHub
++, six
++, pytest
++, dateutil
 +}:
 +
 +buildPythonPackage rec {
-+  version = "1.0.2";
-+  pname = "vsts-cd-manager";
++  version = "0.5.2";
++  pname = "javaproperties";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0ys4hrmjbxl4qr26qr3dhhs27yfwn1635vwjdqh1qgjmrmcr1c0b";
++  src = fetchFromGitHub {
++    owner = "jwodder";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "14hrp94cjj44yldf3k71wbq88cmlf01dfadi53gcirnsa56ddz5d";
 +  };
 +
-+  propagatedBuildInputs = [ msrest mock ];
++  propagatedBuildInputs = [ six ];
 +
-+  # no tests included
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "vsts_cd_manager" ];
++  checkInputs = [ dateutil pytest ];
++  checkPhase = ''
++    rm tox.ini
++    pytest -k 'not dumps and not time' --ignore=test/test_propclass.py
++  '';
 +
 +  meta = with lib; {
 +    description = "Microsoft Azure API Management Client Library for Python";
@@ -53,15 +57,15 @@ index 000000000000..5946fec05b75
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c939fc9cea1b..76f7b5522850 100644
+index 76f7b5522850..95cd54ad72da 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5286,6 +5286,8 @@ in {
+@@ -6192,6 +6192,8 @@ in {
  
-   vsts = callPackage ../development/python-modules/vsts { };
+   jaraco_stream = callPackage ../development/python-modules/jaraco_stream { };
  
-+  vsts-cd-manager = callPackage ../development/python-modules/vsts-cd-manager { };
++  javaproperties = callPackage ../development/python-modules/javaproperties { };
 +
-   python-vlc = callPackage ../development/python-modules/python-vlc { };
+   tempora= callPackage ../development/python-modules/tempora { };
  
-   weasyprint = callPackage ../development/python-modules/weasyprint { };
+   hypchat = callPackage ../development/python-modules/hypchat { };
