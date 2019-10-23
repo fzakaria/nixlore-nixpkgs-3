@@ -1,39 +1,46 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] pythonPackages.multidict: disable tests for 3.8
-Date: Wed, 23 Oct 2019 07:40:32 +0000
-Message-ID: <71780.patch.8a37580fc7ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] pythonPackages.arpeggio: fix build
+Date: Wed, 23 Oct 2019 07:40:33 +0000
+Message-ID: <71780.patch.a6604df8fdef@nixpkgs.nixlore.dev>
 In-Reply-To: <71780@nixpkgs.nixlore.dev>
 References: <71780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71780/commits/8a37580fc7ce51bc376f68ea39dda99594e69f49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71780/commits/a6604df8fdef36aec085bf4351001577904d7f9c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/multidict/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/arpeggio/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/python-modules/multidict/default.nix b/pkgs/development/python-modules/multidict/default.nix
-index 76a494230066..1539592dc6be 100644
---- a/pkgs/development/python-modules/multidict/default.nix
-+++ b/pkgs/development/python-modules/multidict/default.nix
-@@ -3,6 +3,7 @@
+diff --git a/pkgs/development/python-modules/arpeggio/default.nix b/pkgs/development/python-modules/arpeggio/default.nix
+index 65cbd577e35f..42d1ce0a219a 100644
+--- a/pkgs/development/python-modules/arpeggio/default.nix
++++ b/pkgs/development/python-modules/arpeggio/default.nix
+@@ -2,6 +2,8 @@
  , buildPythonPackage
- , pytest, pytestrunner, pytestcov
- , isPy3k
-+, isPy38
+ , fetchPypi
+ , glibcLocales
++, pytestrunner
++, pytestCheckHook
  }:
  
  buildPythonPackage rec {
-@@ -17,6 +18,8 @@ buildPythonPackage rec {
-   checkInputs = [ pytest pytestrunner pytestcov ];
+@@ -17,6 +19,14 @@ buildPythonPackage rec {
+   LC_ALL = "en_US.UTF-8";
+   buildInputs = [ glibcLocales ];
  
-   disabled = !isPy3k;
-+  # pickle files needed for 3.8 https://github.com/aio-libs/multidict/pull/363
-+  doCheck = !isPy38;
- 
-   meta = with lib; {
-     description = "Multidict implementation";
++  nativeBuildInputs = [ pytestrunner ];
++
++  checkInputs = [ pytestCheckHook ];
++
++  disabledTests = [ "test_examples" "test_issue_22" ];
++
++  dontUseSetuptoolsCheck = true;
++
+   meta = {
+     description = "Packrat parser interpreter";
+     license = lib.licenses.mit;
