@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgmetrics: 1.7.0 -> 1.7.1
-Date: Wed, 23 Oct 2019 10:41:02 +0000
-Message-ID: <71739.merged.1571827262@nixpkgs.nixlore.dev>
-In-Reply-To: <71739@nixpkgs.nixlore.dev>
-References: <71739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/42] azure-cli: init at 2.0.76
+Date: Wed, 23 Oct 2019 10:44:21 +0000
+Message-ID: <71797.rc337975038@nixpkgs.nixlore.dev>
+In-Reply-To: <71797.patch.bd3cc3f031c9@nixpkgs.nixlore.dev>
+References: <71797@nixpkgs.nixlore.dev> <71797.patch.bd3cc3f031c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71739
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71797#discussion_r337975038
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4506c061468165209cb68cd4d38ad8e4ac9eb10.
+> diff --git a/pkgs/development/python-modules/secure/default.nix b/pkgs/development/python-modules/secure/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    sha256 = "1nbxwi0zccrha6js14ibd596kdi1wpqr7jgs442mqclw4b3f77q5";
+> +  };
+> +
+> +  propagatedBuildInputs = [ maya requests ];
+> +
+> +  # no tests in release
+> +  checkPhase =  ''
+> +    python -c 'import secure'
+
+pythonImportsCheck
