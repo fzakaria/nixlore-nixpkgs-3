@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] [cpan2nix] perlPackages.CarpClan: 6.07 -> 6.08
-Date: Wed, 23 Oct 2019 07:41:56 +0000
-Message-ID: <71780.patch.2d3ff88f06ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] [cpan2nix] perlPackages.CompressRawBzip2: 2.086 -> 2.087
+Date: Wed, 23 Oct 2019 07:41:57 +0000
+Message-ID: <71780.patch.93d10f2475a1@nixpkgs.nixlore.dev>
 In-Reply-To: <71780@nixpkgs.nixlore.dev>
 References: <71780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71780/commits/2d3ff88f06ef7fb8de572cdcb828c88c4b06f599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71780/commits/93d10f2475a187033dbfa60b5625f3d30a445a87
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 191ad8ecf19e..a08b9d868a18 100644
+index a08b9d868a18..0dde1a474f51 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -1331,10 +1331,10 @@ let
+@@ -2719,10 +2719,10 @@ let
  
-   CarpClan = buildPerlPackage {
-     pname = "Carp-Clan";
--    version = "6.07";
-+    version = "6.08";
+   CompressRawBzip2 = buildPerlPackage {
+     pname = "Compress-Raw-Bzip2";
+-    version = "2.086";
++    version = "2.087";
      src = fetchurl {
--      url = mirror://cpan/authors/id/E/ET/ETHER/Carp-Clan-6.07.tar.gz;
--      sha256 = "0gaa4ygd9q8lp2fn5d9s7miiwxz92a2lqs7j6smwmifq6w3mc20a";
-+      url = mirror://cpan/authors/id/E/ET/ETHER/Carp-Clan-6.08.tar.gz;
-+      sha256 = "0237xx3rqa72sr4vdvws9r1m453h5f25bl85mdjmmk128kir4py7";
+-      url = mirror://cpan/authors/id/P/PM/PMQS/Compress-Raw-Bzip2-2.086.tar.gz;
+-      sha256 = "16gkm5m5hr8129h93r0liyyqffvh820wrlvxal8cn8bdcx59bls6";
++      url = mirror://cpan/authors/id/P/PM/PMQS/Compress-Raw-Bzip2-2.087.tar.gz;
++      sha256 = "1yqcy26dlcgy5gkl6rvvj60f83kgd99y8qylynibjx84vbyhvfvp";
      };
-     meta = {
-       description = "Report errors from perspective of caller of a \"clan\" of modules";
+ 
+     # Don't build a private copy of bzip2.
