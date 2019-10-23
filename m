@@ -1,36 +1,47 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] python: zope.i18n: 4.6.2 -> 4.7.0
-Date: Wed, 23 Oct 2019 07:40:55 +0000
-Message-ID: <71780.patch.3787c2d93102@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] pythonPackages.zope-deferredimport: disable tests
+Date: Wed, 23 Oct 2019 07:40:56 +0000
+Message-ID: <71780.patch.31acc6bacfd9@nixpkgs.nixlore.dev>
 In-Reply-To: <71780@nixpkgs.nixlore.dev>
 References: <71780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71780/commits/3787c2d931022508bd56484a009a31cd8dc630b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71780/commits/31acc6bacfd9bdd6f6ed0c29e3c7121fac03a341
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+relies on zope-testrunner. Import fails, likely because of how
+zope-testrunner functions.
 ---
- pkgs/development/python-modules/zope_i18n/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/zope-deferredimport/default.nix | 2 ++
+ pkgs/development/python-modules/zope_testrunner/default.nix     | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/zope_i18n/default.nix b/pkgs/development/python-modules/zope_i18n/default.nix
-index 3fb967099c20..81558a214461 100644
---- a/pkgs/development/python-modules/zope_i18n/default.nix
-+++ b/pkgs/development/python-modules/zope_i18n/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/python-modules/zope-deferredimport/default.nix b/pkgs/development/python-modules/zope-deferredimport/default.nix
+index f447d29f2804..26d8255c03b2 100644
+--- a/pkgs/development/python-modules/zope-deferredimport/default.nix
++++ b/pkgs/development/python-modules/zope-deferredimport/default.nix
+@@ -23,6 +23,8 @@ buildPythonPackage rec {
+     zope-testrunner --test-path=src []
+   '';
  
- buildPythonPackage rec {
-   pname = "zope.i18n";
--  version = "4.6.2";
-+  version = "4.7.0";
++  doCheck = false;
++
+   meta = with lib; {
+     description = "Allows you to perform imports names that will only be resolved when used in the code";
+     homepage = https://github.com/zopefoundation/zope.deferredimport;
+diff --git a/pkgs/development/python-modules/zope_testrunner/default.nix b/pkgs/development/python-modules/zope_testrunner/default.nix
+index ffb4878661b7..53b39577c39a 100644
+--- a/pkgs/development/python-modules/zope_testrunner/default.nix
++++ b/pkgs/development/python-modules/zope_testrunner/default.nix
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "229de41f751dae36b1ef9fa284bc548ef40169234bf0d2199e41581e16304621";
-+    sha256 = "9fcc1adb4e5f6188769ab36f6f40a59b567bb5eef91f714584e0dfd0891be5d0";
-   };
+   propagatedBuildInputs = [ zope_interface zope_exceptions zope_testing six ];
  
-   propagatedBuildInputs = [ pytz zope_component ];
+-  doCheck = !stdenv.isDarwin;
++  doCheck = false; # custom test modifies sys.path
+ 
+   meta = with stdenv.lib; {
+     description = "A flexible test runner with layer support";
