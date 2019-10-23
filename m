@@ -1,19 +1,29 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xserver: auto-enable preferred display managers for DE's
-Date: Wed, 23 Oct 2019 04:07:47 +0000
-Message-ID: <71515.c545256597@nixpkgs.nixlore.dev>
-In-Reply-To: <71515@nixpkgs.nixlore.dev>
-References: <71515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] simp_le: 0.9.0 -> 0.16.0
+Date: Wed, 23 Oct 2019 04:33:27 +0000
+Message-ID: <71291.rc337845624@nixpkgs.nixlore.dev>
+In-Reply-To: <71291.patch.0c0af28cd597@nixpkgs.nixlore.dev>
+References: <71291@nixpkgs.nixlore.dev> <71291.patch.0c0af28cd597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71515#issuecomment-545256597
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71291#discussion_r337845624
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe a solution would be an option like ...xserver.displayManager.activated = "lightdm"; because there can only be a single displayManager enabled anyway?
+> diff --git a/nixos/tests/common/letsencrypt/common.nix b/nixos/tests/common/letsencrypt/common.nix
+> @@ -1,12 +1,17 @@
+> [...]
+>      nodes.letsencrypt.config.networking.primaryIPAddress
+>    ];
+>  
+> +  security.pki.certificateFiles = [ letsencrypt-ca ];
+> +
+>    nixpkgs.overlays = lib.singleton (self: super: {
+> -    cacert = super.cacert.overrideDerivation (drv: {
+> +    cacert-le = super.cacert.overrideDerivation (drv: {
 
-Right, how about we introduce a `xserver.displayManager.default` pretty much the same as `desktopManager.default`. Not sure I didn't do this initially, it would be a lot simpler.
-This would also be a chance to improve another thing, you can actually enable multiple display managers, and it will fail with an error like `displayManager.job.execCmd` being defined multiple times.
-Definitely not user friendly.
+```suggestion
+    cacert-le = self.cacert.overrideDerivation (drv: {
+```
