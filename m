@@ -1,37 +1,70 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] monotoneViz, haxe: refactor out of ocamlPackages
-Date: Wed, 23 Oct 2019 16:20:01 +0000
-Message-ID: <71829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] monotoneViz: refactor out of ocamlPackages
+Date: Wed, 23 Oct 2019 16:20:02 +0000
+Message-ID: <71829.patch.063fc82719cc@nixpkgs.nixlore.dev>
+In-Reply-To: <71829@nixpkgs.nixlore.dev>
+References: <71829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71829/commits/063fc82719cc4cb1f4ad0bf0da3ef6aa0e74fadb
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-These programs are not OCaml libraries; and they only build with specific versions of OCaml. They do not belong to `ocamlPackages`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @7c6f434c (monotoneViz) @marcweber (haxe)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71829
-base-commit: 5d30102c6a20356194ec96ee893e101e57aee517
+ .../applications/version-management/monotone-viz/default.nix | 4 +++-
+ pkgs/top-level/all-packages.nix                              | 4 +++-
+ pkgs/top-level/ocaml-packages.nix                            | 5 -----
+ 3 files changed, 6 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/version-management/monotone-viz/default.nix b/pkgs/applications/version-management/monotone-viz/default.nix
+index bee1c82e11b6..c23feec6f436 100644
+--- a/pkgs/applications/version-management/monotone-viz/default.nix
++++ b/pkgs/applications/version-management/monotone-viz/default.nix
+@@ -1,4 +1,4 @@
+-{stdenv, fetchurl, ocaml, lablgtk, libgnomecanvas, camlp4, glib, pkgconfig, makeWrapper
++{ stdenv, fetchurl, ocamlPackages, gnome2, pkgconfig, makeWrapper
+ , libtool, libpng, yacc, expat, fontconfig, gd, pango, libjpeg, libwebp, xlibsWrapper, libXaw
+ }:
+ # We need an old version of Graphviz for format compatibility reasons.
+@@ -7,6 +7,8 @@ let graphviz_2_0 = import ./graphviz-2.0.nix {
+       inherit stdenv fetchurl pkgconfig xlibsWrapper libpng libjpeg expat libXaw
+         yacc libtool fontconfig pango gd libwebp;
+     }; in
++let inherit (gnome2) libgnomecanvas glib; in
++let inherit (ocamlPackages) ocaml lablgtk camlp4; in
+ stdenv.mkDerivation rec {
+   version = "1.0.2";
+   pname = "monotone-viz";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e66e829d5e92..8ee76d1605e2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19700,7 +19700,9 @@ in
+     lua = lua5;
+   };
+ 
+-  inherit (ocaml-ng.ocamlPackages_4_01_0) monotoneViz;
++  monotoneViz = callPackage ../applications/version-management/monotone-viz {
++    ocamlPackages = ocaml-ng.ocamlPackages_4_01_0;
++  };
+ 
+   moolticute = libsForQt5.callPackage ../applications/misc/moolticute { };
+ 
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index d463a4046498..6f889e8dffec 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1103,11 +1103,6 @@ let
+ 
+     google-drive-ocamlfuse = callPackage ../applications/networking/google-drive-ocamlfuse { };
+ 
+-
+-    monotoneViz = callPackage ../applications/version-management/monotone-viz {
+-      inherit (pkgs.gnome2) libgnomecanvas glib;
+-    };
+-
+     unison = callPackage ../applications/networking/sync/unison {
+       enableX11 = config.unison.enableX11 or true;
+     };
