@@ -1,15 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Kaali" <Kaali@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.twisted: disable for python2
-Date: Wed, 23 Oct 2019 06:28:06 +0000
-Message-ID: <71741.c545289254@nixpkgs.nixlore.dev>
-In-Reply-To: <71741@nixpkgs.nixlore.dev>
-References: <71741@nixpkgs.nixlore.dev>
+Subject: Re: pipenv: missing module virtualenv
+Date: Wed, 23 Oct 2019 06:41:23 +0000
+Message-ID: <71771.c545293281@nixpkgs.nixlore.dev>
+In-Reply-To: <71771@nixpkgs.nixlore.dev>
+References: <71771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71741#issuecomment-545289254
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71771#issuecomment-545293281
+X-GitHub-Login: Kaali
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i guess, still very annoying to see it fail every time i review an upstream dependency
+Without really knowing what I'm doing, I fixed it on my computer by adding `virtualenv` to `PYTHONPATH`, while still keeping rest of the packages out of it as I guess was the intent of #71656 
+
+```diff
+diff --git a/pkgs/development/tools/pipenv/default.nix b/pkgs/development/tools/pipenv/default.nix
+index 1b4815a8687..d0b4e505f8a 100644
+--- a/pkgs/development/tools/pipenv/default.nix
++++ b/pkgs/development/tools/pipenv/default.nix
+@@ -34,6 +34,10 @@ buildPythonApplication rec {
+ 
+   doCheck = false;
+ 
++  postInstall = ''
++    wrapProgram $out/bin/pipenv --prefix PYTHONPATH : "$(toPythonPath ${virtualenv})"
++  '';
++
+   meta = with lib; {
+     description = "Python Development Workflow for Humans";
+     license = licenses.mit;
+```
