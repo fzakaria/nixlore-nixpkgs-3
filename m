@@ -1,31 +1,27 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [static] bintools: missing -lz
-Date: Wed, 23 Oct 2019 15:38:34 +0000
-Message-ID: <71813.c545504953@nixpkgs.nixlore.dev>
-In-Reply-To: <71813@nixpkgs.nixlore.dev>
-References: <71813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librsync: 2.1.0 -> 2.2.1
+Date: Wed, 23 Oct 2019 15:44:46 +0000
+Message-ID: <71676.r305996759@nixpkgs.nixlore.dev>
+In-Reply-To: <71676@nixpkgs.nixlore.dev>
+References: <71676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71813#issuecomment-545504953
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71676#pullrequestreview-305996759
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah I think something like this will fix it:
+Approved.
 
-```diff
-diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
-index b0f8ae503ea..ae5ad9b1d47 100644
---- a/pkgs/development/libraries/zlib/default.nix
-+++ b/pkgs/development/libraries/zlib/default.nix
-@@ -9,7 +9,7 @@
- # .static output is given as `buildInputs` to another package (#66461), because
- # the `.pc` file lists only the main output's lib dir.
- # If false, and if `{ static = true; }`, the .a stays in the main output.
--, splitStaticOutput ? static
-+, splitStaticOutput ? static && shared
- }:
- 
- assert splitStaticOutput -> static;
-```
+Result of `nix-review pr 71676` [1](https://github.com/Mic92/nix-review)
+
+  6 package were build:
+- burp
+  - deja-dup
+  - duplicity
+  - duply
+  - librsync
+  - rdiff-backup
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
