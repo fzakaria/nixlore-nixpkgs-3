@@ -1,28 +1,32 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python: import errors namespace packages since setuptools egg/wheel change
-Date: Wed, 23 Oct 2019 16:05:32 +0000
-Message-ID: <71826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.ssdeep: 3.3 -> 3.4
+Date: Wed, 23 Oct 2019 16:07:53 +0000
+Message-ID: <71823.r306013016@nixpkgs.nixlore.dev>
+In-Reply-To: <71823@nixpkgs.nixlore.dev>
+References: <71823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71826
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71823#pullrequestreview-306013016
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The way setuptools is installed was changed from egg to wheel in 90be4c2c7875c9487508d95b5c638d97e2903ada. This has caused import errors when importing namespace packages in case of Python 2.
+Approved.
 
-**History**
-1. `bootstrapped-pip` has `setuptools` installed from `wheel`.
-2. `setuptools` was installed as egg. `buildPythonPackage` would always add this `setuptools`. It *likely* was at the front of `PYTHONPATH` so they would receive the egg version.
-3. `buildPythonPackage` was reimplemented as setup hooks. `setuptools` was no longer included during runtime, so users had to add it. When they would add `setuptools` it would be in the front of `PYTHONPATH`, thus they would still receive the egg version.
-4. `setuptools` installation method was changed from egg to wheel in 90be4c2c7875c9487508d95b5c638d97e2903ada, causing regressions.
+`nix-review` passes on NixOS
+diff LGTM
+no regressions
 
-Relevant issues:
-- https://github.com/NixOS/nixpkgs/issues/71824: webtest
-- https://github.com/NixOS/nixpkgs/pull/71792: twisted
-- https://github.com/pypa/setuptools/issues/912: upstream setuptools / namespace packages issue
+```
+[3 built (1 failed), 1 copied (0.1 MiB), 0.0 MiB DL]
+error: build of '/nix/store/n0a81xiqxir0l5wl5f7pwa1hb8sbqzx2-env.drv' failed
+https://github.com/NixOS/nixpkgs/pull/71823
+1 package failed to build:
+python38Packages.ssdeep
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/71826
+2 package were build:
+python27Packages.ssdeep python37Packages.ssdeep
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
