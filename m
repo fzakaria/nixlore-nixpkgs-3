@@ -1,15 +1,23 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picard-tools: 2.20.8 -> 2.21.1
-Date: Wed, 23 Oct 2019 07:34:41 +0000
-Message-ID: <71748.merged.1571816081@nixpkgs.nixlore.dev>
-In-Reply-To: <71748@nixpkgs.nixlore.dev>
-References: <71748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Repaired pythonModules.qscintilla-qt5
+Date: Wed, 23 Oct 2019 07:35:56 +0000
+Message-ID: <71641.r305680344@nixpkgs.nixlore.dev>
+In-Reply-To: <71641@nixpkgs.nixlore.dev>
+References: <71641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71748
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71641#pullrequestreview-305680344
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8acb48b24b6b054ef8e18002436750817e409c3.
+Changes requested.
+
+Hi,
+
+Thanks for the PR.
+
+I have very limited internet connectivity this week, so I cannot properly test your PR (if no-one has done it then, I’ll surely do it next week).
+
+I have attached a few comments of what I can see before testing.
