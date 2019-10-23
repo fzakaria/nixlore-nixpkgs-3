@@ -1,40 +1,28 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.pyaxmlparser: 0.3.15 -> 0.3.21
-Date: Wed, 23 Oct 2019 15:59:59 +0000
-Message-ID: <71822.r306007763@nixpkgs.nixlore.dev>
-In-Reply-To: <71822@nixpkgs.nixlore.dev>
-References: <71822@nixpkgs.nixlore.dev>
+Subject: python: import errors namespace packages since setuptools egg/wheel change
+Date: Wed, 23 Oct 2019 16:05:32 +0000
+Message-ID: <71826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71822#pullrequestreview-306007763
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71826
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Describe the bug**
+The way setuptools is installed was changed from egg to wheel in 90be4c2c7875c9487508d95b5c638d97e2903ada. This has caused import errors when importing namespace packages in case of Python 2.
 
-`nix-review` passes on NixOS (unrelated python38 failures)
-```
-[3 built (2 failed), 11 copied (5.8 MiB), 3.0 MiB DL]
-error: build of '/nix/store/rgzrdlgc4bw3y8npn52w7yb7k58yzpyj-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/71822
-2 package failed to build:
-python38Packages.gplaycli python38Packages.pyaxmlparser
+**History**
+1. `bootstrapped-pip` has `setuptools` installed from `wheel`.
+2. `setuptools` was installed as egg. `buildPythonPackage` would always add this `setuptools`. It *likely* was at the front of `PYTHONPATH` so they would receive the egg version.
+3. `buildPythonPackage` was reimplemented as setup hooks. `setuptools` was no longer included during runtime, so users had to add it. When they would add `setuptools` it would be in the front of `PYTHONPATH`, thus they would still receive the egg version.
+4. `setuptools` installation method was changed from egg to wheel in 90be4c2c7875c9487508d95b5c638d97e2903ada, causing regressions.
 
-2 package were build:
-python37Packages.gplaycli python37Packages.pyaxmlparser
-```
-gplaycli should still be looked at though:
-```
-[nix-shell:/home/jon/.cache/nix-review/pr-71822]$ ./results/python37Packages.gplaycli/bin/gplaycli --help
-Traceback (most recent call last):
-  File "/nix/store/pbzr1yh0cxhm2rbiczkrx6h7jaj1sdb8-python3.7-gplaycli-3.25/bin/.gplaycli-wrapped", line 7, in <module>
-    from gplaycli.gplaycli import main
-  File "/nix/store/pbzr1yh0cxhm2rbiczkrx6h7jaj1sdb8-python3.7-gplaycli-3.25/lib/python3.7/site-packages/gplaycli/gplaycli.py", line 36, in <module>
-    from pkg_resources import get_distribution, DistributionNotFound
-ModuleNotFoundError: No module named 'pkg_resources'
-```
-but that's outside the scope of this PR, merging
+Relevant issues:
+- https://github.com/NixOS/nixpkgs/issues/71824: webtest
+- https://github.com/NixOS/nixpkgs/pull/71792: twisted
+- https://github.com/pypa/setuptools/issues/912: upstream setuptools / namespace packages issue
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/71826
