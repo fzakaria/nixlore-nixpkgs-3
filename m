@@ -1,39 +1,34 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] pythonPackages.webtest: disable for python2
-Date: Wed, 23 Oct 2019 07:41:15 +0000
-Message-ID: <71780.patch.4ba99e2361a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] pythonPackages.astor: disable for python2
+Date: Wed, 23 Oct 2019 07:41:16 +0000
+Message-ID: <71780.patch.ded0a4b6c02b@nixpkgs.nixlore.dev>
 In-Reply-To: <71780@nixpkgs.nixlore.dev>
 References: <71780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71780/commits/4ba99e2361a193115453ea9a539bc2c9c9479aaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71780/commits/ded0a4b6c02b56f66099d6016dc1895e4e111a6d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python2 tries to import paste.deploy, which is no longer valid
+  The setup.py is no longer valid with setuptools>=41.4.0
 ---
- pkgs/development/python-modules/webtest/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/astor/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/webtest/default.nix b/pkgs/development/python-modules/webtest/default.nix
-index f3d60253ae47..d97d58b2e5d2 100644
---- a/pkgs/development/python-modules/webtest/default.nix
-+++ b/pkgs/development/python-modules/webtest/default.nix
-@@ -1,6 +1,7 @@
- { stdenv
- , buildPythonPackage
- , fetchPypi
-+, isPy27
- , nose
- , webob
- , six
-@@ -15,6 +16,7 @@
+diff --git a/pkgs/development/python-modules/astor/default.nix b/pkgs/development/python-modules/astor/default.nix
+index 903b892f3222..ecbbaa3824f8 100644
+--- a/pkgs/development/python-modules/astor/default.nix
++++ b/pkgs/development/python-modules/astor/default.nix
+@@ -1,8 +1,9 @@
+-{ stdenv, buildPythonPackage, fetchPypi, pytest }:
++{ stdenv, buildPythonPackage, fetchPypi, isPy27, pytest }:
+ 
  buildPythonPackage rec {
-   version = "2.0.32";
-   pname = "webtest";
-+  disabled = isPy27; # paste.deploy is not longer a valid import
+   pname = "astor";
+   version = "0.8.0";
++  disabled = isPy27; # setup.py is no longer valid with setuptools>=41.4
  
    src = fetchPypi {
-     pname = "WebTest";
+     inherit pname version;
