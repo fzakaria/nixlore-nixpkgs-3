@@ -1,49 +1,36 @@
-From: "Ruud van Asseldonk" <dev@veniogames.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] libressl_2_8: remove, not maintained anymore
-Date: Wed, 23 Oct 2019 17:11:12 +0000
-Message-ID: <71835.patch.671a1182e3ee@nixpkgs.nixlore.dev>
-In-Reply-To: <71835@nixpkgs.nixlore.dev>
-References: <71835@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] khal: fix build, help find sphinxcontrib_newsfeed
+Date: Wed, 23 Oct 2019 17:11:57 +0000
+Message-ID: <71836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71835/commits/671a1182e3ee411a6588ce95410f7d7a1f23d1cc
-X-GitHub-Login: ruuda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71836
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stable LibreSSL releases are supported one year after their OpenBSD release.
-OpenBSD 6.4 with this branch was released on 2018-10-18.
----
- pkgs/development/libraries/libressl/default.nix | 5 -----
- pkgs/top-level/all-packages.nix                 | 1 -
- 2 files changed, 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libressl/default.nix b/pkgs/development/libraries/libressl/default.nix
-index 84e97c4f6de8..285d7b607e7b 100644
---- a/pkgs/development/libraries/libressl/default.nix
-+++ b/pkgs/development/libraries/libressl/default.nix
-@@ -64,11 +64,6 @@ let
- 
- in {
- 
--  libressl_2_8 = generic {
--    version = "2.8.3";
--    sha256 = "0xw4z4z6m7lyf1r4m2w2w1k7as791c04ygnfk4d7d0ki0h9hnr4v";
--  };
--
-   libressl_2_9 = generic {
-     version = "2.9.2";
-     sha256 = "1m6mz515dcbrbnyz8hrpdfjzdmj1c15vbgnqxdxb89g3z9kq3iy4";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 52b74482f166..845218461b2d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13099,7 +13099,6 @@ in
-   openvdb = callPackage ../development/libraries/openvdb {};
- 
-   inherit (callPackages ../development/libraries/libressl { })
--    libressl_2_8
-     libressl_2_9
-     libressl_3_0;
- 
+This isn't pretty but seems to do the job, improvements very welcome :)
+
+An alternative approach (untested) would be buiding man pages separately
+and linking them into a unified result. FWIW.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71836
+base-commit: e9ca44e9c3a137be65b6c28dc9854f1c21e21bc9
