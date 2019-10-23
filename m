@@ -1,28 +1,28 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/42] pythonPackages.azure-mgmt-apimanagement: init at 0.1.0
-Date: Wed, 23 Oct 2019 10:10:39 +0000
-Message-ID: <71797.patch.060de023f9d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/42] python3Packages.azure-mgmt-appconfiguration: init at 0.1.0
+Date: Wed, 23 Oct 2019 10:10:40 +0000
+Message-ID: <71797.patch.bf13f4c04b4a@nixpkgs.nixlore.dev>
 In-Reply-To: <71797@nixpkgs.nixlore.dev>
 References: <71797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71797/commits/060de023f9d7eb0aaa4c396547eb06b69032edd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71797/commits/bf13f4c04b4a87c76baf4a9582e06dba39923e02
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../azure-mgmt-apimanagement/default.nix      | 31 +++++++++++++++++++
+ .../azure-mgmt-appconfiguration/default.nix   | 31 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/azure-mgmt-apimanagement/default.nix
+ create mode 100644 pkgs/development/python-modules/azure-mgmt-appconfiguration/default.nix
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-apimanagement/default.nix b/pkgs/development/python-modules/azure-mgmt-apimanagement/default.nix
+diff --git a/pkgs/development/python-modules/azure-mgmt-appconfiguration/default.nix b/pkgs/development/python-modules/azure-mgmt-appconfiguration/default.nix
 new file mode 100644
-index 000000000000..9f5c04adb265
+index 000000000000..271fb2e6aef2
 --- /dev/null
-+++ b/pkgs/development/python-modules/azure-mgmt-apimanagement/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-appconfiguration/default.nix
 @@ -0,0 +1,31 @@
 +{ lib, buildPythonPackage, fetchPypi, isPy27
 +, azure-common
@@ -32,12 +32,12 @@ index 000000000000..9f5c04adb265
 +
 +buildPythonPackage rec {
 +  version = "0.1.0";
-+  pname = "azure-mgmt-apimanagement";
++  pname = "azure-mgmt-appconfiguration";
 +  disabled = isPy27;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "06bqqkn5mx127x1z7ycm6rl8ajxlrmrm2kcdpgkbl4baii1x6iax";
++    sha256 = "0z2f0rbv7drdxihny479bv80bnhgvx8gb2pr0jvbaslll6d6rxig";
 +    extension = "zip";
 +  };
 +
@@ -46,24 +46,24 @@ index 000000000000..9f5c04adb265
 +  # no tests included
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "azure.common" "azure.mgmt.apimanagement" ];
++  pythonImportsCheck = [ "azure.common" "azure.mgmt.appconfiguration" ];
 +
 +  meta = with lib; {
-+    description = "Microsoft Azure API Management Client Library for Python";
++    description = "Microsoft Azure App Configuration Management Client Library for Python";
 +    homepage = "https://github.com/Azure/azure-sdk-for-python";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ jonringer ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b8e821664059..1b12577625fa 100644
+index 1b12577625fa..d979b57b1753 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -303,6 +303,8 @@ in {
+@@ -305,6 +305,8 @@ in {
  
-   azure-mgmt-advisor = callPackage ../development/python-modules/azure-mgmt-advisor { };
+   azure-mgmt-apimanagement = callPackage ../development/python-modules/azure-mgmt-apimanagement { };
  
-+  azure-mgmt-apimanagement = callPackage ../development/python-modules/azure-mgmt-apimanagement { };
++  azure-mgmt-appconfiguration = callPackage ../development/python-modules/azure-mgmt-appconfiguration { };
 +
    azure-mgmt-applicationinsights = callPackage ../development/python-modules/azure-mgmt-applicationinsights { };
  
