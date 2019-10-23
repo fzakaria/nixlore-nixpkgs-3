@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] mariadb: remove development components
-Date: Wed, 23 Oct 2019 06:18:42 +0000
-Message-ID: <70924.rc337865957@nixpkgs.nixlore.dev>
-In-Reply-To: <70924.patch.144735a049a2@nixpkgs.nixlore.dev>
-References: <70924@nixpkgs.nixlore.dev> <70924.patch.144735a049a2@nixpkgs.nixlore.dev>
+Date: Wed, 23 Oct 2019 06:35:36 +0000
+Message-ID: <70924.rc337870054@nixpkgs.nixlore.dev>
+In-Reply-To: <70924.rc337865898@nixpkgs.nixlore.dev>
+References: <70924@nixpkgs.nixlore.dev> <70924.rc337865898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70924#discussion_r337865957
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70924#discussion_r337870054
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,8 +21,5 @@ Content-Transfer-Encoding: 8bit
 > +      # Bug #95400 for Sys-CPU: Tests fail on ARM and AArch64 Linux
 > +      # https://rt.cpan.org/Public/Bug/Display.html?id=95400
 > +      ../development/perl-modules/perl-SysCPU-Add-support-for-cpu_type-on-ARM-and-AArch64-Linux-pl.patch
-> +      ../development/perl-modules/perl-SysCPU-cpu_clock-can-be-undefined-on-an-ARM.patch
 
-Same:
-
-https://rt.cpan.org/Ticket/Attachment/1388036/737125/0002-cpu_clock-can-be-undefined-on-an-ARM.patch
+Thanks, fixed.
