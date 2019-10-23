@@ -1,27 +1,18 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dvc: init at 0.24.3
-Date: Mon, 14 Oct 2019 01:12:58 +0000
-Message-ID: <54530.rc334308737@nixpkgs.nixlore.dev>
-In-Reply-To: <54530.rc252581188@nixpkgs.nixlore.dev>
-References: <54530@nixpkgs.nixlore.dev> <54530.rc252581188@nixpkgs.nixlore.dev>
+Date: Wed, 23 Oct 2019 05:51:44 +0000
+Message-ID: <54530.c545278693@nixpkgs.nixlore.dev>
+In-Reply-To: <54530@nixpkgs.nixlore.dev>
+References: <54530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54530#discussion_r334308737
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54530#issuecomment-545278693
+X-GitHub-Login: Rakesh4G
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/dvc/dvc-daemon.patch b/pkgs/applications/version-management/dvc/dvc-daemon.patch
-> @@ -0,0 +1,21 @@
-> [...]
-> +-    if not is_binary():
-> +-        cmd += ['-m', 'dvc']
-> +-    cmd += ['daemon', '-q'] + args
-> +-
-> +-    env = fix_env()
-> +-    file_path = os.path.abspath(inspect.stack()[0][1])
-> +-    env['PYTHONPATH'] = os.path.dirname(os.path.dirname(file_path))
-> ++    cmd = ["dvc", "daemon", "-q"] + args
+Hi @CMCDragonkai , I am attaching updated default.nix and patch file for you reference here.
 
-Either one is fine, I just happen to use the first option we suggested all over nixpkgs.
+[dvc_nix.txt](https://github.com/NixOS/nixpkgs/files/3760402/dvc_nix.txt)
+[dvc_patch.txt](https://github.com/NixOS/nixpkgs/files/3760403/dvc_patch.txt)
