@@ -1,70 +1,75 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/42] python3Packages.azure-mgmt-sqlvirtualmachine: init at 0.4.0
-Date: Wed, 23 Oct 2019 10:10:51 +0000
-Message-ID: <71797.patch.7aa3c4f72d84@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/42] python3Packages.azure-multiapi-storage: init at 0.2.4
+Date: Wed, 23 Oct 2019 10:10:52 +0000
+Message-ID: <71797.patch.2bc538db9f4d@nixpkgs.nixlore.dev>
 In-Reply-To: <71797@nixpkgs.nixlore.dev>
 References: <71797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71797/commits/7aa3c4f72d840f0a9374380fd4a0c620a909da26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71797/commits/2bc538db9f4db6cd8567831dbeb37036c242cab7
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../azure-mgmt-sqlvirtualmachine/default.nix  | 31 +++++++++++++++++++
+ .../azure-multiapi-storage/default.nix        | 36 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/azure-mgmt-sqlvirtualmachine/default.nix
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/azure-multiapi-storage/default.nix
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-sqlvirtualmachine/default.nix b/pkgs/development/python-modules/azure-mgmt-sqlvirtualmachine/default.nix
+diff --git a/pkgs/development/python-modules/azure-multiapi-storage/default.nix b/pkgs/development/python-modules/azure-multiapi-storage/default.nix
 new file mode 100644
-index 000000000000..6704df2d21a3
+index 000000000000..dc4a011e0789
 --- /dev/null
-+++ b/pkgs/development/python-modules/azure-mgmt-sqlvirtualmachine/default.nix
-@@ -0,0 +1,31 @@
-+{ lib, buildPythonPackage, fetchPypi, isPy27
++++ b/pkgs/development/python-modules/azure-multiapi-storage/default.nix
+@@ -0,0 +1,36 @@
++{ lib, python, buildPythonPackage, fetchPypi, isPy27
 +, azure-common
 +, msrest
 +, msrestazure
 +}:
 +
 +buildPythonPackage rec {
-+  version = "0.4.0";
-+  pname = "azure-mgmt-sqlvirtualmachine";
++  version = "0.2.4";
++  pname = "azure-multiapi-storage";
 +  disabled = isPy27;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1jxmikjvyxkwr8c9kn6xw8gvj9pajlk7y8111rq8fgkivwjq8wcm";
-+    extension = "zip";
++    sha256 = "0zqapc4dx6qd9bcim5fjykk3n1j84p85nwqyb876nb7qmqx9spig";
 +  };
 +
 +  propagatedBuildInputs = [ azure-common msrest msrestazure ];
 +
++  # fix namespace issues
++  postInstall = ''
++    rm $out/${python.sitePackages}/azure/__init__.py
++    rm $out/${python.sitePackages}/azure/multiapi/__init__.py
++  '';
++
 +  # no tests included
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "azure.common" "azure.mgmt.sqlvirtualmachine" ];
++  pythonImportsCheck = [ "azure.common" "azure.multiapi.storage" ];
 +
 +  meta = with lib; {
-+    description = "Microsoft Azure SQL Virtual Machine Management Client Library for Python";
++    description = "Microsoft Azure Storage Client Library for Python with multi API version support.";
 +    homepage = "https://github.com/Azure/azure-sdk-for-python";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ jonringer ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8b06657f7a81..38a9538db293 100644
+index 38a9538db293..29f98343a418 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -437,6 +437,8 @@ in {
+@@ -447,6 +447,8 @@ in {
  
-   azure-mgmt-sql = callPackage ../development/python-modules/azure-mgmt-sql { };
+   azure-mgmt-web = callPackage ../development/python-modules/azure-mgmt-web { };
  
-+  azure-mgmt-sqlvirtualmachine = callPackage ../development/python-modules/azure-mgmt-sqlvirtualmachine { };
++  azure-multiapi-storage = callPackage ../development/python-modules/azure-multiapi-storage { };
 +
-   azure-mgmt-storage = callPackage ../development/python-modules/azure-mgmt-storage { };
+   backports_csv = callPackage ../development/python-modules/backports_csv {};
  
-   azure-mgmt-subscription = callPackage ../development/python-modules/azure-mgmt-subscription { };
+   backports-shutil-which = callPackage ../development/python-modules/backports-shutil-which {};
