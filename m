@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [19.09] Coq 8.10.0
-Date: Wed, 23 Oct 2019 07:24:57 +0000
-Message-ID: <71214.merged.1571815497@nixpkgs.nixlore.dev>
-In-Reply-To: <71214@nixpkgs.nixlore.dev>
-References: <71214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lidarr: Add missing dependency chromaprint
+Date: Wed, 23 Oct 2019 07:25:28 +0000
+Message-ID: <71445.r305679397@nixpkgs.nixlore.dev>
+In-Reply-To: <71445@nixpkgs.nixlore.dev>
+References: <71445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71214
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71445#pullrequestreview-305679397
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.09 as 37082f631a8c56765628b1508a96bb645a0289ce.
+Approved.
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
