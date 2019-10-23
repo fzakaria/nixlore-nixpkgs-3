@@ -1,23 +1,15 @@
-From: "endocrimes" <endocrimes@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nomad: 0.9.5 -> 0.10.0
-Date: Wed, 23 Oct 2019 08:48:56 +0000
-Message-ID: <71699.rc337921613@nixpkgs.nixlore.dev>
-In-Reply-To: <71699.rc337671865@nixpkgs.nixlore.dev>
-References: <71699@nixpkgs.nixlore.dev> <71699.rc337671865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v4l2loopback: 0.12.0 -> 0.12.2
+Date: Wed, 23 Oct 2019 08:49:38 +0000
+Message-ID: <71783.c545339554@nixpkgs.nixlore.dev>
+In-Reply-To: <71783@nixpkgs.nixlore.dev>
+References: <71783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71699#discussion_r337921613
-X-GitHub-Login: endocrimes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71783#issuecomment-545339554
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/nomad/default.nix b/pkgs/applications/networking/cluster/nomad/default.nix
-> @@ -1,8 +1,8 @@
-> -{ stdenv, buildGoPackage, fetchFromGitHub }:
-> +{ stdenv, buildGo112Package, fetchFromGitHub }:
->  
-> -buildGoPackage rec {
-> +buildGo112Package rec {
-
-Done!
+(This happens to be useful for Wayland users who might want to use `wf-recorder` to pipe a screen recording into v4l2loopback to use with OBS, etc: https://github.com/ammen99/wf-recorder/pull/53#issuecomment-538800543)
