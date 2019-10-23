@@ -1,28 +1,28 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/42] python3Packages.azure-mgmt-security: init at 0.3.0
-Date: Wed, 23 Oct 2019 10:10:50 +0000
-Message-ID: <71797.patch.714aad167d6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/42] python3Packages.azure-mgmt-sqlvirtualmachine: init at 0.4.0
+Date: Wed, 23 Oct 2019 10:10:51 +0000
+Message-ID: <71797.patch.7aa3c4f72d84@nixpkgs.nixlore.dev>
 In-Reply-To: <71797@nixpkgs.nixlore.dev>
 References: <71797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71797/commits/714aad167d6dacc87feffa0529d87bfa789a4b27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71797/commits/7aa3c4f72d840f0a9374380fd4a0c620a909da26
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../azure-mgmt-security/default.nix           | 31 +++++++++++++++++++
+ .../azure-mgmt-sqlvirtualmachine/default.nix  | 31 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/azure-mgmt-security/default.nix
+ create mode 100644 pkgs/development/python-modules/azure-mgmt-sqlvirtualmachine/default.nix
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-security/default.nix b/pkgs/development/python-modules/azure-mgmt-security/default.nix
+diff --git a/pkgs/development/python-modules/azure-mgmt-sqlvirtualmachine/default.nix b/pkgs/development/python-modules/azure-mgmt-sqlvirtualmachine/default.nix
 new file mode 100644
-index 000000000000..5a9d8849f8d2
+index 000000000000..6704df2d21a3
 --- /dev/null
-+++ b/pkgs/development/python-modules/azure-mgmt-security/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-sqlvirtualmachine/default.nix
 @@ -0,0 +1,31 @@
 +{ lib, buildPythonPackage, fetchPypi, isPy27
 +, azure-common
@@ -31,13 +31,13 @@ index 000000000000..5a9d8849f8d2
 +}:
 +
 +buildPythonPackage rec {
-+  version = "0.3.0";
-+  pname = "azure-mgmt-security";
++  version = "0.4.0";
++  pname = "azure-mgmt-sqlvirtualmachine";
 +  disabled = isPy27;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0z766424783a6y5dp5ybxssb0bfzqb8kpa6zra8ccnbfg4fn478v";
++    sha256 = "1jxmikjvyxkwr8c9kn6xw8gvj9pajlk7y8111rq8fgkivwjq8wcm";
 +    extension = "zip";
 +  };
 +
@@ -46,25 +46,25 @@ index 000000000000..5a9d8849f8d2
 +  # no tests included
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "azure.common" "azure.mgmt.security" ];
++  pythonImportsCheck = [ "azure.common" "azure.mgmt.sqlvirtualmachine" ];
 +
 +  meta = with lib; {
-+    description = "Microsoft Azure Security Center Management Client Library for Python";
++    description = "Microsoft Azure SQL Virtual Machine Management Client Library for Python";
 +    homepage = "https://github.com/Azure/azure-sdk-for-python";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ jonringer ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d9f7882cfa32..8b06657f7a81 100644
+index 8b06657f7a81..38a9538db293 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -427,6 +427,8 @@ in {
+@@ -437,6 +437,8 @@ in {
  
-   azure-mgmt-search = callPackage ../development/python-modules/azure-mgmt-search { };
+   azure-mgmt-sql = callPackage ../development/python-modules/azure-mgmt-sql { };
  
-+  azure-mgmt-security = callPackage ../development/python-modules/azure-mgmt-security { };
++  azure-mgmt-sqlvirtualmachine = callPackage ../development/python-modules/azure-mgmt-sqlvirtualmachine { };
 +
-   azure-mgmt-servicebus = callPackage ../development/python-modules/azure-mgmt-servicebus { };
+   azure-mgmt-storage = callPackage ../development/python-modules/azure-mgmt-storage { };
  
-   azure-mgmt-servicefabric = callPackage ../development/python-modules/azure-mgmt-servicefabric { };
+   azure-mgmt-subscription = callPackage ../development/python-modules/azure-mgmt-subscription { };
