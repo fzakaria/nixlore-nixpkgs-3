@@ -1,28 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "David Wood" <david@davidtw.co>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.yamllint: 1.17.0 -> 1.18.0
+Subject: [PATCH 2/4] franz: add davidtwco as maintainer
 Date: Wed, 23 Oct 2019 21:04:53 +0000
-Message-ID: <71859.r306190566@nixpkgs.nixlore.dev>
-In-Reply-To: <71859@nixpkgs.nixlore.dev>
-References: <71859@nixpkgs.nixlore.dev>
+Message-ID: <71862.patch.c1fc68a41c97@nixpkgs.nixlore.dev>
+In-Reply-To: <71862@nixpkgs.nixlore.dev>
+References: <71862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71859#pullrequestreview-306190566
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71862/commits/c1fc68a41c978e5f69398e826d28c3725c906dc1
+X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+---
+ .../networking/instant-messengers/franz/default.nix             | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-`nix-review` passes on NixOS
-diff LGTM
-executables seem to work
-
-```
-[5 built, 30 copied (29.7 MiB), 5.8 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/71859
-3 package were build:
-python27Packages.yamllint python37Packages.yamllint python38Packages.yamllint
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+diff --git a/pkgs/applications/networking/instant-messengers/franz/default.nix b/pkgs/applications/networking/instant-messengers/franz/default.nix
+index 043a1a9610e5..b5a95af68d5b 100644
+--- a/pkgs/applications/networking/instant-messengers/franz/default.nix
++++ b/pkgs/applications/networking/instant-messengers/franz/default.nix
+@@ -50,7 +50,7 @@ in stdenv.mkDerivation {
+     description = "A free messaging app that combines chat & messaging services into one application";
+     homepage = https://meetfranz.com;
+     license = licenses.free;
+-    maintainers = [ maintainers.gnidorah ];
++    maintainers = with maintainers; [ davidtwco gnidorah ];
+     platforms = ["x86_64-linux"];
+     hydraPlatforms = [];
+   };
