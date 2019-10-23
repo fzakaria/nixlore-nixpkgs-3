@@ -1,83 +1,39 @@
-From: "nmattia" <nmattia@users.noreply.github.com>
+From: "puckipedia" <puckipedia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [static] bintools: missing -lz
-Date: Wed, 23 Oct 2019 13:27:16 +0000
-Message-ID: <71813@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] frozen-bubble: init at 2.212
+Date: Wed, 23 Oct 2019 13:29:03 +0000
+Message-ID: <71814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71813
-X-GitHub-Login: nmattia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71814
+X-GitHub-Login: puckipedia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
+- Patched `sdl-config --libs` to return the library path of all SDL-like packages, the same way it does with `sdl-config --cflags` right now. (the alternative to this would be to patch `ExtUtils::CBuilder` to understand that `NIX_LDFLAGS` exists, which should also be done at some point)
+- `SDL_Pango` has been fixed with a Debian patch, and a second custom patch.
+- `Alien::SDL` has been patched to skip trying to download sources from a now-defunct website, and to skip a broken test
+- `frozen-bubble` has had `-Wall -Werror` removed, and proper linkage for SDL_mixer (necessary to avoid include header errors)
 
-In `release-19.09` at commit `9ff6916f74e708160ffcb07e5e9a6e41657c1888` the `pkgsStatic` version of the `bintools` package (`binutils-unwrapped`) fails to build due to missing `zlib`:
+###### Things done
 
-```
-$ nix-build -A pkgsStatic.binutils-unwrapped
-these derivations will be built:
-  /nix/store/39bg5zkprdkv4m97f1h9276574gy5p4l-binutils-2.31.1-x86_64-unknown-linux-musl.drv
-...
-/nix/store/0qbl8rbx866x6985l0gj0fq33ssm5m4a-bash-4.4-p23/bin/bash ./libtool  --tag=CC   --mode=link x86_64-unknown-linux-musl-gcc -W -Wall -Wstrict-prototypes -Wmissing-prototypes -Wshadow -Wstack-usage=262144 -Wwrite-strings  -g -O2  -static-libstdc++ -static-libgcc  -o as-new app.o as.o atof-generic.o compress-debug.o cond.o depend.o dwarf2dbg.o dw2gencfi.o ecoff.o ehopt.o expr.o flonum-copy.o flonum-konst.o flonum-mult.o frags.o hash.o input-file.o input-scrub.o listing.o literal.o macro.o messages.o output-file.o read.o remap.o sb.o stabs.o subsegs.o symbols.o write.o config/tc-i386.o config/obj-elf.o config/atof-ieee.o  ../opcodes/libopcodes.la ../bfd/libbfd.la ../libiberty/libiberty.a ./../intl/libintl.a
-libtool: link: x86_64-unknown-linux-musl-gcc -W -Wall -Wstrict-prototypes -Wmissing-prototypes -Wshadow -Wstack-usage=262144 -Wwrite-strings -g -O2 -static-libstdc++ -static-libgcc -o as-new app.o as.o atof-generic.o compress-debug.o cond.o depend.o dwarf2dbg.o dw2gencfi.o ecoff.o ehopt.o expr.o flonum-copy.o flonum-konst.o flonum-mult.o frags.o hash.o input-file.o input-scrub.o listing.o literal.o macro.o messages.o output-file.o read.o remap.o sb.o stabs.o subsegs.o symbols.o write.o config/tc-i386.o config/obj-elf.o config/atof-ieee.o  ../opcodes/.libs/libopcodes.a ../bfd/.libs/libbfd.a -lz ../libiberty/libiberty.a ./../intl/libintl.a
-/nix/store/8garyfch7wlwf4x5089rq97dh1cz3d42-x86_64-unknown-linux-musl-binutils-2.31.1/bin/x86_64-unknown-linux-musl-ld: cannot find -lz
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-The reason is that the `pkgconfig` file is incorrect:
+###### Notify maintainers
 
-```
-$ cat $(nix-build -A pkgsStatic.zlib.dev)/lib/pkgconfig/zlib.pc
-prefix=/nix/store/s26vjx3xzqy0lzyl9nhdb5m0b6l0h1qs-zlib-1.2.11-x86_64-unknown-linux-musl
-exec_prefix=${prefix}
-libdir=${exec_prefix}/lib
-sharedlibdir=${libdir}
-includedir=/nix/store/wnmdgfh0a2bgd0rcb8m6ynscswicfgra-zlib-1.2.11-x86_64-unknown-linux-musl-dev/include
-
-Name: zlib
-Description: zlib compression library
-Version: 1.2.11
-
-Requires:
-Libs: -L${libdir} -L${sharedlibdir} -lz
-Cflags: -I${includedir}
-~/nixpkgs$ ls /nix/store/s26vjx3xzqy0lzyl9nhdb5m0b6l0h1qs-zlib-1.2.11-x86_64-unknown-linux-musl/lib
-ls: cannot access '/nix/store/s26vjx3xzqy0lzyl9nhdb5m0b6l0h1qs-zlib-1.2.11-x86_64-unknown-linux-musl/lib': No such file or directory
-```
-
-because the `zlib` derivation outputs its archives to `zlib.static`:
-
-```
-...
-# If true, a separate .static ouput is created and the .a is moved there.
-# In this case `pkg-config` will auto detection will currently not work if the
-# .static output is given as `buildInputs` to another package (#66461), because
-# the `.pc` file lists only the main output's lib dir.
-# If false, and if `{ static = true; }`, the .a stays in the main output.
-, splitStaticOutput ? static
-...
-```
-
-@nh2 can you clarify the intent, and the sentence? The way I parse it now it "if true, then auto detection doesn't work".
-
-The following patch fixes the build but I have no idea if that's how it's intended to be fixed:
-
-``` diff
-diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
-index 210659289d1..841446694a0 100644
---- a/pkgs/development/tools/misc/binutils/default.nix
-+++ b/pkgs/development/tools/misc/binutils/default.nix
-@@ -72,7 +72,7 @@ stdenv.mkDerivation {
-   ] ++ lib.optionals stdenv.targetPlatform.isiOS [
-     autoreconfHook
-   ];
--  buildInputs = [ zlib gettext ];
-+  buildInputs = [ zlib gettext ] ++ lib.optional stdenv.hostPlatform.isMusl zlib.static ;
-
-   inherit noSysDirs;
-```
-
-(also note that this'll only work on Linux because `isMusl` will be `false` on Darwin)
+cc @lovek323 (for the SDL change)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/71813
+GitHub: https://github.com/NixOS/nixpkgs/pull/71814
+base-commit: 6445a7cf7d471e8629011b53d8a4a6999e68f7cc
