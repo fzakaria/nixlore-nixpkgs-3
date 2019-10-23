@@ -1,32 +1,34 @@
-From: "Will Dietz" <github@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] boomerang: be less verbose/explicit, save for problematic upstream
-Date: Wed, 23 Oct 2019 17:01:31 +0000
-Message-ID: <71833.patch.472832f19c1b@nixpkgs.nixlore.dev>
-In-Reply-To: <71833@nixpkgs.nixlore.dev>
-References: <71833@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] victor-mono: 1.2.5 -> 1.2.7
+Date: Wed, 23 Oct 2019 17:03:02 +0000
+Message-ID: <71834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71833/commits/472832f19c1b1e1ee4a85cda0aec333a7334b714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71834
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Jon <jonringer@users.noreply.github.com>
----
- pkgs/development/tools/boomerang/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/boomerang/default.nix b/pkgs/development/tools/boomerang/default.nix
-index 3a6b215e61fa..9e567ef59b0d 100644
---- a/pkgs/development/tools/boomerang/default.nix
-+++ b/pkgs/development/tools/boomerang/default.nix
-@@ -7,7 +7,7 @@ mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "BoomerangDecompiler";
-     repo = pname;
--    rev = "refs/tags/v${version}";
-+    rev = "v${version}";
-     sha256 = "046ba4km8c31kbnllx05nbqhjmk7bpi56d3n8md8bsr98nj21a2j";
-   };
- 
+https://github.com/rubjo/victor-mono/releases/tag/v1.2.7
+https://github.com/rubjo/victor-mono/releases/tag/v1.2.6
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71834
+base-commit: e9ca44e9c3a137be65b6c28dc9854f1c21e21bc9
