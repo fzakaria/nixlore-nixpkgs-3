@@ -1,30 +1,41 @@
-From: "Frank Doepper" <fd@taz.de>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fdroidserver: fix gradlew-fdroid interpreter
-Date: Wed, 23 Oct 2019 17:14:07 +0000
-Message-ID: <71838.patch.4bf5dd0d3c0e@nixpkgs.nixlore.dev>
-In-Reply-To: <71838@nixpkgs.nixlore.dev>
-References: <71838@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tor-browser-bundle-bin: 8.5.5 -> 9.0
+Date: Wed, 23 Oct 2019 17:24:26 +0000
+Message-ID: <71839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71838/commits/4bf5dd0d3c0ecb0af528dc3846ac71f3c3f296e0
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71839
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/fdroidserver/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/fdroidserver/default.nix b/pkgs/development/tools/fdroidserver/default.nix
-index 2b96830b0022..1b0c44f57548 100644
---- a/pkgs/development/tools/fdroidserver/default.nix
-+++ b/pkgs/development/tools/fdroidserver/default.nix
-@@ -23,6 +23,7 @@ python.pkgs.buildPythonApplication rec {
-     ${python.interpreter} setup.py compile_catalog
-   '';
-   postInstall = ''
-+    patchShebangs gradlew-fdroid
-     install -m 0755 gradlew-fdroid $out/bin
-   '';
- 
+https://blog.torproject.org/new-release-tor-browser-90
+
+* fteproxy.bin no longer included, hence no need to patch it :)
+* 32bit only obtained new hash, haven't tested execution
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @offline @matejc @doublec @thoughtpolice @joachifm
+(hopefully names match github accounts, most I know do O:))
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71839
+base-commit: e9ca44e9c3a137be65b6c28dc9854f1c21e21bc9
