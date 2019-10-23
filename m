@@ -1,43 +1,44 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/42] pythonPackages.azure-mgmt-servicefabric: fix python3 namespace
-Date: Wed, 23 Oct 2019 10:11:15 +0000
-Message-ID: <71797.patch.b3b46bc53745@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/42] python3Packages.portalocker: fix build
+Date: Wed, 23 Oct 2019 10:11:16 +0000
+Message-ID: <71797.patch.b22d337a016b@nixpkgs.nixlore.dev>
 In-Reply-To: <71797@nixpkgs.nixlore.dev>
 References: <71797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71797/commits/b3b46bc5374565fe9f53b01643ca135283081ab0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71797/commits/b22d337a016bba8e52315c064f49d64fc13c6a17
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-mgmt-servicefabric/default.nix    | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/python-modules/portalocker/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-servicefabric/default.nix b/pkgs/development/python-modules/azure-mgmt-servicefabric/default.nix
-index a80c97ea377f..9c849829a127 100644
---- a/pkgs/development/python-modules/azure-mgmt-servicefabric/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-servicefabric/default.nix
-@@ -1,6 +1,8 @@
- { lib
- , buildPythonPackage
+diff --git a/pkgs/development/python-modules/portalocker/default.nix b/pkgs/development/python-modules/portalocker/default.nix
+index 82be4b8151f3..4d4d9b2c6d94 100644
+--- a/pkgs/development/python-modules/portalocker/default.nix
++++ b/pkgs/development/python-modules/portalocker/default.nix
+@@ -1,6 +1,7 @@
+ { buildPythonPackage
  , fetchPypi
-+, python
-+, isPy3k
- , msrest
- , msrestazure
- , azure-common
-@@ -24,6 +26,11 @@ buildPythonPackage rec {
-     azure-mgmt-nspkg
+ , lib
++, fetchpatch
+ , sphinx
+ , flake8
+ , pytest
+@@ -27,6 +28,13 @@ buildPythonPackage rec {
+     pytestpep8
    ];
  
-+  postInstall = lib.optionalString isPy3k ''
-+    rm $out/${python.sitePackages}/azure/__init__.py
-+    rm $out/${python.sitePackages}/azure/mgmt/__init__.py
-+  '';
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/WoLpH/portalocker/commit/7741925738c7e66ae9c4a0944a04b6a3088037d5.patch";
++      sha256 = "1g95rnfbnagkkk9qfzzd5346dl3clbgjnzr2wk09m0wphds7zd8z";
++    })
++  ];
 +
-   # has no tests
-   doCheck = false;
- 
+   meta = with lib; {
+     description = "A library to provide an easy API to file locking";
+     homepage = https://github.com/WoLpH/portalocker;
