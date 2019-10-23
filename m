@@ -1,73 +1,53 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/network: remove 99-main.network
-Date: Wed, 23 Oct 2019 09:22:32 +0000
-Message-ID: <71790.patch.c3098d182dc3@nixpkgs.nixlore.dev>
-In-Reply-To: <71790@nixpkgs.nixlore.dev>
-References: <71790@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] release-lib.nix: initialize pkgs for the currentSystem
+Date: Wed, 23 Oct 2019 09:23:52 +0000
+Message-ID: <71791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71790/commits/c3098d182dc322c44fdfcceae2fdca2ef55d23ee
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71791
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just maching all network interfaces caused many breakages, see #18962
-and #71106.
+Previously calling release-lib for only x86_64-darwin like:
+```
+  import ./release-lib.nix {
+    supportedSystems = [ "x86_64-darwin" ];
+  }
+```
+would still cause the packageSet to be evaluated for
+x86_64-linux. This is annoying if you are evaluating this on
+x86_64-darwin and your packageSet uses Import From Derivation to
+produce a jobset. In that case you need to have a x86_64-linux build
+machine configured in order to finish the evaluation.
 
-We already don't support the global networking.useDHCP,
-networking.defaultGateway(6) options if networking.useNetworkd is
-enabled, but direct users to configure the per-device
-networking.interfaces.<name?>.… options.
+This commit initializes `pkgs` for the currentSystem such that all IFD
+derivations are build for the current system.
+
+This shouldnt change anything for hydra.nixos.org since there
+`builtins.currentSystem == "x86-64-linux"`.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
 ---
- nixos/doc/manual/release-notes/rl-2003.xml       | 16 ++++++++++++++++
- .../modules/tasks/network-interfaces-systemd.nix |  9 ---------
- 2 files changed, 16 insertions(+), 9 deletions(-)
-
-diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
-index 33eba8002bab..d925f30ff22a 100644
---- a/nixos/doc/manual/release-notes/rl-2003.xml
-+++ b/nixos/doc/manual/release-notes/rl-2003.xml
-@@ -99,6 +99,22 @@
-      reconfiguring <literal>hostsdir</literal>.
-     </para>
-    </listitem>
-+   <listitem>
-+    <para>
-+      The <literal>99-main.network</literal> file was removed. Maching all
-+      network interfaces caused many breakages, see
-+      <link xlink:href="https://github.com/NixOS/nixpkgs/pull/18962">#18962</link>
-+        and <link xlink:href="https://github.com/NixOS/nixpkgs/pull/71106">#71106</link>.
-+    </para>
-+    <para>
-+      We already don't support the global <link linkend="opt-networking.useDHCP">networking.useDHCP</link>,
-+      <link linkend="opt-networking.defaultGateway">networking.defaultGateway</link> and
-+      <link linkend="opt-networking.defaultGateway6">networking.defaultGateway6</link> options
-+      if <link linkend="opt-networking.useNetworkd">networking.useNetworkd</link> is enabled,
-+      but direct users to configure the per-device
-+      <link linkend="opt-networking.interfaces">networking.interfaces.&lt;name&gt;.…</link> options.
-+    </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
- 
-diff --git a/nixos/modules/tasks/network-interfaces-systemd.nix b/nixos/modules/tasks/network-interfaces-systemd.nix
-index 863072e33dc3..90ee09c34dde 100644
---- a/nixos/modules/tasks/network-interfaces-systemd.nix
-+++ b/nixos/modules/tasks/network-interfaces-systemd.nix
-@@ -76,15 +76,6 @@ in
-           };
-       in mkMerge [ {
-         enable = true;
--        networks."99-main" = (genericNetwork mkDefault) // {
--          # We keep the "broken" behaviour of applying this to all interfaces.
--          # In general we want to get rid of this workaround but there hasn't
--          # been any work on that.
--          # See the following issues for details:
--          # - https://github.com/NixOS/nixpkgs/issues/18962
--          # - https://github.com/NixOS/nixpkgs/issues/61629
--          matchConfig = mkDefault { Name = "*"; };
--        };
-       }
-       (mkMerge (forEach interfaces (i: {
-         netdevs = mkIf i.virtual ({
+GitHub: https://github.com/NixOS/nixpkgs/pull/71791
+base-commit: e12df0e9ce98c1f64f87689c6ec9946f85c9608d
