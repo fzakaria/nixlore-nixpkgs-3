@@ -1,19 +1,15 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild switch causes my gnome wayland session to restart
-Date: Wed, 23 Oct 2019 21:34:55 +0000
-Message-ID: <71818.c545646409@nixpkgs.nixlore.dev>
-In-Reply-To: <71818@nixpkgs.nixlore.dev>
-References: <71818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: add explicit option to enable (remote) sudo
+Date: Wed, 23 Oct 2019 21:42:21 +0000
+Message-ID: <71849.c545648735@nixpkgs.nixlore.dev>
+In-Reply-To: <71849@nixpkgs.nixlore.dev>
+References: <71849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71818#issuecomment-545646409
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71849#issuecomment-545648735
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm fairly certain this is a general issue with `nixos-rebuild switch` unfortunately, see eg. https://github.com/NixOS/nixpkgs/issues/40218 where it happens with i3 and slim. My hunch is also that there are certain system upgrades which forces a service to restart which shouldn't, while others work fine by not touching these.
-
-This is obviously not ideal, and we do have some guards in place to prevent it (eg. the display-manager is asked not to restart on changes IIRC), but I think this one requires some more digging to fix entirely :(
-
-@glasserc if you're on nixos-unstable you might've hit some breakage that made any nixos-rebuild switch crash gnome/GDM, this should be fixed now fortunately.
+I'm not sure if it's _required_, but I figured it matches local sudo best (where _every_ command is run with sudo/as root).
