@@ -1,68 +1,59 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] python3Packages.aiohttp: 3.5.4 -> 3.6.2
-Date: Wed, 23 Oct 2019 07:40:49 +0000
-Message-ID: <71780.patch.d59337e8060f@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] python3Packages.uarray: 0.4 -> 0.5.1
+Date: Wed, 23 Oct 2019 07:40:50 +0000
+Message-ID: <71780.patch.530567586124@nixpkgs.nixlore.dev>
 In-Reply-To: <71780@nixpkgs.nixlore.dev>
 References: <71780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71780/commits/d59337e8060fe94bdb52f155cbfdeb20d68f1e0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71780/commits/53056758612481e80dbdaab9f9fa96ead8e3ec57
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aiohttp/default.nix        | 20 +++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+ .../development/python-modules/uarray/default.nix | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
-index 049ceb124ea0..6ac46b744a52 100644
---- a/pkgs/development/python-modules/aiohttp/default.nix
-+++ b/pkgs/development/python-modules/aiohttp/default.nix
-@@ -19,29 +19,41 @@
- , pytest-mock
- , trustme
- , brotlipy
-+, freezegun
- }:
+diff --git a/pkgs/development/python-modules/uarray/default.nix b/pkgs/development/python-modules/uarray/default.nix
+index fad2dee2d165..f0b42e6609f7 100644
+--- a/pkgs/development/python-modules/uarray/default.nix
++++ b/pkgs/development/python-modules/uarray/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++, fetchpatch
+ , matchpy
+ , numpy
+ , astunparse
+@@ -16,24 +17,18 @@
  
  buildPythonPackage rec {
-   pname = "aiohttp";
--  version = "3.5.4";
-+  version = "3.6.2";
+   pname = "uarray";
+-  version = "0.4";
+-  format = "flit";
+-  # will have support soon see
+-  # https://github.com/Quansight-Labs/uarray/pull/64
+-  disabled = isPy37;
++  version = "0.5.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "9c4c83f4fa1938377da32bc2d59379025ceeee8e24b89f72fcbccd8ca22dc9bf";
-+    sha256 = "09pkw6f1790prnrq0k8cqgnf1qy57ll8lpmc6kld09q7zw4vi6i5";
+-    sha256 = "4ec88f477d803a914d58fdf83aeedfb1986305355775cf55525348c62cce9aa4";
++    sha256 = "0j2pin54pwm1vdgza8irxcjb2za7h41c0ils04afssdn59cixslx";
    };
  
-   disabled = pythonOlder "3.5";
++  doCheck = false; # currently has circular dependency module import, remove when bumping to >0.5.1
+   checkInputs = [ pytest nbval pytestcov numba ];
+   propagatedBuildInputs = [ matchpy numpy astunparse typing-extensions black ];
  
-   checkInputs = [
-     pytestrunner pytest gunicorn pytest-timeout async_generator pytest_xdist
--    pytest-mock pytestcov trustme brotlipy
-+    pytest-mock pytestcov trustme brotlipy freezegun
-   ];
- 
-   propagatedBuildInputs = [ attrs chardet multidict async-timeout yarl ]
-     ++ lib.optionals (pythonOlder "3.7") [ idna-ssl typing-extensions ];
- 
-+  # disable tests which attempt to do loopback connections
-   checkPhase = ''
--    pytest -k "not test__get_valid_log_format_exc and not test_access_logger_atoms"
-+    cd tests
-+    pytest -k "not get_valid_log_format_exc \
-+               and not test_access_logger_atoms \
-+               and not aiohttp_request_coroutine \
-+               and not server_close_keepalive_connection \
-+               and not connector \
-+               and not client_disconnect \
-+               and not handle_keepalive_on_closed_connection \
-+               and not partially_applied_handler \
-+               and not middleware" \
-+      --ignore=test_connector.py
-   '';
+-  checkPhase = ''
+-    ${python.interpreter} extract_readme_tests.py
+-    pytest
+-  '';
++  pythonImportsCheck = [ "uarray" ];
  
    meta = with lib; {
+     description = "Universal array library";
