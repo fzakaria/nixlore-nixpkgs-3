@@ -1,69 +1,67 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/42] python3Packages.secure: init at 0.2.1
-Date: Wed, 23 Oct 2019 10:10:54 +0000
-Message-ID: <71797.patch.bd3cc3f031c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/42] python3Packages.vsts-cd-manager: init at 1.0.2
+Date: Wed, 23 Oct 2019 10:10:55 +0000
+Message-ID: <71797.patch.51cdc87024b0@nixpkgs.nixlore.dev>
 In-Reply-To: <71797@nixpkgs.nixlore.dev>
 References: <71797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71797/commits/bd3cc3f031c95312b11427bedb7e7ed0a9d8b9d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71797/commits/51cdc87024b0b9daa498e65907a85bdef6b52504
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/secure/default.nix         | 30 +++++++++++++++++++
+ .../vsts-cd-manager/default.nix               | 28 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/secure/default.nix
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/vsts-cd-manager/default.nix
 
-diff --git a/pkgs/development/python-modules/secure/default.nix b/pkgs/development/python-modules/secure/default.nix
+diff --git a/pkgs/development/python-modules/vsts-cd-manager/default.nix b/pkgs/development/python-modules/vsts-cd-manager/default.nix
 new file mode 100644
-index 000000000000..6d2f2871ec2d
+index 000000000000..5946fec05b75
 --- /dev/null
-+++ b/pkgs/development/python-modules/secure/default.nix
-@@ -0,0 +1,30 @@
-+{ lib, buildPythonPackage, fetchFromGitHub
-+, maya
-+, requests
++++ b/pkgs/development/python-modules/vsts-cd-manager/default.nix
+@@ -0,0 +1,28 @@
++{ lib, buildPythonPackage, fetchPypi, isPy27
++, msrest
++, mock
 +}:
 +
 +buildPythonPackage rec {
-+  version = "0.2.1";
-+  pname = "secure";
++  version = "1.0.2";
++  pname = "vsts-cd-manager";
 +
-+  src = fetchFromGitHub {
-+    owner = "typeerror";
-+    repo = "secure.py";
-+    rev = "v${version}";
-+    sha256 = "1nbxwi0zccrha6js14ibd596kdi1wpqr7jgs442mqclw4b3f77q5";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0ys4hrmjbxl4qr26qr3dhhs27yfwn1635vwjdqh1qgjmrmcr1c0b";
 +  };
 +
-+  propagatedBuildInputs = [ maya requests ];
++  propagatedBuildInputs = [ msrest mock ];
 +
-+  # no tests in release
++  # no tests included
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "secure" ];
++  pythonImportsCheck = [ "vsts_cd_manager" ];
 +
 +  meta = with lib; {
-+    description = "Adds optional security headers and cookie attributes for Python web frameworks";
-+    homepage = "https://github.com/TypeError/secure.py";
++    description = "Microsoft Azure API Management Client Library for Python";
++    homepage = "https://github.com/Azure/azure-sdk-for-python";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ jonringer ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a53b5fb30a73..c939fc9cea1b 100644
+index c939fc9cea1b..76f7b5522850 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5504,6 +5504,8 @@ in {
-     then callPackage ../development/python-modules/secretstorage { }
-     else callPackage ../development/python-modules/secretstorage/2.nix { };
+@@ -5286,6 +5286,8 @@ in {
  
-+  secure = callPackage ../development/python-modules/secure { };
+   vsts = callPackage ../development/python-modules/vsts { };
+ 
++  vsts-cd-manager = callPackage ../development/python-modules/vsts-cd-manager { };
 +
-   semantic = callPackage ../development/python-modules/semantic { };
+   python-vlc = callPackage ../development/python-modules/python-vlc { };
  
-   sandboxlib = callPackage ../development/python-modules/sandboxlib { };
+   weasyprint = callPackage ../development/python-modules/weasyprint { };
