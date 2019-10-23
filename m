@@ -1,63 +1,57 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] pythonPackages.joblib: 0.13.2 -> 0.14.0
-Date: Wed, 23 Oct 2019 07:40:41 +0000
-Message-ID: <71780.patch.76c2bde6d1b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] pythonPackages.approvaltests: 0.2.4 -> 0.2.6
+Date: Wed, 23 Oct 2019 07:40:42 +0000
+Message-ID: <71780.patch.95b8b57627fb@nixpkgs.nixlore.dev>
 In-Reply-To: <71780@nixpkgs.nixlore.dev>
 References: <71780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71780/commits/76c2bde6d1b86c62d9e1bd715605b2b32460a014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71780/commits/95b8b57627fb73dacd7521a8b5844e9444350c83
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/joblib/default.nix         | 22 ++-----------------
- 1 file changed, 2 insertions(+), 20 deletions(-)
+ .../python-modules/approvaltests/default.nix       | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/joblib/default.nix b/pkgs/development/python-modules/joblib/default.nix
-index 08957304312f..8881dcf55996 100644
---- a/pkgs/development/python-modules/joblib/default.nix
-+++ b/pkgs/development/python-modules/joblib/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , buildPythonPackage
- , fetchPypi
--, fetchpatch
- , stdenv
- , numpydoc
- , pytest
-@@ -13,30 +12,13 @@
+diff --git a/pkgs/development/python-modules/approvaltests/default.nix b/pkgs/development/python-modules/approvaltests/default.nix
+index de64f86d7282..2cf9bf1f1777 100644
+--- a/pkgs/development/python-modules/approvaltests/default.nix
++++ b/pkgs/development/python-modules/approvaltests/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, buildPythonPackage, fetchFromGitHub, isPy37, pyperclip }:
  
  buildPythonPackage rec {
-   pname = "joblib";
--  version = "0.13.2";
-+  version = "0.14.0";
+-  version = "0.2.4";
++  version = "0.2.6";
+   pname = "approvaltests";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "315d6b19643ec4afd4c41c671f9f2d65ea9d787da093487a81ead7b0bac94524";
-+    sha256 = "1zwkl6hgi8wbygcc6ql6yk1if665hwk43sa9shglb2afrfm5gk3g";
+   # no tests included in PyPI tarball
+@@ -9,7 +9,7 @@ buildPythonPackage rec {
+     owner = "approvals";
+     repo = "ApprovalTests.Python";
+     rev = version;
+-    sha256 = "05lj5i13zpkgw1wdc1v81wj4zqj8bpzqiwycdnwlg08azcy7k7j1";
++    sha256 = "1k1bj8q1qm89a8xm4az6qk4qswwmgxw5jpdjcxmf93zh5hrcy9h9";
    };
  
--  # python-lz4 compatibility
--  # https://github.com/joblib/joblib/pull/847
--  patches = [
--    (fetchpatch {
--      url = https://github.com/joblib/joblib/commit/d3235fd601f40c91e074d48a411d7380329fe155.patch;
--      sha256 = "1hg1vfbba7mfilrpvmd97s68v03vs4bhlp1c1dj9lizi51mj2q2h";
--    })
--    (fetchpatch {
--      url = https://github.com/joblib/joblib/commit/884c92cd2aa5c2c1975ab48786da75556d779833.patch;
--      sha256 = "11kvpkvi428dq13ayy7vfyrib8isvcrdw8cd5hxkp5axr7sl12ba";
--    })
--    (fetchpatch {
--      url = https://github.com/joblib/joblib/commit/f1e177d781cc0d64420ec964a0b17d8268cb42a0.patch;
--      sha256 = "1sq6wcw4bhaq8cqwcd43fdws3467qy342xx3pgv62hp2nn75a21d";
--    })
--  ];
--
-   checkInputs = [ sphinx numpydoc pytest ];
-   propagatedBuildInputs = [ python-lz4 setuptools ];
+   propagatedBuildInputs = [ pyperclip ];
+@@ -19,16 +19,6 @@ buildPythonPackage rec {
+       --replace "pyperclip==1.5.27" "pyperclip>=1.5.27"
+   '';
  
+-  # Tests fail on Python 3.7
+-  # https://github.com/approvals/ApprovalTests.Python/issues/36
+-  doCheck = !isPy37;
+-
+-  # Disable Linux failing test, because tries to use darwin/windows specific reporters
+-  preCheck = stdenv.lib.optionalString stdenv.isLinux ''
+-    substituteInPlace tests/test_genericdiffreporter.py \
+-      --replace "test_find_working_reporter" "_find_working_reporter"
+-  '';
+-
+   meta = with stdenv.lib; {
+     description = "Assertion/verification library to aid testing";
+     homepage = https://github.com/approvals/ApprovalTests.Python;
