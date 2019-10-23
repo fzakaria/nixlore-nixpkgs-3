@@ -1,44 +1,46 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] pythonPackages.pybind11: expose headers
-Date: Wed, 23 Oct 2019 07:40:51 +0000
-Message-ID: <71780.patch.46515fbadaf0@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] python3Packages.trio: 0.11.0 -> 0.12.1
+Date: Wed, 23 Oct 2019 07:40:52 +0000
+Message-ID: <71780.patch.8a08ebd0ad33@nixpkgs.nixlore.dev>
 In-Reply-To: <71780@nixpkgs.nixlore.dev>
 References: <71780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71780/commits/46515fbadaf0c9bd92baad91cee33e354edb7be8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71780/commits/8a08ebd0ad33895f4197533584c2e957dc300973
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pybind11/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/trio/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pybind11/default.nix b/pkgs/development/python-modules/pybind11/default.nix
-index 94a25b2858ee..2df360dfaabb 100644
---- a/pkgs/development/python-modules/pybind11/default.nix
-+++ b/pkgs/development/python-modules/pybind11/default.nix
-@@ -23,7 +23,8 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/trio/default.nix b/pkgs/development/python-modules/trio/default.nix
+index bc9837dc23c8..b21157ec9486 100644
+--- a/pkgs/development/python-modules/trio/default.nix
++++ b/pkgs/development/python-modules/trio/default.nix
+@@ -12,19 +12,20 @@
+ , stdenv
+ , jedi
+ , pylint
++, astor
+ }:
  
-   dontUseCmakeConfigure = true;
+ buildPythonPackage rec {
+   pname = "trio";
+-  version = "0.11.0";
++  version = "0.12.1";
+   disabled = pythonOlder "3.5";
  
--  checkInputs = [ pytest cmake ]
-+  nativeBuildInputs = [ cmake ];
-+  checkInputs = [ pytest ]
-     ++ (lib.optional (numpy != null) numpy)
-     ++ (lib.optional (eigen != null) eigen)
-     ++ (lib.optional (scipy != null) scipy);
-@@ -32,6 +33,11 @@ buildPythonPackage rec {
-     make -j $NIX_BUILD_CORES pytest
-   '';
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "3796774aedbf5be581c68f98c79b565654876de6e9a01c6a95e3ec6cd4e4b4c3";
++    sha256 = "0wnnrs36arvimrfgrlbpjw3nx7lppx43yvk2b380ivv69h52i6hl";
+   };
  
-+  # re-expose the headers to other packages
-+  postInstall = ''
-+    ln -s $out/include/python${python.pythonVersion}m/pybind11/ $out/include/pybind11
-+  '';
-+
-   meta = {
-     homepage = https://github.com/pybind/pybind11;
-     description = "Seamless operability between C++11 and Python";
+-  checkInputs = [ pytest pyopenssl trustme jedi pylint ];
++  checkInputs = [ astor pytest pyopenssl trustme jedi pylint ];
+   # It appears that the build sandbox doesn't include /etc/services, and these tests try to use it.
+   checkPhase = ''
+     HOME="$(mktemp -d)" py.test -k 'not test_getnameinfo and not test_SocketType_resolve and not test_getprotobyname and not test_waitpid'
