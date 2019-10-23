@@ -1,19 +1,15 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slirp4netns: 0.3.0 -> 0.4.2
-Date: Tue, 22 Oct 2019 14:23:39 +0000
-Message-ID: <67692.r305248321@nixpkgs.nixlore.dev>
-In-Reply-To: <67692@nixpkgs.nixlore.dev>
-References: <67692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] latex2html: 2018 -> 2019.2
+Date: Wed, 23 Oct 2019 04:20:46 +0000
+Message-ID: <67785.c545259069@nixpkgs.nixlore.dev>
+In-Reply-To: <67785@nixpkgs.nixlore.dev>
+References: <67785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67692#pullrequestreview-305248321
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67785#issuecomment-545259069
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM :tiger:
-
-Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
+/ping @Mic92 since I think you have write permission or at least may know someone else I should ping
