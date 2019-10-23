@@ -1,16 +1,15 @@
-From: "sweber83" <sweber83@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] update home-assistant-frontend to correct version for home-assistant 0.99.2
-Date: Wed, 23 Oct 2019 14:18:03 +0000
-Message-ID: <71400.c545466378@nixpkgs.nixlore.dev>
-In-Reply-To: <71400@nixpkgs.nixlore.dev>
-References: <71400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] WIP: grpcio: 1.23.0 -> 1.24.2
+Date: Wed, 23 Oct 2019 14:37:35 +0000
+Message-ID: <71371.merged.1571841455@nixpkgs.nixlore.dev>
+In-Reply-To: <71371@nixpkgs.nixlore.dev>
+References: <71371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71400#issuecomment-545466378
-X-GitHub-Login: sweber83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71371
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@etu
-You're welcome!
+Merged into master as 54c4d899b5f40bba6fc21f72a9da240f61beeb30.
