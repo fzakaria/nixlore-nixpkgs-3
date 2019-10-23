@@ -1,74 +1,47 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] pythonPackages.faker: 1.0.8 -> 2.0.3
-Date: Wed, 23 Oct 2019 07:41:18 +0000
-Message-ID: <71780.patch.96ea38641810@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] pythonPackages.astor: fix packaging
+Date: Wed, 23 Oct 2019 07:41:19 +0000
+Message-ID: <71780.patch.c2b43fa65769@nixpkgs.nixlore.dev>
 In-Reply-To: <71780@nixpkgs.nixlore.dev>
 References: <71780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71780/commits/96ea386418109ed17415445d0475858497d42141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71780/commits/c2b43fa65769c951828545fdb62b6a29802e64ee
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/faker/default.nix           | 18 ++++++------------
- 1 file changed, 6 insertions(+), 12 deletions(-)
+ pkgs/development/python-modules/astor/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/faker/default.nix b/pkgs/development/python-modules/faker/default.nix
-index 7aed501a8105..6de5c25c7333 100644
---- a/pkgs/development/python-modules/faker/default.nix
-+++ b/pkgs/development/python-modules/faker/default.nix
-@@ -10,26 +10,28 @@
-   , pytestrunner
-   , random2
-   , ukpostcodeparser
-+  , validators
- }:
- 
- assert pythonOlder "3.3" -> ipaddress != null;
+diff --git a/pkgs/development/python-modules/astor/default.nix b/pkgs/development/python-modules/astor/default.nix
+index ecbbaa3824f8..6343b9eb8e46 100644
+--- a/pkgs/development/python-modules/astor/default.nix
++++ b/pkgs/development/python-modules/astor/default.nix
+@@ -1,15 +1,22 @@
+-{ stdenv, buildPythonPackage, fetchPypi, isPy27, pytest }:
++{ stdenv, buildPythonPackage, fetchPypi, isPy27, pytest, fetchpatch }:
  
  buildPythonPackage rec {
-   pname = "Faker";
--  version = "1.0.8";
-+  version = "2.0.3";
+   pname = "astor";
+   version = "0.8.0";
+-  disabled = isPy27; # setup.py is no longer valid with setuptools>=41.4
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "6886d58f3c24d8ecdaa3740b138121614197ffd3e0adfb0cb02ca4e71e292dfe";
-+    sha256 = "19zdcdmc11syjbmnbq98yny3dwb5jqw8cxcbq9g2scwzc5f7b32y";
+     sha256 = "0qkq5bf13fqcwablg0nk7rx83izxdizysd42n26j5wbingcfx9ip";
    };
  
--  buildInputs = [ pytestrunner ];
-+  nativeBuildInputs = [ pytestrunner ];
-   checkInputs = [
-     email_validator
-     freezegun
-     pytest
-     random2
-     ukpostcodeparser
-+    validators
-   ]
-   ++ lib.optionals (pythonOlder "3.3") [ mock ]
-   ++ lib.optionals (pythonOlder "3.0") [ more-itertools ];
-@@ -38,18 +40,10 @@ buildPythonPackage rec {
-     dateutil
-     six
-     text-unidecode
--  ] ++ lib.optional (pythonOlder "3.3") ipaddress;
++  # fix packaging for setuptools>=41.4
++  patches = [
++    ( fetchpatch {
++        url = "https://github.com/berkerpeksag/astor/pull/163/commits/c908d1136cdfb058f5e9d81b4d3687931aa1ebfb.patch";
++        sha256 = "06mrx3qxfjyx9v76kxsj2b7zyqwrwlyd5z1fh77jbb8yl6m0nacd";
++    })
 +  ];
- 
-   postPatch = ''
-     substituteInPlace setup.py --replace "pytest>=3.8.0,<3.9" "pytest"
--
--    # see https://github.com/joke2k/faker/pull/911, fine since we pin correct
--    # versions for python2
--    substituteInPlace setup.py --replace "more-itertools<6.0.0" "more-itertools"
--
--    # https://github.com/joke2k/faker/issues/970
--    substituteInPlace setup.py --replace "random2==1.0.1" "random2>=1.0.1"
--    substituteInPlace setup.py --replace "freezegun==0.3.11" "freezegun>=0.3.11"
-   '';
- 
-   meta = with lib; {
++
+   # disable tests broken with python3.6: https://github.com/berkerpeksag/astor/issues/89
+   checkInputs = [ pytest ];
+   checkPhase = ''
