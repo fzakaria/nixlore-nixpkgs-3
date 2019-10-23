@@ -1,23 +1,15 @@
-From: "endocrimes" <endocrimes@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nomad: 0.9.5 -> 0.10.0
-Date: Wed, 23 Oct 2019 08:45:36 +0000
-Message-ID: <71699.rc337919954@nixpkgs.nixlore.dev>
-In-Reply-To: <71699.rc337671865@nixpkgs.nixlore.dev>
-References: <71699@nixpkgs.nixlore.dev> <71699.rc337671865@nixpkgs.nixlore.dev>
+Subject: Re: v4l2loopback doesn't build with latest kernel
+Date: Wed, 23 Oct 2019 08:46:09 +0000
+Message-ID: <71782.c545338085@nixpkgs.nixlore.dev>
+In-Reply-To: <71782@nixpkgs.nixlore.dev>
+References: <71782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71699#discussion_r337919954
-X-GitHub-Login: endocrimes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71782#issuecomment-545338085
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/nomad/default.nix b/pkgs/applications/networking/cluster/nomad/default.nix
-> @@ -1,8 +1,8 @@
-> -{ stdenv, buildGoPackage, fetchFromGitHub }:
-> +{ stdenv, buildGo112Package, fetchFromGitHub }:
->  
-> -buildGoPackage rec {
-> +buildGo112Package rec {
-
-ah - thanks!
+v4l2loopback, that is.
