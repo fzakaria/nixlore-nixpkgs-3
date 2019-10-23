@@ -1,15 +1,15 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acpid: fix escaping in handlers doc example
-Date: Tue, 22 Oct 2019 09:24:06 +0000
-Message-ID: <66484.closed.1571736246@nixpkgs.nixlore.dev>
-In-Reply-To: <66484@nixpkgs.nixlore.dev>
-References: <66484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.bugwarrior: depend on jira, remove unused test deps
+Date: Wed, 23 Oct 2019 03:28:34 +0000
+Message-ID: <66234.c545249126@nixpkgs.nixlore.dev>
+In-Reply-To: <66234@nixpkgs.nixlore.dev>
+References: <66234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66484
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66234#issuecomment-545249126
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Anything blocking merging this? /ping @FRidh
