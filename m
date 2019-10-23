@@ -1,34 +1,36 @@
-From: "j0sh" <j0sh@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] srt: Fix wrong `srt.pc` include path
-Date: Wed, 23 Oct 2019 07:03:40 +0000
-Message-ID: <71669.c545300731@nixpkgs.nixlore.dev>
-In-Reply-To: <71669@nixpkgs.nixlore.dev>
-References: <71669@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mariadb-connector-c: 3.1.2 -> 3.1.4
+Date: Wed, 23 Oct 2019 07:04:42 +0000
+Message-ID: <71776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71669#issuecomment-545300731
-X-GitHub-Login: j0sh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71776
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for this! Can confirm with a quick test [1] that this fix works.
+###### Motivation for this change
+Update connector-c to v3.1.4
 
-[1] Overriding the cmakeFlags attribute to insert the new flag:
-```nix
-let
-  nixpkgs = import <nixpkgs> {};
-  srt = nixpkgs.srt.overrideAttrs (oldAttrs: rec {  cmakeFlags = nixpkgs.srt.cmakeFlags ++ [ "-DCMAKE_INSTALL_INCLUDEDIR=include" ]; }) ;
-in
-  with nixpkgs;
-  stdenv.mkDerivation rec {
-    name = "SRT_Fixed";
-    env = buildEnv  { name = name; paths = buildInputs; };
-    buildInputs = [ pkg-config srt ];
-  }
-```
-Results in:
-```
-$ pkg-config --cflags --libs srt
--I/nix/store/82dkq0hb40ifgqm0kdg2mwkbpnsgjmip-srt-1.3.2/include -I/nix/store/82dkq0hb40ifgqm0kdg2mwkbpnsgjmip-srt-1.3.2/include/srt -L/nix/store/82dkq0hb40ifgqm0kdg2mwkbpnsgjmip-srt-1.3.2/lib -lsrt
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71776
+base-commit: 061c6b80240e1ff4157e8964154e45c7258cf057
