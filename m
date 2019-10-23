@@ -1,16 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Nix error: undefined variable 'goPackages'
-Date: Wed, 23 Oct 2019 18:50:32 +0000
-Message-ID: <71848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libressl_3_0: 3.0.1 -> 3.0.2
+Date: Wed, 23 Oct 2019 18:53:04 +0000
+Message-ID: <71835.c545585940@nixpkgs.nixlore.dev>
+In-Reply-To: <71835@nixpkgs.nixlore.dev>
+References: <71835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71848
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71835#issuecomment-545585940
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i was reading some guides from 2014 about writing in go within nixos. I suppose it's a little bit outdated. Where go packages?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/71848
+@GrahamcOfBorg build libressl_3_0
