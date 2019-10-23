@@ -1,26 +1,26 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/42] pythonPackages.azure-mgmt-dns: fix python3 namespace
-Date: Wed, 23 Oct 2019 10:11:07 +0000
-Message-ID: <71797.patch.fb238b196ea0@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/42] pythonPackages.azure-mgmt-iothubprovisioningservices: fix python3 namespace
+Date: Wed, 23 Oct 2019 10:11:08 +0000
+Message-ID: <71797.patch.1f0ad3067729@nixpkgs.nixlore.dev>
 In-Reply-To: <71797@nixpkgs.nixlore.dev>
 References: <71797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71797/commits/fb238b196ea076fbc4e7b80aa5dc57c98da9b531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71797/commits/1f0ad3067729392206871b027d15b0c8c9ee6bd6
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-mgmt-dns/default.nix         | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ .../azure-mgmt-iothubprovisioningservices/default.nix    | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-dns/default.nix b/pkgs/development/python-modules/azure-mgmt-dns/default.nix
-index 94d51b765e9b..89ae5912b391 100644
---- a/pkgs/development/python-modules/azure-mgmt-dns/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-dns/default.nix
-@@ -1,12 +1,12 @@
+diff --git a/pkgs/development/python-modules/azure-mgmt-iothubprovisioningservices/default.nix b/pkgs/development/python-modules/azure-mgmt-iothubprovisioningservices/default.nix
+index 7605e4592716..c72ca47cff9b 100644
+--- a/pkgs/development/python-modules/azure-mgmt-iothubprovisioningservices/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-iothubprovisioningservices/default.nix
+@@ -1,6 +1,8 @@
  { lib
  , buildPythonPackage
  , fetchPypi
@@ -29,13 +29,7 @@ index 94d51b765e9b..89ae5912b391 100644
  , msrest
  , msrestazure
  , azure-common
- , azure-mgmt-nspkg
--, python
--, isPy3k
- }:
- 
- buildPythonPackage rec {
-@@ -26,6 +26,11 @@ buildPythonPackage rec {
+@@ -24,6 +26,11 @@ buildPythonPackage rec {
      azure-mgmt-nspkg
    ];
  
@@ -47,8 +41,8 @@ index 94d51b765e9b..89ae5912b391 100644
    # has no tests
    doCheck = false;
  
-@@ -33,6 +38,6 @@ buildPythonPackage rec {
-     description = "This is the Microsoft Azure DNS Management Client Library";
+@@ -31,6 +38,6 @@ buildPythonPackage rec {
+     description = "This is the Microsoft Azure IoTHub Provisioning Services Client Library";
      homepage = "https://github.com/Azure/azure-sdk-for-python";
      license = licenses.mit;
 -    maintainers = with maintainers; [ mwilsoninsight ];
