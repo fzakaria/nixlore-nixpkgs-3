@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] libck: init at 0.7.0
-Date: Wed, 23 Oct 2019 19:42:19 +0000
-Message-ID: <71518.r304946026@nixpkgs.nixlore.dev>
-In-Reply-To: <71518@nixpkgs.nixlore.dev>
-References: <71518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-wide: inherit yarn2nix from yarn2nix-moretea
+Date: Wed, 23 Oct 2019 19:47:56 +0000
+Message-ID: <71468.c545607041@nixpkgs.nixlore.dev>
+In-Reply-To: <71468@nixpkgs.nixlore.dev>
+References: <71468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71518#pullrequestreview-304946026
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71468#issuecomment-545607041
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-apparently i forgot to submit changes. lol
+can you rebase? I will have a look then
