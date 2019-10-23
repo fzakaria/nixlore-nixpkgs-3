@@ -1,40 +1,74 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-rebuild: add explicit option to enable (remote) sudo
-Date: Wed, 23 Oct 2019 19:09:33 +0000
-Message-ID: <71849@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-rebuild: add explicit option to enable (remote) sudo
+Date: Wed, 23 Oct 2019 19:09:34 +0000
+Message-ID: <71849.patch.88b2fe3755ed@nixpkgs.nixlore.dev>
+In-Reply-To: <71849@nixpkgs.nixlore.dev>
+References: <71849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71849/commits/88b2fe3755edecdecdbc125d00b7924a63b1e604
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Add --use-remote-sudo option. When set, remote commands will be prefixed
 with 'sudo'. This allows using sudo remotely _without_ having to use
 sudo locally (when using --build-host/--taget-host).
-
-@jtojnar: I ended up with --use-remote-sudo instead of --use-sudo, to make the nixos-rebuild command line more self explanatory. And I don't abort if the flag is used and no remote command is happening, because, well, it felt more user friendly that way.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @jtojnar @matthewbauer @LnL7 @Mic92 (last few people to touch nixos-rebuild)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71849
-base-commit: 6445a7cf7d471e8629011b53d8a4a6999e68f7cc
+ nixos/doc/manual/man-nixos-rebuild.xml         | 14 ++++++++++++++
+ nixos/modules/installer/tools/nixos-rebuild.sh |  9 +++++----
+ 2 files changed, 19 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/doc/manual/man-nixos-rebuild.xml b/nixos/doc/manual/man-nixos-rebuild.xml
+index c697b7ee0472..495dbc8859b1 100644
+--- a/nixos/doc/manual/man-nixos-rebuild.xml
++++ b/nixos/doc/manual/man-nixos-rebuild.xml
+@@ -494,6 +494,20 @@
+      </para>
+     </listitem>
+    </varlistentry>
++
++   <varlistentry>
++    <term>
++     <option>--use-remote-sudo</option>
++    </term>
++    <listitem>
++     <para>
++      When set, nixos-rebuild prefixes remote commands that run on
++      the <option>--build-host</option> and <option>--target-host</option>
++      systems with <command>sudo</command>. Setting this option allows
++      deploying as a non-root user.
++     </para>
++    </listitem>
++   </varlistentry>
+   </variablelist>
+ 
+   <para>
+diff --git a/nixos/modules/installer/tools/nixos-rebuild.sh b/nixos/modules/installer/tools/nixos-rebuild.sh
+index 891f374df536..c53dc1000c4a 100644
+--- a/nixos/modules/installer/tools/nixos-rebuild.sh
++++ b/nixos/modules/installer/tools/nixos-rebuild.sh
+@@ -90,6 +90,11 @@ while [ "$#" -gt 0 ]; do
+         targetHost="$1"
+         shift 1
+         ;;
++      --use-remote-sudo)
++        # note the trailing space
++        maybeSudo="sudo "
++        shift 1
++        ;;
+       *)
+         echo "$0: unknown option \`$i'"
+         exit 1
+@@ -97,10 +102,6 @@ while [ "$#" -gt 0 ]; do
+     esac
+ done
+ 
+-if [ -n "$SUDO_USER" ]; then
+-    maybeSudo="sudo "
+-fi
+-
+ if [ -z "$buildHost" -a -n "$targetHost" ]; then
+     buildHost="$targetHost"
+ fi
