@@ -1,53 +1,37 @@
-From: "mogorman" <mogorman@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-rebuild switch causes my gnome wayland session to restart
-Date: Wed, 23 Oct 2019 14:24:00 +0000
-Message-ID: <71818@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins: update
+Date: Wed, 23 Oct 2019 14:29:46 +0000
+Message-ID: <71819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71818
-X-GitHub-Login: mogorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71819
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-A clear and concise description of what the bug is.
-Previously I ran Xorg and xfce on top of nixos, I have since upgraded to gnome and wayland. When I issue a nixos-rebuild switch --upgrade and it updates something to wayland or gdm I assume it causes the session to restart. I understand why it would do that but I think everyone would prefer the behavior we had with X before.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Install nixos 19.09 wayland and gnome from cd
-2.  do a nixos-rebuild switch --upgrade from a terminal 
+Regular update.
 
-**Expected behavior**
-A clear and concise description of what you expected to happen.
-I think it should just not restart the service, or fail to switch saying it couldnt do it because doing so would cause wayland to restart.
+###### Things done
 
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Additional context**
-Add any other context about the problem here.
+###### Notify maintainers
 
-**Metadata**
-Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
-- system: `"x86_64-linux"`
- - host os: `Linux 5.3.6, NixOS, 19.09.907.f6dac808387 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3`
- - channels(root): `"nixos-19.09.907.f6dac808387, oldstable-19.03.173619.d15a31f88a2, unstable-20.03pre197685.f35f0880f2c"`
- - channels(mog): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/71818
+GitHub: https://github.com/NixOS/nixpkgs/pull/71819
+base-commit: 05f9ed01ab9db0c93d780863446b3e9826b12c71
