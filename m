@@ -1,36 +1,37 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] python: commonmark: 0.8.1 -> 0.9.1
-Date: Wed, 23 Oct 2019 07:40:25 +0000
-Message-ID: <71780.patch.16c01cc3d25e@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] pythonPackages.importlib-meta: 0.18 -> 0.23
+Date: Wed, 23 Oct 2019 07:40:26 +0000
+Message-ID: <71780.patch.7eed62d51d00@nixpkgs.nixlore.dev>
 In-Reply-To: <71780@nixpkgs.nixlore.dev>
 References: <71780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71780/commits/16c01cc3d25e903059c575967968bc635d3aeaaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71780/commits/7eed62d51d0082618e40b317c17b92f0bd944cf8
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/commonmark/default.nix | 4 ++--
+ .../development/python-modules/importlib-metadata/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/commonmark/default.nix b/pkgs/development/python-modules/commonmark/default.nix
-index 93eb03272863..0f381d502610 100644
---- a/pkgs/development/python-modules/commonmark/default.nix
-+++ b/pkgs/development/python-modules/commonmark/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/importlib-metadata/default.nix b/pkgs/development/python-modules/importlib-metadata/default.nix
+index 59fdb35be125..bae5d232d0e9 100644
+--- a/pkgs/development/python-modules/importlib-metadata/default.nix
++++ b/pkgs/development/python-modules/importlib-metadata/default.nix
+@@ -13,12 +13,12 @@
  
  buildPythonPackage rec {
-   pname = "commonmark";
--  version = "0.8.1";
-+  version = "0.9.1";
+   pname = "importlib-metadata";
+-  version = "0.18";
++  version = "0.23";
  
    src = fetchPypi {
-     inherit pname version;
--    sha256 = "abcbc854e0eae5deaf52ae5e328501b78b4a0758bf98ac8bb792fce993006084";
-+    sha256 = "452f9dc859be7f06631ddcb328b6919c67984aca654e5fefb3914d54691aed60";
+     pname = "importlib_metadata";
+     inherit version;
+-    sha256 = "cb6ee23b46173539939964df59d3d72c3e0c1b5d54b84f1d8a7e912fe43612db";
++    sha256 = "09mdqdfv5rdrwz80jh9m379gxmvk2vhjfz0fg53hid00icvxf65a";
    };
  
-   preCheck = ''
+   nativeBuildInputs = [ setuptools_scm ];
