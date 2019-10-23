@@ -1,16 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "stites" <stites@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KMail/Akonadi major memory leak and CPU usage in NixOS 19.03
-Date: Wed, 23 Oct 2019 00:38:54 +0000
-Message-ID: <65019.c545213300@nixpkgs.nixlore.dev>
-In-Reply-To: <65019@nixpkgs.nixlore.dev>
-References: <65019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pytorch: 1.0.0 -> 1.2.0
+Date: Wed, 23 Oct 2019 15:56:29 +0000
+Message-ID: <65041.c545513300@nixpkgs.nixlore.dev>
+In-Reply-To: <65041@nixpkgs.nixlore.dev>
+References: <65041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65019#issuecomment-545213300
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65041#issuecomment-545513300
+X-GitHub-Login: stites
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually in my case, it's probably just baloo.
-Nope, akonadi definitely has a memory leak.
+quick ping to mention that this change was made!
