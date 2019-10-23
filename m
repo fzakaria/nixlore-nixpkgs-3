@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] [cpan2nix] perlPackages.BerkeleyDB: 0.61 -> 0.63
-Date: Wed, 23 Oct 2019 07:41:54 +0000
-Message-ID: <71780.patch.ad1db615a79a@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] [cpan2nix] perlPackages.CPANPerlReleases: 4.10 -> 4.14
+Date: Wed, 23 Oct 2019 07:41:55 +0000
+Message-ID: <71780.patch.7e7c4ca65574@nixpkgs.nixlore.dev>
 In-Reply-To: <71780@nixpkgs.nixlore.dev>
 References: <71780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71780/commits/ad1db615a79a8f5d67bcda52f4310ddd89ea1422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71780/commits/7e7c4ca65574dc6dd17e445d99a9d8f50719f49b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,21 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index c4f9d9007077..8cf573557508 100644
+index 8cf573557508..191ad8ecf19e 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -931,11 +931,11 @@ let
+@@ -3266,10 +3266,10 @@ let
  
-   BerkeleyDB = buildPerlPackage {
-     pname = "BerkeleyDB";
--    version = "0.61";
-+    version = "0.63";
- 
+   CPANPerlReleases = buildPerlPackage {
+     pname = "CPAN-Perl-Releases";
+-    version = "4.10";
++    version = "4.14";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/P/PM/PMQS/BerkeleyDB-0.61.tar.gz";
--      sha256 = "0l65v301cz6a9dxcw6a4ps2mnr5zq358yn81favap6i092krggiz";
-+      url = mirror://cpan/authors/id/P/PM/PMQS/BerkeleyDB-0.63.tar.gz;
-+      sha256 = "1lh2a75cy85hqxlridk862nwzhrp762h74vy27hcbfgb4a6r62by";
+-      url = mirror://cpan/authors/id/B/BI/BINGOS/CPAN-Perl-Releases-4.10.tar.gz;
+-      sha256 = "1dgijw8rpvhy79ff8jbly5bwh7gdb7d6mn6vx5mm6krjfybdprrk";
++      url = mirror://cpan/authors/id/B/BI/BINGOS/CPAN-Perl-Releases-4.14.tar.gz;
++      sha256 = "0ki6bc0wdc047nyx2j4byk8nsrnm18vn0nr1s1x9wh3xi0wasn7r";
      };
- 
-     preConfigure = ''
+     meta = {
+       homepage = https://github.com/bingos/cpan-perl-releases;
