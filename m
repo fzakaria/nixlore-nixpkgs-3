@@ -1,15 +1,19 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups-filters: 1.25.6 -> 1.25.11
-Date: Wed, 23 Oct 2019 14:56:26 +0000
-Message-ID: <71506.merged.1571842586@nixpkgs.nixlore.dev>
-In-Reply-To: <71506@nixpkgs.nixlore.dev>
-References: <71506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-ecs-cli: 1.16.0 -> 1.17.0
+Date: Wed, 23 Oct 2019 14:58:15 +0000
+Message-ID: <71485.r305961274@nixpkgs.nixlore.dev>
+In-Reply-To: <71485@nixpkgs.nixlore.dev>
+References: <71485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71506
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71485#pullrequestreview-305961274
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a44158556f1716f8372b18502438ae65084d316d.
+Approved.
+
+Builds and runs
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
