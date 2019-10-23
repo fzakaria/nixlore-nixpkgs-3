@@ -1,32 +1,37 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.PyChromecast: 4.0.1 -> 4.1.0
-Date: Wed, 23 Oct 2019 16:19:31 +0000
-Message-ID: <71827.r306020393@nixpkgs.nixlore.dev>
-In-Reply-To: <71827@nixpkgs.nixlore.dev>
-References: <71827@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] monotoneViz, haxe: refactor out of ocamlPackages
+Date: Wed, 23 Oct 2019 16:20:01 +0000
+Message-ID: <71829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71827#pullrequestreview-306020393
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71829
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-`nix-review` passes on NixOS
-leaf package
+These programs are not OCaml libraries; and they only build with specific versions of OCaml. They do not belong to `ocamlPackages`.
 
-```
-[3 built (2 failed), 10 copied (6.3 MiB), 1.5 MiB DL]
-error: build of '/nix/store/skdk88hz661s8234g7a61fs4pvdiw20m-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/71827
-1 package failed to build:
-python38Packages.PyChromecast
+###### Things done
 
-2 package were build:
-gnomecast python37Packages.PyChromecast
-```
-I'll wait for testing though..
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+###### Notify maintainers
+
+cc @7c6f434c (monotoneViz) @marcweber (haxe)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71829
+base-commit: 5d30102c6a20356194ec96ee893e101e57aee517
