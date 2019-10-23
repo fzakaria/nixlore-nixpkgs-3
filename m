@@ -1,27 +1,28 @@
-From: "puckipedia" <puckipedia@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] frozen-bubble: init at 2.212
-Date: Wed, 23 Oct 2019 18:47:10 +0000
-Message-ID: <71814.rc338218549@nixpkgs.nixlore.dev>
-In-Reply-To: <71814.patch.0b3a34f4bb9e@nixpkgs.nixlore.dev>
-References: <71814@nixpkgs.nixlore.dev> <71814.patch.0b3a34f4bb9e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.pynamodb: 4.0.0 -> 4.1.0
+Date: Wed, 23 Oct 2019 18:47:14 +0000
+Message-ID: <71846.r306112176@nixpkgs.nixlore.dev>
+In-Reply-To: <71846@nixpkgs.nixlore.dev>
+References: <71846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71814#discussion_r338218549
-X-GitHub-Login: puckipedia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71846#pullrequestreview-306112176
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -210,6 +210,31 @@ let
-> [...]
-> +    installPhase = ''
-> +      runHook preInstall
-> +      ./Build install --prefix $out
-> +      runHook postInstall
-> +    '';
-> +
-> +    buildInputs = [ ArchiveExtract ArchiveZip ModuleBuild TextPatch pkgs.SDL ];
-> +    SDL_INST_DIR = pkgs.SDL.dev;
+Approved.
 
-Yeah, `(perlPackages.AlienSDL)/lib/perl5/site_perl/5.30.0/Alien/SDL/ConfigData.pm` has `'script' => 'sdl-config'` instead of a full path.
+`nix-review` passes on NixOS
+executable still seems to work
+leaf package
+
+```
+[3 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/71746
+1 package were build:
+pgbouncer
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
