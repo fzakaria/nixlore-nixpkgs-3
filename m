@@ -1,15 +1,16 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "sweber83" <sweber83@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swiProlog: fix build on darwin
-Date: Wed, 23 Oct 2019 14:11:14 +0000
-Message-ID: <71162.merged.1571839874@nixpkgs.nixlore.dev>
-In-Reply-To: <71162@nixpkgs.nixlore.dev>
-References: <71162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] update home-assistant-frontend to correct version for home-assistant 0.99.2
+Date: Wed, 23 Oct 2019 14:18:03 +0000
+Message-ID: <71400.c545466378@nixpkgs.nixlore.dev>
+In-Reply-To: <71400@nixpkgs.nixlore.dev>
+References: <71400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71162
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71400#issuecomment-545466378
+X-GitHub-Login: sweber83
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05f9ed01ab9db0c93d780863446b3e9826b12c71.
+@etu
+You're welcome!
