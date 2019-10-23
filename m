@@ -1,15 +1,16 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "thorstenweber83" <thorstenweber83@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etcher: init at 1.5.60
-Date: Wed, 23 Oct 2019 17:57:27 +0000
-Message-ID: <71404.c545563558@nixpkgs.nixlore.dev>
-In-Reply-To: <71404@nixpkgs.nixlore.dev>
-References: <71404@nixpkgs.nixlore.dev>
+Subject: Re: Package request: LibreDWG
+Date: Wed, 23 Oct 2019 18:01:54 +0000
+Message-ID: <71192.c545565458@nixpkgs.nixlore.dev>
+In-Reply-To: <71192@nixpkgs.nixlore.dev>
+References: <71192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71404#issuecomment-545563558
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71192#issuecomment-545565458
+X-GitHub-Login: thorstenweber83
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build etcher
+I'm currently working on adding the package.
+Would you be willing to be named as a maintainer?
