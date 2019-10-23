@@ -1,38 +1,39 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] pythonPackages.hypothesis: fixup
-Date: Wed, 23 Oct 2019 07:40:21 +0000
-Message-ID: <71780.patch.caf70f40bbf1@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] pythonPackages.jupyter_core: fixup
+Date: Wed, 23 Oct 2019 07:40:22 +0000
+Message-ID: <71780.patch.949fd1f486db@nixpkgs.nixlore.dev>
 In-Reply-To: <71780@nixpkgs.nixlore.dev>
 References: <71780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71780/commits/caf70f40bbf15a8aa4f3cd9de8aa2bec047d8f13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71780/commits/949fd1f486db7ba57557f8eb3666cbe17f93ae87
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/hypothesis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/jupyter_core/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/hypothesis/default.nix b/pkgs/development/python-modules/hypothesis/default.nix
-index 818f9995bbf6..ec9c5ecefa0f 100644
---- a/pkgs/development/python-modules/hypothesis/default.nix
-+++ b/pkgs/development/python-modules/hypothesis/default.nix
-@@ -1,5 +1,5 @@
- { lib, buildPythonPackage, fetchFromGitHub
--, isPy3k, attrs, coverage, enum34
-+, isPy3k, attrs, coverage, enum34, pexpect
- , doCheck ? true, pytest, pytest_xdist, flaky, mock
+diff --git a/pkgs/development/python-modules/jupyter_core/default.nix b/pkgs/development/python-modules/jupyter_core/default.nix
+index 8e014e6e1432..e629e77aa32d 100644
+--- a/pkgs/development/python-modules/jupyter_core/default.nix
++++ b/pkgs/development/python-modules/jupyter_core/default.nix
+@@ -6,6 +6,7 @@
+ , glibcLocales
+ , mock
+ , pytest
++, nose
  }:
+ 
  buildPythonPackage rec {
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
+@@ -17,7 +18,7 @@ buildPythonPackage rec {
+     sha256 = "85103cee6548992780912c1a0a9ec2583a4a18f1ef79a248ec0db4446500bce3";
+   };
  
-   propagatedBuildInputs = [ attrs coverage ] ++ lib.optional (!isPy3k) [ enum34 ];
+-  checkInputs = [ pytest mock glibcLocales ];
++  checkInputs = [ pytest mock glibcLocales nose ];
+   propagatedBuildInputs = [ ipython traitlets ];
  
--  checkInputs = [ pytest pytest_xdist flaky mock ];
-+  checkInputs = [ pytest pytest_xdist flaky mock pexpect ];
-   inherit doCheck;
- 
-   checkPhase = ''
+   patches = [ ./tests_respect_pythonpath.patch ];
