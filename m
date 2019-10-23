@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireguard-tools: 0.0.20190913 -> 0.0.20191012
-Date: Wed, 23 Oct 2019 16:52:15 +0000
-Message-ID: <71364.c545536812@nixpkgs.nixlore.dev>
-In-Reply-To: <71364@nixpkgs.nixlore.dev>
-References: <71364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etcher: init at 1.5.60
+Date: Wed, 23 Oct 2019 17:57:27 +0000
+Message-ID: <71404.c545563558@nixpkgs.nixlore.dev>
+In-Reply-To: <71404@nixpkgs.nixlore.dev>
+References: <71404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71364#issuecomment-545536812
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71404#issuecomment-545563558
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported as 4ddaf40a7dc05ca2599be06e9bb7020a220f5c19.
+@GrahamcOfBorg build etcher
