@@ -1,19 +1,18 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "madhukar93" <madhukar93@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] simp_le: 0.9.0 -> 0.16.0
-Date: Thu, 24 Oct 2019 08:37:17 +0000
-Message-ID: <71291.r306404624@nixpkgs.nixlore.dev>
-In-Reply-To: <71291@nixpkgs.nixlore.dev>
-References: <71291@nixpkgs.nixlore.dev>
+Subject: Re: Brightness control broken in kde plasma on master
+Date: Thu, 24 Oct 2019 08:44:43 +0000
+Message-ID: <71102.c545813585@nixpkgs.nixlore.dev>
+In-Reply-To: <71102@nixpkgs.nixlore.dev>
+References: <71102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71291#pullrequestreview-306404624
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71102#issuecomment-545813585
+X-GitHub-Login: madhukar93
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+mentioning again: explicitly adding `powerdevil` to `environment.systemPackages` fixes the issue
 
-Thanks!
-
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+this stops showing up -
+```powerdevil: "DBus Backend error: service start org.kde.powerdevil.backlighthelper failed: Bus name not found in system service directory"```
