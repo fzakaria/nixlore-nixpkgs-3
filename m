@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] truvari: init at 1.3.2
-Date: Thu, 24 Oct 2019 06:31:28 +0000
-Message-ID: <70877.c545766809@nixpkgs.nixlore.dev>
-In-Reply-To: <70877@nixpkgs.nixlore.dev>
-References: <70877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mariadb: remove development components
+Date: Thu, 24 Oct 2019 06:50:51 +0000
+Message-ID: <70924.c545772565@nixpkgs.nixlore.dev>
+In-Reply-To: <70924@nixpkgs.nixlore.dev>
+References: <70924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70877#issuecomment-545766809
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70924#issuecomment-545772565
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build truvari
+@GrahamcOfBorg build perlPackages.SysCPU
