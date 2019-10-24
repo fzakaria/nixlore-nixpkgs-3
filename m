@@ -1,37 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] python: optuna: 0.13.0 -> 0.17.1
-Date: Thu, 24 Oct 2019 08:07:16 +0000
-Message-ID: <71893.patch.65e154d3b97c@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] python: outcome: 1.0.0 -> 1.0.1
+Date: Thu, 24 Oct 2019 08:07:17 +0000
+Message-ID: <71893.patch.43511b062cce@nixpkgs.nixlore.dev>
 In-Reply-To: <71893@nixpkgs.nixlore.dev>
 References: <71893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71893/commits/65e154d3b97cfca8ac40a3894b40fc47018283ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71893/commits/43511b062cce803fa9074fe92082ce8504553a6b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/optuna/default.nix | 4 ++--
+ pkgs/development/python-modules/outcome/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/optuna/default.nix b/pkgs/development/python-modules/optuna/default.nix
-index fc62f67430f4..bc96c4a2d470 100644
---- a/pkgs/development/python-modules/optuna/default.nix
-+++ b/pkgs/development/python-modules/optuna/default.nix
-@@ -28,12 +28,12 @@
+diff --git a/pkgs/development/python-modules/outcome/default.nix b/pkgs/development/python-modules/outcome/default.nix
+index dc06ab63d2d9..ff97ca15a928 100644
+--- a/pkgs/development/python-modules/outcome/default.nix
++++ b/pkgs/development/python-modules/outcome/default.nix
+@@ -5,12 +5,12 @@
  
  buildPythonPackage rec {
-   pname = "optuna";
--  version = "0.13.0";
-+  version = "0.17.1";
-   disabled = isPy27;
+   pname = "outcome";
+-  version = "1.0.0";
++  version = "1.0.1";
+   disabled = pythonOlder "3.4";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "915b9d7b28f7f7cdf015d8617c689ca90eda7a5bbd59c5fc232c9eccc9a91585";
-+    sha256 = "3d1d3547340c47f34f3a416a2e0761a0ff887ae8ce06474e84ebcc8600afd438";
+-    sha256 = "0wdcakx1r1317bx6139k9gv6k272fryid83d1kk0r43andfw0n4x";
++    sha256 = "fc7822068ba7dd0fc2532743611e8a73246708d3564e29a39f93d6ab3701b66f";
    };
  
-   checkInputs = [
+   checkInputs = [ pytest ];
