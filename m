@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] boomerang: 0.4.X -> 0.5.1, various fixes and cleanups
-Date: Thu, 24 Oct 2019 06:26:28 +0000
-Message-ID: <71833.merged.1571898388@nixpkgs.nixlore.dev>
-In-Reply-To: <71833@nixpkgs.nixlore.dev>
-References: <71833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: fix tiny typo
+Date: Thu, 24 Oct 2019 06:29:35 +0000
+Message-ID: <71881.merged.1571898575@nixpkgs.nixlore.dev>
+In-Reply-To: <71881@nixpkgs.nixlore.dev>
+References: <71881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71833
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71881
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 092a835bab9cef9418b3d0b0e18396ed230e35bb.
+Merged into master as 3265f554ca6078b571f979ea733ae83786ed0ec9.
