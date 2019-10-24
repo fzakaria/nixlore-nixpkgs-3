@@ -1,23 +1,15 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] systemd: add systemd-importd
-Date: Thu, 24 Oct 2019 11:12:06 +0000
-Message-ID: <70352.rc338514442@nixpkgs.nixlore.dev>
-In-Reply-To: <70352.rc337162805@nixpkgs.nixlore.dev>
-References: <70352@nixpkgs.nixlore.dev> <70352.rc337162805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fribidi: 1.0.5 -> 1.0.7
+Date: Thu, 24 Oct 2019 18:01:58 +0000
+Message-ID: <70310.c546033951@nixpkgs.nixlore.dev>
+In-Reply-To: <70310@nixpkgs.nixlore.dev>
+References: <70310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70352#discussion_r338514442
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70310#issuecomment-546033951
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/gnupg/22.nix b/pkgs/tools/security/gnupg/22.nix
-> @@ -50,7 +50,14 @@ stdenv.mkDerivation rec {
->      "--with-npth-prefix=${npth}"
->    ] ++ optional guiSupport "--with-pinentry-pgm=${pinentry}/${pinentryBinaryPath}";
->  
-> -  postInstall = ''
-> +  postInstall = if enableMinimal
-
-Ah yes. So that is not what we need there?!
+Thanks! Would it be possible that #70312 will be reviewed now that this is merged?
