@@ -1,57 +1,34 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nodejs-12_x: 12.5.0 -> 12.10.0
-Date: Thu, 24 Oct 2019 13:21:29 +0000
-Message-ID: <71902.patch.6265fc8b9864@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nodejs-12_x: 12.10.0 -> 12.13.0
+Date: Thu, 24 Oct 2019 13:21:30 +0000
+Message-ID: <71902.patch.fa4ff4d06178@nixpkgs.nixlore.dev>
 In-Reply-To: <71902@nixpkgs.nixlore.dev>
 References: <71902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71902/commits/6265fc8b9864d1fa5f78f6a9098d48d21125e991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71902/commits/fa4ff4d061786aa99b2193a1f5de0bd9f69db5d0
 X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/nodejs/node/releases/tag/v12.13.0
 ---
- .../web/nodejs/disable-libatomic-darwin.patch         | 11 +++++++++++
- pkgs/development/web/nodejs/v12.nix                   |  8 +++++---
- 2 files changed, 16 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/development/web/nodejs/disable-libatomic-darwin.patch
+ pkgs/development/web/nodejs/v12.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/disable-libatomic-darwin.patch b/pkgs/development/web/nodejs/disable-libatomic-darwin.patch
-new file mode 100644
-index 000000000000..d6ac38138b88
---- /dev/null
-+++ b/pkgs/development/web/nodejs/disable-libatomic-darwin.patch
-@@ -0,0 +1,11 @@
-+--- a/node.gyp
-++++ b/node.gyp
-+@@ -289,7 +289,7 @@
-+           '-Wl,-bnoerrmsg',
-+         ],
-+       }],
-+-      ['(OS=="linux" or OS=="mac") and llvm_version!=0', {
-++      ['OS=="linux" and llvm_version!=0', {
-+         'libraries': ['-latomic'],
-+       }],
-+     ],
 diff --git a/pkgs/development/web/nodejs/v12.nix b/pkgs/development/web/nodejs/v12.nix
-index ae74764384c6..8e617e5e6583 100644
+index 8e617e5e6583..37a69eb4ddd7 100644
 --- a/pkgs/development/web/nodejs/v12.nix
 +++ b/pkgs/development/web/nodejs/v12.nix
-@@ -1,10 +1,12 @@
--{ callPackage, openssl, icu, enableNpm ? true }:
-+{ stdenv, callPackage, openssl, icu, enableNpm ? true }:
- 
- let
-   buildNodejs = callPackage ./nodejs.nix { inherit openssl icu; };
+@@ -5,8 +5,8 @@ let
  in
    buildNodejs {
      inherit enableNpm;
--    version = "12.5.0";
--    sha256 = "08haqs104lw44l92bxfii18sdn7y1k07cz3p0ni9bhw7kh4vf5c7";
-+    version = "12.10.0";
-+    sha256 = "1k9hxqs23c3sxpr843ix8nidlca8wn30x0sq998j47wjc1ybh595";
-+
-+    patches = stdenv.lib.optionals stdenv.isDarwin [ ./disable-libatomic-darwin.patch ];
+-    version = "12.10.0";
+-    sha256 = "1k9hxqs23c3sxpr843ix8nidlca8wn30x0sq998j47wjc1ybh595";
++    version = "12.13.0";
++    sha256 = "1xmy73q3qjmy68glqxmfrk6baqk655py0cic22h1h0v7rx0iaax8";
+ 
+     patches = stdenv.lib.optionals stdenv.isDarwin [ ./disable-libatomic-darwin.patch ];
    }
