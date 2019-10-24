@@ -1,15 +1,17 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "puppe" <puppe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jormungandr: 0.7.0-alpha.dev.1 -> 0.7.0-rc1
-Date: Thu, 24 Oct 2019 13:16:37 +0000
-Message-ID: <71901.c545912740@nixpkgs.nixlore.dev>
-In-Reply-To: <71901@nixpkgs.nixlore.dev>
-References: <71901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hedgewars: 1.0.0-beta2 -> 1.0.0
+Date: Thu, 24 Oct 2019 13:17:37 +0000
+Message-ID: <71880.r306564818@nixpkgs.nixlore.dev>
+In-Reply-To: <71880@nixpkgs.nixlore.dev>
+References: <71880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71901#issuecomment-545912740
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71880#pullrequestreview-306564818
+X-GitHub-Login: puppe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test jormungandr
+Approved.
+
+Reviewed-by: puppe <puppe@users.noreply.github.com>
