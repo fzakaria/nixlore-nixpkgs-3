@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups: 2.2.12 -> 2.3.0
-Date: Thu, 24 Oct 2019 18:18:27 +0000
-Message-ID: <70969.c546040648@nixpkgs.nixlore.dev>
-In-Reply-To: <70969@nixpkgs.nixlore.dev>
-References: <70969@nixpkgs.nixlore.dev>
+Subject: Re: nginx's enableACME fails because of ACMEv1 EOL
+Date: Thu, 24 Oct 2019 18:33:26 +0000
+Message-ID: <70966.c546046730@nixpkgs.nixlore.dev>
+In-Reply-To: <70966@nixpkgs.nixlore.dev>
+References: <70966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70969#issuecomment-546040648
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70966#issuecomment-546046730
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It took me a while to find https://nixos.org/nixos/manual/index.html#sec-running-nixos-tests-interactively and from some reason it had me building qemu from scratch. Here are the results:
-
-[result.zip](https://github.com/NixOS/nixpkgs/files/3768909/result.zip)
+Fixed in #71291
