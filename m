@@ -1,41 +1,32 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] libuv: 1.30.1 -> 1.32.0
-Date: Thu, 24 Oct 2019 13:21:27 +0000
-Message-ID: <71902.patch.81f4c491afbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nodejs-10_x: 10.16.0 -> 10.17.0
+Date: Thu, 24 Oct 2019 13:21:28 +0000
+Message-ID: <71902.patch.3ebf460c31df@nixpkgs.nixlore.dev>
 In-Reply-To: <71902@nixpkgs.nixlore.dev>
 References: <71902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71902/commits/81f4c491afbc8f0fe994ef946b1ac61cf1261577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71902/commits/3ebf460c31df61d0d4880eada0451dccd3287a6b
 X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/libuv/libuv/releases/tag/v1.32.0
-https://github.com/libuv/libuv/releases/tag/v1.31.0
+Release notes: https://nodejs.org/en/blog/release/v10.17.0/
 ---
- pkgs/development/libraries/libuv/default.nix | 4 ++--
+ pkgs/development/web/nodejs/v10.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
-index 07f99a058d8b..f9b49a46ebf2 100644
---- a/pkgs/development/libraries/libuv/default.nix
-+++ b/pkgs/development/libraries/libuv/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, lib, fetchFromGitHub, autoconf, automake, libtool, pkgconfig, ApplicationServices, CoreServices }:
- 
- stdenv.mkDerivation rec {
--  version = "1.30.1";
-+  version = "1.32.0";
-   pname = "libuv";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "16l207g9qwckxn0vnbnwiybhw6083imdwyfd6ipfsl44b1m8jmf7";
-+    sha256 = "1ifazxr5ssw2ay6j66acaxgfwq0x8130fvsyjs1wxvf2r9g4ds9w";
-   };
- 
-   postPatch = let
+diff --git a/pkgs/development/web/nodejs/v10.nix b/pkgs/development/web/nodejs/v10.nix
+index 5743868d5d96..22887a44aff1 100644
+--- a/pkgs/development/web/nodejs/v10.nix
++++ b/pkgs/development/web/nodejs/v10.nix
+@@ -5,6 +5,6 @@ let
+ in
+   buildNodejs {
+     inherit enableNpm;
+-    version = "10.16.0";
+-    sha256 = "0236jlb1hxhzqjlmmlxipcycrndiq92c8434iyy7zshh3n4pzqqq";
++    version = "10.17.0";
++    sha256 = "13n5cvb340ba7vwm8il7bjrmpz89h6cibhk9rc3kq9ymdgbnf9j1";
+   }
