@@ -1,56 +1,44 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "stefanjaax" <stefanjaax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: emacsPackages.lua-mode fails to build
-Date: Thu, 24 Oct 2019 20:35:23 +0000
-Message-ID: <71948@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.ack: v3.1.2 -> v3.1.3
+Date: Thu, 24 Oct 2019 20:36:47 +0000
+Message-ID: <71949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71948
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71949
+X-GitHub-Login: stefanjaax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The hash of `emacsPackages.lua-mode` has changed, so nix is refusing to build it.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-```
-$ nix-build '<nixpkgs>' --no-out-link -A emacsPackages.lua-mode
-these derivations will be built:
-  /nix/store/cnqwdy4s5b3d7vaxspv0s0v7rp5g9k2c-source.drv
-  /nix/store/hxfmzbi6a2i8yqvsb3fy34zkpw2dinkj-emacs-lua-mode-20190113.1050.drv
-building '/nix/store/cnqwdy4s5b3d7vaxspv0s0v7rp5g9k2c-source.drv'...
+###### Motivation for this change
 
-trying https://github.com/immerrr/lua-mode/archive/95c64bb5634035630e8c59d10d4a1d1003265743.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100   158    0   158    0     0    330      0 --:--:-- --:--:-- --:--:--   330
-100 35438    0 35438    0     0  35052      0 --:--:--  0:00:01 --:--:-- 1017k
-unpacking source archive /build/95c64bb5634035630e8c59d10d4a1d1003265743.tar.gz
-hash mismatch in fixed-output derivation '/nix/store/cphk12y9f03q9a4grly0zgss68a2q9hw-source':
-  wanted: sha256:0cawb544qylifkvqads307n0nfqg7lvyphqbpbzr2xvr5iyi4901
-  got:    sha256:0i38fkq50g1z1lvvjm1k4qdzjizv8kqm3j3523s9s72vbmal7jy4
-cannot build derivation '/nix/store/hxfmzbi6a2i8yqvsb3fy34zkpw2dinkj-emacs-lua-mode-20190113.1050.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/hxfmzbi6a2i8yqvsb3fy34zkpw2dinkj-emacs-lua-mode-20190113.1050.drv' failed
+New point release:
+https://metacpan.org/source/PETDANCE/ack-v3.1.3/Changes
 ```
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.80, NixOS, 19.09.891.80b42e630b2 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3`
- - channels(root): `"nixos-19.09.907.f6dac808387, home-manager-19.09, nixos-hardware"`
- - channels(endgame): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+v3.1.3      Sat Oct 19 19:23:48 CDT 2019
+========================================
+No changes to functionality.  Fixed a problem with version numbers.
+```
+###### Things done
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: emacsPackages.lua-mode
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+  - Tested that ack works as usual.
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @lovek323
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/71948
+GitHub: https://github.com/NixOS/nixpkgs/pull/71949
+base-commit: c822db3d8c733fee4d7f333a3a5e00770e2fd184
