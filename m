@@ -1,15 +1,23 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst-plugins-base: apply patch for CVE-2019-9928
-Date: Thu, 24 Oct 2019 06:53:13 +0000
-Message-ID: <70283.merged.1571899993@nixpkgs.nixlore.dev>
-In-Reply-To: <70283@nixpkgs.nixlore.dev>
-References: <70283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] systemd: add systemd-importd
+Date: Thu, 24 Oct 2019 11:12:06 +0000
+Message-ID: <70352.rc338514442@nixpkgs.nixlore.dev>
+In-Reply-To: <70352.rc337162805@nixpkgs.nixlore.dev>
+References: <70352@nixpkgs.nixlore.dev> <70352.rc337162805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70283
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70352#discussion_r338514442
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a92c42d197eee1d4a077d25ed9d23d74bf350b79.
+> diff --git a/pkgs/tools/security/gnupg/22.nix b/pkgs/tools/security/gnupg/22.nix
+> @@ -50,7 +50,14 @@ stdenv.mkDerivation rec {
+>      "--with-npth-prefix=${npth}"
+>    ] ++ optional guiSupport "--with-pinentry-pgm=${pinentry}/${pinentryBinaryPath}";
+>  
+> -  postInstall = ''
+> +  postInstall = if enableMinimal
+
+Ah yes. So that is not what we need there?!
