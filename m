@@ -1,36 +1,40 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] python: prometheus_client: 0.5.0 -> 0.7.1
-Date: Thu, 24 Oct 2019 08:07:43 +0000
-Message-ID: <71893.patch.3e9aa593f68c@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] python: psd-tools: 1.4 -> 1.8.30
+Date: Thu, 24 Oct 2019 08:07:44 +0000
+Message-ID: <71893.patch.33274512d708@nixpkgs.nixlore.dev>
 In-Reply-To: <71893@nixpkgs.nixlore.dev>
 References: <71893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71893/commits/3e9aa593f68cfbb88e375a065436bc150291cd11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71893/commits/33274512d7088715a07bd5d8941a498a2340d25e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/prometheus_client/default.nix | 4 ++--
+ pkgs/development/python-modules/psd-tools/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/prometheus_client/default.nix b/pkgs/development/python-modules/prometheus_client/default.nix
-index 67b828387980..17c04df814fa 100644
---- a/pkgs/development/python-modules/prometheus_client/default.nix
-+++ b/pkgs/development/python-modules/prometheus_client/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/psd-tools/default.nix b/pkgs/development/python-modules/psd-tools/default.nix
+index 5f6c23beb028..bdabdae2691c 100644
+--- a/pkgs/development/python-modules/psd-tools/default.nix
++++ b/pkgs/development/python-modules/psd-tools/default.nix
+@@ -4,7 +4,7 @@
  
  buildPythonPackage rec {
-   pname = "prometheus_client";
--  version = "0.5.0";
-+  version = "0.7.1";
+   pname = "psd-tools";
+-  version = "1.4";
++  version = "1.8.30";
+ 
+   meta = {
+     description = "Python package for reading Adobe Photoshop PSD files";
+@@ -14,7 +14,7 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "e8c11ff5ca53de6c3d91e1510500611cafd1d247a937ec6c588a0a7cc3bef93c";
-+    sha256 = "71cd24a2b3eb335cb800c7159f423df1bd4dcd5171b234be15e3f31ec9f622da";
+-    sha256 = "0g2vss5hwlk96w0yj42n7ia56mly51n92f2rlbrifhn8hfbxd38s";
++    sha256 = "101d7df09f9a745f7729c25a1621428e501910ed6436d639e1aded4b03c14e02";
    };
  
-   doCheck = false;
+   propagatedBuildInputs = [ docopt pillow ];
