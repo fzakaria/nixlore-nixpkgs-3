@@ -1,19 +1,29 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dask: 2.2.0 -> 2.5.2, distributed: 2.4.0 -> 2.5.2, dask-ml: 0.11.0 -> 1.0.0, dask-jobqueue: 0.4.1 -> 0.7.0
-Date: Thu, 24 Oct 2019 13:18:12 +0000
-Message-ID: <71141.c545913414@nixpkgs.nixlore.dev>
-In-Reply-To: <71141@nixpkgs.nixlore.dev>
-References: <71141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] simp_le: 0.9.0 -> 0.16.0
+Date: Thu, 24 Oct 2019 13:43:49 +0000
+Message-ID: <71291.rc338580611@nixpkgs.nixlore.dev>
+In-Reply-To: <71291.rc337845624@nixpkgs.nixlore.dev>
+References: <71291@nixpkgs.nixlore.dev> <71291.rc337845624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71141#issuecomment-545913414
-X-GitHub-Login: teh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71291#discussion_r338580611
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@francescocarzaniga I think roughly:
+> diff --git a/nixos/tests/common/letsencrypt/common.nix b/nixos/tests/common/letsencrypt/common.nix
+> @@ -1,12 +1,17 @@
+> [...]
+>      nodes.letsencrypt.config.networking.primaryIPAddress
+>    ];
+>  
+> +  security.pki.certificateFiles = [ letsencrypt-ca ];
+> +
+>    nixpkgs.overlays = lib.singleton (self: super: {
+> -    cacert = super.cacert.overrideDerivation (drv: {
+> +    cacert-le = super.cacert.overrideDerivation (drv: {
 
-1. resolve conflict 
-2. prefix packages e.g. `pythonPackages.dask-ml`
-3. ping @FRidh to merge
+@flokli: I think getting in ACMEv2 support is much more important right now rather than being able to use the test module for full-network tests, given that I might (we don't have metrics, so just a guess) be the only one actually using it.
+
+So yes, I'm fine with that. We can still fix the full-network case later.
