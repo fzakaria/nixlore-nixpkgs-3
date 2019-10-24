@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] python: persim: 0.0.10 -> 0.1.1
-Date: Thu, 24 Oct 2019 08:07:28 +0000
-Message-ID: <71893.patch.7abb26eb000b@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] python: pexpect: 4.6.0 -> 4.7.0
+Date: Thu, 24 Oct 2019 08:07:29 +0000
+Message-ID: <71893.patch.847bdf24ed7f@nixpkgs.nixlore.dev>
 In-Reply-To: <71893@nixpkgs.nixlore.dev>
 References: <71893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71893/commits/7abb26eb000b5b8400fb459f2c8e4a6489e250d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71893/commits/847bdf24ed7f258507aca69dbec4d4c662a700c7
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/persim/default.nix | 4 ++--
+ pkgs/development/python-modules/pexpect/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/persim/default.nix b/pkgs/development/python-modules/persim/default.nix
-index 8240b437ecd1..d5e656c7b8fc 100644
---- a/pkgs/development/python-modules/persim/default.nix
-+++ b/pkgs/development/python-modules/persim/default.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/development/python-modules/pexpect/default.nix b/pkgs/development/python-modules/pexpect/default.nix
+index 0116212ad9ea..01b16d5bd639 100644
+--- a/pkgs/development/python-modules/pexpect/default.nix
++++ b/pkgs/development/python-modules/pexpect/default.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
-   pname = "persim";
--  version = "0.0.10";
-+  version = "0.1.1";
+   pname = "pexpect";
+-  version = "4.6.0";
++  version = "4.7.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "a644a932c5aaf6976bd59003d2823db9276779aa4f9d99dcccc99dc234c80c1f";
-+    sha256 = "932bb0489d4dc158e4f007ec609c61e4700003d882d8e7bdac218b70d14ce9cf";
+-    sha256 = "2a8e88259839571d1251d278476f3eec5db26deb73a70be5ed5dc5435e418aba";
++    sha256 = "9e2c1fd0e6ee3a49b28f95d4b33bc389c89b20af6a1255906e90ff1262ce62eb";
    };
  
-   propagatedBuildInputs = [
+   # Wants to run pythonin a subprocess
