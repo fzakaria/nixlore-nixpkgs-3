@@ -1,27 +1,15 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vim update.py: allow different in and out files
-Date: Thu, 24 Oct 2019 05:49:31 +0000
-Message-ID: <71798.rc338390919@nixpkgs.nixlore.dev>
-In-Reply-To: <71798.rc338021064@nixpkgs.nixlore.dev>
-References: <71798@nixpkgs.nixlore.dev> <71798.rc338021064@nixpkgs.nixlore.dev>
+Date: Thu, 24 Oct 2019 05:50:14 +0000
+Message-ID: <71798.c545756094@nixpkgs.nixlore.dev>
+In-Reply-To: <71798@nixpkgs.nixlore.dev>
+References: <71798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71798#discussion_r338390919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71798#issuecomment-545756094
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/update.py b/pkgs/misc/vim-plugins/update.py
-> @@ -330,16 +331,32 @@ def generate_nix(plugins: List[Tuple[str, str, Plugin]]):
-> [...]
-> +        help="A list of plugins in the form owner/repo"
-> +    )
-> +    parser.add_argument(
-> +        "--out", "-o", dest="outfile", default=DEFAULT_OUT,
-> +        help="Filename to save generated nix code"
-> +    )
-> +
-> +    args = parser.parse_args()
-
-done
+ran black on it and tested with the same command, worked fine.
