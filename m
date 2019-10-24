@@ -1,15 +1,15 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tdesktop: 1.8.9 -> 1.8.13, range-v3: 0.5.0 -> 0.9.1
-Date: Wed, 23 Oct 2019 19:22:27 +0000
-Message-ID: <70414.c545597389@nixpkgs.nixlore.dev>
-In-Reply-To: <70414@nixpkgs.nixlore.dev>
-References: <70414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst-plugins-base: apply patch for CVE-2019-9928
+Date: Thu, 24 Oct 2019 06:53:13 +0000
+Message-ID: <70283.merged.1571899993@nixpkgs.nixlore.dev>
+In-Reply-To: <70283@nixpkgs.nixlore.dev>
+References: <70283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70414#issuecomment-545597389
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70283
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@primeos: Yeah, agreed. I was just thinking because it felt so outdated for a bit. Yeah, I will consider solving it for me locally.
+Merged into staging as a92c42d197eee1d4a077d25ed9d23d74bf350b79.
