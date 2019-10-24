@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] python: marionette_driver: 2.7.0 -> 3.0.0
-Date: Thu, 24 Oct 2019 08:06:47 +0000
-Message-ID: <71893.patch.553949e97194@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] python: mozcrash: 1.0 -> 1.1.0
+Date: Thu, 24 Oct 2019 08:06:48 +0000
+Message-ID: <71893.patch.bdef883383d7@nixpkgs.nixlore.dev>
 In-Reply-To: <71893@nixpkgs.nixlore.dev>
 References: <71893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71893/commits/553949e97194b187259d66b2b5217be519aca7c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71893/commits/bdef883383d712d514e81829c747d3a079195142
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/marionette-harness/marionette_driver.nix   | 4 ++--
+ .../python-modules/marionette-harness/mozcrash.nix            | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/marionette-harness/marionette_driver.nix b/pkgs/development/python-modules/marionette-harness/marionette_driver.nix
-index b6d761f077ce..4567d34932b3 100644
---- a/pkgs/development/python-modules/marionette-harness/marionette_driver.nix
-+++ b/pkgs/development/python-modules/marionette-harness/marionette_driver.nix
-@@ -8,12 +8,12 @@
+diff --git a/pkgs/development/python-modules/marionette-harness/mozcrash.nix b/pkgs/development/python-modules/marionette-harness/mozcrash.nix
+index 3f7710acb3c1..c5d91fbfef79 100644
+--- a/pkgs/development/python-modules/marionette-harness/mozcrash.nix
++++ b/pkgs/development/python-modules/marionette-harness/mozcrash.nix
+@@ -7,11 +7,11 @@
  
  buildPythonPackage rec {
-   pname = "marionette_driver";
--  version = "2.7.0";
-+  version = "3.0.0";
-   disabled = isPy3k;
+   pname = "mozcrash";
+-  version = "1.0";
++  version = "1.1.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "15c77ba548847dc05ce1b663a22c3324623f217dce5a859c3aaced31fd16707b";
-+    sha256 = "99ca2513d4e2ca29a08e550346f23947a50627a2b02f6ad36a4550e779fa0ce8";
+-    sha256 = "02101v6v2jqlv6cbrmmggj12asz9vz6m50b6mk9mq17b1dr1zik3";
++    sha256 = "8c2d2f32bd6e0ba3644f5d16e427444d8cb51ec1e9baa340a33e10687307f8c4";
    };
  
-   propagatedBuildInputs = [ mozversion mozrunner ]; 
+   propagatedBuildInputs = [ mozfile mozlog ];
