@@ -1,25 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wrong merging of kernel "optional" setting
-Date: Thu, 24 Oct 2019 12:45:00 +0000
-Message-ID: <71803.c545900397@nixpkgs.nixlore.dev>
-In-Reply-To: <71803@nixpkgs.nixlore.dev>
-References: <71803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkvtoolnix: 37.0.0 -> 38.0.0
+Date: Thu, 24 Oct 2019 13:00:28 +0000
+Message-ID: <71696.r306553284@nixpkgs.nixlore.dev>
+In-Reply-To: <71696@nixpkgs.nixlore.dev>
+References: <71696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71803#issuecomment-545900397
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71696#pullrequestreview-306553284
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also fixing this or some other fixes I have makes kernel compilation fail
-because the config asks for a module but ends up with a yes (the value for
-INET_TCP_DIAG is not requested thus it gets set to the default of INET_DIAG,
-which is 'y').
+Approved.
 
-```
-config INET_TCP_DIAG
-	depends on INET_DIAG
-	def_tristate INET_DIAG
+Builds and runs (CLI and GUI tools)
 
-```
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
