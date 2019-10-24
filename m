@@ -1,15 +1,15 @@
-From: "Gonzih" <Gonzih@users.noreply.github.com>
+From: "rbrewer123" <rbrewer123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: po4a build stuck in busyloop with services.sssd.enable
-Date: Thu, 24 Oct 2019 01:44:34 +0000
-Message-ID: <71296.c545705213@nixpkgs.nixlore.dev>
-In-Reply-To: <71296@nixpkgs.nixlore.dev>
-References: <71296@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 19.09 upgrade breaks outbound IPv6 on Linode cloud host
+Date: Thu, 24 Oct 2019 02:15:28 +0000
+Message-ID: <71273.c545711513@nixpkgs.nixlore.dev>
+In-Reply-To: <71273@nixpkgs.nixlore.dev>
+References: <71273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71296#issuecomment-545705213
-X-GitHub-Login: Gonzih
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71273#issuecomment-545711513
+X-GitHub-Login: rbrewer123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Problem still persists sadly :( Not sure what possible solutions to this would be. Any help on this is appreciated.
+@rnhmjoj you nailed it on the first try!  That fixed it for me.  Linode must be filtering the temporary IPs or something.
