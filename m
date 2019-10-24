@@ -1,37 +1,31 @@
 From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buku: relax mypy-extensions version req
-Date: Thu, 24 Oct 2019 14:04:32 +0000
-Message-ID: <71905@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buku: relax mypy-extensions version req
+Date: Thu, 24 Oct 2019 14:04:33 +0000
+Message-ID: <71905.patch.81da9275c5dc@nixpkgs.nixlore.dev>
+In-Reply-To: <71905@nixpkgs.nixlore.dev>
+References: <71905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71905/commits/81da9275c5dc1f90bb6dff243e298872e466340b
 X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-buku requires `mypy-extensions==0.4.1` but it was recently updated to 0.4.2 in nixpkgs.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @fridh
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71905
-base-commit: f9b717e5c00f6bdccc5fd118d3f2da45913144c5
+ pkgs/applications/misc/buku/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/misc/buku/default.nix b/pkgs/applications/misc/buku/default.nix
+index 60ade661cffd..5db3e7d0c8c0 100644
+--- a/pkgs/applications/misc/buku/default.nix
++++ b/pkgs/applications/misc/buku/default.nix
+@@ -54,6 +54,8 @@ with python3.pkgs; buildPythonApplication rec {
+       --replace "@pytest.mark.slowtest" "@unittest.skip('skipping')" \
+       --replace "self.assertEqual(shorturl, 'http://tny.im/yt')" "" \
+       --replace "self.assertEqual(url, 'https://www.google.com')" ""
++    substituteInPlace setup.py \
++      --replace mypy-extensions==0.4.1 mypy-extensions>=0.4.1
+   '';
+ 
+   postInstall = ''
