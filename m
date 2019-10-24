@@ -1,36 +1,37 @@
-From: "DzmitrySudnik" <DzmitrySudnik@users.noreply.github.com>
+From: "DzmitrySudnik" <dimafirst@tut.by>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] java-darwin: upgrade 8.0_121 -> 8.0_222
-Date: Thu, 24 Oct 2019 16:59:40 +0000
-Message-ID: <71926@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] java-darwin: upgrade 8.0_121 -> 8.0_222
+Date: Thu, 24 Oct 2019 16:59:41 +0000
+Message-ID: <71926.patch.d451361b4fd5@nixpkgs.nixlore.dev>
+In-Reply-To: <71926@nixpkgs.nixlore.dev>
+References: <71926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71926/commits/d451361b4fd56f63e24c84804bf10fb9d849a33a
 X-GitHub-Login: DzmitrySudnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upgrading jdk8 version for darwin to catch up with jdk8 version for linux (based on 19.09 stable channel).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @matthewbauer  @copumpkin  @jfraudeau
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71926
-base-commit: f8d639b0188ddc9f58463f8f62beb67fb0137211
+ pkgs/development/compilers/openjdk/darwin/8.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/openjdk/darwin/8.nix b/pkgs/development/compilers/openjdk/darwin/8.nix
+index 045901b1bae6..d2fef9bb4812 100644
+--- a/pkgs/development/compilers/openjdk/darwin/8.nix
++++ b/pkgs/development/compilers/openjdk/darwin/8.nix
+@@ -7,11 +7,11 @@ let
+   };
+ 
+   jdk = stdenv.mkDerivation {
+-    name = "zulu1.8.0_121-8.20.0.5";
++    name = "zulu1.8.0_222-8.40.0.25-ca-fx";
+ 
+     src = fetchurl {
+-      url = "http://cdn.azul.com/zulu/bin/zulu8.20.0.5-jdk8.0.121-macosx_x64.zip";
+-      sha256 = "2a58bd1d9b0cbf0b3d8d1bcdd117c407e3d5a0ec01e2f53565c9bec5cf9ea78b";
++      url = "http://cdn.azul.com/zulu/bin/zulu8.40.0.25-ca-fx-jdk8.0.222-macosx_x64.zip";
++      sha256 = "1mal8bdc94q7ahx7p3xggy3qpxr6h83g2y01wzgvnqjd8n5i3qr1";
+       curlOpts = "-H Referer:https://www.azul.com/downloads/zulu/zulu-linux/";
+     };
+ 
