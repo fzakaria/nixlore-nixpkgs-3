@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] python: pybase64: 0.5.0 -> 1.0.0
-Date: Thu, 24 Oct 2019 08:07:50 +0000
-Message-ID: <71893.patch.8d4affa207d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] python: pybotvac: 0.0.16 -> 0.0.17
+Date: Thu, 24 Oct 2019 08:07:51 +0000
+Message-ID: <71893.patch.89c3a94b340d@nixpkgs.nixlore.dev>
 In-Reply-To: <71893@nixpkgs.nixlore.dev>
 References: <71893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71893/commits/8d4affa207d29c618ed0c53782abbd055810a432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71893/commits/89c3a94b340d7c5a8c58141e43ac5c62043b0217
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pybase64/default.nix | 4 ++--
+ pkgs/development/python-modules/pybotvac/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pybase64/default.nix b/pkgs/development/python-modules/pybase64/default.nix
-index afc353d182c4..544ce1826f34 100644
---- a/pkgs/development/python-modules/pybase64/default.nix
-+++ b/pkgs/development/python-modules/pybase64/default.nix
+diff --git a/pkgs/development/python-modules/pybotvac/default.nix b/pkgs/development/python-modules/pybotvac/default.nix
+index 7d6c7abf9b35..e7ad1ef2d351 100644
+--- a/pkgs/development/python-modules/pybotvac/default.nix
++++ b/pkgs/development/python-modules/pybotvac/default.nix
 @@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "pybase64";
--  version = "0.5.0";
-+  version = "1.0.0";
+   pname = "pybotvac";
+-  version = "0.0.16";
++  version = "0.0.17";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "b26263fb6aff11b1e62965c3bac205c4ebe147f37c213191384acafea7f8ab50";
-+    sha256 = "71a729b10232b38cba001e621dbaa6dbba2302dc44a93706295f1ff760f40876";
+-    sha256 = "f75240520c918793510766d8b1f5ebc1feb0286f86eab971550f6580b0ea68f5";
++    sha256 = "f212f0df8a946c0fa25f0c20c3c9decd9ddc4dbd9b48592a3283e7481112923e";
    };
  
-   propagatedBuildInputs = [ six ];
+   propagatedBuildInputs = [ requests ];
