@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] python: py-vapid: 1.5.0 -> 1.7.0
-Date: Thu, 24 Oct 2019 08:07:46 +0000
-Message-ID: <71893.patch.6bbe79ac4782@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] python: py3status: 3.20 -> 3.21
+Date: Thu, 24 Oct 2019 08:07:47 +0000
+Message-ID: <71893.patch.9fcb81052892@nixpkgs.nixlore.dev>
 In-Reply-To: <71893@nixpkgs.nixlore.dev>
 References: <71893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71893/commits/6bbe79ac4782e3ba9ae42e77a2f88edd42d5cb82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71893/commits/9fcb8105289236a5b0849b7051cf47e46d522703
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/py-vapid/default.nix | 4 ++--
+ pkgs/development/python-modules/py3status/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/py-vapid/default.nix b/pkgs/development/python-modules/py-vapid/default.nix
-index d5af1c1c33dd..b0ca5c262cfd 100644
---- a/pkgs/development/python-modules/py-vapid/default.nix
-+++ b/pkgs/development/python-modules/py-vapid/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/python-modules/py3status/default.nix b/pkgs/development/python-modules/py3status/default.nix
+index 8db3278bc4c4..142c7cc22570 100644
+--- a/pkgs/development/python-modules/py3status/default.nix
++++ b/pkgs/development/python-modules/py3status/default.nix
+@@ -23,11 +23,11 @@
  
  buildPythonPackage rec {
-   pname = "py-vapid";
--  version = "1.5.0";
-+  version = "1.7.0";
+   pname = "py3status";
+-  version = "3.20";
++  version = "3.21";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1b3g4ljkpi6ka5n63bl5y47r3qhxjmr6qfamqwxnmna2567b5las";
-+    sha256 = "03057a3270ddc7d53c31e2915083d01ba8a3169f4032cab3dd9f4ebe44e2564a";
+-    sha256 = "14p0ikbgy1pgphy00gvi6zpkz2kf5mwmawbdqs0l57s0fzrz7xwz";
++    sha256 = "c208c680d1511e8c1dc950a930d3ee1b83f2dbfaac1308cd43c4773810fee89b";
    };
  
-   propagatedBuildInputs = [ cryptography ];
+   doCheck = false;
