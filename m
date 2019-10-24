@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bazel: 1.0 -> 1.1
-Date: Thu, 24 Oct 2019 22:33:07 +0000
-Message-ID: <71612.merged.1571956387@nixpkgs.nixlore.dev>
-In-Reply-To: <71612@nixpkgs.nixlore.dev>
-References: <71612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python packages set: major updates
+Date: Thu, 24 Oct 2019 23:07:22 +0000
+Message-ID: <71893.c546137019@nixpkgs.nixlore.dev>
+In-Reply-To: <71893@nixpkgs.nixlore.dev>
+References: <71893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71612
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71893#issuecomment-546137019
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a484c07d84f10d8d604de987a7e2d9d12f8adcfd.
+Do you mind if I force push to the branch, if i rebase on top of master?
+
+EDIT: meant the base branch, which is staging...
