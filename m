@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pingiun" <pingiun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] KDE Plasma 5.7 and KDE Frameworks 5.24
-Date: Fri, 11 Oct 2019 17:44:55 +0000
-Message-ID: <16838.c541159176@nixpkgs.nixlore.dev>
-In-Reply-To: <16838@nixpkgs.nixlore.dev>
-References: <16838@nixpkgs.nixlore.dev>
+Subject: Re: Remove types.string
+Date: Thu, 24 Oct 2019 16:38:52 +0000
+Message-ID: <16750.c546002158@nixpkgs.nixlore.dev>
+In-Reply-To: <16750@nixpkgs.nixlore.dev>
+References: <16750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16838#issuecomment-541159176
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16750#issuecomment-546002158
+X-GitHub-Login: pingiun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+1. and 2. have been done in 03391cd336b128a1639c648baf0f6c1a1271e0d2 (https://github.com/NixOS/nixpkgs/pull/66346)
 
-https://discourse.nixos.org/t/duplicate-entries-in-kde-system-settings-after-upgrading-to-19-09/4340/1
+Checking right now in master gives 0 usages. The deprecation text does not say that the type will be removed in the next NixOS release, should that be added?
