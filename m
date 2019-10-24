@@ -1,15 +1,33 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "masaeedu" <masaeedu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mkl: 2019.3 -> 2019.5
-Date: Thu, 24 Oct 2019 22:22:39 +0000
-Message-ID: <71476.c546126836@nixpkgs.nixlore.dev>
-In-Reply-To: <71476@nixpkgs.nixlore.dev>
-References: <71476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p4v: explicitly depend on openssl 1.0 series
+Date: Thu, 24 Oct 2019 22:32:43 +0000
+Message-ID: <71301.c546129201@nixpkgs.nixlore.dev>
+In-Reply-To: <71301@nixpkgs.nixlore.dev>
+References: <71301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71476#issuecomment-546126836
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71301#issuecomment-546129201
+X-GitHub-Login: masaeedu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We could keep the old `mkl` version on darwin and update only on linux until the issue is resolved. If we do that, we should leave a comment pointing to the undmg issue.
+I'm trying out the change by sticking the following in my `config.nix`:
+
+```
+  packageOverrides = pkgs: {
+    p4v = pkgs.p4v.overrideAttrs (_: {
+      ldLibraryPath = with pkgs; with pkgs.qt5; lib.makeLibraryPath [
+        stdenv.cc.cc.lib
+        qtbase
+        qtmultimedia
+        qtscript
+        qtsensors
+        qtwebkit
+        openssl_1_0_2
+      ];
+    });
+  };
+```
+
+But it seems like after doing that, then `nix-env -e p4v` and then `nix-env -iA nixpkgs.p4v`, I still get the SSL related error when I run any perforce tools.
