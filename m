@@ -1,36 +1,56 @@
-From: "David Terry" <me@xwvvvvwx.com>
+From: "endgame" <endgame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diffoscope: 126 -> 127
-Date: Thu, 24 Oct 2019 20:33:27 +0000
-Message-ID: <71947.patch.4a01f33c1bd3@nixpkgs.nixlore.dev>
-In-Reply-To: <71947@nixpkgs.nixlore.dev>
-References: <71947@nixpkgs.nixlore.dev>
+Subject: emacsPackages.lua-mode fails to build
+Date: Thu, 24 Oct 2019 20:35:23 +0000
+Message-ID: <71948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71947/commits/4a01f33c1bd361f4b435203e6275d6a1b9a1fa41
-X-GitHub-Login: d-xo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71948
+X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/diffoscope/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+The hash of `emacsPackages.lua-mode` has changed, so nix is refusing to build it.
 
-diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
-index cf2a01faf1c2..c9ec994cadcc 100644
---- a/pkgs/tools/misc/diffoscope/default.nix
-+++ b/pkgs/tools/misc/diffoscope/default.nix
-@@ -9,11 +9,11 @@
- # Note: when upgrading this package, please run the list-missing-tools.sh script as described below!
- python3Packages.buildPythonApplication rec {
-   pname = "diffoscope";
--  version = "126";
-+  version = "127";
- 
-   src = fetchurl {
-     url    = "https://diffoscope.org/archive/diffoscope-${version}.tar.bz2";
--    sha256 = "0jbmpxj3y1gnmd00pj9x3jrx0hnjlkrzvk1m9miswgfq0ac1ws3p";
-+    sha256 = "029v3lbv281n7axl97khdh4m1p7b614p1fp838mm84v0wgz7q34i";
-   };
- 
-   patches = [
+**To Reproduce**
+Steps to reproduce the behavior:
+```
+$ nix-build '<nixpkgs>' --no-out-link -A emacsPackages.lua-mode
+these derivations will be built:
+  /nix/store/cnqwdy4s5b3d7vaxspv0s0v7rp5g9k2c-source.drv
+  /nix/store/hxfmzbi6a2i8yqvsb3fy34zkpw2dinkj-emacs-lua-mode-20190113.1050.drv
+building '/nix/store/cnqwdy4s5b3d7vaxspv0s0v7rp5g9k2c-source.drv'...
+
+trying https://github.com/immerrr/lua-mode/archive/95c64bb5634035630e8c59d10d4a1d1003265743.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   158    0   158    0     0    330      0 --:--:-- --:--:-- --:--:--   330
+100 35438    0 35438    0     0  35052      0 --:--:--  0:00:01 --:--:-- 1017k
+unpacking source archive /build/95c64bb5634035630e8c59d10d4a1d1003265743.tar.gz
+hash mismatch in fixed-output derivation '/nix/store/cphk12y9f03q9a4grly0zgss68a2q9hw-source':
+  wanted: sha256:0cawb544qylifkvqads307n0nfqg7lvyphqbpbzr2xvr5iyi4901
+  got:    sha256:0i38fkq50g1z1lvvjm1k4qdzjizv8kqm3j3523s9s72vbmal7jy4
+cannot build derivation '/nix/store/hxfmzbi6a2i8yqvsb3fy34zkpw2dinkj-emacs-lua-mode-20190113.1050.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/hxfmzbi6a2i8yqvsb3fy34zkpw2dinkj-emacs-lua-mode-20190113.1050.drv' failed
+```
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.80, NixOS, 19.09.891.80b42e630b2 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3`
+ - channels(root): `"nixos-19.09.907.f6dac808387, home-manager-19.09, nixos-hardware"`
+ - channels(endgame): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: emacsPackages.lua-mode
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/71948
