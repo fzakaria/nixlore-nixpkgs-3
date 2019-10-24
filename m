@@ -1,15 +1,17 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/smokeping: replace smokeping.fcgi with a symlink
-Date: Thu, 24 Oct 2019 15:40:30 +0000
-Message-ID: <71137.c545977776@nixpkgs.nixlore.dev>
-In-Reply-To: <71137@nixpkgs.nixlore.dev>
-References: <71137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mkl: 2019.3 -> 2019.5
+Date: Thu, 24 Oct 2019 15:55:09 +0000
+Message-ID: <71476.c545984271@nixpkgs.nixlore.dev>
+In-Reply-To: <71476@nixpkgs.nixlore.dev>
+References: <71476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71137#issuecomment-545977776
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71476#issuecomment-545984271
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for reference: backport is in 990f5f433f5de359fbf8dacc109df2e8bb01ba50
+> For some reason undmg crashes
+
+Is there a way I can reproduce this without a Mac?
