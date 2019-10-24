@@ -1,51 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] python: irc: 17.0 -> 17.1
-Date: Thu, 24 Oct 2019 08:06:19 +0000
-Message-ID: <71893.patch.aa32ea9269ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] python: isbnlib: 3.9.8 -> 3.9.9
+Date: Thu, 24 Oct 2019 08:06:20 +0000
+Message-ID: <71893.patch.75acf2d732cd@nixpkgs.nixlore.dev>
 In-Reply-To: <71893@nixpkgs.nixlore.dev>
 References: <71893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71893/commits/aa32ea9269ab52f13f6810e9ea61d68131d5142e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71893/commits/75acf2d732cdd8d3cd87349462e346a39c29b81c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/irc/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/isbnlib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/irc/default.nix b/pkgs/development/python-modules/irc/default.nix
-index b422b368ffb6..95dd5ba46178 100644
---- a/pkgs/development/python-modules/irc/default.nix
-+++ b/pkgs/development/python-modules/irc/default.nix
-@@ -1,17 +1,17 @@
- { buildPythonPackage, fetchPypi, isPy3k
- , six, jaraco_logging, jaraco_text, jaraco_stream, pytz, jaraco_itertools
--, setuptools_scm, jaraco_collections
-+, setuptools_scm, jaraco_collections, importlib-metadata
- }:
+diff --git a/pkgs/development/python-modules/isbnlib/default.nix b/pkgs/development/python-modules/isbnlib/default.nix
+index 319bf7f24a2f..7ad81da27d23 100644
+--- a/pkgs/development/python-modules/isbnlib/default.nix
++++ b/pkgs/development/python-modules/isbnlib/default.nix
+@@ -7,11 +7,11 @@
  
  buildPythonPackage rec {
-   pname = "irc";
--  version = "17.0";
-+  version = "17.1";
- 
-   disabled = !isPy3k;
+   pname = "isbnlib";
+-  version = "3.9.8";
++  version = "3.9.9";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "f9c5fcb72dd230e1387fd4a0114a1935605e0f59ac09dec962313baed74e1365";
-+    sha256 = "0c19aeee800dbad792179d70dff1281c06fec220323f8ec34150cd94357f383b";
+-    sha256 = "ca27dc15763759d038a22f4e05d849acc121ffcb8ffe008768f09a0d844f7172";
++    sha256 = "ba2d5a86a70db0f1951df479205e9144d9e55b8af4995b3857a79a30c6ff16ab";
    };
  
-   doCheck = false;
-@@ -19,6 +19,7 @@ buildPythonPackage rec {
-   buildInputs = [ setuptools_scm ];
-   propagatedBuildInputs = [
-     six
-+    importlib-metadata
-     jaraco_logging
-     jaraco_text
-     jaraco_stream
+   checkInputs = [
