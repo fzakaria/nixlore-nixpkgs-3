@@ -1,37 +1,39 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] python: pycryptodome: 3.7.3 -> 3.9.0
-Date: Thu, 24 Oct 2019 08:07:54 +0000
-Message-ID: <71893.patch.08f6901e1656@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] python: pycryptodomex: 3.7.3 -> 3.9.0
+Date: Thu, 24 Oct 2019 08:07:55 +0000
+Message-ID: <71893.patch.7851c1f72b52@nixpkgs.nixlore.dev>
 In-Reply-To: <71893@nixpkgs.nixlore.dev>
 References: <71893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71893/commits/08f6901e1656dd65c0ac4fb03987c171567fcaa7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71893/commits/7851c1f72b5229945e2fc52f6a2aa3d1f866f9f0
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pycryptodome/default.nix | 4 ++--
+ pkgs/development/python-modules/pycryptodomex/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycryptodome/default.nix b/pkgs/development/python-modules/pycryptodome/default.nix
-index e4b66b907cae..f07b33cf4777 100644
---- a/pkgs/development/python-modules/pycryptodome/default.nix
-+++ b/pkgs/development/python-modules/pycryptodome/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchPypi, buildPythonPackage }:
+diff --git a/pkgs/development/python-modules/pycryptodomex/default.nix b/pkgs/development/python-modules/pycryptodomex/default.nix
+index 62613c747654..1ec636f9f321 100644
+--- a/pkgs/development/python-modules/pycryptodomex/default.nix
++++ b/pkgs/development/python-modules/pycryptodomex/default.nix
+@@ -2,7 +2,7 @@
  
  buildPythonPackage rec {
+   pname = "pycryptodomex";
 -  version = "3.7.3";
 +  version = "3.9.0";
-   pname = "pycryptodome";
+ 
+   meta = {
+     description = "A self-contained cryptographic library for Python";
+@@ -12,6 +12,6 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1a222250e43f3c659b4ebd5df3e11c2f112aab6aef58e38af55ef5678b9f0636";
-+    sha256 = "dbeb08ad850056747aa7d5f33273b7ce0b9a77910604a1be7b7a6f2ef076213f";
+-    sha256 = "b70fe991564e178af02ccf89435a8f9e8d052707a7c4b95bf6027cb785da3175";
++    sha256 = "8b604f4fa1de456d6d19771b01c2823675a75a2c60e51a6b738f71fdfe865370";
    };
- 
-   meta = {
+ }
