@@ -1,36 +1,48 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] python: plotly: 4.1.1 -> 4.2.1
-Date: Thu, 24 Oct 2019 08:07:40 +0000
-Message-ID: <71893.patch.0585a97c38e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] python: portend: 2.3 -> 2.5
+Date: Thu, 24 Oct 2019 08:07:41 +0000
+Message-ID: <71893.patch.5c05071a49b8@nixpkgs.nixlore.dev>
 In-Reply-To: <71893@nixpkgs.nixlore.dev>
 References: <71893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71893/commits/0585a97c38e2f0f53f38f9e5535459e35487fb3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71893/commits/5c05071a49b8d2e112ff38bfca45ccdf5c20dc06
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/plotly/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/portend/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/plotly/default.nix b/pkgs/development/python-modules/plotly/default.nix
-index c12857759dd1..9bf22b939d1b 100644
---- a/pkgs/development/python-modules/plotly/default.nix
-+++ b/pkgs/development/python-modules/plotly/default.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/development/python-modules/portend/default.nix b/pkgs/development/python-modules/portend/default.nix
+index 7aa66c2a3093..b7d730d6ae00 100644
+--- a/pkgs/development/python-modules/portend/default.nix
++++ b/pkgs/development/python-modules/portend/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, buildPythonPackage, fetchPypi
+-, pytest, setuptools_scm, tempora }:
++, pytest, setuptools_scm, tempora, pytest-black }:
  
  buildPythonPackage rec {
-   pname = "plotly";
--  version = "4.1.1";
-+  version = "4.2.1";
+   pname = "portend";
+-  version = "2.3";
++  version = "2.5";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "06gjvicl5k0qn8xz2gnqd4akxvd81n16gwssr7gwlnmdic5da30g";
-+    sha256 = "6650ddb4da3aa94dcaa32e0779e611c6b17f371b5250ffdbf5ece6d66ba4483b";
+-    sha256 = "b7ce7d35ea262415297cbfea86226513e77b9ee5f631d3baa11992d663963719";
++    sha256 = "19dc27bfb3c72471bd30a235a4d5fbefef8a7e31cab367744b5d87a205e7bfd9";
    };
  
-   propagatedBuildInputs = [
+   postPatch = ''
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [ tempora ];
+ 
+-  checkInputs = [ pytest ];
++  checkInputs = [ pytest pytest-black ];
+ 
+   checkPhase = ''
+     py.test --deselect=test_portend.py::TestChecker::test_check_port_listening
