@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "couchemar" <couchemar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pybids: 0.9.2 -> 0.9.4
-Date: Thu, 24 Oct 2019 08:17:13 +0000
-Message-ID: <71458.closed.1571905033@nixpkgs.nixlore.dev>
-In-Reply-To: <71458@nixpkgs.nixlore.dev>
-References: <71458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlangR21: 22.0.4 -> 22.1.3
+Date: Thu, 24 Oct 2019 08:35:12 +0000
+Message-ID: <71285.c545809796@nixpkgs.nixlore.dev>
+In-Reply-To: <71285@nixpkgs.nixlore.dev>
+References: <71285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71458
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71285#issuecomment-545809796
+X-GitHub-Login: couchemar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+`nix-review` successful on NixOS. Checked some binaries: erlang and elixir
