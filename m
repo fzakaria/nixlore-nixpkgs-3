@@ -1,39 +1,63 @@
-From: "exFalso" <exFalso@users.noreply.github.com>
+From: "exfalso" <0slemi0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] build-support/rust: Add target option
-Date: Thu, 24 Oct 2019 10:47:01 +0000
-Message-ID: <71899@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] build-support/rust: Add target option
+Date: Thu, 24 Oct 2019 10:47:02 +0000
+Message-ID: <71899.patch.a588b1dfbc83@nixpkgs.nixlore.dev>
+In-Reply-To: <71899@nixpkgs.nixlore.dev>
+References: <71899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71899/commits/a588b1dfbc83c0915f2b4cf097d4892730b03482
 X-GitHub-Login: exFalso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This PR adds a flag to `buildRustPackage` that can override the `--target` flag to cargo.
-
-###### Things done
-
-Added the flag, adjusted corresponding paths in the code.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions (Arch Linux)
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @andir @Mic92
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71899
-base-commit: 59653b0453e25bdbdbfbb33e6e1f77c4f21510f6
+ pkgs/build-support/rust/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
+index 27601e481c68..4f7c842ca483 100644
+--- a/pkgs/build-support/rust/default.nix
++++ b/pkgs/build-support/rust/default.nix
+@@ -18,6 +18,7 @@
+   verifyCargoDeps ? false
+ , buildType ? "release"
+ , meta ? {}
++, target ? null
+ 
+ , cargoVendorDir ? null
+ , ... } @ args:
+@@ -50,12 +51,13 @@ let
+   rustHostConfig = {
+     x86_64-pc-mingw32 = "x86_64-pc-windows-gnu";
+   }.${hostConfig} or hostConfig;
++  rustTarget = if target == null then rustHostConfig else target;
+ 
+   ccForBuild="${buildPackages.stdenv.cc}/bin/${buildPackages.stdenv.cc.targetPrefix}cc";
+   cxxForBuild="${buildPackages.stdenv.cc}/bin/${buildPackages.stdenv.cc.targetPrefix}c++";
+   ccForHost="${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc";
+   cxxForHost="${stdenv.cc}/bin/${stdenv.cc.targetPrefix}c++";
+-  releaseDir = "target/${rustHostConfig}/${buildType}";
++  releaseDir = "target/${rustTarget}/${buildType}";
+ in
+ 
+ stdenv.mkDerivation (args // {
+@@ -88,7 +90,7 @@ stdenv.mkDerivation (args // {
+     [target."${stdenv.buildPlatform.config}"]
+     "linker" = "${ccForBuild}"
+     ${stdenv.lib.optionalString (stdenv.buildPlatform.config != stdenv.hostPlatform.config) ''
+-    [target."${rustHostConfig}"]
++    [target."${rustTarget}"]
+     "linker" = "${ccForHost}"
+     ${# https://github.com/rust-lang/rust/issues/46651#issuecomment-433611633
+       stdenv.lib.optionalString (stdenv.hostPlatform.isMusl && stdenv.hostPlatform.isAarch64) ''
+@@ -133,7 +135,7 @@ stdenv.mkDerivation (args // {
+       "CXX_${stdenv.hostPlatform.config}"="${cxxForHost}" \
+       cargo build \
+         ${stdenv.lib.optionalString (buildType == "release") "--release"} \
+-        --target ${rustHostConfig} \
++        --target ${rustTarget} \
+         --frozen ${concatStringsSep " " cargoBuildFlags}
+     )
+ 
