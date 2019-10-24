@@ -1,17 +1,15 @@
-From: "thorstenweber83" <thorstenweber83@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libredwg: init at 0.10.1
-Date: Thu, 24 Oct 2019 06:40:00 +0000
-Message-ID: <71864.c545769363@nixpkgs.nixlore.dev>
-In-Reply-To: <71864@nixpkgs.nixlore.dev>
-References: <71864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.plac: 1.0.0 -> 1.1.0
+Date: Thu, 24 Oct 2019 06:49:25 +0000
+Message-ID: <71841.merged.1571899765@nixpkgs.nixlore.dev>
+In-Reply-To: <71841@nixpkgs.nixlore.dev>
+References: <71841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71864#issuecomment-545769363
-X-GitHub-Login: thorstenweber83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71841
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well it should work with python3.
-I'll look into it.
-I'm sorry to have wasted your time!
+Merged into master as 5e0663493f3d7224dd0374094985d738e6f8d926.
