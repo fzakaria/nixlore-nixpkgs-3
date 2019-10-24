@@ -1,35 +1,51 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Python packages set: major updates
-Date: Thu, 24 Oct 2019 08:06:18 +0000
-Message-ID: <71893@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python: irc: 17.0 -> 17.1
+Date: Thu, 24 Oct 2019 08:06:19 +0000
+Message-ID: <71893.patch.aa32ea9269ab@nixpkgs.nixlore.dev>
+In-Reply-To: <71893@nixpkgs.nixlore.dev>
+References: <71893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71893/commits/aa32ea9269ab52f13f6810e9ea61d68131d5142e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71893
-base-commit: 059a572616783315bf2672c5bafa7c0374b3ef21
+ pkgs/development/python-modules/irc/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/irc/default.nix b/pkgs/development/python-modules/irc/default.nix
+index b422b368ffb6..95dd5ba46178 100644
+--- a/pkgs/development/python-modules/irc/default.nix
++++ b/pkgs/development/python-modules/irc/default.nix
+@@ -1,17 +1,17 @@
+ { buildPythonPackage, fetchPypi, isPy3k
+ , six, jaraco_logging, jaraco_text, jaraco_stream, pytz, jaraco_itertools
+-, setuptools_scm, jaraco_collections
++, setuptools_scm, jaraco_collections, importlib-metadata
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "irc";
+-  version = "17.0";
++  version = "17.1";
+ 
+   disabled = !isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "f9c5fcb72dd230e1387fd4a0114a1935605e0f59ac09dec962313baed74e1365";
++    sha256 = "0c19aeee800dbad792179d70dff1281c06fec220323f8ec34150cd94357f383b";
+   };
+ 
+   doCheck = false;
+@@ -19,6 +19,7 @@ buildPythonPackage rec {
+   buildInputs = [ setuptools_scm ];
+   propagatedBuildInputs = [
+     six
++    importlib-metadata
+     jaraco_logging
+     jaraco_text
+     jaraco_stream
