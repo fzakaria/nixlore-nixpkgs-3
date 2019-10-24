@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgs.i686Linux.openssl_1_0_2 does not build
-Date: Thu, 24 Oct 2019 06:33:20 +0000
-Message-ID: <71786.closed.1571898800@nixpkgs.nixlore.dev>
-In-Reply-To: <71786@nixpkgs.nixlore.dev>
-References: <71786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bibata-extra-cursors,bibata-cursors-translucent: init (git revs)
+Date: Thu, 24 Oct 2019 06:39:05 +0000
+Message-ID: <71840.merged.1571899145@nixpkgs.nixlore.dev>
+In-Reply-To: <71840@nixpkgs.nixlore.dev>
+References: <71840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71786
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71840
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 5adf93466d7ae3b242f67f9553967d8da8f6e0a1.
