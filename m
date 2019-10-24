@@ -1,31 +1,37 @@
-From: "puppe" <puppe@users.noreply.github.com>
+From: "d-xo" <d-xo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextcloud-client/owncloud-client/qtkeychain: Fix GNOME keyring integration
-Date: Thu, 24 Oct 2019 20:28:29 +0000
-Message-ID: <71874.c546089083@nixpkgs.nixlore.dev>
-In-Reply-To: <71874@nixpkgs.nixlore.dev>
-References: <71874@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] diffoscope: 126 -> 127
+Date: Thu, 24 Oct 2019 20:33:26 +0000
+Message-ID: <71947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71874#issuecomment-546089083
-X-GitHub-Login: puppe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71947
+X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should be unrelated but seems like the client has trouble blitting its window,
-> it remains empty sometimes.
+###### Motivation for this change
 
-I doubt that has anything to do with my pull request. Could you please check whether you also have this problem on the master branch?
+Update to latest diffoscope. [changelog](https://salsa.debian.org/reproducible-builds/diffoscope/blob/127/debian/changelog).
 
-> As discussed n one of the previous PRs, we should build with libsecret support by default, unconditionally.
+###### Things done
 
-Enabling libsecret by default breaks the following packages: matrique/spectral-unstable, psi-plus, quaternion, trojita. I did not want to introduce a breaking change, and I did not want to touch unrelated packages. That's why I did it this way. I see two alternatives to my solution:
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-1. Change the default of withLibsecret to true.
-2. Always build qtkeychain with libsecret. No withLibsecret option.
+###### Notify maintainers
 
-With alternative 1, one could change the breaking packages to withLibsecret = false. I could do that, if you want. Alternative 2 means breaking these four packages. Someone would have to fix them.
+cc @dezgeg
 
-How do we proceed?
-
-PS: This is my first contribution to NixOS.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71947
+base-commit: c822db3d8c733fee4d7f333a3a5e00770e2fd184
