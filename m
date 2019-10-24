@@ -1,32 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.xserver.imwheel: add module
-Date: Thu, 24 Oct 2019 16:18:05 +0000
-Message-ID: <71052.rc338668157@nixpkgs.nixlore.dev>
-In-Reply-To: <71052.rc338635592@nixpkgs.nixlore.dev>
-References: <71052@nixpkgs.nixlore.dev> <71052.rc338635592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cups: 2.2.12 -> 2.3.0
+Date: Thu, 24 Oct 2019 18:18:27 +0000
+Message-ID: <70969.c546040648@nixpkgs.nixlore.dev>
+In-Reply-To: <70969@nixpkgs.nixlore.dev>
+References: <70969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71052#discussion_r338668157
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70969#issuecomment-546040648
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/imwheel/default.nix b/pkgs/tools/X11/imwheel/default.nix
-> @@ -10,10 +10,7 @@ stdenv.mkDerivation rec {
->  
->    buildInputs = [ libX11 libXext libXi libXmu libXt libXtst ];
->  
-> -  postPatch = ''
-> -    substituteInPlace Makefile.in --replace "ETCDIR = " "ETCDIR = $out"
-> -    substituteInPlace util.c --replace "/etc/X11/imwheel" "$out/etc/X11/imwheel"
-> -  '';
-> +  installFlags = ["sysconfdir=/etc" "ETCDIR=/etc" ];
+It took me a while to find https://nixos.org/nixos/manual/index.html#sec-running-nixos-tests-interactively and from some reason it had me building qemu from scratch. Here are the results:
 
-Also, I checked the source for that patched entry and it's
-```
-	char fname[2][1024]={"","/etc/X11/imwheel/imwheelrc"}, line[1024], *p, *q, winid[1024];
-```
-
-So it's already hardcoded, so disregard my point about "compiled" as there's no substitution going on here.
-However this is still needed so it can read the config from the dir `/etc/X11/imwheel/imwheelrc`
+[result.zip](https://github.com/NixOS/nixpkgs/files/3768909/result.zip)
