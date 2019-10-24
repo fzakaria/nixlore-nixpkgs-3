@@ -1,36 +1,39 @@
-From: "pingiun" <pingiun@users.noreply.github.com>
+From: "Jelle Besseling" <jelle@pingiun.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] eternal-terminal: 5.1.10 -> 6.0.4
-Date: Thu, 24 Oct 2019 15:35:28 +0000
-Message-ID: <71915@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add pingiun
+Date: Thu, 24 Oct 2019 15:35:29 +0000
+Message-ID: <71915.patch.c50a10bf20e7@nixpkgs.nixlore.dev>
+In-Reply-To: <71915@nixpkgs.nixlore.dev>
+References: <71915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71915/commits/c50a10bf20e788f520ab12ee21b01fec1b9ce28f
 X-GitHub-Login: pingiun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Eternal Terminal has had new releases, also the repository name was changed.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @dezgeg
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71915
-base-commit: eb2284508d7a1362e434f042aa0df5bdcb7285dc
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6feb3ddd1aa4..750fe82d2fa2 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5093,6 +5093,16 @@
+     githubId = 1179566;
+     name = "Nicolas B. Pierron";
+   };
++  pingiun = {
++    email = "nixos@pingiun.com";
++    github = "pingiun";
++    githubId = 1576660;
++    name = "Jelle Besseling";
++    keys = [{
++      longkeyid = "rsa4096/0x9712452E8BE3372E";
++      fingerprint = "A3A3 65AE 16ED A7A0 C29C  88F1 9712 452E 8BE3 372E";
++    }];
++  };
+   piotr = {
+     email = "ppietrasa@gmail.com";
+     name = "Piotr Pietraszkiewicz";
