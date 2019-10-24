@@ -1,39 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] python: mypy_extensions: 0.4.2 -> 0.4.3
-Date: Thu, 24 Oct 2019 08:07:05 +0000
-Message-ID: <71893.patch.e70f0a4cc291@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] python: nest_asyncio: 1.0.0 -> 1.2.0
+Date: Thu, 24 Oct 2019 08:07:06 +0000
+Message-ID: <71893.patch.354ea9c7d45a@nixpkgs.nixlore.dev>
 In-Reply-To: <71893@nixpkgs.nixlore.dev>
 References: <71893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71893/commits/e70f0a4cc291df7c1ddf9cf17c5f17cbb92c3e0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71893/commits/354ea9c7d45a8bdf0233945f78f7a6c7812471a4
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mypy/extensions.nix | 4 ++--
+ pkgs/development/python-modules/nest-asyncio/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mypy/extensions.nix b/pkgs/development/python-modules/mypy/extensions.nix
-index f78b5e1bff4f..5cbb01a8c54e 100644
---- a/pkgs/development/python-modules/mypy/extensions.nix
-+++ b/pkgs/development/python-modules/mypy/extensions.nix
-@@ -2,14 +2,14 @@
+diff --git a/pkgs/development/python-modules/nest-asyncio/default.nix b/pkgs/development/python-modules/nest-asyncio/default.nix
+index 59c13bc0a633..3dec538c6d3c 100644
+--- a/pkgs/development/python-modules/nest-asyncio/default.nix
++++ b/pkgs/development/python-modules/nest-asyncio/default.nix
+@@ -5,13 +5,13 @@
+ }:
  
  buildPythonPackage rec {
-   pname = "mypy_extensions";
--  version = "0.4.2";
-+  version = "0.4.3";
- 
-   # Tests not included in pip package.
-   doCheck = false;
+-  version = "1.0.0";
++  version = "1.2.0";
+   pname = "nest_asyncio";
+   disabled = !(pythonAtLeast "3.5");
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "a161e3b917053de87dbe469987e173e49fb454eca10ef28b48b384538cc11458";
-+    sha256 = "2d82818f5bb3e369420cb3c4060a7970edba416647068eb4c5343488a6c604a8";
+-    sha256 = "bd1cb7df2ea979e57d8ad02493ad85f9afbf1fcea3dfe34239da8c0dda98087e";
++    sha256 = "f5b22dd23ee6195cea509c344d9ec34274f45bff078d8f18e9dc322dc74c6008";
    };
  
-   propagatedBuildInputs = if pythonOlder "3.5" then [ typing ] else [ ];
+   meta = with stdenv.lib; {
