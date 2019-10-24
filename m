@@ -1,33 +1,70 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] catt: init at 0.10.2
-Date: Thu, 24 Oct 2019 08:26:32 +0000
-Message-ID: <71895@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] catt: init at 0.10.2
+Date: Thu, 24 Oct 2019 08:26:33 +0000
+Message-ID: <71895.patch.2bfd58a9cd0a@nixpkgs.nixlore.dev>
+In-Reply-To: <71895@nixpkgs.nixlore.dev>
+References: <71895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71895/commits/2bfd58a9cd0a6771db074d87bfd76a96273ffffa
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-"Cast All The Things"! :)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71895
-base-commit: 04cbe1b85bf97eba9c347e41c6f3858ab6bb5266
+ pkgs/applications/video/catt/default.nix | 31 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/applications/video/catt/default.nix
+
+diff --git a/pkgs/applications/video/catt/default.nix b/pkgs/applications/video/catt/default.nix
+new file mode 100644
+index 000000000000..1f2b25359319
+--- /dev/null
++++ b/pkgs/applications/video/catt/default.nix
+@@ -0,0 +1,31 @@
++{ buildPythonApplication, fetchPypi, lib
++, youtube-dl
++, PyChromecast
++, click
++, ifaddr
++, requests
++}:
++
++buildPythonApplication rec {
++  pname = "catt";
++  version = "0.10.2";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0n6aa2vvbq0z3vcg4cylhpqxch783cxvxk234647knklgg9vdf1r";
++  };
++
++  propagatedBuildInputs = [
++    youtube-dl PyChromecast click ifaddr requests
++  ];
++
++  doCheck = false; # attempts to access various URLs
++
++  meta = with lib; {
++    description = "Cast All The Things allows you to send videos from many, many online sources to your Chromecast";
++    homepage = "https://github.com/skorokithakis/catt";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ dtzWill ];
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e66e829d5e92..d60f7457f874 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17828,6 +17828,8 @@ in
+ 
+   catimg = callPackage ../tools/misc/catimg { };
+ 
++  catt = python3Packages.callPackage ../applications/video/catt { };
++
+   cava = callPackage ../applications/audio/cava { };
+ 
+   cb2bib = libsForQt5.callPackage ../applications/office/cb2bib { };
