@@ -1,33 +1,36 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.ecaml: init at 0.12.0
-Date: Fri, 25 Oct 2019 07:24:42 +0000
-Message-ID: <71969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.ecaml: init at 0.12.0
+Date: Fri, 25 Oct 2019 07:24:43 +0000
+Message-ID: <71969.patch.f8039afab092@nixpkgs.nixlore.dev>
+In-Reply-To: <71969@nixpkgs.nixlore.dev>
+References: <71969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71969/commits/f8039afab092d657d32c7c8baaa33ef406020b5b
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Write Emacs plug-ins in OCaml.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71969
-base-commit: bf870efdc94999292cb74e9dccc73f6cf78bd799
+ pkgs/development/ocaml-modules/janestreet/0.12.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/ocaml-modules/janestreet/0.12.nix b/pkgs/development/ocaml-modules/janestreet/0.12.nix
+index 01463f307150..f912bdaa21f1 100644
+--- a/pkgs/development/ocaml-modules/janestreet/0.12.nix
++++ b/pkgs/development/ocaml-modules/janestreet/0.12.nix
+@@ -458,6 +458,13 @@ rec {
+     propagatedBuildInputs = [ core_kernel ];
+   };
+ 
++  ecaml = janePackage {
++    pname = "ecaml";
++    hash = "0n9xi6agc3lgyj2nsi10cbif0xwn57xyaranad9r285rmbxrgjh7";
++    meta.description = "Library for writing Emacs plugin in OCaml";
++    propagatedBuildInputs = [ async expect_test_helpers_kernel ];
++  };
++
+   ### Packages at version 0.11, with dependencies at version 0.12
+ 
+   configurator = janePackage {
