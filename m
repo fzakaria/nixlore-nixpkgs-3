@@ -1,16 +1,15 @@
-From: "uskudnik" <uskudnik@users.noreply.github.com>
+From: "v217" <v217@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helm: 2.14.3 -> 2.15.1
-Date: Fri, 25 Oct 2019 13:59:34 +0000
-Message-ID: <71983.c546365918@nixpkgs.nixlore.dev>
-In-Reply-To: <71983@nixpkgs.nixlore.dev>
-References: <71983@nixpkgs.nixlore.dev>
+Subject: Re: haskell: failure building hoogle env
+Date: Fri, 25 Oct 2019 14:15:02 +0000
+Message-ID: <71900.c546371853@nixpkgs.nixlore.dev>
+In-Reply-To: <71900@nixpkgs.nixlore.dev>
+References: <71900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71983#issuecomment-546365918
-X-GitHub-Login: uskudnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71900#issuecomment-546371853
+X-GitHub-Login: v217
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamcofborg build kubernetes-helm
-@grahamcofborg eval
+Yes I agree, I did not have this problem with the old fstab mount options!
