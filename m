@@ -1,15 +1,27 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wt: Allow optional library harfbuzz to be overriden with null
-Date: Fri, 25 Oct 2019 12:29:39 +0000
-Message-ID: <71964.merged.1572006579@nixpkgs.nixlore.dev>
-In-Reply-To: <71964@nixpkgs.nixlore.dev>
-References: <71964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openarena: add module and test
+Date: Fri, 25 Oct 2019 12:30:21 +0000
+Message-ID: <71789.rc339027085@nixpkgs.nixlore.dev>
+In-Reply-To: <71789.patch.230fc22e610a@nixpkgs.nixlore.dev>
+References: <71789@nixpkgs.nixlore.dev> <71789.patch.230fc22e610a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71964
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71789#discussion_r339027085
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48a22a0ff7d79eb0adf072743f52d9dab21700e5.
+> diff --git a/nixos/modules/services/games/openarena.nix b/nixos/modules/services/games/openarena.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +        ];
+> +      };
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +    environment.systemPackages = with pkgs; [
+> +      openarena
+
+Why is this required? Generally we don't add the package to the system environment unless explicitly required.
