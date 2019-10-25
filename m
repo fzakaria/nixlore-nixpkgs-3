@@ -1,31 +1,33 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polysemy-plugin: fix tests
-Date: Fri, 25 Oct 2019 10:58:32 +0000
-Message-ID: <71967.rc338997164@nixpkgs.nixlore.dev>
-In-Reply-To: <71967.patch.94455d04b20b@nixpkgs.nixlore.dev>
-References: <71967@nixpkgs.nixlore.dev> <71967.patch.94455d04b20b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qogir-theme: 2019-08-31 -> 2019-10-25
+Date: Fri, 25 Oct 2019 10:58:45 +0000
+Message-ID: <71979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71967#discussion_r338997164
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71979
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1272,8 +1272,17 @@ self: super: {
-> [...]
-> +
-> +  # The polysemy-plugin tests failed because it couldn't find
-> +  # the polysemy-plugin package in the doctests:
-> +  # https://github.com/NixOS/nixpkgs/issues/71164
-> +  # I've addressed this with a PR upstream:
-> +  # https://github.com/polysemy-research/polysemy/pull/265
-> +  # The patch of which is applied here.
-> +  polysemy-plugin = appendPatch super.polysemy-plugin ./patches/polysemy-plugin.patch;
+###### Motivation for this change
 
-If possible, we don't like to carry around packages in the nixpkgs repo.
+Update to version [2019-10-25](https://github.com/vinceliuice/Qogir-theme/releases/tag/2019-10-25)
 
-Also, it is generally easier for us to just disable the tests with `dontCheck` instead of trying to patch them.
+###### Things done
 
-Please change this to the `dontCheck` approach (or you could wait until https://github.com/polysemy-research/polysemy/pull/265 is merged and a new release is made).
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71979
+base-commit: e8a36cdf57193e56514aa6eeff936159372f0ace
