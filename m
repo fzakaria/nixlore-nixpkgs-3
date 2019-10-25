@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skrooge: Fix build
-Date: Fri, 25 Oct 2019 08:03:15 +0000
-Message-ID: <71303.merged.1571990595@nixpkgs.nixlore.dev>
-In-Reply-To: <71303@nixpkgs.nixlore.dev>
-References: <71303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.4.0 -> 1.4.1
+Date: Fri, 25 Oct 2019 08:03:54 +0000
+Message-ID: <71360.c546248815@nixpkgs.nixlore.dev>
+In-Reply-To: <71360@nixpkgs.nixlore.dev>
+References: <71360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71303
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71360#issuecomment-546248815
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1ea0a173f46c825c47257dc6e5ebdb1c83a9a12.
+Done.
+
+@ofborg build matrix-synapse
