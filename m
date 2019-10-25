@@ -1,15 +1,38 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "terlar" <terlar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Address nextcloud "urgent security issue" w/nginx per upstream recs
-Date: Fri, 25 Oct 2019 17:12:19 +0000
-Message-ID: <71963.merged.1572023539@nixpkgs.nixlore.dev>
-In-Reply-To: <71963@nixpkgs.nixlore.dev>
-References: <71963@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] melpa-packages: 2019-10-25
+Date: Fri, 25 Oct 2019 17:16:48 +0000
+Message-ID: <71990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71963
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71990
+X-GitHub-Login: terlar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a5c0e029ddbe89aa4eb4da7949219fe4e3f8472.
+The previous update included several errors which broke packages. This
+one re-fetched and fixed them.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @adisbladis
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71990
+base-commit: 4a5c0e029ddbe89aa4eb4da7949219fe4e3f8472
