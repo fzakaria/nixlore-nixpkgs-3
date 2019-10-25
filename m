@@ -1,42 +1,47 @@
 From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell: failure building hoogle env
-Date: Fri, 25 Oct 2019 10:33:09 +0000
-Message-ID: <71900.c546300365@nixpkgs.nixlore.dev>
-In-Reply-To: <71900@nixpkgs.nixlore.dev>
-References: <71900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polysemy-plugin: fix tests
+Date: Fri, 25 Oct 2019 10:56:05 +0000
+Message-ID: <71967.rc338996356@nixpkgs.nixlore.dev>
+In-Reply-To: <71967.patch.94455d04b20b@nixpkgs.nixlore.dev>
+References: <71967@nixpkgs.nixlore.dev> <71967.patch.94455d04b20b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71900#issuecomment-546300365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71967#discussion_r338996356
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@v217 I don't think that could be the entire expression, since `shh` is marked broken in 19.09:
-```console
-$ cd /some/path/to/nixpkgs
-$ git checkout release-19.09
-$ git pull
-...
-$ nix-build -E 'with import ./. {}; haskellPackages.ghcWithHoogle (haskellPackages: with haskellPackages; [ shh shh-extras Glob ghci-pretty ])'
-error: Package ‘shh-0.7.0.5’ in /home/illabout/git/nixpkgs/pkgs/development/haskell-modules/hackage-packages.nix:211203 is marked as broken, refusing to evaluate.
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1272,8 +1272,17 @@ self: super: {
+>    # upstream issue: https://github.com/vmchale/atspkg/issues/12
+>    language-ats = dontCheck super.language-ats;
+>  
+> -  # polysemy has occasional test failures from what looks like buggy async tests.
+> -  # We think this will probably be fixed when updating to the polysemy version in LTS-15.
+> -  polysemy = dontCheck super.polysemy;
+> +  # polysemy-plugin requires polysemy >= 1.2.0.0
+> +  polysemy = self.polysemy_1_2_2_0;
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
+The problem with bumping `polysemy` to 1.2.2.0 is that it is from the LTS-14 package set, so bumping may cause any other packages in LTS-14 depending on it to fail to build:
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
+https://github.com/NixOS/nixpkgs/blob/e8a36cdf57193e56514aa6eeff936159372f0ace/pkgs/development/haskell-modules/configuration-hackage2nix.yaml#L1609
 
-(use '--show-trace' to show detailed location information)
+Instead, what you should do is edit polysemy-plugin to depend on `polysemy_1_2_2_0` instead of `polysemy`:
+
+```diff
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 8bea3fc73d7..566aaa9c025 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1276,4 +1276,9 @@ self: super: {
+   # We think this will probably be fixed when updating to the polysemy version in LTS-15.
+   polysemy = dontCheck super.polysemy;
+ 
++  # polysemy is locked to version 1.0.0.0 from LTS-14, but polysemy-plugin needs a
++  # later version of polysemy.  This override can probably be dropped when we move
++  # to LTS-15.
++  polysemy-plugin = super.polysemy-plugin.override { polysemy = self.polysemy_1_2_2_0; };
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
 ```
-However, if I try the same expression without `shh`, it appears to work:
-```
-$ nix-build -E 'with import <nixpkgs> {}; haskellPackages.ghcWithHoogle (haskellPackages: with haskellPackages; [ Glob ghci-pretty ])'
-...
-/nix/store/n3rp2irigv3z893na1b2m5xap15jj4ak-ghc-8.6.5-with-packages
-```
-This seems to indicate that this is not a Haskell problem, but instead possibly #29778, or some other problem.
-
-Might want to expand your comment here with more information (so that people don't have to read through this issue to figure out that this is not actually a Haskell-related problem): https://github.com/NixOS/nixpkgs/issues/29778#issuecomment-545950751
