@@ -1,33 +1,47 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qogir-theme: 2019-08-31 -> 2019-10-25
-Date: Fri, 25 Oct 2019 10:58:45 +0000
-Message-ID: <71979@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qogir-theme: 2019-08-31 -> 2019-10-25
+Date: Fri, 25 Oct 2019 10:58:46 +0000
+Message-ID: <71979.patch.bd5e8c85a31d@nixpkgs.nixlore.dev>
+In-Reply-To: <71979@nixpkgs.nixlore.dev>
+References: <71979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71979/commits/bd5e8c85a31db5caf42193ae5a4aad2a0cb2b299
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [2019-10-25](https://github.com/vinceliuice/Qogir-theme/releases/tag/2019-10-25)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71979
-base-commit: e8a36cdf57193e56514aa6eeff936159372f0ace
+ pkgs/data/themes/qogir/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/data/themes/qogir/default.nix b/pkgs/data/themes/qogir/default.nix
+index 6461697b04f2..44993c7e2eca 100644
+--- a/pkgs/data/themes/qogir/default.nix
++++ b/pkgs/data/themes/qogir/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "qogir-theme";
+-  version = "2019-08-31";
++  version = "2019-10-25";
+ 
+   src = fetchFromGitHub {
+     owner = "vinceliuice";
+     repo = pname;
+     rev = version;
+-    sha256 = "1pqfnqc2c6f5cidg6c3y492hqlyn5ma4b7ra2lchw7g2dxfvq8w1";
++    sha256 = "027c9pbfv5flqrjcvmbyjrfi37nzq33z19bai4zjjxjvryfqpmlm";
+   };
+ 
+   buildInputs = [ gdk-pixbuf librsvg ];
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with stdenv.lib; {
+-    description = "A flat Design theme for GTK based desktop environments";
++    description = "Flat Design theme for GTK based desktop environments";
+     homepage = https://vinceliuice.github.io/Qogir-theme;
+     license = licenses.gpl3;
+     platforms = platforms.unix;
