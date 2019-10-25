@@ -1,28 +1,22 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.LeaderF: init at 2019-10-15
-Date: Fri, 25 Oct 2019 21:01:48 +0000
-Message-ID: <71972.rc339237916@nixpkgs.nixlore.dev>
-In-Reply-To: <71972.patch.2a8da84aba8d@nixpkgs.nixlore.dev>
-References: <71972@nixpkgs.nixlore.dev> <71972.patch.2a8da84aba8d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mu-repo: init at 1.8.0
+Date: Fri, 25 Oct 2019 21:05:17 +0000
+Message-ID: <71992.rc339238995@nixpkgs.nixlore.dev>
+In-Reply-To: <71992.patch.174bb7650422@nixpkgs.nixlore.dev>
+References: <71992@nixpkgs.nixlore.dev> <71992.patch.174bb7650422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71972#discussion_r339237916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71992#discussion_r339238995
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-> @@ -213,6 +213,30 @@ self: super: {
->      meta.maintainers = with stdenv.lib.maintainers; [ minijackson ];
->    };
->  
-> +  LeaderF = super.LeaderF.overrideAttrs(old: {
-> +    buildInputs = [
-> +      python3
-> +      stdenv
+> diff --git a/pkgs/applications/misc/mu-repo/default.nix b/pkgs/applications/misc/mu-repo/default.nix
+> @@ -0,0 +1,25 @@
+> +{ stdenv, fetchFromGitHub, buildPythonApplication, pytest, git }:
 
-stdenv shouldn't be necessary
+I prefer to leave out stden when possible.
 ```suggestion
-      stdenv
+{ lib, fetchFromGitHub, buildPythonApplication, pytest, git }:
 ```
