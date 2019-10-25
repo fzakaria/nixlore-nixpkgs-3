@@ -1,15 +1,27 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tbb: 2019_U8 -> 2019_U9
-Date: Fri, 25 Oct 2019 17:30:14 +0000
-Message-ID: <71923.merged.1572024614@nixpkgs.nixlore.dev>
-In-Reply-To: <71923@nixpkgs.nixlore.dev>
-References: <71923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] DCMTK: init at 3.6.4
+Date: Fri, 25 Oct 2019 17:31:16 +0000
+Message-ID: <71991.rc339161341@nixpkgs.nixlore.dev>
+In-Reply-To: <71991.patch.905245b32ce8@nixpkgs.nixlore.dev>
+References: <71991@nixpkgs.nixlore.dev> <71991.patch.905245b32ce8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71923
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71991#discussion_r339161341
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 886de2dd2386b52bf8b1e3d55a21ab625e1d808c.
+> diff --git a/pkgs/applications/science/medicine/dcmtk/default.nix b/pkgs/applications/science/medicine/dcmtk/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +with stdenv.lib;
+> +stdenv.mkDerivation {
+> +  pname = "DCMTK";
+> +  version = "3.6.4";
+> +  src = fetchFromGitHub {
+> +      owner = "DCMTK";
+> +      repo = "dcmtk";
+> +      rev = "1967b13134308f311e6a827e616958c6a4da5bc9";
+
+`rev = "DCMTK-${version}";` to use the tag instead of the commithash
