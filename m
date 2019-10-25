@@ -1,70 +1,37 @@
-From: "Markus Ankenbrand" <markus@ankenbrand.me>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dcmtk: init at 3.6.4
-Date: Fri, 25 Oct 2019 17:24:57 +0000
-Message-ID: <71991.patch.905245b32ce8@nixpkgs.nixlore.dev>
-In-Reply-To: <71991@nixpkgs.nixlore.dev>
-References: <71991@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mu-repo: init at 1.8.0
+Date: Fri, 25 Oct 2019 17:26:51 +0000
+Message-ID: <71992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71991/commits/905245b32ce8d3901f730c72854734a7e75e5347
-X-GitHub-Login: iimog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71992
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/medicine/dcmtk/default.nix        | 31 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/applications/science/medicine/dcmtk/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/medicine/dcmtk/default.nix b/pkgs/applications/science/medicine/dcmtk/default.nix
-new file mode 100644
-index 000000000000..7c269063b917
---- /dev/null
-+++ b/pkgs/applications/science/medicine/dcmtk/default.nix
-@@ -0,0 +1,31 @@
-+{ stdenv, fetchFromGitHub, zlib, libtiff, libxml2, openssl, libiconv, libpng, cmake }:
-+
-+with stdenv.lib;
-+stdenv.mkDerivation rec {
-+  pname = "dcmtk";
-+  version = "3.6.4";
-+  src = fetchFromGitHub {
-+    owner = "DCMTK";
-+    repo = pname;
-+    rev = "DCMTK-${version}";
-+    sha256 = "0fbx35zax8n4gayaac5bankqwzg2y2adggykbbf8lpd773jfxsp6";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ libpng zlib libtiff libxml2 openssl libiconv ];
-+
-+  meta = {
-+    description = "Collection of libraries and applications implementing large parts of the DICOM standard";
-+    longDescription = ''
-+      DCMTK is a collection of libraries and applications implementing large parts of the DICOM standard.
-+      It includes software for examining, constructing and converting DICOM image files, handling offline media,
-+      sending and receiving images over a network connection, as well as demonstrative image storage and worklist servers.
-+      DCMTK is is written in a mixture of ANSI C and C++.
-+      It comes in complete source code and is made available as "open source" software.
-+    '';
-+    homepage = "https://dicom.offis.de/dcmtk";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ iimog ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 171d17113ba2..b1a719439def 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23469,6 +23469,8 @@ in
- 
-   aliza = callPackage ../applications/science/medicine/aliza { };
- 
-+  dcmtk = callPackage ../applications/science/medicine/dcmtk { };
-+
-   ### PHYSICS
- 
-   sacrifice = callPackage ../applications/science/physics/sacrifice {};
+**mu-repo** - a tool to help in dealing with multiple git repositories.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+```sh
+$ nix path-info -Sh /nix/store/nc014syiz00283yl7v13jaz0r217a5ff-mu-repo-1.8.0
+/nix/store/nc014syiz00283yl7v13jaz0r217a5ff-mu-repo-1.8.0	  96.6M
+```
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71992
+base-commit: 4c0afa17702c32f40c70482bd16e47b37b30214e
