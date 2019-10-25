@@ -1,33 +1,89 @@
-From: "ersinakinci" <ersinakinci@users.noreply.github.com>
+From: "Ersin Akinci" <me@ersinakinci.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vimPlugins.LeaderF: init at 2019-10-15
-Date: Fri, 25 Oct 2019 08:51:35 +0000
-Message-ID: <71972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vimPlugins.LeaderF: init at 2019-10-15
+Date: Fri, 25 Oct 2019 08:51:36 +0000
+Message-ID: <71972.patch.9c475289abec@nixpkgs.nixlore.dev>
+In-Reply-To: <71972@nixpkgs.nixlore.dev>
+References: <71972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71972/commits/9c475289abecc6f89699910ee78299e599d8f5e2
 X-GitHub-Login: ersinakinci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds `vimPlugins.LeaderF` so that we can use [the wonderful LeaderF plugin for vim](https://github.com/Yggdroot/LeaderF).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71972
-base-commit: 8a74c091b256e974cd744018d4fd7c2ba696fb85
+ pkgs/misc/vim-plugins/generated.nix    | 11 +++++++++++
+ pkgs/misc/vim-plugins/overrides.nix    | 24 ++++++++++++++++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 3 files changed, 36 insertions(+)
+
+diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+index be1e6427beef..d09d763c3a2f 100644
+--- a/pkgs/misc/vim-plugins/generated.nix
++++ b/pkgs/misc/vim-plugins/generated.nix
+@@ -1486,6 +1486,17 @@ let
+     };
+   };
+ 
++  LeaderF = buildVimPluginFrom2Nix {
++    pname = "LeaderF";
++    version = "2019-10-15";
++    src = fetchFromGitHub {
++      owner = "Yggdroot";
++      repo = "LeaderF";
++      rev = "00af3cd7d2648a0e11f7220f6df1a1d790d2fbe1";
++      sha256 = "11kfhpfzkcsm0df5rkmhbf22d8y1kq26x3gr84zb7pn4pail7nca";
++    };
++  };
++
+   lean-vim = buildVimPluginFrom2Nix {
+     pname = "lean-vim";
+     version = "2017-05-03";
+diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+index 4d127c20e31a..343a187e96a9 100644
+--- a/pkgs/misc/vim-plugins/overrides.nix
++++ b/pkgs/misc/vim-plugins/overrides.nix
+@@ -213,6 +213,30 @@ self: super: {
+     meta.maintainers = with stdenv.lib.maintainers; [ minijackson ];
+   };
+ 
++  LeaderF = super.LeaderF.overrideAttrs(old: {
++    buildInputs = [
++      python3
++      stdenv
++    ];
++    buildPhase = ''
++      patchShebangs .
++      export PY3=ON
++      ./install.sh
++    '';
++    # HACK: Installing this plugin triggers Vim/Neovim to reload along with
++    # this plugin, which triggers autoload/lfMru.vim to load, which in turn
++    # attempts to read the g:Lf_CacheDirectory setting. That setting is set to
++    # $HOME, which during the build points to the non-existent
++    # /homeless-shelter. lfMru.vim tries to create the directory but lacks
++    # sufficient permissions, so this code forces g:Lf_CacheDirectory to point
++    # to $TMPDIR only when $HOME == /homeless-shelter, i.e., only during builds.
++    preFixup = ''
++      substituteInPlace "$out"/share/vim-plugins/LeaderF/autoload/lfMru.vim \
++        --replace "let g:Lf_CacheDirectory = substitute(g:Lf_CacheDirectory, '[\/]$', ''', ''')" \
++        "if g:Lf_CacheDirectory == '/homeless-shelter' ''\n  let g:Lf_CacheDirectory = '$TMPDIR' ''\nendif''\n''\nlet g:Lf_CacheDirectory = substitute(g:Lf_CacheDirectory, '[\/]$', ''', ''')"
++    '';
++  });
++
+   meson = buildVimPluginFrom2Nix {
+     inherit (meson) pname version src;
+     preInstall = "cd data/syntax-highlighting/vim";
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index 59d1726820aa..1f66721874be 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -468,6 +468,7 @@ xolox/vim-easytags
+ xolox/vim-misc
+ xuhdev/vim-latex-live-preview
+ Yggdroot/indentLine
++Yggdroot/LeaderF
+ zah/nim.vim
+ zchee/deoplete-clang
+ zchee/deoplete-go
