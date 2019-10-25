@@ -1,33 +1,59 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.holidays: init at 0.9.11
-Date: Fri, 25 Oct 2019 05:03:42 +0000
-Message-ID: <71965@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.holidays: init at 0.9.11
+Date: Fri, 25 Oct 2019 05:03:43 +0000
+Message-ID: <71965.patch.2b5d4cb2db6d@nixpkgs.nixlore.dev>
+In-Reply-To: <71965@nixpkgs.nixlore.dev>
+References: <71965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71965/commits/2b5d4cb2db6d1d73bfe8f0ef2b24c83821eea587
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add `holidays` Python package. Tested on a Python REPL that it worked.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71965
-base-commit: d463f540c61aa40dadfb64d4ba59b8f6781a0c11
+ .../python-modules/holidays/default.nix       | 20 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/python-modules/holidays/default.nix
+
+diff --git a/pkgs/development/python-modules/holidays/default.nix b/pkgs/development/python-modules/holidays/default.nix
+new file mode 100644
+index 000000000000..3909651ff26f
+--- /dev/null
++++ b/pkgs/development/python-modules/holidays/default.nix
+@@ -0,0 +1,20 @@
++{ stdenv, buildPythonPackage, fetchPypi , six, dateutil }:
++
++buildPythonPackage rec {
++  pname = "holidays";
++  version = "0.9.11";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1g0irhh4kq3zy1disc9i5746p72a72s5j1q1cxhbdkwnnn9dnpwi";
++  };
++
++  propagatedBuildInputs = [ six dateutil ];
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/dr-prodigy/python-holidays;
++    description = "Generate and work with holidays in Python";
++    license = licenses.mit;
++    maintainers = with maintainers; [ jluttine ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1cae92a2c2fe..82de5c25146e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -678,6 +678,8 @@ in {
+ 
+   hocr-tools = callPackage ../development/python-modules/hocr-tools { };
+ 
++  holidays = callPackage ../development/python-modules/holidays { };
++
+   holoviews = callPackage ../development/python-modules/holoviews { };
+ 
+   hoomd-blue = toPythonModule (callPackage ../development/python-modules/hoomd-blue {
