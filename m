@@ -1,15 +1,15 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isomd5sum: init at 1.2.3
-Date: Fri, 25 Oct 2019 08:15:25 +0000
-Message-ID: <71821.merged.1571991325@nixpkgs.nixlore.dev>
-In-Reply-To: <71821@nixpkgs.nixlore.dev>
-References: <71821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renderdoc: fix build for new qt infrastructure
+Date: Fri, 25 Oct 2019 08:32:49 +0000
+Message-ID: <71960.c546258720@nixpkgs.nixlore.dev>
+In-Reply-To: <71960@nixpkgs.nixlore.dev>
+References: <71960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71821
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71960#issuecomment-546258720
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce14f092eab6efcb2915c1db189558c1d5a469e8.
+This is already fixed in #71057
