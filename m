@@ -1,27 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] DCMTK: init at 3.6.4
-Date: Fri, 25 Oct 2019 17:29:24 +0000
-Message-ID: <71991.rc339160619@nixpkgs.nixlore.dev>
-In-Reply-To: <71991.patch.905245b32ce8@nixpkgs.nixlore.dev>
-References: <71991@nixpkgs.nixlore.dev> <71991.patch.905245b32ce8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tbb: 2019_U8 -> 2019_U9
+Date: Fri, 25 Oct 2019 17:30:08 +0000
+Message-ID: <71923.r307348704@nixpkgs.nixlore.dev>
+In-Reply-To: <71923@nixpkgs.nixlore.dev>
+References: <71923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71991#discussion_r339160619
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71923#pullrequestreview-307348704
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/medicine/dcmtk/default.nix b/pkgs/applications/science/medicine/dcmtk/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    description = "DICOM Toolkit";
-> +    longDescription = ''
-> +      DCMTK is a collection of libraries and applications implementing large parts of the DICOM standard.
-> +      It includes software for examining, constructing and converting DICOM image files, handling offline media, sending and receiving images over a network connection, as well as demonstrative image storage and worklist servers.
-> +      DCMTK is is written in a mixture of ANSI C and C++.
-> +      It comes in complete source code and is made available as "open source" software.
-> +    '';
-> +    homepage = https://dicom.offis.de/dcmtk.php.en;
+Approved.
 
-`homepage = "https://dicom.offis.de/";`
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
