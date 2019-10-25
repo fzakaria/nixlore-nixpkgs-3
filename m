@@ -1,36 +1,35 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/i18n: use str instead of string for consoleKeyMap
-Date: Fri, 25 Oct 2019 22:10:00 +0000
-Message-ID: <71999@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/i18n: use str instead of string for consoleKeyMap
+Date: Fri, 25 Oct 2019 22:10:01 +0000
+Message-ID: <71999.patch.509fadd01abf@nixpkgs.nixlore.dev>
+In-Reply-To: <71999@nixpkgs.nixlore.dev>
+References: <71999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71999/commits/509fadd01abff16cf5ee2e5b5fae7841f4f52f36
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Previously multiple definitions of `i18n.consoleKeyMap` were incorrectly merged, leading to a build error similar to this:
-```
-building '/nix/store/<...>-keymap.drv'...
-cannot open file usus
-builder for '/nix/store/<...>-keymap.drv' failed with exit code 1
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71999
-base-commit: f5c3d6baaad97cb96102b135e06be68c1d0aa7cb
+ nixos/modules/config/i18n.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
+
+diff --git a/nixos/modules/config/i18n.nix b/nixos/modules/config/i18n.nix
+index dc7305b1ba24..d0db8fedecd8 100644
+--- a/nixos/modules/config/i18n.nix
++++ b/nixos/modules/config/i18n.nix
+@@ -89,11 +89,7 @@ with lib;
+       };
+ 
+       consoleKeyMap = mkOption {
+-        type = mkOptionType {
+-          name = "string or path";
+-          check = t: (isString t || types.path.check t);
+-        };
+-
++        type = with types; either str path;
+         default = "us";
+         example = "fr";
+         description = ''
