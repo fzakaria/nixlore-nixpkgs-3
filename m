@@ -1,17 +1,36 @@
-From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
+From: "mt-caret" <mt-caret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powerline-rs: 0.1.9 -> 0.2.0
-Date: Fri, 25 Oct 2019 10:00:23 +0000
-Message-ID: <71976.c546289936@nixpkgs.nixlore.dev>
-In-Reply-To: <71976@nixpkgs.nixlore.dev>
-References: <71976@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/lxd: add productionSetup option
+Date: Fri, 25 Oct 2019 10:19:29 +0000
+Message-ID: <71978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71976#issuecomment-546289936
-X-GitHub-Login: jD91mZM2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71978
+X-GitHub-Login: mt-caret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+###### Motivation for this change
 
-EDIT: I guess I'm not a known user. I don't know why the build is failing...
+Adds an option to fix errors that may come up for ZFS storage backend users.
+See <https://discuss.linuxcontainers.org/t/weird-error-for-zfs-storage-backend/6008/3> for details.
+
+###### Things done
+
+Tested on own machine.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71978
+base-commit: e8a36cdf57193e56514aa6eeff936159372f0ace
