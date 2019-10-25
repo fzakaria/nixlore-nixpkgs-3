@@ -1,60 +1,21 @@
-From: "Urban Skudnik" <urban.skudnik@gmail.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] helm: 2.14.3 -> 2.15.1
-Date: Fri, 25 Oct 2019 13:54:05 +0000
-Message-ID: <71983.patch.a038ae1118a6@nixpkgs.nixlore.dev>
-In-Reply-To: <71983@nixpkgs.nixlore.dev>
-References: <71983@nixpkgs.nixlore.dev>
+Subject: Re: haskell: failure building hoogle env
+Date: Fri, 25 Oct 2019 13:55:24 +0000
+Message-ID: <71900.c546364168@nixpkgs.nixlore.dev>
+In-Reply-To: <71900@nixpkgs.nixlore.dev>
+References: <71900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71983/commits/a038ae1118a676f956c9cf50b78e6e0144c44266
-X-GitHub-Login: uskudnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71900#issuecomment-546364168
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/helm/default.nix | 4 ++--
- pkgs/applications/networking/cluster/helm/deps.nix    | 9 +++++++++
- 2 files changed, 11 insertions(+), 2 deletions(-)
+@v217 Sorry you've been having this issue.  I think the debugging you've been doing seems to indicate this isn't a Haskell-related problem, but instead probably something like #29778.
 
-diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
-index f0edbdf3ed68..655f5f9c0b2b 100644
---- a/pkgs/applications/networking/cluster/helm/default.nix
-+++ b/pkgs/applications/networking/cluster/helm/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, buildGoPackage, fetchFromGitHub }:
- 
- buildGoPackage rec {
--  version = "2.14.3";
-+  version = "2.15.1";
-   pname = "helm";
- 
-   src = fetchFromGitHub {
-     owner = "helm";
-     repo = "helm";
-     rev = "v${version}";
--    sha256 = "18ly31db2kxybjlisz8dfz3cdxs7j2wsh4rx5lwhbm5hpp42h17d";
-+    sha256 = "1afbymgpax7kgjjv1c9xb4dm7gcrhn2g69piamdq1k0ng348k5w0";
-   };
- 
-   goPackagePath = "k8s.io/helm";
-diff --git a/pkgs/applications/networking/cluster/helm/deps.nix b/pkgs/applications/networking/cluster/helm/deps.nix
-index 2fdda0ca2800..ffc6a5cb1b82 100644
---- a/pkgs/applications/networking/cluster/helm/deps.nix
-+++ b/pkgs/applications/networking/cluster/helm/deps.nix
-@@ -297,6 +297,15 @@
-       sha256 = "15vb86adns1izvbzjw0lmmzrwlarhbxw5qalhx10vzzdx73wh4ai";
-     };
-   }
-+  {
-+    goPackagePath = "github.com/gofrs/flock";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/gofrs/flock";
-+      rev = "v0.7.1";
-+      sha256 = "1xn48643h991p383hlhzd6k5v9akx8c6dcy93fz37fwqrrhzpb03";
-+    };
-+  }
-   {
-     goPackagePath = "github.com/ghodss/yaml";
-     fetch = {
+In that issue, some people have been able to patch nix to get rid of this problem.  I suggest you attempt to patch nix in a similar way (and ask for help on that issue if you can't figure out how to do this), and see if it fixes the problem with using `ghcWithHoogle`.
+
+(Of course, as a quick workaround, maybe you could just use `ghcWithPackages` instead of `ghcWithHoogle`.  That might not trigger the bug you're seeing above.)
+
+I'm going to close this, since it doesn't appear to be a Haskell-related problem (but instead should be #29778), but if you think this actually _is_ Haskell-related, please feel free to re-open it.
