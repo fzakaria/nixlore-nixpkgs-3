@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jokogr" <jokogr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.4.0 -> 1.4.1
-Date: Fri, 25 Oct 2019 08:03:54 +0000
-Message-ID: <71360.c546248815@nixpkgs.nixlore.dev>
-In-Reply-To: <71360@nixpkgs.nixlore.dev>
-References: <71360@nixpkgs.nixlore.dev>
+Subject: Re: qt5ct fails to compile on master
+Date: Fri, 25 Oct 2019 08:32:31 +0000
+Message-ID: <71463.c546258609@nixpkgs.nixlore.dev>
+In-Reply-To: <71463@nixpkgs.nixlore.dev>
+References: <71463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71360#issuecomment-546248815
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71463#issuecomment-546258609
+X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done.
-
-@ofborg build matrix-synapse
+I have the same problem, but the commit @dtzWill mentioned fixes it for me.
