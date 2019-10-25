@@ -1,15 +1,21 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot override zlib with .extend overlay
-Date: Sun, 20 Oct 2019 17:40:18 +0000
-Message-ID: <61682.c544274106@nixpkgs.nixlore.dev>
-In-Reply-To: <61682@nixpkgs.nixlore.dev>
-References: <61682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Amazon Images for Aarch64
+Date: Fri, 25 Oct 2019 14:11:02 +0000
+Message-ID: <62042.c546370351@nixpkgs.nixlore.dev>
+In-Reply-To: <62042@nixpkgs.nixlore.dev>
+References: <62042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61682#issuecomment-544274106
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62042#issuecomment-546370351
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, busybox is added as default shell for nix-shell and it's compiled statically with musl.
+I’m trying to use this image and I am importing it manually (since there seem to be no images on the nixos.org website currently), however the `import-image` task fails with
+
+```
+"StatusMessage": "ClientError: EFI partition detected. UEFI booting is not supported in EC2.",
+```
+
+🤔
