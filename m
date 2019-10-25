@@ -1,15 +1,15 @@
-From: "zarelit" <zarelit@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot start borgbackup job timers
-Date: Fri, 25 Oct 2019 09:37:46 +0000
-Message-ID: <70351.c546282302@nixpkgs.nixlore.dev>
-In-Reply-To: <70351@nixpkgs.nixlore.dev>
-References: <70351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gotify-server: init at 2.0.10
+Date: Fri, 25 Oct 2019 09:50:17 +0000
+Message-ID: <70441.c546286493@nixpkgs.nixlore.dev>
+In-Reply-To: <70441@nixpkgs.nixlore.dev>
+References: <70441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70351#issuecomment-546282302
-X-GitHub-Login: zarelit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70441#issuecomment-546286493
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pasqui23 Without hyphens you mean? I don't see spaces there
+Just pushed a commit which hopefully fixes eval. Currently working on a module/test for this and fixed the version issue locally :)
