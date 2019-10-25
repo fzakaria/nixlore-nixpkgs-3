@@ -1,39 +1,88 @@
-From: "twhitehead" <twhitehead@users.noreply.github.com>
+From: "Tyson Whitehead" <twhitehead@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spyder: withPackages passthru for python console (closes #70986)
-Date: Fri, 25 Oct 2019 16:45:45 +0000
-Message-ID: <71989@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spyder: withPackages passthru for python console (closes #70986)
+Date: Fri, 25 Oct 2019 16:45:46 +0000
+Message-ID: <71989.patch.7e1d297f768f@nixpkgs.nixlore.dev>
+In-Reply-To: <71989@nixpkgs.nixlore.dev>
+References: <71989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71989/commits/7e1d297f768ff13d345011b7feb2764654f8ff9d
 X-GitHub-Login: twhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Address the issue in #70986. That is, the python process spyder spawned for the ipython console didn't have the required `spyder-kernels` module to interface with `spyder`.
-
-It also builds a bit on top of that by adding a `withPackages` override that is essentially used in a `python.withPackages` statement for building the python process that spyder spawns for the ipython console. This lets the user add whatever packages they need to work with their code.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @gebner
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71989
-base-commit: a6b64a828d161cf8471e0bf5e709cef99b11f4e1
+ .../python-modules/spyder/default.nix         | 30 +++++++++++++------
+ 1 file changed, 21 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/spyder/default.nix b/pkgs/development/python-modules/spyder/default.nix
+index 7222f18d5f9b..d1151cc0923b 100644
+--- a/pkgs/development/python-modules/spyder/default.nix
++++ b/pkgs/development/python-modules/spyder/default.nix
+@@ -1,11 +1,14 @@
+-{ stdenv, buildPythonPackage, fetchPypi, makeDesktopItem, jedi, pycodestyle,
+-  psutil, pyflakes, rope, numpy, scipy, matplotlib, pylint, keyring, numpydoc,
+-  qtconsole, qtawesome, nbconvert, mccabe, pyopengl, cloudpickle, pygments,
++{ stdenv, python, buildPythonPackage, fetchPypi, makeDesktopItem, jedi, pycodestyle,
++  psutil, pyflakes, rope, pylint, keyring, numpydoc,
++  qtconsole, qtawesome, nbconvert, mccabe, pyopengl, pygments,
+   spyder-kernels, qtpy, pyzmq, chardet
+ , pyqtwebengine
+ }:
+ 
+-buildPythonPackage rec {
++
++let
++
++spyderWithPackages = select: buildPythonPackage rec {
+   pname = "spyder";
+   version = "3.3.6";
+ 
+@@ -15,8 +18,8 @@ buildPythonPackage rec {
+   };
+ 
+   propagatedBuildInputs = [
+-    jedi pycodestyle psutil pyflakes rope numpy scipy matplotlib pylint keyring
+-    numpydoc qtconsole qtawesome nbconvert mccabe pyopengl cloudpickle spyder-kernels
++    jedi pycodestyle psutil pyflakes rope pylint keyring
++    numpydoc qtconsole qtawesome nbconvert mccabe pyopengl spyder-kernels
+     pygments qtpy pyzmq chardet pyqtwebengine
+   ];
+ 
+@@ -33,11 +36,13 @@ buildPythonPackage rec {
+     categories = "Application;Development;Editor;IDE;";
+   };
+ 
++  # Remove dependency on pyqtwebengine (still part of pyqt 5.11 version we have in nixpkgs)
++  # Drop unneeded (cautionary) upstream limit on Qt version as we have newer
++  # Exec python with the user specified package set (#70986)
+   postPatch = ''
+-    # remove dependency on pyqtwebengine
+-    # this is still part of the pyqt 5.11 version we have in nixpkgs
+     sed -i /pyqtwebengine/d setup.py
+     substituteInPlace setup.py --replace "pyqt5<5.13" "pyqt5"
++    substituteInPlace spyder/utils/misc.py --replace "return executable" "return '${(python.withPackages select).interpreter}'"
+   '';
+ 
+   # Create desktop item
+@@ -47,6 +52,11 @@ buildPythonPackage rec {
+     cp -r $desktopItem/share/applications/ $out/share
+   '';
+ 
++  # Provide a withPackages to expand the IPython package set
++  passthru = {
++    withPackages = select': spyderWithPackages (packages: select packages ++ select' packages);
++  };
++
+   meta = with stdenv.lib; {
+     description = "Scientific python development environment";
+     longDescription = ''
+@@ -59,4 +69,6 @@ buildPythonPackage rec {
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ gebner ];
+   };
+-}
++};
++
++in spyderWithPackages (packages: with packages; [ spyder-kernels ])
