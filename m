@@ -1,25 +1,34 @@
-From: "ersinakinci" <ersinakinci@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.LeaderF: init at 2019-10-15
-Date: Fri, 25 Oct 2019 21:26:48 +0000
-Message-ID: <71972.rc339245387@nixpkgs.nixlore.dev>
-In-Reply-To: <71972.rc339237916@nixpkgs.nixlore.dev>
-References: <71972@nixpkgs.nixlore.dev> <71972.rc339237916@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana-loki: 0.3.0 -> 0.4.0
+Date: Fri, 25 Oct 2019 21:43:40 +0000
+Message-ID: <71998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71972#discussion_r339245387
-X-GitHub-Login: ersinakinci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71998
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-> @@ -213,6 +213,30 @@ self: super: {
->      meta.maintainers = with stdenv.lib.maintainers; [ minijackson ];
->    };
->  
-> +  LeaderF = super.LeaderF.overrideAttrs(old: {
-> +    buildInputs = [
-> +      python3
-> +      stdenv
+###### Motivation for this change
+New release https://github.com/grafana/loki/releases/tag/v0.4.0
 
-Actually, I just tried it without stdenv and it works fine. I'll remove the dependency. Thanks, @jonringer!
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS (x86_64-linux & aarch64-linux)
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+ping @Ma27
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71998
+base-commit: 78763398c3ea94fd22c4e8c462bc5624e6bde822
