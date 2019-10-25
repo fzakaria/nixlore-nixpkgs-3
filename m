@@ -1,19 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Difficulty using pip in a venv
-Date: Fri, 25 Oct 2019 16:47:57 +0000
-Message-ID: <71178.c546428168@nixpkgs.nixlore.dev>
-In-Reply-To: <71178@nixpkgs.nixlore.dev>
-References: <71178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cutecom: 0.50.0 -> 0.51.0
+Date: Fri, 25 Oct 2019 16:51:30 +0000
+Message-ID: <71385.rc339145707@nixpkgs.nixlore.dev>
+In-Reply-To: <71385.rc336755570@nixpkgs.nixlore.dev>
+References: <71385@nixpkgs.nixlore.dev> <71385.rc336755570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71178#issuecomment-546428168
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71385#discussion_r339145707
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for my personal venv use, i need to do:
-```
-export PYTHONPATH=$PWD/.venv/lib/${python.sitePackages}:$PYTHONPATH
-```
-so that the install packages appear on the PYTHONPATH
+> diff --git a/pkgs/tools/misc/cutecom/default.nix b/pkgs/tools/misc/cutecom/default.nix
+> @@ -1,25 +1,33 @@
+> [...]
+> -    substituteInPlace CMakeLists.txt --replace "#find_package(Serialport REQUIRED)" "find_package(Qt5SerialPort REQUIRED)"
+> +    substituteInPlace CMakeLists.txt \
+> +      --replace "#find_package(Serialport REQUIRED)" "find_package(Qt5SerialPort REQUIRED)"
+> +  '';
+> +
+> +  buildInputs = [ qtbase qtserialport cmake makeWrapper ];
+> +
+> +  postInstall = ''
+
+Thanks for this information.
