@@ -1,29 +1,37 @@
-From: "sevanspowell" <sevanspowell@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polysemy-plugin: fix tests
-Date: Fri, 25 Oct 2019 07:10:59 +0000
-Message-ID: <71967.c546231977@nixpkgs.nixlore.dev>
-In-Reply-To: <71967@nixpkgs.nixlore.dev>
-References: <71967@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] php: 7.2.23 -> 7.2.24, 7.3.10 -> 7.3.11
+Date: Fri, 25 Oct 2019 07:11:21 +0000
+Message-ID: <71968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71967#issuecomment-546231977
-X-GitHub-Login: sevanspowell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71968
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now I've done a couple of things that might be frowned upon, I would love some help with these:
-  1. Checked-in a patch file instead of using fetchpatch.
-    - The PR diff from github applies to the polysemy project as a whole, but the polysemy-plugin.src only contains the plugin part. As a result the diff is weird and I couldn't get the right fetchpatch setting to make it work.
-  2. Manually altered "hackage-packages.nix" to make sure "cabal-doctest" was in the "testToolDepends" of the derivation, is there another way to do this?
+###### Motivation for this change
+https://www.php.net/archive/2019.php#2019-10-24-1
+https://www.php.net/archive/2019.php#2019-10-24-2
 
-No longer broken:
- - polysemy-plugin
- - axel
- - polysemy-zoo_0_6_0_1
- - polysemy-RandomFu
- - knit-haskell
+###### Things done
 
-Still broken:
- - co-log-polysemy (polysemy >=0.2.1.0 && <0.3)
- - gamgee (polysemy >=1.0.0.0 && <1.1)
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @etu
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/71968
+base-commit: 0c2aa9dd33b5fb03a0ef3587f87fda612a71ce0c
