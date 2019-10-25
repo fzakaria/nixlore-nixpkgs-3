@@ -1,36 +1,37 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "Benjamin Saunders" <ben.e.saunders@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] renderdoc: fix build for new qt infrastructure
-Date: Fri, 25 Oct 2019 02:37:18 +0000
-Message-ID: <71960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] renderdoc: fix build for new qt infrastructure
+Date: Fri, 25 Oct 2019 02:37:19 +0000
+Message-ID: <71960.patch.5b607309c4ab@nixpkgs.nixlore.dev>
+In-Reply-To: <71960@nixpkgs.nixlore.dev>
+References: <71960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71960/commits/5b607309c4ab37c2acfb30b4385c5ee54259ae87
 X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-qrenderdoc is currently broken; this fixes it. See #65399 for details.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @jansol
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71960
-base-commit: b74808eddbce3b2bcd57c743e82ac6975e49466b
+ pkgs/applications/graphics/renderdoc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/renderdoc/default.nix b/pkgs/applications/graphics/renderdoc/default.nix
+index 594429503a35..98170d369c4a 100644
+--- a/pkgs/applications/graphics/renderdoc/default.nix
++++ b/pkgs/applications/graphics/renderdoc/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, cmake, pkgconfig
++{ stdenv, mkDerivation, fetchFromGitHub, cmake, pkgconfig
+ , qtbase, qtx11extras, qtsvg, makeWrapper
+ , vulkan-loader, xorg
+ , python3, bison, pcre, automake, autoconf
+@@ -11,7 +11,7 @@ let
+     sha256 = "00ykqlzx1k9iwqjlc54kfch7cnzsj53hxn7ql70dj3rxqzrnadc0";
+   };
+ in
+-stdenv.mkDerivation rec {
++mkDerivation rec {
+   version = "1.4";
+   pname = "renderdoc";
+ 
