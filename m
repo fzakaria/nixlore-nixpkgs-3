@@ -1,50 +1,30 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mariadb-connector-c: fix mysql_version.h search error
-Date: Fri, 25 Oct 2019 09:48:14 +0000
-Message-ID: <71977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mariadb-connector-c: fix mysql_version.h search error
+Date: Fri, 25 Oct 2019 09:48:15 +0000
+Message-ID: <71977.patch.527372f2ec15@nixpkgs.nixlore.dev>
+In-Reply-To: <71977@nixpkgs.nixlore.dev>
+References: <71977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71977/commits/527372f2ec15b20f0074c04b0457b4f3d1ffdbce
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This commit fixed this error: (freeradius build with mysql)
-```
-builder for '/nix/store/14czlkwfbwd4hx7apaqcflanzdsxl434-freeradius-3.0.19.drv' failed with exit code 2; last 10 log lines:
-  CC src/modules/rlm_sql/drivers/rlm_sql_sqlite/rlm_sql_sqlite.c
-  LINK build/lib/rlm_sql_sqlite.la
-  CC src/modules/rlm_sql/drivers/rlm_sql_null/rlm_sql_null.c
-  LINK build/lib/rlm_sql_null.la
-  CC src/modules/rlm_sql/drivers/rlm_sql_mysql/rlm_sql_mysql.c
-  src/modules/rlm_sql/drivers/rlm_sql_mysql/rlm_sql_mysql.c:42:12: fatal error: mysql_version.h: No such file or directory
-   #  include <mysql_version.h>
-              ^~~~~~~~~~~~~~~~~
-  compilation terminated.
-  make: *** [scripts/boiler.mk:635: build/objs/src/modules/rlm_sql/drivers/rlm_sql_mysql/rlm_sql_mysql.lo] Error 1
-[1 built (1 failed), 0.0 MiB DL]
-error: build of '/nix/store/14czlkwfbwd4hx7apaqcflanzdsxl434-freeradius-3.0.19.drv' failed
-```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71977
-base-commit: 364967b567df5c3fecb610100d158f99935077cd
+ pkgs/servers/sql/mariadb/connector-c/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/servers/sql/mariadb/connector-c/default.nix b/pkgs/servers/sql/mariadb/connector-c/default.nix
+index a57f29905692..af344d637217 100644
+--- a/pkgs/servers/sql/mariadb/connector-c/default.nix
++++ b/pkgs/servers/sql/mariadb/connector-c/default.nix
+@@ -40,6 +40,7 @@ stdenv.mkDerivation {
+     ln -sv mariadb_config $out/bin/mysql_config
+     ln -sv mariadb $out/lib/mysql
+     ln -sv mariadb $out/include/mysql
++    ln -sv mariadb_version.h $out/include/mariadb/mysql_version.h
+   '';
+ 
+   meta = {
