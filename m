@@ -1,37 +1,65 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mu-repo: init at 1.8.0
-Date: Fri, 25 Oct 2019 17:26:51 +0000
-Message-ID: <71992@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mu-repo: init at 1.8.0
+Date: Fri, 25 Oct 2019 17:26:52 +0000
+Message-ID: <71992.patch.174bb7650422@nixpkgs.nixlore.dev>
+In-Reply-To: <71992@nixpkgs.nixlore.dev>
+References: <71992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71992/commits/174bb765042277788e862698c28055399d5d6de8
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-**mu-repo** - a tool to help in dealing with multiple git repositories.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-```sh
-$ nix path-info -Sh /nix/store/nc014syiz00283yl7v13jaz0r217a5ff-mu-repo-1.8.0
-/nix/store/nc014syiz00283yl7v13jaz0r217a5ff-mu-repo-1.8.0	  96.6M
-```
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71992
-base-commit: 4c0afa17702c32f40c70482bd16e47b37b30214e
+ pkgs/applications/misc/mu-repo/default.nix | 26 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/applications/misc/mu-repo/default.nix
+
+diff --git a/pkgs/applications/misc/mu-repo/default.nix b/pkgs/applications/misc/mu-repo/default.nix
+new file mode 100644
+index 000000000000..ddee1939b02a
+--- /dev/null
++++ b/pkgs/applications/misc/mu-repo/default.nix
+@@ -0,0 +1,26 @@
++{ lib, fetchFromGitHub, buildPythonApplication, pytest, git }:
++
++buildPythonApplication rec {
++  pname = "mu-repo";
++  version = "1.8.0";
++
++  src = fetchFromGitHub {
++    owner = "fabioz";
++    repo = pname;
++    rev = with lib;
++      "mu_repo_" + concatStringsSep "_" (splitVersion version);
++    sha256 = "1dxfggzbhiips0ww2s93yba9842ycp0i3x2i8vvcx0vgicv3rv6f";
++  };
++
++  checkInputs = [ pytest git ];
++  # disable test which assumes it's a git repo
++  checkPhase = "py.test mu_repo --ignore=mu_repo/tests/test_checkout.py";
++
++  meta = with lib; {
++    description = "Tool to help in dealing with multiple git repositories";
++    homepage = "http://fabioz.github.io/mu-repo/";
++    license = licenses.gpl3;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ sikmir ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e66e829d5e92..adf2a0743f8a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19808,6 +19808,8 @@ in
+ 
+   mtpaint = callPackage ../applications/graphics/mtpaint { };
+ 
++  mu-repo = python3Packages.callPackage ../applications/misc/mu-repo { };
++
+   mucommander = callPackage ../applications/misc/mucommander { };
+ 
+   multimarkdown = callPackage ../tools/typesetting/multimarkdown { };
