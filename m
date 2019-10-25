@@ -1,21 +1,15 @@
-From: "samuelrivas" <samuelrivas@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix color-theme-solarized
-Date: Fri, 25 Oct 2019 18:46:06 +0000
-Message-ID: <68768.c546468359@nixpkgs.nixlore.dev>
-In-Reply-To: <68768@nixpkgs.nixlore.dev>
-References: <68768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] afterburn: init at 4.6.0
+Date: Fri, 25 Oct 2019 20:14:11 +0000
+Message-ID: <68680.c546496650@nixpkgs.nixlore.dev>
+In-Reply-To: <68680@nixpkgs.nixlore.dev>
+References: <68680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68768#issuecomment-546468359
-X-GitHub-Login: samuelrivas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68680#issuecomment-546496650
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The way I use this is adding it to `emacsWithPackages` and then loading it like here:
-
-https://github.com/samuelrivas/monorepo/blob/526fa7cb14b9d9f09112b3e28f238640ac53bdc8/src/elisp/emacs-config/src/emacs-config.el#L20
-
-It is dirty, but this PR is just to preserve previous behaviour. The package broke because the new way of creating packages for melpa puts elisp code in `site-elisp/elpa/<package>` and this derivation was assuming that they would be in `site-elisp`.
-
-I think there might be something wrong with the setup hook as it doesn't seem that elisp code is properly accessible even when you add the libraries as build dependencies, but I haven't had the time to dig into this to write a proper package for this color theme
+In stuck on the comments by @edolstra  about not using fixed output derivations for rust (he commented about that in the NixOS module PR). I haven't checked out carnix yet, perhaps that can help
