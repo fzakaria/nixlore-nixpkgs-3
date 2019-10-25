@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: arion package build failure on Mac Os X ("OSError: AF_UNIX path too long" error when building docker)
-Date: Fri, 25 Oct 2019 23:42:14 +0000
-Message-ID: <71993.c546545480@nixpkgs.nixlore.dev>
-In-Reply-To: <71993@nixpkgs.nixlore.dev>
-References: <71993@nixpkgs.nixlore.dev>
+Subject: Re: Nix error: undefined variable 'goPackages'
+Date: Fri, 25 Oct 2019 23:48:31 +0000
+Message-ID: <71848.c546546264@nixpkgs.nixlore.dev>
+In-Reply-To: <71848@nixpkgs.nixlore.dev>
+References: <71848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71993#issuecomment-546545480
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71848#issuecomment-546546264
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks like an instance of https://github.com/NixOS/nix/pull/1085 . We probably should just disable the failing tests.
+Not a go programmer but I have packaged some Go program: there's no such attribute, not anymore at least.
+
+The preferred method to package Go programs are Go *modules* and Nix takes care of gathering all the depedencies , so I don't think a set of packages is even needed. Same for Legacy Go programs, which use a `deps.nix` generated file with dependencies.
