@@ -1,15 +1,15 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zerotierone doesn't leave networks if they are removed from nix config
-Date: Fri, 25 Oct 2019 16:34:09 +0000
-Message-ID: <61079.c546423813@nixpkgs.nixlore.dev>
-In-Reply-To: <61079@nixpkgs.nixlore.dev>
-References: <61079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] certbot: 0.31.0 -> ... -> 0.35.0
+Date: Fri, 25 Oct 2019 18:59:25 +0000
+Message-ID: <61203.c546473029@nixpkgs.nixlore.dev>
+In-Reply-To: <61203@nixpkgs.nixlore.dev>
+References: <61203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61079#issuecomment-546423813
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61203#issuecomment-546473029
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's a fair reasoning. I still dislike the idea of having any unnecessary impure functions. Maybe something like `bool mutableZerotierConfig` would be nice, but then again that introduces a lot of work for a small change. Making it clearer in the docs for sure isn't wrong.
+Obsolete after #71291
