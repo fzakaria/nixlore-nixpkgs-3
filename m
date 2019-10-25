@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cutecom: 0.50.0 -> 0.51.0
-Date: Fri, 25 Oct 2019 18:54:20 +0000
-Message-ID: <71385.rc339193646@nixpkgs.nixlore.dev>
-In-Reply-To: <71385.patch.2435d4b9613e@nixpkgs.nixlore.dev>
-References: <71385@nixpkgs.nixlore.dev> <71385.patch.2435d4b9613e@nixpkgs.nixlore.dev>
+Date: Fri, 25 Oct 2019 18:54:48 +0000
+Message-ID: <71385.rc339193806@nixpkgs.nixlore.dev>
+In-Reply-To: <71385.rc339193646@nixpkgs.nixlore.dev>
+References: <71385@nixpkgs.nixlore.dev> <71385.rc339193646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71385#discussion_r339193646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71385#discussion_r339193806
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  meta = {
 > +  nativeBuildInputs = [ cmake qtserialport ];
 
-`qtserialport` is linked against so it should be `buildInputs` like the previous diff. As stated `cmake` should only be native.
+that and re-adding `qtbase`. see https://github.com/NixOS/nixpkgs/pull/71385#discussion_r339192970
