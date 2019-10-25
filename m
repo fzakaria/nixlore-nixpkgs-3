@@ -1,10 +1,12 @@
-From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
+From: "jD91mZM2" <me@krake.one>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] powerline-rs: 0.1.9 -> 0.2.0
-Date: Fri, 25 Oct 2019 09:28:59 +0000
-Message-ID: <71976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] powerline-rs: 0.1.9 -> 0.2.0
+Date: Fri, 25 Oct 2019 09:29:00 +0000
+Message-ID: <71976.patch.23d04f64892e@nixpkgs.nixlore.dev>
+In-Reply-To: <71976@nixpkgs.nixlore.dev>
+References: <71976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71976/commits/23d04f64892eeae19fc85c777b4205f32e08f5d9
 X-GitHub-Login: jD91mZM2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,20 +14,44 @@ Content-Transfer-Encoding: 8bit
 
 Now *finally* uses crate2nix because it's awesome!
 
-###### Things done
+----------------
 
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+Squashed with:
 
+Apply suggestions from code review
+
+Co-Authored-By: Jon <jonringer@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/71976
-base-commit: e4c89a66fe5301ba65709faf94dfc1ace29eec4c
+ pkgs/tools/misc/powerline-rs/default.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/tools/misc/powerline-rs/default.nix b/pkgs/tools/misc/powerline-rs/default.nix
+index ff98bce39d8c..309ccf8070b6 100644
+--- a/pkgs/tools/misc/powerline-rs/default.nix
++++ b/pkgs/tools/misc/powerline-rs/default.nix
+@@ -1,20 +1,18 @@
+ { stdenv, lib, rustPlatform, fetchFromGitLab, pkgconfig, file, perl, curl, cmake, openssl, libssh2, libgit2, libzip, Security }:
++
+ rustPlatform.buildRustPackage rec {
+   pname = "powerline-rs";
+-  version = "0.1.9";
++  version = "0.2.0";
+ 
+   src = fetchFromGitLab {
+     owner = "jD91mZM2";
+     repo = "powerline-rs";
+-    #rev = version;
+-
+-    # Support for $COMPLETION_OUT:
+-    rev = "44679385a95dd9f3ebd9b093f9ef8925610e9a23";
++    rev = version;
+ 
+-    sha256 = "1mxkw6ydnqjyplbki2j9pbnlhxmkw9qqw54443a3cjmn2g08jyzp";
++    sha256 = "0rqlxxl58dpfvm2idhi0vzinraf4bgiapmawiih9wxs599fnhm3y";
+   };
+ 
+-  cargoSha256 = "1d0f1c1vp1r9r3ic921xkcr59f4a45y2xbxm4gl6grhb9z6p5k7l";
++  cargoSha256 = "1vdx5nwj4qmkb3rdgnchd9xixc5pmhvskvn6dmqgm91s41p2al1p";
+ 
+   nativeBuildInputs = [ pkgconfig file perl cmake curl ];
+   buildInputs = [ openssl libssh2 libgit2 libzip ] ++ lib.optional stdenv.isDarwin Security;
