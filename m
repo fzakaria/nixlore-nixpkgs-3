@@ -1,15 +1,27 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups: enable compiling with musl
-Date: Sat, 26 Oct 2019 15:18:51 +0000
-Message-ID: <71575.c546611850@nixpkgs.nixlore.dev>
-In-Reply-To: <71575@nixpkgs.nixlore.dev>
-References: <71575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.LeaderF: init at 2019-10-15
+Date: Sat, 26 Oct 2019 15:28:39 +0000
+Message-ID: <71972.rc339304243@nixpkgs.nixlore.dev>
+In-Reply-To: <71972.patch.2a8da84aba8d@nixpkgs.nixlore.dev>
+References: <71972@nixpkgs.nixlore.dev> <71972.patch.2a8da84aba8d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71575#issuecomment-546611850
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71972#discussion_r339304243
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nh2 Didn't realize this was the thing forcing the mass rebuild!  Thanks for catching and fixing this!
+> diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+> @@ -213,6 +213,29 @@ self: super: {
+> [...]
+> +    '';
+> +    # HACK: Installing this plugin triggers Vim/Neovim to reload along with
+> +    # this plugin, which triggers autoload/lfMru.vim to load, which in turn
+> +    # attempts to read the g:Lf_CacheDirectory setting. That setting is set to
+> +    # $HOME, which during the build points to the non-existent
+> +    # /homeless-shelter. lfMru.vim tries to create the directory but lacks
+> +    # sufficient permissions, so this code forces g:Lf_CacheDirectory to point
+> +    # to $TMPDIR only when $HOME == /homeless-shelter, i.e., only during builds.
+
+I don't quite understand this. When and why is `$HOME` accessed?
