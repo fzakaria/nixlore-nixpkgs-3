@@ -1,27 +1,22 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] DCMTK: init at 3.6.4
-Date: Sat, 26 Oct 2019 11:07:36 +0000
-Message-ID: <71991.rc339296210@nixpkgs.nixlore.dev>
-In-Reply-To: <71991.rc339295855@nixpkgs.nixlore.dev>
-References: <71991@nixpkgs.nixlore.dev> <71991.rc339295855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vbam: 2.1.3 -> 2.1.4
+Date: Sat, 26 Oct 2019 11:08:46 +0000
+Message-ID: <71981.c546593132@nixpkgs.nixlore.dev>
+In-Reply-To: <71981@nixpkgs.nixlore.dev>
+References: <71981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71991#discussion_r339296210
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71981#issuecomment-546593132
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/medicine/dcmtk/default.nix b/pkgs/applications/science/medicine/dcmtk/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +    longDescription = ''
-> +      DCMTK is a collection of libraries and applications implementing large parts of the DICOM standard.
-> +      It includes software for examining, constructing and converting DICOM image files, handling offline media,
-> +      sending and receiving images over a network connection, as well as demonstrative image storage and worklist servers.
-> +      DCMTK is is written in a mixture of ANSI C and C++.
-> +      It comes in complete source code and is made available as "open source" software.
-> +    '';
-> +    homepage = "https://dicom.offis.de/";
+It fails to build on aarch64-linux due to an asm fragment which doesn't support ARM. Should the platform be set to only allow x86_64?
 
-Ah, sorry, that was my mistake. The new suggestion is nice.
+```
+/build/source/src/filters/xBRZ/xbrz.cpp: In function '(anonymous namespace)::ColorDistanceUnbufferedARGB::dist(unsigned int, unsigned int, double)':
+/build/source/src/filters/xBRZ/xbrz.cpp:70:33: error: impossible constraint in 'asm'
+     __asm__ ("fsqrt" : "+t" (n));
+                                 ^
+```
