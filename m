@@ -1,20 +1,30 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minecraft: 2.1.5965 -> 2.1.7658
-Date: Sat, 26 Oct 2019 21:00:15 +0000
-Message-ID: <72050.c546638971@nixpkgs.nixlore.dev>
-In-Reply-To: <72050@nixpkgs.nixlore.dev>
-References: <72050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minc2_simple: init at unstable-2019-11-12
+Date: Sat, 26 Oct 2019 21:03:44 +0000
+Message-ID: <72038.rc339315765@nixpkgs.nixlore.dev>
+In-Reply-To: <72038.patch.a85f8a00199f@nixpkgs.nixlore.dev>
+References: <72038@nixpkgs.nixlore.dev> <72038.patch.a85f8a00199f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72050#issuecomment-546638971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72038#discussion_r339315765
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-[1 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/72050
-1 package were build:
-minecraft
+> diff --git a/pkgs/development/python-modules/minc2-simple/default.nix b/pkgs/development/python-modules/minc2-simple/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +  hdf5, libminc, minc2_simple, minc_tools, mni_autoreg,
+> +  cffi, six, numpy, scipy, pytest }:
+> +
+> +buildPythonPackage {
+> +  pname   = "minc2-simple";
+> +  version = minc2_simple.version;
+> +
+> +  src = minc2_simple.src;
+
+make this a little cleaner
+```suggestion
+  inherit (minc2_simple) src version;
 ```
