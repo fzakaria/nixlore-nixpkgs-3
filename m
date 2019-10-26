@@ -1,17 +1,17 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sanoid WIP
-Date: Sat, 26 Oct 2019 04:25:21 +0000
-Message-ID: <71423.c546567474@nixpkgs.nixlore.dev>
-In-Reply-To: <71423@nixpkgs.nixlore.dev>
-References: <71423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rngd: Start early during boot and encrypted swap entropy fix
+Date: Sat, 26 Oct 2019 05:15:30 +0000
+Message-ID: <71302.c546570458@nixpkgs.nixlore.dev>
+In-Reply-To: <71302@nixpkgs.nixlore.dev>
+References: <71302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71423#issuecomment-546567474
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71302#issuecomment-546570458
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have my own version of this package I have been using for a couple of years: https://github.com/lopsided98/nixos-config/blob/master/pkgs/sanoid/default.nix
+Interesting, thanks! I'll be able to review this in the upcoming week.
 
-I also have NixOS modules for [sanoid](https://github.com/lopsided98/nixos-config/blob/master/modules/services/backup/sanoid.nix) and [syncoid](https://github.com/lopsided98/nixos-config/blob/master/modules/services/backup/syncoid.nix).
+(Sorry for the absence, had a fun traveling accident which greatly prolonged my vacation :D)
