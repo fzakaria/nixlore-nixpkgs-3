@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] minc2_simple: init at unstable-2019-11-12
-Date: Sat, 26 Oct 2019 18:47:28 +0000
-Message-ID: <72038.rc339311280@nixpkgs.nixlore.dev>
+Date: Sat, 26 Oct 2019 18:47:53 +0000
+Message-ID: <72038.rc339311293@nixpkgs.nixlore.dev>
 In-Reply-To: <72038.patch.a85f8a00199f@nixpkgs.nixlore.dev>
 References: <72038@nixpkgs.nixlore.dev> <72038.patch.a85f8a00199f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72038#discussion_r339311280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72038#discussion_r339311293
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,9 @@ Content-Transfer-Encoding: 8bit
 > +
 > +buildPythonPackage rec {
 > +  name     = "minc2-simple-${version}";
+> +  version  = "2018-12-20";
 
+I would pull this from the other package
 ```suggestion
-  pname     = "minc2-simple";
+  version  = minc2_simple.version;
 ```
