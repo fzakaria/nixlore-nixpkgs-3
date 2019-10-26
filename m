@@ -1,37 +1,45 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] minio: 2019-02-26T19-51-46Z -> 2019-10-12T01-39-57Z
-Date: Sat, 26 Oct 2019 13:20:31 +0000
-Message-ID: <72024@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] minio: 2019-02-26T19-51-46Z -> 2019-10-12T01-39-57Z
+Date: Sat, 26 Oct 2019 13:20:32 +0000
+Message-ID: <72024.patch.3abe87d6b871@nixpkgs.nixlore.dev>
+In-Reply-To: <72024@nixpkgs.nixlore.dev>
+References: <72024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72024/commits/3abe87d6b871b2b19b3b68a190eaaccfa26da228
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to latest version: https://github.com/minio/minio/releases/tag/RELEASE.2019-10-12T01-39-57Z
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @eelco
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72024
-base-commit: 13b893fd9af91eaf9eb41db7c0a3e313e46944b6
+ pkgs/servers/minio/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
+index b6a70864cc5c..e1f4d16b0b80 100644
+--- a/pkgs/servers/minio/default.nix
++++ b/pkgs/servers/minio/default.nix
+@@ -1,17 +1,17 @@
+-{ stdenv, buildGoPackage, fetchFromGitHub }:
++{ stdenv, buildGoModule, fetchFromGitHub }:
+ 
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "minio";
+-  version = "2019-02-26T19-51-46Z";
++  version = "2019-10-12T01-39-57Z";
+ 
+   src = fetchFromGitHub {
+     owner = "minio";
+     repo = "minio";
+     rev = "RELEASE.${version}";
+-    sha256 = "1f2c7wzcb47msb0iqrcc0idz39wdm9fz61q835ks1nx4qs6hi2db";
++    sha256 = "14rqwdhk2awdpcavkaqndf85c6aww5saarbfa2skc9z76ccq6114";
+   };
+ 
+-  goPackagePath = "github.com/minio/minio";
++  modSha256 = "1cnccmmqb63l78rnjwh9bivyfr79ixjg106fbgcrn3pwghfag7ma";
+ 
+   subPackages = [ "." ];
+ 
