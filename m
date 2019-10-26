@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] minc2_simple: init at unstable-2019-11-12
-Date: Sat, 26 Oct 2019 21:03:44 +0000
-Message-ID: <72038.rc339315765@nixpkgs.nixlore.dev>
+Date: Sat, 26 Oct 2019 21:04:19 +0000
+Message-ID: <72038.rc339315806@nixpkgs.nixlore.dev>
 In-Reply-To: <72038.patch.a85f8a00199f@nixpkgs.nixlore.dev>
 References: <72038@nixpkgs.nixlore.dev> <72038.patch.a85f8a00199f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72038#discussion_r339315765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72038#discussion_r339315806
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/minc2-simple/default.nix b/pkgs/development/python-modules/minc2-simple/default.nix
 > @@ -0,0 +1,23 @@
 > [...]
-> +  hdf5, libminc, minc2_simple, minc_tools, mni_autoreg,
-> +  cffi, six, numpy, scipy, pytest }:
-> +
-> +buildPythonPackage {
-> +  pname   = "minc2-simple";
 > +  version = minc2_simple.version;
 > +
 > +  src = minc2_simple.src;
+> +
+> +  checkInputs = [ pytest minc_tools mni_autoreg ];
+> +  buildInputs = [ cffi six numpy scipy hdf5 libminc minc2_simple ];
+> +
+> +  sourceRoot = "source/python";
 
-make this a little cleaner
-```suggestion
-  inherit (minc2_simple) src version;
-```
+i would move sourceRoot above the inputs, as that follows the order of how the package gets built :)
