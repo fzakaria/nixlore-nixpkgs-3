@@ -1,38 +1,38 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gdal: add patch for CVE-2019-17545
-Date: Sat, 26 Oct 2019 22:17:03 +0000
-Message-ID: <72054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gdal_2: add patch for CVE-2019-17545
+Date: Sat, 26 Oct 2019 22:17:04 +0000
+Message-ID: <72054.patch.f82fb81af895@nixpkgs.nixlore.dev>
+In-Reply-To: <72054@nixpkgs.nixlore.dev>
+References: <72054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72054/commits/f82fb81af89559979e90ca55471ab689f6f2da73
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nvd.nist.gov/vuln/detail/CVE-2019-17545
-
-Patches added for 3.0.1 and 2.4.0 variants - it does look like the patch would apply fine to 1.11 too, but I'm not quite confident enough the result would be correct.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72054
-base-commit: 4c0afa17702c32f40c70482bd16e47b37b30214e
+ pkgs/development/libraries/gdal/2.4.0.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/development/libraries/gdal/2.4.0.nix b/pkgs/development/libraries/gdal/2.4.0.nix
+index d41b4c55f867..f914a112e106 100644
+--- a/pkgs/development/libraries/gdal/2.4.0.nix
++++ b/pkgs/development/libraries/gdal/2.4.0.nix
+@@ -16,6 +16,15 @@ stdenv.mkDerivation rec {
+     sha256 = "09qgy36z0jc9w05373m4n0vm4j54almdzql6z9p9zr9pdp61syf3";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2019-17545.patch";
++      url = "https://github.com/OSGeo/gdal/commit/8cd2d2eb6327cf782a74dae263ffa6f89f46c93d.patch";
++      stripLen = 1;
++      sha256 = "06h88a659jcqf6ps1m91qy78s6s9krbkwnz28f5qh7032vlp6qpw";
++    })
++  ];
++
+   buildInputs = [ unzip libjpeg libtiff libgeotiff libpng proj openssl sqlite
+     libspatialite poppler hdf4 qhull giflib expat libxml2 proj ]
+   ++ (with pythonPackages; [ python numpy wrapPython ])
