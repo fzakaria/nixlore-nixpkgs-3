@@ -1,53 +1,37 @@
-From: "Herwig Hochleitner" <herwig@bendlas.net>
+From: "matthuszagh" <matthuszagh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemd.network.dhcpNetworks: init nixos option
-Date: Sat, 26 Oct 2019 20:02:29 +0000
-Message-ID: <72044.patch.af3cefbb55d8@nixpkgs.nixlore.dev>
-In-Reply-To: <72044@nixpkgs.nixlore.dev>
-References: <72044@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pythonPackages.python-language-server: 0.28.3 -> 0.29.1
+Date: Sat, 26 Oct 2019 20:03:05 +0000
+Message-ID: <72045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72044/commits/af3cefbb55d8b239c9ea0c11df0c96d24d432dc5
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72045
+X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this configures common physical interfaces (en*, wl*) with dhcp
----
- nixos/modules/system/boot/networkd.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+###### Motivation for this change
+This [fixes a failing test](https://github.com/palantir/python-language-server/pull/663#issue-322626939) due to a pylint update.
 
-diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-index f2060e21509c..f365ead2a5f7 100644
---- a/nixos/modules/system/boot/networkd.nix
-+++ b/nixos/modules/system/boot/networkd.nix
-@@ -890,6 +890,14 @@ in
-       '';
-     };
- 
-+    systemd.network.dhcpNetworks = mkOption {
-+      default = [ "en*" "wl*" ];
-+      type = types.listOf types.str;
-+      description = ''
-+        List of interface names (wildcards), for whit to enable DHCP.
-+      '';
-+    };
-+
-     systemd.network.links = mkOption {
-       default = {};
-       type = with types; attrsOf (submodule [ { options = linkOptions; } ]);
-@@ -959,5 +967,14 @@ in
-     };
- 
-     services.resolved.enable = mkDefault true;
-+
-+    systemd.network.networks = listToAttrs
-+      (map
-+        (name: nameValuePair
-+          "10-dhcp-${(replaceStrings ["*"] ["+"] name)}" {
-+            matchConfig.Name = name;
-+            DHCP = "yes";
-+          })
-+        config.systemd.network.dhcpNetworks);
-   };
- }
+###### Things done
+Also requires a jedi update, and flake8 as a dependency.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72045
+base-commit: 370d483a0d347bcc2455c61a2ba425d01d5483b4
