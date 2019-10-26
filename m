@@ -1,31 +1,35 @@
-From: "Elias Probst" <mail@eliasprobst.eu>
+From: "Luz" <Luz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_Fix_typo_in_message_(`vswichtes`_=E2=86=92_`vswitch?= =?utf-8?q?es`)?=
-Date: Sat, 26 Oct 2019 11:01:56 +0000
-Message-ID: <72016.patch.c94646f21377@nixpkgs.nixlore.dev>
-In-Reply-To: <72016@nixpkgs.nixlore.dev>
-References: <72016@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] hexdino: init at 0.1.0
+Date: Sat, 26 Oct 2019 11:03:03 +0000
+Message-ID: <72017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72016/commits/c94646f21377635c00dda41527839f12159f4b68
-X-GitHub-Login: eliasp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72017
+X-GitHub-Login: Luz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/tasks/network-interfaces-systemd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/tasks/network-interfaces-systemd.nix b/nixos/modules/tasks/network-interfaces-systemd.nix
-index 90ee09c34dde..9ffa1089ee69 100644
---- a/nixos/modules/tasks/network-interfaces-systemd.nix
-+++ b/nixos/modules/tasks/network-interfaces-systemd.nix
-@@ -31,7 +31,7 @@ in
-       message = "networking.defaultGatewayWindowSize is not supported by networkd.";
-     } {
-       assertion = cfg.vswitches == {};
--      message = "networking.vswichtes are not supported by networkd.";
-+      message = "networking.vswitches are not supported by networkd.";
-     } {
-       assertion = cfg.defaultGateway == null || cfg.defaultGateway.interface == null;
-       message = "networking.defaultGateway.interface is not supported by networkd.";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ x ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ x ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ x ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72017
+base-commit: 226e07330850c890c7890e96a5b00f730070bacb
