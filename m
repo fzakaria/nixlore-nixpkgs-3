@@ -1,15 +1,15 @@
-From: "loogol" <loogol@users.noreply.github.com>
+From: "iimog" <iimog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 19.09.891 breaks manually configured wired connection in NetworkManager
-Date: Sat, 26 Oct 2019 08:50:59 +0000
-Message-ID: <71655.c546584134@nixpkgs.nixlore.dev>
-In-Reply-To: <71655@nixpkgs.nixlore.dev>
-References: <71655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] DCMTK: init at 3.6.4
+Date: Sat, 26 Oct 2019 08:54:22 +0000
+Message-ID: <71991.c546584413@nixpkgs.nixlore.dev>
+In-Reply-To: <71991@nixpkgs.nixlore.dev>
+References: <71991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71655#issuecomment-546584134
-X-GitHub-Login: loogol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71991#issuecomment-546584413
+X-GitHub-Login: iimog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same in KDE. Connection works about 1 minute, then @Destination Host Unreachable@. after reenabling connection in plasma-nm, connection works again about 1 min.
+Thanks @prusnak and @jonringer for your reviews. I agree with all your suggestions. What is the preferred way to incorporate them. Should I make these changes and force push them so it remains a single commit? In this case you will probably not be credited for you suggested changes (or is there a way to do that?).
