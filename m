@@ -1,60 +1,37 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openrw: move cmake to nativeBuildInputs, fix on darwin
-Date: Sat, 26 Oct 2019 17:37:45 +0000
-Message-ID: <72037.patch.ddbf53b855e4@nixpkgs.nixlore.dev>
-In-Reply-To: <72037@nixpkgs.nixlore.dev>
-References: <72037@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] minc2_simple: init at unstable-2019-11-12
+Date: Sat, 26 Oct 2019 17:41:15 +0000
+Message-ID: <72038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72037/commits/ddbf53b855e4355f2f933898dad910dca0c15ca8
-X-GitHub-Login: kragniz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72038
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin fix as suggested by @risicle
----
- pkgs/games/openrw/default.nix   | 8 +++++---
- pkgs/top-level/all-packages.nix | 4 +++-
- 2 files changed, 8 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/games/openrw/default.nix b/pkgs/games/openrw/default.nix
-index eae29722b6be..368fba1499f6 100644
---- a/pkgs/games/openrw/default.nix
-+++ b/pkgs/games/openrw/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchgit, cmake, sfml, libGLU_combined, bullet, glm, libmad, xlibsWrapper, openal
--, SDL2, boost, ffmpeg }:
-+, SDL2, boost, ffmpeg, Cocoa, OpenAL }:
- 
- stdenv.mkDerivation {
-   version = "2019-10-26";
-@@ -12,9 +12,11 @@ stdenv.mkDerivation {
-     fetchSubmodules = true;
-   };
- 
-+  nativeBuildInputs = [ cmake ];
-+
-   buildInputs = [
--    cmake sfml libGLU_combined bullet glm libmad xlibsWrapper openal SDL2 boost ffmpeg
--  ];
-+    sfml libGLU_combined bullet glm libmad xlibsWrapper openal SDL2 boost ffmpeg
-+  ] ++ stdenv.lib.optionals stdenv.isDarwin [ OpenAL Cocoa ];
- 
-   meta = with stdenv.lib; {
-     description = "Unofficial open source recreation of the classic Grand Theft Auto III game executable";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bf96880e2df2..8e0a7039f057 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22545,7 +22545,9 @@ in
- 
-   openra = openraPackages.engines.release;
- 
--  openrw = callPackage ../games/openrw { };
-+  openrw = callPackage ../games/openrw {
-+    inherit (darwin.apple_sdk.frameworks) Cocoa OpenAL;
-+  };
- 
-   openspades = callPackage ../games/openspades {
-     inherit (darwin.apple_sdk.frameworks) Cocoa;
+Add a package.  Fresh version of #51094.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [NA] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [NA] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [NA] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [NA] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72038
+base-commit: 32b0cb0f46ec28a0a342bb206151d29958af9539
