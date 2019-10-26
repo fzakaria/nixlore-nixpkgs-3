@@ -1,15 +1,20 @@
-From: "vyp" <vyp@users.noreply.github.com>
+From: "bene1618" <bene1618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hexdino: init at 0.1.0
-Date: Sat, 26 Oct 2019 11:31:27 +0000
-Message-ID: <72017.r307522448@nixpkgs.nixlore.dev>
-In-Reply-To: <72017@nixpkgs.nixlore.dev>
-References: <72017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Repaired pythonModules.qscintilla-qt5
+Date: Sat, 26 Oct 2019 11:32:12 +0000
+Message-ID: <71641.c546594645@nixpkgs.nixlore.dev>
+In-Reply-To: <71641@nixpkgs.nixlore.dev>
+References: <71641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72017#pullrequestreview-307522448
-X-GitHub-Login: vyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71641#issuecomment-546594645
+X-GitHub-Login: bene1618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> ```
+> git reset HEAD^
+> git commit -a --amend --no-edit
+> ```
+
+Thank you, I squashed the two commits.
