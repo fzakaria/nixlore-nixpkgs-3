@@ -1,33 +1,37 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ghostscript: 9.27 -> 9.50
-Date: Sat, 26 Oct 2019 12:51:53 +0000
-Message-ID: <72023@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] jbig2dec: 0.16 -> 0.17
+Date: Sat, 26 Oct 2019 12:51:54 +0000
+Message-ID: <72023.patch.38f4e3f2fcbd@nixpkgs.nixlore.dev>
+In-Reply-To: <72023@nixpkgs.nixlore.dev>
+References: <72023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72023/commits/38f4e3f2fcbd92ae07306ddade95b5c6795369b3
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also bump `jbig2dec` from 0.16 -> 0.17 as a prerequisite.
-
-This bump allows us to discard our security patches.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72023
-base-commit: 3df190c96b0eaf3ed4b5005e41ce85d18a72383f
+ pkgs/development/libraries/jbig2dec/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/jbig2dec/default.nix b/pkgs/development/libraries/jbig2dec/default.nix
+index 31c9c89d96fc..35fbdfe488af 100644
+--- a/pkgs/development/libraries/jbig2dec/default.nix
++++ b/pkgs/development/libraries/jbig2dec/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, python, autoconf }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "jbig2dec-0.16";
++  name = "jbig2dec-0.17";
+ 
+   src = fetchurl {
+-    url = "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs927/${name}.tar.gz";
+-    sha256 = "00h61y7bh3z6mqfzxyb318gyh0f8jwarg4hvlrm83rqps8avzxm4";
++    url = "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs950/${name}.tar.gz";
++    sha256 = "0wpvslmwazia3z8gyk343kbq6yj47pxr4x5yjvx332v309qssazp";
+   };
+ 
+   postPatch = ''
