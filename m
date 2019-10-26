@@ -1,71 +1,61 @@
 From: "Sebastian Jordan" <sebastian.jordan.mail@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.nix-prefetch-github: init at 2.3.1
-Date: Sat, 26 Oct 2019 21:42:24 +0000
-Message-ID: <72052.patch.b0cb51a6a0f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages.parsley: init at 1.3
+Date: Sat, 26 Oct 2019 21:42:25 +0000
+Message-ID: <72052.patch.551ffbbfab10@nixpkgs.nixlore.dev>
 In-Reply-To: <72052@nixpkgs.nixlore.dev>
 References: <72052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72052/commits/b0cb51a6a0f19698d0f3593207a56130df9daa88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72052/commits/551ffbbfab106bb8705c8cba830daf8fea836fc2
 X-GitHub-Login: seppeljordan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../nix-prefetch-github/default.nix           | 32 +++++++++++++++++++
+ .../python-modules/parsley/default.nix        | 22 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/nix-prefetch-github/default.nix
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/python-modules/parsley/default.nix
 
-diff --git a/pkgs/development/python-modules/nix-prefetch-github/default.nix b/pkgs/development/python-modules/nix-prefetch-github/default.nix
+diff --git a/pkgs/development/python-modules/parsley/default.nix b/pkgs/development/python-modules/parsley/default.nix
 new file mode 100644
-index 000000000000..71a7701c0194
+index 000000000000..17e05b6027f2
 --- /dev/null
-+++ b/pkgs/development/python-modules/nix-prefetch-github/default.nix
-@@ -0,0 +1,32 @@
-+{ fetchPypi
++++ b/pkgs/development/python-modules/parsley/default.nix
+@@ -0,0 +1,22 @@
++{ buildPythonPackage
++, fetchPypi
 +, lib
-+, buildPythonPackage
-+, attrs
-+, click
-+, effect
-+, jinja2
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "nix-prefetch-github";
-+  version = "2.3.1";
-+
++  pname = "Parsley";
++  version = "1.3";
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1jkvmj33xinff0sb47yg33n131yi93pyq86skqc78xd38j6c8q9s";
++    sha256 = "0hcd41bl07a8sx7nmx12p16xprnblc4phxkawwmmy78n8y6jfi4l";
 +  };
-+
-+  propagatedBuildInputs = [
-+    attrs
-+    click
-+    effect
-+    jinja2
-+  ];
-+
++  # Tests fail although the package works just fine.  Unfortunately
++  # the tests as run by the upstream CI server travis.org are broken.
++  doCheck = false;
 +  meta = with lib; {
-+    description = "Prefetch sources from github";
-+    homepage = https://github.com/seppeljordan/nix-prefetch-github;
-+    license = licenses.gpl3;
++    license = licenses.mit;
++    homepage = "https://launchpad.net/parsley";
++    description = "A parser generator library based on OMeta, and other useful parsing tools.";
 +    maintainers = with maintainers; [ seppeljordan ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1cae92a2c2fe..1ab55b75f170 100644
+index 1ab55b75f170..b7a8f61f6161 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -793,6 +793,8 @@ in {
-     inherit python;
-   };
+@@ -830,6 +830,8 @@ in {
  
-+  nix-prefetch-github = callPackage ../development/python-modules/nix-prefetch-github { };
+   palettable = callPackage ../development/python-modules/palettable { };
+ 
++  parsley = callPackage ../development/python-modules/parsley { };
 +
-   nixpart = callPackage ../tools/filesystems/nixpart { };
+   pastel = callPackage ../development/python-modules/pastel { };
  
-   # This is used for NixOps to make sure we won't break it with the next major
+   pathlib = callPackage ../development/python-modules/pathlib { };
