@@ -1,67 +1,40 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/tests/magnetico: port to python
-Date: Sat, 26 Oct 2019 09:26:32 +0000
-Message-ID: <72012.patch.f6a8eb2d00cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/magnetico: order after network.target
+Date: Sat, 26 Oct 2019 09:26:33 +0000
+Message-ID: <72012.patch.84648672421c@nixpkgs.nixlore.dev>
 In-Reply-To: <72012@nixpkgs.nixlore.dev>
 References: <72012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72012/commits/f6a8eb2d00cd71e630484337cae29c37694037a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72012/commits/84648672421cb6a360cb226356c8209670fc8c27
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix |  1 +
- nixos/tests/magnetico.nix | 22 +++++++++++++---------
- 2 files changed, 14 insertions(+), 9 deletions(-)
+ nixos/modules/services/torrent/magnetico.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index a92a3ccd0d18..78bf7ea962aa 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -148,6 +148,7 @@ in
-   loki = handleTest ./loki.nix {};
-   #logstash = handleTest ./logstash.nix {};
-   lorri = handleTest ./lorri/default.nix {};
-+  magnetico = handleTest ./magnetico.nix {};
-   mailcatcher = handleTest ./mailcatcher.nix {};
-   mathics = handleTest ./mathics.nix {};
-   matomo = handleTest ./matomo.nix {};
-diff --git a/nixos/tests/magnetico.nix b/nixos/tests/magnetico.nix
-index 2b1af8328da7..6770d32358e8 100644
---- a/nixos/tests/magnetico.nix
-+++ b/nixos/tests/magnetico.nix
-@@ -1,4 +1,4 @@
--import ./make-test.nix ({ pkgs, ...} :
-+import ./make-test-python.nix ({ pkgs, ...} :
+diff --git a/nixos/modules/services/torrent/magnetico.nix b/nixos/modules/services/torrent/magnetico.nix
+index 860c9c3d08ed..719827713ff9 100644
+--- a/nixos/modules/services/torrent/magnetico.nix
++++ b/nixos/modules/services/torrent/magnetico.nix
+@@ -178,7 +178,7 @@ in {
+     systemd.services.magneticod = {
+       description = "Magnetico DHT crawler";
+       wantedBy = [ "multi-user.target" ];
+-      after    = [ "network-online.target" ];
++      after    = [ "network.target" ];
  
- let
-   port = 8081;
-@@ -24,13 +24,17 @@ in
+       serviceConfig = {
+         User      = "magnetico";
+@@ -190,7 +190,7 @@ in {
+     systemd.services.magneticow = {
+       description = "Magnetico web interface";
+       wantedBy = [ "multi-user.target" ];
+-      after    = [ "network-online.target" "magneticod.service"];
++      after    = [ "network.target" "magneticod.service"];
  
-   testScript =
-     ''
--      startAll;
--      $machine->waitForUnit("magneticod");
--      $machine->waitForUnit("magneticow");
--      $machine->succeed("${pkgs.curl}/bin/curl ".
--        "-u user:password http://localhost:${toString port}");
--      $machine->succeed("${pkgs.curl}/bin/curl ".
--        "-u user:wrongpwd http://localhost:${toString port}") =~ "Unauthorised." or die;
--      $machine->shutdown();
-+      start_all()
-+      machine.wait_for_unit("magneticod")
-+      machine.wait_for_unit("magneticow")
-+      machine.succeed(
-+          "${pkgs.curl}/bin/curl "
-+          + "-u user:password http://localhost:${toString port}"
-+      )
-+      assert "Unauthorised." in machine.succeed(
-+          "${pkgs.curl}/bin/curl "
-+          + "-u user:wrongpwd http://localhost:${toString port}"
-+      )
-+      machine.shutdown()
-     '';
- })
+       serviceConfig = {
+         User           = "magnetico";
