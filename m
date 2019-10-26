@@ -1,49 +1,39 @@
-From: "tkerber" <tkerber@users.noreply.github.com>
+From: "Thomas Kerber" <tk@drwx.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libraspberrypi: init at 2019-10-22
-Date: Sat, 26 Oct 2019 18:06:22 +0000
-Message-ID: <72040@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add tkerber
+Date: Sat, 26 Oct 2019 18:06:23 +0000
+Message-ID: <72040.patch.7ebff7cfb616@nixpkgs.nixlore.dev>
+In-Reply-To: <72040@nixpkgs.nixlore.dev>
+References: <72040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72040/commits/7ebff7cfb616d02e17b4bef5dbe61da20e242fcb
 X-GitHub-Login: tkerber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`libraspberrypi` provides some hardware bindings to RPi devices. Notably, `libcec` can utilise it to enable control by connected TV's remotes. `libcec` has been modified to add (by default disabled) support for this.
-
-Example usage on RPi:
-```nix
-{
-  nixpkgs.overlays = [ (self: super: {
-    libcec = super.libcec.override {
-      inherit (self) libraspberrypi;
-    };
-  }) ];
-}
-```
-It makes my media center actually respond ;)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72040
-base-commit: d8cf78466e56b798cdecd2dbbacdfe00bd7e4ef8
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3a761915d8ae..93b8587905e8 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6448,6 +6448,16 @@
+     githubId = 13026;
+     name = "Jonathan Rudenberg";
+   };
++  tkerber = {
++    email = "tk@drwx.org";
++    github = "tkerber";
++    githubId = 5722198;
++    name = "Thomas Kerber";
++    keys = [ {
++      longkeyid = "rsa4096/0x8489B911F9ED617B";
++      fingerprint = "556A 403F B0A2 D423 F656  3424 8489 B911 F9ED 617B";
++    } ];
++  };
+   tmplt = {
+     email = "tmplt@dragons.rocks";
+     github = "tmplt";
