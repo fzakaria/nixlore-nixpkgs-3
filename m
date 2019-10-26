@@ -1,62 +1,39 @@
 From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] vk-messenger: 4.0.1 -> 4.5.2
-Date: Sat, 26 Oct 2019 12:26:35 +0000
-Message-ID: <72020.patch.3ee498827284@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] vkquake: 1.01.0 -> 1.02.1
+Date: Sat, 26 Oct 2019 12:26:36 +0000
+Message-ID: <72020.patch.d9a7fbafebfc@nixpkgs.nixlore.dev>
 In-Reply-To: <72020@nixpkgs.nixlore.dev>
 References: <72020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72020/commits/3ee498827284b69b879894b9f02053e2d1dd72ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72020/commits/d9a7fbafebfc6f8a93f85d19d96507a1135f16f9
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../instant-messengers/vk-messenger/default.nix       | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/games/quakespasm/vulkan.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/vk-messenger/default.nix b/pkgs/applications/networking/instant-messengers/vk-messenger/default.nix
-index 03bf3b3bbdd2..983b8509dc2b 100644
---- a/pkgs/applications/networking/instant-messengers/vk-messenger/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/vk-messenger/default.nix
-@@ -1,19 +1,19 @@
- { stdenv, fetchurl, rpmextract, autoPatchelfHook
--, xorg, gtk2, gnome2, nss, alsaLib, udev, libnotify }:
-+, xorg, gtk3, gnome2, nss, alsaLib, udev, libnotify }:
+diff --git a/pkgs/games/quakespasm/vulkan.nix b/pkgs/games/quakespasm/vulkan.nix
+index 114f862888d4..e8678253b406 100644
+--- a/pkgs/games/quakespasm/vulkan.nix
++++ b/pkgs/games/quakespasm/vulkan.nix
+@@ -2,14 +2,13 @@
  
- let
--  version = "4.0.1";
-+  version = "4.5.2";
- in stdenv.mkDerivation {
-   pname = "vk-messenger";
-   inherit version;
-   src = {
-     i686-linux = fetchurl {
-       url = "https://desktop.userapi.com/rpm/master/vk-${version}.i686.rpm";
--      sha256 = "0mgppa9qnhix64zp40dc05yc9klsc7qiwcgw7pwq2wm7m3fz3nm8";
-+      sha256 = "11xsdmvd2diq3m61si87x2c08nap0vakcypm90wjmdjwayg3fdlw";
-     };
-     x86_64-linux = fetchurl {
-       url = "https://desktop.userapi.com/rpm/master/vk-${version}.x86_64.rpm";
--      sha256 = "0ra0y4dfx4gfa1r3lm6v42j7c9pf7a8vh12kxv3wkg3pvijwgdsm";
-+      sha256 = "0j65d6mwj6rxczi0p9fsr6jh37jxw3a3h6w67xwgdvibb7lf3gbb";
-     };
-   }.${stdenv.system} or (throw "Unsupported system: ${stdenv.system}");
+ stdenv.mkDerivation rec {
+   pname = "vkquake";
+-  majorVersion = "1.01";
+-  version = "${majorVersion}.0";
++  version = "1.02.1";
  
-@@ -21,7 +21,7 @@ in stdenv.mkDerivation {
-   buildInputs = (with xorg; [
-     libXdamage libXtst libXScrnSaver libxkbfile
-   ]) ++ [
--    gtk2 gnome2.GConf nss alsaLib
-+    gtk3 nss alsaLib
-   ];
-   runtimeDependencies = [ udev.lib libnotify ];
- 
-@@ -49,6 +49,5 @@ in stdenv.mkDerivation {
-     license = licenses.unfree;
-     maintainers = [ maintainers.gnidorah ];
-     platforms = ["i686-linux" "x86_64-linux"];
--    hydraPlatforms = [];
+   src = fetchFromGitHub {
+     owner = "Novum";
+     repo = "vkQuake";
+     rev = version;
+-    sha256 = "1iwin8j5kbyrknbkhjgpy8nmm7pxqzr0daa9gn7p38qhg2mh0a39";
++    sha256 = "0fk9jqql0crnf0s12cxnris392ajciyw1zbz17qgs5hdyivp9vdx";
    };
- }
+ 
+   sourceRoot = "source/Quake";
