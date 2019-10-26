@@ -1,15 +1,43 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polysemy-plugin: fix tests
-Date: Sat, 26 Oct 2019 13:40:07 +0000
-Message-ID: <71967.c546603495@nixpkgs.nixlore.dev>
-In-Reply-To: <71967@nixpkgs.nixlore.dev>
-References: <71967@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] enlightenment.efl: 1.22.5 -> 1.23.1
+Date: Sat, 26 Oct 2019 14:07:43 +0000
+Message-ID: <72027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71967#issuecomment-546603495
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72027
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti Thanks for the suggestions here!
+###### Motivation for this change
+
+- enlightenment.efl: 1.22.5 -> [1.23.1](https://www.enlightenment.org/news/efl-1.23.1)
+- pythonPackage.python-efl: 1.22.0 -> [1.23.0](https://sourceforge.net/p/enlightenment/mailman/message/36779150/)
+- enlightenment.{enlightenment,ephoto,rage,terminology}: use default pkgconfig
+- enlightenment.{econnman,efl,terminology}, pythonPackages.python-efl: add romildo as maintainer
+- _Edited_: enlightenment.efl: remove dependence on xineLib
+
+Tested on a VM.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @matejc @ftrvxmtrx
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72027
+base-commit: a8fccf217285845638b5f26c99b78e6a0e025edb
