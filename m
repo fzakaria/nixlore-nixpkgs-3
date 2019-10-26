@@ -1,19 +1,33 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mu-repo: init at 1.8.0
-Date: Sat, 26 Oct 2019 09:12:25 +0000
-Message-ID: <71992.rc339293257@nixpkgs.nixlore.dev>
-In-Reply-To: <71992.rc339238995@nixpkgs.nixlore.dev>
-References: <71992@nixpkgs.nixlore.dev> <71992.rc339238995@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] svtplay-dl: mark as not broken
+Date: Sat, 26 Oct 2019 09:14:03 +0000
+Message-ID: <72011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71992#discussion_r339293257
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72011
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/mu-repo/default.nix b/pkgs/applications/misc/mu-repo/default.nix
-> @@ -0,0 +1,25 @@
-> +{ stdenv, fetchFromGitHub, buildPythonApplication, pytest, git }:
+###### Motivation for this change
 
-Good point, fixed.
+2.4 builds OK for me.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72011
+base-commit: 22470fff35a2b4de1a898175675dace9f627fdeb
