@@ -1,42 +1,40 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] enlightenment.efl: remove dependence on xineLib
-Date: Sat, 26 Oct 2019 14:07:48 +0000
-Message-ID: <72027.patch.f38c52ae44e3@nixpkgs.nixlore.dev>
-In-Reply-To: <72027@nixpkgs.nixlore.dev>
-References: <72027@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [r19.09] libpcap, tcpdump: 1.9.1 and 4.9.3 for many security fixes
+Date: Sat, 26 Oct 2019 14:17:45 +0000
+Message-ID: <72028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72027/commits/f38c52ae44e38e2a1083d0e2693138a4323fd462
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72028
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-EFL supports four video back-ends: gstreamer, gstreamer1, libvlc, and
-xine. After asking in the IRC channel, the author (raster) recommended
-enabling gstreamer1 and disabling the others.
----
- pkgs/desktops/enlightenment/efl.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+###### Motivation for this change
+Backport of #70249
 
-diff --git a/pkgs/desktops/enlightenment/efl.nix b/pkgs/desktops/enlightenment/efl.nix
-index 44957f385e6e..153616a3bc8e 100644
---- a/pkgs/desktops/enlightenment/efl.nix
-+++ b/pkgs/desktops/enlightenment/efl.nix
-@@ -4,7 +4,7 @@
-   libjpeg, libpng, libpulseaudio, libraw, librsvg, libsndfile,
-   libspectre, libtiff, libwebp, libxkbcommon, luajit, lz4, mesa,
-   openjpeg, openssl, poppler, python27Packages, systemd, udev,
--  utillinux, writeText, xineLib, xorg, zlib
-+  utillinux, writeText, xorg, zlib
- }:
- 
- stdenv.mkDerivation rec {
-@@ -78,7 +78,6 @@ stdenv.mkDerivation rec {
-     poppler
-     python27Packages.dbus-python
-     utillinux
--    xineLib
-     xorg.libXScrnSaver
-     xorg.libXcomposite
-     xorg.libXdamage
+There seem to be too many issues to address this through patches.
+
+Too many reverse dependencies for me to build.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72028
+base-commit: a81eee254c670405074ac38ef33867d4bab557e7
