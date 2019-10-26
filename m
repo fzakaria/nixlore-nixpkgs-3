@@ -1,42 +1,40 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] update most packages I maintain
-Date: Sat, 26 Oct 2019 12:26:30 +0000
-Message-ID: <72020@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] video2midi: 0.3.9.5 -> 0.3.9.6
+Date: Sat, 26 Oct 2019 12:26:31 +0000
+Message-ID: <72020.patch.137d82badb6f@nixpkgs.nixlore.dev>
+In-Reply-To: <72020@nixpkgs.nixlore.dev>
+References: <72020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72020/commits/137d82badb6fb583d9bbd3fd6df56c5176db2aae
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Test with `nix-review pr 72020`
-
-Few packages were already bumped by other people
-openmpt123 https://github.com/NixOS/nixpkgs/pull/71080
-franz https://github.com/NixOS/nixpkgs/pull/71862
-ps_mem https://github.com/NixOS/nixpkgs/pull/72611
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72020
-base-commit: 59e731b0ac125a7dc8df2ddd7f8f118415886ef5
+ pkgs/tools/audio/video2midi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/audio/video2midi/default.nix b/pkgs/tools/audio/video2midi/default.nix
+index c664c745f32c..43539f1ee295 100644
+--- a/pkgs/tools/audio/video2midi/default.nix
++++ b/pkgs/tools/audio/video2midi/default.nix
+@@ -8,7 +8,7 @@ let
+   });
+ in pythonPackages.buildPythonApplication rec {
+   pname = "video2midi";
+-  version = "0.3.9.5";
++  version = "0.3.9.6";
+ 
+   format = "other";
+ 
+@@ -16,7 +16,7 @@ in pythonPackages.buildPythonApplication rec {
+     owner = "svsdval";
+     repo = pname;
+     rev = version;
+-    sha256 = "1jc50zimc64ilc1as3dyh16lsygwqyvi381mw8si8m9j3pw6may4";
++    sha256 = "0x9b8hwl325gd6v9i60yh95gbn49nydpwyfqs92mbq8vvvq7x8fk";
+   };
+ 
+   propagatedBuildInputs = with pythonPackages; [ opencv3_ midiutil pygame pyopengl ];
