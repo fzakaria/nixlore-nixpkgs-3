@@ -1,17 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "vyp" <vyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mu-repo: init at 1.8.0
-Date: Sat, 26 Oct 2019 11:28:14 +0000
-Message-ID: <71992.c546594398@nixpkgs.nixlore.dev>
-In-Reply-To: <71992@nixpkgs.nixlore.dev>
-References: <71992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hexdino: init at 0.1.0
+Date: Sat, 26 Oct 2019 11:31:20 +0000
+Message-ID: <72017.rc339296725@nixpkgs.nixlore.dev>
+In-Reply-To: <72017.patch.74db935c6c33@nixpkgs.nixlore.dev>
+References: <72017@nixpkgs.nixlore.dev> <72017.patch.74db935c6c33@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71992#issuecomment-546594398
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72017#discussion_r339296725
+X-GitHub-Login: vyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could take a look at a test failure on darwin?
+> diff --git a/pkgs/applications/editors/hexdino/default.nix b/pkgs/applications/editors/hexdino/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  verifyCargoDeps = true;
+> +
+> +  buildInputs = [ ncurses ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "A hex editor with vim like keybindings written in Rust.";
+> +    homepage = https://github.com/Luz/hexdino;
+> +    license = licenses.MIT;
 
-Maybe CI got another git version, as far as build is OK on my macOS.
+lowercase MIT
