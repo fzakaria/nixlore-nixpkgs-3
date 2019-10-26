@@ -1,40 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/magnetico: order after network.target
-Date: Sat, 26 Oct 2019 09:26:33 +0000
-Message-ID: <72012.patch.84648672421c@nixpkgs.nixlore.dev>
-In-Reply-To: <72012@nixpkgs.nixlore.dev>
-References: <72012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/i18n: use str instead of string for consoleKeyMap
+Date: Sat, 26 Oct 2019 09:39:51 +0000
+Message-ID: <71999.c546587490@nixpkgs.nixlore.dev>
+In-Reply-To: <71999@nixpkgs.nixlore.dev>
+References: <71999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72012/commits/84648672421cb6a360cb226356c8209670fc8c27
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71999#issuecomment-546587490
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/torrent/magnetico.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/services/torrent/magnetico.nix b/nixos/modules/services/torrent/magnetico.nix
-index 860c9c3d08ed..719827713ff9 100644
---- a/nixos/modules/services/torrent/magnetico.nix
-+++ b/nixos/modules/services/torrent/magnetico.nix
-@@ -178,7 +178,7 @@ in {
-     systemd.services.magneticod = {
-       description = "Magnetico DHT crawler";
-       wantedBy = [ "multi-user.target" ];
--      after    = [ "network-online.target" ];
-+      after    = [ "network.target" ];
- 
-       serviceConfig = {
-         User      = "magnetico";
-@@ -190,7 +190,7 @@ in {
-     systemd.services.magneticow = {
-       description = "Magnetico web interface";
-       wantedBy = [ "multi-user.target" ];
--      after    = [ "network-online.target" "magneticod.service"];
-+      after    = [ "network.target" "magneticod.service"];
- 
-       serviceConfig = {
-         User           = "magnetico";
+Backportd as 12414f837e3d4c7cb467b6a568ef70c6ea129887. Thanks!
