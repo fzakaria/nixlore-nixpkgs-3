@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] 19.09: Nodejs backport
-Date: Sat, 26 Oct 2019 14:20:17 +0000
-Message-ID: <71903.closed.1572099617@nixpkgs.nixlore.dev>
-In-Reply-To: <71903@nixpkgs.nixlore.dev>
-References: <71903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash-completion: fix build on darwin
+Date: Sat, 26 Oct 2019 14:24:24 +0000
+Message-ID: <72003.merged.1572099864@nixpkgs.nixlore.dev>
+In-Reply-To: <72003@nixpkgs.nixlore.dev>
+References: <72003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71903
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72003
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 1261ee0499ffac7ae638377ac0ea399b66381409.
