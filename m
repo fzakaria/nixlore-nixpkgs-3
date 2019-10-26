@@ -1,27 +1,37 @@
-From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powerline-rs: 0.1.9 -> 0.2.0
-Date: Sat, 26 Oct 2019 15:51:46 +0000
-Message-ID: <71976.rc339304987@nixpkgs.nixlore.dev>
-In-Reply-To: <71976.rc339241831@nixpkgs.nixlore.dev>
-References: <71976@nixpkgs.nixlore.dev> <71976.rc339241831@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] WIP: polkit: Disable systemd support on musl
+Date: Sat, 26 Oct 2019 15:57:01 +0000
+Message-ID: <72032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71976#discussion_r339304987
-X-GitHub-Login: jD91mZM2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72032
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/powerline-rs/default.nix b/pkgs/tools/misc/powerline-rs/default.nix
-> @@ -1,28 +1,25 @@
-> [...]
-> +    # commit for more details.
-> +    rev = "e4fcd19659e7f5ff56ffc6a57a0fdbc0280dc5bd";
-> +    # rev = version;
->  
-> -  nativeBuildInputs = [ pkgconfig file perl cmake curl ];
-> -  buildInputs = [ openssl libssh2 libgit2 libzip ] ++ lib.optional stdenv.isDarwin Security;
-> +    sha256 = "0a1frfn8jpbbrk9xg305pgwzl3dnk6g95ar8fpsrk4sly2alhsj2";
-> +  }) {};
+###### Motivation for this change
 
-callPackage should fill in all the necessary arguments
+Like #71575; `systemd` cannot be built with `musl` currently.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+no maintainers in the package description
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72032
+base-commit: 03470789498a3a6b5ea4e525d06191815a0978f7
