@@ -1,15 +1,16 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cutecom: 0.50.0 -> 0.51.0
-Date: Sat, 26 Oct 2019 12:08:39 +0000
-Message-ID: <71385.c546596997@nixpkgs.nixlore.dev>
-In-Reply-To: <71385@nixpkgs.nixlore.dev>
-References: <71385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mkl: 2019.3 -> 2019.5
+Date: Sat, 26 Oct 2019 12:25:04 +0000
+Message-ID: <71476.c546598175@nixpkgs.nixlore.dev>
+In-Reply-To: <71476@nixpkgs.nixlore.dev>
+References: <71476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71385#issuecomment-546596997
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71476#issuecomment-546598175
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for fixing this @geistesk :star2:
+I've updated the PR to leave Darwin on the old version.  The hash of the Linux package is unchaged from the previous commit at `/nix/store/d79x6zfbq3dkvkz19xldamnnias7swd4-mkl-2019.5.281
+`, so no need to re-test that one; let me know if the Darwin one still works with the refactored package expressions but the unchanged src version.
