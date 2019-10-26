@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] MythTV 29.1 -> 30.0
-Date: Sat, 26 Oct 2019 12:48:42 +0000
-Message-ID: <71002.c546599852@nixpkgs.nixlore.dev>
-In-Reply-To: <71002@nixpkgs.nixlore.dev>
-References: <71002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eksctl: 0.6.0 -> 0.7.0
+Date: Sat, 26 Oct 2019 13:51:40 +0000
+Message-ID: <71014.c546604490@nixpkgs.nixlore.dev>
+In-Reply-To: <71014@nixpkgs.nixlore.dev>
+References: <71014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71002#issuecomment-546599852
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71014#issuecomment-546604490
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build mythtv
+@GrahamcOfBorg build eksctl
