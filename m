@@ -1,34 +1,26 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocksdb: 6.2.4 -> 6.3.6
-Date: Sat, 26 Oct 2019 01:35:05 +0000
-Message-ID: <71871.r307504190@nixpkgs.nixlore.dev>
-In-Reply-To: <71871@nixpkgs.nixlore.dev>
-References: <71871@nixpkgs.nixlore.dev>
+Subject: Package Request: Mindustry
+Date: Sat, 26 Oct 2019 01:42:33 +0000
+Message-ID: <72001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71871#pullrequestreview-307504190
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72001
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
+A sandbox tower defense game written in Java.
 
-`nix-review` passes on NixOS (4 broken on master)
-diff LGTM
+**Metadata**
 
-```
-[9 built (1 failed), 62 copied (787.6 MiB), 186.6 MiB DL]
-error: build of '/nix/store/fnczlqcikxlhfsihl5f4cq7230dc0175-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/71871
-2 package are marked as broken and were skipped:
-bareos osquery
+* homepage URL: https://mindustrygame.github.io/
+* source URL: https://github.com/Anuken/Mindustry
+* license: gpl3
+* platforms: linux
 
-4 package failed to build:
-ceph ceph-client libceph sambaFull
+Looks to be a high quality game that has great reviews on Steam, let's package it!
 
-8 package were build:
-blockbook haskellPackages.corenlp-parser haskellPackages.rocksdb-haskell haskellPackages.rocksdb-query rocksdb rocksdb_lite sortmerna zeek
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/72001
