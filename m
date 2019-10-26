@@ -1,15 +1,33 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpm2-abrmd: init at 2.2.0
-Date: Sat, 26 Oct 2019 12:47:21 +0000
-Message-ID: <72018.merged.1572094041@nixpkgs.nixlore.dev>
-In-Reply-To: <72018@nixpkgs.nixlore.dev>
-References: <72018@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ghostscript: 9.27 -> 9.50
+Date: Sat, 26 Oct 2019 12:51:53 +0000
+Message-ID: <72023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72018
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72023
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98f0fcf12b6d700e6d0a4c1c73e492d5c06b7793.
+Also bump `jbig2dec` from 0.16 -> 0.17 as a prerequisite.
+
+This bump allows us to discard our security patches.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72023
+base-commit: 3df190c96b0eaf3ed4b5005e41ce85d18a72383f
