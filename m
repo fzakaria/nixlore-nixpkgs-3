@@ -1,30 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] odamex: 12.3.0 -> 12.4.0
-Date: Mon, 14 Dec 2026 07:04:40 +0000
-Message-ID: <602200.c7690517277@nixpkgs.nixlore.dev>
-In-Reply-To: <602200@nixpkgs.nixlore.dev>
-References: <602200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/acme: Fix allowKeysForGroup not applying immediately
+Date: Sat, 26 Oct 2019 22:56:03 +0000
+Message-ID: <72056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602200#issuecomment-7690517277
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72056
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eljamm wants to merge this PR.
+###### Motivation for this change
+Previously setting `allowKeysForGroup = true; group = "foo"` would not
+apply the group permission change of the certificates until the service
+gets restarted. This commit fixes this by making systemd restart the
+service every time it changes.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: eljamm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: eljamm is a maintainer of all touched packages on the release-26.11 branch.
+Note that applying this commit to a system with an already running acme
+systemd service doesn't fix this immediately and you still need to wait
+for the next refresh (or call `systemctl restart acme-<domain>`). Once
+everybody's service has restarted once this should be a problem of the
+past.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
+Fixes https://github.com/NixOS/nixpkgs/issues/48845, which I think has been broken since the introduction of the option in https://github.com/NixOS/nixpkgs/pull/12283
+
+Ping @tmplt @arianvp @abbradar
+
+###### Things done
+
+- [x] Tested it by first using `enableACME` on a new domain without `allowKeysForGroup`. Then rebuilding with the option and checking that the directory has the correct group permissions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72056
+base-commit: 4c0afa17702c32f40c70482bd16e47b37b30214e
