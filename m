@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python urllib3 build cripples metadata
-Date: Mon, 14 Oct 2019 23:02:31 +0000
-Message-ID: <46318.c541966969@nixpkgs.nixlore.dev>
-In-Reply-To: <46318@nixpkgs.nixlore.dev>
-References: <46318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gradient_halide: init at 2018-08-31
+Date: Sat, 26 Oct 2019 20:39:27 +0000
+Message-ID: <46349.closed.1572122367@nixpkgs.nixlore.dev>
+In-Reply-To: <46349@nixpkgs.nixlore.dev>
+References: <46349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46318#issuecomment-541966969
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46349
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We'd need to bump urllib3 to 1.25.x, which includes the fix.
+Closed without merging.
