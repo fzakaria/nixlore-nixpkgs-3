@@ -1,15 +1,19 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add bisq
-Date: Sat, 26 Oct 2019 13:31:42 +0000
-Message-ID: <69807.c546602831@nixpkgs.nixlore.dev>
-In-Reply-To: <69807@nixpkgs.nixlore.dev>
-References: <69807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Cypress 3.4.1: Fix files used for verification.
+Date: Sat, 26 Oct 2019 19:04:14 +0000
+Message-ID: <69962.r307539626@nixpkgs.nixlore.dev>
+In-Reply-To: <69962@nixpkgs.nixlore.dev>
+References: <69962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69807#issuecomment-546602831
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69962#pullrequestreview-307539626
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had it running at one point but ran into issues with Tor. I should try again with a newer version...
+Approved.
+
+It builds and runs fine :+1: thanks
+
+Reviewed-by: bbigras <bbigras@users.noreply.github.com>
