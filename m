@@ -1,35 +1,64 @@
-From: "Luz" <Luz@users.noreply.github.com>
+From: "Luz" <luz666@daum.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hexdino: init at 0.1.0
-Date: Sat, 26 Oct 2019 11:03:03 +0000
-Message-ID: <72017@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hexdino: init at 0.1.0
+Date: Sat, 26 Oct 2019 11:03:04 +0000
+Message-ID: <72017.patch.eaafe0db62c9@nixpkgs.nixlore.dev>
+In-Reply-To: <72017@nixpkgs.nixlore.dev>
+References: <72017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72017/commits/eaafe0db62c9e5bb23106f2deb81c47855cc8f03
 X-GitHub-Login: Luz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ x ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ x ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ x ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72017
-base-commit: 226e07330850c890c7890e96a5b00f730070bacb
+ pkgs/applications/editors/hexdino/default.nix | 25 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/applications/editors/hexdino/default.nix
+
+diff --git a/pkgs/applications/editors/hexdino/default.nix b/pkgs/applications/editors/hexdino/default.nix
+new file mode 100644
+index 000000000000..4210e66c96e7
+--- /dev/null
++++ b/pkgs/applications/editors/hexdino/default.nix
+@@ -0,0 +1,25 @@
++{ stdenv, fetchFromGitHub, rustPlatform, ncurses }:
++rustPlatform.buildRustPackage rec {
++  name = "hexdino-${version}";
++  version = "0.1.0";
++
++  src = fetchFromGitHub {
++    owner = "Luz";
++    repo = "hexdino";
++    rev = "de5b5d7042129f57e0ab36416a06476126bce389";
++    sha256 = "11mz07735gxqfamjcjjmxya6swlvr1p77sgd377zjcmd6z54gwyf";
++  };
++
++  cargoSha256 = "0qa8ypp5a7sf1gic482zh3i6s94w6k6bgmk5ynfvwi7g49ql7c4z";
++  verifyCargoDeps = true;
++
++  buildInputs = [ ncurses ];
++
++  meta = with stdenv.lib; {
++    description = "A hex editor with vim like keybindings written in Rust.";
++    homepage = https://github.com/Luz/hexdino;
++    license = licenses.MIT;
++    maintainers = [ maintainers.luz ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b23103f5b688..20769d584a71 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18920,6 +18920,8 @@ in
+ 
+   hexcurse = callPackage ../applications/editors/hexcurse { };
+ 
++  hexdino = callPackage ../applications/editors/hexdino { };
++
+   hexedit = callPackage ../applications/editors/hexedit { };
+ 
+   hipchat = callPackage ../applications/networking/instant-messengers/hipchat { };
