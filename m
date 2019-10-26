@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/virtualbox: fix systemd-networkd-wait-online.service waiting for vboxnet0
-Date: Sat, 26 Oct 2019 13:01:48 +0000
-Message-ID: <72000.merged.1572094908@nixpkgs.nixlore.dev>
-In-Reply-To: <72000@nixpkgs.nixlore.dev>
-References: <72000@nixpkgs.nixlore.dev>
+Subject: Re: pycurl test multi_memory_mgmt_test.py fails on 19.09 upgrade
+Date: Sat, 26 Oct 2019 13:02:51 +0000
+Message-ID: <71975.c546600785@nixpkgs.nixlore.dev>
+In-Reply-To: <71975@nixpkgs.nixlore.dev>
+References: <71975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72000
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71975#issuecomment-546600785
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8fccf217285845638b5f26c99b78e6a0e025edb.
+cc @jonringer @FRidh. Intriguing that it's just the stable branch.
