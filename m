@@ -1,19 +1,37 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2019.10.16 -> 2019.10.22
-Date: Sat, 26 Oct 2019 13:08:46 +0000
-Message-ID: <71602.r307525464@nixpkgs.nixlore.dev>
-In-Reply-To: <71602@nixpkgs.nixlore.dev>
-References: <71602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minio: 2019-02-26T19-51-46Z -> 2019-10-12T01-39-57Z
+Date: Sat, 26 Oct 2019 13:20:31 +0000
+Message-ID: <72024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71602#pullrequestreview-307525464
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72024
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-I'm not sure what nix-review is doing there but doing `$(nix-build -A youtubeDL)/bin/youtube-dl` does work for me and downloading YouTube videos seems to work.
+Update to latest version: https://github.com/minio/minio/releases/tag/RELEASE.2019-10-12T01-39-57Z
 
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @eelco
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72024
+base-commit: 13b893fd9af91eaf9eb41db7c0a3e313e46944b6
