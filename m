@@ -1,15 +1,15 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to adjust laptop monitor brightness with plasma 5.16
-Date: Sat, 26 Oct 2019 10:08:01 +0000
-Message-ID: <69150.c546589289@nixpkgs.nixlore.dev>
-In-Reply-To: <69150@nixpkgs.nixlore.dev>
-References: <69150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: add Strict-Transport-Security
+Date: Sat, 26 Oct 2019 16:34:36 +0000
+Message-ID: <69436.merged.1572107676@nixpkgs.nixlore.dev>
+In-Reply-To: <69436@nixpkgs.nixlore.dev>
+References: <69436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69150#issuecomment-546589289
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69436
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For me it works again, but I don't know what changed :woman_shrugging:
+Merged into master as 33474166e38d19f1a42d5a102d5db6d671dfdf2f.
