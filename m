@@ -1,29 +1,43 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polysemy-plugin: fix tests
-Date: Sat, 26 Oct 2019 08:24:27 +0000
-Message-ID: <71967.rc339291911@nixpkgs.nixlore.dev>
-In-Reply-To: <71967.rc338997164@nixpkgs.nixlore.dev>
-References: <71967@nixpkgs.nixlore.dev> <71967.rc338997164@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/acme: Custom ACME endpoint
+Date: Sat, 26 Oct 2019 08:25:01 +0000
+Message-ID: <72007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71967#discussion_r339291911
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72007
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1272,8 +1272,17 @@ self: super: {
-> [...]
-> +
-> +  # The polysemy-plugin tests failed because it couldn't find
-> +  # the polysemy-plugin package in the doctests:
-> +  # https://github.com/NixOS/nixpkgs/issues/71164
-> +  # I've addressed this with a PR upstream:
-> +  # https://github.com/polysemy-research/polysemy/pull/265
-> +  # The patch of which is applied here.
-> +  polysemy-plugin = appendPatch super.polysemy-plugin ./patches/polysemy-plugin.patch;
+###### Motivation for this change
 
-> It is generally easier for us to just disable the tests with dontCheck instead of trying to patch them.
+We currently do not allow users to setup a custom ACME endpoint in `config.security.acme` and hardcode the Let's Encrypt production/staging endpoints.
 
-That is true, we hardly ever patch test suites simply because that tends to be more effort than just disabling them. There is one argument to favor of patching over disabling, though: When a new version of the package comes out that incorporates the fixes, our patch will fail to apply -- which means that someone notices that the corresponding override can be deleted. That is not true for `dontCheck`; those overrides won't fail when a new version comes out and therefore we usually don't remove them even though the override has become obsolete.
+Let's encrypt is not the only entity issuing certificates using the ACME protocol anymore [[1]](https://en.wikipedia.org/wiki/Automated_Certificate_Management_Environment#CAs_&_PKIs_that_offer_ACME_certificates), this PR allow users to choose an alternative issuer both on a per-certificate and global scope.
+
+This PR also has the nice side effect of allowing us to drop the `pebble` patch we use in the associated nixos test by using `pebble`'s custom directory endpoint instead of the boulder one.
+
+PR idea was suggested by a [`pebble` maintainer](https://github.com/letsencrypt/pebble/issues/283#issuecomment-545123242).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @flokli @aszlig
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72007
+base-commit: 1d5c71759b8e5cff6864f56983bd986940f7a840
