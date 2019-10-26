@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] minc2_simple: init at unstable-2019-11-12
-Date: Sat, 26 Oct 2019 18:49:23 +0000
-Message-ID: <72038.rc339311349@nixpkgs.nixlore.dev>
+Date: Sat, 26 Oct 2019 18:49:34 +0000
+Message-ID: <72038.rc339311359@nixpkgs.nixlore.dev>
 In-Reply-To: <72038.patch.708def3c76c8@nixpkgs.nixlore.dev>
 References: <72038@nixpkgs.nixlore.dev> <72038.patch.708def3c76c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72038#discussion_r339311349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72038#discussion_r339311359
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,8 +18,7 @@ Content-Transfer-Encoding: 8bit
 > +
 > +stdenv.mkDerivation rec {
 > +  version  = "2018-12-20";
-> +  name     = "minc2-simple-${version}";
 
 ```suggestion
-  pname     = "minc2-simple";
+  version  = "unstable-2018-12-20";
 ```
