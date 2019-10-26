@@ -1,19 +1,20 @@
-From: "gomain" <gomain@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installed binary with duplicating name not added to path: case of npm.
-Date: Sat, 26 Oct 2019 15:41:53 +0000
-Message-ID: <71315.c546613797@nixpkgs.nixlore.dev>
-In-Reply-To: <71315@nixpkgs.nixlore.dev>
-References: <71315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vcv-rack: Fix broken glfw fork issue
+Date: Sat, 26 Oct 2019 15:42:01 +0000
+Message-ID: <71233.r307531209@nixpkgs.nixlore.dev>
+In-Reply-To: <71233@nixpkgs.nixlore.dev>
+References: <71233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71315#issuecomment-546613797
-X-GitHub-Login: gomain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71233#pullrequestreview-307531209
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another neater workaround is to install [`nodejs-slim`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/all-packages.nix) (which is basically nodejs `--without-npm`). Then install, separately `nodePackages.npm`. Npm will still depend on its own copy of node, so the
+Approved.
 
-> setting npm config scripts-prepend-node-path to true
+tested with nix-review, started the GUI, logged into my account and clicked around a bit.
+Can someone open a backport PR for this?
 
-still applies.
+Reviewed-by: lassulus <lassulus@users.noreply.github.com>
