@@ -1,33 +1,29 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] svtplay-dl: mark as not broken
-Date: Sat, 26 Oct 2019 09:14:03 +0000
-Message-ID: <72011@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] svtplay-dl: mark as not broken
+Date: Sat, 26 Oct 2019 09:14:04 +0000
+Message-ID: <72011.patch.dbea70daaf1f@nixpkgs.nixlore.dev>
+In-Reply-To: <72011@nixpkgs.nixlore.dev>
+References: <72011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72011/commits/dbea70daaf1f0a925faa48072cbfb313c7ae5508
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-2.4 builds OK for me.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72011
-base-commit: 22470fff35a2b4de1a898175675dace9f627fdeb
+ pkgs/tools/misc/svtplay-dl/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/tools/misc/svtplay-dl/default.nix b/pkgs/tools/misc/svtplay-dl/default.nix
+index b516a6c268df..b530193258c9 100644
+--- a/pkgs/tools/misc/svtplay-dl/default.nix
++++ b/pkgs/tools/misc/svtplay-dl/default.nix
+@@ -44,6 +44,5 @@ in stdenv.mkDerivation rec {
+     license = licenses.mit;
+     platforms = stdenv.lib.platforms.linux;
+     maintainers = [ maintainers.rycee ];
+-    broken = true;
+   };
+ }
