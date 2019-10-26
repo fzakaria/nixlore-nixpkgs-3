@@ -1,17 +1,15 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electrum.ltc: 3.1.3.1 -> 3.3.8.1
-Date: Sat, 26 Oct 2019 09:09:22 +0000
-Message-ID: <68555.r307518556@nixpkgs.nixlore.dev>
-In-Reply-To: <68555@nixpkgs.nixlore.dev>
-References: <68555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/moinmoin: init module
+Date: Sat, 26 Oct 2019 11:12:42 +0000
+Message-ID: <68327.c546593341@nixpkgs.nixlore.dev>
+In-Reply-To: <68327@nixpkgs.nixlore.dev>
+References: <68327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68555#pullrequestreview-307518556
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68327#issuecomment-546593341
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Some changes needed to make it build. I'm not using this anymore and removed myself from the maintainers btw.
+@GrahamcOfBorg test moin
