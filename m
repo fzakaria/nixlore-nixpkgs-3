@@ -1,40 +1,52 @@
 From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] video2midi: 0.3.9.5 -> 0.3.9.6
-Date: Sat, 26 Oct 2019 12:26:31 +0000
-Message-ID: <72020.patch.137d82badb6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] phodav: 2.2 -> 2.3
+Date: Sat, 26 Oct 2019 12:26:32 +0000
+Message-ID: <72020.patch.ed81df6a1daa@nixpkgs.nixlore.dev>
 In-Reply-To: <72020@nixpkgs.nixlore.dev>
 References: <72020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72020/commits/137d82badb6fb583d9bbd3fd6df56c5176db2aae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72020/commits/ed81df6a1daabcc0ad1bde976284b3150d14437d
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/audio/video2midi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/phodav/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/audio/video2midi/default.nix b/pkgs/tools/audio/video2midi/default.nix
-index c664c745f32c..43539f1ee295 100644
---- a/pkgs/tools/audio/video2midi/default.nix
-+++ b/pkgs/tools/audio/video2midi/default.nix
-@@ -8,7 +8,7 @@ let
-   });
- in pythonPackages.buildPythonApplication rec {
-   pname = "video2midi";
--  version = "0.3.9.5";
-+  version = "0.3.9.6";
+diff --git a/pkgs/tools/networking/phodav/default.nix b/pkgs/tools/networking/phodav/default.nix
+index 320e7614c7c3..0d7b30ae1526 100644
+--- a/pkgs/tools/networking/phodav/default.nix
++++ b/pkgs/tools/networking/phodav/default.nix
+@@ -1,20 +1,24 @@
+ { stdenv, fetchurl
+-, intltool, pkgconfig, glib, libsoup }:
++, pkgconfig, libsoup, meson, ninja }:
  
-   format = "other";
+ let
+-  version = "2.2";
++  version = "2.3";
+ in stdenv.mkDerivation rec {
+   pname = "phodav";
+   inherit version;
  
-@@ -16,7 +16,7 @@ in pythonPackages.buildPythonApplication rec {
-     owner = "svsdval";
-     repo = pname;
-     rev = version;
--    sha256 = "1jc50zimc64ilc1as3dyh16lsygwqyvi381mw8si8m9j3pw6may4";
-+    sha256 = "0x9b8hwl325gd6v9i60yh95gbn49nydpwyfqs92mbq8vvvq7x8fk";
+   src = fetchurl {
+     url = "http://ftp.gnome.org/pub/GNOME/sources/phodav/${version}/${pname}-${version}.tar.xz";
+-    sha256 = "1hap0lncbcmivnflh0fbx7y58ry78p9wgj7z03r64ic0kvf0a0q8";
++    sha256 = "0ndy5qva6bq7vhk06jq2d4nr5fp98xsdwypg42vjz91h9ii1xxkf";
    };
  
-   propagatedBuildInputs = with pythonPackages; [ opencv3_ midiutil pygame pyopengl ];
+-  buildInputs = [ intltool glib libsoup ];
++  mesonFlags = [
++    "-Davahi=disabled"
++    "-Dsystemd=disabled"
++    "-Dgtk_doc=disabled"
++  ];
+ 
+-  nativeBuildInputs = [ pkgconfig ];
++  nativeBuildInputs = [ libsoup pkgconfig meson ninja ];
+ 
+   meta = with stdenv.lib; {
+     description = "WebDav server implementation and library using libsoup";
