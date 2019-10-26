@@ -1,43 +1,108 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: =?utf-8?q?F=C3=A9lix_Baylac-Jacqu=C3=A9?= <felix@alternativebit.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/acme: Custom ACME endpoint
-Date: Sat, 26 Oct 2019 08:25:01 +0000
-Message-ID: <72007@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/modules/security/acme.nix: add server option
+Date: Sat, 26 Oct 2019 08:25:02 +0000
+Message-ID: <72007.patch.5671fa239688@nixpkgs.nixlore.dev>
+In-Reply-To: <72007@nixpkgs.nixlore.dev>
+References: <72007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72007/commits/5671fa2396886c038ed0c28af9797e8b16786783
 X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Add a new option permitting to point certbot to an ACME Directory
+Resource URI other than Let's Encrypt production/staging one.
 
-We currently do not allow users to setup a custom ACME endpoint in `config.security.acme` and hardcode the Let's Encrypt production/staging endpoints.
-
-Let's encrypt is not the only entity issuing certificates using the ACME protocol anymore [[1]](https://en.wikipedia.org/wiki/Automated_Certificate_Management_Environment#CAs_&_PKIs_that_offer_ACME_certificates), this PR allow users to choose an alternative issuer both on a per-certificate and global scope.
-
-This PR also has the nice side effect of allowing us to drop the `pebble` patch we use in the associated nixos test by using `pebble`'s custom directory endpoint instead of the boulder one.
-
-PR idea was suggested by a [`pebble` maintainer](https://github.com/letsencrypt/pebble/issues/283#issuecomment-545123242).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @flokli @aszlig
-
+In the meantime, we are deprecating the now useless Let's Encrypt
+production flag.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72007
-base-commit: 1d5c71759b8e5cff6864f56983bd986940f7a840
+ nixos/modules/security/acme.nix | 46 +++++++++++++++++++++------------
+ 1 file changed, 30 insertions(+), 16 deletions(-)
+
+diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
+index cbeb99cfceff..d14613f22b05 100644
+--- a/nixos/modules/security/acme.nix
++++ b/nixos/modules/security/acme.nix
+@@ -20,6 +20,16 @@ let
+         '';
+       };
+ 
++      server = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        description = ''
++          ACME Directory Resource URI. Defaults to let's encrypt
++          production endpoint,
++          https://acme-v02.api.letsencrypt.org/directory, if unset.
++        '';
++      };
++
+       domain = mkOption {
+         type = types.str;
+         default = name;
+@@ -109,7 +119,15 @@ in
+ {
+ 
+   ###### interface
+-
++  imports = [
++    (mkRemovedOptionModule [ "security" "acme" "production" ] ''
++      Use security.acme.server to define your staging ACME server URL instead.
++
++      To use the let's encrypt staging server, use security.acme.server =
++      "https://acme-staging-v02.api.letsencrypt.org/directory".
++    ''
++    )
++  ];
+   options = {
+     security.acme = {
+ 
+@@ -129,6 +147,16 @@ in
+         '';
+       };
+ 
++      server = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        description = ''
++          ACME Directory Resource URI. Defaults to let's encrypt
++          production endpoint,
++          <literal>https://acme-v02.api.letsencrypt.org/directory</literal>, if unset.
++        '';
++      };
++
+       preliminarySelfsigned = mkOption {
+         type = types.bool;
+         default = true;
+@@ -142,20 +170,6 @@ in
+         '';
+       };
+ 
+-      production = mkOption {
+-        type = types.bool;
+-        default = true;
+-        description = ''
+-          If set to true, use Let's Encrypt's production environment
+-          instead of the staging environment. The main benefit of the
+-          staging environment is to get much higher rate limits.
+-
+-          See
+-          <literal>https://letsencrypt.org/docs/staging-environment</literal>
+-          for more detail.
+-        '';
+-      };
+-
+       certs = mkOption {
+         default = { };
+         type = with types; attrsOf (submodule certOpts);
+@@ -198,7 +212,7 @@ in
+                           ++ optionals (data.email != null) [ "--email" data.email ]
+                           ++ concatMap (p: [ "-f" p ]) data.plugins
+                           ++ concatLists (mapAttrsToList (name: root: [ "-d" (if root == null then name else "${name}:${root}")]) data.extraDomains)
+-                          ++ optionals (!cfg.production) ["--server" "https://acme-staging-v02.api.letsencrypt.org/directory"];
++                          ++ optionals (cfg.server != null || data.server != null) ["--server" (if data.server == null then cfg.server else data.server)];
+                 acmeService = {
+                   description = "Renew ACME Certificate for ${cert}";
+                   after = [ "network.target" "network-online.target" ];
