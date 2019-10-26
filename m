@@ -1,59 +1,44 @@
-From: "Jon Banafato" <jon@jonafato.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions.night-theme-switcher: init at 2.1
-Date: Sat, 26 Oct 2019 19:49:40 +0000
-Message-ID: <72043.patch.0724efc30507@nixpkgs.nixlore.dev>
-In-Reply-To: <72043@nixpkgs.nixlore.dev>
-References: <72043@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] systemd.network.dhcpNetworks: init nixos option
+Date: Sat, 26 Oct 2019 20:02:28 +0000
+Message-ID: <72044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72043/commits/0724efc30507f2dd9b47ace66f2126d8feaf73ff
-X-GitHub-Login: jonafato
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72044
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../night-theme-switcher/default.nix          | 21 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/desktops/gnome-3/extensions/night-theme-switcher/default.nix
+this allows to configures common physical interfaces (en*, wl*) with dhcp
 
-diff --git a/pkgs/desktops/gnome-3/extensions/night-theme-switcher/default.nix b/pkgs/desktops/gnome-3/extensions/night-theme-switcher/default.nix
-new file mode 100644
-index 000000000000..8d3a775e949e
---- /dev/null
-+++ b/pkgs/desktops/gnome-3/extensions/night-theme-switcher/default.nix
-@@ -0,0 +1,21 @@
-+{ stdenv, fetchgit }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "gnome-shell-extension-night-theme-switcher";
-+  version = "2.1";
-+
-+  src = fetchgit {
-+    url = "https://git.romainvigier.fr/Romain/nightthemeswitcher-gnome-shell-extension";
-+    rev = "v${version}";
-+    sha256 = "1md44vmc83cp35riszhdvysnvl8pmkcpf5j6n4i2b3wwcjwxqwfy";
-+  };
-+
-+  makeFlags = [ "GSEXT_DIR_LOCAL=${placeholder "out"}/share/gnome-shell/extensions" ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Automatically change the GTK theme to dark variant when Night Light activates";
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ jonafato ];
-+    homepage = https://git.romainvigier.fr/Romain/nightthemeswitcher-gnome-shell-extension;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b8bff39ae8f6..06042a556680 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22999,6 +22999,7 @@ in
-     icon-hider = callPackage ../desktops/gnome-3/extensions/icon-hider { };
-     impatience = callPackage ../desktops/gnome-3/extensions/impatience.nix { };
-     mpris-indicator-button = callPackage ../desktops/gnome-3/extensions/mpris-indicator-button { };
-+    night-theme-switcher = callPackage ../desktops/gnome-3/extensions/night-theme-switcher { };
-     no-title-bar = callPackage ../desktops/gnome-3/extensions/no-title-bar { };
-     pidgin-im-integration = callPackage ../desktops/gnome-3/extensions/pidgin-im-integration { };
-     remove-dropdown-arrows = callPackage ../desktops/gnome-3/extensions/remove-dropdown-arrows { };
+###### Motivation for this change
+
+After [switching to networkd](https://github.com/NixOS/nixpkgs/issues/10001), we should still provide a plug-and-play experience for common physical device and make it easy to configure a non-standard interface with dhcp.
+
+###### Things done
+
+This allows to set `systemd.network.dhcpNetworks` as a list of `systemd.network.networks.matchConfig.Name`s for being configured by DHCP.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+- [x] Tested compilation
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### TODO
+
+This PR is a suggestion, based on my current solution, using networkd on a Desktop and Laptop.
+
+Maybe this should be derived from network.useDHCP instead, but I think it's good to have a central switch for that behavior.
+
+###### Notify maintainers
+
+cc @fpletz @arianvp @flokli
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72044
+base-commit: 4c0afa17702c32f40c70482bd16e47b37b30214e
