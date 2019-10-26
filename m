@@ -1,35 +1,43 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sndio: fix build on darwin
-Date: Sat, 26 Oct 2019 16:11:00 +0000
-Message-ID: <72033@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sndio: fix build on darwin
+Date: Sat, 26 Oct 2019 16:11:01 +0000
+Message-ID: <72033.patch.5bb2426dbeef@nixpkgs.nixlore.dev>
+In-Reply-To: <72033@nixpkgs.nixlore.dev>
+References: <72033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72033/commits/5bb2426dbeef8c64ec56f5985c15e14b069bf2f6
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @chiiruno
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72033
-base-commit: 03470789498a3a6b5ea4e525d06191815a0978f7
+ pkgs/misc/sndio/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/misc/sndio/default.nix b/pkgs/misc/sndio/default.nix
+index 1993b4bcce40..0f09483a8571 100644
+--- a/pkgs/misc/sndio/default.nix
++++ b/pkgs/misc/sndio/default.nix
+@@ -4,13 +4,19 @@ stdenv.mkDerivation rec {
+   pname = "sndio";
+   version = "1.6.0";
+   enableParallelBuilding = true;
+-  buildInputs = [ alsaLib ];
++  buildInputs = stdenv.lib.optionals stdenv.isLinux [ alsaLib ];
+ 
+   src = fetchurl {
+     url = "http://www.sndio.org/sndio-${version}.tar.gz";
+     sha256 = "1havdx3q4mipgddmd2bnygr1yh6y64567m1yqwjapkhsq550dq4r";
+   };
+ 
++  postFixup = stdenv.lib.optionalString stdenv.isDarwin ''
++    for file in $out/bin/*; do
++      install_name_tool -change libsndio.7.0.dylib $out/lib/libsndio.dylib $file
++    done
++  '';
++
+   meta = with stdenv.lib; {
+     homepage = "http://www.sndio.org";
+     description = "Small audio and MIDI framework part of the OpenBSD project";
