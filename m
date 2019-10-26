@@ -1,44 +1,41 @@
-From: "Pawel Kruszewski" <kruszewsky@gmail.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bcompare: 4.3.0.24364 -> 4.3.1.24438
-Date: Sat, 26 Oct 2019 06:40:54 +0000
-Message-ID: <72005.patch.98a8d512f04b@nixpkgs.nixlore.dev>
-In-Reply-To: <72005@nixpkgs.nixlore.dev>
-References: <72005@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] thunderbird, thunderbird-bin: 68.1.1 -> 68.2.2 [Critical security fixes]
+Date: Sat, 26 Oct 2019 06:56:45 +0000
+Message-ID: <72006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72005/commits/98a8d512f04bea9aa52b244ab0af6b0c52b093ac
-X-GitHub-Login: ktor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72006
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/bcompare/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/version-management/bcompare/default.nix b/pkgs/applications/version-management/bcompare/default.nix
-index ef7c0cace8f7..8c82ed1d4510 100644
---- a/pkgs/applications/version-management/bcompare/default.nix
-+++ b/pkgs/applications/version-management/bcompare/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bcompare";
--  version = "4.3.0.24364";
-+  version = "4.3.1.24438";
- 
-   src = fetchurl {
-     url = "https://www.scootersoftware.com/${pname}-${version}_amd64.deb";
--    sha256 = "14ff250nyqfqgm9qazg4la7ajci3bhqm376wy2j3za1vf09774kc";
-+    sha256 = "19rbcl0l49qbzn4bisdl9ibj0qm83kjkclva4qcy7jaqna9g7qrh";
-   };
- 
-   unpackPhase = ''
-@@ -43,7 +43,6 @@ stdenv.mkDerivation rec {
-     ki18n
-     kcoreaddons
-     gdk-pixbuf
--    qt4
-     bzip2
-   ];
- 
+- Critical security fixes
+- Other updates
+
+https://www.thunderbird.net/en-US/thunderbird/68.2.0/releasenotes/
+https://www.mozilla.org/en-US/security/advisories/mfsa2019-35/
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @Fuuzetsu, @nbp, @edolstra
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72006
+base-commit: dd439bc01f6ca6550765f4ce976371b93feda531
