@@ -1,39 +1,46 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] file: add patch for CVE-2019-18218
-Date: Sat, 26 Oct 2019 13:35:57 +0000
-Message-ID: <72025@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] file: add patch for CVE-2019-18218
+Date: Sat, 26 Oct 2019 13:35:58 +0000
+Message-ID: <72025.patch.99273fc55533@nixpkgs.nixlore.dev>
+In-Reply-To: <72025@nixpkgs.nixlore.dev>
+References: <72025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72025/commits/99273fc55533db11748750f5337f0791e8233cee
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nvd.nist.gov/vuln/detail/CVE-2019-18218
-
-Upstream patch https://github.com/file/file/commit/46a8443f76cec4b41ec736eca396984c74664f84.patch doesn't apply directly, debian have a version which has been adapted for 5.37.
-
-Massive list of reverse dependencies - I don't have the capacity to do the full build.
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+upstream patch https://github.com/file/file/commit/46a8443f76cec4b41ec736eca396984c74664f84.patch
+doesn't apply directly, debian have a version which has been adapted for
+5.37.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72025
-base-commit: 40272a77a3c406aac717dffb91972f5b6d5921a1
+ pkgs/tools/misc/file/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/misc/file/default.nix b/pkgs/tools/misc/file/default.nix
+index b3ed85ca2282..a06b38c0ec73 100644
+--- a/pkgs/tools/misc/file/default.nix
++++ b/pkgs/tools/misc/file/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, file, zlib, libgnurx }:
++{ stdenv, fetchurl, fetchpatch, file, zlib, libgnurx }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "file";
+@@ -12,6 +12,14 @@ stdenv.mkDerivation rec {
+     sha256 = "0zz0p9bqnswfx0c16j8k62ivjq1m16x10xqv4hy9lcyxyxkkkhg9";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2019-18218.patch";
++      url = "https://sources.debian.org/data/main/f/file/1:5.37-6/debian/patches/cherry-pick.FILE5_37-67-g46a8443f.limit-the-number-of-elements-in-a-vector-found-by-oss-fuzz.patch";
++      sha256 = "1i22y91yndc3n2p2ngczp1lwil8l05sp8ciicil74xrc5f91y6mj";
++    })
++  ];
++
+   nativeBuildInputs = stdenv.lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) file;
+   buildInputs = [ zlib ]
+               ++ stdenv.lib.optional stdenv.hostPlatform.isWindows libgnurx;
