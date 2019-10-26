@@ -1,31 +1,35 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] DCMTK: init at 3.6.4
-Date: Sat, 26 Oct 2019 10:53:00 +0000
-Message-ID: <71991.rc339295855@nixpkgs.nixlore.dev>
-In-Reply-To: <71991.patch.905245b32ce8@nixpkgs.nixlore.dev>
-References: <71991@nixpkgs.nixlore.dev> <71991.patch.905245b32ce8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] 1password: 0.6.2 -> 0.7.0
+Date: Sat, 26 Oct 2019 10:54:44 +0000
+Message-ID: <72015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71991#discussion_r339295855
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72015
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/medicine/dcmtk/default.nix b/pkgs/applications/science/medicine/dcmtk/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +    longDescription = ''
-> +      DCMTK is a collection of libraries and applications implementing large parts of the DICOM standard.
-> +      It includes software for examining, constructing and converting DICOM image files, handling offline media,
-> +      sending and receiving images over a network connection, as well as demonstrative image storage and worklist servers.
-> +      DCMTK is is written in a mixture of ANSI C and C++.
-> +      It comes in complete source code and is made available as "open source" software.
-> +    '';
-> +    homepage = "https://dicom.offis.de/";
+###### Motivation for this change
 
-https://dicom.offis.de/ points to the DICOM website. DCMTK is only a part of it.
+###### Things done
 
-```suggestion
-    homepage = "https://dicom.offis.de/dcmtk";
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72015
+base-commit: 5237e151eb25de55411de6caf6605750619efa48
