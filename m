@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minecraft: 2.1.5965 -> 2.1.7658
-Date: Sat, 26 Oct 2019 21:33:34 +0000
-Message-ID: <72050.c546641437@nixpkgs.nixlore.dev>
-In-Reply-To: <72050@nixpkgs.nixlore.dev>
-References: <72050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] nixos: add python testing support
+Date: Sat, 26 Oct 2019 21:39:10 +0000
+Message-ID: <71684.c546641769@nixpkgs.nixlore.dev>
+In-Reply-To: <71684@nixpkgs.nixlore.dev>
+References: <71684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72050#issuecomment-546641437
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71684#issuecomment-546641769
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome, does this need backporting?
+Cc @azazel75
