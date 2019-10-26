@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elmPackages.{elm-test,elm-analyse}: elm 0.19.1 updates
-Date: Sat, 26 Oct 2019 21:14:59 +0000
-Message-ID: <71693.c546639968@nixpkgs.nixlore.dev>
-In-Reply-To: <71693@nixpkgs.nixlore.dev>
-References: <71693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minc2_simple: init at unstable-2019-11-12
+Date: Sat, 26 Oct 2019 21:15:46 +0000
+Message-ID: <72038.c546640046@nixpkgs.nixlore.dev>
+In-Reply-To: <72038@nixpkgs.nixlore.dev>
+References: <72038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71693#issuecomment-546639968
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72038#issuecomment-546640046
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build elmPackages
+@jonringer -- sure, done.
