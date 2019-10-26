@@ -1,15 +1,35 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] file: add patch for CVE-2019-18218
-Date: Sat, 26 Oct 2019 16:05:05 +0000
-Message-ID: <72025.c546615766@nixpkgs.nixlore.dev>
-In-Reply-To: <72025@nixpkgs.nixlore.dev>
-References: <72025@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sndio: fix build on darwin
+Date: Sat, 26 Oct 2019 16:11:00 +0000
+Message-ID: <72033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72025#issuecomment-546615766
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72033
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This probably should be submitted to `staging` branch.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @chiiruno
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72033
+base-commit: 03470789498a3a6b5ea4e525d06191815a0978f7
