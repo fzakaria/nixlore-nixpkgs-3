@@ -1,31 +1,45 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minc2_simple: init at unstable-2019-11-12
-Date: Sat, 26 Oct 2019 22:22:14 +0000
-Message-ID: <72038.rc339317988@nixpkgs.nixlore.dev>
-In-Reply-To: <72038.patch.708def3c76c8@nixpkgs.nixlore.dev>
-References: <72038@nixpkgs.nixlore.dev> <72038.patch.708def3c76c8@nixpkgs.nixlore.dev>
+Subject: What to do when docbook generation complains about needing I/O during builds
+Date: Sat, 26 Oct 2019 22:44:01 +0000
+Message-ID: <72055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72038#discussion_r339317988
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72055
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/minc2-simple/default.nix b/pkgs/development/libraries/minc2-simple/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +
-> +  cmakeFlags = [ "-DBUILD_TESTING=OFF" "-DLIBMINC_DIR=${libminc}/lib/" ];
-> +
-> +  # no cmake 'install' target
-> +  installPhase = ''
-> +    mkdir -p $out/lib $out/include
-> +    cp ../src/*.h $out/include
-> +    cp src/*.a src/*.so $out/lib
+For posterity, if you see during a sandboxed `nix-build`:
 
-```suggestion
-    cp src/*.a src/*.so $out/lib
-    
-    runHook postInstall
 ```
+I/O error : Attempt to load network entity http://docbook.sourceforge.net/release/xsl/current/manpages/docbook.xsl
+warning: failed to load external entity "http://docbook.sourceforge.net/release/xsl/current/manpages/docbook.xsl"
+```
+
+then you need to add to your compile-time dependencies (`nativeBuildInputs`):
+
+```
+docbook5
+docbook_xsl
+docbook_xsl_ns
+```
+
+If you further get something like:
+
+```
+I/O error : Attempt to load network entity http://www.oasis-open.org/docbook/xml/4.2/docbookx.dtd
+../man/sd_bus_message_append_basic.xml:3: warning: failed to load external entity "http://www.oasis-open.org/docbook/xml/4.2/docbookx.dtd"
+"http://www.oasis-open.org/docbook/xml/4.2/docbookx.dtd">
+```
+
+then you have to further add
+
+```
+docbook_xml_dtd_42
+```
+
+in this case `_42` for the version in the error message `4.2`, you may have to adjust the version.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/72055
