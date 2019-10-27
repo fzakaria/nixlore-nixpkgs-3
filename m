@@ -1,35 +1,38 @@
-From: "otwieracz" <otwieracz@users.noreply.github.com>
+From: "Slawomir Gonet" <slawek@otwiera.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Remove unnecessary `sentry-sdk` dependencies causing problems in python27 builds
-Date: Sun, 27 Oct 2019 15:10:51 +0000
-Message-ID: <72099@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Remove unnecessary `sentry-sdk` dependencies causing problems in python27 builds
+Date: Sun, 27 Oct 2019 15:10:52 +0000
+Message-ID: <72099.patch.2ffa30a66244@nixpkgs.nixlore.dev>
+In-Reply-To: <72099@nixpkgs.nixlore.dev>
+References: <72099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72099/commits/2ffa30a66244f849a5ea4c39ddd3241e9119e5ee
 X-GitHub-Login: otwieracz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72099
-base-commit: 7ce9e536ae7aa6a76b50f84c2f1012dd801d4e95
+ pkgs/development/python-modules/sentry-sdk/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/sentry-sdk/default.nix b/pkgs/development/python-modules/sentry-sdk/default.nix
+index 21fb2fd7571b..52cc55beefd9 100644
+--- a/pkgs/development/python-modules/sentry-sdk/default.nix
++++ b/pkgs/development/python-modules/sentry-sdk/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildPythonPackage, fetchPypi, urllib3, certifi, django, flask, tornado, sanic, aiohttp, bottle, rq, falcon, pyramid, celery }:
++{ stdenv, buildPythonPackage, fetchPypi, isPy3k, urllib3, certifi, django, flask, tornado, bottle, rq, falcon, celery, pyramid, sanic, aiohttp }:
+ 
+ buildPythonPackage rec {
+   pname = "sentry-sdk";
+@@ -9,7 +9,8 @@ buildPythonPackage rec {
+     sha256 = "f137cfb8bf709f69fa4634a7debd13284a3a590c374846285875be41d1fe87a8";
+   };
+ 
+-  checkInputs = [ django flask tornado sanic aiohttp bottle rq falcon pyramid celery ];
++  checkInputs = [ django flask tornado bottle rq falcon ]
++  ++ stdenv.lib.optionals isPy3k [ celery pyramid sanic aiohttp ];
+ 
+   propagatedBuildInputs = [ urllib3 certifi ];
+ 
