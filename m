@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fbterm: fix cross-build
-Date: Sun, 27 Oct 2019 22:40:35 +0000
-Message-ID: <72107.r307599155@nixpkgs.nixlore.dev>
-In-Reply-To: <72107@nixpkgs.nixlore.dev>
-References: <72107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildbot: 2.4.1 -> 2.5.0
+Date: Sun, 27 Oct 2019 22:41:27 +0000
+Message-ID: <72059.c546742512@nixpkgs.nixlore.dev>
+In-Reply-To: <72059@nixpkgs.nixlore.dev>
+References: <72059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72107#pullrequestreview-307599155
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72059#issuecomment-546742512
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+@GrahamcOfBorg test buildbot
