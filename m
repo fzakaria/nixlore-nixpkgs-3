@@ -1,104 +1,114 @@
 From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] nixos/etc: fix building etc with structuredAttrs
-Date: Sun, 27 Oct 2019 10:49:12 +0000
-Message-ID: <72074.patch.59d6f2a1f860@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] make-initrd: fix for structuredAttrs
+Date: Sun, 27 Oct 2019 10:49:13 +0000
+Message-ID: <72074.patch.ea9ad7e38f26@nixpkgs.nixlore.dev>
 In-Reply-To: <72074@nixpkgs.nixlore.dev>
 References: <72074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074/commits/59d6f2a1f860f6cf710b3829cf1b58130c244f99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074/commits/ea9ad7e38f2635bee736d86df718b583106e9e0f
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yay, no more should-use-XML todo!
+no more "!!! should use XML" :)
 ---
- nixos/modules/system/etc/etc.nix     |  3 +-
- nixos/modules/system/etc/make-etc.sh | 41 ++++++++++------------------
- 2 files changed, 16 insertions(+), 28 deletions(-)
+ pkgs/build-support/kernel/make-initrd.nix | 23 ++++++-----------------
+ pkgs/build-support/kernel/make-initrd.sh  | 22 ++++++----------------
+ 2 files changed, 12 insertions(+), 33 deletions(-)
 
-diff --git a/nixos/modules/system/etc/etc.nix b/nixos/modules/system/etc/etc.nix
-index 1f4d54a1ae20..1d8912ce18ed 100644
---- a/nixos/modules/system/etc/etc.nix
-+++ b/nixos/modules/system/etc/etc.nix
-@@ -11,12 +11,11 @@ let
-   etc = pkgs.stdenvNoCC.mkDerivation {
-     name = "etc";
+diff --git a/pkgs/build-support/kernel/make-initrd.nix b/pkgs/build-support/kernel/make-initrd.nix
+index ed5dbdaee171..152fe80aed66 100644
+--- a/pkgs/build-support/kernel/make-initrd.nix
++++ b/pkgs/build-support/kernel/make-initrd.nix
+@@ -12,7 +12,7 @@
+ # `contents = {object = ...; symlink = /init;}' is a typical
+ # argument.
  
--    builder = ./make-etc.sh;
-+    buildCommand = builtins.readFile ./make-etc.sh;
+-{ stdenvNoCC, perl, cpio, contents, ubootTools
++{ stdenvNoCC, closureInfo, cpio, contents, ubootTools, jq
+ , name ? "initrd"
+ , compressor ? "gzip -9n"
+ , prepend ? []
+@@ -26,27 +26,16 @@ let
+ in stdenvNoCC.mkDerivation rec {
+   inherit name;
  
-     preferLocalBuild = true;
-     allowSubstitutes = false;
+-  builder = ./make-initrd.sh;
++  buildCommand = builtins.readFile ./make-initrd.sh;
  
--    /* !!! Use toXML. */
-     sources = map (x: x.source) etc';
-     targets = map (x: x.target) etc';
-     modes = map (x: x.mode) etc';
-diff --git a/nixos/modules/system/etc/make-etc.sh b/nixos/modules/system/etc/make-etc.sh
-index 1ca4c3046f0e..36ca2d1a5816 100644
---- a/nixos/modules/system/etc/make-etc.sh
-+++ b/nixos/modules/system/etc/make-etc.sh
-@@ -1,32 +1,22 @@
+   makeUInitrd = stdenvNoCC.hostPlatform.platform.kernelTarget == "uImage";
+ 
+-  nativeBuildInputs = [ perl cpio ]
++  nativeBuildInputs = [ cpio jq ]
+     ++ stdenvNoCC.lib.optional makeUInitrd ubootTools;
+ 
+-  # !!! should use XML.
+-  objects = map (x: x.object) contents;
+-  symlinks = map (x: x.symlink) contents;
+-  suffices = map (x: if x ? suffix then x.suffix else "none") contents;
+-
+-  # For obtaining the closure of `contents'.
+-  # Note: we don't use closureInfo yet, as that won't build with nix-1.x.
+-  # See #36268.
+-  exportReferencesGraph =
+-    lib.zipListsWith
+-      (x: i: [("closure-${toValidStoreName (baseNameOf x.symlink)}-${toString i}") x.object])
+-      contents
+-      (lib.range 0 (lib.length contents - 1));
+-  pathsFromGraph = ./paths-from-graph.pl;
++  inherit contents;
++
++  env.closure = "${closureInfo { rootPaths = map (x: x.object) contents; }}";
+ 
+   inherit compressor prepend;
+ }
+diff --git a/pkgs/build-support/kernel/make-initrd.sh b/pkgs/build-support/kernel/make-initrd.sh
+index 0aeaedeb3724..550aa39220c5 100644
+--- a/pkgs/build-support/kernel/make-initrd.sh
++++ b/pkgs/build-support/kernel/make-initrd.sh
+@@ -1,11 +1,5 @@
 -source $stdenv/setup
-+mkdir -p "$out/etc"
- 
--mkdir -p $out/etc
 -
--set -f
--sources_=($sources)
--targets_=($targets)
--modes_=($modes)
--users_=($users)
--groups_=($groups)
--set +f
+ set -o pipefail
+ 
+-objects=($objects)
+-symlinks=($symlinks)
+-suffices=($suffices)
 -
--for ((i = 0; i < ${#targets_[@]}; i++)); do
--    source="${sources_[$i]}"
--    target="${targets_[$i]}"
-+for ((i = 0; i < ${#targets[@]}; i++)); do
-+    source="${sources[$i]}"
-+    target="${targets[$i]}"
+ mkdir root
  
-     if [[ "$source" =~ '*' ]]; then
+ # Needed for splash_helper, which gets run before init.
+@@ -13,25 +7,21 @@ mkdir root/dev
+ mkdir root/sys
+ mkdir root/proc
  
-         # If the source name contains '*', perform globbing.
--        mkdir -p $out/etc/$target
-+        mkdir -p "$out/etc/$target"
-         for fn in $source; do
--            ln -s "$fn" $out/etc/$target/
-+            ln -s "$fn" "$out/etc/$target/"
-         done
++objectCount=$(<.attrs.json jq '.contents | length')
  
-     else
--        
--        mkdir -p $out/etc/$(dirname $target)
--        if ! [ -e $out/etc/$target ]; then
--            ln -s $source $out/etc/$target
-+
-+        mkdir -p "$out/etc/$(dirname "$target")"
-+        if ! [ -e "$out/etc/$target" ]; then
-+            ln -s "$source" "$out/etc/$target"
-         else
-             echo "duplicate entry $target -> $source"
-             if test "$(readlink $out/etc/$target)" != "$source"; then
-@@ -34,13 +24,12 @@ for ((i = 0; i < ${#targets_[@]}; i++)); do
-                 exit 1
-             fi
-         fi
--        
--        if test "${modes_[$i]}" != symlink; then
--            echo "${modes_[$i]}"  > $out/etc/$target.mode
--            echo "${users_[$i]}"  > $out/etc/$target.uid
--            echo "${groups_[$i]}" > $out/etc/$target.gid
-+
-+        if test "${modes[$i]}" != symlink; then
-+            echo "${modes[$i]}"  > "$out/etc/$target.mode"
-+            echo "${users[$i]}"  > "$out/etc/$target.uid"
-+            echo "${groups[$i]}" > "$out/etc/$target.gid"
-         fi
--        
-     fi
+-for ((n = 0; n < ${#objects[*]}; n++)); do
+-    object=${objects[$n]}
+-    symlink=${symlinks[$n]}
+-    suffix=${suffices[$n]}
++for ((n = 0; n < $objectCount; n++)); do
++    object=$(<.attrs.json jq -r ".contents[$n].object")
++    symlink=$(<.attrs.json jq -r ".contents[$n].symlink")
++    suffix=$(<.attrs.json jq -r '.contents['"$n"'] | if has("suffix") then .suffix else "" end')
+     if test "$suffix" = none; then suffix=; fi
+ 
+     mkdir -p $(dirname root/$symlink)
+     ln -s $object$suffix root/$symlink
  done
  
+-
+-# Get the paths in the closure of `object'.
+-storePaths=$(perl $pathsFromGraph closure-*)
+-
+-
+ # Paths in cpio archives *must* be relative, otherwise the kernel
+ # won't unpack 'em.
+-(cd root && cp -prd --parents $storePaths .)
++(cd root && cp -prd --parents $(cat "$closure/store-paths") .)
+ 
+ 
+ # Put the closure in a gzipped cpio archive.
