@@ -1,37 +1,48 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "Christian Kauhaus" <kc@flyingcircus.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ilmbase-2.3.0: patch CVE-2018-18443
-Date: Sun, 27 Oct 2019 17:20:15 +0000
-Message-ID: <72113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ilmbase-2.3.0: patch CVE-2018-18443
+Date: Sun, 27 Oct 2019 17:20:16 +0000
+Message-ID: <72113.patch.58aac5d63c6e@nixpkgs.nixlore.dev>
+In-Reply-To: <72113@nixpkgs.nixlore.dev>
+References: <72113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72113/commits/58aac5d63c6e7e5505ea84c884cc625cf64fd4cd
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Apply patch for security problems reported in #51460. Although ilmbase-2.4.0 is available now, I decided to backport the fix as it is tiny. A package upgrade is welcome though. :-)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after) -> _minimal_
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-_Is there a maintainer for openexr/ilmbase?_
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72113
-base-commit: cd87f1ba239b79eb69ba86938644a1307243f45d
+ pkgs/development/libraries/ilmbase/default.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/ilmbase/default.nix b/pkgs/development/libraries/ilmbase/default.nix
+index 5cc0f7c1f46d..82d5583c55fc 100644
+--- a/pkgs/development/libraries/ilmbase/default.nix
++++ b/pkgs/development/libraries/ilmbase/default.nix
+@@ -1,4 +1,5 @@
+-{ stdenv, fetchurl, buildPackages, automake, autoconf, libtool, which }:
++{ stdenv, fetchurl, buildPackages, automake, autoconf, libtool, which,
++  fetchpatch }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "ilmbase";
+@@ -21,7 +22,17 @@ stdenv.mkDerivation rec {
+ 
+   NIX_CFLAGS_LINK = [ "-pthread" ];
+ 
+-  patches = [ ./bootstrap.patch ./cross.patch ];
++  patches = [
++    ./bootstrap.patch
++    ./cross.patch
++    (fetchpatch {
++      name = "CVE-2018-18443.patch";
++      url = "https://github.com/kdt3rd/openexr/commit/5fa930b82cff2db386c64ca512af19e60c14d32a.patch";
++      sha256 = "1j6xd0qkx99acc1szycxaj0wwp01yac67jz48hwc4fwwpz8blx4s";
++      stripLen = 1;
++      excludes = [ "CHANGES.md" ];
++    })
++  ];
+ 
+   # fails 1 out of 1 tests with
+   # "lt-ImathTest: testBoxAlgo.cpp:892: void {anonymous}::boxMatrixTransform(): Assertion `b21 == b2' failed"
