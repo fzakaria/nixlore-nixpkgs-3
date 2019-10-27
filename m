@@ -1,58 +1,59 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pythonPackages.Pyro4: fix tests
-Date: Sun, 27 Oct 2019 15:45:23 +0000
-Message-ID: <72105.patch.c9a1aa72a2c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] pythonPackages.kombu: fix tests
+Date: Sun, 27 Oct 2019 15:45:24 +0000
+Message-ID: <72105.patch.7c78a7c613dc@nixpkgs.nixlore.dev>
 In-Reply-To: <72105@nixpkgs.nixlore.dev>
 References: <72105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72105/commits/c9a1aa72a2c58dfd408568fc8090d9f1322b8ab5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72105/commits/7c78a7c613dc5d7d168a46ec204445a15174bc9a
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyro4/default.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ .../python-modules/kombu/default.nix          | 22 +++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyro4/default.nix b/pkgs/development/python-modules/pyro4/default.nix
-index ac4848e63404..fdeed6656237 100644
---- a/pkgs/development/python-modules/pyro4/default.nix
-+++ b/pkgs/development/python-modules/pyro4/default.nix
-@@ -8,8 +8,8 @@
- , cloudpickle
- , msgpack
- , isPy27
--, isPy33
- , selectors34
+diff --git a/pkgs/development/python-modules/kombu/default.nix b/pkgs/development/python-modules/kombu/default.nix
+index 759b9d2a440e..a159b6c7e082 100644
+--- a/pkgs/development/python-modules/kombu/default.nix
++++ b/pkgs/development/python-modules/kombu/default.nix
+@@ -1,4 +1,11 @@
+-{ lib, buildPythonPackage, fetchPypi, pytest, case, pytz, Pyro4, amqp }:
++{ lib, buildPythonPackage, fetchPypi
++, amqp
++, case
++, Pyro4
 +, pytest
- }:
++, pytz
++, sqlalchemy
++}:
  
  buildPythonPackage rec {
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
+   pname = "kombu";
+@@ -10,13 +17,20 @@ buildPythonPackage rec {
+   };
  
-   propagatedBuildInputs = [
-     serpent
--  ] ++ lib.optionals (isPy27 || isPy33) [ selectors34 ];
-+  ] ++ lib.optionals isPy27 [ selectors34 ];
- 
-   buildInputs = [
-     dill
-@@ -31,8 +31,15 @@ buildPythonPackage rec {
-     msgpack
-   ];
- 
-+  checkInputs = [ pytest ];
-+  # add testsupport.py to PATH
-+  # ignore network related tests, which fail in sandbox
-   checkPhase = ''
--    ${python.interpreter} setup.py test
-+    PYTHONPATH=tests/PyroTests:$PYTHONPATH
-+    pytest -k 'not StartNSfunc \
-+               and not Broadcast \
-+               and not GetIP' \
-+           --ignore=tests/PyroTests/test_naming.py
+   postPatch = ''
+-    substituteInPlace requirements/test.txt --replace "pytest-sugar" ""
++    substituteInPlace requirements/test.txt \
++      --replace "pytest-sugar" ""
++    substituteInPlace requirements/default.txt \
++      --replace "amqp==2.5.1" "amqp~=2.5"
    '';
  
-   meta = with stdenv.lib; {
+-  checkInputs = [ pytest case pytz Pyro4 ];
+-
+   propagatedBuildInputs = [ amqp ];
+ 
++  checkInputs = [ pytest case pytz Pyro4 sqlalchemy ];
++  # test_redis requires fakeredis, which isn't trivial to package
++  checkPhase = ''
++    pytest --ignore t/unit/transport/test_redis.py
++  '';
++
+   meta = with lib; {
+     description = "Messaging library for Python";
+     homepage    = https://github.com/celery/kombu;
