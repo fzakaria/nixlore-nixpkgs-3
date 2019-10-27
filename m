@@ -1,27 +1,23 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [staging-next] pythonPackages fixes
-Date: Sun, 27 Oct 2019 15:59:19 +0000
-Message-ID: <72105.rc339350247@nixpkgs.nixlore.dev>
-In-Reply-To: <72105.rc339349880@nixpkgs.nixlore.dev>
-References: <72105@nixpkgs.nixlore.dev> <72105.rc339349880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shotgun: init at 2.2.0
+Date: Sun, 27 Oct 2019 16:08:03 +0000
+Message-ID: <72100.rc339350660@nixpkgs.nixlore.dev>
+In-Reply-To: <72100.patch.e19e88756621@nixpkgs.nixlore.dev>
+References: <72100@nixpkgs.nixlore.dev> <72100.patch.e19e88756621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72105#discussion_r339350247
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72100#discussion_r339350660
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/datadog/default.nix b/pkgs/development/python-modules/datadog/default.nix
-> @@ -17,9 +15,12 @@ buildPythonPackage rec {
-> [...]
->  
-> -  propagatedBuildInputs = [ decorator requests simplejson ];
-> +  propagatedBuildInputs = [ decorator requests simplejson pillow ];
->  
-> -  checkInputs = [ nose mock pillow ];
-> +  checkInputs = [ nose mock pytest ];
-> +  checkPhase = ''
-> +    pytest tests/unit
+> diff --git a/pkgs/tools/graphics/shotgun/default.nix b/pkgs/tools/graphics/shotgun/default.nix
+> @@ -0,0 +1,27 @@
+> +{ pkgs, stdenv, fetchFromGitHub, rustPlatform, ... }:
 
-ahh, I need a break :stuck_out_tongue:
+Do not rely on `pkgs` and pass all dependencies explicitly:
+
+```suggestion
+{ lib, fetchFromGitHub, rustPlatform, pkg-config, libXrandr, libX11 }:
+```
