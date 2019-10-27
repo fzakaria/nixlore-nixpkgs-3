@@ -1,35 +1,71 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Staging next
-Date: Sun, 27 Oct 2019 15:33:36 +0000
-Message-ID: <72101@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python: jsonschema: 2.6.0 -> 3.1.1
+Date: Sun, 27 Oct 2019 15:33:37 +0000
+Message-ID: <72101.patch.7f3cdd201ede@nixpkgs.nixlore.dev>
+In-Reply-To: <72101@nixpkgs.nixlore.dev>
+References: <72101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72101/commits/7f3cdd201ede974e7ee896c825dfb36bb5c6c960
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72101
-base-commit: 8dc21739057079bdd749537dccb1fa31205ff0ff
+ .../python-modules/jsonschema/default.nix     | 32 ++++++++++++-------
+ 1 file changed, 20 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/jsonschema/default.nix b/pkgs/development/python-modules/jsonschema/default.nix
+index db6be9f99182..d94a7742f9e3 100644
+--- a/pkgs/development/python-modules/jsonschema/default.nix
++++ b/pkgs/development/python-modules/jsonschema/default.nix
+@@ -1,28 +1,36 @@
+-{ stdenv, buildPythonPackage, fetchPypi, python
+-, nose, mock, vcversioner, functools32 }:
++{ lib, buildPythonPackage, fetchPypi, python, isPy27
++, attrs
++, functools32
++, importlib-metadata
++, mock
++, nose
++, pyperf
++, pyrsistent
++, setuptools_scm
++, twisted
++, vcversioner
++}:
+ 
+ buildPythonPackage rec {
+   pname = "jsonschema";
+-  version = "2.6.0";
++  version = "3.1.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "00kf3zmpp9ya4sydffpifn0j0mzm342a2vzh82p6r0vh10cg7xbg";
++    sha256 = "2fa0684276b6333ff3c0b1b27081f4b2305f0a36cf702a23db50edb141893c3f";
+   };
+ 
+-  checkInputs = [ nose mock vcversioner ];
+-  propagatedBuildInputs = [ functools32 ];
+-
+-  postPatch = ''
+-    substituteInPlace jsonschema/tests/test_jsonschema_test_suite.py \
+-      --replace "python" "${python.pythonForBuild.interpreter}"
+-  '';
++  nativeBuildInputs = [ setuptools_scm ];
++  propagatedBuildInputs = [ attrs importlib-metadata functools32 pyrsistent ];
++  checkInputs = [ nose mock pyperf twisted vcversioner ];
+ 
++  # zope namespace collides on py27
++  doCheck = !isPy27;
+   checkPhase = ''
+     nosetests
+   '';
+ 
+-  meta = with stdenv.lib; {
++  meta = with lib; {
+     homepage = https://github.com/Julian/jsonschema;
+     description = "An implementation of JSON Schema validation for Python";
+     license = licenses.mit;
