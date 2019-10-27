@@ -1,15 +1,27 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: enable separate debug info
-Date: Sun, 27 Oct 2019 20:31:21 +0000
-Message-ID: <72097.merged.1572208281@nixpkgs.nixlore.dev>
-In-Reply-To: <72097@nixpkgs.nixlore.dev>
-References: <72097@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_colord-gtk:_0.1.26_=E2=86=92_0.2.0?=
+Date: Sun, 27 Oct 2019 20:42:35 +0000
+Message-ID: <72104.rc339362848@nixpkgs.nixlore.dev>
+In-Reply-To: <72104.patch.509a1e0b7874@nixpkgs.nixlore.dev>
+References: <72104@nixpkgs.nixlore.dev> <72104.patch.509a1e0b7874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72104#discussion_r339362848
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ec65ad716855906ab56cf0efea54fd5341ca609f.
+> diff --git a/pkgs/tools/misc/colord-gtk/default.nix b/pkgs/tools/misc/colord-gtk/default.nix
+> @@ -1,19 +1,55 @@
+> [...]
+>  
+> -  meta = {
+> -    homepage = http://www.freedesktop.org/software/colord/intro.html;
+> -    license = stdenv.lib.licenses.lgpl2Plus;
+> -    platforms = stdenv.lib.platforms.linux;
+> +  meta = with stdenv.lib; {
+> +    homepage = "http://www.freedesktop.org/software/colord/intro.html";
+> +    license = licenses.lgpl2Plus;
+
+the meson.build said `LGPL-2.1+`
