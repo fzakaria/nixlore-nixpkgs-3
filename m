@@ -1,30 +1,36 @@
-From: "Marek Mahut" <marek.mahut@gmail.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nvidia-texture-tools: making as broken on aarch64
-Date: Sun, 27 Oct 2019 13:11:34 +0000
-Message-ID: <72086.patch.75f1bb0097e8@nixpkgs.nixlore.dev>
-In-Reply-To: <72086@nixpkgs.nixlore.dev>
-References: <72086@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dropbox: add version to package name
+Date: Sun, 27 Oct 2019 13:14:05 +0000
+Message-ID: <72087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72086/commits/75f1bb0097e8b913cad80f4b2e3695a15b4795e8
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72087
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream issue: https://github.com/castano/nvidia-texture-tools/issues/298
----
- pkgs/development/libraries/nvidia-texture-tools/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
+Otherwise, it is very hard to figure out what version of dropbox we're actualy running.
 
-diff --git a/pkgs/development/libraries/nvidia-texture-tools/default.nix b/pkgs/development/libraries/nvidia-texture-tools/default.nix
-index 44033e10012c..70c48631981f 100644
---- a/pkgs/development/libraries/nvidia-texture-tools/default.nix
-+++ b/pkgs/development/libraries/nvidia-texture-tools/default.nix
-@@ -37,5 +37,6 @@ stdenv.mkDerivation rec {
-     homepage = https://github.com/castano/nvidia-texture-tools;
-     license = licenses.mit;
-     platforms = platforms.unix;
-+    broken = stdenv.isAarch64;
-   };
- }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72087
+base-commit: e59c610d58882a5bc36d37e8c8ef912407492447
