@@ -1,45 +1,39 @@
-From: "Silvan Mosberger" <infinisil@icloud.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/acme: Fix allowKeysForGroup not applying immediately
-Date: Sat, 26 Oct 2019 22:56:04 +0000
-Message-ID: <72056.patch.5532065d0690@nixpkgs.nixlore.dev>
-In-Reply-To: <72056@nixpkgs.nixlore.dev>
-References: <72056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] musl support for polkit, add elogind
+Date: Sun, 27 Oct 2019 00:25:45 +0000
+Message-ID: <72057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72056/commits/5532065d0690645f0a813fed6e68163b0f4774d4
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72057
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously setting `allowKeysForGroup = true; group = "foo"` would not
-apply the group permission change of the certificates until the service
-gets restarted. This commit fixes this by making systemd restart the
-service every time it changes.
+###### Motivation for this change
 
-Note that applying this commit to a system with an already running acme
-systemd service doesn't fix this immediately and you still need to wait
-for the next refresh (or call `systemctl restart acme-<domain>`). Once
-everybody's service has restarted once this should be a problem of the
-past.
+Being able to build musl-based static applications, like for `static-haskell-nix`, that depend on `polkit`.
+
+`systemd` does not build with musl; it depends on a `logind`, and [`elogind`](https://github.com/elogind/elogind) is one that explicitly supports musl.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+no maintainers in file!
+
 ---
- nixos/modules/security/acme.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
-index e08c7e965eef..71ba03b88a38 100644
---- a/nixos/modules/security/acme.nix
-+++ b/nixos/modules/security/acme.nix
-@@ -210,6 +210,12 @@ in
-                   environment.REQUESTS_CA_BUNDLE = "/etc/ssl/certs/ca-certificates.crt";
-                   serviceConfig = {
-                     Type = "oneshot";
-+                    # With RemainAfterExit the service is considered active even
-+                    # after the main process having exited, which means when it
-+                    # gets changed, the activation phase restarts it, meaning
-+                    # the permissions of the StateDirectory get adjusted
-+                    # according to the specified group
-+                    RemainAfterExit = true;
-                     SuccessExitStatus = [ "0" "1" ];
-                     User = data.user;
-                     Group = data.group;
+GitHub: https://github.com/NixOS/nixpkgs/pull/72057
+base-commit: 471869c9185fb610e67940a701eb13b1cfb335a4
