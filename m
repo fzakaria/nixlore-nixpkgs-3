@@ -1,39 +1,47 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qt5ct: qtsvg, qmakeFlags nixification
-Date: Sun, 27 Oct 2019 14:19:29 +0000
-Message-ID: <72095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qt5ct: qtsvg, qmakeFlags nixification
+Date: Sun, 27 Oct 2019 14:19:30 +0000
+Message-ID: <72095.patch.81fed28811b0@nixpkgs.nixlore.dev>
+In-Reply-To: <72095@nixpkgs.nixlore.dev>
+References: <72095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72095/commits/81fed28811b06f2ab70d03f3e9a757f0ee40e086
 X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-As discussed in #71463, qt5ct cannot be built for unstable. @dtzWill mentioned a commit solving this situation, but the commit does not appear on any active branch. This PR picks it up for the master.
-
-Fixes: #71463.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @Ralith @dtzWill
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72095
-base-commit: aa06cb3782de8ca81b00721a610bf181d50fdae8
+ pkgs/tools/misc/qt5ct/default.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/misc/qt5ct/default.nix b/pkgs/tools/misc/qt5ct/default.nix
+index 952268b26f01..d7598b0c6dd5 100644
+--- a/pkgs/tools/misc/qt5ct/default.nix
++++ b/pkgs/tools/misc/qt5ct/default.nix
+@@ -1,4 +1,4 @@
+-{ mkDerivation, lib, fetchurl, qtbase, qttools, qmake }:
++{ mkDerivation, lib, fetchurl, qtbase, qtsvg, qttools, qmake }:
+ 
+ let inherit (lib) getDev; in
+ 
+@@ -13,16 +13,13 @@ mkDerivation rec {
+ 
+   nativeBuildInputs = [ qmake qttools ];
+ 
+-  buildInputs = [ qtbase ];
++  buildInputs = [ qtbase qtsvg ];
+ 
+   qmakeFlags = [
+     "LRELEASE_EXECUTABLE=${getDev qttools}/bin/lrelease"
++    "PLUGINDIR=${placeholder "out"}/${qtbase.qtPluginPrefix}"
+   ];
+ 
+-  preConfigure = ''
+-    qmakeFlags+=" PLUGINDIR=$out/$qtPluginPrefix"
+-  '';
+-
+   enableParallelBuilding = true;
+ 
+   meta = with lib; {
