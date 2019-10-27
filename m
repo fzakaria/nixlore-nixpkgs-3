@@ -1,15 +1,15 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pycurl: disable flakey memory tests
-Date: Sun, 27 Oct 2019 22:21:58 +0000
-Message-ID: <72039.c546740895@nixpkgs.nixlore.dev>
-In-Reply-To: <72039@nixpkgs.nixlore.dev>
-References: <72039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minio: 2019-02-26T19-51-46Z -> 2019-10-12T01-39-57Z
+Date: Sun, 27 Oct 2019 22:23:43 +0000
+Message-ID: <72024.c546741035@nixpkgs.nixlore.dev>
+In-Reply-To: <72024@nixpkgs.nixlore.dev>
+References: <72024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72039#issuecomment-546740895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72024#issuecomment-546741035
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even if it's insufficient, people are still having difficulties on it in a non-deterministic manner
+@ofborg build minio python37Packages.minio python38Packages.minio
