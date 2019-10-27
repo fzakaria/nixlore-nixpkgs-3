@@ -1,36 +1,48 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [staging-next] pythonPackages fixes
-Date: Sun, 27 Oct 2019 15:45:20 +0000
-Message-ID: <72105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pythonPackages.datadog: fix tests
+Date: Sun, 27 Oct 2019 15:45:21 +0000
+Message-ID: <72105.patch.46bc6793e656@nixpkgs.nixlore.dev>
+In-Reply-To: <72105@nixpkgs.nixlore.dev>
+References: <72105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72105/commits/46bc6793e6562566181d9a95db6ecab4082d7d07
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-some package fixes
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72105
-base-commit: d9c056e6fa7964ade08c2b1b71257f73bcc8c4c1
+ pkgs/development/python-modules/datadog/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/datadog/default.nix b/pkgs/development/python-modules/datadog/default.nix
+index 2d1ab6d67411..53a33037d165 100644
+--- a/pkgs/development/python-modules/datadog/default.nix
++++ b/pkgs/development/python-modules/datadog/default.nix
+@@ -1,8 +1,6 @@
+ { lib, buildPythonPackage, fetchPypi
+-, decorator, requests, simplejson
+-, nose, mock
+-, pillow
+- }:
++, decorator, requests, simplejson, pillow
++, nose, mock, pytest }:
+ 
+ buildPythonPackage rec {
+   pname = "datadog";
+@@ -17,9 +15,12 @@ buildPythonPackage rec {
+     find . -name '*.pyc' -exec rm {} \;
+   '';
+ 
+-  propagatedBuildInputs = [ decorator requests simplejson ];
++  propagatedBuildInputs = [ decorator requests simplejson pillow ];
+ 
+-  checkInputs = [ nose mock pillow ];
++  checkInputs = [ nose mock pytest ];
++  checkPhase = ''
++    pytest tests/unit
++  '';
+ 
+   meta = with lib; {
+     description = "The Datadog Python library";
