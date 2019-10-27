@@ -1,34 +1,31 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] goocanvas: add PKG_CONFIG_* to env
-Date: Sun, 27 Oct 2019 10:49:01 +0000
-Message-ID: <72074.patch.668174f038df@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] hspell: add PERL_USE_UNSAFE_INC to env
+Date: Sun, 27 Oct 2019 10:49:02 +0000
+Message-ID: <72074.patch.e68239a005e5@nixpkgs.nixlore.dev>
 In-Reply-To: <72074@nixpkgs.nixlore.dev>
 References: <72074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074/commits/668174f038df026f8c663e3d9dca37250f552f7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074/commits/e68239a005e5ffac14c16e5b8a29d201de1d4967
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/goocanvas/2.x.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/hspell/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/goocanvas/2.x.nix b/pkgs/development/libraries/goocanvas/2.x.nix
-index 1440d3f6aa04..be9a4890d99a 100644
---- a/pkgs/development/libraries/goocanvas/2.x.nix
-+++ b/pkgs/development/libraries/goocanvas/2.x.nix
-@@ -19,8 +19,9 @@ in stdenv.mkDerivation rec {
-   configureFlags = [
-     "--disable-python"
-   ];
--  PKG_CONFIG_GOBJECT_INTROSPECTION_1_0_GIRDIR = "$(dev)/share/gir-1.0";
--  PKG_CONFIG_GOBJECT_INTROSPECTION_1_0_TYPELIBDIR = "$(out)/lib/girepository-1.0";
-+
-+  env.PKG_CONFIG_GOBJECT_INTROSPECTION_1_0_GIRDIR = "$(dev)/share/gir-1.0";
-+  env.PKG_CONFIG_GOBJECT_INTROSPECTION_1_0_TYPELIBDIR = "$(out)/lib/girepository-1.0";
+diff --git a/pkgs/development/libraries/hspell/default.nix b/pkgs/development/libraries/hspell/default.nix
+index 32743e617970..b29104f17e9f 100644
+--- a/pkgs/development/libraries/hspell/default.nix
++++ b/pkgs/development/libraries/hspell/default.nix
+@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
+     version = "1.1";
+   };
  
-   meta = with stdenv.lib; {
-     description = "Canvas widget for GTK based on the the Cairo 2D library";
+-  PERL_USE_UNSAFE_INC = "1";
++  env.PERL_USE_UNSAFE_INC = "1";
+ 
+   src = fetchurl {
+     url = "${meta.homepage}${name}.tar.gz";
