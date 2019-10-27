@@ -1,36 +1,39 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] python: Kajiki: 0.7.2 -> 0.8.1
+Subject: [PATCH 0/2] xob: init at 0.1.1, wob: init at 0.2
 Date: Sun, 27 Oct 2019 15:33:43 +0000
-Message-ID: <72101.patch.e24c4302a592@nixpkgs.nixlore.dev>
-In-Reply-To: <72101@nixpkgs.nixlore.dev>
-References: <72101@nixpkgs.nixlore.dev>
+Message-ID: <72102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72101/commits/e24c4302a592c97d9412351f54ef1f3afb037637
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72102
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/kajiki/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/kajiki/default.nix b/pkgs/development/python-modules/kajiki/default.nix
-index ba71e03ce991..b1b82f31d763 100644
---- a/pkgs/development/python-modules/kajiki/default.nix
-+++ b/pkgs/development/python-modules/kajiki/default.nix
-@@ -9,11 +9,11 @@
- 
- buildPythonPackage rec {
-   pname = "Kajiki";
--  version = "0.7.2";
-+  version = "0.8.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "4e7aaf838f298958cf171f220e1d0dc4220338c76c97746a46d0cc389f90b10a";
-+    sha256 = "85202ff7c2ce2466e9da82f06b25d1d6753d411d0e1b3ab3b145ed1e04c46782";
-   };
- 
-   propagatedBuildInputs = [ Babel pytz nine ];
+Tested `xob` with i3 and `wob` with Sway, they both work fine so far :)
+
+(I combined both packages in one PR as the changes in `all-packages.nix` cannot be merged independently without having to manually resolve the resulting (trivial) merge conflict.)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72102
+base-commit: eada48dd9888931afb7c687ff04df183f8e81442
