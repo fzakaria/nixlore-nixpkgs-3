@@ -1,29 +1,31 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minc2_simple: init at unstable-2019-11-12
-Date: Sun, 27 Oct 2019 13:11:09 +0000
-Message-ID: <72038.rc339341994@nixpkgs.nixlore.dev>
-In-Reply-To: <72038.patch.708def3c76c8@nixpkgs.nixlore.dev>
-References: <72038@nixpkgs.nixlore.dev> <72038.patch.708def3c76c8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] update most packages I maintain
+Date: Sun, 27 Oct 2019 13:13:22 +0000
+Message-ID: <72020.rc339342121@nixpkgs.nixlore.dev>
+In-Reply-To: <72020.rc339311767@nixpkgs.nixlore.dev>
+References: <72020@nixpkgs.nixlore.dev> <72020.rc339311767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72038#discussion_r339341994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72020#discussion_r339342121
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/minc2-simple/default.nix b/pkgs/development/libraries/minc2-simple/default.nix
-> @@ -0,0 +1,40 @@
+> diff --git a/pkgs/tools/system/ps_mem/default.nix b/pkgs/tools/system/ps_mem/default.nix
+> @@ -1,16 +1,16 @@
 > [...]
-> +  # tests don't actually run automatically, e.g., missing input files
-> +  doCheck = false;
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = "https://github.com/vfonov/minc2-simple";
-> +    description = "Simple interface to the libminc medical imaging library";
-> +    maintainers = with maintainers; [ bcdarwin ];
-> +    platforms = platforms.linux;
+>    name = "${pname}-${version}";
+>  
+>    src = fetchFromGitHub {
+>      owner = "pixelb";
+>      repo = pname;
+> -    rev = "v${version}";
+> -    sha256 = "0kcxlmfisbwf24p2k72njfyfp22fjr9p9zalg9b4w0yhnlzk24ph";
+> +    rev = "9f54e1aa3a87ec176ce8b71f02673e0d8293b344";
 
+You could also leave a comment such as
 ```suggestion
-    platforms = [ "x86_64-linux" ];
+    # determined by pypi upload date
+    rev = "9f54e1aa3a87ec176ce8b71f02673e0d8293b344";
 ```
