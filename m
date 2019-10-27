@@ -1,30 +1,27 @@
-From: "Evils" <evils.devils@protonmail.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] fancontrol: don't pass the PIDFile to systemd
-Date: Sun, 27 Oct 2019 07:48:52 +0000
-Message-ID: <72065.patch.b9a4fdf6ca3e@nixpkgs.nixlore.dev>
-In-Reply-To: <72065@nixpkgs.nixlore.dev>
-References: <72065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildbot: 2.4.1 -> 2.5.0
+Date: Sun, 27 Oct 2019 07:54:10 +0000
+Message-ID: <72059.rc339329575@nixpkgs.nixlore.dev>
+In-Reply-To: <72059.patch.4d39da3f4bad@nixpkgs.nixlore.dev>
+References: <72059@nixpkgs.nixlore.dev> <72059.patch.4d39da3f4bad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72065/commits/b9a4fdf6ca3eb44d0eafc5c0cfa0d4f2e5225589
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72059#discussion_r339329575
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/hardware/fancontrol.nix | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/buildbot/plugins.nix b/pkgs/development/python-modules/buildbot/plugins.nix
+> @@ -6,11 +6,13 @@
+> [...]
+> +      pname = "buildbot_www";
+> +      inherit version format;
+> +      python = "py3";
+> +      sha256 = "1wbkkv046h6yb0fnh39ypva4x809dphjwvzv43dpgpnshlya4aws";
+>      };
+>  
+> -    buildInputs = [ buildbot buildbot-pkg mock ];
+> +    format = "wheel";
 
-diff --git a/nixos/modules/services/hardware/fancontrol.nix b/nixos/modules/services/hardware/fancontrol.nix
-index 6b7f039c6949..bb4541a784da 100644
---- a/nixos/modules/services/hardware/fancontrol.nix
-+++ b/nixos/modules/services/hardware/fancontrol.nix
-@@ -38,7 +38,6 @@ in{
- 
-       serviceConfig = {
-         Type = "simple";
--        PIDFile = "/run/fancontrol.pid";
-         ExecStart = "${pkgs.lm_sensors}/sbin/fancontrol ${configFile}";
-       };
-     };
+avoid wheels when possible
