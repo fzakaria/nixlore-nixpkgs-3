@@ -1,19 +1,17 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Cypress 3.4.1: Fix files used for verification.
-Date: Sat, 26 Oct 2019 19:04:14 +0000
-Message-ID: <69962.r307539626@nixpkgs.nixlore.dev>
-In-Reply-To: <69962@nixpkgs.nixlore.dev>
-References: <69962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [r19.09] qemu: add patches for CVE-2019-13164 & CVE-2019-14378
+Date: Sun, 27 Oct 2019 15:33:14 +0000
+Message-ID: <69925.c546705522@nixpkgs.nixlore.dev>
+In-Reply-To: <69925@nixpkgs.nixlore.dev>
+References: <69925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69962#pullrequestreview-307539626
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69925#issuecomment-546705522
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Can't remember if I have permissions to do this, but
 
-It builds and runs fine :+1: thanks
-
-Reviewed-by: bbigras <bbigras@users.noreply.github.com>
+@GrahamcOfBorg build qemu
