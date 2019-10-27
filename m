@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nixos: add python testing support
-Date: Sun, 27 Oct 2019 15:40:53 +0000
-Message-ID: <71684.c546706252@nixpkgs.nixlore.dev>
-In-Reply-To: <71684@nixpkgs.nixlore.dev>
-References: <71684@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.tensorflow build is broken on master
+Date: Sun, 27 Oct 2019 15:49:45 +0000
+Message-ID: <71578.c546707098@nixpkgs.nixlore.dev>
+In-Reply-To: <71578@nixpkgs.nixlore.dev>
+References: <71578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71684#issuecomment-546706252
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71578#issuecomment-546707098
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tfc I would hold off on converting a lot of the tests over to python. It will expand how much this PR is changing and make it harder to come to a decision on whether or not it should be merged. 
-
-Even though a lot of the converted tests seem to be a 1:1 translation :)
+Yes but we'd have to at least duplicate `buildBazelPackage` as well to  make it use `bazel_0_x`. Or maybe make it possible to override the bazel that is used. That might come in handy in the future too, if they keep breaking backwards compatibility (although hopefully they don't now that we have 1.0).
