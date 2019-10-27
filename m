@@ -1,42 +1,62 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] fetchurl: fix mirrorsFile
-Date: Sun, 27 Oct 2019 10:49:40 +0000
-Message-ID: <72074.patch.482ee582ba7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] symlinkJoin: replace passAsFile
+Date: Sun, 27 Oct 2019 10:49:41 +0000
+Message-ID: <72074.patch.7acb003fcc94@nixpkgs.nixlore.dev>
 In-Reply-To: <72074@nixpkgs.nixlore.dev>
 References: <72074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074/commits/482ee582ba7b1709a63d105fa57b62effa9a4429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074/commits/7acb003fcc942d8748d169f84d604c97aedd83d0
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/fetchurl/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/build-support/trivial-builders.nix | 11 +++++------
+ pkgs/top-level/stage.nix                |  2 +-
+ 2 files changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
-index 375dacfa9595..11060697187f 100644
---- a/pkgs/build-support/fetchurl/default.nix
-+++ b/pkgs/build-support/fetchurl/default.nix
-@@ -10,12 +10,14 @@ let
-   # resulting store derivations (.drv files) much smaller, which in
-   # turn makes nix-env/nix-instantiate faster.
-   mirrorsFile =
--    buildPackages.runCommandNoCCLocal "mirrors-list" {
-+    stdenvNoCC.mkDerivation {
-+      name = "mirrors-list";
-       env = stdenvNoCC.lib.mapAttrs (k: m: toString m) mirrors;
--    } ''
--      # !!! this is kinda hacky.
--      set | grep -E '^[a-zA-Z]+=.*://' > $out
--    '';
-+      buildCommand = ''
-+        # !!! this is kinda hacky.
-+        set | grep -E '^[a-zA-Z]+=.*://' > $out
-+      '';
-+    };
+diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
+index c67f5845135b..64781ee1438f 100644
+--- a/pkgs/build-support/trivial-builders.nix
++++ b/pkgs/build-support/trivial-builders.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, stdenvNoCC, lndir, runtimeShell }:
++{ lib, stdenv, stdenvNoCC, lndir, runtimeShell, jq }:
  
-   # Names of the master sites that are mirrored (i.e., "sourceforge",
-   # "gnu", etc.).
+ let
+ 
+@@ -287,15 +287,14 @@ rec {
+     let
+       args = removeAttrs args_ [ "name" "postBuild" ]
+         // {
+-          inherit preferLocalBuild allowSubstitutes;
+-          passAsFile = [ "paths" ];
++          inherit preferLocalBuild allowSubstitutes paths;
+         }; # pass the defaults
+     in runCommand name args
+       ''
+         mkdir -p $out
+-        for i in $(cat $pathsPath); do
+-          ${lndir}/bin/lndir -silent $i $out
+-        done
++        while IFS= read path; do
++          ${lndir}/bin/lndir -silent $path $out
++        done < <(${jq}/bin/jq -r <.attrs.json '.paths[]')
+         ${postBuild}
+       '';
+ 
+diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+index 9e07d2bf0614..792ff16558eb 100644
+--- a/pkgs/top-level/stage.nix
++++ b/pkgs/top-level/stage.nix
+@@ -72,7 +72,7 @@ let
+   trivialBuilders = self: super:
+     import ../build-support/trivial-builders.nix {
+       inherit lib; inherit (self) stdenv stdenvNoCC; inherit (self.pkgsBuildHost.xorg) lndir;
+-      inherit (self) runtimeShell;
++      inherit (self) runtimeShell; inherit (self.pkgsBuildHost) jq;
+     };
+ 
+   stdenvBootstappingAndPlatforms = self: super: let
