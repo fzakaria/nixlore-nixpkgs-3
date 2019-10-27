@@ -1,15 +1,24 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 6.9.9-34 -> 6.9.10-68, fixing numerous CVEs
-Date: Sun, 27 Oct 2019 01:14:33 +0000
-Message-ID: <71099.c546652986@nixpkgs.nixlore.dev>
-In-Reply-To: <71099@nixpkgs.nixlore.dev>
-References: <71099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] texlive: 2018 -> 2019, poppler: 0.74.0 -> 0.81.0
+Date: Sun, 27 Oct 2019 02:31:29 +0000
+Message-ID: <71419.c546656044@nixpkgs.nixlore.dev>
+In-Reply-To: <71419@nixpkgs.nixlore.dev>
+References: <71419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71099#issuecomment-546652986
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71419#issuecomment-546656044
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Submit the PR :)
+nix-review on x86_64-linux (non-NixOS, no sandboxing)
+
+> 18 package are marked as broken and were skipped:
+> gazebo gazebo-headless gazeboSimulator.gazebo6 gazeboSimulator.gazebo6-headless gazeboSimulator.gazebo7 gazeboSimulator.gazebo7-headless gimpPlugins.focusblur gimpPlugins.texturize jbrout libsForQt511.khotkeys natron openspace pdf2htmlEX python27Packages.pypandoc python37Packages.pypandoc python38Packages.pypandoc qgis qgis-unwrapped
+>
+> 28 package failed to build:
+> apt autofs5 deepin.dde-file-manager deepin.deepin-mutter deepin.deepin-wm gmic-qt-krita gscan2pdf krita libreoffice libreoffice-fresh libreoffice-fresh-unwrapped libreoffice-unwrapped modem-manager-gui mysql-workbench odpdown perl528Packages.Po4a perl530Packages.Po4a python27Packages.cartopy python27Packages.geopandas python27Packages.worldengine python38Packages.fpylll python38Packages.paperwork-backend qpdfview sage sageWithDoc spark sssd unoconv
+>
+> 262 package were build:
+> R adapta-gtk-theme aesop apvlv asciidoc-full asciidoc-full-with-plugins asymptote auctex biber bookworm btrbk calibre cddlib chrome-gnome-shell cups-filters dblatex dblatexFull deepin.dde-api deepin.dde-control-center deepin.dde-daemon deepin.dde-dock deepin.dde-launcher deepin.dde-session-ui deepin.deepin-desktop-base deepin.deepin-desktop-schemas deepin.deepin-metacity deepin.deepin-wallpapers deja-dup denemo diff-pdf diffpdf digikam disorderfs dolphin dragon dropbox-cli dwarf-fortress-packages.dwarf-fortress-full dwarf-therapist dwarf-fortress-packages.dwarf-therapist-original eaglemode eclib elisa empathy enblend-enfuse enlightenment.econnman enlightenment.efl enlightenment.enlightenment enlightenment.ephoto enlightenment.rage enlightenment.terminology epdfview eukleides evince fbida fgallery frescobaldi gImageReader gdal gdal_2 geeqie gfan giac giac-with-xcas gimp gimp-with-plugins gimpPlugins.exposureBlend gimpPlugins.fourier gimpPlugins.gap gimpPlugins.gimplensfun gimpPlugins.gmic gimpPlugins.lightning gimpPlugins.lqrPlugin gimpPlugins.resynthesizer gimpPlugins.ufraw gimpPlugins.waveletSharpen glom gnome-photos gnome3.cheese gnome3.file-roller gnome3.gnome-books gnome3.gnome-boxes gnome3.gnome-contacts gnome3.gnome-control-center gnome3.gnome-documents gnome3.gnome-session gnome3.gnome-shell gnome3.gnome-terminal gnome3.gnome-tweaks gnome3.gnome-user-share gnome3.nautilus gnome3.nautilus-python gnome3.pomodoro gnome3.sushi gnome3.totem tracker-miners gnomeExtensions.gsconnect gp2c grass green-pdfviewer gummi gwenview haskellPackages.H haskellPackages.inline-r herwig hugin ipe k3b kde-cli-tools kdeApplications.baloo-widgets kdeApplications.dolphin-plugins kdenlive kdeApplications.kdepim-addons kfind kitinerary okular libsForQt5.baloo libsForQt5.kfilemetadata kdeplasma-addons kdev-php kdev-python kdevelop kdevelop-unwrapped kile kmenuedit krop kwin-tiling lcalc leela libLAS plasma5.khotkeys libsForQt5.poppler libsForQt511.baloo libsForQt511.kfilemetadata libsForQt511.poppler lilypond lilypond-unstable lilypond-with-fonts lumina.lumina-pdf mapnik mate.atril mcgrid merkaartor mitscheme mitschemeX11 ne nixnote2 nuweb openmolcas openorienteering-mapper pantheon.elementary-session-settings pantheon.extra-elementary-contracts paperless paperwork pari pdf-quench pdf2djvu pdf2svg pdfarranger pdfgrep pdfmod pdfpc pdfsandwich pdftag peruse photoqt plasma-desktop plasma-workspace powerdevil systemsettings polymake poppler poppler_gi poppler_min poppler_utils pqiv pynac python27Packages.cypari2 python27Packages.cysignals python27Packages.fiona python27Packages.fpylll python27Packages.neurotools python27Packages.pdf2image python27Packages.pdftotext python27Packages.poppler-qt5 python27Packages.pplpy python27Packages.pypoppler python27Packages.python-mapnik python27Packages.pythonefl python27Packages.rasterio rivet python27Packages.rpy2 python27Packages.tilestache python37Packages.cartopy python37Packages.cypari2 python37Packages.cysignals python37Packages.fiona python37Packages.fpylll python37Packages.gdal python37Packages.geopandas python37Packages.osmnx python37Packages.paperwork-backend python37Packages.pdf2image python37Packages.pdftotext python37Packages.poppler-qt5 python37Packages.pplpy python37Packages.python-mapnik python37Packages.pythonefl python37Packages.rasterio python37Packages.rpy2 worldengine-cli python38Packages.cartopy python38Packages.cypari2 python38Packages.cysignals python38Packages.fiona python38Packages.gdal python38Packages.pdf2image python38Packages.pdftotext python38Packages.poppler-qt5 python38Packages.pplpy python38Packages.python-mapnik python38Packages.pythonefl python38Packages.rasterio python38Packages.rpy2 python38Packages.worldengine qcomicbook qlandkartegt qmapshack qtikz rWrapper racket racket-minimal recoll ripgrep-all rstudio rstudioWrapper saga scribusUnstable sherpa singular skribilo solfege splix sympow system-config-printer texlive.combined.scheme-basic texlive.combined.scheme-small texmacs texmaker texstudio texworks thepeg tikzit udiskie ufraw valentina wacomtablet xfce.tumbler xfce
