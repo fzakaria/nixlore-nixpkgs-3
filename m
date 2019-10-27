@@ -1,38 +1,33 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] imagemagick6: 6.9.10-68 -> 6.9.10-69, imagemagick7: 7.0.8-68 -> 7.0.9-0
-Date: Sun, 27 Oct 2019 14:44:58 +0000
-Message-ID: <72098@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] imagemagick: 6.9.10-68 -> 6.9.10-69
+Date: Sun, 27 Oct 2019 14:44:59 +0000
+Message-ID: <72098.patch.11933c37cfa4@nixpkgs.nixlore.dev>
+In-Reply-To: <72098@nixpkgs.nixlore.dev>
+References: <72098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72098/commits/11933c37cfa4b89cc139b0119fce12f2341deb06
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-As noted by @pacien in https://github.com/NixOS/nixpkgs/pull/71099#issuecomment-546651300, that security bump resulted in some breakages as a side effect. We should probably fix that.
-
-This was because the reverse dependencies of imagemagick are unfortunately huge and I had little chance of building them all.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72098
-base-commit: aa06cb3782de8ca81b00721a610bf181d50fdae8
+ pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
+index 8cb20f7944d9..2a4845659565 100644
+--- a/pkgs/applications/graphics/ImageMagick/default.nix
++++ b/pkgs/applications/graphics/ImageMagick/default.nix
+@@ -13,8 +13,8 @@ let
+     else throw "ImageMagick is not supported on this platform.";
+ 
+   cfg = {
+-    version = "6.9.10-68";
+-    sha256 = "0ldkw6j4x0k7l6ykgpx9hz9cs7dmlapz2lv3lbrgz2nn9znqswxk";
++    version = "6.9.10-69";
++    sha256 = "0l4lllis16gbwjpvvsyfz91i9nq11zb3lg2zlmyay7v5697jshh6";
+     patches = [];
+   }
+     # Freeze version on mingw so we don't need to port the patch too often.
