@@ -1,40 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] python: pyobjc: 5.1.2 -> 6.0.1
-Date: Sun, 27 Oct 2019 15:35:15 +0000
-Message-ID: <72101.patch.e354e6303645@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] python: pyparsing: 2.3.1 -> 2.4.2
+Date: Sun, 27 Oct 2019 15:35:16 +0000
+Message-ID: <72101.patch.54fc6ea371ce@nixpkgs.nixlore.dev>
 In-Reply-To: <72101@nixpkgs.nixlore.dev>
 References: <72101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72101/commits/e354e630364544aaaa73dae99eacb943b1ffa0a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72101/commits/54fc6ea371ce0e2fa77c49d511722b4314b1073a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyobjc/default.nix | 4 ++--
+ pkgs/development/python-modules/pyparsing/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyobjc/default.nix b/pkgs/development/python-modules/pyobjc/default.nix
-index 8c7af06b7434..e71ab630b84c 100644
---- a/pkgs/development/python-modules/pyobjc/default.nix
-+++ b/pkgs/development/python-modules/pyobjc/default.nix
-@@ -2,7 +2,7 @@
- 
+diff --git a/pkgs/development/python-modules/pyparsing/default.nix b/pkgs/development/python-modules/pyparsing/default.nix
+index a6e8d6201384..2fd3ca60ad82 100644
+--- a/pkgs/development/python-modules/pyparsing/default.nix
++++ b/pkgs/development/python-modules/pyparsing/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, buildPythonPackage, fetchPypi }:
  buildPythonPackage rec {
-   pname = "pyobjc";
--  version = "5.1.2";
-+  version = "6.0.1";
+     pname = "pyparsing";
+-    version = "2.3.1";
++    version = "2.4.2";
  
-   # Gives "No matching distribution found for
-   # pyobjc-framework-Collaboration==4.0b1 (from pyobjc==4.0b1)"
-@@ -10,7 +10,7 @@ buildPythonPackage rec {
+     src = fetchPypi {
+       inherit pname version;
+-      sha256 = "66c9268862641abcac4a96ba74506e594c884e3f57690a696d21ad8210ed667a";
++      sha256 = "6f98a7b9397e206d78cc01df10131398f1c8b8510a2f4d97d9abd82e1aacdd80";
+     };
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "ccfc96382bf04977c68a06733f1d7499a7ddeb1f74760e3f8de483f9a542e691";
-+    sha256 = "f19dcd668473d61e500440569936b2272333ec385a603730c39f68a8d42b474b";
-   };
- 
-   meta = {
+     # Not everything necessary to run the tests is included in the distribution
