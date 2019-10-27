@@ -1,42 +1,67 @@
-From: "lschuermann" <lschuermann@users.noreply.github.com>
+From: "Leon Schuermann" <leon@is.currently.online>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tpm2-tools: 3.2.0 -> 4.0
-Date: Sun, 27 Oct 2019 10:41:36 +0000
-Message-ID: <72072@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tpm2-tools: 3.2.0 -> 4.0
+Date: Sun, 27 Oct 2019 10:41:37 +0000
+Message-ID: <72072.patch.b59be74ef7f8@nixpkgs.nixlore.dev>
+In-Reply-To: <72072@nixpkgs.nixlore.dev>
+References: <72072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72072/commits/b59be74ef7f8ce0816b55d62a8c4961849a87dab
 X-GitHub-Login: lschuermann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update `tpm2-tools` to `4.0`.
-
-Also, this adds the `tpm2-abrmd` (userspace resource manager) to the tool's `LD_LIBRARY_PATH`. Together with the tpm2 module (#72029) this should allow for seamless operation of TPMs, both with the userspace and kernel resource manager.
-
-The check phase requires a running D-Bus so that the applications can connect to a software TPM. Personally I think that this may be possible, but is not worth the effort. Therefore, tests are disabled. The utilities work with my hardware TPM.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @delroth
-
-@lassulus
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72072
-base-commit: a04feba65cd0a7c447dc12d9fc6e472ee2358d0c
+ pkgs/tools/security/tpm2-tools/default.nix | 28 +++++++++++++++-------
+ 1 file changed, 20 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/tools/security/tpm2-tools/default.nix b/pkgs/tools/security/tpm2-tools/default.nix
+index 1a6c8aaaa5d2..e2bbf1037d8b 100644
+--- a/pkgs/tools/security/tpm2-tools/default.nix
++++ b/pkgs/tools/security/tpm2-tools/default.nix
+@@ -1,24 +1,36 @@
+ { stdenv, fetchurl, lib
+-, cmocka, curl, pandoc, pkgconfig, openssl, tpm2-tss }:
++, pandoc, pkgconfig, makeWrapper, curl, openssl, tpm2-tss
++, abrmdSupport ? true, tpm2-abrmd ? null }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "tpm2-tools";
+-  version = "3.2.0";
++  version = "4.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/tpm2-software/${pname}/releases/download/${version}/${pname}-${version}.tar.gz";
+-    sha256 = "057gg84zly6gjp6ypj6bv6zzmnr77cqsygl8x0147cylwa1ywydd";
++    sha256 = "02p0wj87fnrpsijd2zaqcxqxicqs36q7vakp6y8and920x36jb0y";
+   };
+ 
+-  nativeBuildInputs = [ pandoc pkgconfig ];
++  nativeBuildInputs = [ pandoc pkgconfig makeWrapper ];
+   buildInputs = [
+     curl openssl tpm2-tss
+-    # For unit tests.
+-    cmocka
+   ];
+ 
+-  configureFlags = [ "--enable-unit" ];
+-  doCheck = true;
++  preFixup = let
++    ldLibraryPath = lib.makeLibraryPath ([
++      tpm2-tss
++    ] ++ (lib.optional abrmdSupport tpm2-abrmd));
++  in ''
++    for bin in $out/bin/*; do
++      wrapProgram $bin \
++        --suffix LD_LIBRARY_PATH : "${ldLibraryPath}"
++    done
++  '';
++
++
++  # Unit tests disabled, as they rely on a dbus session
++  #configureFlags = [ "--enable-unit" ];
++  doCheck = false;
+ 
+   meta = with lib; {
+     description = "Command line tools that provide access to a TPM 2.0 compatible device";
