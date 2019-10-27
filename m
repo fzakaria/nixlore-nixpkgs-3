@@ -1,33 +1,35 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "otwieracz" <otwieracz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] imagemagick7: 7.0.8-68 -> 7.0.9-0
-Date: Sun, 27 Oct 2019 14:45:00 +0000
-Message-ID: <72098.patch.1b44b12c5761@nixpkgs.nixlore.dev>
-In-Reply-To: <72098@nixpkgs.nixlore.dev>
-References: <72098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Remove unnecessary `sentry-sdk` dependencies causing problems in python27 builds
+Date: Sun, 27 Oct 2019 15:10:51 +0000
+Message-ID: <72099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72098/commits/1b44b12c5761fbc02768cdf32a7846bb0fc6e682
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72099
+X-GitHub-Login: otwieracz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/ImageMagick/7.0.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/graphics/ImageMagick/7.0.nix b/pkgs/applications/graphics/ImageMagick/7.0.nix
-index 2c8430302c7b..31eebf7d0a9f 100644
---- a/pkgs/applications/graphics/ImageMagick/7.0.nix
-+++ b/pkgs/applications/graphics/ImageMagick/7.0.nix
-@@ -13,8 +13,8 @@ let
-     else throw "ImageMagick is not supported on this platform.";
- 
-   cfg = {
--    version = "7.0.8-68";
--    sha256 = "07p3gdqdfmip7066n8v7ark8kgffg7miiin814lj4zg6p3h0aja7";
-+    version = "7.0.9-0";
-+    sha256 = "1w7ci7v5qlayd7a5z69px94fz3fshvn1diqw7k1ymsyvz5888d39";
-     patches = [];
-   };
- in
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72099
+base-commit: 7ce9e536ae7aa6a76b50f84c2f1012dd801d4e95
