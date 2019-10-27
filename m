@@ -1,59 +1,31 @@
 From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] linux/firmware: misc structuredAttrs fixes
-Date: Sun, 27 Oct 2019 10:49:15 +0000
-Message-ID: <72074.patch.6771c1fa40d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] unifont: fix build with structuredAttrs
+Date: Sun, 27 Oct 2019 10:49:16 +0000
+Message-ID: <72074.patch.88927d408b1e@nixpkgs.nixlore.dev>
 In-Reply-To: <72074@nixpkgs.nixlore.dev>
 References: <72074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074/commits/6771c1fa40d69538b473755eff8319ebccc6ed69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074/commits/88927d408b1ebfbb228de9e8eef98eb83fb4b4c8
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../linux/firmware/openelec-dvb-firmware/default.nix            | 2 +-
- pkgs/os-specific/linux/firmware/rtl8192su-firmware/default.nix  | 2 +-
- pkgs/os-specific/linux/firmware/rtl8723bs-firmware/default.nix  | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/data/fonts/unifont/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/firmware/openelec-dvb-firmware/default.nix b/pkgs/os-specific/linux/firmware/openelec-dvb-firmware/default.nix
-index 421a3300f7b0..dbc6c73236d7 100644
---- a/pkgs/os-specific/linux/firmware/openelec-dvb-firmware/default.nix
-+++ b/pkgs/os-specific/linux/firmware/openelec-dvb-firmware/default.nix
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
-     sha256 = "cef3ce537d213e020af794cecf9de207e2882c375ceda39102eb6fa2580bad8d";
-   };
+diff --git a/pkgs/data/fonts/unifont/default.nix b/pkgs/data/fonts/unifont/default.nix
+index 034c2583d268..3530f447933f 100644
+--- a/pkgs/data/fonts/unifont/default.nix
++++ b/pkgs/data/fonts/unifont/default.nix
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
  
--  phases = [ "unpackPhase" "installPhase" ];
-+  dontBuild = true;
+   nativeBuildInputs = [ libfaketime fonttosfnt mkfontscale ];
  
-   installPhase = ''
-     DESTDIR="$out" ./install
-diff --git a/pkgs/os-specific/linux/firmware/rtl8192su-firmware/default.nix b/pkgs/os-specific/linux/firmware/rtl8192su-firmware/default.nix
-index d8d4c37fd886..31ac0c61cc4a 100644
---- a/pkgs/os-specific/linux/firmware/rtl8192su-firmware/default.nix
-+++ b/pkgs/os-specific/linux/firmware/rtl8192su-firmware/default.nix
-@@ -10,7 +10,7 @@ stdenv.mkDerivation {
-     sha256 = "0j3c35paapq1icmxq0mg7pm2xa2m69q7bkfmwgq99d682yr2cb5l";
-   };
+-  phases = [ "buildPhase" "installPhase" ];
++  dontUnpack = true;
  
--  phases = [ "unpackPhase" "installPhase" ];
-+  dontBuild = true;
- 
-   installPhase = ''
-     for i in rtl8192sfw.bin \
-diff --git a/pkgs/os-specific/linux/firmware/rtl8723bs-firmware/default.nix b/pkgs/os-specific/linux/firmware/rtl8723bs-firmware/default.nix
-index eea6f2893f22..8c52f8afa6e8 100644
---- a/pkgs/os-specific/linux/firmware/rtl8723bs-firmware/default.nix
-+++ b/pkgs/os-specific/linux/firmware/rtl8723bs-firmware/default.nix
-@@ -4,7 +4,7 @@ stdenv.mkDerivation {
-   name = "rtl8723bs-firmware-${linuxPackages.rtl8723bs.version}";
-   inherit (linuxPackages.rtl8723bs) src;
- 
--  phases = [ "unpackPhase" "installPhase" ];
-+  dontBuild = true;
- 
-   installPhase = ''
-     mkdir -p                "$out/lib/firmware/rtlwifi"
+   buildPhase =
+     ''
