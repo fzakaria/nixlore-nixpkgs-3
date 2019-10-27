@@ -1,38 +1,58 @@
-From: "graham33" <graham33@users.noreply.github.com>
+From: "Graham Bennett" <graham@grahambennett.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add licenseCheckPredicate for arbitrary license checks
-Date: Sun, 27 Oct 2019 11:30:04 +0000
-Message-ID: <72079@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add licenseCheckPredicate for arbitrary license checks
+Date: Sun, 27 Oct 2019 11:30:05 +0000
+Message-ID: <72079.patch.2a60ff57d8c3@nixpkgs.nixlore.dev>
+In-Reply-To: <72079@nixpkgs.nixlore.dev>
+References: <72079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72079/commits/2a60ff57d8c3bade132b188e331230a9cfd3d80a
 X-GitHub-Login: graham33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This can be used to implement custom whitelisting and blacklisting,
 e.g. to allow exceptions for certain packages.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72079
-base-commit: d06a48139fd1538e2dedd6e3f6a98a41045644ed
+ doc/configuration.xml              | 5 +++++
+ pkgs/stdenv/generic/check-meta.nix | 3 +++
+ 2 files changed, 8 insertions(+)
+
+diff --git a/doc/configuration.xml b/doc/configuration.xml
+index a68ae739f52e..a5f2dea7d73b 100644
+--- a/doc/configuration.xml
++++ b/doc/configuration.xml
+@@ -171,6 +171,11 @@
+ </programlisting>
+     </para>
+    </listitem>
++   <listitem>
++    <para>
++      One further option is to use <literal>licenseCheckPredicate</literal> for arbitrary checks.  It should be set to a function which accepts derivation attributes and returns a boolean to indicate whether the check succeeded.
++    </para>
++   </listitem>
+   </itemizedlist>
+ 
+   <para>
+diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+index b754230b0be9..2e83e419c651 100644
+--- a/pkgs/stdenv/generic/check-meta.nix
++++ b/pkgs/stdenv/generic/check-meta.nix
+@@ -18,6 +18,7 @@ let
+ 
+   whitelist = config.whitelistedLicenses or [];
+   blacklist = config.blacklistedLicenses or [];
++  licenseCheckPredicate = config.licenseCheckPredicate or (x: true);
+ 
+   onlyLicenses = list:
+     lib.lists.all (license:
+@@ -230,6 +231,8 @@ let
+       { valid = false; reason = "unfree"; errormsg = "has an unfree license (‘${showLicense attrs.meta.license}’)"; }
+     else if hasBlacklistedLicense attrs then
+       { valid = false; reason = "blacklisted"; errormsg = "has a blacklisted license (‘${showLicense attrs.meta.license}’)"; }
++    else if hasLicense attrs && !(licenseCheckPredicate attrs) then
++      { valid = false; reason = "blacklisted"; errormsg = "failed licenseCheckPredicate (‘${showLicense attrs.meta.license}’)"; }
+     else if !allowBroken && attrs.meta.broken or false then
+       { valid = false; reason = "broken"; errormsg = "is marked as broken"; }
+     else if !allowUnsupportedSystem &&
