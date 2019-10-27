@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minio: 2019-02-26T19-51-46Z -> 2019-10-12T01-39-57Z
-Date: Sun, 27 Oct 2019 20:20:03 +0000
-Message-ID: <72024.c546730237@nixpkgs.nixlore.dev>
-In-Reply-To: <72024@nixpkgs.nixlore.dev>
-References: <72024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [19.09] firefox 70 (staging)
+Date: Sun, 27 Oct 2019 21:38:30 +0000
+Message-ID: <71714.c546737229@nixpkgs.nixlore.dev>
+In-Reply-To: <71714@nixpkgs.nixlore.dev>
+References: <71714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72024#issuecomment-546730237
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71714#issuecomment-546737229
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test minio
+Well then I guess we will mark firefox as insecure in 19.09? @FRidh @jtojnar
