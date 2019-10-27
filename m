@@ -1,33 +1,25 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minio: 2019-02-26T19-51-46Z -> 2019-10-12T01-39-57Z
-Date: Sun, 27 Oct 2019 22:24:29 +0000
-Message-ID: <72024.r307598331@nixpkgs.nixlore.dev>
-In-Reply-To: <72024@nixpkgs.nixlore.dev>
-References: <72024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pycurl: disable flakey memory tests
+Date: Sun, 27 Oct 2019 22:26:18 +0000
+Message-ID: <72039.c546741263@nixpkgs.nixlore.dev>
+In-Reply-To: <72039@nixpkgs.nixlore.dev>
+References: <72039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72024#pullrequestreview-307598331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72039#issuecomment-546741263
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`nix-review` passes on NixOS
-diff LGTM
-executable seems to work
-python packages look good
-
 ```
-[5 built (2 failed), 3 copied (6.0 MiB), 1.3 MiB DL]
-error: build of '/nix/store/slhz3s7zzvwblkv1jyhfpfwcy5324564-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/72024
-1 package failed to build:
-python37Packages.rl-coach
+https://github.com/NixOS/nixpkgs/pull/72039
+3 package are marked as broken and were skipped:
+fedpkg python27Packages.nixpart python27Packages.nixpart0
 
-3 package were build:
-minio python37Packages.minio python38Packages.minio
+4 package failed to build:
+python27Packages.thumbor python37Packages.patator python38Packages.nvchecker python38Packages.patator
+
+21 package were build:
+pyCA python27Packages.blivet python27Packages.koji python27Packages.osc python27Packages.pycurl python27Packages.pykickstart python27Packages.rpkg python27Packages.urlgrabber python37Packages.bugwarrior python37Packages.koji python37Packages.nvchecker python37Packages.osc python37Packages.pycurl python37Packages.urlgrabber python38Packages.bugwarrior python38Packages.koji python38Packages.osc python38Packages.pycurl python38Packages.urlgrabber system-config-printer udocker
 ```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
