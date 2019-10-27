@@ -1,15 +1,17 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libtiff: 4.0.10 -> 4.1.0
-Date: Sun, 27 Oct 2019 20:27:08 +0000
-Message-ID: <72092.c546730922@nixpkgs.nixlore.dev>
-In-Reply-To: <72092@nixpkgs.nixlore.dev>
-References: <72092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib: enable separate debug info
+Date: Sun, 27 Oct 2019 20:30:59 +0000
+Message-ID: <72097.r307592973@nixpkgs.nixlore.dev>
+In-Reply-To: <72097@nixpkgs.nixlore.dev>
+References: <72097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72092#issuecomment-546730922
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72097#pullrequestreview-307592973
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should probably go into staging for mass rebuild.
+Approved.
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
