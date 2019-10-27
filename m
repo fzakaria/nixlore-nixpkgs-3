@@ -1,23 +1,35 @@
-From: "graham33" <graham33@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add licenseCheckPredicate for arbitrary license checks
-Date: Sun, 27 Oct 2019 15:31:34 +0000
-Message-ID: <72079.rc339348896@nixpkgs.nixlore.dev>
-In-Reply-To: <72079.patch.2a60ff57d8c3@nixpkgs.nixlore.dev>
-References: <72079@nixpkgs.nixlore.dev> <72079.patch.2a60ff57d8c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] Staging next
+Date: Sun, 27 Oct 2019 15:33:36 +0000
+Message-ID: <72101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72079#discussion_r339348896
-X-GitHub-Login: graham33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72101
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-> @@ -230,6 +231,8 @@ let
->        { valid = false; reason = "unfree"; errormsg = "has an unfree license (‘${showLicense attrs.meta.license}’)"; }
->      else if hasBlacklistedLicense attrs then
->        { valid = false; reason = "blacklisted"; errormsg = "has a blacklisted license (‘${showLicense attrs.meta.license}’)"; }
-> +    else if hasLicense attrs && !(licenseCheckPredicate attrs) then
-> +      { valid = false; reason = "blacklisted"; errormsg = "failed licenseCheckPredicate (‘${showLicense attrs.meta.license}’)"; }
+###### Motivation for this change
 
-I decided to reuse the `"blacklisted"` reason string here because I wasn't sure if something else handles these strings elsewhere.  Alternatively we could have a new one like `"license-check-failed"` or something.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72101
+base-commit: 8dc21739057079bdd749537dccb1fa31205ff0ff
