@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.libselinux: init
-Date: Sun, 27 Oct 2019 02:09:27 +0000
-Message-ID: <71659.c546655168@nixpkgs.nixlore.dev>
-In-Reply-To: <71659@nixpkgs.nixlore.dev>
-References: <71659@nixpkgs.nixlore.dev>
+Subject: Re: facetimehd-firmware can't be built: url for osxupd10.11.5.dmg returns 404
+Date: Sun, 27 Oct 2019 03:04:11 +0000
+Message-ID: <71952.c546657319@nixpkgs.nixlore.dev>
+In-Reply-To: <71952@nixpkgs.nixlore.dev>
+References: <71952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71659#issuecomment-546655168
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71952#issuecomment-546657319
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The evaluation is broken without the second commit so we need to squash them.
+cc maintainers: @womfoo @grahamc
