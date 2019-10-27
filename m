@@ -1,36 +1,71 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] python: Keras: 2.3.0 -> 2.3.1
+Subject: [PATCH 2/2] wob: init at 0.2
 Date: Sun, 27 Oct 2019 15:33:45 +0000
-Message-ID: <72101.patch.bac72a7c4a3e@nixpkgs.nixlore.dev>
-In-Reply-To: <72101@nixpkgs.nixlore.dev>
-References: <72101@nixpkgs.nixlore.dev>
+Message-ID: <72102.patch.0856009ac179@nixpkgs.nixlore.dev>
+In-Reply-To: <72102@nixpkgs.nixlore.dev>
+References: <72102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72101/commits/bac72a7c4a3edf6d3142a91859d7b107b0117ae5
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72102/commits/0856009ac179753d727022b02ad5592374d10a58
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/keras/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/wob/default.nix | 32 ++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/tools/misc/wob/default.nix
 
-diff --git a/pkgs/development/python-modules/keras/default.nix b/pkgs/development/python-modules/keras/default.nix
-index a5b6cc6cda0b..0c1f6f35d549 100644
---- a/pkgs/development/python-modules/keras/default.nix
-+++ b/pkgs/development/python-modules/keras/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/tools/misc/wob/default.nix b/pkgs/tools/misc/wob/default.nix
+new file mode 100644
+index 000000000000..12e76be96582
+--- /dev/null
++++ b/pkgs/tools/misc/wob/default.nix
+@@ -0,0 +1,32 @@
++{ stdenv, fetchFromGitHub
++, meson, ninja, pkg-config, wayland # wayland-scanner
++, wayland-protocols
++}:
++
++stdenv.mkDerivation rec {
++  pname = "wob";
++  version = "0.2";
++
++  src = fetchFromGitHub {
++    owner = "francma";
++    repo = pname;
++    rev = version;
++    fetchSubmodules = true;
++    sha256 = "1jyia4166lp4cc8gmjmgcyz6prshhfjriam8w8mz2c5h77990fr9";
++  };
++
++  nativeBuildInputs = [ meson ninja pkg-config wayland ];
++  buildInputs = [ wayland-protocols ];
++
++  meta = with stdenv.lib; {
++    description = "A lightweight overlay bar for Wayland";
++    longDescription = ''
++      A lightweight overlay volume/backlight/progress/anything bar for Wayland,
++      inspired by xob.
++    '';
++    inherit (src.meta) homepage;
++    license = licenses.isc;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ primeos ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a21d56b65c65..49a579f785dd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2878,6 +2878,8 @@ in
  
- buildPythonPackage rec {
-   pname = "Keras";
--  version = "2.3.0";
-+  version = "2.3.1";
+   wl-clipboard = callPackage ../tools/misc/wl-clipboard { };
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0m5kj6jd1jkxv3npr2s6bczp5m592iryl9ysl5gbil0wszqyrmm0";
-+    sha256 = "321d43772006a25a1d58eea17401ef2a34d388b588c9f7646c34796151ebc8cc";
-   };
++  wob = callPackage ../tools/misc/wob { };
++
+   xob = callPackage ../tools/X11/xob { };
  
-   checkInputs = [
+   z-lua = callPackage ../tools/misc/z-lua { };
