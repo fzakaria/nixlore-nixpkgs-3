@@ -1,31 +1,20 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] update most packages I maintain
-Date: Sun, 27 Oct 2019 13:13:22 +0000
-Message-ID: <72020.rc339342121@nixpkgs.nixlore.dev>
-In-Reply-To: <72020.rc339311767@nixpkgs.nixlore.dev>
-References: <72020@nixpkgs.nixlore.dev> <72020.rc339311767@nixpkgs.nixlore.dev>
+Subject: Re: python2Packages.webtest fails to build
+Date: Sun, 27 Oct 2019 13:13:56 +0000
+Message-ID: <71824.c546693503@nixpkgs.nixlore.dev>
+In-Reply-To: <71824@nixpkgs.nixlore.dev>
+References: <71824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72020#discussion_r339342121
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71824#issuecomment-546693503
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/ps_mem/default.nix b/pkgs/tools/system/ps_mem/default.nix
-> @@ -1,16 +1,16 @@
-> [...]
->    name = "${pname}-${version}";
->  
->    src = fetchFromGitHub {
->      owner = "pixelb";
->      repo = pname;
-> -    rev = "v${version}";
-> -    sha256 = "0kcxlmfisbwf24p2k72njfyfp22fjr9p9zalg9b4w0yhnlzk24ph";
-> +    rev = "9f54e1aa3a87ec176ce8b71f02673e0d8293b344";
-
-You could also leave a comment such as
-```suggestion
-    # determined by pypi upload date
-    rev = "9f54e1aa3a87ec176ce8b71f02673e0d8293b344";
+AFter commit 4ba99e2361a193115453ea9a539bc2c9c9479aaf error build package virtinst
+`nix build -f ./default.nix virtinst`
+```
+error: webtest-2.0.32 not supported for interpreter python2.7
+(use '--show-trace' to show detailed location information)
 ```
