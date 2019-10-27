@@ -1,27 +1,37 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "d-xo" <d-xo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildbot: 2.4.1 -> 2.5.0
-Date: Sun, 27 Oct 2019 13:36:11 +0000
-Message-ID: <72059.rc339343161@nixpkgs.nixlore.dev>
-In-Reply-To: <72059.rc339329575@nixpkgs.nixlore.dev>
-References: <72059@nixpkgs.nixlore.dev> <72059.rc339329575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pytest4: deterministic bytecode
+Date: Sun, 27 Oct 2019 13:38:00 +0000
+Message-ID: <72091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72059#discussion_r339343161
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72091
+X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/buildbot/plugins.nix b/pkgs/development/python-modules/buildbot/plugins.nix
-> @@ -6,11 +6,13 @@
-> [...]
-> +      pname = "buildbot_www";
-> +      inherit version format;
-> +      python = "py3";
-> +      sha256 = "1wbkkv046h6yb0fnh39ypva4x809dphjwvzv43dpgpnshlya4aws";
->      };
->  
-> -    buildInputs = [ buildbot buildbot-pkg mock ];
-> +    format = "wheel";
+###### Motivation for this change
 
-The only way I can see to avoid a wheel is to patch the package's setuptools script.
+For reasons that are not clear to me, the pytest4 check phase produces a lot of non-deterministic bytecode files. This PR turns off bytecode generation during test execution and additionally disables a test that force enables bytecode generation.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @domenkozar @lovek323 @madjar @lsix
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72091
+base-commit: e59c610d58882a5bc36d37e8c8ef912407492447
