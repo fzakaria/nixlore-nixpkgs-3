@@ -1,15 +1,17 @@
-From: "juskrey" <juskrey@users.noreply.github.com>
+From: "PanAeon" <PanAeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nginx: if root is in Nix store, use path's hash as ETag
-Date: Mon, 16 Sep 2019 16:03:50 +0000
-Message-ID: <48337.c531844130@nixpkgs.nixlore.dev>
-In-Reply-To: <48337@nixpkgs.nixlore.dev>
-References: <48337@nixpkgs.nixlore.dev>
+Subject: Re: conkeror doesn't work
+Date: Sun, 27 Oct 2019 13:39:49 +0000
+Message-ID: <48285.c546695627@nixpkgs.nixlore.dev>
+In-Reply-To: <48285@nixpkgs.nixlore.dev>
+References: <48285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48337#issuecomment-531844130
-X-GitHub-Login: juskrey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48285#issuecomment-546695627
+X-GitHub-Login: PanAeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some browsers indeed show very strange caching behavior when both ETag and last-modified are present. At least Chrome seems to keep etag-ged file for a while when last-modified is old
+@livnev my pull request fixes the `conkeror`. It broke down because the `firefox-esr` package had moved to `firefox-68.1.0esr` but `conkeror` requires `esr-5.2`. 
+
+But according to [conkeror.og](http://conkeror.org/Alternatives) the browser is discontinued and `firefox-esr-5.2' is marked as unsecure so I would rather advocate for removing this package altogether.
