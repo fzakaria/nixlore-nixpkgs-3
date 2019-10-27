@@ -1,27 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "lejonet" <lejonet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [staging-next] pythonPackages fixes
-Date: Sun, 27 Oct 2019 15:51:51 +0000
-Message-ID: <72105.rc339349880@nixpkgs.nixlore.dev>
-In-Reply-To: <72105.patch.46bc6793e656@nixpkgs.nixlore.dev>
-References: <72105@nixpkgs.nixlore.dev> <72105.patch.46bc6793e656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/ceph: Rename old ceph test and add new multi-node test
+Date: Sun, 27 Oct 2019 15:53:02 +0000
+Message-ID: <72094.rc339349945@nixpkgs.nixlore.dev>
+In-Reply-To: <72094.rc339345517@nixpkgs.nixlore.dev>
+References: <72094@nixpkgs.nixlore.dev> <72094.rc339345517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72105#discussion_r339349880
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72094#discussion_r339349945
+X-GitHub-Login: lejonet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/datadog/default.nix b/pkgs/development/python-modules/datadog/default.nix
-> @@ -17,9 +15,12 @@ buildPythonPackage rec {
+> diff --git a/nixos/tests/ceph-multi-node.nix b/nixos/tests/ceph-multi-node.nix
+> @@ -0,0 +1,231 @@
 > [...]
->  
-> -  propagatedBuildInputs = [ decorator requests simplejson ];
-> +  propagatedBuildInputs = [ decorator requests simplejson pillow ];
->  
-> -  checkInputs = [ nose mock pillow ];
-> +  checkInputs = [ nose mock pytest ];
-> +  checkPhase = ''
-> +    pytest tests/unit
+> +      monHost = "192.168.1.1";
+> +    };
+> +  } // daemonConfig;
+> +
+> +  generateHost = { pkgs, cephConfig, networkConfig, ... }: {
+> +    virtualisation = {
+> +      memorySize = 1536;
+> +      emptyDiskImages = [ 20480 ];
 
-${python.interpreter}
+Yeah, I just tried it, and in totalt the entire test used ~1.5GB RAM at the most. So I guess we could tweak this to a lower allocation. 512MB per machine should be sufficient.
