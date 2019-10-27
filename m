@@ -1,42 +1,46 @@
-From: "Christian Kauhaus" <kc@flyingcircus.io>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openexr: patch CVE-2018-18444
-Date: Sun, 27 Oct 2019 17:23:28 +0000
-Message-ID: <72114.patch.f58ba3c14a04@nixpkgs.nixlore.dev>
-In-Reply-To: <72114@nixpkgs.nixlore.dev>
-References: <72114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [staging-next] pythonPackages fixes
+Date: Sun, 27 Oct 2019 17:30:11 +0000
+Message-ID: <72105.r307585173@nixpkgs.nixlore.dev>
+In-Reply-To: <72105@nixpkgs.nixlore.dev>
+References: <72105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72114/commits/f58ba3c14a042c608f40cd48c76c74b40e4088ac
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72105#pullrequestreview-307585173
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/openexr/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+Changes requested.
 
-diff --git a/pkgs/development/libraries/openexr/default.nix b/pkgs/development/libraries/openexr/default.nix
-index 9eef138c532e..7bd3985c12b2 100644
---- a/pkgs/development/libraries/openexr/default.nix
-+++ b/pkgs/development/libraries/openexr/default.nix
-@@ -1,4 +1,5 @@
--{ lib, stdenv, buildPackages, fetchurl, autoconf, automake, libtool, pkgconfig, zlib, ilmbase, }:
-+{ lib, stdenv, buildPackages, fetchurl, autoconf, automake, libtool, pkgconfig,
-+  zlib, ilmbase, fetchpatch }:
- 
- let
-   # Doesn't really do anything when not crosscompiling
-@@ -16,6 +17,12 @@ stdenv.mkDerivation rec {
- 
-   patches = [
-     ./bootstrap.patch
-+    (fetchpatch {
-+      name = "CVE-2018-18444.patch";
-+      url = "https://github.com/openexr/openexr/commit/1b0f1e5d7dcf2e9d6cbb4e005e803808b010b1e0.patch";
-+      sha256 = "0f5m4wdwqqg8wfg7azzsz5yfpdrvws314rd4sqfc74j1g6wrcnqj";
-+      stripLen = 1;
-+    })
-   ];
- 
-   outputs = [ "bin" "dev" "out" "doc" ];
+Pyro4 build fails with the following for me:
+``` python
+$ nix-shell -I nixpkgs=. -p python3Packages.Pyro4
+
+...
+...
+...
+
+=================================== FAILURES ===================================
+__________________________ TestSSL.testContextAndSock __________________________
+
+self = <PyroTests.test_socket.TestSSL testMethod=testContextAndSock>
+
+    def testContextAndSock(self):
+        cert_dir = "../../certs"
+        if not os.path.isdir(cert_dir):
+            cert_dir = "../certs"
+            if not os.path.isdir(cert_dir):
+>               self.fail("cannot locate test certs directory")
+E               AssertionError: cannot locate test certs directory
+
+tests/PyroTests/test_socket.py:568: AssertionError
+=============================== warnings summary ===============================
+tests/PyroTests/test_socket.py:375
+  /build/Pyro4-4.75/tests/PyroTests/test_socket.py:375: PytestCollectionWarning: cannot collect test class 'TestDaemon' because it has a __init__ constructor (from: tests/PyroTests/test_socket.py)
+    class TestDaemon(Daemon):
+
+-- Docs: https://docs.pytest.org/en/latest/warnings.html
+= 1 failed, 602 passed, 20 skipped, 6 deselected, 1 warnings in 77.65s (0:01:17) =
+```
