@@ -1,28 +1,36 @@
-From: "lejonet" <lejonet@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/ceph: Rename old ceph test and add new multi-node test
-Date: Sun, 27 Oct 2019 15:44:46 +0000
-Message-ID: <72094.rc339349543@nixpkgs.nixlore.dev>
-In-Reply-To: <72094.rc339345517@nixpkgs.nixlore.dev>
-References: <72094@nixpkgs.nixlore.dev> <72094.rc339345517@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [staging-next] pythonPackages fixes
+Date: Sun, 27 Oct 2019 15:45:20 +0000
+Message-ID: <72105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72094#discussion_r339349543
-X-GitHub-Login: lejonet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72105
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/ceph-multi-node.nix b/nixos/tests/ceph-multi-node.nix
-> @@ -0,0 +1,231 @@
-> [...]
-> +      monHost = "192.168.1.1";
-> +    };
-> +  } // daemonConfig;
-> +
-> +  generateHost = { pkgs, cephConfig, networkConfig, ... }: {
-> +    virtualisation = {
-> +      memorySize = 1536;
-> +      emptyDiskImages = [ 20480 ];
+###### Motivation for this change
+some package fixes
 
-I think its just a "up to" specification. The machines are allowed to use up to 1.5GB RAM, but that could probably be tweaked.
-I doubt the machines actually need more than 500-700 MB of RAM.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72105
+base-commit: d9c056e6fa7964ade08c2b1b71257f73bcc8c4c1
