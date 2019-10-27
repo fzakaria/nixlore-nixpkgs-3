@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] riot-{web,desktop}: 1.4.2 -> 1.5.0
-Date: Sun, 27 Oct 2019 22:36:39 +0000
-Message-ID: <71870.c546742097@nixpkgs.nixlore.dev>
-In-Reply-To: <71870@nixpkgs.nixlore.dev>
-References: <71870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rabbitmq-server: 3.7.18 -> 3.8.0
+Date: Sun, 27 Oct 2019 22:52:51 +0000
+Message-ID: <71873.merged.1572216771@nixpkgs.nixlore.dev>
+In-Reply-To: <71873@nixpkgs.nixlore.dev>
+References: <71873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71870#issuecomment-546742097
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71873
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported in 56356237de0f0c0b43bef625140cd73d3d439a0c 6908c4ae87622706aa491f6d8f8808506ce8e3e2
+Merged into master as 4641f957913f8a69b774111e0fc5c0cd30e5d26f.
