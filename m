@@ -1,36 +1,24 @@
-From: "netixx" <netixx@users.noreply.github.com>
+From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvswitch: better integration with systemd
-Date: Sun, 06 Oct 2019 13:05:53 +0000
-Message-ID: <53033.c538745388@nixpkgs.nixlore.dev>
-In-Reply-To: <53033@nixpkgs.nixlore.dev>
-References: <53033@nixpkgs.nixlore.dev>
+Subject: Re: solaar: permissions error
+Date: Sun, 27 Oct 2019 12:23:29 +0000
+Message-ID: <52651.c546689444@nixpkgs.nixlore.dev>
+In-Reply-To: <52651@nixpkgs.nixlore.dev>
+References: <52651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53033#issuecomment-538745388
-X-GitHub-Login: netixx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52651#issuecomment-546689444
+X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The following example creates a vswitch named `vswitch` with one internal (= system) interface named `test`, with vlan 100 encapsulation (like SVI 100 in a switch, with eth0 configured as trunk).
-
-The `test` interface can then be used as a regular interface in the system (works with `systemd` configuration mode, since scripted has problems on its own).
-
+The problem was solved on NixOS 19.09 by configuring
 ```nix
-networking.vswitches = {
-  vswitch = {
-    interfaces = [
-      {
-        name="eth0";
-      }
-      {
-        name="test";
-        vlan=100;
-        type="internal";
-      }
-    ];
-  };
-};
+{ # ...
+  hardware.logitech.enable = true;
+  hardware.logitech.enableGraphical = true; # for solaar to be included
+}
 ```
+thanks @ysndr.
 
-I this something that could help you ?
+This issue can either be closed or marked as a documentation issue IMO.
