@@ -1,168 +1,76 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] qt5.qtbase: fix for structured attrs
-Date: Sun, 27 Oct 2019 10:49:31 +0000
-Message-ID: <72074.patch.c9038c050fb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] fluid: temporary sourceRoot=. fix
+Date: Sun, 27 Oct 2019 10:49:32 +0000
+Message-ID: <72074.patch.cead21934972@nixpkgs.nixlore.dev>
 In-Reply-To: <72074@nixpkgs.nixlore.dev>
 References: <72074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074/commits/c9038c050fb305be64778d9b03c1c6fc57289dec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074/commits/cead2193497274381eb41bc63ab7ce9bf49c0b89
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/qt-5/hooks/move-qt-dev-tools.sh |  8 +++---
- .../libraries/qt-5/hooks/qmake-hook.sh        |  2 +-
- .../libraries/qt-5/hooks/qtbase-setup-hook.sh |  2 +-
- .../libraries/qt-5/hooks/wrap-qt-apps-hook.sh |  2 +-
- .../libraries/qt-5/modules/qtbase.nix         | 28 +++++++++----------
- 5 files changed, 21 insertions(+), 21 deletions(-)
+ pkgs/data/soundfonts/fluid/default.nix     |  1 +
+ pkgs/development/libraries/qt-3/builder.sh | 38 ----------------------
+ 2 files changed, 1 insertion(+), 38 deletions(-)
+ delete mode 100644 pkgs/development/libraries/qt-3/builder.sh
 
-diff --git a/pkgs/development/libraries/qt-5/hooks/move-qt-dev-tools.sh b/pkgs/development/libraries/qt-5/hooks/move-qt-dev-tools.sh
-index 85489c85105b..a8d653232a1b 100644
---- a/pkgs/development/libraries/qt-5/hooks/move-qt-dev-tools.sh
-+++ b/pkgs/development/libraries/qt-5/hooks/move-qt-dev-tools.sh
-@@ -10,14 +10,14 @@ updateToolPath() {
- }
+diff --git a/pkgs/data/soundfonts/fluid/default.nix b/pkgs/data/soundfonts/fluid/default.nix
+index 18c4160014f6..e2a47d88df83 100644
+--- a/pkgs/data/soundfonts/fluid/default.nix
++++ b/pkgs/data/soundfonts/fluid/default.nix
+@@ -9,6 +9,7 @@ stdenv.mkDerivation {
+   };
  
- moveQtDevTools() {
--    if [ -n "$devTools" ]; then
--        for tool in $devTools; do
-+    if [[ -n ${devTools[@]+"${devTools[@]}"} ]]; then
-+        for tool in "${devTools[@]}"; do
-             moveToOutput "$tool" "${!outputDev}"
-         done
+   sourceRoot = ".";
++  dontMakeSourcesWritable = true;
  
-         if [ -d "${!outputDev}/mkspecs" ]; then
-             find "${!outputDev}/mkspecs" -name '*.pr?' | while read pr_; do
--                for tool in $devTools; do
-+                for tool in "${devTools[@]}"; do
-                     updateToolPath "$tool" "$pr_"
-                 done
-             done
-@@ -25,7 +25,7 @@ moveQtDevTools() {
- 
-         if [ -d "${!outputDev}/lib/cmake" ]; then
-             find "${!outputDev}/lib/cmake" -name '*.cmake' | while read cmake; do
--                for tool in $devTools; do
-+                for tool in "${devTools[@]}"; do
-                     updateToolPath "$tool" "$cmake"
-                 done
-             done
-diff --git a/pkgs/development/libraries/qt-5/hooks/qmake-hook.sh b/pkgs/development/libraries/qt-5/hooks/qmake-hook.sh
-index 7f6ddb76ad57..069b1244883d 100644
---- a/pkgs/development/libraries/qt-5/hooks/qmake-hook.sh
-+++ b/pkgs/development/libraries/qt-5/hooks/qmake-hook.sh
-@@ -1,6 +1,6 @@
- . @fix_qmake_libtool@
- 
--qmakeFlags=( ${qmakeFlags-} )
-+qmakeFlags=${qmakeFlags[@]+"${qmakeFlags[@]}"}
- 
- qmakePrePhase() {
-     qmakeFlags=( \
-diff --git a/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh b/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh
-index 9f2a9f06f1ab..4e67e77394f9 100644
---- a/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh
-+++ b/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh
-@@ -37,7 +37,7 @@ envBuildHostHooks+=(qmakePathHook)
- qtEnvHostTargetHook() {
-     if providesQtRuntime "$1" && [ "z${!outputBin}" != "z${!outputDev}" ]
-     then
--        propagatedBuildInputs+=" $1"
-+        propagatedBuildInputs+=("$1")
-     fi
- }
- envHostTargetHooks+=(qtEnvHostTargetHook)
-diff --git a/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh b/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh
-index 7356c8ee3560..addb4f2bea48 100644
---- a/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh
-+++ b/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh
-@@ -1,5 +1,5 @@
- # Inherit arguments given in mkDerivation
--qtWrapperArgs=( ${qtWrapperArgs-} )
-+qtWrapperArgs=(${qtWrapperArgs[@]+"${qtWrapperArgs[@]}"})
- 
- qtHostPathSeen=()
- 
-diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
-index d5c0340f8be7..c131f21cd8b2 100644
---- a/pkgs/development/libraries/qt-5/modules/qtbase.nix
-+++ b/pkgs/development/libraries/qt-5/modules/qtbase.nix
-@@ -210,14 +210,14 @@ stdenv.mkDerivation {
-   # PostgreSQL autodetection fails sporadically because Qt omits the "-lpq" flag
-   # if dependency paths contain the string "pq", which can occur in the hash.
-   # To prevent these failures, we need to override PostgreSQL detection.
--  PSQL_LIBS = lib.optionalString (postgresql != null) "-L${postgresql.lib}/lib -lpq";
-+  env.PSQL_LIBS = lib.optionalString (postgresql != null) "-L${postgresql.lib}/lib -lpq";
- 
-   # TODO Remove obsolete and useless flags once the build will be totally mastered
-   configureFlags =
-     [
--      "-plugindir $(out)/$(qtPluginPrefix)"
--      "-qmldir $(out)/$(qtQmlPrefix)"
--      "-docdir $(out)/$(qtDocPrefix)"
-+      "-plugindir" "$(out)/$(qtPluginPrefix)"
-+      "-qmldir" "$(out)/$(qtQmlPrefix)"
-+      "-docdir" "$(out)/$(qtDocPrefix)"
- 
-       "-verbose"
-       "-confirm-license"
-@@ -233,7 +233,7 @@ stdenv.mkDerivation {
- 
-       "-gui"
-       "-widgets"
--      "-opengl desktop"
-+      "-opengl" "desktop"
-       "-icu"
-       "-L" "${icu.out}/lib"
-       "-I" "${icu.dev}/include"
-@@ -286,13 +286,13 @@ stdenv.mkDerivation {
-       "-L" "${openssl.out}/lib"
-       "-I" "${openssl.dev}/include"
-       "-system-sqlite"
--      ''-${if libmysqlclient != null then "plugin" else "no"}-sql-mysql''
--      ''-${if postgresql != null then "plugin" else "no"}-sql-psql''
-+      "-${if libmysqlclient != null then "plugin" else "no"}-sql-mysql"
-+      "-${if postgresql != null then "plugin" else "no"}-sql-psql"
- 
--      "-make libs"
--      "-make tools"
--      ''-${lib.optionalString (!buildExamples) "no"}make examples''
--      ''-${lib.optionalString (!buildTests) "no"}make tests''
-+      "-make" "libs"
-+      "-make" "tools"
-+      "-${lib.optionalString (!buildExamples) "no"}make" "examples"
-+      "-${lib.optionalString (!buildTests) "no"}make" "tests"
-       "-v"
-     ]
- 
-@@ -300,7 +300,7 @@ stdenv.mkDerivation {
-       if stdenv.isDarwin
-       then
-         [
--          "-platform macx-clang"
-+          "-platform" "macx-clang"
-           "-no-fontconfig"
-           "-qt-freetype"
-           "-qt-libpng"
-@@ -312,7 +312,7 @@ stdenv.mkDerivation {
- 
-           "-system-xcb"
-           "-xcb"
--          "-qpa xcb"
-+          "-qpa" "xcb"
-           "-L" "${libX11.out}/lib"
-           "-I" "${libX11.out}/include"
-           "-L" "${libXext.out}/lib"
-@@ -322,7 +322,7 @@ stdenv.mkDerivation {
- 
-           "-libinput"
- 
--          ''-${lib.optionalString (cups == null) "no-"}cups''
-+          "-${lib.optionalString (cups == null) "no-"}cups"
-           "-dbus-linked"
-           "-glib"
-           "-system-libjpeg"
+   installPhase = ''
+     install -Dm644 "FluidR3 GM2-2.SF2" $out/share/soundfonts/FluidR3_GM2-2.sf2
+diff --git a/pkgs/development/libraries/qt-3/builder.sh b/pkgs/development/libraries/qt-3/builder.sh
+deleted file mode 100644
+index 460ae17766af..000000000000
+--- a/pkgs/development/libraries/qt-3/builder.sh
++++ /dev/null
+@@ -1,38 +0,0 @@
+-source $stdenv/setup
+-
+-
+-preConfigure() {
+-
+-    # Patch some of the configure files a bit to get of global paths.
+-    # (Buildings using stuff in those paths will fail anyway, but it
+-    # will cause ./configure misdetections).
+-    for i in config.tests/unix/checkavail config.tests/*/*.test mkspecs/*/qmake.conf; do
+-        echo "patching $i..."
+-        substituteInPlace "$i" \
+-            --replace " /lib" " /FOO" \
+-            --replace "/usr" "/FOO"
+-    done
+-}
+-
+-
+-# !!! TODO: -system-libmng
+-configureFlags="-prefix $out $configureFlags"
+-dontAddPrefix=1
+-
+-configureScript=configureScript
+-configureScript() {
+-    echo yes | ./configure $configureFlags
+-    export LD_LIBRARY_PATH=$(pwd)/lib
+-}
+-
+-
+-postInstall() {
+-    # Qt's `make install' is broken; it copies ./bin/qmake, which
+-    # is a symlink to ./qmake/qmake.  So we end up with a dangling
+-    # symlink.
+-    rm $out/bin/qmake
+-    cp -p qmake/qmake $out/bin
+-}
+-
+-
+-genericBuild
