@@ -1,15 +1,15 @@
-From: "ivanovsaleksejs" <ivanovsaleksejs@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bluetooth fails to connect after resume
-Date: Thu, 17 Oct 2019 11:28:03 +0000
-Message-ID: <41912.closed.1571311683@nixpkgs.nixlore.dev>
-In-Reply-To: <41912@nixpkgs.nixlore.dev>
-References: <41912@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 43 (master)
+Date: Sun, 27 Oct 2019 10:32:50 +0000
+Message-ID: <41748.c546681629@nixpkgs.nixlore.dev>
+In-Reply-To: <41748@nixpkgs.nixlore.dev>
+References: <41748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41912
-X-GitHub-Login: ivanovsaleksejs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41748#issuecomment-546681629
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+binutils-2.30 is not used anymore
