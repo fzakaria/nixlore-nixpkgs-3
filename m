@@ -1,92 +1,98 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] treewide: structured-attrs eval fixes
-Date: Sun, 27 Oct 2019 10:49:45 +0000
-Message-ID: <72074.patch.ff5baf8c0082@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] stdenv: properly fix sourceRoot=.
+Date: Sun, 27 Oct 2019 10:49:46 +0000
+Message-ID: <72074.patch.5a4fb8d501bf@nixpkgs.nixlore.dev>
 In-Reply-To: <72074@nixpkgs.nixlore.dev>
 References: <72074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074/commits/ff5baf8c0082370b04e5189c25b548e21dcd80ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074/commits/5a4fb8d501bfe53713407e5e594236cbf33c5697
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/guile/2.0.nix    |  2 +-
- pkgs/development/libraries/gettext/default.nix |  2 +-
- pkgs/tools/graphics/optipng/default.nix        | 10 ++++------
- pkgs/tools/networking/iftop/default.nix        |  2 +-
- 4 files changed, 7 insertions(+), 9 deletions(-)
+ pkgs/applications/science/logic/spass/default.nix      |  1 -
+ pkgs/data/misc/tzdata/default.nix                      |  1 -
+ pkgs/data/soundfonts/fluid/default.nix                 |  1 -
+ .../python-modules/bootstrapped-pip/default.nix        |  1 -
+ pkgs/stdenv/generic/setup.sh                           | 10 ++++++++++
+ 5 files changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/interpreters/guile/2.0.nix b/pkgs/development/interpreters/guile/2.0.nix
-index af71d5cc80d7..e9614e0a546f 100644
---- a/pkgs/development/interpreters/guile/2.0.nix
-+++ b/pkgs/development/interpreters/guile/2.0.nix
-@@ -59,7 +59,7 @@
-   # "libgcc_s.so.1 must be installed for pthread_cancel to work".
+diff --git a/pkgs/applications/science/logic/spass/default.nix b/pkgs/applications/science/logic/spass/default.nix
+index d9ec4a5335a4..ece6f0b9f6a8 100644
+--- a/pkgs/applications/science/logic/spass/default.nix
++++ b/pkgs/applications/science/logic/spass/default.nix
+@@ -18,7 +18,6 @@ stdenv.mkDerivation {
+   };
  
-   # don't have "libgcc_s.so.1" on darwin
--  LDFLAGS = stdenv.lib.optionalString (!stdenv.isDarwin) "-lgcc_s";
-+  env.LDFLAGS = stdenv.lib.optionalString (!stdenv.isDarwin) "-lgcc_s";
+   sourceRoot = ".";
+-  dontMakeSourcesWritable = true;
  
-   configureFlags = [ "--with-libreadline-prefix" ]
-     ++ stdenv.lib.optionals stdenv.isSunOS [
-diff --git a/pkgs/development/libraries/gettext/default.nix b/pkgs/development/libraries/gettext/default.nix
-index c28afa174181..bc44785d3240 100644
---- a/pkgs/development/libraries/gettext/default.nix
-+++ b/pkgs/development/libraries/gettext/default.nix
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ bison flex ];
  
-   hardeningDisable = [ "format" ];
+diff --git a/pkgs/data/misc/tzdata/default.nix b/pkgs/data/misc/tzdata/default.nix
+index 51c5fab9a78b..7f07ea0ce808 100644
+--- a/pkgs/data/misc/tzdata/default.nix
++++ b/pkgs/data/misc/tzdata/default.nix
+@@ -16,7 +16,6 @@ stdenv.mkDerivation rec {
+     ];
  
--  LDFLAGS = if stdenv.isSunOS then "-lm -lmd -lmp -luutil -lnvpair -lnsl -lidmap -lavl -lsec" else "";
-+  env.LDFLAGS = lib.optionalString stdenv.isSunOS "-lm -lmd -lmp -luutil -lnvpair -lnsl -lidmap -lavl -lsec";
+   sourceRoot = ".";
+-  dontMakeSourcesWritable = true;
  
-   configureFlags = [
-      "--disable-csharp" "--with-xz"
-diff --git a/pkgs/tools/graphics/optipng/default.nix b/pkgs/tools/graphics/optipng/default.nix
-index bc849b21117f..9b323750bcd8 100644
---- a/pkgs/tools/graphics/optipng/default.nix
-+++ b/pkgs/tools/graphics/optipng/default.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "bin" "man" "dev" ];
+   propagatedBuildOutputs = [];
+diff --git a/pkgs/data/soundfonts/fluid/default.nix b/pkgs/data/soundfonts/fluid/default.nix
+index e2a47d88df83..18c4160014f6 100644
+--- a/pkgs/data/soundfonts/fluid/default.nix
++++ b/pkgs/data/soundfonts/fluid/default.nix
+@@ -9,7 +9,6 @@ stdenv.mkDerivation {
+   };
  
-   buildInputs = [ libpng ];
+   sourceRoot = ".";
+-  dontMakeSourcesWritable = true;
  
--  LDFLAGS = optional static "-static";
-+  env.LDFLAGS = optionalString static "-static";
-   # Workaround for crash in cexcept.h. See
-   # https://github.com/NixOS/nixpkgs/issues/28106
-   preConfigure = ''
-@@ -25,15 +25,13 @@ stdenv.mkDerivation rec {
-   configureFlags = [
-     "--with-system-zlib"
-     "--with-system-libpng"
--  ] ++ stdenv.lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
--    #"-prefix=$out"
-   ];
+   installPhase = ''
+     install -Dm644 "FluidR3 GM2-2.SF2" $out/share/soundfonts/FluidR3_GM2-2.sf2
+diff --git a/pkgs/development/python-modules/bootstrapped-pip/default.nix b/pkgs/development/python-modules/bootstrapped-pip/default.nix
+index a9d4b399c627..23f40526637e 100644
+--- a/pkgs/development/python-modules/bootstrapped-pip/default.nix
++++ b/pkgs/development/python-modules/bootstrapped-pip/default.nix
+@@ -11,7 +11,6 @@ stdenv.mkDerivation rec {
  
--  postInstall = if stdenv.hostPlatform != stdenv.buildPlatform && stdenv.hostPlatform.isWindows then ''
-+  postInstall = optionalString (stdenv.hostPlatform != stdenv.buildPlatform && stdenv.hostPlatform.isWindows) ''
-     mv "$out"/bin/optipng{,.exe}
--  '' else null;
-+  '';
+   srcs = [ wheel.src pip.src setuptools.src ];
+   sourceRoot = ".";
+-  dontMakeSourcesWritable = true;
  
--  meta = with stdenv.lib; {
-+  meta = {
-     homepage = http://optipng.sourceforge.net/;
-     description = "A PNG optimizer";
-     license = licenses.zlib;
-diff --git a/pkgs/tools/networking/iftop/default.nix b/pkgs/tools/networking/iftop/default.nix
-index bc6f657f3781..747bb8e1f70e 100644
---- a/pkgs/tools/networking/iftop/default.nix
-+++ b/pkgs/tools/networking/iftop/default.nix
-@@ -10,7 +10,7 @@ stdenv.mkDerivation {
+   dontUseSetuptoolsBuild = true;
+   dontUsePipInstall = true;
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index e21698c2971e..703e48a42814 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -862,6 +862,11 @@ unpackPhase() {
+         fi
+     done
  
-   # Explicitly link against libgcc_s, to work around the infamous
-   # "libgcc_s.so.1 must be installed for pthread_cancel to work".
--  LDFLAGS = stdenv.lib.optionalString stdenv.isLinux "-lgcc_s";
-+  env.LDFLAGS = stdenv.lib.optionalString stdenv.isLinux "-lgcc_s";
++    if [ "$sourceRoot" == "." ]; then
++      mkdir source
++      cd source
++    fi
++
+     # Unpack all source archives.
+     for i in "${srcs[@]}"; do
+         unpackFile "$i"
+@@ -897,6 +902,11 @@ unpackPhase() {
+         exit 1
+     fi
  
-   preConfigure = ''
-     cp ${automake}/share/automake*/config.{sub,guess} config
++    if [ "$sourceRoot" == "." ]; then
++      cd ..
++      sourceRoot=source
++    fi
++
+     echo "source root is $sourceRoot"
+ 
+     # By default, add write permission to the sources.  This is often
