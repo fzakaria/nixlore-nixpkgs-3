@@ -1,15 +1,17 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 75: libtiff-4.0.10: 1 advisory
-Date: Sun, 27 Oct 2019 13:36:40 +0000
-Message-ID: <68570.c546695339@nixpkgs.nixlore.dev>
-In-Reply-To: <68570@nixpkgs.nixlore.dev>
-References: <68570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/boot: Make sure interfaces are renamed in stage-1
+Date: Sun, 27 Oct 2019 13:41:43 +0000
+Message-ID: <68953.c546695795@nixpkgs.nixlore.dev>
+In-Reply-To: <68953@nixpkgs.nixlore.dev>
+References: <68953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68570#issuecomment-546695339
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68953#issuecomment-546695795
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patched since 19.03: https://github.com/NixOS/nixpkgs-channels/blob/nixos-19.03/pkgs/development/libraries/libtiff/default.nix#L27
+@fpletz ping?
+
+Would love to see this fixed for 20.03.
