@@ -1,35 +1,40 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "Marek Mahut" <marek.mahut@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nvidia-texture-tools: 2.1.0 -> unstable-2019-10-27
-Date: Sun, 27 Oct 2019 13:11:32 +0000
-Message-ID: <72086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nvidia-texture-tools: 2.1.0 -> unstable-2019-10-27
+Date: Sun, 27 Oct 2019 13:11:33 +0000
+Message-ID: <72086.patch.b0e5aac8ee2e@nixpkgs.nixlore.dev>
+In-Reply-To: <72086@nixpkgs.nixlore.dev>
+References: <72086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72086/commits/b0e5aac8ee2eaf1085449435007ff9c435ba5be1
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updating to latest unstable that fixes build on darwin, but sadly is still failing on aarch64. Reported to upsteam as noted in the previous pull request.
-
-Closes #41109.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Moving to unsable as the latest release is broken on darwin, closes #41109.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72086
-base-commit: e59c610d58882a5bc36d37e8c8ef912407492447
+ pkgs/development/libraries/nvidia-texture-tools/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/nvidia-texture-tools/default.nix b/pkgs/development/libraries/nvidia-texture-tools/default.nix
+index 73b5e3fe772e..44033e10012c 100644
+--- a/pkgs/development/libraries/nvidia-texture-tools/default.nix
++++ b/pkgs/development/libraries/nvidia-texture-tools/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "nvidia-texture-tools";
+-  version = "2.1.0";
++  version = "unstable-2019-10-27";
+ 
+   src = fetchFromGitHub {
+     owner = "castano";
+     repo = "nvidia-texture-tools";
+-    rev = version;
+-    sha256 = "0p8ja0k323nkgm07z0qlslg6743vimy9rf3wad2968az0vwzjjyx";
++    rev = "a131e4c6b0b7c9c73ccc3c9e6f1c7e165be86bcc";
++    sha256 = "1qzyr3ib5dpxyq1y33lq02qv4cww075sm9bm4f651d34q5x38sk3";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
