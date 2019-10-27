@@ -1,156 +1,122 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] taskjuggler: remove unreferenced files
-Date: Sun, 27 Oct 2019 10:49:33 +0000
-Message-ID: <72074.patch.8b8568804d26@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] lprof: remove ancient, dead package
+Date: Sun, 27 Oct 2019 10:49:34 +0000
+Message-ID: <72074.patch.35e4ad64fd94@nixpkgs.nixlore.dev>
 In-Reply-To: <72074@nixpkgs.nixlore.dev>
 References: <72074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074/commits/8b8568804d26d3f671b66455301aae471f7ea562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074/commits/35e4ad64fd94c16ab219a4ffab483816efff7f23
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+last reference to qt3
 ---
- .../misc/taskjuggler/2.x/default.nix          | 75 -------------------
- .../misc/taskjuggler/2.x/timezone-glibc.patch | 48 ------------
- 2 files changed, 123 deletions(-)
- delete mode 100644 pkgs/applications/misc/taskjuggler/2.x/default.nix
- delete mode 100644 pkgs/applications/misc/taskjuggler/2.x/timezone-glibc.patch
+ pkgs/tools/graphics/lprof/default.nix         | 37 -------------------
+ .../graphics/lprof/keep-environment.patch     | 16 --------
+ pkgs/tools/graphics/lprof/lcms-1.17.patch     | 13 -------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 4 files changed, 68 deletions(-)
+ delete mode 100644 pkgs/tools/graphics/lprof/default.nix
+ delete mode 100644 pkgs/tools/graphics/lprof/keep-environment.patch
+ delete mode 100644 pkgs/tools/graphics/lprof/lcms-1.17.patch
 
-diff --git a/pkgs/applications/misc/taskjuggler/2.x/default.nix b/pkgs/applications/misc/taskjuggler/2.x/default.nix
+diff --git a/pkgs/tools/graphics/lprof/default.nix b/pkgs/tools/graphics/lprof/default.nix
 deleted file mode 100644
-index a0dc7b7c71e3..000000000000
---- a/pkgs/applications/misc/taskjuggler/2.x/default.nix
+index 42ccc4d5022e..000000000000
+--- a/pkgs/tools/graphics/lprof/default.nix
 +++ /dev/null
-@@ -1,75 +0,0 @@
--{stdenv, fetchurl,
--zlib, libpng, libjpeg, perl, expat, qt3,
--libX11, libXext, libSM, libICE,
--}:
+@@ -1,37 +0,0 @@
+-{ stdenv, fetchurl, sconsPackages, qt3, lcms1, libtiff, vigra }:
 -
--stdenv.mkDerivation rec {
--  name = "taskjuggler-2.4.3";
--  src = fetchurl {
--    url = "http://www.taskjuggler.org/download/${name}.tar.bz2";
--    sha256 = "14gkxa2vwfih5z7fffbavps7m44z5bq950qndigw2icam5ks83jl";
--  };
+-/*  how to calibrate your monitor:
+-    Eg see https://wiki.archlinux.org/index.php/ICC_Profiles#Loading_ICC_Profiles
+-*/
+-stdenv.mkDerivation {
+-  name = "lprof-1.11.4.1";
+-  nativeBuildInputs = [ sconsPackages.scons_3_0_1 ];
+-  buildInputs = [ qt3 lcms1 libtiff vigra ];
 -
--  buildInputs =
--    [zlib libpng libX11 libXext libSM libICE perl expat libjpeg]
--    ;
--
--  patches = [ ./timezone-glibc.patch ];
+-  hardeningDisable = [ "format" ];
 -
 -  preConfigure = ''
--    for i in $(grep -R "/bin/bash" .  | sed 's/:.*//'); do
--      substituteInPlace $i --replace /bin/bash $(type -Pp bash)
--    done
--    for i in $(grep -R "/usr/bin/perl" .  | sed 's/:.*//'); do
--      substituteInPlace $i --replace /usr/bin/perl ${perl}/bin/perl
--    done
--
--    # Fix install
--    for i in docs/en/Makefile.in Examples/BigProject/Common/Makefile.in Examples/BigProject/Makefile.in Examples/BigProject/Project1/Makefile.in Examples/BigProject/Project2/Makefile.in Examples/FirstProject/Makefile.in Examples/ShiftSchedule/Makefile.in; do
--      # Do not use variable substitution because there is some text after the last '@'
--      substituteInPlace $i --replace 'docprefix = @PACKAGES_DIR@' 'docprefix = $(docdir)/'
--    done
--
--    # Comment because the ical export need the KDE support.
--    for i in Examples/FirstProject/AccountingSoftware.tjp; do
--      substituteInPlace $i --replace "icalreport" "# icalreport"
--    done
--
--    for i in TestSuite/testdir TestSuite/createrefs \
--      TestSuite/Scheduler/Correct/Expression.sh; do
--      substituteInPlace $i --replace '/bin/rm' 'rm'
--    done
--
--    # Some tests require writing at $HOME
--    HOME=$TMPDIR
+-    export QTDIR=${qt3}
+-    export qt_directory=${qt3}
 -  '';
 -
--  configureFlags = [
--    "--without-arts" "--disable-docs"
--    "--x-includes=${libX11.dev}/include"
--    "--x-libraries=${libX11.out}/lib"
--    "--with-qt-dir=${qt3}"
--  ];
+-  src = fetchurl {
+-    url = mirror://sourceforge/lprof/lprof/lprof-1.11.4/lprof-1.11.4.1.tar.gz;
+-    sha256 = "0q8x24fm5yyvm151xrl3l03p7hvvciqnkbviprfnvlr0lyg9wsrn";
+-  };
 -
--  preInstall = ''
--    mkdir -p $out/share/emacs/site-lisp/
--    cp Contrib/emacs/taskjug.el $out/share/emacs/site-lisp/
+-  sconsFlags = "SYSLIBS=1";
+-  preBuild = ''
+-    export CXX=g++
 -  '';
+-  prefixKey = "PREFIX=";
 -
--  # kde_locale is not defined when installing without kde.
--  installFlags = [ "kde_locale=\${out}/share/locale" ];
+-  patches = [ ./lcms-1.17.patch  ./keep-environment.patch ];
 -
 -  meta = {
--    homepage = http://www.taskjuggler.org;
+-    description = "Little CMS ICC profile construction set";
+-    homepage = https://sourceforge.net/projects/lprof;
 -    license = stdenv.lib.licenses.gpl2;
--    description = "Project management tool";
--    longDescription = ''
--      TaskJuggler is a modern and powerful, Open Source project management
--      tool. Its new approach to project planing and tracking is more
--      flexible and superior to the commonly used Gantt chart editing
--      tools. It has already been successfully used in many projects and
--      scales easily to projects with hundreds of resources and thousands of
--      tasks.
--    '';
+-    platforms = stdenv.lib.platforms.linux;
 -  };
 -}
-diff --git a/pkgs/applications/misc/taskjuggler/2.x/timezone-glibc.patch b/pkgs/applications/misc/taskjuggler/2.x/timezone-glibc.patch
+diff --git a/pkgs/tools/graphics/lprof/keep-environment.patch b/pkgs/tools/graphics/lprof/keep-environment.patch
 deleted file mode 100644
-index f599e8a1730c..000000000000
---- a/pkgs/applications/misc/taskjuggler/2.x/timezone-glibc.patch
+index 4dcb5b0448dd..000000000000
+--- a/pkgs/tools/graphics/lprof/keep-environment.patch
 +++ /dev/null
-@@ -1,48 +0,0 @@
--From the discussion in http://groups.google.com/group/taskjuggler-users/browse_thread/thread/f65a3efd4dcae2fc/a44c711a9d28ebee?show_docid=a44c711a9d28ebee
--
--From: Chris Schlaeger <cs@kde.org>
--Date: Sat, 27 Feb 2010 06:33:35 +0000 (+0100)
--Subject: Try to fix time zone check for glibc 2.11.
--X-Git-Url: http://www.taskjuggler.org/cgi-bin/gitweb.cgi?p=taskjuggler.git;a=commitdiff_plain;h=2382ed54f90c3c899badb3f56aaa2b3b5dba361e;hp=c666c5068312fec7db75e17d1c567d94127d1dda
--
--Try to fix time zone check for glibc 2.11.
--
--Reported-by: Lee <pFQh8RQn4fqB@dyweni.com>
-----
--
--diff --git a/taskjuggler/Utility.cpp b/taskjuggler/Utility.cpp
--index 5e2bf21..9b7fce2 100644
----- a/taskjuggler/Utility.cpp
--+++ b/taskjuggler/Utility.cpp
--@@ -206,16 +206,28 @@ setTimezone(const char* tZone)
+@@ -1,16 +0,0 @@
+---- lprof-1.11.4.1.org/SConstruct	2006-06-06 02:11:32.000000000 +0100
+-+++ lprof-1.11.4.1/SConstruct	2017-08-29 12:56:13.425654683 +0100
+-@@ -22,12 +22,7 @@
+- # opts.Add(BoolOption('qt-mt-lib', 'Flag used to set QT library to either qt-mt or qt. Value of 1 = qt-mt, 0 = qt.', 'yes'))
 - 
--     /* To validate the tZone value we call tzset(). It will convert the zone
--      * into a three-letter acronym in case the tZone value is good. If not, it
---     * will just copy the wrong value to tzname[0] (glibc < 2.5) or fall back
---     * to UTC. */
--+     * will
--+     * - copy the wrong value to tzname[0] (glibc < 2.5)
--+     * - or fall back to UTC (glibc >= 2.5 && < 2.11)
--+     * - copy the part before the '/' to tzname[0] (glibc >= 2.11).
--+     */
--     tzset();
--+    char* region = new(char[strlen(tZone) + 1]);
--+    region[0] = 0;
--+    if (strchr(tZone, '/'))
--+    {
--+        strcpy(region, tZone);
--+        *strchr(region, '/') = 0;
--+    }
--     if (timezone2tz(tZone) == 0 &&
---        (strcmp(tzname[0], tZone) == 0 ||
--+        (strcmp(tzname[0], tZone) == 0 || strcmp(tzname[0], region) == 0 ||
--          (strcmp(tZone, "UTC") != 0 && strcmp(tzname[0], "UTC") == 0)))
--     {
--         UtilityError = QString(i18n("Illegal timezone '%1'")).arg(tZone);
--+        delete region;
--         return false;
--     }
--+    delete region;
+- # setup base environemnt 
+--env = Environment(
+--    ENV = {
+--      'PATH' : os.environ[ 'PATH' ],
+--      'HOME' : os.environ[ 'HOME' ], # required for distcc
+--      'LDFLAGS' : ''
+--    }, options = opts)
+-+env = Environment(ENV = os.environ, options = opts)
 - 
--     if (!LtHashTab)
--         return true;
+- opts.Update(env)
+- opts.Save('lprof.conf', env) # Save, so user doesn't have to 
+diff --git a/pkgs/tools/graphics/lprof/lcms-1.17.patch b/pkgs/tools/graphics/lprof/lcms-1.17.patch
+deleted file mode 100644
+index a88471e143fd..000000000000
+--- a/pkgs/tools/graphics/lprof/lcms-1.17.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+---- a/src/liblprof/lcmsprf.h	2007-08-31 15:36:20.000000000 -0700
+-+++ b/src/liblprof/lcmsprf.h	2007-08-31 15:37:39.000000000 -0700
+-@@ -67,6 +67,9 @@
+- #define mmax(a,b) ((a) > (b)?(a):(b))
+- #endif
+- 
+-+#if LCMS_VERSION > 116
+-+typedef int BOOL;
+-+#endif
+- 
+- /* Misc operations ------------------------------------------------------------------------ */
+- 
+-
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 59697e22838d..6dcf57885b44 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3401,8 +3401,6 @@ in
+ 
+   lp_solve = callPackage ../applications/science/math/lp_solve { };
+ 
+-  lprof = callPackage ../tools/graphics/lprof { };
+-
+   fastlane = callPackage ../tools/admin/fastlane { };
+ 
+   fatresize = callPackage ../tools/filesystems/fatresize {};
