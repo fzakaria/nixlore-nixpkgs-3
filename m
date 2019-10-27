@@ -1,19 +1,15 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Amazon Images for Aarch64
-Date: Fri, 25 Oct 2019 14:56:58 +0000
-Message-ID: <62042.c546388152@nixpkgs.nixlore.dev>
-In-Reply-To: <62042@nixpkgs.nixlore.dev>
-References: <62042@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: Scribes
+Date: Sun, 27 Oct 2019 05:40:32 +0000
+Message-ID: <61638.c546663862@nixpkgs.nixlore.dev>
+In-Reply-To: <61638@nixpkgs.nixlore.dev>
+References: <61638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62042#issuecomment-546388152
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61638#issuecomment-546663862
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, ok, apparently EFI is specifically for aarch64, and one has to pass `--architecture arm64` to `import-image`, however there is probably something wrong on their end:
-
-```
-An error occurred (InvalidParameter) when calling the ImportImage operation: Parameter architecture=arm64 has an invalid format.
-```
+Since this software is no longer maintained I'm going to close this issue for now.
