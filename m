@@ -1,28 +1,20 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.python-nomad: init at 1.1.0
-Date: Sun, 27 Oct 2019 18:33:38 +0000
-Message-ID: <72071.r307587832@nixpkgs.nixlore.dev>
-In-Reply-To: <72071@nixpkgs.nixlore.dev>
-References: <72071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [staging-next] pythonPackages fixes
+Date: Sun, 27 Oct 2019 18:33:59 +0000
+Message-ID: <72105.c546721322@nixpkgs.nixlore.dev>
+In-Reply-To: <72105@nixpkgs.nixlore.dev>
+References: <72105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72071#pullrequestreview-307587832
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72105#issuecomment-546721322
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`nix-review` passes on NixOS
-diff LGTM
-repo seems active enough
+@jonringer no:
 
 ```
-[5 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/72071
-3 package were build:
-python27Packages.python-nomad python37Packages.python-nomad python38Packages.python-nomad
+$ nix-info 
+system: "x86_64-linux", multi-user?: yes, version: nix-env (Nix) 2.3.1, channels(user): "", channels(root): "nixos-20.03pre198214.4cd2cb43fb3, nixos-hardware", nixpkgs: /nix/var/nix/profiles/per-user/root/channels/nixos
 ```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
