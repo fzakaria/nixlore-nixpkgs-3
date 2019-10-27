@@ -1,15 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "cko" <cko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.pcov: init at 1.0.6
-Date: Sun, 27 Oct 2019 08:28:31 +0000
-Message-ID: <70068.merged.1572164911@nixpkgs.nixlore.dev>
-In-Reply-To: <70068@nixpkgs.nixlore.dev>
-References: <70068@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 76: sqlite-3.28.0: 1 advisory
+Date: Sun, 27 Oct 2019 09:55:00 +0000
+Message-ID: <70127.c546678914@nixpkgs.nixlore.dev>
+In-Reply-To: <70127@nixpkgs.nixlore.dev>
+References: <70127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70068
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70127#issuecomment-546678914
+X-GitHub-Login: cko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32c47aba87ef22482960233b607547f19346a597.
+@ckauhaus I'm not a committer and have little insight in how 19.09 is managed so I don't know. Maybe @andir or @FRidh can explain how it will be handled.
