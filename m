@@ -1,48 +1,41 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pythonPackages.datadog: fix tests
-Date: Sun, 27 Oct 2019 15:45:21 +0000
-Message-ID: <72105.patch.46bc6793e656@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.mailmanclient: fix build
+Date: Sun, 27 Oct 2019 15:45:22 +0000
+Message-ID: <72105.patch.ca4bfef23ac7@nixpkgs.nixlore.dev>
 In-Reply-To: <72105@nixpkgs.nixlore.dev>
 References: <72105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72105/commits/46bc6793e6562566181d9a95db6ecab4082d7d07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72105/commits/ca4bfef23ac7e1ed66a25b99af2d6b6efefe3d94
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/datadog/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/mailmanclient/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/datadog/default.nix b/pkgs/development/python-modules/datadog/default.nix
-index 2d1ab6d67411..53a33037d165 100644
---- a/pkgs/development/python-modules/datadog/default.nix
-+++ b/pkgs/development/python-modules/datadog/default.nix
-@@ -1,8 +1,6 @@
- { lib, buildPythonPackage, fetchPypi
--, decorator, requests, simplejson
--, nose, mock
--, pillow
-- }:
-+, decorator, requests, simplejson, pillow
-+, nose, mock, pytest }:
+diff --git a/pkgs/development/python-modules/mailmanclient/default.nix b/pkgs/development/python-modules/mailmanclient/default.nix
+index 57945643112c..9fe9adbe6cfd 100644
+--- a/pkgs/development/python-modules/mailmanclient/default.nix
++++ b/pkgs/development/python-modules/mailmanclient/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildPythonPackage, fetchPypi, six, httplib2 }:
++{ stdenv, buildPythonPackage, fetchPypi, six, httplib2, requests }:
  
  buildPythonPackage rec {
-   pname = "datadog";
-@@ -17,9 +15,12 @@ buildPythonPackage rec {
-     find . -name '*.pyc' -exec rm {} \;
-   '';
+   pname = "mailmanclient";
+@@ -9,7 +9,11 @@ buildPythonPackage rec {
+     sha256 = "c8736cbe152ae1bd58b46ccfbcafb6a1e301513530772e7fda89f91d1e5c1ae9";
+   };
  
--  propagatedBuildInputs = [ decorator requests simplejson ];
-+  propagatedBuildInputs = [ decorator requests simplejson pillow ];
+-  propagatedBuildInputs = [ six httplib2 ];
++  propagatedBuildInputs = [ six httplib2 requests ];
++
++  # no tests with Pypi tar ball, checkPhase removes setup.py which invalidates import check
++  doCheck = false;
++  pythonImportsCheck = [ "mailmanclient" ];
  
--  checkInputs = [ nose mock pillow ];
-+  checkInputs = [ nose mock pytest ];
-+  checkPhase = ''
-+    pytest tests/unit
-+  '';
- 
-   meta = with lib; {
-     description = "The Datadog Python library";
+   meta = with stdenv.lib; {
+     homepage = "http://www.gnu.org/software/mailman/";
