@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.pandoc-emphasize-code: mark unbroken
-Date: Sun, 27 Oct 2019 21:56:33 +0000
-Message-ID: <72119.c546738758@nixpkgs.nixlore.dev>
-In-Reply-To: <72119@nixpkgs.nixlore.dev>
-References: <72119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib: Add lib.maintainer-groups
+Date: Sun, 27 Oct 2019 21:59:47 +0000
+Message-ID: <72125.c546739030@nixpkgs.nixlore.dev>
+In-Reply-To: <72125@nixpkgs.nixlore.dev>
+References: <72125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72119#issuecomment-546738758
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72125#issuecomment-546739030
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the quick merge.
+I do not like having to do `.maintainers` but I still want to have attrsets so we do not have to repeat https://github.com/NixOS/nixpkgs/pull/36119
