@@ -1,31 +1,27 @@
-From: "scalavision" <scalavision@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] deeptools: init at 3.3.1
-Date: Sun, 27 Oct 2019 10:58:45 +0000
-Message-ID: <70995.rc339336578@nixpkgs.nixlore.dev>
-In-Reply-To: <70995.rc336718969@nixpkgs.nixlore.dev>
-References: <70995@nixpkgs.nixlore.dev> <70995.rc336718969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services.xserver.imwheel: add module
+Date: Sun, 27 Oct 2019 10:59:29 +0000
+Message-ID: <71052.rc339336601@nixpkgs.nixlore.dev>
+In-Reply-To: <71052.patch.7406c0af9820@nixpkgs.nixlore.dev>
+References: <71052@nixpkgs.nixlore.dev> <71052.patch.7406c0af9820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70995#discussion_r339336578
-X-GitHub-Login: scalavision
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71052#discussion_r339336601
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/deeptools/default.nix b/pkgs/applications/science/biology/deeptools/default.nix
-> @@ -0,0 +1,47 @@
+> diff --git a/nixos/modules/services/x11/imwheel.nix b/nixos/modules/services/x11/imwheel.nix
+> @@ -0,0 +1,68 @@
 > [...]
-> +, pysam
-> +, matplotlib
-> +, plotly
-> +, deeptoolsintervals
-> +}:
-> +
-> +buildPythonPackage rec {
-> +
+> +              Control_L, Down, Control_L|Button5
+> +            ''';
+> +          '';
+> +          description = '''
+> +            Window's translation rules.
+> +            /etc/X11/imwheelrc is generated based on this config
+> +            which means this config is global for all users.
+> +            See http://imwheel.sourceforge.net/imwheel.1.html for more information.
 
-Thank you for your help on this @jonringer. 
-
-I've removed most of the blank lines I hope. Is there any guidelines for this? I seem to always want more blank lines than necessary.
-
-I kept the package within the biology folder. Any special reason you want to move it to science? It is a bioinformatic tool alongside samtools, bedtools etc.
+Honestly the best documentation is probably ArchWiki, anyway it feels more right to point to the official documentation.
