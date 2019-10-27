@@ -1,55 +1,133 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] treewide: fix eval
-Date: Sun, 27 Oct 2019 10:49:38 +0000
-Message-ID: <72074.patch.3c173269fa01@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] kdeFrameworks.*: fix setupHooks
+Date: Sun, 27 Oct 2019 10:49:39 +0000
+Message-ID: <72074.patch.e754ee602327@nixpkgs.nixlore.dev>
 In-Reply-To: <72074@nixpkgs.nixlore.dev>
 References: <72074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074/commits/3c173269fa01fdcd816bdc82f284ac8632878cbd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074/commits/e754ee60232754cee2988806ec6dbd76c72f6565
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/plasma-5/plasma-desktop/default.nix | 2 +-
- pkgs/servers/sql/mariadb/default.nix              | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ .../libraries/kde-frameworks/default.nix      |  2 +-
+ .../extra-cmake-modules/setup-hook.sh         | 78 +++++++++----------
+ 2 files changed, 40 insertions(+), 40 deletions(-)
 
-diff --git a/pkgs/desktops/plasma-5/plasma-desktop/default.nix b/pkgs/desktops/plasma-5/plasma-desktop/default.nix
-index 4183b38ba493..3e80b384f20b 100644
---- a/pkgs/desktops/plasma-5/plasma-desktop/default.nix
-+++ b/pkgs/desktops/plasma-5/plasma-desktop/default.nix
-@@ -34,7 +34,7 @@ mkDerivation {
-   postPatch = ''
-     sed '1i#include <cmath>' -i kcms/touchpad/src/backends/x11/synapticstouchpad.cpp
-   '';
--  CXXFLAGS = [
-+  env.CXXFLAGS = toString [
-     "-I${lib.getDev xorgserver}/include/xorg"
-     ''-DNIXPKGS_HWCLOCK=\"${lib.getBin utillinux}/sbin/hwclock\"''
-   ];
-diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-index 9c23da852f5b..76134d671bc3 100644
---- a/pkgs/servers/sql/mariadb/default.nix
-+++ b/pkgs/servers/sql/mariadb/default.nix
-@@ -40,8 +40,8 @@ common = rec { # attributes common to both builds
-     ncurses openssl zlib pcre libiconv curl
-   ] ++ optionals stdenv.hostPlatform.isLinux [ libaio systemd libkrb5 ]
-     ++ optionals stdenv.hostPlatform.isDarwin [ perl fixDarwinDylibNames cctools CoreServices ]
--    ++ optional (!stdenv.hostPlatform.isDarwin && withStorageToku) [ jemalloc450 ]
--    ++ optional (!stdenv.hostPlatform.isDarwin && !withStorageToku) [ jemalloc ];
-+    ++ optional (!stdenv.hostPlatform.isDarwin && withStorageToku) jemalloc450
-+    ++ optional (!stdenv.hostPlatform.isDarwin && !withStorageToku) jemalloc;
+diff --git a/pkgs/development/libraries/kde-frameworks/default.nix b/pkgs/development/libraries/kde-frameworks/default.nix
+index 7ce3954e286c..fc2d00ab317e 100644
+--- a/pkgs/development/libraries/kde-frameworks/default.nix
++++ b/pkgs/development/libraries/kde-frameworks/default.nix
+@@ -48,7 +48,7 @@ let
+                     # Propagate $dev so that this setup hook is propagated
+                     # But only if there is a separate $dev output
+                     if [ "''${outputDev:?}" != out ]; then
+-                        propagatedBuildInputs="''${propagatedBuildInputs-} @dev@"
++                        propagatedBuildInputs+=("@dev@")
+                     fi
+                 fi
+               '';
+diff --git a/pkgs/development/libraries/kde-frameworks/extra-cmake-modules/setup-hook.sh b/pkgs/development/libraries/kde-frameworks/extra-cmake-modules/setup-hook.sh
+index 4135f6bfd7aa..6a709afb82ca 100644
+--- a/pkgs/development/libraries/kde-frameworks/extra-cmake-modules/setup-hook.sh
++++ b/pkgs/development/libraries/kde-frameworks/extra-cmake-modules/setup-hook.sh
+@@ -6,49 +6,49 @@ addEnvHooks "$targetOffset" ecmEnvHook
  
-   prePatch = ''
-     sed -i 's,[^"]*/var/log,/var/log,g' storage/mroonga/vendor/groonga/CMakeLists.txt
-@@ -202,6 +202,6 @@ server = stdenv.mkDerivation (common // {
-     wrapProgram $out/bin/mytop --set PATH ${makeBinPath [ less ncurses ]}
-   '';
+ ecmPostHook() {
+     # Because we need to use absolute paths here, we must set *all* the paths.
+-    cmakeFlags+=" -DKDE_INSTALL_EXECROOTDIR=${!outputBin}"
+-    cmakeFlags+=" -DKDE_INSTALL_BINDIR=${!outputBin}/bin"
+-    cmakeFlags+=" -DKDE_INSTALL_SBINDIR=${!outputBin}/sbin"
+-    cmakeFlags+=" -DKDE_INSTALL_LIBDIR=${!outputLib}/lib"
+-    cmakeFlags+=" -DKDE_INSTALL_LIBEXECDIR=${!outputLib}/libexec"
+-    cmakeFlags+=" -DKDE_INSTALL_CMAKEPACKAGEDIR=${!outputDev}/lib/cmake"
+-    cmakeFlags+=" -DKDE_INSTALL_INCLUDEDIR=${!outputInclude}/include"
+-    cmakeFlags+=" -DKDE_INSTALL_LOCALSTATEDIR=/var"
+-    cmakeFlags+=" -DKDE_INSTALL_DATAROOTDIR=${!outputBin}/share"
+-    cmakeFlags+=" -DKDE_INSTALL_DATADIR=${!outputBin}/share"
+-    cmakeFlags+=" -DKDE_INSTALL_DOCBUNDLEDIR=${!outputBin}/share/doc/HTML"
+-    cmakeFlags+=" -DKDE_INSTALL_KCFGDIR=${!outputBin}/share/config.kcfg"
+-    cmakeFlags+=" -DKDE_INSTALL_KCONFUPDATEDIR=${!outputBin}/share/kconf_update"
+-    cmakeFlags+=" -DKDE_INSTALL_KSERVICES5DIR=${!outputBin}/share/kservices5"
+-    cmakeFlags+=" -DKDE_INSTALL_KSERVICETYPES5DIR=${!outputBin}/share/kservicetypes5"
+-    cmakeFlags+=" -DKDE_INSTALL_KXMLGUI5DIR=${!outputBin}/share/kxmlgui5"
+-    cmakeFlags+=" -DKDE_INSTALL_KNOTIFY5RCDIR=${!outputBin}/share/knotifications5"
+-    cmakeFlags+=" -DKDE_INSTALL_ICONDIR=${!outputBin}/share/icons"
+-    cmakeFlags+=" -DKDE_INSTALL_LOCALEDIR=${!outputLib}/share/locale"
+-    cmakeFlags+=" -DKDE_INSTALL_SOUNDDIR=${!outputBin}/share/sounds"
+-    cmakeFlags+=" -DKDE_INSTALL_TEMPLATEDIR=${!outputBin}/share/templates"
+-    cmakeFlags+=" -DKDE_INSTALL_WALLPAPERDIR=${!outputBin}/share/wallpapers"
+-    cmakeFlags+=" -DKDE_INSTALL_APPDIR=${!outputBin}/share/applications"
+-    cmakeFlags+=" -DKDE_INSTALL_DESKTOPDIR=${!outputBin}/share/desktop-directories"
+-    cmakeFlags+=" -DKDE_INSTALL_MIMEDIR=${!outputBin}/share/mime/packages"
+-    cmakeFlags+=" -DKDE_INSTALL_METAINFODIR=${!outputBin}/share/appdata"
+-    cmakeFlags+=" -DKDE_INSTALL_MANDIR=${!outputBin}/share/man"
+-    cmakeFlags+=" -DKDE_INSTALL_INFODIR=${!outputBin}/share/info"
+-    cmakeFlags+=" -DKDE_INSTALL_DBUSDIR=${!outputBin}/share/dbus-1"
+-    cmakeFlags+=" -DKDE_INSTALL_DBUSINTERFACEDIR=${!outputBin}/share/dbus-1/interfaces"
+-    cmakeFlags+=" -DKDE_INSTALL_DBUSSERVICEDIR=${!outputBin}/share/dbus-1/services"
+-    cmakeFlags+=" -DKDE_INSTALL_DBUSSYSTEMSERVICEDIR=${!outputBin}/share/dbus-1/system-services"
+-    cmakeFlags+=" -DKDE_INSTALL_SYSCONFDIR=${!outputBin}/etc"
+-    cmakeFlags+=" -DKDE_INSTALL_CONFDIR=${!outputBin}/etc/xdg"
+-    cmakeFlags+=" -DKDE_INSTALL_AUTOSTARTDIR=${!outputBin}/etc/xdg/autostart"
++    cmakeFlags+=("-DKDE_INSTALL_EXECROOTDIR=${!outputBin}")
++    cmakeFlags+=("-DKDE_INSTALL_BINDIR=${!outputBin}/bin")
++    cmakeFlags+=("-DKDE_INSTALL_SBINDIR=${!outputBin}/sbin")
++    cmakeFlags+=("-DKDE_INSTALL_LIBDIR=${!outputLib}/lib")
++    cmakeFlags+=("-DKDE_INSTALL_LIBEXECDIR=${!outputLib}/libexec")
++    cmakeFlags+=("-DKDE_INSTALL_CMAKEPACKAGEDIR=${!outputDev}/lib/cmake")
++    cmakeFlags+=("-DKDE_INSTALL_INCLUDEDIR=${!outputInclude}/include")
++    cmakeFlags+=("-DKDE_INSTALL_LOCALSTATEDIR=/var")
++    cmakeFlags+=("-DKDE_INSTALL_DATAROOTDIR=${!outputBin}/share")
++    cmakeFlags+=("-DKDE_INSTALL_DATADIR=${!outputBin}/share")
++    cmakeFlags+=("-DKDE_INSTALL_DOCBUNDLEDIR=${!outputBin}/share/doc/HTML")
++    cmakeFlags+=("-DKDE_INSTALL_KCFGDIR=${!outputBin}/share/config.kcfg")
++    cmakeFlags+=("-DKDE_INSTALL_KCONFUPDATEDIR=${!outputBin}/share/kconf_update")
++    cmakeFlags+=("-DKDE_INSTALL_KSERVICES5DIR=${!outputBin}/share/kservices5")
++    cmakeFlags+=("-DKDE_INSTALL_KSERVICETYPES5DIR=${!outputBin}/share/kservicetypes5")
++    cmakeFlags+=("-DKDE_INSTALL_KXMLGUI5DIR=${!outputBin}/share/kxmlgui5")
++    cmakeFlags+=("-DKDE_INSTALL_KNOTIFY5RCDIR=${!outputBin}/share/knotifications5")
++    cmakeFlags+=("-DKDE_INSTALL_ICONDIR=${!outputBin}/share/icons")
++    cmakeFlags+=("-DKDE_INSTALL_LOCALEDIR=${!outputLib}/share/locale")
++    cmakeFlags+=("-DKDE_INSTALL_SOUNDDIR=${!outputBin}/share/sounds")
++    cmakeFlags+=("-DKDE_INSTALL_TEMPLATEDIR=${!outputBin}/share/templates")
++    cmakeFlags+=("-DKDE_INSTALL_WALLPAPERDIR=${!outputBin}/share/wallpapers")
++    cmakeFlags+=("-DKDE_INSTALL_APPDIR=${!outputBin}/share/applications")
++    cmakeFlags+=("-DKDE_INSTALL_DESKTOPDIR=${!outputBin}/share/desktop-directories")
++    cmakeFlags+=("-DKDE_INSTALL_MIMEDIR=${!outputBin}/share/mime/packages")
++    cmakeFlags+=("-DKDE_INSTALL_METAINFODIR=${!outputBin}/share/appdata")
++    cmakeFlags+=("-DKDE_INSTALL_MANDIR=${!outputBin}/share/man")
++    cmakeFlags+=("-DKDE_INSTALL_INFODIR=${!outputBin}/share/info")
++    cmakeFlags+=("-DKDE_INSTALL_DBUSDIR=${!outputBin}/share/dbus-1")
++    cmakeFlags+=("-DKDE_INSTALL_DBUSINTERFACEDIR=${!outputBin}/share/dbus-1/interfaces")
++    cmakeFlags+=("-DKDE_INSTALL_DBUSSERVICEDIR=${!outputBin}/share/dbus-1/services")
++    cmakeFlags+=("-DKDE_INSTALL_DBUSSYSTEMSERVICEDIR=${!outputBin}/share/dbus-1/system-services")
++    cmakeFlags+=("-DKDE_INSTALL_SYSCONFDIR=${!outputBin}/etc")
++    cmakeFlags+=("-DKDE_INSTALL_CONFDIR=${!outputBin}/etc/xdg")
++    cmakeFlags+=("-DKDE_INSTALL_AUTOSTARTDIR=${!outputBin}/etc/xdg/autostart")
  
--  CXXFLAGS = optionalString stdenv.hostPlatform.isi686 "-fpermissive";
-+  env.CXXFLAGS = optionalString stdenv.hostPlatform.isi686 "-fpermissive";
- });
- in mariadb
+     if [ -n "${qtPluginPrefix-}" ]; then
+-        cmakeFlags+=" -DKDE_INSTALL_QTPLUGINDIR=${!outputBin}/$qtPluginPrefix"
+-        cmakeFlags+=" -DKDE_INSTALL_PLUGINDIR=${!outputBin}/$qtPluginPrefix"
++        cmakeFlags+=("-DKDE_INSTALL_QTPLUGINDIR=${!outputBin}/$qtPluginPrefix")
++        cmakeFlags+=("-DKDE_INSTALL_PLUGINDIR=${!outputBin}/$qtPluginPrefix")
+     fi
+ 
+     if [ -n "${qtQmlPrefix-}" ]; then
+-        cmakeFlags+=" -DKDE_INSTALL_QMLDIR=${!outputBin}/$qtQmlPrefix"
++        cmakeFlags+=("-DKDE_INSTALL_QMLDIR=${!outputBin}/$qtQmlPrefix")
+     fi
+ }
+ postHooks+=(ecmPostHook)
+@@ -106,7 +106,7 @@ ecmHostPathHook() {
+ 
+     if [ -d "$1/dbus-1" ]
+     then
+-        propagatedUserEnvPkgs+=" $1"
++        propagatedUserEnvPkgs+=("$1")
+     fi
+ }
+ addEnvHooks "$targetOffset" ecmHostPathHook
