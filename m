@@ -1,211 +1,155 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] treewide: fix passAsFile occurences
-Date: Sun, 27 Oct 2019 10:50:11 +0000
-Message-ID: <72074.patch.4e944c591dcd@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] nodePackages: fix build
+Date: Sun, 27 Oct 2019 10:50:12 +0000
+Message-ID: <72074.patch.3d8d0f53ba6e@nixpkgs.nixlore.dev>
 In-Reply-To: <72074@nixpkgs.nixlore.dev>
 References: <72074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074/commits/4e944c591dcd6c1de6ed877ef7941bdd66e24911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074/commits/3d8d0f53ba6e249d0b8715468416c48feb685b8d
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/trivial-builders.nix     | 20 +++++++----------
- pkgs/development/haskell-modules/hoogle.nix |  6 ++++--
- pkgs/development/tools/jq/default.nix       | 24 +++++++++++++--------
- pkgs/misc/uboot/default.nix                 |  4 +---
- pkgs/stdenv/generic/setup.sh                |  4 ----
- pkgs/top-level/stage.nix                    | 11 ++++++----
- 6 files changed, 35 insertions(+), 34 deletions(-)
+ pkgs/development/node-packages/composition-v10.nix |  4 ++--
+ pkgs/development/node-packages/composition-v12.nix |  4 ++--
+ pkgs/development/node-packages/composition-v13.nix |  4 ++--
+ pkgs/development/node-packages/node-env.nix        | 12 ++++--------
+ pkgs/tools/networking/airfield/node.nix            |  4 ++--
+ 5 files changed, 12 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-index 7a0dc2f2fc5b..47b6ff78d3e6 100644
---- a/pkgs/build-support/trivial-builders.nix
-+++ b/pkgs/build-support/trivial-builders.nix
-@@ -2,10 +2,12 @@
+diff --git a/pkgs/development/node-packages/composition-v10.nix b/pkgs/development/node-packages/composition-v10.nix
+index ecb9e5413237..90e5915f7571 100644
+--- a/pkgs/development/node-packages/composition-v10.nix
++++ b/pkgs/development/node-packages/composition-v10.nix
+@@ -6,7 +6,7 @@
  
  let
- 
--  runCommand' = runLocal: stdenv: name: env: buildCommand:
-+  runCommand' = runLocal: stdenv: name: env: buildScript:
-     stdenv.mkDerivation ({
--      inherit name buildCommand;
--      passAsFile = [ "buildCommand" ];
-+      inherit name buildScript;
-+      buildCommand = ''
-+        source <(${jq}/bin/jq -r <.attrs.json '.buildScript')
-+      '';
-     }
-     // (lib.optionalAttrs runLocal {
-           preferLocalBuild = true;
-@@ -80,7 +82,6 @@ rec {
-     }:
-     runCommand name
-       { inherit text executable;
--        passAsFile = [ "text" ];
-         # Pointless to do this on a remote machine.
-         preferLocalBuild = true;
-         allowSubstitutes = false;
-@@ -89,11 +90,7 @@ rec {
-         n=$out${destination}
-         mkdir -p "$(dirname "$n")"
- 
--        if [ -e "$textPath" ]; then
--          mv "$textPath" "$n"
--        else
--          echo -n "$text" > "$n"
--        fi
-+        cp <(${jq}/bin/jq -r <.attrs.json '.text') $n
- 
-         ${checkPhase}
- 
-@@ -221,7 +218,6 @@ rec {
-     {
-       inherit name code;
-       executable = true;
--      passAsFile = ["code"];
-       # Pointless to do this on a remote machine.
-       preferLocalBuild = true;
-       allowSubstitutes = false;
-@@ -229,7 +225,7 @@ rec {
-     ''
-     n=$out/bin/$name
-     mkdir -p "$(dirname "$n")"
--    mv "$codePath" code.c
-+    cp <(${jq}/bin/jq -r <.attrs.json '.code') code.c
-     $CC -x c code.c -o "$n"
-     '';
- 
-@@ -292,7 +288,7 @@ rec {
-     in runCommand name args
-       ''
-         mkdir -p $out
--        while IFS= read -r -d $'\0' path; do
-+        while IFS= read -r path; do
-           ${lndir}/bin/lndir -silent $path $out
-         done < <(${jq}/bin/jq -r <.attrs.json '.paths[]')
-         ${postBuild}
-diff --git a/pkgs/development/haskell-modules/hoogle.nix b/pkgs/development/haskell-modules/hoogle.nix
-index 0f620d46cccd..336d2da5f6bb 100644
---- a/pkgs/development/haskell-modules/hoogle.nix
-+++ b/pkgs/development/haskell-modules/hoogle.nix
-@@ -60,9 +60,11 @@ buildPackages.stdenv.mkDerivation {
- 
-   inherit docPackages;
- 
--  passAsFile = ["buildCommand"];
--
-   buildCommand = ''
-+    source <(${buildPackages.jq}/bin/jq -r <.attrs.json '.buildScript')
-+  '';
-+
-+  buildScript = ''
-     ${lib.optionalString (packages != [] -> docPackages == [])
-        ("echo WARNING: localHoogle package list empty, even though"
-        + " the following were specified: "
-diff --git a/pkgs/development/tools/jq/default.nix b/pkgs/development/tools/jq/default.nix
-index 8605ef398a1c..879d37ec9b7d 100644
---- a/pkgs/development/tools/jq/default.nix
-+++ b/pkgs/development/tools/jq/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, oniguruma }:
-+{ stdenv, fetchurl, oniguruma, minimal ? false }:
- 
- stdenv.mkDerivation rec {
-   pname = "jq";
-@@ -9,21 +9,27 @@ stdenv.mkDerivation rec {
-     sha256="0wmapfskhzfwranf6515nzmm84r7kwljgfs7dg6bjgxakbicis2x";
+   nodeEnv = import ./node-env.nix {
+-    inherit (pkgs) stdenv python2 utillinux runCommand writeTextFile;
++    inherit (pkgs) stdenv python2 utillinux runCommand writeTextFile jq;
+     inherit nodejs;
+     libtool = if pkgs.stdenv.isDarwin then pkgs.darwin.cctools else null;
    };
+@@ -14,4 +14,4 @@ in
+ import ./node-packages-v10.nix {
+   inherit (pkgs) fetchurl fetchgit;
+   inherit nodeEnv;
+-}
+\ No newline at end of file
++}
+diff --git a/pkgs/development/node-packages/composition-v12.nix b/pkgs/development/node-packages/composition-v12.nix
+index a3a7bc256772..2bfa0d76a6f4 100644
+--- a/pkgs/development/node-packages/composition-v12.nix
++++ b/pkgs/development/node-packages/composition-v12.nix
+@@ -6,7 +6,7 @@
  
--  outputs = [ "bin" "doc" "man" "dev" "lib" "out" ];
-+  outputs = if minimal then [ "out" ] else [ "bin" "doc" "man" "dev" "lib" "out" ];
+ let
+   nodeEnv = import ./node-env.nix {
+-    inherit (pkgs) stdenv python2 utillinux runCommand writeTextFile;
++    inherit (pkgs) stdenv python2 utillinux runCommand writeTextFile jq;
+     inherit nodejs;
+     libtool = if pkgs.stdenv.isDarwin then pkgs.darwin.cctools else null;
+   };
+@@ -14,4 +14,4 @@ in
+ import ./node-packages-v12.nix {
+   inherit (pkgs) fetchurl fetchgit;
+   inherit nodeEnv;
+-}
+\ No newline at end of file
++}
+diff --git a/pkgs/development/node-packages/composition-v13.nix b/pkgs/development/node-packages/composition-v13.nix
+index 6eddeb468dbb..d526441485a8 100644
+--- a/pkgs/development/node-packages/composition-v13.nix
++++ b/pkgs/development/node-packages/composition-v13.nix
+@@ -6,7 +6,7 @@
  
--  buildInputs = [ oniguruma ];
-+  buildInputs = stdenv.lib.optional (!minimal) oniguruma;
+ let
+   nodeEnv = import ./node-env.nix {
+-    inherit (pkgs) stdenv python2 utillinux runCommand writeTextFile;
++    inherit (pkgs) stdenv python2 utillinux runCommand writeTextFile jq;
+     inherit nodejs;
+     libtool = if pkgs.stdenv.isDarwin then pkgs.darwin.cctools else null;
+   };
+@@ -14,4 +14,4 @@ in
+ import ./node-packages-v13.nix {
+   inherit (pkgs) fetchurl fetchgit;
+   inherit nodeEnv;
+-}
+\ No newline at end of file
++}
+diff --git a/pkgs/development/node-packages/node-env.nix b/pkgs/development/node-packages/node-env.nix
+index e1abf5304935..f6dc7d1cd76d 100644
+--- a/pkgs/development/node-packages/node-env.nix
++++ b/pkgs/development/node-packages/node-env.nix
+@@ -1,6 +1,6 @@
+ # This file originates from node2nix
  
-   configureFlags =
--    [
--    "--bindir=\${bin}/bin"
--    "--sbindir=\${bin}/bin"
--    "--datadir=\${doc}/share"
--    "--mandir=\${man}/share/man"
-+    if minimal then [ "--with-oniguruma=no" "--enable-all-static" ]
-+    else [
-+      "--bindir=\${bin}/bin"
-+      "--sbindir=\${bin}/bin"
-+      "--datadir=\${doc}/share"
-+      "--mandir=\${man}/share/man"
-     ]
-     # jq is linked to libjq:
-     ++ stdenv.lib.optional (!stdenv.isDarwin) "LDFLAGS=-Wl,-rpath,\\\${libdir}";
+-{stdenv, nodejs, python2, utillinux, libtool, runCommand, writeTextFile}:
++{stdenv, nodejs, python2, utillinux, libtool, runCommand, writeTextFile, jq}:
  
--  doInstallCheck = true;
-+  preFixup = stdenv.lib.optionalString minimal ''
-+    rm -r .libs $out/{include,share}
-+    patchelf --shrink-rpath $out/bin/jq
-+  '';
-+
-+  doInstallCheck = !minimal;
-   installCheckTarget = "check";
+ let
+   python = if nodejs ? python then nodejs.python else python2;
+@@ -324,7 +324,7 @@ let
+     ''
+         # Pinpoint the versions of all dependencies to the ones that are actually being used
+         echo "pinpointing versions of dependencies..."
+-        source $pinpointDependenciesScriptPath
++        source <(${jq}/bin/jq -r <$NIX_BUILD_TOP/.attrs.json '.pinpointDependenciesScript')
  
-   postInstallCheck = ''
-diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-index 29dfb6558a9f..e30a8c9222b6 100644
---- a/pkgs/misc/uboot/default.nix
-+++ b/pkgs/misc/uboot/default.nix
-@@ -53,14 +53,12 @@ let
-       "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
-     ] ++ extraMakeFlags;
+         # Patch the shebangs of the bundled modules to prevent them from
+         # calling executables outside the Nix store as much as possible
+@@ -408,15 +408,13 @@ let
+       compositionScript = composePackage args;
+       pinpointDependenciesScript = pinpointDependenciesOfPackage args;
  
--    passAsFile = [ "extraConfig" ];
+-      passAsFile = [ "compositionScript" "pinpointDependenciesScript" ];
 -
-     configurePhase = ''
-       runHook preConfigure
+       installPhase = ''
+         # Create and enter a root node_modules/ folder
+         mkdir -p $out/lib/node_modules
+         cd $out/lib/node_modules
  
-       make ${defconfig}
+         # Compose the package and all its dependencies
+-        source $compositionScriptPath
++        source <(${jq}/bin/jq -r <$NIX_BUILD_TOP/.attrs.json '.compositionScript')
  
--      cat $extraConfigPath >> .config
-+      cat <(${buildPackages.jq}/bin/jq -r <.attrs.json .extraConfig) >> .config
+         ${prepareAndInvokeNPM { inherit packageName bypassCache reconstructLock npmFlags production; }}
  
-       runHook postConfigure
-     '';
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index 703e48a42814..5195f110401d 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -1258,10 +1258,6 @@ showPhaseHeader() {
+@@ -480,13 +478,11 @@ let
+         includeScript = includeDependencies { inherit dependencies; };
+         pinpointDependenciesScript = pinpointDependenciesOfPackage args;
  
+-        passAsFile = [ "includeScript" "pinpointDependenciesScript" ];
+-
+         installPhase = ''
+           mkdir -p $out/${packageName}
+           cd $out/${packageName}
  
- genericBuild() {
--    if [ -f "${buildCommandPath:-}" ]; then
--        source "$buildCommandPath"
--        return
--    fi
-     if [ -n "${buildCommand:-}" ]; then
-         eval "$buildCommand"
-         return
-diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-index 792ff16558eb..f4053fbf6736 100644
---- a/pkgs/top-level/stage.nix
-+++ b/pkgs/top-level/stage.nix
-@@ -70,10 +70,13 @@ let
-     };
+-          source $includeScriptPath
++          source <(${jq}/bin/jq -r <$NIX_BUILD_TOP/.attrs.json '.includeScript')
  
-   trivialBuilders = self: super:
--    import ../build-support/trivial-builders.nix {
--      inherit lib; inherit (self) stdenv stdenvNoCC; inherit (self.pkgsBuildHost.xorg) lndir;
--      inherit (self) runtimeShell; inherit (self.pkgsBuildHost) jq;
--    };
-+    let
-+      jq = self.pkgsBuildHost.jq.override { minimal = true; };
-+    in
-+      import ../build-support/trivial-builders.nix {
-+        inherit lib; inherit (self) stdenv stdenvNoCC; inherit (self.pkgsBuildHost.xorg) lndir;
-+        inherit (self) runtimeShell; inherit jq;
-+      };
+           # Create fake package.json to make the npm commands work properly
+           cp ${src}/package.json .
+diff --git a/pkgs/tools/networking/airfield/node.nix b/pkgs/tools/networking/airfield/node.nix
+index e306e49c8498..3a7cfa6eeea0 100644
+--- a/pkgs/tools/networking/airfield/node.nix
++++ b/pkgs/tools/networking/airfield/node.nix
+@@ -6,7 +6,7 @@
  
-   stdenvBootstappingAndPlatforms = self: super: let
-     withFallback = thisPkgs:
+ let
+   nodeEnv = import ../../../development/node-packages/node-env.nix {
+-    inherit (pkgs) stdenv python2 utillinux runCommand writeTextFile;
++    inherit (pkgs) stdenv python2 utillinux runCommand writeTextFile jq;
+     inherit nodejs;
+     libtool = if pkgs.stdenv.isDarwin then pkgs.darwin.cctools else null;
+   };
+@@ -14,4 +14,4 @@ in
+ import ./node-packages.nix {
+   inherit (pkgs) fetchurl fetchgit;
+   inherit nodeEnv;
+-}
+\ No newline at end of file
++}
