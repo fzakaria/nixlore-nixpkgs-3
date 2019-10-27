@@ -1,31 +1,15 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] colord: add freedesktop team to maintainers
-Date: Sun, 27 Oct 2019 21:52:55 +0000
-Message-ID: <72125.patch.03941c1e6732@nixpkgs.nixlore.dev>
-In-Reply-To: <72125@nixpkgs.nixlore.dev>
-References: <72125@nixpkgs.nixlore.dev>
+Subject: Re: gnutls-kdh-1.0.drv doesn't build
+Date: Sun, 27 Oct 2019 21:54:47 +0000
+Message-ID: <72123.c546738624@nixpkgs.nixlore.dev>
+In-Reply-To: <72123@nixpkgs.nixlore.dev>
+References: <72123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72125/commits/03941c1e673289dbc732da059d6edd7b61b8fde0
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72123#issuecomment-546738624
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/colord/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/misc/colord/default.nix b/pkgs/tools/misc/colord/default.nix
-index 54379ec08f07..c6dbcfdda02f 100644
---- a/pkgs/tools/misc/colord/default.nix
-+++ b/pkgs/tools/misc/colord/default.nix
-@@ -108,7 +108,7 @@ stdenv.mkDerivation rec {
-     description = "System service to manage, install and generate color profiles to accurately color manage input and output devices";
-     homepage = https://www.freedesktop.org/software/colord/;
-     license = licenses.lgpl2Plus;
--    maintainers = [ maintainers.marcweber ];
-+    maintainers = [ maintainers.marcweber ] ++ teams.freedesktop.members;
-     platforms = platforms.linux;
-   };
- }
+I confirm I see the same issue here when I run `nix-shell -p gnutls-kdh` with the `nixos-20.03pre198214.4cd2cb43fb3` channel.
