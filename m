@@ -1,33 +1,31 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] ssh validationPackage is a single value, not a list
-Date: Sun, 27 Oct 2019 10:48:52 +0000
-Message-ID: <72074.patch.742ae57968b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] zenpower: makeFlags is a list
+Date: Sun, 27 Oct 2019 10:48:53 +0000
+Message-ID: <72074.patch.9063bff84551@nixpkgs.nixlore.dev>
 In-Reply-To: <72074@nixpkgs.nixlore.dev>
 References: <72074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074/commits/742ae57968b43925e58e33313444fb42c05a363a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074/commits/9063bff84551517aac9300c85d7bafa916e98321
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/ssh/sshd.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/zenpower/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-index 464e9ed38c42..17f31e3a488d 100644
---- a/nixos/modules/services/networking/ssh/sshd.nix
-+++ b/nixos/modules/services/networking/ssh/sshd.nix
-@@ -9,8 +9,8 @@ let
-   # This middle-ground solution ensures *an* sshd can do their basic validation
-   # on the configuration.
-   validationPackage = if pkgs.stdenv.buildPlatform == pkgs.stdenv.hostPlatform
--    then [ cfgc.package ]
--    else [ pkgs.buildPackages.openssh ];
-+    then cfgc.package
-+    else pkgs.buildPackages.openssh;
+diff --git a/pkgs/os-specific/linux/zenpower/default.nix b/pkgs/os-specific/linux/zenpower/default.nix
+index 8fdf7f23cf83..b37512cc6f4b 100644
+--- a/pkgs/os-specific/linux/zenpower/default.nix
++++ b/pkgs/os-specific/linux/zenpower/default.nix
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
  
-   sshconf = pkgs.runCommand "sshd.conf-validated" { nativeBuildInputs = [ validationPackage ]; } ''
-     cat >$out <<EOL
+   nativeBuildInputs = kernel.moduleBuildDependencies;
+ 
+-  makeFlags = "KERNEL_BUILD=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
++  makeFlags = [ "KERNEL_BUILD=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build" ];
+ 
+   installPhase = ''
+     install -D zenpower.ko -t "$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/hwmon/zenpower/"
