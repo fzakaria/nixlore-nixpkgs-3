@@ -1,58 +1,65 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] httpunit: fix build
-Date: Sun, 27 Oct 2019 10:49:49 +0000
-Message-ID: <72074.patch.7ca4297b3ebc@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] monoDllFixer: fix build
+Date: Sun, 27 Oct 2019 10:49:50 +0000
+Message-ID: <72074.patch.2b3e68c84fac@nixpkgs.nixlore.dev>
 In-Reply-To: <72074@nixpkgs.nixlore.dev>
 References: <72074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074/commits/7ca4297b3ebcafc1ae6bb7de142440e3370876f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074/commits/2b3e68c84fac984313c19b730158348424cedde2
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/java/httpunit/builder.sh  |  5 -----
- pkgs/development/libraries/java/httpunit/default.nix | 10 +++++++---
- 2 files changed, 7 insertions(+), 8 deletions(-)
- delete mode 100755 pkgs/development/libraries/java/httpunit/builder.sh
+ pkgs/build-support/mono-dll-fixer/builder.sh   |  4 ----
+ pkgs/build-support/mono-dll-fixer/default.nix  | 15 +++++++++++----
+ pkgs/build-support/mono-dll-fixer/dll-fixer.pl |  2 +-
+ 3 files changed, 12 insertions(+), 9 deletions(-)
+ delete mode 100644 pkgs/build-support/mono-dll-fixer/builder.sh
 
-diff --git a/pkgs/development/libraries/java/httpunit/builder.sh b/pkgs/development/libraries/java/httpunit/builder.sh
-deleted file mode 100755
-index 273850082958..000000000000
---- a/pkgs/development/libraries/java/httpunit/builder.sh
+diff --git a/pkgs/build-support/mono-dll-fixer/builder.sh b/pkgs/build-support/mono-dll-fixer/builder.sh
+deleted file mode 100644
+index 67abc465a9bd..000000000000
+--- a/pkgs/build-support/mono-dll-fixer/builder.sh
 +++ /dev/null
-@@ -1,5 +0,0 @@
+@@ -1,4 +0,0 @@
 -source $stdenv/setup
 -
--$unzip/bin/unzip $src
--mkdir $out
--mv $name/* $out/
-diff --git a/pkgs/development/libraries/java/httpunit/default.nix b/pkgs/development/libraries/java/httpunit/default.nix
-index 500c575f73aa..a6c9cc476539 100644
---- a/pkgs/development/libraries/java/httpunit/default.nix
-+++ b/pkgs/development/libraries/java/httpunit/default.nix
-@@ -1,15 +1,19 @@
--{stdenv, fetchurl, unzip} :
-+{ stdenv, fetchurl, unzip }:
+-substitute $dllFixer $out --subst-var-by perl $perl/bin/perl
+-chmod +x $out
+diff --git a/pkgs/build-support/mono-dll-fixer/default.nix b/pkgs/build-support/mono-dll-fixer/default.nix
+index 8f7d1e795d79..7fbf4b10f18b 100644
+--- a/pkgs/build-support/mono-dll-fixer/default.nix
++++ b/pkgs/build-support/mono-dll-fixer/default.nix
+@@ -1,8 +1,15 @@
+-{stdenv, perl}:
++{ stdenv, perl }:
  
  stdenv.mkDerivation {
-   name = "httpunit-1.7";
+   name = "mono-dll-fixer";
 -  builder = ./builder.sh;
- 
-   src = fetchurl {
-     url = mirror://sourceforge/httpunit/httpunit-1.7.zip;
-     sha256 = "09gnayqgizd8cjqayvdpkxrc69ipyxawc96aznfrgdhdiwv8l5zf";
-   };
- 
--  inherit unzip;
-+  nativeBuildInputs = [ unzip ];
+-  dllFixer = ./dll-fixer.pl;
+-  inherit perl;
++
++  src = ./dll-fixer.pl;
++  dontUnpack = true;
++
++  buildInputs = [ perl ];
 +
 +  installPhase = ''
-+    mkdir $out
-+    cp -rv * $out/
++    cp $src $out
++    chmod +x $out
 +  '';
+ }
+diff --git a/pkgs/build-support/mono-dll-fixer/dll-fixer.pl b/pkgs/build-support/mono-dll-fixer/dll-fixer.pl
+index 4a8b468692f0..58162512ac0d 100644
+--- a/pkgs/build-support/mono-dll-fixer/dll-fixer.pl
++++ b/pkgs/build-support/mono-dll-fixer/dll-fixer.pl
+@@ -1,4 +1,4 @@
+-#! @perl@ -w
++#!/usr/bin/perl -w
  
-   meta = with stdenv.lib; {
-     homepage = http://httpunit.sourceforge.net;
+ use strict;
+ 
