@@ -1,40 +1,38 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] pytest-check-hoo: fix array quoting
-Date: Sun, 27 Oct 2019 10:50:13 +0000
-Message-ID: <72074.patch.ef6447d4077e@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] python.pkgs.cryptography: fix missing dep
+Date: Sun, 27 Oct 2019 10:50:14 +0000
+Message-ID: <72074.patch.143f3908752b@nixpkgs.nixlore.dev>
 In-Reply-To: <72074@nixpkgs.nixlore.dev>
 References: <72074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074/commits/ef6447d4077e7691555927fe6cb5eaa119dda142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074/commits/143f3908752b12113d5afe6c011859d356b2754d
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../interpreters/python/hooks/pytest-check-hook.sh            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/cryptography/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh b/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh
-index 18f05b6d218c..8c0e44083cf2 100644
---- a/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh
-+++ b/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh
-@@ -19,7 +19,7 @@ function _concatSep {
+diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
+index c14ca639f3a8..c0729d9351f9 100644
+--- a/pkgs/development/python-modules/cryptography/default.nix
++++ b/pkgs/development/python-modules/cryptography/default.nix
+@@ -16,6 +16,7 @@
+ , pytz
+ , hypothesis
+ , ipaddress
++, enum34
+ }:
  
- function _pytestComputeDisabledTestsString () {
-     declare -a tests
--    local tests=($1)
-+    local tests=("$@")
-     local prefix="not "
-     prefixed=( "${tests[@]/#/$prefix}" )
-     result=$(_concatSep "and" prefixed)
-@@ -32,7 +32,7 @@ function pytestCheckPhase() {
+ buildPythonPackage rec {
+@@ -35,6 +36,7 @@ buildPythonPackage rec {
+     packaging
+     six
+     ipaddress
++    enum34
+   ] ++ stdenv.lib.optional (!isPyPy) cffi;
  
-     # Compose arguments
-     args=" -m pytest"
--    if [ -n "$disabledTests" ]; then
-+    if [[ -n "${disabledTests[@]-}" ]]; then
-         disabledTestsString=$(_pytestComputeDisabledTestsString "${disabledTests[@]}")
-       args+=" -k \""$disabledTestsString"\""
-     fi
+   checkInputs = [
