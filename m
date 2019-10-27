@@ -1,51 +1,69 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] texlive: fix with structured attrs
-Date: Sun, 27 Oct 2019 10:49:08 +0000
-Message-ID: <72074.patch.502513ef1c9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] modules-closure: fix for structuredAttrs
+Date: Sun, 27 Oct 2019 10:49:09 +0000
+Message-ID: <72074.patch.86e1a96d2708@nixpkgs.nixlore.dev>
 In-Reply-To: <72074@nixpkgs.nixlore.dev>
 References: <72074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074/commits/502513ef1c9ada41a98250f3bb02cabfc5e2e445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074/commits/86e1a96d2708eb186436961a1a0fea9c843f271d
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/typesetting/tex/texlive/bin.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/build-support/kernel/modules-closure.nix | 9 +++++++--
+ pkgs/build-support/kernel/modules-closure.sh  | 8 +++-----
+ 2 files changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
-index 6054ea5c6e92..43ae20bd9eef 100644
---- a/pkgs/tools/typesetting/tex/texlive/bin.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/bin.nix
-@@ -181,7 +181,7 @@ core = stdenv.mkDerivation rec {
-   '' + cleanBrokenLinks;
+diff --git a/pkgs/build-support/kernel/modules-closure.nix b/pkgs/build-support/kernel/modules-closure.nix
+index d82e279799ba..a037f3c42a06 100644
+--- a/pkgs/build-support/kernel/modules-closure.nix
++++ b/pkgs/build-support/kernel/modules-closure.nix
+@@ -8,8 +8,13 @@
  
-   # needed for poppler and xpdf
--  CXXFLAGS = stdenv.lib.optionalString stdenv.cc.isClang "-std=c++14";
-+  env.CXXFLAGS = stdenv.lib.optionalString stdenv.cc.isClang "-std=c++14";
+ stdenvNoCC.mkDerivation {
+   name = kernel.name + "-shrunk";
+-  builder = ./modules-closure.sh;
++  buildCommand = builtins.readFile ./modules-closure.sh;
+   nativeBuildInputs = [ nukeReferences kmod ];
+-  inherit kernel firmware rootModules allowMissing;
++  inherit rootModules;
++  env = {
++    kernel = "${kernel}";
++    firmware = "${firmware}";
++    inherit allowMissing;
++  };
+   allowedReferences = ["out"];
+ }
+diff --git a/pkgs/build-support/kernel/modules-closure.sh b/pkgs/build-support/kernel/modules-closure.sh
+index 220f3b00a771..b539043fbde2 100644
+--- a/pkgs/build-support/kernel/modules-closure.sh
++++ b/pkgs/build-support/kernel/modules-closure.sh
+@@ -1,14 +1,12 @@
+-source $stdenv/setup
+-
+ # When no modules are built, the $out/lib/modules directory will not
+ # exist. Because the rest of the script assumes it does exist, we
+ # handle this special case first.
+ if ! test -d "$kernel/lib/modules"; then
+-    if test -z "$rootModules" || test -n "$allowMissing"; then
++    if test -z "${rootModules[*]}" || test -n "$allowMissing"; then
+         mkdir -p "$out"
+         exit 0
+     else
+-        echo "Required modules: $rootModules"
++        echo "Required modules: ${rootModules[*]}"
+         echo "Can not derive a closure of kernel modules because no modules were provided."
+         exit 1
+     fi
+@@ -20,7 +18,7 @@ echo "kernel version is $version"
  
-   setupHook = ./setup-hook.sh; # TODO: maybe texmf-nix -> texmf (and all references)
-   passthru = { inherit version buildInputs; };
-@@ -232,7 +232,7 @@ core-big = stdenv.mkDerivation { #TODO: upmendex
-         fi
- 
-         mkdir -p "$path" && cd "$path"
--        "../../../$path/configure" $configureFlags $extraConfig
-+        "../../../$path/configure" ''${configureFlags[@]} $extraConfig
-       )
-     done
-   '';
-@@ -246,8 +246,8 @@ core-big = stdenv.mkDerivation { #TODO: upmendex
-   # (uninteresting stuff remains in $out, typically duplicates from `core`)
-   outputs = [ "out" "metafont" "metapost" "luatex" "xetex" ];
-   postInstall = ''
--    for output in $outputs; do
--      mkdir -p "''${!output}/bin"
-+    for output in ''${outputs[@]}; do
-+      mkdir -p "$output/bin"
-     done
- 
-     mv "$out/bin"/{inimf,mf,mf-nowin} "$metafont/bin/"
+ # Determine the dependencies of each root module.
+ closure=
+-for module in $rootModules; do
++for module in "${rootModules[@]}"; do
+     echo "root module: $module"
+     deps=$(modprobe --config no-config -d $kernel --set-version "$version" --show-depends "$module" \
+         | sed 's/^insmod //') \
