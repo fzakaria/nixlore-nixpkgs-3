@@ -1,38 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] python: pylint: 2.4.2 -> 2.4.3
-Date: Sun, 27 Oct 2019 15:35:10 +0000
-Message-ID: <72101.patch.be7b41b6bab2@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] python: pymatgen: 2019.2.28 -> 2019.10.16
+Date: Sun, 27 Oct 2019 15:35:11 +0000
+Message-ID: <72101.patch.cc6b99d2766e@nixpkgs.nixlore.dev>
 In-Reply-To: <72101@nixpkgs.nixlore.dev>
 References: <72101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72101/commits/be7b41b6bab20dc097ee192157c9b8836d40baee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72101/commits/cc6b99d2766e024b1d181cbad065f6099bb04739
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pylint/default.nix | 4 ++--
+ pkgs/development/python-modules/pymatgen/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylint/default.nix b/pkgs/development/python-modules/pylint/default.nix
-index 44614e82e2a2..8861a364b0fa 100644
---- a/pkgs/development/python-modules/pylint/default.nix
-+++ b/pkgs/development/python-modules/pylint/default.nix
-@@ -3,13 +3,13 @@
+diff --git a/pkgs/development/python-modules/pymatgen/default.nix b/pkgs/development/python-modules/pymatgen/default.nix
+index 8403ec9add7d..b60aea364c66 100644
+--- a/pkgs/development/python-modules/pymatgen/default.nix
++++ b/pkgs/development/python-modules/pymatgen/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "pylint";
--  version = "2.4.2";
-+  version = "2.4.3";
- 
-   disabled = pythonOlder "3.4";
+   pname = "pymatgen";
+-  version = "2019.2.28";
++  version = "2019.10.16";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "7edbae11476c2182708063ac387a8f97c760d9cfe36a5ede0ca996f90cf346c8";
-+    sha256 = "856476331f3e26598017290fd65bebe81c960e806776f324093a46b76fb2d1c0";
+-    sha256 = "fe4c9b8b16d618fa531a09073d69db6ab02c0c379e672862a41163e39ac91e85";
++    sha256 = "a8e8b169001737cdf16bb89b26c391963ba2bead54ea510530a52586e2072234";
    };
  
-   nativeBuildInputs = [ pytestrunner ];
+   nativeBuildInputs = [ glibcLocales ];
