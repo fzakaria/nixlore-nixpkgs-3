@@ -1,25 +1,15 @@
-From: "tadfisher" <tadfisher@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gnome Activities icons should appear on app install
-Date: Mon, 19 Aug 2019 18:26:56 +0000
-Message-ID: <12757.c522698360@nixpkgs.nixlore.dev>
-In-Reply-To: <12757@nixpkgs.nixlore.dev>
-References: <12757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sanoid: mostly usable, problems with syncoid
+Date: Sun, 27 Oct 2019 22:47:11 +0000
+Message-ID: <12609.c546742999@nixpkgs.nixlore.dev>
+In-Reply-To: <12609@nixpkgs.nixlore.dev>
+References: <12609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12757#issuecomment-522698360
-X-GitHub-Login: tadfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12609#issuecomment-546742999
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Profpatsch No, this has not been fixed.
-
-On a clean install with Gnome 3 enabled, this can be reproduced with:
-
-```
-nix-env -iA gimp
-```
-
-After installing, one has to log out of the desktop and log back in.
-
-This is using a Gnome-Wayland session, btw.
+See #72060
