@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openconnect: add support for pkcs11 smartcards
-Date: Sun, 27 Oct 2019 18:05:55 +0000
-Message-ID: <68780.c546718973@nixpkgs.nixlore.dev>
-In-Reply-To: <68780@nixpkgs.nixlore.dev>
-References: <68780@nixpkgs.nixlore.dev>
+Subject: Re: request: update TuxGuitar to 1.5
+Date: Sun, 27 Oct 2019 20:19:21 +0000
+Message-ID: <68814.c546730159@nixpkgs.nixlore.dev>
+In-Reply-To: <68814@nixpkgs.nixlore.dev>
+References: <68814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68780#issuecomment-546718973
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68814#issuecomment-546730159
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/is-it-possible-to-review-a-linux-derivation-on-darwin-using-nix-review/4555/1
+Closing since https://github.com/NixOS/nixpkgs/pull/72081 was merged.
