@@ -1,15 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] texlive: 2018 -> 2019, poppler: 0.74.0 -> 0.81.0
-Date: Sun, 27 Oct 2019 21:28:54 +0000
-Message-ID: <71419.c546736400@nixpkgs.nixlore.dev>
-In-Reply-To: <71419@nixpkgs.nixlore.dev>
-References: <71419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickhouse: 19.13.5.44 -> 19.13.6.51
+Date: Sun, 27 Oct 2019 22:20:45 +0000
+Message-ID: <71523.r307598145@nixpkgs.nixlore.dev>
+In-Reply-To: <71523@nixpkgs.nixlore.dev>
+References: <71523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71419#issuecomment-546736400
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71523#pullrequestreview-307598145
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`python37Packages.pdftotext` might be possibly relevant.
+Approved.
+
+tested with nix-review, sofware compiled and started
+
+Reviewed-by: lassulus <lassulus@users.noreply.github.com>
