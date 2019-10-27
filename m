@@ -1,15 +1,17 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Sun, 27 Oct 2019 17:57:41 +0000
-Message-ID: <72101.c546718317@nixpkgs.nixlore.dev>
-In-Reply-To: <72101@nixpkgs.nixlore.dev>
-References: <72101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.py3buddy: cleanup
+Date: Sun, 27 Oct 2019 17:58:33 +0000
+Message-ID: <72106.r307586386@nixpkgs.nixlore.dev>
+In-Reply-To: <72106@nixpkgs.nixlore.dev>
+References: <72106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72101#issuecomment-546718317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72106#pullrequestreview-307586386
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh am I able to push to this branch? or does that mess up the hydra jobs?
+Approved.
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
