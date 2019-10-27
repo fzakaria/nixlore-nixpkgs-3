@@ -1,23 +1,22 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: replace make/build/configure/patchFlags with nix lists
-Date: Sun, 27 Oct 2019 15:37:36 +0000
-Message-ID: <72085.rc339349159@nixpkgs.nixlore.dev>
-In-Reply-To: <72085.rc339342730@nixpkgs.nixlore.dev>
-References: <72085@nixpkgs.nixlore.dev> <72085.rc339342730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] imagemagick6: 6.9.10-68 -> 6.9.10-69, imagemagick7: 7.0.8-68 -> 7.0.9-0
+Date: Sun, 27 Oct 2019 15:40:51 +0000
+Message-ID: <72098.c546706246@nixpkgs.nixlore.dev>
+In-Reply-To: <72098@nixpkgs.nixlore.dev>
+References: <72098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72085#discussion_r339349159
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72098#issuecomment-546706246
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/go.xml b/doc/languages-frameworks/go.xml
-> @@ -94,7 +94,7 @@ deis = buildGoPackage rec {
-> 
->    goDeps = ./deps.nix; <co xml:id='ex-buildGoPackage-3' />
-> 
-> -  buildFlags = "--tags release"; <co xml:id='ex-buildGoPackage-4' />
-> +  buildFlags = [ "--tags" "release" ]; <co xml:id='ex-buildGoPackage-4' />
+You were quicker than me :)
 
-oh, sorry, it is fine, I misread it.
+@ofborg build imagemagick
+@ofborg build imagemagick7
+
+Let's also test one of the package the previous update broke:
+
+@ofborg build gscan2pdf
