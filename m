@@ -1,23 +1,27 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildbot: 2.4.1 -> 2.5.0
-Date: Sun, 27 Oct 2019 05:25:48 +0000
-Message-ID: <72059.c546663280@nixpkgs.nixlore.dev>
-In-Reply-To: <72059@nixpkgs.nixlore.dev>
-References: <72059@nixpkgs.nixlore.dev>
+Date: Sun, 27 Oct 2019 05:44:19 +0000
+Message-ID: <72059.rc339325901@nixpkgs.nixlore.dev>
+In-Reply-To: <72059.patch.4d39da3f4bad@nixpkgs.nixlore.dev>
+References: <72059@nixpkgs.nixlore.dev> <72059.patch.4d39da3f4bad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72059#issuecomment-546663280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72059#discussion_r339325901
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `x86_64-linux` build always fails on ofborg.
+> diff --git a/pkgs/development/python-modules/buildbot/plugins.nix b/pkgs/development/python-modules/buildbot/plugins.nix
+> @@ -6,11 +6,13 @@
+> [...]
+> -      sha256 = "0l4kyxh62y86cw97101gjs42n1sdw1n18cgh6mm337gzjn42nv3x";
+> +      pname = "buildbot_www";
+> +      inherit version format;
+> +      python = "py3";
+> +      sha256 = "1wbkkv046h6yb0fnh39ypva4x809dphjwvzv43dpgpnshlya4aws";
+>      };
+>  
+> -    buildInputs = [ buildbot buildbot-pkg mock ];
 
-Usually only the test was failing. This time it's the build fails on the tests that somehow are sensitive to a warning:
-```
-builtins.DeprecationWarning: The usage of `cmp` is deprecated and will be removed on or after 2021-06-01.  Please use `eq` and `order` instead.
-```
-
-This is not an issue for aarch64 because there we don't run tests:
-https://github.com/NixOS/nixpkgs/blob/7edc64b63394d169ec9b9b2351c9b0f82f84e675/pkgs/development/python-modules/buildbot/default.nix#L81-L82
+These should have been `checkInputs`? If yes, we could use `buildbot.overrideAttrs { doCheck = false; checkInputs = []; }`.
