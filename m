@@ -1,39 +1,34 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] aegisub: add FLAGS and CRYSTAL_LIBRARY_PATH to env
-Date: Sun, 27 Oct 2019 10:49:00 +0000
-Message-ID: <72074.patch.7d6f7dcade54@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] goocanvas: add PKG_CONFIG_* to env
+Date: Sun, 27 Oct 2019 10:49:01 +0000
+Message-ID: <72074.patch.668174f038df@nixpkgs.nixlore.dev>
 In-Reply-To: <72074@nixpkgs.nixlore.dev>
 References: <72074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074/commits/7d6f7dcade5443b034ce6988d55291174eb6e5e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074/commits/668174f038df026f8c663e3d9dca37250f552f7b
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/crystal/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/goocanvas/2.x.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
-index 89dbda4e2a9a..1820e4a39c04 100644
---- a/pkgs/development/compilers/crystal/default.nix
-+++ b/pkgs/development/compilers/crystal/default.nix
-@@ -108,14 +108,11 @@ let
-       "all" "docs"
-     ];
+diff --git a/pkgs/development/libraries/goocanvas/2.x.nix b/pkgs/development/libraries/goocanvas/2.x.nix
+index 1440d3f6aa04..be9a4890d99a 100644
+--- a/pkgs/development/libraries/goocanvas/2.x.nix
++++ b/pkgs/development/libraries/goocanvas/2.x.nix
+@@ -19,8 +19,9 @@ in stdenv.mkDerivation rec {
+   configureFlags = [
+     "--disable-python"
+   ];
+-  PKG_CONFIG_GOBJECT_INTROSPECTION_1_0_GIRDIR = "$(dev)/share/gir-1.0";
+-  PKG_CONFIG_GOBJECT_INTROSPECTION_1_0_TYPELIBDIR = "$(out)/lib/girepository-1.0";
++
++  env.PKG_CONFIG_GOBJECT_INTROSPECTION_1_0_GIRDIR = "$(dev)/share/gir-1.0";
++  env.PKG_CONFIG_GOBJECT_INTROSPECTION_1_0_TYPELIBDIR = "$(out)/lib/girepository-1.0";
  
--    FLAGS = [
--      "--release"
--      "--single-module" # needed for deterministic builds
--    ];
-+    env.FLAGS = "--release --single-module"; # needed for deterministic builds
- 
-     # This makes sure we don't keep depending on the previous version of
-     # crystal used to build this one.
--    CRYSTAL_LIBRARY_PATH = "${placeholder "lib"}/crystal";
-+    env.CRYSTAL_LIBRARY_PATH = "${placeholder "lib"}/crystal";
- 
-     # We *have* to add `which` to the PATH or crystal is unable to build stuff
-     # later if which is not available.
+   meta = with stdenv.lib; {
+     description = "Canvas widget for GTK based on the the Cairo 2D library";
