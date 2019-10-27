@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s3backer: 1.5.2 -> 1.5.4
-Date: Sun, 27 Oct 2019 12:18:22 +0000
-Message-ID: <71883.merged.1572178702@nixpkgs.nixlore.dev>
-In-Reply-To: <71883@nixpkgs.nixlore.dev>
-References: <71883@nixpkgs.nixlore.dev>
+Subject: Re: boot.initrd.ssh not working after 19.09 upgrade
+Date: Sun, 27 Oct 2019 12:46:26 +0000
+Message-ID: <72048.c546691317@nixpkgs.nixlore.dev>
+In-Reply-To: <72048@nixpkgs.nixlore.dev>
+References: <72048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71883
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72048#issuecomment-546691317
+X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a7bb2872b8fd800d3b1f8f6dcc10890e54860e9.
+This is my fault, I guess I changed something in my config because of the upgrade, and instead the contents of the keyFiles the path of the key files was set. So nothing is broken, everything is fine.
