@@ -1,15 +1,39 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jokogr" <jokogr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: replace make/build/configure/patchFlags with nix lists
-Date: Sun, 27 Oct 2019 14:17:42 +0000
-Message-ID: <72085.c546698902@nixpkgs.nixlore.dev>
-In-Reply-To: <72085@nixpkgs.nixlore.dev>
-References: <72085@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qt5ct: qtsvg, qmakeFlags nixification
+Date: Sun, 27 Oct 2019 14:19:29 +0000
+Message-ID: <72095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72085#issuecomment-546698902
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72095
+X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I understand correctly it is a dependency for structured attributes. It is however a good change to get in anyway and is thus best merged as soon as possible.
+###### Motivation for this change
+
+As discussed in #71463, qt5ct cannot be built for unstable. @dtzWill mentioned a commit solving this situation, but the commit does not appear on any active branch. This PR picks it up for the master.
+
+Fixes: #71463.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @Ralith @dtzWill
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72095
+base-commit: aa06cb3782de8ca81b00721a610bf181d50fdae8
