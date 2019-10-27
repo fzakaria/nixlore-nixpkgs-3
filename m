@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.pelican: 4.1.1 -> 4.2.0
-Date: Sun, 27 Oct 2019 22:27:58 +0000
-Message-ID: <71743.r307598504@nixpkgs.nixlore.dev>
-In-Reply-To: <71743@nixpkgs.nixlore.dev>
-References: <71743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.jaraco_collections: 2.0 -> 2.1
+Date: Sun, 27 Oct 2019 22:29:18 +0000
+Message-ID: <71777.r307598566@nixpkgs.nixlore.dev>
+In-Reply-To: <71777@nixpkgs.nixlore.dev>
+References: <71777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71743#pullrequestreview-307598504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71777#pullrequestreview-307598566
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,13 @@ Approved.
 
 `nix-review` passes on NixOS
 diff LGTM
-executables seem to work
-leaf package
+errbot still seems to work
 
 ```
-[4 built, 9 copied (0.7 MiB), 0.2 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/71743
-3 package were build:
-python27Packages.pelican python37Packages.pelican python38Packages.pelican
+[7 built, 27 copied (5.0 MiB), 1.2 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/71777
+6 package were build:
+errbot python27Packages.jaraco_collections python37Packages.irc python37Packages.jaraco_collections python38Packages.irc python38Packages.jaraco_collections
 ```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
