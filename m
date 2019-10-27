@@ -1,15 +1,19 @@
-From: "oz42" <oz42@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: information missing on setting up NixOS behind a proxy server
-Date: Tue, 08 Oct 2019 07:55:55 +0000
-Message-ID: <26051.closed.1570521355@nixpkgs.nixlore.dev>
-In-Reply-To: <26051@nixpkgs.nixlore.dev>
-References: <26051@nixpkgs.nixlore.dev>
+Subject: Re: Unable to build simple Go program that makes use of C bindings
+Date: Sun, 27 Oct 2019 13:39:18 +0000
+Message-ID: <25959.c546695590@nixpkgs.nixlore.dev>
+In-Reply-To: <25959@nixpkgs.nixlore.dev>
+References: <25959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26051
-X-GitHub-Login: oz42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25959#issuecomment-546695590
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I can't no longer reproduce this on my system so I guess the issue is fixed?
+
+`nixos-20.03pre198214.4cd2cb43fb3`
+
+I created a PR to get rid of the workarounds: https://github.com/NixOS/nixpkgs/pull/72093
