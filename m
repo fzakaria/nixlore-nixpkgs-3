@@ -1,67 +1,37 @@
-From: "Leon Schuermann" <leon@is.currently.online>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tpm2-tools: 3.2.0 -> 4.0
-Date: Sun, 27 Oct 2019 10:41:37 +0000
-Message-ID: <72072.patch.b59be74ef7f8@nixpkgs.nixlore.dev>
-In-Reply-To: <72072@nixpkgs.nixlore.dev>
-References: <72072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] opensc: CVE-2019-15945 and CVE-2019-15946
+Date: Sun, 27 Oct 2019 10:45:13 +0000
+Message-ID: <72073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72072/commits/b59be74ef7f8ce0816b55d62a8c4961849a87dab
-X-GitHub-Login: lschuermann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72073
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/tpm2-tools/default.nix | 28 +++++++++++++++-------
- 1 file changed, 20 insertions(+), 8 deletions(-)
+#### Motivation for this change
 
-diff --git a/pkgs/tools/security/tpm2-tools/default.nix b/pkgs/tools/security/tpm2-tools/default.nix
-index 1a6c8aaaa5d2..e2bbf1037d8b 100644
---- a/pkgs/tools/security/tpm2-tools/default.nix
-+++ b/pkgs/tools/security/tpm2-tools/default.nix
-@@ -1,24 +1,36 @@
- { stdenv, fetchurl, lib
--, cmocka, curl, pandoc, pkgconfig, openssl, tpm2-tss }:
-+, pandoc, pkgconfig, makeWrapper, curl, openssl, tpm2-tss
-+, abrmdSupport ? true, tpm2-abrmd ? null }:
- 
- stdenv.mkDerivation rec {
-   pname = "tpm2-tools";
--  version = "3.2.0";
-+  version = "4.0";
- 
-   src = fetchurl {
-     url = "https://github.com/tpm2-software/${pname}/releases/download/${version}/${pname}-${version}.tar.gz";
--    sha256 = "057gg84zly6gjp6ypj6bv6zzmnr77cqsygl8x0147cylwa1ywydd";
-+    sha256 = "02p0wj87fnrpsijd2zaqcxqxicqs36q7vakp6y8and920x36jb0y";
-   };
- 
--  nativeBuildInputs = [ pandoc pkgconfig ];
-+  nativeBuildInputs = [ pandoc pkgconfig makeWrapper ];
-   buildInputs = [
-     curl openssl tpm2-tss
--    # For unit tests.
--    cmocka
-   ];
- 
--  configureFlags = [ "--enable-unit" ];
--  doCheck = true;
-+  preFixup = let
-+    ldLibraryPath = lib.makeLibraryPath ([
-+      tpm2-tss
-+    ] ++ (lib.optional abrmdSupport tpm2-abrmd));
-+  in ''
-+    for bin in $out/bin/*; do
-+      wrapProgram $bin \
-+        --suffix LD_LIBRARY_PATH : "${ldLibraryPath}"
-+    done
-+  '';
-+
-+
-+  # Unit tests disabled, as they rely on a dbus session
-+  #configureFlags = [ "--enable-unit" ];
-+  doCheck = false;
- 
-   meta = with lib; {
-     description = "Command line tools that provide access to a TPM 2.0 compatible device";
+Fixes #70119
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @erictapen
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72073
+base-commit: da27632fd211d37476a1baf4291ef5e1738a0f6a
