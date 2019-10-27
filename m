@@ -1,55 +1,37 @@
-From: "thelegy" <thelegy@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Acme staging still uses the ACMEv1
-Date: Sun, 27 Oct 2019 09:26:05 +0000
-Message-ID: <72067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] calamares: fix qt path
+Date: Sun, 27 Oct 2019 09:40:54 +0000
+Message-ID: <72068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72067
-X-GitHub-Login: thelegy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72068
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Acme staging still uses the ACMEv1 and thus fails
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. on a recent nixos machine with a channel that already includes https://github.com/NixOS/nixpkgs/pull/71291
-2. set `security.acme.production = false;`
-3. Enable any acme service. for example:
-`services.nginx = {
-    enable = true;
-    virtualHosts.default = {
-      default = true;
-      enableACME = true;
-      addSSL = true;
-    };
-  };`
+Calamares needs to find the Qt modules on startup.
 
-**Expected behavior**
-The acme service should create a new certificate.
+###### Things done
 
-**Additional context**
-The logs say that simp_le connects to `https://acme-staging.api.letsencrypt.org:443 "GET /directory HTTP/1.1"` with would be the ACMEv1 api. The problem will be https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/security/acme.nix#L201 still using it falsely. The correct server option should be `https://acme-staging-v02.api.letsencrypt.org/directory`.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.3.7, NixOS, 19.09.972.3de2a6aace8 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3`
- - channels(root): `"nixos-19.09.972.3de2a6aace8, nixos-unstable-20.03pre198214.4cd2cb43fb3"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+###### Notify maintainers
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-cc @abbradar @fpletz @globin
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/72067
+GitHub: https://github.com/NixOS/nixpkgs/pull/72068
+base-commit: 2896f00181b6dd11c3075bfc5706f02beec1e9e3
