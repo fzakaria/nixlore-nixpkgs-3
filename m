@@ -1,17 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fbterm: fix cross-build
-Date: Sun, 27 Oct 2019 21:32:05 +0000
-Message-ID: <72107.r307595840@nixpkgs.nixlore.dev>
-In-Reply-To: <72107@nixpkgs.nixlore.dev>
-References: <72107@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_colord-gtk:_0.1.26_=E2=86=92_0.2.0?=
+Date: Sun, 27 Oct 2019 21:43:24 +0000
+Message-ID: <72104.r307596422@nixpkgs.nixlore.dev>
+In-Reply-To: <72104@nixpkgs.nixlore.dev>
+References: <72104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72107#pullrequestreview-307595840
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72104#pullrequestreview-307596422
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+LGTM :+1:
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
