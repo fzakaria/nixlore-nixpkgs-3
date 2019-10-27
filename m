@@ -1,48 +1,73 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] ocaml: remove unused 4.04
-Date: Sun, 27 Oct 2019 10:49:25 +0000
-Message-ID: <72074.patch.5f962038f261@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] metaocaml_3_09: remove unused and broken package
+Date: Sun, 27 Oct 2019 10:49:26 +0000
+Message-ID: <72074.patch.9040bc011751@nixpkgs.nixlore.dev>
 In-Reply-To: <72074@nixpkgs.nixlore.dev>
 References: <72074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074/commits/5f962038f261a70b2941b79065890f02842db297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074/commits/9040bc011751a0de0ab7f21089adf930ec797d3e
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/ocaml/4.04.nix | 9 ---------
- pkgs/top-level/ocaml-packages.nix         | 2 --
- 2 files changed, 11 deletions(-)
- delete mode 100644 pkgs/development/compilers/ocaml/4.04.nix
+ .../compilers/ocaml/metaocaml-3.09.nix        | 34 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 2 files changed, 36 deletions(-)
+ delete mode 100644 pkgs/development/compilers/ocaml/metaocaml-3.09.nix
 
-diff --git a/pkgs/development/compilers/ocaml/4.04.nix b/pkgs/development/compilers/ocaml/4.04.nix
+diff --git a/pkgs/development/compilers/ocaml/metaocaml-3.09.nix b/pkgs/development/compilers/ocaml/metaocaml-3.09.nix
 deleted file mode 100644
-index 4f49bcf80728..000000000000
---- a/pkgs/development/compilers/ocaml/4.04.nix
+index 1f53c4f0e782..000000000000
+--- a/pkgs/development/compilers/ocaml/metaocaml-3.09.nix
 +++ /dev/null
-@@ -1,9 +0,0 @@
--import ./generic.nix {
--  major_version = "4";
--  minor_version = "04";
--  patch_version = "2";
--  sha256 = "0bhgjzi78l10824qga85nlh18jg9lb6aiamf9dah1cs6jhzfsn6i";
+@@ -1,34 +0,0 @@
+-{ stdenv, fetchurl, xlibsWrapper, ncurses }:
 -
--  # If the executable is stipped it does not work
--  dontStrip = true;
--}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 332c7414229e..4b09f0476707 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1212,8 +1212,6 @@ in let inherit (pkgs) callPackage; in rec
- 
-   ocamlPackages_4_02 = mkOcamlPackages (callPackage ../development/compilers/ocaml/4.02.nix { });
- 
--  ocamlPackages_4_04 = mkOcamlPackages (callPackage ../development/compilers/ocaml/4.04.nix { });
+-stdenv.mkDerivation ({
 -
-   ocamlPackages_4_05 = mkOcamlPackages (callPackage ../development/compilers/ocaml/4.05.nix { });
+-  pname = "metaocaml";
+-  version = "3.09-alpha-30";
+-
+-  src = fetchurl {
+-    url = "http://www.metaocaml.org/dist/old/MetaOCaml_309_alpha_030.tar.gz";
+-    sha256 = "0migbn0zwfb7yb24dy7qfqi19sv3drqcv4369xi7xzpds2cs35fd";
+-  };
+-
+-  prefixKey = "-prefix ";
+-  configureFlags = ["-no-tk" "-x11lib" xlibsWrapper];
+-  buildFlags = [ "world" "bootstrap" "world.opt" ];
+-  buildInputs = [xlibsWrapper ncurses];
+-  installTargets = "install installopt";
+-  patchPhase = ''
+-    CAT=$(type -tp cat)
+-    sed -e "s@/bin/cat@$CAT@" -i config/auto-aux/sharpbang
+-  '';
+-  postBuild = ''
+-    mkdir -p $out/include
+-    ln -sv $out/lib/ocaml/caml $out/include/caml
+-  '';
+-
+-  meta = {
+-    homepage = http://www.metaocaml.org/;
+-    license = with stdenv.lib.licenses; [ qpl lgpl2 ];
+-    description = "A compiled, type-safe, multi-stage programming language";
+-    broken = true;
+-  };
+-
+-})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3853d3cef3b2..59697e22838d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8872,8 +8872,6 @@ in
  
-   ocamlPackages_4_06 = mkOcamlPackages (callPackage ../development/compilers/ocaml/4.06.nix { });
+   orc = callPackage ../development/compilers/orc { };
+ 
+-  metaocaml_3_09 = callPackage ../development/compilers/ocaml/metaocaml-3.09.nix { };
+-
+   ber_metaocaml = callPackage ../development/compilers/ocaml/ber-metaocaml.nix { };
+ 
+   ocaml_make = callPackage ../development/ocaml-modules/ocamlmake { };
