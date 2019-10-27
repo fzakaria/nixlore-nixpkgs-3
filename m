@@ -1,13 +1,13 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] powerline-rs: 0.1.9 -> 0.2.0
-Date: Sun, 27 Oct 2019 18:06:35 +0000
-Message-ID: <71976.rc339355885@nixpkgs.nixlore.dev>
-In-Reply-To: <71976.rc339352553@nixpkgs.nixlore.dev>
-References: <71976@nixpkgs.nixlore.dev> <71976.rc339352553@nixpkgs.nixlore.dev>
+Date: Sun, 27 Oct 2019 18:10:32 +0000
+Message-ID: <71976.rc339356050@nixpkgs.nixlore.dev>
+In-Reply-To: <71976@nixpkgs.nixlore.dev>
+References: <71976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71976#discussion_r339355885
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71976#discussion_r339356050
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,9 @@ Content-Transfer-Encoding: 8bit
 > -  };
 > +  powerline-rs = callPackage ../tools/misc/powerline-rs { };
 
-`powerline-rs`
+```suggestion
+  powerline-rs = callPackage ../tools/misc/powerline-rs { 
+      inherit (darwin.apple_sdk.frameworks) Security;
+  };
+```
+and then add it to the buildInputs
