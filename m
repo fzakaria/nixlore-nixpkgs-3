@@ -1,69 +1,58 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] fpc: fix build
-Date: Sun, 27 Oct 2019 10:49:48 +0000
-Message-ID: <72074.patch.5c1086ff557c@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] httpunit: fix build
+Date: Sun, 27 Oct 2019 10:49:49 +0000
+Message-ID: <72074.patch.7ca4297b3ebc@nixpkgs.nixlore.dev>
 In-Reply-To: <72074@nixpkgs.nixlore.dev>
 References: <72074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074/commits/5c1086ff557cea3b2ea31d05c060c88e654d82f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074/commits/7ca4297b3ebcafc1ae6bb7de142440e3370876f3
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/compilers/fpc/binary-builder.sh | 14 --------------
- pkgs/development/compilers/fpc/binary.nix       | 17 +++++++++++++++--
- 2 files changed, 15 insertions(+), 16 deletions(-)
- delete mode 100755 pkgs/development/compilers/fpc/binary-builder.sh
+ pkgs/development/libraries/java/httpunit/builder.sh  |  5 -----
+ pkgs/development/libraries/java/httpunit/default.nix | 10 +++++++---
+ 2 files changed, 7 insertions(+), 8 deletions(-)
+ delete mode 100755 pkgs/development/libraries/java/httpunit/builder.sh
 
-diff --git a/pkgs/development/compilers/fpc/binary-builder.sh b/pkgs/development/compilers/fpc/binary-builder.sh
+diff --git a/pkgs/development/libraries/java/httpunit/builder.sh b/pkgs/development/libraries/java/httpunit/builder.sh
 deleted file mode 100755
-index 4308c1ed211a..000000000000
---- a/pkgs/development/compilers/fpc/binary-builder.sh
+index 273850082958..000000000000
+--- a/pkgs/development/libraries/java/httpunit/builder.sh
 +++ /dev/null
-@@ -1,14 +0,0 @@
+@@ -1,5 +0,0 @@
 -source $stdenv/setup
 -
--tar xf $src
--cd */
--tarballdir=$(pwd)
--for i in *.tar; do tar xvf $i; done
--echo "Deploying binaries.."
+-$unzip/bin/unzip $src
 -mkdir $out
--cd $out
--for i in $tarballdir/*.gz; do tar xvf $i; done
--echo 'Creating ppc* symlink..'
--for i in $out/lib/fpc/*/ppc*; do
--  ln -fs $i $out/bin/$(basename $i)
--done
-diff --git a/pkgs/development/compilers/fpc/binary.nix b/pkgs/development/compilers/fpc/binary.nix
-index f160150d8b53..d902607a0327 100644
---- a/pkgs/development/compilers/fpc/binary.nix
-+++ b/pkgs/development/compilers/fpc/binary.nix
-@@ -16,9 +16,22 @@ stdenv.mkDerivation {
-       }
-     else throw "Not supported on ${stdenv.hostPlatform.system}.";
+-mv $name/* $out/
+diff --git a/pkgs/development/libraries/java/httpunit/default.nix b/pkgs/development/libraries/java/httpunit/default.nix
+index 500c575f73aa..a6c9cc476539 100644
+--- a/pkgs/development/libraries/java/httpunit/default.nix
++++ b/pkgs/development/libraries/java/httpunit/default.nix
+@@ -1,15 +1,19 @@
+-{stdenv, fetchurl, unzip} :
++{ stdenv, fetchurl, unzip }:
  
--  builder = ./binary-builder.sh;
-+  buildPhase = ''
-+    tarballdir=$(pwd)
-+    for i in *.tar; do tar xvf $i; done
-+  '';
+ stdenv.mkDerivation {
+   name = "httpunit-1.7";
+-  builder = ./builder.sh;
+ 
+   src = fetchurl {
+     url = mirror://sourceforge/httpunit/httpunit-1.7.zip;
+     sha256 = "09gnayqgizd8cjqayvdpkxrc69ipyxawc96aznfrgdhdiwv8l5zf";
+   };
+ 
+-  inherit unzip;
++  nativeBuildInputs = [ unzip ];
 +
 +  installPhase = ''
 +    mkdir $out
-+    cd $out
-+    for i in $tarballdir/*.gz; do tar xvf $i; done
-+    echo 'Creating ppc* symlink..'
-+    for i in $out/lib/fpc/*/ppc*; do
-+      ln -fs $i $out/bin/$(basename $i)
-+    done
++    cp -rv * $out/
 +  '';
  
-   meta = {
-     description = "Free Pascal Compiler from a binary distribution";
-   };
--} 
-+}
+   meta = with stdenv.lib; {
+     homepage = http://httpunit.sourceforge.net;
