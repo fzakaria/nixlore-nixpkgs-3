@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] python: PyFxA: 0.6.0 -> 0.7.3
-Date: Sun, 27 Oct 2019 15:35:08 +0000
-Message-ID: <72101.patch.38870cd3d7bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] python: pyjet: 1.4.0 -> 1.5.0
+Date: Sun, 27 Oct 2019 15:35:09 +0000
+Message-ID: <72101.patch.f872c3f4ce32@nixpkgs.nixlore.dev>
 In-Reply-To: <72101@nixpkgs.nixlore.dev>
 References: <72101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72101/commits/38870cd3d7bc5dded5cbb38183e6cf61c066ec19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72101/commits/f872c3f4ce3294c7eaa4494aae9bcb337c664c8b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyfxa/default.nix | 4 ++--
+ pkgs/development/python-modules/pyjet/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyfxa/default.nix b/pkgs/development/python-modules/pyfxa/default.nix
-index 93a74114af19..be6502893a36 100644
---- a/pkgs/development/python-modules/pyfxa/default.nix
-+++ b/pkgs/development/python-modules/pyfxa/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/development/python-modules/pyjet/default.nix b/pkgs/development/python-modules/pyjet/default.nix
+index efbced9f3b32..4a20b5142b68 100644
+--- a/pkgs/development/python-modules/pyjet/default.nix
++++ b/pkgs/development/python-modules/pyjet/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "PyFxA";
--  version = "0.6.0";
-+  version = "0.7.3";
+   pname = "pyjet";
+-  version = "1.4.0";
++  version = "1.5.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "d511b6f43a9445587c609a138636d378de76661561116e1f4259fcec9d09b42b";
-+    sha256 = "f47f4285629fa6c033c79adc3fb90926c0818a42cfddb04d32818547362f1627";
+-    sha256 = "89ce11cd4541fb573d68fd60a219e5e1bdeb94cfcfffc917b472fde2aa9a5a31";
++    sha256 = "b334fb9a01854165629d49a2df43c81c880fc231a8a27c156beccf42f223fe47";
    };
  
-   postPatch = ''
+   # fix for python37
