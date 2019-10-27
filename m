@@ -1,27 +1,27 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shotgun: init at 2.2.0
-Date: Sun, 27 Oct 2019 16:08:12 +0000
-Message-ID: <72100.rc339350667@nixpkgs.nixlore.dev>
-In-Reply-To: <72100.patch.e19e88756621@nixpkgs.nixlore.dev>
-References: <72100@nixpkgs.nixlore.dev> <72100.patch.e19e88756621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [staging-next] pythonPackages fixes
+Date: Sun, 27 Oct 2019 16:08:13 +0000
+Message-ID: <72105.rc339350668@nixpkgs.nixlore.dev>
+In-Reply-To: <72105.rc339349880@nixpkgs.nixlore.dev>
+References: <72105@nixpkgs.nixlore.dev> <72105.rc339349880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72100#discussion_r339350667
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72105#discussion_r339350668
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/shotgun/default.nix b/pkgs/tools/graphics/shotgun/default.nix
-> @@ -0,0 +1,27 @@
-> +{ pkgs, stdenv, fetchFromGitHub, rustPlatform, ... }:
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "shotgun";
-> +  version = "2.2.0";
-> +
-> +  nativeBuildInputs = [ pkgs.pkg-config ];
+> diff --git a/pkgs/development/python-modules/datadog/default.nix b/pkgs/development/python-modules/datadog/default.nix
+> @@ -17,9 +15,12 @@ buildPythonPackage rec {
+> [...]
+>  
+> -  propagatedBuildInputs = [ decorator requests simplejson ];
+> +  propagatedBuildInputs = [ decorator requests simplejson pillow ];
+>  
+> -  checkInputs = [ nose mock pillow ];
+> +  checkInputs = [ nose mock pytest ];
+> +  checkPhase = ''
+> +    pytest tests/unit
 
-```suggestion
-  nativeBuildInputs = [ pkg-config ];
-```
+that's probably fair :)
