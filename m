@@ -1,23 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "PanAeon" <PanAeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: replace make/build/configure/patchFlags with nix lists
-Date: Sun, 27 Oct 2019 13:27:29 +0000
-Message-ID: <72085.rc339342781@nixpkgs.nixlore.dev>
-In-Reply-To: <72085.patch.53bfd5366132@nixpkgs.nixlore.dev>
-References: <72085@nixpkgs.nixlore.dev> <72085.patch.53bfd5366132@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pin conkeror to firefox esr-5.2
+Date: Sun, 27 Oct 2019 13:29:03 +0000
+Message-ID: <72090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72085#discussion_r339342781
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72090
+X-GitHub-Login: PanAeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/aeolus/default.nix b/pkgs/applications/audio/aeolus/default.nix
-> @@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
->  
->    preBuild = "cd source";
->  
-> -  makeFlags = "DESTDIR= PREFIX=$(out)";
-> +  makeFlags = [ "DESTDIR=" "PREFIX=$(out)" ];
+Pin conkeror dependencies to firefox esr-5.2 since it won't work on newer esrs.
+Fixes #48285
 
-Should we use placeholder?
+###### Things done
+
+- Built on platform(s)
+   - [ x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72090
+base-commit: e59c610d58882a5bc36d37e8c8ef912407492447
