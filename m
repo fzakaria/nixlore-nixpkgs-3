@@ -1,17 +1,15 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Repaired pythonModules.qscintilla-qt5
-Date: Sun, 27 Oct 2019 00:52:44 +0000
-Message-ID: <71641.c546652074@nixpkgs.nixlore.dev>
-In-Reply-To: <71641@nixpkgs.nixlore.dev>
-References: <71641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minc2_simple: init at unstable-2019-11-12
+Date: Sun, 27 Oct 2019 01:06:03 +0000
+Message-ID: <72038.c546652613@nixpkgs.nixlore.dev>
+In-Reply-To: <72038@nixpkgs.nixlore.dev>
+References: <72038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71641#issuecomment-546652074
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72038#issuecomment-546652613
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> looks like there's quite a bit of darwin failures in the fixup phase @NixOS/darwin-maintainers ? I think the patching of shebangs is causing it to fail
-
-Is that in any way related to the change introduced by this PR?
+Is there a way to do this other than `platforms = stdenv.lib.intersectLists platforms.linux platforms.x86_64;`?
