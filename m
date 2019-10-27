@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.tensorflow build is broken on master
-Date: Sun, 27 Oct 2019 13:54:39 +0000
-Message-ID: <71578.c546696913@nixpkgs.nixlore.dev>
-In-Reply-To: <71578@nixpkgs.nixlore.dev>
-References: <71578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Backport 19.09: vcv-rack: Fix issues from missing upstream dependency
+Date: Sun, 27 Oct 2019 14:10:06 +0000
+Message-ID: <72042.c546698229@nixpkgs.nixlore.dev>
+In-Reply-To: <72042@nixpkgs.nixlore.dev>
+References: <72042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71578#issuecomment-546696913
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72042#issuecomment-546698229
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@timokau @flokli should we add back the previous bazel toolchain? I don't see a problem with having the 1.0 version alongside the previous one
+@mrVanDalo Thanks for the review!
