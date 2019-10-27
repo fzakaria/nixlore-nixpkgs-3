@@ -1,26 +1,19 @@
 From: "sevanspowell" <sevanspowell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] polysemy-plugin: fix tests
-Date: Sun, 27 Oct 2019 23:53:00 +0000
-Message-ID: <71967.rc339372305@nixpkgs.nixlore.dev>
-In-Reply-To: <71967.rc338996356@nixpkgs.nixlore.dev>
-References: <71967@nixpkgs.nixlore.dev> <71967.rc338996356@nixpkgs.nixlore.dev>
+Date: Sun, 27 Oct 2019 23:59:02 +0000
+Message-ID: <71967.c546748634@nixpkgs.nixlore.dev>
+In-Reply-To: <71967@nixpkgs.nixlore.dev>
+References: <71967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71967#discussion_r339372305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71967#issuecomment-546748634
 X-GitHub-Login: sevanspowell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1272,8 +1272,17 @@ self: super: {
->    # upstream issue: https://github.com/vmchale/atspkg/issues/12
->    language-ats = dontCheck super.language-ats;
->  
-> -  # polysemy has occasional test failures from what looks like buggy async tests.
-> -  # We think this will probably be fixed when updating to the polysemy version in LTS-15.
-> -  polysemy = dontCheck super.polysemy;
-> +  # polysemy-plugin requires polysemy >= 1.2.0.0
-> +  polysemy = self.polysemy_1_2_2_0;
+RE: using fetchpatch.
 
-With this new information, what's your opinion on this @peti?
+That's so annoying! fetchpatch was the first tool I reached for and I figured a "stripLen" value of 1 should work. The patch failed to apply though. So I tried a couple of other values then reviewed the fetchpatch source code. I even resorted to trying to `sed` the patch before application but all my attempts failed. That's when I resorted to including a patch with the commit.
+
+It's very possible I was just pulling the wrong patch from github, I'm unsure at this point. Thanks for being so helpful @peti, your suggestion worked just fine.
