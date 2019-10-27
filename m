@@ -1,71 +1,36 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wob: init at 0.2
-Date: Sun, 27 Oct 2019 15:33:45 +0000
-Message-ID: <72102.patch.0856009ac179@nixpkgs.nixlore.dev>
-In-Reply-To: <72102@nixpkgs.nixlore.dev>
-References: <72102@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] python: kiwisolver: 1.0.1 -> 1.1.0
+Date: Sun, 27 Oct 2019 15:33:46 +0000
+Message-ID: <72101.patch.985925f03796@nixpkgs.nixlore.dev>
+In-Reply-To: <72101@nixpkgs.nixlore.dev>
+References: <72101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72102/commits/0856009ac179753d727022b02ad5592374d10a58
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72101/commits/985925f0379644e505d0b95ece4edfef7ba68b3e
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/wob/default.nix | 32 ++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/tools/misc/wob/default.nix
+ pkgs/development/python-modules/kiwisolver/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/wob/default.nix b/pkgs/tools/misc/wob/default.nix
-new file mode 100644
-index 000000000000..12e76be96582
---- /dev/null
-+++ b/pkgs/tools/misc/wob/default.nix
-@@ -0,0 +1,32 @@
-+{ stdenv, fetchFromGitHub
-+, meson, ninja, pkg-config, wayland # wayland-scanner
-+, wayland-protocols
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "wob";
-+  version = "0.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "francma";
-+    repo = pname;
-+    rev = version;
-+    fetchSubmodules = true;
-+    sha256 = "1jyia4166lp4cc8gmjmgcyz6prshhfjriam8w8mz2c5h77990fr9";
-+  };
-+
-+  nativeBuildInputs = [ meson ninja pkg-config wayland ];
-+  buildInputs = [ wayland-protocols ];
-+
-+  meta = with stdenv.lib; {
-+    description = "A lightweight overlay bar for Wayland";
-+    longDescription = ''
-+      A lightweight overlay volume/backlight/progress/anything bar for Wayland,
-+      inspired by xob.
-+    '';
-+    inherit (src.meta) homepage;
-+    license = licenses.isc;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ primeos ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a21d56b65c65..49a579f785dd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2878,6 +2878,8 @@ in
+diff --git a/pkgs/development/python-modules/kiwisolver/default.nix b/pkgs/development/python-modules/kiwisolver/default.nix
+index c0c3b09e7b4b..e41c4bbeee05 100644
+--- a/pkgs/development/python-modules/kiwisolver/default.nix
++++ b/pkgs/development/python-modules/kiwisolver/default.nix
+@@ -7,11 +7,11 @@
  
-   wl-clipboard = callPackage ../tools/misc/wl-clipboard { };
+ buildPythonPackage rec {
+   pname = "kiwisolver";
+-  version = "1.0.1";
++  version = "1.1.0";
  
-+  wob = callPackage ../tools/misc/wob { };
-+
-   xob = callPackage ../tools/X11/xob { };
- 
-   z-lua = callPackage ../tools/misc/z-lua { };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "ce3be5d520b4d2c3e5eeb4cd2ef62b9b9ab8ac6b6fedbaa0e39cdb6f50644278";
++    sha256 = "53eaed412477c836e1b9522c19858a8557d6e595077830146182225613b11a75";
+   };
+   
+   NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.isDarwin "-I${libcxx}/include/c++/v1";
