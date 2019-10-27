@@ -1,80 +1,72 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python37Packages.tatsu: init at 4.4.0
-Date: Sun, 27 Oct 2019 16:46:31 +0000
-Message-ID: <72111.patch.e15efb84455a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python37Packages.ics: init at 0.6
+Date: Sun, 27 Oct 2019 16:46:32 +0000
+Message-ID: <72111.patch.426803c05b2e@nixpkgs.nixlore.dev>
 In-Reply-To: <72111@nixpkgs.nixlore.dev>
 References: <72111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72111/commits/e15efb84455a17d5b1eb4d4791b29320d64c42db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72111/commits/426803c05b2e60ece05658a5d72bf07b2b13e71b
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Jonathan Ringer <jonringer117@gmail.com>
 ---
- .../python-modules/tatsu/default.nix          | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/tatsu/default.nix
+ .../python-modules/ics/default.nix            | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ics/default.nix
 
-diff --git a/pkgs/development/python-modules/tatsu/default.nix b/pkgs/development/python-modules/tatsu/default.nix
+diff --git a/pkgs/development/python-modules/ics/default.nix b/pkgs/development/python-modules/ics/default.nix
 new file mode 100644
-index 000000000000..539cbdca3ee1
+index 000000000000..20fb38b187c0
 --- /dev/null
-+++ b/pkgs/development/python-modules/tatsu/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/ics/default.nix
+@@ -0,0 +1,33 @@
 +{ stdenv, buildPythonPackage, fetchFromGitHub, pythonOlder
-+, colorama, mypy, pyyaml, regex
-+, dataclasses, typing
-+, pytestrunner, pytest-mypy
++, tatsu, arrow
++, pytest-sugar, pytestpep8, pytest-flakes, pytestcov
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "TatSu";
-+  version = "4.4.0";
++  pname = "ics";
++  version = "0.6";
 +
 +  src = fetchFromGitHub {
-+    owner = "neogeny";
-+    repo = pname;
++    owner = "C4ptainCrunch";
++    repo = "ics.py";
 +    rev = "v${version}";
-+    sha256 = "1jjd73yr3x56ij2ggxf6s62mf90i9v7wn3i0h67zxys55hlp2yh4";
++    sha256 = "02bs9wlh40p1n33jchrl2cdpsnm5hq84070by3b6gm0vmgz6gn5v";
 +  };
 +
-+  nativeBuildInputs = [ pytestrunner ];
-+  propagatedBuildInputs = [ colorama mypy pyyaml regex ]
-+    ++ stdenv.lib.optionals (pythonOlder "3.7") [ dataclasses ]
-+    ++ stdenv.lib.optionals (pythonOlder "3.5") [ typing ];
-+  checkInputs = [ pytest-mypy ];
++  propagatedBuildInputs = [ tatsu arrow ];
++  checkInputs = [ pytest-sugar pytestpep8 pytest-flakes pytestcov ];
 +
-+  checkPhase = ''
-+    pytest test/
-+  '';
++  disabled = pythonOlder "3.6";
 +
 +  meta = with stdenv.lib; {
-+    description = "Generates Python parsers from grammars in a variation of EBNF";
++    description = "Pythonic and easy iCalendar library (RFC 5545)";
 +    longDescription = ''
-+      TatSu (the successor to Grako) is a tool that takes grammars in a
-+      variation of EBNF as input, and outputs memoizing (Packrat) PEG parsers in
-+      Python.
++      Ics.py is a pythonic and easy iCalendar library. Its goals are to read and
++      write ics data in a developer friendly way.
 +    '';
-+    homepage = "https://tatsu.readthedocs.io/";
-+    license = licenses.bsd2;
++    homepage = "http://icspy.readthedocs.org/en/stable/";
++    license = licenses.asl20;
 +    maintainers = with maintainers; [ primeos ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 563f77bc2e2b..d8f9e5e3dbc6 100644
+index d8f9e5e3dbc6..306dab571b2b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5054,6 +5054,8 @@ in {
+@@ -3492,6 +3492,8 @@ in {
  
-   tasklib = callPackage ../development/python-modules/tasklib { };
+   icalendar = callPackage ../development/python-modules/icalendar { };
  
-+  tatsu = callPackage ../development/python-modules/tatsu { };
++  ics = callPackage ../development/python-modules/ics { };
 +
-   tempita = callPackage ../development/python-modules/tempita { };
+   ifaddr = callPackage ../development/python-modules/ifaddr { };
  
-   terminado = callPackage ../development/python-modules/terminado { };
+   imageio = callPackage ../development/python-modules/imageio { };
