@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fail2ban is not adding iptables rules
-Date: Mon, 21 Oct 2019 20:46:34 +0000
-Message-ID: <51584.closed.1571690794@nixpkgs.nixlore.dev>
-In-Reply-To: <51584@nixpkgs.nixlore.dev>
-References: <51584@nixpkgs.nixlore.dev>
+Subject: Re: Cannot depend on pytorch + CUDA in sandboxed build
+Date: Sun, 27 Oct 2019 21:31:23 +0000
+Message-ID: <51671.c546736602@nixpkgs.nixlore.dev>
+In-Reply-To: <51671@nixpkgs.nixlore.dev>
+References: <51671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51584
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51671#issuecomment-546736602
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This should be closed as https://github.com/NixOS/nixpkgs/pull/60002 was merged
