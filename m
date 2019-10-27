@@ -1,15 +1,17 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuxguitar: 1.2 -> 1.5.2
-Date: Sun, 27 Oct 2019 15:42:37 +0000
-Message-ID: <72081.merged.1572190957@nixpkgs.nixlore.dev>
-In-Reply-To: <72081@nixpkgs.nixlore.dev>
-References: <72081@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_colord-gtk:_0.1.26_=E2=86=92_0.2.0?=
+Date: Sun, 27 Oct 2019 15:43:12 +0000
+Message-ID: <72104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72081
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72104
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 823b8ed472aa1bb987ae4f8a89406f5df3c5fdf2.
+https://github.com/hughsie/colord-gtk/commit/f74545cfce2a996840b9a6964f227dfd3cf0173d
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72104
+base-commit: 58c618f7219f008823c74473760815fe3fcdc73f
