@@ -1,35 +1,104 @@
 From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] stdenv: improve error message when env contains a bad type
-Date: Sun, 27 Oct 2019 10:49:11 +0000
-Message-ID: <72074.patch.eb26c487f326@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] nixos/etc: fix building etc with structuredAttrs
+Date: Sun, 27 Oct 2019 10:49:12 +0000
+Message-ID: <72074.patch.59d6f2a1f860@nixpkgs.nixlore.dev>
 In-Reply-To: <72074@nixpkgs.nixlore.dev>
 References: <72074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074/commits/eb26c487f326f964f3ba918dc7cda776d8ac8852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074/commits/59d6f2a1f860f6cf710b3829cf1b58130c244f99
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Yay, no more should-use-XML todo!
 ---
- pkgs/stdenv/generic/make-derivation.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ nixos/modules/system/etc/etc.nix     |  3 +-
+ nixos/modules/system/etc/make-etc.sh | 41 ++++++++++------------------
+ 2 files changed, 16 insertions(+), 28 deletions(-)
 
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index 305ab900afb3..2194f812cf61 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -228,8 +228,10 @@ in rec {
-           args = attrs.args or ["-e" (attrs.builder or ./default-builder.sh)];
-           inherit stdenv;
+diff --git a/nixos/modules/system/etc/etc.nix b/nixos/modules/system/etc/etc.nix
+index 1f4d54a1ae20..1d8912ce18ed 100644
+--- a/nixos/modules/system/etc/etc.nix
++++ b/nixos/modules/system/etc/etc.nix
+@@ -11,12 +11,11 @@ let
+   etc = pkgs.stdenvNoCC.mkDerivation {
+     name = "etc";
  
--          env =
--            assert lib.all (v: lib.isString v || lib.isBool v || lib.isInt v) (lib.attrValues env);
-+          env = lib.mapAttrs
-+            (k: v: if lib.isString v || lib.isBool v || lib.isInt v
-+                   then v
-+                   else throw "Environment variable '${k}' is a ${builtins.typeOf v} but should be a string, boolean or integer")
-             env;
+-    builder = ./make-etc.sh;
++    buildCommand = builtins.readFile ./make-etc.sh;
  
-           # The `system` attribute of a derivation has special meaning to Nix.
+     preferLocalBuild = true;
+     allowSubstitutes = false;
+ 
+-    /* !!! Use toXML. */
+     sources = map (x: x.source) etc';
+     targets = map (x: x.target) etc';
+     modes = map (x: x.mode) etc';
+diff --git a/nixos/modules/system/etc/make-etc.sh b/nixos/modules/system/etc/make-etc.sh
+index 1ca4c3046f0e..36ca2d1a5816 100644
+--- a/nixos/modules/system/etc/make-etc.sh
++++ b/nixos/modules/system/etc/make-etc.sh
+@@ -1,32 +1,22 @@
+-source $stdenv/setup
++mkdir -p "$out/etc"
+ 
+-mkdir -p $out/etc
+-
+-set -f
+-sources_=($sources)
+-targets_=($targets)
+-modes_=($modes)
+-users_=($users)
+-groups_=($groups)
+-set +f
+-
+-for ((i = 0; i < ${#targets_[@]}; i++)); do
+-    source="${sources_[$i]}"
+-    target="${targets_[$i]}"
++for ((i = 0; i < ${#targets[@]}; i++)); do
++    source="${sources[$i]}"
++    target="${targets[$i]}"
+ 
+     if [[ "$source" =~ '*' ]]; then
+ 
+         # If the source name contains '*', perform globbing.
+-        mkdir -p $out/etc/$target
++        mkdir -p "$out/etc/$target"
+         for fn in $source; do
+-            ln -s "$fn" $out/etc/$target/
++            ln -s "$fn" "$out/etc/$target/"
+         done
+ 
+     else
+-        
+-        mkdir -p $out/etc/$(dirname $target)
+-        if ! [ -e $out/etc/$target ]; then
+-            ln -s $source $out/etc/$target
++
++        mkdir -p "$out/etc/$(dirname "$target")"
++        if ! [ -e "$out/etc/$target" ]; then
++            ln -s "$source" "$out/etc/$target"
+         else
+             echo "duplicate entry $target -> $source"
+             if test "$(readlink $out/etc/$target)" != "$source"; then
+@@ -34,13 +24,12 @@ for ((i = 0; i < ${#targets_[@]}; i++)); do
+                 exit 1
+             fi
+         fi
+-        
+-        if test "${modes_[$i]}" != symlink; then
+-            echo "${modes_[$i]}"  > $out/etc/$target.mode
+-            echo "${users_[$i]}"  > $out/etc/$target.uid
+-            echo "${groups_[$i]}" > $out/etc/$target.gid
++
++        if test "${modes[$i]}" != symlink; then
++            echo "${modes[$i]}"  > "$out/etc/$target.mode"
++            echo "${users[$i]}"  > "$out/etc/$target.uid"
++            echo "${groups[$i]}" > "$out/etc/$target.gid"
+         fi
+-        
+     fi
+ done
+ 
