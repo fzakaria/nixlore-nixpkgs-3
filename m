@@ -1,38 +1,68 @@
-From: "Cole Mickens" <cole.mickens@gmail.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rclone: 1.49.5 -> 1.50.0
-Date: Sun, 27 Oct 2019 05:47:43 +0000
-Message-ID: <72063.patch.bc0ef35775a7@nixpkgs.nixlore.dev>
-In-Reply-To: <72063@nixpkgs.nixlore.dev>
-References: <72063@nixpkgs.nixlore.dev>
+Subject: Can't build facetimehd-firmware
+Date: Sun, 27 Oct 2019 05:48:39 +0000
+Message-ID: <72064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72063/commits/bc0ef35775a7102a8a9e7ea182e1d2dd5d290c44
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72064
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/sync/rclone/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+Upon trying `nixos-rebuild switch --upgrade` I get:
+```
+builder for '/nix/store/55p8yxb2xsbw067xd4bmxp7gc1id8dfw-osxupd10.11.5.dmg.drv' failed with exit code 1
+cannot build derivation '/nix/store/3xn8vykqpsl1wijindxz8677djyc2hh1-facetimehd-firmware-1.43_4.drv': 1 dependencies couldn't be built
+```
+I can reproduce it with `nix-shell`:
+```
+bemeurer@aurora> nix-shell -p facetimehd-firmware                                                                                                                                                                                         ~
+warning: 'https://standard.cachix.org' does not appear to be a binary cache
+these derivations will be built:
+  /nix/store/55p8yxb2xsbw067xd4bmxp7gc1id8dfw-osxupd10.11.5.dmg.drv
+  /nix/store/m011v5jsmcnfjlblif0zfaxd020l8nbz-unpack.drv
+  /nix/store/3xn8vykqpsl1wijindxz8677djyc2hh1-facetimehd-firmware-1.43_4.drv
+these paths will be fetched (0.05 MiB download, 0.28 MiB unpacked):
+  /nix/store/s1xmwhxdszbcngf5lwl7263ynbv089z4-bash-interactive-4.4-p23-dev
+copying path '/nix/store/s1xmwhxdszbcngf5lwl7263ynbv089z4-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
+building '/nix/store/m011v5jsmcnfjlblif0zfaxd020l8nbz-unpack.drv'...
+building '/nix/store/55p8yxb2xsbw067xd4bmxp7gc1id8dfw-osxupd10.11.5.dmg.drv'...
 
-diff --git a/pkgs/applications/networking/sync/rclone/default.nix b/pkgs/applications/networking/sync/rclone/default.nix
-index 7475692b962c..9625fec46fae 100644
---- a/pkgs/applications/networking/sync/rclone/default.nix
-+++ b/pkgs/applications/networking/sync/rclone/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoPackage rec {
-   pname = "rclone";
--  version = "1.49.5";
-+  version = "1.50.0";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0firfb2300grfp5fnqaifhp346m4d0x8r1xshs9d8r6jxb160n03";
-+    sha256 = "0k4fybz4670cqg1rpx0c1ximf1x6yl1f788hx9raxkwp5wv703kw";
-   };
- 
-   goPackagePath = "github.com/rclone/rclone";
+trying https://support.apple.com/downloads/DL1877/en_US/osxupd10.11.5.dmg
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (22) The requested URL returned error: 404 Not Found
+error: cannot download osxupd10.11.5.dmg from any mirror
+builder for '/nix/store/55p8yxb2xsbw067xd4bmxp7gc1id8dfw-osxupd10.11.5.dmg.drv' failed with exit code 1
+cannot build derivation '/nix/store/3xn8vykqpsl1wijindxz8677djyc2hh1-facetimehd-firmware-1.43_4.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/3xn8vykqpsl1wijindxz8677djyc2hh1-facetimehd-firmware-1.43_4.drv' failed
+```
+
+**To Reproduce**
+1. `nix-shell -p facetimehd-firmware`
+
+**Expected behavior**
+The package builds
+
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.3.7, NixOS, 19.09.891.80b42e630b2 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3`
+ - channels(root): `"nixos-19.09.941.27a5ddcf747"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+```yaml
+attribute: facetimehd-firmware
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/72064
