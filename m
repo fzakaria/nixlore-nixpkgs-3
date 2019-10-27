@@ -1,54 +1,31 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] anki: fix build
-Date: Sun, 27 Oct 2019 10:49:58 +0000
-Message-ID: <72074.patch.81f4dfaac696@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] buildPythonPackage: fix LANG handling
+Date: Sun, 27 Oct 2019 10:49:59 +0000
+Message-ID: <72074.patch.8f7dab9932cd@nixpkgs.nixlore.dev>
 In-Reply-To: <72074@nixpkgs.nixlore.dev>
 References: <72074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074/commits/81f4dfaac6965c800e7217417e53afcbbb7f72da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074/commits/8f7dab9932cd4e455b2b63df749b8da5de1dd08d
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/anki/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/interpreters/python/mk-python-derivation.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/games/anki/default.nix b/pkgs/games/anki/default.nix
-index c1ba8851f5c4..92cf072b2d64 100644
---- a/pkgs/games/anki/default.nix
-+++ b/pkgs/games/anki/default.nix
-@@ -47,7 +47,6 @@ let
-         rev = rev-manual;
-         sha256 = sha256-manual;
-       };
--      phases = [ "unpackPhase" "patchPhase" "buildPhase" ];
-       nativeBuildInputs = [ asciidoc ];
-       patchPhase = ''
-         # rsync isnt needed
-@@ -67,6 +66,7 @@ let
-             -i *.txt
-         mkdir -p $out/share/doc/anki/html
-       '';
-+      dontInstall = true; # happens in buildPhase
-     };
+diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+index 22938a455852..7a243af9d565 100644
+--- a/pkgs/development/interpreters/python/mk-python-derivation.nix
++++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
+@@ -143,7 +143,7 @@ let
  
- in
-@@ -91,13 +91,13 @@ buildPythonApplication rec {
-       markdown jsonschema setuptools
-     ]
-       ++ lib.optional plotsSupport matplotlib
--      ++ lib.optional stdenv.isDarwin [ CoreAudio ]
-+      ++ lib.optional stdenv.isDarwin CoreAudio
-       ;
+   inherit strictDeps;
  
-     checkInputs = [ pytest glibcLocales nose ];
+-  LANG = "${if python.stdenv.isDarwin then "en_US" else "C"}.UTF-8";
++  env.LANG = "${if python.stdenv.isDarwin then "en_US" else "C"}.UTF-8";
  
-     nativeBuildInputs = [ pyqtwebengine.wrapQtAppsHook ];
--    buildInputs = [ lame mplayer libpulseaudio  ];
-+    buildInputs = [ lame mplayer libpulseaudio ];
- 
-     patches = [
-       # Disable updated version check.
+   # Python packages don't have a checkPhase, only an installCheckPhase
+   doCheck = false;
