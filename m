@@ -1,15 +1,17 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hdf5: don't force GCC 7
-Date: Sun, 27 Oct 2019 21:26:53 +0000
-Message-ID: <72124.c546736224@nixpkgs.nixlore.dev>
-In-Reply-To: <72124@nixpkgs.nixlore.dev>
-References: <72124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fbterm: fix cross-build
+Date: Sun, 27 Oct 2019 21:32:05 +0000
+Message-ID: <72107.r307595840@nixpkgs.nixlore.dev>
+In-Reply-To: <72107@nixpkgs.nixlore.dev>
+References: <72107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72124#issuecomment-546736224
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72107#pullrequestreview-307595840
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build hdf5
+Approved.
+
+Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
