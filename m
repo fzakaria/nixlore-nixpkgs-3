@@ -1,49 +1,23 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gnutls-kdh-1.0.drv doesn't build
-Date: Sun, 27 Oct 2019 21:19:17 +0000
-Message-ID: <72123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove unnecessary `sentry-sdk` dependencies causing problems in python27 builds
+Date: Sun, 27 Oct 2019 21:24:22 +0000
+Message-ID: <72099.rc339364715@nixpkgs.nixlore.dev>
+In-Reply-To: <72099.patch.2ffa30a66244@nixpkgs.nixlore.dev>
+References: <72099@nixpkgs.nixlore.dev> <72099.patch.2ffa30a66244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72123
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72099#discussion_r339364715
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+> diff --git a/pkgs/development/python-modules/sentry-sdk/default.nix b/pkgs/development/python-modules/sentry-sdk/default.nix
+> @@ -1,4 +1,4 @@
+> -{ stdenv, buildPythonPackage, fetchPypi, urllib3, certifi, django, flask, tornado, sanic, aiohttp, bottle, rq, falcon, pyramid, celery }:
+> +{ stdenv, buildPythonPackage, fetchPypi, urllib3, certifi, django, flask, tornado, bottle, rq, falcon }:
 
-See the [attached log](https://github.com/NixOS/nixpkgs/files/3776432/build.log); the relevant issue seems to be here:
-
-```text
-aes-padlock.c:96:29: error: 'struct aes_ctx' has no member named 'keys'; did you mean 'key_size'?
-   memcpy(pce->ks.rd_key, nc.keys, sizeof(nc.keys));
-                             ^~~~
-                             key_size
-aes-padlock.c:96:45: error: 'struct aes_ctx' has no member named 'keys'; did you mean 'key_size'?
-   memcpy(pce->ks.rd_key, nc.keys, sizeof(nc.keys));
-                                             ^~~~
-                                             key_size
-aes-padlock.c:97:22: error: 'struct aes_ctx' has no member named 'rounds'
-   pce->ks.rounds = nc.rounds;
-                      ^
+to fix your evaluation
+```suggestion
+{ stdenv, buildPythonPackage, fetchPypi, isPy3k, urllib3, certifi, django, flask, tornado, bottle, rq, falcon }:
 ```
-
-Most of [my configuration](https://gitlab.com/victor-engmark/root/blob/b586ec1cf0606b9c558061b81020fde0b44533d2/configuration.nix) is online verbatim.
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `sudo nixos-rebuild switch --upgrade`
-
-**Metadata**
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.78, NixOS, 20.03pre196725.94500c93dc2 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.1`
- - channels(root): `"nixos-20.03pre198214.4cd2cb43fb3"`
- - channels(username): `"nixpkgs-20.03pre193309.c4196cca9ac"`
- - nixpkgs: `/home/username/.nix-defexpr/channels/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/72123
