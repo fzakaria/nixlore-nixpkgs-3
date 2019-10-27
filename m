@@ -1,17 +1,15 @@
-From: "lschuermann" <lschuermann@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnupg-pkcs11-scd: init at 0.9.2
-Date: Sun, 27 Oct 2019 21:09:17 +0000
-Message-ID: <71266.c546734629@nixpkgs.nixlore.dev>
-In-Reply-To: <71266@nixpkgs.nixlore.dev>
-References: <71266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] texlive: 2018 -> 2019, poppler: 0.74.0 -> 0.81.0
+Date: Sun, 27 Oct 2019 21:28:54 +0000
+Message-ID: <71419.c546736400@nixpkgs.nixlore.dev>
+In-Reply-To: <71419@nixpkgs.nixlore.dev>
+References: <71419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71266#issuecomment-546734629
-X-GitHub-Login: lschuermann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71419#issuecomment-546736400
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @lschuermann would you like to add yourself as a maintainer then? :)
-
-As I actually plan on using this for an extended period of time, this is fine with me. That way, we can just shout at each other if something breaks. ;)
+`python37Packages.pdftotext` might be possibly relevant.
