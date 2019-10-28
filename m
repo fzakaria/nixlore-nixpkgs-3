@@ -1,36 +1,25 @@
-From: "Stig Palmquist" <stig@stig.io>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.MojoSQLite: 3.002 -> 3.003
-Date: Mon, 28 Oct 2019 17:52:27 +0000
-Message-ID: <72184.patch.3e8981be239e@nixpkgs.nixlore.dev>
-In-Reply-To: <72184@nixpkgs.nixlore.dev>
-References: <72184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reuse: 0.5.0 -> 0.5.2
+Date: Mon, 28 Oct 2019 17:54:22 +0000
+Message-ID: <72180.c547069961@nixpkgs.nixlore.dev>
+In-Reply-To: <72180@nixpkgs.nixlore.dev>
+References: <72180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72184/commits/3e8981be239ecc9a3738df6569bcef02099390a4
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72180#issuecomment-547069961
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+>do you mind squash the commits?
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 06fe3aa2cfe9..ce02f36b93cd 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -11670,10 +11670,10 @@ let
- 
-   MojoSQLite = buildPerlModule {
-     pname = "Mojo-SQLite";
--    version = "3.002";
-+    version = "3.003";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/D/DB/DBOOK/Mojo-SQLite-3.002.tar.gz";
--      sha256 = "16dn0p14i6r4c8aspvkp7rfry3zy7kr2ffcmncj0pqygk62miinp";
-+      url = "mirror://cpan/authors/id/D/DB/DBOOK/Mojo-SQLite-3.003.tar.gz";
-+      sha256 = "d96c00dcf45e2becc8e8181df074853d42616f2a660703455d0e0a2741478092";
-     };
-     buildInputs = [ ModuleBuildTiny ];
-     propagatedBuildInputs = [ DBDSQLite Mojolicious SQLAbstract URIdb ];
+i thought it makes sense to have the changes separate, so they could be reverted individually, like the src
+
+is there a policy to squash all commits in a PR?
+
+(you can also squash them with github when merging)
+
+>If the pypi tar ball doesn't have tests, then I would prefer to pull from github
+
+that makes sense. it actually has no tests there
