@@ -1,36 +1,42 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [r19.09] openmpt123: 0.4.1 -> 0.4.9, addressing CVE-2019-17113
-Date: Mon, 28 Oct 2019 19:48:55 +0000
-Message-ID: <72189@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openmpt123: 0.4.1 -> 0.4.9 (security?)
+Date: Mon, 28 Oct 2019 19:48:56 +0000
+Message-ID: <72189.patch.b85c83be7cd5@nixpkgs.nixlore.dev>
+In-Reply-To: <72189@nixpkgs.nixlore.dev>
+References: <72189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72189/commits/b85c83be7cd5822c8a8ce4df2d95ad1a1acc6674
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-Backport of #71080
+addressing CVE-2019-17113
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+(cherry picked from commit 0086b03be56c06569eb5524e3913196c8ed96325)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72189
-base-commit: e0fad41ddfd30e9cbbe20f6fbcc22e943815c87f
+ pkgs/applications/audio/openmpt123/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/openmpt123/default.nix b/pkgs/applications/audio/openmpt123/default.nix
+index c9d69b5c7f23..08c5c1a5c361 100644
+--- a/pkgs/applications/audio/openmpt123/default.nix
++++ b/pkgs/applications/audio/openmpt123/default.nix
+@@ -2,14 +2,14 @@
+ , usePulseAudio ? config.pulseaudio or false, libpulseaudio }:
+ 
+ let
+-  version = "0.4.1";
++  version = "0.4.9";
+ in stdenv.mkDerivation {
+   pname = "openmpt123";
+   inherit version;
+ 
+   src = fetchurl {
+     url = "https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-${version}+release.autotools.tar.gz";
+-    sha256 = "1k1m1adjh4s2q9lxgkf836k5243akxrzq1hsdjhrkg4idd3pxzp4";
++    sha256 = "02kjwwh9d9i4rnfzqzr18pvcklc46yrs9mvdmjqx7kxg3c28hkqm";
+   };
+ 
+   enableParallelBuilding = true;
