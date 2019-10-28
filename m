@@ -1,37 +1,33 @@
-From: "Roosembert Palacios" <roosembert.palacios@epfl.ch>
+From: "Twey" <Twey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] darktable: move documentation to it's own directory
-Date: Mon, 28 Oct 2019 12:06:14 +0000
-Message-ID: <72160.patch.1d58de6b01a7@nixpkgs.nixlore.dev>
-In-Reply-To: <72160@nixpkgs.nixlore.dev>
-References: <72160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libbacktrace: init at 2018-06-05
+Date: Mon, 28 Oct 2019 12:08:22 +0000
+Message-ID: <72161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72160/commits/1d58de6b01a73c3972546e656d81383564862420
-X-GitHub-Login: roosemberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72161
+X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Roosembert Palacios <roosembert.palacios@epfl.ch>
----
- pkgs/applications/graphics/darktable/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/graphics/darktable/default.nix b/pkgs/applications/graphics/darktable/default.nix
-index 4f4f04af28b1..b89bd59b230e 100644
---- a/pkgs/applications/graphics/darktable/default.nix
-+++ b/pkgs/applications/graphics/darktable/default.nix
-@@ -47,6 +47,13 @@ stdenv.mkDerivation rec {
-     )
-   '';
- 
-+  # darktable installs for some reason it's documentation on /share/doc/, move it to it's own directory
-+  postFixup = ''
-+    mv $out/share/doc $out/share/doc_darktable/
-+    mkdir $out/share/doc
-+    mv $out/share/doc_darktable/ $out/share/doc/darktable
-+  '';
-+
-   meta = with stdenv.lib; {
-     description = "Virtual lighttable and darkroom for photographers";
-     homepage = https://www.darktable.org;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72161
+base-commit: db20a2371cf67678aa01411b6cc40704000f05b9
