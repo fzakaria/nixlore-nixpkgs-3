@@ -1,21 +1,15 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nixos: add python testing support
-Date: Mon, 28 Oct 2019 14:52:10 +0000
-Message-ID: <71684.rc339607987@nixpkgs.nixlore.dev>
-In-Reply-To: <71684.rc339597874@nixpkgs.nixlore.dev>
-References: <71684@nixpkgs.nixlore.dev> <71684.rc339597874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vte: enable compiling with musl
+Date: Mon, 28 Oct 2019 15:12:39 +0000
+Message-ID: <71577.c546993347@nixpkgs.nixlore.dev>
+In-Reply-To: <71577@nixpkgs.nixlore.dev>
+References: <71577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71684#discussion_r339607987
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71577#issuecomment-546993347
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
-> @@ -0,0 +1,680 @@
-> +#! /somewhere/python3
-> +
-> +from __future__ import print_function
-
-Thx for your review! I won't be able to do any of this today, but i will incorporate soon!
+Rebased on master
