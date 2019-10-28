@@ -1,58 +1,72 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fix build of obs-linuxbrowser
-Date: Mon, 28 Oct 2019 19:57:46 +0000
-Message-ID: <72190@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libcef: update to cef_binary_74.1.14+g50c3c5c+chromium-74.0.3729.131
+Date: Mon, 28 Oct 2019 19:57:47 +0000
+Message-ID: <72190.patch.6597ad2ae53b@nixpkgs.nixlore.dev>
+In-Reply-To: <72190@nixpkgs.nixlore.dev>
+References: <72190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72190/commits/6597ad2ae53bb86316190aef2399f34db23902b7
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like to fix the build of `obs-linuxbrowser`, but it seems like I'll need some help along the way. Hopefully, there's someone who knows a bit about cmake and/or CEF to help me figure out why these builds are failing right now.
+I chose that version because [1] suggested that CEF versions before 75.x
+worked, whereas newer versions don't compile due to API changes.
 
-Anyhow, I updated CEF to `cef_binary_75.0.11+gf50b3c2+chromium-75.0.3770.100`, which seems to build fine. Then I updated `obs-linuxbrowser` to the latest version from https://github.com/bazukas/obs-linuxbrowser, but unfortunately that build fails as follows:
-
-~~~
-[ 63%] Linking C shared module build/obs-linuxbrowser/bin/64bit/libobs-linuxbrowser.so
-[ 63%] Built target obs-linuxbrowser
-In file included from /build/source/src/browser/browser-app.cpp:29:
-/build/source/src/browser/browser-app.hpp:76:15: error: 'virtual bool BrowserApp::OnProcessMessageReceived(CefRefPtr<CefBrowser>, CefProcessId, CefRefPtr<CefProcessMessage>)' marked 'override', but does not override
-  virtual bool OnProcessMessageReceived(CefRefPtr<CefBrowser> browser,
-               ^~~~~~~~~~~~~~~~~~~~~~~~
-/build/source/src/browser/browser-app.cpp: In member function 'virtual void BrowserApp::OnContextInitialized()':
-/build/source/src/browser/browser-app.cpp:316:91: error: no matching function for call to 'CefBrowserHost::CreateBrowserSync(CefWindowInfo&, BrowserClient*, const char [45], CefBrowserSettings&, std::nullptr_t)'
-      info, client.get(), "https://github.com/bazukas/obs-linuxbrowser/", settings, nullptr);
-                                                                                           ^
-In file included from /build/cef/include/../include/cef_print_handler.h:42,
-                 from /build/cef/include/../include/cef_browser_process_handler.h:43,
-                 from /build/cef/include/cef_app.h:42,
-                 from /build/source/src/browser/browser-app.hpp:23,
-                 from /build/source/src/browser/browser-app.cpp:29:
-/build/cef/include/../include/cef_browser.h:305:32: note: candidate: 'static CefRefPtr<CefBrowser> CefBrowserHost::CreateBrowserSync(const CefWindowInfo&, CefRefPtr<CefClient>, const CefString&, const CefBrowserSettings&, CefRefPtr<CefDictionaryValue>, CefRefPtr<CefRequestContext>)'
-   static CefRefPtr<CefBrowser> CreateBrowserSync(
-                                ^~~~~~~~~~~~~~~~~
-/build/cef/include/../include/cef_browser.h:305:32: note:   candidate expects 6 arguments, 5 provided
-/build/source/src/browser/browser-app.cpp: In member function 'void BrowserApp::UpdateActiveStateJS(bool)':
-/build/source/src/browser/browser-app.cpp:387:17: error: 'class CefBrowser' has no member named 'SendProcessMessage'
-  this->browser->SendProcessMessage(PID_BROWSER, msg);
-                 ^~~~~~~~~~~~~~~~~~
-/build/source/src/browser/browser-app.cpp: In member function 'void BrowserApp::UpdateVisibilityStateJS(bool)':
-/build/source/src/browser/browser-app.cpp:395:17: error: 'class CefBrowser' has no member named 'SendProcessMessage'
-  this->browser->SendProcessMessage(PID_BROWSER, msg);
-                 ^~~~~~~~~~~~~~~~~~
-/build/source/src/browser/browser-app.cpp: In function 'void {anonymous}::file_changed(int)':
-/build/source/src/browser/browser-app.cpp:42:7: warning: ignoring return value of 'ssize_t read(int, void*, size_t)', declared with attribute warn_unused_result [-Wunused-result]
-   read(static_in_fd, (void*) &event, sizeof(inotify_event));
-   ~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-make[2]: *** [CMakeFiles/browser_shared.dir/build.make:76: CMakeFiles/browser_shared.dir/src/browser/browser-app.cpp.o] Error 1
-~~~
-
-Does anyone have an idea what to do about this compiler error?
-
-Cc: @puffnfresh
-
+[1] https://github.com/bazukas/obs-linuxbrowser/issues/108#issuecomment-513544091
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72190
-base-commit: 479f75d1e5dda7c95e56d6af4fdad1513fbc4764
+ pkgs/development/libraries/libcef/default.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/libcef/default.nix b/pkgs/development/libraries/libcef/default.nix
+index e01142c12efe..be418125dfbb 100644
+--- a/pkgs/development/libraries/libcef/default.nix
++++ b/pkgs/development/libraries/libcef/default.nix
+@@ -1,7 +1,8 @@
+ { stdenv, fetchurl, cmake, alsaLib, atk, cairo, cups, dbus, expat, fontconfig
+ , GConf, gdk-pixbuf, glib, gtk2, libX11, libxcb, libXcomposite, libXcursor
+ , libXdamage, libXext, libXfixes, libXi, libXrandr, libXrender, libXScrnSaver
+-, libXtst, nspr, nss, pango, libpulseaudio, systemd }:
++, libXtst, nspr, nss, pango, libpulseaudio, systemd, at-spi2-atk, at-spi2-core
++}:
+ 
+ let
+   libPath =
+@@ -9,20 +10,24 @@ let
+       alsaLib atk cairo cups dbus expat fontconfig GConf gdk-pixbuf glib gtk2
+       libX11 libxcb libXcomposite libXcursor libXdamage libXext libXfixes libXi
+       libXrandr libXrender libXScrnSaver libXtst nspr nss pango libpulseaudio
+-      systemd
++      systemd at-spi2-core at-spi2-atk
+     ];
+ in
+ stdenv.mkDerivation rec {
+   pname = "cef-binary";
+-  version = "3.3497.1833.g13f506f";
++  version = "74.1.14-g50c3c5c";
++
+   src = fetchurl {
+-    url = "http://opensource.spotify.com/cefbuilds/cef_binary_${version}_linux64.tar.bz2";
+-    sha256 = "02v22yx1ga2yxagjblzkfw0ax7zkrdpc959l1a15m8nah3y7xf9p";
++    name = "cef_binary_74.1.14+g50c3c5c+chromium-74.0.3729.131_linux64_minimal.tar.bz2";
++    url = "http://opensource.spotify.com/cefbuilds/cef_binary_74.1.19%2Bgb62bacf%2Bchromium-74.0.3729.157_linux64_minimal.tar.bz2";
++    sha256 = "0v3540kq4y68gq7mb4d8a9issm363lm5ngrd6d96pcc7vckkw4wn";
+   };
++
+   nativeBuildInputs = [ cmake ];
+   makeFlags = "libcef_dll_wrapper";
+   dontStrip = true;
+   dontPatchELF = true;
++
+   installPhase = ''
+     mkdir -p $out/lib/ $out/share/cef/
+     cp libcef_dll_wrapper/libcef_dll_wrapper.a $out/lib/
+@@ -39,6 +44,5 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ puffnfresh ];
+     license = licenses.bsd3;
+     platforms = with platforms; linux;
+-    broken = true;
+   };
+ }
