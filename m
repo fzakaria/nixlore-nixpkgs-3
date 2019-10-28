@@ -1,31 +1,40 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] radiotray-ng: 0.2.6 -> 0.2.7, py3
-Date: Mon, 28 Oct 2019 07:18:38 +0000
-Message-ID: <72145@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] radiotray-ng: 0.2.6 -> 0.2.7
+Date: Mon, 28 Oct 2019 07:18:39 +0000
+Message-ID: <72145.patch.0be3118f7eb4@nixpkgs.nixlore.dev>
+In-Reply-To: <72145@nixpkgs.nixlore.dev>
+References: <72145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72145/commits/0be3118f7eb47dc544bbd16a9d0eb25860b85d03
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://github.com/ebruck/radiotray-ng/releases/tag/v0.2.7
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72145
-base-commit: 7ce9e536ae7aa6a76b50f84c2f1012dd801d4e95
+ pkgs/applications/audio/radiotray-ng/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/audio/radiotray-ng/default.nix b/pkgs/applications/audio/radiotray-ng/default.nix
+index c0186a146bee..a2e24a42ba74 100644
+--- a/pkgs/applications/audio/radiotray-ng/default.nix
++++ b/pkgs/applications/audio/radiotray-ng/default.nix
+@@ -40,13 +40,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "radiotray-ng";
+-  version = "0.2.6";
++  version = "0.2.7";
+ 
+   src = fetchFromGitHub {
+     owner = "ebruck";
+-    repo = "radiotray-ng";
++    repo = pname;
+     rev = "v${version}";
+-    sha256 = "0khrfxjas2ldh0kksq7l811srqy16ahjxchvz0hhykx5hykymxlb";
++    sha256 = "1v2nsz7s0jj0wmqabzk6akcf1353rachm1lfq77hxbq9z5pw8pgb";
+   };
+ 
+   nativeBuildInputs = [ cmake pkgconfig wrapGAppsHook makeWrapper ];
