@@ -1,27 +1,17 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minc2_simple: init at unstable-2019-11-12
-Date: Mon, 28 Oct 2019 02:55:55 +0000
-Message-ID: <72038.rc339388714@nixpkgs.nixlore.dev>
-In-Reply-To: <72038.rc339352759@nixpkgs.nixlore.dev>
-References: <72038@nixpkgs.nixlore.dev> <72038.rc339352759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] nixos: add python testing support
+Date: Mon, 28 Oct 2019 06:38:14 +0000
+Message-ID: <71684.c546811523@nixpkgs.nixlore.dev>
+In-Reply-To: <71684@nixpkgs.nixlore.dev>
+References: <71684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72038#discussion_r339388714
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71684#issuecomment-546811523
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/minc2-simple/default.nix b/pkgs/development/libraries/minc2-simple/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    cp ../src/*.h $out/include
-> +    cp src/*.a src/*.so $out/lib
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  # tests don't actually run automatically, e.g., missing input files
-> +  doCheck = false;
+@worldofpeace @jonringer There was *no decision* (so nothing happened what potentially overrided anyone's yet-unknown opinion). I talked to many people about their opinion and also wanted to find out what people of the "inner" parts of the community think about how to get this merge-acceptable. There was no promise that this PR will be merged as soon as i ticked all the boxes that i added to the PR post - there were simply strong indicators that these would be the right things to do.
 
-I will work with upstream on this, but note that the tests for the Python interface to this library pass.
+On the Nixcon hackday @blitz @jtraue @mdvjd and i ported more things because we were in the mood.
