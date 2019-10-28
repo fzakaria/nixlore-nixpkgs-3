@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xob: init at 0.1.1, wob: init at 0.2
-Date: Mon, 28 Oct 2019 15:52:55 +0000
-Message-ID: <72102.c547012795@nixpkgs.nixlore.dev>
-In-Reply-To: <72102@nixpkgs.nixlore.dev>
-References: <72102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.Po4a: fix build
+Date: Mon, 28 Oct 2019 15:54:04 +0000
+Message-ID: <72170.c547013376@nixpkgs.nixlore.dev>
+In-Reply-To: <72170@nixpkgs.nixlore.dev>
+References: <72170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72102#issuecomment-547012795
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72170#issuecomment-547013376
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build wob
+@GrahamcOfBorg build perl528Packages.Po4a perl530Packages.Po4a apt sssd
