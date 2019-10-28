@@ -1,45 +1,58 @@
-From: "davidak" <git@davidak.de>
+From: "lavoiesl" <lavoiesl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xzoom: fix version
-Date: Mon, 28 Oct 2019 16:38:00 +0000
-Message-ID: <72178.patch.efa5cf65f769@nixpkgs.nixlore.dev>
-In-Reply-To: <72178@nixpkgs.nixlore.dev>
-References: <72178@nixpkgs.nixlore.dev>
+Subject: snappy does not provide a pkg-config
+Date: Mon, 28 Oct 2019 16:40:17 +0000
+Message-ID: <72179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72178/commits/efa5cf65f769c29a54e965402918887a116115e8
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72179
+X-GitHub-Login: lavoiesl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/X11/xzoom/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+**Describe the bug**
+Because snappy does not install a pkgconfig file, you can't take snappy as a buildInput, packages will never find it.
 
-diff --git a/pkgs/tools/X11/xzoom/default.nix b/pkgs/tools/X11/xzoom/default.nix
-index e414576b5230..31f2c0145578 100644
---- a/pkgs/tools/X11/xzoom/default.nix
-+++ b/pkgs/tools/X11/xzoom/default.nix
-@@ -3,19 +3,17 @@
- stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
-   pname = "xzoom";
--  major = "0";
--  minor = "3";
-+  version = "0.3";
-   patch = "24";
--  version = "${major}.${minor}.${patch}";
- 
-   # or fetchFromGitHub(owner,repo,rev) or fetchgit(rev)
-   src = fetchurl {
--    url = "http://www.ibiblio.org/pub/linux/libs/X/${pname}-${major}.${minor}.tgz";
-+    url = "http://www.ibiblio.org/pub/linux/libs/X/${pname}-${version}.tgz";
-     sha256 = "0jzl5py4ny4n4i58lxx2hdwq9zphqf7h3m14spl3079y5mlzssxj";
-   };
-   patches = [
-     (fetchurl {
--       url = "http://http.debian.net/debian/pool/main/x/xzoom/xzoom_${major}.${minor}-${patch}.diff.gz";
-+       url = "http://http.debian.net/debian/pool/main/x/xzoom/xzoom_${version}-${patch}.diff.gz";
-        sha256 = "0zhc06whbvaz987bzzzi2bz6h9jp6rv812qs7b71drivvd820qbh";
-     })
-   ];
+**To Reproduce**
+```
+$ nix-shell -p snappy snappy.dev
+[nix-shell:~]$ pkg-config --debug --libs snappy
+Error printing enabled by default due to use of output options besides --exists, --atleast/exact/max-version or --list-all. Value of --silence-errors: 0
+Error printing enabled
+Adding virtual 'pkg-config' package to list of known packages
+Looking for package 'snappy'
+Looking for package 'snappy-uninstalled'
+Package snappy was not found in the pkg-config search path.
+Perhaps you should add the directory containing `snappy.pc'
+to the PKG_CONFIG_PATH environment variable
+No package 'snappy' found
+```
+
+**Expected behavior**
+```
+$ pkg-config snappy --libs
+-L/nix/store/hknzbw87dnmz7zq0lf99vjf7bf2l2hps-snappy-1.1.7/lib -lsnappy
+$ pkg-config snappy --cflags
+-I/nix/store/z67qhiawswr2jq1p71r4f2987czx3slh-snappy-1.1.7-dev/include
+```
+
+**Metadata**
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 19.0.0, macOS 10.15`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.3.1`
+ - channels(seb): `"nixpkgs-20.03pre197736.91d5b3f07d2"`
+ - nixpkgs: `/Users/seb/.nix-defexpr/channels/nixpkgs`
+
+Maintainer information:
+```yaml
+attribute: snappy.dev
+# a list of nixos modules affected by the problem
+module:
+```
+
+cc @wkennington @viric
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/72179
