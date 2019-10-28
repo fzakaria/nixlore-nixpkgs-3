@@ -1,48 +1,29 @@
-From: "puppe" <puppe@users.noreply.github.com>
+From: "melsigl" <melsigl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextcloud-client/owncloud-client/qtkeychain: Fix GNOME keyring integration
-Date: Mon, 28 Oct 2019 08:59:21 +0000
-Message-ID: <71874.c546852308@nixpkgs.nixlore.dev>
-In-Reply-To: <71874@nixpkgs.nixlore.dev>
-References: <71874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.missingno: init at 0.4.2
+Date: Mon, 28 Oct 2019 09:05:13 +0000
+Message-ID: <71717.rc339456108@nixpkgs.nixlore.dev>
+In-Reply-To: <71717.rc337760999@nixpkgs.nixlore.dev>
+References: <71717@nixpkgs.nixlore.dev> <71717.rc337760999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71874#issuecomment-546852308
-X-GitHub-Login: puppe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71717#discussion_r339456108
+X-GitHub-Login: melsigl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The lines that you quoted only are there so that no error messages are shown if libsecret isn't found. The really relevant change is this:
+> diff --git a/pkgs/development/python-modules/missingno/default.nix b/pkgs/development/python-modules/missingno/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +, seaborn
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "missingno";
+> +  version = "0.4.2";
+> +
+> +  src = fetchPypi {
 
-```diff
--  buildInputs = stdenv.lib.optional (!stdenv.isDarwin) [ libsecret ]
-+  buildInputs = stdenv.lib.optionals useLibsecret [ libsecret ]
-```
-
-Note the use of stdenv.lib.optionals instead of stdenv.lib.optional. The same effect could have been achieved by the following change:
-
-```diff
--  buildInputs = stdenv.lib.optional (!stdenv.isDarwin) [ libsecret ]
-+  buildInputs = stdenv.lib.optional useLibsecret libsecret
-```
-
-To quote from my commit message:
-
-> lib.lists.optional wraps its input in a list. Therefore, the argument to
-> this function should usually not be a list because then the result is a
-> nested list, which is, in most cases, not the desired output.
-> lib.lists.optionals — note the ’s’ at the end — on the other hand does
-> not wrap its input in a list.
-
-_libsecret had never actually been used._ When it is used by default, some package builds break. psi-plus, for example:
-
-```
-…
-[ 95%] Linking CXX executable ../psi/psi-plus
-/nix/store/cg0k49h66nkdqx6ccwnqr0i4q0fnfznc-binutils-2.31.1/bin/ld: cannot find -lsecret-1
-collect2: error: ld returned 1 exit status
-make[2]: *** [src/CMakeFiles/psi-plus.dir/build.make:3639: psi/psi-plus] Error 1
-make[1]: *** [CMakeFiles/Makefile2:379: src/CMakeFiles/psi-plus.dir/all] Error 2
-make: *** [Makefile:130: all] Error 2
-…
-```
+Ah ok. Naively I did assume that we have to run all tests. According to this packages' [contributing guidelines](https://github.com/ResidentMario/missingno/blob/0.4.2/CONTRIBUTING.md) there are two types of tests. Namely the visualizing tests `tests/viz_tests.py` and utility tests `tests/util_tests.py.` 
+For those viz-tests additional data is needed, which is loaded via quilt - a data versioning system for AWS. However, this quilt is not in nixos as some other dependencies of quilt are also not in nixos.
+Long story short: sure, we can only do the utility tests as you suggested.
