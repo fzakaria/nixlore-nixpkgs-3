@@ -1,86 +1,17 @@
-From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
+From: "matthuszagh" <matthuszagh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mindustry-bin: init at 5.0 v99
-Date: Mon, 28 Oct 2019 21:44:08 +0000
-Message-ID: <72198.patch.b6392881a106@nixpkgs.nixlore.dev>
-In-Reply-To: <72198@nixpkgs.nixlore.dev>
-References: <72198@nixpkgs.nixlore.dev>
+Subject: Re: Package 'fonttools' requires a different Python: 2.7.17 not in '>=3.6'
+Date: Mon, 28 Oct 2019 21:44:53 +0000
+Message-ID: <72164.c547159380@nixpkgs.nixlore.dev>
+In-Reply-To: <72164@nixpkgs.nixlore.dev>
+References: <72164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72198/commits/b6392881a10648bdf0bce38b6d5c67a50513f11f
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72164#issuecomment-547159380
+X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/mindustry-bin/default.nix | 46 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  3 ++
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/games/mindustry-bin/default.nix
+@eadwu you mean when running `nix-build -A python3Packages.nototools`, or something similar? That's expected since nototools has been disabled for python3 (python3 support has only recently been added upstream). I believe the relationship is actually that nototools is a dep of noto-fonts-emoji. The current nototools seems to require noto-fonts as a dep. I've gotten most of the way to a fix I think (changed nototools version and enabled py3 and what we fetch with the fetchZip in noto-fonts). However, the way that nototools expects noto-fonts is pretty strange (as an example look at the top level makefile where it looks for the noto-fonts repo in nototools' parent directory). I'm having a bit of trouble getting noto-fonts in the form nototools expects. I'm trying not to just copy the entire noto-fonts source into nototools source which seems like it should be unnecessary.
 
-diff --git a/pkgs/games/mindustry-bin/default.nix b/pkgs/games/mindustry-bin/default.nix
-new file mode 100644
-index 000000000000..962cd61d9b01
---- /dev/null
-+++ b/pkgs/games/mindustry-bin/default.nix
-@@ -0,0 +1,46 @@
-+{ stdenv, fetchurl, makeWrapper, makeDesktopItem, jdk, jre, openal, libpulseaudio }:
-+
-+stdenv.mkDerivation rec {
-+  version = "99";
-+  pname = "mindustry-bin";
-+
-+  src = fetchurl {
-+    url = "https://github.com/Anuken/Mindustry/releases/download/v${version}/Mindustry.jar";
-+    sha256 = "07fhcfhw6fvxdx191rzapkpy1nhgim6k9ps6zq6iwa30gpz5685l";
-+  };
-+
-+  desktopItem = makeDesktopItem {
-+    comment =  meta.description;
-+    name = "mindustry";
-+    desktopName = "Mindustry";
-+    genericName = "Tower Defense Game";
-+    categories = "Application;Games";
-+    icon = "mindustry";
-+    exec = "mindustry";
-+  };
-+
-+  buildInputs = [ makeWrapper jdk ];
-+
-+  dontUnpack = true;
-+
-+  installPhase = ''
-+    mkdir -p $out/bin $out/share/java $out/share/icons
-+
-+    cp -r ${desktopItem}/share/applications $out/share/
-+
-+    jar xf $src icons/icon_64.png
-+    cp icons/icon_64.png $out/share/icons/mindustry.png
-+
-+    ln -s $src $out/share/java/mindustry.jar
-+    makeWrapper ${jre}/bin/java $out/bin/mindustry \
-+      --add-flags "-jar $out/share/java/mindustry.jar"
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "a sandbox tower defense game written in Java";
-+    homepage = https://mindustrygame.github.io/;
-+    license = licenses.gpl3;
-+    platforms = platforms.unix;
-+    
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d66a70dbb2e4..9b1b7893ec96 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22492,6 +22492,9 @@ in
- 
-   minetest = minetestclient_5;
- 
-+  mindustry = mindustry-bin;
-+  mindustry-bin = callPackage ../games/mindustry-bin { };
-+
-   mnemosyne = callPackage ../games/mnemosyne {
-     python = python3;
-   };
+Once nototools is fixed for python3 the rest should be easy bc we can just change noto-fonts etc to use python3. If you have any thoughts on how to fix nototools I'd love to hear them, or if you think I'm missing something here pls do let me know.
