@@ -1,17 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nixos: add python testing support
-Date: Mon, 28 Oct 2019 07:12:16 +0000
-Message-ID: <71684.c546820214@nixpkgs.nixlore.dev>
-In-Reply-To: <71684@nixpkgs.nixlore.dev>
-References: <71684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcompare: 4.3.0.24364 -> 4.3.1.24438
+Date: Mon, 28 Oct 2019 07:22:17 +0000
+Message-ID: <72005.r307670625@nixpkgs.nixlore.dev>
+In-Reply-To: <72005@nixpkgs.nixlore.dev>
+References: <72005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71684#issuecomment-546820214
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72005#pullrequestreview-307670625
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I appreciate the work, and I find being able to write tests in python much more attractive than perl :).
+Approved.
 
-Keep fighting the good fight :).
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
