@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minecraft: 2.1.5965 -> 2.1.7658
-Date: Mon, 28 Oct 2019 12:40:19 +0000
-Message-ID: <72050.merged.1572266419@nixpkgs.nixlore.dev>
-In-Reply-To: <72050@nixpkgs.nixlore.dev>
-References: <72050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] enlightenment.efl: 1.22.5 -> 1.23.1
+Date: Mon, 28 Oct 2019 13:12:31 +0000
+Message-ID: <72027.c546939010@nixpkgs.nixlore.dev>
+In-Reply-To: <72027@nixpkgs.nixlore.dev>
+References: <72027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72050
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72027#issuecomment-546939010
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 517dfa4a6602e60444410782bfcce08dc62aed67.
+@GrahamcOfBorg build enlightenment.efl python2Packages.pythonefl enlightenment.econnman enlightenment.ephoto enlightenment.rage enlightenment.terminology enlightenment.enlightenment
