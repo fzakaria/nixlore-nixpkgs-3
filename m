@@ -1,19 +1,17 @@
-From: "lavoiesl" <lavoiesl@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: snappy does not provide a pkg-config
-Date: Mon, 28 Oct 2019 16:41:14 +0000
-Message-ID: <72179.c547036032@nixpkgs.nixlore.dev>
-In-Reply-To: <72179@nixpkgs.nixlore.dev>
-References: <72179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avldrums: 0.3.5 -> 0.4.0
+Date: Mon, 28 Oct 2019 16:50:36 +0000
+Message-ID: <72127.c547040393@nixpkgs.nixlore.dev>
+In-Reply-To: <72127@nixpkgs.nixlore.dev>
+References: <72127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72179#issuecomment-547036032
-X-GitHub-Login: lavoiesl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72127#issuecomment-547040393
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have opened a PR on the snappy codebase: https://github.com/google/snappy/pull/86
+Generally i see the .so's directly under lib, and there's not a package that I can verify is able to link against it.
 
-It is waiting for review and then nixpkgs will need to be updated.
-
-Note how the PR has to handle the absolute path being configured in cmake by nix
+I don't think this is a regression, and could be intended behavior, just saying it's odd
