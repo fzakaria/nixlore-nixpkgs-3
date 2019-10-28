@@ -1,22 +1,15 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aspell: 0.60.6.1 -> 0.60.8
-Date: Mon, 28 Oct 2019 08:59:26 +0000
-Message-ID: <71242.rc339453848@nixpkgs.nixlore.dev>
-In-Reply-To: <71242.rc339122622@nixpkgs.nixlore.dev>
-References: <71242@nixpkgs.nixlore.dev> <71242.rc339122622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmpt123: 0.4.1 -> 0.4.9, fixing CVE-2019-17113
+Date: Mon, 28 Oct 2019 09:19:47 +0000
+Message-ID: <71080.merged.1572254387@nixpkgs.nixlore.dev>
+In-Reply-To: <71080@nixpkgs.nixlore.dev>
+References: <71080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71242#discussion_r339453848
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71080
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/aspell/default.nix b/pkgs/development/libraries/aspell/default.nix
-> @@ -50,6 +44,7 @@ stdenv.mkDerivation rec {
->    # both include those files.
->    postInstall = ''
->      cp ${devaMapsSource}/u-deva.{cmap,cset} $out/lib/aspell/
-> +    patchShebangs $out/bin/aspell-import
-
-done. Thanks.
+Merged into master as 641b853abf8625f4382adb1e408ce0e2a4a62772.
