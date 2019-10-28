@@ -1,21 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Darwin breakage is blocking nixpkgs-unstable and staging-19.09
-Date: Mon, 28 Oct 2019 08:04:02 +0000
-Message-ID: <72146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildbot: 2.4.1 -> 2.5.0
+Date: Mon, 28 Oct 2019 08:07:59 +0000
+Message-ID: <72059.c546835497@nixpkgs.nixlore.dev>
+In-Reply-To: <72059@nixpkgs.nixlore.dev>
+References: <72059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72059#issuecomment-546835497
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Certain core packages don't build for Darwin, blocking the `nixpkgs-unstable` channel from advancing.
-
-https://hydra.nixos.org/job/nixpkgs/trunk/unstable#tabs-constituents
-
-cc @NixOS/darwin-maintainers
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/72146
+Thanks for the explanation. Could you rebase your changes?
