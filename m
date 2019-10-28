@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.sphinx: 1.8.3 -> 2.2.0
-Date: Mon, 28 Oct 2019 14:07:12 +0000
-Message-ID: <71601.c546962355@nixpkgs.nixlore.dev>
-In-Reply-To: <71601@nixpkgs.nixlore.dev>
-References: <71601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbus: enable building with musl
+Date: Mon, 28 Oct 2019 14:24:40 +0000
+Message-ID: <71560.c546969922@nixpkgs.nixlore.dev>
+In-Reply-To: <71560@nixpkgs.nixlore.dev>
+References: <71560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71601#issuecomment-546962355
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71560#issuecomment-546969922
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Triggered a job at https://hydra.nixos.org/jobset/nixpkgs/python-unstable
+This has worked fine for me in static-haskell-nix so far, and no changes for non-musl; merging.
