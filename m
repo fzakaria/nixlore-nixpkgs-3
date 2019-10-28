@@ -1,50 +1,41 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/7]_telepathy-mission-control:_5.16.4_=E2=86=92_5.16.5?=
-Date: Mon, 28 Oct 2019 01:45:15 +0000
-Message-ID: <72133.patch.478744612f82@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] telepathy-mission-control: propagate required dependencies
+Date: Mon, 28 Oct 2019 01:45:16 +0000
+Message-ID: <72133.patch.3949c5bfd7f7@nixpkgs.nixlore.dev>
 In-Reply-To: <72133@nixpkgs.nixlore.dev>
 References: <72133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72133/commits/478744612f8293d9fdc73f432fa76ac8a7a058f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72133/commits/3949c5bfd7f719bfa24c22fe8a9096b1cf1aab2f
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/TelepathyIM/telepathy-mission-control/blob/telepathy-mission-control-5.16.5/NEWS#L1-L15
 ---
- .../telepathy/mission-control/default.nix                  | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ .../instant-messengers/telepathy/mission-control/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/telepathy/mission-control/default.nix b/pkgs/applications/networking/instant-messengers/telepathy/mission-control/default.nix
-index b94b1c4d6f4e..6d82f86b7519 100644
+index 6d82f86b7519..b99d0c2a1661 100644
 --- a/pkgs/applications/networking/instant-messengers/telepathy/mission-control/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/telepathy/mission-control/default.nix
-@@ -3,22 +3,23 @@
- , pkgconfig
- , gnome3
- , telepathy-glib
-+, python3
- , libxslt
- , makeWrapper
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "telepathy-mission-control";
--  version = "5.16.4";
-+  version = "5.16.5";
- 
-   src = fetchurl {
-     url = "https://telepathy.freedesktop.org/releases/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "1jz6wwgsfxixha6ys2hbzbk5faqnj9kh2m5qdlgx5anqgandsscp";
-+    sha256 = "00xxv38cfdirnfvgyd56m60j0nkmsv5fz6p2ydyzsychicxl6ssc";
+@@ -18,7 +18,6 @@ stdenv.mkDerivation rec {
    };
  
    buildInputs = [
-     telepathy-glib
--    telepathy-glib.python
-+    python3
+-    telepathy-glib
+     python3
    ]; # ToDo: optional stuff missing
  
-   nativeBuildInputs = [
+@@ -28,6 +27,10 @@ stdenv.mkDerivation rec {
+     makeWrapper
+   ];
+ 
++  propagatedBuildInputs = [
++    telepathy-glib
++  ];
++
+   doCheck = true;
+ 
+   preFixup = ''
