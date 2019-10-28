@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.libapreq2: add patch for CVE-2019-12412
-Date: Sun, 27 Oct 2019 15:34:04 +0000
-Message-ID: <70479.c546705607@nixpkgs.nixlore.dev>
-In-Reply-To: <70479@nixpkgs.nixlore.dev>
-References: <70479@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 76: openconnect-8.02: 1 advisory
+Date: Mon, 28 Oct 2019 09:27:17 +0000
+Message-ID: <70116.closed.1572254837@nixpkgs.nixlore.dev>
+In-Reply-To: <70116@nixpkgs.nixlore.dev>
+References: <70116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70479#issuecomment-546705607
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70116
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build perl528Packages.libapreq2 perl530Packages.libapreq2
+Closed.
