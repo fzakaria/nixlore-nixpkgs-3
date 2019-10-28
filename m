@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "username1001101" <username1001101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tev: init at 1.13
-Date: Mon, 28 Oct 2019 12:35:01 +0000
-Message-ID: <72122.merged.1572266101@nixpkgs.nixlore.dev>
-In-Reply-To: <72122@nixpkgs.nixlore.dev>
-References: <72122@nixpkgs.nixlore.dev>
+Subject: Re: FacetimeHD Firmware: downloadable file not found
+Date: Mon, 28 Oct 2019 12:42:12 +0000
+Message-ID: <72162.c546928678@nixpkgs.nixlore.dev>
+In-Reply-To: <72162@nixpkgs.nixlore.dev>
+References: <72162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72122
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72162#issuecomment-546928678
+X-GitHub-Login: username1001101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0099870d52b0bb480464ac93b2719da55675148a.
+Sorry.
