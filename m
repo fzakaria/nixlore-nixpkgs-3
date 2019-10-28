@@ -1,15 +1,24 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matomo: Refactor to use phpFpm settings instead of extraConfig
-Date: Mon, 28 Oct 2019 19:56:32 +0000
-Message-ID: <71997.c547118863@nixpkgs.nixlore.dev>
-In-Reply-To: <71997@nixpkgs.nixlore.dev>
-References: <71997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update pypi2nix
+Date: Mon, 28 Oct 2019 20:16:36 +0000
+Message-ID: <72052.rc339770835@nixpkgs.nixlore.dev>
+In-Reply-To: <72052.patch.551ffbbfab10@nixpkgs.nixlore.dev>
+References: <72052@nixpkgs.nixlore.dev> <72052.patch.551ffbbfab10@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71997#issuecomment-547118863
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72052#discussion_r339770835
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of https://github.com/NixOS/nixpkgs/pull/69342, sorry that we're taking so long, we hit a problem with the upcoming matomo release.
+> diff --git a/pkgs/development/python-modules/parsley/default.nix b/pkgs/development/python-modules/parsley/default.nix
+> @@ -0,0 +1,20 @@
+> +{ buildPythonPackage
+> +, fetchPypi
+> +, stdenv
+
+personal preference to avoid stdenv when possible.
+```suggestion
+, llib
+```
