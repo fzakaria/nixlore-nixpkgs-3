@@ -1,27 +1,17 @@
-From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powerline-rs: 0.1.9 -> 0.2.0
-Date: Mon, 28 Oct 2019 09:28:33 +0000
-Message-ID: <71976.rc339465166@nixpkgs.nixlore.dev>
-In-Reply-To: <71976.rc339356068@nixpkgs.nixlore.dev>
-References: <71976@nixpkgs.nixlore.dev> <71976.rc339356068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [r19.09] libpcap, tcpdump: 1.9.1 and 4.9.3 for many security fixes
+Date: Mon, 28 Oct 2019 09:46:32 +0000
+Message-ID: <72028.c546869719@nixpkgs.nixlore.dev>
+In-Reply-To: <72028@nixpkgs.nixlore.dev>
+References: <72028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71976#discussion_r339465166
-X-GitHub-Login: jD91mZM2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72028#issuecomment-546869719
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/powerline-rs/default.nix b/pkgs/tools/misc/powerline-rs/default.nix
-> @@ -1,28 +1,24 @@
-> [...]
-> -    # Support for $COMPLETION_OUT:
-> -    rev = "44679385a95dd9f3ebd9b093f9ef8925610e9a23";
-> +    repo = pname;
-> +    rev = version;
->  
-> -    sha256 = "1mxkw6ydnqjyplbki2j9pbnlhxmkw9qqw54443a3cjmn2g08jyzp";
-> +    sha256 = "0rqlxxl58dpfvm2idhi0vzinraf4bgiapmawiih9wxs599fnhm3y";
->    };
+waiting for ofBorg... 
 
-Wow, thanks!
+@grahamc I've trouble interpreting the graphs at https://monitoring.nix.ci/ -- is ofBorg working normally or is it stuck?
