@@ -1,49 +1,30 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nettle_3_4: init at 3.4.1
-Date: Mon, 28 Oct 2019 04:32:23 +0000
-Message-ID: <72138.patch.728fa9be4cfd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gnutls-kdh: fix build and use nettle_3_4
+Date: Mon, 28 Oct 2019 04:32:24 +0000
+Message-ID: <72138.patch.943195f1553f@nixpkgs.nixlore.dev>
 In-Reply-To: <72138@nixpkgs.nixlore.dev>
 References: <72138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72138/commits/728fa9be4cfd71894ce420a2a7eb51203764163f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72138/commits/943195f1553fd68309cf4e571ac36a060155b674
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/nettle/3.4.nix | 10 ++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 12 insertions(+)
- create mode 100644 pkgs/development/libraries/nettle/3.4.nix
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/nettle/3.4.nix b/pkgs/development/libraries/nettle/3.4.nix
-new file mode 100644
-index 000000000000..900451351c82
---- /dev/null
-+++ b/pkgs/development/libraries/nettle/3.4.nix
-@@ -0,0 +1,10 @@
-+{ callPackage, fetchurl, ... } @ args:
-+
-+callPackage ./generic.nix (args // rec {
-+  version = "3.4.1";
-+
-+  src = fetchurl {
-+    url = "mirror://gnu/nettle/nettle-${version}.tar.gz";
-+    sha256 = "1bcji95n1iz9p9vsgdgr26v6s7zhpsxfbjjwpqcihpfd6lawyhgr";
-+  };
-+})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bd6a4899729b..9570b0a60f38 100644
+index 9570b0a60f38..fc80b84d69fc 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12958,6 +12958,8 @@ in
+@@ -11267,6 +11267,7 @@ in
  
-   nettle = callPackage ../development/libraries/nettle { };
+   gnutls-kdh = callPackage ../development/libraries/gnutls-kdh/3.5.nix {
+     gperf = gperf_3_0;
++    nettle = nettle_3_4; # https://github.com/arpa2/gnutls-kdh/issues/2
+   };
  
-+  nettle_3_4 = callPackage ../development/libraries/nettle/3.4.nix { };
-+
-   newt = callPackage ../development/libraries/newt { };
- 
-   nghttp2 = callPackage ../development/libraries/nghttp2 { };
+   gpac = callPackage ../applications/video/gpac { };
