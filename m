@@ -1,15 +1,24 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reuse: 0.5.0 -> 0.5.2
-Date: Mon, 28 Oct 2019 17:54:30 +0000
-Message-ID: <72180.c547070015@nixpkgs.nixlore.dev>
-In-Reply-To: <72180@nixpkgs.nixlore.dev>
-References: <72180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vector: init at 0.5.0
+Date: Mon, 28 Oct 2019 17:54:44 +0000
+Message-ID: <72185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72180#issuecomment-547070015
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72185
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They also have a 0.5.2 release https://github.com/fsfe/reuse-tool/releases, probably don't need to pull from pypi
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72185
+base-commit: 3c5f5b1cde15fd8e0dfffbacfd40c26833262cc7
