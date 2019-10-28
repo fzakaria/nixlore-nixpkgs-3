@@ -1,17 +1,37 @@
-From: "mroi" <mroi@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] swift: 5.0.2 -> 5.1.1
-Date: Mon, 28 Oct 2019 08:23:07 +0000
-Message-ID: <72120.c546840121@nixpkgs.nixlore.dev>
-In-Reply-To: <72120@nixpkgs.nixlore.dev>
-References: <72120@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] watchexec: 1.10.3 -> 1.11.0
+Date: Mon, 28 Oct 2019 08:23:40 +0000
+Message-ID: <72148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72120#issuecomment-546840121
-X-GitHub-Login: mroi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72148
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for testing on NixOS. I did some more testing of swift itself and did not find any problems.
 
-I agree it’s a fairly large closure, but the increment with this is update is just 12% (from 1283819840 to 1431600328). I think this is acceptable, given that more things are included and swift as a language grew quite a bit from version 4 to 5.
+###### Motivation for this change
+Changelog: https://github.com/watchexec/watchexec/releases/tag/1.11.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @michalrus
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72148
+base-commit: 9d37be21a74a36d7af54043244395c14880cd46c
