@@ -1,60 +1,42 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mariadb-connector-c: fix crypt_libs
-Date: Mon, 28 Oct 2019 17:14:54 +0000
-Message-ID: <72181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mariadb-connector-c: fix crypt_libs
+Date: Mon, 28 Oct 2019 17:14:55 +0000
+Message-ID: <72181.patch.1b4f9a82ef6d@nixpkgs.nixlore.dev>
+In-Reply-To: <72181@nixpkgs.nixlore.dev>
+References: <72181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72181/commits/1b4f9a82ef6d7fe811ba7e09e205b8e17d57674c
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixed this error in Darwin
-```
-[ 37%] Linking C shared module sha256_password.so
-Undefined symbols for architecture x86_64:
-  "_BIO_free", referenced from:
-      _auth_sha256_client in sha256_pw.c.o
-  "_BIO_new_mem_buf", referenced from:
-      _auth_sha256_client in sha256_pw.c.o
-  "_ERR_clear_error", referenced from:
-      _auth_sha256_client in sha256_pw.c.o
-  "_PEM_read_bio_RSA_PUBKEY", referenced from:
-      _auth_sha256_client in sha256_pw.c.o
-  "_RSA_free", referenced from:
-      _auth_sha256_client in sha256_pw.c.o
-  "_RSA_public_encrypt", referenced from:
-      _auth_sha256_client in sha256_pw.c.o
-  "_RSA_size", referenced from:
-      _auth_sha256_client in sha256_pw.c.o
-ld: symbol(s) not found for architecture x86_64
-clang-7: error: linker command failed with exit code 1 (use -v to see invocation)
-make[2]: *** [CMakeFiles/sha256_password.dir/build.make:84: sha256_password.so] Error 1
-make[1]: *** [CMakeFiles/Makefile2:237: CMakeFiles/sha256_password.dir/all] Error 2
-make: *** [Makefile:152: all] Error 2
-builder for '/nix/store/npxzwxwzvyx7rk9jpamdpaggp556m8vd-mariadb-connector-c-3.1.4.drv' failed with exit code 2
-error: build of '/nix/store/npxzwxwzvyx7rk9jpamdpaggp556m8vd-mariadb-connector-c-3.1.4.drv' failed
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72181
-base-commit: 9d87889b3483eb53004b6cb77c2544bdfad8bab4
+ pkgs/servers/sql/mariadb/connector-c/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/sql/mariadb/connector-c/default.nix b/pkgs/servers/sql/mariadb/connector-c/default.nix
+index af344d637217..1e1e2db0f605 100644
+--- a/pkgs/servers/sql/mariadb/connector-c/default.nix
++++ b/pkgs/servers/sql/mariadb/connector-c/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, cmake
++{ stdenv, fetchurl, cmake, fetchpatch
+ , curl, openssl, zlib
+ , libiconv
+ , version, sha256, ...
+@@ -18,6 +18,13 @@ stdenv.mkDerivation {
+     inherit sha256;
+   };
+ 
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/MariaDB/mariadb-connector-c/commit/ee91b2c98a63acb787114dee4f2694e154630928.patch";
++      sha256 = "05mlyv20kzn9bax4byv2ph1cf42541fcl1zcqzbfwqmynnisvdah";
++    })
++  ];
++
+   cmakeFlags = [
+     "-DMARIADB_UNIX_ADDR=/run/mysqld/mysqld.sock"
+     "-DWITH_CURL=ON"
