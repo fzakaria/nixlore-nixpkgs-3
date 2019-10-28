@@ -1,39 +1,84 @@
-From: "tadeokondrak" <tadeokondrak@users.noreply.github.com>
+From: "Tadeo Kondrak" <me@tadeo.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aerc: Fix store references in default config
-Date: Mon, 28 Oct 2019 14:47:17 +0000
-Message-ID: <72169@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aerc: Fix store references in default config
+Date: Mon, 28 Oct 2019 14:47:18 +0000
+Message-ID: <72169.patch.5fa729c83501@nixpkgs.nixlore.dev>
+In-Reply-To: <72169@nixpkgs.nixlore.dev>
+References: <72169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72169/commits/5fa729c83501f4612a5d7d1d53f9fb8f934af561
 X-GitHub-Login: tadeokondrak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#63499
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
-Fixes #63499
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72169
-base-commit: 370d483a0d347bcc2455c61a2ba425d01d5483b4
+ .../networking/mailreaders/aerc/default.nix   |  4 ++
+ .../mailreaders/aerc/runtime-sharedir.patch   | 43 +++++++++++++++++++
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/applications/networking/mailreaders/aerc/runtime-sharedir.patch
+
+diff --git a/pkgs/applications/networking/mailreaders/aerc/default.nix b/pkgs/applications/networking/mailreaders/aerc/default.nix
+index b94ce2695662..98ab5f563521 100644
+--- a/pkgs/applications/networking/mailreaders/aerc/default.nix
++++ b/pkgs/applications/networking/mailreaders/aerc/default.nix
+@@ -18,6 +18,10 @@ buildGoModule rec {
+     python3.pkgs.wrapPython
+   ];
+ 
++  patches = [
++    ./runtime-sharedir.patch
++  ];
++
+   pythonPath = [
+     python3.pkgs.colorama
+   ];
+diff --git a/pkgs/applications/networking/mailreaders/aerc/runtime-sharedir.patch b/pkgs/applications/networking/mailreaders/aerc/runtime-sharedir.patch
+new file mode 100644
+index 000000000000..4ff1283b5e3d
+--- /dev/null
++++ b/pkgs/applications/networking/mailreaders/aerc/runtime-sharedir.patch
+@@ -0,0 +1,43 @@
++From 7ea68a2eef026723903d72f54ca54b629881ec06 Mon Sep 17 00:00:00 2001
++From: Tadeo Kondrak <me@tadeo.ca>
++Date: Mon, 28 Oct 2019 08:36:36 -0600
++Subject: [PATCH] Fix aerc breaking every time the package is rebuilt.
++
++On NixOS, the SHAREDIR changes on every rebuild to the package, but aerc
++fills it in as part of the default config. Fix this by not substituting
++@SHAREDIR@ in the default config until runtime.
++---
++ Makefile         | 2 +-
++ config/config.go | 3 +++
++ 2 files changed, 4 insertions(+), 1 deletion(-)
++
++diff --git a/Makefile b/Makefile
++index d3072d3..17ca0be 100644
++--- a/Makefile
+++++ b/Makefile
++@@ -24,7 +24,7 @@ aerc: $(GOSRC)
++ 		-o $@
++ 
++ aerc.conf: config/aerc.conf.in
++-	sed -e 's:@SHAREDIR@:$(SHAREDIR):g' > $@ < config/aerc.conf.in
+++	cat config/aerc.conf.in > $@
++ 
++ DOCS := \
++ 	aerc.1 \
++diff --git a/config/config.go b/config/config.go
++index bfcbecf..2f4e703 100644
++--- a/config/config.go
+++++ b/config/config.go
++@@ -377,6 +377,9 @@ func LoadConfigFromFile(root *string, sharedir string) (*AercConfig, error) {
++ 	if err = config.LoadConfig(file); err != nil {
++ 		return nil, err
++ 	}
+++	for i, filter := range config.Filters {
+++		config.Filters[i].Command = strings.ReplaceAll(filter.Command, "@SHAREDIR@", sharedir)
+++	}
++ 	if ui, err := file.GetSection("general"); err == nil {
++ 		if err := ui.MapTo(&config.General); err != nil {
++ 			return nil, err
++-- 
++2.23.0
++
