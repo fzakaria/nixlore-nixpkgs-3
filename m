@@ -1,27 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "Gonzih" <Gonzih@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ocamlPackages.ocamlearlybird: init at 0.1.5; ocamlPackages.angstrom: 0.10.0 -> 0.12.1
-Date: Mon, 28 Oct 2019 17:43:47 +0000
-Message-ID: <72171.rc339703289@nixpkgs.nixlore.dev>
-In-Reply-To: <72171.rc339657985@nixpkgs.nixlore.dev>
-References: <72171@nixpkgs.nixlore.dev> <72171.rc339657985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.Po4a: fix build
+Date: Mon, 28 Oct 2019 17:47:06 +0000
+Message-ID: <72170.c547066790@nixpkgs.nixlore.dev>
+In-Reply-To: <72170@nixpkgs.nixlore.dev>
+References: <72170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72171#discussion_r339703289
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72170#issuecomment-547066790
+X-GitHub-Login: Gonzih
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/angstrom-unix/default.nix b/pkgs/development/ocaml-modules/angstrom-unix/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +
-> +buildDunePackage rec {
-> +  pname = "angstrom-unix";
-> +  version = "0.12.1";
-> +
-> +  minimumOCamlVersion = "4.03";
-> +
-> +  src = fetchFromGitHub {
-
-Done.
+@c0bw3b thank you so much! :heart:
