@@ -1,27 +1,36 @@
-From: "mroi" <mroi@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] swift: 5.0.2 -> 5.1.1
-Date: Mon, 28 Oct 2019 08:23:45 +0000
-Message-ID: <72120.rc339440860@nixpkgs.nixlore.dev>
-In-Reply-To: <72120.rc339369956@nixpkgs.nixlore.dev>
-References: <72120@nixpkgs.nixlore.dev> <72120.rc339369956@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ripgrep-all: 0.9.2 -> 0.9.3
+Date: Mon, 28 Oct 2019 08:37:08 +0000
+Message-ID: <72149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72120#discussion_r339440860
-X-GitHub-Login: mroi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72149
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/swift/default.nix b/pkgs/development/compilers/swift/default.nix
-> @@ -33,66 +33,73 @@
-> [...]
->  
-> -  tag = "refs/tags/swift-${version}";
->    fetch = { repo, sha256, fetchSubmodules ? false }:
->      fetchFromGitHub {
->        owner = "apple";
->        inherit repo sha256 fetchSubmodules;
-> -      rev = tag;
-> +      rev = "refs/tags/swift-${version}-RELEASE";
+###### Motivation for this change
+Changes: https://github.com/phiresky/ripgrep-all/compare/0.9.2...0.9.3
 
-Thanks for catching this. I updated my branch with this change.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @zaninime
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72149
+base-commit: ba66b51a4e5d4b6d26fc37ad9d6805ce9f5aff76
