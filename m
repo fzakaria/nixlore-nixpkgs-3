@@ -1,38 +1,31 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/netdata: add which to path
-Date: Mon, 28 Oct 2019 18:23:15 +0000
-Message-ID: <72187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/netdata: add which to path
+Date: Mon, 28 Oct 2019 18:23:16 +0000
+Message-ID: <72187.patch.001b3d5764a7@nixpkgs.nixlore.dev>
+In-Reply-To: <72187@nixpkgs.nixlore.dev>
+References: <72187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72187/commits/001b3d5764a72d3e0dec049013dcf84d8bf5e4e4
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixed this bug - https://github.com/NixOS/nixpkgs/issues/72163
-
-Please recheck this variant.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72187
-base-commit: fa4f091ac0c57cce20b05ce8df1c202923c51e37
+ nixos/modules/services/monitoring/netdata.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
+index 463b1b882acf..8d17bf8c60d0 100644
+--- a/nixos/modules/services/monitoring/netdata.nix
++++ b/nixos/modules/services/monitoring/netdata.nix
+@@ -138,7 +138,7 @@ in {
+       description = "Real time performance monitoring";
+       after = [ "network.target" ];
+       wantedBy = [ "multi-user.target" ];
+-      path = (with pkgs; [ gawk curl ]) ++ lib.optional cfg.python.enable
++      path = (with pkgs; [ curl gawk which ]) ++ lib.optional cfg.python.enable
+         (pkgs.python3.withPackages cfg.python.extraPackages);
+       serviceConfig = {
+         Environment="PYTHONPATH=${pkgs.netdata}/libexec/netdata/python.d/python_modules";
