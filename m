@@ -1,15 +1,19 @@
-From: "d4g" <d4g@users.noreply.github.com>
+From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pwntools is broken
-Date: Mon, 28 Oct 2019 15:12:31 +0000
-Message-ID: <72172.c546993281@nixpkgs.nixlore.dev>
-In-Reply-To: <72172@nixpkgs.nixlore.dev>
-References: <72172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darktable: move documentation to it's own directory
+Date: Mon, 28 Oct 2019 15:15:19 +0000
+Message-ID: <72160.r307925722@nixpkgs.nixlore.dev>
+In-Reply-To: <72160@nixpkgs.nixlore.dev>
+References: <72160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72172#issuecomment-546993281
-X-GitHub-Login: d4g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72160#pullrequestreview-307925722
+X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bennofs @kristoff3r
+Approved.
+
+No functional tests needed, because documentation is just moved around. And it builds, so all good I would say.
+
+Reviewed-by: mrVanDalo <mrVanDalo@users.noreply.github.com>
