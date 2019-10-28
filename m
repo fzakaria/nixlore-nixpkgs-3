@@ -1,15 +1,22 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.decompress:_0.6_=E2=86=920.9.0;_o?= =?utf-8?q?camlPackages.git:_1.11.5_=E2=86=92_2.1.0?=
-Date: Mon, 28 Oct 2019 07:37:26 +0000
-Message-ID: <71501.merged.1572248246@nixpkgs.nixlore.dev>
-In-Reply-To: <71501@nixpkgs.nixlore.dev>
-References: <71501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aspell: 0.60.6.1 -> 0.60.8
+Date: Mon, 28 Oct 2019 08:59:26 +0000
+Message-ID: <71242.rc339453848@nixpkgs.nixlore.dev>
+In-Reply-To: <71242.rc339122622@nixpkgs.nixlore.dev>
+References: <71242@nixpkgs.nixlore.dev> <71242.rc339122622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71501
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71242#discussion_r339453848
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8dc21739057079bdd749537dccb1fa31205ff0ff.
+> diff --git a/pkgs/development/libraries/aspell/default.nix b/pkgs/development/libraries/aspell/default.nix
+> @@ -50,6 +44,7 @@ stdenv.mkDerivation rec {
+>    # both include those files.
+>    postInstall = ''
+>      cp ${devaMapsSource}/u-deva.{cmap,cset} $out/lib/aspell/
+> +    patchShebangs $out/bin/aspell-import
+
+done. Thanks.
