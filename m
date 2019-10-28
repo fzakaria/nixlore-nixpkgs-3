@@ -2,14 +2,14 @@ From: "dbalan" <dbalan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] idid: init at 2.1.0
 Date: Mon, 28 Oct 2019 10:33:30 +0000
-Message-ID: <68968.c546886641@nixpkgs.nixlore.dev>
+Message-ID: <68968.closed.1572258810@nixpkgs.nixlore.dev>
 In-Reply-To: <68968@nixpkgs.nixlore.dev>
 References: <68968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68968#issuecomment-546886641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68968
 X-GitHub-Login: dbalan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Lassulus Thanks! I'll try to include it via hackage.
+Closed without merging.
