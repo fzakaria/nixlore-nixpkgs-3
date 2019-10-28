@@ -1,37 +1,39 @@
-From: "mogorman" <mogorman@users.noreply.github.com>
+From: "Matthew O'Gorman" <mog@rldn.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] signal-desktop: add libappindicator-gtk3
-Date: Mon, 28 Oct 2019 08:44:41 +0000
-Message-ID: <72151@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] signal-desktop: add libappindicator-gtk3
+Date: Mon, 28 Oct 2019 08:44:42 +0000
+Message-ID: <72151.patch.485479758eb5@nixpkgs.nixlore.dev>
+In-Reply-To: <72151@nixpkgs.nixlore.dev>
+References: <72151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72151/commits/485479758eb55fe8629f7446ab3e29d46f4664ab
 X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-electron needs libappindicator-gtk3 library so that it can draw indicators in gnome.
-
-###### Things done
-added indicator and verified it worked on my machine. im also interested in backporting this to 19.09
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72151
-base-commit: e7a6123a074ce97fefb8eabde2901f5f52b04247
+ .../networking/instant-messengers/signal-desktop/default.nix   | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+index 9f1089d7889d..564e5e17b0a0 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+@@ -2,7 +2,7 @@
+ , gnome2, gtk3, atk, at-spi2-atk, cairo, pango, gdk-pixbuf, glib, freetype, fontconfig
+ , dbus, libX11, xorg, libXi, libXcursor, libXdamage, libXrandr, libXcomposite
+ , libXext, libXfixes, libXrender, libXtst, libXScrnSaver, nss, nspr, alsaLib
+-, cups, expat, udev, libnotify, libuuid, at-spi2-core
++, cups, expat, udev, libnotify, libuuid, at-spi2-core, libappindicator-gtk3
+ # Unfortunately this also overwrites the UI language (not just the spell
+ # checking language!):
+ , hunspellDicts, spellcheckerLanguage ? null # E.g. "de_DE"
+@@ -37,6 +37,7 @@ let
+     gnome2.GConf
+     gtk3
+     pango
++    libappindicator-gtk3
+     libnotify
+     libuuid
+     libX11
