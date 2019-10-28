@@ -1,15 +1,32 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firectl: init at 0.1.0
-Date: Mon, 28 Oct 2019 05:34:19 +0000
-Message-ID: <72139.c546797408@nixpkgs.nixlore.dev>
-In-Reply-To: <72139@nixpkgs.nixlore.dev>
-References: <72139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shotgun: init at 2.2.0
+Date: Mon, 28 Oct 2019 05:43:53 +0000
+Message-ID: <72100.r307649426@nixpkgs.nixlore.dev>
+In-Reply-To: <72100@nixpkgs.nixlore.dev>
+References: <72100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72139#issuecomment-546797408
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72100#pullrequestreview-307649426
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer Thank you!
+Approved.
+
+`nix-review` passes on NixOS
+diff LGTM
+executable seems to work (took a screenshot)
+
+```
+[4 built, 1 copied, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/72100
+1 package were build:
+shotgun
+```
+```
+[nix-shell:/home/jon/.cache/nix-review/pr-72100]$ nix path-info -Sh ./results/shotgun
+/nix/store/mp4km7ymd4424z69yc3f8g7wcmgipswk-shotgun-2.2.0         31.7M
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
