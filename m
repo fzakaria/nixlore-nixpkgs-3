@@ -1,40 +1,58 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] ocamlPackages.angstrom: 0.10.0 -> 0.12.1
-Date: Mon, 28 Oct 2019 15:08:39 +0000
-Message-ID: <72171.patch.d3ff8e63591a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] ocamlPackages.angstrom-async: init at 0.12.1
+Date: Mon, 28 Oct 2019 15:08:40 +0000
+Message-ID: <72171.patch.46eacf359be1@nixpkgs.nixlore.dev>
 In-Reply-To: <72171@nixpkgs.nixlore.dev>
 References: <72171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72171/commits/d3ff8e63591af3d883160a7e37e85bbc00fa5c6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72171/commits/46eacf359be1c1c281fe607fdc0192d4a0347c40
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/angstrom/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../ocaml-modules/angstrom-async/default.nix  | 19 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/angstrom-async/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/angstrom/default.nix b/pkgs/development/ocaml-modules/angstrom/default.nix
-index 2bb717168ad7..af12ea544cc8 100644
---- a/pkgs/development/ocaml-modules/angstrom/default.nix
-+++ b/pkgs/development/ocaml-modules/angstrom/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/development/ocaml-modules/angstrom-async/default.nix b/pkgs/development/ocaml-modules/angstrom-async/default.nix
+new file mode 100644
+index 000000000000..ac900a8dd186
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/angstrom-async/default.nix
+@@ -0,0 +1,19 @@
++{ stdenv, fetchFromGitHub, buildDunePackage, angstrom, async }:
++
++buildDunePackage rec {
++  pname = "angstrom-async";
++
++  inherit (angstrom) version src;
++
++  minimumOCamlVersion = "4.04.1";
++
++  propagatedBuildInputs = [ angstrom async ];
++
++  doCheck = true;
++
++  meta = {
++    inherit (angstrom.meta) homepage license;
++    description = "Async support for Angstrom";
++    maintainers = with stdenv.lib.maintainers; [ romildo ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index f2baa2b2a9ee..ca2de5b0d3ee 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -20,6 +20,8 @@ let
  
- buildDunePackage rec {
-   pname = "angstrom";
--  version = "0.10.0";
-+  version = "0.12.1";
+     angstrom = callPackage ../development/ocaml-modules/angstrom { };
  
-   minimumOCamlVersion = "4.03";
++    angstrom-async = callPackage ../development/ocaml-modules/angstrom-async { };
++
+     ansiterminal = callPackage ../development/ocaml-modules/ansiterminal { };
  
-@@ -10,7 +10,7 @@ buildDunePackage rec {
-     owner  = "inhabitedtype";
-     repo   = pname;
-     rev    = version;
--    sha256 = "0lh6024yf9ds0nh9i93r9m6p5psi8nvrqxl5x7jwl13zb0r9xfpw";
-+    sha256 = "0w0wavqzdy2hrh7cjyl9w72ad4vndhwhknwvyacvkwkja5wys5b2";
-   };
- 
-   buildInputs = [ alcotest ];
+     apron = callPackage ../development/ocaml-modules/apron { };
