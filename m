@@ -1,19 +1,28 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "rht" <rht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Doc: example dont work in 15.17.1.4. Including a derivation using callPackage
+Subject: Package request: ray (python package)
 Date: Mon, 28 Oct 2019 16:13:42 +0000
-Message-ID: <72167.c547022788@nixpkgs.nixlore.dev>
-In-Reply-To: <72167@nixpkgs.nixlore.dev>
-References: <72167@nixpkgs.nixlore.dev>
+Message-ID: <72175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72167#issuecomment-547022788
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72175
+X-GitHub-Login: rht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh like here https://github.com/NixOS/nixpkgs/issues/72167#issuecomment-546984659?
+**Project description**
 
-I got it working in my code.
+Ray is a fast and simple framework for building and running distributed applications.
+It is packaged with RLlib, a scalable reinforcement learning library.
 
-But the example in the documentation should be in a form that one can just copy it and it works.
+The project provides a `manylinux1` wheel at https://ray.readthedocs.io/en/latest/installation.html, but according to https://github.com/NixOS/nixpkgs/issues/43468#issuecomment-404817423 NixOs is by default not `manylinux1` compatible.
+
+**Metadata**
+
+* homepage URL: https://ray.readthedocs.io/en/latest/
+* source URL: https://github.com/ray-project/ray
+* license: apache2
+* platforms: unix, linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/72175
