@@ -1,15 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.python-language-server: 0.28.3 -> 0.29.1
-Date: Mon, 28 Oct 2019 14:48:27 +0000
-Message-ID: <72045.merged.1572274107@nixpkgs.nixlore.dev>
-In-Reply-To: <72045@nixpkgs.nixlore.dev>
-References: <72045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] nixos: add python testing support
+Date: Mon, 28 Oct 2019 14:48:58 +0000
+Message-ID: <71684.r307893929@nixpkgs.nixlore.dev>
+In-Reply-To: <71684@nixpkgs.nixlore.dev>
+References: <71684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72045
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71684#pullrequestreview-307893929
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33cb21574be025f7782faf7315c6647025e02c39.
+Changes requested.
+
+I also couldn't get the interactive repl to work:
+
+```
+nix-build -A nixos/tests/….nix -A driver
+result/bin/nixos-test-driver
+```
