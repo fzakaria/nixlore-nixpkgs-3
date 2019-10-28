@@ -1,15 +1,15 @@
-From: "tkerber" <tkerber@users.noreply.github.com>
+From: "d4g" <d4g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.09] firefox: mark as insecure and remove myself as maintainer
-Date: Mon, 28 Oct 2019 15:11:26 +0000
-Message-ID: <72126.c546992767@nixpkgs.nixlore.dev>
-In-Reply-To: <72126@nixpkgs.nixlore.dev>
-References: <72126@nixpkgs.nixlore.dev>
+Subject: Re: pwntools is broken
+Date: Mon, 28 Oct 2019 15:12:31 +0000
+Message-ID: <72172.c546993281@nixpkgs.nixlore.dev>
+In-Reply-To: <72172@nixpkgs.nixlore.dev>
+References: <72172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72126#issuecomment-546992767
-X-GitHub-Login: tkerber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72172#issuecomment-546993281
+X-GitHub-Login: d4g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Downgrading from firefox 69 to 68 ESR appears to work seemlessly.
+@bennofs @kristoff3r
