@@ -1,27 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ocamlPackages.ocamlearlybird: init at 0.1.5; ocamlPackages.angstrom: 0.10.0 -> 0.12.1
+Subject: Re: [PATCH 0/1] symlinkJoin: fix cross
 Date: Mon, 28 Oct 2019 17:43:42 +0000
-Message-ID: <72171.rc339703255@nixpkgs.nixlore.dev>
-In-Reply-To: <72171.rc339657669@nixpkgs.nixlore.dev>
-References: <72171@nixpkgs.nixlore.dev> <72171.rc339657669@nixpkgs.nixlore.dev>
+Message-ID: <72173.merged.1572284622@nixpkgs.nixlore.dev>
+In-Reply-To: <72173@nixpkgs.nixlore.dev>
+References: <72173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72171#discussion_r339703255
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72173
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/angstrom-lwt-unix/default.nix b/pkgs/development/ocaml-modules/angstrom-lwt-unix/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +
-> +buildDunePackage rec {
-> +  pname = "angstrom-lwt-unix";
-> +  version = "0.12.1";
-> +
-> +  minimumOCamlVersion = "4.03";
-> +
-> +  src = fetchFromGitHub {
-
-Done.
+Merged into master as 1503091ee1ce20cc0bae8cb4730e1d99c526c659.
