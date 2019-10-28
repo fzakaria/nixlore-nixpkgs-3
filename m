@@ -1,27 +1,31 @@
-From: "seppeljordan" <seppeljordan@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update pypi2nix
-Date: Mon, 28 Oct 2019 14:40:01 +0000
-Message-ID: <72052.rc339600510@nixpkgs.nixlore.dev>
-In-Reply-To: <72052.rc339330456@nixpkgs.nixlore.dev>
-References: <72052@nixpkgs.nixlore.dev> <72052.rc339330456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] nixos: add python testing support
+Date: Mon, 28 Oct 2019 14:41:15 +0000
+Message-ID: <71684.rc339601231@nixpkgs.nixlore.dev>
+In-Reply-To: <71684.patch.ac97edf01336@nixpkgs.nixlore.dev>
+References: <71684@nixpkgs.nixlore.dev> <71684.patch.ac97edf01336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72052#discussion_r339600510
-X-GitHub-Login: seppeljordan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71684#discussion_r339601231
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/pypi2nix/default.nix b/pkgs/development/tools/pypi2nix/default.nix
-> @@ -1,107 +1,24 @@
+> diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+> @@ -0,0 +1,680 @@
 > [...]
-> -  '';
-> -
-> -  meta = {
-> -    homepage = https://github.com/garbas/pypi2nix;
-> -    description = "A tool that generates nix expressions for your python packages, so you don't have to.";
-> -    maintainers = with stdenv.lib.maintainers; [ ];
-> -  };
-> +  checkPhase = "pytest unittests -m 'not nix'";
+> +            return
+> +        time.sleep(1)
+> +
+> +    if not fn(True):
+> +        raise Exception('action timed out')
+> +
+> +
+> +class Logger:
 
-`${python.interpreter} -m pytest ...`?
+can we make use of python's native logging, by any chance?
+
+This would avoid mixing the creating of log records with the different representations.
+
+I assume nesting might be hard, but still wanted to ask :-)
