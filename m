@@ -1,30 +1,29 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] enlightenment.efl: 1.22.5 -> 1.23.1
-Date: Mon, 28 Oct 2019 16:14:31 +0000
-Message-ID: <72027.r307971241@nixpkgs.nixlore.dev>
-In-Reply-To: <72027@nixpkgs.nixlore.dev>
-References: <72027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.missingno: init at 0.4.2
+Date: Mon, 28 Oct 2019 16:14:46 +0000
+Message-ID: <71717.rc339657068@nixpkgs.nixlore.dev>
+In-Reply-To: <71717.rc337760999@nixpkgs.nixlore.dev>
+References: <71717@nixpkgs.nixlore.dev> <71717.rc337760999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72027#pullrequestreview-307971241
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71717#discussion_r339657068
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/missingno/default.nix b/pkgs/development/python-modules/missingno/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +, seaborn
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "missingno";
+> +  version = "0.4.2";
+> +
+> +  src = fetchPypi {
 
-Result of `nix-review pr 72027` [1](https://github.com/Mic92/nix-review)
+yea, those looked very involved.
 
-  9 package were build:
-- enlightenment.econnman
-  - enlightenment.efl
-  - enlightenment.enlightenment
-  - enlightenment.ephoto
-  - enlightenment.rage
-  - enlightenment.terminology
-  - python27Packages.pythonefl
-  - python37Packages.pythonefl
-  - python38Packages.pythonefl
-
-Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
+We more or less just want to verify that the package is in a valid state. Util tests should give us some code coverage
