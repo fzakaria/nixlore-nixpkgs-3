@@ -1,59 +1,48 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] Revert "nixos/desktop-managers/xterm: Disable by default"
-Date: Tue, 29 Oct 2019 15:02:14 +0000
-Message-ID: <72257.patch.eafcb18d7351@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] svgbob: fix build
+Date: Tue, 29 Oct 2019 15:02:15 +0000
+Message-ID: <72257.patch.2fc4fabd6cf6@nixpkgs.nixlore.dev>
 In-Reply-To: <72257@nixpkgs.nixlore.dev>
 References: <72257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72257/commits/eafcb18d7351f8c4c6d17424bd30efc22e40cff1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72257/commits/2fc4fabd6cf6a6ca5db6fe77c8cb6435cb9d4de8
 X-GitHub-Login: ezemtsov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit f140dfb161804871048c00f2c51485dd55b50efa.
-This reverts commit cf56cefd95eb6f0ead3856ed69299b8ae7153712.
-This reverts commit 456c42c3e8787d83d577526af90263de9b3d512d.
----
- nixos/doc/manual/release-notes/rl-1909.xml            | 5 -----
- nixos/modules/services/x11/desktop-managers/xterm.nix | 3 ++-
- 2 files changed, 2 insertions(+), 6 deletions(-)
+See https://hydra.nixos.org/build/102480738
 
-diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
-index 4220a9500b0e..9e02c0197693 100644
---- a/nixos/doc/manual/release-notes/rl-1909.xml
-+++ b/nixos/doc/manual/release-notes/rl-1909.xml
-@@ -870,11 +870,6 @@
-      The old deprecated <literal>emacs</literal> package sets have been dropped. What used to be called <literal>emacsPackagesNg</literal> is now simply called <literal>emacsPackages</literal>.
-     </para>
-    </listitem>
--   <listitem>
--    <para>
--     <option>services.xserver.desktopManager.xterm</option> is now disabled by default. It was not useful except for debugging purposes and was confusingly set as default in some circumstances.
--    </para>
--   </listitem>
-    <listitem>
-     <para>
-      The WeeChat plugin <literal>pkgs.weechatScripts.weechat-xmpp</literal> has been removed as it doesn't receive any updates from upstream and depends on outdated Python2-based modules.
-diff --git a/nixos/modules/services/x11/desktop-managers/xterm.nix b/nixos/modules/services/x11/desktop-managers/xterm.nix
-index 93987bd1dfc5..ea441fbbe715 100644
---- a/nixos/modules/services/x11/desktop-managers/xterm.nix
-+++ b/nixos/modules/services/x11/desktop-managers/xterm.nix
-@@ -5,6 +5,7 @@ with lib;
- let
+Bumping to latest version (which is 0.4.2 according to Cargo.lock) fixes
+the build error. As no dependency changes happened, cargoSha256 doesn't
+need to be updated.
+
+ZHF #68361
+
+(cherry picked from commit b5204d9f5fab3562c3ac9f0e34e65d7aa40d35bf)
+---
+ pkgs/tools/graphics/svgbob/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/graphics/svgbob/default.nix b/pkgs/tools/graphics/svgbob/default.nix
+index ecf982c21cda..24736b8f0fff 100644
+--- a/pkgs/tools/graphics/svgbob/default.nix
++++ b/pkgs/tools/graphics/svgbob/default.nix
+@@ -2,13 +2,13 @@
  
-   cfg = config.services.xserver.desktopManager.xterm;
-+  xserverEnabled = config.services.xserver.enable;
+ rustPlatform.buildRustPackage rec {
+   pname = "svgbob";
+-  version = "unstable-2018-10-05";
++  version = "0.4.2";
  
- in
+   src = fetchFromGitHub {
+     owner = "ivanceras";
+     repo = pname;
+-    rev = "43fb0364e989d0e9a7656b148c947d47cc769622";
+-    sha256 = "1imjj57dx1af3wrs214yzaa2qfk8ld00nj3nx4z450gw2xjjj1gw";
++    rev = "0febc4377134a2ea3b3cd43ebdf5ea688a0e7432";
++    sha256 = "1n0w5b3fjgbczy1iw52172x1p3y1bvw1qpz77fkaxkhrkgfd7vwr";
+   };
  
-@@ -13,7 +14,7 @@ in
- 
-     services.xserver.desktopManager.xterm.enable = mkOption {
-       type = types.bool;
--      default = false;
-+      default = xserverEnabled;
-       defaultText = "config.services.xserver.enable";
-       description = "Enable a xterm terminal as a desktop manager.";
-     };
+   sourceRoot = "source/svgbob_cli";
