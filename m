@@ -1,33 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nixos: add python testing support
-Date: Tue, 29 Oct 2019 11:59:10 +0000
-Message-ID: <71684.rc340032975@nixpkgs.nixlore.dev>
-In-Reply-To: <71684.patch.ac97edf01336@nixpkgs.nixlore.dev>
-References: <71684@nixpkgs.nixlore.dev> <71684.patch.ac97edf01336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tpm2: init
+Date: Tue, 29 Oct 2019 12:01:59 +0000
+Message-ID: <72029.rc340034086@nixpkgs.nixlore.dev>
+In-Reply-To: <72029.patch.156b879c2e58@nixpkgs.nixlore.dev>
+References: <72029@nixpkgs.nixlore.dev> <72029.patch.156b879c2e58@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71684#discussion_r340032975
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72029#discussion_r340034086
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
-> @@ -0,0 +1,685 @@
+> diff --git a/nixos/modules/security/tpm2.nix b/nixos/modules/security/tpm2.nix
+> @@ -0,0 +1,120 @@
 > [...]
-> +                continue
-> +            log.log('killing {} (pid {})'.format(machine.name, machine.pid))
-> +            machine.process.kill()
+> +  cfg = config.security.tpm2;
 > +
-> +    log.close()
-> +
-> +
-> +tic = time.time()
+> +  # This snippet is taken from tpm2-tss/dist/tpm-udev.rules, but modified to allow custom user/groups
+> +  # The idea is that the tssUser is allowed to acess the TPM and kernel TPM resource manager, while
+> +  # the tssGroup is only allowed to access the kernel resource manager
+> +  # Therefore, if either of the two are null, the respective part isn't generated
+> +  udevRules = tssUser: tssGroup: ''
+> +    ${lib.optionalString (tssUser != null) ''KERNEL=="tpm[0-9]*", MODE="0660", OWNER="${tssUser}"''}
 
-```python
-if __name__ == "__main__":
-    begin = time.time()
-    run_tests()
-    end = time.time()
-    print('test script finished in {:.2f}s'.format(end - begin))
-```
+Since this function is only used once, I'd remove the arguments and use `cfg.tss{User,Group}` directly in it
