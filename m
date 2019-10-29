@@ -1,37 +1,59 @@
-From: "Victor SENE" <victor@sene.ovh>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] nexcloud: 16.0.4 -> 16.0.5
-Date: Tue, 29 Oct 2019 15:02:13 +0000
-Message-ID: <72257.patch.000a9108aee6@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] Revert "nixos/desktop-managers/xterm: Disable by default"
+Date: Tue, 29 Oct 2019 15:02:14 +0000
+Message-ID: <72257.patch.eafcb18d7351@nixpkgs.nixlore.dev>
 In-Reply-To: <72257@nixpkgs.nixlore.dev>
 References: <72257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72257/commits/000a9108aee65c9944fc94f6d3ce505cc05e1e1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72257/commits/eafcb18d7351f8c4c6d17424bd30efc22e40cff1
 X-GitHub-Login: ezemtsov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 70d08871da69299d167e3dee779440b2b21d7037)
+This reverts commit f140dfb161804871048c00f2c51485dd55b50efa.
+This reverts commit cf56cefd95eb6f0ead3856ed69299b8ae7153712.
+This reverts commit 456c42c3e8787d83d577526af90263de9b3d512d.
 ---
- pkgs/servers/nextcloud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/doc/manual/release-notes/rl-1909.xml            | 5 -----
+ nixos/modules/services/x11/desktop-managers/xterm.nix | 3 ++-
+ 2 files changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index 69b1f28d2d68..c99ccc6e3cc4 100644
---- a/pkgs/servers/nextcloud/default.nix
-+++ b/pkgs/servers/nextcloud/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
+index 4220a9500b0e..9e02c0197693 100644
+--- a/nixos/doc/manual/release-notes/rl-1909.xml
++++ b/nixos/doc/manual/release-notes/rl-1909.xml
+@@ -870,11 +870,6 @@
+      The old deprecated <literal>emacs</literal> package sets have been dropped. What used to be called <literal>emacsPackagesNg</literal> is now simply called <literal>emacsPackages</literal>.
+     </para>
+    </listitem>
+-   <listitem>
+-    <para>
+-     <option>services.xserver.desktopManager.xterm</option> is now disabled by default. It was not useful except for debugging purposes and was confusingly set as default in some circumstances.
+-    </para>
+-   </listitem>
+    <listitem>
+     <para>
+      The WeeChat plugin <literal>pkgs.weechatScripts.weechat-xmpp</literal> has been removed as it doesn't receive any updates from upstream and depends on outdated Python2-based modules.
+diff --git a/nixos/modules/services/x11/desktop-managers/xterm.nix b/nixos/modules/services/x11/desktop-managers/xterm.nix
+index 93987bd1dfc5..ea441fbbe715 100644
+--- a/nixos/modules/services/x11/desktop-managers/xterm.nix
++++ b/nixos/modules/services/x11/desktop-managers/xterm.nix
+@@ -5,6 +5,7 @@ with lib;
+ let
  
- stdenv.mkDerivation rec {
-   pname = "nextcloud";
--  version = "16.0.4";
-+  version = "16.0.5";
+   cfg = config.services.xserver.desktopManager.xterm;
++  xserverEnabled = config.services.xserver.enable;
  
-   src = fetchurl {
-     url = "https://download.nextcloud.com/server/releases/${pname}-${version}.tar.bz2";
--    sha256 = "1l7ckzyqz7g4ny8s2q4xal72p57ldfjs947sk2ya2df93qjh0qz0";
-+    sha256 = "0lg5zaakfdngrh0ida0qbq76jbiab5fv46jziqf77zbnlx7wc2c7";
-   };
+ in
  
-   installPhase = ''
+@@ -13,7 +14,7 @@ in
+ 
+     services.xserver.desktopManager.xterm.enable = mkOption {
+       type = types.bool;
+-      default = false;
++      default = xserverEnabled;
+       defaultText = "config.services.xserver.enable";
+       description = "Enable a xterm terminal as a desktop manager.";
+     };
