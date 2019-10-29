@@ -1,22 +1,27 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "urkud" <urkud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ocamlPackages.ocamlearlybird: init at 0.1.5; ocamlPackages.angstrom: 0.10.0 -> 0.12.1
-Date: Tue, 29 Oct 2019 11:55:06 +0000
-Message-ID: <72171.rc340031285@nixpkgs.nixlore.dev>
-In-Reply-To: <72171.rc339919266@nixpkgs.nixlore.dev>
-References: <72171@nixpkgs.nixlore.dev> <72171.rc339919266@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacs-*-rtags: use upstream package names
+Date: Tue, 29 Oct 2019 11:56:34 +0000
+Message-ID: <72243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72171#discussion_r340031285
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72243
+X-GitHub-Login: urkud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-> @@ -231,6 +231,8 @@ let
->  
->      earley = callPackage ../development/ocaml-modules/earley { };
->  
-> +    earlybird = callPackage ../development/ocaml-modules/ocamlearlybird { };
+Split `emacs-rtags` into `rtags` and `*-rtags` following the
+upstream (melpa) package names.
 
-I need a hint here, because the source repository is named `ocamlearlybird`, and the opam package is named `earlybird`. What do you suggest to keep it consistent on nixpkgs?
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS
+- Built on platform(s)
+   - [X] NixOS x86_64
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72243
+base-commit: 172601d4bf196a143e4b83a01a451ffd37b6c321
