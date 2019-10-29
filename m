@@ -1,49 +1,35 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] communi: fix build
-Date: Tue, 29 Oct 2019 10:12:22 +0000
-Message-ID: <72234.patch.11f98119f207@nixpkgs.nixlore.dev>
-In-Reply-To: <72234@nixpkgs.nixlore.dev>
-References: <72234@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spotify-tui: 0.6.2 -> 0.8.0
+Date: Tue, 29 Oct 2019 10:13:43 +0000
+Message-ID: <72235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72234/commits/11f98119f2075a4129b09b51f2120b90dc2b6f89
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72235
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/irc/communi/default.nix         | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/irc/communi/default.nix b/pkgs/applications/networking/irc/communi/default.nix
-index 8278f90d321c..5cbb4d003ef7 100644
---- a/pkgs/applications/networking/irc/communi/default.nix
-+++ b/pkgs/applications/networking/irc/communi/default.nix
-@@ -19,16 +19,18 @@ stdenv.mkDerivation rec {
- 
-   preConfigure = ''
-     export QMAKEFEATURES=${libcommuni}/features
--    qmakeFlags="$qmakeFlags \
--      COMMUNI_INSTALL_PREFIX=$out \
--      COMMUNI_INSTALL_BINS=$out/bin \
--      COMMUNI_INSTALL_PLUGINS=$out/lib/communi/plugins \
--      COMMUNI_INSTALL_ICONS=$out/share/icons/hicolor \
--      COMMUNI_INSTALL_DESKTOP=$out/share/applications \
--      COMMUNI_INSTALL_THEMES=$out/share/communi/themes
--    "
-   '';
- 
-+  qmakeFlags = [
-+    "COMMUNI_INSTALL_PREFIX=$out"
-+    "COMMUNI_INSTALL_BINS=$out/bin"
-+    "COMMUNI_INSTALL_PLUGINS=$out/lib/communi/plugins"
-+    "COMMUNI_INSTALL_ICONS=$out/share/icons/hicolor"
-+    "COMMUNI_INSTALL_DESKTOP=$out/share/applications"
-+    "COMMUNI_INSTALL_THEMES=$out/share/communi/themes"
-+  ];
-+
-+
-   postInstall = stdenv.lib.optionalString stdenv.isLinux ''
-     substituteInPlace "$out/share/applications/communi.desktop" \
-       --replace "/usr/bin" "$out/bin"
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @jwijenbergh
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72235
+base-commit: 215dbc52531e06c06297848c382080602567d2ca
