@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "rht" <rht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pango 1.43.0: Fixing wrong sha from #71687
-Date: Tue, 29 Oct 2019 14:04:01 +0000
-Message-ID: <72253.c547435756@nixpkgs.nixlore.dev>
-In-Reply-To: <72253@nixpkgs.nixlore.dev>
-References: <72253@nixpkgs.nixlore.dev>
+Subject: Re: Package request: ray (python package)
+Date: Tue, 29 Oct 2019 14:05:23 +0000
+Message-ID: <72175.c547436363@nixpkgs.nixlore.dev>
+In-Reply-To: <72175@nixpkgs.nixlore.dev>
+References: <72175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72253#issuecomment-547435756
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72175#issuecomment-547436363
+X-GitHub-Login: rht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamcofborg build pango
+#71935
