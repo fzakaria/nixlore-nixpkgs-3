@@ -1,57 +1,17 @@
-From: "Alexei Robyn" <shados@shados.net>
+From: "roosemberth" <roosemberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.isort: Add explicit setuptools dep and bin test
-Date: Tue, 29 Oct 2019 00:20:12 +0000
-Message-ID: <72204.patch.edc4c058a824@nixpkgs.nixlore.dev>
-In-Reply-To: <72204@nixpkgs.nixlore.dev>
-References: <72204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github: clarify things done re: sandboxing
+Date: Tue, 29 Oct 2019 00:43:37 +0000
+Message-ID: <72201.r308223814@nixpkgs.nixlore.dev>
+In-Reply-To: <72201@nixpkgs.nixlore.dev>
+References: <72201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72204/commits/edc4c058a8244192515a6549c9188a6492ebce4a
-X-GitHub-Login: Shados
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72201#pullrequestreview-308223814
+X-GitHub-Login: roosemberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/isort/default.nix          | 19 ++++++++++++++++---
- 1 file changed, 16 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/isort/default.nix b/pkgs/development/python-modules/isort/default.nix
-index 979213f945be..fe85368f3021 100644
---- a/pkgs/development/python-modules/isort/default.nix
-+++ b/pkgs/development/python-modules/isort/default.nix
-@@ -1,4 +1,6 @@
--{ lib, buildPythonPackage, fetchPypi, isPy27, futures, backports_functools_lru_cache, mock, pytest }:
-+{ lib, buildPythonPackage, fetchPypi, setuptools, isPy27, futures
-+, backports_functools_lru_cache, mock, pytest
-+}:
- 
- let
-   skipTests = [ "test_requirements_finder" "test_pipfile_finder" ] ++ lib.optional isPy27 "test_standard_library_deprecates_user_issue_778";
-@@ -12,13 +14,24 @@ in buildPythonPackage rec {
-     sha256 = "c40744b6bc5162bbb39c1257fe298b7a393861d50978b565f3ccd9cb9de0182a";
-   };
- 
--  propagatedBuildInputs = lib.optionals isPy27 [ futures backports_functools_lru_cache ];
-+  propagatedBuildInputs = [
-+    setuptools
-+  ] ++ lib.optionals isPy27 [ futures backports_functools_lru_cache ];
- 
-   checkInputs = [ mock pytest ];
- 
--  # isort excludes paths that contain /build/, so test fixtures don't work with TMPDIR=/build/
-   checkPhase = ''
-+    # isort excludes paths that contain /build/, so test fixtures don't work
-+    # with TMPDIR=/build/
-     PATH=$out/bin:$PATH TMPDIR=/tmp/ pytest ${testOpts}
-+
-+    # Confirm that the produced executable script is wrapped correctly and runs
-+    # OK, by launching it in a subshell without PYTHONPATH
-+    (
-+      unset PYTHONPATH
-+      echo "Testing that `isort --version-number` returns OK..."
-+      $out/bin/isort --version-number
-+    )
-   '';
- 
-   meta = with lib; {
+Reviewed-by: roosemberth <roosemberth@users.noreply.github.com>
