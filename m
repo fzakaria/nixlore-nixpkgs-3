@@ -1,19 +1,15 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "roosemberth" <roosemberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add `tmpOnTmpfs` feature from #23912
-Date: Fri, 06 Sep 2019 16:06:52 +0000
-Message-ID: <27189.c528915318@nixpkgs.nixlore.dev>
-In-Reply-To: <27189@nixpkgs.nixlore.dev>
-References: <27189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: Add note about possible cause of rebase onto master failing
+Date: Tue, 29 Oct 2019 21:42:35 +0000
+Message-ID: <27292.c547642815@nixpkgs.nixlore.dev>
+In-Reply-To: <27292@nixpkgs.nixlore.dev>
+References: <27292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27189#issuecomment-528915318
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27292#issuecomment-547642815
+X-GitHub-Login: roosemberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the author, reviewers, and committers: this PR was scanned and appears to add a use of the deprecated `types.string`, which emits a warning as of #66346. Before merging, please change this to another type, possibly:
-
-- `types.str` for a single string where merging does not make sense, or cannot work
-- `types.lines` for multi-line configuration or scripts where merging is possible
-- `types.listOf types.str` for a mergeable list of strings
+@olejorgenb can you please rebase?
