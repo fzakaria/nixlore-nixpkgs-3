@@ -1,15 +1,24 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] nixos: add python testing support
-Date: Tue, 29 Oct 2019 11:25:29 +0000
-Message-ID: <71684.c547375030@nixpkgs.nixlore.dev>
-In-Reply-To: <71684@nixpkgs.nixlore.dev>
-References: <71684@nixpkgs.nixlore.dev>
+Date: Tue, 29 Oct 2019 11:56:51 +0000
+Message-ID: <71684.rc340031960@nixpkgs.nixlore.dev>
+In-Reply-To: <71684.rc340017226@nixpkgs.nixlore.dev>
+References: <71684@nixpkgs.nixlore.dev> <71684.rc340017226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71684#issuecomment-547375030
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71684#discussion_r340031960
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me. I agree with the summary of the NixCon discussion. We should get rid of the perl framework in order not to have to maintain two frameworks. However we don't have to do that right away. We can merge this PR now and rewrite the remaining perl tests later.
+> diff --git a/nixos/lib/testing-python.nix b/nixos/lib/testing-python.nix
+> @@ -0,0 +1,266 @@
+> +{ system
+
+In different cases there would be different outcomes:
+
+- keep two test drivers: reduce this duplication
+- keep only python driver: remove this file, make the other work with python.
+
+Community discussion results point towards the latter, so i will remove once it's all ported.
