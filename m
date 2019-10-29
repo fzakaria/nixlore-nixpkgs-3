@@ -1,78 +1,54 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] quassel: Fix use of `mkDerivation`
-Date: Tue, 29 Oct 2019 15:02:03 +0000
-Message-ID: <72257.patch.0fc13aad1f0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] blueman: no optional networkmanager
+Date: Tue, 29 Oct 2019 15:02:04 +0000
+Message-ID: <72257.patch.aaa1739e0a6f@nixpkgs.nixlore.dev>
 In-Reply-To: <72257@nixpkgs.nixlore.dev>
 References: <72257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72257/commits/0fc13aad1f0e91741baae59d4e2a1c4b544d5f9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72257/commits/aaa1739e0a6f97578b530ef97874602c087f3fe1
 X-GitHub-Login: ezemtsov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `with stdenv;` would override the `mkDerivation` to be the regular
-one, instead of the libsForQt5 one.
+blueman declares NetworkManager gi bindings
+as a required runtime dependency [0]
 
-This simply removes the dangerous use of the all-encompassing `with`,
-and prefers using a more precise inherit for `lib`.
+Fixes #69555
 
-See #65399
+[0]: https://github.com/blueman-project/blueman/blob/531da47b06de3617492cc5ae5530ca8b3f2e12a4/Dependencies.md
 
-Co-authored-by: worldofpeace <worldofpeace@protonmail.ch>
-(cherry picked from commit c52b5b8a5d3319e7e0321c57c9435b32de824cf2)
+(cherry picked from commit fcb84c55343b06683bd45708165a9ae89f03c542)
 ---
- .../networking/irc/quassel/default.nix            | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ pkgs/tools/bluetooth/blueman/default.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/networking/irc/quassel/default.nix b/pkgs/applications/networking/irc/quassel/default.nix
-index 6addd66ac634..d1b950a7757c 100644
---- a/pkgs/applications/networking/irc/quassel/default.nix
-+++ b/pkgs/applications/networking/irc/quassel/default.nix
-@@ -5,7 +5,7 @@
- , static ? false # link statically
- 
- , stdenv, fetchFromGitHub, cmake, makeWrapper, dconf
--, qtbase, qtscript
-+, mkDerivation, qtbase, qtscript
- , phonon, libdbusmenu, qca-qt5
- 
- , withKDE ? true # enable KDE integration
-@@ -20,6 +20,7 @@
- }:
+diff --git a/pkgs/tools/bluetooth/blueman/default.nix b/pkgs/tools/bluetooth/blueman/default.nix
+index 8e393ac3f13e..01ab2eefc212 100644
+--- a/pkgs/tools/bluetooth/blueman/default.nix
++++ b/pkgs/tools/bluetooth/blueman/default.nix
+@@ -1,9 +1,7 @@
+ { config, stdenv, lib, fetchurl, intltool, pkgconfig, python3Packages, bluez, gtk3
+ , obex_data_server, xdg_utils, dnsmasq, dhcp, libappindicator, iproute
+ , gnome3, librsvg, wrapGAppsHook, gobject-introspection
+-, withNetworkManager ?
+-    config.networking.networkmanager.enable or false, networkmanager
+-, withPulseAudio ? config.pulseaudio or stdenv.isLinux, libpulseaudio }:
++, networkmanager, withPulseAudio ? config.pulseaudio or stdenv.isLinux, libpulseaudio }:
  
  let
-+    inherit (stdenv) lib;
-     buildClient = monolithic || client;
-     buildCore = monolithic || enableDaemon;
- in
-@@ -31,7 +32,7 @@ assert !buildClient -> !withKDE; # KDE is used by the client only
- let
-   edf = flag: feature: [("-D" + feature + (if flag then "=ON" else "=OFF"))];
+   pythonPackages = python3Packages;
+@@ -24,10 +22,9 @@ in stdenv.mkDerivation rec {
+   ];
  
--in with stdenv; mkDerivation rec {
-+in (if !buildClient then stdenv.mkDerivation else mkDerivation) rec {
-   name = "quassel${tag}-${version}";
-   version = "0.13.1";
+   buildInputs = [ bluez gtk3 pythonPackages.python librsvg
+-                  gnome3.adwaita-icon-theme iproute libappindicator ]
++                  gnome3.adwaita-icon-theme iproute libappindicator networkmanager ]
+                 ++ pythonPath
+-                ++ lib.optional withPulseAudio libpulseaudio
+-                ++ lib.optional withNetworkManager networkmanager;
++                ++ lib.optional withPulseAudio libpulseaudio;
  
-@@ -67,13 +68,15 @@ in with stdenv; mkDerivation rec {
-     ++ edf client "WANT_QTCLIENT"
-     ++ edf withKDE "WITH_KDE";
- 
--  preFixup =
-+  dontWrapQtApps = true;
-+
-+  postFixup =
-     lib.optionalString enableDaemon ''
--        wrapProgram "$out/bin/quasselcore" --suffix PATH : "${qtbase.bin}/bin"
-+      wrapProgram "$out/bin/quasselcore" --suffix PATH : "${qtbase.bin}/bin"
-     '' +
-     lib.optionalString buildClient ''
--        wrapProgram "$out/bin/quassel${lib.optionalString client "client"}" \
--          --prefix GIO_EXTRA_MODULES : "${dconf}/lib/gio/modules"
-+      wrapQtApp "$out/bin/quassel${lib.optionalString client "client"}" \
-+        --prefix GIO_EXTRA_MODULES : "${dconf}/lib/gio/modules"
-     '';
- 
-   meta = with stdenv.lib; {
+   postPatch = lib.optionalString withPulseAudio ''
+     sed -i 's,CDLL(",CDLL("${libpulseaudio.out}/lib/,g' blueman/main/PulseAudioUtils.py
