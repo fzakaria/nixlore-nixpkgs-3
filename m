@@ -1,334 +1,480 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] commonmark -> org
-Date: Tue, 29 Oct 2019 12:00:51 +0000
-Message-ID: <72244.patch.cedfd6edd1d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] commonmark -> org
+Date: Tue, 29 Oct 2019 12:00:52 +0000
+Message-ID: <72244.patch.3517676b43eb@nixpkgs.nixlore.dev>
 In-Reply-To: <72244@nixpkgs.nixlore.dev>
 References: <72244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/cedfd6edd1d10017b136d356dc46a41d8d0728ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/3517676b43eb24522ed5c430e9cbb12ef7ce6327
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/languages-frameworks/idris.section.md  | 144 -------------------
- doc/languages-frameworks/idris.section.org | 157 +++++++++++++++++++++
- 2 files changed, 157 insertions(+), 144 deletions(-)
- delete mode 100644 doc/languages-frameworks/idris.section.md
- create mode 100644 doc/languages-frameworks/idris.section.org
+ doc/languages-frameworks/ios.section.md  | 219 ----------------------
+ doc/languages-frameworks/ios.section.org | 228 +++++++++++++++++++++++
+ 2 files changed, 228 insertions(+), 219 deletions(-)
+ delete mode 100644 doc/languages-frameworks/ios.section.md
+ create mode 100644 doc/languages-frameworks/ios.section.org
 
-diff --git a/doc/languages-frameworks/idris.section.md b/doc/languages-frameworks/idris.section.md
+diff --git a/doc/languages-frameworks/ios.section.md b/doc/languages-frameworks/ios.section.md
 deleted file mode 100644
-index 8d7962d7fb9b..000000000000
---- a/doc/languages-frameworks/idris.section.md
+index 6684b809ffe6..000000000000
+--- a/doc/languages-frameworks/ios.section.md
 +++ /dev/null
-@@ -1,144 +0,0 @@
--# Idris
+@@ -1,219 +0,0 @@
+----
+-title: iOS
+-author: Sander van der Burg
+-date: 2018-11-18
+----
+-# iOS
 -
--## Installing Idris
+-This component is basically a wrapper/workaround that makes it possible to
+-expose an Xcode installation as a Nix package by means of symlinking to the
+-relevant executables on the host system.
 -
--The easiest way to get a working idris version is to install the `idris` attribute:
+-Since Xcode can't be packaged with Nix, nor we can publish it as a Nix package
+-(because of its license) this is basically the only integration strategy
+-making it possible to do iOS application builds that integrate with other
+-components of the Nix ecosystem
 -
--```
--$ # On NixOS
--$ nix-env -i nixos.idris
--$ # On non-NixOS
--$ nix-env -i nixpkgs.idris
--```
+-The primary objective of this project is to use the Nix expression language to
+-specify how iOS apps can be built from source code, and to automatically spawn
+-iOS simulator instances for testing.
 -
--This however only provides the `prelude` and `base` libraries. To install idris with additional libraries, you can use the `idrisPackages.with-packages` function, e.g. in an overlay in `~/.config/nixpkgs/overlays/my-idris.nix`:
+-This component also makes it possible to use [Hydra](http://nixos.org/hydra),
+-the Nix-based continuous integration server to regularly build iOS apps and to
+-do wireless ad-hoc installations of enterprise IPAs on iOS devices through
+-Hydra.
+-
+-The Xcode build environment implements a number of features.
+-
+-Deploying a proxy component wrapper exposing Xcode
+---------------------------------------------------
+-The first use case is deploying a Nix package that provides symlinks to the Xcode
+-installation on the host system. This package can be used as a build input to
+-any build function implemented in the Nix expression language that requires
+-Xcode.
 -
 -```nix
--self: super: {
--  myIdris = with self.idrisPackages; with-packages [ contrib pruviloj ];
+-let
+-  pkgs = import <nixpkgs> {};
+-
+-  xcodeenv = import ./xcodeenv {
+-    inherit (pkgs) stdenv;
+-  };
+-in
+-xcodeenv.composeXcodeWrapper {
+-  version = "9.2";
+-  xcodeBaseDir = "/Applications/Xcode.app";
 -}
 -```
 -
--And then:
+-By deploying the above expression with `nix-build` and inspecting its content
+-you will notice that several Xcode-related executables are exposed as a Nix
+-package:
 -
--```
--$ # On NixOS
--$ nix-env -iA nixos.myIdris
--$ # On non-NixOS
--$ nix-env -iA nixpkgs.myIdris
--```
--
--To see all available Idris packages:
--```
--$ # On NixOS
--$ nix-env -qaPA nixos.idrisPackages
--$ # On non-NixOS
--$ nix-env -qaPA nixpkgs.idrisPackages
+-```bash
+-$ ls result/bin
+-lrwxr-xr-x  1 sander  staff  94  1 jan  1970 Simulator -> /Applications/Xcode.app/Contents/Developer/Applications/Simulator.app/Contents/MacOS/Simulator
+-lrwxr-xr-x  1 sander  staff  17  1 jan  1970 codesign -> /usr/bin/codesign
+-lrwxr-xr-x  1 sander  staff  17  1 jan  1970 security -> /usr/bin/security
+-lrwxr-xr-x  1 sander  staff  21  1 jan  1970 xcode-select -> /usr/bin/xcode-select
+-lrwxr-xr-x  1 sander  staff  61  1 jan  1970 xcodebuild -> /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild
+-lrwxr-xr-x  1 sander  staff  14  1 jan  1970 xcrun -> /usr/bin/xcrun
 -```
 -
--Similarly, entering a `nix-shell`:
--```
--$ nix-shell -p 'idrisPackages.with-packages (with idrisPackages; [ contrib pruviloj ])'
--```
--
--## Starting Idris with library support
--
--To have access to these libraries in idris, call it with an argument `-p <library name>` for each library:
--
--```
--$ nix-shell -p 'idrisPackages.with-packages (with idrisPackages; [ contrib pruviloj ])'
--[nix-shell:~]$ idris -p contrib -p pruviloj
--```
--
--A listing of all available packages the Idris binary has access to is available via `--listlibs`:
--
--```
--$ idris --listlibs
--00prelude-idx.ibc
--pruviloj
--base
--contrib
--prelude
--00pruviloj-idx.ibc
--00base-idx.ibc
--00contrib-idx.ibc
--```
--
--## Building an Idris project with Nix
--
--As an example of how a Nix expression for an Idris package can be created, here is the one for `idrisPackages.yaml`:
+-Building an iOS application
+----------------------------
+-We can build an iOS app executable for the simulator, or an IPA/xcarchive file
+-for release purposes, e.g. ad-hoc, enterprise or store installations, by
+-executing the `xcodeenv.buildApp {}` function:
 -
 -```nix
--{ build-idris-package
--, fetchFromGitHub
--, contrib
--, lightyear
--, lib
--}:
--build-idris-package  {
--  name = "yaml";
--  version = "2018-01-25";
+-let
+-  pkgs = import <nixpkgs> {};
 -
--  # This is the .ipkg file that should be built, defaults to the package name
--  # In this case it should build `Yaml.ipkg` instead of `yaml.ipkg`
--  # This is only necessary because the yaml packages ipkg file is
--  # different from its package name here.
--  ipkgName = "Yaml";
--  # Idris dependencies to provide for the build
--  idrisDeps = [ contrib lightyear ];
+-  xcodeenv = import ./xcodeenv {
+-    inherit (pkgs) stdenv;
+-  };
+-in
+-xcodeenv.buildApp {
+-  name = "MyApp";
+-  src = ./myappsources;
+-  sdkVersion = "11.2";
 -
--  src = fetchFromGitHub {
--    owner = "Heather";
--    repo = "Idris.Yaml";
--    rev = "5afa51ffc839844862b8316faba3bafa15656db4";
--    sha256 = "1g4pi0swmg214kndj85hj50ccmckni7piprsxfdzdfhg87s0avw7";
+-  target = null; # Corresponds to the name of the app by default
+-  configuration = null; # Release for release builds, Debug for debug builds
+-  scheme = null; # -scheme will correspond to the app name by default
+-  sdk = null; # null will set it to 'iphonesimulator` for simulator builds or `iphoneos` to real builds
+-  xcodeFlags = "";
+-
+-  release = true;
+-  certificateFile = ./mycertificate.p12;
+-  certificatePassword = "secret";
+-  provisioningProfile = ./myprovisioning.profile;
+-  signMethod = "ad-hoc"; # 'enterprise' or 'store'
+-  generateIPA = true;
+-  generateXCArchive = false;
+-
+-  enableWirelessDistribution = true;
+-  installURL = "/installipa.php";
+-  bundleId = "mycompany.myapp";
+-  appVersion = "1.0";
+-
+-  # Supports all xcodewrapper parameters as well
+-  xcodeBaseDir = "/Applications/Xcode.app";
+-}
+-```
+-
+-The above function takes a variety of parameters:
+-* The `name` and `src` parameters are mandatory and specify the name of the app
+-  and the location where the source code resides
+-* `sdkVersion` specifies which version of the iOS SDK to use.
+-
+-It also possile to adjust the `xcodebuild` parameters. This is only needed in
+-rare circumstances. In most cases the default values should suffice:
+-
+-* Specifies which `xcodebuild` target to build. By default it takes the target
+-  that has the same name as the app.
+-* The `configuration` parameter can be overridden if desired. By default, it
+-  will do a debug build for the simulator and a release build for real devices.
+-* The `scheme` parameter specifies which `-scheme` parameter to propagate to
+-  `xcodebuild`. By default, it corresponds to the app name.
+-* The `sdk` parameter specifies which SDK to use. By default, it picks
+-  `iphonesimulator` for simulator builds and `iphoneos` for release builds.
+-* The `xcodeFlags` parameter specifies arbitrary command line parameters that
+-  should be propagated to `xcodebuild`.
+-
+-By default, builds are carried out for the iOS simulator. To do release builds
+-(builds for real iOS devices), you must set the `release` parameter to `true`.
+-In addition, you need to set the following parameters:
+-
+-* `certificateFile` refers to a P12 certificate file.
+-* `certificatePassword` specifies the password of the P12 certificate.
+-* `provisioningProfile` refers to the provision profile needed to sign the app
+-* `signMethod` should refer to `ad-hoc` for signing the app with an ad-hoc
+-  certificate, `enterprise` for enterprise certificates and `app-store` for App
+-  store certificates.
+-* `generateIPA` specifies that we want to produce an IPA file (this is probably
+-  what you want)
+-* `generateXCArchive` specifies thet we want to produce an xcarchive file.
+-
+-When building IPA files on Hydra and when it is desired to allow iOS devices to
+-install IPAs by browsing to the Hydra build products page, you can enable the
+-`enableWirelessDistribution` parameter.
+-
+-When enabled, you need to configure the following options:
+-
+-* The `installURL` parameter refers to the URL of a PHP script that composes the
+-  `itms-services://` URL allowing iOS devices to install the IPA file.
+-* `bundleId` refers to the bundle ID value of the app
+-* `appVersion` refers to the app's version number
+-
+-To use wireless adhoc distributions, you must also install the corresponding
+-PHP script on a web server (see section: 'Installing the PHP script for wireless
+-ad hoc installations from Hydra' for more information).
+-
+-In addition to the build parameters, you can also specify any parameters that
+-the `xcodeenv.composeXcodeWrapper {}` function takes. For example, the
+-`xcodeBaseDir` parameter can be overridden to refer to a different Xcode
+-version.
+-
+-Spawning simulator instances
+-----------------------------
+-In addition to building iOS apps, we can also automatically spawn simulator
+-instances:
+-
+-```nix
+-let
+-  pkgs = import <nixpkgs> {};
+-
+-  xcodeenv = import ./xcodeenv {
+-    inherit (pkgs) stdenv;
+-  };
+-in
+-xcode.simulateApp {
+-  name = "simulate";
+-
+-  # Supports all xcodewrapper parameters as well
+-  xcodeBaseDir = "/Applications/Xcode.app";
+-}
+-```
+-
+-The above expression produces a script that starts the simulator from the
+-provided Xcode installation. The script can be started as follows:
+-
+-```bash
+-./result/bin/run-test-simulator
+-```
+-
+-By default, the script will show an overview of UDID for all available simulator
+-instances and asks you to pick one. You can also provide a UDID as a
+-command-line parameter to launch an instance automatically:
+-
+-```bash
+-./result/bin/run-test-simulator 5C93129D-CF39-4B1A-955F-15180C3BD4B8
+-```
+-
+-You can also extend the simulator script to automatically deploy and launch an
+-app in the requested simulator instance:
+-
+-```nix
+-let
+-  pkgs = import <nixpkgs> {};
+-
+-  xcodeenv = import ./xcodeenv {
+-    inherit (pkgs) stdenv;
+-  };
+-in
+-xcode.simulateApp {
+-  name = "simulate";
+-  bundleId = "mycompany.myapp";
+-  app = xcode.buildApp {
+-    # ...
 -  };
 -
--  meta = {
--    description = "Idris YAML lib";
--    homepage = https://github.com/Heather/Idris.Yaml;
--    license = lib.licenses.mit;
--    maintainers = [ lib.maintainers.brainrape ];
--  };
+-  # Supports all xcodewrapper parameters as well
+-  xcodeBaseDir = "/Applications/Xcode.app";
 -}
 -```
 -
--Assuming this file is saved as `yaml.nix`, it's buildable using
--
--```
--$ nix-build -E '(import <nixpkgs> {}).idrisPackages.callPackage ./yaml.nix {}'
--```
--
--Or it's possible to use
--
--```nix
--with import <nixpkgs> {};
--
--{
--  yaml = idrisPackages.callPackage ./yaml.nix {};
--}
--```
--
--in another file (say `default.nix`) to be able to build it with
--
--```
--$ nix-build -A yaml
--```
--
--## Passing options to `idris` commands
--
--The `build-idris-package` function provides also optional input values to set additional options for the used `idris` commands.
--
--Specifically, you can set `idrisBuildOptions`, `idrisTestOptions`, `idrisInstallOptions` and `idrisDocOptions` to provide additional options to the `idris` command respectively when building, testing, installing and generating docs for your package.
--
--For example you could set
--
--```
--build-idris-package {
--  idrisBuildOptions = [ "--log" "1" "--verbose" ]
--
--  ...
--}
--```
--
--to require verbose output during `idris` build phase.
-diff --git a/doc/languages-frameworks/idris.section.org b/doc/languages-frameworks/idris.section.org
+-By providing the result of an `xcode.buildApp {}` function and configuring the
+-app bundle id, the app gets deployed automatically and started.
+diff --git a/doc/languages-frameworks/ios.section.org b/doc/languages-frameworks/ios.section.org
 new file mode 100644
-index 000000000000..3f5cd61f1625
+index 000000000000..f46e446d1bc2
 --- /dev/null
-+++ b/doc/languages-frameworks/idris.section.org
-@@ -0,0 +1,157 @@
-+* Idris
++++ b/doc/languages-frameworks/ios.section.org
+@@ -0,0 +1,228 @@
++--------------
 +
-+** Installing Idris
++** title: iOS author: Sander van der Burg date: 2018-11-18
 +
-+The easiest way to get a working idris version is to install the =idris=
-+attribute:
++* iOS
++
++This component is basically a wrapper/workaround that makes it possible
++to expose an Xcode installation as a Nix package by means of symlinking
++to the relevant executables on the host system.
++
++Since Xcode can't be packaged with Nix, nor we can publish it as a Nix
++package (because of its license) this is basically the only integration
++strategy making it possible to do iOS application builds that integrate
++with other components of the Nix ecosystem
++
++The primary objective of this project is to use the Nix expression
++language to specify how iOS apps can be built from source code, and to
++automatically spawn iOS simulator instances for testing.
++
++This component also makes it possible to use
++[[http://nixos.org/hydra][Hydra]], the Nix-based continuous integration
++server to regularly build iOS apps and to do wireless ad-hoc
++installations of enterprise IPAs on iOS devices through Hydra.
++
++The Xcode build environment implements a number of features.
++
++** Deploying a proxy component wrapper exposing Xcode
++
++The first use case is deploying a Nix package that provides symlinks to
++the Xcode installation on the host system. This package can be used as a
++build input to any build function implemented in the Nix expression
++language that requires Xcode.
 +
 +#+BEGIN_EXAMPLE
-+  $ # On NixOS
-+  $ nix-env -i nixos.idris
-+  $ # On non-NixOS
-+  $ nix-env -i nixpkgs.idris
-+#+END_EXAMPLE
++  let
++    pkgs = import <nixpkgs> {};
 +
-+This however only provides the =prelude= and =base= libraries. To
-+install idris with additional libraries, you can use the
-+=idrisPackages.with-packages= function, e.g. in an overlay in
-+=~/.config/nixpkgs/overlays/my-idris.nix=:
-+
-+#+BEGIN_EXAMPLE
-+  self: super: {
-+    myIdris = with self.idrisPackages; with-packages [ contrib pruviloj ];
++    xcodeenv = import ./xcodeenv {
++      inherit (pkgs) stdenv;
++    };
++  in
++  xcodeenv.composeXcodeWrapper {
++    version = "9.2";
++    xcodeBaseDir = "/Applications/Xcode.app";
 +  }
 +#+END_EXAMPLE
 +
-+And then:
++By deploying the above expression with =nix-build= and inspecting its
++content you will notice that several Xcode-related executables are
++exposed as a Nix package:
++
++#+BEGIN_SRC sh
++  $ ls result/bin
++  lrwxr-xr-x  1 sander  staff  94  1 jan  1970 Simulator -> /Applications/Xcode.app/Contents/Developer/Applications/Simulator.app/Contents/MacOS/Simulator
++  lrwxr-xr-x  1 sander  staff  17  1 jan  1970 codesign -> /usr/bin/codesign
++  lrwxr-xr-x  1 sander  staff  17  1 jan  1970 security -> /usr/bin/security
++  lrwxr-xr-x  1 sander  staff  21  1 jan  1970 xcode-select -> /usr/bin/xcode-select
++  lrwxr-xr-x  1 sander  staff  61  1 jan  1970 xcodebuild -> /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild
++  lrwxr-xr-x  1 sander  staff  14  1 jan  1970 xcrun -> /usr/bin/xcrun
++#+END_SRC
++
++** Building an iOS application
++
++We can build an iOS app executable for the simulator, or an
++IPA/xcarchive file for release purposes, e.g. ad-hoc, enterprise or
++store installations, by executing the =xcodeenv.buildApp {}= function:
 +
 +#+BEGIN_EXAMPLE
-+  $ # On NixOS
-+  $ nix-env -iA nixos.myIdris
-+  $ # On non-NixOS
-+  $ nix-env -iA nixpkgs.myIdris
++  let
++    pkgs = import <nixpkgs> {};
++
++    xcodeenv = import ./xcodeenv {
++      inherit (pkgs) stdenv;
++    };
++  in
++  xcodeenv.buildApp {
++    name = "MyApp";
++    src = ./myappsources;
++    sdkVersion = "11.2";
++
++    target = null; # Corresponds to the name of the app by default
++    configuration = null; # Release for release builds, Debug for debug builds
++    scheme = null; # -scheme will correspond to the app name by default
++    sdk = null; # null will set it to 'iphonesimulator` for simulator builds or `iphoneos` to real builds
++    xcodeFlags = "";
++
++    release = true;
++    certificateFile = ./mycertificate.p12;
++    certificatePassword = "secret";
++    provisioningProfile = ./myprovisioning.profile;
++    signMethod = "ad-hoc"; # 'enterprise' or 'store'
++    generateIPA = true;
++    generateXCArchive = false;
++
++    enableWirelessDistribution = true;
++    installURL = "/installipa.php";
++    bundleId = "mycompany.myapp";
++    appVersion = "1.0";
++
++    # Supports all xcodewrapper parameters as well
++    xcodeBaseDir = "/Applications/Xcode.app";
++  }
 +#+END_EXAMPLE
 +
-+To see all available Idris packages:
++The above function takes a variety of parameters:
++
++- The =name= and =src= parameters are mandatory and specify the name of
++  the app and the location where the source code resides
++- =sdkVersion= specifies which version of the iOS SDK to use.
++
++It also possile to adjust the =xcodebuild= parameters. This is only
++needed in rare circumstances. In most cases the default values should
++suffice:
++
++- Specifies which =xcodebuild= target to build. By default it takes the
++  target that has the same name as the app.
++- The =configuration= parameter can be overridden if desired. By
++  default, it will do a debug build for the simulator and a release
++  build for real devices.
++- The =scheme= parameter specifies which =-scheme= parameter to
++  propagate to =xcodebuild=. By default, it corresponds to the app name.
++- The =sdk= parameter specifies which SDK to use. By default, it picks
++  =iphonesimulator= for simulator builds and =iphoneos= for release
++  builds.
++- The =xcodeFlags= parameter specifies arbitrary command line parameters
++  that should be propagated to =xcodebuild=.
++
++By default, builds are carried out for the iOS simulator. To do release
++builds (builds for real iOS devices), you must set the =release=
++parameter to =true=. In addition, you need to set the following
++parameters:
++
++- =certificateFile= refers to a P12 certificate file.
++- =certificatePassword= specifies the password of the P12 certificate.
++- =provisioningProfile= refers to the provision profile needed to sign
++  the app
++- =signMethod= should refer to =ad-hoc= for signing the app with an
++  ad-hoc certificate, =enterprise= for enterprise certificates and
++  =app-store= for App store certificates.
++- =generateIPA= specifies that we want to produce an IPA file (this is
++  probably what you want)
++- =generateXCArchive= specifies thet we want to produce an xcarchive
++  file.
++
++When building IPA files on Hydra and when it is desired to allow iOS
++devices to install IPAs by browsing to the Hydra build products page,
++you can enable the =enableWirelessDistribution= parameter.
++
++When enabled, you need to configure the following options:
++
++- The =installURL= parameter refers to the URL of a PHP script that
++  composes the =itms-services://= URL allowing iOS devices to install
++  the IPA file.
++- =bundleId= refers to the bundle ID value of the app
++- =appVersion= refers to the app's version number
++
++To use wireless adhoc distributions, you must also install the
++corresponding PHP script on a web server (see section: 'Installing the
++PHP script for wireless ad hoc installations from Hydra' for more
++information).
++
++In addition to the build parameters, you can also specify any parameters
++that the =xcodeenv.composeXcodeWrapper {}= function takes. For example,
++the =xcodeBaseDir= parameter can be overridden to refer to a different
++Xcode version.
++
++** Spawning simulator instances
++
++In addition to building iOS apps, we can also automatically spawn
++simulator instances:
 +
 +#+BEGIN_EXAMPLE
-+  $ # On NixOS
-+  $ nix-env -qaPA nixos.idrisPackages
-+  $ # On non-NixOS
-+  $ nix-env -qaPA nixpkgs.idrisPackages
++  let
++    pkgs = import <nixpkgs> {};
++
++    xcodeenv = import ./xcodeenv {
++      inherit (pkgs) stdenv;
++    };
++  in
++  xcode.simulateApp {
++    name = "simulate";
++
++    # Supports all xcodewrapper parameters as well
++    xcodeBaseDir = "/Applications/Xcode.app";
++  }
 +#+END_EXAMPLE
 +
-+Similarly, entering a =nix-shell=:
++The above expression produces a script that starts the simulator from
++the provided Xcode installation. The script can be started as follows:
++
++#+BEGIN_SRC sh
++  ./result/bin/run-test-simulator
++#+END_SRC
++
++By default, the script will show an overview of UDID for all available
++simulator instances and asks you to pick one. You can also provide a
++UDID as a command-line parameter to launch an instance automatically:
++
++#+BEGIN_SRC sh
++  ./result/bin/run-test-simulator 5C93129D-CF39-4B1A-955F-15180C3BD4B8
++#+END_SRC
++
++You can also extend the simulator script to automatically deploy and
++launch an app in the requested simulator instance:
 +
 +#+BEGIN_EXAMPLE
-+  $ nix-shell -p 'idrisPackages.with-packages (with idrisPackages; [ contrib pruviloj ])'
-+#+END_EXAMPLE
++  let
++    pkgs = import <nixpkgs> {};
 +
-+** Starting Idris with library support
-+
-+To have access to these libraries in idris, call it with an argument
-+=-p <library name>= for each library:
-+
-+#+BEGIN_EXAMPLE
-+  $ nix-shell -p 'idrisPackages.with-packages (with idrisPackages; [ contrib pruviloj ])'
-+  [nix-shell:~]$ idris -p contrib -p pruviloj
-+#+END_EXAMPLE
-+
-+A listing of all available packages the Idris binary has access to is
-+available via =--listlibs=:
-+
-+#+BEGIN_EXAMPLE
-+  $ idris --listlibs
-+  00prelude-idx.ibc
-+  pruviloj
-+  base
-+  contrib
-+  prelude
-+  00pruviloj-idx.ibc
-+  00base-idx.ibc
-+  00contrib-idx.ibc
-+#+END_EXAMPLE
-+
-+** Building an Idris project with Nix
-+
-+As an example of how a Nix expression for an Idris package can be
-+created, here is the one for =idrisPackages.yaml=:
-+
-+#+BEGIN_EXAMPLE
-+  { build-idris-package
-+  , fetchFromGitHub
-+  , contrib
-+  , lightyear
-+  , lib
-+  }:
-+  build-idris-package  {
-+    name = "yaml";
-+    version = "2018-01-25";
-+
-+    # This is the .ipkg file that should be built, defaults to the package name
-+    # In this case it should build `Yaml.ipkg` instead of `yaml.ipkg`
-+    # This is only necessary because the yaml packages ipkg file is
-+    # different from its package name here.
-+    ipkgName = "Yaml";
-+    # Idris dependencies to provide for the build
-+    idrisDeps = [ contrib lightyear ];
-+
-+    src = fetchFromGitHub {
-+      owner = "Heather";
-+      repo = "Idris.Yaml";
-+      rev = "5afa51ffc839844862b8316faba3bafa15656db4";
-+      sha256 = "1g4pi0swmg214kndj85hj50ccmckni7piprsxfdzdfhg87s0avw7";
++    xcodeenv = import ./xcodeenv {
++      inherit (pkgs) stdenv;
++    };
++  in
++  xcode.simulateApp {
++    name = "simulate";
++    bundleId = "mycompany.myapp";
++    app = xcode.buildApp {
++      # ...
 +    };
 +
-+    meta = {
-+      description = "Idris YAML lib";
-+      homepage = https://github.com/Heather/Idris.Yaml;
-+      license = lib.licenses.mit;
-+      maintainers = [ lib.maintainers.brainrape ];
-+    };
++    # Supports all xcodewrapper parameters as well
++    xcodeBaseDir = "/Applications/Xcode.app";
 +  }
 +#+END_EXAMPLE
 +
-+Assuming this file is saved as =yaml.nix=, it's buildable using
-+
-+#+BEGIN_EXAMPLE
-+  $ nix-build -E '(import <nixpkgs> {}).idrisPackages.callPackage ./yaml.nix {}'
-+#+END_EXAMPLE
-+
-+Or it's possible to use
-+
-+#+BEGIN_EXAMPLE
-+  with import <nixpkgs> {};
-+
-+  {
-+    yaml = idrisPackages.callPackage ./yaml.nix {};
-+  }
-+#+END_EXAMPLE
-+
-+in another file (say =default.nix=) to be able to build it with
-+
-+#+BEGIN_EXAMPLE
-+  $ nix-build -A yaml
-+#+END_EXAMPLE
-+
-+** Passing options to =idris= commands
-+
-+The =build-idris-package= function provides also optional input values
-+to set additional options for the used =idris= commands.
-+
-+Specifically, you can set =idrisBuildOptions=, =idrisTestOptions=,
-+=idrisInstallOptions= and =idrisDocOptions= to provide additional
-+options to the =idris= command respectively when building, testing,
-+installing and generating docs for your package.
-+
-+For example you could set
-+
-+#+BEGIN_EXAMPLE
-+  build-idris-package {
-+    idrisBuildOptions = [ "--log" "1" "--verbose" ]
-+
-+    ...
-+  }
-+#+END_EXAMPLE
-+
-+to require verbose output during =idris= build phase.
++By providing the result of an =xcode.buildApp {}= function and
++configuring the app bundle id, the app gets deployed automatically and
++started.
