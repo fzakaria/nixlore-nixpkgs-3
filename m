@@ -1,172 +1,107 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] docbook -> org
-Date: Tue, 29 Oct 2019 12:02:07 +0000
-Message-ID: <72244.patch.95b3717ad838@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] docbook -> org
+Date: Tue, 29 Oct 2019 12:02:08 +0000
+Message-ID: <72244.patch.7b38d0fec961@nixpkgs.nixlore.dev>
 In-Reply-To: <72244@nixpkgs.nixlore.dev>
 References: <72244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/95b3717ad8387e5251fe02cbefe691694a340a8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/7b38d0fec961f29d1a8f1541eeac64a63c58a46d
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/languages-frameworks/java.org | 76 +++++++++++++++++++++++++++++++
- doc/languages-frameworks/java.xml | 63 -------------------------
- 2 files changed, 76 insertions(+), 63 deletions(-)
- create mode 100644 doc/languages-frameworks/java.org
- delete mode 100644 doc/languages-frameworks/java.xml
+ doc/languages-frameworks/lua.org | 38 ++++++++++++++++++++++++++++++++
+ doc/languages-frameworks/lua.xml | 36 ------------------------------
+ 2 files changed, 38 insertions(+), 36 deletions(-)
+ create mode 100644 doc/languages-frameworks/lua.org
+ delete mode 100644 doc/languages-frameworks/lua.xml
 
-diff --git a/doc/languages-frameworks/java.org b/doc/languages-frameworks/java.org
+diff --git a/doc/languages-frameworks/lua.org b/doc/languages-frameworks/lua.org
 new file mode 100644
-index 000000000000..25c3823bfa99
+index 000000000000..c1b1701326f5
 --- /dev/null
-+++ b/doc/languages-frameworks/java.org
-@@ -0,0 +1,76 @@
-+* Java
++++ b/doc/languages-frameworks/lua.org
+@@ -0,0 +1,38 @@
++* Lua
 +  :PROPERTIES:
-+  :CUSTOM_ID: sec-language-java
++  :CUSTOM_ID: sec-language-lua
 +  :END:
 +
-+Ant-based Java packages are typically built from source as follows:
++Lua packages are built by the =buildLuaPackage= function. This function
++is implemented in
++[[https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/lua-modules/generic/default.nix][=pkgs/development/lua-modules/generic/default.nix=]]
++and works similarly to =buildPerlPackage=. (See
++[[#sec-language-perl][???]] for details.)
++
++Lua packages are defined in
++[[https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/lua-packages.nix][=pkgs/top-level/lua-packages.nix=]].
++Most of them are simple. For example:
 +
 +#+BEGIN_EXAMPLE
-+  stdenv.mkDerivation {
-+    name = "...";
-+    src = fetchurl { ... };
-+
-+    nativeBuildInputs = [ jdk ant ];
-+
-+    buildPhase = "ant";
-+  }
++  fileSystem = buildLuaPackage {
++    name = "filesystem-1.6.2";
++    src = fetchurl {
++      url = "https://github.com/keplerproject/luafilesystem/archive/v1_6_2.tar.gz";
++      sha256 = "1n8qdwa20ypbrny99vhkmx8q04zd2jjycdb5196xdhgvqzk10abz";
++    };
++    meta = {
++      homepage = "https://github.com/keplerproject/luafilesystem";
++      hydraPlatforms = stdenv.lib.platforms.linux;
++      maintainers = with maintainers; [ flosse ];
++    };
++  };
 +#+END_EXAMPLE
 +
-+Note that =jdk= is an alias for the OpenJDK (self-built where available,
-+or pre-built via Zulu). Platforms with OpenJDK not (yet) in Nixpkgs
-+(=Aarch32=, =Aarch64=) point to the (unfree) =oraclejdk=.
++Though, more complicated package should be placed in a seperate file in
++[[https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/lua-modules][=pkgs/development/lua-modules=]].
 +
-+JAR files that are intended to be used by other packages should be
-+installed in =$out/share/java=. JDKs have a stdenv setup hook that add
-+any JARs in the =share/java= directories of the build inputs to the
-+CLASSPATH environment variable. For instance, if the package =libfoo=
-+installs a JAR named =foo.jar= in its =share/java= directory, and
-+another package declares the attribute
-+
-+#+BEGIN_EXAMPLE
-+  buildInputs = [ libfoo ];
-+  nativeBuildInputs = [ jdk ];
-+#+END_EXAMPLE
-+
-+then CLASSPATH will be set to
-+=/nix/store/...-libfoo/share/java/foo.jar=.
-+
-+Private JARs should be installed in a location like
-+=$out/share/package-name=.
-+
-+If your Java package provides a program, you need to generate a wrapper
-+script to run it using the OpenJRE. You can use =makeWrapper= for this:
-+
-+#+BEGIN_EXAMPLE
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  installPhase =
-+    ''
-+      mkdir -p $out/bin
-+      makeWrapper ${jre}/bin/java $out/bin/foo \
-+        --add-flags "-cp $out/share/java/foo.jar org.foo.Main"
-+    '';
-+#+END_EXAMPLE
-+
-+Note the use of =jre=, which is the part of the OpenJDK package that
-+contains the Java Runtime Environment. By using =${jre}/bin/java=
-+instead of =${jdk}/bin/java=, you prevent your package from depending on
-+the JDK at runtime.
-+
-+Note all JDKs passthru =home=, so if your application requires
-+environment variables like JAVA_HOME being set, that can be done in a
-+generic fashion with the =--set= argument of =makeWrapper=:
-+
-+#+BEGIN_EXAMPLE
-+  --set JAVA_HOME ${jdk.home}
-+#+END_EXAMPLE
-+
-+It is possible to use a different Java compiler than =javac= from the
-+OpenJDK. For instance, to use the GNU Java Compiler:
-+
-+#+BEGIN_EXAMPLE
-+  nativeBuildInputs = [ gcj ant ];
-+#+END_EXAMPLE
-+
-+Here, Ant will automatically use =gij= (the GNU Java Runtime) instead of
-+the OpenJRE.
-diff --git a/doc/languages-frameworks/java.xml b/doc/languages-frameworks/java.xml
++Lua packages accept additional parameter =disabled=, which defines the
++condition of disabling package from luaPackages. For example, if package
++has =disabled= assigned to =lua.luaversion != "5.1"=, it will not be
++included in any luaPackages except lua51Packages, making it only be
++built for lua 5.1.
+diff --git a/doc/languages-frameworks/lua.xml b/doc/languages-frameworks/lua.xml
 deleted file mode 100644
-index bf0fc4883922..000000000000
---- a/doc/languages-frameworks/java.xml
+index bcca6b737539..000000000000
+--- a/doc/languages-frameworks/lua.xml
 +++ /dev/null
-@@ -1,63 +0,0 @@
+@@ -1,36 +0,0 @@
 -<section xmlns="http://docbook.org/ns/docbook"
 -         xmlns:xlink="http://www.w3.org/1999/xlink"
--         xml:id="sec-language-java">
-- <title>Java</title>
+-         xml:id="sec-language-lua">
+- <title>Lua</title>
 -
 - <para>
--  Ant-based Java packages are typically built from source as follows:
--<programlisting>
--stdenv.mkDerivation {
--  name = "...";
--  src = fetchurl { ... };
--
--  nativeBuildInputs = [ jdk ant ];
--
--  buildPhase = "ant";
--}
--</programlisting>
--  Note that <varname>jdk</varname> is an alias for the OpenJDK (self-built where available, or pre-built via Zulu). Platforms with OpenJDK not (yet) in Nixpkgs (<literal>Aarch32</literal>, <literal>Aarch64</literal>) point to the (unfree) <literal>oraclejdk</literal>.
+-  Lua packages are built by the <varname>buildLuaPackage</varname> function. This function is implemented in <link xlink:href="https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/lua-modules/generic/default.nix"> <filename>pkgs/development/lua-modules/generic/default.nix</filename></link> and works similarly to <varname>buildPerlPackage</varname>. (See <xref linkend="sec-language-perl"/> for details.)
 - </para>
 -
 - <para>
--  JAR files that are intended to be used by other packages should be installed in <filename>$out/share/java</filename>. JDKs have a stdenv setup hook that add any JARs in the <filename>share/java</filename> directories of the build inputs to the <envar>CLASSPATH</envar> environment variable. For instance, if the package <literal>libfoo</literal> installs a JAR named <filename>foo.jar</filename> in its <filename>share/java</filename> directory, and another package declares the attribute
+-  Lua packages are defined in <link xlink:href="https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/lua-packages.nix"><filename>pkgs/top-level/lua-packages.nix</filename></link>. Most of them are simple. For example:
 -<programlisting>
--buildInputs = [ libfoo ];
--nativeBuildInputs = [ jdk ];
--</programlisting>
--  then <envar>CLASSPATH</envar> will be set to <filename>/nix/store/...-libfoo/share/java/foo.jar</filename>.
-- </para>
--
-- <para>
--  Private JARs should be installed in a location like <filename>$out/share/<replaceable>package-name</replaceable></filename>.
-- </para>
--
-- <para>
--  If your Java package provides a program, you need to generate a wrapper script to run it using the OpenJRE. You can use <literal>makeWrapper</literal> for this:
--<programlisting>
--nativeBuildInputs = [ makeWrapper ];
--
--installPhase =
--  ''
--    mkdir -p $out/bin
--    makeWrapper ${jre}/bin/java $out/bin/foo \
--      --add-flags "-cp $out/share/java/foo.jar org.foo.Main"
--  '';
--</programlisting>
--  Note the use of <literal>jre</literal>, which is the part of the OpenJDK package that contains the Java Runtime Environment. By using <literal>${jre}/bin/java</literal> instead of <literal>${jdk}/bin/java</literal>, you prevent your package from depending on the JDK at runtime.
-- </para>
--
-- <para>
--  Note all JDKs passthru <literal>home</literal>, so if your application requires environment variables like <envar>JAVA_HOME</envar> being set, that can be done in a generic fashion with the <literal>--set</literal> argument of <literal>makeWrapper</literal>:
--<programlisting>
----set JAVA_HOME ${jdk.home}
+-fileSystem = buildLuaPackage {
+-  name = "filesystem-1.6.2";
+-  src = fetchurl {
+-    url = "https://github.com/keplerproject/luafilesystem/archive/v1_6_2.tar.gz";
+-    sha256 = "1n8qdwa20ypbrny99vhkmx8q04zd2jjycdb5196xdhgvqzk10abz";
+-  };
+-  meta = {
+-    homepage = "https://github.com/keplerproject/luafilesystem";
+-    hydraPlatforms = stdenv.lib.platforms.linux;
+-    maintainers = with maintainers; [ flosse ];
+-  };
+-};
 -</programlisting>
 - </para>
 -
 - <para>
--  It is possible to use a different Java compiler than <command>javac</command> from the OpenJDK. For instance, to use the GNU Java Compiler:
--<programlisting>
--nativeBuildInputs = [ gcj ant ];
--</programlisting>
--  Here, Ant will automatically use <command>gij</command> (the GNU Java Runtime) instead of the OpenJRE.
+-  Though, more complicated package should be placed in a seperate file in <link
+-  xlink:href="https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/lua-modules"><filename>pkgs/development/lua-modules</filename></link>.
+- </para>
+-
+- <para>
+-  Lua packages accept additional parameter <varname>disabled</varname>, which defines the condition of disabling package from luaPackages. For example, if package has <varname>disabled</varname> assigned to <literal>lua.luaversion != "5.1"</literal>, it will not be included in any luaPackages except lua51Packages, making it only be built for lua 5.1.
 - </para>
 -</section>
