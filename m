@@ -1,27 +1,15 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nixos: add python testing support
-Date: Tue, 29 Oct 2019 12:43:16 +0000
-Message-ID: <71684.rc340050599@nixpkgs.nixlore.dev>
-In-Reply-To: <71684.rc340040517@nixpkgs.nixlore.dev>
-References: <71684@nixpkgs.nixlore.dev> <71684.rc340040517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pango: 1.43.0, backport CVE-2019-1010238 fix
+Date: Tue, 29 Oct 2019 13:00:06 +0000
+Message-ID: <71687.merged.1572354006@nixpkgs.nixlore.dev>
+In-Reply-To: <71687@nixpkgs.nixlore.dev>
+References: <71687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71684#discussion_r340050599
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71687
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/testing-python.nix b/nixos/lib/testing-python.nix
-> @@ -0,0 +1,266 @@
-> [...]
-> +    name = "nixos-test-driver";
-> +
-> +    buildInputs = [ makeWrapper python3Full ];
-> +
-> +    dontUnpack = true;
-> +
-> +    preferLocalBuild = true;
-> +
-
-oh `black` is nice... this could also be run over *all* test scripts.
+Merged into master as 298db02d7338183240f4a2431265b0ac7cb9495e.
