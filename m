@@ -1,38 +1,76 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] phpPackages.phpcs: 3.4.2 -> 3.5.0
-Date: Tue, 29 Oct 2019 15:01:44 +0000
-Message-ID: <72257.patch.0f663efc2c59@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] pythonPackages.streamz: 0.5.1 -> 0.5.2
+Date: Tue, 29 Oct 2019 15:01:45 +0000
+Message-ID: <72257.patch.fb2ea4fa6a11@nixpkgs.nixlore.dev>
 In-Reply-To: <72257@nixpkgs.nixlore.dev>
 References: <72257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72257/commits/0f663efc2c59c84528339caf6bf3691f8a371691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72257/commits/fb2ea4fa6a1152c2fa8a411a9a9cf768be376024
 X-GitHub-Login: ezemtsov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5e4de799bd84495ebd6e4c23866a72e0ef77aa7a)
+(cherry picked from commit 8d306d599a66503c02405b557af2c0bb6541ab85)
 ---
- pkgs/top-level/php-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/streamz/default.nix        | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index fc6d76743385..ff5be8399b2c 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -365,12 +365,12 @@ let
+diff --git a/pkgs/development/python-modules/streamz/default.nix b/pkgs/development/python-modules/streamz/default.nix
+index 5360b951de26..da77691e354b 100644
+--- a/pkgs/development/python-modules/streamz/default.nix
++++ b/pkgs/development/python-modules/streamz/default.nix
+@@ -5,23 +5,23 @@
+ , toolz
+ , zict
+ , six
+-, pytest
++, pytest_4
+ , networkx
+ , distributed
+ , confluent-kafka
+ , graphviz
++, requests
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "streamz";
+-  version = "0.5.1";
++  version = "0.5.2";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "80c9ded1d6e68d3b78339deb6e9baf93a633d84b4a8875221e337ac06890103f";
++    sha256 = "127rpdjgkcyjifmkqbhmqfbzlgi32n54rybrdxja610qr906y40c";
    };
  
-   phpcs = mkDerivation rec {
--    version = "3.4.2";
-+    version = "3.5.0";
-     pname = "phpcs";
+-  checkInputs = [ pytest networkx distributed confluent-kafka graphviz ];
+   propagatedBuildInputs = [
+     tornado
+     toolz
+@@ -29,6 +29,15 @@ buildPythonPackage rec {
+     six
+   ];
  
-     src = pkgs.fetchurl {
-       url = "https://github.com/squizlabs/PHP_CodeSniffer/releases/download/${version}/phpcs.phar";
--      sha256 = "0hk9w5kn72z9xhswfmxilb2wk96vy07z4a1pwrpspjlr23aajrk9";
-+      sha256 = "078anf2r6a3p8v575m65vryazipgfchs07yb92m9xh41lk5wlndf";
-     };
++  checkInputs = [
++    confluent-kafka
++    distributed
++    graphviz
++    networkx
++    pytest_4
++    requests
++  ];
++
+   # Disable test_tcp_async because fails on sandbox build
+   checkPhase = ''
+     pytest --deselect=streamz/tests/test_sources.py::test_tcp_async \
+@@ -37,7 +46,7 @@ buildPythonPackage rec {
  
-     phases = [ "installPhase" ];
+   meta = with lib; {
+     description = "Pipelines to manage continuous streams of data";
+-    homepage = https://github.com/mrocklin/streamz/;
++    homepage = "https://github.com/mrocklin/streamz";
+     license = licenses.bsd3;
+     maintainers = [ maintainers.costrouc ];
+   };
