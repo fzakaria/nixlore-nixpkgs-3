@@ -1,27 +1,17 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nixos: add python testing support
-Date: Tue, 29 Oct 2019 21:30:07 +0000
-Message-ID: <71684.rc340335428@nixpkgs.nixlore.dev>
-In-Reply-To: <71684.rc340164611@nixpkgs.nixlore.dev>
-References: <71684@nixpkgs.nixlore.dev> <71684.rc340164611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tpm2: init
+Date: Tue, 29 Oct 2019 22:11:57 +0000
+Message-ID: <72029.c547652371@nixpkgs.nixlore.dev>
+In-Reply-To: <72029@nixpkgs.nixlore.dev>
+References: <72029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71684#discussion_r340335428
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72029#issuecomment-547652371
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/testing-python.nix b/nixos/lib/testing-python.nix
-> @@ -0,0 +1,275 @@
-> [...]
-> +        { buildInputs = [ makeWrapper];
-> +          testScript = testScript';
-> +          preferLocalBuild = true;
-> +          testName = name;
-> +        }
-> +        ''
-> +          mkdir -p $out/bin
-> +          echo "$testScript" > $out/test-script
-
-`pylint` doesn't recognize the per-machine variables... but `black` works.
+- `tss{User,Group}`: I think configurable user/group makes sense where there's a reason to change it, such as when the service creates files which need to be owned by the main system user. In this case however I can't see this being necessary. If at some later point we discover that this indeed needs to be configurable I'll be happy to merge additional options for it.
+- `applyUdevRules`: Can you explain how you arrived at these udev rules? I don't quite get what they do, and also what `tmp` and `tmprm` are used for and when they're needed. I think usually permissions to devices are handled with a group users can add themselves to to allow them to use it, why is this not the case for `tmp` but for `tmprm`?
+- `setEnvironmentVariables`: Alright that sounds reasonable. Though why should the rm never influence TPM applications implicitly?
