@@ -1,15 +1,15 @@
-From: "Kiwi" <Kiwi@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kicad: pcbnew segfault when searching for a footprint.
-Date: Tue, 29 Oct 2019 13:27:23 +0000
-Message-ID: <72248.c547418716@nixpkgs.nixlore.dev>
-In-Reply-To: <72248@nixpkgs.nixlore.dev>
-References: <72248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firmwareLinuxNonfree: 2019-09-23 -> 2019-10-22
+Date: Tue, 29 Oct 2019 13:41:19 +0000
+Message-ID: <72168.merged.1572356479@nixpkgs.nixlore.dev>
+In-Reply-To: <72168@nixpkgs.nixlore.dev>
+References: <72168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72248#issuecomment-547418716
-X-GitHub-Login: Kiwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72168
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have (at this time) only one thing to add. If you manage to place a footprint successfully, either by not searching and instead scrolling through the list to the one you want, or if it happens to be a rare time it doesn't crash while searching; I don't think I've had any experiences where it did not crash on the next action, give or take. I'm quite confident I've never been able to place 2. If I have I wasn't able to save before it did crash, that's for sure :<
+Merged into staging as 18b031d58b28444626fab61a7bad339d8c5e2211.
