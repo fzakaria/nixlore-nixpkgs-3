@@ -1,27 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Fancontrol: add test etc from #70933
-Date: Tue, 29 Oct 2019 09:59:33 +0000
-Message-ID: <72065.rc339982257@nixpkgs.nixlore.dev>
-In-Reply-To: <72065.rc339924223@nixpkgs.nixlore.dev>
-References: <72065@nixpkgs.nixlore.dev> <72065.rc339924223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networking: add fqdn to /etc/hosts
+Date: Tue, 29 Oct 2019 09:59:52 +0000
+Message-ID: <72077.c547343710@nixpkgs.nixlore.dev>
+In-Reply-To: <72077@nixpkgs.nixlore.dev>
+References: <72077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72065#discussion_r339982257
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72077#issuecomment-547343710
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/fancontrol.nix b/nixos/modules/services/hardware/fancontrol.nix
-> @@ -4,42 +4,41 @@ with lib;
-> [...]
->        wantedBy = [ "multi-user.target" ];
-> +      after = [ "lm_sensors.service" ];
-> +
->        serviceConfig = {
-> -        Type = "simple";
-> -        ExecStart = "${pkgs.lm_sensors}/bin/fancontrol ${configFile}";
-> +        PIDFile = "/run/fancontrol.pid";
-> +        ExecStart = "${pkgs.lm_sensors}/sbin/fancontrol ${configFile}";
-
-I think so. Many modules rely on this convention.
+In that case it might be even better to disallow it entirely. Fail if the hostname is not valid.
