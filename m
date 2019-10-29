@@ -1,192 +1,390 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] docbook -> org
-Date: Tue, 29 Oct 2019 12:02:09 +0000
-Message-ID: <72244.patch.099c794f97b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] docbook -> org
+Date: Tue, 29 Oct 2019 12:02:10 +0000
+Message-ID: <72244.patch.c8eee75fbd58@nixpkgs.nixlore.dev>
 In-Reply-To: <72244@nixpkgs.nixlore.dev>
 References: <72244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/099c794f97b2076e458bf45a24a0e1627f81dba5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/c8eee75fbd58ab9bcc29ce0efaf50aff6827a2ef
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/languages-frameworks/ocaml.org | 86 ++++++++++++++++++++++++++++++
- doc/languages-frameworks/ocaml.xml | 73 -------------------------
- 2 files changed, 86 insertions(+), 73 deletions(-)
- create mode 100644 doc/languages-frameworks/ocaml.org
- delete mode 100644 doc/languages-frameworks/ocaml.xml
+ doc/languages-frameworks/perl.org | 196 ++++++++++++++++++++++++++++++
+ doc/languages-frameworks/perl.xml | 161 ------------------------
+ 2 files changed, 196 insertions(+), 161 deletions(-)
+ create mode 100644 doc/languages-frameworks/perl.org
+ delete mode 100644 doc/languages-frameworks/perl.xml
 
-diff --git a/doc/languages-frameworks/ocaml.org b/doc/languages-frameworks/ocaml.org
+diff --git a/doc/languages-frameworks/perl.org b/doc/languages-frameworks/perl.org
 new file mode 100644
-index 000000000000..b1d354c1371c
+index 000000000000..d8658b8818d7
 --- /dev/null
-+++ b/doc/languages-frameworks/ocaml.org
-@@ -0,0 +1,86 @@
-+* OCaml
++++ b/doc/languages-frameworks/perl.org
+@@ -0,0 +1,196 @@
++* Perl
 +  :PROPERTIES:
-+  :CUSTOM_ID: sec-language-ocaml
++  :CUSTOM_ID: sec-language-perl
 +  :END:
 +
-+OCaml libraries should be installed in
-+=$(out)/lib/ocaml/${ocaml.version}/site-lib/=. Such directories are
-+automatically added to the =$OCAMLPATH= environment variable when
-+building another package that depends on them or when opening a
-+=nix-shell=.
++Nixpkgs provides a function =buildPerlPackage=, a generic package
++builder function for any Perl package that has a standard =Makefile.PL=.
++It's implemented in
++[[https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/perl-modules/generic][=pkgs/development/perl-modules/generic=]].
 +
-+Given that most of the OCaml ecosystem is now built with dune, nixpkgs
-+includes a convenience build support function called =buildDunePackage=
-+that will build an OCaml package using dune, OCaml and findlib and any
-+additional dependencies provided as =buildInputs= or
-+=propagatedBuildInputs=.
-+
-+Here is a simple package example. It defines an (optional) attribute
-+=minimumOCamlVersion= that will be used to throw a descriptive
-+evaluation error if building with an older OCaml is attempted. It uses
-+the =fetchFromGitHub= fetcher to get its source. It sets the =doCheck=
-+(optional) attribute to =true= which means that tests will be run with
-+=dune runtest -p angstrom= after the build (=dune build -p angstrom=) is
-+complete. It uses =alcotest= as a build input (because it is needed to
-+run the tests) and =bigstringaf= and =result= as propagated build inputs
-+(thus they will also be available to libraries depending on this
-+library). The library will be installed using the =angstrom.install=
-+file that dune generates.
++Perl packages from CPAN are defined in
++[[https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/perl-packages.nix][=pkgs/top-level/perl-packages.nix=]],
++rather than =pkgs/all-packages.nix=. Most Perl packages are so
++straight-forward to build that they are defined here directly, rather
++than having a separate function for each package called from
++=perl-packages.nix=. However, more complicated packages should be put in
++a separate file, typically in =pkgs/development/perl-modules=. Here is
++an example of the former:
 +
 +#+BEGIN_EXAMPLE
-+  { stdenv, fetchFromGitHub, buildDunePackage, alcotest, result, bigstringaf }:
-+
-+  buildDunePackage rec {
-+    pname = "angstrom";
-+    version = "0.10.0";
-+
-+    minimumOCamlVersion = "4.03";
-+
-+    src = fetchFromGitHub {
-+      owner  = "inhabitedtype";
-+      repo   = pname;
-+      rev    = version;
-+      sha256 = "0lh6024yf9ds0nh9i93r9m6p5psi8nvrqxl5x7jwl13zb0r9xfpw";
++  ClassC3 = buildPerlPackage rec {
++    name = "Class-C3-0.21";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/F/FL/FLORA/${name}.tar.gz";
++      sha256 = "1bl8z095y4js66pwxnm7s853pi9czala4sqc743fdlnk27kq94gz";
 +    };
-+
-+    buildInputs = [ alcotest ];
-+    propagatedBuildInputs = [ bigstringaf result ];
-+    doCheck = true;
-+
-+    meta = {
-+      homepage = https://github.com/inhabitedtype/angstrom;
-+      description = "OCaml parser combinators built for speed and memory efficiency";
-+      license = stdenv.lib.licenses.bsd3;
-+      maintainers = with stdenv.lib.maintainers; [ sternenseemann ];
-+    };
-+  }
++  };
 +#+END_EXAMPLE
 +
-+Here is a second example, this time using a source archive generated
-+with =dune-release=. It is a good idea to use this archive when it is
-+available as it will usually contain substituted variables such as a
-+=%%VERSION%%= field. This library does not depend on any other OCaml
-+library and no tests are run after building it.
++Note the use of =mirror://cpan/=, and the =${name}= in the URL
++definition to ensure that the name attribute is consistent with the
++source that we're actually downloading. Perl packages are made available
++in =all-packages.nix= through the variable =perlPackages=. For instance,
++if you have a package that needs =ClassC3=, you would typically write
 +
 +#+BEGIN_EXAMPLE
-+  { stdenv, fetchurl, buildDunePackage }:
++  foo = import ../path/to/foo.nix {
++    inherit stdenv fetchurl ...;
++    inherit (perlPackages) ClassC3;
++  };
++#+END_EXAMPLE
 +
-+  buildDunePackage rec {
-+    pname = "wtf8";
-+    version = "1.0.1";
++in =all-packages.nix=. You can test building a Perl package as follows:
 +
-+    minimumOCamlVersion = "4.01";
++#+BEGIN_EXAMPLE
++  $ nix-build -A perlPackages.ClassC3
++#+END_EXAMPLE
++
++=buildPerlPackage= adds =perl-= to the start of the name attribute, so
++the package above is actually called =perl-Class-C3-0.21=. So to install
++it, you can say:
++
++#+BEGIN_EXAMPLE
++  $ nix-env -i perl-Class-C3
++#+END_EXAMPLE
++
++(Of course you can also install using the attribute name:
++=nix-env -i -A perlPackages.ClassC3=.)
++
++So what does =buildPerlPackage= do? It does the following:
++
++1. In the configure phase, it calls =perl Makefile.PL= to generate a
++   Makefile. You can set the variable =makeMakerFlags= to pass flags to
++   =Makefile.PL=
++
++2. It adds the contents of the PERL5LIB environment variable to
++   =#! .../bin/perl= line of Perl scripts as =-Idir= flags. This ensures
++   that a script can find its dependencies. (This can cause this shebang
++   line to become too long for Darwin to handle; see the note below.)
++
++3. In the fixup phase, it writes the propagated build inputs
++   (=propagatedBuildInputs=) to the file
++   =$out/nix-support/propagated-user-env-packages=. =nix-env=
++   recursively installs all packages listed in this file when you
++   install a package that has it. This ensures that a Perl package can
++   find its dependencies.
++
++=buildPerlPackage= is built on top of =stdenv=, so everything can be
++customised in the usual way. For instance, the =BerkeleyDB= module has a
++=preConfigure= hook to generate a configuration file used by
++=Makefile.PL=:
++
++#+BEGIN_EXAMPLE
++  { buildPerlPackage, fetchurl, db }:
++
++  buildPerlPackage rec {
++    name = "BerkeleyDB-0.36";
 +
 +    src = fetchurl {
-+      url = "https://github.com/flowtype/ocaml-${pname}/releases/download/v${version}/${pname}-${version}.tbz";
-+      sha256 = "1msg3vycd3k8qqj61sc23qks541cxpb97vrnrvrhjnqxsqnh6ygq";
++      url = "mirror://cpan/authors/id/P/PM/PMQS/${name}.tar.gz";
++      sha256 = "07xf50riarb60l1h6m2dqmql8q5dij619712fsgw7ach04d8g3z1";
 +    };
 +
-+    meta = with stdenv.lib; {
-+      homepage = https://github.com/flowtype/ocaml-wtf8;
-+      description = "WTF-8 is a superset of UTF-8 that allows unpaired surrogates.";
-+      license = licenses.mit;
-+      maintainers = [ maintainers.eqyiel ];
-+    };
++    preConfigure = ''
++      echo "LIB = ${db.out}/lib" > config.in
++      echo "INCLUDE = ${db.dev}/include" >> config.in
++    '';
 +  }
 +#+END_EXAMPLE
-diff --git a/doc/languages-frameworks/ocaml.xml b/doc/languages-frameworks/ocaml.xml
++
++Dependencies on other Perl packages can be specified in the
++=buildInputs= and =propagatedBuildInputs= attributes. If something is
++exclusively a build-time dependency, use =buildInputs=; if it's (also) a
++runtime dependency, use =propagatedBuildInputs=. For instance, this
++builds a Perl module that has runtime dependencies on a bunch of other
++modules:
++
++#+BEGIN_EXAMPLE
++  ClassC3Componentised = buildPerlPackage rec {
++    name = "Class-C3-Componentised-1.0004";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/A/AS/ASH/${name}.tar.gz";
++      sha256 = "0xql73jkcdbq4q9m0b0rnca6nrlvf5hyzy8is0crdk65bynvs8q1";
++    };
++    propagatedBuildInputs = [
++      ClassC3 ClassInspector TestException MROCompat
++    ];
++  };
++#+END_EXAMPLE
++
++On Darwin, if a script has too many =-Idir= flags in its first line (its
++“shebang line”), it will not run. This can be worked around by calling
++the =shortenPerlShebang= function from the =postInstall= phase:
++
++#+BEGIN_EXAMPLE
++  { stdenv, buildPerlPackage, fetchurl, shortenPerlShebang }:
++
++  ImageExifTool = buildPerlPackage {
++    pname = "Image-ExifTool";
++    version = "11.50";
++
++    src = fetchurl {
++      url = "https://www.sno.phy.queensu.ca/~phil/exiftool/Image-ExifTool-11.50.tar.gz";
++      sha256 = "0d8v48y94z8maxkmw1rv7v9m0jg2dc8xbp581njb6yhr7abwqdv3";
++    };
++
++    buildInputs = stdenv.lib.optional stdenv.isDarwin shortenPerlShebang;
++    postInstall = stdenv.lib.optional stdenv.isDarwin ''
++      shortenPerlShebang $out/bin/exiftool
++    '';
++  };
++#+END_EXAMPLE
++
++This will remove the =-I= flags from the shebang line, rewrite them in
++the =use lib= form, and put them on the next line instead. This function
++can be given any number of Perl scripts as arguments; it will modify
++them in-place.
++
++** Generation from CPAN
++   :PROPERTIES:
++   :CUSTOM_ID: ssec-generation-from-CPAN
++   :END:
++
++Nix expressions for Perl packages can be generated (almost)
++automatically from CPAN. This is done by the program
++=nix-generate-from-cpan=, which can be installed as follows:
++
++#+BEGIN_EXAMPLE
++  $ nix-env -i nix-generate-from-cpan
++#+END_EXAMPLE
++
++This program takes a Perl module name, looks it up on CPAN, fetches and
++unpacks the corresponding package, and prints a Nix expression on
++standard output. For example:
++
++#+BEGIN_EXAMPLE
++  $ nix-generate-from-cpan XML::Simple
++    XMLSimple = buildPerlPackage rec {
++      name = "XML-Simple-2.22";
++      src = fetchurl {
++        url = "mirror://cpan/authors/id/G/GR/GRANTM/${name}.tar.gz";
++        sha256 = "b9450ef22ea9644ae5d6ada086dc4300fa105be050a2030ebd4efd28c198eb49";
++      };
++      propagatedBuildInputs = [ XMLNamespaceSupport XMLSAX XMLSAXExpat ];
++      meta = {
++        description = "An API for simple XML files";
++        license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
++      };
++    };
++#+END_EXAMPLE
++
++The output can be pasted into =pkgs/top-level/perl-packages.nix= or
++wherever else you need it.
++
++** Cross-compiling modules
++   :PROPERTIES:
++   :CUSTOM_ID: ssec-perl-cross-compilation
++   :END:
++
++Nixpkgs has experimental support for cross-compiling Perl modules. In
++many cases, it will just work out of the box, even for modules with
++native extensions. Sometimes, however, the Makefile.PL for a module may
++(indirectly) import a native module. In that case, you will need to make
++a stub for that module that will satisfy the Makefile.PL and install it
++into =lib/perl5/site_perl/cross_perl/${perl.version}=. See the
++=postInstall= for =DBI= for an example.
+diff --git a/doc/languages-frameworks/perl.xml b/doc/languages-frameworks/perl.xml
 deleted file mode 100644
-index a0ea209b493c..000000000000
---- a/doc/languages-frameworks/ocaml.xml
+index d9b6b2721c67..000000000000
+--- a/doc/languages-frameworks/perl.xml
 +++ /dev/null
-@@ -1,73 +0,0 @@
+@@ -1,161 +0,0 @@
 -<section xmlns="http://docbook.org/ns/docbook"
 -         xmlns:xlink="http://www.w3.org/1999/xlink"
--         xml:id="sec-language-ocaml">
-- <title>OCaml</title>
+-         xml:id="sec-language-perl">
+- <title>Perl</title>
 -
 - <para>
--  OCaml libraries should be installed in <literal>$(out)/lib/ocaml/${ocaml.version}/site-lib/</literal>. Such directories are automatically added to the <literal>$OCAMLPATH</literal> environment variable when building another package that depends on them or when opening a <literal>nix-shell</literal>.
+-  Nixpkgs provides a function <varname>buildPerlPackage</varname>, a generic package builder function for any Perl package that has a standard <varname>Makefile.PL</varname>. It’s implemented in <link
+-xlink:href="https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/perl-modules/generic"><filename>pkgs/development/perl-modules/generic</filename></link>.
 - </para>
 -
 - <para>
--  Given that most of the OCaml ecosystem is now built with dune, nixpkgs includes a convenience build support function called <literal>buildDunePackage</literal> that will build an OCaml package using dune, OCaml and findlib and any additional dependencies provided as <literal>buildInputs</literal> or <literal>propagatedBuildInputs</literal>.
-- </para>
--
-- <para>
--  Here is a simple package example. It defines an (optional) attribute <literal>minimumOCamlVersion</literal> that will be used to throw a descriptive evaluation error if building with an older OCaml is attempted. It uses the <literal>fetchFromGitHub</literal> fetcher to get its source. It sets the <literal>doCheck</literal> (optional) attribute to <literal>true</literal> which means that tests will be run with <literal>dune runtest -p angstrom</literal> after the build (<literal>dune build -p angstrom</literal>) is complete. It uses <literal>alcotest</literal> as a build input (because it is needed to run the tests) and <literal>bigstringaf</literal> and <literal>result</literal> as propagated build inputs (thus they will also be available to libraries depending on this library). The library will be installed using the <literal>angstrom.install</literal> file that dune generates.
-- </para>
--
+-  Perl packages from CPAN are defined in <link
+-xlink:href="https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/perl-packages.nix"><filename>pkgs/top-level/perl-packages.nix</filename></link>, rather than <filename>pkgs/all-packages.nix</filename>. Most Perl packages are so straight-forward to build that they are defined here directly, rather than having a separate function for each package called from <filename>perl-packages.nix</filename>. However, more complicated packages should be put in a separate file, typically in <filename>pkgs/development/perl-modules</filename>. Here is an example of the former:
 -<programlisting>
--{ stdenv, fetchFromGitHub, buildDunePackage, alcotest, result, bigstringaf }:
--
--buildDunePackage rec {
--  pname = "angstrom";
--  version = "0.10.0";
--
--  minimumOCamlVersion = "4.03";
--
--  src = fetchFromGitHub {
--    owner  = "inhabitedtype";
--    repo   = pname;
--    rev    = version;
--    sha256 = "0lh6024yf9ds0nh9i93r9m6p5psi8nvrqxl5x7jwl13zb0r9xfpw";
+-ClassC3 = buildPerlPackage rec {
+-  name = "Class-C3-0.21";
+-  src = fetchurl {
+-    url = "mirror://cpan/authors/id/F/FL/FLORA/${name}.tar.gz";
+-    sha256 = "1bl8z095y4js66pwxnm7s853pi9czala4sqc743fdlnk27kq94gz";
 -  };
--
--  buildInputs = [ alcotest ];
--  propagatedBuildInputs = [ bigstringaf result ];
--  doCheck = true;
--
--  meta = {
--    homepage = https://github.com/inhabitedtype/angstrom;
--    description = "OCaml parser combinators built for speed and memory efficiency";
--    license = stdenv.lib.licenses.bsd3;
--    maintainers = with stdenv.lib.maintainers; [ sternenseemann ];
--  };
--}
+-};
 -</programlisting>
--
-- <para>
--  Here is a second example, this time using a source archive generated with <literal>dune-release</literal>. It is a good idea to use this archive when it is available as it will usually contain substituted variables such as a <literal>%%VERSION%%</literal> field. This library does not depend on any other OCaml library and no tests are run after building it.
+-  Note the use of <literal>mirror://cpan/</literal>, and the <literal>${name}</literal> in the URL definition to ensure that the name attribute is consistent with the source that we’re actually downloading. Perl packages are made available in <filename>all-packages.nix</filename> through the variable <varname>perlPackages</varname>. For instance, if you have a package that needs <varname>ClassC3</varname>, you would typically write
+-<programlisting>
+-foo = import ../path/to/foo.nix {
+-  inherit stdenv fetchurl ...;
+-  inherit (perlPackages) ClassC3;
+-};
+-</programlisting>
+-  in <filename>all-packages.nix</filename>. You can test building a Perl package as follows:
+-<screen>
+-<prompt>$ </prompt>nix-build -A perlPackages.ClassC3
+-</screen>
+-  <varname>buildPerlPackage</varname> adds <literal>perl-</literal> to the start of the name attribute, so the package above is actually called <literal>perl-Class-C3-0.21</literal>. So to install it, you can say:
+-<screen>
+-<prompt>$ </prompt>nix-env -i perl-Class-C3
+-</screen>
+-  (Of course you can also install using the attribute name: <literal>nix-env -i -A perlPackages.ClassC3</literal>.)
 - </para>
 -
+- <para>
+-  So what does <varname>buildPerlPackage</varname> do? It does the following:
+-  <orderedlist>
+-   <listitem>
+-    <para>
+-     In the configure phase, it calls <literal>perl Makefile.PL</literal> to generate a Makefile. You can set the variable <varname>makeMakerFlags</varname> to pass flags to <filename>Makefile.PL</filename>
+-    </para>
+-   </listitem>
+-   <listitem>
+-    <para>
+-     It adds the contents of the <envar>PERL5LIB</envar> environment variable to <literal>#! .../bin/perl</literal> line of Perl scripts as <literal>-I<replaceable>dir</replaceable></literal> flags. This ensures that a script can find its dependencies. (This can cause this shebang line to become too long for Darwin to handle; see the note below.)
+-    </para>
+-   </listitem>
+-   <listitem>
+-    <para>
+-     In the fixup phase, it writes the propagated build inputs (<varname>propagatedBuildInputs</varname>) to the file <filename>$out/nix-support/propagated-user-env-packages</filename>. <command>nix-env</command> recursively installs all packages listed in this file when you install a package that has it. This ensures that a Perl package can find its dependencies.
+-    </para>
+-   </listitem>
+-  </orderedlist>
+- </para>
+-
+- <para>
+-  <varname>buildPerlPackage</varname> is built on top of <varname>stdenv</varname>, so everything can be customised in the usual way. For instance, the <literal>BerkeleyDB</literal> module has a <varname>preConfigure</varname> hook to generate a configuration file used by <filename>Makefile.PL</filename>:
 -<programlisting>
--{ stdenv, fetchurl, buildDunePackage }:
+-{ buildPerlPackage, fetchurl, db }:
 -
--buildDunePackage rec {
--  pname = "wtf8";
--  version = "1.0.1";
--
--  minimumOCamlVersion = "4.01";
+-buildPerlPackage rec {
+-  name = "BerkeleyDB-0.36";
 -
 -  src = fetchurl {
--    url = "https://github.com/flowtype/ocaml-${pname}/releases/download/v${version}/${pname}-${version}.tbz";
--    sha256 = "1msg3vycd3k8qqj61sc23qks541cxpb97vrnrvrhjnqxsqnh6ygq";
+-    url = "mirror://cpan/authors/id/P/PM/PMQS/${name}.tar.gz";
+-    sha256 = "07xf50riarb60l1h6m2dqmql8q5dij619712fsgw7ach04d8g3z1";
 -  };
 -
--  meta = with stdenv.lib; {
--    homepage = https://github.com/flowtype/ocaml-wtf8;
--    description = "WTF-8 is a superset of UTF-8 that allows unpaired surrogates.";
--    license = licenses.mit;
--    maintainers = [ maintainers.eqyiel ];
--  };
+-  preConfigure = ''
+-    echo "LIB = ${db.out}/lib" > config.in
+-    echo "INCLUDE = ${db.dev}/include" >> config.in
+-  '';
 -}
 -</programlisting>
+- </para>
+-
+- <para>
+-  Dependencies on other Perl packages can be specified in the <varname>buildInputs</varname> and <varname>propagatedBuildInputs</varname> attributes. If something is exclusively a build-time dependency, use <varname>buildInputs</varname>; if it’s (also) a runtime dependency, use <varname>propagatedBuildInputs</varname>. For instance, this builds a Perl module that has runtime dependencies on a bunch of other modules:
+-<programlisting>
+-ClassC3Componentised = buildPerlPackage rec {
+-  name = "Class-C3-Componentised-1.0004";
+-  src = fetchurl {
+-    url = "mirror://cpan/authors/id/A/AS/ASH/${name}.tar.gz";
+-    sha256 = "0xql73jkcdbq4q9m0b0rnca6nrlvf5hyzy8is0crdk65bynvs8q1";
+-  };
+-  propagatedBuildInputs = [
+-    ClassC3 ClassInspector TestException MROCompat
+-  ];
+-};
+-</programlisting>
+- </para>
+-
+- <para>
+-  On Darwin, if a script has too many <literal>-I<replaceable>dir</replaceable></literal> flags in its first line (its “shebang line”), it will not run. This can be worked around by calling the <literal>shortenPerlShebang</literal> function from the <literal>postInstall</literal> phase:
+-<programlisting>
+-{ stdenv, buildPerlPackage, fetchurl, shortenPerlShebang }:
+-
+-ImageExifTool = buildPerlPackage {
+-  pname = "Image-ExifTool";
+-  version = "11.50";
+-
+-  src = fetchurl {
+-    url = "https://www.sno.phy.queensu.ca/~phil/exiftool/Image-ExifTool-11.50.tar.gz";
+-    sha256 = "0d8v48y94z8maxkmw1rv7v9m0jg2dc8xbp581njb6yhr7abwqdv3";
+-  };
+-
+-  buildInputs = stdenv.lib.optional stdenv.isDarwin shortenPerlShebang;
+-  postInstall = stdenv.lib.optional stdenv.isDarwin ''
+-    shortenPerlShebang $out/bin/exiftool
+-  '';
+-};
+-</programlisting>
+-  This will remove the <literal>-I</literal> flags from the shebang line, rewrite them in the <literal>use lib</literal> form, and put them on the next line instead. This function can be given any number of Perl scripts as arguments; it will modify them in-place.
+- </para>
+-
+- <section xml:id="ssec-generation-from-CPAN">
+-  <title>Generation from CPAN</title>
+-
+-  <para>
+-   Nix expressions for Perl packages can be generated (almost) automatically from CPAN. This is done by the program <command>nix-generate-from-cpan</command>, which can be installed as follows:
+-  </para>
+-
+-<screen>
+-<prompt>$ </prompt>nix-env -i nix-generate-from-cpan
+-</screen>
+-
+-  <para>
+-   This program takes a Perl module name, looks it up on CPAN, fetches and unpacks the corresponding package, and prints a Nix expression on standard output. For example:
+-<screen>
+-<prompt>$ </prompt>nix-generate-from-cpan XML::Simple
+-  XMLSimple = buildPerlPackage rec {
+-    name = "XML-Simple-2.22";
+-    src = fetchurl {
+-      url = "mirror://cpan/authors/id/G/GR/GRANTM/${name}.tar.gz";
+-      sha256 = "b9450ef22ea9644ae5d6ada086dc4300fa105be050a2030ebd4efd28c198eb49";
+-    };
+-    propagatedBuildInputs = [ XMLNamespaceSupport XMLSAX XMLSAXExpat ];
+-    meta = {
+-      description = "An API for simple XML files";
+-      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
+-    };
+-  };
+-</screen>
+-   The output can be pasted into <filename>pkgs/top-level/perl-packages.nix</filename> or wherever else you need it.
+-  </para>
+- </section>
+-
+- <section xml:id="ssec-perl-cross-compilation">
+-  <title>Cross-compiling modules</title>
+-
+-  <para>
+-   Nixpkgs has experimental support for cross-compiling Perl modules. In many cases, it will just work out of the box, even for modules with native extensions. Sometimes, however, the Makefile.PL for a module may (indirectly) import a native module. In that case, you will need to make a stub for that module that will satisfy the Makefile.PL and install it into <filename>lib/perl5/site_perl/cross_perl/${perl.version}</filename>. See the <varname>postInstall</varname> for <varname>DBI</varname> for an example.
+-  </para>
+- </section>
 -</section>
