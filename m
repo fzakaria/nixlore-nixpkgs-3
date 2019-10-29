@@ -1,328 +1,254 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] docbook -> org
-Date: Tue, 29 Oct 2019 12:02:11 +0000
-Message-ID: <72244.patch.c3c3cf22a5eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] docbook -> org
+Date: Tue, 29 Oct 2019 12:02:12 +0000
+Message-ID: <72244.patch.4af930044075@nixpkgs.nixlore.dev>
 In-Reply-To: <72244@nixpkgs.nixlore.dev>
 References: <72244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/c3c3cf22a5ebdd5eebd6fbb53723b9afd4f6bd56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/4af93004407546a504b995c9f77b86217b9d5577
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/languages-frameworks/qt.org | 146 +++++++++++++++++++++++++++++++
- doc/languages-frameworks/qt.xml | 149 --------------------------------
- 2 files changed, 146 insertions(+), 149 deletions(-)
- create mode 100644 doc/languages-frameworks/qt.org
- delete mode 100644 doc/languages-frameworks/qt.xml
+ doc/languages-frameworks/ruby.org | 113 ++++++++++++++++++++++++++++++
+ doc/languages-frameworks/ruby.xml | 108 ----------------------------
+ 2 files changed, 113 insertions(+), 108 deletions(-)
+ create mode 100644 doc/languages-frameworks/ruby.org
+ delete mode 100644 doc/languages-frameworks/ruby.xml
 
-diff --git a/doc/languages-frameworks/qt.org b/doc/languages-frameworks/qt.org
+diff --git a/doc/languages-frameworks/ruby.org b/doc/languages-frameworks/ruby.org
 new file mode 100644
-index 000000000000..0c4418fe3415
+index 000000000000..75232f724fe9
 --- /dev/null
-+++ b/doc/languages-frameworks/qt.org
-@@ -0,0 +1,146 @@
-+* Qt
++++ b/doc/languages-frameworks/ruby.org
+@@ -0,0 +1,113 @@
++* Ruby
 +  :PROPERTIES:
-+  :CUSTOM_ID: sec-language-qt
++  :CUSTOM_ID: sec-language-ruby
 +  :END:
 +
-+This section describes the differences between Nix expressions for Qt
-+libraries and applications and Nix expressions for other C++ software.
-+Some knowledge of the latter is assumed. There are primarily two
-+problems which the Qt infrastructure is designed to address: ensuring
-+consistent versioning of all dependencies and finding dependencies at
-+runtime.
++There currently is support to bundle applications that are packaged as
++Ruby gems. The utility "bundix" allows you to write a =Gemfile=, let
++bundler create a =Gemfile.lock=, and then convert this into a nix
++expression that contains all Gem dependencies automatically.
++
++For example, to package sensu, we did:
 +
 +#+BEGIN_EXAMPLE
-+  { mkDerivation, lib, qtbase }: 
++  $ cd pkgs/servers/monitoring
++  $ mkdir sensu
++  $ cd sensu
++  $ cat > Gemfile
++  source 'https://rubygems.org'
++  gem 'sensu'
++  $ $(nix-build '<nixpkgs>' -A bundix --no-out-link)/bin/bundix --magic
++  $ cat > default.nix
++  { lib, bundlerEnv, ruby }:
 +
-+  mkDerivation { 
-+    pname = "myapp";
-+    version = "1.0";
++  bundlerEnv rec {
++    name = "sensu-${version}";
 +
-+    buildInputs = [ qtbase ]; 
-+  }
-+     
-+#+END_EXAMPLE
++    version = (import gemset).sensu.version;
++    inherit ruby;
++    # expects Gemfile, Gemfile.lock and gemset.nix in the same directory
++    gemdir = ./.;
 +
-+- Import =mkDerivation= and Qt (such as =qtbase= modules directly. /Do
-+  not/ import Qt package sets; the Qt versions of dependencies may not
-+  be coherent, causing build and runtime failures.
-+
-+- Use =mkDerivation= instead of =stdenv.mkDerivation=. =mkDerivation= is
-+  a wrapper around =stdenv.mkDerivation= which applies some Qt-specific
-+  settings. This deriver accepts the same arguments as
-+  =stdenv.mkDerivation=; refer to [[#chap-stdenv][???]] for details.
-+
-+  To use another deriver instead of =stdenv.mkDerivation=, use
-+  =mkDerivationWith=:
-+
-+  #+BEGIN_EXAMPLE
-+    mkDerivationWith myDeriver {
-+      # ...
-+    }
-+  #+END_EXAMPLE
-+
-+  If you cannot use =mkDerivationWith=, please refer to
-+  [[#qt-runtime-dependencies][formalpara_title]].
-+
-+- =mkDerivation= accepts the same arguments as =stdenv.mkDerivation=,
-+  such as =buildInputs=.
-+
-+*Locating runtime dependencies.*
-+
-+Qt applications need to be wrapped to find runtime dependencies. If you
-+cannot use =mkDerivation= or =mkDerivationWith= above, include
-+=wrapQtAppsHook= in =nativeBuildInputs=:
-+
-+#+BEGIN_EXAMPLE
-+  stdenv.mkDerivation {
-+    # ...
-+
-+    nativeBuildInputs = [ wrapQtAppsHook ];
++    meta = with lib; {
++      description = "A monitoring framework that aims to be simple, malleable, and scalable";
++      homepage    = http://sensuapp.org/;
++      license     = with licenses; mit;
++      maintainers = with maintainers; [ theuni ];
++      platforms   = platforms.unix;
++    };
 +  }
 +#+END_EXAMPLE
 +
-+Entries added to =qtWrapperArgs= are used to modify the wrappers created
-+by =wrapQtAppsHook=. The entries are passed as arguments to
-+[[#fun-wrapProgram][???]].
++Please check in the =Gemfile=, =Gemfile.lock= and the =gemset.nix= so
++future updates can be run easily.
++
++Updating Ruby packages can then be done like this:
 +
 +#+BEGIN_EXAMPLE
-+  mkDerivation {
-+    # ...
++  $ cd pkgs/servers/monitoring/sensu
++  $ nix-shell -p bundler --run 'bundle lock --update'
++  $ nix-shell -p bundix --run 'bundix'
++#+END_EXAMPLE
 +
-+    qtWrapperArgs = [ ''--prefix PATH : /path/to/bin'' ];
++For tools written in Ruby - i.e. where the desire is to install a
++package and then execute e.g. =rake= at the command line, there is an
++alternative builder called =bundlerApp=. Set up the =gemset.nix= the
++same way, and then, for example:
++
++#+BEGIN_EXAMPLE
++  { lib, bundlerApp }:
++
++  bundlerApp {
++    pname = "corundum";
++    gemdir = ./.;
++    exes = [ "corundum-skel" ];
++
++    meta = with lib; {
++      description = "Tool and libraries for maintaining Ruby gems.";
++      homepage    = https://github.com/nyarly/corundum;
++      license     = licenses.mit;
++      maintainers = [ maintainers.nyarly ];
++      platforms   = platforms.unix;
++    };
 +  }
 +#+END_EXAMPLE
 +
-+Set =dontWrapQtApps= to stop applications from being wrapped
-+automatically. It is required to wrap applications manually with
-+=wrapQtApp=, using the syntax of [[#fun-wrapProgram][???]]:
++The chief advantage of =bundlerApp= over =bundlerEnv= is the executables
++introduced in the environment are precisely those selected in the =exes=
++list, as opposed to =bundlerEnv= which adds all the executables made
++available by gems in the gemset, which can mean e.g. =rspec= or =rake=
++in unpredictable versions available from various packages.
++
++Resulting derivations for both builders also have two helpful
++attributes, =env= and =wrappedRuby=. The first one allows one to quickly
++drop into =nix-shell= with the specified environment present. E.g.
++=nix-shell -A sensu.env= would give you an environment with Ruby preset
++so it has all the libraries necessary for =sensu= in its paths. The
++second one can be used to make derivations from custom Ruby scripts
++which have =Gemfile=s with their dependencies specified. It is a
++derivation with =ruby= wrapped so it can find all the needed
++dependencies. For example, to make a derivation =my-script= for a
++=my-script.rb= (which should be placed in =bin=) you should run =bundix=
++as specified above and then use =bundlerEnv= like this:
 +
 +#+BEGIN_EXAMPLE
-+  mkDerivation {
-+    # ...
++  let env = bundlerEnv {
++    name = "my-script-env";
 +
-+    dontWrapQtApps = true;
-+    preFixup = ''
-+        wrapQtApp "$out/bin/myapp" --prefix PATH : /path/to/bin
++    inherit ruby;
++    gemfile = ./Gemfile;
++    lockfile = ./Gemfile.lock;
++    gemset = ./gemset.nix;
++  };
++
++  in stdenv.mkDerivation {
++    name = "my-script";
++    buildInputs = [ env.wrappedRuby ];
++    script = ./my-script.rb;
++    buildCommand = ''
++      install -D -m755 $script $out/bin/my-script
++      patchShebangs $out/bin/my-script
 +    '';
 +  }
 +#+END_EXAMPLE
-+
-+#+BEGIN_QUOTE
-+  *Note*
-+
-+  =wrapQtAppsHook= ignores files that are non-ELF executables. This
-+  means that scripts won't be automatically wrapped so you'll need to
-+  manually wrap them as previously mentioned. An example of when you'd
-+  always need to do this is with Python applications that use PyQT.
-+#+END_QUOTE
-+
-+Libraries are built with every available version of Qt. Use the
-+=meta.broken= attribute to disable the package for unsupported Qt
-+versions:
-+
-+#+BEGIN_EXAMPLE
-+  mkDerivation {
-+    # ...
-+
-+    # Disable this library with Qt < 5.9.0
-+    meta.broken = builtins.compareVersions qtbase.version "5.9.0" < 0;
-+  }
-+#+END_EXAMPLE
-+
-+*Adding a library to Nixpkgs.*
-+
-+Add a Qt library to =all-packages.nix= by adding it to the collection
-+inside =mkLibsForQt5=. This ensures that the library is built with every
-+available version of Qt as needed.
-+
-+#+BEGIN_EXAMPLE
-+  {
-+    # ...
-+
-+    mkLibsForQt5 = self: with self; {
-+      # ...
-+
-+      mylib = callPackage ../path/to/mylib {};
-+    };
-+
-+    # ...
-+  }
-+#+END_EXAMPLE
-+
-+*Adding an application to Nixpkgs.*
-+
-+Add a Qt application to =all-packages.nix= using
-+=libsForQt5.callPackage= instead of the usual =callPackage=. The former
-+ensures that all dependencies are built with the same version of Qt.
-+
-+#+BEGIN_EXAMPLE
-+  {
-+    # ...
-+
-+    myapp = libsForQt5.callPackage ../path/to/myapp/ {};
-+
-+    # ...
-+  }
-+#+END_EXAMPLE
-diff --git a/doc/languages-frameworks/qt.xml b/doc/languages-frameworks/qt.xml
+diff --git a/doc/languages-frameworks/ruby.xml b/doc/languages-frameworks/ruby.xml
 deleted file mode 100644
-index 8d97de504ad3..000000000000
---- a/doc/languages-frameworks/qt.xml
+index b28745fd6e27..000000000000
+--- a/doc/languages-frameworks/ruby.xml
 +++ /dev/null
-@@ -1,149 +0,0 @@
+@@ -1,108 +0,0 @@
 -<section xmlns="http://docbook.org/ns/docbook"
 -         xmlns:xlink="http://www.w3.org/1999/xlink"
--         xml:id="sec-language-qt">
-- <title>Qt</title>
+-         xml:id="sec-language-ruby">
+- <title>Ruby</title>
 -
 - <para>
--  This section describes the differences between Nix expressions for Qt libraries and applications and Nix expressions for other C++ software. Some knowledge of the latter is assumed. There are primarily two problems which the Qt infrastructure is designed to address: ensuring consistent versioning of all dependencies and finding dependencies at runtime.
-- </para>
--
-- <example xml:id='qt-default-nix'>
--  <title>Nix expression for a Qt package (<filename>default.nix</filename>)</title>
--<programlisting>
--{ mkDerivation, lib, qtbase }: <co xml:id='qt-default-nix-co-1' />
--
--mkDerivation { <co xml:id='qt-default-nix-co-2' />
--  pname = "myapp";
--  version = "1.0";
--
--  buildInputs = [ qtbase ]; <co xml:id='qt-default-nix-co-3' />
--}
--   </programlisting>
-- </example>
--
-- <calloutlist>
--  <callout arearefs='qt-default-nix-co-1'>
--   <para>
--    Import <literal>mkDerivation</literal> and Qt (such as <literal>qtbase</literal> modules directly. <emphasis>Do not</emphasis> import Qt package sets; the Qt versions of dependencies may not be coherent, causing build and runtime failures.
--   </para>
--  </callout>
--  <callout arearefs='qt-default-nix-co-2'>
--   <para>
--    Use <literal>mkDerivation</literal> instead of <literal>stdenv.mkDerivation</literal>. <literal>mkDerivation</literal> is a wrapper around <literal>stdenv.mkDerivation</literal> which applies some Qt-specific settings. This deriver accepts the same arguments as <literal>stdenv.mkDerivation</literal>; refer to <xref linkend='chap-stdenv' /> for details.
--   </para>
--   <para>
--    To use another deriver instead of <literal>stdenv.mkDerivation</literal>, use <literal>mkDerivationWith</literal>:
--<programlisting>
--mkDerivationWith myDeriver {
--  # ...
--}
--</programlisting>
--    If you cannot use <literal>mkDerivationWith</literal>, please refer to <xref linkend='qt-runtime-dependencies' />.
--   </para>
--  </callout>
--  <callout arearefs='qt-default-nix-co-3'>
--   <para>
--    <literal>mkDerivation</literal> accepts the same arguments as <literal>stdenv.mkDerivation</literal>, such as <literal>buildInputs</literal>.
--   </para>
--  </callout>
-- </calloutlist>
--
-- <formalpara xml:id='qt-runtime-dependencies'>
--  <title>Locating runtime dependencies</title>
--  <para>
--   Qt applications need to be wrapped to find runtime dependencies. If you cannot use <literal>mkDerivation</literal> or <literal>mkDerivationWith</literal> above, include <literal>wrapQtAppsHook</literal> in <literal>nativeBuildInputs</literal>:
--<programlisting>
--stdenv.mkDerivation {
--  # ...
--
--  nativeBuildInputs = [ wrapQtAppsHook ];
--}
--</programlisting>
--  </para>
-- </formalpara>
--
-- <para>
--  Entries added to <literal>qtWrapperArgs</literal> are used to modify the wrappers created by <literal>wrapQtAppsHook</literal>. The entries are passed as arguments to <xref linkend='fun-wrapProgram' />.
--<programlisting>
--mkDerivation {
--  # ...
--
--  qtWrapperArgs = [ ''--prefix PATH : /path/to/bin'' ];
--}
--</programlisting>
+-  There currently is support to bundle applications that are packaged as Ruby gems. The utility "bundix" allows you to write a <filename>Gemfile</filename>, let bundler create a <filename>Gemfile.lock</filename>, and then convert this into a nix expression that contains all Gem dependencies automatically.
 - </para>
 -
 - <para>
--  Set <literal>dontWrapQtApps</literal> to stop applications from being wrapped automatically. It is required to wrap applications manually with <literal>wrapQtApp</literal>, using the syntax of <xref linkend='fun-wrapProgram' />:
--<programlisting>
--mkDerivation {
--  # ...
--
--  dontWrapQtApps = true;
--  preFixup = ''
--      wrapQtApp "$out/bin/myapp" --prefix PATH : /path/to/bin
--  '';
--}
--</programlisting>
+-  For example, to package sensu, we did:
 - </para>
 -
-- <note>
--  <para>
--   <literal>wrapQtAppsHook</literal> ignores files that are non-ELF executables. This means that scripts won't be automatically wrapped so you'll need to manually wrap them as previously mentioned. An example of when you'd always need to do this is with Python applications that use PyQT.
--  </para>
-- </note>
+-<screen>
+-<![CDATA[$ cd pkgs/servers/monitoring
+-$ mkdir sensu
+-$ cd sensu
+-$ cat > Gemfile
+-source 'https://rubygems.org'
+-gem 'sensu'
+-$ $(nix-build '<nixpkgs>' -A bundix --no-out-link)/bin/bundix --magic
+-$ cat > default.nix
+-{ lib, bundlerEnv, ruby }:
 -
-- <para>
--  Libraries are built with every available version of Qt. Use the <literal>meta.broken</literal> attribute to disable the package for unsupported Qt versions:
--<programlisting>
--mkDerivation {
--  # ...
+-bundlerEnv rec {
+-  name = "sensu-${version}";
 -
--  # Disable this library with Qt &lt; 5.9.0
--  meta.broken = builtins.compareVersions qtbase.version "5.9.0" &lt; 0;
--}
--</programlisting>
-- </para>
+-  version = (import gemset).sensu.version;
+-  inherit ruby;
+-  # expects Gemfile, Gemfile.lock and gemset.nix in the same directory
+-  gemdir = ./.;
 -
-- <formalpara>
--  <title>Adding a library to Nixpkgs</title>
--  <para>
--   Add a Qt library to <filename>all-packages.nix</filename> by adding it to the collection inside <literal>mkLibsForQt5</literal>. This ensures that the library is built with every available version of Qt as needed.
--   <example xml:id='qt-library-all-packages-nix'>
--    <title>Adding a Qt library to <filename>all-packages.nix</filename></title>
--<programlisting>
--{
--  # ...
--
--  mkLibsForQt5 = self: with self; {
--    # ...
--
--    mylib = callPackage ../path/to/mylib {};
+-  meta = with lib; {
+-    description = "A monitoring framework that aims to be simple, malleable, and scalable";
+-    homepage    = http://sensuapp.org/;
+-    license     = with licenses; mit;
+-    maintainers = with maintainers; [ theuni ];
+-    platforms   = platforms.unix;
 -  };
+-}]]>
+-</screen>
 -
--  # ...
--}
--</programlisting>
--   </example>
--  </para>
-- </formalpara>
+- <para>
+-  Please check in the <filename>Gemfile</filename>, <filename>Gemfile.lock</filename> and the <filename>gemset.nix</filename> so future updates can be run easily.
+- </para>
 -
-- <formalpara>
--  <title>Adding an application to Nixpkgs</title>
--  <para>
--   Add a Qt application to <filename>all-packages.nix</filename> using <literal>libsForQt5.callPackage</literal> instead of the usual <literal>callPackage</literal>. The former ensures that all dependencies are built with the same version of Qt.
--   <example xml:id='qt-application-all-packages-nix'>
--    <title>Adding a Qt application to <filename>all-packages.nix</filename></title>
+- <para>
+-  Updating Ruby packages can then be done like this:
+- </para>
+-
+-<screen>
+-<![CDATA[$ cd pkgs/servers/monitoring/sensu
+-$ nix-shell -p bundler --run 'bundle lock --update'
+-$ nix-shell -p bundix --run 'bundix'
+-]]>
+-</screen>
+-
+- <para>
+-  For tools written in Ruby - i.e. where the desire is to install a package and then execute e.g. <command>rake</command> at the command line, there is an alternative builder called <literal>bundlerApp</literal>. Set up the <filename>gemset.nix</filename> the same way, and then, for example:
+- </para>
+-
+-<screen>
+-<![CDATA[{ lib, bundlerApp }:
+-
+-bundlerApp {
+-  pname = "corundum";
+-  gemdir = ./.;
+-  exes = [ "corundum-skel" ];
+-
+-  meta = with lib; {
+-    description = "Tool and libraries for maintaining Ruby gems.";
+-    homepage    = https://github.com/nyarly/corundum;
+-    license     = licenses.mit;
+-    maintainers = [ maintainers.nyarly ];
+-    platforms   = platforms.unix;
+-  };
+-}]]>
+-</screen>
+-
+- <para>
+-  The chief advantage of <literal>bundlerApp</literal> over <literal>bundlerEnv</literal> is the executables introduced in the environment are precisely those selected in the <literal>exes</literal> list, as opposed to <literal>bundlerEnv</literal> which adds all the executables made available by gems in the gemset, which can mean e.g. <command>rspec</command> or <command>rake</command> in unpredictable versions available from various packages.
+- </para>
+-
+- <para>
+-  Resulting derivations for both builders also have two helpful attributes, <literal>env</literal> and <literal>wrappedRuby</literal>. The first one allows one to quickly drop into <command>nix-shell</command> with the specified environment present. E.g. <command>nix-shell -A sensu.env</command> would give you an environment with Ruby preset so it has all the libraries necessary for <literal>sensu</literal> in its paths. The second one can be used to make derivations from custom Ruby scripts which have <filename>Gemfile</filename>s with their dependencies specified. It is a derivation with <command>ruby</command> wrapped so it can find all the needed dependencies. For example, to make a derivation <literal>my-script</literal> for a <filename>my-script.rb</filename> (which should be placed in <filename>bin</filename>) you should run <command>bundix</command> as specified above and then use <literal>bundlerEnv</literal> like this:
+- </para>
+-
 -<programlisting>
--{
--  # ...
+-<![CDATA[let env = bundlerEnv {
+-  name = "my-script-env";
 -
--  myapp = libsForQt5.callPackage ../path/to/myapp/ {};
+-  inherit ruby;
+-  gemfile = ./Gemfile;
+-  lockfile = ./Gemfile.lock;
+-  gemset = ./gemset.nix;
+-};
 -
--  # ...
--}
+-in stdenv.mkDerivation {
+-  name = "my-script";
+-  buildInputs = [ env.wrappedRuby ];
+-  script = ./my-script.rb;
+-  buildCommand = ''
+-    install -D -m755 $script $out/bin/my-script
+-    patchShebangs $out/bin/my-script
+-  '';
+-}]]>
 -</programlisting>
--   </example>
--  </para>
-- </formalpara>
 -</section>
