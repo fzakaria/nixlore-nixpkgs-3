@@ -1,15 +1,17 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] systemd: add systemd-importd
-Date: Tue, 29 Oct 2019 14:07:36 +0000
-Message-ID: <70352.c547437427@nixpkgs.nixlore.dev>
-In-Reply-To: <70352@nixpkgs.nixlore.dev>
-References: <70352@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 76: pango-1.43.0: 1 advisory
+Date: Tue, 29 Oct 2019 14:35:44 +0000
+Message-ID: <70120.c547451410@nixpkgs.nixlore.dev>
+In-Reply-To: <70120@nixpkgs.nixlore.dev>
+References: <70120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70352#issuecomment-547437427
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70120#issuecomment-547451410
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah I see! Done.
+This is now fixed for 1.43 on master and 19.09: https://github.com/NixOS/nixpkgs/pull/72253#issuecomment-547450064
+
+@ckauhaus
