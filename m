@@ -1,37 +1,54 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sensu-go: 5.11.0 -> 5.14.1
-Date: Tue, 29 Oct 2019 18:18:25 +0000
-Message-ID: <72264@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sensu-go: 5.11.0 -> 5.14.1
+Date: Tue, 29 Oct 2019 18:18:26 +0000
+Message-ID: <72264.patch.ef8d146274a3@nixpkgs.nixlore.dev>
+In-Reply-To: <72264@nixpkgs.nixlore.dev>
+References: <72264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72264/commits/ef8d146274a32fd3ee0158d8d810d0a5139b5712
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Package update.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72264
-base-commit: f81600619171febcee723db6796d0045552a660f
+ pkgs/servers/monitoring/sensu-go/default.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/sensu-go/default.nix b/pkgs/servers/monitoring/sensu-go/default.nix
+index 4bb46693b469..a4e2b1eb313c 100644
+--- a/pkgs/servers/monitoring/sensu-go/default.nix
++++ b/pkgs/servers/monitoring/sensu-go/default.nix
+@@ -1,23 +1,25 @@
+-{ buildGoPackage, fetchFromGitHub, lib }:
++{ buildGoModule, fetchFromGitHub, lib }:
+ 
+ let
+   generic = { subPackages, pname, postInstall ? "" }:
+-    buildGoPackage rec {
++    buildGoModule rec {
+       inherit pname;
+-      version = "5.11.0";
+-      shortRev = "dd8f160"; # for internal version info
++      version = "5.14.1";
++      shortRev = "1f6d16b"; # for internal version info
+ 
+       goPackagePath = "github.com/sensu/sensu-go";
+ 
+       src = fetchFromGitHub {
+         owner = "sensu";
+         repo = "sensu-go";
+-        rev = version;
+-        sha256 = "05dx0nxcjl6fy68br2a37j52iz71kvqnqp29swcif2nwvq7w8mxx";
++        rev = "v${version}";
++        sha256 = "1fhvw2hrn2zqpz3ypsx6i1zrn83pdifvsyzpbhzxmff6l9a290bq";
+       };
+ 
+       inherit subPackages postInstall;
+ 
++      modSha256 = "0c0cj0ylhifyb7l9kjmgdlfzcz8528fzw8kr3c5y7j5h6pih06sy";
++
+       buildFlagsArray = let
+         versionPkg = "github.com/sensu/sensu-go/version";
+       in ''
