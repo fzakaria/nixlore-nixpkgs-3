@@ -1,193 +1,75 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] docbook -> org
-Date: Tue, 29 Oct 2019 12:02:13 +0000
-Message-ID: <72244.patch.f9ceaa66f66b@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] docbook -> org
+Date: Tue, 29 Oct 2019 12:02:14 +0000
+Message-ID: <72244.patch.e69d8b87f8bf@nixpkgs.nixlore.dev>
 In-Reply-To: <72244@nixpkgs.nixlore.dev>
 References: <72244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/f9ceaa66f66b946fd7a4fa4d408bb693ded9aa9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/e69d8b87f8bfb02e4f9b31eaa0323bed3d5217b8
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/languages-frameworks/texlive.org | 72 +++++++++++++++++++++++
- doc/languages-frameworks/texlive.xml | 88 ----------------------------
- 2 files changed, 72 insertions(+), 88 deletions(-)
- create mode 100644 doc/languages-frameworks/texlive.org
- delete mode 100644 doc/languages-frameworks/texlive.xml
+ doc/manual.org |  1 +
+ doc/manual.xml | 41 -----------------------------------------
+ 2 files changed, 1 insertion(+), 41 deletions(-)
+ create mode 100644 doc/manual.org
+ delete mode 100644 doc/manual.xml
 
-diff --git a/doc/languages-frameworks/texlive.org b/doc/languages-frameworks/texlive.org
+diff --git a/doc/manual.org b/doc/manual.org
 new file mode 100644
-index 000000000000..de796fedebc0
+index 000000000000..8b137891791f
 --- /dev/null
-+++ b/doc/languages-frameworks/texlive.org
-@@ -0,0 +1,72 @@
-+* TeX Live
-+  :PROPERTIES:
-+  :CUSTOM_ID: sec-language-texlive
-+  :END:
++++ b/doc/manual.org
+@@ -0,0 +1 @@
 +
-+Since release 15.09 there is a new TeX Live packaging that lives
-+entirely under attribute =texlive=.
-+
-+** User's guide
-+   :PROPERTIES:
-+   :CUSTOM_ID: sec-language-texlive-users-guide
-+   :END:
-+
-+- For basic usage just pull =texlive.combined.scheme-basic= for an
-+  environment with basic LaTeX support.
-+
-+- It typically won't work to use separately installed packages together.
-+  Instead, you can build a custom set of packages like this:
-+
-+  #+BEGIN_EXAMPLE
-+    texlive.combine {
-+      inherit (texlive) scheme-small collection-langkorean algorithms cm-super;
-+    }
-+  #+END_EXAMPLE
-+
-+  There are all the schemes, collections and a few thousand packages, as
-+  defined upstream (perhaps with tiny differences).
-+
-+- By default you only get executables and files needed during runtime,
-+  and a little documentation for the core packages. To change that, you
-+  need to add =pkgFilter= function to =combine=.
-+
-+  #+BEGIN_EXAMPLE
-+    texlive.combine {
-+      # inherit (texlive) whatever-you-want;
-+      pkgFilter = pkg:
-+        pkg.tlType == "run" || pkg.tlType == "bin" || pkg.pname == "cm-super";
-+      # elem tlType [ "run" "bin" "doc" "source" ]
-+      # there are also other attributes: version, name
-+    }
-+  #+END_EXAMPLE
-+
-+- You can list packages e.g. by =nix repl=.
-+
-+  #+BEGIN_EXAMPLE
-+    $ nix repl
-+    nix-repl> :l <nixpkgs>
-+    nix-repl> texlive.collection-<TAB>
-+  #+END_EXAMPLE
-+
-+- Note that the wrapper assumes that the result has a chance to be
-+  useful. For example, the core executables should be present, as well
-+  as some core data files. The supported way of ensuring this is by
-+  including some scheme, for example =scheme-basic=, into the
-+  combination.
-+
-+** Known problems
-+   :PROPERTIES:
-+   :CUSTOM_ID: sec-language-texlive-known-problems
-+   :END:
-+
-+- Some tools are still missing, e.g. luajittex;
-+
-+- some apps aren't packaged/tested yet (asymptote, biber, etc.);
-+
-+- feature/bug: when a package is rejected by =pkgFilter=, its
-+  dependencies are still propagated;
-+
-+- in case of any bugs or feature requests, file a github issue or better
-+  a pull request and /cc @vcunat.
-+
-+
-diff --git a/doc/languages-frameworks/texlive.xml b/doc/languages-frameworks/texlive.xml
+diff --git a/doc/manual.xml b/doc/manual.xml
 deleted file mode 100644
-index 7876cc213b66..000000000000
---- a/doc/languages-frameworks/texlive.xml
+index 1f69872d2a72..000000000000
+--- a/doc/manual.xml
 +++ /dev/null
-@@ -1,88 +0,0 @@
--<section xmlns="http://docbook.org/ns/docbook"
--         xmlns:xlink="http://www.w3.org/1999/xlink"
--         xml:id="sec-language-texlive">
-- <title>TeX Live</title>
--
-- <para>
--  Since release 15.09 there is a new TeX Live packaging that lives entirely under attribute <varname>texlive</varname>.
-- </para>
--
-- <section xml:id="sec-language-texlive-users-guide">
--  <title>User's guide</title>
--
--  <itemizedlist>
--   <listitem>
--    <para>
--     For basic usage just pull <varname>texlive.combined.scheme-basic</varname> for an environment with basic LaTeX support.
--    </para>
--   </listitem>
--   <listitem>
--    <para>
--     It typically won't work to use separately installed packages together. Instead, you can build a custom set of packages like this:
--<programlisting>
--texlive.combine {
--  inherit (texlive) scheme-small collection-langkorean algorithms cm-super;
--}
--</programlisting>
--     There are all the schemes, collections and a few thousand packages, as defined upstream (perhaps with tiny differences).
--    </para>
--   </listitem>
--   <listitem>
--    <para>
--     By default you only get executables and files needed during runtime, and a little documentation for the core packages. To change that, you need to add <varname>pkgFilter</varname> function to <varname>combine</varname>.
--<programlisting>
--texlive.combine {
--  # inherit (texlive) whatever-you-want;
--  pkgFilter = pkg:
--    pkg.tlType == "run" || pkg.tlType == "bin" || pkg.pname == "cm-super";
--  # elem tlType [ "run" "bin" "doc" "source" ]
--  # there are also other attributes: version, name
--}
--</programlisting>
--    </para>
--   </listitem>
--   <listitem>
--    <para>
--     You can list packages e.g. by <command>nix repl</command>.
--<programlisting><![CDATA[
--$ nix repl
--nix-repl> :l <nixpkgs>
--nix-repl> texlive.collection-<TAB>
--]]></programlisting>
--    </para>
--   </listitem>
--   <listitem>
--    <para>
--     Note that the wrapper assumes that the result has a chance to be useful. For example, the core executables should be present, as well as some core data files. The supported way of ensuring this is by including some scheme, for example <varname>scheme-basic</varname>, into the combination.
--    </para>
--   </listitem>
--  </itemizedlist>
-- </section>
--
-- <section xml:id="sec-language-texlive-known-problems">
--  <title>Known problems</title>
--
--  <itemizedlist>
--   <listitem>
--    <para>
--     Some tools are still missing, e.g. luajittex;
--    </para>
--   </listitem>
--   <listitem>
--    <para>
--     some apps aren't packaged/tested yet (asymptote, biber, etc.);
--    </para>
--   </listitem>
--   <listitem>
--    <para>
--     feature/bug: when a package is rejected by <varname>pkgFilter</varname>, its dependencies are still propagated;
--    </para>
--   </listitem>
--   <listitem>
--    <para>
--     in case of any bugs or feature requests, file a github issue or better a pull request and /cc @vcunat.
--    </para>
--   </listitem>
--  </itemizedlist>
-- </section>
--</section>
+@@ -1,41 +0,0 @@
+-<book xmlns="http://docbook.org/ns/docbook"
+-      xmlns:xi="http://www.w3.org/2001/XInclude">
+- <info>
+-  <title>Nixpkgs Users and Contributors Guide</title>
+-  <subtitle>Version <xi:include href=".version" parse="text" />
+-  </subtitle>
+- </info>
+- <xi:include href="preface.chapter.xml" />
+- <part>
+-  <title>Using Nixpkgs</title>
+-  <xi:include href="using/configuration.xml" />
+-  <xi:include href="using/overlays.xml" />
+-  <xi:include href="using/overrides.xml" />
+-  <xi:include href="functions.xml" />
+- </part>
+- <part>
+-  <title>Standard environment</title>
+-  <xi:include href="stdenv/stdenv.xml" />
+-  <xi:include href="stdenv/meta.xml" />
+-  <xi:include href="stdenv/multiple-output.xml" />
+-  <xi:include href="stdenv/cross-compilation.xml" />
+-  <xi:include href="stdenv/platform-notes.xml" />
+- </part>
+- <part>
+-  <title>Builders</title>
+-  <xi:include href="builders/fetchers.xml" />
+-  <xi:include href="builders/trivial-builders.xml" />
+-  <xi:include href="builders/special.xml" />
+-  <xi:include href="builders/images.xml" />
+-  <xi:include href="languages-frameworks/index.xml" />
+-  <xi:include href="builders/packages/index.xml" />
+- </part>
+- <part>
+-  <title>Contributing to Nixpkgs</title>
+-  <xi:include href="contributing/quick-start.xml" />
+-  <xi:include href="contributing/coding-conventions.xml" />
+-  <xi:include href="contributing/submitting-changes.xml" />
+-  <xi:include href="contributing/reviewing-contributions.xml" />
+-  <xi:include href="contributing/contributing-to-documentation.xml" />
+- </part>
+-</book>
