@@ -1,64 +1,61 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] docbook -> org
-Date: Tue, 29 Oct 2019 12:01:33 +0000
-Message-ID: <72244.patch.b1da1614a486@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] docbook -> org
+Date: Tue, 29 Oct 2019 12:01:34 +0000
+Message-ID: <72244.patch.6f354c9d9efa@nixpkgs.nixlore.dev>
 In-Reply-To: <72244@nixpkgs.nixlore.dev>
 References: <72244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/b1da1614a486ab009741ac585c3af31df48fd539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/6f354c9d9efaa646f4c2c88062b8f95490fe9a05
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/builders/packages/index.org |  8 ++++++++
- doc/builders/packages/index.xml | 23 -----------------------
- 2 files changed, 8 insertions(+), 23 deletions(-)
- create mode 100644 doc/builders/packages/index.org
- delete mode 100644 doc/builders/packages/index.xml
+ doc/builders/packages/kakoune.org | 14 ++++++++++++++
+ doc/builders/packages/kakoune.xml | 14 --------------
+ 2 files changed, 14 insertions(+), 14 deletions(-)
+ create mode 100644 doc/builders/packages/kakoune.org
+ delete mode 100644 doc/builders/packages/kakoune.xml
 
-diff --git a/doc/builders/packages/index.org b/doc/builders/packages/index.org
+diff --git a/doc/builders/packages/kakoune.org b/doc/builders/packages/kakoune.org
 new file mode 100644
-index 000000000000..eea74dd5f3bd
+index 000000000000..503555563a72
 --- /dev/null
-+++ b/doc/builders/packages/index.org
-@@ -0,0 +1,8 @@
-+* Packages
++++ b/doc/builders/packages/kakoune.org
+@@ -0,0 +1,14 @@
++* Kakoune
 +  :PROPERTIES:
-+  :CUSTOM_ID: chap-packages
++  :CUSTOM_ID: sec-kakoune
 +  :END:
 +
-+This chapter contains information about how to use and maintain the Nix
-+expressions for a number of specific packages, such as the Linux kernel
-+or X.org.
-diff --git a/doc/builders/packages/index.xml b/doc/builders/packages/index.xml
++Kakoune can be built to autoload plugins:
++
++#+BEGIN_EXAMPLE
++  (kakoune.override {
++    configure = {
++      plugins = with pkgs.kakounePlugins; [ parinfer-rust ];
++    };
++  })
++#+END_EXAMPLE
+diff --git a/doc/builders/packages/kakoune.xml b/doc/builders/packages/kakoune.xml
 deleted file mode 100644
-index 9f3f58a8d903..000000000000
---- a/doc/builders/packages/index.xml
+index 728d40dacc92..000000000000
+--- a/doc/builders/packages/kakoune.xml
 +++ /dev/null
-@@ -1,23 +0,0 @@
--<chapter xmlns="http://docbook.org/ns/docbook"
--         xmlns:xi="http://www.w3.org/2001/XInclude"
--         xml:id="chap-packages">
-- <title>Packages</title>
+@@ -1,14 +0,0 @@
+-<section xmlns="http://docbook.org/ns/docbook"
+-         xmlns:xlink="http://www.w3.org/1999/xlink"
+-         xml:id="sec-kakoune">
+- <title>Kakoune</title>
+-
 - <para>
--  This chapter contains information about how to use and maintain the Nix expressions for a number of specific packages, such as the Linux kernel or X.org.
+-  Kakoune can be built to autoload plugins:
+-<programlisting>(kakoune.override {
+-  configure = {
+-    plugins = with pkgs.kakounePlugins; [ parinfer-rust ];
+-  };
+-})</programlisting>
 - </para>
-- <xi:include href="citrix.xml" />
-- <xi:include href="dlib.xml" />
-- <xi:include href="eclipse.xml" />
-- <xi:include href="elm.xml" />
-- <xi:include href="emacs.xml" />
-- <xi:include href="ibus.xml" />
-- <xi:include href="kakoune.xml" />
-- <xi:include href="linux.xml" />
-- <xi:include href="locales.xml" />
-- <xi:include href="nginx.xml" />
-- <xi:include href="opengl.xml" />
-- <xi:include href="shell-helpers.xml" />
-- <xi:include href="steam.xml" />
-- <xi:include href="weechat.xml" />
-- <xi:include href="xorg.xml" />
--</chapter>
+-</section>
