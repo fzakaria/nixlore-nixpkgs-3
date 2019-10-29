@@ -1,163 +1,164 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] docbook -> org
-Date: Tue, 29 Oct 2019 12:02:24 +0000
-Message-ID: <72244.patch.1c2d81771e63@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] docbook -> org
+Date: Tue, 29 Oct 2019 12:02:25 +0000
+Message-ID: <72244.patch.46bb8e43d314@nixpkgs.nixlore.dev>
 In-Reply-To: <72244@nixpkgs.nixlore.dev>
 References: <72244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/1c2d81771e6375015d7bcd929baa7a7340e27793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/46bb8e43d31405430538b380f0712e3cf76ef258
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual/administration/boot-problems.org   | 40 +++++++++
- .../manual/administration/boot-problems.xml   | 90 -------------------
- 2 files changed, 40 insertions(+), 90 deletions(-)
- create mode 100644 nixos/doc/manual/administration/boot-problems.org
- delete mode 100644 nixos/doc/manual/administration/boot-problems.xml
+ .../manual/administration/cleaning-store.org  | 68 +++++++++++++++++++
+ .../manual/administration/cleaning-store.xml  | 63 -----------------
+ 2 files changed, 68 insertions(+), 63 deletions(-)
+ create mode 100644 nixos/doc/manual/administration/cleaning-store.org
+ delete mode 100644 nixos/doc/manual/administration/cleaning-store.xml
 
-diff --git a/nixos/doc/manual/administration/boot-problems.org b/nixos/doc/manual/administration/boot-problems.org
+diff --git a/nixos/doc/manual/administration/cleaning-store.org b/nixos/doc/manual/administration/cleaning-store.org
 new file mode 100644
-index 000000000000..8f97d217b822
+index 000000000000..e12178dab508
 --- /dev/null
-+++ b/nixos/doc/manual/administration/boot-problems.org
-@@ -0,0 +1,40 @@
-+* Boot Problems
++++ b/nixos/doc/manual/administration/cleaning-store.org
+@@ -0,0 +1,68 @@
++* Cleaning the Nix Store
 +  :PROPERTIES:
-+  :CUSTOM_ID: sec-boot-problems
++  :CUSTOM_ID: sec-nix-gc
 +  :END:
 +
-+If NixOS fails to boot, there are a number of kernel command line
-+parameters that may help you to identify or fix the issue. You can add
-+these parameters in the GRUB boot menu by pressing “e” to modify the
-+selected boot entry and editing the line starting with =linux=. The
-+following are some useful kernel command line parameters that are
-+recognised by the NixOS boot scripts or by systemd:
++Nix has a purely functional model, meaning that packages are never
++upgraded in place. Instead new versions of packages end up in a
++different location in the Nix store (=/nix/store=). You should
++periodically run Nix's /garbage collector/ to remove old, unreferenced
++packages. This is easy:
 +
-+- =boot.shell_on_fail= :: Start a root shell if something goes wrong in
-+  stage 1 of the boot process (the initial ramdisk). This is disabled by
-+  default because there is no authentication for the root shell.
++#+BEGIN_EXAMPLE
++  $ nix-collect-garbage
++#+END_EXAMPLE
 +
-+- =boot.debug1= :: Start an interactive shell in stage 1 before anything
-+  useful has been done. That is, no modules have been loaded and no file
-+  systems have been mounted, except for =/proc= and =/sys=.
++Alternatively, you can use a systemd unit that does the same in the
++background:
 +
-+- =boot.trace= :: Print every shell command executed by the stage 1 and
-+  2 boot scripts.
++#+BEGIN_EXAMPLE
++  # systemctl start nix-gc.service
++#+END_EXAMPLE
 +
-+- =single= :: Boot into rescue mode (a.k.a. single user mode). This will
-+  cause systemd to start nothing but the unit =rescue.target=, which
-+  runs =sulogin= to prompt for the root password and start a root login
-+  shell. Exiting the shell causes the system to continue with the normal
-+  boot process.
++You can tell NixOS in =configuration.nix= to run this unit automatically
++at certain points in time, for instance, every night at 03:15:
 +
-+- =systemd.log_level=debug systemd.log_target=console= :: Make systemd
-+  very verbose and send log messages to the console instead of the
-+  journal.
++#+BEGIN_EXAMPLE
++   = true;
++   = "03:15";
++#+END_EXAMPLE
 +
-+For more parameters recognised by systemd, see systemd 1.
++The commands above do not remove garbage collector roots, such as old
++system configurations. Thus they do not remove the ability to roll back
++to previous configurations. The following command deletes old roots,
++removing the ability to roll back to them:
 +
-+If no login prompts or X11 login screens appear (e.g. due to hanging
-+dependencies), you can press Alt+ArrowUp. If you're lucky, this will
-+start rescue mode (described above). (Also note that since most units
-+have a 90-second timeout before systemd gives up on them, the =agetty=
-+login prompts should appear eventually unless something is very wrong.)
-diff --git a/nixos/doc/manual/administration/boot-problems.xml b/nixos/doc/manual/administration/boot-problems.xml
++#+BEGIN_EXAMPLE
++  $ nix-collect-garbage -d
++#+END_EXAMPLE
++
++You can also do this for specific profiles, e.g.
++
++#+BEGIN_EXAMPLE
++  $ nix-env -p /nix/var/nix/profiles/per-user/eelco/profile --delete-generations old
++#+END_EXAMPLE
++
++Note that NixOS system configurations are stored in the profile
++=/nix/var/nix/profiles/system=.
++
++Another way to reclaim disk space (often as much as 40% of the size of
++the Nix store) is to run Nix's store optimiser, which seeks out
++identical files in the store and replaces them with hard links to a
++single copy.
++
++#+BEGIN_EXAMPLE
++  $ nix-store --optimise
++#+END_EXAMPLE
++
++Since this command needs to read the entire Nix store, it can take quite
++a while to finish.
++
++* NixOS Boot Entries
++  :PROPERTIES:
++  :CUSTOM_ID: sect-nixos-gc-boot-entries
++  :END:
++
++If your =/boot= partition runs out of space, after clearing old profiles
++you must rebuild your system with =nixos-rebuild= to update the =/boot=
++partition and clear space.
+diff --git a/nixos/doc/manual/administration/cleaning-store.xml b/nixos/doc/manual/administration/cleaning-store.xml
 deleted file mode 100644
-index de3d8ac21aeb..000000000000
---- a/nixos/doc/manual/administration/boot-problems.xml
+index 526803e429ba..000000000000
+--- a/nixos/doc/manual/administration/cleaning-store.xml
 +++ /dev/null
-@@ -1,90 +0,0 @@
--<section xmlns="http://docbook.org/ns/docbook"
+@@ -1,63 +0,0 @@
+-<chapter xmlns="http://docbook.org/ns/docbook"
 -        xmlns:xlink="http://www.w3.org/1999/xlink"
 -        xmlns:xi="http://www.w3.org/2001/XInclude"
 -        version="5.0"
--        xml:id="sec-boot-problems">
-- <title>Boot Problems</title>
--
+-        xml:id="sec-nix-gc">
+- <title>Cleaning the Nix Store</title>
 - <para>
--  If NixOS fails to boot, there are a number of kernel command line parameters
--  that may help you to identify or fix the issue. You can add these parameters
--  in the GRUB boot menu by pressing “e” to modify the selected boot entry
--  and editing the line starting with <literal>linux</literal>. The following
--  are some useful kernel command line parameters that are recognised by the
--  NixOS boot scripts or by systemd:
--  <variablelist>
--   <varlistentry>
--    <term>
--     <literal>boot.shell_on_fail</literal>
--    </term>
--    <listitem>
--     <para>
--      Start a root shell if something goes wrong in stage 1 of the boot process
--      (the initial ramdisk). This is disabled by default because there is no
--      authentication for the root shell.
--     </para>
--    </listitem>
--   </varlistentry>
--   <varlistentry>
--    <term>
--     <literal>boot.debug1</literal>
--    </term>
--    <listitem>
--     <para>
--      Start an interactive shell in stage 1 before anything useful has been
--      done. That is, no modules have been loaded and no file systems have been
--      mounted, except for <filename>/proc</filename> and
--      <filename>/sys</filename>.
--     </para>
--    </listitem>
--   </varlistentry>
--   <varlistentry>
--    <term>
--     <literal>boot.trace</literal>
--    </term>
--    <listitem>
--     <para>
--      Print every shell command executed by the stage 1 and 2 boot scripts.
--     </para>
--    </listitem>
--   </varlistentry>
--   <varlistentry>
--    <term>
--     <literal>single</literal>
--    </term>
--    <listitem>
--     <para>
--      Boot into rescue mode (a.k.a. single user mode). This will cause systemd
--      to start nothing but the unit <literal>rescue.target</literal>, which
--      runs <command>sulogin</command> to prompt for the root password and start
--      a root login shell. Exiting the shell causes the system to continue with
--      the normal boot process.
--     </para>
--    </listitem>
--   </varlistentry>
--   <varlistentry>
--    <term>
--     <literal>systemd.log_level=debug systemd.log_target=console</literal>
--    </term>
--    <listitem>
--     <para>
--      Make systemd very verbose and send log messages to the console instead of
--      the journal.
--     </para>
--    </listitem>
--   </varlistentry>
--  </variablelist>
--  For more parameters recognised by systemd, see <citerefentry>
--  <refentrytitle>systemd</refentrytitle>
--  <manvolnum>1</manvolnum></citerefentry>.
+-  Nix has a purely functional model, meaning that packages are never upgraded
+-  in place. Instead new versions of packages end up in a different location in
+-  the Nix store (<filename>/nix/store</filename>). You should periodically run
+-  Nix’s <emphasis>garbage collector</emphasis> to remove old, unreferenced
+-  packages. This is easy:
+-<screen>
+-<prompt>$ </prompt>nix-collect-garbage
+-</screen>
+-  Alternatively, you can use a systemd unit that does the same in the
+-  background:
+-<screen>
+-<prompt># </prompt>systemctl start nix-gc.service
+-</screen>
+-  You can tell NixOS in <filename>configuration.nix</filename> to run this unit
+-  automatically at certain points in time, for instance, every night at 03:15:
+-<programlisting>
+-<xref linkend="opt-nix.gc.automatic"/> = true;
+-<xref linkend="opt-nix.gc.dates"/> = "03:15";
+-</programlisting>
 - </para>
--
 - <para>
--  If no login prompts or X11 login screens appear (e.g. due to hanging
--  dependencies), you can press Alt+ArrowUp. If you’re lucky, this will start
--  rescue mode (described above). (Also note that since most units have a
--  90-second timeout before systemd gives up on them, the
--  <command>agetty</command> login prompts should appear eventually unless
--  something is very wrong.)
+-  The commands above do not remove garbage collector roots, such as old system
+-  configurations. Thus they do not remove the ability to roll back to previous
+-  configurations. The following command deletes old roots, removing the ability
+-  to roll back to them:
+-<screen>
+-<prompt>$ </prompt>nix-collect-garbage -d
+-</screen>
+-  You can also do this for specific profiles, e.g.
+-<screen>
+-<prompt>$ </prompt>nix-env -p /nix/var/nix/profiles/per-user/eelco/profile --delete-generations old
+-</screen>
+-  Note that NixOS system configurations are stored in the profile
+-  <filename>/nix/var/nix/profiles/system</filename>.
 - </para>
--</section>
+- <para>
+-  Another way to reclaim disk space (often as much as 40% of the size of the
+-  Nix store) is to run Nix’s store optimiser, which seeks out identical files
+-  in the store and replaces them with hard links to a single copy.
+-<screen>
+-<prompt>$ </prompt>nix-store --optimise
+-</screen>
+-  Since this command needs to read the entire Nix store, it can take quite a
+-  while to finish.
+- </para>
+- <section xml:id="sect-nixos-gc-boot-entries">
+-  <title>NixOS Boot Entries</title>
+-
+-  <para>
+-   If your <filename>/boot</filename> partition runs out of space, after
+-   clearing old profiles you must rebuild your system with
+-   <literal>nixos-rebuild</literal> to update the <filename>/boot</filename>
+-   partition and clear space.
+-  </para>
+- </section>
+-</chapter>
