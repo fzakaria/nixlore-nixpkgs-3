@@ -1,12 +1,12 @@
 From: "Galen Abell" <galen@galenabell.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/13] vimPlugins.kotlin-vim: init at 2019-05-26
-Date: Tue, 29 Oct 2019 11:46:27 +0000
-Message-ID: <72241.patch.4baecae894cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/13] vimPlugins.vim-salve: init at 2019-08-02
+Date: Tue, 29 Oct 2019 11:46:28 +0000
+Message-ID: <72241.patch.71f43046ed89@nixpkgs.nixlore.dev>
 In-Reply-To: <72241@nixpkgs.nixlore.dev>
 References: <72241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72241/commits/4baecae894cdd6bde59df31040b9cf5bd1b1bfc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72241/commits/71f43046ed89d6361deb76c5798438f0b2ab1e8c
 X-GitHub-Login: gjabell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,36 +18,36 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 12 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 8ac05b1dbcf8..304528665d46 100644
+index 304528665d46..4e3edf834330 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -1497,6 +1497,17 @@ let
+@@ -4678,6 +4678,17 @@ let
      };
    };
  
-+  kotlin-vim = buildVimPluginFrom2Nix {
-+    pname = "kotlin-vim";
-+    version = "2019-05-26";
++  vim-salve = buildVimPluginFrom2Nix {
++    pname = "vim-salve";
++    version = "2019-08-02";
 +    src = fetchFromGitHub {
-+      owner = "udalov";
-+      repo = "kotlin-vim";
-+      rev = "b9fa728701a0aa0b9a2ffe92f10880348fc27a8f";
-+      sha256 = "1yqzxabhpc4jbdlzhsysp0vi1ayqg0vnpysvx4ynd9961q2fk3sz";
++      owner = "tpope";
++      repo = "vim-salve";
++      rev = "7a3d9e7aa674bb72b46e75372320363b962f4457";
++      sha256 = "0793zirb9bi81rwmp6cls5c57yn8cv9qf265nyqc51j40hhw7kcw";
 +    };
 +  };
 +
-   lalrpop-vim = buildVimPluginFrom2Nix {
-     pname = "lalrpop-vim";
-     version = "2017-11-22";
+   vim-sayonara = buildVimPluginFrom2Nix {
+     pname = "vim-sayonara";
+     version = "2017-03-13";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index b647ca0c6b7d..331fb640b9d3 100644
+index 331fb640b9d3..20abe3c02766 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -449,6 +449,7 @@ tyru/caw.vim
- tyru/open-browser-github.vim
- tyru/open-browser.vim
- uarun/vim-protobuf
-+udalov/kotlin-vim
- ujihisa/neco-look
- valloric/youcompleteme
- vhda/verilog_systemverilog.vim
+@@ -431,6 +431,7 @@ tpope/vim-projectionist
+ tpope/vim-repeat
+ tpope/vim-rhubarb
+ tpope/vim-rsi
++tpope/vim-salve
+ tpope/vim-scriptease
+ tpope/vim-sensible
+ tpope/vim-sleuth
