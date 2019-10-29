@@ -1,170 +1,273 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] commonmark -> org
-Date: Tue, 29 Oct 2019 12:01:18 +0000
-Message-ID: <72244.patch.d3046b7e2ab8@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] commonmark -> org
+Date: Tue, 29 Oct 2019 12:01:19 +0000
+Message-ID: <72244.patch.8edcf1121f5e@nixpkgs.nixlore.dev>
 In-Reply-To: <72244@nixpkgs.nixlore.dev>
 References: <72244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/d3046b7e2ab87aa36d606fa0c5b4b572e56c6d0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/8edcf1121f5efa71ef7e40540a947b7f861e7a27
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../typesetting/tex/texlive/UPGRADING.md      | 68 ------------------
- .../typesetting/tex/texlive/UPGRADING.org     | 69 +++++++++++++++++++
- 2 files changed, 69 insertions(+), 68 deletions(-)
- delete mode 100644 pkgs/tools/typesetting/tex/texlive/UPGRADING.md
- create mode 100644 pkgs/tools/typesetting/tex/texlive/UPGRADING.org
+ README.md  | 111 ---------------------------------------------
+ README.org | 129 +++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 129 insertions(+), 111 deletions(-)
+ delete mode 100644 README.md
+ create mode 100644 README.org
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/UPGRADING.md b/pkgs/tools/typesetting/tex/texlive/UPGRADING.md
+diff --git a/README.md b/README.md
 deleted file mode 100644
-index 67ea7c4fe185..000000000000
---- a/pkgs/tools/typesetting/tex/texlive/UPGRADING.md
+index 15ef4048d900..000000000000
+--- a/README.md
 +++ /dev/null
-@@ -1,68 +0,0 @@
--# Notes on maintaining/upgrading
+@@ -1,111 +0,0 @@
+-<p align="center">
+-  <a href="https://nixos.org/nixos"><img src="https://nixos.org/logo/nixos-hires.png" width="500px" alt="NixOS logo" /></a>
+-</p>
 -
--## Upgrading texlive.bin
+-<p align="center">
+-  <a href="https://www.codetriage.com/nixos/nixpkgs"><img src="https://www.codetriage.com/nixos/nixpkgs/badges/users.svg" alt="Code Triagers badge" /></a>
+-  <a href="https://opencollective.com/nixos"><img src="https://opencollective.com/nixos/tiers/supporter/badge.svg?label=Supporter&color=brightgreen" alt="Open Collective supporters" /></a>
+-</p>
 -
--texlive contains a few binaries, defined in bin.nix and released once a year.
+-[Nixpkgs](https://github.com/nixos/nixpkgs) is a collection of over
+-40,000 software packages that can be installed with the
+-[Nix](https://nixos.org/nix/) package manager. It also implements
+-[NixOS](https://nixos.org/nixos/), a purely-functional Linux distribution.
 -
--In order to reduce closure size for users who just need a few of them, we split it into
--packages such as core, core-big, xvdi, etc. This requires making assumptions
--about dependencies between the projects that may change between releases; if
--you upgrade you may have to do some work here.
+-# Manuals
 -
+-* [NixOS Manual](https://nixos.org/nixos/manual) - how to install, configure, and maintain a purely-functional Linux distribution
+-* [Nixpkgs Manual](https://nixos.org/nixpkgs/manual/) - contributing to Nixpkgs and using programming-language-specific Nix expressions
+-* [Nix Package Manager Manual](https://nixos.org/nix/manual) - how to write Nix expresssions (programs), and how to use Nix command line tools
 -
--## Updating the package set
+-# Community
 -
--texlive contains several thousand packages from CTAN, defined in pkgs.nix.
+-* [Discourse Forum](https://discourse.nixos.org/)
+-* [IRC - #nixos on freenode.net](irc://irc.freenode.net/#nixos)
+-* [NixOS Weekly](https://weekly.nixos.org/)
+-* [Community-maintained wiki](https://nixos.wiki/)
 -
--The CTAN mirrors are not version-controlled and continuously moving,
--with more than 100 updates per month.
+-# Other Project Repositories
 -
--To create a consistent and reproducible package set in nixpkgs, we snapshot CTAN
--and generate nix expressions for all packages in texlive at that point.
+-The sources of all offical Nix-related projects are in the [NixOS
+-organization on GitHub](https://github.com/NixOS/). Here are some of
+-the main ones:
 -
--We mirror CTAN sources of this snapshot on community-operated servers and on IPFS.
+-* [Nix](https://github.com/NixOS/nix) - the purely functional package manager
+-* [NixOps](https://github.com/NixOS/nixops) - the tool to remotely deploy NixOS machines
+-* [Nix RFCs](https://github.com/NixOS/rfcs) - the formal process for making substantial changes to the community
+-* [NixOS homepage](https://github.com/NixOS/nixos-homepage) - the [NixOS.org](https://nixos.org) website
+-* [hydra](https://github.com/NixOS/hydra) - our continuous integration system
+-* [NixOS Artwork](https://github.com/NixOS/nixos-artwork) - NixOS artwork
 -
--To upgrade the package snapshot, follow this process:
+-# Continuous Integration and Distribution
 -
+-Nixpkgs and NixOS are built and tested by our continuous integration
+-system, [Hydra](https://hydra.nixos.org/).
 -
--### Snapshot sources and texlive package database
+-* [Continuous package builds for unstable/master](https://hydra.nixos.org/jobset/nixos/trunk-combined)
+-* [Continuous package builds for the NixOS 19.09 release](https://hydra.nixos.org/jobset/nixos/release-19.09)
+-* [Tests for unstable/master](https://hydra.nixos.org/job/nixos/trunk-combined/tested#tabs-constituents)
+-* [Tests for the NixOS 19.09 release](https://hydra.nixos.org/job/nixos/release-19.09/tested#tabs-constituents)
 -
--Mirror the current CTAN archive to our mirror(s) and IPFS (URLs in `default.nix`).
--See <https://tug.org/texlive/acquire-mirror.html> for instructions.
+-Artifacts successfully built with Hydra are published to cache at
+-https://cache.nixos.org/. When successful build and test criteria are
+-met, the Nixpkgs expressions are distributed via [Nix
+-channels](https://nixos.org/nix/manual/#sec-channels).
 -
+-# Contributing
 -
--### Upgrade package information from texlive package database
+-Nixpkgs is among the most active projects on GitHub. While thousands
+-of open issues and pull requests might seem a lot at first, it helps
+-consider it in the context of the scope of the project. Nixpkgs
+-describes how to build over 40,000 pieces of software and implements a
+-Linux distribution. The [GitHub Insights](https://github.com/NixOS/nixpkgs/pulse)
+-page gives a sense of the project activity.
 -
+-Community contributions are always welcome through GitHub Issues and
+-Pull Requests. When pull requests are made, our tooling automation bot,
+-[OfBorg](https://github.com/NixOS/ofborg) will perform various checks
+-to help ensure expression quality.
 -
--```
--$ curl http://mirror.ctan.org/tex-archive/systems/texlive/tlnet/tlpkg/texlive.tlpdb.xz \
--           | xzcat | uniq -u | sed -rn -f ./tl2nix.sed > ./pkgs.nix
--```
+-The *Nixpkgs maintainers* are people who have assigned themselves to
+-maintain specific individual packages. We encourage people who care
+-about a package to assign themselves as a maintainer. When a pull
+-request is made against a package, OfBorg will notify the appropriate
+-maintainer(s). The *Nixpkgs committers* are people who have been given
+-permission to merge.
 -
--This will download a current snapshot of the CTAN package database `texlive.tlpdb.xz`
--and regenerate all of the sha512 hashes for the current upstream distribution in `pkgs.nix`.
+-Most contributions are based on and merged into these branches:
 -
+-* `master` is the main branch where all small contributions go
+-* `staging` is branched from master, changes that have a big impact on
+-  Hydra builds go to this branch
+-* `staging-next` is branched from staging and only fixes to stabilize
+-  and security fixes with a big impact on Hydra builds should be
+-  contributed to this branch. This branch is merged into master when
+-  deemed of sufficiently high quality
 -
--### Build packages locally and generate fix hashes
+-For more information about contributing to the project, please visit
+-the [contributing page](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 -
--To save disk space and prevent unnecessary rebuilds, texlive packages are built
--as fixed-output derivations whose hashes are contained in `fixedHashes.nix`.
+-# Donations
 -
--Updating the list of fixed hashes requires a local build of *all* packages,
--which is a resource-intensive process:
+-The infrastructure for NixOS and related projects is maintained by a
+-nonprofit organization, the [NixOS
+-Foundation](https://nixos.org/nixos/foundation.html). To ensure the
+-continuity and expansion of the NixOS infrastructure, we are looking
+-for donations to our organization.
 -
+-You can donate to the NixOS foundation by using Open Collective:
 -
--```
--# move fixedHashes away, otherwise build will fail on updated packages
--$ mv fixedHashes.nix fixedHashes-old.nix
--# start with empty fixedHashes
--$ echo '{}' > fixedHashes.nix
--$ nix-build ../../../../.. -Q --no-out-link -A texlive.scheme-full.pkgs | ./fixHashes.sh > ./fixedHashes-new.nix
--# The script wrongly includes the nix store path to `biber`, which is a separate nixpkgs package
--$ grep -v -F '/nix/store/' fixedHashes-new.nix > fixedHashes.nix 
--```
+-<a href="https://opencollective.com/nixos#support"><img src="https://opencollective.com/nixos/tiers/supporter.svg?width=890" /></a>
 -
--### Commit changes
+-# License
 -
--Commit the updated `pkgs.nix` and `fixedHashes.nix` to the repository.
+-Nixpkgs is licensed under the [MIT License](COPYING).
 -
-diff --git a/pkgs/tools/typesetting/tex/texlive/UPGRADING.org b/pkgs/tools/typesetting/tex/texlive/UPGRADING.org
+-Note: MIT license does not apply to the packages built by Nixpkgs,
+-merely to the files in this repository (the Nix expressions, build
+-scripts, NixOS modules, etc.). It also might not apply to patches
+-included in Nixpkgs, which may be derivative works of the packages to
+-which they apply. The aforementioned artifacts are all covered by the
+-licenses of the respective packages.
+diff --git a/README.org b/README.org
 new file mode 100644
-index 000000000000..1935a60eb64f
+index 000000000000..20d28098ff66
 --- /dev/null
-+++ b/pkgs/tools/typesetting/tex/texlive/UPGRADING.org
-@@ -0,0 +1,69 @@
-+* Notes on maintaining/upgrading
++++ b/README.org
+@@ -0,0 +1,129 @@
++#+BEGIN_HTML
++  <p align="center">
++    <a href="https://nixos.org/nixos"><img src="https://nixos.org/logo/nixos-hires.png" width="500px" alt="NixOS logo" /></a>
++  </p>
++#+END_HTML
 +
-+** Upgrading texlive.bin
++#+BEGIN_HTML
++  <p align="center">
++    <a href="https://www.codetriage.com/nixos/nixpkgs"><img src="https://www.codetriage.com/nixos/nixpkgs/badges/users.svg" alt="Code Triagers badge" /></a>
++    <a href="https://opencollective.com/nixos"><img src="https://opencollective.com/nixos/tiers/supporter/badge.svg?label=Supporter&color=brightgreen" alt="Open Collective supporters" /></a>
++  </p>
++#+END_HTML
 +
-+texlive contains a few binaries, defined in bin.nix and released once a
-+year.
++[[https://github.com/nixos/nixpkgs][Nixpkgs]] is a collection of over
++40,000 software packages that can be installed with the
++[[https://nixos.org/nix/][Nix]] package manager. It also implements
++[[https://nixos.org/nixos/][NixOS]], a purely-functional Linux
++distribution.
 +
-+In order to reduce closure size for users who just need a few of them,
-+we split it into packages such as core, core-big, xvdi, etc. This
-+requires making assumptions about dependencies between the projects that
-+may change between releases; if you upgrade you may have to do some work
-+here.
++* Manuals
 +
-+** Updating the package set
++- [[https://nixos.org/nixos/manual][NixOS Manual]] - how to install,
++  configure, and maintain a purely-functional Linux distribution
++- [[https://nixos.org/nixpkgs/manual/][Nixpkgs Manual]] - contributing
++  to Nixpkgs and using programming-language-specific Nix expressions
++- [[https://nixos.org/nix/manual][Nix Package Manager Manual]] - how to
++  write Nix expresssions (programs), and how to use Nix command line
++  tools
 +
-+texlive contains several thousand packages from CTAN, defined in
-+pkgs.nix.
++* Community
 +
-+The CTAN mirrors are not version-controlled and continuously moving,
-+with more than 100 updates per month.
++- [[https://discourse.nixos.org/][Discourse Forum]]
++- [[irc://irc.freenode.net/#nixos][IRC - #nixos on freenode.net]]
++- [[https://weekly.nixos.org/][NixOS Weekly]]
++- [[https://nixos.wiki/][Community-maintained wiki]]
 +
-+To create a consistent and reproducible package set in nixpkgs, we
-+snapshot CTAN and generate nix expressions for all packages in texlive
-+at that point.
++* Other Project Repositories
 +
-+We mirror CTAN sources of this snapshot on community-operated servers
-+and on IPFS.
++The sources of all offical Nix-related projects are in the
++[[https://github.com/NixOS/][NixOS organization on GitHub]]. Here are
++some of the main ones:
 +
-+To upgrade the package snapshot, follow this process:
++- [[https://github.com/NixOS/nix][Nix]] - the purely functional package
++  manager
++- [[https://github.com/NixOS/nixops][NixOps]] - the tool to remotely
++  deploy NixOS machines
++- [[https://github.com/NixOS/rfcs][Nix RFCs]] - the formal process for
++  making substantial changes to the community
++- [[https://github.com/NixOS/nixos-homepage][NixOS homepage]] - the
++  [[https://nixos.org][NixOS.org]] website
++- [[https://github.com/NixOS/hydra][hydra]] - our continuous integration
++  system
++- [[https://github.com/NixOS/nixos-artwork][NixOS Artwork]] - NixOS
++  artwork
 +
-+*** Snapshot sources and texlive package database
++* Continuous Integration and Distribution
 +
-+Mirror the current CTAN archive to our mirror(s) and IPFS (URLs in
-+=default.nix=). See [[https://tug.org/texlive/acquire-mirror.html]] for
-+instructions.
++Nixpkgs and NixOS are built and tested by our continuous integration
++system, [[https://hydra.nixos.org/][Hydra]].
 +
-+*** Upgrade package information from texlive package database
++- [[https://hydra.nixos.org/jobset/nixos/trunk-combined][Continuous
++  package builds for unstable/master]]
++- [[https://hydra.nixos.org/jobset/nixos/release-19.09][Continuous
++  package builds for the NixOS 19.09 release]]
++- [[https://hydra.nixos.org/job/nixos/trunk-combined/tested#tabs-constituents][Tests
++  for unstable/master]]
++- [[https://hydra.nixos.org/job/nixos/release-19.09/tested#tabs-constituents][Tests
++  for the NixOS 19.09 release]]
 +
-+#+BEGIN_EXAMPLE
-+  $ curl http://mirror.ctan.org/tex-archive/systems/texlive/tlnet/tlpkg/texlive.tlpdb.xz \
-+             | xzcat | uniq -u | sed -rn -f ./tl2nix.sed > ./pkgs.nix
-+#+END_EXAMPLE
++Artifacts successfully built with Hydra are published to cache at
++https://cache.nixos.org/. When successful build and test criteria are
++met, the Nixpkgs expressions are distributed via
++[[https://nixos.org/nix/manual/#sec-channels][Nix channels]].
 +
-+This will download a current snapshot of the CTAN package database
-+=texlive.tlpdb.xz= and regenerate all of the sha512 hashes for the
-+current upstream distribution in =pkgs.nix=.
++* Contributing
 +
-+*** Build packages locally and generate fix hashes
++Nixpkgs is among the most active projects on GitHub. While thousands of
++open issues and pull requests might seem a lot at first, it helps
++consider it in the context of the scope of the project. Nixpkgs
++describes how to build over 40,000 pieces of software and implements a
++Linux distribution. The [[https://github.com/NixOS/nixpkgs/pulse][GitHub
++Insights]] page gives a sense of the project activity.
 +
-+To save disk space and prevent unnecessary rebuilds, texlive packages
-+are built as fixed-output derivations whose hashes are contained in
-+=fixedHashes.nix=.
++Community contributions are always welcome through GitHub Issues and
++Pull Requests. When pull requests are made, our tooling automation bot,
++[[https://github.com/NixOS/ofborg][OfBorg]] will perform various checks
++to help ensure expression quality.
 +
-+Updating the list of fixed hashes requires a local build of /all/
-+packages, which is a resource-intensive process:
++The /Nixpkgs maintainers/ are people who have assigned themselves to
++maintain specific individual packages. We encourage people who care
++about a package to assign themselves as a maintainer. When a pull
++request is made against a package, OfBorg will notify the appropriate
++maintainer(s). The /Nixpkgs committers/ are people who have been given
++permission to merge.
 +
-+#+BEGIN_EXAMPLE
-+  # move fixedHashes away, otherwise build will fail on updated packages
-+  $ mv fixedHashes.nix fixedHashes-old.nix
-+  # start with empty fixedHashes
-+  $ echo '{}' > fixedHashes.nix
-+  $ nix-build ../../../../.. -Q --no-out-link -A texlive.scheme-full.pkgs | ./fixHashes.sh > ./fixedHashes-new.nix
-+  # The script wrongly includes the nix store path to `biber`, which is a separate nixpkgs package
-+  $ grep -v -F '/nix/store/' fixedHashes-new.nix > fixedHashes.nix 
-+#+END_EXAMPLE
++Most contributions are based on and merged into these branches:
 +
-+*** Commit changes
++- =master= is the main branch where all small contributions go
++- =staging= is branched from master, changes that have a big impact on
++  Hydra builds go to this branch
++- =staging-next= is branched from staging and only fixes to stabilize
++  and security fixes with a big impact on Hydra builds should be
++  contributed to this branch. This branch is merged into master when
++  deemed of sufficiently high quality
 +
-+Commit the updated =pkgs.nix= and =fixedHashes.nix= to the repository.
++For more information about contributing to the project, please visit the
++[[https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md][contributing
++page]].
++
++* Donations
++
++The infrastructure for NixOS and related projects is maintained by a
++nonprofit organization, the
++[[https://nixos.org/nixos/foundation.html][NixOS Foundation]]. To ensure
++the continuity and expansion of the NixOS infrastructure, we are looking
++for donations to our organization.
++
++You can donate to the NixOS foundation by using Open Collective:
++
++* License
++
++Nixpkgs is licensed under the [[file:COPYING][MIT License]].
++
++Note: MIT license does not apply to the packages built by Nixpkgs,
++merely to the files in this repository (the Nix expressions, build
++scripts, NixOS modules, etc.). It also might not apply to patches
++included in Nixpkgs, which may be derivative works of the packages to
++which they apply. The aforementioned artifacts are all covered by the
++licenses of the respective packages.
