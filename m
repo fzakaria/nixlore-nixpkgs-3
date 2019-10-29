@@ -1,54 +1,53 @@
 From: "Galen Abell" <galen@galenabell.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/13] vimPlugins.vim-sexp-mappings-for-regular-people:
-Date: Tue, 29 Oct 2019 11:46:33 +0000
-Message-ID: <72241.patch.38098233dca7@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] vimPlugins.VimOrganizer: init at 2014-04-10
+Date: Tue, 29 Oct 2019 11:46:34 +0000
+Message-ID: <72241.patch.41b935e49802@nixpkgs.nixlore.dev>
 In-Reply-To: <72241@nixpkgs.nixlore.dev>
 References: <72241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72241/commits/38098233dca72af02fba833033ef46f86c1cbc90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72241/commits/41b935e4980298707a25eb218783780a3be3c501
 X-GitHub-Login: gjabell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-init at 2014-11-04
 ---
  pkgs/misc/vim-plugins/generated.nix    | 11 +++++++++++
  pkgs/misc/vim-plugins/vim-plugin-names |  1 +
  2 files changed, 12 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 6491282dd7c3..6dba76f858a3 100644
+index 6dba76f858a3..7cdc8767d83b 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -4788,6 +4788,17 @@ let
+@@ -5382,6 +5382,17 @@ let
      };
    };
  
-+  vim-sexp-mappings-for-regular-people = buildVimPluginFrom2Nix {
-+    pname = "vim-sexp-mappings-for-regular-people";
-+    version = "2014-11-04";
++  VimOrganizer = buildVimPluginFrom2Nix {
++    pname = "VimOrganizer";
++    version = "2014-04-10";
 +    src = fetchFromGitHub {
-+      owner = "tpope";
-+      repo = "vim-sexp-mappings-for-regular-people";
-+      rev = "f5b66e73c81a3b4c0c8f5a8141fb09a5a213f711";
-+      sha256 = "1kf3bkv9wppxgifybd972avdd2563ra2387n7qc6q72b2r9mx5aa";
++      owner = "hsitz";
++      repo = "VimOrganizer";
++      rev = "cab0baf635eb9470e62d57d42f2d470180b06c8d";
++      sha256 = "0qncr00xn7lj1i469fzjaaghhqrlyg5s2wj4v6625dhg98y0irix";
 +    };
 +  };
 +
-   vim-signature = buildVimPluginFrom2Nix {
-     pname = "vim-signature";
-     version = "2018-07-06";
+   vimoutliner = buildVimPluginFrom2Nix {
+     pname = "vimoutliner";
+     version = "2018-07-04";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index b47c72c1769d..b8112e62100e 100644
+index b8112e62100e..650c5e7454fd 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -437,6 +437,7 @@ tpope/vim-rsi
- tpope/vim-salve
- tpope/vim-scriptease
- tpope/vim-sensible
-+tpope/vim-sexp-mappings-for-regular-people
- tpope/vim-sleuth
- tpope/vim-speeddating
- tpope/vim-surround
+@@ -120,6 +120,7 @@ HerringtonDarkholme/yats.vim
+ honza/vim-snippets
+ hotwatermorning/auto-git-diff
+ hsanson/vim-android
++hsitz/VimOrganizer
+ ianks/vim-tsx
+ icymind/NeoSolarized
+ idris-hackers/idris-vim
