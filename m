@@ -1,27 +1,35 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Fancontrol: add test etc from #70933
-Date: Tue, 29 Oct 2019 08:44:57 +0000
-Message-ID: <72065.rc339947902@nixpkgs.nixlore.dev>
-In-Reply-To: <72065.rc339922578@nixpkgs.nixlore.dev>
-References: <72065@nixpkgs.nixlore.dev> <72065.rc339922578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kmymoney: fix build
+Date: Tue, 29 Oct 2019 08:45:10 +0000
+Message-ID: <72221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72065#discussion_r339947902
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72221
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/fancontrol.nix b/nixos/modules/services/hardware/fancontrol.nix
-> @@ -4,42 +4,41 @@ with lib;
-> [...]
->    };
-> 
-> -
->    config = mkIf cfg.enable {
->      systemd.services.fancontrol = {
-> -      description = "Fan speed control from lm_sensors";
-> +      unitConfig.Documentation = "man:fancontrol(8)";
-> +      description = "software fan control";
+###### Motivation for this change
 
-as it is, systemd will report `systemd[1]: Started software fan control.`
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72221
+base-commit: 00084002220962757e4481c29955eb3e1eacad23
