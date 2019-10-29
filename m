@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conmon: 2.0.0 -> 2.0.2
-Date: Tue, 29 Oct 2019 12:43:06 +0000
-Message-ID: <72227.merged.1572352986@nixpkgs.nixlore.dev>
-In-Reply-To: <72227@nixpkgs.nixlore.dev>
-References: <72227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.coq-extensible-records: support for coq 8.9 and 8.10
+Date: Tue, 29 Oct 2019 12:44:53 +0000
+Message-ID: <72194.c547401443@nixpkgs.nixlore.dev>
+In-Reply-To: <72194@nixpkgs.nixlore.dev>
+References: <72194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72227
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72194#issuecomment-547401443
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 702c7452414f55485eda1ec53dfee589aa460650.
+Thanks.
+
+Maybe you would like to contribute to the maintenance of this library as part of the [Coq community](https://github.com/coq-community/manifesto) effort.
