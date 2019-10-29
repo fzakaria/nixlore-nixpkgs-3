@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Ptival" <Ptival@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cherrytree is broken
-Date: Tue, 29 Oct 2019 16:41:22 +0000
-Message-ID: <72218.c547517194@nixpkgs.nixlore.dev>
-In-Reply-To: <72218@nixpkgs.nixlore.dev>
-References: <72218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.coq-extensible-records: support for coq 8.9 and 8.10
+Date: Tue, 29 Oct 2019 16:43:43 +0000
+Message-ID: <72194.c547518318@nixpkgs.nixlore.dev>
+In-Reply-To: <72194@nixpkgs.nixlore.dev>
+References: <72194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72218#issuecomment-547517194
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72194#issuecomment-547518318
+X-GitHub-Login: Ptival
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed in https://github.com/NixOS/nixpkgs/pull/72261
+Ah, good to know, thanks!
