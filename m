@@ -1,38 +1,53 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.worldengine: disable python2 tests
-Date: Tue, 29 Oct 2019 08:57:17 +0000
-Message-ID: <72225.patch.e90049b5c4e2@nixpkgs.nixlore.dev>
-In-Reply-To: <72225@nixpkgs.nixlore.dev>
-References: <72225@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.snuggs: 1.4.3 -> 1.4.7
+Date: Tue, 29 Oct 2019 08:58:21 +0000
+Message-ID: <72226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72225/commits/e90049b5c4e2113c6d0d954cfb124d02fe6c23b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72226
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/worldengine/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
+noticed it was broken while reviewing another package
+```
+builder for '/nix/store/6pbqqq6bl1s91kf4yhdnn5q02zaafl4k-python3.7-snuggs-1.4.3.drv' failed with exit code 1; last 10 log lines:
+          assert excinfo.value.offset == 3
+          exception_options = ['expected a function or operator',
+                               'Expected {Forward: ... | Forward: ...}']
+  >       assert str(excinfo.value) in exception_options
+  E       assert 'Expected {Forward: Group:({{{{Suppress:("(") map | partial} {{{"nil" | : ...} | * | + | / | - | & | | | <= | < | == |... starting with \' ending with \' | quoted string, starting with " ending with "}}]...} Suppress:(")")})}, found \'b\' ' in ['expected a function or operator', 'Expected {Forward: ... | Forward: ...}']
+  E        +  where 'Expected {Forward: Group:({{{{Suppress:("(") map | partial} {{{"nil" | : ...} | * | + | / | - | & | | | <= | < | == |... starting with \' ending with \' | quoted string, starting with " ending with "}}]...} Suppress:(")")})}, found \'b\' ' = str(ExpressionError('Expected {Forward: Group:({{{{Suppress:("(") map | partial} {{{"nil" | : ...} | * | + | / | - | & | |...starting with \' ending with \' | quoted string, starting with " ending with "}}]...} Suppress:(")")})}, found \'b\' '))
+  E        +    where ExpressionError('Expected {Forward: Group:({{{{Suppress:("(") map | partial} {{{"nil" | : ...} | * | + | / | - | & | |...starting with \' ending with \' | quoted string, starting with " ending with "}}]...} Suppress:(")")})}, found \'b\' ') = <ExceptionInfo ExpressionError tblen=3>.value
 
-diff --git a/pkgs/development/python-modules/worldengine/default.nix b/pkgs/development/python-modules/worldengine/default.nix
-index 103e2fc8defd..81c09bf74253 100644
---- a/pkgs/development/python-modules/worldengine/default.nix
-+++ b/pkgs/development/python-modules/worldengine/default.nix
-@@ -1,6 +1,7 @@
- { stdenv
- , buildPythonPackage
- , pythonOlder
-+, isPy27
- , fetchFromGitHub
- , nose
- , noise
-@@ -48,6 +49,7 @@ buildPythonPackage rec {
- 
-   # with python<3.5, unittest fails to discover tests because of their filenames
-   # so nose is used instead.
-+  doCheck = !isPy27; # google namespace clash
-   checkInputs = stdenv.lib.optional (pythonOlder "3.5") [ nose ];
-   postCheck = stdenv.lib.optionalString (pythonOlder "3.5") ''
-     nosetests tests
+  test_snuggs.py:220: AssertionError
+```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+```
+[6 built, 1 copied (33.3 MiB), 7.2 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/72226
+6 package were build:
+python27Packages.rasterio python27Packages.snuggs python37Packages.rasterio python37Packages.snuggs python38Packages.rasterio python38Packages.snuggs
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72226
+base-commit: 00084002220962757e4481c29955eb3e1eacad23
