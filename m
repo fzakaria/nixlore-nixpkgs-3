@@ -1,15 +1,27 @@
-From: "d4g" <d4g@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cherrytree is broken
-Date: Tue, 29 Oct 2019 07:42:54 +0000
-Message-ID: <72218.c547295540@nixpkgs.nixlore.dev>
-In-Reply-To: <72218@nixpkgs.nixlore.dev>
-References: <72218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ocamlPackages.ocamlearlybird: init at 0.1.5; ocamlPackages.angstrom: 0.10.0 -> 0.12.1
+Date: Tue, 29 Oct 2019 07:43:47 +0000
+Message-ID: <72171.rc339926685@nixpkgs.nixlore.dev>
+In-Reply-To: <72171.rc339919711@nixpkgs.nixlore.dev>
+References: <72171@nixpkgs.nixlore.dev> <72171.rc339919711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72218#issuecomment-547295540
-X-GitHub-Login: d4g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72171#discussion_r339926685
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndersonTorres
+> diff --git a/pkgs/development/ocaml-modules/ocamlearlybird/default.nix b/pkgs/development/ocaml-modules/ocamlearlybird/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +
+> +buildDunePackage rec {
+> +  pname = "earlybird";
+> +  version = "0.1.5";
+> +
+> +  minimumOCamlVersion = "4.04";
+> +
+> +  src = fetchFromGitHub {
+
+When using the released source archive, `ocamlearlybird --version` returns “0.1.5” rather than “%%VERSION%%”.
