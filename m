@@ -1,650 +1,476 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] docbook -> org
-Date: Tue, 29 Oct 2019 12:02:17 +0000
-Message-ID: <72244.patch.fc09099940a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] docbook -> org
+Date: Tue, 29 Oct 2019 12:02:18 +0000
+Message-ID: <72244.patch.27e43f736f02@nixpkgs.nixlore.dev>
 In-Reply-To: <72244@nixpkgs.nixlore.dev>
 References: <72244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/fc09099940a97ce8a90516e42527f524e5e6060e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/27e43f736f022d3c1b769e6fddbb13223d3370fb
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/stdenv/meta.org | 267 +++++++++++++++++++++++++++++++++
- doc/stdenv/meta.xml | 350 --------------------------------------------
- 2 files changed, 267 insertions(+), 350 deletions(-)
- create mode 100644 doc/stdenv/meta.org
- delete mode 100644 doc/stdenv/meta.xml
+ doc/stdenv/multiple-output.org | 211 ++++++++++++++++++++++++++++++
+ doc/stdenv/multiple-output.xml | 232 ---------------------------------
+ 2 files changed, 211 insertions(+), 232 deletions(-)
+ create mode 100644 doc/stdenv/multiple-output.org
+ delete mode 100644 doc/stdenv/multiple-output.xml
 
-diff --git a/doc/stdenv/meta.org b/doc/stdenv/meta.org
+diff --git a/doc/stdenv/multiple-output.org b/doc/stdenv/multiple-output.org
 new file mode 100644
-index 000000000000..7a0afc135da7
+index 000000000000..8cdb5e663e39
 --- /dev/null
-+++ b/doc/stdenv/meta.org
-@@ -0,0 +1,267 @@
-+* Meta-attributes
++++ b/doc/stdenv/multiple-output.org
+@@ -0,0 +1,211 @@
++* Multiple-output packages
 +  :PROPERTIES:
-+  :CUSTOM_ID: chap-meta
++  :CUSTOM_ID: chap-multiple-output
 +  :END:
 +
-+Nix packages can declare /meta-attributes/ that contain information
-+about a package such as a description, its homepage, its license, and so
-+on. For instance, the GNU Hello package has a =meta= declaration like
-+this:
-+
-+#+BEGIN_EXAMPLE
-+  meta = with stdenv.lib; {
-+    description = "A program that produces a familiar, friendly greeting";
-+    longDescription = ''
-+      GNU Hello is a program that prints "Hello, world!" when you run it.
-+      It is fully customizable.
-+    '';
-+    homepage = https://www.gnu.org/software/hello/manual/;
-+    license = licenses.gpl3Plus;
-+    maintainers = [ maintainers.eelco ];
-+    platforms = platforms.all;
-+  };
-+#+END_EXAMPLE
-+
-+Meta-attributes are not passed to the builder of the package. Thus, a
-+change to a meta-attribute doesn't trigger a recompilation of the
-+package. The value of a meta-attribute must be a string.
-+
-+The meta-attributes of a package can be queried from the command-line
-+using =nix-env=:
-+
-+#+BEGIN_EXAMPLE
-+  $ nix-env -qa hello --json
-+  {
-+      "hello": {
-+          "meta": {
-+              "description": "A program that produces a familiar, friendly greeting",
-+              "homepage": "https://www.gnu.org/software/hello/manual/",
-+              "license": {
-+                  "fullName": "GNU General Public License version 3 or later",
-+                  "shortName": "GPLv3+",
-+                  "url": "http://www.fsf.org/licensing/licenses/gpl.html"
-+              },
-+              "longDescription": "GNU Hello is a program that prints \"Hello, world!\" when you run it.\nIt is fully customizable.\n",
-+              "maintainers": [
-+                  "Ludovic Court\u00e8s <ludo@gnu.org>"
-+              ],
-+              "platforms": [
-+                  "i686-linux",
-+                  "x86_64-linux",
-+                  "armv5tel-linux",
-+                  "armv7l-linux",
-+                  "mips32-linux",
-+                  "x86_64-darwin",
-+                  "i686-cygwin",
-+                  "i686-freebsd",
-+                  "x86_64-freebsd",
-+                  "i686-openbsd",
-+                  "x86_64-openbsd"
-+              ],
-+              "position": "/home/user/dev/nixpkgs/pkgs/applications/misc/hello/default.nix:14"
-+          },
-+          "name": "hello-2.9",
-+          "system": "x86_64-linux"
-+      }
-+  }
-+
-+#+END_EXAMPLE
-+
-+=nix-env= knows about the =description= field specifically:
-+
-+#+BEGIN_EXAMPLE
-+  $ nix-env -qa hello --description
-+  hello-2.3  A program that produces a familiar, friendly greeting
-+#+END_EXAMPLE
-+
-+* Standard meta-attributes
++* Introduction
 +  :PROPERTIES:
-+  :CUSTOM_ID: sec-standard-meta-attributes
++  :CUSTOM_ID: sec-multiple-outputs-introduction
 +  :END:
 +
-+It is expected that each meta-attribute is one of the following:
++The Nix language allows a derivation to produce multiple outputs, which
++is similar to what is utilized by other Linux distribution packaging
++systems. The outputs reside in separate Nix store paths, so they can be
++mostly handled independently of each other, including passing to build
++inputs, garbage collection or binary substitution. The exception is that
++building from source always produces all the outputs.
 +
-+- =description= :: A short (one-line) description of the package. This
-+  is shown by =nix-env -q --description= and also on the Nixpkgs release
-+  pages.
++The main motivation is to save disk space by reducing runtime closure
++sizes; consequently also sizes of substituted binaries get reduced.
++Splitting can be used to have more granular runtime dependencies, for
++example the typical reduction is to split away development-only files,
++as those are typically not needed during runtime. As a result, closure
++sizes of many packages can get reduced to a half or even much less.
 +
-+  Don't include a period at the end. Don't include newline characters.
-+  Capitalise the first character. For brevity, don't repeat the name of
-+  package --- just describe what it does.
++#+BEGIN_QUOTE
++  *Note*
 +
-+  Wrong: ="libpng is a library that allows you to decode PNG images."=
++  The reduction effects could be instead achieved by building the parts
++  in completely separate derivations. That would often additionally
++  reduce build-time closures, but it tends to be much harder to write
++  such derivations, as build systems typically assume all parts are
++  being built at once. This compromise approach of single source package
++  producing multiple binary packages is also utilized often by rpm and
++  deb.
++#+END_QUOTE
 +
-+  Right: ="A library for decoding PNG images"=
++* Installing a split package
++  :PROPERTIES:
++  :CUSTOM_ID: sec-multiple-outputs-installing
++  :END:
 +
-+- =longDescription= :: An arbitrarily long description of the package.
++When installing a package via =systemPackages= or =nix-env= you have
++several options:
 +
-+- =branch= :: Release branch. Used to specify that a package is not
-+  going to receive updates that are not in this branch; for example,
-+  Linux kernel 3.0 is supposed to be updated to 3.0.X, not 3.1.
++- You can install particular outputs explicitly, as each is available in
++  the Nix language as an attribute of the package. The =outputs=
++  attribute contains a list of output names.
 +
-+- =homepage= :: The package's homepage. Example:
-+  =https://www.gnu.org/software/hello/manual/=
++- You can let it use the default outputs. These are handled by
++  =meta.outputsToInstall= attribute that contains a list of output
++  names.
 +
-+- =downloadPage= :: The page where a link to the current version can be
-+  found. Example: =https://ftp.gnu.org/gnu/hello/=
++  TODO: more about tweaking the attribute, etc.
 +
-+- =changelog= :: A link or a list of links to the location of Changelog
-+  for a package. A link may use expansion to refer to the correct
-+  changelog version. Example:
-+  ="https://git.savannah.gnu.org/cgit/hello.git/plain/NEWS?h=v${version}"=
-+
-+- =license= :: The license, or licenses, for the package. One from the
-+  attribute set defined in
-+  [[https://github.com/NixOS/nixpkgs/blob/master/lib/licenses.nix][=nixpkgs/lib/licenses.nix=]].
-+  At this moment using both a list of licenses and a single license is
-+  valid. If the license field is in the form of a list representation,
-+  then it means that parts of the package are licensed differently. Each
-+  license should preferably be referenced by their attribute. The
-+  non-list attribute value can also be a space delimited string
-+  representation of the contained attribute shortNames or spdxIds. The
-+  following are all valid examples:
-+
-+  - Single license referenced by attribute (preferred)
-+    =stdenv.lib.licenses.gpl3=.
-+
-+  - Single license referenced by its attribute shortName (frowned upon)
-+    ="gpl3"=.
-+
-+  - Single license referenced by its attribute spdxId (frowned upon)
-+    ="GPL-3.0"=.
-+
-+  - Multiple licenses referenced by attribute (preferred)
-+    =with stdenv.lib.licenses; [ asl20 free ofl ]=.
-+
-+  - Multiple licenses referenced as a space delimited string of
-+    attribute shortNames (frowned upon) ="asl20 free ofl"=.
-+
-+  For details, see [[#sec-meta-license][Licenses]].
-+
-+- =maintainers= :: A list of names and e-mail addresses of the
-+  maintainers of this Nix expression. If you would like to be a
-+  maintainer of a package, you may want to add yourself to
-+  [[https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix][=nixpkgs/maintainers/maintainer-list.nix=]]
-+  and write something like
-+  =[ stdenv.lib.maintainers.alice stdenv.lib.maintainers.bob ]=.
-+
-+- =priority= :: The /priority/ of the package, used by =nix-env= to
-+  resolve file name conflicts between packages. See the Nix manual page
-+  for =nix-env= for details. Example: ="10"= (a low-priority package).
-+
-+- =platforms= :: The list of Nix platform types on which the package is
-+  supported. Hydra builds packages according to the platform specified.
-+  If no platform is specified, the package does not have prebuilt
-+  binaries. An example is:
-+
-+  #+BEGIN_EXAMPLE
-+    meta.platforms = stdenv.lib.platforms.linux;
-+  #+END_EXAMPLE
-+
-+  Attribute Set =stdenv.lib.platforms= defines
-+  [[https://github.com/NixOS/nixpkgs/blob/master/lib/systems/doubles.nix][various
-+  common lists]] of platforms types.
-+
-+- =tests= :: 
++- NixOS provides configuration option
++  =environment.extraOutputsToInstall= that allows adding extra outputs
++  of =environment.systemPackages= atop the default ones. It's mainly
++  meant for documentation and debug symbols, and it's also modified by
++  specific options.
 +
 +  #+BEGIN_QUOTE
-+    *Warning*
++    *Note*
 +
-+    This attribute is special in that it is not actually under the
-+    =meta= attribute set but rather under the =passthru= attribute set.
-+    This is due to how =meta= attributes work, and the fact that they
-+    are supposed to contain only metadata, not derivations.
++    At this moment there is no similar configurability for packages
++    installed by =nix-env=. You can still use approach from
++    [[#sec-modify-via-packageOverrides][???]] to override
++    =meta.outputsToInstall= attributes, but that's a rather inconvenient
++    way.
 +  #+END_QUOTE
 +
-+  An attribute set with as values tests. A test is a derivation, which
-+  builds successfully when the test passes, and fails to build
-+  otherwise. A derivation that is a test needs to have =meta.timeout=
-+  defined.
-+
-+  The NixOS tests are available as =nixosTests= in parameters of
-+  derivations. For instance, the OpenSMTPD derivation includes lines
-+  similar to:
-+
-+  #+BEGIN_EXAMPLE
-+    { /* ... */, nixosTests }:
-+    {
-+      # ...
-+      passthru.tests = {
-+        basic-functionality-and-dovecot-integration = nixosTests.opensmtpd;
-+      };
-+    }
-+  #+END_EXAMPLE
-+
-+- =timeout= :: A timeout (in seconds) for building the derivation. If
-+  the derivation takes longer than this time to build, it can fail due
-+  to breaking the timeout. However, all computers do not have the same
-+  computing power, hence some builders may decide to apply a
-+  multiplicative factor to this value. When filling this value in, try
-+  to keep it approximately consistent with other values already present
-+  in =nixpkgs=.
-+
-+- =hydraPlatforms= :: The list of Nix platform types for which the Hydra
-+  instance at =hydra.nixos.org= will build the package. (Hydra is the
-+  Nix-based continuous build system.) It defaults to the value of
-+  =meta.platforms=. Thus, the only reason to set =meta.hydraPlatforms=
-+  is if you want =hydra.nixos.org= to build the package on a subset of
-+  =meta.platforms=, or not at all, e.g.
-+
-+  #+BEGIN_EXAMPLE
-+    meta.platforms = stdenv.lib.platforms.linux;
-+    meta.hydraPlatforms = [];
-+  #+END_EXAMPLE
-+
-+- =broken= :: If set to =true=, the package is marked as “broken”,
-+  meaning that it won't show up in =nix-env -qa=, and cannot be built or
-+  installed. Such packages should be removed from Nixpkgs eventually
-+  unless they are fixed.
-+
-+- =updateWalker= :: If set to =true=, the package is tested to be
-+  updated correctly by the =update-walker.sh= script without additional
-+  settings. Such packages have =meta.version= set and their homepage (or
-+  the page specified by =meta.downloadPage=) contains a direct link to
-+  the package tarball.
-+
-+* Licenses
++* Using a split package
 +  :PROPERTIES:
-+  :CUSTOM_ID: sec-meta-license
++  :CUSTOM_ID: sec-multiple-outputs-using-split-packages
 +  :END:
 +
-+The =meta.license= attribute should preferrably contain a value from
-+=stdenv.lib.licenses= defined in
-+[[https://github.com/NixOS/nixpkgs/blob/master/lib/licenses.nix][=nixpkgs/lib/licenses.nix=]],
-+or in-place license description of the same format if the license is
-+unlikely to be useful in another expression.
++In the Nix language the individual outputs can be reached explicitly as
++attributes, e.g. =coreutils.info=, but the typical case is just using
++packages as build inputs.
 +
-+Although it's typically better to indicate the specific license, a few
-+generic options are available:
++When a multiple-output derivation gets into a build input of another
++derivation, the =dev= output is added if it exists, otherwise the first
++output is added. In addition to that, =propagatedBuildOutputs= of that
++package which by default contain =$outputBin= and =$outputLib= are also
++added. (See [[#multiple-output-file-type-groups][File type groups]].)
 +
-+- =stdenv.lib.licenses.free=, ="free"= :: Catch-all for free software
-+  licenses not listed above.
++In some cases it may be desirable to combine different outputs under a
++single store path. A function =symlinkJoin= can be used to do this.
++(Note that it may negate some closure size benefits of using a
++multiple-output package.)
 +
-+- =stdenv.lib.licenses.unfreeRedistributable=,
-+  ="unfree-redistributable"= :: Unfree package that can be redistributed
-+  in binary form. That is, it's legal to redistribute the /output/ of
-+  the derivation. This means that the package can be included in the
-+  Nixpkgs channel.
++* Writing a split derivation
++  :PROPERTIES:
++  :CUSTOM_ID: sec-multiple-outputs-
++  :END:
 +
-+  Sometimes proprietary software can only be redistributed unmodified.
-+  Make sure the builder doesn't actually modify the original binaries;
-+  otherwise we're breaking the license. For instance, the NVIDIA X11
-+  drivers can be redistributed unmodified, but our builder applies
-+  =patchelf= to make them work. Thus, its license is ="unfree"= and it
-+  cannot be included in the Nixpkgs channel.
++Here you find how to write a derivation that produces multiple outputs.
 +
-+- =stdenv.lib.licenses.unfree=, ="unfree"= :: Unfree package that cannot
-+  be redistributed. You can build it yourself, but you cannot
-+  redistribute the output of the derivation. Thus it cannot be included
-+  in the Nixpkgs channel.
++In nixpkgs there is a framework supporting multiple-output derivations.
++It tries to cover most cases by default behavior. You can find the
++source separated in
++<=nixpkgs/pkgs/build-support/setup-hooks/multiple-outputs.sh=>; it's
++relatively well-readable. The whole machinery is triggered by defining
++the =outputs= attribute to contain the list of desired output names
++(strings).
 +
-+- =stdenv.lib.licenses.unfreeRedistributableFirmware=,
-+  ="unfree-redistributable-firmware"= :: This package supplies unfree,
-+  redistributable firmware. This is a separate value from
-+  =unfree-redistributable= because not everybody cares whether firmware
-+  is free.
++#+BEGIN_EXAMPLE
++  outputs = [ "bin" "dev" "out" "doc" ];
++#+END_EXAMPLE
++
++Often such a single line is enough. For each output an equally named
++environment variable is passed to the builder and contains the path in
++nix store for that output. Typically you also want to have the main
++=out= output, as it catches any files that didn't get elsewhere.
++
++#+BEGIN_QUOTE
++  *Note*
++
++  There is a special handling of the =debug= output, described at
++  [[#stdenv-separateDebugInfo][???]].
++#+END_QUOTE
++
++** "Binaries first"
++   :PROPERTIES:
++   :CUSTOM_ID: multiple-output-file-binaries-first-convention
++   :END:
++
++A commonly adopted convention in =nixpkgs= is that executables provided
++by the package are contained within its first output. This convention
++allows the dependent packages to reference the executables provided by
++packages in a uniform manner. For instance, provided with the knowledge
++that the =perl= package contains a =perl= executable it can be
++referenced as =${pkgs.perl}/bin/perl= within a Nix derivation that needs
++to execute a Perl script.
++
++The =glibc= package is a deliberate single exception to the "binaries
++first" convention. The =glibc= has =libs= as its first output allowing
++the libraries provided by =glibc= to be referenced directly (e.g.
++=${stdenv.glibc}/lib/ld-linux-x86-64.so.2=). The executables provided by
++=glibc= can be accessed via its =bin= attribute (e.g.
++=${stdenv.glibc.bin}/bin/ldd=).
++
++The reason for why =glibc= deviates from the convention is because
++referencing a library provided by =glibc= is a very common operation
++among Nix packages. For instance, third-party executables packaged by
++Nix are typically patched and relinked with the relevant version of
++=glibc= libraries from Nix packages (please see the documentation on
++[[https://nixos.org/patchelf.html][patchelf]] for more details).
++
++** File type groups
++   :PROPERTIES:
++   :CUSTOM_ID: multiple-output-file-type-groups
++   :END:
++
++The support code currently recognizes some particular kinds of outputs
++and either instructs the build system of the package to put files into
++their desired outputs or it moves the files during the fixup phase. Each
++group of file types has an =outputFoo= variable specifying the output
++name where they should go. If that variable isn't defined by the
++derivation writer, it is guessed NDASH a default output name is defined,
++falling back to other possibilities if the output isn't defined.
++
++- = $outputDev= :: is for development-only files. These include C(++)
++  headers, pkg-config, cmake and aclocal files. They go to =dev= or
++  =out= by default.
++
++- = $outputBin= :: is meant for user-facing binaries, typically residing
++  in bin/. They go to =bin= or =out= by default.
++
++- = $outputLib= :: is meant for libraries, typically residing in =lib/=
++  and =libexec/=. They go to =lib= or =out= by default.
++
++- = $outputDoc= :: is for user documentation, typically residing in
++  =share/doc/=. It goes to =doc= or =out= by default.
++
++- = $outputDevdoc= :: is for /developer/ documentation. Currently we
++  count gtk-doc and devhelp books in there. It goes to =devdoc= or is
++  removed (!) by default. This is because e.g. gtk-doc tends to be
++  rather large and completely unused by nixpkgs users.
++
++- = $outputMan= :: is for man pages (except for section 3). They go to
++  =man= or =$outputBin= by default.
++
++- = $outputDevman= :: is for section 3 man pages. They go to =devman= or
++  =$outputMan= by default.
++
++- = $outputInfo= :: is for info pages. They go to =info= or =$outputBin=
++  by default.
++
++** Common caveats
++   :PROPERTIES:
++   :CUSTOM_ID: sec-multiple-outputs-caveats
++   :END:
++
++- Some configure scripts don't like some of the parameters passed by
++  default by the framework, e.g. =--docdir=/foo/bar=. You can disable
++  this by setting =setOutputFlags = false;=.
++
++- The outputs of a single derivation can retain references to each
++  other, but note that circular references are not allowed. (And each
++  strongly-connected component would act as a single output anyway.)
++
++- Most of split packages contain their core functionality in libraries.
++  These libraries tend to refer to various kind of data that typically
++  gets into =out=, e.g. locale strings, so there is often no advantage
++  in separating the libraries into =lib=, as keeping them in =out= is
++  easier.
++
++- Some packages have hidden assumptions on install paths, which
++  complicates splitting.
 +
 +
-diff --git a/doc/stdenv/meta.xml b/doc/stdenv/meta.xml
+diff --git a/doc/stdenv/multiple-output.xml b/doc/stdenv/multiple-output.xml
 deleted file mode 100644
-index 9371196818ad..000000000000
---- a/doc/stdenv/meta.xml
+index 83275bb2fbd1..000000000000
+--- a/doc/stdenv/multiple-output.xml
 +++ /dev/null
-@@ -1,350 +0,0 @@
+@@ -1,232 +0,0 @@
+-<?xml version="1.0" encoding="UTF-8"?>
+-<!DOCTYPE chapter [
+-  <!ENTITY ndash "&#x2013;"> <!-- @vcunat likes to use this one ;-) -->
+-]>
 -<chapter xmlns="http://docbook.org/ns/docbook"
 -         xmlns:xlink="http://www.w3.org/1999/xlink"
--         xml:id="chap-meta">
-- <title>Meta-attributes</title>
-- <para>
--  Nix packages can declare <emphasis>meta-attributes</emphasis> that contain information about a package such as a description, its homepage, its license, and so on. For instance, the GNU Hello package has a <varname>meta</varname> declaration like this:
--<programlisting>
--meta = with stdenv.lib; {
--  description = "A program that produces a familiar, friendly greeting";
--  longDescription = ''
--    GNU Hello is a program that prints "Hello, world!" when you run it.
--    It is fully customizable.
--  '';
--  homepage = https://www.gnu.org/software/hello/manual/;
--  license = licenses.gpl3Plus;
--  maintainers = [ maintainers.eelco ];
--  platforms = platforms.all;
--};
--</programlisting>
-- </para>
-- <para>
--  Meta-attributes are not passed to the builder of the package. Thus, a change to a meta-attribute doesn’t trigger a recompilation of the package. The value of a meta-attribute must be a string.
-- </para>
-- <para>
--  The meta-attributes of a package can be queried from the command-line using <command>nix-env</command>:
--<screen>
--<prompt>$ </prompt>nix-env -qa hello --json
--{
--    "hello": {
--        "meta": {
--            "description": "A program that produces a familiar, friendly greeting",
--            "homepage": "https://www.gnu.org/software/hello/manual/",
--            "license": {
--                "fullName": "GNU General Public License version 3 or later",
--                "shortName": "GPLv3+",
--                "url": "http://www.fsf.org/licensing/licenses/gpl.html"
--            },
--            "longDescription": "GNU Hello is a program that prints \"Hello, world!\" when you run it.\nIt is fully customizable.\n",
--            "maintainers": [
--                "Ludovic Court\u00e8s &lt;ludo@gnu.org>"
--            ],
--            "platforms": [
--                "i686-linux",
--                "x86_64-linux",
--                "armv5tel-linux",
--                "armv7l-linux",
--                "mips32-linux",
--                "x86_64-darwin",
--                "i686-cygwin",
--                "i686-freebsd",
--                "x86_64-freebsd",
--                "i686-openbsd",
--                "x86_64-openbsd"
--            ],
--            "position": "/home/user/dev/nixpkgs/pkgs/applications/misc/hello/default.nix:14"
--        },
--        "name": "hello-2.9",
--        "system": "x86_64-linux"
--    }
--}
--
--
--</screen>
--  <command>nix-env</command> knows about the <varname>description</varname> field specifically:
--<screen>
--<prompt>$ </prompt>nix-env -qa hello --description
--hello-2.3  A program that produces a familiar, friendly greeting
--</screen>
-- </para>
-- <section xml:id="sec-standard-meta-attributes">
--  <title>Standard meta-attributes</title>
+-         xml:id="chap-multiple-output">
+- <title>Multiple-output packages</title>
+- <section xml:id="sec-multiple-outputs-introduction">
+-  <title>Introduction</title>
 -
 -  <para>
--   It is expected that each meta-attribute is one of the following:
+-   The Nix language allows a derivation to produce multiple outputs, which is similar to what is utilized by other Linux distribution packaging systems. The outputs reside in separate Nix store paths, so they can be mostly handled independently of each other, including passing to build inputs, garbage collection or binary substitution. The exception is that building from source always produces all the outputs.
 -  </para>
 -
--  <variablelist>
--   <varlistentry>
--    <term>
--     <varname>description</varname>
--    </term>
--    <listitem>
--     <para>
--      A short (one-line) description of the package. This is shown by <command>nix-env -q --description</command> and also on the Nixpkgs release pages.
--     </para>
--     <para>
--      Don’t include a period at the end. Don’t include newline characters. Capitalise the first character. For brevity, don’t repeat the name of package — just describe what it does.
--     </para>
--     <para>
--      Wrong: <literal>"libpng is a library that allows you to decode PNG images."</literal>
--     </para>
--     <para>
--      Right: <literal>"A library for decoding PNG images"</literal>
--     </para>
--    </listitem>
--   </varlistentry>
--   <varlistentry>
--    <term>
--     <varname>longDescription</varname>
--    </term>
--    <listitem>
--     <para>
--      An arbitrarily long description of the package.
--     </para>
--    </listitem>
--   </varlistentry>
--   <varlistentry>
--    <term>
--     <varname>branch</varname>
--    </term>
--    <listitem>
--     <para>
--      Release branch. Used to specify that a package is not going to receive updates that are not in this branch; for example, Linux kernel 3.0 is supposed to be updated to 3.0.X, not 3.1.
--     </para>
--    </listitem>
--   </varlistentry>
--   <varlistentry>
--    <term>
--     <varname>homepage</varname>
--    </term>
--    <listitem>
--     <para>
--      The package’s homepage. Example: <literal>https://www.gnu.org/software/hello/manual/</literal>
--     </para>
--    </listitem>
--   </varlistentry>
--   <varlistentry>
--    <term>
--     <varname>downloadPage</varname>
--    </term>
--    <listitem>
--     <para>
--      The page where a link to the current version can be found. Example: <literal>https://ftp.gnu.org/gnu/hello/</literal>
--     </para>
--    </listitem>
--   </varlistentry>
--   <varlistentry>
--    <term>
--     <varname>changelog</varname>
--    </term>
--    <listitem>
--     <para>
--      A link or a list of links to the location of Changelog for a package. A link may use expansion to refer to the correct changelog version. Example: <literal>"https://git.savannah.gnu.org/cgit/hello.git/plain/NEWS?h=v${version}"</literal>
--     </para>
--    </listitem>
--   </varlistentry>
--   <varlistentry>
--    <term>
--     <varname>license</varname>
--    </term>
--    <listitem>
--     <para>
--      The license, or licenses, for the package. One from the attribute set defined in <link
--          xlink:href="https://github.com/NixOS/nixpkgs/blob/master/lib/licenses.nix"> <filename>nixpkgs/lib/licenses.nix</filename></link>. At this moment using both a list of licenses and a single license is valid. If the license field is in the form of a list representation, then it means that parts of the package are licensed differently. Each license should preferably be referenced by their attribute. The non-list attribute value can also be a space delimited string representation of the contained attribute shortNames or spdxIds. The following are all valid examples:
--      <itemizedlist>
--       <listitem>
--        <para>
--         Single license referenced by attribute (preferred) <literal>stdenv.lib.licenses.gpl3</literal>.
--        </para>
--       </listitem>
--       <listitem>
--        <para>
--         Single license referenced by its attribute shortName (frowned upon) <literal>"gpl3"</literal>.
--        </para>
--       </listitem>
--       <listitem>
--        <para>
--         Single license referenced by its attribute spdxId (frowned upon) <literal>"GPL-3.0"</literal>.
--        </para>
--       </listitem>
--       <listitem>
--        <para>
--         Multiple licenses referenced by attribute (preferred) <literal>with stdenv.lib.licenses; [ asl20 free ofl ]</literal>.
--        </para>
--       </listitem>
--       <listitem>
--        <para>
--         Multiple licenses referenced as a space delimited string of attribute shortNames (frowned upon) <literal>"asl20 free ofl"</literal>.
--        </para>
--       </listitem>
--      </itemizedlist>
--      For details, see <xref linkend='sec-meta-license'/>.
--     </para>
--    </listitem>
--   </varlistentry>
--   <varlistentry>
--    <term>
--     <varname>maintainers</varname>
--    </term>
--    <listitem>
--     <para>
--      A list of names and e-mail addresses of the maintainers of this Nix expression. If you would like to be a maintainer of a package, you may want to add yourself to <link
--    xlink:href="https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix"><filename>nixpkgs/maintainers/maintainer-list.nix</filename></link> and write something like <literal>[ stdenv.lib.maintainers.alice stdenv.lib.maintainers.bob ]</literal>.
--     </para>
--    </listitem>
--   </varlistentry>
--   <varlistentry>
--    <term>
--     <varname>priority</varname>
--    </term>
--    <listitem>
--     <para>
--      The <emphasis>priority</emphasis> of the package, used by <command>nix-env</command> to resolve file name conflicts between packages. See the Nix manual page for <command>nix-env</command> for details. Example: <literal>"10"</literal> (a low-priority package).
--     </para>
--    </listitem>
--   </varlistentry>
--   <varlistentry>
--    <term>
--     <varname>platforms</varname>
--    </term>
--    <listitem>
--     <para>
--      The list of Nix platform types on which the package is supported. Hydra builds packages according to the platform specified. If no platform is specified, the package does not have prebuilt binaries. An example is:
--<programlisting>
--meta.platforms = stdenv.lib.platforms.linux;
--</programlisting>
--      Attribute Set <varname>stdenv.lib.platforms</varname> defines <link xlink:href="https://github.com/NixOS/nixpkgs/blob/master/lib/systems/doubles.nix"> various common lists</link> of platforms types.
--     </para>
--    </listitem>
--   </varlistentry>
--   <varlistentry>
--    <term>
--     <varname>tests</varname>
--    </term>
--    <listitem>
--     <warning>
--      <para>
--       This attribute is special in that it is not actually under the <literal>meta</literal> attribute set but rather under the <literal>passthru</literal> attribute set. This is due to how <literal>meta</literal> attributes work, and the fact that they are supposed to contain only metadata, not derivations.
--      </para>
--     </warning>
--     <para>
--      An attribute set with as values tests. A test is a derivation, which builds successfully when the test passes, and fails to build otherwise. A derivation that is a test needs to have <literal>meta.timeout</literal> defined.
--     </para>
--     <para>
--      The NixOS tests are available as <literal>nixosTests</literal> in parameters of derivations. For instance, the OpenSMTPD derivation includes lines similar to:
--<programlisting>
--{ /* ... */, nixosTests }:
--{
--  # ...
--  passthru.tests = {
--    basic-functionality-and-dovecot-integration = nixosTests.opensmtpd;
--  };
--}
--</programlisting>
--     </para>
--    </listitem>
--   </varlistentry>
--   <varlistentry>
--    <term>
--     <varname>timeout</varname>
--    </term>
--    <listitem>
--     <para>
--      A timeout (in seconds) for building the derivation. If the derivation takes longer than this time to build, it can fail due to breaking the timeout. However, all computers do not have the same computing power, hence some builders may decide to apply a multiplicative factor to this value. When filling this value in, try to keep it approximately consistent with other values already present in <literal>nixpkgs</literal>.
--     </para>
--    </listitem>
--   </varlistentry>
--   <varlistentry>
--    <term>
--     <varname>hydraPlatforms</varname>
--    </term>
--    <listitem>
--     <para>
--      The list of Nix platform types for which the Hydra instance at <literal>hydra.nixos.org</literal> will build the package. (Hydra is the Nix-based continuous build system.) It defaults to the value of <varname>meta.platforms</varname>. Thus, the only reason to set <varname>meta.hydraPlatforms</varname> is if you want <literal>hydra.nixos.org</literal> to build the package on a subset of <varname>meta.platforms</varname>, or not at all, e.g.
--<programlisting>
--meta.platforms = stdenv.lib.platforms.linux;
--meta.hydraPlatforms = [];
--</programlisting>
--     </para>
--    </listitem>
--   </varlistentry>
--   <varlistentry>
--    <term>
--     <varname>broken</varname>
--    </term>
--    <listitem>
--     <para>
--      If set to <literal>true</literal>, the package is marked as “broken”, meaning that it won’t show up in <literal>nix-env -qa</literal>, and cannot be built or installed. Such packages should be removed from Nixpkgs eventually unless they are fixed.
--     </para>
--    </listitem>
--   </varlistentry>
--   <varlistentry>
--    <term>
--     <varname>updateWalker</varname>
--    </term>
--    <listitem>
--     <para>
--      If set to <literal>true</literal>, the package is tested to be updated correctly by the <literal>update-walker.sh</literal> script without additional settings. Such packages have <varname>meta.version</varname> set and their homepage (or the page specified by <varname>meta.downloadPage</varname>) contains a direct link to the package tarball.
--     </para>
--    </listitem>
--   </varlistentry>
--  </variablelist>
+-  <para>
+-   The main motivation is to save disk space by reducing runtime closure sizes; consequently also sizes of substituted binaries get reduced. Splitting can be used to have more granular runtime dependencies, for example the typical reduction is to split away development-only files, as those are typically not needed during runtime. As a result, closure sizes of many packages can get reduced to a half or even much less.
+-  </para>
+-
+-  <note>
+-   <para>
+-    The reduction effects could be instead achieved by building the parts in completely separate derivations. That would often additionally reduce build-time closures, but it tends to be much harder to write such derivations, as build systems typically assume all parts are being built at once. This compromise approach of single source package producing multiple binary packages is also utilized often by rpm and deb.
+-   </para>
+-  </note>
 - </section>
-- <section xml:id="sec-meta-license">
--  <title>Licenses</title>
+- <section xml:id="sec-multiple-outputs-installing">
+-  <title>Installing a split package</title>
 -
 -  <para>
--   The <varname>meta.license</varname> attribute should preferrably contain a value from <varname>stdenv.lib.licenses</varname> defined in <link xlink:href="https://github.com/NixOS/nixpkgs/blob/master/lib/licenses.nix"> <filename>nixpkgs/lib/licenses.nix</filename></link>, or in-place license description of the same format if the license is unlikely to be useful in another expression.
+-   When installing a package via <varname>systemPackages</varname> or <command>nix-env</command> you have several options:
+-  </para>
+-
+-  <itemizedlist>
+-   <listitem>
+-    <para>
+-     You can install particular outputs explicitly, as each is available in the Nix language as an attribute of the package. The <varname>outputs</varname> attribute contains a list of output names.
+-    </para>
+-   </listitem>
+-   <listitem>
+-    <para>
+-     You can let it use the default outputs. These are handled by <varname>meta.outputsToInstall</varname> attribute that contains a list of output names.
+-    </para>
+-    <para>
+-     TODO: more about tweaking the attribute, etc.
+-    </para>
+-   </listitem>
+-   <listitem>
+-    <para>
+-     NixOS provides configuration option <varname>environment.extraOutputsToInstall</varname> that allows adding extra outputs of <varname>environment.systemPackages</varname> atop the default ones. It's mainly meant for documentation and debug symbols, and it's also modified by specific options.
+-    </para>
+-    <note>
+-     <para>
+-      At this moment there is no similar configurability for packages installed by <command>nix-env</command>. You can still use approach from <xref linkend="sec-modify-via-packageOverrides" /> to override <varname>meta.outputsToInstall</varname> attributes, but that's a rather inconvenient way.
+-     </para>
+-    </note>
+-   </listitem>
+-  </itemizedlist>
+- </section>
+- <section xml:id="sec-multiple-outputs-using-split-packages">
+-  <title>Using a split package</title>
+-
+-  <para>
+-   In the Nix language the individual outputs can be reached explicitly as attributes, e.g. <varname>coreutils.info</varname>, but the typical case is just using packages as build inputs.
 -  </para>
 -
 -  <para>
--   Although it's typically better to indicate the specific license, a few generic options are available:
+-   When a multiple-output derivation gets into a build input of another derivation, the <varname>dev</varname> output is added if it exists, otherwise the first output is added. In addition to that, <varname>propagatedBuildOutputs</varname> of that package which by default contain <varname>$outputBin</varname> and <varname>$outputLib</varname> are also added. (See <xref linkend="multiple-output-file-type-groups" />.)
+-  </para>
+-
+-  <para>
+-   In some cases it may be desirable to combine different outputs under a single store path. A function <literal>symlinkJoin</literal> can be used to do this. (Note that it may negate some closure size benefits of using a multiple-output package.)
+-  </para>
+- </section>
+- <section xml:id="sec-multiple-outputs-">
+-  <title>Writing a split derivation</title>
+-
+-  <para>
+-   Here you find how to write a derivation that produces multiple outputs.
+-  </para>
+-
+-  <para>
+-   In nixpkgs there is a framework supporting multiple-output derivations. It tries to cover most cases by default behavior. You can find the source separated in &lt;<filename>nixpkgs/pkgs/build-support/setup-hooks/multiple-outputs.sh</filename>&gt;; it's relatively well-readable. The whole machinery is triggered by defining the <varname>outputs</varname> attribute to contain the list of desired output names (strings).
+-  </para>
+-
+-<programlisting>outputs = [ "bin" "dev" "out" "doc" ];</programlisting>
+-
+-  <para>
+-   Often such a single line is enough. For each output an equally named environment variable is passed to the builder and contains the path in nix store for that output. Typically you also want to have the main <varname>out</varname> output, as it catches any files that didn't get elsewhere.
+-  </para>
+-
+-  <note>
+-   <para>
+-    There is a special handling of the <varname>debug</varname> output, described at <xref linkend="stdenv-separateDebugInfo" />.
+-   </para>
+-  </note>
+-
+-  <section xml:id="multiple-output-file-binaries-first-convention">
+-   <title><quote>Binaries first</quote></title>
+-
+-   <para>
+-    A commonly adopted convention in <literal>nixpkgs</literal> is that executables provided by the package are contained within its first output. This convention allows the dependent packages to reference the executables provided by packages in a uniform manner. For instance, provided with the knowledge that the <literal>perl</literal> package contains a <literal>perl</literal> executable it can be referenced as <literal>${pkgs.perl}/bin/perl</literal> within a Nix derivation that needs to execute a Perl script.
+-   </para>
+-
+-   <para>
+-    The <literal>glibc</literal> package is a deliberate single exception to the <quote>binaries first</quote> convention. The <literal>glibc</literal> has <literal>libs</literal> as its first output allowing the libraries provided by <literal>glibc</literal> to be referenced directly (e.g. <literal>${stdenv.glibc}/lib/ld-linux-x86-64.so.2</literal>). The executables provided by <literal>glibc</literal> can be accessed via its <literal>bin</literal> attribute (e.g. <literal>${stdenv.glibc.bin}/bin/ldd</literal>).
+-   </para>
+-
+-   <para>
+-    The reason for why <literal>glibc</literal> deviates from the convention is because referencing a library provided by <literal>glibc</literal> is a very common operation among Nix packages. For instance, third-party executables packaged by Nix are typically patched and relinked with the relevant version of <literal>glibc</literal> libraries from Nix packages (please see the documentation on <link xlink:href="https://nixos.org/patchelf.html">patchelf</link> for more details).
+-   </para>
+-  </section>
+-
+-  <section xml:id="multiple-output-file-type-groups">
+-   <title>File type groups</title>
+-
+-   <para>
+-    The support code currently recognizes some particular kinds of outputs and either instructs the build system of the package to put files into their desired outputs or it moves the files during the fixup phase. Each group of file types has an <varname>outputFoo</varname> variable specifying the output name where they should go. If that variable isn't defined by the derivation writer, it is guessed &ndash; a default output name is defined, falling back to other possibilities if the output isn't defined.
+-   </para>
+-
 -   <variablelist>
 -    <varlistentry>
 -     <term>
--      <varname>stdenv.lib.licenses.free</varname>, <varname>"free"</varname>
+-      <varname> $outputDev</varname>
 -     </term>
 -     <listitem>
 -      <para>
--       Catch-all for free software licenses not listed above.
+-       is for development-only files. These include C(++) headers, pkg-config, cmake and aclocal files. They go to <varname>dev</varname> or <varname>out</varname> by default.
 -      </para>
 -     </listitem>
 -    </varlistentry>
 -    <varlistentry>
 -     <term>
--      <varname>stdenv.lib.licenses.unfreeRedistributable</varname>, <varname>"unfree-redistributable"</varname>
+-      <varname> $outputBin</varname>
 -     </term>
 -     <listitem>
 -      <para>
--       Unfree package that can be redistributed in binary form. That is, it’s legal to redistribute the <emphasis>output</emphasis> of the derivation. This means that the package can be included in the Nixpkgs channel.
--      </para>
--      <para>
--       Sometimes proprietary software can only be redistributed unmodified. Make sure the builder doesn’t actually modify the original binaries; otherwise we’re breaking the license. For instance, the NVIDIA X11 drivers can be redistributed unmodified, but our builder applies <command>patchelf</command> to make them work. Thus, its license is <varname>"unfree"</varname> and it cannot be included in the Nixpkgs channel.
+-       is meant for user-facing binaries, typically residing in bin/. They go to <varname>bin</varname> or <varname>out</varname> by default.
 -      </para>
 -     </listitem>
 -    </varlistentry>
 -    <varlistentry>
 -     <term>
--      <varname>stdenv.lib.licenses.unfree</varname>, <varname>"unfree"</varname>
+-      <varname> $outputLib</varname>
 -     </term>
 -     <listitem>
 -      <para>
--       Unfree package that cannot be redistributed. You can build it yourself, but you cannot redistribute the output of the derivation. Thus it cannot be included in the Nixpkgs channel.
+-       is meant for libraries, typically residing in <filename>lib/</filename> and <filename>libexec/</filename>. They go to <varname>lib</varname> or <varname>out</varname> by default.
 -      </para>
 -     </listitem>
 -    </varlistentry>
 -    <varlistentry>
 -     <term>
--      <varname>stdenv.lib.licenses.unfreeRedistributableFirmware</varname>, <varname>"unfree-redistributable-firmware"</varname>
+-      <varname> $outputDoc</varname>
 -     </term>
 -     <listitem>
 -      <para>
--       This package supplies unfree, redistributable firmware. This is a separate value from <varname>unfree-redistributable</varname> because not everybody cares whether firmware is free.
+-       is for user documentation, typically residing in <filename>share/doc/</filename>. It goes to <varname>doc</varname> or <varname>out</varname> by default.
+-      </para>
+-     </listitem>
+-    </varlistentry>
+-    <varlistentry>
+-     <term>
+-      <varname> $outputDevdoc</varname>
+-     </term>
+-     <listitem>
+-      <para>
+-       is for <emphasis>developer</emphasis> documentation. Currently we count gtk-doc and devhelp books in there. It goes to <varname>devdoc</varname> or is removed (!) by default. This is because e.g. gtk-doc tends to be rather large and completely unused by nixpkgs users.
+-      </para>
+-     </listitem>
+-    </varlistentry>
+-    <varlistentry>
+-     <term>
+-      <varname> $outputMan</varname>
+-     </term>
+-     <listitem>
+-      <para>
+-       is for man pages (except for section 3). They go to <varname>man</varname> or <varname>$outputBin</varname> by default.
+-      </para>
+-     </listitem>
+-    </varlistentry>
+-    <varlistentry>
+-     <term>
+-      <varname> $outputDevman</varname>
+-     </term>
+-     <listitem>
+-      <para>
+-       is for section 3 man pages. They go to <varname>devman</varname> or <varname>$outputMan</varname> by default.
+-      </para>
+-     </listitem>
+-    </varlistentry>
+-    <varlistentry>
+-     <term>
+-      <varname> $outputInfo</varname>
+-     </term>
+-     <listitem>
+-      <para>
+-       is for info pages. They go to <varname>info</varname> or <varname>$outputBin</varname> by default.
 -      </para>
 -     </listitem>
 -    </varlistentry>
 -   </variablelist>
--  </para>
+-  </section>
+-
+-  <section xml:id="sec-multiple-outputs-caveats">
+-   <title>Common caveats</title>
+-
+-   <itemizedlist>
+-    <listitem>
+-     <para>
+-      Some configure scripts don't like some of the parameters passed by default by the framework, e.g. <literal>--docdir=/foo/bar</literal>. You can disable this by setting <literal>setOutputFlags = false;</literal>.
+-     </para>
+-    </listitem>
+-    <listitem>
+-     <para>
+-      The outputs of a single derivation can retain references to each other, but note that circular references are not allowed. (And each strongly-connected component would act as a single output anyway.)
+-     </para>
+-    </listitem>
+-    <listitem>
+-     <para>
+-      Most of split packages contain their core functionality in libraries. These libraries tend to refer to various kind of data that typically gets into <varname>out</varname>, e.g. locale strings, so there is often no advantage in separating the libraries into <varname>lib</varname>, as keeping them in <varname>out</varname> is easier.
+-     </para>
+-    </listitem>
+-    <listitem>
+-     <para>
+-      Some packages have hidden assumptions on install paths, which complicates splitting.
+-     </para>
+-    </listitem>
+-   </itemizedlist>
+-  </section>
 - </section>
+-<!--Writing a split derivation-->
 -</chapter>
