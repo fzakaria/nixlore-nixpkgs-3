@@ -1,38 +1,38 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.koji: 1.13.0 -> 1.14.3, addressing CVE-2019-17109
-Date: Tue, 29 Oct 2019 01:36:15 +0000
-Message-ID: <72202.rc339861492@nixpkgs.nixlore.dev>
-In-Reply-To: <72202.patch.605a7b31d787@nixpkgs.nixlore.dev>
-References: <72202@nixpkgs.nixlore.dev> <72202.patch.605a7b31d787@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] melonDS: init at 0.8.3
+Date: Tue, 29 Oct 2019 01:48:15 +0000
+Message-ID: <72209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72202#discussion_r339861492
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72209
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/koji/default.nix b/pkgs/development/python-modules/koji/default.nix
-> @@ -2,12 +2,12 @@
->  
->  buildPythonPackage rec {
->    pname = "koji";
-> -  version = "1.13.0";
-> +  version = "1.14.3";
->    format = "other";
+###### Motivation for this change
 
-still python2 only
-```suggestion
-  format = "other";
-  disabled = !isPy27;
-```
+melonDS is a useful DS emulator. It's still a WIP, but it is compatible with some games. I used the release version, although the git version has better compatibility, I'll update this when the next version comes out
 
-```
-[nix-shell:~/.cache/nix-review/pr-72202]$ nix-shell --pure -p "with import ./nixpkgs {}; python3Packages.koji"
+###### Things done
 
-[nix-shell:~/.cache/nix-review/pr-72202]$ kojira --help
-  File "/nix/store/5h0gb4z3614ndgskmyc2j888dd5dkw1d-python3.7-koji-1.14.3/bin/.kojira-wrapped", line 150
-    except OSError, e:
-                  ^
-SyntaxError: invalid syntax
-```
+Create a new package for the melonDS emulator
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+That's me
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72209
+base-commit: 21c0cc1eeefa7834e13787d248c37331fb18b55c
