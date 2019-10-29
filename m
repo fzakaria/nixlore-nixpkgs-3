@@ -1,144 +1,40 @@
-From: "Svein Ove Aas" <sveina@gmail.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] zfs: 0.8.1 -> 0.8.2
-Date: Tue, 29 Oct 2019 15:00:49 +0000
-Message-ID: <72257.patch.e2d76a988d1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] linux: 5.3 -> 5.3.1
+Date: Tue, 29 Oct 2019 15:00:50 +0000
+Message-ID: <72257.patch.c79f3d80b884@nixpkgs.nixlore.dev>
 In-Reply-To: <72257@nixpkgs.nixlore.dev>
 References: <72257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72257/commits/e2d76a988d1be16d2a935b3f102c295fb94f42ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72257/commits/c79f3d80b884f37797517a4001379ce5952ff389
 X-GitHub-Login: ezemtsov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f6a894475cefa3d6bad81a73bb79d73a22dc008e)
+(cherry picked from commit e331f65c9338945a8924c8e5e4fbd1ceb69aa698)
 ---
- .../linux/zfs/build-fixes-0.8.patch           | 36 +++++++++++++++++++
- .../linux/zfs/build-fixes-unstable.patch      | 36 -------------------
- pkgs/os-specific/linux/zfs/default.nix        | 12 +++----
- 3 files changed, 42 insertions(+), 42 deletions(-)
- create mode 100644 pkgs/os-specific/linux/zfs/build-fixes-0.8.patch
- delete mode 100644 pkgs/os-specific/linux/zfs/build-fixes-unstable.patch
+ pkgs/os-specific/linux/kernel/linux-5.3.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/zfs/build-fixes-0.8.patch b/pkgs/os-specific/linux/zfs/build-fixes-0.8.patch
-new file mode 100644
-index 000000000000..ff2c6e2e1503
---- /dev/null
-+++ b/pkgs/os-specific/linux/zfs/build-fixes-0.8.patch
-@@ -0,0 +1,36 @@
-+From b323e7a7ebb2327943851fa3fd139399eb24d3dd Mon Sep 17 00:00:00 2001
-+From: =?UTF-8?q?J=C3=B6rg=20Thalheim?= <joerg@thalheim.io>
-+Date: Mon, 13 Aug 2018 22:58:21 +0200
-+Subject: [PATCH] build fixes needed for nixos
-+
-+---
-+ module/Makefile.in | 8 ++++----
-+ 1 file changed, 4 insertions(+), 4 deletions(-)
-+
-+diff --git a/module/Makefile.in b/module/Makefile.in
-+index 935bd2663..afb08df81 100644
-+--- a/module/Makefile.in
-++++ b/module/Makefile.in
-+@@ -44,15 +44,15 @@ clean:
-+ modules_install:
-+ 	@# Install the kernel modules
-+ 	$(MAKE) -C @LINUX_OBJ@ M=`pwd` $@ \
-+-		INSTALL_MOD_PATH=$(DESTDIR)$(INSTALL_MOD_PATH) \
-++		INSTALL_MOD_PATH=@prefix@/$(INSTALL_MOD_PATH) \
-+ 		INSTALL_MOD_DIR=$(INSTALL_MOD_DIR) \
-+ 		KERNELRELEASE=@LINUX_VERSION@
-+ 	@# Remove extraneous build products when packaging
-+-	kmoddir=$(DESTDIR)$(INSTALL_MOD_PATH)/lib/modules/@LINUX_VERSION@; \
-+-	if [ -n "$(DESTDIR)" ]; then \
-++	kmoddir=@prefix@$(INSTALL_MOD_PATH)/lib/modules/@LINUX_VERSION@; \
-++	if [ -n "@prefix@" ]; then \
-+ 		find $$kmoddir -name 'modules.*' | xargs $(RM); \
-+ 	fi
-+-	sysmap=$(DESTDIR)$(INSTALL_MOD_PATH)/boot/System.map-@LINUX_VERSION@; \
-++	sysmap=@prefix@$(INSTALL_MOD_PATH)/boot/System.map-@LINUX_VERSION@; \
-+ 	if [ -f $$sysmap ]; then \
-+ 		depmod -ae -F $$sysmap @LINUX_VERSION@; \
-+ 	fi
-+-- 
-+2.19.2
-+
-diff --git a/pkgs/os-specific/linux/zfs/build-fixes-unstable.patch b/pkgs/os-specific/linux/zfs/build-fixes-unstable.patch
-deleted file mode 100644
-index ff2c6e2e1503..000000000000
---- a/pkgs/os-specific/linux/zfs/build-fixes-unstable.patch
-+++ /dev/null
-@@ -1,36 +0,0 @@
--From b323e7a7ebb2327943851fa3fd139399eb24d3dd Mon Sep 17 00:00:00 2001
--From: =?UTF-8?q?J=C3=B6rg=20Thalheim?= <joerg@thalheim.io>
--Date: Mon, 13 Aug 2018 22:58:21 +0200
--Subject: [PATCH] build fixes needed for nixos
--
-----
-- module/Makefile.in | 8 ++++----
-- 1 file changed, 4 insertions(+), 4 deletions(-)
--
--diff --git a/module/Makefile.in b/module/Makefile.in
--index 935bd2663..afb08df81 100644
----- a/module/Makefile.in
--+++ b/module/Makefile.in
--@@ -44,15 +44,15 @@ clean:
-- modules_install:
-- 	@# Install the kernel modules
-- 	$(MAKE) -C @LINUX_OBJ@ M=`pwd` $@ \
---		INSTALL_MOD_PATH=$(DESTDIR)$(INSTALL_MOD_PATH) \
--+		INSTALL_MOD_PATH=@prefix@/$(INSTALL_MOD_PATH) \
-- 		INSTALL_MOD_DIR=$(INSTALL_MOD_DIR) \
-- 		KERNELRELEASE=@LINUX_VERSION@
-- 	@# Remove extraneous build products when packaging
---	kmoddir=$(DESTDIR)$(INSTALL_MOD_PATH)/lib/modules/@LINUX_VERSION@; \
---	if [ -n "$(DESTDIR)" ]; then \
--+	kmoddir=@prefix@$(INSTALL_MOD_PATH)/lib/modules/@LINUX_VERSION@; \
--+	if [ -n "@prefix@" ]; then \
-- 		find $$kmoddir -name 'modules.*' | xargs $(RM); \
-- 	fi
---	sysmap=$(DESTDIR)$(INSTALL_MOD_PATH)/boot/System.map-@LINUX_VERSION@; \
--+	sysmap=@prefix@$(INSTALL_MOD_PATH)/boot/System.map-@LINUX_VERSION@; \
-- 	if [ -f $$sysmap ]; then \
-- 		depmod -ae -F $$sysmap @LINUX_VERSION@; \
-- 	fi
---- 
--2.19.2
--
-diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-index 1b9b5a3ba515..f704a8a2a6ca 100644
---- a/pkgs/os-specific/linux/zfs/default.nix
-+++ b/pkgs/os-specific/linux/zfs/default.nix
-@@ -154,12 +154,12 @@ in {
-     # incompatibleKernelVersion = "4.20";
+diff --git a/pkgs/os-specific/linux/kernel/linux-5.3.nix b/pkgs/os-specific/linux/kernel/linux-5.3.nix
+index e9cb412d8dbb..b3a96e356bab 100644
+--- a/pkgs/os-specific/linux/kernel/linux-5.3.nix
++++ b/pkgs/os-specific/linux/kernel/linux-5.3.nix
+@@ -3,7 +3,7 @@
+ with stdenv.lib;
  
-     # this package should point to the latest release.
--    version = "0.8.1";
-+    version = "0.8.2";
+ buildLinux (args // rec {
+-  version = "5.3";
++  version = "5.3.1";
  
--    sha256 = "0wlbziijx08a9bmbyq4gfz4by9l5jrx44g18i99qnfm78k2q8a84";
-+    sha256 = "0miax0h2wg4b2kn8n93804faajy2n1sh25knyy2hg3k77nlr4pni";
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStrings (intersperse "." (take 3 (splitString "." "${version}.0"))) else modDirVersionArg;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
  
-     extraPatches = [
--      ./build-fixes-unstable.patch
-+      ./build-fixes-0.8.patch
-     ];
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
+-    sha256 = "1ck70ns130nqf6xy02bwm67y00yh46lhjzdajq7zzx1wa6bw7wvq";
++    sha256 = "0n7qjakglzh6rpbjdjqr4fgp8f8fd3qgb5as0hfj25nk16lvb44q";
    };
- 
-@@ -168,13 +168,13 @@ in {
-     # incompatibleKernelVersion = "4.19";
- 
-     # this package should point to a version / git revision compatible with the latest kernel release
--    version = "0.8.1";
-+    version = "0.8.2";
- 
--    sha256 = "0wlbziijx08a9bmbyq4gfz4by9l5jrx44g18i99qnfm78k2q8a84";
-+    sha256 = "0miax0h2wg4b2kn8n93804faajy2n1sh25knyy2hg3k77nlr4pni";
-     isUnstable = true;
- 
-     extraPatches = [
--      ./build-fixes-unstable.patch
-+      ./build-fixes-0.8.patch
-     ];
-   };
- }
+ } // (args.argsOverride or {}))
