@@ -1,119 +1,56 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] qscintilla: 2.9.4 -> 2.11.2
-Date: Tue, 29 Oct 2019 12:57:37 +0000
-Message-ID: <72249.patch.f2bda75493ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] qscintilla: Use both .so and _qt5.so suffix
+Date: Tue, 29 Oct 2019 12:57:38 +0000
+Message-ID: <72249.patch.5072e7cc0dd2@nixpkgs.nixlore.dev>
 In-Reply-To: <72249@nixpkgs.nixlore.dev>
 References: <72249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72249/commits/f2bda75493eaac7c301fefd1eb15c8b25d7d7f7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72249/commits/5072e7cc0dd2253bc3759fef3be4d91bdeb959f4
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We strip the library suffix as we don't need it and it confuses various
-downstream consumers.
+Make sure that the both libqscintilla2_qt5.so and libqscintilla2.so are
+present in `$out/lib` so all the dependant packages can find the most
+appropriate library (some except the empty suffix, such as
+sqlitebrowser, other expect the _qt5 suffix such as
+python3Packages.qscintilla-qt5).
 
-Also replace calls to sed with substituteInPlace as the latter will complain in
-case it doesn't perform a substitution.
+The mechanism would also work work for qt4 build, but it is broken at
+the moment.
 
-(cherry picked from commit 76ad2796be28c5fbe8f8fe2b9bada12c3e1360e2)
+Also make sure python*Packages.qscintilla* are up to date
+
+(cherry picked from commit 4bf49d94179ad2378f50ba54138343fecb75e446)
 ---
- .../libraries/qscintilla/default.nix          | 58 ++++++++++---------
- 1 file changed, 31 insertions(+), 27 deletions(-)
+ pkgs/development/libraries/qscintilla/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/libraries/qscintilla/default.nix b/pkgs/development/libraries/qscintilla/default.nix
-index 9892d0a96b16..6bbb332c76e2 100644
+index 6bbb332c76e2..bf3d629d357a 100644
 --- a/pkgs/development/libraries/qscintilla/default.nix
 +++ b/pkgs/development/libraries/qscintilla/default.nix
-@@ -4,22 +4,26 @@
- , fixDarwinDylibNames
- }:
- 
--# Fix Xcode 8 compilation problem
--let xcodePatch =
--  fetchurl { url = "https://raw.githubusercontent.com/Homebrew/formula-patches/a651d71/qscintilla2/xcode-8.patch";
--             sha256 = "1a88309fdfd421f4458550b710a562c622d72d6e6fdd697107e4a43161d69bc9"; };
--in
--stdenv.mkDerivation rec {
--  pname = "qscintilla";
--  version = "2.9.4";
-+let
-+  # Fix Xcode 8 compilation problem
-+  xcodePatch = fetchurl {
-+    url = "https://raw.githubusercontent.com/Homebrew/formula-patches/a651d71/qscintilla2/xcode-8.patch";
-+    sha256 = "1a88309fdfd421f4458550b710a562c622d72d6e6fdd697107e4a43161d69bc9";
-+  };
-+
-+  pname = "qscintilla-qt${if withQt5 then "5" else "4"}";
-+  version = "2.11.2";
- 
--  name = "${pname}-${if withQt5 then "qt5" else "qt4"}-${version}";
-+in stdenv.mkDerivation rec {
-+  inherit pname version;
- 
-   src = fetchurl {
--    url = "mirror://sourceforge/pyqt/QScintilla2/QScintilla-${version}/QScintilla_gpl-${version}.zip";
--    sha256 = "04678skipydx68zf52vznsfmll2v9aahr66g50lcqbr6xsmgr1yi";
-+    url = "https://www.riverbankcomputing.com/static/Downloads/QScintilla/${version}/QScintilla_gpl-${version}.tar.gz";
-+    sha256 = "18glb2v07mwfz6p8qmwhzcaaczyc36x3gn9wx8ndm7q6d93xr6q2";
-   };
- 
-+  sourceRoot = "QScintilla_gpl-${version}/Qt4Qt5";
-+
-   buildInputs = [ (if withQt5 then qtbase else qt4) ];
- 
-   propagatedBuildInputs = lib.optional (withQt5 && stdenv.isDarwin) qtmacextras;
-@@ -28,25 +32,24 @@ stdenv.mkDerivation rec {
-     ++ (if withQt5 then [ qmake ] else [ qmake4Hook ])
-     ++ lib.optional stdenv.isDarwin fixDarwinDylibNames;
- 
--
+@@ -35,15 +35,16 @@ in stdenv.mkDerivation rec {
    patches = (lib.optional (stdenv.isDarwin && withQt5) xcodePatch) ++
              (lib.optional (!withQt5) ./fix-qt4-build.patch );
  
++  # Make sure that libqscintilla2.so is available in $out/lib since it is expected
++  # by some packages such as sqlitebrowser
++  postFixup = ''
++    ln -s $out/lib/libqscintilla2_qt?.so $out/lib/libqscintilla2.so
++  '';
++
    enableParallelBuilding = true;
  
--  preConfigure = ''
--    cd Qt4Qt5
--    sed -i qscintilla.pro \
--      -e "s,\$\$\\[QT_INSTALL_LIBS\\],$out/lib," \
--      -e "s,\$\$\\[QT_INSTALL_HEADERS\\],$out/include/," \
--      -e "s,\$\$\\[QT_INSTALL_TRANSLATIONS\\],$out/translations," \
--    ${if withQt5 then ''
--      -e "s,\$\$\\[QT_HOST_DATA\\]/mkspecs,$out/mkspecs," \
--      -e "s,\$\$\\[QT_INSTALL_DATA\\]/mkspecs,$out/mkspecs," \
--      -e "s,\$\$\\[QT_INSTALL_DATA\\],$out/share,"
--    '' else ''
--      -e "s,\$\$\\[QT_INSTALL_DATA\\],$out/share/qt,"
--    ''}
-+  # By default qscintilla will name the library with a qt version suffix which
-+  # confuses the crap out of sqlitebrowser and possibly others so we simply
-+  # strip the suffix as we don't need it and the various FindQScintilla.cmake
-+  # files floating around *should* look for the un-suffixed version.
-+  postPatch = ''
-+    substituteInPlace qscintilla.pro \
-+      --replace '_qt$''${QT_MAJOR_VERSION}'   "" \
-+      --replace '$$[QT_INSTALL_LIBS]'         $out/lib \
-+      --replace '$$[QT_INSTALL_HEADERS]'      $out/include \
-+      --replace '$$[QT_INSTALL_TRANSLATIONS]' $out/translations \
-+      --replace '$$[QT_HOST_DATA]/mkspecs'    $out/mkspecs \
-+      --replace '$$[QT_INSTALL_DATA]/mkspecs' $out/mkspecs \
-+      --replace '$$[QT_INSTALL_DATA]'         $out/share${lib.optionalString (! withQt5) "/qt"}
-   '';
- 
-   meta = with stdenv.lib; {
-@@ -65,9 +68,10 @@ stdenv.mkDerivation rec {
-       proportional fonts, bold and italics, multiple foreground and
-       background colours and multiple fonts.
-     '';
--    homepage = http://www.riverbankcomputing.com/software/qscintilla/intro;
-+    homepage = https://www.riverbankcomputing.com/software/qscintilla/intro;
-     license = with licenses; [ gpl2 gpl3 ]; # and commercial
--    platforms = platforms.unix;
-     maintainers = with maintainers; [ peterhoeg ];
-+    platforms = platforms.unix;
-+    broken = !withQt5;
-   };
- }
+-  # By default qscintilla will name the library with a qt version suffix which
+-  # confuses the crap out of sqlitebrowser and possibly others so we simply
+-  # strip the suffix as we don't need it and the various FindQScintilla.cmake
+-  # files floating around *should* look for the un-suffixed version.
+   postPatch = ''
+     substituteInPlace qscintilla.pro \
+-      --replace '_qt$''${QT_MAJOR_VERSION}'   "" \
+       --replace '$$[QT_INSTALL_LIBS]'         $out/lib \
+       --replace '$$[QT_INSTALL_HEADERS]'      $out/include \
+       --replace '$$[QT_INSTALL_TRANSLATIONS]' $out/translations \
