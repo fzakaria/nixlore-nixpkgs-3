@@ -1,46 +1,31 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/17] file: add patch for CVE-2019-18218
-Date: Tue, 29 Oct 2019 08:56:20 +0000
-Message-ID: <72224.patch.99273fc55533@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/17] glib: enable separate debug info
+Date: Tue, 29 Oct 2019 08:56:21 +0000
+Message-ID: <72224.patch.2ded9c2d8a10@nixpkgs.nixlore.dev>
 In-Reply-To: <72224@nixpkgs.nixlore.dev>
 References: <72224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72224/commits/99273fc55533db11748750f5337f0791e8233cee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72224/commits/2ded9c2d8a10882a34d7e72fa16b958774775842
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-upstream patch https://github.com/file/file/commit/46a8443f76cec4b41ec736eca396984c74664f84.patch
-doesn't apply directly, debian have a version which has been adapted for
-5.37.
 ---
- pkgs/tools/misc/file/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/glib/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/tools/misc/file/default.nix b/pkgs/tools/misc/file/default.nix
-index b3ed85ca2282..a06b38c0ec73 100644
---- a/pkgs/tools/misc/file/default.nix
-+++ b/pkgs/tools/misc/file/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, file, zlib, libgnurx }:
-+{ stdenv, fetchurl, fetchpatch, file, zlib, libgnurx }:
+diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
+index 4f8b289b0846..ff01a9cafe8a 100644
+--- a/pkgs/development/libraries/glib/default.nix
++++ b/pkgs/development/libraries/glib/default.nix
+@@ -188,6 +188,8 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   pname = "file";
-@@ -12,6 +12,14 @@ stdenv.mkDerivation rec {
-     sha256 = "0zz0p9bqnswfx0c16j8k62ivjq1m16x10xqv4hy9lcyxyxkkkhg9";
-   };
+   inherit doCheck;
  
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2019-18218.patch";
-+      url = "https://sources.debian.org/data/main/f/file/1:5.37-6/debian/patches/cherry-pick.FILE5_37-67-g46a8443f.limit-the-number-of-elements-in-a-vector-found-by-oss-fuzz.patch";
-+      sha256 = "1i22y91yndc3n2p2ngczp1lwil8l05sp8ciicil74xrc5f91y6mj";
-+    })
-+  ];
++  separateDebugInfo = stdenv.isLinux;
 +
-   nativeBuildInputs = stdenv.lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) file;
-   buildInputs = [ zlib ]
-               ++ stdenv.lib.optional stdenv.hostPlatform.isWindows libgnurx;
+   passthru = rec {
+     gioModuleDir = "lib/gio/modules";
+     makeSchemaPath = dir: name: "${dir}/share/gsettings-schemas/${name}/glib-2.0/schemas";
