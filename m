@@ -1,21 +1,27 @@
-From: "lschuermann" <lschuermann@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tpm2: init
-Date: Tue, 29 Oct 2019 21:30:01 +0000
-Message-ID: <72029.c547638041@nixpkgs.nixlore.dev>
-In-Reply-To: <72029@nixpkgs.nixlore.dev>
-References: <72029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] nixos: add python testing support
+Date: Tue, 29 Oct 2019 21:30:07 +0000
+Message-ID: <71684.rc340335428@nixpkgs.nixlore.dev>
+In-Reply-To: <71684.rc340164611@nixpkgs.nixlore.dev>
+References: <71684@nixpkgs.nixlore.dev> <71684.rc340164611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72029#issuecomment-547638041
-X-GitHub-Login: lschuermann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71684#discussion_r340335428
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil Regarding your comments on the different (configurable) options:
+> diff --git a/nixos/lib/testing-python.nix b/nixos/lib/testing-python.nix
+> @@ -0,0 +1,275 @@
+> [...]
+> +        { buildInputs = [ makeWrapper];
+> +          testScript = testScript';
+> +          preferLocalBuild = true;
+> +          testName = name;
+> +        }
+> +        ''
+> +          mkdir -p $out/bin
+> +          echo "$testScript" > $out/test-script
 
-- `tssUser` / `tssGroup`: I'd almost say that we could hardcode `tss` in here, but AFAIK TPM software is pretty fragile, and while I haven't seen an example where `tss` doesn't work yet, I'd rather be prepared. Configurable users / groups are the norm across NixOS modules. Also, AFAIK `tss` is more of a convention than a standard here, so I'd rather leave it that way.
-- `applyUdevRules`: The `udev` rules are sensible, but quite opinionated (only the `tss` user can access the device, only the group the resource manager, permissions, etc.). I could imagine a few very valid scenarios where a user would opt out of those, but instead configure their own.
-- `setEnvironmentVariables`: Just enabling the userspace resource manager should never influence the behaviour of TPM applications implicitly. Setting the environment variables doesn't work for all TPM tools (just tpm2-tools and tpm2-pkcs11 for now), and changes the default behaviour to always use the userspace resource manager. That is why it's in default - despite being quite useful - disabled. There are many other ways a user might want to interface their TPM(s), and with multiple they could even opt in to use different resource managers. Unsetting some environment variables is not a solution here.
-
-I thereby conclude, that unfortunately the complexity of this module cannot be reduced significantly without trade offs.
+`pylint` doesn't recognize the per-machine variables... but `black` works.
