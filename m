@@ -1,54 +1,38 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] pythonPackages.premailer: fix build
-Date: Tue, 29 Oct 2019 15:02:06 +0000
-Message-ID: <72257.patch.8d7f2c7f3ed3@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] python3Packages.scikit-build: fix build
+Date: Tue, 29 Oct 2019 15:02:07 +0000
+Message-ID: <72257.patch.c0fcb53d9b0c@nixpkgs.nixlore.dev>
 In-Reply-To: <72257@nixpkgs.nixlore.dev>
 References: <72257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72257/commits/8d7f2c7f3ed311501fb091a315c7dc68610c69b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72257/commits/c0fcb53d9b0c7281dd1393b6137522d8a059712b
 X-GitHub-Login: ezemtsov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 17287938abbcc914b685377d2c931f2529b8e659)
----
- .../python-modules/premailer/default.nix         | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+Build broke as it's attempted to run the cmake configure-phase which
+won't work as this package uses cmake, but builds via a `setup.py`
+rather than a `CMakeLists.txt`.
 
-diff --git a/pkgs/development/python-modules/premailer/default.nix b/pkgs/development/python-modules/premailer/default.nix
-index 14fa0d2f59d4..f19f2dfe265d 100644
---- a/pkgs/development/python-modules/premailer/default.nix
-+++ b/pkgs/development/python-modules/premailer/default.nix
-@@ -1,22 +1,22 @@
- { lib, buildPythonPackage, fetchPypi,
--  cssselect, cssutils, lxml, mock, nose, requests
-+  cssselect, cssutils, lxml, mock, nose, requests, cachetools
- }:
+ZHF #68361
+
+(cherry picked from commit f8c6b826d4e481af8ec690682fada5fb6e6d8010)
+---
+ pkgs/development/python-modules/scikit-build/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/scikit-build/default.nix b/pkgs/development/python-modules/scikit-build/default.nix
+index 91fa26ef44d2..3fe7b9ff4ef6 100644
+--- a/pkgs/development/python-modules/scikit-build/default.nix
++++ b/pkgs/development/python-modules/scikit-build/default.nix
+@@ -22,6 +22,8 @@ buildPythonPackage rec {
+     requests flake8
+   ];
  
- buildPythonPackage rec {
-   pname = "premailer";
-   version = "3.3.0";
- 
--  meta = {
--    description = "Turns CSS blocks into style attributes ";
--    homepage = https://github.com/peterbe/premailer;
--    license = lib.licenses.bsd3;
--  };
--
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "93be4f197e9d2a87a8fe6b5b6a79b64070dbb523108dfaf2a415b4558fc78ec1";
-   };
- 
-   buildInputs = [ mock nose ];
--  propagatedBuildInputs = [ cssselect cssutils lxml requests ];
-+  propagatedBuildInputs = [ cachetools cssselect cssutils lxml requests ];
++  dontUseCmakeConfigure = true;
 +
-+  meta = {
-+    description = "Turns CSS blocks into style attributes ";
-+    homepage = https://github.com/peterbe/premailer;
-+    license = lib.licenses.bsd3;
-+  };
- }
+   disabledTests = lib.concatMapStringsSep " and " (s: "not " + s) ([
+     "test_hello_develop" # tries setuptools develop install
+     "test_source_distribution" # pip has no way to install missing dependencies
