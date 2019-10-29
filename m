@@ -1,38 +1,68 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "Artemis Tosini" <me@artem.ist>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] melonDS: init at 0.8.3
-Date: Tue, 29 Oct 2019 01:48:15 +0000
-Message-ID: <72209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] melonDS: init at 0.8.3
+Date: Tue, 29 Oct 2019 01:48:16 +0000
+Message-ID: <72209.patch.77e84850862c@nixpkgs.nixlore.dev>
+In-Reply-To: <72209@nixpkgs.nixlore.dev>
+References: <72209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72209/commits/77e84850862c199750a3f1795d7f1aabf33ac5dd
 X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-melonDS is a useful DS emulator. It's still a WIP, but it is compatible with some games. I used the release version, although the git version has better compatibility, I'll update this when the next version comes out
-
-###### Things done
-
-Create a new package for the melonDS emulator
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-That's me
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72209
-base-commit: 21c0cc1eeefa7834e13787d248c37331fb18b55c
+ pkgs/misc/emulators/melonDS/default.nix | 29 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/misc/emulators/melonDS/default.nix
+
+diff --git a/pkgs/misc/emulators/melonDS/default.nix b/pkgs/misc/emulators/melonDS/default.nix
+new file mode 100644
+index 000000000000..de8b5e03552d
+--- /dev/null
++++ b/pkgs/misc/emulators/melonDS/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, fetchFromGitHub, cmake, pkgconfig, SDL2, gtk3, curl, libpcap }:
++
++stdenv.mkDerivation rec {
++  pname = "melonDS";
++  version = "0.8.3";
++
++  src = fetchFromGitHub {
++    owner = "Arisotura";
++    repo = pname;
++    rev = version;
++    sha256 = "1lqmfwjpkdqfkns1aaxlp4yrg6i0r66mxfr4rrj7b5286k44hqwn";
++  };
++
++  enableParallelBuilding = true;
++  nativeBuildInputs = [ cmake pkgconfig ];
++  buildInputs = [ SDL2 gtk3 curl libpcap ];
++
++  postInstall = ''
++    install -Dm644 romlist.bin "$out/share/melonDS/romlist.bin"
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = "http://melonds.kuribo64.net/";
++    description = "Work in progress Nintendo DS emulator";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ artemist ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b813f2f57c2c..3baa2176ae6f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19633,6 +19633,8 @@ in
+ 
+   meld = callPackage ../applications/version-management/meld { };
+ 
++  melonDS = callPackage ../misc/emulators/melonDS { };
++
+   meme = callPackage ../applications/graphics/meme { };
+ 
+   mcomix = callPackage ../applications/graphics/mcomix { };
