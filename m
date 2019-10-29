@@ -1,17 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "seppeljordan" <seppeljordan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: arion package build failure on Mac Os X ("OSError: AF_UNIX path too long" error when building docker)
-Date: Tue, 29 Oct 2019 22:20:07 +0000
-Message-ID: <71993.c547654770@nixpkgs.nixlore.dev>
-In-Reply-To: <71993@nixpkgs.nixlore.dev>
-References: <71993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update pypi2nix
+Date: Tue, 29 Oct 2019 22:21:24 +0000
+Message-ID: <72052.rc340353665@nixpkgs.nixlore.dev>
+In-Reply-To: <72052.rc339771139@nixpkgs.nixlore.dev>
+References: <72052@nixpkgs.nixlore.dev> <72052.rc339771139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71993#issuecomment-547654770
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72052#discussion_r340353665
+X-GitHub-Login: seppeljordan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you check that `arion-pkgs.nix` sets the `system` parameter? This was missing from the [documentation `arion-pkgs.nix` example](https://docs.hercules-ci.com/arion/#_arion_pkgs_nix).
+> diff --git a/pkgs/development/python-modules/nix-prefetch-github/default.nix b/pkgs/development/python-modules/nix-prefetch-github/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    attrs
+> +    click
+> +    effect
+> +    jinja2
+> +  ];
 
-If you use the `arion.build` or `arion.eval` functions in Nix, make sure they're from a linux `pkgs`.
+fixed
