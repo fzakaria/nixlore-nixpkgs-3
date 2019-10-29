@@ -1,27 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "roosemberth" <roosemberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] musl support for polkit, add elogind
-Date: Tue, 29 Oct 2019 00:49:41 +0000
-Message-ID: <72057.rc339853874@nixpkgs.nixlore.dev>
-In-Reply-To: <72057.patch.1ca49b80cb97@nixpkgs.nixlore.dev>
-References: <72057@nixpkgs.nixlore.dev> <72057.patch.1ca49b80cb97@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modules/system/boot: Add support for btrfs auto-resizing at boot
+Date: Tue, 29 Oct 2019 00:50:56 +0000
+Message-ID: <72143.c547208308@nixpkgs.nixlore.dev>
+In-Reply-To: <72143@nixpkgs.nixlore.dev>
+References: <72143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72057#discussion_r339853874
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72143#issuecomment-547208308
+X-GitHub-Login: roosemberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/elogind/default.nix b/pkgs/applications/misc/elogind/default.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +    python3Packages.lxml # fixes: man/meson.build:111:0: ERROR: Could not execute command "/build/source/tools/xml_helper.py".
-> +  ];
-> +
-> +  buildInputs =
-> +    if enableSystemd then [udev] else [eudev];
-> +
-> +  preConfigure = ''
-> +    patchShebangs .
-
-ref. cross-compilation, you may patch a program that will end up on the host with the build time bash etc. Better to patch things individually.
+@samvv Just throwing an idea here: have you tried rebuilding and testing in a VM? (e.g. `NIXOS_CONFIG="$(readlink -f test-cfg.nix)" nixos-rebuild build-vm && ./result/bin/run-*-vm -chardev stdio,mux=on,id=char0,signal=off -mon chardev=char0,mode=readline -serial chardev:char0 -snapshot`
