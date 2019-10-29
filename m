@@ -1,35 +1,35 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python35: 3.5.7 -> 3.5.8
-Date: Tue, 29 Oct 2019 08:48:49 +0000
-Message-ID: <72223@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python35: 3.5.7 -> 3.5.8
+Date: Tue, 29 Oct 2019 08:48:50 +0000
+Message-ID: <72223.patch.456f09975754@nixpkgs.nixlore.dev>
+In-Reply-To: <72223@nixpkgs.nixlore.dev>
+References: <72223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72223/commits/456f09975754dc240360e2fe51b3287de578d971
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72223
-base-commit: 00084002220962757e4481c29955eb3e1eacad23
+ pkgs/development/interpreters/python/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index 57ca7653721b..ebf5ef3e66de 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -65,10 +65,10 @@ in {
+     sourceVersion = {
+       major = "3";
+       minor = "5";
+-      patch = "7";
++      patch = "8";
+       suffix = "";
+     };
+-    sha256 = "1p67pnp2ca5przx2s45r8m55dcn6f5hsm0l4s1zp7mglkf4r4n18";
++    sha256 = "0hgzn8l4ps93f3h4b47vczsbhy2kihvzdisjjx6mrn85rndk3c8v";
+     inherit (darwin) CF configd;
+     inherit passthruFun;
+   };
