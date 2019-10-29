@@ -1,32 +1,70 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gtk3: only build docs on linux
-Date: Tue, 29 Oct 2019 20:16:47 +0000
-Message-ID: <72269@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gtk3: only build docs on linux
+Date: Tue, 29 Oct 2019 20:16:48 +0000
+Message-ID: <72269.patch.b607f1cd1610@nixpkgs.nixlore.dev>
+In-Reply-To: <72269@nixpkgs.nixlore.dev>
+References: <72269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72269/commits/b607f1cd16102d62e780a500837b38822588f03b
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-cc @jtojnar @FRidh. This will fix the macos build.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72269
-base-commit: b56e839c45f370ffa4a9fa3d22bbfb997c175400
+ pkgs/development/libraries/gtk/3.x.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
+index c88e193740d0..7f09b52d51ff 100644
+--- a/pkgs/development/libraries/gtk/3.x.nix
++++ b/pkgs/development/libraries/gtk/3.x.nix
+@@ -36,6 +36,7 @@
+ , wayland-protocols
+ , xineramaSupport ? stdenv.isLinux
+ , cupsSupport ? stdenv.isLinux
++, withGtkDoc ? stdenv.isLinux
+ , cups ? null
+ , AppKit
+ , Cocoa
+@@ -49,7 +50,7 @@ stdenv.mkDerivation rec {
+   pname = "gtk+3";
+   version = "3.24.12";
+ 
+-  outputs = [ "out" "dev" "devdoc" ];
++  outputs = [ "out" "dev" ] ++ optional withGtkDoc "devdoc";
+   outputBin = "dev";
+ 
+   setupHooks = [
+@@ -81,7 +82,7 @@ stdenv.mkDerivation rec {
+   separateDebugInfo = stdenv.isLinux;
+ 
+   mesonFlags = [
+-    "-Dgtk_doc=true"
++    "-Dgtk_doc=${boolToString withGtkDoc}"
+     "-Dtests=false"
+   ];
+ 
+@@ -109,10 +110,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   nativeBuildInputs = [
+-    docbook_xml_dtd_43
+-    docbook_xsl
+     gettext
+-    gtk-doc
+     gobject-introspection
+     makeWrapper
+     meson
+@@ -121,6 +119,10 @@ stdenv.mkDerivation rec {
+     python3
+     sassc
+     setupHooks
++  ] ++ optionals withGtkDoc [
++    docbook_xml_dtd_43
++    docbook_xsl
++    gtk-doc
+   ];
+ 
+   buildInputs = [
