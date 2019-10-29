@@ -1,17 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sanoid: add package, NixOS module and test
-Date: Tue, 29 Oct 2019 19:55:35 +0000
-Message-ID: <72060.r308776828@nixpkgs.nixlore.dev>
-In-Reply-To: <72060@nixpkgs.nixlore.dev>
-References: <72060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.09] firefox: mark as insecure and remove myself as maintainer
+Date: Tue, 29 Oct 2019 19:58:55 +0000
+Message-ID: <72126.c547602969@nixpkgs.nixlore.dev>
+In-Reply-To: <72126@nixpkgs.nixlore.dev>
+References: <72126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72060#pullrequestreview-308776828
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72126#issuecomment-547602969
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Nice, I might try this out, currently using znapzend, but it's a bit problematic occasionally
+Isn't having, say, `sqlite-firefox` package specifically for Firefox an option?
