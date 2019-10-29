@@ -1,27 +1,15 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] melonDS: init at 0.8.3
-Date: Tue, 29 Oct 2019 03:57:37 +0000
-Message-ID: <72209.rc339885408@nixpkgs.nixlore.dev>
-In-Reply-To: <72209.rc339874632@nixpkgs.nixlore.dev>
-References: <72209@nixpkgs.nixlore.dev> <72209.rc339874632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.html2text: Downgrade for old Python versions
+Date: Tue, 29 Oct 2019 04:08:04 +0000
+Message-ID: <72211.c547247471@nixpkgs.nixlore.dev>
+In-Reply-To: <72211@nixpkgs.nixlore.dev>
+References: <72211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72209#discussion_r339885408
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72211#issuecomment-547247471
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/emulators/melonDS/default.nix b/pkgs/misc/emulators/melonDS/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +
-> +stdenv.mkDerivation {
-> +  pname = "melonDS";
-> +  version = "0.8.3";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "Arisotura";
-> +    repo = "melonDS";
-
-Done in my new squashed version
+@GrahamcOfBorg build pythonPackages.html2text python3Packages.html2text
