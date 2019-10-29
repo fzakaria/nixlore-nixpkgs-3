@@ -1,23 +1,18 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "sylv-io" <sylv-io@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] communi: fix build
-Date: Tue, 29 Oct 2019 10:14:14 +0000
-Message-ID: <72234.c547349084@nixpkgs.nixlore.dev>
-In-Reply-To: <72234@nixpkgs.nixlore.dev>
-References: <72234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networking: add fqdn to /etc/hosts
+Date: Tue, 29 Oct 2019 10:18:46 +0000
+Message-ID: <72077.c547350899@nixpkgs.nixlore.dev>
+In-Reply-To: <72077@nixpkgs.nixlore.dev>
+References: <72077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72234#issuecomment-547349084
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72077#issuecomment-547350899
+X-GitHub-Login: sylv-io
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-damn...
+> In that case it might be even better to disallow it entirely. Fail if the hostname is not valid.
 
-```
-make[2]: Leaving directory '/build/communi-desktop/src/app'
-make[1]: Leaving directory '/build/communi-desktop/src'
-substitute(): ERROR: file '/nix/store/kavyawblhhzvcs547cy7qdirw7f99jzm-communi-3.5.0/share/applications/communi.desktop' does not exist
-builder for '/nix/store/i5fx7yh9v8abgssj41rzwmw3379qk40q-communi-3.5.0.drv' failed with exit code 1
-error: build of '/nix/store/i5fx7yh9v8abgssj41rzwmw3379qk40q-communi-3.5.0.drv' failed
-```
+I just see there are some distros like Fedora, who add the fqdn to the `/etc/hostname` file.
+Maybe we should keep it optional, so it does not annoy some users.
