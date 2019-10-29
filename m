@@ -1,17 +1,27 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-twitch: init a unstable-2019-05-20
-Date: Tue, 29 Oct 2019 09:56:49 +0000
-Message-ID: <72217.c547342578@nixpkgs.nixlore.dev>
-In-Reply-To: <72217@nixpkgs.nixlore.dev>
-References: <72217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fancontrol: add test etc from #70933
+Date: Tue, 29 Oct 2019 09:58:42 +0000
+Message-ID: <72065.rc339981855@nixpkgs.nixlore.dev>
+In-Reply-To: <72065.rc339924036@nixpkgs.nixlore.dev>
+References: <72065@nixpkgs.nixlore.dev> <72065.rc339924036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72217#issuecomment-547342578
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72065#discussion_r339981855
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like it just needed `glib-networking` too. I've got it running, you can join rooms and the chat works, but I can't get any of the backends to work (which is too bad since `mpv <twitch url>` just works out of the box...
+> diff --git a/nixos/modules/services/hardware/fancontrol.nix b/nixos/modules/services/hardware/fancontrol.nix
+> @@ -4,42 +4,41 @@ with lib;
+> [...]
+> +      description = "software fan control";
+>        wantedBy = [ "multi-user.target" ];
+> +      after = [ "lm_sensors.service" ];
+> +
+>        serviceConfig = {
+> -        Type = "simple";
+> -        ExecStart = "${pkgs.lm_sensors}/bin/fancontrol ${configFile}";
+> +        PIDFile = "/run/fancontrol.pid";
 
-If I get more time this week I'll see if I can get one of the backends working.
+If you have look at the top of the `fancontrol` script it states `/var/run/fancontrol`. I am also not sure I understand the purpose of using the PID file option here. The service does not fork(?) In that case `Type = "simple"` would be the right choice. The `PIDFile` option should then not be necessary.
