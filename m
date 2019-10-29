@@ -1,107 +1,192 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] docbook -> org
-Date: Tue, 29 Oct 2019 12:02:08 +0000
-Message-ID: <72244.patch.7b38d0fec961@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] docbook -> org
+Date: Tue, 29 Oct 2019 12:02:09 +0000
+Message-ID: <72244.patch.099c794f97b2@nixpkgs.nixlore.dev>
 In-Reply-To: <72244@nixpkgs.nixlore.dev>
 References: <72244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/7b38d0fec961f29d1a8f1541eeac64a63c58a46d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/099c794f97b2076e458bf45a24a0e1627f81dba5
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/languages-frameworks/lua.org | 38 ++++++++++++++++++++++++++++++++
- doc/languages-frameworks/lua.xml | 36 ------------------------------
- 2 files changed, 38 insertions(+), 36 deletions(-)
- create mode 100644 doc/languages-frameworks/lua.org
- delete mode 100644 doc/languages-frameworks/lua.xml
+ doc/languages-frameworks/ocaml.org | 86 ++++++++++++++++++++++++++++++
+ doc/languages-frameworks/ocaml.xml | 73 -------------------------
+ 2 files changed, 86 insertions(+), 73 deletions(-)
+ create mode 100644 doc/languages-frameworks/ocaml.org
+ delete mode 100644 doc/languages-frameworks/ocaml.xml
 
-diff --git a/doc/languages-frameworks/lua.org b/doc/languages-frameworks/lua.org
+diff --git a/doc/languages-frameworks/ocaml.org b/doc/languages-frameworks/ocaml.org
 new file mode 100644
-index 000000000000..c1b1701326f5
+index 000000000000..b1d354c1371c
 --- /dev/null
-+++ b/doc/languages-frameworks/lua.org
-@@ -0,0 +1,38 @@
-+* Lua
++++ b/doc/languages-frameworks/ocaml.org
+@@ -0,0 +1,86 @@
++* OCaml
 +  :PROPERTIES:
-+  :CUSTOM_ID: sec-language-lua
++  :CUSTOM_ID: sec-language-ocaml
 +  :END:
 +
-+Lua packages are built by the =buildLuaPackage= function. This function
-+is implemented in
-+[[https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/lua-modules/generic/default.nix][=pkgs/development/lua-modules/generic/default.nix=]]
-+and works similarly to =buildPerlPackage=. (See
-+[[#sec-language-perl][???]] for details.)
++OCaml libraries should be installed in
++=$(out)/lib/ocaml/${ocaml.version}/site-lib/=. Such directories are
++automatically added to the =$OCAMLPATH= environment variable when
++building another package that depends on them or when opening a
++=nix-shell=.
 +
-+Lua packages are defined in
-+[[https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/lua-packages.nix][=pkgs/top-level/lua-packages.nix=]].
-+Most of them are simple. For example:
++Given that most of the OCaml ecosystem is now built with dune, nixpkgs
++includes a convenience build support function called =buildDunePackage=
++that will build an OCaml package using dune, OCaml and findlib and any
++additional dependencies provided as =buildInputs= or
++=propagatedBuildInputs=.
++
++Here is a simple package example. It defines an (optional) attribute
++=minimumOCamlVersion= that will be used to throw a descriptive
++evaluation error if building with an older OCaml is attempted. It uses
++the =fetchFromGitHub= fetcher to get its source. It sets the =doCheck=
++(optional) attribute to =true= which means that tests will be run with
++=dune runtest -p angstrom= after the build (=dune build -p angstrom=) is
++complete. It uses =alcotest= as a build input (because it is needed to
++run the tests) and =bigstringaf= and =result= as propagated build inputs
++(thus they will also be available to libraries depending on this
++library). The library will be installed using the =angstrom.install=
++file that dune generates.
 +
 +#+BEGIN_EXAMPLE
-+  fileSystem = buildLuaPackage {
-+    name = "filesystem-1.6.2";
-+    src = fetchurl {
-+      url = "https://github.com/keplerproject/luafilesystem/archive/v1_6_2.tar.gz";
-+      sha256 = "1n8qdwa20ypbrny99vhkmx8q04zd2jjycdb5196xdhgvqzk10abz";
++  { stdenv, fetchFromGitHub, buildDunePackage, alcotest, result, bigstringaf }:
++
++  buildDunePackage rec {
++    pname = "angstrom";
++    version = "0.10.0";
++
++    minimumOCamlVersion = "4.03";
++
++    src = fetchFromGitHub {
++      owner  = "inhabitedtype";
++      repo   = pname;
++      rev    = version;
++      sha256 = "0lh6024yf9ds0nh9i93r9m6p5psi8nvrqxl5x7jwl13zb0r9xfpw";
 +    };
++
++    buildInputs = [ alcotest ];
++    propagatedBuildInputs = [ bigstringaf result ];
++    doCheck = true;
++
 +    meta = {
-+      homepage = "https://github.com/keplerproject/luafilesystem";
-+      hydraPlatforms = stdenv.lib.platforms.linux;
-+      maintainers = with maintainers; [ flosse ];
++      homepage = https://github.com/inhabitedtype/angstrom;
++      description = "OCaml parser combinators built for speed and memory efficiency";
++      license = stdenv.lib.licenses.bsd3;
++      maintainers = with stdenv.lib.maintainers; [ sternenseemann ];
 +    };
-+  };
++  }
 +#+END_EXAMPLE
 +
-+Though, more complicated package should be placed in a seperate file in
-+[[https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/lua-modules][=pkgs/development/lua-modules=]].
++Here is a second example, this time using a source archive generated
++with =dune-release=. It is a good idea to use this archive when it is
++available as it will usually contain substituted variables such as a
++=%%VERSION%%= field. This library does not depend on any other OCaml
++library and no tests are run after building it.
 +
-+Lua packages accept additional parameter =disabled=, which defines the
-+condition of disabling package from luaPackages. For example, if package
-+has =disabled= assigned to =lua.luaversion != "5.1"=, it will not be
-+included in any luaPackages except lua51Packages, making it only be
-+built for lua 5.1.
-diff --git a/doc/languages-frameworks/lua.xml b/doc/languages-frameworks/lua.xml
++#+BEGIN_EXAMPLE
++  { stdenv, fetchurl, buildDunePackage }:
++
++  buildDunePackage rec {
++    pname = "wtf8";
++    version = "1.0.1";
++
++    minimumOCamlVersion = "4.01";
++
++    src = fetchurl {
++      url = "https://github.com/flowtype/ocaml-${pname}/releases/download/v${version}/${pname}-${version}.tbz";
++      sha256 = "1msg3vycd3k8qqj61sc23qks541cxpb97vrnrvrhjnqxsqnh6ygq";
++    };
++
++    meta = with stdenv.lib; {
++      homepage = https://github.com/flowtype/ocaml-wtf8;
++      description = "WTF-8 is a superset of UTF-8 that allows unpaired surrogates.";
++      license = licenses.mit;
++      maintainers = [ maintainers.eqyiel ];
++    };
++  }
++#+END_EXAMPLE
+diff --git a/doc/languages-frameworks/ocaml.xml b/doc/languages-frameworks/ocaml.xml
 deleted file mode 100644
-index bcca6b737539..000000000000
---- a/doc/languages-frameworks/lua.xml
+index a0ea209b493c..000000000000
+--- a/doc/languages-frameworks/ocaml.xml
 +++ /dev/null
-@@ -1,36 +0,0 @@
+@@ -1,73 +0,0 @@
 -<section xmlns="http://docbook.org/ns/docbook"
 -         xmlns:xlink="http://www.w3.org/1999/xlink"
--         xml:id="sec-language-lua">
-- <title>Lua</title>
+-         xml:id="sec-language-ocaml">
+- <title>OCaml</title>
 -
 - <para>
--  Lua packages are built by the <varname>buildLuaPackage</varname> function. This function is implemented in <link xlink:href="https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/lua-modules/generic/default.nix"> <filename>pkgs/development/lua-modules/generic/default.nix</filename></link> and works similarly to <varname>buildPerlPackage</varname>. (See <xref linkend="sec-language-perl"/> for details.)
+-  OCaml libraries should be installed in <literal>$(out)/lib/ocaml/${ocaml.version}/site-lib/</literal>. Such directories are automatically added to the <literal>$OCAMLPATH</literal> environment variable when building another package that depends on them or when opening a <literal>nix-shell</literal>.
 - </para>
 -
 - <para>
--  Lua packages are defined in <link xlink:href="https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/lua-packages.nix"><filename>pkgs/top-level/lua-packages.nix</filename></link>. Most of them are simple. For example:
+-  Given that most of the OCaml ecosystem is now built with dune, nixpkgs includes a convenience build support function called <literal>buildDunePackage</literal> that will build an OCaml package using dune, OCaml and findlib and any additional dependencies provided as <literal>buildInputs</literal> or <literal>propagatedBuildInputs</literal>.
+- </para>
+-
+- <para>
+-  Here is a simple package example. It defines an (optional) attribute <literal>minimumOCamlVersion</literal> that will be used to throw a descriptive evaluation error if building with an older OCaml is attempted. It uses the <literal>fetchFromGitHub</literal> fetcher to get its source. It sets the <literal>doCheck</literal> (optional) attribute to <literal>true</literal> which means that tests will be run with <literal>dune runtest -p angstrom</literal> after the build (<literal>dune build -p angstrom</literal>) is complete. It uses <literal>alcotest</literal> as a build input (because it is needed to run the tests) and <literal>bigstringaf</literal> and <literal>result</literal> as propagated build inputs (thus they will also be available to libraries depending on this library). The library will be installed using the <literal>angstrom.install</literal> file that dune generates.
+- </para>
+-
 -<programlisting>
--fileSystem = buildLuaPackage {
--  name = "filesystem-1.6.2";
--  src = fetchurl {
--    url = "https://github.com/keplerproject/luafilesystem/archive/v1_6_2.tar.gz";
--    sha256 = "1n8qdwa20ypbrny99vhkmx8q04zd2jjycdb5196xdhgvqzk10abz";
+-{ stdenv, fetchFromGitHub, buildDunePackage, alcotest, result, bigstringaf }:
+-
+-buildDunePackage rec {
+-  pname = "angstrom";
+-  version = "0.10.0";
+-
+-  minimumOCamlVersion = "4.03";
+-
+-  src = fetchFromGitHub {
+-    owner  = "inhabitedtype";
+-    repo   = pname;
+-    rev    = version;
+-    sha256 = "0lh6024yf9ds0nh9i93r9m6p5psi8nvrqxl5x7jwl13zb0r9xfpw";
 -  };
+-
+-  buildInputs = [ alcotest ];
+-  propagatedBuildInputs = [ bigstringaf result ];
+-  doCheck = true;
+-
 -  meta = {
--    homepage = "https://github.com/keplerproject/luafilesystem";
--    hydraPlatforms = stdenv.lib.platforms.linux;
--    maintainers = with maintainers; [ flosse ];
+-    homepage = https://github.com/inhabitedtype/angstrom;
+-    description = "OCaml parser combinators built for speed and memory efficiency";
+-    license = stdenv.lib.licenses.bsd3;
+-    maintainers = with stdenv.lib.maintainers; [ sternenseemann ];
 -  };
--};
+-}
 -</programlisting>
-- </para>
 -
 - <para>
--  Though, more complicated package should be placed in a seperate file in <link
--  xlink:href="https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/lua-modules"><filename>pkgs/development/lua-modules</filename></link>.
+-  Here is a second example, this time using a source archive generated with <literal>dune-release</literal>. It is a good idea to use this archive when it is available as it will usually contain substituted variables such as a <literal>%%VERSION%%</literal> field. This library does not depend on any other OCaml library and no tests are run after building it.
 - </para>
 -
-- <para>
--  Lua packages accept additional parameter <varname>disabled</varname>, which defines the condition of disabling package from luaPackages. For example, if package has <varname>disabled</varname> assigned to <literal>lua.luaversion != "5.1"</literal>, it will not be included in any luaPackages except lua51Packages, making it only be built for lua 5.1.
-- </para>
+-<programlisting>
+-{ stdenv, fetchurl, buildDunePackage }:
+-
+-buildDunePackage rec {
+-  pname = "wtf8";
+-  version = "1.0.1";
+-
+-  minimumOCamlVersion = "4.01";
+-
+-  src = fetchurl {
+-    url = "https://github.com/flowtype/ocaml-${pname}/releases/download/v${version}/${pname}-${version}.tbz";
+-    sha256 = "1msg3vycd3k8qqj61sc23qks541cxpb97vrnrvrhjnqxsqnh6ygq";
+-  };
+-
+-  meta = with stdenv.lib; {
+-    homepage = https://github.com/flowtype/ocaml-wtf8;
+-    description = "WTF-8 is a superset of UTF-8 that allows unpaired surrogates.";
+-    license = licenses.mit;
+-    maintainers = [ maintainers.eqyiel ];
+-  };
+-}
+-</programlisting>
 -</section>
