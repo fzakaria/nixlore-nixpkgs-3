@@ -1,27 +1,16 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Fancontrol: add test etc from #70933
-Date: Tue, 29 Oct 2019 10:57:26 +0000
-Message-ID: <72065.rc340008599@nixpkgs.nixlore.dev>
-In-Reply-To: <72065.rc339924036@nixpkgs.nixlore.dev>
-References: <72065@nixpkgs.nixlore.dev> <72065.rc339924036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trezor-udev-rules: init at unstable-2019-07-17
+Date: Tue, 29 Oct 2019 10:59:17 +0000
+Message-ID: <72089.c547366121@nixpkgs.nixlore.dev>
+In-Reply-To: <72089@nixpkgs.nixlore.dev>
+References: <72089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72065#discussion_r340008599
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72089#issuecomment-547366121
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/fancontrol.nix b/nixos/modules/services/hardware/fancontrol.nix
-> @@ -4,42 +4,41 @@ with lib;
-> [...]
-> +      description = "software fan control";
->        wantedBy = [ "multi-user.target" ];
-> +      after = [ "lm_sensors.service" ];
-> +
->        serviceConfig = {
-> -        Type = "simple";
-> -        ExecStart = "${pkgs.lm_sensors}/bin/fancontrol ${configFile}";
-> +        PIDFile = "/run/fancontrol.pid";
-
-[this](https://github.com/lm-sensors/lm-sensors/blob/master/prog/init/fancontrol.service) seems to indicate so
+@GrahamcOfBorg build trezor-udev-rules
+@GrahamcOfBorg test trezord
