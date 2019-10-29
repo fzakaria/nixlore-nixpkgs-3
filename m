@@ -1,32 +1,55 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "AmineChikhaoui" <AmineChikhaoui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sanoid: add package, NixOS module and test
-Date: Tue, 29 Oct 2019 19:38:26 +0000
-Message-ID: <72060.rc340285767@nixpkgs.nixlore.dev>
-In-Reply-To: <72060.patch.7684537e3336@nixpkgs.nixlore.dev>
-References: <72060@nixpkgs.nixlore.dev> <72060.patch.7684537e3336@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Introduce NixOPS plugin structure
+Date: Tue, 29 Oct 2019 19:40:01 +0000
+Message-ID: <72266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72060#discussion_r340285767
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72266
+X-GitHub-Login: AmineChikhaoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/sanoid.nix b/nixos/modules/services/backup/sanoid.nix
-> @@ -0,0 +1,163 @@
-> [...]
-> +    autosnap = mkOption {
-> +      description = "Whether to automatically take snapshots.";
-> +      type = types.nullOr types.bool;
-> +      default = null;
-> +    };
-> +
-> +    extraConfig = mkOption {
-> +      description = "Extra configuration for this template/dataset";
+pkgs.nixopsCore now contains only the None/AWS/Hetzner backends,
+other backends are available through pkgs.nixopsPlugins such as
+pkgs.nixopsPlugins.nixops-vbox for VirtualBox.
 
-As I'm describing in NixOS/rfcs#42, introducing such `extraConfig` options has problems, so I'd rather have this PR use the approach described there. This means:
-- Changing this to `settings = mkOption { type = types.attrsOf (types.nullOr (types.oneOf [ int bool str ])); ... }`
-- Setting all other options in the `config` section of the (sub)module like `settings.hourly = mkDefault cfg.hourly;` instead
-- Generating the config file *only* from the `cfg.settings` values. You might be able to use `lib.generators.toINI` for this
+There is also a convenience pkgs.nixopsWithPlugins which makes it
+possible to quickly package a NixOPS with additional backends e.g:
+```Nix
+let
+  nixopsGCE = nixopsPlugins.buildNixOpsPlugin rec {
+    pluginName = "gce";
+    src = builtins.fetchGit "https://github.com/AmineChikhaoui/nixops-gce";
+    version = "pre853_aca0173";
+    propagatedBuildInputs = [ python2Packages.libcloud ];
+  };
+in nixopsWithPlugins {
+  plugins = with nixopsPlugins;
+    [ nixops-aws nixops-hetzner nixops-libvirtd nixops-datadog nixops-vbox ]
+    ++ [ nixopsGCE ];
+}
+```
+###### Motivation for this change
 
-If you want to I could implement this for you
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @disassembler @edolstra @rbvermaa
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72266
+base-commit: 3c39093c0d1ca383475930e9d2d993e1d3958160
