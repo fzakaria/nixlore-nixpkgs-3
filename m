@@ -1,27 +1,17 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] leap-motion: init at 2.3.1
-Date: Tue, 29 Oct 2019 20:30:28 +0000
-Message-ID: <70522.rc340308702@nixpkgs.nixlore.dev>
-In-Reply-To: <70522.patch.4eb5df74949d@nixpkgs.nixlore.dev>
-References: <70522@nixpkgs.nixlore.dev> <70522.patch.4eb5df74949d@nixpkgs.nixlore.dev>
+Date: Tue, 29 Oct 2019 20:32:38 +0000
+Message-ID: <70522.r308812241@nixpkgs.nixlore.dev>
+In-Reply-To: <70522@nixpkgs.nixlore.dev>
+References: <70522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70522#discussion_r340308702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70522#pullrequestreview-308812241
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/leap-motion.nix b/nixos/modules/hardware/leap-motion.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +      after = [ "systemd-udev-settle.service" ];
-> +      wantedBy = [ "default.target" ];
-> +
-> +      serviceConfig = {
-> +        Type = "simple";
-> +        Restart = "always";
-> +        ExecStart = "${pkgs.leap-motion}/bin/leapd";
-> +        KillSignal = "SIGKILL";
+Changes requested.
 
-Like this the service is running as `root` which is not that great. Try using `DynamicUser = true` instead
+Awesome, works decently with my ancient leap motion! The binaries seem to have some weird occasional issues, but that's probably fine for a start.
