@@ -1,31 +1,15 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/17] glib: enable separate debug info
-Date: Tue, 29 Oct 2019 08:56:21 +0000
-Message-ID: <72224.patch.2ded9c2d8a10@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/17] gtk3: add devdoc (#71648)
+Date: Tue, 29 Oct 2019 08:56:22 +0000
+Message-ID: <72224.patch.47054f3ba319@nixpkgs.nixlore.dev>
 In-Reply-To: <72224@nixpkgs.nixlore.dev>
 References: <72224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72224/commits/2ded9c2d8a10882a34d7e72fa16b958774775842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72224/commits/47054f3ba3198390e14fde6020bbdf4e195d86bf
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/glib/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
-index 4f8b289b0846..ff01a9cafe8a 100644
---- a/pkgs/development/libraries/glib/default.nix
-+++ b/pkgs/development/libraries/glib/default.nix
-@@ -188,6 +188,8 @@ stdenv.mkDerivation rec {
- 
-   inherit doCheck;
- 
-+  separateDebugInfo = stdenv.isLinux;
-+
-   passthru = rec {
-     gioModuleDir = "lib/gio/modules";
-     makeSchemaPath = dir: name: "${dir}/share/gsettings-schemas/${name}/glib-2.0/schemas";
+[nixlore: commit 47054f3ba3198390e14fde6020bbdf4e195d86bf is a merge and has no patch of its own.]
