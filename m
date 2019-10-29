@@ -1,59 +1,50 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] pythonPackages.supervisor: 3.3.5 -> 4.0.4
-Date: Tue, 29 Oct 2019 15:01:47 +0000
-Message-ID: <72257.patch.e1b962d05b3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] pythonPackages.shodan: 1.14.0 -> 1.17.0
+Date: Tue, 29 Oct 2019 15:01:48 +0000
+Message-ID: <72257.patch.21a88397e137@nixpkgs.nixlore.dev>
 In-Reply-To: <72257@nixpkgs.nixlore.dev>
 References: <72257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72257/commits/e1b962d05b3c9ce5cc3d9b673a95a598970a46d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72257/commits/21a88397e137ed9d1409cdf80aa74ecfe15902b9
 X-GitHub-Login: ezemtsov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f08d4f78e4df759e244b96a944285c100218c9e1)
+(cherry picked from commit fb41b3d9e6421f79b2f149edd12a31323fd59b0f)
 ---
- .../python-modules/supervisor/default.nix       | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ pkgs/development/python-modules/shodan/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/supervisor/default.nix b/pkgs/development/python-modules/supervisor/default.nix
-index 4771ba7a89d1..e7bbb57cedcc 100644
---- a/pkgs/development/python-modules/supervisor/default.nix
-+++ b/pkgs/development/python-modules/supervisor/default.nix
-@@ -1,27 +1,26 @@
- { lib, buildPythonPackage, isPy3k, fetchPypi
- , mock
- , meld3
+diff --git a/pkgs/development/python-modules/shodan/default.nix b/pkgs/development/python-modules/shodan/default.nix
+index 8723a7b940ca..ae9f9e42ecf0 100644
+--- a/pkgs/development/python-modules/shodan/default.nix
++++ b/pkgs/development/python-modules/shodan/default.nix
+@@ -4,22 +4,24 @@
+ , click-plugins
+ , colorama
+ , requests
 +, setuptools
+ , XlsxWriter
  }:
-+
+ 
  buildPythonPackage rec {
-   pname = "supervisor";
--  version = "3.3.5";
-+  version = "4.0.4";
+   pname = "shodan";
+-  version = "1.14.0";
++  version = "1.17.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1w3ahridzbc6rxfpbyx8lij6pjlcgf2ymzyg53llkjqxalp6sk8v";
-+    sha256 = "02pindhq84hb9a7ykyaqw8i2iqb21h69lpmclyqh7fm1446rji4n";
+-    sha256 = "0c5x53757p6ihh1f8xqsal2gi9ikcl3464b38qinva51s0kkb58k";
++    sha256 = "1sh7a2dsal3kzcl4s9xbpl7hxhm9k55s5hiqdqqnafhvhnh0vmbz";
    };
  
-   checkInputs = [ mock ];
+   propagatedBuildInputs = [
+     click-plugins
+     colorama
+     requests
++    setuptools
+     XlsxWriter
+   ];
  
--  propagatedBuildInputs = [ meld3 ];
--
--  # Supervisor requires Python 2.4 or later but does not work on any version of Python 3.  You are using version 3.6.5 (default, Mar 28 2018, 10:24:30)
--  disabled = isPy3k;
-+  propagatedBuildInputs = [ meld3 setuptools ];
- 
--  meta = {
-+  meta = with lib; {
-     description = "A system for controlling process state under UNIX";
-     homepage = http://supervisord.org/;
--    license = lib.licenses.free; # http://www.repoze.org/LICENSE.txt
--    maintainers = with lib.maintainers; [ zimbatm ];
-+    license = licenses.free; # http://www.repoze.org/LICENSE.txt
-+    maintainers = with maintainers; [ zimbatm ];
-   };
- }
