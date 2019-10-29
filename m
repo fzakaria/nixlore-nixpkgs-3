@@ -1,27 +1,28 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] musl support for polkit, add elogind
-Date: Tue, 29 Oct 2019 00:47:45 +0000
-Message-ID: <72057.rc339853486@nixpkgs.nixlore.dev>
-In-Reply-To: <72057.patch.1ca49b80cb97@nixpkgs.nixlore.dev>
-References: <72057@nixpkgs.nixlore.dev> <72057.patch.1ca49b80cb97@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nats: update versions, rename gnatsd, add libnats
+Date: Tue, 29 Oct 2019 00:47:53 +0000
+Message-ID: <72206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72057#discussion_r339853486
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72206
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/elogind/default.nix b/pkgs/applications/misc/elogind/default.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +  mesonFlags = [
-> +    "-Drootprefix=${placeholder "out"}"
-> +    "-Dsysconfdir=${placeholder "out"}/etc"
-> +  ];
-> +
-> +  meta = {
-> +    homepage = https://github.com/elogind/elogind/releases;
-> +    description = ''The systemd project's "logind", extracted to a standalone package'';
+###### Motivation for this change
 
-Can we just escape `"` with `\` here?
+This updates `nats-server` (previously known as `gnatsd`), `nats-streaming-server`, and adds the `nats.c` library as well.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72206
+base-commit: 4be9fcd1840861dd2c59a21eaf28e9ef5d63d046
