@@ -1,17 +1,37 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [19.03] php: 7.1.32 -> 7.1.33, 7.2.22 -> 7.2.24, 7.3.9 -> 7.3.11
-Date: Tue, 29 Oct 2019 18:03:27 +0000
-Message-ID: <72245.c547555343@nixpkgs.nixlore.dev>
-In-Reply-To: <72245@nixpkgs.nixlore.dev>
-References: <72245@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sensu-go: 5.11.0 -> 5.14.1
+Date: Tue, 29 Oct 2019 18:18:25 +0000
+Message-ID: <72264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72245#issuecomment-547555343
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72264
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@talyz I think you should add yourself to ofborg so you can build things in the bot yourself. Take a look here: https://github.com/NixOS/ofborg
+###### Motivation for this change
 
-@GrahamcOfBorg build php71 php72 php73
+Package update.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72264
+base-commit: f81600619171febcee723db6796d0045552a660f
