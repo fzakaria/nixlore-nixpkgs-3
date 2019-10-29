@@ -1,38 +1,38 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.minio: fix dependencies
-Date: Tue, 29 Oct 2019 06:19:33 +0000
-Message-ID: <72215@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.minio: fix dependencies
+Date: Tue, 29 Oct 2019 06:19:34 +0000
+Message-ID: <72215.patch.9c21918c055f@nixpkgs.nixlore.dev>
+In-Reply-To: <72215@nixpkgs.nixlore.dev>
+References: <72215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72215/commits/9c21918c055fe92622c8f54d7e921f6c56092954
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed it was broken while doing another review, futures is in install_requires for all versions
-
-upstreamed proper fix https://github.com/minio/minio-py/pull/818
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72215
-base-commit: 94a80621ac1d12671593074de88f1ee8012a7f82
+ pkgs/development/python-modules/minio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/minio/default.nix b/pkgs/development/python-modules/minio/default.nix
+index 966255dade26..623a191bbb8e 100644
+--- a/pkgs/development/python-modules/minio/default.nix
++++ b/pkgs/development/python-modules/minio/default.nix
+@@ -1,5 +1,5 @@
+ { lib, buildPythonPackage, isPy3k, fetchPypi
+-, urllib3, python-dateutil , pytz, faker, mock, nose }:
++, urllib3, future, python-dateutil , pytz, faker, mock, nose }:
+ 
+ buildPythonPackage rec {
+   pname = "minio";
+@@ -13,7 +13,7 @@ buildPythonPackage rec {
+   disabled = !isPy3k;
+ 
+   checkInputs = [ faker mock nose ];
+-  propagatedBuildInputs = [ urllib3 python-dateutil pytz ];
++  propagatedBuildInputs = [ urllib3 python-dateutil pytz future ];
+ 
+   meta = with lib; {
+     description = "Simple APIs to access any Amazon S3 compatible object storage server";
