@@ -1,22 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ocamlPackages.ocamlearlybird: init at 0.1.5; ocamlPackages.angstrom: 0.10.0 -> 0.12.1
-Date: Tue, 29 Oct 2019 13:12:16 +0000
-Message-ID: <72171.rc340064148@nixpkgs.nixlore.dev>
-In-Reply-To: <72171.rc339919266@nixpkgs.nixlore.dev>
-References: <72171@nixpkgs.nixlore.dev> <72171.rc339919266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Fix QGIS in release-19.09
+Date: Tue, 29 Oct 2019 13:13:38 +0000
+Message-ID: <72249.c547412605@nixpkgs.nixlore.dev>
+In-Reply-To: <72249@nixpkgs.nixlore.dev>
+References: <72249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72171#discussion_r340064148
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72249#issuecomment-547412605
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-> @@ -231,6 +231,8 @@ let
->  
->      earley = callPackage ../development/ocaml-modules/earley { };
->  
-> +    earlybird = callPackage ../development/ocaml-modules/ocamlearlybird { };
+Yes it does, but since qgis was broken since release-19.09 went out, this acts more like a new package than an update within the context of this channel.
 
-The “ocaml” prefix looks redundant here; had I to choose, I’d go for “earlybird”.
+But if you prefer, I can use pin it at 3.8.3.
