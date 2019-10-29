@@ -1,254 +1,193 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] docbook -> org
-Date: Tue, 29 Oct 2019 12:02:12 +0000
-Message-ID: <72244.patch.4af930044075@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] docbook -> org
+Date: Tue, 29 Oct 2019 12:02:13 +0000
+Message-ID: <72244.patch.f9ceaa66f66b@nixpkgs.nixlore.dev>
 In-Reply-To: <72244@nixpkgs.nixlore.dev>
 References: <72244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/4af93004407546a504b995c9f77b86217b9d5577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/f9ceaa66f66b946fd7a4fa4d408bb693ded9aa9f
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/languages-frameworks/ruby.org | 113 ++++++++++++++++++++++++++++++
- doc/languages-frameworks/ruby.xml | 108 ----------------------------
- 2 files changed, 113 insertions(+), 108 deletions(-)
- create mode 100644 doc/languages-frameworks/ruby.org
- delete mode 100644 doc/languages-frameworks/ruby.xml
+ doc/languages-frameworks/texlive.org | 72 +++++++++++++++++++++++
+ doc/languages-frameworks/texlive.xml | 88 ----------------------------
+ 2 files changed, 72 insertions(+), 88 deletions(-)
+ create mode 100644 doc/languages-frameworks/texlive.org
+ delete mode 100644 doc/languages-frameworks/texlive.xml
 
-diff --git a/doc/languages-frameworks/ruby.org b/doc/languages-frameworks/ruby.org
+diff --git a/doc/languages-frameworks/texlive.org b/doc/languages-frameworks/texlive.org
 new file mode 100644
-index 000000000000..75232f724fe9
+index 000000000000..de796fedebc0
 --- /dev/null
-+++ b/doc/languages-frameworks/ruby.org
-@@ -0,0 +1,113 @@
-+* Ruby
++++ b/doc/languages-frameworks/texlive.org
+@@ -0,0 +1,72 @@
++* TeX Live
 +  :PROPERTIES:
-+  :CUSTOM_ID: sec-language-ruby
++  :CUSTOM_ID: sec-language-texlive
 +  :END:
 +
-+There currently is support to bundle applications that are packaged as
-+Ruby gems. The utility "bundix" allows you to write a =Gemfile=, let
-+bundler create a =Gemfile.lock=, and then convert this into a nix
-+expression that contains all Gem dependencies automatically.
++Since release 15.09 there is a new TeX Live packaging that lives
++entirely under attribute =texlive=.
 +
-+For example, to package sensu, we did:
++** User's guide
++   :PROPERTIES:
++   :CUSTOM_ID: sec-language-texlive-users-guide
++   :END:
 +
-+#+BEGIN_EXAMPLE
-+  $ cd pkgs/servers/monitoring
-+  $ mkdir sensu
-+  $ cd sensu
-+  $ cat > Gemfile
-+  source 'https://rubygems.org'
-+  gem 'sensu'
-+  $ $(nix-build '<nixpkgs>' -A bundix --no-out-link)/bin/bundix --magic
-+  $ cat > default.nix
-+  { lib, bundlerEnv, ruby }:
++- For basic usage just pull =texlive.combined.scheme-basic= for an
++  environment with basic LaTeX support.
 +
-+  bundlerEnv rec {
-+    name = "sensu-${version}";
++- It typically won't work to use separately installed packages together.
++  Instead, you can build a custom set of packages like this:
 +
-+    version = (import gemset).sensu.version;
-+    inherit ruby;
-+    # expects Gemfile, Gemfile.lock and gemset.nix in the same directory
-+    gemdir = ./.;
++  #+BEGIN_EXAMPLE
++    texlive.combine {
++      inherit (texlive) scheme-small collection-langkorean algorithms cm-super;
++    }
++  #+END_EXAMPLE
 +
-+    meta = with lib; {
-+      description = "A monitoring framework that aims to be simple, malleable, and scalable";
-+      homepage    = http://sensuapp.org/;
-+      license     = with licenses; mit;
-+      maintainers = with maintainers; [ theuni ];
-+      platforms   = platforms.unix;
-+    };
-+  }
-+#+END_EXAMPLE
++  There are all the schemes, collections and a few thousand packages, as
++  defined upstream (perhaps with tiny differences).
 +
-+Please check in the =Gemfile=, =Gemfile.lock= and the =gemset.nix= so
-+future updates can be run easily.
++- By default you only get executables and files needed during runtime,
++  and a little documentation for the core packages. To change that, you
++  need to add =pkgFilter= function to =combine=.
 +
-+Updating Ruby packages can then be done like this:
++  #+BEGIN_EXAMPLE
++    texlive.combine {
++      # inherit (texlive) whatever-you-want;
++      pkgFilter = pkg:
++        pkg.tlType == "run" || pkg.tlType == "bin" || pkg.pname == "cm-super";
++      # elem tlType [ "run" "bin" "doc" "source" ]
++      # there are also other attributes: version, name
++    }
++  #+END_EXAMPLE
 +
-+#+BEGIN_EXAMPLE
-+  $ cd pkgs/servers/monitoring/sensu
-+  $ nix-shell -p bundler --run 'bundle lock --update'
-+  $ nix-shell -p bundix --run 'bundix'
-+#+END_EXAMPLE
++- You can list packages e.g. by =nix repl=.
 +
-+For tools written in Ruby - i.e. where the desire is to install a
-+package and then execute e.g. =rake= at the command line, there is an
-+alternative builder called =bundlerApp=. Set up the =gemset.nix= the
-+same way, and then, for example:
++  #+BEGIN_EXAMPLE
++    $ nix repl
++    nix-repl> :l <nixpkgs>
++    nix-repl> texlive.collection-<TAB>
++  #+END_EXAMPLE
 +
-+#+BEGIN_EXAMPLE
-+  { lib, bundlerApp }:
++- Note that the wrapper assumes that the result has a chance to be
++  useful. For example, the core executables should be present, as well
++  as some core data files. The supported way of ensuring this is by
++  including some scheme, for example =scheme-basic=, into the
++  combination.
 +
-+  bundlerApp {
-+    pname = "corundum";
-+    gemdir = ./.;
-+    exes = [ "corundum-skel" ];
++** Known problems
++   :PROPERTIES:
++   :CUSTOM_ID: sec-language-texlive-known-problems
++   :END:
 +
-+    meta = with lib; {
-+      description = "Tool and libraries for maintaining Ruby gems.";
-+      homepage    = https://github.com/nyarly/corundum;
-+      license     = licenses.mit;
-+      maintainers = [ maintainers.nyarly ];
-+      platforms   = platforms.unix;
-+    };
-+  }
-+#+END_EXAMPLE
++- Some tools are still missing, e.g. luajittex;
 +
-+The chief advantage of =bundlerApp= over =bundlerEnv= is the executables
-+introduced in the environment are precisely those selected in the =exes=
-+list, as opposed to =bundlerEnv= which adds all the executables made
-+available by gems in the gemset, which can mean e.g. =rspec= or =rake=
-+in unpredictable versions available from various packages.
++- some apps aren't packaged/tested yet (asymptote, biber, etc.);
 +
-+Resulting derivations for both builders also have two helpful
-+attributes, =env= and =wrappedRuby=. The first one allows one to quickly
-+drop into =nix-shell= with the specified environment present. E.g.
-+=nix-shell -A sensu.env= would give you an environment with Ruby preset
-+so it has all the libraries necessary for =sensu= in its paths. The
-+second one can be used to make derivations from custom Ruby scripts
-+which have =Gemfile=s with their dependencies specified. It is a
-+derivation with =ruby= wrapped so it can find all the needed
-+dependencies. For example, to make a derivation =my-script= for a
-+=my-script.rb= (which should be placed in =bin=) you should run =bundix=
-+as specified above and then use =bundlerEnv= like this:
++- feature/bug: when a package is rejected by =pkgFilter=, its
++  dependencies are still propagated;
 +
-+#+BEGIN_EXAMPLE
-+  let env = bundlerEnv {
-+    name = "my-script-env";
++- in case of any bugs or feature requests, file a github issue or better
++  a pull request and /cc @vcunat.
 +
-+    inherit ruby;
-+    gemfile = ./Gemfile;
-+    lockfile = ./Gemfile.lock;
-+    gemset = ./gemset.nix;
-+  };
 +
-+  in stdenv.mkDerivation {
-+    name = "my-script";
-+    buildInputs = [ env.wrappedRuby ];
-+    script = ./my-script.rb;
-+    buildCommand = ''
-+      install -D -m755 $script $out/bin/my-script
-+      patchShebangs $out/bin/my-script
-+    '';
-+  }
-+#+END_EXAMPLE
-diff --git a/doc/languages-frameworks/ruby.xml b/doc/languages-frameworks/ruby.xml
+diff --git a/doc/languages-frameworks/texlive.xml b/doc/languages-frameworks/texlive.xml
 deleted file mode 100644
-index b28745fd6e27..000000000000
---- a/doc/languages-frameworks/ruby.xml
+index 7876cc213b66..000000000000
+--- a/doc/languages-frameworks/texlive.xml
 +++ /dev/null
-@@ -1,108 +0,0 @@
+@@ -1,88 +0,0 @@
 -<section xmlns="http://docbook.org/ns/docbook"
 -         xmlns:xlink="http://www.w3.org/1999/xlink"
--         xml:id="sec-language-ruby">
-- <title>Ruby</title>
+-         xml:id="sec-language-texlive">
+- <title>TeX Live</title>
 -
 - <para>
--  There currently is support to bundle applications that are packaged as Ruby gems. The utility "bundix" allows you to write a <filename>Gemfile</filename>, let bundler create a <filename>Gemfile.lock</filename>, and then convert this into a nix expression that contains all Gem dependencies automatically.
+-  Since release 15.09 there is a new TeX Live packaging that lives entirely under attribute <varname>texlive</varname>.
 - </para>
 -
-- <para>
--  For example, to package sensu, we did:
-- </para>
+- <section xml:id="sec-language-texlive-users-guide">
+-  <title>User's guide</title>
 -
--<screen>
--<![CDATA[$ cd pkgs/servers/monitoring
--$ mkdir sensu
--$ cd sensu
--$ cat > Gemfile
--source 'https://rubygems.org'
--gem 'sensu'
--$ $(nix-build '<nixpkgs>' -A bundix --no-out-link)/bin/bundix --magic
--$ cat > default.nix
--{ lib, bundlerEnv, ruby }:
--
--bundlerEnv rec {
--  name = "sensu-${version}";
--
--  version = (import gemset).sensu.version;
--  inherit ruby;
--  # expects Gemfile, Gemfile.lock and gemset.nix in the same directory
--  gemdir = ./.;
--
--  meta = with lib; {
--    description = "A monitoring framework that aims to be simple, malleable, and scalable";
--    homepage    = http://sensuapp.org/;
--    license     = with licenses; mit;
--    maintainers = with maintainers; [ theuni ];
--    platforms   = platforms.unix;
--  };
--}]]>
--</screen>
--
-- <para>
--  Please check in the <filename>Gemfile</filename>, <filename>Gemfile.lock</filename> and the <filename>gemset.nix</filename> so future updates can be run easily.
-- </para>
--
-- <para>
--  Updating Ruby packages can then be done like this:
-- </para>
--
--<screen>
--<![CDATA[$ cd pkgs/servers/monitoring/sensu
--$ nix-shell -p bundler --run 'bundle lock --update'
--$ nix-shell -p bundix --run 'bundix'
--]]>
--</screen>
--
-- <para>
--  For tools written in Ruby - i.e. where the desire is to install a package and then execute e.g. <command>rake</command> at the command line, there is an alternative builder called <literal>bundlerApp</literal>. Set up the <filename>gemset.nix</filename> the same way, and then, for example:
-- </para>
--
--<screen>
--<![CDATA[{ lib, bundlerApp }:
--
--bundlerApp {
--  pname = "corundum";
--  gemdir = ./.;
--  exes = [ "corundum-skel" ];
--
--  meta = with lib; {
--    description = "Tool and libraries for maintaining Ruby gems.";
--    homepage    = https://github.com/nyarly/corundum;
--    license     = licenses.mit;
--    maintainers = [ maintainers.nyarly ];
--    platforms   = platforms.unix;
--  };
--}]]>
--</screen>
--
-- <para>
--  The chief advantage of <literal>bundlerApp</literal> over <literal>bundlerEnv</literal> is the executables introduced in the environment are precisely those selected in the <literal>exes</literal> list, as opposed to <literal>bundlerEnv</literal> which adds all the executables made available by gems in the gemset, which can mean e.g. <command>rspec</command> or <command>rake</command> in unpredictable versions available from various packages.
-- </para>
--
-- <para>
--  Resulting derivations for both builders also have two helpful attributes, <literal>env</literal> and <literal>wrappedRuby</literal>. The first one allows one to quickly drop into <command>nix-shell</command> with the specified environment present. E.g. <command>nix-shell -A sensu.env</command> would give you an environment with Ruby preset so it has all the libraries necessary for <literal>sensu</literal> in its paths. The second one can be used to make derivations from custom Ruby scripts which have <filename>Gemfile</filename>s with their dependencies specified. It is a derivation with <command>ruby</command> wrapped so it can find all the needed dependencies. For example, to make a derivation <literal>my-script</literal> for a <filename>my-script.rb</filename> (which should be placed in <filename>bin</filename>) you should run <command>bundix</command> as specified above and then use <literal>bundlerEnv</literal> like this:
-- </para>
--
+-  <itemizedlist>
+-   <listitem>
+-    <para>
+-     For basic usage just pull <varname>texlive.combined.scheme-basic</varname> for an environment with basic LaTeX support.
+-    </para>
+-   </listitem>
+-   <listitem>
+-    <para>
+-     It typically won't work to use separately installed packages together. Instead, you can build a custom set of packages like this:
 -<programlisting>
--<![CDATA[let env = bundlerEnv {
--  name = "my-script-env";
--
--  inherit ruby;
--  gemfile = ./Gemfile;
--  lockfile = ./Gemfile.lock;
--  gemset = ./gemset.nix;
--};
--
--in stdenv.mkDerivation {
--  name = "my-script";
--  buildInputs = [ env.wrappedRuby ];
--  script = ./my-script.rb;
--  buildCommand = ''
--    install -D -m755 $script $out/bin/my-script
--    patchShebangs $out/bin/my-script
--  '';
--}]]>
+-texlive.combine {
+-  inherit (texlive) scheme-small collection-langkorean algorithms cm-super;
+-}
 -</programlisting>
+-     There are all the schemes, collections and a few thousand packages, as defined upstream (perhaps with tiny differences).
+-    </para>
+-   </listitem>
+-   <listitem>
+-    <para>
+-     By default you only get executables and files needed during runtime, and a little documentation for the core packages. To change that, you need to add <varname>pkgFilter</varname> function to <varname>combine</varname>.
+-<programlisting>
+-texlive.combine {
+-  # inherit (texlive) whatever-you-want;
+-  pkgFilter = pkg:
+-    pkg.tlType == "run" || pkg.tlType == "bin" || pkg.pname == "cm-super";
+-  # elem tlType [ "run" "bin" "doc" "source" ]
+-  # there are also other attributes: version, name
+-}
+-</programlisting>
+-    </para>
+-   </listitem>
+-   <listitem>
+-    <para>
+-     You can list packages e.g. by <command>nix repl</command>.
+-<programlisting><![CDATA[
+-$ nix repl
+-nix-repl> :l <nixpkgs>
+-nix-repl> texlive.collection-<TAB>
+-]]></programlisting>
+-    </para>
+-   </listitem>
+-   <listitem>
+-    <para>
+-     Note that the wrapper assumes that the result has a chance to be useful. For example, the core executables should be present, as well as some core data files. The supported way of ensuring this is by including some scheme, for example <varname>scheme-basic</varname>, into the combination.
+-    </para>
+-   </listitem>
+-  </itemizedlist>
+- </section>
+-
+- <section xml:id="sec-language-texlive-known-problems">
+-  <title>Known problems</title>
+-
+-  <itemizedlist>
+-   <listitem>
+-    <para>
+-     Some tools are still missing, e.g. luajittex;
+-    </para>
+-   </listitem>
+-   <listitem>
+-    <para>
+-     some apps aren't packaged/tested yet (asymptote, biber, etc.);
+-    </para>
+-   </listitem>
+-   <listitem>
+-    <para>
+-     feature/bug: when a package is rejected by <varname>pkgFilter</varname>, its dependencies are still propagated;
+-    </para>
+-   </listitem>
+-   <listitem>
+-    <para>
+-     in case of any bugs or feature requests, file a github issue or better a pull request and /cc @vcunat.
+-    </para>
+-   </listitem>
+-  </itemizedlist>
+- </section>
 -</section>
