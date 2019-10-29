@@ -1,929 +1,152 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] docbook -> org
-Date: Tue, 29 Oct 2019 12:01:22 +0000
-Message-ID: <72244.patch.7c4993425ffb@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] docbook -> org
+Date: Tue, 29 Oct 2019 12:01:23 +0000
+Message-ID: <72244.patch.3dc9076a9a62@nixpkgs.nixlore.dev>
 In-Reply-To: <72244@nixpkgs.nixlore.dev>
 References: <72244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/7c4993425ffba5f2594fb8262dcfcc0f22460734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/3dc9076a9a6279bb186528520cfc68ef1c638678
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/builders/images/dockertools.org | 412 +++++++++++++++++++++++
- doc/builders/images/dockertools.xml | 484 ----------------------------
- 2 files changed, 412 insertions(+), 484 deletions(-)
- create mode 100644 doc/builders/images/dockertools.org
- delete mode 100644 doc/builders/images/dockertools.xml
+ doc/builders/images/ocitools.org | 57 +++++++++++++++++++++++++++++
+ doc/builders/images/ocitools.xml | 62 --------------------------------
+ 2 files changed, 57 insertions(+), 62 deletions(-)
+ create mode 100644 doc/builders/images/ocitools.org
+ delete mode 100644 doc/builders/images/ocitools.xml
 
-diff --git a/doc/builders/images/dockertools.org b/doc/builders/images/dockertools.org
+diff --git a/doc/builders/images/ocitools.org b/doc/builders/images/ocitools.org
 new file mode 100644
-index 000000000000..aa85cb6309bb
+index 000000000000..a9d45a3ebf5f
 --- /dev/null
-+++ b/doc/builders/images/dockertools.org
-@@ -0,0 +1,412 @@
-+* pkgs.dockerTools
++++ b/doc/builders/images/ocitools.org
+@@ -0,0 +1,57 @@
++* pkgs.ociTools
 +  :PROPERTIES:
-+  :CUSTOM_ID: sec-pkgs-dockerTools
++  :CUSTOM_ID: sec-pkgs-ociTools
 +  :END:
 +
-+=pkgs.dockerTools= is a set of functions for creating and manipulating
-+Docker images according to the
-+[[https://github.com/moby/moby/blob/master/image/spec/v1.2.md#docker-image-specification-v120][Docker
-+Image Specification v1.2.0]]. Docker itself is not used to perform any
-+of the operations done by these functions.
++=pkgs.ociTools= is a set of functions for creating containers according
++to the [[https://github.com/opencontainers/runtime-spec][OCI container
++specification v1.0.0]]. Beyond that it makes no assumptions about the
++container runner you choose to use to run the created container.
 +
-+#+BEGIN_QUOTE
-+  *Warning*
-+
-+  The =dockerTools= API is unstable and may be subject to
-+  backwards-incompatible changes in the future.
-+#+END_QUOTE
-+
-+** buildImage
++** buildContainer
 +   :PROPERTIES:
-+   :CUSTOM_ID: ssec-pkgs-dockerTools-buildImage
++   :CUSTOM_ID: ssec-pkgs-ociTools-buildContainer
 +   :END:
 +
-+This function is analogous to the =docker build= command, in that it can
-+be used to build a Docker-compatible repository tarball containing a
-+single image with one or multiple layers. As such, the result is
-+suitable for being loaded in Docker with =docker load=.
++This function creates a simple OCI container that runs a single command
++inside of it. An OCI container consists of a =config.json= and a rootfs
++directory.The nix store of the container will contain all referenced
++dependencies of the given command.
 +
-+The parameters of =buildImage= with relative example values are
-+described below:
++The parameters of =buildContainer= with an example value are described
++below:
 +
 +#+BEGIN_EXAMPLE
-+  buildImage {
-+    name = "redis"; 
-+    tag = "latest"; 
++  buildContainer {
++    args = [ (with pkgs; writeScript "run.sh" ''
++      #!${bash}/bin/bash
++      ${coreutils}/bin/exec ${bash}/bin/bash
++    '').outPath ]; 
 +
-+    fromImage = someBaseImage; 
-+    fromImageName = null; 
-+    fromImageTag = "latest"; 
-+
-+    contents = pkgs.redis; 
-+    runAsRoot = '' 
-+      #!${pkgs.runtimeShell}
-+      mkdir -p /data
-+    '';
-+
-+    config = { 
-+      Cmd = [ "/bin/redis-server" ];
-+      WorkingDir = "/data";
-+      Volumes = {
-+        "/data" = {};
++    mounts = {
++      "/data" = {
++        type = "none";
++        source = "/var/lib/mydata";
++        options = [ "bind" ];
 +      };
 +    };
++
++    readonly = false; 
 +  }
++
++      
 +#+END_EXAMPLE
 +
-+The above example will build a Docker image =redis/latest= from the
-+given base image. Loading and running this image in Docker results in
-+=redis-server= being started automatically.
++- =args= specifies a set of arguments to run inside the container. This
++  is the only required argument for =buildContainer=. All referenced
++  packages inside the derivation will be made available inside the
++  container
 +
-+- =name= specifies the name of the resulting image. This is the only
-+  required argument for =buildImage=.
++- =mounts= specifies additional mount points chosen by the user. By
++  default only a minimal set of necessary filesystems are mounted into
++  the container (e.g procfs, cgroupfs)
 +
-+- =tag= specifies the tag of the resulting image. By default it's
-+  =null=, which indicates that the nix output hash will be used as tag.
++- =readonly= makes the container's rootfs read-only if it is set to
++  true. The default value is false =false=.
 +
-+- =fromImage= is the repository tarball containing the base image. It
-+  must be a valid Docker image, such as exported by =docker save=. By
-+  default it's =null=, which can be seen as equivalent to =FROM scratch=
-+  of a =Dockerfile=.
 +
-+- =fromImageName= can be used to further specify the base image within
-+  the repository, in case it contains multiple images. By default it's
-+  =null=, in which case =buildImage= will peek the first image available
-+  in the repository.
-+
-+- =fromImageTag= can be used to further specify the tag of the base
-+  image within the repository, in case an image contains multiple tags.
-+  By default it's =null=, in which case =buildImage= will peek the first
-+  tag available for the base image.
-+
-+- =contents= is a derivation that will be copied in the new layer of the
-+  resulting image. This can be similarly seen as =ADD contents/ /= in a
-+  =Dockerfile=. By default it's =null=.
-+
-+- =runAsRoot= is a bash script that will run as root in an environment
-+  that overlays the existing layers of the base image with the new
-+  resulting layer, including the previously copied =contents=
-+  derivation. This can be similarly seen as =RUN ...= in a =Dockerfile=.
-+
-+  #+BEGIN_QUOTE
-+    *Note*
-+
-+    Using this parameter requires the =kvm= device to be available.
-+  #+END_QUOTE
-+
-+- =config= is used to specify the configuration of the containers that
-+  will be started off the built image in Docker. The available options
-+  are listed in the
-+  [[https://github.com/moby/moby/blob/master/image/spec/v1.2.md#image-json-field-descriptions][Docker
-+  Image Specification v1.2.0]].
-+
-+After the new layer has been created, its closure (to which =contents=,
-+=config= and =runAsRoot= contribute) will be copied in the layer itself.
-+Only new dependencies that are not already in the existing layers will
-+be copied.
-+
-+At the end of the process, only one new single layer will be produced
-+and added to the resulting image.
-+
-+The resulting repository will only list the single image =image/tag=. In
-+the case of [[#ex-dockerTools-buildImage][example_title]] it would be
-+=redis/latest=.
-+
-+It is possible to inspect the arguments with which an image was built
-+using its =buildArgs= attribute.
-+
-+#+BEGIN_QUOTE
-+  *Note*
-+
-+  If you see errors similar to
-+  =getProtocolByName: does not exist (no such protocol name: tcp)= you
-+  may need to add =pkgs.iana-etc= to =contents=.
-+#+END_QUOTE
-+
-+#+BEGIN_QUOTE
-+  *Note*
-+
-+  If you see errors similar to
-+  =Error_Protocol ("certificate has unknown CA",True,UnknownCa)= you may
-+  need to add =pkgs.cacert= to =contents=.
-+#+END_QUOTE
-+
-+By default =buildImage= will use a static date of one second past the
-+UNIX Epoch. This allows =buildImage= to produce binary reproducible
-+images. When listing images with =docker images=, the newly created
-+images will be listed like this:
-+
-+#+BEGIN_EXAMPLE
-+  $ docker images
-+  REPOSITORY   TAG      IMAGE ID       CREATED        SIZE
-+  hello        latest   08c791c7846e   48 years ago   25.2MB
-+#+END_EXAMPLE
-+
-+You can break binary reproducibility but have a sorted, meaningful
-+=CREATED= column by setting =created= to =now=.
-+
-+#+BEGIN_EXAMPLE
-+  pkgs.dockerTools.buildImage {
-+    name = "hello";
-+    tag = "latest";
-+    created = "now";
-+    contents = pkgs.hello;
-+
-+    config.Cmd = [ "/bin/hello" ];
-+  }
-+#+END_EXAMPLE
-+
-+and now the Docker CLI will display a reasonable date and sort the
-+images as expected:
-+
-+#+BEGIN_EXAMPLE
-+  $ docker images
-+  REPOSITORY   TAG      IMAGE ID       CREATED              SIZE
-+  hello        latest   de2bf4786de6   About a minute ago   25.2MB
-+#+END_EXAMPLE
-+
-+however, the produced images will not be binary reproducible.
-+
-+** buildLayeredImage
-+   :PROPERTIES:
-+   :CUSTOM_ID: ssec-pkgs-dockerTools-buildLayeredImage
-+   :END:
-+
-+Create a Docker image with many of the store paths being on their own
-+layer to improve sharing between images.
-+
-+- =name= :: The name of the resulting image.
-+
-+- =tag= /optional/ :: Tag of the generated image.
-+
-+  /Default:/ the output path's hash
-+
-+- =contents= /optional/ :: Top level paths in the container. Either a
-+  single derivation, or a list of derivations.
-+
-+  /Default:/ =[]=
-+
-+- =config= /optional/ :: Run-time configuration of the container. A full
-+  list of the options are available at in the
-+  [[https://github.com/moby/moby/blob/master/image/spec/v1.2.md#image-json-field-descriptions][Docker
-+  Image Specification v1.2.0]].
-+
-+  /Default:/ ={}=
-+
-+- =created= /optional/ :: Date and time the layers were created. Follows
-+  the same =now= exception supported by =buildImage=.
-+
-+  /Default:/ =1970-01-01T00:00:01Z=
-+
-+- =maxLayers= /optional/ :: Maximum number of layers to create.
-+
-+  /Default:/ =100=
-+
-+  /Maximum:/ =125=
-+
-+- =extraCommands= /optional/ :: Shell commands to run while building the
-+  final layer, without access to most of the layer contents. Changes to
-+  this layer are "on top" of all the other layers, so can create
-+  additional directories and files.
-+
-+*** Behavior of =contents= in the final image
-+    :PROPERTIES:
-+    :CUSTOM_ID: dockerTools-buildLayeredImage-arg-contents
-+    :END:
-+
-+Each path directly listed in =contents= will have a symlink in the root
-+of the image.
-+
-+For example:
-+
-+#+BEGIN_EXAMPLE
-+  pkgs.dockerTools.buildLayeredImage {
-+    name = "hello";
-+    contents = [ pkgs.hello ];
-+  }
-+#+END_EXAMPLE
-+
-+will create symlinks for all the paths in the =hello= package:
-+
-+#+BEGIN_EXAMPLE
-+  /bin/hello -> /nix/store/h1zb1padqbbb7jicsvkmrym3r6snphxg-hello-2.10/bin/hello
-+  /share/info/hello.info -> /nix/store/h1zb1padqbbb7jicsvkmrym3r6snphxg-hello-2.10/share/info/hello.info
-+  /share/locale/bg/LC_MESSAGES/hello.mo -> /nix/store/h1zb1padqbbb7jicsvkmrym3r6snphxg-hello-2.10/share/locale/bg/LC_MESSAGES/hello.mo
-+#+END_EXAMPLE
-+
-+*** Automatic inclusion of =config= references
-+    :PROPERTIES:
-+    :CUSTOM_ID: dockerTools-buildLayeredImage-arg-config
-+    :END:
-+
-+The closure of =config= is automatically included in the closure of the
-+final image.
-+
-+This allows you to make very simple Docker images with very little code.
-+This container will start up and run =hello=:
-+
-+#+BEGIN_EXAMPLE
-+  pkgs.dockerTools.buildLayeredImage {
-+    name = "hello";
-+    config.Cmd = [ "${pkgs.hello}/bin/hello" ];
-+  }
-+#+END_EXAMPLE
-+
-+*** Adjusting =maxLayers=
-+    :PROPERTIES:
-+    :CUSTOM_ID: dockerTools-buildLayeredImage-arg-maxLayers
-+    :END:
-+
-+Increasing the =maxLayers= increases the number of layers which have a
-+chance to be shared between different images.
-+
-+Modern Docker installations support up to 128 layers, however older
-+versions support as few as 42.
-+
-+If the produced image will not be extended by other Docker builds, it is
-+safe to set =maxLayers= to =128=. However it will be impossible to
-+extend the image further.
-+
-+The first (=maxLayers-2=) most "popular" paths will have their own
-+individual layers, then layer #=maxLayers-1= will contain all the
-+remaining "unpopular" paths, and finally layer #=maxLayers= will contain
-+the Image configuration.
-+
-+Docker's Layers are not inherently ordered, they are content-addressable
-+and are not explicitly layered until they are composed in to an Image.
-+
-+** pullImage
-+   :PROPERTIES:
-+   :CUSTOM_ID: ssec-pkgs-dockerTools-fetchFromRegistry
-+   :END:
-+
-+This function is analogous to the =docker pull= command, in that it can
-+be used to pull a Docker image from a Docker registry. By default
-+[[https://hub.docker.com/][Docker Hub]] is used to pull images.
-+
-+Its parameters are described in the example below:
-+
-+#+BEGIN_EXAMPLE
-+  pullImage {
-+    imageName = "nixos/nix"; 
-+    imageDigest = "sha256:20d9485b25ecfd89204e843a962c1bd70e9cc6858d65d7f5fadc340246e2116b"; 
-+    finalImageName = "nix"; 
-+    finalImageTag = "1.11";  
-+    sha256 = "0mqjy3zq2v6rrhizgb9nvhczl87lcfphq9601wcprdika2jz7qh8"; 
-+    os = "linux"; 
-+    arch = "x86_64"; 
-+  }
-+#+END_EXAMPLE
-+
-+- =imageName= specifies the name of the image to be downloaded, which
-+  can also include the registry namespace (e.g. =nixos=). This argument
-+  is required.
-+
-+- =imageDigest= specifies the digest of the image to be downloaded. This
-+  argument is required.
-+
-+- =finalImageName=, if specified, this is the name of the image to be
-+  created. Note it is never used to fetch the image since we prefer to
-+  rely on the immutable digest ID. By default it's equal to =imageName=.
-+
-+- =finalImageTag=, if specified, this is the tag of the image to be
-+  created. Note it is never used to fetch the image since we prefer to
-+  rely on the immutable digest ID. By default it's =latest=.
-+
-+- =sha256= is the checksum of the whole fetched image. This argument is
-+  required.
-+
-+- =os=, if specified, is the operating system of the fetched image. By
-+  default it's =linux=.
-+
-+- =arch=, if specified, is the cpu architecture of the fetched image. By
-+  default it's =x86_64=.
-+
-+=nix-prefetch-docker= command can be used to get required image
-+parameters:
-+
-+#+BEGIN_EXAMPLE
-+  $ nix run nixpkgs.nix-prefetch-docker -c nix-prefetch-docker --image-name mysql --image-tag 5
-+#+END_EXAMPLE
-+
-+Since a given =imageName= may transparently refer to a manifest list of
-+images which support multiple architectures and/or operating systems,
-+you can supply the =--os= and =--arch= arguments to specify exactly
-+which image you want. By default it will match the OS and architecture
-+of the host the command is run on.
-+
-+#+BEGIN_EXAMPLE
-+  $ nix-prefetch-docker --image-name mysql --image-tag 5 --arch x86_64 --os linux
-+#+END_EXAMPLE
-+
-+Desired image name and tag can be set using =--final-image-name= and
-+=--final-image-tag= arguments:
-+
-+#+BEGIN_EXAMPLE
-+  $ nix-prefetch-docker --image-name mysql --image-tag 5 --final-image-name eu.gcr.io/my-project/mysql --final-image-tag prod
-+#+END_EXAMPLE
-+
-+** exportImage
-+   :PROPERTIES:
-+   :CUSTOM_ID: ssec-pkgs-dockerTools-exportImage
-+   :END:
-+
-+This function is analogous to the =docker export= command, in that it
-+can be used to flatten a Docker image that contains multiple layers. It
-+is in fact the result of the merge of all the layers of the image. As
-+such, the result is suitable for being imported in Docker with
-+=docker import=.
-+
-+#+BEGIN_QUOTE
-+  *Note*
-+
-+  Using this function requires the =kvm= device to be available.
-+#+END_QUOTE
-+
-+The parameters of =exportImage= are the following:
-+
-+#+BEGIN_EXAMPLE
-+  exportImage {
-+    fromImage = someLayeredImage;
-+    fromImageName = null;
-+    fromImageTag = null;
-+
-+    name = someLayeredImage.name;
-+  }
-+#+END_EXAMPLE
-+
-+The parameters relative to the base image have the same synopsis as
-+described in [[#ssec-pkgs-dockerTools-buildImage][buildImage]], except
-+that =fromImage= is the only required argument in this case.
-+
-+The =name= argument is the name of the derivation output, which defaults
-+to =fromImage.name=.
-+
-+** shadowSetup
-+   :PROPERTIES:
-+   :CUSTOM_ID: ssec-pkgs-dockerTools-shadowSetup
-+   :END:
-+
-+This constant string is a helper for setting up the base files for
-+managing users and groups, only if such files don't exist already. It is
-+suitable for being used in a =runAsRoot=
-+[[#ex-dockerTools-buildImage-runAsRoot][co_title]] script for cases like
-+in the example below:
-+
-+#+BEGIN_EXAMPLE
-+  buildImage {
-+    name = "shadow-basic";
-+
-+    runAsRoot = ''
-+      #!${pkgs.runtimeShell}
-+      ${shadowSetup}
-+      groupadd -r redis
-+      useradd -r -g redis redis
-+      mkdir /data
-+      chown redis:redis /data
-+    '';
-+  }
-+#+END_EXAMPLE
-+
-+Creating base files like =/etc/passwd= or =/etc/login.defs= is necessary
-+for shadow-utils to manipulate users and groups.
-diff --git a/doc/builders/images/dockertools.xml b/doc/builders/images/dockertools.xml
+diff --git a/doc/builders/images/ocitools.xml b/doc/builders/images/ocitools.xml
 deleted file mode 100644
-index 2243453c3e97..000000000000
---- a/doc/builders/images/dockertools.xml
+index f61075b242f8..000000000000
+--- a/doc/builders/images/ocitools.xml
 +++ /dev/null
-@@ -1,484 +0,0 @@
+@@ -1,62 +0,0 @@
 -<section xmlns="http://docbook.org/ns/docbook"
 -         xmlns:xlink="http://www.w3.org/1999/xlink"
 -         xmlns:xi="http://www.w3.org/2001/XInclude"
--         xml:id="sec-pkgs-dockerTools">
-- <title>pkgs.dockerTools</title>
+-         xml:id="sec-pkgs-ociTools">
+- <title>pkgs.ociTools</title>
 -
 - <para>
--  <varname>pkgs.dockerTools</varname> is a set of functions for creating and manipulating Docker images according to the <link xlink:href="https://github.com/moby/moby/blob/master/image/spec/v1.2.md#docker-image-specification-v120"> Docker Image Specification v1.2.0 </link>. Docker itself is not used to perform any of the operations done by these functions.
+-  <varname>pkgs.ociTools</varname> is a set of functions for creating containers according to the <link xlink:href="https://github.com/opencontainers/runtime-spec">OCI container specification v1.0.0</link>. Beyond that it makes no assumptions about the container runner you choose to use to run the created container.
 - </para>
 -
-- <warning>
--  <para>
--   The <varname>dockerTools</varname> API is unstable and may be subject to backwards-incompatible changes in the future.
--  </para>
-- </warning>
--
-- <section xml:id="ssec-pkgs-dockerTools-buildImage">
--  <title>buildImage</title>
+- <section xml:id="ssec-pkgs-ociTools-buildContainer">
+-  <title>buildContainer</title>
 -
 -  <para>
--   This function is analogous to the <command>docker build</command> command, in that it can be used to build a Docker-compatible repository tarball containing a single image with one or multiple layers. As such, the result is suitable for being loaded in Docker with <command>docker load</command>.
+-   This function creates a simple OCI container that runs a single command inside of it. An OCI container consists of a <varname>config.json</varname> and a rootfs directory.The nix store of the container will contain all referenced dependencies of the given command.
 -  </para>
 -
 -  <para>
--   The parameters of <varname>buildImage</varname> with relative example values are described below:
+-   The parameters of <varname>buildContainer</varname> with an example value are described below:
 -  </para>
 -
--  <example xml:id='ex-dockerTools-buildImage'>
--   <title>Docker build</title>
+-  <example xml:id='ex-ociTools-buildContainer'>
+-   <title>Build Container</title>
 -<programlisting>
--buildImage {
--  name = "redis"; <co xml:id='ex-dockerTools-buildImage-1' />
--  tag = "latest"; <co xml:id='ex-dockerTools-buildImage-2' />
+-buildContainer {
+-  args = [ (with pkgs; writeScript "run.sh" ''
+-    #!${bash}/bin/bash
+-    ${coreutils}/bin/exec ${bash}/bin/bash
+-  '').outPath ]; <co xml:id='ex-ociTools-buildContainer-1' />
 -
--  fromImage = someBaseImage; <co xml:id='ex-dockerTools-buildImage-3' />
--  fromImageName = null; <co xml:id='ex-dockerTools-buildImage-4' />
--  fromImageTag = "latest"; <co xml:id='ex-dockerTools-buildImage-5' />
--
--  contents = pkgs.redis; <co xml:id='ex-dockerTools-buildImage-6' />
--  runAsRoot = '' <co xml:id='ex-dockerTools-buildImage-runAsRoot' />
--    #!${pkgs.runtimeShell}
--    mkdir -p /data
--  '';
--
--  config = { <co xml:id='ex-dockerTools-buildImage-8' />
--    Cmd = [ "/bin/redis-server" ];
--    WorkingDir = "/data";
--    Volumes = {
--      "/data" = {};
+-  mounts = {
+-    "/data" = {
+-      type = "none";
+-      source = "/var/lib/mydata";
+-      options = [ "bind" ];
 -    };
--  };
+-  };<co xml:id='ex-ociTools-buildContainer-2' />
+-
+-  readonly = false; <co xml:id='ex-ociTools-buildContainer-3' />
 -}
--</programlisting>
+-
+-    </programlisting>
+-   <calloutlist>
+-    <callout arearefs='ex-ociTools-buildContainer-1'>
+-     <para>
+-      <varname>args</varname> specifies a set of arguments to run inside the container. This is the only required argument for <varname>buildContainer</varname>. All referenced packages inside the derivation will be made available inside the container
+-     </para>
+-    </callout>
+-    <callout arearefs='ex-ociTools-buildContainer-2'>
+-     <para>
+-      <varname>mounts</varname> specifies additional mount points chosen by the user. By default only a minimal set of necessary filesystems are mounted into the container (e.g procfs, cgroupfs)
+-     </para>
+-    </callout>
+-    <callout arearefs='ex-ociTools-buildContainer-3'>
+-     <para>
+-      <varname>readonly</varname> makes the container's rootfs read-only if it is set to true. The default value is false <literal>false</literal>.
+-     </para>
+-    </callout>
+-   </calloutlist>
 -  </example>
--
--  <para>
--   The above example will build a Docker image <literal>redis/latest</literal> from the given base image. Loading and running this image in Docker results in <literal>redis-server</literal> being started automatically.
--  </para>
--
--  <calloutlist>
--   <callout arearefs='ex-dockerTools-buildImage-1'>
--    <para>
--     <varname>name</varname> specifies the name of the resulting image. This is the only required argument for <varname>buildImage</varname>.
--    </para>
--   </callout>
--   <callout arearefs='ex-dockerTools-buildImage-2'>
--    <para>
--     <varname>tag</varname> specifies the tag of the resulting image. By default it's <literal>null</literal>, which indicates that the nix output hash will be used as tag.
--    </para>
--   </callout>
--   <callout arearefs='ex-dockerTools-buildImage-3'>
--    <para>
--     <varname>fromImage</varname> is the repository tarball containing the base image. It must be a valid Docker image, such as exported by <command>docker save</command>. By default it's <literal>null</literal>, which can be seen as equivalent to <literal>FROM scratch</literal> of a <filename>Dockerfile</filename>.
--    </para>
--   </callout>
--   <callout arearefs='ex-dockerTools-buildImage-4'>
--    <para>
--     <varname>fromImageName</varname> can be used to further specify the base image within the repository, in case it contains multiple images. By default it's <literal>null</literal>, in which case <varname>buildImage</varname> will peek the first image available in the repository.
--    </para>
--   </callout>
--   <callout arearefs='ex-dockerTools-buildImage-5'>
--    <para>
--     <varname>fromImageTag</varname> can be used to further specify the tag of the base image within the repository, in case an image contains multiple tags. By default it's <literal>null</literal>, in which case <varname>buildImage</varname> will peek the first tag available for the base image.
--    </para>
--   </callout>
--   <callout arearefs='ex-dockerTools-buildImage-6'>
--    <para>
--     <varname>contents</varname> is a derivation that will be copied in the new layer of the resulting image. This can be similarly seen as <command>ADD contents/ /</command> in a <filename>Dockerfile</filename>. By default it's <literal>null</literal>.
--    </para>
--   </callout>
--   <callout arearefs='ex-dockerTools-buildImage-runAsRoot'>
--    <para>
--     <varname>runAsRoot</varname> is a bash script that will run as root in an environment that overlays the existing layers of the base image with the new resulting layer, including the previously copied <varname>contents</varname> derivation. This can be similarly seen as <command>RUN ...</command> in a <filename>Dockerfile</filename>.
--     <note>
--      <para>
--       Using this parameter requires the <literal>kvm</literal> device to be available.
--      </para>
--     </note>
--    </para>
--   </callout>
--   <callout arearefs='ex-dockerTools-buildImage-8'>
--    <para>
--     <varname>config</varname> is used to specify the configuration of the containers that will be started off the built image in Docker. The available options are listed in the <link xlink:href="https://github.com/moby/moby/blob/master/image/spec/v1.2.md#image-json-field-descriptions"> Docker Image Specification v1.2.0 </link>.
--    </para>
--   </callout>
--  </calloutlist>
--
--  <para>
--   After the new layer has been created, its closure (to which <varname>contents</varname>, <varname>config</varname> and <varname>runAsRoot</varname> contribute) will be copied in the layer itself. Only new dependencies that are not already in the existing layers will be copied.
--  </para>
--
--  <para>
--   At the end of the process, only one new single layer will be produced and added to the resulting image.
--  </para>
--
--  <para>
--   The resulting repository will only list the single image <varname>image/tag</varname>. In the case of <xref linkend='ex-dockerTools-buildImage'/> it would be <varname>redis/latest</varname>.
--  </para>
--
--  <para>
--   It is possible to inspect the arguments with which an image was built using its <varname>buildArgs</varname> attribute.
--  </para>
--
--  <note>
--   <para>
--    If you see errors similar to <literal>getProtocolByName: does not exist (no such protocol name: tcp)</literal> you may need to add <literal>pkgs.iana-etc</literal> to <varname>contents</varname>.
--   </para>
--  </note>
--
--  <note>
--   <para>
--    If you see errors similar to <literal>Error_Protocol ("certificate has unknown CA",True,UnknownCa)</literal> you may need to add <literal>pkgs.cacert</literal> to <varname>contents</varname>.
--   </para>
--  </note>
--
--  <example xml:id="example-pkgs-dockerTools-buildImage-creation-date">
--   <title>Impurely Defining a Docker Layer's Creation Date</title>
--   <para>
--    By default <function>buildImage</function> will use a static date of one second past the UNIX Epoch. This allows <function>buildImage</function> to produce binary reproducible images. When listing images with <command>docker images</command>, the newly created images will be listed like this:
--   </para>
--<screen><![CDATA[
--$ docker images
--REPOSITORY   TAG      IMAGE ID       CREATED        SIZE
--hello        latest   08c791c7846e   48 years ago   25.2MB
--]]></screen>
--   <para>
--    You can break binary reproducibility but have a sorted, meaningful <literal>CREATED</literal> column by setting <literal>created</literal> to <literal>now</literal>.
--   </para>
--<programlisting><![CDATA[
--pkgs.dockerTools.buildImage {
--  name = "hello";
--  tag = "latest";
--  created = "now";
--  contents = pkgs.hello;
--
--  config.Cmd = [ "/bin/hello" ];
--}
--]]></programlisting>
--   <para>
--    and now the Docker CLI will display a reasonable date and sort the images as expected:
--<screen><![CDATA[
--$ docker images
--REPOSITORY   TAG      IMAGE ID       CREATED              SIZE
--hello        latest   de2bf4786de6   About a minute ago   25.2MB
--]]></screen>
--    however, the produced images will not be binary reproducible.
--   </para>
--  </example>
-- </section>
--
-- <section xml:id="ssec-pkgs-dockerTools-buildLayeredImage">
--  <title>buildLayeredImage</title>
--
--  <para>
--   Create a Docker image with many of the store paths being on their own layer to improve sharing between images.
--  </para>
--
--  <variablelist>
--   <varlistentry>
--    <term>
--     <varname>name</varname>
--    </term>
--    <listitem>
--     <para>
--      The name of the resulting image.
--     </para>
--    </listitem>
--   </varlistentry>
--   <varlistentry>
--    <term>
--     <varname>tag</varname> <emphasis>optional</emphasis>
--    </term>
--    <listitem>
--     <para>
--      Tag of the generated image.
--     </para>
--     <para>
--      <emphasis>Default:</emphasis> the output path's hash
--     </para>
--    </listitem>
--   </varlistentry>
--   <varlistentry>
--    <term>
--     <varname>contents</varname> <emphasis>optional</emphasis>
--    </term>
--    <listitem>
--     <para>
--      Top level paths in the container. Either a single derivation, or a list of derivations.
--     </para>
--     <para>
--      <emphasis>Default:</emphasis> <literal>[]</literal>
--     </para>
--    </listitem>
--   </varlistentry>
--   <varlistentry>
--    <term>
--     <varname>config</varname> <emphasis>optional</emphasis>
--    </term>
--    <listitem>
--     <para>
--      Run-time configuration of the container. A full list of the options are available at in the <link xlink:href="https://github.com/moby/moby/blob/master/image/spec/v1.2.md#image-json-field-descriptions"> Docker Image Specification v1.2.0 </link>.
--     </para>
--     <para>
--      <emphasis>Default:</emphasis> <literal>{}</literal>
--     </para>
--    </listitem>
--   </varlistentry>
--   <varlistentry>
--    <term>
--     <varname>created</varname> <emphasis>optional</emphasis>
--    </term>
--    <listitem>
--     <para>
--      Date and time the layers were created. Follows the same <literal>now</literal> exception supported by <literal>buildImage</literal>.
--     </para>
--     <para>
--      <emphasis>Default:</emphasis> <literal>1970-01-01T00:00:01Z</literal>
--     </para>
--    </listitem>
--   </varlistentry>
--   <varlistentry>
--    <term>
--     <varname>maxLayers</varname> <emphasis>optional</emphasis>
--    </term>
--    <listitem>
--     <para>
--      Maximum number of layers to create.
--     </para>
--     <para>
--      <emphasis>Default:</emphasis> <literal>100</literal>
--     </para>
--     <para>
--      <emphasis>Maximum:</emphasis> <literal>125</literal>
--     </para>
--    </listitem>
--   </varlistentry>
--   <varlistentry>
--    <term>
--     <varname>extraCommands</varname> <emphasis>optional</emphasis>
--    </term>
--    <listitem>
--     <para>
--      Shell commands to run while building the final layer, without access to most of the layer contents. Changes to this layer are "on top" of all the other layers, so can create additional directories and files.
--     </para>
--    </listitem>
--   </varlistentry>
--  </variablelist>
--
--  <section xml:id="dockerTools-buildLayeredImage-arg-contents">
--   <title>Behavior of <varname>contents</varname> in the final image</title>
--
--   <para>
--    Each path directly listed in <varname>contents</varname> will have a symlink in the root of the image.
--   </para>
--
--   <para>
--    For example:
--<programlisting><![CDATA[
--pkgs.dockerTools.buildLayeredImage {
--  name = "hello";
--  contents = [ pkgs.hello ];
--}
--]]></programlisting>
--    will create symlinks for all the paths in the <literal>hello</literal> package:
--<screen><![CDATA[
--/bin/hello -> /nix/store/h1zb1padqbbb7jicsvkmrym3r6snphxg-hello-2.10/bin/hello
--/share/info/hello.info -> /nix/store/h1zb1padqbbb7jicsvkmrym3r6snphxg-hello-2.10/share/info/hello.info
--/share/locale/bg/LC_MESSAGES/hello.mo -> /nix/store/h1zb1padqbbb7jicsvkmrym3r6snphxg-hello-2.10/share/locale/bg/LC_MESSAGES/hello.mo
--]]></screen>
--   </para>
--  </section>
--
--  <section xml:id="dockerTools-buildLayeredImage-arg-config">
--   <title>Automatic inclusion of <varname>config</varname> references</title>
--
--   <para>
--    The closure of <varname>config</varname> is automatically included in the closure of the final image.
--   </para>
--
--   <para>
--    This allows you to make very simple Docker images with very little code. This container will start up and run <command>hello</command>:
--<programlisting><![CDATA[
--pkgs.dockerTools.buildLayeredImage {
--  name = "hello";
--  config.Cmd = [ "${pkgs.hello}/bin/hello" ];
--}
--]]></programlisting>
--   </para>
--  </section>
--
--  <section xml:id="dockerTools-buildLayeredImage-arg-maxLayers">
--   <title>Adjusting <varname>maxLayers</varname></title>
--
--   <para>
--    Increasing the <varname>maxLayers</varname> increases the number of layers which have a chance to be shared between different images.
--   </para>
--
--   <para>
--    Modern Docker installations support up to 128 layers, however older versions support as few as 42.
--   </para>
--
--   <para>
--    If the produced image will not be extended by other Docker builds, it is safe to set <varname>maxLayers</varname> to <literal>128</literal>. However it will be impossible to extend the image further.
--   </para>
--
--   <para>
--    The first (<literal>maxLayers-2</literal>) most "popular" paths will have their own individual layers, then layer #<literal>maxLayers-1</literal> will contain all the remaining "unpopular" paths, and finally layer #<literal>maxLayers</literal> will contain the Image configuration.
--   </para>
--
--   <para>
--    Docker's Layers are not inherently ordered, they are content-addressable and are not explicitly layered until they are composed in to an Image.
--   </para>
--  </section>
-- </section>
--
-- <section xml:id="ssec-pkgs-dockerTools-fetchFromRegistry">
--  <title>pullImage</title>
--
--  <para>
--   This function is analogous to the <command>docker pull</command> command, in that it can be used to pull a Docker image from a Docker registry. By default <link xlink:href="https://hub.docker.com/">Docker Hub</link> is used to pull images.
--  </para>
--
--  <para>
--   Its parameters are described in the example below:
--  </para>
--
--  <example xml:id='ex-dockerTools-pullImage'>
--   <title>Docker pull</title>
--<programlisting>
--pullImage {
--  imageName = "nixos/nix"; <co xml:id='ex-dockerTools-pullImage-1' />
--  imageDigest = "sha256:20d9485b25ecfd89204e843a962c1bd70e9cc6858d65d7f5fadc340246e2116b"; <co xml:id='ex-dockerTools-pullImage-2' />
--  finalImageName = "nix"; <co xml:id='ex-dockerTools-pullImage-3' />
--  finalImageTag = "1.11";  <co xml:id='ex-dockerTools-pullImage-4' />
--  sha256 = "0mqjy3zq2v6rrhizgb9nvhczl87lcfphq9601wcprdika2jz7qh8"; <co xml:id='ex-dockerTools-pullImage-5' />
--  os = "linux"; <co xml:id='ex-dockerTools-pullImage-6' />
--  arch = "x86_64"; <co xml:id='ex-dockerTools-pullImage-7' />
--}
--</programlisting>
--  </example>
--
--  <calloutlist>
--   <callout arearefs='ex-dockerTools-pullImage-1'>
--    <para>
--     <varname>imageName</varname> specifies the name of the image to be downloaded, which can also include the registry namespace (e.g. <literal>nixos</literal>). This argument is required.
--    </para>
--   </callout>
--   <callout arearefs='ex-dockerTools-pullImage-2'>
--    <para>
--     <varname>imageDigest</varname> specifies the digest of the image to be downloaded. This argument is required.
--    </para>
--   </callout>
--   <callout arearefs='ex-dockerTools-pullImage-3'>
--    <para>
--     <varname>finalImageName</varname>, if specified, this is the name of the image to be created. Note it is never used to fetch the image since we prefer to rely on the immutable digest ID. By default it's equal to <varname>imageName</varname>.
--    </para>
--   </callout>
--   <callout arearefs='ex-dockerTools-pullImage-4'>
--    <para>
--     <varname>finalImageTag</varname>, if specified, this is the tag of the image to be created. Note it is never used to fetch the image since we prefer to rely on the immutable digest ID. By default it's <literal>latest</literal>.
--    </para>
--   </callout>
--   <callout arearefs='ex-dockerTools-pullImage-5'>
--    <para>
--     <varname>sha256</varname> is the checksum of the whole fetched image. This argument is required.
--    </para>
--   </callout>
--   <callout arearefs='ex-dockerTools-pullImage-6'>
--    <para>
--     <varname>os</varname>, if specified, is the operating system of the fetched image. By default it's <literal>linux</literal>.
--    </para>
--   </callout>
--   <callout arearefs='ex-dockerTools-pullImage-7'>
--    <para>
--     <varname>arch</varname>, if specified, is the cpu architecture of the fetched image. By default it's <literal>x86_64</literal>.
--    </para>
--   </callout>
--  </calloutlist>
--
--  <para>
--   <literal>nix-prefetch-docker</literal> command can be used to get required image parameters:
--<screen>
--<prompt>$ </prompt>nix run nixpkgs.nix-prefetch-docker -c nix-prefetch-docker --image-name mysql --image-tag 5
--</screen>
--   Since a given <varname>imageName</varname> may transparently refer to a manifest list of images which support multiple architectures and/or operating systems, you can supply the <option>--os</option> and <option>--arch</option> arguments to specify exactly which image you want. By default it will match the OS and architecture of the host the command is run on.
--<screen>
--<prompt>$ </prompt>nix-prefetch-docker --image-name mysql --image-tag 5 --arch x86_64 --os linux
--</screen>
--   Desired image name and tag can be set using <option>--final-image-name</option> and <option>--final-image-tag</option> arguments:
--<screen>
--<prompt>$ </prompt>nix-prefetch-docker --image-name mysql --image-tag 5 --final-image-name eu.gcr.io/my-project/mysql --final-image-tag prod
--</screen>
--  </para>
-- </section>
--
-- <section xml:id="ssec-pkgs-dockerTools-exportImage">
--  <title>exportImage</title>
--
--  <para>
--   This function is analogous to the <command>docker export</command> command, in that it can be used to flatten a Docker image that contains multiple layers. It is in fact the result of the merge of all the layers of the image. As such, the result is suitable for being imported in Docker with <command>docker import</command>.
--  </para>
--
--  <note>
--   <para>
--    Using this function requires the <literal>kvm</literal> device to be available.
--   </para>
--  </note>
--
--  <para>
--   The parameters of <varname>exportImage</varname> are the following:
--  </para>
--
--  <example xml:id='ex-dockerTools-exportImage'>
--   <title>Docker export</title>
--<programlisting>
--exportImage {
--  fromImage = someLayeredImage;
--  fromImageName = null;
--  fromImageTag = null;
--
--  name = someLayeredImage.name;
--}
--</programlisting>
--  </example>
--
--  <para>
--   The parameters relative to the base image have the same synopsis as described in <xref linkend='ssec-pkgs-dockerTools-buildImage'/>, except that <varname>fromImage</varname> is the only required argument in this case.
--  </para>
--
--  <para>
--   The <varname>name</varname> argument is the name of the derivation output, which defaults to <varname>fromImage.name</varname>.
--  </para>
-- </section>
--
-- <section xml:id="ssec-pkgs-dockerTools-shadowSetup">
--  <title>shadowSetup</title>
--
--  <para>
--   This constant string is a helper for setting up the base files for managing users and groups, only if such files don't exist already. It is suitable for being used in a <varname>runAsRoot</varname> <xref linkend='ex-dockerTools-buildImage-runAsRoot'/> script for cases like in the example below:
--  </para>
--
--  <example xml:id='ex-dockerTools-shadowSetup'>
--   <title>Shadow base files</title>
--<programlisting>
--buildImage {
--  name = "shadow-basic";
--
--  runAsRoot = ''
--    #!${pkgs.runtimeShell}
--    ${shadowSetup}
--    groupadd -r redis
--    useradd -r -g redis redis
--    mkdir /data
--    chown redis:redis /data
--  '';
--}
--</programlisting>
--  </example>
--
--  <para>
--   Creating base files like <literal>/etc/passwd</literal> or <literal>/etc/login.defs</literal> is necessary for shadow-utils to manipulate users and groups.
--  </para>
 - </section>
 -</section>
