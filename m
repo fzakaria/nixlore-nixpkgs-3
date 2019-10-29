@@ -1,76 +1,41 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] prometheus-wireguard-exporter: 3.1.0 -> 3.1.1
-Date: Tue, 29 Oct 2019 15:01:06 +0000
-Message-ID: <72257.patch.794cf39f1379@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] gitAndTools.hub: 2.12.4 -> 2.12.7
+Date: Tue, 29 Oct 2019 15:01:07 +0000
+Message-ID: <72257.patch.17194464480a@nixpkgs.nixlore.dev>
 In-Reply-To: <72257@nixpkgs.nixlore.dev>
 References: <72257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72257/commits/794cf39f13796225af47d892a8bf39b90b899c03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72257/commits/17194464480a490cb4bb7f2b92fb72f64b1482a8
 X-GitHub-Login: ezemtsov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/MindFlavor/prometheus_wireguard_exporter/releases/tag/3.1.1
-
-This release adds a flag `-l` which takes an address where the exporter
-is available. The default is `0.0.0.0` (previously, `0.0.0.0` was used
-by default).
-
-Please note that there are no dependency changes in Cargo and therefore
-the cargo hash didn't change.
-
-(cherry picked from commit beb59b76cfc71cc17f35be243f7ff556a30021d6)
+(cherry picked from commit be7bc495049de792069f58e338cf2b5249c5395f)
 ---
- .../monitoring/prometheus/exporters/wireguard.nix        | 9 +++++++++
- .../servers/monitoring/prometheus/wireguard-exporter.nix | 4 ++--
- 2 files changed, 11 insertions(+), 2 deletions(-)
+ .../version-management/git-and-tools/hub/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/wireguard.nix b/nixos/modules/services/monitoring/prometheus/exporters/wireguard.nix
-index 8ae2c927b58c..82e881236adf 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters/wireguard.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/wireguard.nix
-@@ -42,6 +42,14 @@ in {
-         Whether or not the remote IP of a WireGuard peer should be exposed via prometheus.
-       '';
-     };
-+
-+    addr = mkOption {
-+      type = types.str;
-+      default = "0.0.0.0";
-+      description = ''
-+        IP address of the exporter.
-+      '';
-+    };
-   };
-   serviceOpts = {
-     path = [ pkgs.wireguard-tools ];
-@@ -51,6 +59,7 @@ in {
-       ExecStart = ''
-         ${pkgs.prometheus-wireguard-exporter}/bin/prometheus_wireguard_exporter \
-           -p ${toString cfg.port} \
-+          -l ${cfg.addr} \
-           ${optionalString cfg.verbose "-v"} \
-           ${optionalString cfg.singleSubnetPerField "-s"} \
-           ${optionalString cfg.withRemoteIp "-r"} \
-diff --git a/pkgs/servers/monitoring/prometheus/wireguard-exporter.nix b/pkgs/servers/monitoring/prometheus/wireguard-exporter.nix
-index 9b0d91747ad1..249a3f8a089a 100644
---- a/pkgs/servers/monitoring/prometheus/wireguard-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/wireguard-exporter.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/version-management/git-and-tools/hub/default.nix b/pkgs/applications/version-management/git-and-tools/hub/default.nix
+index cd38be2b977a..c3d0ddfe4e3f 100644
+--- a/pkgs/applications/version-management/git-and-tools/hub/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/hub/default.nix
+@@ -2,7 +2,7 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "wireguard-exporter";
--  version = "3.1.0";
-+  version = "3.1.1";
+ buildGoPackage rec {
+   pname = "hub";
+-  version = "2.12.4";
++  version = "2.12.7";
  
-   src = fetchFromGitHub {
-     owner = "MindFlavor";
-     repo = "prometheus_wireguard_exporter";
-     rev = version;
--    sha256 = "0hl82cg6cijk3xf35cgi4v14gmxk3fj4c3z1x5hrs2i0j1i26ilw";
-+    sha256 = "1cc36bngpjq8138f98d2dl0imgisiph7xmw1i7csmjs03b4pnfcx";
+   goPackagePath = "github.com/github/hub";
+ 
+@@ -13,7 +13,7 @@ buildGoPackage rec {
+     owner = "github";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1d4cn4pgx520psrfac92h3m7azxnpj1plrrqmxryar85f3y363bq";
++    sha256 = "028hc2cgjgqmi9kvxhck4nvq02p095bp1d8qxc6q38aynwfmmhk5";
    };
  
-   cargoSha256 = "1ndb33bi08j40b4jkj4q7d3k0cw5fscz2gc2cc3134nbs2r7jamk";
+   nativeBuildInputs = [ groff utillinux ];
