@@ -1,222 +1,115 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] docbook -> org
-Date: Tue, 29 Oct 2019 12:01:42 +0000
-Message-ID: <72244.patch.9027f7c4b610@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] docbook -> org
+Date: Tue, 29 Oct 2019 12:01:43 +0000
+Message-ID: <72244.patch.b640a302cc44@nixpkgs.nixlore.dev>
 In-Reply-To: <72244@nixpkgs.nixlore.dev>
 References: <72244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/9027f7c4b6109a37573eab902fd75f09c1e8da91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/b640a302cc4486ac544aa37de61b0bc7b9d18e9a
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/builders/packages/weechat.org | 104 ++++++++++++++++++++++++++++++
- doc/builders/packages/weechat.xml |  85 ------------------------
- 2 files changed, 104 insertions(+), 85 deletions(-)
- create mode 100644 doc/builders/packages/weechat.org
- delete mode 100644 doc/builders/packages/weechat.xml
+ doc/builders/packages/xorg.org | 48 ++++++++++++++++++++++++++++++++++
+ doc/builders/packages/xorg.xml | 34 ------------------------
+ 2 files changed, 48 insertions(+), 34 deletions(-)
+ create mode 100644 doc/builders/packages/xorg.org
+ delete mode 100644 doc/builders/packages/xorg.xml
 
-diff --git a/doc/builders/packages/weechat.org b/doc/builders/packages/weechat.org
+diff --git a/doc/builders/packages/xorg.org b/doc/builders/packages/xorg.org
 new file mode 100644
-index 000000000000..db951629c6b6
+index 000000000000..4e1eed9916bc
 --- /dev/null
-+++ b/doc/builders/packages/weechat.org
-@@ -0,0 +1,104 @@
-+* Weechat
++++ b/doc/builders/packages/xorg.org
+@@ -0,0 +1,48 @@
++* X.org
 +  :PROPERTIES:
-+  :CUSTOM_ID: sec-weechat
++  :CUSTOM_ID: sec-xorg
 +  :END:
 +
-+Weechat can be configured to include your choice of plugins, reducing
-+its closure size from the default configuration which includes all
-+available plugins. To make use of this functionality, install an
-+expression that overrides its configuration such as
++The Nix expressions for the X.org packages reside in
++=pkgs/servers/x11/xorg/default.nix=. This file is automatically
++generated from lists of tarballs in an X.org release. As such it should
++not be modified directly; rather, you should modify the lists, the
++generator script or the file =pkgs/servers/x11/xorg/overrides.nix=, in
++which you can override or add to the derivations produced by the
++generator.
++
++The generator is invoked as follows:
 +
 +#+BEGIN_EXAMPLE
-+  weechat.override {configure = {availablePlugins, ...}: {
-+      plugins = with availablePlugins; [ python perl ];
-+    }
-+  }
++  $ cd pkgs/servers/x11/xorg
++  $ cat tarballs-7.5.list extra.list old.list \
++    | perl ./generate-expr-from-tarballs.pl
 +#+END_EXAMPLE
 +
-+If the =configure= function returns an attrset without the =plugins=
-+attribute, =availablePlugins= will be used automatically.
++For each of the tarballs in the =.list= files, the script downloads it,
++unpacks it, and searches its =configure.ac= and =*.pc.in= files for
++dependencies. This information is used to generate =default.nix=. The
++generator caches downloaded tarballs between runs. Pay close attention
++to the =NOT FOUND: name= messages at the end of the run, since they may
++indicate missing dependencies. (Some might be optional dependencies,
++however.)
 +
-+The plugins currently available are =python=, =perl=, =ruby=, =guile=,
-+=tcl= and =lua=.
-+
-+The python and perl plugins allows the addition of extra libraries. For
-+instance, the =inotify.py= script in weechat-scripts requires D-Bus or
-+libnotify, and the =fish.py= script requires pycrypto. To use these
-+scripts, use the plugin's =withPackages= attribute:
++A file like =tarballs-7.5.list= contains all tarballs in a X.org
++release. It can be generated like this:
 +
 +#+BEGIN_EXAMPLE
-+  weechat.override { configure = {availablePlugins, ...}: {
-+      plugins = with availablePlugins; [
-+              (python.withPackages (ps: with ps; [ pycrypto python-dbus ]))
-+          ];
-+      };
-+  }
++  $ export i="mirror://xorg/X11R7.4/src/everything/"
++  $ cat $(PRINT_PATH=1 nix-prefetch-url $i | tail -n 1) \
++    | perl -e 'while (<>) { if (/(href|HREF)="([^"]*.bz2)"/) { print "$ENV{'i'}$2\n"; }; }' \
++    | sort > tarballs-7.4.list
 +#+END_EXAMPLE
 +
-+In order to also keep all default plugins installed, it is possible to
-+use the following method:
++=extra.list= contains libraries that aren't part of X.org proper, but
++are closely related to it, such as =libxcb=. =old.list= contains some
++packages that were removed from X.org, but are still needed by some
++people or by other packages (such as =imake=).
 +
-+#+BEGIN_EXAMPLE
-+  weechat.override { configure = { availablePlugins, ... }: {
-+    plugins = builtins.attrValues (availablePlugins // {
-+      python = availablePlugins.python.withPackages (ps: with ps; [ pycrypto python-dbus ]);
-+    });
-+  }; }
-+#+END_EXAMPLE
-+
-+WeeChat allows to set defaults on startup using the =--run-command=. The
-+=configure= method can be used to pass commands to the program:
-+
-+#+BEGIN_EXAMPLE
-+  weechat.override {
-+    configure = { availablePlugins, ... }: {
-+      init = ''
-+        /set foo bar
-+        /server add freenode chat.freenode.org
-+      '';
-+    };
-+  }
-+#+END_EXAMPLE
-+
-+Further values can be added to the list of commands when running
-+=weechat --run-command "your-commands"=.
-+
-+Additionally it's possible to specify scripts to be loaded when starting
-+=weechat=. These will be loaded before the commands from =init=:
-+
-+#+BEGIN_EXAMPLE
-+  weechat.override {
-+    configure = { availablePlugins, ... }: {
-+      scripts = with pkgs.weechatScripts; [
-+        weechat-xmpp weechat-matrix-bridge wee-slack
-+      ];
-+      init = ''
-+        /set plugins.var.python.jabber.key "val"
-+      '':
-+    };
-+  }
-+#+END_EXAMPLE
-+
-+In =nixpkgs= there's a subpackage which contains derivations for WeeChat
-+scripts. Such derivations expect a =passthru.scripts= attribute which
-+contains a list of all scripts inside the store path. Furthermore all
-+scripts have to live in =$out/share=. An exemplary derivation looks like
-+this:
-+
-+#+BEGIN_EXAMPLE
-+  { stdenv, fetchurl }:
-+
-+  stdenv.mkDerivation {
-+    name = "exemplary-weechat-script";
-+    src = fetchurl {
-+      url = "https://scripts.tld/your-scripts.tar.gz";
-+      sha256 = "...";
-+    };
-+    passthru.scripts = [ "foo.py" "bar.lua" ];
-+    installPhase = ''
-+      mkdir $out/share
-+      cp foo.py $out/share
-+      cp bar.lua $out/share
-+    '';
-+  }
-+#+END_EXAMPLE
-diff --git a/doc/builders/packages/weechat.xml b/doc/builders/packages/weechat.xml
++If the expression for a package requires derivation attributes that the
++generator cannot figure out automatically (say, =patches= or a
++=postInstall= hook), you should modify
++=pkgs/servers/x11/xorg/overrides.nix=.
+diff --git a/doc/builders/packages/xorg.xml b/doc/builders/packages/xorg.xml
 deleted file mode 100644
-index a110d3f491c7..000000000000
---- a/doc/builders/packages/weechat.xml
+index ebf4930cc097..000000000000
+--- a/doc/builders/packages/xorg.xml
 +++ /dev/null
-@@ -1,85 +0,0 @@
+@@ -1,34 +0,0 @@
 -<section xmlns="http://docbook.org/ns/docbook"
 -         xmlns:xlink="http://www.w3.org/1999/xlink"
--         xml:id="sec-weechat">
-- <title>Weechat</title>
+-         xml:id="sec-xorg">
+- <title>X.org</title>
 -
 - <para>
--  Weechat can be configured to include your choice of plugins, reducing its closure size from the default configuration which includes all available plugins. To make use of this functionality, install an expression that overrides its configuration such as
--<programlisting>weechat.override {configure = {availablePlugins, ...}: {
--    plugins = with availablePlugins; [ python perl ];
--  }
--}</programlisting>
--  If the <literal>configure</literal> function returns an attrset without the <literal>plugins</literal> attribute, <literal>availablePlugins</literal> will be used automatically.
+-  The Nix expressions for the X.org packages reside in <filename>pkgs/servers/x11/xorg/default.nix</filename>. This file is automatically generated from lists of tarballs in an X.org release. As such it should not be modified directly; rather, you should modify the lists, the generator script or the file <filename>pkgs/servers/x11/xorg/overrides.nix</filename>, in which you can override or add to the derivations produced by the generator.
 - </para>
 -
 - <para>
--  The plugins currently available are <literal>python</literal>, <literal>perl</literal>, <literal>ruby</literal>, <literal>guile</literal>, <literal>tcl</literal> and <literal>lua</literal>.
+-  The generator is invoked as follows:
+-<screen>
+-<prompt>$ </prompt>cd pkgs/servers/x11/xorg
+-<prompt>$ </prompt>cat tarballs-7.5.list extra.list old.list \
+-  | perl ./generate-expr-from-tarballs.pl
+-</screen>
+-  For each of the tarballs in the <filename>.list</filename> files, the script downloads it, unpacks it, and searches its <filename>configure.ac</filename> and <filename>*.pc.in</filename> files for dependencies. This information is used to generate <filename>default.nix</filename>. The generator caches downloaded tarballs between runs. Pay close attention to the <literal>NOT FOUND: <replaceable>name</replaceable></literal> messages at the end of the run, since they may indicate missing dependencies. (Some might be optional dependencies, however.)
 - </para>
 -
 - <para>
--  The python and perl plugins allows the addition of extra libraries. For instance, the <literal>inotify.py</literal> script in weechat-scripts requires D-Bus or libnotify, and the <literal>fish.py</literal> script requires pycrypto. To use these scripts, use the plugin's <literal>withPackages</literal> attribute:
--<programlisting>weechat.override { configure = {availablePlugins, ...}: {
--    plugins = with availablePlugins; [
--            (python.withPackages (ps: with ps; [ pycrypto python-dbus ]))
--        ];
--    };
--}
--</programlisting>
+-  A file like <filename>tarballs-7.5.list</filename> contains all tarballs in a X.org release. It can be generated like this:
+-<screen>
+-<prompt>$ </prompt>export i="mirror://xorg/X11R7.4/src/everything/"
+-<prompt>$ </prompt>cat $(PRINT_PATH=1 nix-prefetch-url $i | tail -n 1) \
+-  | perl -e 'while (&lt;>) { if (/(href|HREF)="([^"]*.bz2)"/) { print "$ENV{'i'}$2\n"; }; }' \
+-  | sort > tarballs-7.4.list
+-</screen>
+-  <filename>extra.list</filename> contains libraries that aren’t part of X.org proper, but are closely related to it, such as <literal>libxcb</literal>. <filename>old.list</filename> contains some packages that were removed from X.org, but are still needed by some people or by other packages (such as <varname>imake</varname>).
 - </para>
 -
 - <para>
--  In order to also keep all default plugins installed, it is possible to use the following method:
--<programlisting>weechat.override { configure = { availablePlugins, ... }: {
--  plugins = builtins.attrValues (availablePlugins // {
--    python = availablePlugins.python.withPackages (ps: with ps; [ pycrypto python-dbus ]);
--  });
--}; }
--</programlisting>
-- </para>
--
-- <para>
--  WeeChat allows to set defaults on startup using the <literal>--run-command</literal>. The <literal>configure</literal> method can be used to pass commands to the program:
--<programlisting>weechat.override {
--  configure = { availablePlugins, ... }: {
--    init = ''
--      /set foo bar
--      /server add freenode chat.freenode.org
--    '';
--  };
--}</programlisting>
--  Further values can be added to the list of commands when running <literal>weechat --run-command "your-commands"</literal>.
-- </para>
--
-- <para>
--  Additionally it's possible to specify scripts to be loaded when starting <literal>weechat</literal>. These will be loaded before the commands from <literal>init</literal>:
--<programlisting>weechat.override {
--  configure = { availablePlugins, ... }: {
--    scripts = with pkgs.weechatScripts; [
--      weechat-xmpp weechat-matrix-bridge wee-slack
--    ];
--    init = ''
--      /set plugins.var.python.jabber.key "val"
--    '':
--  };
--}</programlisting>
-- </para>
--
-- <para>
--  In <literal>nixpkgs</literal> there's a subpackage which contains derivations for WeeChat scripts. Such derivations expect a <literal>passthru.scripts</literal> attribute which contains a list of all scripts inside the store path. Furthermore all scripts have to live in <literal>$out/share</literal>. An exemplary derivation looks like this:
--<programlisting>{ stdenv, fetchurl }:
--
--stdenv.mkDerivation {
--  name = "exemplary-weechat-script";
--  src = fetchurl {
--    url = "https://scripts.tld/your-scripts.tar.gz";
--    sha256 = "...";
--  };
--  passthru.scripts = [ "foo.py" "bar.lua" ];
--  installPhase = ''
--    mkdir $out/share
--    cp foo.py $out/share
--    cp bar.lua $out/share
--  '';
--}</programlisting>
+-  If the expression for a package requires derivation attributes that the generator cannot figure out automatically (say, <varname>patches</varname> or a <varname>postInstall</varname> hook), you should modify <filename>pkgs/servers/x11/xorg/overrides.nix</filename>.
 - </para>
 -</section>
