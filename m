@@ -1,68 +1,192 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] docbook -> org
-Date: Tue, 29 Oct 2019 12:01:56 +0000
-Message-ID: <72244.patch.1b51f3eff810@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] docbook -> org
+Date: Tue, 29 Oct 2019 12:01:57 +0000
+Message-ID: <72244.patch.95a9d39eda75@nixpkgs.nixlore.dev>
 In-Reply-To: <72244@nixpkgs.nixlore.dev>
 References: <72244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/1b51f3eff810d294259db48d875c18bdc6e99acd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/95a9d39eda759e413523e08640f3cada3d8446e9
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/functions/library.org |  7 +++++++
- doc/functions/library.xml | 28 ----------------------------
- 2 files changed, 7 insertions(+), 28 deletions(-)
- create mode 100644 doc/functions/library.org
- delete mode 100644 doc/functions/library.xml
+ doc/functions/library/asserts.org |  47 +++++++++++++
+ doc/functions/library/asserts.xml | 112 ------------------------------
+ 2 files changed, 47 insertions(+), 112 deletions(-)
+ create mode 100644 doc/functions/library/asserts.org
+ delete mode 100644 doc/functions/library/asserts.xml
 
-diff --git a/doc/functions/library.org b/doc/functions/library.org
+diff --git a/doc/functions/library/asserts.org b/doc/functions/library/asserts.org
 new file mode 100644
-index 000000000000..5fac4db15370
+index 000000000000..40cdefbb762e
 --- /dev/null
-+++ b/doc/functions/library.org
-@@ -0,0 +1,7 @@
-+* Nixpkgs Library Functions
++++ b/doc/functions/library/asserts.org
+@@ -0,0 +1,47 @@
++* Assert functions
 +  :PROPERTIES:
-+  :CUSTOM_ID: sec-functions-library
++  :CUSTOM_ID: sec-functions-library-asserts
 +  :END:
 +
-+Nixpkgs provides a standard library at =pkgs.lib=, or through
-+=import <nixpkgs/lib>=.
-diff --git a/doc/functions/library.xml b/doc/functions/library.xml
++** =lib.asserts.assertMsg=
++   :PROPERTIES:
++   :CUSTOM_ID: function-library-lib.asserts.assertMsg
++   :END:
++
++Print a trace message if =pred= is false.
++
++Intended to be used to augment asserts with helpful error messages.
++
++- =pred= :: Condition under which the =msg= should /not/ be printed.
++
++- =msg= :: Message to print.
++
++#+BEGIN_EXAMPLE
++  assert lib.asserts.assertMsg ("foo" == "bar") "foo is not bar, silly"
++  stderr> trace: foo is not bar, silly
++  stderr> assert failed
++#+END_EXAMPLE
++
++** =lib.asserts.assertOneOf=
++   :PROPERTIES:
++   :CUSTOM_ID: function-library-lib.asserts.assertOneOf
++   :END:
++
++Specialized =asserts.assertMsg= for checking if =val= is one of the
++elements of =xs=. Useful for checking enums.
++
++- =name= :: The name of the variable the user entered =val= into, for
++  inclusion in the error message.
++
++- =val= :: The value of what the user provided, to be compared against
++  the values in =xs=.
++
++- =xs= :: The list of valid values.
++
++#+BEGIN_EXAMPLE
++  let sslLibrary = "bearssl";
++  in lib.asserts.assertOneOf "sslLibrary" sslLibrary [ "openssl" "bearssl" ];
++  => false
++  stderr> trace: sslLibrary must be one of "openssl", "libressl", but is: "bearssl"
++          
++#+END_EXAMPLE
+diff --git a/doc/functions/library/asserts.xml b/doc/functions/library/asserts.xml
 deleted file mode 100644
-index 6ffb944b5a60..000000000000
---- a/doc/functions/library.xml
+index 10891039e869..000000000000
+--- a/doc/functions/library/asserts.xml
 +++ /dev/null
-@@ -1,28 +0,0 @@
+@@ -1,112 +0,0 @@
 -<section xmlns="http://docbook.org/ns/docbook"
 -         xmlns:xlink="http://www.w3.org/1999/xlink"
 -         xmlns:xi="http://www.w3.org/2001/XInclude"
--         xml:id="sec-functions-library">
-- <title>Nixpkgs Library Functions</title>
+-         xml:id="sec-functions-library-asserts">
+- <title>Assert functions</title>
 -
-- <para>
--  Nixpkgs provides a standard library at <varname>pkgs.lib</varname>, or through <code>import &lt;nixpkgs/lib&gt;</code>.
-- </para>
+- <section xml:id="function-library-lib.asserts.assertMsg">
+-  <title><function>lib.asserts.assertMsg</function></title>
 -
-- <xi:include href="./library/asserts.xml" />
+-  <subtitle><literal>assertMsg :: Bool -> String -> Bool</literal>
+-  </subtitle>
 -
-- <xi:include href="./library/attrsets.xml" />
+-  <xi:include href="./locations.xml" xpointer="lib.asserts.assertMsg" />
 -
--<!-- These docs are generated via nixdoc. To add another generated
--      library function file to this list, the file
--      `lib-function-docs.nix` must also be updated. -->
+-  <para>
+-   Print a trace message if <literal>pred</literal> is false.
+-  </para>
 -
-- <xi:include href="./library/generated/strings.xml" />
+-  <para>
+-   Intended to be used to augment asserts with helpful error messages.
+-  </para>
 -
-- <xi:include href="./library/generated/trivial.xml" />
+-  <variablelist>
+-   <varlistentry>
+-    <term>
+-     <varname>pred</varname>
+-    </term>
+-    <listitem>
+-     <para>
+-      Condition under which the <varname>msg</varname> should <emphasis>not</emphasis> be printed.
+-     </para>
+-    </listitem>
+-   </varlistentry>
+-   <varlistentry>
+-    <term>
+-     <varname>msg</varname>
+-    </term>
+-    <listitem>
+-     <para>
+-      Message to print.
+-     </para>
+-    </listitem>
+-   </varlistentry>
+-  </variablelist>
 -
-- <xi:include href="./library/generated/lists.xml" />
+-  <example xml:id="function-library-lib.asserts.assertMsg-example-false">
+-   <title>Printing when the predicate is false</title>
+-<programlisting><![CDATA[
+-assert lib.asserts.assertMsg ("foo" == "bar") "foo is not bar, silly"
+-stderr> trace: foo is not bar, silly
+-stderr> assert failed
+-]]></programlisting>
+-  </example>
+- </section>
 -
-- <xi:include href="./library/generated/debug.xml" />
+- <section xml:id="function-library-lib.asserts.assertOneOf">
+-  <title><function>lib.asserts.assertOneOf</function></title>
 -
-- <xi:include href="./library/generated/options.xml" />
+-  <subtitle><literal>assertOneOf :: String -> String ->
+-      StringList -> Bool</literal>
+-  </subtitle>
+-
+-  <xi:include href="./locations.xml" xpointer="lib.asserts.assertOneOf" />
+-
+-  <para>
+-   Specialized <function>asserts.assertMsg</function> for checking if <varname>val</varname> is one of the elements of <varname>xs</varname>. Useful for checking enums.
+-  </para>
+-
+-  <variablelist>
+-   <varlistentry>
+-    <term>
+-     <varname>name</varname>
+-    </term>
+-    <listitem>
+-     <para>
+-      The name of the variable the user entered <varname>val</varname> into, for inclusion in the error message.
+-     </para>
+-    </listitem>
+-   </varlistentry>
+-   <varlistentry>
+-    <term>
+-     <varname>val</varname>
+-    </term>
+-    <listitem>
+-     <para>
+-      The value of what the user provided, to be compared against the values in <varname>xs</varname>.
+-     </para>
+-    </listitem>
+-   </varlistentry>
+-   <varlistentry>
+-    <term>
+-     <varname>xs</varname>
+-    </term>
+-    <listitem>
+-     <para>
+-      The list of valid values.
+-     </para>
+-    </listitem>
+-   </varlistentry>
+-  </variablelist>
+-
+-  <example xml:id="function-library-lib.asserts.assertOneOf-example">
+-   <title>Ensuring a user provided a possible value</title>
+-<programlisting><![CDATA[
+-let sslLibrary = "bearssl";
+-in lib.asserts.assertOneOf "sslLibrary" sslLibrary [ "openssl" "bearssl" ];
+-=> false
+-stderr> trace: sslLibrary must be one of "openssl", "libressl", but is: "bearssl"
+-        ]]></programlisting>
+-  </example>
+- </section>
 -</section>
