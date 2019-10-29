@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "kmcopper" <kmcopper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.nototools: make compatible with python3, unblock channel
-Date: Tue, 29 Oct 2019 10:44:37 +0000
-Message-ID: <72232.c547360673@nixpkgs.nixlore.dev>
-In-Reply-To: <72232@nixpkgs.nixlore.dev>
-References: <72232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [r19.09] qemu: 4.0.0 -> 4.0.1
+Date: Tue, 29 Oct 2019 10:50:32 +0000
+Message-ID: <72236.c547362880@nixpkgs.nixlore.dev>
+In-Reply-To: <72236@nixpkgs.nixlore.dev>
+References: <72236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72232#issuecomment-547360673
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72236#issuecomment-547362880
+X-GitHub-Login: kmcopper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build noto-fonts-emoji
+This version also included the necessary parts to pass md-clear to guests so that they can use VERW
