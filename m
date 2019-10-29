@@ -1,31 +1,37 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trezor-udev-rules: init at unstable-2019-07-17
-Date: Tue, 29 Oct 2019 11:02:08 +0000
-Message-ID: <72089.rc340010516@nixpkgs.nixlore.dev>
-In-Reply-To: <72089.patch.d124858efebc@nixpkgs.nixlore.dev>
-References: <72089@nixpkgs.nixlore.dev> <72089.patch.d124858efebc@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] diffoscope: add dependency on python xattr package
+Date: Tue, 29 Oct 2019 11:06:28 +0000
+Message-ID: <72239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72089#discussion_r340010516
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72239
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/trezor-udev-rules/default.nix b/pkgs/os-specific/linux/trezor-udev-rules/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    substituteInPlace 51-trezor.rules \
-> +      --replace 'GROUP="plugdev"' 'GROUP="trezord"' \
-> +      --replace ', TAG+="udev-acl"' ""
-> +    cp 51-trezor.rules $out/lib/udev/rules.d/51-trezor.rules
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "udev rules for Trezor";
+###### Motivation for this change
 
-```suggestion
-    description = "Udev rules for Trezor";
-```
+To be able to diffoscope 2 directories
 
-as per https://nixos.org/nixpkgs/manual/#chap-meta
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @dezgeg
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72239
+base-commit: 66b7ad13c9c65fdd7610e564fcc82fe5eea8aaf6
