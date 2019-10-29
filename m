@@ -1,17 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ocamlPackages.ocamlearlybird: init at 0.1.5; ocamlPackages.angstrom: 0.10.0 -> 0.12.1
-Date: Tue, 29 Oct 2019 14:32:41 +0000
-Message-ID: <72171.c547449910@nixpkgs.nixlore.dev>
-In-Reply-To: <72171@nixpkgs.nixlore.dev>
-References: <72171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pango 1.43.0: Fixing wrong sha from #71687
+Date: Tue, 29 Oct 2019 14:32:55 +0000
+Message-ID: <72253.c547450064@nixpkgs.nixlore.dev>
+In-Reply-To: <72253@nixpkgs.nixlore.dev>
+References: <72253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72171#issuecomment-547449910
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72253#issuecomment-547450064
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does the version of OCaml that is used to compile the `ocamlearlybird` binary program matter?
-
-If it does not matter, then the `earlybird` package may better stay out of the `ocamlPackages` set.
+backported in 9b1ecb4bf49d045a3595efefd401831eead7b408 and 549132c726d46e63384261eccc01f56b3fcb5393
