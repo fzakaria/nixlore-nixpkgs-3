@@ -1,27 +1,27 @@
 From: "seppeljordan" <seppeljordan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Update pypi2nix
-Date: Tue, 29 Oct 2019 22:21:24 +0000
-Message-ID: <72052.rc340353665@nixpkgs.nixlore.dev>
-In-Reply-To: <72052.rc339771139@nixpkgs.nixlore.dev>
-References: <72052@nixpkgs.nixlore.dev> <72052.rc339771139@nixpkgs.nixlore.dev>
+Date: Tue, 29 Oct 2019 22:22:15 +0000
+Message-ID: <72052.rc340353957@nixpkgs.nixlore.dev>
+In-Reply-To: <72052.rc339330434@nixpkgs.nixlore.dev>
+References: <72052@nixpkgs.nixlore.dev> <72052.rc339330434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72052#discussion_r340353665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72052#discussion_r340353957
 X-GitHub-Login: seppeljordan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nix-prefetch-github/default.nix b/pkgs/development/python-modules/nix-prefetch-github/default.nix
-> @@ -0,0 +1,31 @@
+> diff --git a/pkgs/development/python-modules/parsley/default.nix b/pkgs/development/python-modules/parsley/default.nix
+> @@ -0,0 +1,20 @@
 > [...]
+> +buildPythonPackage rec {
+> +  pname = "Parsley";
+> +  version = "1.3";
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "0hcd41bl07a8sx7nmx12p16xprnblc4phxkawwmmy78n8y6jfi4l";
 > +  };
-> +
-> +  propagatedBuildInputs = [
-> +    attrs
-> +    click
-> +    effect
-> +    jinja2
-> +  ];
+> +  doCheck = false;
 
-fixed
+I hope this suffices... I feel a little bad though.
