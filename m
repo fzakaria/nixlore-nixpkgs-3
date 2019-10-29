@@ -1,17 +1,36 @@
-From: "roosemberth" <roosemberth@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk3: only build docs on linux
-Date: Tue, 29 Oct 2019 21:39:15 +0000
-Message-ID: <72269.c547641528@nixpkgs.nixlore.dev>
-In-Reply-To: <72269@nixpkgs.nixlore.dev>
-References: <72269@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] twitter-color-emoji: build with python3
+Date: Tue, 29 Oct 2019 21:40:37 +0000
+Message-ID: <72272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72269#issuecomment-547641528
-X-GitHub-Login: roosemberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72272
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current attribute gtk3 on the 19.09 channel does not generate the devdoc output (so I can't compare wrt this).
+###### Motivation for this change
+This can now be marked as un-broken.
 
-I was able to build this on linux, it generates the devdoc output with files with exactly the same hashes as HEAD^
+See comments on https://github.com/NixOS/nixpkgs/commit/980d658fbd15591b71f967b60759c03ce7cd0137.
+
+###### Things done
+
+Viewed in font-manager. Ran fontconfig-default-fonts test with success.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72272
+base-commit: 3adeca3775ce8dd60d6b5f5943d7066381d83d96
