@@ -1,1199 +1,918 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] docbook -> org
-Date: Tue, 29 Oct 2019 12:02:15 +0000
-Message-ID: <72244.patch.b8db602de679@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] docbook -> org
+Date: Tue, 29 Oct 2019 12:02:16 +0000
+Message-ID: <72244.patch.2b3b0e83270c@nixpkgs.nixlore.dev>
 In-Reply-To: <72244@nixpkgs.nixlore.dev>
 References: <72244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/b8db602de6795831ac2da00aa513d375ea665afb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/2b3b0e83270c8baf9dfacb2bf1af0951ff05b4dc
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/release-notes.org | 516 +++++++++++++++++++++++++++++++++
- doc/release-notes.xml | 650 ------------------------------------------
- 2 files changed, 516 insertions(+), 650 deletions(-)
- create mode 100644 doc/release-notes.org
- delete mode 100644 doc/release-notes.xml
+ doc/stdenv/cross-compilation.org | 491 +++++++++++++++++++++++++++++++
+ doc/stdenv/cross-compilation.xml | 394 -------------------------
+ 2 files changed, 491 insertions(+), 394 deletions(-)
+ create mode 100644 doc/stdenv/cross-compilation.org
+ delete mode 100644 doc/stdenv/cross-compilation.xml
 
-diff --git a/doc/release-notes.org b/doc/release-notes.org
+diff --git a/doc/stdenv/cross-compilation.org b/doc/stdenv/cross-compilation.org
 new file mode 100644
-index 000000000000..a9f1bca3f2cc
+index 000000000000..f3e4507bca3d
 --- /dev/null
-+++ b/doc/release-notes.org
-@@ -0,0 +1,516 @@
-+* Release 0.14 (June 4, 2012)
++++ b/doc/stdenv/cross-compilation.org
+@@ -0,0 +1,491 @@
++* Cross-compilation
 +  :PROPERTIES:
-+  :CUSTOM_ID: release-notes-0.14
++  :CUSTOM_ID: chap-cross
 +  :END:
 +
-+In preparation for the switch from Subversion to Git, this release is
-+mainly the prevent the Nixpkgs version number from going backwards.
-+(This would happen because prerelease version numbers produced for the
-+Git repository are lower than those for the Subversion repository.)
-+
-+Since the last release, there have been thousands of changes and new
-+packages by numerous contributors. For details, see the commit logs.
-+
-+* Release 0.13 (February 5, 2010)
++* Introduction
 +  :PROPERTIES:
-+  :CUSTOM_ID: release-notes-0.13
++  :CUSTOM_ID: sec-cross-intro
 +  :END:
 +
-+As always, there are many changes. Some of the most important updates
-+are:
++"Cross-compilation" means compiling a program on one machine for another
++type of machine. For example, a typical use of cross-compilation is to
++compile programs for embedded devices. These devices often don't have
++the computing power and memory to compile their own programs. One might
++think that cross-compilation is a fairly niche concern. However, there
++are significant advantages to rigorously distinguishing between
++build-time and run-time environments! Significant, because the benefits
++apply even when one is developing and deploying on the same machine.
++Nixpkgs is increasingly adopting the opinion that packages should be
++written with cross-compilation in mind, and nixpkgs should evaluate in a
++similar way (by minimizing cross-compilation-specific special cases)
++whether or not one is cross-compiling.
 +
-+- Glibc 2.9.
++This chapter will be organized in three parts. First, it will describe
++the basics of how to package software in a way that supports
++cross-compilation. Second, it will describe how to use Nixpkgs when
++cross-compiling. Third, it will describe the internal infrastructure
++supporting cross-compilation.
 +
-+- GCC 4.3.3.
-+
-+- Linux 2.6.32.
-+
-+- X.org 7.5.
-+
-+- KDE 4.3.4.
-+
-+* Release 0.12 (April 24, 2009)
++* Packaging in a cross-friendly manner
 +  :PROPERTIES:
-+  :CUSTOM_ID: release-notes-0.12
++  :CUSTOM_ID: sec-cross-packaging
 +  :END:
 +
-+There are way too many additions to Nixpkgs since the last release to
-+list here: for example, the number of packages on Linux has increased
-+from 1002 to 2159. However, some specific improvements are worth
-+listing:
++** Platform parameters
++   :PROPERTIES:
++   :CUSTOM_ID: ssec-cross-platform-parameters
++   :END:
 +
-+- Nixpkgs now has a manual. In particular, it describes the standard
-+  build environment in detail.
++Nixpkgs follows the
++[[https://gcc.gnu.org/onlinedocs/gccint/Configure-Terms.html][conventions
++of GNU autoconf]]. We distinguish between 3 types of platforms when
++building a derivation: /build/, /host/, and /target/. In summary,
++/build/ is the platform on which a package is being built, /host/ is the
++platform on which it will run. The third attribute, /target/, is
++relevant only for certain specific compilers and build tools.
 +
-+- Major new packages:
++In Nixpkgs, these three platforms are defined as attribute sets under
++the names =buildPlatform=, =hostPlatform=, and =targetPlatform=. They
++are always defined as attributes in the standard environment. That means
++one can access them like:
 +
-+  - KDE 4.
++#+BEGIN_EXAMPLE
++  { stdenv, fooDep, barDep, .. }: ...stdenv.buildPlatform...
++#+END_EXAMPLE
 +
-+  - TeXLive.
++.
 +
-+  - VirtualBox.
++- =buildPlatform= :: The "build platform" is the platform on which a
++  package is built. Once someone has a built package, or pre-built
++  binary package, the build platform should not matter and can be
++  ignored.
 +
-+  ... and many others.
++- =hostPlatform= :: The "host platform" is the platform on which a
++  package will be run. This is the simplest platform to understand, but
++  also the one with the worst name.
 +
-+- Important updates:
++- =targetPlatform= :: The "target platform" attribute is, unlike the
++  other two attributes, not actually fundamental to the process of
++  building software. Instead, it is only relevant for compatibility with
++  building certain specific compilers and build tools. It can be safely
++  ignored for all other packages.
 +
-+  - Glibc 2.7.
++  The build process of certain compilers is written in such a way that
++  the compiler resulting from a single build can itself only produce
++  binaries for a single platform. The task of specifying this single
++  "target platform" is thus pushed to build time of the compiler. The
++  root cause of this is that the compiler (which will be run on the
++  host) and the standard library/runtime (which will be run on the
++  target) are built by a single build process.
 +
-+  - GCC 4.2.4.
++  There is no fundamental need to think about a single target ahead of
++  time like this. If the tool supports modular or pluggable backends,
++  both the need to specify the target at build time and the constraint
++  of having only a single target disappear. An example of such a tool is
++  LLVM.
 +
-+  - Linux 2.6.25 --- 2.6.28.
++  Although the existence of a "target platfom" is arguably a historical
++  mistake, it is a common one: examples of tools that suffer from it are
++  GCC, Binutils, GHC and Autoconf. Nixpkgs tries to avoid sharing in the
++  mistake where possible. Still, because the concept of a target
++  platform is so ingrained, it is best to support it as is.
 +
-+  - Firefox 3.
++The exact schema these fields follow is a bit ill-defined due to a long
++and convoluted evolution, but this is slowly being cleaned up. You can
++see examples of ones used in practice in =lib.systems.examples=; note
++how they are not all very consistent. For now, here are few fields can
++count on them containing:
 +
-+  - X.org 7.3.
++- =system= :: This is a two-component shorthand for the platform.
++  Examples of this would be "x86_64-darwin" and "i686-linux"; see
++  =lib.systems.doubles= for more. The first component corresponds to the
++  CPU architecture of the platform and the second to the operating
++  system of the platform (=[cpu]-[os]=). This format has built-in
++  support in Nix, such as the =builtins.currentSystem= impure string.
 +
-+- Support for building derivations in a virtual machine, including RPM
-+  and Debian builds in automatically generated VM images. See
-+  =pkgs/build-support/vm/default.nix= for details.
++- =config= :: This is a 3- or 4- component shorthand for the platform.
++  Examples of this would be =x86_64-unknown-linux-gnu= and
++  =aarch64-apple-darwin14=. This is a standard format called the "LLVM
++  target triple", as they are pioneered by LLVM. In the 4-part form,
++  this corresponds to =[cpu]-[vendor]-[os]-[abi]=. This format is
++  strictly more informative than the "Nix host double", as the previous
++  format could analogously be termed. This needs a better name than
++  =config=!
 +
-+- Improved support for building Haskell packages.
++- =parsed= :: This is a Nix representation of a parsed LLVM target
++  triple with white-listed components. This can be specified directly,
++  or actually parsed from the =config=. See =lib.systems.parse= for the
++  exact representation.
 +
-+The following people contributed to this release: Andres Löh, Arie
-+Middelkoop, Armijn Hemel, Eelco Dolstra, Lluís Batlle, Ludovic Courtès,
-+Marc Weber, Mart Kolthof, Martin Bravenboer, Michael Raskin, Nicolas
-+Pierron, Peter Simons, Pjotr Prins, Rob Vermaas, Sander van der Burg,
-+Tobias Hammerschmidt, Valentin David, Wouter den Breejen and Yury G.
-+Kudryashov. In addition, several people contributed patches on the
-+=nix-dev= mailing list.
++- =libc= :: This is a string identifying the standard C library used.
++  Valid identifiers include "glibc" for GNU libc, "libSystem" for
++  Darwin's Libsystem, and "uclibc" for µClibc. It should probably be
++  refactored to use the module system, like =parse=.
 +
-+* Release 0.11 (September 11, 2007)
-+  :PROPERTIES:
-+  :CUSTOM_ID: release-notes-0.11
-+  :END:
++- =is*= :: These predicates are defined in =lib.systems.inspect=, and
++  slapped onto every platform. They are superior to the ones in =stdenv=
++  as they force the user to be explicit about which platform they are
++  inspecting. Please use these instead of those.
 +
-+This release has the following improvements:
++- =platform= :: This is, quite frankly, a dumping ground of ad-hoc
++  settings (it's an attribute set). See =lib.systems.platforms= for
++  examples---there's hopefully one in there that will work verbatim for
++  each platform that is working. Please help us triage these flags and
++  give them better homes!
 +
-+- The standard build environment (=stdenv=) is now pure on the
-+  =x86_64-linux= and =powerpc-linux= platforms, just as on =i686-linux=.
-+  (Purity means that building and using the standard environment has no
-+  dependencies outside of the Nix store. For instance, it doesn't
-+  require an external C compiler such as =/usr/bin/gcc=.) Also, the
-+  statically linked binaries used in the bootstrap process are now
-+  automatically reproducible, making it easy to update the bootstrap
-+  tools and to add support for other Linux platforms. See
-+  =pkgs/stdenv/linux/make-bootstrap-tools.nix= for details.
-+
-+- Hook variables in the generic builder are now executed using the
-+  =eval= shell command. This has a major advantage: you can write hooks
-+  directly in Nix expressions. For instance, rather than writing a
-+  builder like this:
-+
-+  #+BEGIN_EXAMPLE
-+    source $stdenv/setup
-+
-+    postInstall=postInstall
-+    postInstall() {
-+        ln -sf gzip $out/bin/gunzip
-+        ln -sf gzip $out/bin/zcat
-+    }
-+
-+    genericBuild
-+  #+END_EXAMPLE
-+
-+  (the =gzip= builder), you can just add this attribute to the
-+  derivation:
-+
-+  #+BEGIN_EXAMPLE
-+    postInstall = "ln -sf gzip $out/bin/gunzip; ln -sf gzip $out/bin/zcat";
-+  #+END_EXAMPLE
-+
-+  and so a separate build script becomes unnecessary. This should allow
-+  us to get rid of most builders in Nixpkgs.
-+
-+- It is now possible to have the generic builder pass arguments to
-+  =configure= and =make= that contain whitespace. Previously, for
-+  example, you could say in a builder,
-+
-+  #+BEGIN_EXAMPLE
-+    configureFlags="CFLAGS=-O0"
-+  #+END_EXAMPLE
-+
-+  but not
-+
-+  #+BEGIN_EXAMPLE
-+    configureFlags="CFLAGS=-O0 -g"
-+  #+END_EXAMPLE
-+
-+  since the =-g= would be interpreted as a separate argument to
-+  =configure=. Now you can say
-+
-+  #+BEGIN_EXAMPLE
-+    configureFlagsArray=("CFLAGS=-O0 -g")
-+  #+END_EXAMPLE
-+
-+  or similarly
-+
-+  #+BEGIN_EXAMPLE
-+    configureFlagsArray=("CFLAGS=-O0 -g" "LDFLAGS=-L/foo -L/bar")
-+  #+END_EXAMPLE
-+
-+  which does the right thing. Idem for =makeFlags=, =installFlags=,
-+  =checkFlags= and =distFlags=.
-+
-+  Unfortunately you can't pass arrays to Bash through the environment,
-+  so you can't put the array above in a Nix expression, e.g.,
-+
-+  #+BEGIN_EXAMPLE
-+    configureFlagsArray = ["CFLAGS=-O0 -g"];
-+  #+END_EXAMPLE
-+
-+  since it would just be flattened to a since string. However, you /can/
-+  use the inline hooks described above:
-+
-+  #+BEGIN_EXAMPLE
-+    preConfigure = "configureFlagsArray=(\"CFLAGS=-O0 -g\")";
-+  #+END_EXAMPLE
-+
-+- The function =fetchurl= now has support for two different kinds of
-+  mirroring of files. First, it has support for /content-addressable
-+  mirrors/. For example, given the =fetchurl= call
-+
-+  #+BEGIN_EXAMPLE
-+    fetchurl {
-+      url = http://releases.mozilla.org/.../firefox-2.0.0.6-source.tar.bz2;
-+      sha1 = "eb72f55e4a8bf08e8c6ef227c0ade3d068ba1082";
-+    }
-+  #+END_EXAMPLE
-+
-+  =fetchurl= will first try to download this file from
-+  [[http://tarballs.nixos.org/sha1/eb72f55e4a8bf08e8c6ef227c0ade3d068ba1082]].
-+  If that file doesn't exist, it will try the original URL. In general,
-+  the “content-addressed” location is mirror=/=hash-type=/=hash. There
-+  is currently only one content-addressable mirror
-+  ([[http://tarballs.nixos.org]]), but more can be specified in the
-+  =hashedMirrors= attribute in
-+  =pkgs/build-support/fetchurl/mirrors.nix=, or by setting the
-+  NIX_HASHED_MIRRORS environment variable to a whitespace-separated list
-+  of URLs.
-+
-+  Second, =fetchurl= has support for widely-mirrored distribution sites
-+  such as SourceForge or the Linux kernel archives. Given a URL of the
-+  form =mirror://site/path=, it will try to download path from a
-+  configurable list of mirrors for site. (This idea was borrowed from
-+  Gentoo Linux.) Example:
-+
-+  #+BEGIN_EXAMPLE
-+    fetchurl {
-+      url = mirror://gnu/gcc/gcc-4.2.0/gcc-core-4.2.0.tar.bz2;
-+      sha256 = "0ykhzxhr8857dr97z0j9wyybfz1kjr71xk457cfapfw5fjas4ny1";
-+    }
-+  #+END_EXAMPLE
-+
-+  Currently site can be =sourceforge=, =gnu= and =kernel=. The list of
-+  mirrors is defined in =pkgs/build-support/fetchurl/mirrors.nix=. You
-+  can override the list of mirrors for a particular site by setting the
-+  environment variable NIX_MIRRORS_site, e.g.
-+
-+  #+BEGIN_EXAMPLE
-+    export NIX_MIRRORS_sourceforge=http://osdn.dl.sourceforge.net/sourceforge/
-+  #+END_EXAMPLE
-+
-+- Important updates:
-+
-+  - Glibc 2.5.
-+
-+  - GCC 4.1.2.
-+
-+  - Gnome 2.16.3.
-+
-+  - X11R7.2.
-+
-+  - Linux 2.6.21.7 and 2.6.22.6.
-+
-+  - Emacs 22.1.
-+
-+- Major new packages:
-+
-+  - KDE 3.5.6 Base.
-+
-+  - Wine 0.9.43.
-+
-+  - OpenOffice 2.2.1.
-+
-+  - Many Linux system packages to support NixOS.
-+
-+The following people contributed to this release: Andres Löh, Arie
-+Middelkoop, Armijn Hemel, Eelco Dolstra, Marc Weber, Mart Kolthof,
-+Martin Bravenboer, Michael Raskin, Wouter den Breejen and Yury G.
-+Kudryashov.
-+
-+* Release 0.10 (October 12, 2006)
-+  :PROPERTIES:
-+  :CUSTOM_ID: release-notes-0.10
-+  :END:
++** Theory of dependency categorization
++   :PROPERTIES:
++   :CUSTOM_ID: ssec-cross-dependency-categorization
++   :END:
 +
 +#+BEGIN_QUOTE
 +  *Note*
 +
-+  This release of Nixpkgs requires
-+  [[http://nixos.org/releases/nix/nix-0.10/][Nix 0.10]] or higher.
++  This is a rather philosophical description that isn't very
++  Nixpkgs-specific. For an overview of all the relevant attributes given
++  to =mkDerivation=, see [[#ssec-stdenv-dependencies][???]]. For a
++  description of how everything is implemented, see
++  [[#ssec-cross-dependency-implementation][Implementation of
++  dependencies]].
 +#+END_QUOTE
 +
-+This release has the following improvements:
++In this section we explore the relationship between both runtime and
++build-time dependencies and the 3 Autoconf platforms.
 +
-+- =pkgs/system/all-packages-generic.nix= is gone, we now just have
-+  =pkgs/top-level/all-packages.nix= that contains all available
-+  packages. This should cause much less confusion with users.
-+  =all-packages.nix= is a function that by default returns packages for
-+  the current platform, but you can override this by specifying a
-+  different =system= argument.
++A run time dependency between two packages requires that their host
++platforms match. This is directly implied by the meaning of "host
++platform" and "runtime dependency": The package dependency exists while
++both packages are running on a single host platform.
 +
-+- Certain packages in Nixpkgs are now user-configurable through a
-+  configuration file, i.e., without having to edit the Nix expressions
-+  in Nixpkgs. For instance, the Firefox provided in the Nixpkgs channel
-+  is built without the RealPlayer plugin (for legal reasons).
-+  Previously, you could easily enable RealPlayer support by editing the
-+  call to the Firefox function in =all-packages.nix=, but such changes
-+  are not respected when Firefox is subsequently updated through the
-+  Nixpkgs channel.
++A build time dependency, however, has a shift in platforms between the
++depending package and the depended-on package. "build time dependency"
++means that to build the depending package we need to be able to run the
++depended-on's package. The depending package's build platform is
++therefore equal to the depended-on package's host platform.
 +
-+  The Nixpkgs configuration file (found in =~/.nixpkgs/config.nix= or
-+  through the NIXPKGS_CONFIG environment variable) is an attribute set
-+  that contains configuration options that =all-packages.nix= reads and
-+  uses for certain packages. For instance, the following configuration
-+  file:
++If both the dependency and depending packages aren't compilers or other
++machine-code-producing tools, we're done. And indeed =buildInputs= and
++=nativeBuildInputs= have covered these simpler build-time and run-time
++(respectively) changes for many years. But if the dependency does
++produce machine code, we might need to worry about its target platform
++too. In principle, that target platform might be any of the depending
++package's build, host, or target platforms, but we prohibit dependencies
++from a "later" platform to an earlier platform to limit confusion
++because we've never seen a legitimate use for them.
 +
-+  #+BEGIN_EXAMPLE
-+    {
-+      firefox = {
-+        enableRealPlayer = true;
-+      };
-+    }
-+  #+END_EXAMPLE
++Finally, if the depending package is a compiler or other
++machine-code-producing tool, it might need dependencies that run at
++"emit time". This is for compilers that (regrettably) insist on being
++built together with their source langauges' standard libraries. Assuming
++build != host != target, a run-time dependency of the standard library
++cannot be run at the compiler's build time or run time, but only at the
++run time of code emitted by the compiler.
 +
-+  persistently enables RealPlayer support in the Firefox build.
++Putting this all together, that means we have dependencies in the form
++"host → target", in at most the following six combinations:
 +
-+  (Actually, =firefox.enableRealPlayer= is the /only/ configuration
-+  option currently available, but more are sure to be added.)
++| Dependency's host platform   | Dependency's target platform   |
++|------------------------------+--------------------------------|
++| build                        | build                          |
++| build                        | host                           |
++| build                        | target                         |
++| host                         | host                           |
++| host                         | target                         |
++| target                       | target                         |
++#+CAPTION: Possible dependency types
 +
-+- Support for new platforms:
++Some examples will make this table clearer. Suppose there's some package
++that is being built with a =(build, host, target)= platform triple of
++=(foo, bar, baz)=. If it has a build-time library dependency, that would
++be a "host → build" dependency with a triple of =(foo, foo, *)= (the
++target platform is irrelevant). If it needs a compiler to be built, that
++would be a "build → host" dependency with a triple of =(foo, foo, *)=
++(the target platform is irrelevant). That compiler, would be built with
++another compiler, also "build → host" dependency, with a triple of
++=(foo, foo, foo)=.
 +
-+  - =i686-cygwin=, i.e., Windows (using
-+    [[http://www.cygwin.com/][Cygwin]]). The standard environment on
-+    =i686-cygwin= by default builds binaries for the Cygwin environment
-+    (i.e., it uses Cygwin tools and produces executables that use the
-+    Cygwin library). However, there is also a standard environment that
-+    produces binaries that use [[http://www.mingw.org/][MinGW]]. You can
-+    use it by calling =all-package.nix= with the =stdenvType= argument
-+    set to ="i686-mingw"=.
++** Cross packaging cookbook
++   :PROPERTIES:
++   :CUSTOM_ID: ssec-cross-cookbook
++   :END:
 +
-+  - =i686-darwin=, i.e., Mac OS X on Intel CPUs.
++Some frequently encountered problems when packaging for
++cross-compilation should be answered here. Ideally, the information
++above is exhaustive, so this section cannot provide any new information,
++but it is ludicrous and cruel to expect everyone to spend effort working
++through the interaction of many features just to figure out the same
++answer to the same common problem. Feel free to add to this list!
 +
-+  - =powerpc-linux=.
++*Q:* What if my package's build system needs to build a C program to be
++run under the build environment?
 +
-+  - =x86_64-linux=, i.e., Linux on 64-bit AMD/Intel CPUs. Unlike
-+    =i686-linux=, this platform doesn't have a pure =stdenv= yet.
++#+BEGIN_EXAMPLE
++  depsBuildBuild = [ buildPackages.stdenv.cc ];
++#+END_EXAMPLE
 +
-+- The default compiler is now GCC 4.1.1.
++Add it to your =mkDerivation= invocation.
 +
-+- X11 updated to X.org's X11R7.1.
++*Q:* My package fails to find =ar=.
 +
-+- Notable new packages:
++*A:* Many packages assume that an unprefixed =ar= is available, but Nix
++doesn't provide one. It only provides a prefixed one, just as it only
++does for all the other binutils programs. It may be necessary to patch
++the package to fix the build system to use a prefixed `ar`.
 +
-+  - Opera.
++*Q:* My package's testsuite needs to run host platform code.
 +
-+  - Microsoft Visual C++ 2005 Express Edition and the Windows SDK.
++#+BEGIN_EXAMPLE
++  doCheck = stdenv.hostPlatform != stdenv.buildPlatfrom;
++#+END_EXAMPLE
 +
-+  In total there are now around 809 packages in Nixpkgs.
++Add it to your =mkDerivation= invocation.
 +
-+- It is now /much/ easier to override the default C compiler and other
-+  tools in =stdenv= for specific packages. =all-packages.nix= provides
-+  two utility functions for this purpose: =overrideGCC= and
-+  =overrideInStdenv=. Both take a =stdenv= and return an augmented
-+  =stdenv=; the formed changes the C compiler, and the latter adds
-+  additional packages to the front of =stdenv='s initial PATH, allowing
-+  tools to be overridden.
-+
-+  For instance, the package =strategoxt= doesn't build with the GNU Make
-+  in =stdenv= (version 3.81), so we call it with an augmented =stdenv=
-+  that uses GNU Make 3.80:
-+
-+  #+BEGIN_EXAMPLE
-+    strategoxt = (import ../development/compilers/strategoxt) {
-+      inherit fetchurl pkgconfig sdf aterm;
-+      stdenv = overrideInStdenv stdenv [gnumake380];
-+    };
-+
-+    gnumake380 = ...;
-+  #+END_EXAMPLE
-+
-+  Likewise, there are many packages that don't compile with the default
-+  GCC (4.1.1), but that's easily fixed:
-+
-+  #+BEGIN_EXAMPLE
-+    exult = import ../games/exult {
-+      inherit fetchurl SDL SDL_mixer zlib libpng unzip;
-+      stdenv = overrideGCC stdenv gcc34;
-+    };
-+  #+END_EXAMPLE
-+
-+- It has also become much easier to experiment with changes to the
-+  =stdenv= setup script (which notably contains the generic builder).
-+  Since edits to =pkgs/stdenv/generic/setup.sh= trigger a rebuild of
-+  /everything/, this was formerly quite painful. But now =stdenv=
-+  contains a function to “regenerate” =stdenv= with a different setup
-+  script, allowing the use of a different setup script for specific
-+  packages:
-+
-+  #+BEGIN_EXAMPLE
-+    pkg = import ... {
-+      stdenv = stdenv.regenerate ./my-setup.sh;
-+      ...
-+    }
-+  #+END_EXAMPLE
-+
-+- Packages can now have a human-readable /description/ field. Package
-+  descriptions are shown by =nix-env -qa --description=. In addition,
-+  they're shown on the Nixpkgs release page. A description can be added
-+  to a package as follows:
-+
-+  #+BEGIN_EXAMPLE
-+    stdenv.mkDerivation {
-+      name = "exult-1.2";
-+      ...
-+      meta = {
-+        description = "A reimplementation of the Ultima VII game engine";
-+      };
-+    }
-+  #+END_EXAMPLE
-+
-+  The =meta= attribute is not passed to the builder, so changes to the
-+  description do not trigger a rebuild. Additional =meta= attributes may
-+  be defined in the future (such as the URL of the package's homepage,
-+  the license, etc.).
-+
-+The following people contributed to this release: Andres Löh, Armijn
-+Hemel, Christof Douma, Eelco Dolstra, Eelco Visser, Mart Kolthof, Martin
-+Bravenboer, Merijn de Jonge, Rob Vermaas and Roy van den Broek.
-+
-+* Release 0.9 (January 31, 2006)
++* Cross-building packages
 +  :PROPERTIES:
-+  :CUSTOM_ID: release-notes-0.9
++  :CUSTOM_ID: sec-cross-usage
 +  :END:
 +
-+There have been zillions of changes since the last release of Nixpkgs.
-+Many packages have been added or updated. The following are some of the
-+more notable changes:
++Nixpkgs can be instantiated with =localSystem= alone, in which case
++there is no cross-compiling and everything is built by and for that
++system, or also with =crossSystem=, in which case packages run on the
++latter, but all building happens on the former. Both parameters take the
++same schema as the 3 (build, host, and target) platforms defined in the
++previous section. As mentioned above, =lib.systems.examples= has some
++platforms which are used as arguments for these parameters in practice.
++You can use them programmatically, or on the command line:
 +
-+- Distribution files have been moved to [[http://nixos.org/]].
++#+BEGIN_EXAMPLE
++  nix-build '<nixpkgs>' --arg crossSystem '(import <nixpkgs/lib>).systems.examples.fooBarBaz' -A whatever
++#+END_EXAMPLE
 +
-+- The C library on Linux, Glibc, has been updated to version 2.3.6.
++#+BEGIN_QUOTE
++  *Note*
 +
-+- The default compiler is now GCC 3.4.5. GCC 4.0.2 is also available.
++  Eventually we would like to make these platform examples an
++  unnecessary convenience so that
 +
-+- The old, unofficial Xlibs has been replaced by the official
-+  modularised X11 distribution from X.org, i.e., X11R7.0. X11R7.0
-+  consists of 287 (!) packages, all of which are in Nixpkgs though not
-+  all have been tested. It is now possible to build a working X server
-+  (previously we only had X client libraries). We use a fully Nixified X
-+  server on NixOS.
++  #+BEGIN_EXAMPLE
++    nix-build '<nixpkgs>' --arg crossSystem '{ config = "<arch>-<os>-<vendor>-<abi>"; }' -A whatever
++  #+END_EXAMPLE
 +
-+- The Sun JDK 5 has been purified, i.e., it doesn't require any non-Nix
-+  components such as =/lib/ld-linux.so.2=. This means that Java
-+  applications such as Eclipse and Azureus can run on NixOS.
++  works in the vast majority of cases. The problem today is dependencies
++  on other sorts of configuration which aren't given proper defaults. We
++  rely on the examples to crudely to set those configuration parameters
++  in some vaguely sane manner on the users behalf. Issue
++  [[https://github.com/NixOS/nixpkgs/issues/34274][#34274]] tracks this
++  inconvenience along with its root cause in crufty configuration
++  options.
++#+END_QUOTE
 +
-+- Hardware-accelerated OpenGL support, used by games like Quake 3 (which
-+  is now built from source).
++While one is free to pass both parameters in full, there's a lot of
++logic to fill in missing fields. As discussed in the previous section,
++only one of =system=, =config=, and =parsed= is needed to infer the
++other two. Additionally, =libc= will be inferred from =parse=. Finally,
++=localSystem.system= is also /impurely/ inferred based on the platform
++evaluation occurs. This means it is often not necessary to pass
++=localSystem= at all, as in the command-line example in the previous
++paragraph.
 +
-+- Improved support for FreeBSD on x86.
++#+BEGIN_QUOTE
++  *Note*
 +
-+- Improved Haskell support; e.g., the GHC build is now pure.
++  Many sources (manual, wiki, etc) probably mention passing =system=,
++  =platform=, along with the optional =crossSystem= to nixpkgs:
++  =import <nixpkgs> { system = ..; platform = ..; crossSystem = ..; }=.
++  Passing those two instead of =localSystem= is still supported for
++  compatibility, but is discouraged. Indeed, much of the inference we do
++  for these parameters is motivated by compatibility as much as
++  convenience.
++#+END_QUOTE
 +
-+- Some support for cross-compilation: cross-compiling builds of GCC and
-+  Binutils, and cross-compiled builds of the C library uClibc.
++One would think that =localSystem= and =crossSystem= overlap horribly
++with the three =*Platforms= (=buildPlatform=, =hostPlatform,= and
++=targetPlatform=; see =stage.nix= or the manual). Actually, those
++identifiers are purposefully not used here to draw a subtle but
++important distinction: While the granularity of having 3 platforms is
++necessary to properly *build* packages, it is overkill for specifying
++the user's *intent* when making a build plan or package set. A simple
++"build vs deploy" dichotomy is adequate: the sliding window principle
++described in the previous section shows how to interpolate between the
++these two "end points" to get the 3 platform triple for each
++bootstrapping stage. That means for any package a given package set,
++even those not bound on the top level but only reachable via
++dependencies or =buildPackages=, the three platforms will be defined as
++one of =localSystem= or =crossSystem=, with the former replacing the
++latter as one traverses build-time dependencies. A last simple
++difference is that =crossSystem= should be null when one doesn't want to
++cross-compile, while the =*Platform=s are always non-null. =localSystem=
++is always non-null.
 +
-+- Notable new packages:
-+
-+  - teTeX, including support for building LaTeX documents using Nix
-+    (with automatic dependency determination).
-+
-+  - Ruby.
-+
-+  - System-level packages to support NixOS, e.g. Grub, GNU =parted= and
-+    so on.
-+
-+  - =ecj=, the Eclipse Compiler for Java, so we finally have a freely
-+    distributable compiler that supports Java 5.0.
-+
-+  - =php=.
-+
-+  - The GIMP.
-+
-+  - Inkscape.
-+
-+  - GAIM.
-+
-+  - =kdelibs=. This allows us to add KDE-based packages (such as
-+    =kcachegrind=).
-+
-+The following people contributed to this release: Andres Löh, Armijn
-+Hemel, Bogdan Dumitriu, Christof Douma, Eelco Dolstra, Eelco Visser,
-+Mart Kolthof, Martin Bravenboer, Rob Vermaas and Roy van den Broek.
-+
-+* Release 0.8 (April 11, 2005)
++* Cross-compilation infrastructure
 +  :PROPERTIES:
-+  :CUSTOM_ID: release-notes-0.8
++  :CUSTOM_ID: sec-cross-infra
 +  :END:
 +
-+This release is mostly to remain synchronised with the changed hashing
-+scheme in Nix 0.8.
++** Implementation of dependencies
++   :PROPERTIES:
++   :CUSTOM_ID: ssec-cross-dependency-implementation
++   :END:
 +
-+Notable updates:
++The categorizes of dependencies developed in
++[[#ssec-cross-dependency-categorization][Theory of dependency
++categorization]] are specified as lists of derivations given to
++=mkDerivation=, as documented in [[#ssec-stdenv-dependencies][???]]. In
++short, each list of dependencies for "host → target" of "foo → bar" is
++called =depsFooBar=, with exceptions for backwards compatibility that
++=depsBuildHost= is instead called =nativeBuildInputs= and
++=depsHostTarget= is instead called =buildInputs=. Nixpkgs is now
++structured so that each =depsFooBar= is automatically taken from
++=pkgsFooBar=. (These =pkgsFooBar=s are quite new, so there is no special
++case for =nativeBuildInputs= and =buildInputs=.) For example,
++=pkgsBuildHost.gcc= should be used at build-time, while
++=pkgsHostTarget.gcc= should be used at run-time.
 +
-+- Adobe Reader 7.0
++Now, for most of Nixpkgs's history, there were no =pkgsFooBar=
++attributes, and most packages have not been refactored to use it
++explicitly. Prior to those, there were just =buildPackages=, =pkgs=, and
++=targetPackages=. Those are now redefined as aliases to =pkgsBuildHost=,
++=pkgsHostTarget=, and =pkgsTargetTarget=. It is acceptable, even
++recommended, to use them for libraries to show that the host platform is
++irrelevant.
 +
-+- Various security updates (zlib 1.2.2, etc.)
++But before that, there was just =pkgs=, even though both =buildInputs=
++and =nativeBuildInputs= existed. [Cross barely worked, and those were
++implemented with some hacks on =mkDerivation= to override dependencies.]
++What this means is the vast majority of packages do not use any explicit
++package set to populate their dependencies, just using whatever
++=callPackage= gives them even if they do correctly sort their
++dependencies into the multiple lists described above. And indeed, asking
++that users both sort their dependencies, /and/ take them from the right
++attribute set, is both too onerous and redundant, so the recommended
++approach (for now) is to continue just categorizing by list and not
++using an explicit package set.
 +
-+* Release 0.7 (March 14, 2005)
-+  :PROPERTIES:
-+  :CUSTOM_ID: release-notes-0.7
-+  :END:
++To make this work, we "splice" together the six =pkgsFooBar= package
++sets and have =callPackage= actually take its arguments from that. This
++is currently implemented in =pkgs/top-level/splice.nix=. =mkDerivation=
++then, for each dependency attribute, pulls the right derivation out from
++the splice. This splicing can be skipped when not cross-compiling as the
++package sets are the same, but still is a bit slow for cross-compiling.
++We'd like to do something better, but haven't come up with anything yet.
 +
-+- The bootstrap process for the standard build environment on Linux
-+  (stdenv-linux) has been improved. It is no longer dependent in its
-+  initial bootstrap stages on the system Glibc, GCC, and other tools.
-+  Rather, Nixpkgs contains a statically linked bash and curl, and uses
-+  that to download other statically linked tools. These are then used to
-+  build a Glibc and dynamically linked versions of all other tools.
++** Bootstrapping
++   :PROPERTIES:
++   :CUSTOM_ID: ssec-bootstrapping
++   :END:
 +
-+  This change also makes the bootstrap process faster. For instance, GCC
-+  is built only once instead of three times.
++Each of the package sets described above come from a single
++bootstrapping stage. While =pkgs/top-level/default.nix=, coordinates the
++composition of stages at a high level, =pkgs/top-level/stage.nix= "ties
++the knot" (creates the fixed point) of each stage. The package sets are
++defined per-stage however, so they can be thought of as edges between
++stages (the nodes) in a graph. Compositions like
++=pkgsBuildTarget.targetPackages= can be thought of as paths to this
++graph.
 +
-+  (Contributed by Armijn Hemel.)
++While there are many package sets, and thus many edges, the stages can
++also be arranged in a linear chain. In other words, many of the edges
++are redundant as far as connectivity is concerned. This hinges on the
++type of bootstrapping we do. Currently for cross it is:
 +
-+- Tarballs used by Nixpkgs are now obtained from the same server that
-+  hosts Nixpkgs ([[http://catamaran.labs.cs.uu.nl/]]). This reduces the
-+  risk of packages being unbuildable due to moved or deleted files on
-+  various servers.
++1. =(native, native, native)=
 +
-+- There now is a generic mechanism for building Perl modules. See the
-+  various Perl modules defined in pkgs/system/all-packages-generic.nix.
++2. =(native, native, foreign)=
 +
-+- Notable new packages:
++3. =(native, foreign, foreign)=
 +
-+  - Qt 3
++In each stage, =pkgsBuildHost= refers the the previous stage,
++=pkgsBuildBuild= refers to the one before that, and =pkgsHostTarget=
++refers to the current one, and =pkgsTargetTarget= refers to the next
++one. When there is no previous or next stage, they instead refer to the
++current stage. Note how all the invariants regarding the mapping between
++dependency and depending packages' build host and target platforms are
++preserved. =pkgsBuildTarget= and =pkgsHostHost= are more complex in that
++the stage fitting the requirements isn't always a fixed chain of "prevs"
++and "nexts" away (modulo the "saturating" self-references at the ends).
++We just special case each instead. All the primary edges are implemented
++is in =pkgs/stdenv/booter.nix=, and secondarily aliases in
++=pkgs/top-level/stage.nix=.
 +
-+  - MySQL
++#+BEGIN_QUOTE
++  *Note*
 +
-+  - MythTV
++  Note the native stages are bootstrapped in legacy ways that predate
++  the current cross implementation. This is why the the bootstrapping
++  stages leading up to the final stages are ignored inthe previous
++  paragraph.
++#+END_QUOTE
 +
-+  - Mono
++If one looks at the 3 platform triples, one can see that they overlap
++such that one could put them together into a chain like:
 +
-+  - MonoDevelop (alpha)
++#+BEGIN_EXAMPLE
++  (native, native, native, foreign, foreign)
++#+END_EXAMPLE
 +
-+  - Xine
++If one imagines the saturating self references at the end being replaced
++with infinite stages, and then overlays those platform triples, one ends
++up with the infinite tuple:
 +
-+- Notable updates:
++#+BEGIN_EXAMPLE
++  (native..., native, native, native, foreign, foreign, foreign...)
++#+END_EXAMPLE
 +
-+  - GCC 3.4.3
++On can then imagine any sequence of platforms such that there are
++bootstrap stages with their 3 platforms determined by "sliding a window"
++that is the 3 tuple through the sequence. This was the original model
++for bootstrapping. Without a target platform (assume a better world
++where all compilers are multi-target and all standard libraries are
++built in their own derivation), this is sufficient. Conversely if one
++wishes to cross compile "faster", with a "Canadian Cross" bootstraping
++stage where =build != host != target=, more bootstrapping stages are
++needed since no sliding window providess the pesky =pkgsBuildTarget=
++package set since it skips the Canadian cross stage's "host".
 +
-+  - Glibc 2.3.4
++#+BEGIN_QUOTE
++  *Note*
 +
-+  - GTK 2.6
++  It is much better to refer to =buildPackages= than =targetPackages=,
++  or more broadly package sets that do not mention "target". There are
++  three reasons for this.
 +
++  First, it is because bootstrapping stages do not have a unique
++  =targetPackages=. For example a =(x86-linux, x86-linux, arm-linux)=
++  and =(x86-linux, x86-linux, x86-windows)= package set both have a
++  =(x86-linux, x86-linux, x86-linux)= package set. Because there is no
++  canonical =targetPackages= for such a native
++  (=build == host == target=) package set, we set their =targetPackages=
 +
-diff --git a/doc/release-notes.xml b/doc/release-notes.xml
++  Second, it is because this is a frequent source of hard-to-follow
++  "infinite recursions" / cycles. When only package sets that don't
++  mention target are used, the package set forms a directed acyclic
++  graph. This means that all cycles that exist are confined to one
++  stage. This means they are a lot smaller, and easier to follow in the
++  code or a backtrace. It also means they are present in native and
++  cross builds alike, and so more likely to be caught by CI and other
++  users.
++
++  Thirdly, it is because everything target-mentioning only exists to
++  accommodate compilers with lousy build systems that insist on the
++  compiler itself and standard library being built together. Of course
++  that is bad because bigger derivations means longer rebuilds. It is
++  also problematic because it tends to make the standard libraries less
++  like other libraries than they could be, complicating code and build
++  systems alike. Because of the other problems, and because of these
++  innate disadvantages, compilers ought to be packaged another way where
++  possible.
++#+END_QUOTE
++
++#+BEGIN_QUOTE
++  *Note*
++
++  If one explores Nixpkgs, they will see derivations with names like
++  =gccCross=. Such =*Cross= derivations is a holdover from before we
++  properly distinguished between the host and target platforms---the
++  derivation with "Cross" in the name covered the
++  =build = host != target= case, while the other covered the
++  =host = target=, with build platform the same or not based on whether
++  one was using its =.nativeDrv= or =.crossDrv=. This ugliness will
++  disappear soon.
++#+END_QUOTE
+diff --git a/doc/stdenv/cross-compilation.xml b/doc/stdenv/cross-compilation.xml
 deleted file mode 100644
-index b85f61da079c..000000000000
---- a/doc/release-notes.xml
+index 93fe9095ce2f..000000000000
+--- a/doc/stdenv/cross-compilation.xml
 +++ /dev/null
-@@ -1,650 +0,0 @@
--<?xml version="1.0" encoding="UTF-8"?>
--<article xmlns="http://docbook.org/ns/docbook"
--         xmlns:xlink="http://www.w3.org/1999/xlink">
-- <title>Nixpkgs Release Notes</title>
-- <section xml:id="release-notes-0.14">
--  <title>Release 0.14 (June 4, 2012)</title>
+@@ -1,394 +0,0 @@
+-<chapter xmlns="http://docbook.org/ns/docbook"
+-         xmlns:xlink="http://www.w3.org/1999/xlink"
+-         xml:id="chap-cross">
+- <title>Cross-compilation</title>
+- <section xml:id="sec-cross-intro">
+-  <title>Introduction</title>
 -
 -  <para>
--   In preparation for the switch from Subversion to Git, this release is mainly the prevent the Nixpkgs version number from going backwards. (This would happen because prerelease version numbers produced for the Git repository are lower than those for the Subversion repository.)
+-   "Cross-compilation" means compiling a program on one machine for another type of machine. For example, a typical use of cross-compilation is to compile programs for embedded devices. These devices often don't have the computing power and memory to compile their own programs. One might think that cross-compilation is a fairly niche concern. However, there are significant advantages to rigorously distinguishing between build-time and run-time environments! Significant, because the benefits apply even when one is developing and deploying on the same machine. Nixpkgs is increasingly adopting the opinion that packages should be written with cross-compilation in mind, and nixpkgs should evaluate in a similar way (by minimizing cross-compilation-specific special cases) whether or not one is cross-compiling.
 -  </para>
 -
 -  <para>
--   Since the last release, there have been thousands of changes and new packages by numerous contributors. For details, see the commit logs.
--  </para>
-- </section>
-- <section xml:id="release-notes-0.13">
--  <title>Release 0.13 (February 5, 2010)</title>
--
--  <para>
--   As always, there are many changes. Some of the most important updates are:
--   <itemizedlist>
--    <listitem>
--     <para>
--      Glibc 2.9.
--     </para>
--    </listitem>
--    <listitem>
--     <para>
--      GCC 4.3.3.
--     </para>
--    </listitem>
--    <listitem>
--     <para>
--      Linux 2.6.32.
--     </para>
--    </listitem>
--    <listitem>
--     <para>
--      X.org 7.5.
--     </para>
--    </listitem>
--    <listitem>
--     <para>
--      KDE 4.3.4.
--     </para>
--    </listitem>
--   </itemizedlist>
+-   This chapter will be organized in three parts. First, it will describe the basics of how to package software in a way that supports cross-compilation. Second, it will describe how to use Nixpkgs when cross-compiling. Third, it will describe the internal infrastructure supporting cross-compilation.
 -  </para>
 - </section>
-- <section xml:id="release-notes-0.12">
--  <title>Release 0.12 (April 24, 2009)</title>
+-<!--============================================================-->
+- <section xml:id="sec-cross-packaging">
+-  <title>Packaging in a cross-friendly manner</title>
 -
--  <para>
--   There are way too many additions to Nixpkgs since the last release to list here: for example, the number of packages on Linux has increased from 1002 to 2159. However, some specific improvements are worth listing:
--   <itemizedlist>
--    <listitem>
--     <para>
--      Nixpkgs now has a manual. In particular, it describes the standard build environment in detail.
--     </para>
--    </listitem>
--    <listitem>
--     <para>
--      Major new packages:
--      <itemizedlist>
--       <listitem>
--        <para>
--         KDE 4.
--        </para>
--       </listitem>
--       <listitem>
--        <para>
--         TeXLive.
--        </para>
--       </listitem>
--       <listitem>
--        <para>
--         VirtualBox.
--        </para>
--       </listitem>
--      </itemizedlist>
--      … and many others.
--     </para>
--    </listitem>
--    <listitem>
--     <para>
--      Important updates:
--      <itemizedlist>
--       <listitem>
--        <para>
--         Glibc 2.7.
--        </para>
--       </listitem>
--       <listitem>
--        <para>
--         GCC 4.2.4.
--        </para>
--       </listitem>
--       <listitem>
--        <para>
--         Linux 2.6.25 — 2.6.28.
--        </para>
--       </listitem>
--       <listitem>
--        <para>
--         Firefox 3.
--        </para>
--       </listitem>
--       <listitem>
--        <para>
--         X.org 7.3.
--        </para>
--       </listitem>
--      </itemizedlist>
--     </para>
--    </listitem>
--    <listitem>
--     <para>
--      Support for building derivations in a virtual machine, including RPM and Debian builds in automatically generated VM images. See <filename>pkgs/build-support/vm/default.nix</filename> for details.
--     </para>
--    </listitem>
--    <listitem>
--     <para>
--      Improved support for building Haskell packages.
--     </para>
--    </listitem>
--   </itemizedlist>
--  </para>
+-  <section xml:id="ssec-cross-platform-parameters">
+-   <title>Platform parameters</title>
 -
--  <para>
--   The following people contributed to this release: Andres Löh, Arie Middelkoop, Armijn Hemel, Eelco Dolstra, Lluís Batlle, Ludovic Courtès, Marc Weber, Mart Kolthof, Martin Bravenboer, Michael Raskin, Nicolas Pierron, Peter Simons, Pjotr Prins, Rob Vermaas, Sander van der Burg, Tobias Hammerschmidt, Valentin David, Wouter den Breejen and Yury G. Kudryashov. In addition, several people contributed patches on the <literal>nix-dev</literal> mailing list.
--  </para>
+-   <para>
+-    Nixpkgs follows the <link
+-     xlink:href="https://gcc.gnu.org/onlinedocs/gccint/Configure-Terms.html">conventions of GNU autoconf</link>. We distinguish between 3 types of platforms when building a derivation: <wordasword>build</wordasword>, <wordasword>host</wordasword>, and <wordasword>target</wordasword>. In summary, <wordasword>build</wordasword> is the platform on which a package is being built, <wordasword>host</wordasword> is the platform on which it will run. The third attribute, <wordasword>target</wordasword>, is relevant only for certain specific compilers and build tools.
+-   </para>
+-
+-   <para>
+-    In Nixpkgs, these three platforms are defined as attribute sets under the names <literal>buildPlatform</literal>, <literal>hostPlatform</literal>, and <literal>targetPlatform</literal>. They are always defined as attributes in the standard environment. That means one can access them like:
+-<programlisting>{ stdenv, fooDep, barDep, .. }: ...stdenv.buildPlatform...</programlisting>
+-    .
+-   </para>
+-
+-   <variablelist>
+-    <varlistentry>
+-     <term>
+-      <varname>buildPlatform</varname>
+-     </term>
+-     <listitem>
+-      <para>
+-       The "build platform" is the platform on which a package is built. Once someone has a built package, or pre-built binary package, the build platform should not matter and can be ignored.
+-      </para>
+-     </listitem>
+-    </varlistentry>
+-    <varlistentry>
+-     <term>
+-      <varname>hostPlatform</varname>
+-     </term>
+-     <listitem>
+-      <para>
+-       The "host platform" is the platform on which a package will be run. This is the simplest platform to understand, but also the one with the worst name.
+-      </para>
+-     </listitem>
+-    </varlistentry>
+-    <varlistentry>
+-     <term>
+-      <varname>targetPlatform</varname>
+-     </term>
+-     <listitem>
+-      <para>
+-       The "target platform" attribute is, unlike the other two attributes, not actually fundamental to the process of building software. Instead, it is only relevant for compatibility with building certain specific compilers and build tools. It can be safely ignored for all other packages.
+-      </para>
+-      <para>
+-       The build process of certain compilers is written in such a way that the compiler resulting from a single build can itself only produce binaries for a single platform. The task of specifying this single "target platform" is thus pushed to build time of the compiler. The root cause of this is that the compiler (which will be run on the host) and the standard library/runtime (which will be run on the target) are built by a single build process.
+-      </para>
+-      <para>
+-       There is no fundamental need to think about a single target ahead of time like this. If the tool supports modular or pluggable backends, both the need to specify the target at build time and the constraint of having only a single target disappear. An example of such a tool is LLVM.
+-      </para>
+-      <para>
+-       Although the existence of a "target platfom" is arguably a historical mistake, it is a common one: examples of tools that suffer from it are GCC, Binutils, GHC and Autoconf. Nixpkgs tries to avoid sharing in the mistake where possible. Still, because the concept of a target platform is so ingrained, it is best to support it as is.
+-      </para>
+-     </listitem>
+-    </varlistentry>
+-   </variablelist>
+-
+-   <para>
+-    The exact schema these fields follow is a bit ill-defined due to a long and convoluted evolution, but this is slowly being cleaned up. You can see examples of ones used in practice in <literal>lib.systems.examples</literal>; note how they are not all very consistent. For now, here are few fields can count on them containing:
+-   </para>
+-
+-   <variablelist>
+-    <varlistentry>
+-     <term>
+-      <varname>system</varname>
+-     </term>
+-     <listitem>
+-      <para>
+-       This is a two-component shorthand for the platform. Examples of this would be "x86_64-darwin" and "i686-linux"; see <literal>lib.systems.doubles</literal> for more. The first component corresponds to the CPU architecture of the platform and the second to the operating system of the platform (<literal>[cpu]-[os]</literal>). This format has built-in support in Nix, such as the <varname>builtins.currentSystem</varname> impure string.
+-      </para>
+-     </listitem>
+-    </varlistentry>
+-    <varlistentry>
+-     <term>
+-      <varname>config</varname>
+-     </term>
+-     <listitem>
+-      <para>
+-       This is a 3- or 4- component shorthand for the platform. Examples of this would be <literal>x86_64-unknown-linux-gnu</literal> and <literal>aarch64-apple-darwin14</literal>. This is a standard format called the "LLVM target triple", as they are pioneered by LLVM. In the 4-part form, this corresponds to <literal>[cpu]-[vendor]-[os]-[abi]</literal>. This format is strictly more informative than the "Nix host double", as the previous format could analogously be termed. This needs a better name than <varname>config</varname>!
+-      </para>
+-     </listitem>
+-    </varlistentry>
+-    <varlistentry>
+-     <term>
+-      <varname>parsed</varname>
+-     </term>
+-     <listitem>
+-      <para>
+-       This is a Nix representation of a parsed LLVM target triple with white-listed components. This can be specified directly, or actually parsed from the <varname>config</varname>. See <literal>lib.systems.parse</literal> for the exact representation.
+-      </para>
+-     </listitem>
+-    </varlistentry>
+-    <varlistentry>
+-     <term>
+-      <varname>libc</varname>
+-     </term>
+-     <listitem>
+-      <para>
+-       This is a string identifying the standard C library used. Valid identifiers include "glibc" for GNU libc, "libSystem" for Darwin's Libsystem, and "uclibc" for µClibc. It should probably be refactored to use the module system, like <varname>parse</varname>.
+-      </para>
+-     </listitem>
+-    </varlistentry>
+-    <varlistentry>
+-     <term>
+-      <varname>is*</varname>
+-     </term>
+-     <listitem>
+-      <para>
+-       These predicates are defined in <literal>lib.systems.inspect</literal>, and slapped onto every platform. They are superior to the ones in <varname>stdenv</varname> as they force the user to be explicit about which platform they are inspecting. Please use these instead of those.
+-      </para>
+-     </listitem>
+-    </varlistentry>
+-    <varlistentry>
+-     <term>
+-      <varname>platform</varname>
+-     </term>
+-     <listitem>
+-      <para>
+-       This is, quite frankly, a dumping ground of ad-hoc settings (it's an attribute set). See <literal>lib.systems.platforms</literal> for examples—there's hopefully one in there that will work verbatim for each platform that is working. Please help us triage these flags and give them better homes!
+-      </para>
+-     </listitem>
+-    </varlistentry>
+-   </variablelist>
+-  </section>
+-
+-  <section xml:id="ssec-cross-dependency-categorization">
+-   <title>Theory of dependency categorization</title>
+-
+-   <note>
+-    <para>
+-     This is a rather philosophical description that isn't very Nixpkgs-specific. For an overview of all the relevant attributes given to <varname>mkDerivation</varname>, see <xref
+-     linkend="ssec-stdenv-dependencies"/>. For a description of how everything is implemented, see <xref linkend="ssec-cross-dependency-implementation" />.
+-    </para>
+-   </note>
+-
+-   <para>
+-    In this section we explore the relationship between both runtime and build-time dependencies and the 3 Autoconf platforms.
+-   </para>
+-
+-   <para>
+-    A run time dependency between two packages requires that their host platforms match. This is directly implied by the meaning of "host platform" and "runtime dependency": The package dependency exists while both packages are running on a single host platform.
+-   </para>
+-
+-   <para>
+-    A build time dependency, however, has a shift in platforms between the depending package and the depended-on package. "build time dependency" means that to build the depending package we need to be able to run the depended-on's package. The depending package's build platform is therefore equal to the depended-on package's host platform.
+-   </para>
+-
+-   <para>
+-    If both the dependency and depending packages aren't compilers or other machine-code-producing tools, we're done. And indeed <varname>buildInputs</varname> and <varname>nativeBuildInputs</varname> have covered these simpler build-time and run-time (respectively) changes for many years. But if the dependency does produce machine code, we might need to worry about its target platform too. In principle, that target platform might be any of the depending package's build, host, or target platforms, but we prohibit dependencies from a "later" platform to an earlier platform to limit confusion because we've never seen a legitimate use for them.
+-   </para>
+-
+-   <para>
+-    Finally, if the depending package is a compiler or other machine-code-producing tool, it might need dependencies that run at "emit time". This is for compilers that (regrettably) insist on being built together with their source langauges' standard libraries. Assuming build != host != target, a run-time dependency of the standard library cannot be run at the compiler's build time or run time, but only at the run time of code emitted by the compiler.
+-   </para>
+-
+-   <para>
+-    Putting this all together, that means we have dependencies in the form "host → target", in at most the following six combinations:
+-    <table>
+-     <caption>Possible dependency types</caption>
+-     <thead>
+-      <tr>
+-       <th>Dependency's host platform</th>
+-       <th>Dependency's target platform</th>
+-      </tr>
+-     </thead>
+-     <tbody>
+-      <tr>
+-       <td>build</td>
+-       <td>build</td>
+-      </tr>
+-      <tr>
+-       <td>build</td>
+-       <td>host</td>
+-      </tr>
+-      <tr>
+-       <td>build</td>
+-       <td>target</td>
+-      </tr>
+-      <tr>
+-       <td>host</td>
+-       <td>host</td>
+-      </tr>
+-      <tr>
+-       <td>host</td>
+-       <td>target</td>
+-      </tr>
+-      <tr>
+-       <td>target</td>
+-       <td>target</td>
+-      </tr>
+-     </tbody>
+-    </table>
+-   </para>
+-
+-   <para>
+-    Some examples will make this table clearer. Suppose there's some package that is being built with a <literal>(build, host, target)</literal> platform triple of <literal>(foo, bar, baz)</literal>. If it has a build-time library dependency, that would be a "host → build" dependency with a triple of <literal>(foo, foo, *)</literal> (the target platform is irrelevant). If it needs a compiler to be built, that would be a "build → host" dependency with a triple of <literal>(foo, foo, *)</literal> (the target platform is irrelevant). That compiler, would be built with another compiler, also "build → host" dependency, with a triple of <literal>(foo, foo, foo)</literal>.
+-   </para>
+-  </section>
+-
+-  <section xml:id="ssec-cross-cookbook">
+-   <title>Cross packaging cookbook</title>
+-
+-   <para>
+-    Some frequently encountered problems when packaging for cross-compilation should be answered here. Ideally, the information above is exhaustive, so this section cannot provide any new information, but it is ludicrous and cruel to expect everyone to spend effort working through the interaction of many features just to figure out the same answer to the same common problem. Feel free to add to this list!
+-   </para>
+-
+-   <qandaset>
+-    <qandaentry xml:id="cross-qa-build-c-program-in-build-environment">
+-     <question>
+-      <para>
+-       What if my package's build system needs to build a C program to be run under the build environment?
+-      </para>
+-     </question>
+-     <answer>
+-      <para>
+-<programlisting>depsBuildBuild = [ buildPackages.stdenv.cc ];</programlisting>
+-       Add it to your <function>mkDerivation</function> invocation.
+-      </para>
+-     </answer>
+-    </qandaentry>
+-    <qandaentry xml:id="cross-qa-fails-to-find-ar">
+-     <question>
+-      <para>
+-       My package fails to find <command>ar</command>.
+-      </para>
+-     </question>
+-     <answer>
+-      <para>
+-       Many packages assume that an unprefixed <command>ar</command> is available, but Nix doesn't provide one. It only provides a prefixed one, just as it only does for all the other binutils programs. It may be necessary to patch the package to fix the build system to use a prefixed `ar`.
+-      </para>
+-     </answer>
+-    </qandaentry>
+-    <qandaentry xml:id="cross-testsuite-runs-host-code">
+-     <question>
+-      <para>
+-       My package's testsuite needs to run host platform code.
+-      </para>
+-     </question>
+-     <answer>
+-      <para>
+-<programlisting>doCheck = stdenv.hostPlatform != stdenv.buildPlatfrom;</programlisting>
+-       Add it to your <function>mkDerivation</function> invocation.
+-      </para>
+-     </answer>
+-    </qandaentry>
+-   </qandaset>
+-  </section>
 - </section>
-- <section xml:id="release-notes-0.11">
--  <title>Release 0.11 (September 11, 2007)</title>
+-<!--============================================================-->
+- <section xml:id="sec-cross-usage">
+-  <title>Cross-building packages</title>
 -
 -  <para>
--   This release has the following improvements:
--   <itemizedlist>
--    <listitem>
--     <para>
--      The standard build environment (<literal>stdenv</literal>) is now pure on the <literal>x86_64-linux</literal> and <literal>powerpc-linux</literal> platforms, just as on <literal>i686-linux</literal>. (Purity means that building and using the standard environment has no dependencies outside of the Nix store. For instance, it doesn’t require an external C compiler such as <filename>/usr/bin/gcc</filename>.) Also, the statically linked binaries used in the bootstrap process are now automatically reproducible, making it easy to update the bootstrap tools and to add support for other Linux platforms. See <filename>pkgs/stdenv/linux/make-bootstrap-tools.nix</filename> for details.
--     </para>
--    </listitem>
--    <listitem>
--     <para>
--      Hook variables in the generic builder are now executed using the <function>eval</function> shell command. This has a major advantage: you can write hooks directly in Nix expressions. For instance, rather than writing a builder like this:
+-   Nixpkgs can be instantiated with <varname>localSystem</varname> alone, in which case there is no cross-compiling and everything is built by and for that system, or also with <varname>crossSystem</varname>, in which case packages run on the latter, but all building happens on the former. Both parameters take the same schema as the 3 (build, host, and target) platforms defined in the previous section. As mentioned above, <literal>lib.systems.examples</literal> has some platforms which are used as arguments for these parameters in practice. You can use them programmatically, or on the command line:
 -<programlisting>
--source $stdenv/setup
--
--postInstall=postInstall
--postInstall() {
--    ln -sf gzip $out/bin/gunzip
--    ln -sf gzip $out/bin/zcat
--}
--
--genericBuild</programlisting>
--      (the <literal>gzip</literal> builder), you can just add this attribute to the derivation:
--<programlisting>
--postInstall = "ln -sf gzip $out/bin/gunzip; ln -sf gzip $out/bin/zcat";</programlisting>
--      and so a separate build script becomes unnecessary. This should allow us to get rid of most builders in Nixpkgs.
--     </para>
--    </listitem>
--    <listitem>
--     <para>
--      It is now possible to have the generic builder pass arguments to <command>configure</command> and <command>make</command> that contain whitespace. Previously, for example, you could say in a builder,
--<programlisting>
--configureFlags="CFLAGS=-O0"</programlisting>
--      but not
--<programlisting>
--configureFlags="CFLAGS=-O0 -g"</programlisting>
--      since the <literal>-g</literal> would be interpreted as a separate argument to <command>configure</command>. Now you can say
--<programlisting>
--configureFlagsArray=("CFLAGS=-O0 -g")</programlisting>
--      or similarly
--<programlisting>
--configureFlagsArray=("CFLAGS=-O0 -g" "LDFLAGS=-L/foo -L/bar")</programlisting>
--      which does the right thing. Idem for <literal>makeFlags</literal>, <literal>installFlags</literal>, <literal>checkFlags</literal> and <literal>distFlags</literal>.
--     </para>
--     <para>
--      Unfortunately you can't pass arrays to Bash through the environment, so you can't put the array above in a Nix expression, e.g.,
--<programlisting>
--configureFlagsArray = ["CFLAGS=-O0 -g"];</programlisting>
--      since it would just be flattened to a since string. However, you <emphasis>can</emphasis> use the inline hooks described above:
--<programlisting>
--preConfigure = "configureFlagsArray=(\"CFLAGS=-O0 -g\")";</programlisting>
--     </para>
--    </listitem>
--    <listitem>
--     <para>
--      The function <function>fetchurl</function> now has support for two different kinds of mirroring of files. First, it has support for <emphasis>content-addressable mirrors</emphasis>. For example, given the <function>fetchurl</function> call
--<programlisting>
--fetchurl {
--  url = http://releases.mozilla.org/<replaceable>...</replaceable>/firefox-2.0.0.6-source.tar.bz2;
--  sha1 = "eb72f55e4a8bf08e8c6ef227c0ade3d068ba1082";
--}</programlisting>
--      <function>fetchurl</function> will first try to download this file from <link
--  xlink:href="http://tarballs.nixos.org/sha1/eb72f55e4a8bf08e8c6ef227c0ade3d068ba1082"/>. If that file doesn’t exist, it will try the original URL. In general, the “content-addressed” location is <replaceable>mirror</replaceable><literal>/</literal><replaceable>hash-type</replaceable><literal>/</literal><replaceable>hash</replaceable>. There is currently only one content-addressable mirror (<link
--  xlink:href="http://tarballs.nixos.org"/>), but more can be specified in the <varname>hashedMirrors</varname> attribute in <filename>pkgs/build-support/fetchurl/mirrors.nix</filename>, or by setting the <envar>NIX_HASHED_MIRRORS</envar> environment variable to a whitespace-separated list of URLs.
--     </para>
--     <para>
--      Second, <function>fetchurl</function> has support for widely-mirrored distribution sites such as SourceForge or the Linux kernel archives. Given a URL of the form <literal>mirror://<replaceable>site</replaceable>/<replaceable>path</replaceable></literal>, it will try to download <replaceable>path</replaceable> from a configurable list of mirrors for <replaceable>site</replaceable>. (This idea was borrowed from Gentoo Linux.) Example:
--<programlisting>
--fetchurl {
--  url = mirror://gnu/gcc/gcc-4.2.0/gcc-core-4.2.0.tar.bz2;
--  sha256 = "0ykhzxhr8857dr97z0j9wyybfz1kjr71xk457cfapfw5fjas4ny1";
--}</programlisting>
--      Currently <replaceable>site</replaceable> can be <literal>sourceforge</literal>, <literal>gnu</literal> and <literal>kernel</literal>. The list of mirrors is defined in <filename>pkgs/build-support/fetchurl/mirrors.nix</filename>. You can override the list of mirrors for a particular site by setting the environment variable <envar>NIX_MIRRORS_<replaceable>site</replaceable></envar>, e.g.
--<programlisting>
--export NIX_MIRRORS_sourceforge=http://osdn.dl.sourceforge.net/sourceforge/</programlisting>
--     </para>
--    </listitem>
--    <listitem>
--     <para>
--      Important updates:
--      <itemizedlist>
--       <listitem>
--        <para>
--         Glibc 2.5.
--        </para>
--       </listitem>
--       <listitem>
--        <para>
--         GCC 4.1.2.
--        </para>
--       </listitem>
--       <listitem>
--        <para>
--         Gnome 2.16.3.
--        </para>
--       </listitem>
--       <listitem>
--        <para>
--         X11R7.2.
--        </para>
--       </listitem>
--       <listitem>
--        <para>
--         Linux 2.6.21.7 and 2.6.22.6.
--        </para>
--       </listitem>
--       <listitem>
--        <para>
--         Emacs 22.1.
--        </para>
--       </listitem>
--      </itemizedlist>
--     </para>
--    </listitem>
--    <listitem>
--     <para>
--      Major new packages:
--      <itemizedlist>
--       <listitem>
--        <para>
--         KDE 3.5.6 Base.
--        </para>
--       </listitem>
--       <listitem>
--        <para>
--         Wine 0.9.43.
--        </para>
--       </listitem>
--       <listitem>
--        <para>
--         OpenOffice 2.2.1.
--        </para>
--       </listitem>
--       <listitem>
--        <para>
--         Many Linux system packages to support NixOS.
--        </para>
--       </listitem>
--      </itemizedlist>
--     </para>
--    </listitem>
--   </itemizedlist>
+-nix-build '&lt;nixpkgs&gt;' --arg crossSystem '(import &lt;nixpkgs/lib&gt;).systems.examples.fooBarBaz' -A whatever</programlisting>
 -  </para>
--
--  <para>
--   The following people contributed to this release: Andres Löh, Arie Middelkoop, Armijn Hemel, Eelco Dolstra, Marc Weber, Mart Kolthof, Martin Bravenboer, Michael Raskin, Wouter den Breejen and Yury G. Kudryashov.
--  </para>
-- </section>
-- <section xml:id="release-notes-0.10">
--  <title>Release 0.10 (October 12, 2006)</title>
 -
 -  <note>
 -   <para>
--    This release of Nixpkgs requires <link
--xlink:href='http://nixos.org/releases/nix/nix-0.10/'>Nix 0.10</link> or higher.
+-    Eventually we would like to make these platform examples an unnecessary convenience so that
+-<programlisting>
+-nix-build '&lt;nixpkgs&gt;' --arg crossSystem '{ config = "&lt;arch&gt;-&lt;os&gt;-&lt;vendor&gt;-&lt;abi&gt;"; }' -A whatever</programlisting>
+-    works in the vast majority of cases. The problem today is dependencies on other sorts of configuration which aren't given proper defaults. We rely on the examples to crudely to set those configuration parameters in some vaguely sane manner on the users behalf. Issue <link xlink:href="https://github.com/NixOS/nixpkgs/issues/34274">#34274</link> tracks this inconvenience along with its root cause in crufty configuration options.
 -   </para>
 -  </note>
 -
 -  <para>
--   This release has the following improvements:
+-   While one is free to pass both parameters in full, there's a lot of logic to fill in missing fields. As discussed in the previous section, only one of <varname>system</varname>, <varname>config</varname>, and <varname>parsed</varname> is needed to infer the other two. Additionally, <varname>libc</varname> will be inferred from <varname>parse</varname>. Finally, <literal>localSystem.system</literal> is also <emphasis>impurely</emphasis> inferred based on the platform evaluation occurs. This means it is often not necessary to pass <varname>localSystem</varname> at all, as in the command-line example in the previous paragraph.
 -  </para>
 -
--  <itemizedlist>
--   <listitem>
--    <para>
--     <filename>pkgs/system/all-packages-generic.nix</filename> is gone, we now just have <filename>pkgs/top-level/all-packages.nix</filename> that contains all available packages. This should cause much less confusion with users. <filename>all-packages.nix</filename> is a function that by default returns packages for the current platform, but you can override this by specifying a different <varname>system</varname> argument.
--    </para>
--   </listitem>
--   <listitem>
--    <para>
--     Certain packages in Nixpkgs are now user-configurable through a configuration file, i.e., without having to edit the Nix expressions in Nixpkgs. For instance, the Firefox provided in the Nixpkgs channel is built without the RealPlayer plugin (for legal reasons). Previously, you could easily enable RealPlayer support by editing the call to the Firefox function in <filename>all-packages.nix</filename>, but such changes are not respected when Firefox is subsequently updated through the Nixpkgs channel.
--    </para>
--    <para>
--     The Nixpkgs configuration file (found in <filename>~/.nixpkgs/config.nix</filename> or through the <envar>NIXPKGS_CONFIG</envar> environment variable) is an attribute set that contains configuration options that <filename>all-packages.nix</filename> reads and uses for certain packages. For instance, the following configuration file:
--<programlisting>
--{
--  firefox = {
--    enableRealPlayer = true;
--  };
--}</programlisting>
--     persistently enables RealPlayer support in the Firefox build.
--    </para>
--    <para>
--     (Actually, <literal>firefox.enableRealPlayer</literal> is the <emphasis>only</emphasis> configuration option currently available, but more are sure to be added.)
--    </para>
--   </listitem>
--   <listitem>
--    <para>
--     Support for new platforms:
--     <itemizedlist>
--      <listitem>
--       <para>
--        <literal>i686-cygwin</literal>, i.e., Windows (using <link xlink:href="http://www.cygwin.com/">Cygwin</link>). The standard environment on <literal>i686-cygwin</literal> by default builds binaries for the Cygwin environment (i.e., it uses Cygwin tools and produces executables that use the Cygwin library). However, there is also a standard environment that produces binaries that use <link
--      xlink:href="http://www.mingw.org/">MinGW</link>. You can use it by calling <filename>all-package.nix</filename> with the <varname>stdenvType</varname> argument set to <literal>"i686-mingw"</literal>.
--       </para>
--      </listitem>
--      <listitem>
--       <para>
--        <literal>i686-darwin</literal>, i.e., Mac OS X on Intel CPUs.
--       </para>
--      </listitem>
--      <listitem>
--       <para>
--        <literal>powerpc-linux</literal>.
--       </para>
--      </listitem>
--      <listitem>
--       <para>
--        <literal>x86_64-linux</literal>, i.e., Linux on 64-bit AMD/Intel CPUs. Unlike <literal>i686-linux</literal>, this platform doesn’t have a pure <literal>stdenv</literal> yet.
--       </para>
--      </listitem>
--     </itemizedlist>
--    </para>
--   </listitem>
--   <listitem>
--    <para>
--     The default compiler is now GCC 4.1.1.
--    </para>
--   </listitem>
--   <listitem>
--    <para>
--     X11 updated to X.org’s X11R7.1.
--    </para>
--   </listitem>
--   <listitem>
--    <para>
--     Notable new packages:
--     <itemizedlist>
--      <listitem>
--       <para>
--        Opera.
--       </para>
--      </listitem>
--      <listitem>
--       <para>
--        Microsoft Visual C++ 2005 Express Edition and the Windows SDK.
--       </para>
--      </listitem>
--     </itemizedlist>
--     In total there are now around 809 packages in Nixpkgs.
--    </para>
--   </listitem>
--   <listitem>
--    <para>
--     It is now <emphasis>much</emphasis> easier to override the default C compiler and other tools in <literal>stdenv</literal> for specific packages. <filename>all-packages.nix</filename> provides two utility functions for this purpose: <function>overrideGCC</function> and <function>overrideInStdenv</function>. Both take a <literal>stdenv</literal> and return an augmented <literal>stdenv</literal>; the formed changes the C compiler, and the latter adds additional packages to the front of <literal>stdenv</literal>’s initial <envar>PATH</envar>, allowing tools to be overridden.
--    </para>
--    <para>
--     For instance, the package <varname>strategoxt</varname> doesn’t build with the GNU Make in <literal>stdenv</literal> (version 3.81), so we call it with an augmented <literal>stdenv</literal> that uses GNU Make 3.80:
--<programlisting>
--strategoxt = (import ../development/compilers/strategoxt) {
--  inherit fetchurl pkgconfig sdf aterm;
--  stdenv = overrideInStdenv stdenv [gnumake380];
--};
--
--gnumake380 = <replaceable>...</replaceable>;</programlisting>
--     Likewise, there are many packages that don’t compile with the default GCC (4.1.1), but that’s easily fixed:
--<programlisting>
--exult = import ../games/exult {
--  inherit fetchurl SDL SDL_mixer zlib libpng unzip;
--  stdenv = overrideGCC stdenv gcc34;
--};</programlisting>
--    </para>
--   </listitem>
--   <listitem>
--    <para>
--     It has also become much easier to experiment with changes to the <literal>stdenv</literal> setup script (which notably contains the generic builder). Since edits to <filename>pkgs/stdenv/generic/setup.sh</filename> trigger a rebuild of <emphasis>everything</emphasis>, this was formerly quite painful. But now <literal>stdenv</literal> contains a function to “regenerate” <literal>stdenv</literal> with a different setup script, allowing the use of a different setup script for specific packages:
--<programlisting>
--pkg = import <replaceable>...</replaceable> {
--  stdenv = stdenv.regenerate ./my-setup.sh;
--  <replaceable>...</replaceable>
--}</programlisting>
--    </para>
--   </listitem>
--   <listitem>
--    <para>
--     Packages can now have a human-readable <emphasis>description</emphasis> field. Package descriptions are shown by <literal>nix-env -qa --description</literal>. In addition, they’re shown on the Nixpkgs release page. A description can be added to a package as follows:
--<programlisting>
--stdenv.mkDerivation {
--  name = "exult-1.2";
--  <replaceable>...</replaceable>
--  meta = {
--    description = "A reimplementation of the Ultima VII game engine";
--  };
--}</programlisting>
--     The <varname>meta</varname> attribute is not passed to the builder, so changes to the description do not trigger a rebuild. Additional <varname>meta</varname> attributes may be defined in the future (such as the URL of the package’s homepage, the license, etc.).
--    </para>
--   </listitem>
--  </itemizedlist>
+-  <note>
+-   <para>
+-    Many sources (manual, wiki, etc) probably mention passing <varname>system</varname>, <varname>platform</varname>, along with the optional <varname>crossSystem</varname> to nixpkgs: <literal>import &lt;nixpkgs&gt; { system = ..; platform = ..; crossSystem = ..; }</literal>. Passing those two instead of <varname>localSystem</varname> is still supported for compatibility, but is discouraged. Indeed, much of the inference we do for these parameters is motivated by compatibility as much as convenience.
+-   </para>
+-  </note>
 -
 -  <para>
--   The following people contributed to this release: Andres Löh, Armijn Hemel, Christof Douma, Eelco Dolstra, Eelco Visser, Mart Kolthof, Martin Bravenboer, Merijn de Jonge, Rob Vermaas and Roy van den Broek.
+-   One would think that <varname>localSystem</varname> and <varname>crossSystem</varname> overlap horribly with the three <varname>*Platforms</varname> (<varname>buildPlatform</varname>, <varname>hostPlatform,</varname> and <varname>targetPlatform</varname>; see <varname>stage.nix</varname> or the manual). Actually, those identifiers are purposefully not used here to draw a subtle but important distinction: While the granularity of having 3 platforms is necessary to properly *build* packages, it is overkill for specifying the user's *intent* when making a build plan or package set. A simple "build vs deploy" dichotomy is adequate: the sliding window principle described in the previous section shows how to interpolate between the these two "end points" to get the 3 platform triple for each bootstrapping stage. That means for any package a given package set, even those not bound on the top level but only reachable via dependencies or <varname>buildPackages</varname>, the three platforms will be defined as one of <varname>localSystem</varname> or <varname>crossSystem</varname>, with the former replacing the latter as one traverses build-time dependencies. A last simple difference is that <varname>crossSystem</varname> should be null when one doesn't want to cross-compile, while the <varname>*Platform</varname>s are always non-null. <varname>localSystem</varname> is always non-null.
 -  </para>
 - </section>
-- <section xml:id="release-notes-0.9">
--  <title>Release 0.9 (January 31, 2006)</title>
+-<!--============================================================-->
+- <section xml:id="sec-cross-infra">
+-  <title>Cross-compilation infrastructure</title>
 -
--  <para>
--   There have been zillions of changes since the last release of Nixpkgs. Many packages have been added or updated. The following are some of the more notable changes:
--  </para>
+-  <section xml:id="ssec-cross-dependency-implementation">
+-   <title>Implementation of dependencies</title>
 -
--  <itemizedlist>
--   <listitem>
--    <para>
--     Distribution files have been moved to <link
--  xlink:href="http://nixos.org/" />.
--    </para>
--   </listitem>
--   <listitem>
--    <para>
--     The C library on Linux, Glibc, has been updated to version 2.3.6.
--    </para>
--   </listitem>
--   <listitem>
--    <para>
--     The default compiler is now GCC 3.4.5. GCC 4.0.2 is also available.
--    </para>
--   </listitem>
--   <listitem>
--    <para>
--     The old, unofficial Xlibs has been replaced by the official modularised X11 distribution from X.org, i.e., X11R7.0. X11R7.0 consists of 287 (!) packages, all of which are in Nixpkgs though not all have been tested. It is now possible to build a working X server (previously we only had X client libraries). We use a fully Nixified X server on NixOS.
--    </para>
--   </listitem>
--   <listitem>
--    <para>
--     The Sun JDK 5 has been purified, i.e., it doesn’t require any non-Nix components such as <filename>/lib/ld-linux.so.2</filename>. This means that Java applications such as Eclipse and Azureus can run on NixOS.
--    </para>
--   </listitem>
--   <listitem>
--    <para>
--     Hardware-accelerated OpenGL support, used by games like Quake 3 (which is now built from source).
--    </para>
--   </listitem>
--   <listitem>
--    <para>
--     Improved support for FreeBSD on x86.
--    </para>
--   </listitem>
--   <listitem>
--    <para>
--     Improved Haskell support; e.g., the GHC build is now pure.
--    </para>
--   </listitem>
--   <listitem>
--    <para>
--     Some support for cross-compilation: cross-compiling builds of GCC and Binutils, and cross-compiled builds of the C library uClibc.
--    </para>
--   </listitem>
--   <listitem>
--    <para>
--     Notable new packages:
--     <itemizedlist>
--      <listitem>
--       <para>
--        teTeX, including support for building LaTeX documents using Nix (with automatic dependency determination).
--       </para>
--      </listitem>
--      <listitem>
--       <para>
--        Ruby.
--       </para>
--      </listitem>
--      <listitem>
--       <para>
--        System-level packages to support NixOS, e.g. Grub, GNU <literal>parted</literal> and so on.
--       </para>
--      </listitem>
--      <listitem>
--       <para>
--        <literal>ecj</literal>, the Eclipse Compiler for Java, so we finally have a freely distributable compiler that supports Java 5.0.
--       </para>
--      </listitem>
--      <listitem>
--       <para>
--        <literal>php</literal>.
--       </para>
--      </listitem>
--      <listitem>
--       <para>
--        The GIMP.
--       </para>
--      </listitem>
--      <listitem>
--       <para>
--        Inkscape.
--       </para>
--      </listitem>
--      <listitem>
--       <para>
--        GAIM.
--       </para>
--      </listitem>
--      <listitem>
--       <para>
--        <literal>kdelibs</literal>. This allows us to add KDE-based packages (such as <literal>kcachegrind</literal>).
--       </para>
--      </listitem>
--     </itemizedlist>
--    </para>
--   </listitem>
--  </itemizedlist>
+-   <para>
+-    The categorizes of dependencies developed in <xref
+-    linkend="ssec-cross-dependency-categorization"/> are specified as lists of derivations given to <varname>mkDerivation</varname>, as documented in <xref linkend="ssec-stdenv-dependencies"/>. In short, each list of dependencies for "host → target" of "foo → bar" is called <varname>depsFooBar</varname>, with exceptions for backwards compatibility that <varname>depsBuildHost</varname> is instead called <varname>nativeBuildInputs</varname> and <varname>depsHostTarget</varname> is instead called <varname>buildInputs</varname>. Nixpkgs is now structured so that each <varname>depsFooBar</varname> is automatically taken from <varname>pkgsFooBar</varname>. (These <varname>pkgsFooBar</varname>s are quite new, so there is no special case for <varname>nativeBuildInputs</varname> and <varname>buildInputs</varname>.) For example, <varname>pkgsBuildHost.gcc</varname> should be used at build-time, while <varname>pkgsHostTarget.gcc</varname> should be used at run-time.
+-   </para>
 -
--  <para>
--   The following people contributed to this release: Andres Löh, Armijn Hemel, Bogdan Dumitriu, Christof Douma, Eelco Dolstra, Eelco Visser, Mart Kolthof, Martin Bravenboer, Rob Vermaas and Roy van den Broek.
--  </para>
+-   <para>
+-    Now, for most of Nixpkgs's history, there were no <varname>pkgsFooBar</varname> attributes, and most packages have not been refactored to use it explicitly. Prior to those, there were just <varname>buildPackages</varname>, <varname>pkgs</varname>, and <varname>targetPackages</varname>. Those are now redefined as aliases to <varname>pkgsBuildHost</varname>, <varname>pkgsHostTarget</varname>, and <varname>pkgsTargetTarget</varname>. It is acceptable, even recommended, to use them for libraries to show that the host platform is irrelevant.
+-   </para>
+-
+-   <para>
+-    But before that, there was just <varname>pkgs</varname>, even though both <varname>buildInputs</varname> and <varname>nativeBuildInputs</varname> existed. [Cross barely worked, and those were implemented with some hacks on <varname>mkDerivation</varname> to override dependencies.] What this means is the vast majority of packages do not use any explicit package set to populate their dependencies, just using whatever <varname>callPackage</varname> gives them even if they do correctly sort their dependencies into the multiple lists described above. And indeed, asking that users both sort their dependencies, <emphasis>and</emphasis> take them from the right attribute set, is both too onerous and redundant, so the recommended approach (for now) is to continue just categorizing by list and not using an explicit package set.
+-   </para>
+-
+-   <para>
+-    To make this work, we "splice" together the six <varname>pkgsFooBar</varname> package sets and have <varname>callPackage</varname> actually take its arguments from that. This is currently implemented in <filename>pkgs/top-level/splice.nix</filename>. <varname>mkDerivation</varname> then, for each dependency attribute, pulls the right derivation out from the splice. This splicing can be skipped when not cross-compiling as the package sets are the same, but still is a bit slow for cross-compiling. We'd like to do something better, but haven't come up with anything yet.
+-   </para>
+-  </section>
+-
+-  <section xml:id="ssec-bootstrapping">
+-   <title>Bootstrapping</title>
+-
+-   <para>
+-    Each of the package sets described above come from a single bootstrapping stage. While <filename>pkgs/top-level/default.nix</filename>, coordinates the composition of stages at a high level, <filename>pkgs/top-level/stage.nix</filename> "ties the knot" (creates the fixed point) of each stage. The package sets are defined per-stage however, so they can be thought of as edges between stages (the nodes) in a graph. Compositions like <literal>pkgsBuildTarget.targetPackages</literal> can be thought of as paths to this graph.
+-   </para>
+-
+-   <para>
+-    While there are many package sets, and thus many edges, the stages can also be arranged in a linear chain. In other words, many of the edges are redundant as far as connectivity is concerned. This hinges on the type of bootstrapping we do. Currently for cross it is:
+-    <orderedlist>
+-     <listitem>
+-      <para>
+-       <literal>(native, native, native)</literal>
+-      </para>
+-     </listitem>
+-     <listitem>
+-      <para>
+-       <literal>(native, native, foreign)</literal>
+-      </para>
+-     </listitem>
+-     <listitem>
+-      <para>
+-       <literal>(native, foreign, foreign)</literal>
+-      </para>
+-     </listitem>
+-    </orderedlist>
+-    In each stage, <varname>pkgsBuildHost</varname> refers the the previous stage, <varname>pkgsBuildBuild</varname> refers to the one before that, and <varname>pkgsHostTarget</varname> refers to the current one, and <varname>pkgsTargetTarget</varname> refers to the next one. When there is no previous or next stage, they instead refer to the current stage. Note how all the invariants regarding the mapping between dependency and depending packages' build host and target platforms are preserved. <varname>pkgsBuildTarget</varname> and <varname>pkgsHostHost</varname> are more complex in that the stage fitting the requirements isn't always a fixed chain of "prevs" and "nexts" away (modulo the "saturating" self-references at the ends). We just special case each instead. All the primary edges are implemented is in <filename>pkgs/stdenv/booter.nix</filename>, and secondarily aliases in <filename>pkgs/top-level/stage.nix</filename>.
+-   </para>
+-
+-   <note>
+-    <para>
+-     Note the native stages are bootstrapped in legacy ways that predate the current cross implementation. This is why the the bootstrapping stages leading up to the final stages are ignored inthe previous paragraph.
+-    </para>
+-   </note>
+-
+-   <para>
+-    If one looks at the 3 platform triples, one can see that they overlap such that one could put them together into a chain like:
+-<programlisting>
+-(native, native, native, foreign, foreign)
+-</programlisting>
+-    If one imagines the saturating self references at the end being replaced with infinite stages, and then overlays those platform triples, one ends up with the infinite tuple:
+-<programlisting>
+-(native..., native, native, native, foreign, foreign, foreign...)
+-</programlisting>
+-    On can then imagine any sequence of platforms such that there are bootstrap stages with their 3 platforms determined by "sliding a window" that is the 3 tuple through the sequence. This was the original model for bootstrapping. Without a target platform (assume a better world where all compilers are multi-target and all standard libraries are built in their own derivation), this is sufficient. Conversely if one wishes to cross compile "faster", with a "Canadian Cross" bootstraping stage where <literal>build != host != target</literal>, more bootstrapping stages are needed since no sliding window providess the pesky <varname>pkgsBuildTarget</varname> package set since it skips the Canadian cross stage's "host".
+-   </para>
+-
+-   <note>
+-    <para>
+-     It is much better to refer to <varname>buildPackages</varname> than <varname>targetPackages</varname>, or more broadly package sets that do not mention "target". There are three reasons for this.
+-    </para>
+-    <para>
+-     First, it is because bootstrapping stages do not have a unique <varname>targetPackages</varname>. For example a <literal>(x86-linux, x86-linux, arm-linux)</literal> and <literal>(x86-linux, x86-linux, x86-windows)</literal> package set both have a <literal>(x86-linux, x86-linux, x86-linux)</literal> package set. Because there is no canonical <varname>targetPackages</varname> for such a native (<literal>build == host == target</literal>) package set, we set their <varname>targetPackages</varname>
+-    </para>
+-    <para>
+-     Second, it is because this is a frequent source of hard-to-follow "infinite recursions" / cycles. When only package sets that don't mention target are used, the package set forms a directed acyclic graph. This means that all cycles that exist are confined to one stage. This means they are a lot smaller, and easier to follow in the code or a backtrace. It also means they are present in native and cross builds alike, and so more likely to be caught by CI and other users.
+-    </para>
+-    <para>
+-     Thirdly, it is because everything target-mentioning only exists to accommodate compilers with lousy build systems that insist on the compiler itself and standard library being built together. Of course that is bad because bigger derivations means longer rebuilds. It is also problematic because it tends to make the standard libraries less like other libraries than they could be, complicating code and build systems alike. Because of the other problems, and because of these innate disadvantages, compilers ought to be packaged another way where possible.
+-    </para>
+-   </note>
+-
+-   <note>
+-    <para>
+-     If one explores Nixpkgs, they will see derivations with names like <literal>gccCross</literal>. Such <literal>*Cross</literal> derivations is a holdover from before we properly distinguished between the host and target platforms—the derivation with "Cross" in the name covered the <literal>build = host != target</literal> case, while the other covered the <literal>host = target</literal>, with build platform the same or not based on whether one was using its <literal>.nativeDrv</literal> or <literal>.crossDrv</literal>. This ugliness will disappear soon.
+-    </para>
+-   </note>
+-  </section>
 - </section>
-- <section xml:id="release-notes-0.8">
--  <title>Release 0.8 (April 11, 2005)</title>
--
--  <para>
--   This release is mostly to remain synchronised with the changed hashing scheme in Nix 0.8.
--  </para>
--
--  <para>
--   Notable updates:
--   <itemizedlist>
--    <listitem>
--     <para>
--      Adobe Reader 7.0
--     </para>
--    </listitem>
--    <listitem>
--     <para>
--      Various security updates (zlib 1.2.2, etc.)
--     </para>
--    </listitem>
--   </itemizedlist>
--  </para>
-- </section>
-- <section xml:id="release-notes-0.7">
--  <title>Release 0.7 (March 14, 2005)</title>
--
--  <itemizedlist>
--   <listitem>
--    <para>
--     The bootstrap process for the standard build environment on Linux (stdenv-linux) has been improved. It is no longer dependent in its initial bootstrap stages on the system Glibc, GCC, and other tools. Rather, Nixpkgs contains a statically linked bash and curl, and uses that to download other statically linked tools. These are then used to build a Glibc and dynamically linked versions of all other tools.
--    </para>
--    <para>
--     This change also makes the bootstrap process faster. For instance, GCC is built only once instead of three times.
--    </para>
--    <para>
--     (Contributed by Armijn Hemel.)
--    </para>
--   </listitem>
--   <listitem>
--    <para>
--     Tarballs used by Nixpkgs are now obtained from the same server that hosts Nixpkgs (<link
--  xlink:href="http://catamaran.labs.cs.uu.nl/" />). This reduces the risk of packages being unbuildable due to moved or deleted files on various servers.
--    </para>
--   </listitem>
--   <listitem>
--    <para>
--     There now is a generic mechanism for building Perl modules. See the various Perl modules defined in pkgs/system/all-packages-generic.nix.
--    </para>
--   </listitem>
--   <listitem>
--    <para>
--     Notable new packages:
--     <itemizedlist>
--      <listitem>
--       <para>
--        Qt 3
--       </para>
--      </listitem>
--      <listitem>
--       <para>
--        MySQL
--       </para>
--      </listitem>
--      <listitem>
--       <para>
--        MythTV
--       </para>
--      </listitem>
--      <listitem>
--       <para>
--        Mono
--       </para>
--      </listitem>
--      <listitem>
--       <para>
--        MonoDevelop (alpha)
--       </para>
--      </listitem>
--      <listitem>
--       <para>
--        Xine
--       </para>
--      </listitem>
--     </itemizedlist>
--    </para>
--   </listitem>
--   <listitem>
--    <para>
--     Notable updates:
--     <itemizedlist>
--      <listitem>
--       <para>
--        GCC 3.4.3
--       </para>
--      </listitem>
--      <listitem>
--       <para>
--        Glibc 2.3.4
--       </para>
--      </listitem>
--      <listitem>
--       <para>
--        GTK 2.6
--       </para>
--      </listitem>
--     </itemizedlist>
--    </para>
--   </listitem>
--  </itemizedlist>
-- </section>
--</article>
+-</chapter>
