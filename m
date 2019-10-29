@@ -1,16 +1,16 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sudo: 1.8.28 -> 1.8.29
-Date: Tue, 29 Oct 2019 17:45:24 +0000
-Message-ID: <72262@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sudo: 1.8.28 -> 1.8.29
+Date: Tue, 29 Oct 2019 17:45:25 +0000
+Message-ID: <72262.patch.640677c30d97@nixpkgs.nixlore.dev>
+In-Reply-To: <72262@nixpkgs.nixlore.dev>
+References: <72262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72262/commits/640677c30d977dfaaebea4b4c303b39ea0a8cd52
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 https://www.sudo.ws/stable.html#1.8.29
 
@@ -19,34 +19,37 @@ the "existing" sudoers file on $out/etc/sudoers parses clean--
 this update changed precondition for this test to check if
 DESTDIR is non-empty instead of previous behavior
 "does the file exist".
-
------
-
-Still going through changes carefully, another set of eyes/testing
-appreciated :).  Borked sudo is a sad Nix'er :3.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @eelco
-
-Did the issue with ssh+sudo -> hang ever get resolved?
-If not, the changes/bugfixes in this update might explain what was
-happening...
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72262
-base-commit: 860b22f5765a49949bb1526921f1661d7e4cd7a2
+ pkgs/tools/security/sudo/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/security/sudo/default.nix b/pkgs/tools/security/sudo/default.nix
+index c3e464da5169..a0922f4df738 100644
+--- a/pkgs/tools/security/sudo/default.nix
++++ b/pkgs/tools/security/sudo/default.nix
+@@ -5,14 +5,14 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "sudo-1.8.28";
++  name = "sudo-1.8.29";
+ 
+   src = fetchurl {
+     urls =
+       [ "ftp://ftp.sudo.ws/pub/sudo/${name}.tar.gz"
+         "ftp://ftp.sudo.ws/pub/sudo/OLD/${name}.tar.gz"
+       ];
+-    sha256 = "188k3w67aflbmi4b5z23pxrvzfcfndi22b84w86gzjh8b9sglaci";
++    sha256 = "0z4wyadh9cks17gdpfgx4kvbrlnyb6nai2sd6chk7qh4jsngylyf";
+   };
+ 
+   prePatch = ''
+@@ -48,7 +48,7 @@ stdenv.mkDerivation rec {
+       #define _PATH_MV "${coreutils}/bin/mv"
+     EOF
+     makeFlags="install_uid=$(id -u) install_gid=$(id -g)"
+-    installFlags="sudoers_uid=$(id -u) sudoers_gid=$(id -g) sysconfdir=$out/etc rundir=$TMPDIR/dummy vardir=$TMPDIR/dummy"
++    installFlags="sudoers_uid=$(id -u) sudoers_gid=$(id -g) sysconfdir=$out/etc rundir=$TMPDIR/dummy vardir=$TMPDIR/dummy DESTDIR=/"
+     '';
+ 
+   nativeBuildInputs = [ groff ];
