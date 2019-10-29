@@ -1,273 +1,48 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] commonmark -> org
-Date: Tue, 29 Oct 2019 12:01:19 +0000
-Message-ID: <72244.patch.8edcf1121f5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] docbook -> org
+Date: Tue, 29 Oct 2019 12:01:20 +0000
+Message-ID: <72244.patch.4a07494ff43e@nixpkgs.nixlore.dev>
 In-Reply-To: <72244@nixpkgs.nixlore.dev>
 References: <72244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/8edcf1121f5efa71ef7e40540a947b7f861e7a27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/4a07494ff43e98f4629bf439e23eab37d25b0197
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- README.md  | 111 ---------------------------------------------
- README.org | 129 +++++++++++++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 129 insertions(+), 111 deletions(-)
- delete mode 100644 README.md
- create mode 100644 README.org
+ doc/doc-support/parameters.org |  1 +
+ doc/doc-support/parameters.xml | 14 --------------
+ 2 files changed, 1 insertion(+), 14 deletions(-)
+ create mode 100644 doc/doc-support/parameters.org
+ delete mode 100644 doc/doc-support/parameters.xml
 
-diff --git a/README.md b/README.md
-deleted file mode 100644
-index 15ef4048d900..000000000000
---- a/README.md
-+++ /dev/null
-@@ -1,111 +0,0 @@
--<p align="center">
--  <a href="https://nixos.org/nixos"><img src="https://nixos.org/logo/nixos-hires.png" width="500px" alt="NixOS logo" /></a>
--</p>
--
--<p align="center">
--  <a href="https://www.codetriage.com/nixos/nixpkgs"><img src="https://www.codetriage.com/nixos/nixpkgs/badges/users.svg" alt="Code Triagers badge" /></a>
--  <a href="https://opencollective.com/nixos"><img src="https://opencollective.com/nixos/tiers/supporter/badge.svg?label=Supporter&color=brightgreen" alt="Open Collective supporters" /></a>
--</p>
--
--[Nixpkgs](https://github.com/nixos/nixpkgs) is a collection of over
--40,000 software packages that can be installed with the
--[Nix](https://nixos.org/nix/) package manager. It also implements
--[NixOS](https://nixos.org/nixos/), a purely-functional Linux distribution.
--
--# Manuals
--
--* [NixOS Manual](https://nixos.org/nixos/manual) - how to install, configure, and maintain a purely-functional Linux distribution
--* [Nixpkgs Manual](https://nixos.org/nixpkgs/manual/) - contributing to Nixpkgs and using programming-language-specific Nix expressions
--* [Nix Package Manager Manual](https://nixos.org/nix/manual) - how to write Nix expresssions (programs), and how to use Nix command line tools
--
--# Community
--
--* [Discourse Forum](https://discourse.nixos.org/)
--* [IRC - #nixos on freenode.net](irc://irc.freenode.net/#nixos)
--* [NixOS Weekly](https://weekly.nixos.org/)
--* [Community-maintained wiki](https://nixos.wiki/)
--
--# Other Project Repositories
--
--The sources of all offical Nix-related projects are in the [NixOS
--organization on GitHub](https://github.com/NixOS/). Here are some of
--the main ones:
--
--* [Nix](https://github.com/NixOS/nix) - the purely functional package manager
--* [NixOps](https://github.com/NixOS/nixops) - the tool to remotely deploy NixOS machines
--* [Nix RFCs](https://github.com/NixOS/rfcs) - the formal process for making substantial changes to the community
--* [NixOS homepage](https://github.com/NixOS/nixos-homepage) - the [NixOS.org](https://nixos.org) website
--* [hydra](https://github.com/NixOS/hydra) - our continuous integration system
--* [NixOS Artwork](https://github.com/NixOS/nixos-artwork) - NixOS artwork
--
--# Continuous Integration and Distribution
--
--Nixpkgs and NixOS are built and tested by our continuous integration
--system, [Hydra](https://hydra.nixos.org/).
--
--* [Continuous package builds for unstable/master](https://hydra.nixos.org/jobset/nixos/trunk-combined)
--* [Continuous package builds for the NixOS 19.09 release](https://hydra.nixos.org/jobset/nixos/release-19.09)
--* [Tests for unstable/master](https://hydra.nixos.org/job/nixos/trunk-combined/tested#tabs-constituents)
--* [Tests for the NixOS 19.09 release](https://hydra.nixos.org/job/nixos/release-19.09/tested#tabs-constituents)
--
--Artifacts successfully built with Hydra are published to cache at
--https://cache.nixos.org/. When successful build and test criteria are
--met, the Nixpkgs expressions are distributed via [Nix
--channels](https://nixos.org/nix/manual/#sec-channels).
--
--# Contributing
--
--Nixpkgs is among the most active projects on GitHub. While thousands
--of open issues and pull requests might seem a lot at first, it helps
--consider it in the context of the scope of the project. Nixpkgs
--describes how to build over 40,000 pieces of software and implements a
--Linux distribution. The [GitHub Insights](https://github.com/NixOS/nixpkgs/pulse)
--page gives a sense of the project activity.
--
--Community contributions are always welcome through GitHub Issues and
--Pull Requests. When pull requests are made, our tooling automation bot,
--[OfBorg](https://github.com/NixOS/ofborg) will perform various checks
--to help ensure expression quality.
--
--The *Nixpkgs maintainers* are people who have assigned themselves to
--maintain specific individual packages. We encourage people who care
--about a package to assign themselves as a maintainer. When a pull
--request is made against a package, OfBorg will notify the appropriate
--maintainer(s). The *Nixpkgs committers* are people who have been given
--permission to merge.
--
--Most contributions are based on and merged into these branches:
--
--* `master` is the main branch where all small contributions go
--* `staging` is branched from master, changes that have a big impact on
--  Hydra builds go to this branch
--* `staging-next` is branched from staging and only fixes to stabilize
--  and security fixes with a big impact on Hydra builds should be
--  contributed to this branch. This branch is merged into master when
--  deemed of sufficiently high quality
--
--For more information about contributing to the project, please visit
--the [contributing page](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
--
--# Donations
--
--The infrastructure for NixOS and related projects is maintained by a
--nonprofit organization, the [NixOS
--Foundation](https://nixos.org/nixos/foundation.html). To ensure the
--continuity and expansion of the NixOS infrastructure, we are looking
--for donations to our organization.
--
--You can donate to the NixOS foundation by using Open Collective:
--
--<a href="https://opencollective.com/nixos#support"><img src="https://opencollective.com/nixos/tiers/supporter.svg?width=890" /></a>
--
--# License
--
--Nixpkgs is licensed under the [MIT License](COPYING).
--
--Note: MIT license does not apply to the packages built by Nixpkgs,
--merely to the files in this repository (the Nix expressions, build
--scripts, NixOS modules, etc.). It also might not apply to patches
--included in Nixpkgs, which may be derivative works of the packages to
--which they apply. The aforementioned artifacts are all covered by the
--licenses of the respective packages.
-diff --git a/README.org b/README.org
+diff --git a/doc/doc-support/parameters.org b/doc/doc-support/parameters.org
 new file mode 100644
-index 000000000000..20d28098ff66
+index 000000000000..8b137891791f
 --- /dev/null
-+++ b/README.org
-@@ -0,0 +1,129 @@
-+#+BEGIN_HTML
-+  <p align="center">
-+    <a href="https://nixos.org/nixos"><img src="https://nixos.org/logo/nixos-hires.png" width="500px" alt="NixOS logo" /></a>
-+  </p>
-+#+END_HTML
++++ b/doc/doc-support/parameters.org
+@@ -0,0 +1 @@
 +
-+#+BEGIN_HTML
-+  <p align="center">
-+    <a href="https://www.codetriage.com/nixos/nixpkgs"><img src="https://www.codetriage.com/nixos/nixpkgs/badges/users.svg" alt="Code Triagers badge" /></a>
-+    <a href="https://opencollective.com/nixos"><img src="https://opencollective.com/nixos/tiers/supporter/badge.svg?label=Supporter&color=brightgreen" alt="Open Collective supporters" /></a>
-+  </p>
-+#+END_HTML
-+
-+[[https://github.com/nixos/nixpkgs][Nixpkgs]] is a collection of over
-+40,000 software packages that can be installed with the
-+[[https://nixos.org/nix/][Nix]] package manager. It also implements
-+[[https://nixos.org/nixos/][NixOS]], a purely-functional Linux
-+distribution.
-+
-+* Manuals
-+
-+- [[https://nixos.org/nixos/manual][NixOS Manual]] - how to install,
-+  configure, and maintain a purely-functional Linux distribution
-+- [[https://nixos.org/nixpkgs/manual/][Nixpkgs Manual]] - contributing
-+  to Nixpkgs and using programming-language-specific Nix expressions
-+- [[https://nixos.org/nix/manual][Nix Package Manager Manual]] - how to
-+  write Nix expresssions (programs), and how to use Nix command line
-+  tools
-+
-+* Community
-+
-+- [[https://discourse.nixos.org/][Discourse Forum]]
-+- [[irc://irc.freenode.net/#nixos][IRC - #nixos on freenode.net]]
-+- [[https://weekly.nixos.org/][NixOS Weekly]]
-+- [[https://nixos.wiki/][Community-maintained wiki]]
-+
-+* Other Project Repositories
-+
-+The sources of all offical Nix-related projects are in the
-+[[https://github.com/NixOS/][NixOS organization on GitHub]]. Here are
-+some of the main ones:
-+
-+- [[https://github.com/NixOS/nix][Nix]] - the purely functional package
-+  manager
-+- [[https://github.com/NixOS/nixops][NixOps]] - the tool to remotely
-+  deploy NixOS machines
-+- [[https://github.com/NixOS/rfcs][Nix RFCs]] - the formal process for
-+  making substantial changes to the community
-+- [[https://github.com/NixOS/nixos-homepage][NixOS homepage]] - the
-+  [[https://nixos.org][NixOS.org]] website
-+- [[https://github.com/NixOS/hydra][hydra]] - our continuous integration
-+  system
-+- [[https://github.com/NixOS/nixos-artwork][NixOS Artwork]] - NixOS
-+  artwork
-+
-+* Continuous Integration and Distribution
-+
-+Nixpkgs and NixOS are built and tested by our continuous integration
-+system, [[https://hydra.nixos.org/][Hydra]].
-+
-+- [[https://hydra.nixos.org/jobset/nixos/trunk-combined][Continuous
-+  package builds for unstable/master]]
-+- [[https://hydra.nixos.org/jobset/nixos/release-19.09][Continuous
-+  package builds for the NixOS 19.09 release]]
-+- [[https://hydra.nixos.org/job/nixos/trunk-combined/tested#tabs-constituents][Tests
-+  for unstable/master]]
-+- [[https://hydra.nixos.org/job/nixos/release-19.09/tested#tabs-constituents][Tests
-+  for the NixOS 19.09 release]]
-+
-+Artifacts successfully built with Hydra are published to cache at
-+https://cache.nixos.org/. When successful build and test criteria are
-+met, the Nixpkgs expressions are distributed via
-+[[https://nixos.org/nix/manual/#sec-channels][Nix channels]].
-+
-+* Contributing
-+
-+Nixpkgs is among the most active projects on GitHub. While thousands of
-+open issues and pull requests might seem a lot at first, it helps
-+consider it in the context of the scope of the project. Nixpkgs
-+describes how to build over 40,000 pieces of software and implements a
-+Linux distribution. The [[https://github.com/NixOS/nixpkgs/pulse][GitHub
-+Insights]] page gives a sense of the project activity.
-+
-+Community contributions are always welcome through GitHub Issues and
-+Pull Requests. When pull requests are made, our tooling automation bot,
-+[[https://github.com/NixOS/ofborg][OfBorg]] will perform various checks
-+to help ensure expression quality.
-+
-+The /Nixpkgs maintainers/ are people who have assigned themselves to
-+maintain specific individual packages. We encourage people who care
-+about a package to assign themselves as a maintainer. When a pull
-+request is made against a package, OfBorg will notify the appropriate
-+maintainer(s). The /Nixpkgs committers/ are people who have been given
-+permission to merge.
-+
-+Most contributions are based on and merged into these branches:
-+
-+- =master= is the main branch where all small contributions go
-+- =staging= is branched from master, changes that have a big impact on
-+  Hydra builds go to this branch
-+- =staging-next= is branched from staging and only fixes to stabilize
-+  and security fixes with a big impact on Hydra builds should be
-+  contributed to this branch. This branch is merged into master when
-+  deemed of sufficiently high quality
-+
-+For more information about contributing to the project, please visit the
-+[[https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md][contributing
-+page]].
-+
-+* Donations
-+
-+The infrastructure for NixOS and related projects is maintained by a
-+nonprofit organization, the
-+[[https://nixos.org/nixos/foundation.html][NixOS Foundation]]. To ensure
-+the continuity and expansion of the NixOS infrastructure, we are looking
-+for donations to our organization.
-+
-+You can donate to the NixOS foundation by using Open Collective:
-+
-+* License
-+
-+Nixpkgs is licensed under the [[file:COPYING][MIT License]].
-+
-+Note: MIT license does not apply to the packages built by Nixpkgs,
-+merely to the files in this repository (the Nix expressions, build
-+scripts, NixOS modules, etc.). It also might not apply to patches
-+included in Nixpkgs, which may be derivative works of the packages to
-+which they apply. The aforementioned artifacts are all covered by the
-+licenses of the respective packages.
+diff --git a/doc/doc-support/parameters.xml b/doc/doc-support/parameters.xml
+deleted file mode 100644
+index e4b33e66ee4d..000000000000
+--- a/doc/doc-support/parameters.xml
++++ /dev/null
+@@ -1,14 +0,0 @@
+-<?xml version='1.0'?>
+-<xsl:stylesheet
+-    xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+-    version="1.0">
+- <xsl:param name="section.autolabel" select="1" />
+- <xsl:param name="section.label.includes.component.label" select="1" />
+- <xsl:param name="html.stylesheet" select="'style.css overrides.css highlightjs/mono-blue.css'" />
+- <xsl:param name="html.script" select="'./highlightjs/highlight.pack.js ./highlightjs/loader.js'" />
+- <xsl:param name="xref.with.number.and.title" select="1" />
+- <xsl:param name="use.id.as.filename" select="1" />
+- <xsl:param name="toc.section.depth" select="0" />
+- <xsl:param name="admon.style" select="''" />
+- <xsl:param name="callout.graphics.extension" select="'.svg'" />
+-</xsl:stylesheet>
