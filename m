@@ -1,384 +1,139 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] docbook -> org
-Date: Tue, 29 Oct 2019 12:02:02 +0000
-Message-ID: <72244.patch.50e7ddc3df46@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] docbook -> org
+Date: Tue, 29 Oct 2019 12:02:03 +0000
+Message-ID: <72244.patch.d0eeefdc1288@nixpkgs.nixlore.dev>
 In-Reply-To: <72244@nixpkgs.nixlore.dev>
 References: <72244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/50e7ddc3df46dbb6b89b0f585f2065029eb12e7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/d0eeefdc1288b8e48db0d49e03e103170615648e
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/languages-frameworks/bower.org | 155 +++++++++++++++++++++++
- doc/languages-frameworks/bower.xml | 196 -----------------------------
- 2 files changed, 155 insertions(+), 196 deletions(-)
- create mode 100644 doc/languages-frameworks/bower.org
- delete mode 100644 doc/languages-frameworks/bower.xml
+ doc/languages-frameworks/coq.org | 54 ++++++++++++++++++++++++++++++++
+ doc/languages-frameworks/coq.xml | 52 ------------------------------
+ 2 files changed, 54 insertions(+), 52 deletions(-)
+ create mode 100644 doc/languages-frameworks/coq.org
+ delete mode 100644 doc/languages-frameworks/coq.xml
 
-diff --git a/doc/languages-frameworks/bower.org b/doc/languages-frameworks/bower.org
+diff --git a/doc/languages-frameworks/coq.org b/doc/languages-frameworks/coq.org
 new file mode 100644
-index 000000000000..d608077ca084
+index 000000000000..f028ef6b5777
 --- /dev/null
-+++ b/doc/languages-frameworks/bower.org
-@@ -0,0 +1,155 @@
-+* Bower
++++ b/doc/languages-frameworks/coq.org
+@@ -0,0 +1,54 @@
++* Coq
 +  :PROPERTIES:
-+  :CUSTOM_ID: sec-bower
++  :CUSTOM_ID: sec-language-coq
 +  :END:
 +
-+[[http://bower.io][Bower]] is a package manager for web site front-end
-+components. Bower packages (comprising of build artefacts and sometimes
-+sources) are stored in =git= repositories, typically on Github. The
-+package registry is run by the Bower team with package metadata coming
-+from the =bower.json= file within each package.
++Coq libraries should be installed in
++=$(out)/lib/coq/${coq.coq-version}/user-contrib/=. Such directories are
++automatically added to the =$COQPATH= environment variable by the hook
++defined in the Coq derivation.
 +
-+The end result of running Bower is a =bower_components= directory which
-+can be included in the web app's build process.
++Some extensions (plugins) might require OCaml and sometimes other OCaml
++packages. The =coq.ocamlPackages= attribute can be used to depend on the
++same package set Coq was built against.
 +
-+Bower can be run interactively, by installing =nodePackages.bower=. More
-+interestingly, the Bower components can be declared in a Nix derivation,
-+with the help of =nodePackages.bower2nix=.
++Coq libraries may be compatible with some specific versions of Coq only.
++The =compatibleCoqVersions= attribute is used to precisely select those
++versions of Coq that are compatible with this derivation.
 +
-+** =bower2nix= usage
-+   :PROPERTIES:
-+   :CUSTOM_ID: ssec-bower2nix-usage
-+   :END:
-+
-+Suppose you have a =bower.json= with the following contents:
-+
-+#+BEGIN_EXAMPLE
-+  {
-+    "name": "my-web-app",
-+    "dependencies": {
-+      "angular": "~1.5.0",
-+      "bootstrap": "~3.3.6"
-+    }
-+  }
-+#+END_EXAMPLE
-+
-+Running =bower2nix= will produce something like the following output:
++Here is a simple package example. It is a pure Coq library, thus it
++depends on Coq. It builds on the Mathematical Components library, thus
++it also takes =mathcomp= as =buildInputs=. Its =Makefile= has been
++generated using =coq_makefile= so we only have to set the =$COQLIB=
++variable at install time.
 +
 +#+BEGIN_EXAMPLE
-+  { fetchbower, buildEnv }:
-+  buildEnv { name = "bower-env"; ignoreCollisions = true; paths = [
-+    (fetchbower "angular" "1.5.3" "~1.5.0" "1749xb0firxdra4rzadm4q9x90v6pzkbd7xmcyjk6qfza09ykk9y")
-+    (fetchbower "bootstrap" "3.3.6" "~3.3.6" "1vvqlpbfcy0k5pncfjaiskj3y6scwifxygfqnw393sjfxiviwmbv")
-+    (fetchbower "jquery" "2.2.2" "1.9.1 - 2" "10sp5h98sqwk90y4k6hbdviwqzvzwqf47r3r51pakch5ii2y7js1")
-+  ]; }
-+#+END_EXAMPLE
++  { stdenv, fetchFromGitHub, coq, mathcomp }:
 +
-+Using the =bower2nix= command line arguments, the output can be
-+redirected to a file. A name like =bower-packages.nix= would be fine.
-+
-+The resulting derivation is a union of all the downloaded Bower packages
-+(and their dependencies). To use it, they still need to be linked
-+together by Bower, which is where =buildBowerComponents= is useful.
-+
-+** =buildBowerComponents= function
-+   :PROPERTIES:
-+   :CUSTOM_ID: ssec-build-bower-components
-+   :END:
-+
-+The function is implemented in
-+[[https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/bower-modules/generic/default.nix][=pkgs/development/bower-modules/generic/default.nix=]].
-+Example usage:
-+
-+#+BEGIN_EXAMPLE
-+  bowerComponents = buildBowerComponents {
-+    name = "my-web-app";
-+    generated = ./bower-packages.nix; 
-+    src = myWebApp; 
-+  };
-+#+END_EXAMPLE
-+
-+In [[#ex-buildBowerComponents][example_title]], the following arguments
-+are of special significance to the function:
-+
-+- =generated= specifies the file which was created by =bower2nix=.
-+
-+- =src= is your project's sources. It needs to contain a =bower.json=
-+  file.
-+
-+=buildBowerComponents= will run Bower to link together the output of
-+=bower2nix=, resulting in a =bower_components= directory which can be
-+used.
-+
-+Here is an example of a web frontend build process using =gulp=. You
-+might use =grunt=, or anything else.
-+
-+#+BEGIN_EXAMPLE
-+  var gulp = require('gulp');
-+
-+  gulp.task('default', [], function () {
-+    gulp.start('build');
-+  });
-+
-+  gulp.task('build', [], function () {
-+    console.log("Just a dummy gulp build");
-+    gulp
-+      .src(["./bower_components/**/*"])
-+      .pipe(gulp.dest("./gulpdist/"));
-+  });
-+#+END_EXAMPLE
-+
-+#+BEGIN_EXAMPLE
-+  { myWebApp ? { outPath = ./.; name = "myWebApp"; }
-+  , pkgs ? import <nixpkgs> {}
-+  }:
-+
-+  pkgs.stdenv.mkDerivation {
-+    name = "my-web-app-frontend";
-+    src = myWebApp;
-+
-+    buildInputs = [ pkgs.nodePackages.gulp ];
-+
-+    bowerComponents = pkgs.buildBowerComponents { 
-+      name = "my-web-app";
-+      generated = ./bower-packages.nix;
-+      src = myWebApp;
++  stdenv.mkDerivation rec {
++    name = "coq${coq.coq-version}-multinomials-${version}";
++    version = "1.0";
++    src = fetchFromGitHub {
++      owner = "math-comp";
++      repo = "multinomials";
++      rev = version;
++      sha256 = "1qmbxp1h81cy3imh627pznmng0kvv37k4hrwi2faa101s6bcx55m";
 +    };
 +
-+    buildPhase = ''
-+      cp --reflink=auto --no-preserve=mode -R $bowerComponents/bower_components . 
-+      export HOME=$PWD 
-+      ${pkgs.nodePackages.gulp}/bin/gulp build 
-+    '';
++    buildInputs = [ coq ];
++    propagatedBuildInputs = [ mathcomp ];
 +
-+    installPhase = "mv gulpdist $out";
++    installFlags = "COQLIB=$(out)/lib/coq/${coq.coq-version}/";
++
++    meta = {
++      description = "A Coq/SSReflect Library for Monoidal Rings and Multinomials";
++      inherit (src.meta) homepage;
++      license = stdenv.lib.licenses.cecill-b;
++      inherit (coq.meta) platforms;
++    };
++
++    passthru = {
++      compatibleCoqVersions = v: builtins.elem v [ "8.5" "8.6" "8.7" ];
++    };
 +  }
 +#+END_EXAMPLE
-+
-+A few notes about [[#ex-buildBowerComponentsDefaultNix][example_title]]:
-+
-+- The result of =buildBowerComponents= is an input to the frontend
-+  build.
-+
-+- Whether to symlink or copy the =bower_components= directory depends on
-+  the build tool in use. In this case a copy is used to avoid =gulp=
-+  silliness with permissions.
-+
-+- =gulp= requires =HOME= to refer to a writeable directory.
-+
-+- The actual build command. Other tools could be used.
-+
-+** Troubleshooting
-+   :PROPERTIES:
-+   :CUSTOM_ID: ssec-bower2nix-troubleshooting
-+   :END:
-+
-+- =ENOCACHE= errors from =buildBowerComponents= :: This means that Bower
-+  was looking for a package version which doesn't exist in the generated
-+  =bower-packages.nix=.
-+
-+  If =bower.json= has been updated, then run =bower2nix= again.
-+
-+  It could also be a bug in =bower2nix= or =fetchbower=. If possible,
-+  try reformulating the version specification in =bower.json=.
-+
-+
-diff --git a/doc/languages-frameworks/bower.xml b/doc/languages-frameworks/bower.xml
+diff --git a/doc/languages-frameworks/coq.xml b/doc/languages-frameworks/coq.xml
 deleted file mode 100644
-index b0738cad293b..000000000000
---- a/doc/languages-frameworks/bower.xml
+index 86d9226166f5..000000000000
+--- a/doc/languages-frameworks/coq.xml
 +++ /dev/null
-@@ -1,196 +0,0 @@
+@@ -1,52 +0,0 @@
 -<section xmlns="http://docbook.org/ns/docbook"
 -         xmlns:xlink="http://www.w3.org/1999/xlink"
--         xml:id="sec-bower">
-- <title>Bower</title>
+-         xml:id="sec-language-coq">
+- <title>Coq</title>
 -
 - <para>
--  <link xlink:href="http://bower.io">Bower</link> is a package manager for web site front-end components. Bower packages (comprising of build artefacts and sometimes sources) are stored in <command>git</command> repositories, typically on Github. The package registry is run by the Bower team with package metadata coming from the <filename>bower.json</filename> file within each package.
+-  Coq libraries should be installed in <literal>$(out)/lib/coq/${coq.coq-version}/user-contrib/</literal>. Such directories are automatically added to the <literal>$COQPATH</literal> environment variable by the hook defined in the Coq derivation.
 - </para>
 -
 - <para>
--  The end result of running Bower is a <filename>bower_components</filename> directory which can be included in the web app's build process.
+-  Some extensions (plugins) might require OCaml and sometimes other OCaml packages. The <literal>coq.ocamlPackages</literal> attribute can be used to depend on the same package set Coq was built against.
 - </para>
 -
 - <para>
--  Bower can be run interactively, by installing <varname>nodePackages.bower</varname>. More interestingly, the Bower components can be declared in a Nix derivation, with the help of <varname>nodePackages.bower2nix</varname>.
+-  Coq libraries may be compatible with some specific versions of Coq only. The <literal>compatibleCoqVersions</literal> attribute is used to precisely select those versions of Coq that are compatible with this derivation.
 - </para>
 -
-- <section xml:id="ssec-bower2nix-usage">
--  <title><command>bower2nix</command> usage</title>
+- <para>
+-  Here is a simple package example. It is a pure Coq library, thus it depends on Coq. It builds on the Mathematical Components library, thus it also takes <literal>mathcomp</literal> as <literal>buildInputs</literal>. Its <literal>Makefile</literal> has been generated using <literal>coq_makefile</literal> so we only have to set the <literal>$COQLIB</literal> variable at install time.
+- </para>
 -
--  <para>
--   Suppose you have a <filename>bower.json</filename> with the following contents:
--   <example xml:id="ex-bowerJson">
--    <title><filename>bower.json</filename></title>
--<programlisting language="json">
--<![CDATA[{
--  "name": "my-web-app",
--  "dependencies": {
--    "angular": "~1.5.0",
--    "bootstrap": "~3.3.6"
--  }
--}]]>
--</programlisting>
--   </example>
--  </para>
+-<programlisting>
+-{ stdenv, fetchFromGitHub, coq, mathcomp }:
 -
--  <para>
--   Running <command>bower2nix</command> will produce something like the following output:
--<programlisting language="nix">
--<![CDATA[{ fetchbower, buildEnv }:
--buildEnv { name = "bower-env"; ignoreCollisions = true; paths = [
--  (fetchbower "angular" "1.5.3" "~1.5.0" "1749xb0firxdra4rzadm4q9x90v6pzkbd7xmcyjk6qfza09ykk9y")
--  (fetchbower "bootstrap" "3.3.6" "~3.3.6" "1vvqlpbfcy0k5pncfjaiskj3y6scwifxygfqnw393sjfxiviwmbv")
--  (fetchbower "jquery" "2.2.2" "1.9.1 - 2" "10sp5h98sqwk90y4k6hbdviwqzvzwqf47r3r51pakch5ii2y7js1")
--]; }]]>
--</programlisting>
--  </para>
--
--  <para>
--   Using the <command>bower2nix</command> command line arguments, the output can be redirected to a file. A name like <filename>bower-packages.nix</filename> would be fine.
--  </para>
--
--  <para>
--   The resulting derivation is a union of all the downloaded Bower packages (and their dependencies). To use it, they still need to be linked together by Bower, which is where <varname>buildBowerComponents</varname> is useful.
--  </para>
-- </section>
--
-- <section xml:id="ssec-build-bower-components">
--  <title><varname>buildBowerComponents</varname> function</title>
--
--  <para>
--   The function is implemented in <link xlink:href="https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/bower-modules/generic/default.nix"> <filename>pkgs/development/bower-modules/generic/default.nix</filename></link>. Example usage:
--   <example xml:id="ex-buildBowerComponents">
--    <title>buildBowerComponents</title>
--<programlisting language="nix">
--bowerComponents = buildBowerComponents {
--  name = "my-web-app";
--  generated = ./bower-packages.nix; <co xml:id="ex-buildBowerComponents-1" />
--  src = myWebApp; <co xml:id="ex-buildBowerComponents-2" />
--};
--</programlisting>
--   </example>
--  </para>
--
--  <para>
--   In <xref linkend="ex-buildBowerComponents" />, the following arguments are of special significance to the function:
--   <calloutlist>
--    <callout arearefs="ex-buildBowerComponents-1">
--     <para>
--      <varname>generated</varname> specifies the file which was created by <command>bower2nix</command>.
--     </para>
--    </callout>
--    <callout arearefs="ex-buildBowerComponents-2">
--     <para>
--      <varname>src</varname> is your project's sources. It needs to contain a <filename>bower.json</filename> file.
--     </para>
--    </callout>
--   </calloutlist>
--  </para>
--
--  <para>
--   <varname>buildBowerComponents</varname> will run Bower to link together the output of <command>bower2nix</command>, resulting in a <filename>bower_components</filename> directory which can be used.
--  </para>
--
--  <para>
--   Here is an example of a web frontend build process using <command>gulp</command>. You might use <command>grunt</command>, or anything else.
--  </para>
--
--  <example xml:id="ex-bowerGulpFile">
--   <title>Example build script (<filename>gulpfile.js</filename>)</title>
--<programlisting language="javascript">
--<![CDATA[var gulp = require('gulp');
--
--gulp.task('default', [], function () {
--  gulp.start('build');
--});
--
--gulp.task('build', [], function () {
--  console.log("Just a dummy gulp build");
--  gulp
--    .src(["./bower_components/**/*"])
--    .pipe(gulp.dest("./gulpdist/"));
--});]]>
--</programlisting>
--  </example>
--
--  <example xml:id="ex-buildBowerComponentsDefaultNix">
--   <title>Full example — <filename>default.nix</filename></title>
--<programlisting language="nix">
--{ myWebApp ? { outPath = ./.; name = "myWebApp"; }
--, pkgs ? import &lt;nixpkgs&gt; {}
--}:
--
--pkgs.stdenv.mkDerivation {
--  name = "my-web-app-frontend";
--  src = myWebApp;
--
--  buildInputs = [ pkgs.nodePackages.gulp ];
--
--  bowerComponents = pkgs.buildBowerComponents { <co xml:id="ex-buildBowerComponentsDefault-1" />
--    name = "my-web-app";
--    generated = ./bower-packages.nix;
--    src = myWebApp;
+-stdenv.mkDerivation rec {
+-  name = "coq${coq.coq-version}-multinomials-${version}";
+-  version = "1.0";
+-  src = fetchFromGitHub {
+-    owner = "math-comp";
+-    repo = "multinomials";
+-    rev = version;
+-    sha256 = "1qmbxp1h81cy3imh627pznmng0kvv37k4hrwi2faa101s6bcx55m";
 -  };
 -
--  buildPhase = ''
--    cp --reflink=auto --no-preserve=mode -R $bowerComponents/bower_components . <co xml:id="ex-buildBowerComponentsDefault-2" />
--    export HOME=$PWD <co xml:id="ex-buildBowerComponentsDefault-3" />
--    ${pkgs.nodePackages.gulp}/bin/gulp build <co xml:id="ex-buildBowerComponentsDefault-4" />
--  '';
+-  buildInputs = [ coq ];
+-  propagatedBuildInputs = [ mathcomp ];
 -
--  installPhase = "mv gulpdist $out";
+-  installFlags = "COQLIB=$(out)/lib/coq/${coq.coq-version}/";
+-
+-  meta = {
+-    description = "A Coq/SSReflect Library for Monoidal Rings and Multinomials";
+-    inherit (src.meta) homepage;
+-    license = stdenv.lib.licenses.cecill-b;
+-    inherit (coq.meta) platforms;
+-  };
+-
+-  passthru = {
+-    compatibleCoqVersions = v: builtins.elem v [ "8.5" "8.6" "8.7" ];
+-  };
 -}
 -</programlisting>
--  </example>
--
--  <para>
--   A few notes about <xref linkend="ex-buildBowerComponentsDefaultNix" />:
--   <calloutlist>
--    <callout arearefs="ex-buildBowerComponentsDefault-1">
--     <para>
--      The result of <varname>buildBowerComponents</varname> is an input to the frontend build.
--     </para>
--    </callout>
--    <callout arearefs="ex-buildBowerComponentsDefault-2">
--     <para>
--      Whether to symlink or copy the <filename>bower_components</filename> directory depends on the build tool in use. In this case a copy is used to avoid <command>gulp</command> silliness with permissions.
--     </para>
--    </callout>
--    <callout arearefs="ex-buildBowerComponentsDefault-3">
--     <para>
--      <command>gulp</command> requires <varname>HOME</varname> to refer to a writeable directory.
--     </para>
--    </callout>
--    <callout arearefs="ex-buildBowerComponentsDefault-4">
--     <para>
--      The actual build command. Other tools could be used.
--     </para>
--    </callout>
--   </calloutlist>
--  </para>
-- </section>
--
-- <section xml:id="ssec-bower2nix-troubleshooting">
--  <title>Troubleshooting</title>
--
--  <variablelist>
--   <varlistentry>
--    <term>
--     <literal>ENOCACHE</literal> errors from <varname>buildBowerComponents</varname>
--    </term>
--    <listitem>
--     <para>
--      This means that Bower was looking for a package version which doesn't exist in the generated <filename>bower-packages.nix</filename>.
--     </para>
--     <para>
--      If <filename>bower.json</filename> has been updated, then run <command>bower2nix</command> again.
--     </para>
--     <para>
--      It could also be a bug in <command>bower2nix</command> or <command>fetchbower</command>. If possible, try reformulating the version specification in <filename>bower.json</filename>.
--     </para>
--    </listitem>
--   </varlistentry>
--  </variablelist>
-- </section>
 -</section>
