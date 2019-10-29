@@ -1,47 +1,37 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "Victor SENE" <victor@sene.ovh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] transifex-client: Add missing setuptools dependency
-Date: Tue, 29 Oct 2019 15:02:12 +0000
-Message-ID: <72257.patch.d7c9be97ea75@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] nexcloud: 16.0.4 -> 16.0.5
+Date: Tue, 29 Oct 2019 15:02:13 +0000
+Message-ID: <72257.patch.000a9108aee6@nixpkgs.nixlore.dev>
 In-Reply-To: <72257@nixpkgs.nixlore.dev>
 References: <72257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72257/commits/d7c9be97ea75ba68a224a229bee994d47ffeb3d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72257/commits/000a9108aee65c9944fc94f6d3ce505cc05e1e1e
 X-GitHub-Login: ezemtsov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d1a8006b89bdfb511450316e5088a179a8e69d78)
+(cherry picked from commit 70d08871da69299d167e3dee779440b2b21d7037)
 ---
- pkgs/tools/text/transifex-client/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/nextcloud/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/text/transifex-client/default.nix b/pkgs/tools/text/transifex-client/default.nix
-index 9a11b5fba57a..12e68689934c 100644
---- a/pkgs/tools/text/transifex-client/default.nix
-+++ b/pkgs/tools/text/transifex-client/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, buildPythonApplication, fetchPypi
--, python-slugify, requests, urllib3, six }:
-+, python-slugify, requests, urllib3, six, setuptools }:
+diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
+index 69b1f28d2d68..c99ccc6e3cc4 100644
+--- a/pkgs/servers/nextcloud/default.nix
++++ b/pkgs/servers/nextcloud/default.nix
+@@ -2,11 +2,11 @@
  
- buildPythonApplication rec {
-   pname = "transifex-client";
-   version = "0.13.6";
+ stdenv.mkDerivation rec {
+   pname = "nextcloud";
+-  version = "16.0.4";
++  version = "16.0.5";
  
-   propagatedBuildInputs = [
--    urllib3 requests python-slugify six
-+    urllib3 requests python-slugify six setuptools
-   ];
+   src = fetchurl {
+     url = "https://download.nextcloud.com/server/releases/${pname}-${version}.tar.bz2";
+-    sha256 = "1l7ckzyqz7g4ny8s2q4xal72p57ldfjs947sk2ya2df93qjh0qz0";
++    sha256 = "0lg5zaakfdngrh0ida0qbq76jbiab5fv46jziqf77zbnlx7wc2c7";
+   };
  
-   src = fetchPypi {
-@@ -24,7 +24,7 @@ buildPythonApplication rec {
-   doCheck = false;
- 
-   meta = with stdenv.lib; {
--    homepage = https://www.transifex.com/;
-+    homepage = "https://www.transifex.com/";
-     license = licenses.gpl2;
-     description = "Transifex translation service client";
-     maintainers = [ maintainers.etu ];
+   installPhase = ''
