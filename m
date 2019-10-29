@@ -1,18 +1,17 @@
-From: "sylv-io" <sylv-io@users.noreply.github.com>
+From: "adamtulinius" <adamtulinius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networking: add fqdn to /etc/hosts
-Date: Tue, 29 Oct 2019 10:18:46 +0000
-Message-ID: <72077.c547350899@nixpkgs.nixlore.dev>
-In-Reply-To: <72077@nixpkgs.nixlore.dev>
-References: <72077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.09] firefox: mark as insecure and remove myself as maintainer
+Date: Tue, 29 Oct 2019 10:20:47 +0000
+Message-ID: <72126.c547351708@nixpkgs.nixlore.dev>
+In-Reply-To: <72126@nixpkgs.nixlore.dev>
+References: <72126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72077#issuecomment-547350899
-X-GitHub-Login: sylv-io
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72126#issuecomment-547351708
+X-GitHub-Login: adamtulinius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> In that case it might be even better to disallow it entirely. Fail if the hostname is not valid.
+> I think it's also important to mention someone could use the binary version of firefox. It's just the source based version of firefox in NixOS will only be esr on stable release.
 
-I just see there are some distros like Fedora, who add the fqdn to the `/etc/hostname` file.
-Maybe we should keep it optional, so it does not annoy some users.
+Wouldn't it be rather confusing to have `firefox` and `firefox-bin` be two different versions?
