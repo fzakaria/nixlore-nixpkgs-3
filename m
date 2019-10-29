@@ -1,19 +1,24 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lxqt.libqtxdg: 3.3.1 -> 3.4.0
-Date: Tue, 29 Oct 2019 11:48:13 +0000
-Message-ID: <72182.c547382566@nixpkgs.nixlore.dev>
-In-Reply-To: <72182@nixpkgs.nixlore.dev>
-References: <72182@nixpkgs.nixlore.dev>
+Subject: shadow: don't depend on gnome-doc-utils, use itstool
+Date: Tue, 29 Oct 2019 11:48:29 +0000
+Message-ID: <72242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72182#issuecomment-547382566
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72242
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This fails to build on darwin. Should any of these packages really have `platforms.unix`?
+**Describe the bug**
+Shadow currently uses `gnome-doc-utils` which is not Python 3 compatible and deprecated. 
+We may use `itstool` instead https://github.com/shadow-maint/shadow/pull/163.
 
-It seems that `mariadb-connector-c` is what fails on darwin, and as a consequence `qtbase` also fails, making this package also to fail. Is that enough to justify restricting it to the linux platform?
+Note this is needed to build Nix.
 
-That would prevent having some applications (like `screengrab`) that depend on `libqtxdg` to be available in other platforms.
+PR in https://github.com/NixOS/nixpkgs/pull/72246
+
+cc @jtojnar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/72242
