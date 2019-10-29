@@ -1,35 +1,67 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bshapr & bsequencer: init at v0.4
-Date: Tue, 29 Oct 2019 19:49:59 +0000
-Message-ID: <72267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bsequencer: init at v0.4
+Date: Tue, 29 Oct 2019 19:50:00 +0000
+Message-ID: <72267.patch.cd6974fd2413@nixpkgs.nixlore.dev>
+In-Reply-To: <72267@nixpkgs.nixlore.dev>
+References: <72267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72267/commits/cd6974fd241331fe74bd961121845ed23a96f113
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72267
-base-commit: 399b77e55013208c394c8df8535d9484846b3cd8
+ .../applications/audio/bsequencer/default.nix | 28 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/applications/audio/bsequencer/default.nix
+
+diff --git a/pkgs/applications/audio/bsequencer/default.nix b/pkgs/applications/audio/bsequencer/default.nix
+new file mode 100644
+index 000000000000..e4ac2fbbcdc2
+--- /dev/null
++++ b/pkgs/applications/audio/bsequencer/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv, fetchFromGitHub, xorg, cairo, lv2, pkgconfig }:
++
++stdenv.mkDerivation rec {
++  pname = "BSEQuencer";
++  version = "0.4";
++
++  src = fetchFromGitHub {
++    owner = "sjaehn";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0c3bm2z6z2bjjv1cy50383zr81h99rcb2frmxad0r7lhi27mjyqn";
++  };
++
++  nativeBuildInputs = [ pkgconfig ];
++  buildInputs = [
++    xorg.libX11 cairo lv2
++  ];
++
++  installFlags = [ "PREFIX=$(out)" ];
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/sjaehn/BSEQuencer;
++    description = "Multi channel MIDI step sequencer LV2 plugin";
++    maintainers = [ maintainers.magnetophon ];
++    platforms = platforms.linux;
++    license = licenses.gpl3;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 42203a18847a..dfa00adfcdb2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17839,6 +17839,8 @@ in
+ 
+   bs1770gain = callPackage ../applications/audio/bs1770gain { };
+ 
++  bsequencer = callPackage ../applications/audio/bsequencer { };
++
+   bslizr = callPackage ../applications/audio/bslizr { };
+ 
+   bspwm = callPackage ../applications/window-managers/bspwm { };
