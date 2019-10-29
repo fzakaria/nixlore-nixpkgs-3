@@ -1,40 +1,38 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] keepalived: 1.4.2 -> 1.4.5, patch CVE-2018-19115
-Date: Tue, 29 Oct 2019 23:57:41 +0000
-Message-ID: <72278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] keepalived: 1.4.2 -> 1.4.5
+Date: Tue, 29 Oct 2019 23:57:42 +0000
+Message-ID: <72278.patch.5e8eaa676919@nixpkgs.nixlore.dev>
+In-Reply-To: <72278@nixpkgs.nixlore.dev>
+References: <72278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72278/commits/5e8eaa676919206235d43a14aa5558030146068d
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Patches https://nvd.nist.gov/vuln/detail/CVE-2018-19115
-
-Also bumped to last release of 1.4.x series. Why not the newer 2.x series? I have never used keepalived and this package has no maintainer listed, so I'm being conservative, not wanting to break anything...
-
-Will probably backport the patch without the bump.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72278
-base-commit: 05a4237301b625e5807ed5e7f871e3addbec525d
+ pkgs/tools/networking/keepalived/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/keepalived/default.nix b/pkgs/tools/networking/keepalived/default.nix
+index 9ae981e03692..2d6d9ad3de23 100644
+--- a/pkgs/tools/networking/keepalived/default.nix
++++ b/pkgs/tools/networking/keepalived/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "keepalived";
+-  version = "1.4.2";
++  version = "1.4.5";
+ 
+   src = fetchFromGitHub {
+     owner = "acassen";
+     repo = "keepalived";
+     rev = "v${version}";
+-    sha256 = "154yxs6kwpi9yc4pa45ba3z3bfwzgmmmja5nk3d9mxq6w6s1swcy";
++    sha256 = "12r80rcfxrys826flaqcdlfhcr7q4ccsd62ra1svy9545vf02qmx";
+   };
+ 
+   buildInputs = [
