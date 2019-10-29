@@ -1,12 +1,12 @@
 From: "Galen Abell" <galen@galenabell.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] vimPlugins.utl-vim: init at 2010-10-18
-Date: Tue, 29 Oct 2019 11:46:29 +0000
-Message-ID: <72241.patch.c22f5c8dae77@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] vimPlugins.vim-clojure-highlight: init 2015-07-05
+Date: Tue, 29 Oct 2019 11:46:30 +0000
+Message-ID: <72241.patch.af4cc415e505@nixpkgs.nixlore.dev>
 In-Reply-To: <72241@nixpkgs.nixlore.dev>
 References: <72241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72241/commits/c22f5c8dae7700ffcd69f848b9205602225a9e26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72241/commits/af4cc415e505f85709086f21a470925186ffc330
 X-GitHub-Login: gjabell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,36 +18,36 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 12 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 4e3edf834330..c7f73a88807b 100644
+index c7f73a88807b..1840d406c99b 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -2785,6 +2785,17 @@ let
+@@ -3214,6 +3214,17 @@ let
      };
    };
  
-+  utl-vim = buildVimPluginFrom2Nix {
-+    pname = "utl-vim";
-+    version = "2010-10-18";
++  vim-clojure-highlight = buildVimPluginFrom2Nix {
++    pname = "vim-clojure-highlight";
++    version = "2015-07-05";
 +    src = fetchFromGitHub {
-+      owner = "vim-scripts";
-+      repo = "utl.vim";
-+      rev = "67a6506a7a8a3847d00d3af3e2ed9707460d5ce5";
-+      sha256 = "0ax68nmzlka9193n2h82qzvhzv4dv6lm7rg3b1vhj2pn1r6ci6p4";
++      owner = "guns";
++      repo = "vim-clojure-highlight";
++      rev = "9ac6cb8fef04b2c243377adb671324a60952aee0";
++      sha256 = "0fg3faj0fq7b8pqr0i33qdg2xfd5966lrjl1wkq6jcgvdqamhz0y";
 +    };
 +  };
 +
-   vader-vim = buildVimPluginFrom2Nix {
-     pname = "vader-vim";
-     version = "2019-05-18";
+   vim-closetag = buildVimPluginFrom2Nix {
+     pname = "vim-closetag";
+     version = "2019-02-14";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 20abe3c02766..5c3a83437924 100644
+index 5c3a83437924..6f2413955bff 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -483,6 +483,7 @@ vim-scripts/ReplaceWithRegister
- vim-scripts/ShowMultiBase
- vim-scripts/tabmerge
- vim-scripts/taglist.vim
-+vim-scripts/utl.vim
- vim-scripts/wombat256.vim
- vim-scripts/YankRing.vim
- vim-utils/vim-husk
+@@ -105,6 +105,7 @@ google/vim-codefmt
+ google/vim-jsonnet
+ google/vim-maktaba
+ gregsexton/gitv
++guns/vim-clojure-highlight
+ guns/xterm-color-table.vim
+ hashivim/vim-terraform
+ haya14busa/incsearch-easymotion.vim
