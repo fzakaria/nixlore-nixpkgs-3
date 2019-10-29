@@ -1,37 +1,41 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qgis: 3.8.2 -> 3.10.0
-Date: Tue, 29 Oct 2019 09:24:27 +0000
-Message-ID: <72231@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qgis: 3.8.2 -> 3.10.0
+Date: Tue, 29 Oct 2019 09:24:28 +0000
+Message-ID: <72231.patch.c803971bfd13@nixpkgs.nixlore.dev>
+In-Reply-To: <72231@nixpkgs.nixlore.dev>
+References: <72231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72231/commits/c803971bfd13c734ba3839c324f4d1147c45988e
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 See http://changelog.qgis.org/en/qgis/version/3.10/
-
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72231
-base-commit: eabf213cf144b3ce9274411feb3393cdac3b6020
+ pkgs/applications/gis/qgis/unwrapped.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/gis/qgis/unwrapped.nix b/pkgs/applications/gis/qgis/unwrapped.nix
+index bb772db2b6a4..b30d8f0ad750 100644
+--- a/pkgs/applications/gis/qgis/unwrapped.nix
++++ b/pkgs/applications/gis/qgis/unwrapped.nix
+@@ -10,7 +10,7 @@ let
+     [ qscintilla-qt5 gdal jinja2 numpy psycopg2
+       chardet dateutil pyyaml pytz requests urllib3 pygments pyqt5 sip owslib six ];
+ in mkDerivation rec {
+-  version = "3.8.3";
++  version = "3.10.0";
+   pname = "qgis";
+   name = "${pname}-unwrapped-${version}";
+ 
+@@ -18,7 +18,7 @@ in mkDerivation rec {
+     owner = "qgis";
+     repo = "QGIS";
+     rev = "final-${lib.replaceStrings ["."] ["_"] version}";
+-    sha256 = "16axjih48qn8ri3p71d8f7k0y3rd05wghmg1fcbyda871b45b2f8";
++    sha256 = "0qq4dznxxbpj8b4ypkz7dixc0b0v6rmf3c5hs4m3ka3rzck8jsqc";
+   };
+ 
+   passthru = {
