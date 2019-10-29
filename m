@@ -1,35 +1,36 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] commonmark -> org
-Date: Tue, 29 Oct 2019 12:01:12 +0000
-Message-ID: <72244.patch.268b9b46af9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] commonmark -> org
+Date: Tue, 29 Oct 2019 12:01:13 +0000
+Message-ID: <72244.patch.45f9d7b9a4f2@nixpkgs.nixlore.dev>
 In-Reply-To: <72244@nixpkgs.nixlore.dev>
 References: <72244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/268b9b46af9c97f73d6b1a9e8ee023d20ca0af2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/45f9d7b9a4f20a9886550e16c16d3503e5cd189f
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/node-packages/README.md  | 1 -
- pkgs/development/node-packages/README.org | 1 +
- 2 files changed, 1 insertion(+), 1 deletion(-)
- delete mode 100644 pkgs/development/node-packages/README.md
- create mode 100644 pkgs/development/node-packages/README.org
+ pkgs/misc/vim-plugins/readme.md  | 1 -
+ pkgs/misc/vim-plugins/readme.org | 2 ++
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+ delete mode 100644 pkgs/misc/vim-plugins/readme.md
+ create mode 100644 pkgs/misc/vim-plugins/readme.org
 
-diff --git a/pkgs/development/node-packages/README.md b/pkgs/development/node-packages/README.md
+diff --git a/pkgs/misc/vim-plugins/readme.md b/pkgs/misc/vim-plugins/readme.md
 deleted file mode 100644
-index 9760285a915e..000000000000
---- a/pkgs/development/node-packages/README.md
+index 0758a3e95981..000000000000
+--- a/pkgs/misc/vim-plugins/readme.md
 +++ /dev/null
 @@ -1 +0,0 @@
--Moved to [/doc/languages-frameworks/node.section.md](/doc/languages-frameworks/node.section.md)
-diff --git a/pkgs/development/node-packages/README.org b/pkgs/development/node-packages/README.org
+-Instructions for adding Vim plugins to `nixpkgs` can be found [here](/doc/languages-frameworks/vim.section.md).
+diff --git a/pkgs/misc/vim-plugins/readme.org b/pkgs/misc/vim-plugins/readme.org
 new file mode 100644
-index 000000000000..a9fe0569641a
+index 000000000000..9adfccbc9268
 --- /dev/null
-+++ b/pkgs/development/node-packages/README.org
-@@ -0,0 +1 @@
-+Moved to [[/doc/languages-frameworks/node.section.md]]
++++ b/pkgs/misc/vim-plugins/readme.org
+@@ -0,0 +1,2 @@
++Instructions for adding Vim plugins to =nixpkgs= can be found
++[[/doc/languages-frameworks/vim.section.md][here]].
