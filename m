@@ -1,480 +1,139 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] commonmark -> org
-Date: Tue, 29 Oct 2019 12:00:52 +0000
-Message-ID: <72244.patch.3517676b43eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] commonmark -> org
+Date: Tue, 29 Oct 2019 12:00:53 +0000
+Message-ID: <72244.patch.40bf6e7a7f0c@nixpkgs.nixlore.dev>
 In-Reply-To: <72244@nixpkgs.nixlore.dev>
 References: <72244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/3517676b43eb24522ed5c430e9cbb12ef7ce6327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/40bf6e7a7f0c8325d7d3fef8626a0fd0d9060dbd
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/languages-frameworks/ios.section.md  | 219 ----------------------
- doc/languages-frameworks/ios.section.org | 228 +++++++++++++++++++++++
- 2 files changed, 228 insertions(+), 219 deletions(-)
- delete mode 100644 doc/languages-frameworks/ios.section.md
- create mode 100644 doc/languages-frameworks/ios.section.org
+ doc/languages-frameworks/node.section.md  | 51 ---------------------
+ doc/languages-frameworks/node.section.org | 55 +++++++++++++++++++++++
+ 2 files changed, 55 insertions(+), 51 deletions(-)
+ delete mode 100644 doc/languages-frameworks/node.section.md
+ create mode 100644 doc/languages-frameworks/node.section.org
 
-diff --git a/doc/languages-frameworks/ios.section.md b/doc/languages-frameworks/ios.section.md
+diff --git a/doc/languages-frameworks/node.section.md b/doc/languages-frameworks/node.section.md
 deleted file mode 100644
-index 6684b809ffe6..000000000000
---- a/doc/languages-frameworks/ios.section.md
+index 4dc95fc1dd98..000000000000
+--- a/doc/languages-frameworks/node.section.md
 +++ /dev/null
-@@ -1,219 +0,0 @@
-----
--title: iOS
--author: Sander van der Burg
--date: 2018-11-18
-----
--# iOS
+@@ -1,51 +0,0 @@
+-Node.js
+-=======
+-The `pkgs/development/node-packages` folder contains a generated collection of
+-[NPM packages](https://npmjs.com/) that can be installed with the Nix package
+-manager.
 -
--This component is basically a wrapper/workaround that makes it possible to
--expose an Xcode installation as a Nix package by means of symlinking to the
--relevant executables on the host system.
+-As a rule of thumb, the package set should only provide *end user* software
+-packages, such as command-line utilities. Libraries should only be added to the
+-package set if there is a non-NPM package that requires it.
 -
--Since Xcode can't be packaged with Nix, nor we can publish it as a Nix package
--(because of its license) this is basically the only integration strategy
--making it possible to do iOS application builds that integrate with other
--components of the Nix ecosystem
+-When it is desired to use NPM libraries in a development project, use the
+-`node2nix` generator directly on the `package.json` configuration file of the
+-project.
 -
--The primary objective of this project is to use the Nix expression language to
--specify how iOS apps can be built from source code, and to automatically spawn
--iOS simulator instances for testing.
+-The package set also provides support for multiple Node.js versions. The policy
+-is that a new package should be added to the collection for the latest stable LTS
+-release (which is currently 10.x), unless there is an explicit reason to support
+-a different release.
 -
--This component also makes it possible to use [Hydra](http://nixos.org/hydra),
--the Nix-based continuous integration server to regularly build iOS apps and to
--do wireless ad-hoc installations of enterprise IPAs on iOS devices through
--Hydra.
+-If your package uses native addons, you need to examine what kind of native
+-build system it uses. Here are some examples:
 -
--The Xcode build environment implements a number of features.
+-* `node-gyp`
+-* `node-gyp-builder`
+-* `node-pre-gyp`
 -
--Deploying a proxy component wrapper exposing Xcode
----------------------------------------------------
--The first use case is deploying a Nix package that provides symlinks to the Xcode
--installation on the host system. This package can be used as a build input to
--any build function implemented in the Nix expression language that requires
--Xcode.
+-After you have identified the correct system, you need to override your package
+-expression while adding in build system as a build input. For example, `dat`
+-requires `node-gyp-build`, so we override its expression in `default-v10.nix`:
 -
 -```nix
--let
--  pkgs = import <nixpkgs> {};
--
--  xcodeenv = import ./xcodeenv {
--    inherit (pkgs) stdenv;
--  };
--in
--xcodeenv.composeXcodeWrapper {
--  version = "9.2";
--  xcodeBaseDir = "/Applications/Xcode.app";
--}
+-dat = nodePackages.dat.override (oldAttrs: {
+-  buildInputs = oldAttrs.buildInputs ++ [ nodePackages.node-gyp-build ];
+-});
 -```
 -
--By deploying the above expression with `nix-build` and inspecting its content
--you will notice that several Xcode-related executables are exposed as a Nix
--package:
+-To add a package from NPM to nixpkgs:
 -
--```bash
--$ ls result/bin
--lrwxr-xr-x  1 sander  staff  94  1 jan  1970 Simulator -> /Applications/Xcode.app/Contents/Developer/Applications/Simulator.app/Contents/MacOS/Simulator
--lrwxr-xr-x  1 sander  staff  17  1 jan  1970 codesign -> /usr/bin/codesign
--lrwxr-xr-x  1 sander  staff  17  1 jan  1970 security -> /usr/bin/security
--lrwxr-xr-x  1 sander  staff  21  1 jan  1970 xcode-select -> /usr/bin/xcode-select
--lrwxr-xr-x  1 sander  staff  61  1 jan  1970 xcodebuild -> /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild
--lrwxr-xr-x  1 sander  staff  14  1 jan  1970 xcrun -> /usr/bin/xcrun
--```
+- 1. Modify `pkgs/development/node-packages/node-packages-v10.json` to add, update
+-    or remove package entries. (Or `pkgs/development/node-packages/node-packages-v8.json`
+-    for packages depending on Node.js 8.x)
+- 2. Run the script: `(cd pkgs/development/node-packages && ./generate.sh)`.
+- 3. Build your new package to test your changes:
+-    `cd /path/to/nixpkgs && nix-build -A nodePackages.<new-or-updated-package>`.
+-    To build against a specific Node.js version (e.g. 10.x):
+-    `nix-build -A nodePackages_10_x.<new-or-updated-package>`
+- 4. Add and commit all modified and generated files.
 -
--Building an iOS application
-----------------------------
--We can build an iOS app executable for the simulator, or an IPA/xcarchive file
--for release purposes, e.g. ad-hoc, enterprise or store installations, by
--executing the `xcodeenv.buildApp {}` function:
--
--```nix
--let
--  pkgs = import <nixpkgs> {};
--
--  xcodeenv = import ./xcodeenv {
--    inherit (pkgs) stdenv;
--  };
--in
--xcodeenv.buildApp {
--  name = "MyApp";
--  src = ./myappsources;
--  sdkVersion = "11.2";
--
--  target = null; # Corresponds to the name of the app by default
--  configuration = null; # Release for release builds, Debug for debug builds
--  scheme = null; # -scheme will correspond to the app name by default
--  sdk = null; # null will set it to 'iphonesimulator` for simulator builds or `iphoneos` to real builds
--  xcodeFlags = "";
--
--  release = true;
--  certificateFile = ./mycertificate.p12;
--  certificatePassword = "secret";
--  provisioningProfile = ./myprovisioning.profile;
--  signMethod = "ad-hoc"; # 'enterprise' or 'store'
--  generateIPA = true;
--  generateXCArchive = false;
--
--  enableWirelessDistribution = true;
--  installURL = "/installipa.php";
--  bundleId = "mycompany.myapp";
--  appVersion = "1.0";
--
--  # Supports all xcodewrapper parameters as well
--  xcodeBaseDir = "/Applications/Xcode.app";
--}
--```
--
--The above function takes a variety of parameters:
--* The `name` and `src` parameters are mandatory and specify the name of the app
--  and the location where the source code resides
--* `sdkVersion` specifies which version of the iOS SDK to use.
--
--It also possile to adjust the `xcodebuild` parameters. This is only needed in
--rare circumstances. In most cases the default values should suffice:
--
--* Specifies which `xcodebuild` target to build. By default it takes the target
--  that has the same name as the app.
--* The `configuration` parameter can be overridden if desired. By default, it
--  will do a debug build for the simulator and a release build for real devices.
--* The `scheme` parameter specifies which `-scheme` parameter to propagate to
--  `xcodebuild`. By default, it corresponds to the app name.
--* The `sdk` parameter specifies which SDK to use. By default, it picks
--  `iphonesimulator` for simulator builds and `iphoneos` for release builds.
--* The `xcodeFlags` parameter specifies arbitrary command line parameters that
--  should be propagated to `xcodebuild`.
--
--By default, builds are carried out for the iOS simulator. To do release builds
--(builds for real iOS devices), you must set the `release` parameter to `true`.
--In addition, you need to set the following parameters:
--
--* `certificateFile` refers to a P12 certificate file.
--* `certificatePassword` specifies the password of the P12 certificate.
--* `provisioningProfile` refers to the provision profile needed to sign the app
--* `signMethod` should refer to `ad-hoc` for signing the app with an ad-hoc
--  certificate, `enterprise` for enterprise certificates and `app-store` for App
--  store certificates.
--* `generateIPA` specifies that we want to produce an IPA file (this is probably
--  what you want)
--* `generateXCArchive` specifies thet we want to produce an xcarchive file.
--
--When building IPA files on Hydra and when it is desired to allow iOS devices to
--install IPAs by browsing to the Hydra build products page, you can enable the
--`enableWirelessDistribution` parameter.
--
--When enabled, you need to configure the following options:
--
--* The `installURL` parameter refers to the URL of a PHP script that composes the
--  `itms-services://` URL allowing iOS devices to install the IPA file.
--* `bundleId` refers to the bundle ID value of the app
--* `appVersion` refers to the app's version number
--
--To use wireless adhoc distributions, you must also install the corresponding
--PHP script on a web server (see section: 'Installing the PHP script for wireless
--ad hoc installations from Hydra' for more information).
--
--In addition to the build parameters, you can also specify any parameters that
--the `xcodeenv.composeXcodeWrapper {}` function takes. For example, the
--`xcodeBaseDir` parameter can be overridden to refer to a different Xcode
--version.
--
--Spawning simulator instances
------------------------------
--In addition to building iOS apps, we can also automatically spawn simulator
--instances:
--
--```nix
--let
--  pkgs = import <nixpkgs> {};
--
--  xcodeenv = import ./xcodeenv {
--    inherit (pkgs) stdenv;
--  };
--in
--xcode.simulateApp {
--  name = "simulate";
--
--  # Supports all xcodewrapper parameters as well
--  xcodeBaseDir = "/Applications/Xcode.app";
--}
--```
--
--The above expression produces a script that starts the simulator from the
--provided Xcode installation. The script can be started as follows:
--
--```bash
--./result/bin/run-test-simulator
--```
--
--By default, the script will show an overview of UDID for all available simulator
--instances and asks you to pick one. You can also provide a UDID as a
--command-line parameter to launch an instance automatically:
--
--```bash
--./result/bin/run-test-simulator 5C93129D-CF39-4B1A-955F-15180C3BD4B8
--```
--
--You can also extend the simulator script to automatically deploy and launch an
--app in the requested simulator instance:
--
--```nix
--let
--  pkgs = import <nixpkgs> {};
--
--  xcodeenv = import ./xcodeenv {
--    inherit (pkgs) stdenv;
--  };
--in
--xcode.simulateApp {
--  name = "simulate";
--  bundleId = "mycompany.myapp";
--  app = xcode.buildApp {
--    # ...
--  };
--
--  # Supports all xcodewrapper parameters as well
--  xcodeBaseDir = "/Applications/Xcode.app";
--}
--```
--
--By providing the result of an `xcode.buildApp {}` function and configuring the
--app bundle id, the app gets deployed automatically and started.
-diff --git a/doc/languages-frameworks/ios.section.org b/doc/languages-frameworks/ios.section.org
+-For more information about the generation process, consult the
+-[README.md](https://github.com/svanderburg/node2nix) file of the `node2nix`
+-tool.
+diff --git a/doc/languages-frameworks/node.section.org b/doc/languages-frameworks/node.section.org
 new file mode 100644
-index 000000000000..f46e446d1bc2
+index 000000000000..c12b565d3496
 --- /dev/null
-+++ b/doc/languages-frameworks/ios.section.org
-@@ -0,0 +1,228 @@
-+--------------
++++ b/doc/languages-frameworks/node.section.org
+@@ -0,0 +1,55 @@
++* Node.js
 +
-+** title: iOS author: Sander van der Burg date: 2018-11-18
++The =pkgs/development/node-packages= folder contains a generated
++collection of [[https://npmjs.com/][NPM packages]] that can be installed
++with the Nix package manager.
 +
-+* iOS
++As a rule of thumb, the package set should only provide /end user/
++software packages, such as command-line utilities. Libraries should only
++be added to the package set if there is a non-NPM package that requires
++it.
 +
-+This component is basically a wrapper/workaround that makes it possible
-+to expose an Xcode installation as a Nix package by means of symlinking
-+to the relevant executables on the host system.
++When it is desired to use NPM libraries in a development project, use
++the =node2nix= generator directly on the =package.json= configuration
++file of the project.
 +
-+Since Xcode can't be packaged with Nix, nor we can publish it as a Nix
-+package (because of its license) this is basically the only integration
-+strategy making it possible to do iOS application builds that integrate
-+with other components of the Nix ecosystem
++The package set also provides support for multiple Node.js versions. The
++policy is that a new package should be added to the collection for the
++latest stable LTS release (which is currently 10.x), unless there is an
++explicit reason to support a different release.
 +
-+The primary objective of this project is to use the Nix expression
-+language to specify how iOS apps can be built from source code, and to
-+automatically spawn iOS simulator instances for testing.
++If your package uses native addons, you need to examine what kind of
++native build system it uses. Here are some examples:
 +
-+This component also makes it possible to use
-+[[http://nixos.org/hydra][Hydra]], the Nix-based continuous integration
-+server to regularly build iOS apps and to do wireless ad-hoc
-+installations of enterprise IPAs on iOS devices through Hydra.
++- =node-gyp=
++- =node-gyp-builder=
++- =node-pre-gyp=
 +
-+The Xcode build environment implements a number of features.
-+
-+** Deploying a proxy component wrapper exposing Xcode
-+
-+The first use case is deploying a Nix package that provides symlinks to
-+the Xcode installation on the host system. This package can be used as a
-+build input to any build function implemented in the Nix expression
-+language that requires Xcode.
-+
-+#+BEGIN_EXAMPLE
-+  let
-+    pkgs = import <nixpkgs> {};
-+
-+    xcodeenv = import ./xcodeenv {
-+      inherit (pkgs) stdenv;
-+    };
-+  in
-+  xcodeenv.composeXcodeWrapper {
-+    version = "9.2";
-+    xcodeBaseDir = "/Applications/Xcode.app";
-+  }
-+#+END_EXAMPLE
-+
-+By deploying the above expression with =nix-build= and inspecting its
-+content you will notice that several Xcode-related executables are
-+exposed as a Nix package:
-+
-+#+BEGIN_SRC sh
-+  $ ls result/bin
-+  lrwxr-xr-x  1 sander  staff  94  1 jan  1970 Simulator -> /Applications/Xcode.app/Contents/Developer/Applications/Simulator.app/Contents/MacOS/Simulator
-+  lrwxr-xr-x  1 sander  staff  17  1 jan  1970 codesign -> /usr/bin/codesign
-+  lrwxr-xr-x  1 sander  staff  17  1 jan  1970 security -> /usr/bin/security
-+  lrwxr-xr-x  1 sander  staff  21  1 jan  1970 xcode-select -> /usr/bin/xcode-select
-+  lrwxr-xr-x  1 sander  staff  61  1 jan  1970 xcodebuild -> /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild
-+  lrwxr-xr-x  1 sander  staff  14  1 jan  1970 xcrun -> /usr/bin/xcrun
-+#+END_SRC
-+
-+** Building an iOS application
-+
-+We can build an iOS app executable for the simulator, or an
-+IPA/xcarchive file for release purposes, e.g. ad-hoc, enterprise or
-+store installations, by executing the =xcodeenv.buildApp {}= function:
++After you have identified the correct system, you need to override your
++package expression while adding in build system as a build input. For
++example, =dat= requires =node-gyp-build=, so we override its expression
++in =default-v10.nix=:
 +
 +#+BEGIN_EXAMPLE
-+  let
-+    pkgs = import <nixpkgs> {};
-+
-+    xcodeenv = import ./xcodeenv {
-+      inherit (pkgs) stdenv;
-+    };
-+  in
-+  xcodeenv.buildApp {
-+    name = "MyApp";
-+    src = ./myappsources;
-+    sdkVersion = "11.2";
-+
-+    target = null; # Corresponds to the name of the app by default
-+    configuration = null; # Release for release builds, Debug for debug builds
-+    scheme = null; # -scheme will correspond to the app name by default
-+    sdk = null; # null will set it to 'iphonesimulator` for simulator builds or `iphoneos` to real builds
-+    xcodeFlags = "";
-+
-+    release = true;
-+    certificateFile = ./mycertificate.p12;
-+    certificatePassword = "secret";
-+    provisioningProfile = ./myprovisioning.profile;
-+    signMethod = "ad-hoc"; # 'enterprise' or 'store'
-+    generateIPA = true;
-+    generateXCArchive = false;
-+
-+    enableWirelessDistribution = true;
-+    installURL = "/installipa.php";
-+    bundleId = "mycompany.myapp";
-+    appVersion = "1.0";
-+
-+    # Supports all xcodewrapper parameters as well
-+    xcodeBaseDir = "/Applications/Xcode.app";
-+  }
++  dat = nodePackages.dat.override (oldAttrs: {
++    buildInputs = oldAttrs.buildInputs ++ [ nodePackages.node-gyp-build ];
++  });
 +#+END_EXAMPLE
 +
-+The above function takes a variety of parameters:
++To add a package from NPM to nixpkgs:
 +
-+- The =name= and =src= parameters are mandatory and specify the name of
-+  the app and the location where the source code resides
-+- =sdkVersion= specifies which version of the iOS SDK to use.
++1. Modify =pkgs/development/node-packages/node-packages-v10.json= to
++   add, update or remove package entries. (Or
++   =pkgs/development/node-packages/node-packages-v8.json= for packages
++   depending on Node.js 8.x)
++2. Run the script:
++   =(cd pkgs/development/node-packages && ./generate.sh)=.
++3. Build your new package to test your changes:
++   =cd /path/to/nixpkgs && nix-build -A nodePackages.<new-or-updated-package>=.
++   To build against a specific Node.js version (e.g. 10.x):
++   =nix-build -A nodePackages_10_x.<new-or-updated-package>=
++4. Add and commit all modified and generated files.
 +
-+It also possile to adjust the =xcodebuild= parameters. This is only
-+needed in rare circumstances. In most cases the default values should
-+suffice:
-+
-+- Specifies which =xcodebuild= target to build. By default it takes the
-+  target that has the same name as the app.
-+- The =configuration= parameter can be overridden if desired. By
-+  default, it will do a debug build for the simulator and a release
-+  build for real devices.
-+- The =scheme= parameter specifies which =-scheme= parameter to
-+  propagate to =xcodebuild=. By default, it corresponds to the app name.
-+- The =sdk= parameter specifies which SDK to use. By default, it picks
-+  =iphonesimulator= for simulator builds and =iphoneos= for release
-+  builds.
-+- The =xcodeFlags= parameter specifies arbitrary command line parameters
-+  that should be propagated to =xcodebuild=.
-+
-+By default, builds are carried out for the iOS simulator. To do release
-+builds (builds for real iOS devices), you must set the =release=
-+parameter to =true=. In addition, you need to set the following
-+parameters:
-+
-+- =certificateFile= refers to a P12 certificate file.
-+- =certificatePassword= specifies the password of the P12 certificate.
-+- =provisioningProfile= refers to the provision profile needed to sign
-+  the app
-+- =signMethod= should refer to =ad-hoc= for signing the app with an
-+  ad-hoc certificate, =enterprise= for enterprise certificates and
-+  =app-store= for App store certificates.
-+- =generateIPA= specifies that we want to produce an IPA file (this is
-+  probably what you want)
-+- =generateXCArchive= specifies thet we want to produce an xcarchive
-+  file.
-+
-+When building IPA files on Hydra and when it is desired to allow iOS
-+devices to install IPAs by browsing to the Hydra build products page,
-+you can enable the =enableWirelessDistribution= parameter.
-+
-+When enabled, you need to configure the following options:
-+
-+- The =installURL= parameter refers to the URL of a PHP script that
-+  composes the =itms-services://= URL allowing iOS devices to install
-+  the IPA file.
-+- =bundleId= refers to the bundle ID value of the app
-+- =appVersion= refers to the app's version number
-+
-+To use wireless adhoc distributions, you must also install the
-+corresponding PHP script on a web server (see section: 'Installing the
-+PHP script for wireless ad hoc installations from Hydra' for more
-+information).
-+
-+In addition to the build parameters, you can also specify any parameters
-+that the =xcodeenv.composeXcodeWrapper {}= function takes. For example,
-+the =xcodeBaseDir= parameter can be overridden to refer to a different
-+Xcode version.
-+
-+** Spawning simulator instances
-+
-+In addition to building iOS apps, we can also automatically spawn
-+simulator instances:
-+
-+#+BEGIN_EXAMPLE
-+  let
-+    pkgs = import <nixpkgs> {};
-+
-+    xcodeenv = import ./xcodeenv {
-+      inherit (pkgs) stdenv;
-+    };
-+  in
-+  xcode.simulateApp {
-+    name = "simulate";
-+
-+    # Supports all xcodewrapper parameters as well
-+    xcodeBaseDir = "/Applications/Xcode.app";
-+  }
-+#+END_EXAMPLE
-+
-+The above expression produces a script that starts the simulator from
-+the provided Xcode installation. The script can be started as follows:
-+
-+#+BEGIN_SRC sh
-+  ./result/bin/run-test-simulator
-+#+END_SRC
-+
-+By default, the script will show an overview of UDID for all available
-+simulator instances and asks you to pick one. You can also provide a
-+UDID as a command-line parameter to launch an instance automatically:
-+
-+#+BEGIN_SRC sh
-+  ./result/bin/run-test-simulator 5C93129D-CF39-4B1A-955F-15180C3BD4B8
-+#+END_SRC
-+
-+You can also extend the simulator script to automatically deploy and
-+launch an app in the requested simulator instance:
-+
-+#+BEGIN_EXAMPLE
-+  let
-+    pkgs = import <nixpkgs> {};
-+
-+    xcodeenv = import ./xcodeenv {
-+      inherit (pkgs) stdenv;
-+    };
-+  in
-+  xcode.simulateApp {
-+    name = "simulate";
-+    bundleId = "mycompany.myapp";
-+    app = xcode.buildApp {
-+      # ...
-+    };
-+
-+    # Supports all xcodewrapper parameters as well
-+    xcodeBaseDir = "/Applications/Xcode.app";
-+  }
-+#+END_EXAMPLE
-+
-+By providing the result of an =xcode.buildApp {}= function and
-+configuring the app bundle id, the app gets deployed automatically and
-+started.
++For more information about the generation process, consult the
++[[https://github.com/svanderburg/node2nix][README.md]] file of the
++=node2nix= tool.
