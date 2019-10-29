@@ -1,31 +1,41 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] python3Packages.pytorch: fix build
-Date: Tue, 29 Oct 2019 15:01:22 +0000
-Message-ID: <72257.patch.e27095992f95@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] pythonPackages.opt-einsum: fix build
+Date: Tue, 29 Oct 2019 15:01:23 +0000
+Message-ID: <72257.patch.925402e33f8f@nixpkgs.nixlore.dev>
 In-Reply-To: <72257@nixpkgs.nixlore.dev>
 References: <72257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72257/commits/e27095992f95b8c67cd34e742ba8ff77ad0c0033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72257/commits/925402e33f8f050048bcb6cd71370a6f5c4f6066
 X-GitHub-Login: ezemtsov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 02648a6cc1816b7f0156a5a2b9dcee2c0fbd37cc)
+(cherry picked from commit 65247333822a9b0ea6e92aabad81ad0b1bef3368)
 ---
- pkgs/development/python-modules/pytorch/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/opt-einsum/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytorch/default.nix b/pkgs/development/python-modules/pytorch/default.nix
-index f14200b3542b..17bf6f5cdab7 100644
---- a/pkgs/development/python-modules/pytorch/default.nix
-+++ b/pkgs/development/python-modules/pytorch/default.nix
-@@ -44,6 +44,7 @@ in buildPythonPackage rec {
-       })
-     ];
+diff --git a/pkgs/development/python-modules/opt-einsum/default.nix b/pkgs/development/python-modules/opt-einsum/default.nix
+index c28105d4e492..11da1ba1ea57 100644
+--- a/pkgs/development/python-modules/opt-einsum/default.nix
++++ b/pkgs/development/python-modules/opt-einsum/default.nix
+@@ -1,4 +1,5 @@
+-{ buildPythonPackage, fetchPypi, lib, numpy, pytest, pytestpep8, pytestcov }:
++{ buildPythonPackage, fetchPypi, lib, numpy, pytest_4 }:
++
+ buildPythonPackage rec {
+   version = "2.3.2";
+   pname = "opt_einsum";
+@@ -9,9 +10,7 @@ buildPythonPackage rec {
+   };
  
-+  dontUseCmakeConfigure = true;
-   preConfigure = lib.optionalString cudaSupport ''
-     export CC=${cudatoolkit.cc}/bin/gcc CXX=${cudatoolkit.cc}/bin/g++
-   '' + lib.optionalString (cudaSupport && cudnn != null) ''
+   checkInputs = [
+-    pytest
+-    pytestpep8
+-    pytestcov
++    pytest_4
+   ];
+ 
+   checkPhase = ''
