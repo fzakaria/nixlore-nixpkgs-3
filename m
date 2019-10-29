@@ -1,298 +1,354 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] docbook -> org
-Date: Tue, 29 Oct 2019 12:02:22 +0000
-Message-ID: <72244.patch.38241a6da389@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] docbook -> org
+Date: Tue, 29 Oct 2019 12:02:23 +0000
+Message-ID: <72244.patch.ea18626a8e4e@nixpkgs.nixlore.dev>
 In-Reply-To: <72244@nixpkgs.nixlore.dev>
 References: <72244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/38241a6da389b627cf830625c67982a02e619073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/ea18626a8e4e882a1ab8523f5d3f76d184efd8fd
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/using/overlays.org | 125 ++++++++++++++++++++++++++++++++++++
- doc/using/overlays.xml | 140 -----------------------------------------
- 2 files changed, 125 insertions(+), 140 deletions(-)
- create mode 100644 doc/using/overlays.org
- delete mode 100644 doc/using/overlays.xml
+ doc/using/overrides.org | 176 ++++++++++++++++++++++++++++++++++++++++
+ doc/using/overrides.xml | 145 ---------------------------------
+ 2 files changed, 176 insertions(+), 145 deletions(-)
+ create mode 100644 doc/using/overrides.org
+ delete mode 100644 doc/using/overrides.xml
 
-diff --git a/doc/using/overlays.org b/doc/using/overlays.org
+diff --git a/doc/using/overrides.org b/doc/using/overrides.org
 new file mode 100644
-index 000000000000..d7a80dbb1f9c
+index 000000000000..80c0846d88ac
 --- /dev/null
-+++ b/doc/using/overlays.org
-@@ -0,0 +1,125 @@
-+* Overlays
++++ b/doc/using/overrides.org
+@@ -0,0 +1,176 @@
++* Overriding
 +  :PROPERTIES:
-+  :CUSTOM_ID: chap-overlays
++  :CUSTOM_ID: chap-overrides
 +  :END:
 +
-+This chapter describes how to extend and change Nixpkgs using overlays.
-+Overlays are used to add layers in the fixed-point used by Nixpkgs to
-+compose the set of all packages.
++Sometimes one wants to override parts of =nixpkgs=, e.g. derivation
++attributes, the results of derivations.
 +
-+Nixpkgs can be configured with a list of overlays, which are applied in
-+order. This means that the order of the overlays can be significant if
-+multiple layers override the same package.
++These functions are used to make changes to packages, returning only
++single packages. [[#chap-overlays][Overlays]], on the other hand, can be
++used to combine the overridden packages across the entire package set of
++Nixpkgs.
 +
-+* Installing overlays
++* <pkg>.override
 +  :PROPERTIES:
-+  :CUSTOM_ID: sec-overlays-install
++  :CUSTOM_ID: sec-pkg-override
 +  :END:
 +
-+The list of overlays can be set either explicitly in a Nix expression,
-+or through =<nixpkgs-overlays>= or user configuration files.
++The function =override= is usually available for all the derivations in
++the nixpkgs expression (=pkgs=).
 +
-+** Set overlays in NixOS or Nix expressions
-+   :PROPERTIES:
-+   :CUSTOM_ID: sec-overlays-argument
-+   :END:
++It is used to override the arguments passed to a function.
 +
-+On a NixOS system the value of the =nixpkgs.overlays= option, if
-+present, is passed to the system Nixpkgs directly as an argument. Note
-+that this does not affect the overlays for non-NixOS operations (e.g.
-+=nix-env=), which are [[#sec-overlays-lookup][looked]] up independently.
-+
-+The list of overlays can be passed explicitly when importing nixpkgs,
-+for example =import <nixpkgs> { overlays = [ overlay1 overlay2 ]; }=.
-+
-+Further overlays can be added by calling the =pkgs.extend= or
-+=pkgs.appendOverlays=, although it is often preferable to avoid these
-+functions, because they recompute the Nixpkgs fixpoint, which is
-+somewhat expensive to do.
-+
-+** Install overlays via configuration lookup
-+   :PROPERTIES:
-+   :CUSTOM_ID: sec-overlays-lookup
-+   :END:
-+
-+The list of overlays is determined as follows.
-+
-+1. First, if an [[#sec-overlays-argument][=overlays= argument]] to the
-+   Nixpkgs function itself is given, then that is used and no path
-+   lookup will be performed.
-+
-+2. Otherwise, if the Nix path entry =<nixpkgs-overlays>= exists, we look
-+   for overlays at that path, as described below.
-+
-+   See the section on =NIX_PATH= in the Nix manual for more details on
-+   how to set a value for =<nixpkgs-overlays>.=
-+
-+3. If one of =~/.config/nixpkgs/overlays.nix= and
-+   =~/.config/nixpkgs/overlays/= exists, then we look for overlays at
-+   that path, as described below. It is an error if both exist.
-+
-+If we are looking for overlays at a path, then there are two cases:
-+
-+- If the path is a file, then the file is imported as a Nix expression
-+  and used as the list of overlays.
-+
-+- If the path is a directory, then we take the content of the directory,
-+  order it lexicographically, and attempt to interpret each as an
-+  overlay by:
-+
-+  - Importing the file, if it is a =.nix= file.
-+
-+  - Importing a top-level =default.nix= file, if it is a directory.
-+
-+Because overlays that are set in NixOS configuration do not affect
-+non-NixOS operations such as =nix-env=, the =overlays.nix= option
-+provides a convenient way to use the same overlays for a NixOS system
-+configuration and user configuration: the same file can be used as
-+=overlays.nix= and imported as the value of =nixpkgs.overlays=.
-+
-+* Defining overlays
-+  :PROPERTIES:
-+  :CUSTOM_ID: sec-overlays-definition
-+  :END:
-+
-+Overlays are Nix functions which accept two arguments, conventionally
-+called =self= and =super=, and return a set of packages. For example,
-+the following is a valid overlay.
++Example usages:
 +
 +#+BEGIN_EXAMPLE
-+  self: super:
-+
-+  {
-+    boost = super.boost.override {
-+      python = self.python3;
-+    };
-+    rr = super.callPackage ./pkgs/rr {
-+      stdenv = self.stdenv_32bit;
-+    };
-+  }
++  pkgs.foo.override { arg1 = val1; arg2 = val2; ... }
 +#+END_EXAMPLE
 +
-+The first argument (=self=) corresponds to the final package set. You
-+should use this set for the dependencies of all packages specified in
-+your overlay. For example, all the dependencies of =rr= in the example
-+above come from =self=, as well as the overridden dependencies used in
-+the =boost= override.
++#+BEGIN_EXAMPLE
++  import pkgs.path { overlays = [ (self: super: {
++    foo = super.foo.override { barSupport = true ; };
++    })]};
++#+END_EXAMPLE
 +
-+The second argument (=super=) corresponds to the result of the
-+evaluation of the previous stages of Nixpkgs. It does not contain any of
-+the packages added by the current overlay, nor any of the following
-+overlays. This set should be used either to refer to packages you wish
-+to override, or to access functions defined in Nixpkgs. For example, the
-+original recipe of =boost= in the above example, comes from =super=, as
-+well as the =callPackage= function.
++#+BEGIN_EXAMPLE
++  mypkg = pkgs.callPackage ./mypkg.nix {
++    mydep = pkgs.mydep.override { ... };
++    }
++#+END_EXAMPLE
 +
-+The value returned by this function should be a set similar to
-+=pkgs/top-level/all-packages.nix=, containing overridden and/or new
-+packages.
++In the first example, =pkgs.foo= is the result of a function call with
++some default arguments, usually a derivation. Using =pkgs.foo.override=
++will call the same function with the given new arguments.
 +
-+Overlays are similar to other methods for customizing Nixpkgs, in
-+particular the =packageOverrides= attribute described in
-+[[#sec-modify-via-packageOverrides][???]]. Indeed, =packageOverrides=
-+acts as an overlay with only the =super= argument. It is therefore
-+appropriate for basic use, but overlays are more powerful and easier to
-+distribute.
-diff --git a/doc/using/overlays.xml b/doc/using/overlays.xml
++* <pkg>.overrideAttrs
++  :PROPERTIES:
++  :CUSTOM_ID: sec-pkg-overrideAttrs
++  :END:
++
++The function =overrideAttrs= allows overriding the attribute set passed
++to a =stdenv.mkDerivation= call, producing a new derivation based on the
++original one. This function is available on all derivations produced by
++the =stdenv.mkDerivation= function, which is most packages in the
++nixpkgs expression =pkgs=.
++
++Example usage:
++
++#+BEGIN_EXAMPLE
++  helloWithDebug = pkgs.hello.overrideAttrs (oldAttrs: rec {
++    separateDebugInfo = true;
++  });
++#+END_EXAMPLE
++
++In the above example, the =separateDebugInfo= attribute is overridden to
++be true, thus building debug info for =helloWithDebug=, while all other
++attributes will be retained from the original =hello= package.
++
++The argument =oldAttrs= is conventionally used to refer to the attr set
++originally passed to =stdenv.mkDerivation=.
++
++#+BEGIN_QUOTE
++  *Note*
++
++  Note that =separateDebugInfo= is processed only by the
++  =stdenv.mkDerivation= function, not the generated, raw Nix derivation.
++  Thus, using =overrideDerivation= will not work in this case, as it
++  overrides only the attributes of the final derivation. It is for this
++  reason that =overrideAttrs= should be preferred in (almost) all cases
++  to =overrideDerivation=, i.e. to allow using =stdenv.mkDerivation= to
++  process input arguments, as well as the fact that it is easier to use
++  (you can use the same attribute names you see in your Nix code,
++  instead of the ones generated (e.g. =buildInputs= vs
++  =nativeBuildInputs=), and it involves less typing).
++#+END_QUOTE
++
++* <pkg>.overrideDerivation
++  :PROPERTIES:
++  :CUSTOM_ID: sec-pkg-overrideDerivation
++  :END:
++
++#+BEGIN_QUOTE
++  *Warning*
++
++  You should prefer =overrideAttrs= in almost all cases, see its
++  documentation for the reasons why. =overrideDerivation= is not
++  deprecated and will continue to work, but is less nice to use and does
++  not have as many abilities as =overrideAttrs=.
++#+END_QUOTE
++
++#+BEGIN_QUOTE
++  *Warning*
++
++  Do not use this function in Nixpkgs as it evaluates a Derivation
++  before modifying it, which breaks package abstraction and removes
++  error-checking of function arguments. In addition, this
++  evaluation-per-function application incurs a performance penalty,
++  which can become a problem if many overrides are used. It is only
++  intended for ad-hoc customisation, such as in
++  =~/.config/nixpkgs/config.nix=.
++#+END_QUOTE
++
++The function =overrideDerivation= creates a new derivation based on an
++existing one by overriding the original's attributes with the attribute
++set produced by the specified function. This function is available on
++all derivations defined using the =makeOverridable= function. Most
++standard derivation-producing functions, such as =stdenv.mkDerivation=,
++are defined using this function, which means most packages in the
++nixpkgs expression, =pkgs=, have this function.
++
++Example usage:
++
++#+BEGIN_EXAMPLE
++  mySed = pkgs.gnused.overrideDerivation (oldAttrs: {
++    name = "sed-4.2.2-pre";
++    src = fetchurl {
++      url = ftp://alpha.gnu.org/gnu/sed/sed-4.2.2-pre.tar.bz2;
++      sha256 = "11nq06d131y4wmf3drm0yk502d2xc6n5qy82cg88rb9nqd2lj41k";
++    };
++    patches = [];
++  });
++#+END_EXAMPLE
++
++In the above example, the =name=, =src=, and =patches= of the derivation
++will be overridden, while all other attributes will be retained from the
++original derivation.
++
++The argument =oldAttrs= is used to refer to the attribute set of the
++original derivation.
++
++#+BEGIN_QUOTE
++  *Note*
++
++  A package's attributes are evaluated *before* being modified by the
++  =overrideDerivation= function. For example, the =name= attribute
++  reference in =url = "mirror://gnu/hello/${name}.tar.gz";= is filled-in
++  *before* the =overrideDerivation= function modifies the attribute set.
++  This means that overriding the =name= attribute, in this example,
++  *will not* change the value of the =url= attribute. Instead, we need
++  to override both the =name= *and* =url= attributes.
++#+END_QUOTE
++
++* lib.makeOverridable
++  :PROPERTIES:
++  :CUSTOM_ID: sec-lib-makeOverridable
++  :END:
++
++The function =lib.makeOverridable= is used to make the result of a
++function easily customizable. This utility only makes sense for
++functions that accept an argument set and return an attribute set.
++
++Example usage:
++
++#+BEGIN_EXAMPLE
++  f = { a, b }: { result = a+b; };
++  c = lib.makeOverridable f { a = 1; b = 2; };
++#+END_EXAMPLE
++
++The variable =c= is the value of the =f= function applied with some
++default arguments. Hence the value of =c.result= is =3=, in this
++example.
++
++The variable =c= however also has some additional functions, like
++[[#sec-pkg-override][c.override]] which can be used to override the
++default arguments. In this example the value of
++=(c.override { a = 4; }).result= is 6.
+diff --git a/doc/using/overrides.xml b/doc/using/overrides.xml
 deleted file mode 100644
-index 26a888368abf..000000000000
---- a/doc/using/overlays.xml
+index c9d36ddb2d7b..000000000000
+--- a/doc/using/overrides.xml
 +++ /dev/null
-@@ -1,140 +0,0 @@
+@@ -1,145 +0,0 @@
 -<chapter xmlns="http://docbook.org/ns/docbook"
 -         xmlns:xlink="http://www.w3.org/1999/xlink"
--         xml:id="chap-overlays">
-- <title>Overlays</title>
+-         xmlns:xi="http://www.w3.org/2001/XInclude"
+-         xml:id="chap-overrides">
+- <title>Overriding</title>
 - <para>
--  This chapter describes how to extend and change Nixpkgs using overlays. Overlays are used to add layers in the fixed-point used by Nixpkgs to compose the set of all packages.
+-  Sometimes one wants to override parts of <literal>nixpkgs</literal>, e.g. derivation attributes, the results of derivations.
 - </para>
 - <para>
--  Nixpkgs can be configured with a list of overlays, which are applied in order. This means that the order of the overlays can be significant if multiple layers override the same package.
+-  These functions are used to make changes to packages, returning only single packages. <link xlink:href="#chap-overlays">Overlays</link>, on the other hand, can be used to combine the overridden packages across the entire package set of Nixpkgs.
 - </para>
--<!--============================================================-->
-- <section xml:id="sec-overlays-install">
--  <title>Installing overlays</title>
+- <section xml:id="sec-pkg-override">
+-  <title>&lt;pkg&gt;.override</title>
 -
 -  <para>
--   The list of overlays can be set either explicitly in a Nix expression, or through <literal>&lt;nixpkgs-overlays></literal> or user configuration files.
+-   The function <varname>override</varname> is usually available for all the derivations in the nixpkgs expression (<varname>pkgs</varname>).
 -  </para>
--
--  <section xml:id="sec-overlays-argument">
--   <title>Set overlays in NixOS or Nix expressions</title>
--
--   <para>
--    On a NixOS system the value of the <literal>nixpkgs.overlays</literal> option, if present, is passed to the system Nixpkgs directly as an argument. Note that this does not affect the overlays for non-NixOS operations (e.g. <literal>nix-env</literal>), which are <link xlink:href="#sec-overlays-lookup">looked</link> up independently.
--   </para>
--
--   <para>
--    The list of overlays can be passed explicitly when importing nixpkgs, for example <literal>import &lt;nixpkgs> { overlays = [ overlay1 overlay2 ]; }</literal>.
--   </para>
--
--   <para>
--    Further overlays can be added by calling the <literal>pkgs.extend</literal> or <literal>pkgs.appendOverlays</literal>, although it is often preferable to avoid these functions, because they recompute the Nixpkgs fixpoint, which is somewhat expensive to do.
--   </para>
--  </section>
--
--  <section xml:id="sec-overlays-lookup">
--   <title>Install overlays via configuration lookup</title>
--
--   <para>
--    The list of overlays is determined as follows.
--   </para>
--
--   <para>
--    <orderedlist>
--     <listitem>
--      <para>
--       First, if an <link xlink:href="#sec-overlays-argument"><varname>overlays</varname> argument</link> to the Nixpkgs function itself is given, then that is used and no path lookup will be performed.
--      </para>
--     </listitem>
--     <listitem>
--      <para>
--       Otherwise, if the Nix path entry <literal>&lt;nixpkgs-overlays></literal> exists, we look for overlays at that path, as described below.
--      </para>
--      <para>
--       See the section on <literal>NIX_PATH</literal> in the Nix manual for more details on how to set a value for <literal>&lt;nixpkgs-overlays>.</literal>
--      </para>
--     </listitem>
--     <listitem>
--      <para>
--       If one of <filename>~/.config/nixpkgs/overlays.nix</filename> and <filename>~/.config/nixpkgs/overlays/</filename> exists, then we look for overlays at that path, as described below. It is an error if both exist.
--      </para>
--     </listitem>
--    </orderedlist>
--   </para>
--
--   <para>
--    If we are looking for overlays at a path, then there are two cases:
--    <itemizedlist>
--     <listitem>
--      <para>
--       If the path is a file, then the file is imported as a Nix expression and used as the list of overlays.
--      </para>
--     </listitem>
--     <listitem>
--      <para>
--       If the path is a directory, then we take the content of the directory, order it lexicographically, and attempt to interpret each as an overlay by:
--       <itemizedlist>
--        <listitem>
--         <para>
--          Importing the file, if it is a <literal>.nix</literal> file.
--         </para>
--        </listitem>
--        <listitem>
--         <para>
--          Importing a top-level <filename>default.nix</filename> file, if it is a directory.
--         </para>
--        </listitem>
--       </itemizedlist>
--      </para>
--     </listitem>
--    </itemizedlist>
--   </para>
--
--   <para>
--    Because overlays that are set in NixOS configuration do not affect non-NixOS operations such as <literal>nix-env</literal>, the <filename>overlays.nix</filename> option provides a convenient way to use the same overlays for a NixOS system configuration and user configuration: the same file can be used as <filename>overlays.nix</filename> and imported as the value of <literal>nixpkgs.overlays</literal>.
--   </para>
--
--<!-- TODO: Example of sharing overlays between NixOS configuration
--     and configuration lookup. Also reference the example
--     from the sec-overlays-argument paragraph about NixOS.
-- -->
--  </section>
-- </section>
--<!--============================================================-->
-- <section xml:id="sec-overlays-definition">
--  <title>Defining overlays</title>
 -
 -  <para>
--   Overlays are Nix functions which accept two arguments, conventionally called <varname>self</varname> and <varname>super</varname>, and return a set of packages. For example, the following is a valid overlay.
+-   It is used to override the arguments passed to a function.
 -  </para>
 -
+-  <para>
+-   Example usages:
+-<programlisting>pkgs.foo.override { arg1 = val1; arg2 = val2; ... }</programlisting>
+-<!-- TODO: move below programlisting to a new section about extending and overlays
+-           and reference it
+-  -->
 -<programlisting>
--self: super:
--
--{
--  boost = super.boost.override {
--    python = self.python3;
--  };
--  rr = super.callPackage ./pkgs/rr {
--    stdenv = self.stdenv_32bit;
--  };
--}
+-import pkgs.path { overlays = [ (self: super: {
+-  foo = super.foo.override { barSupport = true ; };
+-  })]};
 -</programlisting>
--
--  <para>
--   The first argument (<varname>self</varname>) corresponds to the final package set. You should use this set for the dependencies of all packages specified in your overlay. For example, all the dependencies of <varname>rr</varname> in the example above come from <varname>self</varname>, as well as the overridden dependencies used in the <varname>boost</varname> override.
+-<programlisting>
+-mypkg = pkgs.callPackage ./mypkg.nix {
+-  mydep = pkgs.mydep.override { ... };
+-  }
+-</programlisting>
 -  </para>
 -
 -  <para>
--   The second argument (<varname>super</varname>) corresponds to the result of the evaluation of the previous stages of Nixpkgs. It does not contain any of the packages added by the current overlay, nor any of the following overlays. This set should be used either to refer to packages you wish to override, or to access functions defined in Nixpkgs. For example, the original recipe of <varname>boost</varname> in the above example, comes from <varname>super</varname>, as well as the <varname>callPackage</varname> function.
+-   In the first example, <varname>pkgs.foo</varname> is the result of a function call with some default arguments, usually a derivation. Using <varname>pkgs.foo.override</varname> will call the same function with the given new arguments.
+-  </para>
+- </section>
+- <section xml:id="sec-pkg-overrideAttrs">
+-  <title>&lt;pkg&gt;.overrideAttrs</title>
+-
+-  <para>
+-   The function <varname>overrideAttrs</varname> allows overriding the attribute set passed to a <varname>stdenv.mkDerivation</varname> call, producing a new derivation based on the original one. This function is available on all derivations produced by the <varname>stdenv.mkDerivation</varname> function, which is most packages in the nixpkgs expression <varname>pkgs</varname>.
 -  </para>
 -
 -  <para>
--   The value returned by this function should be a set similar to <filename>pkgs/top-level/all-packages.nix</filename>, containing overridden and/or new packages.
+-   Example usage:
+-<programlisting>
+-helloWithDebug = pkgs.hello.overrideAttrs (oldAttrs: rec {
+-  separateDebugInfo = true;
+-});
+-</programlisting>
 -  </para>
 -
 -  <para>
--   Overlays are similar to other methods for customizing Nixpkgs, in particular the <literal>packageOverrides</literal> attribute described in <xref linkend="sec-modify-via-packageOverrides"/>. Indeed, <literal>packageOverrides</literal> acts as an overlay with only the <varname>super</varname> argument. It is therefore appropriate for basic use, but overlays are more powerful and easier to distribute.
+-   In the above example, the <varname>separateDebugInfo</varname> attribute is overridden to be true, thus building debug info for <varname>helloWithDebug</varname>, while all other attributes will be retained from the original <varname>hello</varname> package.
+-  </para>
+-
+-  <para>
+-   The argument <varname>oldAttrs</varname> is conventionally used to refer to the attr set originally passed to <varname>stdenv.mkDerivation</varname>.
+-  </para>
+-
+-  <note>
+-   <para>
+-    Note that <varname>separateDebugInfo</varname> is processed only by the <varname>stdenv.mkDerivation</varname> function, not the generated, raw Nix derivation. Thus, using <varname>overrideDerivation</varname> will not work in this case, as it overrides only the attributes of the final derivation. It is for this reason that <varname>overrideAttrs</varname> should be preferred in (almost) all cases to <varname>overrideDerivation</varname>, i.e. to allow using <varname>stdenv.mkDerivation</varname> to process input arguments, as well as the fact that it is easier to use (you can use the same attribute names you see in your Nix code, instead of the ones generated (e.g. <varname>buildInputs</varname> vs <varname>nativeBuildInputs</varname>), and it involves less typing).
+-   </para>
+-  </note>
+- </section>
+- <section xml:id="sec-pkg-overrideDerivation">
+-  <title>&lt;pkg&gt;.overrideDerivation</title>
+-
+-  <warning>
+-   <para>
+-    You should prefer <varname>overrideAttrs</varname> in almost all cases, see its documentation for the reasons why. <varname>overrideDerivation</varname> is not deprecated and will continue to work, but is less nice to use and does not have as many abilities as <varname>overrideAttrs</varname>.
+-   </para>
+-  </warning>
+-
+-  <warning>
+-   <para>
+-    Do not use this function in Nixpkgs as it evaluates a Derivation before modifying it, which breaks package abstraction and removes error-checking of function arguments. In addition, this evaluation-per-function application incurs a performance penalty, which can become a problem if many overrides are used. It is only intended for ad-hoc customisation, such as in <filename>~/.config/nixpkgs/config.nix</filename>.
+-   </para>
+-  </warning>
+-
+-  <para>
+-   The function <varname>overrideDerivation</varname> creates a new derivation based on an existing one by overriding the original's attributes with the attribute set produced by the specified function. This function is available on all derivations defined using the <varname>makeOverridable</varname> function. Most standard derivation-producing functions, such as <varname>stdenv.mkDerivation</varname>, are defined using this function, which means most packages in the nixpkgs expression, <varname>pkgs</varname>, have this function.
+-  </para>
+-
+-  <para>
+-   Example usage:
+-<programlisting>
+-mySed = pkgs.gnused.overrideDerivation (oldAttrs: {
+-  name = "sed-4.2.2-pre";
+-  src = fetchurl {
+-    url = ftp://alpha.gnu.org/gnu/sed/sed-4.2.2-pre.tar.bz2;
+-    sha256 = "11nq06d131y4wmf3drm0yk502d2xc6n5qy82cg88rb9nqd2lj41k";
+-  };
+-  patches = [];
+-});
+-</programlisting>
+-  </para>
+-
+-  <para>
+-   In the above example, the <varname>name</varname>, <varname>src</varname>, and <varname>patches</varname> of the derivation will be overridden, while all other attributes will be retained from the original derivation.
+-  </para>
+-
+-  <para>
+-   The argument <varname>oldAttrs</varname> is used to refer to the attribute set of the original derivation.
+-  </para>
+-
+-  <note>
+-   <para>
+-    A package's attributes are evaluated *before* being modified by the <varname>overrideDerivation</varname> function. For example, the <varname>name</varname> attribute reference in <varname>url = "mirror://gnu/hello/${name}.tar.gz";</varname> is filled-in *before* the <varname>overrideDerivation</varname> function modifies the attribute set. This means that overriding the <varname>name</varname> attribute, in this example, *will not* change the value of the <varname>url</varname> attribute. Instead, we need to override both the <varname>name</varname> *and* <varname>url</varname> attributes.
+-   </para>
+-  </note>
+- </section>
+- <section xml:id="sec-lib-makeOverridable">
+-  <title>lib.makeOverridable</title>
+-
+-  <para>
+-   The function <varname>lib.makeOverridable</varname> is used to make the result of a function easily customizable. This utility only makes sense for functions that accept an argument set and return an attribute set.
+-  </para>
+-
+-  <para>
+-   Example usage:
+-<programlisting>
+-f = { a, b }: { result = a+b; };
+-c = lib.makeOverridable f { a = 1; b = 2; };
+-</programlisting>
+-  </para>
+-
+-  <para>
+-   The variable <varname>c</varname> is the value of the <varname>f</varname> function applied with some default arguments. Hence the value of <varname>c.result</varname> is <literal>3</literal>, in this example.
+-  </para>
+-
+-  <para>
+-   The variable <varname>c</varname> however also has some additional functions, like <link linkend="sec-pkg-override">c.override</link> which can be used to override the default arguments. In this example the value of <varname>(c.override { a = 4; }).result</varname> is 6.
 -  </para>
 - </section>
 -</chapter>
