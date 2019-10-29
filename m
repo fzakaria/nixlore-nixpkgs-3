@@ -1,27 +1,29 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "vyp" <vyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ocamlPackages.ocamlearlybird: init at 0.1.5; ocamlPackages.angstrom: 0.10.0 -> 0.12.1
-Date: Tue, 29 Oct 2019 12:04:59 +0000
-Message-ID: <72171.rc340035263@nixpkgs.nixlore.dev>
-In-Reply-To: <72171.rc339919711@nixpkgs.nixlore.dev>
-References: <72171@nixpkgs.nixlore.dev> <72171.rc339919711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libck: init at 0.7.0
+Date: Tue, 29 Oct 2019 12:07:56 +0000
+Message-ID: <72144.rc340036378@nixpkgs.nixlore.dev>
+In-Reply-To: <72144.patch.3519a16e5086@nixpkgs.nixlore.dev>
+References: <72144@nixpkgs.nixlore.dev> <72144.patch.3519a16e5086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72171#discussion_r340035263
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72144#discussion_r340036378
+X-GitHub-Login: vyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/ocamlearlybird/default.nix b/pkgs/development/ocaml-modules/ocamlearlybird/default.nix
+> diff --git a/pkgs/development/libraries/libck/default.nix b/pkgs/development/libraries/libck/default.nix
 > @@ -0,0 +1,26 @@
 > [...]
 > +
-> +buildDunePackage rec {
-> +  pname = "earlybird";
-> +  version = "0.1.5";
-> +
-> +  minimumOCamlVersion = "4.04";
+> +stdenv.mkDerivation rec {
+> +  pname = "ck";
+> +  version = "0.7.0";
 > +
 > +  src = fetchFromGitHub {
+> +    owner = "concurrencykit";
+> +    repo = "ck";
 
-Done.
+```suggestion
+    repo = pname;
+```
