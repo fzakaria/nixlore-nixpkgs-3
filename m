@@ -1,17 +1,15 @@
-From: "listx" <listx@users.noreply.github.com>
+From: "ezemtsov" <ezemtsov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncurses: add infocmp utility
-Date: Tue, 29 Oct 2019 16:06:07 +0000
-Message-ID: <72135.c547499596@nixpkgs.nixlore.dev>
-In-Reply-To: <72135@nixpkgs.nixlore.dev>
-References: <72135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] dotnet.sdk: 2.2.6 -> 3.0.100
+Date: Tue, 29 Oct 2019 16:12:11 +0000
+Message-ID: <72257.closed.1572365531@nixpkgs.nixlore.dev>
+In-Reply-To: <72257@nixpkgs.nixlore.dev>
+References: <72257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72135#issuecomment-547499596
-X-GitHub-Login: listx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72257
+X-GitHub-Login: ezemtsov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @listx it's literally called [staging](https://github.com/NixOS/nixpkgs/tree/staging).
-
-Indeed. How embarrassing (I just noticed that I had opened this PR against "staging" branch... oops). Fixed.
+Closed without merging.
