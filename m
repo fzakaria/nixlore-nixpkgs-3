@@ -1,39 +1,47 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] linux: 5.3.1 -> 5.3.2
-Date: Tue, 29 Oct 2019 15:02:11 +0000
-Message-ID: <72257.patch.1e3be238f607@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] transifex-client: Add missing setuptools dependency
+Date: Tue, 29 Oct 2019 15:02:12 +0000
+Message-ID: <72257.patch.d7c9be97ea75@nixpkgs.nixlore.dev>
 In-Reply-To: <72257@nixpkgs.nixlore.dev>
 References: <72257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72257/commits/1e3be238f607f1ce9124c4fdd389682a4e566100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72257/commits/d7c9be97ea75ba68a224a229bee994d47ffeb3d2
 X-GitHub-Login: ezemtsov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit d1a8006b89bdfb511450316e5088a179a8e69d78)
 ---
- pkgs/os-specific/linux/kernel/linux-5.3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/text/transifex-client/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-5.3.nix b/pkgs/os-specific/linux/kernel/linux-5.3.nix
-index b3a96e356bab..009d2d5d30c7 100644
---- a/pkgs/os-specific/linux/kernel/linux-5.3.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-5.3.nix
-@@ -3,7 +3,7 @@
- with stdenv.lib;
+diff --git a/pkgs/tools/text/transifex-client/default.nix b/pkgs/tools/text/transifex-client/default.nix
+index 9a11b5fba57a..12e68689934c 100644
+--- a/pkgs/tools/text/transifex-client/default.nix
++++ b/pkgs/tools/text/transifex-client/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, buildPythonApplication, fetchPypi
+-, python-slugify, requests, urllib3, six }:
++, python-slugify, requests, urllib3, six, setuptools }:
  
- buildLinux (args // rec {
--  version = "5.3.1";
-+  version = "5.3.2";
+ buildPythonApplication rec {
+   pname = "transifex-client";
+   version = "0.13.6";
  
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStrings (intersperse "." (take 3 (splitString "." "${version}.0"))) else modDirVersionArg;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
+   propagatedBuildInputs = [
+-    urllib3 requests python-slugify six
++    urllib3 requests python-slugify six setuptools
+   ];
  
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
--    sha256 = "0n7qjakglzh6rpbjdjqr4fgp8f8fd3qgb5as0hfj25nk16lvb44q";
-+    sha256 = "0szw21mpp94gp3zn2fgllbv6fdjjf20njgrcjay7vjmm7farq7rn";
-   };
- } // (args.argsOverride or {}))
+   src = fetchPypi {
+@@ -24,7 +24,7 @@ buildPythonApplication rec {
+   doCheck = false;
+ 
+   meta = with stdenv.lib; {
+-    homepage = https://www.transifex.com/;
++    homepage = "https://www.transifex.com/";
+     license = licenses.gpl2;
+     description = "Transifex translation service client";
+     maintainers = [ maintainers.etu ];
