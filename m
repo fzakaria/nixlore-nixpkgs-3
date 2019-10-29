@@ -1,76 +1,40 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] pythonPackages.streamz: 0.5.1 -> 0.5.2
-Date: Tue, 29 Oct 2019 15:01:45 +0000
-Message-ID: <72257.patch.fb2ea4fa6a11@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] nixos/tests/ferm: wait for DAD timeout before testing
+Date: Tue, 29 Oct 2019 15:01:46 +0000
+Message-ID: <72257.patch.83665e31dd08@nixpkgs.nixlore.dev>
 In-Reply-To: <72257@nixpkgs.nixlore.dev>
 References: <72257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72257/commits/fb2ea4fa6a1152c2fa8a411a9a9cf768be376024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72257/commits/83665e31dd08aed624f6f181c397dbff8cd50470
 X-GitHub-Login: ezemtsov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8d306d599a66503c02405b557af2c0bb6541ab85)
----
- .../python-modules/streamz/default.nix        | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+The test has recently been failing due to the IPv6 address
+on the server still being in the tentative state, when the
+client sends its first request. The server will not start
+using the IPv6 address until DAD has completed.
 
-diff --git a/pkgs/development/python-modules/streamz/default.nix b/pkgs/development/python-modules/streamz/default.nix
-index 5360b951de26..da77691e354b 100644
---- a/pkgs/development/python-modules/streamz/default.nix
-+++ b/pkgs/development/python-modules/streamz/default.nix
-@@ -5,23 +5,23 @@
- , toolz
- , zict
- , six
--, pytest
-+, pytest_4
- , networkx
- , distributed
- , confluent-kafka
- , graphviz
-+, requests
- }:
- 
- buildPythonPackage rec {
-   pname = "streamz";
--  version = "0.5.1";
-+  version = "0.5.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "80c9ded1d6e68d3b78339deb6e9baf93a633d84b4a8875221e337ac06890103f";
-+    sha256 = "127rpdjgkcyjifmkqbhmqfbzlgi32n54rybrdxja610qr906y40c";
-   };
- 
--  checkInputs = [ pytest networkx distributed confluent-kafka graphviz ];
-   propagatedBuildInputs = [
-     tornado
-     toolz
-@@ -29,6 +29,15 @@ buildPythonPackage rec {
-     six
-   ];
- 
-+  checkInputs = [
-+    confluent-kafka
-+    distributed
-+    graphviz
-+    networkx
-+    pytest_4
-+    requests
-+  ];
-+
-   # Disable test_tcp_async because fails on sandbox build
-   checkPhase = ''
-     pytest --deselect=streamz/tests/test_sources.py::test_tcp_async \
-@@ -37,7 +46,7 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Pipelines to manage continuous streams of data";
--    homepage = https://github.com/mrocklin/streamz/;
-+    homepage = "https://github.com/mrocklin/streamz";
-     license = licenses.bsd3;
-     maintainers = [ maintainers.costrouc ];
-   };
+Scripted networking seems not to wait for DAD completion
+before completing network-online.target, so let's switch
+to networkd instead, which does.
+
+(cherry picked from commit 1fb381844029d0bfd5f3ca85577695c112ce41f1)
+---
+ nixos/tests/ferm.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/tests/ferm.nix b/nixos/tests/ferm.nix
+index b8e8663e3ad2..14c1cd44f5ce 100644
+--- a/nixos/tests/ferm.nix
++++ b/nixos/tests/ferm.nix
+@@ -22,6 +22,7 @@ import ./make-test.nix ({ pkgs, ...} : {
+         {
+           networking = {
+             dhcpcd.enable = false;
++            useNetworkd = true;
+             interfaces.eth1.ipv6.addresses = mkOverride 0 [ { address = "fd00::1"; prefixLength = 64; } ];
+             interfaces.eth1.ipv4.addresses = mkOverride 0 [ { address = "192.168.1.1"; prefixLength = 24; } ];
+           };
