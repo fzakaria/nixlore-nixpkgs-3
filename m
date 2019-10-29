@@ -1,15 +1,19 @@
-From: "jonasnick" <jonasnick@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clightning: 0.7.2.1 -> 0.7.3
-Date: Tue, 29 Oct 2019 11:46:51 +0000
-Message-ID: <72219.c547382144@nixpkgs.nixlore.dev>
-In-Reply-To: <72219@nixpkgs.nixlore.dev>
-References: <72219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lxqt.libqtxdg: 3.3.1 -> 3.4.0
+Date: Tue, 29 Oct 2019 11:48:13 +0000
+Message-ID: <72182.c547382566@nixpkgs.nixlore.dev>
+In-Reply-To: <72182@nixpkgs.nixlore.dev>
+References: <72182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72219#issuecomment-547382144
-X-GitHub-Login: jonasnick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72182#issuecomment-547382566
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer sorry I didn't test on a NixOS machine before. It's fixed now after adding `devtools/sql-rewrite.py` to the patchShebang list.
+> This fails to build on darwin. Should any of these packages really have `platforms.unix`?
+
+It seems that `mariadb-connector-c` is what fails on darwin, and as a consequence `qtbase` also fails, making this package also to fail. Is that enough to justify restricting it to the linux platform?
+
+That would prevent having some applications (like `screengrab`) that depend on `libqtxdg` to be available in other platforms.
