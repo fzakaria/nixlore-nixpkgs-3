@@ -1,32 +1,40 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2019.10.22 -> 2019.10.29
+Subject: [PATCH 0/4] python3Packages.nototools: make compatible with python3, unblock channel
 Date: Tue, 29 Oct 2019 09:43:56 +0000
-Message-ID: <72203.r308379708@nixpkgs.nixlore.dev>
-In-Reply-To: <72203@nixpkgs.nixlore.dev>
-References: <72203@nixpkgs.nixlore.dev>
+Message-ID: <72232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72203#pullrequestreview-308379708
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72232
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+The latest version of the Python package fonttools is no longer Python 2 compatible, breaking nototools and thus certain font generation.
 
-`nix-review` passes on NixOS (2 broken on master)
-diff LGTM
-most executables seem to work
+By updating nototools and applying patches it is now (mostly) Python 3 compatible.
 
-```
-[29 built (2 failed), 72 copied (237.3 MiB), 51.2 MiB DL]
-error: build of '/nix/store/swijvi1mr386lca4bdk6w7fad71g3jkk-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/72203
-2 package failed to build:
-deepin.dde-file-manager plex-media-player
+Note we could also add an older Python 2 version of fonttools, but longer-term we should get rid of Python 2.
 
-27 package were build:
-bomi catt celluloid curseradio deepin.deepin-movie-reborn kodi-cli lollypop minitube mopidy-youtube mpc-qt mpv mpv-with-scripts persepolis python27Packages.pafy python27Packages.youtube-dl python27Packages.youtube-dl-light python37Packages.mps-youtube python37Packages.mpv python37Packages.pafy youtube-dl youtube-dl-light python38Packages.mps-youtube python38Packages.mpv python38Packages.pafy python38Packages.youtube-dl python38Packages.youtube-dl-light ytcc
-```
+###### Things done
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72232
+base-commit: ccf514a61daf72553bb89bfba2e08e5e451efef6
