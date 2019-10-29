@@ -1,390 +1,328 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] docbook -> org
-Date: Tue, 29 Oct 2019 12:02:10 +0000
-Message-ID: <72244.patch.c8eee75fbd58@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] docbook -> org
+Date: Tue, 29 Oct 2019 12:02:11 +0000
+Message-ID: <72244.patch.c3c3cf22a5eb@nixpkgs.nixlore.dev>
 In-Reply-To: <72244@nixpkgs.nixlore.dev>
 References: <72244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/c8eee75fbd58ab9bcc29ce0efaf50aff6827a2ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/c3c3cf22a5ebdd5eebd6fbb53723b9afd4f6bd56
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/languages-frameworks/perl.org | 196 ++++++++++++++++++++++++++++++
- doc/languages-frameworks/perl.xml | 161 ------------------------
- 2 files changed, 196 insertions(+), 161 deletions(-)
- create mode 100644 doc/languages-frameworks/perl.org
- delete mode 100644 doc/languages-frameworks/perl.xml
+ doc/languages-frameworks/qt.org | 146 +++++++++++++++++++++++++++++++
+ doc/languages-frameworks/qt.xml | 149 --------------------------------
+ 2 files changed, 146 insertions(+), 149 deletions(-)
+ create mode 100644 doc/languages-frameworks/qt.org
+ delete mode 100644 doc/languages-frameworks/qt.xml
 
-diff --git a/doc/languages-frameworks/perl.org b/doc/languages-frameworks/perl.org
+diff --git a/doc/languages-frameworks/qt.org b/doc/languages-frameworks/qt.org
 new file mode 100644
-index 000000000000..d8658b8818d7
+index 000000000000..0c4418fe3415
 --- /dev/null
-+++ b/doc/languages-frameworks/perl.org
-@@ -0,0 +1,196 @@
-+* Perl
++++ b/doc/languages-frameworks/qt.org
+@@ -0,0 +1,146 @@
++* Qt
 +  :PROPERTIES:
-+  :CUSTOM_ID: sec-language-perl
++  :CUSTOM_ID: sec-language-qt
 +  :END:
 +
-+Nixpkgs provides a function =buildPerlPackage=, a generic package
-+builder function for any Perl package that has a standard =Makefile.PL=.
-+It's implemented in
-+[[https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/perl-modules/generic][=pkgs/development/perl-modules/generic=]].
-+
-+Perl packages from CPAN are defined in
-+[[https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/perl-packages.nix][=pkgs/top-level/perl-packages.nix=]],
-+rather than =pkgs/all-packages.nix=. Most Perl packages are so
-+straight-forward to build that they are defined here directly, rather
-+than having a separate function for each package called from
-+=perl-packages.nix=. However, more complicated packages should be put in
-+a separate file, typically in =pkgs/development/perl-modules=. Here is
-+an example of the former:
++This section describes the differences between Nix expressions for Qt
++libraries and applications and Nix expressions for other C++ software.
++Some knowledge of the latter is assumed. There are primarily two
++problems which the Qt infrastructure is designed to address: ensuring
++consistent versioning of all dependencies and finding dependencies at
++runtime.
 +
 +#+BEGIN_EXAMPLE
-+  ClassC3 = buildPerlPackage rec {
-+    name = "Class-C3-0.21";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/F/FL/FLORA/${name}.tar.gz";
-+      sha256 = "1bl8z095y4js66pwxnm7s853pi9czala4sqc743fdlnk27kq94gz";
-+    };
-+  };
++  { mkDerivation, lib, qtbase }: 
++
++  mkDerivation { 
++    pname = "myapp";
++    version = "1.0";
++
++    buildInputs = [ qtbase ]; 
++  }
++     
 +#+END_EXAMPLE
 +
-+Note the use of =mirror://cpan/=, and the =${name}= in the URL
-+definition to ensure that the name attribute is consistent with the
-+source that we're actually downloading. Perl packages are made available
-+in =all-packages.nix= through the variable =perlPackages=. For instance,
-+if you have a package that needs =ClassC3=, you would typically write
++- Import =mkDerivation= and Qt (such as =qtbase= modules directly. /Do
++  not/ import Qt package sets; the Qt versions of dependencies may not
++  be coherent, causing build and runtime failures.
++
++- Use =mkDerivation= instead of =stdenv.mkDerivation=. =mkDerivation= is
++  a wrapper around =stdenv.mkDerivation= which applies some Qt-specific
++  settings. This deriver accepts the same arguments as
++  =stdenv.mkDerivation=; refer to [[#chap-stdenv][???]] for details.
++
++  To use another deriver instead of =stdenv.mkDerivation=, use
++  =mkDerivationWith=:
++
++  #+BEGIN_EXAMPLE
++    mkDerivationWith myDeriver {
++      # ...
++    }
++  #+END_EXAMPLE
++
++  If you cannot use =mkDerivationWith=, please refer to
++  [[#qt-runtime-dependencies][formalpara_title]].
++
++- =mkDerivation= accepts the same arguments as =stdenv.mkDerivation=,
++  such as =buildInputs=.
++
++*Locating runtime dependencies.*
++
++Qt applications need to be wrapped to find runtime dependencies. If you
++cannot use =mkDerivation= or =mkDerivationWith= above, include
++=wrapQtAppsHook= in =nativeBuildInputs=:
 +
 +#+BEGIN_EXAMPLE
-+  foo = import ../path/to/foo.nix {
-+    inherit stdenv fetchurl ...;
-+    inherit (perlPackages) ClassC3;
-+  };
++  stdenv.mkDerivation {
++    # ...
++
++    nativeBuildInputs = [ wrapQtAppsHook ];
++  }
 +#+END_EXAMPLE
 +
-+in =all-packages.nix=. You can test building a Perl package as follows:
++Entries added to =qtWrapperArgs= are used to modify the wrappers created
++by =wrapQtAppsHook=. The entries are passed as arguments to
++[[#fun-wrapProgram][???]].
 +
 +#+BEGIN_EXAMPLE
-+  $ nix-build -A perlPackages.ClassC3
++  mkDerivation {
++    # ...
++
++    qtWrapperArgs = [ ''--prefix PATH : /path/to/bin'' ];
++  }
 +#+END_EXAMPLE
 +
-+=buildPerlPackage= adds =perl-= to the start of the name attribute, so
-+the package above is actually called =perl-Class-C3-0.21=. So to install
-+it, you can say:
++Set =dontWrapQtApps= to stop applications from being wrapped
++automatically. It is required to wrap applications manually with
++=wrapQtApp=, using the syntax of [[#fun-wrapProgram][???]]:
 +
 +#+BEGIN_EXAMPLE
-+  $ nix-env -i perl-Class-C3
-+#+END_EXAMPLE
++  mkDerivation {
++    # ...
 +
-+(Of course you can also install using the attribute name:
-+=nix-env -i -A perlPackages.ClassC3=.)
-+
-+So what does =buildPerlPackage= do? It does the following:
-+
-+1. In the configure phase, it calls =perl Makefile.PL= to generate a
-+   Makefile. You can set the variable =makeMakerFlags= to pass flags to
-+   =Makefile.PL=
-+
-+2. It adds the contents of the PERL5LIB environment variable to
-+   =#! .../bin/perl= line of Perl scripts as =-Idir= flags. This ensures
-+   that a script can find its dependencies. (This can cause this shebang
-+   line to become too long for Darwin to handle; see the note below.)
-+
-+3. In the fixup phase, it writes the propagated build inputs
-+   (=propagatedBuildInputs=) to the file
-+   =$out/nix-support/propagated-user-env-packages=. =nix-env=
-+   recursively installs all packages listed in this file when you
-+   install a package that has it. This ensures that a Perl package can
-+   find its dependencies.
-+
-+=buildPerlPackage= is built on top of =stdenv=, so everything can be
-+customised in the usual way. For instance, the =BerkeleyDB= module has a
-+=preConfigure= hook to generate a configuration file used by
-+=Makefile.PL=:
-+
-+#+BEGIN_EXAMPLE
-+  { buildPerlPackage, fetchurl, db }:
-+
-+  buildPerlPackage rec {
-+    name = "BerkeleyDB-0.36";
-+
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/P/PM/PMQS/${name}.tar.gz";
-+      sha256 = "07xf50riarb60l1h6m2dqmql8q5dij619712fsgw7ach04d8g3z1";
-+    };
-+
-+    preConfigure = ''
-+      echo "LIB = ${db.out}/lib" > config.in
-+      echo "INCLUDE = ${db.dev}/include" >> config.in
++    dontWrapQtApps = true;
++    preFixup = ''
++        wrapQtApp "$out/bin/myapp" --prefix PATH : /path/to/bin
 +    '';
 +  }
 +#+END_EXAMPLE
 +
-+Dependencies on other Perl packages can be specified in the
-+=buildInputs= and =propagatedBuildInputs= attributes. If something is
-+exclusively a build-time dependency, use =buildInputs=; if it's (also) a
-+runtime dependency, use =propagatedBuildInputs=. For instance, this
-+builds a Perl module that has runtime dependencies on a bunch of other
-+modules:
++#+BEGIN_QUOTE
++  *Note*
++
++  =wrapQtAppsHook= ignores files that are non-ELF executables. This
++  means that scripts won't be automatically wrapped so you'll need to
++  manually wrap them as previously mentioned. An example of when you'd
++  always need to do this is with Python applications that use PyQT.
++#+END_QUOTE
++
++Libraries are built with every available version of Qt. Use the
++=meta.broken= attribute to disable the package for unsupported Qt
++versions:
 +
 +#+BEGIN_EXAMPLE
-+  ClassC3Componentised = buildPerlPackage rec {
-+    name = "Class-C3-Componentised-1.0004";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/A/AS/ASH/${name}.tar.gz";
-+      sha256 = "0xql73jkcdbq4q9m0b0rnca6nrlvf5hyzy8is0crdk65bynvs8q1";
++  mkDerivation {
++    # ...
++
++    # Disable this library with Qt < 5.9.0
++    meta.broken = builtins.compareVersions qtbase.version "5.9.0" < 0;
++  }
++#+END_EXAMPLE
++
++*Adding a library to Nixpkgs.*
++
++Add a Qt library to =all-packages.nix= by adding it to the collection
++inside =mkLibsForQt5=. This ensures that the library is built with every
++available version of Qt as needed.
++
++#+BEGIN_EXAMPLE
++  {
++    # ...
++
++    mkLibsForQt5 = self: with self; {
++      # ...
++
++      mylib = callPackage ../path/to/mylib {};
 +    };
-+    propagatedBuildInputs = [
-+      ClassC3 ClassInspector TestException MROCompat
-+    ];
-+  };
++
++    # ...
++  }
 +#+END_EXAMPLE
 +
-+On Darwin, if a script has too many =-Idir= flags in its first line (its
-+“shebang line”), it will not run. This can be worked around by calling
-+the =shortenPerlShebang= function from the =postInstall= phase:
++*Adding an application to Nixpkgs.*
++
++Add a Qt application to =all-packages.nix= using
++=libsForQt5.callPackage= instead of the usual =callPackage=. The former
++ensures that all dependencies are built with the same version of Qt.
 +
 +#+BEGIN_EXAMPLE
-+  { stdenv, buildPerlPackage, fetchurl, shortenPerlShebang }:
++  {
++    # ...
 +
-+  ImageExifTool = buildPerlPackage {
-+    pname = "Image-ExifTool";
-+    version = "11.50";
++    myapp = libsForQt5.callPackage ../path/to/myapp/ {};
 +
-+    src = fetchurl {
-+      url = "https://www.sno.phy.queensu.ca/~phil/exiftool/Image-ExifTool-11.50.tar.gz";
-+      sha256 = "0d8v48y94z8maxkmw1rv7v9m0jg2dc8xbp581njb6yhr7abwqdv3";
-+    };
-+
-+    buildInputs = stdenv.lib.optional stdenv.isDarwin shortenPerlShebang;
-+    postInstall = stdenv.lib.optional stdenv.isDarwin ''
-+      shortenPerlShebang $out/bin/exiftool
-+    '';
-+  };
++    # ...
++  }
 +#+END_EXAMPLE
-+
-+This will remove the =-I= flags from the shebang line, rewrite them in
-+the =use lib= form, and put them on the next line instead. This function
-+can be given any number of Perl scripts as arguments; it will modify
-+them in-place.
-+
-+** Generation from CPAN
-+   :PROPERTIES:
-+   :CUSTOM_ID: ssec-generation-from-CPAN
-+   :END:
-+
-+Nix expressions for Perl packages can be generated (almost)
-+automatically from CPAN. This is done by the program
-+=nix-generate-from-cpan=, which can be installed as follows:
-+
-+#+BEGIN_EXAMPLE
-+  $ nix-env -i nix-generate-from-cpan
-+#+END_EXAMPLE
-+
-+This program takes a Perl module name, looks it up on CPAN, fetches and
-+unpacks the corresponding package, and prints a Nix expression on
-+standard output. For example:
-+
-+#+BEGIN_EXAMPLE
-+  $ nix-generate-from-cpan XML::Simple
-+    XMLSimple = buildPerlPackage rec {
-+      name = "XML-Simple-2.22";
-+      src = fetchurl {
-+        url = "mirror://cpan/authors/id/G/GR/GRANTM/${name}.tar.gz";
-+        sha256 = "b9450ef22ea9644ae5d6ada086dc4300fa105be050a2030ebd4efd28c198eb49";
-+      };
-+      propagatedBuildInputs = [ XMLNamespaceSupport XMLSAX XMLSAXExpat ];
-+      meta = {
-+        description = "An API for simple XML files";
-+        license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
-+      };
-+    };
-+#+END_EXAMPLE
-+
-+The output can be pasted into =pkgs/top-level/perl-packages.nix= or
-+wherever else you need it.
-+
-+** Cross-compiling modules
-+   :PROPERTIES:
-+   :CUSTOM_ID: ssec-perl-cross-compilation
-+   :END:
-+
-+Nixpkgs has experimental support for cross-compiling Perl modules. In
-+many cases, it will just work out of the box, even for modules with
-+native extensions. Sometimes, however, the Makefile.PL for a module may
-+(indirectly) import a native module. In that case, you will need to make
-+a stub for that module that will satisfy the Makefile.PL and install it
-+into =lib/perl5/site_perl/cross_perl/${perl.version}=. See the
-+=postInstall= for =DBI= for an example.
-diff --git a/doc/languages-frameworks/perl.xml b/doc/languages-frameworks/perl.xml
+diff --git a/doc/languages-frameworks/qt.xml b/doc/languages-frameworks/qt.xml
 deleted file mode 100644
-index d9b6b2721c67..000000000000
---- a/doc/languages-frameworks/perl.xml
+index 8d97de504ad3..000000000000
+--- a/doc/languages-frameworks/qt.xml
 +++ /dev/null
-@@ -1,161 +0,0 @@
+@@ -1,149 +0,0 @@
 -<section xmlns="http://docbook.org/ns/docbook"
 -         xmlns:xlink="http://www.w3.org/1999/xlink"
--         xml:id="sec-language-perl">
-- <title>Perl</title>
+-         xml:id="sec-language-qt">
+- <title>Qt</title>
 -
 - <para>
--  Nixpkgs provides a function <varname>buildPerlPackage</varname>, a generic package builder function for any Perl package that has a standard <varname>Makefile.PL</varname>. It’s implemented in <link
--xlink:href="https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/perl-modules/generic"><filename>pkgs/development/perl-modules/generic</filename></link>.
+-  This section describes the differences between Nix expressions for Qt libraries and applications and Nix expressions for other C++ software. Some knowledge of the latter is assumed. There are primarily two problems which the Qt infrastructure is designed to address: ensuring consistent versioning of all dependencies and finding dependencies at runtime.
 - </para>
 -
-- <para>
--  Perl packages from CPAN are defined in <link
--xlink:href="https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/perl-packages.nix"><filename>pkgs/top-level/perl-packages.nix</filename></link>, rather than <filename>pkgs/all-packages.nix</filename>. Most Perl packages are so straight-forward to build that they are defined here directly, rather than having a separate function for each package called from <filename>perl-packages.nix</filename>. However, more complicated packages should be put in a separate file, typically in <filename>pkgs/development/perl-modules</filename>. Here is an example of the former:
+- <example xml:id='qt-default-nix'>
+-  <title>Nix expression for a Qt package (<filename>default.nix</filename>)</title>
 -<programlisting>
--ClassC3 = buildPerlPackage rec {
--  name = "Class-C3-0.21";
--  src = fetchurl {
--    url = "mirror://cpan/authors/id/F/FL/FLORA/${name}.tar.gz";
--    sha256 = "1bl8z095y4js66pwxnm7s853pi9czala4sqc743fdlnk27kq94gz";
--  };
--};
+-{ mkDerivation, lib, qtbase }: <co xml:id='qt-default-nix-co-1' />
+-
+-mkDerivation { <co xml:id='qt-default-nix-co-2' />
+-  pname = "myapp";
+-  version = "1.0";
+-
+-  buildInputs = [ qtbase ]; <co xml:id='qt-default-nix-co-3' />
+-}
+-   </programlisting>
+- </example>
+-
+- <calloutlist>
+-  <callout arearefs='qt-default-nix-co-1'>
+-   <para>
+-    Import <literal>mkDerivation</literal> and Qt (such as <literal>qtbase</literal> modules directly. <emphasis>Do not</emphasis> import Qt package sets; the Qt versions of dependencies may not be coherent, causing build and runtime failures.
+-   </para>
+-  </callout>
+-  <callout arearefs='qt-default-nix-co-2'>
+-   <para>
+-    Use <literal>mkDerivation</literal> instead of <literal>stdenv.mkDerivation</literal>. <literal>mkDerivation</literal> is a wrapper around <literal>stdenv.mkDerivation</literal> which applies some Qt-specific settings. This deriver accepts the same arguments as <literal>stdenv.mkDerivation</literal>; refer to <xref linkend='chap-stdenv' /> for details.
+-   </para>
+-   <para>
+-    To use another deriver instead of <literal>stdenv.mkDerivation</literal>, use <literal>mkDerivationWith</literal>:
+-<programlisting>
+-mkDerivationWith myDeriver {
+-  # ...
+-}
 -</programlisting>
--  Note the use of <literal>mirror://cpan/</literal>, and the <literal>${name}</literal> in the URL definition to ensure that the name attribute is consistent with the source that we’re actually downloading. Perl packages are made available in <filename>all-packages.nix</filename> through the variable <varname>perlPackages</varname>. For instance, if you have a package that needs <varname>ClassC3</varname>, you would typically write
+-    If you cannot use <literal>mkDerivationWith</literal>, please refer to <xref linkend='qt-runtime-dependencies' />.
+-   </para>
+-  </callout>
+-  <callout arearefs='qt-default-nix-co-3'>
+-   <para>
+-    <literal>mkDerivation</literal> accepts the same arguments as <literal>stdenv.mkDerivation</literal>, such as <literal>buildInputs</literal>.
+-   </para>
+-  </callout>
+- </calloutlist>
+-
+- <formalpara xml:id='qt-runtime-dependencies'>
+-  <title>Locating runtime dependencies</title>
+-  <para>
+-   Qt applications need to be wrapped to find runtime dependencies. If you cannot use <literal>mkDerivation</literal> or <literal>mkDerivationWith</literal> above, include <literal>wrapQtAppsHook</literal> in <literal>nativeBuildInputs</literal>:
 -<programlisting>
--foo = import ../path/to/foo.nix {
--  inherit stdenv fetchurl ...;
--  inherit (perlPackages) ClassC3;
--};
+-stdenv.mkDerivation {
+-  # ...
+-
+-  nativeBuildInputs = [ wrapQtAppsHook ];
+-}
 -</programlisting>
--  in <filename>all-packages.nix</filename>. You can test building a Perl package as follows:
--<screen>
--<prompt>$ </prompt>nix-build -A perlPackages.ClassC3
--</screen>
--  <varname>buildPerlPackage</varname> adds <literal>perl-</literal> to the start of the name attribute, so the package above is actually called <literal>perl-Class-C3-0.21</literal>. So to install it, you can say:
--<screen>
--<prompt>$ </prompt>nix-env -i perl-Class-C3
--</screen>
--  (Of course you can also install using the attribute name: <literal>nix-env -i -A perlPackages.ClassC3</literal>.)
-- </para>
+-  </para>
+- </formalpara>
 -
 - <para>
--  So what does <varname>buildPerlPackage</varname> do? It does the following:
--  <orderedlist>
--   <listitem>
--    <para>
--     In the configure phase, it calls <literal>perl Makefile.PL</literal> to generate a Makefile. You can set the variable <varname>makeMakerFlags</varname> to pass flags to <filename>Makefile.PL</filename>
--    </para>
--   </listitem>
--   <listitem>
--    <para>
--     It adds the contents of the <envar>PERL5LIB</envar> environment variable to <literal>#! .../bin/perl</literal> line of Perl scripts as <literal>-I<replaceable>dir</replaceable></literal> flags. This ensures that a script can find its dependencies. (This can cause this shebang line to become too long for Darwin to handle; see the note below.)
--    </para>
--   </listitem>
--   <listitem>
--    <para>
--     In the fixup phase, it writes the propagated build inputs (<varname>propagatedBuildInputs</varname>) to the file <filename>$out/nix-support/propagated-user-env-packages</filename>. <command>nix-env</command> recursively installs all packages listed in this file when you install a package that has it. This ensures that a Perl package can find its dependencies.
--    </para>
--   </listitem>
--  </orderedlist>
-- </para>
--
-- <para>
--  <varname>buildPerlPackage</varname> is built on top of <varname>stdenv</varname>, so everything can be customised in the usual way. For instance, the <literal>BerkeleyDB</literal> module has a <varname>preConfigure</varname> hook to generate a configuration file used by <filename>Makefile.PL</filename>:
+-  Entries added to <literal>qtWrapperArgs</literal> are used to modify the wrappers created by <literal>wrapQtAppsHook</literal>. The entries are passed as arguments to <xref linkend='fun-wrapProgram' />.
 -<programlisting>
--{ buildPerlPackage, fetchurl, db }:
+-mkDerivation {
+-  # ...
 -
--buildPerlPackage rec {
--  name = "BerkeleyDB-0.36";
--
--  src = fetchurl {
--    url = "mirror://cpan/authors/id/P/PM/PMQS/${name}.tar.gz";
--    sha256 = "07xf50riarb60l1h6m2dqmql8q5dij619712fsgw7ach04d8g3z1";
--  };
--
--  preConfigure = ''
--    echo "LIB = ${db.out}/lib" > config.in
--    echo "INCLUDE = ${db.dev}/include" >> config.in
--  '';
+-  qtWrapperArgs = [ ''--prefix PATH : /path/to/bin'' ];
 -}
 -</programlisting>
 - </para>
 -
 - <para>
--  Dependencies on other Perl packages can be specified in the <varname>buildInputs</varname> and <varname>propagatedBuildInputs</varname> attributes. If something is exclusively a build-time dependency, use <varname>buildInputs</varname>; if it’s (also) a runtime dependency, use <varname>propagatedBuildInputs</varname>. For instance, this builds a Perl module that has runtime dependencies on a bunch of other modules:
+-  Set <literal>dontWrapQtApps</literal> to stop applications from being wrapped automatically. It is required to wrap applications manually with <literal>wrapQtApp</literal>, using the syntax of <xref linkend='fun-wrapProgram' />:
 -<programlisting>
--ClassC3Componentised = buildPerlPackage rec {
--  name = "Class-C3-Componentised-1.0004";
--  src = fetchurl {
--    url = "mirror://cpan/authors/id/A/AS/ASH/${name}.tar.gz";
--    sha256 = "0xql73jkcdbq4q9m0b0rnca6nrlvf5hyzy8is0crdk65bynvs8q1";
--  };
--  propagatedBuildInputs = [
--    ClassC3 ClassInspector TestException MROCompat
--  ];
--};
+-mkDerivation {
+-  # ...
+-
+-  dontWrapQtApps = true;
+-  preFixup = ''
+-      wrapQtApp "$out/bin/myapp" --prefix PATH : /path/to/bin
+-  '';
+-}
 -</programlisting>
 - </para>
+-
+- <note>
+-  <para>
+-   <literal>wrapQtAppsHook</literal> ignores files that are non-ELF executables. This means that scripts won't be automatically wrapped so you'll need to manually wrap them as previously mentioned. An example of when you'd always need to do this is with Python applications that use PyQT.
+-  </para>
+- </note>
 -
 - <para>
--  On Darwin, if a script has too many <literal>-I<replaceable>dir</replaceable></literal> flags in its first line (its “shebang line”), it will not run. This can be worked around by calling the <literal>shortenPerlShebang</literal> function from the <literal>postInstall</literal> phase:
+-  Libraries are built with every available version of Qt. Use the <literal>meta.broken</literal> attribute to disable the package for unsupported Qt versions:
 -<programlisting>
--{ stdenv, buildPerlPackage, fetchurl, shortenPerlShebang }:
+-mkDerivation {
+-  # ...
 -
--ImageExifTool = buildPerlPackage {
--  pname = "Image-ExifTool";
--  version = "11.50";
--
--  src = fetchurl {
--    url = "https://www.sno.phy.queensu.ca/~phil/exiftool/Image-ExifTool-11.50.tar.gz";
--    sha256 = "0d8v48y94z8maxkmw1rv7v9m0jg2dc8xbp581njb6yhr7abwqdv3";
--  };
--
--  buildInputs = stdenv.lib.optional stdenv.isDarwin shortenPerlShebang;
--  postInstall = stdenv.lib.optional stdenv.isDarwin ''
--    shortenPerlShebang $out/bin/exiftool
--  '';
--};
+-  # Disable this library with Qt &lt; 5.9.0
+-  meta.broken = builtins.compareVersions qtbase.version "5.9.0" &lt; 0;
+-}
 -</programlisting>
--  This will remove the <literal>-I</literal> flags from the shebang line, rewrite them in the <literal>use lib</literal> form, and put them on the next line instead. This function can be given any number of Perl scripts as arguments; it will modify them in-place.
 - </para>
 -
-- <section xml:id="ssec-generation-from-CPAN">
--  <title>Generation from CPAN</title>
--
+- <formalpara>
+-  <title>Adding a library to Nixpkgs</title>
 -  <para>
--   Nix expressions for Perl packages can be generated (almost) automatically from CPAN. This is done by the program <command>nix-generate-from-cpan</command>, which can be installed as follows:
--  </para>
+-   Add a Qt library to <filename>all-packages.nix</filename> by adding it to the collection inside <literal>mkLibsForQt5</literal>. This ensures that the library is built with every available version of Qt as needed.
+-   <example xml:id='qt-library-all-packages-nix'>
+-    <title>Adding a Qt library to <filename>all-packages.nix</filename></title>
+-<programlisting>
+-{
+-  # ...
 -
--<screen>
--<prompt>$ </prompt>nix-env -i nix-generate-from-cpan
--</screen>
+-  mkLibsForQt5 = self: with self; {
+-    # ...
 -
--  <para>
--   This program takes a Perl module name, looks it up on CPAN, fetches and unpacks the corresponding package, and prints a Nix expression on standard output. For example:
--<screen>
--<prompt>$ </prompt>nix-generate-from-cpan XML::Simple
--  XMLSimple = buildPerlPackage rec {
--    name = "XML-Simple-2.22";
--    src = fetchurl {
--      url = "mirror://cpan/authors/id/G/GR/GRANTM/${name}.tar.gz";
--      sha256 = "b9450ef22ea9644ae5d6ada086dc4300fa105be050a2030ebd4efd28c198eb49";
--    };
--    propagatedBuildInputs = [ XMLNamespaceSupport XMLSAX XMLSAXExpat ];
--    meta = {
--      description = "An API for simple XML files";
--      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
--    };
+-    mylib = callPackage ../path/to/mylib {};
 -  };
--</screen>
--   The output can be pasted into <filename>pkgs/top-level/perl-packages.nix</filename> or wherever else you need it.
+-
+-  # ...
+-}
+-</programlisting>
+-   </example>
 -  </para>
-- </section>
+- </formalpara>
 -
-- <section xml:id="ssec-perl-cross-compilation">
--  <title>Cross-compiling modules</title>
--
+- <formalpara>
+-  <title>Adding an application to Nixpkgs</title>
 -  <para>
--   Nixpkgs has experimental support for cross-compiling Perl modules. In many cases, it will just work out of the box, even for modules with native extensions. Sometimes, however, the Makefile.PL for a module may (indirectly) import a native module. In that case, you will need to make a stub for that module that will satisfy the Makefile.PL and install it into <filename>lib/perl5/site_perl/cross_perl/${perl.version}</filename>. See the <varname>postInstall</varname> for <varname>DBI</varname> for an example.
+-   Add a Qt application to <filename>all-packages.nix</filename> using <literal>libsForQt5.callPackage</literal> instead of the usual <literal>callPackage</literal>. The former ensures that all dependencies are built with the same version of Qt.
+-   <example xml:id='qt-application-all-packages-nix'>
+-    <title>Adding a Qt application to <filename>all-packages.nix</filename></title>
+-<programlisting>
+-{
+-  # ...
+-
+-  myapp = libsForQt5.callPackage ../path/to/myapp/ {};
+-
+-  # ...
+-}
+-</programlisting>
+-   </example>
 -  </para>
-- </section>
+- </formalpara>
 -</section>
