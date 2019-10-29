@@ -1,15 +1,17 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sudo: 1.8.28 -> 1.8.29
-Date: Tue, 29 Oct 2019 21:20:41 +0000
-Message-ID: <72262.c547634634@nixpkgs.nixlore.dev>
-In-Reply-To: <72262@nixpkgs.nixlore.dev>
-References: <72262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cherrytree: fix build
+Date: Tue, 29 Oct 2019 21:22:50 +0000
+Message-ID: <72261.r308843349@nixpkgs.nixlore.dev>
+In-Reply-To: <72261@nixpkgs.nixlore.dev>
+References: <72261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72262#issuecomment-547634634
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72261#pullrequestreview-308843349
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc #70418 in case this helps make sense of that lame situation? :cat:
+Approved.
+
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
