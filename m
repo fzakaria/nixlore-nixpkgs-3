@@ -1,31 +1,15 @@
-From: "Thomas Tuegel" <ttuegel@mailbox.org>
+From: "ezemtsov" <ezemtsov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] zbar: Use multiple outputs
-Date: Tue, 29 Oct 2019 15:01:12 +0000
-Message-ID: <72257.patch.3837059961e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] Merge pull request #69633 from avdv/backport-mucommander-69280
+Date: Tue, 29 Oct 2019 15:01:13 +0000
+Message-ID: <72257.patch.f20bc852a55d@nixpkgs.nixlore.dev>
 In-Reply-To: <72257@nixpkgs.nixlore.dev>
 References: <72257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72257/commits/3837059961e057cd49921a7ad755410be6ea8a13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72257/commits/f20bc852a55d9c49c11b9489b387f5e5e2e572fd
 X-GitHub-Login: ezemtsov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/zbar/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/tools/graphics/zbar/default.nix b/pkgs/tools/graphics/zbar/default.nix
-index 503461018abb..63388b41dab1 100644
---- a/pkgs/tools/graphics/zbar/default.nix
-+++ b/pkgs/tools/graphics/zbar/default.nix
-@@ -17,6 +17,8 @@ in stdenv.mkDerivation rec {
-     sha256 = "0hlxakpyjg4q9hp7yp3har1n78341b4knwyll28hn48vykg28pza";
-   };
- 
-+  outputs = [ "out" "dev" ];
-+
-   nativeBuildInputs = [ pkgconfig xmlto autoreconfHook docbook_xsl ];
- 
-   buildInputs = [
+[nixlore: commit f20bc852a55d9c49c11b9489b387f5e5e2e572fd is a merge and has no patch of its own.]
