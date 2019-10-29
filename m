@@ -1,156 +1,64 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] docbook -> org
-Date: Tue, 29 Oct 2019 12:01:32 +0000
-Message-ID: <72244.patch.60c5614bc7cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] docbook -> org
+Date: Tue, 29 Oct 2019 12:01:33 +0000
+Message-ID: <72244.patch.b1da1614a486@nixpkgs.nixlore.dev>
 In-Reply-To: <72244@nixpkgs.nixlore.dev>
 References: <72244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/60c5614bc7cd97d9f8e417dba27c138676e8522c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/b1da1614a486ab009741ac585c3af31df48fd539
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/builders/packages/ibus.org | 66 ++++++++++++++++++++++++++++++++++
- doc/builders/packages/ibus.xml | 57 -----------------------------
- 2 files changed, 66 insertions(+), 57 deletions(-)
- create mode 100644 doc/builders/packages/ibus.org
- delete mode 100644 doc/builders/packages/ibus.xml
+ doc/builders/packages/index.org |  8 ++++++++
+ doc/builders/packages/index.xml | 23 -----------------------
+ 2 files changed, 8 insertions(+), 23 deletions(-)
+ create mode 100644 doc/builders/packages/index.org
+ delete mode 100644 doc/builders/packages/index.xml
 
-diff --git a/doc/builders/packages/ibus.org b/doc/builders/packages/ibus.org
+diff --git a/doc/builders/packages/index.org b/doc/builders/packages/index.org
 new file mode 100644
-index 000000000000..f251004c9620
+index 000000000000..eea74dd5f3bd
 --- /dev/null
-+++ b/doc/builders/packages/ibus.org
-@@ -0,0 +1,66 @@
-+* ibus-engines.typing-booster
++++ b/doc/builders/packages/index.org
+@@ -0,0 +1,8 @@
++* Packages
 +  :PROPERTIES:
-+  :CUSTOM_ID: sec-ibus-typing-booster
++  :CUSTOM_ID: chap-packages
 +  :END:
 +
-+This package is an ibus-based completion method to speed up typing.
-+
-+** Activating the engine
-+   :PROPERTIES:
-+   :CUSTOM_ID: sec-ibus-typing-booster-activate
-+   :END:
-+
-+IBus needs to be configured accordingly to activate =typing-booster=.
-+The configuration depends on the desktop manager in use. For detailed
-+instructions, please refer to the
-+[[https://mike-fabian.github.io/ibus-typing-booster/documentation.html][upstream
-+docs]].
-+
-+On NixOS you need to explicitly enable =ibus= with given engines before
-+customizing your desktop to use =typing-booster=. This can be achieved
-+using the =ibus= module:
-+
-+#+BEGIN_EXAMPLE
-+  { pkgs, ... }: {
-+    i18n.inputMethod = {
-+      enabled = "ibus";
-+      ibus.engines = with pkgs.ibus-engines; [ typing-booster ];
-+    };
-+  }
-+#+END_EXAMPLE
-+
-+** Using custom hunspell dictionaries
-+   :PROPERTIES:
-+   :CUSTOM_ID: sec-ibus-typing-booster-customize-hunspell
-+   :END:
-+
-+The IBus engine is based on =hunspell= to support completion in many
-+languages. By default the dictionaries =de-de=, =en-us=, =fr-moderne=
-+=es-es=, =it-it=, =sv-se= and =sv-fi= are in use. To add another
-+dictionary, the package can be overridden like this:
-+
-+#+BEGIN_EXAMPLE
-+  ibus-engines.typing-booster.override {
-+    langs = [ "de-at" "en-gb" ];
-+  }
-+#+END_EXAMPLE
-+
-+/Note: each language passed to =langs= must be an attribute name in
-+=pkgs.hunspellDicts=./
-+
-+** Built-in emoji picker
-+   :PROPERTIES:
-+   :CUSTOM_ID: sec-ibus-typing-booster-emoji-picker
-+   :END:
-+
-+The =ibus-engines.typing-booster= package contains a program named
-+=emoji-picker=. To display all emojis correctly, a special font such as
-+=noto-fonts-emoji= is needed:
-+
-+On NixOS it can be installed using the following expression:
-+
-+#+BEGIN_EXAMPLE
-+  { pkgs, ... }: {
-+    fonts.fonts = with pkgs; [ noto-fonts-emoji ];
-+  }
-+#+END_EXAMPLE
-diff --git a/doc/builders/packages/ibus.xml b/doc/builders/packages/ibus.xml
++This chapter contains information about how to use and maintain the Nix
++expressions for a number of specific packages, such as the Linux kernel
++or X.org.
+diff --git a/doc/builders/packages/index.xml b/doc/builders/packages/index.xml
 deleted file mode 100644
-index 2ed37903a273..000000000000
---- a/doc/builders/packages/ibus.xml
+index 9f3f58a8d903..000000000000
+--- a/doc/builders/packages/index.xml
 +++ /dev/null
-@@ -1,57 +0,0 @@
--<section xmlns="http://docbook.org/ns/docbook"
--         xmlns:xlink="http://www.w3.org/1999/xlink"
--         xml:id="sec-ibus-typing-booster">
-- <title>ibus-engines.typing-booster</title>
--
+@@ -1,23 +0,0 @@
+-<chapter xmlns="http://docbook.org/ns/docbook"
+-         xmlns:xi="http://www.w3.org/2001/XInclude"
+-         xml:id="chap-packages">
+- <title>Packages</title>
 - <para>
--  This package is an ibus-based completion method to speed up typing.
+-  This chapter contains information about how to use and maintain the Nix expressions for a number of specific packages, such as the Linux kernel or X.org.
 - </para>
--
-- <section xml:id="sec-ibus-typing-booster-activate">
--  <title>Activating the engine</title>
--
--  <para>
--   IBus needs to be configured accordingly to activate <literal>typing-booster</literal>. The configuration depends on the desktop manager in use. For detailed instructions, please refer to the <link xlink:href="https://mike-fabian.github.io/ibus-typing-booster/documentation.html">upstream docs</link>.
--  </para>
--
--  <para>
--   On NixOS you need to explicitly enable <literal>ibus</literal> with given engines before customizing your desktop to use <literal>typing-booster</literal>. This can be achieved using the <literal>ibus</literal> module:
--<programlisting>{ pkgs, ... }: {
--  i18n.inputMethod = {
--    enabled = "ibus";
--    ibus.engines = with pkgs.ibus-engines; [ typing-booster ];
--  };
--}</programlisting>
--  </para>
-- </section>
--
-- <section xml:id="sec-ibus-typing-booster-customize-hunspell">
--  <title>Using custom hunspell dictionaries</title>
--
--  <para>
--   The IBus engine is based on <literal>hunspell</literal> to support completion in many languages. By default the dictionaries <literal>de-de</literal>, <literal>en-us</literal>, <literal>fr-moderne</literal> <literal>es-es</literal>, <literal>it-it</literal>, <literal>sv-se</literal> and <literal>sv-fi</literal> are in use. To add another dictionary, the package can be overridden like this:
--<programlisting>ibus-engines.typing-booster.override {
--  langs = [ "de-at" "en-gb" ];
--}</programlisting>
--  </para>
--
--  <para>
--   <emphasis>Note: each language passed to <literal>langs</literal> must be an attribute name in <literal>pkgs.hunspellDicts</literal>.</emphasis>
--  </para>
-- </section>
--
-- <section xml:id="sec-ibus-typing-booster-emoji-picker">
--  <title>Built-in emoji picker</title>
--
--  <para>
--   The <literal>ibus-engines.typing-booster</literal> package contains a program named <literal>emoji-picker</literal>. To display all emojis correctly, a special font such as <literal>noto-fonts-emoji</literal> is needed:
--  </para>
--
--  <para>
--   On NixOS it can be installed using the following expression:
--<programlisting>{ pkgs, ... }: {
--  fonts.fonts = with pkgs; [ noto-fonts-emoji ];
--}</programlisting>
--  </para>
-- </section>
--</section>
+- <xi:include href="citrix.xml" />
+- <xi:include href="dlib.xml" />
+- <xi:include href="eclipse.xml" />
+- <xi:include href="elm.xml" />
+- <xi:include href="emacs.xml" />
+- <xi:include href="ibus.xml" />
+- <xi:include href="kakoune.xml" />
+- <xi:include href="linux.xml" />
+- <xi:include href="locales.xml" />
+- <xi:include href="nginx.xml" />
+- <xi:include href="opengl.xml" />
+- <xi:include href="shell-helpers.xml" />
+- <xi:include href="steam.xml" />
+- <xi:include href="weechat.xml" />
+- <xi:include href="xorg.xml" />
+-</chapter>
