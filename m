@@ -1,25 +1,37 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-twitch: init a unstable-2019-05-20
-Date: Tue, 29 Oct 2019 09:24:09 +0000
-Message-ID: <72217.r308360080@nixpkgs.nixlore.dev>
-In-Reply-To: <72217@nixpkgs.nixlore.dev>
-References: <72217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qgis: 3.8.2 -> 3.10.0
+Date: Tue, 29 Oct 2019 09:24:27 +0000
+Message-ID: <72231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72217#pullrequestreview-308360080
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72231
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+See http://changelog.qgis.org/en/qgis/version/3.10/
 
-I'm noticing this program has optional backends, though I believe you need to build it with one?
+###### Motivation for this change
 
-So please add the appropriate gstreamer deps for that backend
-* https://github.com/vinszent/gnome-twitch/tree/d3a5c92b3599850051691775ee5a655652f7ac94#player-backend---gstreamer-cairo--gstreamer-opengl
+###### Things done
 
-and `mesonFlags`
-* https://github.com/vinszent/gnome-twitch/blob/d3a5c92b3599850051691775ee5a655652f7ac94/meson_options.txt#L2
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Not sure if the clutter backend is desired also.
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72231
+base-commit: eabf213cf144b3ce9274411feb3393cdac3b6020
