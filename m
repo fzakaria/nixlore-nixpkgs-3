@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/42] azure-cli: init at 2.0.76
-Date: Tue, 29 Oct 2019 04:21:59 +0000
-Message-ID: <71797.c547249932@nixpkgs.nixlore.dev>
-In-Reply-To: <71797@nixpkgs.nixlore.dev>
-References: <71797@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ctypes:_0.13.1_=E2=86=92_0.15.1;_?= =?utf-8?q?ocamlPackages.integers:_0.2.2_=E2=86=92_0.3.0?=
+Date: Tue, 29 Oct 2019 07:05:19 +0000
+Message-ID: <71631.merged.1572332719@nixpkgs.nixlore.dev>
+In-Reply-To: <71631@nixpkgs.nixlore.dev>
+References: <71631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71797#issuecomment-547249932
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71631
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh other than making the shell completion work (which isn't mandatory), I think this is ready to go.
+Merged into master as a25381b0191ef939ec5c929709803846e1b30c9f.
