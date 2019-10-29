@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] obinskit: init at 1.1.1
-Date: Tue, 29 Oct 2019 00:13:02 +0000
-Message-ID: <71259.rc339846863@nixpkgs.nixlore.dev>
+Date: Tue, 29 Oct 2019 00:13:26 +0000
+Message-ID: <71259.rc339846925@nixpkgs.nixlore.dev>
 In-Reply-To: <71259.patch.e0ec7b7359ff@nixpkgs.nixlore.dev>
 References: <71259@nixpkgs.nixlore.dev> <71259.patch.e0ec7b7359ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71259#discussion_r339846863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71259#discussion_r339846925
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,18 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/misc/obinskit/default.nix b/pkgs/applications/misc/obinskit/default.nix
 > @@ -0,0 +1,58 @@
 > [...]
-> +    install $src/v8_context_snapshot.bin $out/opt/obinskit/
-> +    install $src/blink_image_resources_200_percent.pak $out/opt/obinskit/
-> +    install $src/content_resources_200_percent.pak $out/opt/obinskit/
-> +    install $src/content_shell.pak $out/opt/obinskit/
-> +    install $src/ui_resources_200_percent.pak $out/opt/obinskit/
-> +    install $src/views_resources_200_percent.pak $out/opt/obinskit/
-> +    cp -r $src/resources $out/opt/obinskit/
-> +    cp -r $src/locales $out/opt/obinskit/
+> +    url = "http://releases.obins.net/occ/linux/tar/ObinsKit_${version}_x64.tar.gz";
+> +    sha256 = "0052m4msslc4k9g3i5vl933cz5q2n1affxhnm433w4apajr8h28h";
+> +  };
+> +
+> +  unpackPhase = ''
+> +    tar -xzf $src
+> +    export src='ObinsKit_1.1.1_x64'
+> +  '';
 
-By setting the sourceRoot all these files will be in $CWD so you can drop `$src/` everywhere.
+Why is this needed? I seems you want to make sourceRoot be `ObinsKit_1.1.1_x64` so maybe try
+```
+sourceRoot = "ObinsKit_${version}_x64";
+```
+
+and drop this.
