@@ -1,59 +1,202 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] commonmark -> org
-Date: Tue, 29 Oct 2019 12:01:08 +0000
-Message-ID: <72244.patch.0d26bac21a98@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] commonmark -> org
+Date: Tue, 29 Oct 2019 12:01:09 +0000
+Message-ID: <72244.patch.dbc8fc6ca4d8@nixpkgs.nixlore.dev>
 In-Reply-To: <72244@nixpkgs.nixlore.dev>
 References: <72244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/0d26bac21a98dcc79518cd296136eec01cf336a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/dbc8fc6ca4d82fe135a1f1547310e01141fea3d2
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../interpreters/python/catch_conflicts/README.md   | 13 -------------
- .../interpreters/python/catch_conflicts/README.org  | 13 +++++++++++++
- 2 files changed, 13 insertions(+), 13 deletions(-)
- delete mode 100644 pkgs/development/interpreters/python/catch_conflicts/README.md
- create mode 100644 pkgs/development/interpreters/python/catch_conflicts/README.org
+ pkgs/development/libraries/qt-5/README.md  | 81 --------------------
+ pkgs/development/libraries/qt-5/README.org | 88 ++++++++++++++++++++++
+ 2 files changed, 88 insertions(+), 81 deletions(-)
+ delete mode 100644 pkgs/development/libraries/qt-5/README.md
+ create mode 100644 pkgs/development/libraries/qt-5/README.org
 
-diff --git a/pkgs/development/interpreters/python/catch_conflicts/README.md b/pkgs/development/interpreters/python/catch_conflicts/README.md
+diff --git a/pkgs/development/libraries/qt-5/README.md b/pkgs/development/libraries/qt-5/README.md
 deleted file mode 100644
-index d144b80e3385..000000000000
---- a/pkgs/development/interpreters/python/catch_conflicts/README.md
+index b2ef74d0aef1..000000000000
+--- a/pkgs/development/libraries/qt-5/README.md
 +++ /dev/null
-@@ -1,13 +0,0 @@
+@@ -1,81 +0,0 @@
+-# Qt 5 Maintainer's Notes
 -
+-## Minor Updates
 -
--catch_conflicts.py
--==================
+-Let `$major` be the major version number, e.g. `5.9`.
 -
--The file catch_conflicts.py is in a subdirectory because, if it isn't, the
--/nix/store/ directory is added to sys.path causing a delay when building.
+-1. Change the version number in the `$major/fetch.sh`.
+-2. Run `./maintainers/scripts/fetch-kde-qt.sh pkgs/development/libraries/qt-5/$major`
+-   from the top of the Nixpkgs tree.
 -
--Pointers:
+-See below if it is necessary to update any patches.
 -
--- https://docs.python.org/3/library/sys.html#sys.path
+-## Major Updates
 -
--- https://github.com/NixOS/nixpkgs/pull/23600
-diff --git a/pkgs/development/interpreters/python/catch_conflicts/README.org b/pkgs/development/interpreters/python/catch_conflicts/README.org
+-Let `$major` be the new major version number, e.g. `5.10`.
+-
+-1. Copy the subdirectory from the previous major version to `$major`.
+-2. Change the version number in `$major/fetch.sh`.
+-3. Run `./maintainers/scripts/fetch-kde-qt.sh pkgs/development/libraries/qt-5/$major`
+-   from the top of the Nixpkgs tree.
+-4. Add a top-level attribute in `pkgs/top-level/all-packages.nix` for the new
+-   major version.
+-5. Change the `qt5` top-level attribute to point to the new major version.
+-6. If the previous major version is _not_ a long-term support release,
+-   remove it from Nixpkgs.
+-
+-See below if it is necessary to update any patches.
+-
+-## Patches
+-
+-Nixpkgs maintains several patches for Qt which cannot be submitted upstream. To
+-facilitate maintenance, a fork of the upstream repository is created for each patched module:
+-
+-- [qtbase](https://github.com/ttuegel/qtbase)
+-- [qtwebkit](https://github.com/ttuegel/qtwebkit)
+-- [qttools](https://github.com/ttuegel/qttools)
+-- [qtscript](https://github.com/ttuegel/qtscript)
+-- [qtserialport](https://github.com/ttuegel/qtserialport)
+-- [qtdeclarative](https://github.com/ttuegel/qtdeclarative)
+-- [qtwebengine](https://github.com/ttuegel/qtwebengine)
+-
+-In each repository, the patches are contained in a branch named `nixpkgs/$major`
+-for each major version. Please make a pull request to add or update any patch
+-which will be maintained in Nixpkgs.
+-
+-The forked repository for each module is used to create a single patch in
+-Nixpkgs. To recreate the patch for module `$module` (e.g. `qtbase`) at version
+-`$version` (e.g. `5.9.1`) in the branch `$major` (e.g. `5.9`),
+-
+-1. Clone the fork for `$module` from the list above.
+-2. Checkout the active branch, `git checkout nixpkgs/$major`.
+-3. Compare the patched branch to the release tag,
+-   `git diff v$version > $module.patch`.
+-4. Copy `$module.patch` into the Nixpkgs tree.
+-
+-### Minor Version Updates
+-
+-To update module `$module` to version `$version` from an older version in the
+-same branch `$major`,
+-
+-1. Clone the fork for `$module` from the list above.
+-2. Checkout the active branch, `git checkout nixpkgs/$major`.
+-3. Merge the new version into the active branch,
+-   `git merge --no-ff v$version`.
+-4. Fix any conflicts.
+-5. Open a pull request for the changes.
+-6. Follow the instructions above to recreate the module patch in Nixpkgs.
+-
+-### Major Version Updates
+-
+-To update module `$module` from `$oldversion` in branch `$oldmajor` to version
+-`$version` in branch `$major`,
+-
+-1. Clone the fork for `$module` from the list above.
+-2. Checkout a new branch for the new major version,
+-   `git checkout -b nixpkgs/$major nixpkgs/$oldmajor`.
+-3. Rebase the patches from `$oldversion` onto the new branch,
+-   `git rebase v$oldversion --onto v$version`.
+-4. Fix any conflicts.
+-5. Open a pull request for the changes.
+-6. Follow the instructions above to recreate the module patch in Nixpkgs.
+diff --git a/pkgs/development/libraries/qt-5/README.org b/pkgs/development/libraries/qt-5/README.org
 new file mode 100644
-index 000000000000..a2f3ca1608ee
+index 000000000000..d2eff8428796
 --- /dev/null
-+++ b/pkgs/development/interpreters/python/catch_conflicts/README.org
-@@ -0,0 +1,13 @@
-+* catch_conflicts.py
++++ b/pkgs/development/libraries/qt-5/README.org
+@@ -0,0 +1,88 @@
++* Qt 5 Maintainer's Notes
 +
-+The file catch_conflicts.py is in a subdirectory because, if it isn't,
-+the /nix/store/ directory is added to sys.path causing a delay when
-+building.
++** Minor Updates
 +
-+Pointers:
++Let =$major= be the major version number, e.g. =5.9=.
 +
-+- https://docs.python.org/3/library/sys.html#sys.path
++1. Change the version number in the =$major/fetch.sh=.
++2. Run
++   =./maintainers/scripts/fetch-kde-qt.sh pkgs/development/libraries/qt-5/$major=
++   from the top of the Nixpkgs tree.
 +
-+- https://github.com/NixOS/nixpkgs/pull/23600
++See below if it is necessary to update any patches.
 +
++** Major Updates
 +
++Let =$major= be the new major version number, e.g. =5.10=.
++
++1. Copy the subdirectory from the previous major version to =$major=.
++2. Change the version number in =$major/fetch.sh=.
++3. Run
++   =./maintainers/scripts/fetch-kde-qt.sh pkgs/development/libraries/qt-5/$major=
++   from the top of the Nixpkgs tree.
++4. Add a top-level attribute in =pkgs/top-level/all-packages.nix= for
++   the new major version.
++5. Change the =qt5= top-level attribute to point to the new major
++   version.
++6. If the previous major version is /not/ a long-term support release,
++   remove it from Nixpkgs.
++
++See below if it is necessary to update any patches.
++
++** Patches
++
++Nixpkgs maintains several patches for Qt which cannot be submitted
++upstream. To facilitate maintenance, a fork of the upstream repository
++is created for each patched module:
++
++- [[https://github.com/ttuegel/qtbase][qtbase]]
++- [[https://github.com/ttuegel/qtwebkit][qtwebkit]]
++- [[https://github.com/ttuegel/qttools][qttools]]
++- [[https://github.com/ttuegel/qtscript][qtscript]]
++- [[https://github.com/ttuegel/qtserialport][qtserialport]]
++- [[https://github.com/ttuegel/qtdeclarative][qtdeclarative]]
++- [[https://github.com/ttuegel/qtwebengine][qtwebengine]]
++
++In each repository, the patches are contained in a branch named
++=nixpkgs/$major= for each major version. Please make a pull request to
++add or update any patch which will be maintained in Nixpkgs.
++
++The forked repository for each module is used to create a single patch
++in Nixpkgs. To recreate the patch for module =$module= (e.g. =qtbase=)
++at version =$version= (e.g. =5.9.1=) in the branch =$major= (e.g.
++=5.9=),
++
++1. Clone the fork for =$module= from the list above.
++2. Checkout the active branch, =git checkout nixpkgs/$major=.
++3. Compare the patched branch to the release tag,
++   =git diff v$version > $module.patch=.
++4. Copy =$module.patch= into the Nixpkgs tree.
++
++*** Minor Version Updates
++
++To update module =$module= to version =$version= from an older version
++in the same branch =$major=,
++
++1. Clone the fork for =$module= from the list above.
++2. Checkout the active branch, =git checkout nixpkgs/$major=.
++3. Merge the new version into the active branch,
++   =git merge --no-ff v$version=.
++4. Fix any conflicts.
++5. Open a pull request for the changes.
++6. Follow the instructions above to recreate the module patch in
++   Nixpkgs.
++
++*** Major Version Updates
++
++To update module =$module= from =$oldversion= in branch =$oldmajor= to
++version =$version= in branch =$major=,
++
++1. Clone the fork for =$module= from the list above.
++2. Checkout a new branch for the new major version,
++   =git checkout -b nixpkgs/$major nixpkgs/$oldmajor=.
++3. Rebase the patches from =$oldversion= onto the new branch,
++   =git rebase v$oldversion --onto v$version=.
++4. Fix any conflicts.
++5. Open a pull request for the changes.
++6. Follow the instructions above to recreate the module patch in
++   Nixpkgs.
