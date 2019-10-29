@@ -1,54 +1,47 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "Dima" <dgoldin+github@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] blueman: no optional networkmanager
-Date: Tue, 29 Oct 2019 15:02:04 +0000
-Message-ID: <72257.patch.aaa1739e0a6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] epson-escpr2: 1.0.29 -> 1.1.1
+Date: Tue, 29 Oct 2019 15:02:05 +0000
+Message-ID: <72257.patch.8ef6192d2af7@nixpkgs.nixlore.dev>
 In-Reply-To: <72257@nixpkgs.nixlore.dev>
 References: <72257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72257/commits/aaa1739e0a6f97578b530ef97874602c087f3fe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72257/commits/8ef6192d2af7a4db575133f2e8f80c74b65b3294
 X-GitHub-Login: ezemtsov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-blueman declares NetworkManager gi bindings
-as a required runtime dependency [0]
+The build was failing because the source rpm does not exist
+on epsons servers anymore.
 
-Fixes #69555
+Thus bumping it to an existing version
+https://hydra.nixos.org/build/101990975/nixlog/5
 
-[0]: https://github.com/blueman-project/blueman/blob/531da47b06de3617492cc5ae5530ca8b3f2e12a4/Dependencies.md
-
-(cherry picked from commit fcb84c55343b06683bd45708165a9ae89f03c542)
+(cherry picked from commit e33810594d9689f693774694086e69ace787f7ca)
 ---
- pkgs/tools/bluetooth/blueman/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ pkgs/misc/drivers/epson-escpr2/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/bluetooth/blueman/default.nix b/pkgs/tools/bluetooth/blueman/default.nix
-index 8e393ac3f13e..01ab2eefc212 100644
---- a/pkgs/tools/bluetooth/blueman/default.nix
-+++ b/pkgs/tools/bluetooth/blueman/default.nix
-@@ -1,9 +1,7 @@
- { config, stdenv, lib, fetchurl, intltool, pkgconfig, python3Packages, bluez, gtk3
- , obex_data_server, xdg_utils, dnsmasq, dhcp, libappindicator, iproute
- , gnome3, librsvg, wrapGAppsHook, gobject-introspection
--, withNetworkManager ?
--    config.networking.networkmanager.enable or false, networkmanager
--, withPulseAudio ? config.pulseaudio or stdenv.isLinux, libpulseaudio }:
-+, networkmanager, withPulseAudio ? config.pulseaudio or stdenv.isLinux, libpulseaudio }:
+diff --git a/pkgs/misc/drivers/epson-escpr2/default.nix b/pkgs/misc/drivers/epson-escpr2/default.nix
+index 2110de6e4c11..96399b9cd975 100644
+--- a/pkgs/misc/drivers/epson-escpr2/default.nix
++++ b/pkgs/misc/drivers/epson-escpr2/default.nix
+@@ -2,11 +2,14 @@
  
- let
-   pythonPackages = python3Packages;
-@@ -24,10 +22,9 @@ in stdenv.mkDerivation rec {
-   ];
+ stdenv.mkDerivation rec {
+   pname = "epson-inkjet-printer-escpr2";
+-  version = "1.0.29";
++  version = "1.1.1";
  
-   buildInputs = [ bluez gtk3 pythonPackages.python librsvg
--                  gnome3.adwaita-icon-theme iproute libappindicator ]
-+                  gnome3.adwaita-icon-theme iproute libappindicator networkmanager ]
-                 ++ pythonPath
--                ++ lib.optional withPulseAudio libpulseaudio
--                ++ lib.optional withNetworkManager networkmanager;
-+                ++ lib.optional withPulseAudio libpulseaudio;
+   src = fetchurl {
+-    url = "https://download3.ebz.epson.net/dsc/f/03/00/09/02/31/a332507b6398c6e2e007c05477dd6c3d5a8e50eb/${pname}-${version}-1lsb3.2.src.rpm";
+-    sha256 = "064br52akpw5yrxb2wqw2klv4jrvyipa7w0rjj974xgyi781lqs5";
++    # To find new versions, visit http://download.ebz.epson.net/dsc/search/01/search/?OSC=LX
++    # and search for some printer like for instance "WF-7210" to get to the most recent version.
++    # NOTE: keep in mind that many parts of the URL change and not just version.
++    url = "https://download3.ebz.epson.net/dsc/f/03/00/09/72/04/c6d928e83e558c4ba1e7e8bcb5c1fe080b8095eb/${pname}-${version}-1lsb3.2.src.rpm";
++    sha256 = "02vdlhvinsx6vsjq172b2c1vrfzkg0w9j5lbsnjvj6yq3yqz5b5q";
+   };
  
-   postPatch = lib.optionalString withPulseAudio ''
-     sed -i 's,CDLL(",CDLL("${libpulseaudio.out}/lib/,g' blueman/main/PulseAudioUtils.py
+   patches = [ ./cups-filter-ppd-dirs.patch ];
