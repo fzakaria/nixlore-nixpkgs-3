@@ -1,15 +1,15 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "trobert" <trobert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gir-rs: init at 2019-10-16
-Date: Tue, 29 Oct 2019 01:31:43 +0000
-Message-ID: <71464.merged.1572312703@nixpkgs.nixlore.dev>
-In-Reply-To: <71464@nixpkgs.nixlore.dev>
-References: <71464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openconnect: Add darwin support
+Date: Tue, 29 Oct 2019 08:52:53 +0000
+Message-ID: <71318.c547318216@nixpkgs.nixlore.dev>
+In-Reply-To: <71318@nixpkgs.nixlore.dev>
+References: <71318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71464
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71318#issuecomment-547318216
+X-GitHub-Login: trobert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5eb304cc660ecb7006d62e7c4d8f972d4b1caecb.
+after a second look, I think the vpnc script need also to be patched to use /nix/store paths for its dependencies (`ip`, `netstat`, `awk`, ...), as in the original vpnc derivation.
