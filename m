@@ -1,69 +1,35 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ghostscript: 9.27 -> 9.50
-Date: Tue, 29 Oct 2019 08:46:31 +0000
-Message-ID: <72222.patch.40b255a27dbb@nixpkgs.nixlore.dev>
-In-Reply-To: <72222@nixpkgs.nixlore.dev>
-References: <72222@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python35: 3.5.7 -> 3.5.8
+Date: Tue, 29 Oct 2019 08:48:49 +0000
+Message-ID: <72223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72222/commits/40b255a27dbb8b720b2f019e0e65635c96eacf68
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72223
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/ghostscript/default.nix | 26 ++++----------------------
- 1 file changed, 4 insertions(+), 22 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/ghostscript/default.nix b/pkgs/misc/ghostscript/default.nix
-index ac410a229970..2d8ecc590bb8 100644
---- a/pkgs/misc/ghostscript/default.nix
-+++ b/pkgs/misc/ghostscript/default.nix
-@@ -9,9 +9,9 @@ assert x11Support -> xlibsWrapper != null;
- assert cupsSupport -> cups != null;
- 
- let
--  version = "9.${ver_min}";
--  ver_min = "27";
--  sha512 = "00m8pfvvg4dzvrzk66myr8kid76x44sgqk84m9562g4viv9zbw759l8q9qg64mgvbajzn78zpqfgdlgz9nwgcdb1vpwc08gm12ssrsy";
-+  version = "9.50";
-+  ver_min = lib.versions.minor version;
-+  sha512 = "3p46kzn6kh7z4qqnqydmmvdlgzy5730z3yyvyxv6i4yb22mgihzrwqmhmvfn3b7lypwf6fdkkndarzv7ly3zndqpyvg89x436sms7iw";
- 
-   fonts = stdenv.mkDerivation {
-     name = "ghostscript-fonts";
-@@ -47,24 +47,6 @@ stdenv.mkDerivation rec {
-   patches = [
-     ./urw-font-files.patch
-     ./doc-no-ref.diff
--    (fetchpatch {
--        name = "CVE-2019-10216.patch";
--        url = "https://git.ghostscript.com/?p=ghostpdl.git;a=patch;h=5b85ddd19a8420a1bd2d5529325be35d78e94234";
--        sha256 = "165svml4knq1xlysfvj7vc07h68bhv3rgvl83xrhxsxdzs1ign31";
--    })
--    (fetchpatch {
--        name = "CVE-2019-14811.CVE-2019-14812.CVE-2019-14813.patch";
--        url = "https://git.ghostscript.com/?p=ghostpdl.git;a=patch;h=885444fcbe10dc42787ecb76686c8ee4dd33bf33";
--        sha256 = "19928sr7xpx7iibk9gn127g0r1yv2lcfpwgk2ipzz4wgrs3f5j70";
--    })
--    (fetchpatch {
--        name = "CVE-2019-14817-partial.patch";
--        url = "https://git.ghostscript.com/?p=ghostpdl.git;a=patch;h=cd1b1cacadac2479e291efe611979bdc1b3bdb19";
--        # patch doesn't apply cleanly to all files, but at least partially applying it fixes
--        # *most* of the problematic sites.
--        excludes = ["Resource/Init/pdf_font.ps"];
--        sha256 = "0f8qgdqpv7bldc9akvjj10af2h2876cvnz4q3nvg4a00rk5i05wn";
--    })
-   ];
- 
-   outputs = [ "out" "man" "doc" ];
-@@ -73,7 +55,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ pkgconfig autoconf ];
-   buildInputs =
--    [ zlib expat openssl
-+    [ zlib expat openssl jbig2dec
-       libjpeg libpng libtiff freetype fontconfig libpaper jbig2dec
-       libiconv ijs lcms2
-     ]
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72223
+base-commit: 00084002220962757e4481c29955eb3e1eacad23
