@@ -1,27 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-twitch: init a unstable-2019-05-20
-Date: Tue, 29 Oct 2019 09:17:20 +0000
-Message-ID: <72217.rc339961907@nixpkgs.nixlore.dev>
-In-Reply-To: <72217.patch.58844a268ec3@nixpkgs.nixlore.dev>
-References: <72217@nixpkgs.nixlore.dev> <72217.patch.58844a268ec3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildah: 1.11.3 -> 1.11.4
+Date: Tue, 29 Oct 2019 09:21:42 +0000
+Message-ID: <72228.r308365877@nixpkgs.nixlore.dev>
+In-Reply-To: <72228@nixpkgs.nixlore.dev>
+References: <72228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72217#discussion_r339961907
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72228#pullrequestreview-308365877
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/gnome-twitch/default.nix b/pkgs/applications/video/gnome-twitch/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +, libpeas, gtk3, libsoup, json-glib, webkitgtk
-> +, python
-> +, substituteAll
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "gnome-twitch";
-> +  version = "unstable-2019-05-20";
+Approved.
 
-`unstable` belongs in `pname`
+LGTM :tiger:
+
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
