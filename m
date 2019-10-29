@@ -1,911 +1,790 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] docbook -> org
-Date: Tue, 29 Oct 2019 12:01:51 +0000
-Message-ID: <72244.patch.6c2c046424bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] docbook -> org
+Date: Tue, 29 Oct 2019 12:01:52 +0000
+Message-ID: <72244.patch.84b9ec98e482@nixpkgs.nixlore.dev>
 In-Reply-To: <72244@nixpkgs.nixlore.dev>
 References: <72244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/6c2c046424bc2566ef32bbdc018ef54b8720b1a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72244/commits/84b9ec98e482a51d961dd2f399270ea42a91a372
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/contributing/reviewing-contributions.org | 342 ++++++++++++
- doc/contributing/reviewing-contributions.xml | 536 -------------------
- 2 files changed, 342 insertions(+), 536 deletions(-)
- create mode 100644 doc/contributing/reviewing-contributions.org
- delete mode 100644 doc/contributing/reviewing-contributions.xml
+ doc/contributing/submitting-changes.org | 327 ++++++++++++++++++
+ doc/contributing/submitting-changes.xml | 430 ------------------------
+ 2 files changed, 327 insertions(+), 430 deletions(-)
+ create mode 100644 doc/contributing/submitting-changes.org
+ delete mode 100644 doc/contributing/submitting-changes.xml
 
-diff --git a/doc/contributing/reviewing-contributions.org b/doc/contributing/reviewing-contributions.org
+diff --git a/doc/contributing/submitting-changes.org b/doc/contributing/submitting-changes.org
 new file mode 100644
-index 000000000000..63680d59b18c
+index 000000000000..0ff242d0d1ed
 --- /dev/null
-+++ b/doc/contributing/reviewing-contributions.org
-@@ -0,0 +1,342 @@
-+* Reviewing contributions
++++ b/doc/contributing/submitting-changes.org
+@@ -0,0 +1,327 @@
++* Submitting changes
 +  :PROPERTIES:
-+  :CUSTOM_ID: chap-reviewing-contributions
++  :CUSTOM_ID: chap-submitting-changes
 +  :END:
 +
-+#+BEGIN_QUOTE
-+  *Warning*
-+
-+  The following section is a draft, and the policy for reviewing is
-+  still being discussed in issues such as
-+  [[https://github.com/NixOS/nixpkgs/issues/11166][#11166]] and
-+  [[https://github.com/NixOS/nixpkgs/issues/20836][#20836]].
-+#+END_QUOTE
-+
-+The Nixpkgs project receives a fairly high number of contributions via
-+GitHub pull requests. Reviewing and approving these is an important task
-+and a way to contribute to the project.
-+
-+The high change rate of Nixpkgs makes any pull request that remains open
-+for too long subject to conflicts that will require extra work from the
-+submitter or the merger. Reviewing pull requests in a timely manner and
-+being responsive to the comments is the key to avoid this issue. GitHub
-+provides sort filters that can be used to see the
-+[[https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Aopen+sort%3Aupdated-desc][most
-+recently]] and the
-+[[https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Aopen+sort%3Aupdated-asc][least
-+recently]] updated pull requests. We highly encourage looking at
-+[[https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Aopen+review%3Anone+status%3Asuccess+-label%3A%222.status%3A+work-in-progress%22+no%3Aproject+no%3Aassignee+no%3Amilestone][this
-+list of ready to merge, unreviewed pull requests]].
-+
-+When reviewing a pull request, please always be nice and polite.
-+Controversial changes can lead to controversial opinions, but it is
-+important to respect every community member and their work.
-+
-+GitHub provides reactions as a simple and quick way to provide feedback
-+to pull requests or any comments. The thumb-down reaction should be used
-+with care and if possible accompanied with some explanation so the
-+submitter has directions to improve their contribution.
-+
-+pull request reviews should include a list of what has been reviewed in
-+a comment, so other reviewers and mergers can know the state of the
-+review.
-+
-+All the review template samples provided in this section are generic and
-+meant as examples. Their usage is optional and the reviewer is free to
-+adapt them to their liking.
-+
-+* Package updates
++* Making patches
 +  :PROPERTIES:
-+  :CUSTOM_ID: reviewing-contributions-package-updates
++  :CUSTOM_ID: submitting-changes-making-patches
 +  :END:
 +
-+A package update is the most trivial and common type of pull request.
-+These pull requests mainly consist of updating the version part of the
-+package name and the source hash.
++- Read [[https://nixos.org/nixpkgs/manual/][Manual (How to write
++  packages for Nix)]].
 +
-+It can happen that non-trivial updates include patches or more complex
-+changes.
++- Fork the repository on GitHub.
 +
-+Reviewing process:
++- Create a branch for your future fix.
 +
-+- Add labels to the pull request. (Requires commit rights)
++  - You can make branch from a commit of your local =nixos-version=.
++    That will help you to avoid additional local compilations. Because
++    you will receive packages from binary cache.
 +
-+  - =8.has: package (update)= and any topic label that fit the updated
-+    package.
-+
-+- Ensure that the package versioning fits the guidelines.
-+
-+- Ensure that the commit text fits the guidelines.
-+
-+- Ensure that the package maintainers are notified.
-+
-+  - [[https://help.github.com/articles/about-codeowners/][CODEOWNERS]]
-+    will make GitHub notify users based on the submitted changes, but it
-+    can happen that it misses some of the package maintainers.
-+
-+- Ensure that the meta field information is correct.
-+
-+  - License can change with version updates, so it should be checked to
-+    match the upstream license.
-+
-+  - If the package has no maintainer, a maintainer must be set. This can
-+    be the update submitter or a community member that accepts to take
-+    maintainership of the package.
-+
-+- Ensure that the code contains no typos.
-+
-+- Building the package locally.
-+
-+  - pull requests are often targeted to the master or staging branch,
-+    and building the pull request locally when it is submitted can
-+    trigger many source builds.
-+
-+    It is possible to rebase the changes on nixos-unstable or
-+    nixpkgs-unstable for easier review by running the following commands
-+    from a nixpkgs clone.
++    - For example: =nixos-version= returns =15.05.git.0998212 (Dingo)=.
++      So you can do:
 +
 +    #+BEGIN_EXAMPLE
-+      $ git fetch origin nixos-unstable 
-+      $ git fetch origin pull/PRNUMBER/head 
-+      $ git rebase --onto nixos-unstable BASEBRANCH FETCH_HEAD 
++      $ git checkout 0998212
++      $ git checkout -b 'fix/pkg-name-update'
 +    #+END_EXAMPLE
 +
-+    - Fetching the nixos-unstable branch.
++  - Please avoid working directly on the =master= branch.
 +
-+    - Fetching the pull request changes, =PRNUMBER= is the number at the
-+      end of the pull request title and =BASEBRANCH= the base branch of
-+      the pull request.
++- Make commits of logical units.
 +
-+    - Rebasing the pull request changes to the nixos-unstable branch.
++  - If you removed pkgs, made some major NixOS changes etc., write about
++    them in =nixos/doc/manual/release-notes/rl-unstable.xml=.
 +
-+  - The [[https://github.com/Mic92/nix-review][nix-review]] tool can be
-+    used to review a pull request content in a single command.
-+    =PRNUMBER= should be replaced by the number at the end of the pull
-+    request title. You can also provide the full github pull request
-+    url.
++- Check for unnecessary whitespace with =git diff --check= before
++  committing.
 +
-+    #+BEGIN_EXAMPLE
-+      $ nix-shell -p nix-review --run "nix-review pr PRNUMBER"
-+    #+END_EXAMPLE
++- Format the commit in a following way:
 +
-+- Running every binary.
++  #+BEGIN_EXAMPLE
++    (pkg-name | nixos/<module>): (from -> to | init at version | refactor | etc)
++    Additional information.
++  #+END_EXAMPLE
++
++  - Examples:
++
++    - =nginx: init at 2.0.1=
++
++    - =firefox: 54.0.1 -> 55.0=
++
++    - =nixos/hydra: add bazBaz option=
++
++    - =nixos/nginx: refactor config generation=
++
++- Test your changes. If you work with
++
++  - nixpkgs:
++
++    - update pkg ->
++
++      - =nix-env -i pkg-name -f <path to your local nixpkgs folder>=
++
++    - add pkg ->
++
++      - Make sure it's in =pkgs/top-level/all-packages.nix=
++
++      - =nix-env -i pkg-name -f <path to your local nixpkgs folder>=
++
++    - /If you don't want to install pkg in you profile/.
++
++      - =nix-build -A pkg-attribute-name <path to your local nixpkgs folder>/default.nix=
++        and check results in the folder =result=. It will appear in the
++        same directory where you did =nix-build=.
++
++    - If you did =nix-env -i pkg-name= you can do =nix-env -e pkg-name=
++      to uninstall it from your system.
++
++  - NixOS and its modules:
++
++    - You can add new module to your NixOS configuration file (usually
++      it's =/etc/nixos/configuration.nix=). And do
++      =sudo nixos-rebuild test -I nixpkgs=<path to your local nixpkgs folder> --fast=.
++
++- If you have commits =pkg-name: oh, forgot to insert whitespace=:
++  squash commits in this case. Use =git rebase -i=.
++
++- Rebase you branch against current =master=.
++
++* Submitting changes
++  :PROPERTIES:
++  :CUSTOM_ID: submitting-changes-submitting-changes
++  :END:
++
++- Push your changes to your fork of nixpkgs.
++
++- Create pull request:
++
++  - Write the title in format
++    =(pkg-name | nixos/<module>): improvement=.
++
++    - If you update the pkg, write versions =from -> to=.
++
++  - Write in comment if you have tested your patch. Do not rely much on
++    =TravisCI=.
++
++  - If you make an improvement, write about your motivation.
++
++  - Notify maintainers of the package. For example add to the message:
++    =cc @jagajaga @domenkozar=.
++
++* Pull Request Template
++  :PROPERTIES:
++  :CUSTOM_ID: submitting-changes-pull-request-template
++  :END:
++
++The pull request template helps determine what steps have been made for
++a contribution so far, and will help guide maintainers on the status of
++a change. The motivation section of the PR should include any extra
++details the title does not address and link any existing issues related
++to the pull request.
++
++When a PR is created, it will be pre-populated with some checkboxes
++detailed below:
++
++** Tested using sandboxing
++   :PROPERTIES:
++   :CUSTOM_ID: submitting-changes-tested-with-sandbox
++   :END:
++
++When sandbox builds are enabled, Nix will setup an isolated environment
++for each build process. It is used to remove further hidden dependencies
++set by the build environment to improve reproducibility. This includes
++access to the network during the build outside of =fetch*= functions and
++files outside the Nix store. Depending on the operating system access to
++other resources are blocked as well (ex. inter process communication is
++isolated on Linux); see
++[[https://nixos.org/nix/manual/#conf-sandbox][sandbox]] in Nix manual
++for details.
++
++Sandboxing is not enabled by default in Nix due to a small performance
++hit on each build. In pull requests for
++[[https://github.com/NixOS/nixpkgs/][nixpkgs]] people are asked to test
++builds with sandboxing enabled (see =Tested using sandboxing= in the
++pull request template) because in[[https://nixos.org/hydra/]] sandboxing
++is also used.
++
++Depending if you use NixOS or other platforms you can use one of the
++following methods to enable sandboxing *before* building the package:
++
++- *Globally enable sandboxing on NixOS*: add the following to
++  =configuration.nix=
++
++  #+BEGIN_EXAMPLE
++    nix.useSandbox = true;
++  #+END_EXAMPLE
++
++- *Globally enable sandboxing on non-NixOS platforms*: add the following
++  to: =/etc/nix/nix.conf=
++
++  #+BEGIN_EXAMPLE
++    sandbox = true
++  #+END_EXAMPLE
++
++** Built on platform(s)
++   :PROPERTIES:
++   :CUSTOM_ID: submitting-changes-platform-diversity
++   :END:
++
++Many Nix packages are designed to run on multiple platforms. As such,
++it's important to let the maintainer know which platforms your changes
++have been tested on. It's not always practical to test a change on all
++platforms, and is not required for a pull request to be merged. Only
++check the systems you tested the build on in this section.
++
++** Tested via one or more NixOS test(s) if existing and applicable for
++the change (look inside nixos/tests)
++   :PROPERTIES:
++   :CUSTOM_ID: submitting-changes-nixos-tests
++   :END:
++
++Packages with automated tests are much more likely to be merged in a
++timely fashion because it doesn't require as much manual testing by the
++maintainer to verify the functionality of the package. If there are
++existing tests for the package, they should be run to verify your
++changes do not break the tests. Tests only apply to packages with NixOS
++modules defined and can only be run on Linux. For more details on
++writing and running tests, see the
++[[https://nixos.org/nixos/manual/index.html#sec-nixos-tests][section in
++the NixOS manual]].
++
++** Tested compilation of all pkgs that depend on this change using
++=nix-review=
++   :PROPERTIES:
++   :CUSTOM_ID: submitting-changes-tested-compilation
++   :END:
++
++If you are updating a package's version, you can use nix-review to make
++sure all packages that depend on the updated package still compile
++correctly. The =nix-review= utility can look for and build all
++dependencies either based on uncommited changes with the =wip= option or
++specifying a github pull request number.
++
++review changes from pull request number 12345:
 +
 +#+BEGIN_EXAMPLE
-+  ##### Reviewed points
-+
-+  - [ ] package name fits guidelines
-+  - [ ] package version fits guidelines
-+  - [ ] package build on ARCHITECTURE
-+  - [ ] executables tested on ARCHITECTURE
-+  - [ ] all depending packages build
-+
-+  ##### Possible improvements
-+
-+  ##### Comments
++  nix-shell -p nix-review --run "nix-review pr 12345"
 +#+END_EXAMPLE
 +
-+* New packages
-+  :PROPERTIES:
-+  :CUSTOM_ID: reviewing-contributions-new-packages
-+  :END:
-+
-+New packages are a common type of pull requests. These pull requests
-+consists in adding a new nix-expression for a package.
-+
-+Reviewing process:
-+
-+- Add labels to the pull request. (Requires commit rights)
-+
-+  - =8.has: package (new)= and any topic label that fit the new package.
-+
-+- Ensure that the package versioning is fitting the guidelines.
-+
-+- Ensure that the commit name is fitting the guidelines.
-+
-+- Ensure that the meta field contains correct information.
-+
-+  - License must be checked to be fitting upstream license.
-+
-+  - Platforms should be set or the package will not get binary
-+    substitutes.
-+
-+  - A maintainer must be set. This can be the package submitter or a
-+    community member that accepts to take maintainership of the package.
-+
-+- Ensure that the code contains no typos.
-+
-+- Ensure the package source.
-+
-+  - Mirrors urls should be used when available.
-+
-+  - The most appropriate function should be used (e.g. packages from
-+    GitHub should use =fetchFromGitHub=).
-+
-+- Building the package locally.
-+
-+- Running every binary.
++review uncommitted changes:
 +
 +#+BEGIN_EXAMPLE
-+  ##### Reviewed points
-+
-+  - [ ] package path fits guidelines
-+  - [ ] package name fits guidelines
-+  - [ ] package version fits guidelines
-+  - [ ] package build on ARCHITECTURE
-+  - [ ] executables tested on ARCHITECTURE
-+  - [ ] `meta.description` is set and fits guidelines
-+  - [ ] `meta.license` fits upstream license
-+  - [ ] `meta.platforms` is set
-+  - [ ] `meta.maintainers` is set
-+  - [ ] build time only dependencies are declared in `nativeBuildInputs`
-+  - [ ] source is fetched using the appropriate function
-+  - [ ] phases are respected
-+  - [ ] patches that are remotely available are fetched with `fetchpatch`
-+
-+  ##### Possible improvements
-+
-+  ##### Comments
++  nix-shell -p nix-review --run "nix-review wip"
 +#+END_EXAMPLE
 +
-+* Module updates
++** Tested execution of all binary files (usually in =./result/bin/=)
++   :PROPERTIES:
++   :CUSTOM_ID: submitting-changes-tested-execution
++   :END:
++
++It's important to test any executables generated by a build when you
++change or create a package in nixpkgs. This can be done by looking in
++=./result/bin= and running any files in there, or at a minimum, the main
++executable for the package. For example, if you make a change to
++texlive, you probably would only check the binaries associated with the
++change you made rather than testing all of them.
++
++** Meets Nixpkgs contribution standards
++   :PROPERTIES:
++   :CUSTOM_ID: submitting-changes-contribution-standards
++   :END:
++
++The last checkbox is fits
++[[https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md][CONTRIBUTING.md]].
++The contributing document has detailed information on standards the Nix
++community has for commit messages, reviews, licensing of contributions
++you make to the project, etc... Everyone should read and understand the
++standards the community has for contributing before submitting a pull
++request.
++
++* Hotfixing pull requests
 +  :PROPERTIES:
-+  :CUSTOM_ID: reviewing-contributions-module-updates
++  :CUSTOM_ID: submitting-changes-hotfixing-pull-requests
 +  :END:
 +
-+Module updates are submissions changing modules in some ways. These
-+often contains changes to the options or introduce new options.
++- Make the appropriate changes in you branch.
 +
-+Reviewing process
++- Don't create additional commits, do
 +
-+- Add labels to the pull request. (Requires commit rights)
++  - =git rebase -i=
 +
-+  - =8.has: module (update)= and any topic label that fit the module.
++  - =git push --force= to your branch.
 +
-+- Ensure that the module maintainers are notified.
-+
-+  - [[https://help.github.com/articles/about-codeowners/][CODEOWNERS]]
-+    will make GitHub notify users based on the submitted changes, but it
-+    can happen that it misses some of the package maintainers.
-+
-+- Ensure that the module tests, if any, are succeeding.
-+
-+- Ensure that the introduced options are correct.
-+
-+  - Type should be appropriate (string related types differs in their
-+    merging capabilities, =optionSet= and =string= types are
-+    deprecated).
-+
-+  - Description, default and example should be provided.
-+
-+- Ensure that option changes are backward compatible.
-+
-+  - =mkRenamedOptionModule= and =mkAliasOptionModule= functions provide
-+    way to make option changes backward compatible.
-+
-+- Ensure that removed options are declared with =mkRemovedOptionModule=
-+
-+- Ensure that changes that are not backward compatible are mentioned in
-+  release notes.
-+
-+- Ensure that documentations affected by the change is updated.
-+
-+#+BEGIN_EXAMPLE
-+  ##### Reviewed points
-+
-+  - [ ] changes are backward compatible
-+  - [ ] removed options are declared with `mkRemovedOptionModule`
-+  - [ ] changes that are not backward compatible are documented in release notes
-+  - [ ] module tests succeed on ARCHITECTURE
-+  - [ ] options types are appropriate
-+  - [ ] options description is set
-+  - [ ] options example is provided
-+  - [ ] documentation affected by the changes is updated
-+
-+  ##### Possible improvements
-+
-+  ##### Comments
-+#+END_EXAMPLE
-+
-+* New modules
++* Commit policy
 +  :PROPERTIES:
-+  :CUSTOM_ID: reviewing-contributions-new-modules
++  :CUSTOM_ID: submitting-changes-commit-policy
 +  :END:
 +
-+New modules submissions introduce a new module to NixOS.
++- Commits must be sufficiently tested before being merged, both for the
++  master and staging branches.
 +
-+- Add labels to the pull request. (Requires commit rights)
++- Hydra builds for master and staging should not be used as testing
++  platform, it's a build farm for changes that have been already tested.
 +
-+  - =8.has: module (new)= and any topic label that fit the module.
++- When changing the bootloader installation process, extra care must be
++  taken. Grub installations cannot be rolled back, hence changes may
++  break people's installations forever. For any non-trivial change to
++  the bootloader please file a PR asking for review, especially from
++  @edolstra.
 +
-+- Ensure that the module tests, if any, are succeeding.
++** Master branch
++   :PROPERTIES:
++   :CUSTOM_ID: submitting-changes-master-branch
++   :END:
 +
-+- Ensure that the introduced options are correct.
++The =master= branch is the main development branch. It should only see
++non-breaking commits that do not cause mass rebuilds.
 +
-+  - Type should be appropriate (string related types differs in their
-+    merging capabilities, =optionSet= and =string= types are
-+    deprecated).
++** Staging branch
++   :PROPERTIES:
++   :CUSTOM_ID: submitting-changes-staging-branch
++   :END:
 +
-+  - Description, default and example should be provided.
++The =staging= branch is a development branch where mass-rebuilds go. It
++should only see non-breaking mass-rebuild commits. That means it is not
++to be used for testing, and changes must have been well tested already.
++If the branch is already in a broken state, please refrain from adding
++extra new breakages.
 +
-+- Ensure that module =meta= field is present
++** Staging-next branch
++   :PROPERTIES:
++   :CUSTOM_ID: submitting-changes-staging-next-branch
++   :END:
 +
-+  - Maintainers should be declared in =meta.maintainers=.
++The =staging-next= branch is for stabilizing mass-rebuilds submitted to
++the =staging= branch prior to merging them into =master=. Mass-rebuilds
++should go via the =staging= branch. It should only see non-breaking
++commits that are fixing issues blocking it from being merged into the
++=master = branch.
 +
-+  - Module documentation should be declared with =meta.doc=.
++If the branch is already in a broken state, please refrain from adding
++extra new breakages. Stabilize it for a few days and then merge into
++master.
 +
-+- Ensure that the module respect other modules functionality.
++** Stable release branches
++   :PROPERTIES:
++   :CUSTOM_ID: submitting-changes-stable-release-branches
++   :END:
 +
-+  - For example, enabling a module should not open firewall ports by
-+    default.
++- If you're cherry-picking a commit to a stable release branch, always
++  use =git cherry-pick -xe= and ensure the message contains a clear
++  description about why this needs to be included in the stable branch.
 +
-+#+BEGIN_EXAMPLE
-+  ##### Reviewed points
++  An example of a cherry-picked commit would look like this:
 +
-+  - [ ] module path fits the guidelines
-+  - [ ] module tests succeed on ARCHITECTURE
-+  - [ ] options have appropriate types
-+  - [ ] options have default
-+  - [ ] options have example
-+  - [ ] options have descriptions
-+  - [ ] No unneeded package is added to environment.systemPackages
-+  - [ ] meta.maintainers is set
-+  - [ ] module documentation is declared in meta.doc
++  #+BEGIN_EXAMPLE
++    nixos: Refactor the world.
 +
-+  ##### Possible improvements
++    The original commit message describing the reason why the world was torn apart.
 +
-+  ##### Comments
-+#+END_EXAMPLE
++    (cherry picked from commit abcdef)
++    Reason: I just had a gut feeling that this would also be wanted by people from
++    the stone age.
++  #+END_EXAMPLE
 +
-+* Other submissions
-+  :PROPERTIES:
-+  :CUSTOM_ID: reviewing-contributions-other-submissions
-+  :END:
 +
-+Other type of submissions requires different reviewing steps.
-+
-+If you consider having enough knowledge and experience in a topic and
-+would like to be a long-term reviewer for related submissions, please
-+contact the current reviewers for that topic. They will give you
-+information about the reviewing process. The main reviewers for a topic
-+can be hard to find as there is no list, but checking past pull requests
-+to see who reviewed or git-blaming the code to see who committed to that
-+topic can give some hints.
-+
-+Container system, boot system and library changes are some examples of
-+the pull requests fitting this category.
-+
-+* Merging pull requests
-+  :PROPERTIES:
-+  :CUSTOM_ID: reviewing-contributions--merging-pull-requests
-+  :END:
-+
-+It is possible for community members that have enough knowledge and
-+experience on a special topic to contribute by merging pull requests.
-+
-+TODO: add the procedure to request merging rights.
-+
-+In a case a contributor definitively leaves the Nix community, they
-+should create an issue or post on
-+[[https://discourse.nixos.org][Discourse]] with references of packages
-+and modules they maintain so the maintainership can be taken over by
-+other contributors.
-diff --git a/doc/contributing/reviewing-contributions.xml b/doc/contributing/reviewing-contributions.xml
+diff --git a/doc/contributing/submitting-changes.xml b/doc/contributing/submitting-changes.xml
 deleted file mode 100644
-index ed8f379c460e..000000000000
---- a/doc/contributing/reviewing-contributions.xml
+index f09711624117..000000000000
+--- a/doc/contributing/submitting-changes.xml
 +++ /dev/null
-@@ -1,536 +0,0 @@
+@@ -1,430 +0,0 @@
 -<chapter xmlns="http://docbook.org/ns/docbook"
--        xmlns:xlink="http://www.w3.org/1999/xlink"
--        xmlns:xi="http://www.w3.org/2001/XInclude"
--        version="5.0"
--        xml:id="chap-reviewing-contributions">
-- <title>Reviewing contributions</title>
-- <warning>
--  <para>
--   The following section is a draft, and the policy for reviewing is still being discussed in issues such as <link
--	   xlink:href="https://github.com/NixOS/nixpkgs/issues/11166">#11166 </link> and <link
--	   xlink:href="https://github.com/NixOS/nixpkgs/issues/20836">#20836 </link>.
--  </para>
-- </warning>
-- <para>
--  The Nixpkgs project receives a fairly high number of contributions via GitHub pull requests. Reviewing and approving these is an important task and a way to contribute to the project.
-- </para>
-- <para>
--  The high change rate of Nixpkgs makes any pull request that remains open for too long subject to conflicts that will require extra work from the submitter or the merger. Reviewing pull requests in a timely manner and being responsive to the comments is the key to avoid this issue. GitHub provides sort filters that can be used to see the <link
--  xlink:href="https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Aopen+sort%3Aupdated-desc">most recently</link> and the <link
--  xlink:href="https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Aopen+sort%3Aupdated-asc">least recently</link> updated pull requests. We highly encourage looking at <link xlink:href="https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Aopen+review%3Anone+status%3Asuccess+-label%3A%222.status%3A+work-in-progress%22+no%3Aproject+no%3Aassignee+no%3Amilestone"> this list of ready to merge, unreviewed pull requests</link>.
-- </para>
-- <para>
--  When reviewing a pull request, please always be nice and polite. Controversial changes can lead to controversial opinions, but it is important to respect every community member and their work.
-- </para>
-- <para>
--  GitHub provides reactions as a simple and quick way to provide feedback to pull requests or any comments. The thumb-down reaction should be used with care and if possible accompanied with some explanation so the submitter has directions to improve their contribution.
-- </para>
-- <para>
--  pull request reviews should include a list of what has been reviewed in a comment, so other reviewers and mergers can know the state of the review.
-- </para>
-- <para>
--  All the review template samples provided in this section are generic and meant as examples. Their usage is optional and the reviewer is free to adapt them to their liking.
-- </para>
-- <section xml:id="reviewing-contributions-package-updates">
--  <title>Package updates</title>
--
--  <para>
--   A package update is the most trivial and common type of pull request. These pull requests mainly consist of updating the version part of the package name and the source hash.
--  </para>
--
--  <para>
--   It can happen that non-trivial updates include patches or more complex changes.
--  </para>
--
--  <para>
--   Reviewing process:
--  </para>
+-         xmlns:xlink="http://www.w3.org/1999/xlink"
+-         xml:id="chap-submitting-changes">
+- <title>Submitting changes</title>
+- <section xml:id="submitting-changes-making-patches">
+-  <title>Making patches</title>
 -
 -  <itemizedlist>
 -   <listitem>
 -    <para>
--     Add labels to the pull request. (Requires commit rights)
--    </para>
--    <itemizedlist>
--     <listitem>
--      <para>
--       <literal>8.has: package (update)</literal> and any topic label that fit the updated package.
--      </para>
--     </listitem>
--    </itemizedlist>
--   </listitem>
--   <listitem>
--    <para>
--     Ensure that the package versioning fits the guidelines.
+-     Read <link xlink:href="https://nixos.org/nixpkgs/manual/">Manual (How to write packages for Nix)</link>.
 -    </para>
 -   </listitem>
 -   <listitem>
 -    <para>
--     Ensure that the commit text fits the guidelines.
+-     Fork the repository on GitHub.
 -    </para>
 -   </listitem>
 -   <listitem>
 -    <para>
--     Ensure that the package maintainers are notified.
--    </para>
--    <itemizedlist>
--     <listitem>
--      <para>
--       <link xlink:href="https://help.github.com/articles/about-codeowners/">CODEOWNERS</link> will make GitHub notify users based on the submitted changes, but it can happen that it misses some of the package maintainers.
--      </para>
--     </listitem>
--    </itemizedlist>
--   </listitem>
--   <listitem>
--    <para>
--     Ensure that the meta field information is correct.
--    </para>
--    <itemizedlist>
--     <listitem>
--      <para>
--       License can change with version updates, so it should be checked to match the upstream license.
--      </para>
--     </listitem>
--     <listitem>
--      <para>
--       If the package has no maintainer, a maintainer must be set. This can be the update submitter or a community member that accepts to take maintainership of the package.
--      </para>
--     </listitem>
--    </itemizedlist>
--   </listitem>
--   <listitem>
--    <para>
--     Ensure that the code contains no typos.
--    </para>
--   </listitem>
--   <listitem>
--    <para>
--     Building the package locally.
--    </para>
--    <itemizedlist>
--     <listitem>
--      <para>
--       pull requests are often targeted to the master or staging branch, and building the pull request locally when it is submitted can trigger many source builds.
--      </para>
--      <para>
--       It is possible to rebase the changes on nixos-unstable or nixpkgs-unstable for easier review by running the following commands from a nixpkgs clone.
+-     Create a branch for your future fix.
+-     <itemizedlist>
+-      <listitem>
+-       <para>
+-        You can make branch from a commit of your local <command>nixos-version</command>. That will help you to avoid additional local compilations. Because you will receive packages from binary cache.
+-        <itemizedlist>
+-         <listitem>
+-          <para>
+-           For example: <command>nixos-version</command> returns <command>15.05.git.0998212 (Dingo)</command>. So you can do:
+-          </para>
+-         </listitem>
+-        </itemizedlist>
 -<screen>
--<prompt>$ </prompt>git fetch origin nixos-unstable <co xml:id='reviewing-rebase-2' />
--<prompt>$ </prompt>git fetch origin pull/PRNUMBER/head <co xml:id='reviewing-rebase-3' />
--<prompt>$ </prompt>git rebase --onto nixos-unstable BASEBRANCH FETCH_HEAD <co
--  xml:id='reviewing-rebase-4' />
+-<prompt>$ </prompt>git checkout 0998212
+-<prompt>$ </prompt>git checkout -b 'fix/pkg-name-update'
 -</screen>
--       <calloutlist>
--        <callout arearefs='reviewing-rebase-2'>
+-       </para>
+-      </listitem>
+-      <listitem>
+-       <para>
+-        Please avoid working directly on the <command>master</command> branch.
+-       </para>
+-      </listitem>
+-     </itemizedlist>
+-    </para>
+-   </listitem>
+-   <listitem>
+-    <para>
+-     Make commits of logical units.
+-     <itemizedlist>
+-      <listitem>
+-       <para>
+-        If you removed pkgs, made some major NixOS changes etc., write about them in <command>nixos/doc/manual/release-notes/rl-unstable.xml</command>.
+-       </para>
+-      </listitem>
+-     </itemizedlist>
+-    </para>
+-   </listitem>
+-   <listitem>
+-    <para>
+-     Check for unnecessary whitespace with <command>git diff --check</command> before committing.
+-    </para>
+-   </listitem>
+-   <listitem>
+-    <para>
+-     Format the commit in a following way:
+-    </para>
+-<programlisting>
+-(pkg-name | nixos/&lt;module>): (from -> to | init at version | refactor | etc)
+-Additional information.
+-</programlisting>
+-    <itemizedlist>
+-     <listitem>
+-      <para>
+-       Examples:
+-       <itemizedlist>
+-        <listitem>
 -         <para>
--          Fetching the nixos-unstable branch.
+-          <command>nginx: init at 2.0.1</command>
 -         </para>
--        </callout>
--        <callout arearefs='reviewing-rebase-3'>
+-        </listitem>
+-        <listitem>
 -         <para>
--          Fetching the pull request changes, <varname>PRNUMBER</varname> is the number at the end of the pull request title and <varname>BASEBRANCH</varname> the base branch of the pull request.
+-          <command>firefox: 54.0.1 -> 55.0</command>
 -         </para>
--        </callout>
--        <callout arearefs='reviewing-rebase-4'>
+-        </listitem>
+-        <listitem>
 -         <para>
--          Rebasing the pull request changes to the nixos-unstable branch.
+-          <command>nixos/hydra: add bazBaz option</command>
 -         </para>
--        </callout>
--       </calloutlist>
+-        </listitem>
+-        <listitem>
+-         <para>
+-          <command>nixos/nginx: refactor config generation</command>
+-         </para>
+-        </listitem>
+-       </itemizedlist>
 -      </para>
--     </listitem>
--     <listitem>
--      <para>
--       The <link xlink:href="https://github.com/Mic92/nix-review">nix-review</link> tool can be used to review a pull request content in a single command. <varname>PRNUMBER</varname> should be replaced by the number at the end of the pull request title. You can also provide the full github pull request url.
--      </para>
--<screen>
--<prompt>$ </prompt>nix-shell -p nix-review --run "nix-review pr PRNUMBER"
--</screen>
 -     </listitem>
 -    </itemizedlist>
 -   </listitem>
 -   <listitem>
 -    <para>
--     Running every binary.
+-     Test your changes. If you work with
+-     <itemizedlist>
+-      <listitem>
+-       <para>
+-        nixpkgs:
+-        <itemizedlist>
+-         <listitem>
+-          <para>
+-           update pkg ->
+-           <itemizedlist>
+-            <listitem>
+-             <para>
+-              <command>nix-env -i pkg-name -f &lt;path to your local nixpkgs folder&gt;</command>
+-             </para>
+-            </listitem>
+-           </itemizedlist>
+-          </para>
+-         </listitem>
+-         <listitem>
+-          <para>
+-           add pkg ->
+-           <itemizedlist>
+-            <listitem>
+-             <para>
+-              Make sure it's in <command>pkgs/top-level/all-packages.nix</command>
+-             </para>
+-            </listitem>
+-            <listitem>
+-             <para>
+-              <command>nix-env -i pkg-name -f &lt;path to your local nixpkgs folder&gt;</command>
+-             </para>
+-            </listitem>
+-           </itemizedlist>
+-          </para>
+-         </listitem>
+-         <listitem>
+-          <para>
+-           <emphasis>If you don't want to install pkg in you profile</emphasis>.
+-           <itemizedlist>
+-            <listitem>
+-             <para>
+-              <command>nix-build -A pkg-attribute-name &lt;path to your local nixpkgs folder&gt;/default.nix</command> and check results in the folder <command>result</command>. It will appear in the same directory where you did <command>nix-build</command>.
+-             </para>
+-            </listitem>
+-           </itemizedlist>
+-          </para>
+-         </listitem>
+-         <listitem>
+-          <para>
+-           If you did <command>nix-env -i pkg-name</command> you can do <command>nix-env -e pkg-name</command> to uninstall it from your system.
+-          </para>
+-         </listitem>
+-        </itemizedlist>
+-       </para>
+-      </listitem>
+-      <listitem>
+-       <para>
+-        NixOS and its modules:
+-        <itemizedlist>
+-         <listitem>
+-          <para>
+-           You can add new module to your NixOS configuration file (usually it's <command>/etc/nixos/configuration.nix</command>). And do <command>sudo nixos-rebuild test -I nixpkgs=&lt;path to your local nixpkgs folder&gt; --fast</command>.
+-          </para>
+-         </listitem>
+-        </itemizedlist>
+-       </para>
+-      </listitem>
+-     </itemizedlist>
+-    </para>
+-   </listitem>
+-   <listitem>
+-    <para>
+-     If you have commits <command>pkg-name: oh, forgot to insert whitespace</command>: squash commits in this case. Use <command>git rebase -i</command>.
+-    </para>
+-   </listitem>
+-   <listitem>
+-    <para>
+-     Rebase you branch against current <command>master</command>.
 -    </para>
 -   </listitem>
 -  </itemizedlist>
--
--  <example xml:id="reviewing-contributions-sample-package-update">
--   <title>Sample template for a package update review</title>
--<screen>
--##### Reviewed points
--
--- [ ] package name fits guidelines
--- [ ] package version fits guidelines
--- [ ] package build on ARCHITECTURE
--- [ ] executables tested on ARCHITECTURE
--- [ ] all depending packages build
--
--##### Possible improvements
--
--##### Comments
--
--</screen>
--  </example>
 - </section>
-- <section xml:id="reviewing-contributions-new-packages">
--  <title>New packages</title>
--
--  <para>
--   New packages are a common type of pull requests. These pull requests consists in adding a new nix-expression for a package.
--  </para>
--
--  <para>
--   Reviewing process:
--  </para>
+- <section xml:id="submitting-changes-submitting-changes">
+-  <title>Submitting changes</title>
 -
 -  <itemizedlist>
 -   <listitem>
 -    <para>
--     Add labels to the pull request. (Requires commit rights)
--    </para>
--    <itemizedlist>
--     <listitem>
--      <para>
--       <literal>8.has: package (new)</literal> and any topic label that fit the new package.
--      </para>
--     </listitem>
--    </itemizedlist>
--   </listitem>
--   <listitem>
--    <para>
--     Ensure that the package versioning is fitting the guidelines.
+-     Push your changes to your fork of nixpkgs.
 -    </para>
 -   </listitem>
 -   <listitem>
 -    <para>
--     Ensure that the commit name is fitting the guidelines.
--    </para>
--   </listitem>
--   <listitem>
--    <para>
--     Ensure that the meta field contains correct information.
--    </para>
--    <itemizedlist>
--     <listitem>
--      <para>
--       License must be checked to be fitting upstream license.
--      </para>
--     </listitem>
--     <listitem>
--      <para>
--       Platforms should be set or the package will not get binary substitutes.
--      </para>
--     </listitem>
--     <listitem>
--      <para>
--       A maintainer must be set. This can be the package submitter or a community member that accepts to take maintainership of the package.
--      </para>
--     </listitem>
--    </itemizedlist>
--   </listitem>
--   <listitem>
--    <para>
--     Ensure that the code contains no typos.
--    </para>
--   </listitem>
--   <listitem>
--    <para>
--     Ensure the package source.
--    </para>
--    <itemizedlist>
--     <listitem>
--      <para>
--       Mirrors urls should be used when available.
--      </para>
--     </listitem>
--     <listitem>
--      <para>
--       The most appropriate function should be used (e.g. packages from GitHub should use <literal>fetchFromGitHub</literal>).
--      </para>
--     </listitem>
--    </itemizedlist>
--   </listitem>
--   <listitem>
--    <para>
--     Building the package locally.
--    </para>
--   </listitem>
--   <listitem>
--    <para>
--     Running every binary.
+-     Create pull request:
+-     <itemizedlist>
+-      <listitem>
+-       <para>
+-        Write the title in format <command>(pkg-name | nixos/&lt;module>): improvement</command>.
+-        <itemizedlist>
+-         <listitem>
+-          <para>
+-           If you update the pkg, write versions <command>from -> to</command>.
+-          </para>
+-         </listitem>
+-        </itemizedlist>
+-       </para>
+-      </listitem>
+-      <listitem>
+-       <para>
+-        Write in comment if you have tested your patch. Do not rely much on <command>TravisCI</command>.
+-       </para>
+-      </listitem>
+-      <listitem>
+-       <para>
+-        If you make an improvement, write about your motivation.
+-       </para>
+-      </listitem>
+-      <listitem>
+-       <para>
+-        Notify maintainers of the package. For example add to the message: <command>cc @jagajaga @domenkozar</command>.
+-       </para>
+-      </listitem>
+-     </itemizedlist>
 -    </para>
 -   </listitem>
 -  </itemizedlist>
--
--  <example xml:id="reviewing-contributions-sample-new-package">
--   <title>Sample template for a new package review</title>
--<screen>
--##### Reviewed points
--
--- [ ] package path fits guidelines
--- [ ] package name fits guidelines
--- [ ] package version fits guidelines
--- [ ] package build on ARCHITECTURE
--- [ ] executables tested on ARCHITECTURE
--- [ ] `meta.description` is set and fits guidelines
--- [ ] `meta.license` fits upstream license
--- [ ] `meta.platforms` is set
--- [ ] `meta.maintainers` is set
--- [ ] build time only dependencies are declared in `nativeBuildInputs`
--- [ ] source is fetched using the appropriate function
--- [ ] phases are respected
--- [ ] patches that are remotely available are fetched with `fetchpatch`
--
--##### Possible improvements
--
--##### Comments
--
--</screen>
--  </example>
 - </section>
-- <section xml:id="reviewing-contributions-module-updates">
--  <title>Module updates</title>
+- <section xml:id="submitting-changes-pull-request-template">
+-  <title>Pull Request Template</title>
 -
 -  <para>
--   Module updates are submissions changing modules in some ways. These often contains changes to the options or introduce new options.
+-   The pull request template helps determine what steps have been made for a contribution so far, and will help guide maintainers on the status of a change. The motivation section of the PR should include any extra details the title does not address and link any existing issues related to the pull request.
 -  </para>
 -
 -  <para>
--   Reviewing process
+-   When a PR is created, it will be pre-populated with some checkboxes detailed below:
 -  </para>
+-
+-  <section xml:id="submitting-changes-tested-with-sandbox">
+-   <title>Tested using sandboxing</title>
+-
+-   <para>
+-    When sandbox builds are enabled, Nix will setup an isolated environment for each build process. It is used to remove further hidden dependencies set by the build environment to improve reproducibility. This includes access to the network during the build outside of <function>fetch*</function> functions and files outside the Nix store. Depending on the operating system access to other resources are blocked as well (ex. inter process communication is isolated on Linux); see <link
+-      xlink:href="https://nixos.org/nix/manual/#conf-sandbox">sandbox</link> in Nix manual for details.
+-   </para>
+-
+-   <para>
+-    Sandboxing is not enabled by default in Nix due to a small performance hit on each build. In pull requests for <link
+-        xlink:href="https://github.com/NixOS/nixpkgs/">nixpkgs</link> people are asked to test builds with sandboxing enabled (see <literal>Tested using sandboxing</literal> in the pull request template) because in<link
+-        xlink:href="https://nixos.org/hydra/">https://nixos.org/hydra/</link> sandboxing is also used.
+-   </para>
+-
+-   <para>
+-    Depending if you use NixOS or other platforms you can use one of the following methods to enable sandboxing <emphasis role="bold">before</emphasis> building the package:
+-    <itemizedlist>
+-     <listitem>
+-      <para>
+-       <emphasis role="bold">Globally enable sandboxing on NixOS</emphasis>: add the following to <filename>configuration.nix</filename>
+-<screen>nix.useSandbox = true;</screen>
+-      </para>
+-     </listitem>
+-     <listitem>
+-      <para>
+-       <emphasis role="bold">Globally enable sandboxing on non-NixOS platforms</emphasis>: add the following to: <filename>/etc/nix/nix.conf</filename>
+-<screen>sandbox = true</screen>
+-      </para>
+-     </listitem>
+-    </itemizedlist>
+-   </para>
+-  </section>
+-
+-  <section xml:id="submitting-changes-platform-diversity">
+-   <title>Built on platform(s)</title>
+-
+-   <para>
+-    Many Nix packages are designed to run on multiple platforms. As such, it's important to let the maintainer know which platforms your changes have been tested on. It's not always practical to test a change on all platforms, and is not required for a pull request to be merged. Only check the systems you tested the build on in this section.
+-   </para>
+-  </section>
+-
+-  <section xml:id="submitting-changes-nixos-tests">
+-   <title>Tested via one or more NixOS test(s) if existing and applicable for the change (look inside nixos/tests)</title>
+-
+-   <para>
+-    Packages with automated tests are much more likely to be merged in a timely fashion because it doesn't require as much manual testing by the maintainer to verify the functionality of the package. If there are existing tests for the package, they should be run to verify your changes do not break the tests. Tests only apply to packages with NixOS modules defined and can only be run on Linux. For more details on writing and running tests, see the <link
+-        xlink:href="https://nixos.org/nixos/manual/index.html#sec-nixos-tests">section in the NixOS manual</link>.
+-   </para>
+-  </section>
+-
+-  <section xml:id="submitting-changes-tested-compilation">
+-   <title>Tested compilation of all pkgs that depend on this change using <command>nix-review</command></title>
+-
+-   <para>
+-    If you are updating a package's version, you can use nix-review to make sure all packages that depend on the updated package still compile correctly. The <command>nix-review</command> utility can look for and build all dependencies either based on uncommited changes with the <literal>wip</literal> option or specifying a github pull request number.
+-   </para>
+-
+-   <para>
+-    review changes from pull request number 12345:
+-<screen>nix-shell -p nix-review --run "nix-review pr 12345"</screen>
+-   </para>
+-
+-   <para>
+-    review uncommitted changes:
+-<screen>nix-shell -p nix-review --run "nix-review wip"</screen>
+-   </para>
+-  </section>
+-
+-  <section xml:id="submitting-changes-tested-execution">
+-   <title>Tested execution of all binary files (usually in <filename>./result/bin/</filename>)</title>
+-
+-   <para>
+-    It's important to test any executables generated by a build when you change or create a package in nixpkgs. This can be done by looking in <filename>./result/bin</filename> and running any files in there, or at a minimum, the main executable for the package. For example, if you make a change to <package>texlive</package>, you probably would only check the binaries associated with the change you made rather than testing all of them.
+-   </para>
+-  </section>
+-
+-  <section xml:id="submitting-changes-contribution-standards">
+-   <title>Meets Nixpkgs contribution standards</title>
+-
+-   <para>
+-    The last checkbox is fits <link
+-        xlink:href="https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md">CONTRIBUTING.md</link>. The contributing document has detailed information on standards the Nix community has for commit messages, reviews, licensing of contributions you make to the project, etc... Everyone should read and understand the standards the community has for contributing before submitting a pull request.
+-   </para>
+-  </section>
+- </section>
+- <section xml:id="submitting-changes-hotfixing-pull-requests">
+-  <title>Hotfixing pull requests</title>
 -
 -  <itemizedlist>
 -   <listitem>
 -    <para>
--     Add labels to the pull request. (Requires commit rights)
--    </para>
--    <itemizedlist>
--     <listitem>
--      <para>
--       <literal>8.has: module (update)</literal> and any topic label that fit the module.
--      </para>
--     </listitem>
--    </itemizedlist>
--   </listitem>
--   <listitem>
--    <para>
--     Ensure that the module maintainers are notified.
--    </para>
--    <itemizedlist>
--     <listitem>
--      <para>
--       <link xlink:href="https://help.github.com/articles/about-codeowners/">CODEOWNERS</link> will make GitHub notify users based on the submitted changes, but it can happen that it misses some of the package maintainers.
--      </para>
--     </listitem>
--    </itemizedlist>
--   </listitem>
--   <listitem>
--    <para>
--     Ensure that the module tests, if any, are succeeding.
+-     Make the appropriate changes in you branch.
 -    </para>
 -   </listitem>
 -   <listitem>
 -    <para>
--     Ensure that the introduced options are correct.
--    </para>
--    <itemizedlist>
--     <listitem>
--      <para>
--       Type should be appropriate (string related types differs in their merging capabilities, <literal>optionSet</literal> and <literal>string</literal> types are deprecated).
--      </para>
--     </listitem>
--     <listitem>
--      <para>
--       Description, default and example should be provided.
--      </para>
--     </listitem>
--    </itemizedlist>
--   </listitem>
--   <listitem>
--    <para>
--     Ensure that option changes are backward compatible.
--    </para>
--    <itemizedlist>
--     <listitem>
--      <para>
--       <literal>mkRenamedOptionModule</literal> and <literal>mkAliasOptionModule</literal> functions provide way to make option changes backward compatible.
--      </para>
--     </listitem>
--    </itemizedlist>
--   </listitem>
--   <listitem>
--    <para>
--     Ensure that removed options are declared with <literal>mkRemovedOptionModule</literal>
--    </para>
--   </listitem>
--   <listitem>
--    <para>
--     Ensure that changes that are not backward compatible are mentioned in release notes.
--    </para>
--   </listitem>
--   <listitem>
--    <para>
--     Ensure that documentations affected by the change is updated.
+-     Don't create additional commits, do
+-     <itemizedlist>
+-      <listitem>
+-       <para>
+-        <command>git rebase -i</command>
+-       </para>
+-      </listitem>
+-      <listitem>
+-       <para>
+-        <command>git push --force</command> to your branch.
+-       </para>
+-      </listitem>
+-     </itemizedlist>
 -    </para>
 -   </listitem>
 -  </itemizedlist>
--
--  <example xml:id="reviewing-contributions-sample-module-update">
--   <title>Sample template for a module update review</title>
--<screen>
--##### Reviewed points
--
--- [ ] changes are backward compatible
--- [ ] removed options are declared with `mkRemovedOptionModule`
--- [ ] changes that are not backward compatible are documented in release notes
--- [ ] module tests succeed on ARCHITECTURE
--- [ ] options types are appropriate
--- [ ] options description is set
--- [ ] options example is provided
--- [ ] documentation affected by the changes is updated
--
--##### Possible improvements
--
--##### Comments
--
--</screen>
--  </example>
 - </section>
-- <section xml:id="reviewing-contributions-new-modules">
--  <title>New modules</title>
--
--  <para>
--   New modules submissions introduce a new module to NixOS.
--  </para>
+- <section xml:id="submitting-changes-commit-policy">
+-  <title>Commit policy</title>
 -
 -  <itemizedlist>
 -   <listitem>
 -    <para>
--     Add labels to the pull request. (Requires commit rights)
--    </para>
--    <itemizedlist>
--     <listitem>
--      <para>
--       <literal>8.has: module (new)</literal> and any topic label that fit the module.
--      </para>
--     </listitem>
--    </itemizedlist>
--   </listitem>
--   <listitem>
--    <para>
--     Ensure that the module tests, if any, are succeeding.
+-     Commits must be sufficiently tested before being merged, both for the master and staging branches.
 -    </para>
 -   </listitem>
 -   <listitem>
 -    <para>
--     Ensure that the introduced options are correct.
+-     Hydra builds for master and staging should not be used as testing platform, it's a build farm for changes that have been already tested.
 -    </para>
--    <itemizedlist>
--     <listitem>
--      <para>
--       Type should be appropriate (string related types differs in their merging capabilities, <literal>optionSet</literal> and <literal>string</literal> types are deprecated).
--      </para>
--     </listitem>
--     <listitem>
--      <para>
--       Description, default and example should be provided.
--      </para>
--     </listitem>
--    </itemizedlist>
 -   </listitem>
 -   <listitem>
 -    <para>
--     Ensure that module <literal>meta</literal> field is present
+-     When changing the bootloader installation process, extra care must be taken. Grub installations cannot be rolled back, hence changes may break people's installations forever. For any non-trivial change to the bootloader please file a PR asking for review, especially from @edolstra.
 -    </para>
--    <itemizedlist>
--     <listitem>
--      <para>
--       Maintainers should be declared in <literal>meta.maintainers</literal>.
--      </para>
--     </listitem>
--     <listitem>
--      <para>
--       Module documentation should be declared with <literal>meta.doc</literal>.
--      </para>
--     </listitem>
--    </itemizedlist>
--   </listitem>
--   <listitem>
--    <para>
--     Ensure that the module respect other modules functionality.
--    </para>
--    <itemizedlist>
--     <listitem>
--      <para>
--       For example, enabling a module should not open firewall ports by default.
--      </para>
--     </listitem>
--    </itemizedlist>
 -   </listitem>
 -  </itemizedlist>
 -
--  <example xml:id="reviewing-contributions-sample-new-module">
--   <title>Sample template for a new module review</title>
+-  <section xml:id="submitting-changes-master-branch">
+-   <title>Master branch</title>
+-   <para>
+-    The <literal>master</literal> branch is the main development branch. 
+-    It should only see non-breaking commits that do not cause mass rebuilds.
+-   </para>
+-  </section>
+-
+-  <section xml:id="submitting-changes-staging-branch">
+-   <title>Staging branch</title>
+-   <para>
+-    The <literal>staging</literal> branch is a development branch where mass-rebuilds go. 
+-    It should only see non-breaking mass-rebuild commits. 
+-    That means it is not to be used for testing, and changes must have been well tested already.
+-    If the branch is already in a broken state, please refrain from adding extra new breakages.
+-   </para>
+-  </section>
+-
+-  <section xml:id="submitting-changes-staging-next-branch">
+-   <title>Staging-next branch</title>
+-   <para>
+-    The <literal>staging-next</literal> branch is for stabilizing mass-rebuilds submitted to the <literal>staging</literal> branch prior to merging them into <literal>master</literal>. 
+-    Mass-rebuilds should go via the <literal>staging</literal> branch. 
+-    It should only see non-breaking commits that are fixing issues blocking it from being merged into the <literal>master </literal> branch.
+-   </para>  
+-   <para>
+-    If the branch is already in a broken state, please refrain from adding extra new breakages. Stabilize it for a few days and then merge into master.
+-   </para>
+-  </section>
+-
+-  <section xml:id="submitting-changes-stable-release-branches">
+-   <title>Stable release branches</title>
+-
+-   <itemizedlist>
+-    <listitem>
+-     <para>
+-      If you're cherry-picking a commit to a stable release branch, always use <command>git cherry-pick -xe</command> and ensure the message contains a clear description about why this needs to be included in the stable branch.
+-     </para>
+-     <para>
+-      An example of a cherry-picked commit would look like this:
+-     </para>
 -<screen>
--##### Reviewed points
+-nixos: Refactor the world.
 -
--- [ ] module path fits the guidelines
--- [ ] module tests succeed on ARCHITECTURE
--- [ ] options have appropriate types
--- [ ] options have default
--- [ ] options have example
--- [ ] options have descriptions
--- [ ] No unneeded package is added to environment.systemPackages
--- [ ] meta.maintainers is set
--- [ ] module documentation is declared in meta.doc
+-The original commit message describing the reason why the world was torn apart.
 -
--##### Possible improvements
--
--##### Comments
--
+-(cherry picked from commit abcdef)
+-Reason: I just had a gut feeling that this would also be wanted by people from
+-the stone age.
 -</screen>
--  </example>
-- </section>
-- <section xml:id="reviewing-contributions-other-submissions">
--  <title>Other submissions</title>
--
--  <para>
--   Other type of submissions requires different reviewing steps.
--  </para>
--
--  <para>
--   If you consider having enough knowledge and experience in a topic and would like to be a long-term reviewer for related submissions, please contact the current reviewers for that topic. They will give you information about the reviewing process. The main reviewers for a topic can be hard to find as there is no list, but checking past pull requests to see who reviewed or git-blaming the code to see who committed to that topic can give some hints.
--  </para>
--
--  <para>
--   Container system, boot system and library changes are some examples of the pull requests fitting this category.
--  </para>
-- </section>
-- <section xml:id="reviewing-contributions--merging-pull-requests">
--  <title>Merging pull requests</title>
--
--  <para>
--   It is possible for community members that have enough knowledge and experience on a special topic to contribute by merging pull requests.
--  </para>
--
--  <para>
--   TODO: add the procedure to request merging rights.
--  </para>
--
--<!--
--The following paragraph about how to deal with unactive contributors is just a
--proposition and should be modified to what the community agrees to be the right
--policy.
--
--<para>Please note that contributors with commit rights unactive for more than
--  three months will have their commit rights revoked.</para>
---->
--
--  <para>
--   In a case a contributor definitively leaves the Nix community, they should create an issue or post on <link
--   xlink:href="https://discourse.nixos.org">Discourse</link> with references of packages and modules they maintain so the maintainership can be taken over by other contributors.
--  </para>
+-    </listitem>
+-   </itemizedlist>
+-  </section>
 - </section>
 -</chapter>
