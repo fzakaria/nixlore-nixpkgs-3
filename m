@@ -1,40 +1,27 @@
-From: "Carlos D'Agostino" <m@cdagostino.io>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] py3status: add dbus-python dependency
-Date: Wed, 30 Oct 2019 13:05:04 +0000
-Message-ID: <72297.patch.e26872d0b798@nixpkgs.nixlore.dev>
-In-Reply-To: <72297@nixpkgs.nixlore.dev>
-References: <72297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] musl support for polkit, add elogind
+Date: Wed, 30 Oct 2019 13:10:27 +0000
+Message-ID: <72057.rc340602372@nixpkgs.nixlore.dev>
+In-Reply-To: <72057.rc339853486@nixpkgs.nixlore.dev>
+References: <72057@nixpkgs.nixlore.dev> <72057.rc339853486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72297/commits/e26872d0b798f63a458777e3d9da5b2c165c72e9
-X-GitHub-Login: carlosdagos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72057#discussion_r340602372
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes the spotify module work.
----
- pkgs/development/python-modules/py3status/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/misc/elogind/default.nix b/pkgs/applications/misc/elogind/default.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +  mesonFlags = [
+> +    "-Drootprefix=${placeholder "out"}"
+> +    "-Dsysconfdir=${placeholder "out"}/etc"
+> +  ];
+> +
+> +  meta = {
+> +    homepage = https://github.com/elogind/elogind/releases;
+> +    description = ''The systemd project's "logind", extracted to a standalone package'';
 
-diff --git a/pkgs/development/python-modules/py3status/default.nix b/pkgs/development/python-modules/py3status/default.nix
-index 142c7cc22570..79b80fb11f0c 100644
---- a/pkgs/development/python-modules/py3status/default.nix
-+++ b/pkgs/development/python-modules/py3status/default.nix
-@@ -9,6 +9,7 @@
- , pygobject3
- , pyserial
- , setuptools
-+, dbus-python
- 
- , file
- , acpi
-@@ -32,7 +33,7 @@ buildPythonPackage rec {
- 
-   doCheck = false;
-   propagatedBuildInputs = [
--    pytz requests tzlocal i3ipc pydbus pygobject3 pyserial setuptools
-+    pytz requests tzlocal i3ipc pydbus pygobject3 pyserial setuptools dbus-python
-   ];
-   buildInputs = [ file ];
-   prePatch = ''
+Is that in the nix manual? I just think it's weird to use when it isn't multi-line, perhaps it's just my style preference.
