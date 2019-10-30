@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] monotoneViz, haxe: refactor out of ocamlPackages
-Date: Wed, 30 Oct 2019 18:05:21 +0000
-Message-ID: <71829.merged.1572458721@nixpkgs.nixlore.dev>
-In-Reply-To: <71829@nixpkgs.nixlore.dev>
-References: <71829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 8.5.5 -> 9.0
+Date: Wed, 30 Oct 2019 18:29:15 +0000
+Message-ID: <71839.c548051864@nixpkgs.nixlore.dev>
+In-Reply-To: <71839@nixpkgs.nixlore.dev>
+References: <71839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71829
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71839#issuecomment-548051864
+X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60f50b69a6502245a4b9d652bb78439a14a6f6c8.
+@dtzWill Have you checked whether this fixes #71005?
