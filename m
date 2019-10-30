@@ -1,17 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot override zlib with .extend overlay
-Date: Sun, 27 Oct 2019 15:36:13 +0000
-Message-ID: <61682.c546705810@nixpkgs.nixlore.dev>
-In-Reply-To: <61682@nixpkgs.nixlore.dev>
-References: <61682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nbdime: init at 1.0.6
+Date: Wed, 30 Oct 2019 06:41:10 +0000
+Message-ID: <61606.c547759783@nixpkgs.nixlore.dev>
+In-Reply-To: <61606@nixpkgs.nixlore.dev>
+References: <61606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61682#issuecomment-546705810
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61606#issuecomment-547759783
+X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 says that https://github.com/NixOS/nixpkgs/pull/34332 is at fault for this; it switched the order.
-
-The original intent of that was to fix #34086.
+@teto turns out the poetry pkg had to deal with jsonschema issue too. They resolved by making local nix derivation. I `callPackage` on this unlisted derivation. Let me know what you think..?
