@@ -1,19 +1,37 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RFE(nixos): Add generic target for internet accessibility
-Date: Tue, 29 Oct 2019 15:01:58 +0000
-Message-ID: <70960.c547465286@nixpkgs.nixlore.dev>
-In-Reply-To: <70960@nixpkgs.nixlore.dev>
-References: <70960@nixpkgs.nixlore.dev>
+Subject: Re: munin-node cannot start
+Date: Wed, 30 Oct 2019 09:51:45 +0000
+Message-ID: <70930.c547820687@nixpkgs.nixlore.dev>
+In-Reply-To: <70930@nixpkgs.nixlore.dev>
+References: <70930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70960#issuecomment-547465286
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70930#issuecomment-547820687
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If the consesus is that such a generic systemd target is hard-to-impossible to implement, then I agree, issue should be closed (workarounds may be specified in nixos.wiki page). Maybe let's hear more opinions, and close RFE if noone objects in, say, 6 months?
+temporary workaround for nixos1909
 
-> How do you define "being online"?
+for munin-node:
+<pre>
+nixpkgs.config.packageOverrides = super: { # perl 5.30 breaks plugins
+  munin = super.munin.override {perlPackages = super.perl528Packages;};
+};
+</pre>
 
-`ping w3.org` should not fail: DNS works and www is reachable.
+munin-cron needs one more workaround:
+<pre>
+nixpkgs.config.packageOverrides = super:
+  let
+    nixpkgs1903 = builtins.fetchTarball {
+      url = https://nixos.org/channels/nixos-19.03/nixexprs.tar.xz;
+    };
+  in
+    { # perl 5.30 breaks plugins
+      rrdtool = (import nixpkgs1903 {}).rrdtool;
+    };
+</pre>
+
+both munin-node and munin-cron should have a package option
