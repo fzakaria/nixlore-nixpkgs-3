@@ -1,15 +1,15 @@
-From: "eraserhd" <eraserhd@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kakounePlugins.kak-plumb: init at 0.1.1
-Date: Wed, 30 Oct 2019 01:49:49 +0000
-Message-ID: <69317.c547703702@nixpkgs.nixlore.dev>
-In-Reply-To: <69317@nixpkgs.nixlore.dev>
-References: <69317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Matomo (module, package) updates
+Date: Wed, 30 Oct 2019 03:09:28 +0000
+Message-ID: <69342.merged.1572404968@nixpkgs.nixlore.dev>
+In-Reply-To: <69342@nixpkgs.nixlore.dev>
+References: <69342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69317#issuecomment-547703702
-X-GitHub-Login: eraserhd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69342
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-updated commit and title for v0.1.1
+Merged into master as 722b99beb99a7468d99fa42ce806a9a44d3b752f.
