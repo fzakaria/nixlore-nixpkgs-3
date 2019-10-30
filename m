@@ -1,35 +1,145 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] mindustry: init at 99 (and updates)
-Date: Wed, 30 Oct 2019 16:01:37 +0000
-Message-ID: <72306@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] mindustry: init at 99
+Date: Wed, 30 Oct 2019 16:01:38 +0000
+Message-ID: <72306.patch.2a1b12a7cd9a@nixpkgs.nixlore.dev>
+In-Reply-To: <72306@nixpkgs.nixlore.dev>
+References: <72306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72306/commits/2a1b12a7cd9a441828d97d02cd3c90441ae49edf
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72306
-base-commit: 427217ac1f569417a6313464f9a5acc8fa6ce151
+ pkgs/games/mindustry/default.nix | 106 +++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |   2 +
+ 2 files changed, 108 insertions(+)
+ create mode 100644 pkgs/games/mindustry/default.nix
+
+diff --git a/pkgs/games/mindustry/default.nix b/pkgs/games/mindustry/default.nix
+new file mode 100644
+index 000000000000..c15d0ad4f5a9
+--- /dev/null
++++ b/pkgs/games/mindustry/default.nix
+@@ -0,0 +1,106 @@
++{ stdenv
++, makeWrapper
++, makeDesktopItem
++, fetchFromGitHub
++, gradle_5
++, perl
++, jre
++, libpulseaudio
++
++# Make the build version easily overridable.
++# Server and client build versions must match, and an empty build version means
++# any build is allowed, so this parameter acts as a simple whitelist.
++# Takes the package version and returns the build version.
++, makeBuildVersion ? (v: v)
++}:
++
++let
++  pname = "mindustry";
++  # Note: when raising the version, ensure that all SNAPSHOT versions in
++  # build.gradle are replaced by a fixed version
++  # (the current one at the time of release) (see postPatch).
++  version = "99";
++  buildVersion = makeBuildVersion version;
++
++  src = fetchFromGitHub {
++    owner = "Anuken";
++    repo = "Mindustry";
++    rev = "v${version}";
++    sha256 = "14zxmqfzn1va0im7846cfilhglzcbxd46nn9ilahkqi6lyl4c1fm";
++  };
++
++  desktopItem = makeDesktopItem {
++    type = "Application";
++    name = "Mindustry";
++    desktopName = "Mindustry";
++    exec = "mindustry";
++    icon = "mindustry";
++  };
++
++  postPatch = ''
++    # Remove unbuildable iOS stuff
++    sed -i '/^project(":ios"){/,/^}/d' build.gradle
++    sed -i '/robo(vm|VM)/d' build.gradle
++    rm ios/build.gradle
++
++    # Pin 'SNAPSHOT' versions
++    sed -i 's/com.github.anuken:packr:-SNAPSHOT/com.github.anuken:packr:034efe51781d2d8faa90370492133241bfb0283c/' build.gradle
++  '';
++
++  # fake build to pre-download deps into fixed-output derivation
++  deps = stdenv.mkDerivation {
++    pname = "${pname}-deps";
++    inherit version src postPatch;
++    nativeBuildInputs = [ gradle_5 perl ];
++    buildPhase = ''
++      export GRADLE_USER_HOME=$(mktemp -d)
++      gradle --no-daemon desktop:dist -Pbuildversion=${buildVersion}
++      gradle --no-daemon server:dist -Pbuildversion=${buildVersion}
++    '';
++    # perl code mavenizes pathes (com.squareup.okio/okio/1.13.0/a9283170b7305c8d92d25aff02a6ab7e45d06cbe/okio-1.13.0.jar -> com/squareup/okio/okio/1.13.0/okio-1.13.0.jar)
++    installPhase = ''
++      find $GRADLE_USER_HOME/caches/modules-2 -type f -regex '.*\.\(jar\|pom\)' \
++        | perl -pe 's#(.*/([^/]+)/([^/]+)/([^/]+)/[0-9a-f]{30,40}/([^/\s]+))$# ($x = $2) =~ tr|\.|/|; "install -Dm444 $1 \$out/$x/$3/$4/$5" #e' \
++        | sh
++    '';
++    outputHashAlgo = "sha256";
++    outputHashMode = "recursive";
++    outputHash = "0drx1y35za07bm7xwsl9va9kbz87qa4i5w462lywzmc08aissv04";
++  };
++
++in stdenv.mkDerivation rec {
++  inherit pname version src postPatch;
++
++  nativeBuildInputs = [ gradle_5 makeWrapper ];
++
++  buildPhase = ''
++    export GRADLE_USER_HOME=$(mktemp -d)
++    # point to offline repo
++    sed -ie "s#mavenLocal()#mavenLocal(); maven { url '${deps}' }#g" build.gradle
++    gradle --offline --no-daemon desktop:dist -Pbuildversion=${buildVersion}
++    gradle --offline --no-daemon server:dist -Pbuildversion=${buildVersion}
++  '';
++
++  installPhase = ''
++    install -Dm644 desktop/build/libs/Mindustry.jar $out/share/mindustry.jar
++    install -Dm644 server/build/libs/server-release.jar $out/share/mindustry-server.jar
++    mkdir $out/bin
++    makeWrapper ${jre}/bin/java $out/bin/mindustry \
++      --prefix LD_LIBRARY_PATH : ${libpulseaudio}/lib \
++      --add-flags "-jar $out/share/mindustry.jar"
++    makeWrapper ${jre}/bin/java $out/bin/mindustry-server \
++      --add-flags "-jar $out/share/mindustry-server.jar"
++    install -Dm644 core/assets/icons/icon_64.png $out/share/icons/hicolor/64x64/apps/mindustry.png
++    install -Dm644 ${desktopItem}/share/applications/Mindustry.desktop $out/share/applications/Mindustry.desktop
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = "https://mindustrygame.github.io/";
++    downloadPage = "https://github.com/Anuken/Mindustry/releases";
++    description = "A sandbox tower defense game";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ fgaz ];
++    platforms = platforms.all;
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index daae3e616f98..db31e2538fdc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22950,6 +22950,8 @@ in
+ 
+   megaglest = callPackage ../games/megaglest {};
+ 
++  mindustry = callPackage ../games/mindustry { };
++
+   minecraft = callPackage ../games/minecraft { };
+ 
+   minecraft-server = callPackage ../games/minecraft-server { };
