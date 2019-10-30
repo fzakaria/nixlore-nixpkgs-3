@@ -1,16 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "kmcopper" <kmcopper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: redshift service not working
-Date: Wed, 30 Oct 2019 18:37:25 +0000
-Message-ID: <72270.c548055380@nixpkgs.nixlore.dev>
-In-Reply-To: <72270@nixpkgs.nixlore.dev>
-References: <72270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [r19.09] qemu: 4.0.0 -> 4.0.1
+Date: Wed, 30 Oct 2019 18:46:18 +0000
+Message-ID: <72236.c548059390@nixpkgs.nixlore.dev>
+In-Reply-To: <72236@nixpkgs.nixlore.dev>
+References: <72236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72270#issuecomment-548055380
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72236#issuecomment-548059390
+X-GitHub-Login: kmcopper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does the directory `/nix/store/g5gp928z33yl0mxhg5prgq0cp5ky2vgw-unit-redshift.service/` exists?
-If it does not then I'd say it has been garbage-collected but your systemd configuration still points to that one.
+#70269 looks like it can be closed its included in the merge of #69925 and not removed by this patch at all
