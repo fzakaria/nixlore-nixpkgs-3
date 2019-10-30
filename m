@@ -1,39 +1,34 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] polkit: Fix unstable patch URL
-Date: Wed, 30 Oct 2019 13:57:22 +0000
-Message-ID: <72301@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] polkit: Fix unstable patch URL.
+Date: Wed, 30 Oct 2019 13:57:23 +0000
+Message-ID: <72301.patch.0e10ad926d96@nixpkgs.nixlore.dev>
+In-Reply-To: <72301@nixpkgs.nixlore.dev>
+References: <72301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72301/commits/0e10ad926d96afd8220ce634d4a291571457a6f6
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Extracted from #72057 due to Linux500+ mass rebuild.
-
-###### Motivation for this change
-
 Unmerged upstream merge requests can change when iterated on!
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-no maintainers in file
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72301
-base-commit: be85360e08efd276553ae0e50b5e19848db51f22
+ pkgs/development/libraries/polkit/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/polkit/default.nix b/pkgs/development/libraries/polkit/default.nix
+index a04e67e0fd14..7e986a6964b1 100644
+--- a/pkgs/development/libraries/polkit/default.nix
++++ b/pkgs/development/libraries/polkit/default.nix
+@@ -24,8 +24,9 @@ stdenv.mkDerivation rec {
+ 
+   patches = [
+     # Don't use etc/dbus-1/system.d
++    # Upstream MR: https://gitlab.freedesktop.org/polkit/polkit/merge_requests/11
+     (fetchpatch {
+-      url = "https://gitlab.freedesktop.org/polkit/polkit/merge_requests/11.patch";
++      url = "https://gitlab.freedesktop.org/polkit/polkit/commit/5dd4e22efd05d55833c4634b56e473812b5acbf2.patch";
+       sha256 = "17lv7xj5ksa27iv4zpm4zwd4iy8zbwjj4ximslfq3sasiz9kxhlp";
+     })
+   ];
