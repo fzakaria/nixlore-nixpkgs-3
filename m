@@ -1,28 +1,26 @@
-From: "zokrezyl" <zokrezyl@users.noreply.github.com>
+From: "urkud" <urkud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] umoci: 0.4.4
-Date: Wed, 30 Oct 2019 05:47:58 +0000
-Message-ID: <72258.rc340438937@nixpkgs.nixlore.dev>
-In-Reply-To: <72258.rc340185073@nixpkgs.nixlore.dev>
-References: <72258@nixpkgs.nixlore.dev> <72258.rc340185073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/gnupg: fix pinentry in sway (fix a typo in 3c39093c0d1)
+Date: Wed, 30 Oct 2019 06:05:35 +0000
+Message-ID: <72283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72258#discussion_r340438937
-X-GitHub-Login: zokrezyl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72283
+X-GitHub-Login: urkud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/umoci/default.nix b/pkgs/applications/virtualization/umoci/default.nix
-> @@ -0,0 +1,21 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "openSUSE";
-> +    repo = "umoci";
-> +    rev = "v${version}";
-> +    sha256 = "1mmk9y6xk0qk5rgysmm7x16b025zzwa2sd13jd32drd48scai2dw";
-> +  };
-> +
-> +  meta = {
+###### Motivation for this change
 
-description: it's a recursive acronym. Copy pasted from their github repo
-maintainers: done
+Fix a typo in 3c39093c0d1: should be `config`, not `cfg`.
+
+###### Things done
+
+- [X] Tested on NixOS with `config.programs.sway.enable = true` and `config.services.xserver.enable = false`; it evaluates and builds now.
+###### Notify maintainers
+
+cc @globin - the author of 3c39093c0d1
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72283
+base-commit: f6d41b4b1d1ffae5fbfd24853e3a9b331b95d9bd
