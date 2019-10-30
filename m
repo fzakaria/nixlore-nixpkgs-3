@@ -1,15 +1,24 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Tifffile
-Date: Wed, 30 Oct 2019 17:39:07 +0000
-Message-ID: <62755.r309396261@nixpkgs.nixlore.dev>
-In-Reply-To: <62755@nixpkgs.nixlore.dev>
-References: <62755@nixpkgs.nixlore.dev>
+Date: Wed, 30 Oct 2019 17:39:24 +0000
+Message-ID: <62755.rc340763371@nixpkgs.nixlore.dev>
+In-Reply-To: <62755.rc340662085@nixpkgs.nixlore.dev>
+References: <62755@nixpkgs.nixlore.dev> <62755.rc340662085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62755#pullrequestreview-309396261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62755#discussion_r340763371
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/tifffile/default.nix b/pkgs/development/python-modules/tifffile/default.nix
+> @@ -22,12 +23,12 @@ buildPythonPackage rec {
+>      pytest
+>    '';
+>  
+> -  propagatedBuildInputs = [ numpy ]
+> +  propagatedBuildInputs = [ numpy imagecodecs-lite ]
+>      ++ lib.optional isPy27 [ futures enum34 pathlib ];
+
+what does the `setup.py` say?
