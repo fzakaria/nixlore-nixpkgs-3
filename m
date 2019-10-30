@@ -1,27 +1,17 @@
 From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pympress: init at 1.2.0
-Date: Wed, 30 Oct 2019 06:26:15 +0000
-Message-ID: <62137.rc340446504@nixpkgs.nixlore.dev>
-In-Reply-To: <62137.rc331656712@nixpkgs.nixlore.dev>
-References: <62137@nixpkgs.nixlore.dev> <62137.rc331656712@nixpkgs.nixlore.dev>
+Date: Wed, 30 Oct 2019 06:26:23 +0000
+Message-ID: <62137.c547756404@nixpkgs.nixlore.dev>
+In-Reply-To: <62137@nixpkgs.nixlore.dev>
+References: <62137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62137#discussion_r340446504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62137#issuecomment-547756404
 X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/pympress/default.nix b/pkgs/applications/office/pympress/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +
-> +  propagatedBuildInputs =  with python3Packages; [
-> +    pycairo
-> +    pygobject3
-> +    python-vlc
-> +  ];
-> +
-> +  postInstall = ''
+@jtojnar finally had a chance to debug this. Was a simple fix, patch needed to be `${vlc}/lib/libvlc.so.5` not `${vlc}/include/lib/libvlc.so.5`
 
-fixed!
+After final review, I think this is ready to go!
