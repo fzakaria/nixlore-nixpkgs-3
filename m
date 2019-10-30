@@ -1,20 +1,22 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "scalavision" <scalavision@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] octave: build with gl2ps
-Date: Wed, 30 Oct 2019 20:21:17 +0000
-Message-ID: <70772.c548095180@nixpkgs.nixlore.dev>
-In-Reply-To: <70772@nixpkgs.nixlore.dev>
-References: <70772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] deeptools: init at 3.3.1
+Date: Wed, 30 Oct 2019 21:22:09 +0000
+Message-ID: <70995.rc340864567@nixpkgs.nixlore.dev>
+In-Reply-To: <70995.rc339356799@nixpkgs.nixlore.dev>
+References: <70995@nixpkgs.nixlore.dev> <70995.rc339356799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70772#issuecomment-548095180
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70995#discussion_r340864567
+X-GitHub-Login: scalavision
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->On 21-10-2019 12:33, Michael Raskin wrote:
->>there are three neutral checks, and if you look into details, you see that the attributes are not built because the evaluation complains there is a broken dependency.
->I see that now, but I can't get the bot's web interface to show the full
->log. Has it expired?
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -23190,6 +23190,8 @@ in
+>  
+>    dcm2niix = callPackage ../applications/science/biology/dcm2niix { };
+>  
+> +  deeptools = python3Packages.callPackage ../applications/science/biology/deeptools { };
 
-Hm, probably
+thanks for helping out with this, it opened new opportunities to learn about `with`.
