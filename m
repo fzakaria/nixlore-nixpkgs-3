@@ -1,15 +1,15 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 8.5.5 -> 9.0
-Date: Wed, 30 Oct 2019 18:29:15 +0000
-Message-ID: <71839.c548051864@nixpkgs.nixlore.dev>
-In-Reply-To: <71839@nixpkgs.nixlore.dev>
-References: <71839@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.tensorflow build is broken on master
+Date: Wed, 30 Oct 2019 20:24:28 +0000
+Message-ID: <71578.c548096583@nixpkgs.nixlore.dev>
+In-Reply-To: <71578@nixpkgs.nixlore.dev>
+References: <71578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71839#issuecomment-548051864
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71578#issuecomment-548096583
+X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtzWill Have you checked whether this fixes #71005?
+anyone know a workaround to get an older version of tensorflow working? Seems like https://nixos.wiki/wiki/FAQ/Pinning_Nixpkgs should be relevant but not sure how to install a single package this way.
