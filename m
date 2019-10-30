@@ -1,27 +1,17 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bslizr: init at 1.2.0
-Date: Wed, 30 Oct 2019 10:36:01 +0000
-Message-ID: <72256.rc340538631@nixpkgs.nixlore.dev>
-In-Reply-To: <72256.rc340456720@nixpkgs.nixlore.dev>
-References: <72256@nixpkgs.nixlore.dev> <72256.rc340456720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] R: Add enableShared/enableStatic arguments
+Date: Wed, 30 Oct 2019 10:38:24 +0000
+Message-ID: <72058.c547838161@nixpkgs.nixlore.dev>
+In-Reply-To: <72058@nixpkgs.nixlore.dev>
+References: <72058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72256#discussion_r340538631
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72058#issuecomment-547838161
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/bslizr/default.nix b/pkgs/applications/audio/bslizr/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +
-> +  installFlags = [ "PREFIX=$(out)" ];
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = https://github.com/sjaehn/BSlizr;
-> +    description = "Sequenced audio slicing effect LV2 plugin (step sequencer effect)";
-> +    maintainers = [ maintainers.magnetophon ];
-> +    license = licenses.gpl3;
+> Just out of curiosity: why would you want to link R packages statically?
 
-Thanks, done!
+Linking the R interpreter library statically would allow to create single binaries that can interpret R scripts. My own end goal for that is to be able to link the Haskell packages `inline-r` and `H` statically for `static-haskell-nix`.
