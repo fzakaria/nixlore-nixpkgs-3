@@ -1,34 +1,26 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tiledb: init at 1.6.3
-Date: Wed, 30 Oct 2019 15:13:56 +0000
-Message-ID: <67187.rc340678424@nixpkgs.nixlore.dev>
-In-Reply-To: <67187.patch.ccf836dd5208@nixpkgs.nixlore.dev>
-References: <67187@nixpkgs.nixlore.dev> <67187.patch.ccf836dd5208@nixpkgs.nixlore.dev>
+Date: Wed, 30 Oct 2019 15:14:24 +0000
+Message-ID: <67187.rc340678706@nixpkgs.nixlore.dev>
+In-Reply-To: <67187.r309285634@nixpkgs.nixlore.dev>
+References: <67187@nixpkgs.nixlore.dev> <67187.r309285634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67187#discussion_r340678424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67187#discussion_r340678706
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/tiledb/default.nix b/pkgs/development/libraries/tiledb/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +, gtest
-> +}:
-> +
-> +stdenv.mkDerivation {
-> +  name = "tiledb";
-> +  version = "1.6.2";
-> +
-> +  src = fetchgit {
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -7019,4 +7019,9 @@
+>      githubId = 1986844;
+>      name = "Daniel Wheeler";
+>    };
+> +  rakesh4g = {
+> +    email = "rakeshgupta4u@gmail.com";
+> +    github = "Rakesh4G";
+> +    name = "Rakesh Gupta";
+> +  };
 
-please ue fetchFromGitHub, this will pull down a tarball instead of the entire git history
-```suggestion
-  src = fetchFromGitHub {
-    owner = "TileDB-Inc";
-    repo = pname;
-    rev = version;
-    sha256 = "15i8rc2w3pnjz6chraf8nznk8p4mpgi4nx88v9jrg2s3hh092drb";
-```
+please add githubId and make this into a seperate commit
