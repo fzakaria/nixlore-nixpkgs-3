@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: redshift service not working
-Date: Wed, 30 Oct 2019 22:12:00 +0000
-Message-ID: <72270.c548134737@nixpkgs.nixlore.dev>
-In-Reply-To: <72270@nixpkgs.nixlore.dev>
-References: <72270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sage: ignore attrs deprecation warning
+Date: Wed, 30 Oct 2019 22:14:07 +0000
+Message-ID: <72328.merged.1572473647@nixpkgs.nixlore.dev>
+In-Reply-To: <72328@nixpkgs.nixlore.dev>
+References: <72328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72270#issuecomment-548134737
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72328
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you have any symlink that points to the nix store in `~/.config/systemd/user/default.target.wants/`?
+Merged into master as f7c1e8f2746b1320342965b27d8c2d82fa0a507a.
