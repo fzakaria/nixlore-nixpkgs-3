@@ -1,27 +1,35 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "ezemtsov" <ezemtsov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] musl support for polkit, add elogind
-Date: Wed, 30 Oct 2019 13:47:18 +0000
-Message-ID: <72057.rc340622486@nixpkgs.nixlore.dev>
-In-Reply-To: <72057.rc339853874@nixpkgs.nixlore.dev>
-References: <72057@nixpkgs.nixlore.dev> <72057.rc339853874@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dotnet.sdk: 2.2.6 -> 3.0.100
+Date: Wed, 30 Oct 2019 13:49:15 +0000
+Message-ID: <72300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72057#discussion_r340622486
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72300
+X-GitHub-Login: ezemtsov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/elogind/default.nix b/pkgs/applications/misc/elogind/default.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +    python3Packages.lxml # fixes: man/meson.build:111:0: ERROR: Could not execute command "/build/source/tools/xml_helper.py".
-> +  ];
-> +
-> +  buildInputs =
-> +    if enableSystemd then [udev] else [eudev];
-> +
-> +  preConfigure = ''
-> +    patchShebangs .
+###### Motivation for this change
 
-I have made the shebang patching more specific, and similar to how its done in the `systemd` derivation.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72300
+base-commit: 57c922972a413d257a82d7e88399927b0e5dfcf4
