@@ -1,15 +1,23 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "Kiwi" <Kiwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluez: 5.50 -> 5.51
-Date: Wed, 30 Oct 2019 13:29:34 +0000
-Message-ID: <69460.c547902959@nixpkgs.nixlore.dev>
-In-Reply-To: <69460@nixpkgs.nixlore.dev>
-References: <69460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Matomo (module, package) updates
+Date: Wed, 30 Oct 2019 14:27:21 +0000
+Message-ID: <69342.c547931529@nixpkgs.nixlore.dev>
+In-Reply-To: <69342@nixpkgs.nixlore.dev>
+References: <69342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69460#issuecomment-547902959
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69342#issuecomment-547931529
+X-GitHub-Login: Kiwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And the best, finally reconnecting of the headset works flawlessly!
+> `PermissionsStartOnly` was deprecated 12 months ago.
+
+Boo. :( I reject your reality! Maybe you mean 12 days? Yes, surely it was deprecated 12 days ago, not months.
+
+> Thanks for your patience on this one. For future reference had this been 3 separate PRs they probably would have been much faster to merge.
+
+Yeah, most likely, and in the future I'll keep that in mind... this time it ended up being incredibly amusing and I wouldn't have had to look at how to do the tests if it were 3.
+
+Thanks for all of your help :D
