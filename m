@@ -1,48 +1,15 @@
-From: "evax" <evax@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: USB WWAN network-manager connection fails to start
-Date: Wed, 30 Oct 2019 21:48:51 +0000
-Message-ID: <72330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wofi: init at 2019-10-28
+Date: Wed, 30 Oct 2019 21:50:00 +0000
+Message-ID: <72298.merged.1572472200@nixpkgs.nixlore.dev>
+In-Reply-To: <72298@nixpkgs.nixlore.dev>
+References: <72298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72330
-X-GitHub-Login: evax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72298
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The network-manager fails to start a previously working 3G network connection using an USB dongle since the update to 19.09.
-
-**To Reproduce**
-1. Connect the dongle
-2. Wait for the connection to appear in the network-manager list
-3. Try to initiate the connection
-
-**Expected behavior**
-The connection should start
-
-**Additional context**
-The connection fails to start with the following error: `error starting PPP: Could not find "pppd" binary`
-
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.3.7, NixOS, 19.09.976.c75de8bc12c (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3`
- - channels(thomas): `"unstable-20.03pre198214.4cd2cb43fb3"`
- - channels(root): `"nixos-19.09.976.c75de8bc12c"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/72330
+Merged into master as 0a9950af05ef4643ca669b19cecbe045d59a81e3.
