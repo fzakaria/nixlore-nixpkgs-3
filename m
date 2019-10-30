@@ -1,35 +1,40 @@
-From: "ezemtsov" <ezemtsov@users.noreply.github.com>
+From: "Evgeny Zemtsov" <eugene.zemtsov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dotnet.sdk: 2.2.6 -> 3.0.100
-Date: Wed, 30 Oct 2019 13:49:15 +0000
-Message-ID: <72300@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dotnet.sdk: 2.2.6 -> 3.0.100
+Date: Wed, 30 Oct 2019 13:49:16 +0000
+Message-ID: <72300.patch.0255924e2c9d@nixpkgs.nixlore.dev>
+In-Reply-To: <72300@nixpkgs.nixlore.dev>
+References: <72300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72300/commits/0255924e2c9dd9717887f467c4abf4c22253a63a
 X-GitHub-Login: ezemtsov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72300
-base-commit: 57c922972a413d257a82d7e88399927b0e5dfcf4
+ pkgs/development/compilers/dotnet/sdk/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/dotnet/sdk/default.nix b/pkgs/development/compilers/dotnet/sdk/default.nix
+index 984ab39c91ad..86687b6bc20d 100644
+--- a/pkgs/development/compilers/dotnet/sdk/default.nix
++++ b/pkgs/development/compilers/dotnet/sdk/default.nix
+@@ -12,14 +12,14 @@ let
+   rpath = stdenv.lib.makeLibraryPath [ stdenv.cc.cc libunwind libuuid icu openssl zlib curl ];
+ in
+   stdenv.mkDerivation rec {
+-    version = "2.2.401";
+-    netCoreVersion = "2.2.6";
++    version = "3.0.100";
++    netCoreVersion = "3.0.100";
+     pname = "dotnet-sdk";
+ 
+     src = fetchurl {
+       url = "https://dotnetcli.azureedge.net/dotnet/Sdk/${version}/${pname}-${version}-linux-x64.tar.gz";
+       # use sha512 from the download page
+-      sha512 = "05w3zk7bcd8sv3k4kplf20j906and2006g1fggq7y6kaxrlhdnpd6jhy6idm8v5bz48wfxga5b4yys9qx0fp3p8yl7wi67qljpzrq88";
++      sha512 = "766da31f9a0bcfbf0f12c91ea68354eb509ac2111879d55b656f19299c6ea1c005d31460dac7c2a4ef82b3edfea30232c82ba301fb52c0ff268d3e3a1b73d8f7";
+     };
+ 
+     sourceRoot = ".";
