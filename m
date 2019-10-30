@@ -1,12 +1,12 @@
 From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] musl support for polkit, add elogind
-Date: Wed, 30 Oct 2019 13:18:59 +0000
-Message-ID: <72057.rc340606613@nixpkgs.nixlore.dev>
-In-Reply-To: <72057.rc339854507@nixpkgs.nixlore.dev>
-References: <72057@nixpkgs.nixlore.dev> <72057.rc339854507@nixpkgs.nixlore.dev>
+Date: Wed, 30 Oct 2019 13:23:01 +0000
+Message-ID: <72057.rc340608716@nixpkgs.nixlore.dev>
+In-Reply-To: <72057.rc339853874@nixpkgs.nixlore.dev>
+References: <72057@nixpkgs.nixlore.dev> <72057.rc339853874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72057#discussion_r340606613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72057#discussion_r340608716
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,25 +15,43 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/misc/elogind/default.nix b/pkgs/applications/misc/elogind/default.nix
 > @@ -0,0 +1,74 @@
 > [...]
-> +    "-Dsysconfdir=${placeholder "out"}/etc"
+> +    python3Packages.lxml # fixes: man/meson.build:111:0: ERROR: Could not execute command "/build/source/tools/xml_helper.py".
 > +  ];
 > +
-> +  meta = {
-> +    homepage = https://github.com/elogind/elogind/releases;
-> +    description = ''The systemd project's "logind", extracted to a standalone package'';
-> +    platforms = platforms.linux; # probably more
-> +    license = licenses.gpl2;
+> +  buildInputs =
+> +    if enableSystemd then [udev] else [eudev];
+> +
+> +  preConfigure = ''
+> +    patchShebangs .
 
-Ah, I see:
+From IRC:
 
-https://github.com/elogind/elogind/commit/5430f7f2bc7330f3088b894166bf3524a067e3d8
+@nh2:
 
-They relicensed to LGPL, but:
+> for https://github.com/NixOS/nixpkgs/pull/72057#discussion_r339853874, I understand your argument against catch-all `patchShebangs .` for cross-compilation. But what should I use instead when I know it will run on the target machine?
 
-> Some udev bits continue to be GPL2+ for now, but we are looking into
-relicensing them too, to allow free copy/paste of all code within
-systemd.
+@worldofpeace:
 
-https://github.com/elogind/elogind/commit/5430f7f2bc7330f3088b894166bf3524a067e3d8#diff-c47c7c7383225ab55ff591cb59c41e6bR32
+> you shouldn't have to do anything I think. but if you run patchShebangs once on the file/s and, for example, it gets build time bash, it won't run again on that file changing it to the other version. so what I do is run unpackPhase and patchShebangs in the unpacked archive and find what files just need to be patched for the build.
 
-Since logind doesn't use those, I'll change `license` to `lgpl21Plus`.
+@nh2:
+
+> but these files contain e.g. `/bin/sh`. Doesn't that mean they won't run on the target system?
+
+@worldofpeace 
+
+> I'm not sure I understand, that makes it sound like if you don't run patchShebangs at postPatch it isn't ran at all. and it's still going to happen in fixup, it's just interpreters that are already patched and in the nix store are going to be untouched when we reach that phase, and you'll have the wrong version of the interpreter
+
+@nh2 
+
+> ah, so you're saying that mkDerivation will patch all the _remaining_ files for me (so that they can run on the target) after the build phase is done? E.g. it will replace the shebangs of the remaining bash files by the bash version that run on the cross-compile target?
+
+@worldofpeace 
+
+> I believe so, the hook has fixupOutputHooks+=(patchShebangsAuto)
+
+> with https://github.com/NixOS/nixpkgs/pull/43833 I believe it's actually correct now
+
+> note it was reverted several times, but it's there now
+
+> ok thanks, I will give a shot at minimising it then
