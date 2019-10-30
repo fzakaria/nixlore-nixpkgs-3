@@ -1,15 +1,29 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] stdenv: enable __structuredAttrs
-Date: Wed, 30 Oct 2019 12:46:49 +0000
-Message-ID: <72074.c547884542@nixpkgs.nixlore.dev>
-In-Reply-To: <72074@nixpkgs.nixlore.dev>
-References: <72074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] musl support for polkit, add elogind
+Date: Wed, 30 Oct 2019 12:49:44 +0000
+Message-ID: <72057.rc340593136@nixpkgs.nixlore.dev>
+In-Reply-To: <72057.rc339853486@nixpkgs.nixlore.dev>
+References: <72057@nixpkgs.nixlore.dev> <72057.rc339853486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074#issuecomment-547884542
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72057#discussion_r340593136
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@globin we could require that they be lists, but then convert to strings (and quote!) ourselves. If that is not more churn, I think i might prefer that.
+> diff --git a/pkgs/applications/misc/elogind/default.nix b/pkgs/applications/misc/elogind/default.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +  mesonFlags = [
+> +    "-Drootprefix=${placeholder "out"}"
+> +    "-Dsysconfdir=${placeholder "out"}/etc"
+> +  ];
+> +
+> +  meta = {
+> +    homepage = https://github.com/elogind/elogind/releases;
+> +    description = ''The systemd project's "logind", extracted to a standalone package'';
+
+Is that better?
+
+I thought one purpose (as per nix manual) of `''` quotes is to not have to do so much escaping.
