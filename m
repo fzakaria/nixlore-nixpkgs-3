@@ -1,15 +1,17 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polkit: Fix unstable patch URL
-Date: Wed, 30 Oct 2019 15:27:11 +0000
-Message-ID: <72301.merged.1572449231@nixpkgs.nixlore.dev>
-In-Reply-To: <72301@nixpkgs.nixlore.dev>
-References: <72301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bslizr: init at 1.2.0
+Date: Wed, 30 Oct 2019 15:38:59 +0000
+Message-ID: <72256.c547969862@nixpkgs.nixlore.dev>
+In-Reply-To: <72256@nixpkgs.nixlore.dev>
+References: <72256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72301
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72256#issuecomment-547969862
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6b7f343121b3d77a1c17532c900f8aa40ad8c5e2.
+@marsam Thank *you*!
+https://github.com/NixOS/nixpkgs/pull/72267 is the same code for two more repo's, so you might wanna have a look there as well.
+Of course I put the platform in as soon as you reminded me here!
