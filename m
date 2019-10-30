@@ -1,27 +1,15 @@
-From: "lightbulbjim" <lightbulbjim@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openrct2: 0.2.3 -> 0.2.4
-Date: Wed, 30 Oct 2019 20:15:48 +0000
-Message-ID: <72212.rc340835515@nixpkgs.nixlore.dev>
-In-Reply-To: <72212.rc340653392@nixpkgs.nixlore.dev>
-References: <72212@nixpkgs.nixlore.dev> <72212.rc340653392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins: Add tmux-gruvbox to tmux-plugins
+Date: Wed, 30 Oct 2019 20:17:26 +0000
+Message-ID: <72322.merged.1572466646@nixpkgs.nixlore.dev>
+In-Reply-To: <72322@nixpkgs.nixlore.dev>
+References: <72322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72212#discussion_r340835515
-X-GitHub-Login: lightbulbjim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72322
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/openrct2/default.nix b/pkgs/games/openrct2/default.nix
-> @@ -5,20 +5,20 @@
-> [...]
->      repo = "objects";
-> -    rev = "v1.0.11";
-> -    sha256 = "1bh7mngpqnhzwnhhawq5y3a6hbvwxis2yagk4dcmc4w1fifq2y66";
-> +    rev = "v1.0.12";
-> +    sha256 = "0vfhyldc8nfvkg4d9kry669haxz2165walbxzgza7pqpnd7aqgrf";
->    };
->  
->    title-sequences-src = fetchFromGitHub {
-
-Oops, missed that one. Fixed, thanks!
+Merged into master as 846f86ee6744e73247035a0b80c68d8c78e37d6d.
