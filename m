@@ -1,53 +1,33 @@
-From: "Justin Lovinger" <git@justinlovinger.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins.antonys-macro-repeater: init at 2017-09-10
-Date: Wed, 30 Oct 2019 18:57:44 +0000
-Message-ID: <72317.patch.78c1a2785c34@nixpkgs.nixlore.dev>
-In-Reply-To: <72317@nixpkgs.nixlore.dev>
-References: <72317@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fmsynth: change build so it produces sound again
+Date: Wed, 30 Oct 2019 19:17:16 +0000
+Message-ID: <72318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72317/commits/78c1a2785c34501d4e7e5a93735facfbbbe6ccde
-X-GitHub-Login: justinlovinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72318
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 11 +++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 12 insertions(+)
+##### Motivation for this change
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index b7b4482ec146..e8e9702f9640 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -92,6 +92,17 @@ let
-     };
-   };
- 
-+  antonys-macro-repeater = buildVimPluginFrom2Nix {
-+    pname = "antonys-macro-repeater";
-+    version = "2017-09-10";
-+    src = fetchFromGitHub {
-+      owner = "ckarnell";
-+      repo = "antonys-macro-repeater";
-+      rev = "61784d86b2654f3e261b9cc33360c5197704e266";
-+      sha256 = "1cq5r091qbxjs9s12f7bb2fdm43gxwpnnh2l8nhj0n69jfk7gblw";
-+    };
-+  };
-+
-   argtextobj-vim = buildVimPluginFrom2Nix {
-     pname = "argtextobj-vim";
-     version = "2010-10-18";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 14f8a31e57f9..350ed619be65 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -45,6 +45,7 @@ chrisgeo/sparkup
- chriskempson/base16-vim
- christoomey/vim-sort-motion
- christoomey/vim-tmux-navigator
-+ckarnell/antonys-macro-repeater
- cloudhead/neovim-fuzzy
- CoatiSoftware/vim-sourcetrail
- cocopon/iceberg.vim
+fixes https://github.com/Themaister/libfmsynth/issues/2
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72318
+base-commit: 70519825f4a1b7602b19f7d83fd1664ccf61be2b
