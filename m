@@ -1,17 +1,36 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] iwd: 0.22 -> 1.0
-Date: Wed, 30 Oct 2019 20:23:07 +0000
-Message-ID: <72321.c548095952@nixpkgs.nixlore.dev>
-In-Reply-To: <72321@nixpkgs.nixlore.dev>
-References: <72321@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cloud-custodian: init at 0.8.45.1
+Date: Wed, 30 Oct 2019 20:31:34 +0000
+Message-ID: <72325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72321#issuecomment-548095952
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72325
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh and if we currently do much for generating config, they changed the keys to be camelcase and often rewording.  It's not suitable for nixpkgs master yet, but my iwd module has a bit more beef in this area, and demonstrates what I mean:
+###### Motivation for this change
+Tool for managing cloud cluster security/cost/etc.
 
-https://github.com/dtzWill/nixpkgs/commit/57b8f5e7a52e8bd7362773a4ad75cb42f3e3b997#diff-90906f69858d618dcfe8c39518f69a6e
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72325
+base-commit: fb512ea853877c5057ff9006794fbe66a4b760d5
