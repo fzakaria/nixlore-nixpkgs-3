@@ -1,40 +1,40 @@
 From: "Evgeny Zemtsov" <eugene.zemtsov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dotnet.sdk: 2.2.6 -> 3.0.100
-Date: Wed, 30 Oct 2019 13:49:16 +0000
-Message-ID: <72300.patch.0255924e2c9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dotnet.sdk: 2.2.401/2.2.6 -> 3.0.0/3.0.100
+Date: Wed, 30 Oct 2019 13:49:17 +0000
+Message-ID: <72300.patch.983a0fb24c92@nixpkgs.nixlore.dev>
 In-Reply-To: <72300@nixpkgs.nixlore.dev>
 References: <72300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72300/commits/0255924e2c9dd9717887f467c4abf4c22253a63a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72300/commits/983a0fb24c92ce658a96ccffa787f1ea7f79ab92
 X-GitHub-Login: ezemtsov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/dotnet/sdk/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/dotnet/sdk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/compilers/dotnet/sdk/default.nix b/pkgs/development/compilers/dotnet/sdk/default.nix
-index 984ab39c91ad..86687b6bc20d 100644
+index 86687b6bc20d..07ec9e9e2f4d 100644
 --- a/pkgs/development/compilers/dotnet/sdk/default.nix
 +++ b/pkgs/development/compilers/dotnet/sdk/default.nix
-@@ -12,14 +12,14 @@ let
-   rpath = stdenv.lib.makeLibraryPath [ stdenv.cc.cc libunwind libuuid icu openssl zlib curl ];
+@@ -13,7 +13,7 @@ let
  in
    stdenv.mkDerivation rec {
--    version = "2.2.401";
--    netCoreVersion = "2.2.6";
-+    version = "3.0.100";
-+    netCoreVersion = "3.0.100";
+     version = "3.0.100";
+-    netCoreVersion = "3.0.100";
++    netCoreVersion = "3.0.0";
      pname = "dotnet-sdk";
  
      src = fetchurl {
-       url = "https://dotnetcli.azureedge.net/dotnet/Sdk/${version}/${pname}-${version}-linux-x64.tar.gz";
-       # use sha512 from the download page
--      sha512 = "05w3zk7bcd8sv3k4kplf20j906and2006g1fggq7y6kaxrlhdnpd6jhy6idm8v5bz48wfxga5b4yys9qx0fp3p8yl7wi67qljpzrq88";
-+      sha512 = "766da31f9a0bcfbf0f12c91ea68354eb509ac2111879d55b656f19299c6ea1c005d31460dac7c2a4ef82b3edfea30232c82ba301fb52c0ff268d3e3a1b73d8f7";
-     };
+@@ -45,7 +45,7 @@ in
+     '';
  
-     sourceRoot = ".";
+     meta = with stdenv.lib; {
+-      homepage = https://dotnet.github.io/;
++      homepage = https://dotnet.microsoft.com/;
+       description = ".NET Core SDK ${version} with .NET Core ${netCoreVersion}";
+       platforms = [ "x86_64-linux" ];
+       maintainers = with maintainers; [ kuznero ];
