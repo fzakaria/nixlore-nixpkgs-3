@@ -1,28 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.tensorflow build is broken on master
-Date: Wed, 30 Oct 2019 22:25:31 +0000
-Message-ID: <71578.c548138658@nixpkgs.nixlore.dev>
-In-Reply-To: <71578@nixpkgs.nixlore.dev>
-References: <71578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [backport] nixos-rebuild: support sudo + --target-host
+Date: Wed, 30 Oct 2019 22:31:27 +0000
+Message-ID: <71707.c548140345@nixpkgs.nixlore.dev>
+In-Reply-To: <71707@nixpkgs.nixlore.dev>
+References: <71707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71578#issuecomment-548138658
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71707#issuecomment-548140345
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-let
-  oldBazelPkgs = import (builtins.fetchTarball {
-  name = "nixos-old-bazel";
-  url = https://github.com/nixos/nixpkgs/archive/<commit with old bazel>.tar.gz;
-  # Hash obtained using `nix-prefetch-url --unpack <url>`
-  sha256 = <some hash>;
-}) {};
-in 
-self: super: {
-  inherit (oldBazelPkgs) bazel bazel-buildtools bazel-deps bazel-remote bazel-watcher;
-}
-```
-I haven't tested this, but I don't seem why it wouldn't work
+Waiting for feedback / merge of https://github.com/NixOS/nixpkgs/pull/71849.
