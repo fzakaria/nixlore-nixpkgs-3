@@ -1,17 +1,39 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networking: add fqdn to /etc/hosts
-Date: Wed, 30 Oct 2019 13:56:00 +0000
-Message-ID: <72077.c547915781@nixpkgs.nixlore.dev>
-In-Reply-To: <72077@nixpkgs.nixlore.dev>
-References: <72077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] polkit: Fix unstable patch URL
+Date: Wed, 30 Oct 2019 13:57:22 +0000
+Message-ID: <72301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72077#issuecomment-547915781
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72301
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, I also had a fqdn in `/etc/hostname`, which required me to set the `services.avahi.hostName` to the non-fqdn'-ed variant to get it to work.
+Extracted from #72057 due to Linux500+ mass rebuild.
 
-Reading a bit on the internet, this is probably a bad idea. Can we raise a warning if `networking.hostName` contains a dot, and maybe still have the code here handle it gracefully?
+###### Motivation for this change
+
+Unmerged upstream merge requests can change when iterated on!
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+no maintainers in file
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72301
+base-commit: be85360e08efd276553ae0e50b5e19848db51f22
