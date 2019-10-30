@@ -1,17 +1,15 @@
-From: "eraserhd" <eraserhd@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tmux Copy/Paste/Scroll in Darwin
-Date: Wed, 30 Oct 2019 03:22:46 +0000
-Message-ID: <71810.c547722666@nixpkgs.nixlore.dev>
-In-Reply-To: <71810@nixpkgs.nixlore.dev>
-References: <71810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs-13_x: init at 13.0.0
+Date: Wed, 30 Oct 2019 06:44:04 +0000
+Message-ID: <71799.merged.1572417844@nixpkgs.nixlore.dev>
+In-Reply-To: <71799@nixpkgs.nixlore.dev>
+References: <71799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71810#issuecomment-547722666
-X-GitHub-Login: eraserhd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71799
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you installed `reattach-to-user-namespace`?  Clipboard access does not work in shells in tmux under Mac OS without it.  It looks like the `yank` plugin will detect it in the path automatically, but I would recommend setting `reattach-to-user-namespace -l my-shell` as tmux's `default-command`.
-
-If that's not it, what happens instead of the "Expected behavior"?
+Merged into master as 4ac9b7a9fe82a505c8f822b56ba1936c317834ac.
