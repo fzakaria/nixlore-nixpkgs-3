@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: add libappindicator-gtk3
-Date: Wed, 30 Oct 2019 22:37:38 +0000
-Message-ID: <72151.merged.1572475058@nixpkgs.nixlore.dev>
-In-Reply-To: <72151@nixpkgs.nixlore.dev>
-References: <72151@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_twitter-color-emoji:_use_noto-fonts-emoji?= =?utf-8?q?=E2=80=99s_src?=
+Date: Wed, 30 Oct 2019 22:54:16 +0000
+Message-ID: <72313.c548146570@nixpkgs.nixlore.dev>
+In-Reply-To: <72313@nixpkgs.nixlore.dev>
+References: <72313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72151
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72313#issuecomment-548146570
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17da09c2fad71da876d039e743404a8ec031943f.
+@GrahamcOfBorg build twemoji-color-font emojione
