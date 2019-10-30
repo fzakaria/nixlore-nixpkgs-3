@@ -1,26 +1,27 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "lightbulbjim" <lightbulbjim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: keybase fails to start
-Date: Wed, 30 Oct 2019 20:09:49 +0000
-Message-ID: <72324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrct2: 0.2.3 -> 0.2.4
+Date: Wed, 30 Oct 2019 20:15:48 +0000
+Message-ID: <72212.rc340835515@nixpkgs.nixlore.dev>
+In-Reply-To: <72212.rc340653392@nixpkgs.nixlore.dev>
+References: <72212@nixpkgs.nixlore.dev> <72212.rc340653392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72324
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72212#discussion_r340835515
+X-GitHub-Login: lightbulbjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ keybase chat read
-▶ INFO Starting keybase.service.
-▶ ERROR dial unix /run/user/499/keybase/keybased.sock: connect: no such file or directory
-```
+> diff --git a/pkgs/games/openrct2/default.nix b/pkgs/games/openrct2/default.nix
+> @@ -5,20 +5,20 @@
+> [...]
+>      repo = "objects";
+> -    rev = "v1.0.11";
+> -    sha256 = "1bh7mngpqnhzwnhhawq5y3a6hbvwxis2yagk4dcmc4w1fifq2y66";
+> +    rev = "v1.0.12";
+> +    sha256 = "0vfhyldc8nfvkg4d9kry669haxz2165walbxzgza7pqpnd7aqgrf";
+>    };
+>  
+>    title-sequences-src = fetchFromGitHub {
 
-```
-  systemd.user.services.keybase.unitConfig.ConditionUser = lib.mkForce null;
-```
-
-fixes it
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/72324
+Oops, missed that one. Fixed, thanks!
