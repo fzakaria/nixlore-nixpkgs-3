@@ -1,17 +1,17 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.setuptoolsBuildHook: fix debug message
-Date: Wed, 30 Oct 2019 09:55:41 +0000
-Message-ID: <72265.r309076603@nixpkgs.nixlore.dev>
-In-Reply-To: <72265@nixpkgs.nixlore.dev>
-References: <72265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trezor-udev-rules: init at unstable-2019-07-17
+Date: Wed, 30 Oct 2019 10:02:24 +0000
+Message-ID: <72089.r309080935@nixpkgs.nixlore.dev>
+In-Reply-To: <72089@nixpkgs.nixlore.dev>
+References: <72089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72265#pullrequestreview-309076603
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72089#pullrequestreview-309080935
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: lsix <lsix@users.noreply.github.com>
+Reviewed-by: 1000101 <1000101@users.noreply.github.com>
