@@ -1,10 +1,12 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/geoclue: minor cleanups
-Date: Wed, 30 Oct 2019 03:05:40 +0000
-Message-ID: <72281@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/geoclue: minor cleanups
+Date: Wed, 30 Oct 2019 03:05:41 +0000
+Message-ID: <72281.patch.d7ebe004536f@nixpkgs.nixlore.dev>
+In-Reply-To: <72281@nixpkgs.nixlore.dev>
+References: <72281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72281/commits/d7ebe004536f319b6408e86bee90f5fdc63846a9
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,21 +16,69 @@ Content-Transfer-Encoding: 8bit
  - document why we cannot use DynamicUser = true
  - have systemd create the home directory instead of using an explicit
    tmpfiles.d fragment
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72281
-base-commit: e26c2baeaef6bbc0f44c54aab887829afe9d31d4
+ nixos/modules/services/desktops/geoclue2.nix | 39 ++++++++++++--------
+ 1 file changed, 23 insertions(+), 16 deletions(-)
+
+diff --git a/nixos/modules/services/desktops/geoclue2.nix b/nixos/modules/services/desktops/geoclue2.nix
+index 6007dddf50c0..df20360a1102 100644
+--- a/nixos/modules/services/desktops/geoclue2.nix
++++ b/nixos/modules/services/desktops/geoclue2.nix
+@@ -188,34 +188,41 @@ in
+ 
+     systemd.packages = [ package ];
+ 
+-    users.users.geoclue = {
+-      isSystemUser = true;
+-      home = "/var/lib/geoclue";
+-      group = "geoclue";
+-      description = "Geoinformation service";
+-    };
+-
+-    users.groups.geoclue = {};
++    # we cannot use DynamicUser as we need the the geoclue user to exist for the dbus policy to work
++    users = {
++      users.geoclue = {
++        isSystemUser = true;
++        home = "/var/lib/geoclue";
++        group = "geoclue";
++        description = "Geoinformation service";
++      };
+ 
+-    systemd.tmpfiles.rules = [
+-      "d /var/lib/geoclue 0755 geoclue geoclue"
+-    ];
++      groups.geoclue = {};
++    };
+ 
+-    # restart geoclue service when the configuration changes
+-    systemd.services.geoclue.restartTriggers = [
+-      config.environment.etc."geoclue/geoclue.conf".source
+-    ];
++    systemd.services.geoclue = {
++      # restart geoclue service when the configuration changes
++      restartTriggers = [
++        config.environment.etc."geoclue/geoclue.conf".source
++      ];
++      serviceConfig.StateDirectory = "geoclue";
++    };
+ 
+     # this needs to run as a user service, since it's associated with the
+     # user who is making the requests
+     systemd.user.services = mkIf cfg.enableDemoAgent {
+       geoclue-agent = {
+         description = "Geoclue agent";
+-        script = "${package}/libexec/geoclue-2.0/demos/agent";
+         # this should really be `partOf = [ "geoclue.service" ]`, but
+         # we can't be part of a system service, and the agent should
+         # be okay with the main service coming and going
+         wantedBy = [ "default.target" ];
++        serviceConfig = {
++          Type = "exec";
++          ExecStart = "${package}/libexec/geoclue-2.0/demos/agent";
++          Restart = "on-failure";
++          PrivateTmp = true;
++        };
+       };
+     };
+ 
