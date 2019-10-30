@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sage: ignore attrs deprecation warning
-Date: Wed, 30 Oct 2019 22:14:07 +0000
-Message-ID: <72328.merged.1572473647@nixpkgs.nixlore.dev>
-In-Reply-To: <72328@nixpkgs.nixlore.dev>
-References: <72328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wt: 3.4.1 -> 3.4.2, 4.1.1 -> 4.1.2
+Date: Wed, 30 Oct 2019 22:23:11 +0000
+Message-ID: <72303.merged.1572474191@nixpkgs.nixlore.dev>
+In-Reply-To: <72303@nixpkgs.nixlore.dev>
+References: <72303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72328
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72303
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7c1e8f2746b1320342965b27d8c2d82fa0a507a.
+Merged into master as 4916d024a87d03092cd25d7487938190f0c9023c.
