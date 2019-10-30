@@ -1,13 +1,13 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Tifffile
-Date: Wed, 30 Oct 2019 17:47:43 +0000
-Message-ID: <62755.rc340767632@nixpkgs.nixlore.dev>
+Date: Wed, 30 Oct 2019 19:10:55 +0000
+Message-ID: <62755.rc340808873@nixpkgs.nixlore.dev>
 In-Reply-To: <62755.rc340662085@nixpkgs.nixlore.dev>
 References: <62755@nixpkgs.nixlore.dev> <62755.rc340662085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62755#discussion_r340767632
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62755#discussion_r340808873
+X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,12 @@ Content-Transfer-Encoding: 8bit
 > +  propagatedBuildInputs = [ numpy imagecodecs-lite ]
 >      ++ lib.optional isPy27 [ futures enum34 pathlib ];
 
-so then we do *not* include it. Users can add it themselves if they want to.
+ah ok. Should this be done by users with overlays, e.g.
+
+```
+tifffile = python-super.tifffile.overrideAttrs  (oldAttrs: rec {
+      buildInputs = oldAttrs.buildInputs ++  [ python-super.imagecodecs-lite ];
+    });
+```
+
+Or should I add a flag to the derivation?
