@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "pashashocky" <pashashocky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: python3Packages.tensorflow build is broken on master
-Date: Wed, 30 Oct 2019 20:29:57 +0000
-Message-ID: <71578.c548098815@nixpkgs.nixlore.dev>
+Date: Wed, 30 Oct 2019 21:29:07 +0000
+Message-ID: <71578.c548120466@nixpkgs.nixlore.dev>
 In-Reply-To: <71578@nixpkgs.nixlore.dev>
 References: <71578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71578#issuecomment-548098815
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71578#issuecomment-548120466
+X-GitHub-Login: pashashocky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you could probably do an overlay with the older bazel version, and then I assume tensorflow would build just fine
+@jonringer would you kindly share an example? Been trying to do this for a week in my Nixpkgs, got it to work by building out python.withPkgs from nixos19-09. Couldn't figure out anything else.
