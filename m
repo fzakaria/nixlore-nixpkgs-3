@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Support user-data in minimal ISO image (Was: Add cloud-init service to minimal ISO)
-Date: Sat, 26 Oct 2019 18:58:35 +0000
-Message-ID: <39076.c546630050@nixpkgs.nixlore.dev>
+Date: Wed, 30 Oct 2019 20:40:28 +0000
+Message-ID: <39076.c548102852@nixpkgs.nixlore.dev>
 In-Reply-To: <39076@nixpkgs.nixlore.dev>
 References: <39076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39076#issuecomment-546630050
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39076#issuecomment-548102852
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the noise; just wanted to say this is a really cool idea and I was wondering what the current status of this is.
+It's not enabled by default, but you could build your own ISOs that have it: https://github.com/nix-community/nixos-generators
