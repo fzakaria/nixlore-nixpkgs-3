@@ -1,33 +1,35 @@
-From: "sweber83" <sweber83@users.noreply.github.com>
+From: "Simon Weber" <sweber2342@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] add package for pkgdiff
-Date: Wed, 30 Oct 2019 17:09:04 +0000
-Message-ID: <72312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add sweber
+Date: Wed, 30 Oct 2019 17:09:05 +0000
+Message-ID: <72312.patch.68b04e957be1@nixpkgs.nixlore.dev>
+In-Reply-To: <72312@nixpkgs.nixlore.dev>
+References: <72312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72312/commits/68b04e957be15eca3e8f5646d16212598c6be1c0
 X-GitHub-Login: sweber83
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-pkgdiff package is missing
-
-###### Things done
-implement pkgdiff package
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72312
-base-commit: 8930e0c21d5a9ae277858feee68ddc10af0a4ff0
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5ecb2f78195f..4912fdccb5f2 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6340,6 +6340,12 @@
+     githubId = 120188;
+     name = "Scott W. Dunlop";
+   };
++  sweber = {
++    email = "sweber2342+nixpkgs@gmail.com";
++    github = "sweber83";
++    githubId = 19905904;
++    name = "Simon Weber";
++  };
+   swflint = {
+     email = "swflint@flintfam.org";
+     github = "swflint";
