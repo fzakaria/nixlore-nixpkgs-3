@@ -1,103 +1,94 @@
 From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] mess: drop MAME and MESS are now combined as one distribution as of the 0.162 release and offered as a MAME binary (MESS is included in the build).
-Date: Wed, 30 Oct 2019 19:39:22 +0000
-Message-ID: <72319.patch.f73694a64a51@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] sdlmame: drop There are no longer separate programs called SDLMAME or SDLMESS. Instead, the SDL capability is included in MAME and MESS, and the makefile will auto-detect if you are on a non-Windows system and run accordingly.
+Date: Wed, 30 Oct 2019 19:39:23 +0000
+Message-ID: <72319.patch.cf17479caa8e@nixpkgs.nixlore.dev>
 In-Reply-To: <72319@nixpkgs.nixlore.dev>
 References: <72319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72319/commits/f73694a64a51586b71fd86837592b794c1fc420e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72319/commits/cf17479caa8e7d366af602943c095598773b605b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/emulators/mess/default.nix | 49 ----------------------------
- pkgs/top-level/aliases.nix           |  1 +
- pkgs/top-level/all-packages.nix      |  4 ---
- 3 files changed, 1 insertion(+), 53 deletions(-)
- delete mode 100644 pkgs/misc/emulators/mess/default.nix
+ pkgs/games/sdlmame/default.nix  | 42 ---------------------------------
+ pkgs/top-level/aliases.nix      |  1 +
+ pkgs/top-level/all-packages.nix |  2 --
+ 3 files changed, 1 insertion(+), 44 deletions(-)
+ delete mode 100644 pkgs/games/sdlmame/default.nix
 
-diff --git a/pkgs/misc/emulators/mess/default.nix b/pkgs/misc/emulators/mess/default.nix
+diff --git a/pkgs/games/sdlmame/default.nix b/pkgs/games/sdlmame/default.nix
 deleted file mode 100644
-index fc63bf705f4e..000000000000
---- a/pkgs/misc/emulators/mess/default.nix
+index 7811b4b7373f..000000000000
+--- a/pkgs/games/sdlmame/default.nix
 +++ /dev/null
-@@ -1,49 +0,0 @@
--{ stdenv, fetchurl, unzip, pkgconfig, SDL, gtk2, GConf, libGLU_combined
--, expat, zlib }:
+@@ -1,42 +0,0 @@
+-{ stdenv, fetchurl, alsaLib, qt48, SDL, fontconfig, freetype, SDL_ttf, xorg }:
 -
--let
+-stdenv.mkDerivation rec {
+-  version = "0.151.u0-1";
+-  pname = "sdlmame";
 -
--  version = "139";
+-  src = if stdenv.hostPlatform.system == "x86_64-linux"
+-    then fetchurl {
+-      url    = "http://seblu.net/a/archive/packages/s/sdlmame/${pname}-${version}-x86_64.pkg.tar.xz";
+-      sha256 = "1j9vjxhrhsskrlk5wr7al4wk2hh3983kcva42mqal09bmc8qg3m9";
+-    }
+-    else fetchurl {
+-      url    = "http://seblu.net/a/archive/packages/s/sdlmame/${pname}-${version}-i686.pkg.tar.xz";
+-      sha256 = "1i38j9ml66pyxzm0zzf1fv4lb40f6w47cdgaw846q91pzakkkqn7";
+-    };
 -
--  mameSrc = fetchurl {
--    url = "https://github.com/mamedev/mame/releases/download/mame0139/mame0${version}s.zip";
--    sha256 = "1mpkwxfz38cgxzvlni2y3fxas3b8qmnzj2ik2zzbd8mr622jdp79";
--  };
+-  buildPhase = ''
+-    sed -i "s|/usr|$out|" bin/sdlmame
+-  '';
 -
--  messSrc = fetchurl {
--    url = "http://www.progettosnaps.net/MESS/src/mess0${version}s.zip";
--    name = "mess0139s.zip";
--    sha256 = "1v892cg6wn8cdwc8pf1gcqqdb1v1v295r6jw2hf58svwx3h27xyy";
--  };
+-  installPhase = ''
+-    patchelf \
+-      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+-      --set-rpath "${stdenv.lib.makeLibraryPath [ alsaLib qt48 SDL fontconfig freetype SDL_ttf xorg.libX11 xorg.libXinerama stdenv.cc.cc ]}" \
+-      share/sdlmame/sdlmame
 -
--in
+-    mkdir -p "$out/bin"
+-    cp -r bin/sdlmame "$out/bin"
+-    cp -r share "$out"
+-  '';
 -
--stdenv.mkDerivation {
--  name = "mess-0.${version}";
+-  dontPatchELF = true;
+-  dontStrip    = true;
 -
--  unpackPhase =
--    ''
--      unzip ${mameSrc}
--      # Yes, the MAME distribution is a zip file containing a zip file...
--      unzip mame.zip
--      unzip -o ${messSrc}
--    '';
--
--  makeFlags = "TARGET=mess BUILD_EXPAT= BUILD_ZLIB= NOWERROR=1";
--
--  buildInputs =
--    [ unzip pkgconfig SDL gtk2 GConf libGLU_combined expat zlib ];
--
--  installPhase =
--    ''
--      mkdir -p $out/bin
--      cp mess* $out/bin/mess
--    '';
--
--  meta = {
--    homepage = https://www.mess.org/;
--    license = "non-commercial";
--    description = "Multi Emulator Super System, an emulator of many game consoles and computer systems";
--    broken = true;
+-  meta = with stdenv.lib; {
+-    homepage    = http://sdlmame.lngn.net;
+-    description = "A port of the popular Multiple Arcade Machine Emulator using SDL with OpenGL support";
+-    license     = "MAME";
+-    maintainers = with maintainers; [ lovek323 ];
+-    platforms   = [ "x86_64-linux" "i686-linux" ];
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index d443f81d44bd..0b7ccb55873c 100644
+index 0b7ccb55873c..29f14a7754ba 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -209,6 +209,7 @@ mapAliases ({
-   man_db = man-db; # added 2016-05
-   manpages = man-pages; # added 2015-12-06
-   mariadb-client = hiPrio mariadb.client; #added 2019.07.28
-+  mess = mame; # added 2019-10-30
-   mysql-client = hiPrio mariadb.client;
-   memtest86 = memtest86plus; # added 2019-05-08
-   mesa_noglu = mesa; # added 2019-05-28
+@@ -336,6 +336,7 @@ mapAliases ({
+   sapic = throw "deprecated 2019-1-19: sapic is bundled with 'tamarin-prover' now";
+   scim = sc-im; # added 2016-01-22
+   scollector = bosun; # added 2018-04-25
++  sdlmame = mame; # added 2019-10-30
+   shared_mime_info = shared-mime-info; # added 2018-02-25
+   skrooge2 = skrooge; # added 2017-02-18
+   skype = skypeforlinux; # added 2017-07-27
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b5f9cc462ff7..3e3457589e47 100644
+index 3e3457589e47..9e2372ee7b0d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -24315,10 +24315,6 @@ in
+@@ -22739,8 +22739,6 @@ in
  
-   martyr = callPackage ../development/libraries/martyr { };
+   scrolls = callPackage ../games/scrolls { };
  
--  mess = callPackage ../misc/emulators/mess {
--    inherit (pkgs.gnome2) GConf;
--  };
+-  sdlmame = callPackage ../games/sdlmame { };
 -
-   moltengamepad = callPackage ../misc/drivers/moltengamepad { };
+   service-wrapper = callPackage ../os-specific/linux/service-wrapper { };
  
-   openzwave = callPackage ../development/libraries/openzwave { };
+   sgtpuzzles = callPackage (callPackage ../games/sgt-puzzles) { };
