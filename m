@@ -1,31 +1,15 @@
-From: "Yury G. Kudryashov" <urkud@urkud.name>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnupg: fix pinentry in sway (fix a typo in 3c39093c0d1)
-Date: Wed, 30 Oct 2019 06:05:36 +0000
-Message-ID: <72283.patch.1105cec98d6c@nixpkgs.nixlore.dev>
-In-Reply-To: <72283@nixpkgs.nixlore.dev>
-References: <72283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Fix QGIS in release-19.09
+Date: Wed, 30 Oct 2019 06:19:26 +0000
+Message-ID: <72249.c547754895@nixpkgs.nixlore.dev>
+In-Reply-To: <72249@nixpkgs.nixlore.dev>
+References: <72249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72283/commits/1105cec98d6c90351e8dfdc642947a77e323607e
-X-GitHub-Login: urkud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72249#issuecomment-547754895
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/gnupg.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/programs/gnupg.nix b/nixos/modules/programs/gnupg.nix
-index b5773b1daf54..8cb2e669cb28 100644
---- a/nixos/modules/programs/gnupg.nix
-+++ b/nixos/modules/programs/gnupg.nix
-@@ -14,7 +14,7 @@ let
-       "qt"
-     else if xserverCfg.desktopManager.xfce.enable then
-       "gtk2"
--    else if xserverCfg.enable || cfg.programs.sway.enable then
-+    else if xserverCfg.enable || config.programs.sway.enable then
-       "gnome3"
-     else
-       null;
+We definitely need to have a broader discussion on backports (see all the huha about firefox 70), but I'm with @lsix on this - if the released version in stable is broken anyway, we might as well bump the fix to the latest version. Any issues with that @FRidh ?
