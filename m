@@ -1,33 +1,35 @@
-From: "sweber83" <sweber83@users.noreply.github.com>
+From: "Simon Weber" <sweber2342@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] zigbee2mqtt package & module
-Date: Wed, 30 Oct 2019 19:49:57 +0000
-Message-ID: <72320@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] zigbee2mqtt: init at 1.14.1
+Date: Wed, 30 Oct 2019 19:49:58 +0000
+Message-ID: <72320.patch.85091e0181cb@nixpkgs.nixlore.dev>
+In-Reply-To: <72320@nixpkgs.nixlore.dev>
+References: <72320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72320/commits/85091e0181cb245f2de76e0164a245a7e7c7cacf
 X-GitHub-Login: sweber83
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-There was neither package nor module for zigbee2mqtt
-
-###### Things done
-Implemented nix package and NixOS module for https://www.zigbee2mqtt.io/
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72320
-base-commit: eea9876ef3984dda08b8675584b13be72f11843f
+ pkgs/servers/zigbee2mqtt/default.nix       |    33 +
+ pkgs/servers/zigbee2mqtt/deps.sh           |    15 +
+ pkgs/servers/zigbee2mqtt/node-packages.nix | 10599 +++++++++++++++++++
+ pkgs/servers/zigbee2mqtt/node.nix          |    17 +
+ pkgs/top-level/all-packages.nix            |     2 +
+ 5 files changed, 10666 insertions(+)
+ create mode 100644 pkgs/servers/zigbee2mqtt/default.nix
+ create mode 100755 pkgs/servers/zigbee2mqtt/deps.sh
+ create mode 100644 pkgs/servers/zigbee2mqtt/node-packages.nix
+ create mode 100644 pkgs/servers/zigbee2mqtt/node.nix
+
+[nixlore: this patch is 421228 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/servers/zigbee2mqtt/default.nix b/pkgs/servers/zigbee2mqtt/default.nix
+diff --git a/pkgs/servers/zigbee2mqtt/deps.sh b/pkgs/servers/zigbee2mqtt/deps.sh
+diff --git a/pkgs/servers/zigbee2mqtt/node-packages.nix b/pkgs/servers/zigbee2mqtt/node-packages.nix
+diff --git a/pkgs/servers/zigbee2mqtt/node.nix b/pkgs/servers/zigbee2mqtt/node.nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/85091e0181cb245f2de76e0164a245a7e7c7cacf.patch
