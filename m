@@ -1,35 +1,37 @@
-From: "ezemtsov" <ezemtsov@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] dotnet.sdk: 2.2.6 -> 3.0.100
-Date: Wed, 30 Oct 2019 10:18:36 +0000
-Message-ID: <72257.c547831065@nixpkgs.nixlore.dev>
-In-Reply-To: <72257@nixpkgs.nixlore.dev>
-References: <72257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] k9s: 0.8.4 -> 0.9.3
+Date: Wed, 30 Oct 2019 10:20:01 +0000
+Message-ID: <72289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72257#issuecomment-547831065
-X-GitHub-Login: ezemtsov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72289
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Jon,
 
-Sorry, I'm very new to this :)
-Which branch should I use?
+###### Motivation for this change
+Update and add missed build flags
 
-On Tue, Oct 29, 2019 at 4:48 PM Jon <notifications@github.com> wrote:
+###### Things done
 
-> I think you started on the wrong branch...
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/72257?email_source=notifications&email_token=AFA2X3PKEHBSXJJVCAXKTVDQRBLLXA5CNFSM4JGKANL2YY3PNVWWK3TUL52HS4DFVREXG43VMVBW63LNMVXHJKTDN5WW2ZLOORPWSZGOECRAO5A#issuecomment-547489652>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AFA2X3LV32ULSN4CO6J5L43QRBLLXANCNFSM4JGKANLQ>
-> .
->
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
---
-Best regards,
-Evgeny Zemtsov
+###### Notify maintainers
+
+cc @Gonzih
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72289
+base-commit: aad81ec8cd158a9e11f4d35fc6022d1300fcb4c6
