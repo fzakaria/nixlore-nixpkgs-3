@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: update
-Date: Wed, 30 Oct 2019 04:08:34 +0000
-Message-ID: <72275.r308955839@nixpkgs.nixlore.dev>
-In-Reply-To: <72275@nixpkgs.nixlore.dev>
-References: <72275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluent-bit: 1.0.6 -> 1.3.2
+Date: Wed, 30 Oct 2019 04:11:53 +0000
+Message-ID: <72237.r308956405@nixpkgs.nixlore.dev>
+In-Reply-To: <72237@nixpkgs.nixlore.dev>
+References: <72237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72275#pullrequestreview-308955839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72237#pullrequestreview-308956405
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,13 @@ Approved.
 
 `nix-review` passes on NixOS
 diff LGTM
+executable seems to work
 
 ```
-[42 built, 87 copied (1087.8 MiB), 252.5 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/72275
-21 package were build:
-vimPlugins.ale vimPlugins.coc-git vimPlugins.coc-go vimPlugins.coc-rls vimPlugins.coc-yank vimPlugins.defx-nvim vimPlugins.denite-nvim vimPlugins.deoplete-fish vimPlugins.deoplete-nvim vimPlugins.targets-vim vimPlugins.verilog_systemverilog-vim vimPlugins.vim-eunuch vimPlugins.vim-fugitive vimPlugins.vim-go vimPlugins.vim-gutentags vimPlugins.vim-lsc vimPlugins.vim-pandoc vimPlugins.vim-parinfer vimPlugins.vim-quickrun vimPlugins.vim-startify vimPlugins.xptemplate
+[3 built, 14 copied (41.2 MiB), 8.9 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/72237
+1 package were build:
+fluent-bit
 ```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
