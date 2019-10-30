@@ -1,39 +1,40 @@
-From: "carlosdagos" <carlosdagos@users.noreply.github.com>
+From: "Carlos D'Agostino" <m@cdagostino.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] py3status: add dbus-python dependency
-Date: Wed, 30 Oct 2019 13:05:03 +0000
-Message-ID: <72297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] py3status: add dbus-python dependency
+Date: Wed, 30 Oct 2019 13:05:04 +0000
+Message-ID: <72297.patch.e26872d0b798@nixpkgs.nixlore.dev>
+In-Reply-To: <72297@nixpkgs.nixlore.dev>
+References: <72297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72297/commits/e26872d0b798f63a458777e3d9da5b2c165c72e9
 X-GitHub-Login: carlosdagos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This makes the spotify module work.
-
-Because the derivation is missing the dependency, the module refuses to load. The usage import is here: https://github.com/ultrabug/py3status/blob/master/py3status/modules/spotify.py#L63
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72297
-base-commit: e64c3abd2173c9dd4aa4fc000b80724bcd84a7ec
+ pkgs/development/python-modules/py3status/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/py3status/default.nix b/pkgs/development/python-modules/py3status/default.nix
+index 142c7cc22570..79b80fb11f0c 100644
+--- a/pkgs/development/python-modules/py3status/default.nix
++++ b/pkgs/development/python-modules/py3status/default.nix
+@@ -9,6 +9,7 @@
+ , pygobject3
+ , pyserial
+ , setuptools
++, dbus-python
+ 
+ , file
+ , acpi
+@@ -32,7 +33,7 @@ buildPythonPackage rec {
+ 
+   doCheck = false;
+   propagatedBuildInputs = [
+-    pytz requests tzlocal i3ipc pydbus pygobject3 pyserial setuptools
++    pytz requests tzlocal i3ipc pydbus pygobject3 pyserial setuptools dbus-python
+   ];
+   buildInputs = [ file ];
+   prePatch = ''
