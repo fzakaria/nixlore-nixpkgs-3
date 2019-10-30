@@ -1,17 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mysql: add authentication option
-Date: Wed, 30 Oct 2019 03:08:14 +0000
-Message-ID: <68353.c547719955@nixpkgs.nixlore.dev>
-In-Reply-To: <68353@nixpkgs.nixlore.dev>
-References: <68353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.labelbox: init at 2.1
+Date: Wed, 30 Oct 2019 08:27:18 +0000
+Message-ID: <68097.c547788912@nixpkgs.nixlore.dev>
+In-Reply-To: <68097@nixpkgs.nixlore.dev>
+References: <68097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68353#issuecomment-547719955
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68097#issuecomment-547788912
+X-GitHub-Login: Rakesh4G
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found out this isn't the first PR to discuss in depth user provisioning for the `mysql` option. https://github.com/NixOS/nixpkgs/pull/6963
+> If everything works, at the end make sure to squash all commits into 1 commit following the commit guidelines for nixpkgs.
 
-I'm still hoping @danbst and @aszlig will chime in with their opinions and reasoning on those opinions. @davidak, @copumpkin, and @edolstra may also have opinions on the topic of in depth user creation for the `mysql` module that they would be interested in sharing too.
+Hi @CMCDragonkai , I have squashed all commits into 1 commit. I think this is now ready for merge from my side. Thanks.
