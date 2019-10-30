@@ -1,40 +1,17 @@
-From: "Evgeny Zemtsov" <eugene.zemtsov@gmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dotnet.sdk: 2.2.401/2.2.6 -> 3.0.0/3.0.100
-Date: Wed, 30 Oct 2019 13:49:17 +0000
-Message-ID: <72300.patch.983a0fb24c92@nixpkgs.nixlore.dev>
-In-Reply-To: <72300@nixpkgs.nixlore.dev>
-References: <72300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networking: add fqdn to /etc/hosts
+Date: Wed, 30 Oct 2019 13:56:00 +0000
+Message-ID: <72077.c547915781@nixpkgs.nixlore.dev>
+In-Reply-To: <72077@nixpkgs.nixlore.dev>
+References: <72077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72300/commits/983a0fb24c92ce658a96ccffa787f1ea7f79ab92
-X-GitHub-Login: ezemtsov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72077#issuecomment-547915781
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/dotnet/sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hm, I also had a fqdn in `/etc/hostname`, which required me to set the `services.avahi.hostName` to the non-fqdn'-ed variant to get it to work.
 
-diff --git a/pkgs/development/compilers/dotnet/sdk/default.nix b/pkgs/development/compilers/dotnet/sdk/default.nix
-index 86687b6bc20d..07ec9e9e2f4d 100644
---- a/pkgs/development/compilers/dotnet/sdk/default.nix
-+++ b/pkgs/development/compilers/dotnet/sdk/default.nix
-@@ -13,7 +13,7 @@ let
- in
-   stdenv.mkDerivation rec {
-     version = "3.0.100";
--    netCoreVersion = "3.0.100";
-+    netCoreVersion = "3.0.0";
-     pname = "dotnet-sdk";
- 
-     src = fetchurl {
-@@ -45,7 +45,7 @@ in
-     '';
- 
-     meta = with stdenv.lib; {
--      homepage = https://dotnet.github.io/;
-+      homepage = https://dotnet.microsoft.com/;
-       description = ".NET Core SDK ${version} with .NET Core ${netCoreVersion}";
-       platforms = [ "x86_64-linux" ];
-       maintainers = with maintainers; [ kuznero ];
+Reading a bit on the internet, this is probably a bad idea. Can we raise a warning if `networking.hostName` contains a dot, and maybe still have the code here handle it gracefully?
