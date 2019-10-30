@@ -1,43 +1,51 @@
-From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pulumi: 1.3.4 -> 1.4.0
-Date: Wed, 30 Oct 2019 16:13:41 +0000
-Message-ID: <72307.patch.9c68a03cdc9f@nixpkgs.nixlore.dev>
-In-Reply-To: <72307@nixpkgs.nixlore.dev>
-References: <72307@nixpkgs.nixlore.dev>
+Subject: munin-node hardcoded host *
+Date: Wed, 30 Oct 2019 16:19:33 +0000
+Message-ID: <72308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72307/commits/9c68a03cdc9f7b9015760e0f51534dca76ab26c4
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72308
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/pulumi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/tools/admin/pulumi/default.nix b/pkgs/tools/admin/pulumi/default.nix
-index 3d92bfd36825..bba5c7e09cf4 100644
---- a/pkgs/tools/admin/pulumi/default.nix
-+++ b/pkgs/tools/admin/pulumi/default.nix
-@@ -4,17 +4,17 @@ with lib;
- 
- let
- 
--  version = "1.3.4";
-+  version = "1.4.0";
- 
-   # switch the dropdown to “manual” on https://pulumi.io/quickstart/install.html # TODO: update script
-   pulumiArchPackage = {
-     x86_64-linux = {
-       url = "https://get.pulumi.com/releases/sdk/pulumi-v${version}-linux-x64.tar.gz";
--      sha256 = "1scs2msmg6ba91ri9al3299xnq8gq63clbqq1n03karf6ys2jnvi";
-+      sha256 = "00ywy2ba4xha6gwd42i3fdrk1myivkd1r6ijdr2vkianmg524k6f";
-     };
-     x86_64-darwin = {
-       url = "https://get.pulumi.com/releases/sdk/pulumi-v${version}-darwin-x64.tar.gz";
--      sha256 = "0k3hfrcwa5sgg8mgmxp2xfykrshyp4bv77d3y8758zm7xqmmjg69";
-+      sha256 = "02vqw9gn17dy3rfh0j00k9f827l42g3nl3rhlcbc8jbgx3n9c9qy";
-     };
-   };
- 
+it should be possible to change the listening address
+
+now it is hardcoded to host * which means:
+
+$ sudo netstat -ntlpu | grep perl
+tcp6       0      0 :::4949                 :::*                    LISTEN      1027/perl
+
+**To Reproduce**
+
+services.munin-node.enable = true;
+
+**Expected behavior**
+
+i would like for example host 127.0.0.1
+
+**Metadata**
+Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.80, NixOS, 19.03.173624.b6cfdceb7f9 (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(root): `"nixos-19.09.840.8bf142e001b"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+  munin-node
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/72308
