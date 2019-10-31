@@ -1,15 +1,15 @@
-From: "tbenst" <tbenst@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pympress: init at 1.2.0
-Date: Wed, 30 Oct 2019 17:06:20 +0000
-Message-ID: <62137.c548012488@nixpkgs.nixlore.dev>
-In-Reply-To: <62137@nixpkgs.nixlore.dev>
-References: <62137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] gmic_krita_qt: 2.3.6 -> 2.6.4
+Date: Thu, 31 Oct 2019 20:51:46 +0000
+Message-ID: <62270.c548563478@nixpkgs.nixlore.dev>
+In-Reply-To: <62270@nixpkgs.nixlore.dev>
+References: <62270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62137#issuecomment-548012488
-X-GitHub-Login: tbenst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62270#issuecomment-548563478
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar that's terrific, thanks so much for your patient help! I learned a lot :)
+Fixed in https://github.com/NixOS/nixpkgs/pull/68257
