@@ -1,52 +1,29 @@
-From: "akshaymankar" <akshaymankar@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `passAsFile` doesn't work in VMs
-Date: Thu, 31 Oct 2019 10:39:31 +0000
-Message-ID: <72358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firestarter: 1.7.3 -> 1.7.4
+Date: Thu, 31 Oct 2019 10:50:25 +0000
+Message-ID: <72334.r309790046@nixpkgs.nixlore.dev>
+In-Reply-To: <72334@nixpkgs.nixlore.dev>
+References: <72334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72358
-X-GitHub-Login: akshaymankar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72334#pullrequestreview-309790046
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-`passAsFile` doesn't work in VMs (I tried on a Google Cloud VM running Debian Buster). This causes `writeTextFile` and all the dependent commands to write empty files without even throwing an error.
+Approved.
 
-**To Reproduce**
-Here is a minimal example which produces an empty file:
+Result of `nix-review pr 72334` [1](https://github.com/Mic92/nix-review)
 
-Given `fail.nix` has
-```nix
-{ fail = (import <nixpkgs> {}).writeText "emptyOnVMs" "Text I want in the file" ;}
-```
-```bash
-nix-build -A fail fail.nix
-```
-This will create an empty file `/nix/store/<digest>-emptyOnVMs` on
-
-**Expected behavior**
-Creates a file called `/nix/store/<digest>-emptyOnVMs` with `Text I want in the file`
-
-**Additional context**
-
-The example works as expected in osx (running on a laptop, not vm).
-
-If I edit [trivial-builders.nix](https://github.com/NixOS/nixpkgs/blob/cda4a36eda3668858a39b8754db798520fba402c/pkgs/build-support/trivial-builders.nix) to remove `passAsFile`, the problem gets resolved
-
-This issue is possibly a duplicate of #16742, but the suggested workaround doesn't work for me.
-
-**Metadata**
-```
-[1 copied, 0.0 MiB DL]
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.0-6-cloud-amd64, Debian GNU/Linux, 10 (buster)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.1`
- - channels(axeman): `"nixpkgs-20.03pre197736.91d5b3f07d2"`
- - nixpkgs: `/home/axeman/.nix-defexpr/channels/nixpkgs`
-```
+  1 package were build:
+- firestarter
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/72358
+```console
+$ ./results/firestarter/bin/firestarter --version
+FIRESTARTER - A Processor Stress Test Utility, Version 1.7 4 (github), build: 2019-10-31
+Copyright (C) 2019 TU Dresden, Center for Information Services and High Performance Computing
+```
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
