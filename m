@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_twitter-color-emoji:_use_noto-fonts-emoji?= =?utf-8?q?=E2=80=99s_src?=
-Date: Thu, 31 Oct 2019 00:12:38 +0000
-Message-ID: <72313.c548164309@nixpkgs.nixlore.dev>
-In-Reply-To: <72313@nixpkgs.nixlore.dev>
-References: <72313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi: 1.3.4 -> 1.4.0
+Date: Thu, 31 Oct 2019 00:17:03 +0000
+Message-ID: <72307.merged.1572481023@nixpkgs.nixlore.dev>
+In-Reply-To: <72307@nixpkgs.nixlore.dev>
+References: <72307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72313#issuecomment-548164309
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72307
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build twemoji-color-font emojione
+Merged into master as 6ceb1924ff7c643f75f03c59d49aa7a75ca811cc.
