@@ -1,33 +1,38 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "lschuermann" <lschuermann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] musl support for polkit, add elogind
-Date: Thu, 31 Oct 2019 16:55:49 +0000
-Message-ID: <72057.rc341254952@nixpkgs.nixlore.dev>
-In-Reply-To: <72057.rc339853486@nixpkgs.nixlore.dev>
-References: <72057@nixpkgs.nixlore.dev> <72057.rc339853486@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tpm2-pkcs11: init at 1.0.1
+Date: Thu, 31 Oct 2019 17:15:17 +0000
+Message-ID: <72374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72057#discussion_r341254952
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72374
+X-GitHub-Login: lschuermann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/elogind/default.nix b/pkgs/applications/misc/elogind/default.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +  mesonFlags = [
-> +    "-Drootprefix=${placeholder "out"}"
-> +    "-Dsysconfdir=${placeholder "out"}/etc"
-> +  ];
-> +
-> +  meta = {
-> +    homepage = https://github.com/elogind/elogind/releases;
-> +    description = ''The systemd project's "logind", extracted to a standalone package'';
+This PR adds the TPM2 PKCS11 module as a Nix package.
 
-> Is that in the nix manual?
+It has a default target, which is the PKCS11 shared library (with the `rpath` correctly set to include all other required shared libraries). In addition to that, the `bin` target (selected by default for instance with `nix-shell -p`) makes the `tpm2_ptool` Python application for management available. Together with #72029 and this [setup guide](https://github.com/tpm2-software/tpm2-pkcs11/blob/master/docs/INITIALIZING.md), usage is pretty straightforward.
 
-Yes here:
+###### Motivation for this change
+I'd like to use my TPM2 chip as a generic Smartcard. This, for instance, enables storing SSH keys on a hardware device, which can improve security drastically.
 
-> Indented strings are primarily useful in that they allow multi-line string literals to follow the indentation of the enclosing Nix expression, and that _less escaping is typically necessary for strings representing languages such as shell scripts and configuration files because '' is much less common than "_.
+###### Things done
 
-For what it's worth, I just copied the description verbatim from the Github repo description on https://github.com/elogind/elogind and using `''` made it possible to do that without having to mess with the description.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+@lassulus
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72374
+base-commit: 06fb4faffde6542ac9f73aff9b04b1fd2a11cc09
