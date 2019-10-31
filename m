@@ -1,42 +1,37 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "kolaente" <kolaente@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] auctex: 12.1 -> 12.2
-Date: Thu, 31 Oct 2019 19:24:02 +0000
-Message-ID: <72381.patch.2ab7f0edbd63@nixpkgs.nixlore.dev>
-In-Reply-To: <72381@nixpkgs.nixlore.dev>
-References: <72381@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitea: 1.9.4 -> 1.9.5
+Date: Thu, 31 Oct 2019 19:34:46 +0000
+Message-ID: <72382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72381/commits/2ab7f0edbd63ce6e81444304105721dc30f5cc5a
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72382
+X-GitHub-Login: kolaente
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://lists.gnu.org/archive/html/info-gnu/2019-10/msg00009.html
-for release information
----
- pkgs/tools/typesetting/tex/auctex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/typesetting/tex/auctex/default.nix b/pkgs/tools/typesetting/tex/auctex/default.nix
-index 2513d48796e1..787f19d91f4a 100644
---- a/pkgs/tools/typesetting/tex/auctex/default.nix
-+++ b/pkgs/tools/typesetting/tex/auctex/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchurl, emacs, texlive, ghostscript }:
-  
- let auctex = stdenv.mkDerivation ( rec {
--  version = "12.1";
-+  version = "12.2";
- 
-   # Make this a valid tex(live-new) package;
-   # the pkgs attribute is provided with a hack below.
-@@ -13,7 +13,7 @@ let auctex = stdenv.mkDerivation ( rec {
- 
-   src = fetchurl {
-     url = "mirror://gnu/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "1d2x59jw42hr81fma195bniqyhvp5ig5q0xmywbkcy59f16wlp69";
-+    sha256 = "14vqs08mkfzc91jg7kabs9sdn74vywj8a29gyrfa3ivnm9c7jrsr";
-   };
- 
-   buildInputs = [ emacs texlive.combined.scheme-basic ghostscript ];
+Gitea bugfix release, changelog is here: https://blog.gitea.io/2019/10/gitea-1.9.5-is-released/
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72382
+base-commit: bcee548e8ee8f9066b95f0551a257c24ec102ca3
