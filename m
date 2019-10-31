@@ -1,15 +1,15 @@
-From: "scalavision" <scalavision@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] deeptools: init at 3.3.1
-Date: Thu, 31 Oct 2019 09:14:04 +0000
-Message-ID: <70995.c548278327@nixpkgs.nixlore.dev>
-In-Reply-To: <70995@nixpkgs.nixlore.dev>
-References: <70995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.09] nixos/networkmanager: default to internal
+Date: Thu, 31 Oct 2019 14:52:20 +0000
+Message-ID: <70884.c548413572@nixpkgs.nixlore.dev>
+In-Reply-To: <70884@nixpkgs.nixlore.dev>
+References: <70884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70995#issuecomment-548278327
-X-GitHub-Login: scalavision
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70884#issuecomment-548413572
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-of course, I didn't think about that. Will do that next time :-) this have been a great journey!
+I guess it's too late to fix this as it went under the radar.
