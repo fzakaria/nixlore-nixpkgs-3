@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] treewide: `set -u` everywhere
-Date: Thu, 31 Oct 2019 07:54:33 +0000
-Message-ID: <72347.c548253913@nixpkgs.nixlore.dev>
-In-Reply-To: <72347@nixpkgs.nixlore.dev>
-References: <72347@nixpkgs.nixlore.dev>
+Subject: Re: stress-ng: fails to build on missing strlcat
+Date: Thu, 31 Oct 2019 07:58:45 +0000
+Message-ID: <72292.closed.1572508725@nixpkgs.nixlore.dev>
+In-Reply-To: <72292@nixpkgs.nixlore.dev>
+References: <72292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72347#issuecomment-548253913
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72292
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How likely is it to break things and how much as been tested? (Nevermind, I see the Hydra job now...)
+Closed.
