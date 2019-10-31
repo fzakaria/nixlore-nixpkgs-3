@@ -1,27 +1,44 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flow: 0.110.0 -> 0.111.0
-Date: Thu, 31 Oct 2019 11:38:15 +0000
-Message-ID: <72336.rc341089247@nixpkgs.nixlore.dev>
-In-Reply-To: <72336.rc340956090@nixpkgs.nixlore.dev>
-References: <72336@nixpkgs.nixlore.dev> <72336.rc340956090@nixpkgs.nixlore.dev>
+Subject: Re: USB WWAN network-manager connection fails to start
+Date: Thu, 31 Oct 2019 11:41:16 +0000
+Message-ID: <72330.c548330891@nixpkgs.nixlore.dev>
+In-Reply-To: <72330@nixpkgs.nixlore.dev>
+References: <72330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72336#discussion_r341089247
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72330#issuecomment-548330891
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/flow/default.nix b/pkgs/development/tools/analysis/flow/default.nix
-> @@ -2,13 +2,13 @@
-> [...]
->    pname = "flow";
-> -  version = "0.110.0";
-> +  version = "0.111.0";
->  
->    src = fetchFromGitHub {
->      owner  = "facebook";
->      repo   = "flow";
->      rev    = "refs/tags/v${version}";
+Here's what we figured out on IRC
 
-upstream has branches with the same name of the tags https://github.com/facebook/flow/branches, I'd prefer be explicit here to avoid accidentally resolving to a branch.
+> @evax 
+>  I updated the ticket with some strace - it's looking in the wrong place it seems
+>
+> @worldofpeace 
+>  it is indeed, and nothing is wrong with our build config. What's weird is we hardcode binaries the same way for everything and they work, but just for pppd it doesn't care about the build substituted one.
+>  in strace, are there ENOENT for other binaries?
+> 
+> @evax 
+> not in the trace I have (but I went straight to testing this)
+> I did a ln -s `which pppd` /bin/pppd for now and I'm up and running
+> 
+> @worldofpeace 
+> !!! how frightening
+>
+> @worldofpeace 
+>  PPPD_PATH is missing in https://gitlab.freedesktop.org/NetworkManager/NetworkManager/blob/master/config.h.meson so it is always null
+> I think I can make a patch upstream, and maybe forward you branch to test it with
+> 
+> @evax 
+>  this is 1.18.4 though
+>
+> @worldofpeace 
+>  I can make a branch variant for stable, they'll likely backport my patch anyway.
+>
+> @evax 
+> ah I see, great, thanks a lot!
+
+Will be doing what I promised :+1:
