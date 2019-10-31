@@ -1,29 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.opentracing: init at 2.2.0
-Date: Thu, 31 Oct 2019 06:51:21 +0000
-Message-ID: <67760.r309675451@nixpkgs.nixlore.dev>
-In-Reply-To: <67760@nixpkgs.nixlore.dev>
-References: <67760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/orangefs: init at 2.9.7, add modules and test
+Date: Thu, 31 Oct 2019 09:26:57 +0000
+Message-ID: <67591.r309739963@nixpkgs.nixlore.dev>
+In-Reply-To: <67591@nixpkgs.nixlore.dev>
+References: <67591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67760#pullrequestreview-309675451
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67591#pullrequestreview-309739963
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-`nix-review` passes on NixOS
-diff LGTM
-commits LGTM
-outputs LGTM
+Tests run through, code looks good to me!
 
-```
-[5 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/67760
-3 package were build:
-python27Packages.opentracing python37Packages.opentracing python38Packages.opentracing
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
