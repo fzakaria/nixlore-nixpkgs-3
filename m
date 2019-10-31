@@ -1,35 +1,36 @@
-From: "lschuermann" <lschuermann@users.noreply.github.com>
+From: "Leon Schuermann" <leon@is.currently.online>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tpm2-tools: 4.0 -> 4.0.1
-Date: Thu, 31 Oct 2019 19:10:46 +0000
-Message-ID: <72380@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tpm2-tools: 4.0 -> 4.0.1
+Date: Thu, 31 Oct 2019 19:10:47 +0000
+Message-ID: <72380.patch.94ae704df6c5@nixpkgs.nixlore.dev>
+In-Reply-To: <72380@nixpkgs.nixlore.dev>
+References: <72380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72380/commits/94ae704df6c5e40a5f80311ef89077109cff426e
 X-GitHub-Login: lschuermann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update `tpm2-tools` to the latest stable release `4.0.1`.
-
-###### Things done
-Due to the plethora of commands and it being patch release, I tested the execution of all binaries and a few thoroughly.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-@lassulus
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72380
-base-commit: bca9437d1eae9519b61a58f2593f25f65494f8e9
+ pkgs/tools/security/tpm2-tools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/tpm2-tools/default.nix b/pkgs/tools/security/tpm2-tools/default.nix
+index e2bbf1037d8b..03347f5f7874 100644
+--- a/pkgs/tools/security/tpm2-tools/default.nix
++++ b/pkgs/tools/security/tpm2-tools/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "tpm2-tools";
+-  version = "4.0";
++  version = "4.0.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/tpm2-software/${pname}/releases/download/${version}/${pname}-${version}.tar.gz";
+-    sha256 = "02p0wj87fnrpsijd2zaqcxqxicqs36q7vakp6y8and920x36jb0y";
++    sha256 = "zOw/ymNwNBoQLFwu8d205c0kK/G7xsUdlp93/HjKZ9E=";
+   };
+ 
+   nativeBuildInputs = [ pandoc pkgconfig makeWrapper ];
