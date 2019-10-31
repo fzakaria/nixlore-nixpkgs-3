@@ -1,41 +1,35 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] codeowners: add jonringer as vimplugin and vscode ext owner
-Date: Thu, 31 Oct 2019 04:52:49 +0000
-Message-ID: <72352@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] codeowners: add jonringer as vimplugin and vscode ext owner
+Date: Thu, 31 Oct 2019 04:52:50 +0000
+Message-ID: <72352.patch.4c810e70efa1@nixpkgs.nixlore.dev>
+In-Reply-To: <72352@nixpkgs.nixlore.dev>
+References: <72352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72352/commits/4c810e70efa185b814b843119a9b332ce3bb55d4
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I would like to receive notifications related to these packages so that they can get merged quickly.
-
-vimplugins: they "rot" quickly because of the need to update all the plugins
-
-vscode extensions: I find them relatively easy to verify, no one currently owns them.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72352
-base-commit: 015d3202e9a08b6b37d7f538676bbf5c60e1e276
+ .github/CODEOWNERS | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index 423865774b31..238ba161b58f 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -157,6 +157,12 @@
+ /pkgs/applications/editors/emacs       @adisbladis
+ /pkgs/top-level/emacs-packages.nix     @adisbladis
+ 
++# VimPlugins
++/pkgs/misc/vim-plugins         @jonringer
++
++# VsCode Extensions
++/pkgs/misc/vscode-extensions   @jonringer
++
+ # Prometheus exporter modules and tests
+ /nixos/modules/services/monitoring/prometheus/exporters.nix  @WilliButz
+ /nixos/modules/services/monitoring/prometheus/exporters.xml  @WilliButz
