@@ -1,15 +1,19 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "qolii" <qolii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iosevka: 2.3.0 -> 2.3.2
-Date: Thu, 31 Oct 2019 18:50:13 +0000
-Message-ID: <72049.merged.1572547813@nixpkgs.nixlore.dev>
-In-Reply-To: <72049@nixpkgs.nixlore.dev>
-References: <72049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eternal-terminal: 5.1.10 -> 6.0.4
+Date: Thu, 31 Oct 2019 19:37:28 +0000
+Message-ID: <71915.c548535971@nixpkgs.nixlore.dev>
+In-Reply-To: <71915@nixpkgs.nixlore.dev>
+References: <71915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72049
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71915#issuecomment-548535971
+X-GitHub-Login: qolii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bca9437d1eae9519b61a58f2593f25f65494f8e9.
+[I meeeeeeean](https://github.com/NixOS/nixpkgs/pull/70419) ;)
+
+I've been updating this package the last few times, but I didn't take ownership. So, by all means feel free to take it over.
+
+What happened w.r.t the repo name? I think my own update (which didn't do anything with the name) also built just fine. Unless it changed quite recently?
