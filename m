@@ -1,15 +1,20 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brakeman: 4.6.1 -> 4.7.1
-Date: Thu, 31 Oct 2019 13:11:53 +0000
-Message-ID: <72285.merged.1572527513@nixpkgs.nixlore.dev>
-In-Reply-To: <72285@nixpkgs.nixlore.dev>
-References: <72285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/geoclue: minor cleanups
+Date: Thu, 31 Oct 2019 13:14:49 +0000
+Message-ID: <72281.r309866700@nixpkgs.nixlore.dev>
+In-Reply-To: <72281@nixpkgs.nixlore.dev>
+References: <72281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72285
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72281#pullrequestreview-309866700
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52adcff30eb2a11976864b726fa4d6681001833a.
+Approved.
+
+Testing in a vm that the demo agent would start and I could use a geoclue using app `gnome-weather`.
+I should probably add myself to `meta.maintainers` for this module.
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
