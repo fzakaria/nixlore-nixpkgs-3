@@ -1,15 +1,15 @@
-From: "davidtwco" <davidtwco@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] franz: 5.3.3 -> 5.4.1
-Date: Thu, 31 Oct 2019 13:38:26 +0000
-Message-ID: <71862.c548379160@nixpkgs.nixlore.dev>
-In-Reply-To: <71862@nixpkgs.nixlore.dev>
-References: <71862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] enlightenment.efl: 1.22.5 -> 1.23.1
+Date: Thu, 31 Oct 2019 14:01:53 +0000
+Message-ID: <72027.merged.1572530513@nixpkgs.nixlore.dev>
+In-Reply-To: <72027@nixpkgs.nixlore.dev>
+References: <72027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71862#issuecomment-548379160
-X-GitHub-Login: davidtwco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72027
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added a commit to upgrade to [Franz 5.4.1](https://github.com/meetfranz/franz/releases/tag/v5.4.1) which has since been released.
+Merged into master as 9e37a766086e2b1a2a908e57553d027cb828488d.
