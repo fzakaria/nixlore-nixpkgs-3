@@ -1,39 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ansible: Add ncclient to support NETCONF connections
-Date: Thu, 31 Oct 2019 14:56:28 +0000
-Message-ID: <72370.patch.9ff732b7b145@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ansible: Some cleanups
+Date: Thu, 31 Oct 2019 14:56:29 +0000
+Message-ID: <72370.patch.d61c571a2f28@nixpkgs.nixlore.dev>
 In-Reply-To: <72370@nixpkgs.nixlore.dev>
 References: <72370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72370/commits/9ff732b7b145967e9d7be92042e0cc64e2b617eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72370/commits/d61c571a2f280c8f70dc96b7aa7603734a6fb9a3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- boto was dropped from propagatedBuildInputs in 4af94d0f
+- lib/ansible/constants.py does not have "/usr" anywhere in v2.4..v2.9
 ---
- pkgs/development/python-modules/ansible/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/ansible/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/ansible/default.nix b/pkgs/development/python-modules/ansible/default.nix
-index 6730edf4ed0a..49993b0aaa7c 100644
+index 49993b0aaa7c..74775cf756ff 100644
 --- a/pkgs/development/python-modules/ansible/default.nix
 +++ b/pkgs/development/python-modules/ansible/default.nix
-@@ -12,6 +12,7 @@
+@@ -6,7 +6,6 @@
+ , jinja2
+ , pyyaml
+ , httplib2
+-, boto
+ , six
+ , netaddr
  , dnspython
- , jmespath
- , dopy
-+, ncclient
- , windowsSupport ? false
- , pywinrm
- }:
-@@ -43,7 +44,7 @@ buildPythonPackage rec {
+@@ -29,8 +28,6 @@ buildPythonPackage rec {
+   };
  
-   propagatedBuildInputs = [
-     pycrypto paramiko jinja2 pyyaml httplib2
--    six netaddr dnspython jmespath dopy
-+    six netaddr dnspython jmespath dopy ncclient
-   ] ++ lib.optional windowsSupport pywinrm;
- 
-   # dificult to test
+   prePatch = ''
+-    sed -i "s,/usr/,$out," lib/ansible/constants.py
+-
+     # ansible-connection is wrapped, so make sure it's not passed
+     # through the python interpreter.
+     sed -i "s/\[python, /[/" lib/ansible/executor/task_executor.py
