@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi: 1.3.4 -> 1.4.0
-Date: Thu, 31 Oct 2019 00:17:08 +0000
-Message-ID: <72307.c548165294@nixpkgs.nixlore.dev>
-In-Reply-To: <72307@nixpkgs.nixlore.dev>
-References: <72307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-watch: 7.2.1 -> 7.2.2
+Date: Thu, 31 Oct 2019 00:38:20 +0000
+Message-ID: <72288.merged.1572482300@nixpkgs.nixlore.dev>
+In-Reply-To: <72288@nixpkgs.nixlore.dev>
+References: <72288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72307#issuecomment-548165294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72288
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Merged into master as 86b7e330a6a8c9e453fd46f5d13a290c27a006ef.
