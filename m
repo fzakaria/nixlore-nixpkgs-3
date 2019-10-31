@@ -1,17 +1,22 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nexus: 3.18.1-01 -> 3.19.1-01
-Date: Thu, 31 Oct 2019 15:33:27 +0000
-Message-ID: <72193.c548433228@nixpkgs.nixlore.dev>
-In-Reply-To: <72193@nixpkgs.nixlore.dev>
-References: <72193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onnxruntime: 0.5.0 -> 1.0.0
+Date: Thu, 31 Oct 2019 15:37:44 +0000
+Message-ID: <72315.rc341211407@nixpkgs.nixlore.dev>
+In-Reply-To: <72315.rc341095286@nixpkgs.nixlore.dev>
+References: <72315@nixpkgs.nixlore.dev> <72315.rc341095286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72193#issuecomment-548433228
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72315#discussion_r341211407
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixpkgs does 😼 
+> diff --git a/pkgs/development/libraries/onnxruntime/default.nix b/pkgs/development/libraries/onnxruntime/default.nix
+> @@ -55,6 +57,9 @@ stdenv.mkDerivation rec {
+>        compatibility.
+>      '';
+>      homepage = "https://github.com/microsoft/onnxruntime";
+> +    changelog = "https://github.com/microsoft/onnxruntime/releases";
 
-@GrahamcOfBorg test nexus
+but this is the meta section for for the whole package, wouldn't make sense to be pointing to latest so I don't have to bump it every release?
