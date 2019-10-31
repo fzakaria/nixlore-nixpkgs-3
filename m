@@ -1,35 +1,24 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codeowners: add jonringer as vimplugin and vscode ext owner
-Date: Thu, 31 Oct 2019 04:52:50 +0000
-Message-ID: <72352.patch.4c810e70efa1@nixpkgs.nixlore.dev>
-In-Reply-To: <72352@nixpkgs.nixlore.dev>
-References: <72352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add package for pkgdiff
+Date: Thu, 31 Oct 2019 04:54:34 +0000
+Message-ID: <72312.rc340959821@nixpkgs.nixlore.dev>
+In-Reply-To: <72312.patch.9578a0fe2692@nixpkgs.nixlore.dev>
+References: <72312@nixpkgs.nixlore.dev> <72312.patch.9578a0fe2692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72352/commits/4c810e70efa185b814b843119a9b332ce3bb55d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72312#discussion_r340959821
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/CODEOWNERS | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/tools/misc/pkgdiff/default.nix b/pkgs/tools/misc/pkgdiff/default.nix
+> @@ -0,0 +1,31 @@
+> +{ lib, stdenv, fetchFromGitHub, makeWrapper, perl, wdiff }:
+> +stdenv.mkDerivation rec{
+> +  version = "1.7.2";
+> +  name = "pkdiff-${version}";
 
-diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index 423865774b31..238ba161b58f 100644
---- a/.github/CODEOWNERS
-+++ b/.github/CODEOWNERS
-@@ -157,6 +157,12 @@
- /pkgs/applications/editors/emacs       @adisbladis
- /pkgs/top-level/emacs-packages.nix     @adisbladis
- 
-+# VimPlugins
-+/pkgs/misc/vim-plugins         @jonringer
-+
-+# VsCode Extensions
-+/pkgs/misc/vscode-extensions   @jonringer
-+
- # Prometheus exporter modules and tests
- /nixos/modules/services/monitoring/prometheus/exporters.nix  @WilliButz
- /nixos/modules/services/monitoring/prometheus/exporters.xml  @WilliButz
+```suggestion
+  pname = "pkdiff";
+```
