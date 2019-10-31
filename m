@@ -1,99 +1,53 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libabigail: init at 1.6
-Date: Thu, 31 Oct 2019 19:58:11 +0000
-Message-ID: <72383.patch.b877d845de03@nixpkgs.nixlore.dev>
-In-Reply-To: <72383@nixpkgs.nixlore.dev>
-References: <72383@nixpkgs.nixlore.dev>
+Subject: qt59.qtwebengine: failing build on master/unstable
+Date: Thu, 31 Oct 2019 20:07:22 +0000
+Message-ID: <72384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72383/commits/b877d845de03e73e96236efe6f536f4a9dd6260a
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72384
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Jan Tojnar <jtojnar@gmail.com>
----
- .../libraries/libabigail/default.nix          | 59 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/development/libraries/libabigail/default.nix
+The `qt59.qtwebengine` build is currently failing on master.
 
-diff --git a/pkgs/development/libraries/libabigail/default.nix b/pkgs/development/libraries/libabigail/default.nix
-new file mode 100644
-index 000000000000..dc19adfb6a66
---- /dev/null
-+++ b/pkgs/development/libraries/libabigail/default.nix
-@@ -0,0 +1,59 @@
-+{ stdenv
-+, fetchurl
-+, autoreconfHook
-+, elfutils
-+, libxml2
-+, pkgconfig
-+, strace
-+, python3
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "libabigail";
-+  version = "1.6";
-+
-+  outputs = [ "bin" "out" "dev" ];
-+
-+  src = fetchurl {
-+    url = "https://mirrors.kernel.org/sourceware/${pname}/${pname}-${version}.tar.gz";
-+    sha256 = "04j07lhvwbp6qp8pdwbf7iqnr7kgpabmqylsw4invpmzwnyp6g6g";
-+  };
-+
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    pkgconfig
-+    strace
-+  ];
-+
-+  buildInputs = [
-+    elfutils
-+    libxml2
-+  ];
-+
-+  checkInputs = [
-+    python3
-+  ];
-+
-+  configureFlags = [
-+    "--enable-bash-completion=yes"
-+    "--enable-cxx11=yes"
-+  ];
-+
-+  enableParallelBuilding = true;
-+
-+  doCheck = true;
-+
-+  preCheck = ''
-+    # runtestdiffpkg needs cache directory
-+    export XDG_CACHE_HOME="$TEMPDIR"
-+    patchShebangs tests/
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "ABI Generic Analysis and Instrumentation Library";
-+    homepage = "https://sourceware.org/libabigail/";
-+    license = licenses.lgpl3Plus;
-+    maintainers = with maintainers; [ jtojnar ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3cd2e249d20f..d3b08ebd4814 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11724,6 +11724,8 @@ in
- 
-   libaal = callPackage ../development/libraries/libaal { };
- 
-+  libabigail = callPackage ../development/libraries/libabigail { };
-+
-   libaccounts-glib = callPackage ../development/libraries/libaccounts-glib { };
- 
-   libacr38u = callPackage ../tools/security/libacr38u { };
+```
+applying patch /nix/store/v43m6ldid8561n9q5zxa5rw97jhb6d35-fix-build-with-pulseaudio-13.0.patch
+patching file src/core/config/linux.pri
+Hunk #1 FAILED at 162.
+1 out of 1 hunk FAILED -- saving rejects to file src/core/config/linux.pri.rej
+```
+
+**To Reproduce**
+1. `nix-build -I nixpkgs=channel=nixpkgs-unstable -A qt59.qtwebengine`
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.3.6, NixOS, 20.03pre198214.4cd2cb43fb3 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.1`
+ - channels(root): `"nixos-20.03pre198214.4cd2cb43fb3"`
+ - channels(fabian): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+**Additional context**
+
+The failing patch was added by #68735.
+
+cc: @worldofpeace 
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+- qt59.qtwebengine
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/72384
