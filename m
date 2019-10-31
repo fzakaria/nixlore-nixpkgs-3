@@ -1,22 +1,17 @@
-From: "tbenst" <tbenst@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3packages.stytra: init at 0.8.26
-Date: Thu, 31 Oct 2019 21:03:45 +0000
-Message-ID: <72353.c548567803@nixpkgs.nixlore.dev>
-In-Reply-To: <72353@nixpkgs.nixlore.dev>
-References: <72353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [needs help] mindustry-bin: init at 5.0 v99
+Date: Thu, 31 Oct 2019 21:05:49 +0000
+Message-ID: <72198.c548568499@nixpkgs.nixlore.dev>
+In-Reply-To: <72198@nixpkgs.nixlore.dev>
+References: <72198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72353#issuecomment-548567803
-X-GitHub-Login: tbenst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72198#issuecomment-548568499
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is blocked until https://github.com/NixOS/nixpkgs/pull/72378 is merged, but reviews in the meantime are welcome!
+`steam-run` would certainly be a way to go as Mindustry is also distributed on Steam, but building from source would be better. 
 
-Edit: forgot to mention that the package is running according to my tests locally: 
-```
-> nix-shell -I nixpkgs=. -p 'python3.buildEnv.override { extraLibs = [ python3Packages.stytra ]; ignoreCollisions = true; }'
-$ python -m stytra.examples.looming_exp
-[success!]
-```
+I wasn't aware of https://github.com/NixOS/nixpkgs/issues/17342#issuecomment-506920779 and will give it a try.
