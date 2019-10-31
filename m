@@ -1,37 +1,38 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maestral: 0.4.0 -> 0.4.2
-Date: Thu, 31 Oct 2019 02:32:19 +0000
-Message-ID: <72346@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maestral: 0.4.0 -> 0.4.2
+Date: Thu, 31 Oct 2019 02:32:20 +0000
+Message-ID: <72346.patch.b907abd67402@nixpkgs.nixlore.dev>
+In-Reply-To: <72346@nixpkgs.nixlore.dev>
+References: <72346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72346/commits/b907abd674025cf79d1295da38e1b8cc5c7cf7c8
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-Regular update. Daily driver here.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72346
-base-commit: def9d09806849d5a3c02d7a856ee26168541743d
+ pkgs/applications/networking/maestral/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/maestral/default.nix b/pkgs/applications/networking/maestral/default.nix
+index 65490ada653a..708957bdf015 100644
+--- a/pkgs/applications/networking/maestral/default.nix
++++ b/pkgs/applications/networking/maestral/default.nix
+@@ -3,13 +3,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "maestral${lib.optionalString withGui "-gui"}";
+-  version = "0.4.0";
++  version = "0.4.2";
+ 
+   src = fetchFromGitHub {
+     owner = "SamSchott";
+     repo = "maestral-dropbox";
+     rev = "v${version}";
+-    sha256 = "1jjn9cz43850xvs52gvx16qc5z4l91y4kpn6fpl05iwgaisbi1ws";
++    sha256 = "0xis0cqfp3wgajwk44dmi2gbfirmz0a0zi25qxdzpdn0z19hp88m";
+   };
+ 
+   disabled = python3Packages.pythonOlder "3.6";
