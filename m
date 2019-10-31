@@ -1,15 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bshapr & bsequencer: init at v0.4
-Date: Thu, 31 Oct 2019 01:24:21 +0000
-Message-ID: <72267.c548178210@nixpkgs.nixlore.dev>
-In-Reply-To: <72267@nixpkgs.nixlore.dev>
-References: <72267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] itstool: 2.0.2 -> 2.0.6
+Date: Thu, 31 Oct 2019 01:27:07 +0000
+Message-ID: <72342.c548178759@nixpkgs.nixlore.dev>
+In-Reply-To: <72342@nixpkgs.nixlore.dev>
+References: <72342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72267#issuecomment-548178210
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72342#issuecomment-548178759
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, done!
+We will need to apply the opensuse patch/hack for this to work.
