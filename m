@@ -1,15 +1,23 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.09] nixos/networkmanager: default to internal
-Date: Thu, 31 Oct 2019 14:52:21 +0000
-Message-ID: <70884.closed.1572533541@nixpkgs.nixlore.dev>
-In-Reply-To: <70884@nixpkgs.nixlore.dev>
-References: <70884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] deeptools: init at 3.3.1
+Date: Thu, 31 Oct 2019 17:22:13 +0000
+Message-ID: <70995.r310052647@nixpkgs.nixlore.dev>
+In-Reply-To: <70995@nixpkgs.nixlore.dev>
+References: <70995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70884
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70995#pullrequestreview-310052647
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Changes requested.
+
+To adhere to contributing guidelines, do you mind breaking each package addition into it's own commit, it should follow:
+
+```
+pythonPackages.deeptoolsintervals: init at 0.1.9
+.....
+```
+and so on  for the git log history
