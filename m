@@ -1,15 +1,35 @@
-From: "lschuermann" <lschuermann@users.noreply.github.com>
+From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpm2-pkcs11: init at 1.0.1
-Date: Thu, 31 Oct 2019 18:57:27 +0000
-Message-ID: <72374.c548521205@nixpkgs.nixlore.dev>
-In-Reply-To: <72374@nixpkgs.nixlore.dev>
-References: <72374@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonpackages.scikitimage: add missing dependency
+Date: Thu, 31 Oct 2019 19:00:45 +0000
+Message-ID: <72378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72374#issuecomment-548521205
-X-GitHub-Login: lschuermann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72378
+X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm quite certain you're looking at `tpm2-tools`, not `tpm2-pkcs11`. Anyways, thanks for the hint, I'll create a PR for that update.
+###### Motivation for this change
+imageio is a required package for scikit-image according to https://github.com/scikit-image/scikit-image/blob/master/requirements/default.txt but is missing from derivation. This causes a failed build. 
+
+###### Things done
+
+
+- [X] Tested using sandboxing
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72378
+base-commit: bca9437d1eae9519b61a58f2593f25f65494f8e9
