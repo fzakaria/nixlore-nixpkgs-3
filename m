@@ -1,15 +1,39 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nkpart" <nkpart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_twitter-color-emoji:_use_noto-fonts-emoji?= =?utf-8?q?=E2=80=99s_src?=
-Date: Thu, 31 Oct 2019 00:02:04 +0000
-Message-ID: <72313.c548161862@nixpkgs.nixlore.dev>
-In-Reply-To: <72313@nixpkgs.nixlore.dev>
-References: <72313@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rPackages.ModelMetrics: fix darwin build
+Date: Thu, 31 Oct 2019 00:12:05 +0000
+Message-ID: <72338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72313#issuecomment-548161862
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72338
+X-GitHub-Login: nkpart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch was not being applied. Aargh, foiled by `phases` again.
+##### Motivation for this change
+
+Fixes build of ModelMetrics on Darwin, openmp needs to be explicitly provided.
+
+This allows many downstream packages to build as well (such as caret).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72338
+base-commit: 17da09c2fad71da876d039e743404a8ec031943f
