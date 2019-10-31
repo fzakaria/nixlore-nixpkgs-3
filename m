@@ -1,31 +1,32 @@
-From: "Yury G. Kudryashov" <urkud@urkud.name>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gnupg: add dbus dependencies for gnome3 pinentry
-Date: Thu, 31 Oct 2019 22:47:26 +0000
-Message-ID: <72391.patch.7240566f74ff@nixpkgs.nixlore.dev>
-In-Reply-To: <72391@nixpkgs.nixlore.dev>
-References: <72391@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prometheus-postgres-exporter: 0.6.0 -> 0.7.0, run tests
+Date: Thu, 31 Oct 2019 22:56:56 +0000
+Message-ID: <72392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72391/commits/7240566f74ffe0112e439dc971d655634d47a2dd
-X-GitHub-Login: urkud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72392
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/gnupg.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
+New [minor release](https://github.com/wrouesnel/postgres_exporter/releases/tag/v0.7.0)
 
-diff --git a/nixos/modules/programs/gnupg.nix b/nixos/modules/programs/gnupg.nix
-index 8cb2e669cb28..2d262d906579 100644
---- a/nixos/modules/programs/gnupg.nix
-+++ b/nixos/modules/programs/gnupg.nix
-@@ -121,6 +121,8 @@ in
-       wantedBy = [ "sockets.target" ];
-     };
- 
-+    services.dbus.packages = mkIf (cfg.agent.pinentryFlavor == "gnome3") [ pkgs.gcr ];
-+
-     environment.systemPackages = with pkgs; [ cfg.package ];
-     systemd.packages = [ cfg.package ];
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS (x86_64-linux & aarch64-linux)
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72392
+base-commit: 8a0fdf001129747fa4005148ba2ff671157d52b3
