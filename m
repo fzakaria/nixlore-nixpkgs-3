@@ -1,23 +1,25 @@
-From: "WhittlesJr" <WhittlesJr@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pythonPackages.easysnmp: init at 0.2.5; python3Packages.poster3: init at 0.8.1
-Date: Thu, 31 Oct 2019 19:27:34 +0000
-Message-ID: <66645.rc341327044@nixpkgs.nixlore.dev>
-In-Reply-To: <66645.rc316786825@nixpkgs.nixlore.dev>
-References: <66645@nixpkgs.nixlore.dev> <66645.rc316786825@nixpkgs.nixlore.dev>
+Date: Thu, 31 Oct 2019 21:37:56 +0000
+Message-ID: <66645.rc341376798@nixpkgs.nixlore.dev>
+In-Reply-To: <66645.patch.8abfbb93ddd0@nixpkgs.nixlore.dev>
+References: <66645@nixpkgs.nixlore.dev> <66645.patch.8abfbb93ddd0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66645#discussion_r341327044
-X-GitHub-Login: WhittlesJr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66645#discussion_r341376798
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -1608,6 +1608,11 @@ in {
->  
->    dugong = callPackage ../development/python-modules/dugong {};
->  
-> +  easysnmp = callPackage ../development/python-modules/easysnmp {
-> +    openssl = pkgs.openssl;
+> diff --git a/pkgs/development/python-modules/easysnmp/default.nix b/pkgs/development/python-modules/easysnmp/default.nix
+> @@ -0,0 +1,57 @@
+> +{ stdenv
+> +, lib
+> +, buildPythonPackage
+> +, pythonAtLeast
+> +, fetchFromGitHub
+> +
 
-@jonringer, do you know who else we might try pinging?
+```suggestion
+```
