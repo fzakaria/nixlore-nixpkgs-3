@@ -1,33 +1,27 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bpython: fix build
-Date: Thu, 31 Oct 2019 15:41:08 +0000
-Message-ID: <72371.patch.64eab818bad5@nixpkgs.nixlore.dev>
-In-Reply-To: <72371@nixpkgs.nixlore.dev>
-References: <72371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] musl support for polkit, add elogind
+Date: Thu, 31 Oct 2019 15:47:25 +0000
+Message-ID: <72057.rc341217125@nixpkgs.nixlore.dev>
+In-Reply-To: <72057.rc341151789@nixpkgs.nixlore.dev>
+References: <72057@nixpkgs.nixlore.dev> <72057.rc341151789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72371/commits/64eab818bad5d1f2cb8a39c1e713d33f3cf98fe2
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72057#discussion_r341217125
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-aeb63f40dd11157dc41f1f773abafe6f2666ac16 bumped bpython to 0.18, but it
-failed to build afterwards, due to the .desktop file being renamed.
----
- pkgs/development/python-modules/bpython/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/polkit/default.nix b/pkgs/development/libraries/polkit/default.nix
+> @@ -28,6 +32,14 @@ stdenv.mkDerivation rec {
+> [...]
+>        sha256 = "17lv7xj5ksa27iv4zpm4zwd4iy8zbwjj4ximslfq3sasiz9kxhlp";
+>      })
+> +  ] ++ stdenv.lib.optionals stdenv.hostPlatform.isMusl [
+> +    # Make netgroup support optional (musl does not have it)
+> +    # Upstream MR: https://gitlab.freedesktop.org/polkit/polkit/merge_requests/10
+> +    # We use the version of the patch that Alpine uses successfully.
+> +    (fetchpatch {
+> +      url = "https://git.alpinelinux.org/aports/plain/main/polkit/make-innetgr-optional.patch?id=391e7de6ced1a96c2dac812e0b12f1d7e0ea705e";
 
-diff --git a/pkgs/development/python-modules/bpython/default.nix b/pkgs/development/python-modules/bpython/default.nix
-index a828b00822cb..a91be0e13ddb 100644
---- a/pkgs/development/python-modules/bpython/default.nix
-+++ b/pkgs/development/python-modules/bpython/default.nix
-@@ -12,7 +12,7 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [ curtsies greenlet pygments requests urwid ];
- 
-   postInstall = ''
--    substituteInPlace "$out/share/applications/bpython.desktop" \
-+    substituteInPlace "$out/share/applications/org.bpython-interpreter.bpython.desktop" \
-       --replace "Exec=/usr/bin/bpython" "Exec=$out/bin/bpython"
-   '';
- 
+Good point, done.
