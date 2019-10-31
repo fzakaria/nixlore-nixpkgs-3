@@ -1,43 +1,40 @@
-From: "sweber83" <sweber83@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add package for pkgdiff
-Date: Thu, 31 Oct 2019 09:15:37 +0000
-Message-ID: <72312.rc341026175@nixpkgs.nixlore.dev>
-In-Reply-To: <72312.rc340961176@nixpkgs.nixlore.dev>
-References: <72312@nixpkgs.nixlore.dev> <72312.rc340961176@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-audit: 0.9.3 -> 0.10.0
+Date: Thu, 31 Oct 2019 09:15:47 +0000
+Message-ID: <72356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72312#discussion_r341026175
-X-GitHub-Login: sweber83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72356
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/pkgdiff/default.nix b/pkgs/tools/misc/pkgdiff/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  buildInputs = [ perl ];
-> +  nativeBuildInputs = [ makeWrapper ];
-> +
-> +  dontBuild = true;
-> +
-> +  makeFlags = [ "prefix=$(out)" ];
-> +
-> +  postInstall = ''
+cargo-audi-0.10.0 (2019-10-13)
 
-@jonringer 
-Can you explain, why this is necessary?
-My .pkdiff-wrapped already has the patched interpreter line, without calling patchShebangs explicitly:
-```
-╭─ simon@simon-desktop  ~                                                                                                    ✔  10194  10:10:53
-╰─ head /nix/store/gahyv2fkly0m3ckdqyspfg8s01wy7xk3-pkdiff-1.7.2/bin/.pkgdiff-wrapped
-#!/nix/store/5r85g4zzk0djffzs47zaimvkxfmbpp3q-perl-5.30.0/bin/perl
-###########################################################################
-# PkgDiff - Package Changes Analyzer 1.7.2
-# A tool for visualizing changes in Linux software packages
-#
-# Copyright (C) 2012-2016 Andrey Ponomarenko's ABI Laboratory
-#
-# Written by Andrey Ponomarenko
-#
-# PLATFORMS
-```
+* Upgrade rustsec to v0.16; new self-audit system (https://github.com/RustSec/cargo-audit/pull/155)
+* Upgrade to Abscissa v0.4; MSRV 1.36 (https://github.com/RustSec/cargo-audit/pull/154)
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72356
+base-commit: cbc94a05ba4348af01b38aff13f8e28a1f77dfc8
