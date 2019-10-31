@@ -1,27 +1,15 @@
-From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
+From: "MasseR" <MasseR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tiledb: init at 1.6.3
-Date: Thu, 31 Oct 2019 06:46:55 +0000
-Message-ID: <67187.rc340980187@nixpkgs.nixlore.dev>
-In-Reply-To: <67187.rc340678424@nixpkgs.nixlore.dev>
-References: <67187@nixpkgs.nixlore.dev> <67187.rc340678424@nixpkgs.nixlore.dev>
+Subject: Re: Problem starting chromium
+Date: Thu, 31 Oct 2019 06:49:38 +0000
+Message-ID: <67234.c548238383@nixpkgs.nixlore.dev>
+In-Reply-To: <67234@nixpkgs.nixlore.dev>
+References: <67234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67187#discussion_r340980187
-X-GitHub-Login: Rakesh4G
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67234#issuecomment-548238383
+X-GitHub-Login: MasseR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/tiledb/default.nix b/pkgs/development/libraries/tiledb/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +, gtest
-> +}:
-> +
-> +stdenv.mkDerivation {
-> +  name = "tiledb";
-> +  version = "1.6.2";
-> +
-> +  src = fetchgit {
-
-ok.
+Great! Thank you
