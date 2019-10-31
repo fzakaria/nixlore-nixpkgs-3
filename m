@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gnome3: add sound-theme-freedesktop
-Date: Thu, 31 Oct 2019 01:20:23 +0000
-Message-ID: <71416.c548177436@nixpkgs.nixlore.dev>
-In-Reply-To: <71416@nixpkgs.nixlore.dev>
-References: <71416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: Fix building with musl on GCC 8
+Date: Thu, 31 Oct 2019 01:28:01 +0000
+Message-ID: <71480.rc340927449@nixpkgs.nixlore.dev>
+In-Reply-To: <71480.rc337128336@nixpkgs.nixlore.dev>
+References: <71480@nixpkgs.nixlore.dev> <71480.rc337128336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71416#issuecomment-548177436
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71480#discussion_r340927449
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How do you test this? GNOME does not seem to have any sound theme. In g-c-c there is a Alert sound choice but it does not seem to make any sound when changed. And it only seems to make a symlink from `~/.local/share/sounds/__custom/bell-window-system.ogg` to a file in g-c-c package.
+> diff --git a/pkgs/development/libraries/glibc/default.nix b/pkgs/development/libraries/glibc/default.nix
+> @@ -40,7 +40,21 @@ callPackage ./common.nix { inherit stdenv; } {
+> [...]
+> +        # TODO: This (returning a string or `null`, instead of a list) is to
+> +        #       not trigger a mass rebuild due to the introduction of the
+> +        #       musl-specific flags below.
+> +        #       At next change to non-musl glibc builds, remove this `then`
+> +        #       and the above condition, instead keeping only the `else` below.
+> +        then (if withGd then "-Wno-error=stringop-truncation" else null)
+> +        else
+> +          builtins.concatLists [
+
+Yeah that works.
