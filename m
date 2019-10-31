@@ -1,44 +1,39 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "andys8" <andys8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: USB WWAN network-manager connection fails to start
-Date: Thu, 31 Oct 2019 11:41:16 +0000
-Message-ID: <72330.c548330891@nixpkgs.nixlore.dev>
-In-Reply-To: <72330@nixpkgs.nixlore.dev>
-References: <72330@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update elm-language-server to 1.4.4
+Date: Thu, 31 Oct 2019 11:46:24 +0000
+Message-ID: <72359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72330#issuecomment-548330891
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72359
+X-GitHub-Login: andys8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's what we figured out on IRC
+###### Motivation for this change
 
-> @evax 
->  I updated the ticket with some strace - it's looking in the wrong place it seems
->
-> @worldofpeace 
->  it is indeed, and nothing is wrong with our build config. What's weird is we hardcode binaries the same way for everything and they work, but just for pppd it doesn't care about the build substituted one.
->  in strace, are there ENOENT for other binaries?
-> 
-> @evax 
-> not in the trace I have (but I went straight to testing this)
-> I did a ln -s `which pppd` /bin/pppd for now and I'm up and running
-> 
-> @worldofpeace 
-> !!! how frightening
->
-> @worldofpeace 
->  PPPD_PATH is missing in https://gitlab.freedesktop.org/NetworkManager/NetworkManager/blob/master/config.h.meson so it is always null
-> I think I can make a patch upstream, and maybe forward you branch to test it with
-> 
-> @evax 
->  this is 1.18.4 though
->
-> @worldofpeace 
->  I can make a branch variant for stable, they'll likely backport my patch anyway.
->
-> @evax 
-> ah I see, great, thanks a lot!
+Update elm-language-server to 1.4.4
 
-Will be doing what I promised :+1:
+###### Things done
+
+Ran `generate-node-packages.sh` script.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @turboMaCk
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72359
+base-commit: 1a55b2b6b061c56f6e3014b02a783ffdf29b869f
