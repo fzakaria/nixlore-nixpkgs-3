@@ -1,39 +1,67 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] gimpPlugin.exposureBlend: mark as broken
-Date: Thu, 31 Oct 2019 21:07:52 +0000
-Message-ID: <72386.patch.f3a81474045e@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] gegl: fix darwin build
+Date: Thu, 31 Oct 2019 21:07:53 +0000
+Message-ID: <72386.patch.80a5dd7f0277@nixpkgs.nixlore.dev>
 In-Reply-To: <72386@nixpkgs.nixlore.dev>
 References: <72386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72386/commits/f3a81474045e817192b860a45abf357d4a7c0aea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72386/commits/80a5dd7f0277f37b90ccf65b6a94635dd7b45311
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It produces an error:
-
-	GIMP-Error: Calling error for procedure 'gimp-image-get-active-layer':
-	Procedure 'gimp-image-get-active-layer' has been called with an invalid ID for argument 'image'. Most likely a plug-in is trying to work on an image that doesn't exist any longer.
-
-	(script-fu:25123): GLib-WARNING **: 12:41:03.500: (../glib/gerror.c:416):g_error_new_valist: runtime check failed: (domain != 0)
-	script-fu-Warning: Error while loading /nix/store/31y1qiyg8fzn07yz6lrnkbja33298gmz-gimp-with-plugins-2.10.14/share/gimp/2.0/scripts/exposure-blend/nds9ds1m18d0wg1b01fch8wyzdwpmr8x-exposure-blend.scm:
-
-	Error: (/nix/store/31y1qiyg8fzn07yz6lrnkbja33298gmz-gimp-with-plugins-2.10.14/share/gimp/2.0/scripts/exposure-blend/nds9ds1m18d0wg1b01fch8wyzdwpmr8x-exposure-blend.scm : 627) Procedure execution of gimp-image-get-active-layer failed on invalid input arguments: Procedure 'gimp-image-get-active-layer' has been called with an invalid ID for argument 'image'. Most likely a plug-in is trying to work on an image that doesn't exist any longer.
+    ../gegl/opencl/cl_gl.h:37:10: fatal error: 'OpenGL/CGLDevice.h' file not found
+    #include <OpenGL/CGLDevice.h>
 ---
- pkgs/applications/graphics/gimp/plugins/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/libraries/gegl/4.0.nix | 6 ++++--
+ pkgs/top-level/all-packages.nix         | 4 +++-
+ 2 files changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/graphics/gimp/plugins/default.nix b/pkgs/applications/graphics/gimp/plugins/default.nix
-index c11910da5688..29c1445b9ce8 100644
---- a/pkgs/applications/graphics/gimp/plugins/default.nix
-+++ b/pkgs/applications/graphics/gimp/plugins/default.nix
-@@ -199,6 +199,7 @@ stdenv.lib.makeScope pkgs.newScope (self: with self; {
-       url = http://tir.astro.utoledo.edu/jdsmith/code/eb/exposure-blend.scm;
-       sha256 = "1b6c9wzpklqras4wwsyw3y3jp6fjmhnnskqiwm5sabs8djknfxla";
-     };
-+    meta.broken = true;
+diff --git a/pkgs/development/libraries/gegl/4.0.nix b/pkgs/development/libraries/gegl/4.0.nix
+index 8632035caf7b..2edb47cb9bb4 100644
+--- a/pkgs/development/libraries/gegl/4.0.nix
++++ b/pkgs/development/libraries/gegl/4.0.nix
+@@ -28,6 +28,7 @@
+ , libwebp
+ , luajit
+ , openexr
++, OpenCL
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -86,7 +87,7 @@ stdenv.mkDerivation rec {
+     gexiv2
+     luajit
+     openexr
+-  ];
++  ] ++ stdenv.lib.optional stdenv.isDarwin OpenCL;
+ 
+   # for gegl-4.0.pc
+   propagatedBuildInputs = [
+@@ -115,7 +116,8 @@ stdenv.mkDerivation rec {
+     patchShebangs tests/ff-load-save/tests_ff_load_save.sh tests/opencl/opencl_test.sh tests/buffer/buffer-tests-run.sh tools/xml_insert.sh
+   '';
+ 
+-  doCheck = true;
++  # tests fail to connect to the com.apple.fonts daemon in sandboxed mode
++  doCheck = !stdenv.isDarwin;
+ 
+   meta = with stdenv.lib; {
+     description = "Graph-based image processing framework";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a98e59e8b6c6..4b0d6743a7f4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11063,7 +11063,9 @@ in
+     inherit (darwin.apple_sdk.frameworks) OpenGL;
    };
  
-   lightning = scriptDerivation {
+-  gegl_0_4 = callPackage ../development/libraries/gegl/4.0.nix { };
++  gegl_0_4 = callPackage ../development/libraries/gegl/4.0.nix {
++    inherit (darwin.apple_sdk.frameworks) OpenCL;
++  };
+ 
+   geoclue2 = callPackage ../development/libraries/geoclue {};
+ 
