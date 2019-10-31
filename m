@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Deluvi" <Deluvi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos.cjdns: allow multiple cjdns networks and multiple UDP/ETH interfaces per network
-Date: Sat, 26 Oct 2019 12:10:44 +0000
-Message-ID: <22637.c546597151@nixpkgs.nixlore.dev>
-In-Reply-To: <22637@nixpkgs.nixlore.dev>
-References: <22637@nixpkgs.nixlore.dev>
+Subject: Re: buildRustPackage fails for projects with no dependencies in Cargo.toml
+Date: Thu, 31 Oct 2019 20:09:07 +0000
+Message-ID: <22737.c548547949@nixpkgs.nixlore.dev>
+In-Reply-To: <22737@nixpkgs.nixlore.dev>
+References: <22737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22637#issuecomment-546597151
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22737#issuecomment-548547949
+X-GitHub-Login: Deluvi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm closing this PR because it is stale and the branch cannot be merged, please reopen if these changes are still desired.
+I have just tested on the sample hello world that Cargo provides with `cargo init`, `buildRustPackage` was able to perform the build just fine. This has probably been fixed at some point.
