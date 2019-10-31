@@ -1,145 +1,105 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/fontconfig-ultimate: remove
-Date: Thu, 31 Oct 2019 14:34:59 +0000
-Message-ID: <72369.patch.070fbc350c22@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] fontconfig-ultimate: remove
+Date: Thu, 31 Oct 2019 14:35:00 +0000
+Message-ID: <72369.patch.7a551b3d435b@nixpkgs.nixlore.dev>
 In-Reply-To: <72369@nixpkgs.nixlore.dev>
 References: <72369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72369/commits/070fbc350c222ac07525cadfe913c5a92b2f0818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72369/commits/7a551b3d435b6afb7e9fc4984dd22394c34f0736
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This module has been obsolete for several years now.
 ---
- .../config/fonts/fontconfig-ultimate.nix      | 86 -------------------
- nixos/modules/module-list.nix                 |  1 -
- nixos/modules/rename.nix                      |  9 ++
- 3 files changed, 9 insertions(+), 87 deletions(-)
- delete mode 100644 nixos/modules/config/fonts/fontconfig-ultimate.nix
+ .../libraries/fontconfig-ultimate/default.nix | 49 -------------------
+ pkgs/top-level/aliases.nix                    |  5 ++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 5 insertions(+), 51 deletions(-)
+ delete mode 100644 pkgs/development/libraries/fontconfig-ultimate/default.nix
 
-diff --git a/nixos/modules/config/fonts/fontconfig-ultimate.nix b/nixos/modules/config/fonts/fontconfig-ultimate.nix
+diff --git a/pkgs/development/libraries/fontconfig-ultimate/default.nix b/pkgs/development/libraries/fontconfig-ultimate/default.nix
 deleted file mode 100644
-index 84d90899dfff..000000000000
---- a/nixos/modules/config/fonts/fontconfig-ultimate.nix
+index b95d6dd559d4..000000000000
+--- a/pkgs/development/libraries/fontconfig-ultimate/default.nix
 +++ /dev/null
-@@ -1,86 +0,0 @@
--{ config, pkgs, lib, ... }:
+@@ -1,49 +0,0 @@
+-{ stdenv, fetchFromGitHub }:
 -
--with lib;
+-let version = "2016-04-23"; in
+-stdenv.mkDerivation {
+-  pname = "fontconfig-ultimate";
+-  inherit version;
 -
--let cfg = config.fonts.fontconfig.ultimate;
--
--    latestVersion  = pkgs.fontconfig.configVersion;
--
--    # The configuration to be included in /etc/font/
--    confPkg = pkgs.runCommand "font-ultimate-conf" { preferLocalBuild = true; } ''
--      support_folder=$out/etc/fonts/conf.d
--      latest_folder=$out/etc/fonts/${latestVersion}/conf.d
--
--      mkdir -p $support_folder
--      mkdir -p $latest_folder
--
--      # fontconfig ultimate substitutions
--      ${optionalString (cfg.substitutions != "none") ''
--      ln -s ${pkgs.fontconfig-ultimate}/etc/fonts/presets/${cfg.substitutions}/*.conf \
--            $support_folder
--      ln -s ${pkgs.fontconfig-ultimate}/etc/fonts/presets/${cfg.substitutions}/*.conf \
--            $latest_folder
--      ''}
--
--      # fontconfig ultimate various configuration files
--      ln -s ${pkgs.fontconfig-ultimate}/etc/fonts/conf.d/*.conf \
--            $support_folder
--      ln -s ${pkgs.fontconfig-ultimate}/etc/fonts/conf.d/*.conf \
--            $latest_folder
--    '';
--
--in
--{
--
--  options = {
--
--    fonts = {
--
--      fontconfig = {
--
--        ultimate = {
--          enable = mkOption {
--            type = types.bool;
--            default = false;
--            description = ''
--              Enable fontconfig-ultimate settings (formerly known as
--              Infinality). Besides the customizable settings in this NixOS
--              module, fontconfig-ultimate also provides many font-specific
--              rendering tweaks.
--            '';
--          };
--
--          substitutions = mkOption {
--            type = types.enum ["free" "combi" "ms" "none"];
--            default = "free";
--            description = ''
--              Font substitutions to replace common Type 1 fonts with nicer
--              TrueType fonts. <literal>free</literal> uses free fonts,
--              <literal>ms</literal> uses Microsoft fonts,
--              <literal>combi</literal> uses a combination, and
--              <literal>none</literal> disables the substitutions.
--            '';
--          };
--
--          preset = mkOption {
--            type = types.enum ["ultimate1" "ultimate2" "ultimate3" "ultimate4" "ultimate5" "osx" "windowsxp"];
--            default = "ultimate3";
--            description = ''
--              FreeType rendering settings preset. Any of the presets may be
--              customized by setting environment variables.
--            '';
--          };
--        };
--      };
--    };
--
+-  src = fetchFromGitHub {
+-    sha256 = "1rd2n60l8bamx84q3l91pd9a0wz9h7p6ajvx1dw22qn8rah4h498";
+-    rev = version;
+-    repo = "fontconfig-ultimate";
+-    owner = "bohoomil";
 -  };
 -
--  config = mkIf (config.fonts.fontconfig.enable && cfg.enable) {
+-  installPhase = ''
+-    mkdir -p $out/etc/fonts/conf.d
+-    cp conf.d.infinality/*.conf $out/etc/fonts/conf.d
 -
--    fonts.fontconfig.confPackages = [ confPkg ];
--    environment.variables.INFINALITY_FT = cfg.preset;
+-    # Base rendering settings will be determined by NixOS module
+-    rm $out/etc/fonts/conf.d/10-base-rendering.conf
 -
+-    # Options controlled by NixOS module
+-    rm $out/etc/fonts/conf.d/35-repl-custom.conf
+-    rm $out/etc/fonts/conf.d/38-repl-*.conf
+-    rm $out/etc/fonts/conf.d/82-*.conf
+-    rm $out/etc/fonts/conf.d/83-*.conf
+-
+-    # Inclusion of local and user configs handled by global configuration
+-    rm $out/etc/fonts/conf.d/29-local.conf
+-    rm $out/etc/fonts/conf.d/28-user.conf
+-
+-    cp fontconfig_patches/fonts-settings/*.conf $out/etc/fonts/conf.d
+-
+-    # fix font priority issue https://github.com/bohoomil/fontconfig-ultimate/issues/173
+-    mv $out/etc/fonts/conf.d/{43,60}-wqy-zenhei-sharp.conf
+-
+-    mkdir -p $out/etc/fonts/presets/{combi,free,ms}
+-    cp fontconfig_patches/combi/*.conf $out/etc/fonts/presets/combi
+-    cp fontconfig_patches/free/*.conf $out/etc/fonts/presets/free
+-    cp fontconfig_patches/ms/*.conf $out/etc/fonts/presets/ms
+-  '';
+-
+-  meta = with stdenv.lib; {
+-    description = "Font configuration files, patches, scripts and source packages (Infinality & friends)";
+-    homepage = https://github.com/bohoomil/fontconfig-ultimate;
+-    license = licenses.mit;
+-    platforms = platforms.all;
 -  };
--
 -}
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 2ad6188cc259..f7c66166c5c5 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -2,7 +2,6 @@
-   ./config/debug-info.nix
-   ./config/fonts/fontconfig.nix
-   ./config/fonts/fontconfig-penultimate.nix
--  ./config/fonts/fontconfig-ultimate.nix
-   ./config/fonts/fontdir.nix
-   ./config/fonts/fonts.nix
-   ./config/fonts/ghostscript.nix
-diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
-index 6c6a5915426b..7d8cf55b827a 100644
---- a/nixos/modules/rename.nix
-+++ b/nixos/modules/rename.nix
-@@ -292,5 +292,14 @@ with lib;
-        (opt: mkRemovedOptionModule [ "services" "prometheus" "${opt}" ] ''
-          The prometheus exporters are now configured using `services.prometheus.exporters'.
-          See the 18.03 release notes for more information.
-+       '' ))
-+
-+    ++ (forEach [ "enable" "substitutions" "preset" ]
-+       (opt: mkRemovedOptionModule [ "fonts" "fontconfig" "ultimate" "${opt}" ] ''
-+         The fonts.fontconfig.ultimate module and configuration is obsolete.
-+         The repository has since been archived and activity has ceased.
-+         https://github.com/bohoomil/fontconfig-ultimate/issues/171.
-+         No action should be needed for font configuration, as the fonts.fontconfig
-+         module is already used by default.
-        '' ));
- }
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 641e7459e0c3..262304cdbf0c 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -106,6 +106,11 @@ mapAliases ({
+   firefoxWrapper = firefox;           # 2015-09
+   flameGraph = flamegraph; # added 2018-04-25
+   font-awesome-ttf = font-awesome; # 2018-02-25
++  # 2019-10-31
++  fontconfig-ultimate = throw ''
++    fontconfig-ultimate has been removed. The repository has been archived upstream and activity has ceased for several years.
++    https://github.com/bohoomil/fontconfig-ultimate/issues/171.
++  '';
+   font-droid = throw "font-droid has been deprecated by noto-fonts"; # 2019-04-12
+   foomatic_filters = foomatic-filters;  # 2016-08
+   fuse_exfat = exfat;                   # 2015-09-11
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e56298b2ebde..55b5c9004232 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11028,8 +11028,6 @@ in
+ 
+   fontconfig-penultimate = callPackage ../data/fonts/fontconfig-penultimate {};
+ 
+-  fontconfig-ultimate = callPackage ../development/libraries/fontconfig-ultimate {};
+-
+   folly = callPackage ../development/libraries/folly { };
+ 
+   folks = callPackage ../development/libraries/folks { };
