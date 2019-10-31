@@ -1,15 +1,60 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python packages set: major updates
-Date: Thu, 31 Oct 2019 16:23:32 +0000
-Message-ID: <71893.c548456280@nixpkgs.nixlore.dev>
-In-Reply-To: <71893@nixpkgs.nixlore.dev>
-References: <71893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iosevka: 2.3.0 -> 2.3.2
+Date: Thu, 31 Oct 2019 17:18:09 +0000
+Message-ID: <72049.r310049930@nixpkgs.nixlore.dev>
+In-Reply-To: <72049@nixpkgs.nixlore.dev>
+References: <72049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71893#issuecomment-548456280
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72049#pullrequestreview-310049930
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flokli a best effort is made, but I am not going to check 400+ updates.
+Approved.
+
+Result of `nix-review pr 72049` [1](https://github.com/Mic92/nix-review)
+
+  5 package are marked as broken and were skipped:
+- casperjs
+  - facette
+  - meguca
+  - sage
+  - sageWithDoc
+
+  1 package failed to build:
+- image_optim
+
+  26 package were build:
+- antora
+  - create-cycle-app
+  - emojione
+  - fast-cli
+  - gtop
+  - hueadm
+  - iosevka
+  - joplin
+  - lessc
+  - lumo
+  - parity-ui
+  - python37Packages.jupyterhub
+  - python37Packages.jupyterhub-ldapauthenticator
+  - python37Packages.oauthenticator
+  - python38Packages.jupyterhub
+  - python38Packages.jupyterhub-ldapauthenticator
+  - python38Packages.oauthenticator
+  - rambox-pro
+  - shout
+  - slack
+  - slack-dark
+  - sloc
+  - styx
+  - thelounge
+  - twemoji-color-font
+  - wasm-text-gen
+
+---
+The `image_optim` failure is unrelated to this, just a proxy blocking access to `pngout` source archive during my review.
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
