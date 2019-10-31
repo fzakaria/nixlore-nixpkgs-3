@@ -1,36 +1,37 @@
-From: "Ivan Kozik" <ivan@ludios.org>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium: do not load .so files from current working directory
-Date: Thu, 31 Oct 2019 01:38:57 +0000
-Message-ID: <72343.patch.b4f5dc2fb876@nixpkgs.nixlore.dev>
-In-Reply-To: <72343@nixpkgs.nixlore.dev>
-References: <72343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [19.09] chromium: do not load .so files from current working directory
+Date: Thu, 31 Oct 2019 01:40:26 +0000
+Message-ID: <72344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72343/commits/b4f5dc2fb8763b959d2b3452be192d24a52ba1b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72344
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #67234.
----
- pkgs/applications/networking/browsers/chromium/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
-index 8a3ae2a06a74..8329bf3ef550 100644
---- a/pkgs/applications/networking/browsers/chromium/default.nix
-+++ b/pkgs/applications/networking/browsers/chromium/default.nix
-@@ -156,7 +156,11 @@ in stdenv.mkDerivation {
-       export CHROME_DEVEL_SANDBOX="$sandbox/bin/${sandboxExecutableName}"
-     fi
- 
--    export LD_LIBRARY_PATH="\$LD_LIBRARY_PATH:${libPath}"
-+  '' + lib.optionalString (libPath != "") ''
-+    # To avoid loading .so files from cwd, LD_LIBRARY_PATH here must not
-+    # contain an empty section before or after a colon.
-+    export LD_LIBRARY_PATH="\$LD_LIBRARY_PATH\''${LD_LIBRARY_PATH:+:}${libPath}"
-+  '' + ''
- 
-     # libredirect causes chromium to deadlock on startup
-     export LD_PRELOAD="\$(echo -n "\$LD_PRELOAD" | tr ':' '\n' | grep -v /lib/libredirect\\\\.so$ | tr '\n' ':')"
+Backport #72343 to 19.09.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @bendlas
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72344
+base-commit: b2f7db8c4012963b7a2cbfbd856827cb0efd8cfb
