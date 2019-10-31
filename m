@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svaba: init at 1.1.0
-Date: Thu, 31 Oct 2019 22:20:12 +0000
-Message-ID: <72326.c548591892@nixpkgs.nixlore.dev>
-In-Reply-To: <72326@nixpkgs.nixlore.dev>
-References: <72326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jhead: add patches for CVE-2019-1010301, CVE-2019-1010302
+Date: Thu, 31 Oct 2019 22:24:29 +0000
+Message-ID: <72387.c548593182@nixpkgs.nixlore.dev>
+In-Reply-To: <72387@nixpkgs.nixlore.dev>
+References: <72387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72326#issuecomment-548591892
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72387#issuecomment-548593182
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/explicit-runhook-in-derivation/4614/10
+Thank you @risicle, feel free to open against the release branch and assign it to me.
