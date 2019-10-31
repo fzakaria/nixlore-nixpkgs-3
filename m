@@ -1,39 +1,48 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jhead: add patches for CVE-2019-1010301, CVE-2019-1010302
-Date: Thu, 31 Oct 2019 21:30:26 +0000
-Message-ID: <72387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jhead: add patches for CVE-2019-1010301, CVE-2019-1010302
+Date: Thu, 31 Oct 2019 21:30:27 +0000
+Message-ID: <72387.patch.7dacaa056c4a@nixpkgs.nixlore.dev>
+In-Reply-To: <72387@nixpkgs.nixlore.dev>
+References: <72387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72387/commits/7dacaa056c4a1054759ae813eb9f91b0633601de
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-https://nvd.nist.gov/vuln/detail/CVE-2019-1010301
-https://nvd.nist.gov/vuln/detail/CVE-2019-1010302
-
-Most of the discussion/fixing of this issue has happened here https://bugzilla.redhat.com/show_bug.cgi?id=1679952 with little help from upstream.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72387
-base-commit: 17574594e2634de65d1aa20887f4f66b92a41d2c
+ pkgs/tools/graphics/jhead/default.nix | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/graphics/jhead/default.nix b/pkgs/tools/graphics/jhead/default.nix
+index a2592d5522b9..13df4ede8ecf 100644
+--- a/pkgs/tools/graphics/jhead/default.nix
++++ b/pkgs/tools/graphics/jhead/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, libjpeg }:
++{ stdenv, fetchurl, fetchpatch, libjpeg }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "jhead";
+@@ -9,6 +9,19 @@ stdenv.mkDerivation rec {
+     sha256 = "1hn0yqcicq3qa20h1g313l1a671r8mccpb9gz0w1056r500lw6c2";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2019-1010301.patch";
++      url = "https://sources.debian.org/data/main/j/jhead/1:3.03-3/debian/patches/36_CVE-2019-1010301";
++      sha256 = "1vvrg50z5y7sjhfi973wh1q1v79sqp7hk5d4z0dlnx3fqgkjrx7q";
++    })
++    (fetchpatch {
++      name = "CVE-2019-1010302.patch";
++      url = "https://sources.debian.org/data/main/j/jhead/1:3.03-3/debian/patches/37_CVE-2019-1010302";
++      sha256 = "1h11mpsi7hpwbi8kpnkjwn6zpqf88f132h0rsg8sggcs3vva2x8y";
++    })
++  ];
++
+   buildInputs = [ libjpeg ];
+ 
+   patchPhase = ''
