@@ -1,15 +1,15 @@
-From: "chessai" <chessai@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forge: init at 1.0.4
-Date: Thu, 31 Oct 2019 11:33:46 +0000
-Message-ID: <71486.c548328230@nixpkgs.nixlore.dev>
-In-Reply-To: <71486@nixpkgs.nixlore.dev>
-References: <71486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/gnome3: add sound-theme-freedesktop
+Date: Thu, 31 Oct 2019 11:47:49 +0000
+Message-ID: <71416.c548333346@nixpkgs.nixlore.dev>
+In-Reply-To: <71416@nixpkgs.nixlore.dev>
+References: <71416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71486#issuecomment-548328230
-X-GitHub-Login: chessai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71416#issuecomment-548333346
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks @c0bw3b!
+Hmm, I don't know how to have sound in qemu...
