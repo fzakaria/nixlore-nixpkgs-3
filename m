@@ -1,46 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.tensorflow build is broken on master
-Date: Thu, 31 Oct 2019 00:57:10 +0000
-Message-ID: <71578.c548172860@nixpkgs.nixlore.dev>
-In-Reply-To: <71578@nixpkgs.nixlore.dev>
-References: <71578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake-format: init at 0.6.0
+Date: Thu, 31 Oct 2019 07:06:10 +0000
+Message-ID: <72010.rc340984464@nixpkgs.nixlore.dev>
+In-Reply-To: <72010.patch.fbb03606c2f1@nixpkgs.nixlore.dev>
+References: <72010@nixpkgs.nixlore.dev> <72010.patch.fbb03606c2f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71578#issuecomment-548172860
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72010#discussion_r340984464
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To throw a bone to those who are struggling:
+> diff --git a/pkgs/development/tools/cmake-format/default.nix b/pkgs/development/tools/cmake-format/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +, flake8
+> +, jinja2
+> +, pylint
+> +, pyyaml
+> +}:
+> +
+> +buildPythonApplication rec {
+> +  pname = "cmake_format";
 
-shell.nix
-```
-let
-  oldBazelPkgs = import (builtins.fetchTarball {
-    name = "bazel-0.29-nixpkgs";
-    url = https://github.com/nixos/nixpkgs/archive/b8ab4451b53e3f8282ff3cbd8dde763e8b5e1d28.tar.gz;
-    # Hash obtained using `nix-prefetch-url --unpack <url>`
-    sha256 = "0cw3ff9n0zfc1k11sp8cm12g6b7x90yl23llhp8b78017x8lq71p";
-  }) {};
-  bazelOverlay = self: super: {
-    inherit (oldBazelPkgs) bazel bazel-buildtools bazel-deps bazel-remote bazel-watcher;
-  };
-  pkgs = import <nixpkgs> { overlays = [ bazelOverlay ];};
-....
-# rest of shell script
-```
-global overlay: (E.g ~/.config/nixpkgs/overlays/bazel.nix)
-```
-let
-  oldBazelPkgs = import (builtins.fetchTarball {
-    name = "bazel-0.29-nixpkgs";
-    url = https://github.com/nixos/nixpkgs/archive/b8ab4451b53e3f8282ff3cbd8dde763e8b5e1d28.tar.gz;
-    # Hash obtained using `nix-prefetch-url --unpack <url>`
-    sha256 = "0cw3ff9n0zfc1k11sp8cm12g6b7x90yl23llhp8b78017x8lq71p";
-  }) {};
-in self: super: {
-  inherit (oldBazelPkgs) bazel bazel-buildtools bazel-deps bazel-remote bazel-watcher;
-}
-```
-this will cause a rebuild of tensorflow and all dependent packages, but you will have tensorflow again.
+I see upstream use two naming formats, `cmake_format` and `cmake-format`. I think for Nix, the most important thing is that the attrname and pkgname should match (currently they don't).
