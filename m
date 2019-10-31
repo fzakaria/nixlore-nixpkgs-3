@@ -1,19 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ShaRose" <ShaRose@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python packages set: major updates
-Date: Thu, 31 Oct 2019 15:41:36 +0000
-Message-ID: <71893.c548436975@nixpkgs.nixlore.dev>
-In-Reply-To: <71893@nixpkgs.nixlore.dev>
-References: <71893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dnsdist: Add CAP_NET_BIND_SERVICE to AmbientCapabilities
+Date: Thu, 31 Oct 2019 16:02:31 +0000
+Message-ID: <71576.c548447127@nixpkgs.nixlore.dev>
+In-Reply-To: <71576@nixpkgs.nixlore.dev>
+References: <71576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71893#issuecomment-548436975
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71576#issuecomment-548447127
+X-GitHub-Login: ShaRose
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh can we check if the bumped packages build after bumping?
-
-At least aeb63f40dd11157dc41f1f773abafe6f2666ac16 seems to reliably break the `bpython` build for me - I have a strong feeling we should at least check direct package breakages, and ping maintainers.
-
-Adressed in https://github.com/NixOS/nixpkgs/pull/72371.
+Well, at least I'm learning more about git while trying to get this in. (Also to make sure to prefix commit messages).
