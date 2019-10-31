@@ -1,108 +1,40 @@
 From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Revert "pythonPackages.ipython: remove python2 frozen package"
-Date: Thu, 31 Oct 2019 10:18:47 +0000
-Message-ID: <72357.patch.f727b6e42ffa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Revert "python: notebook: 5.7.8 -> 6.0.1"
+Date: Thu, 31 Oct 2019 10:18:48 +0000
+Message-ID: <72357.patch.039cb119e071@nixpkgs.nixlore.dev>
 In-Reply-To: <72357@nixpkgs.nixlore.dev>
 References: <72357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72357/commits/f727b6e42ffa9efc92c7f1bb97374355ea71aa68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72357/commits/039cb119e0716b726dd5f39608be0ac13ccedf21
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 0ccf10b955910dd511208720f3bbf49a2ffe9fbb.
+This reverts commit ad53cf0a829dee15a6a01568b7af3b63e08717b2.
 
-I think it was premature to drop the support a couple of weeks before
-the official deadline. At least sage still depends on it.
+I think this commit must have been by mistake. It updates the version of
+notebook that was supposed to pin to an old, py2 compatible version.
 ---
- pkgs/development/python-modules/ipython/5.nix | 62 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  5 +-
- 2 files changed, 66 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/python-modules/ipython/5.nix
+ pkgs/development/python-modules/notebook/2.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ipython/5.nix b/pkgs/development/python-modules/ipython/5.nix
-new file mode 100644
-index 000000000000..15e7d00bcece
---- /dev/null
-+++ b/pkgs/development/python-modules/ipython/5.nix
-@@ -0,0 +1,62 @@
-+{ lib
-+, stdenv
-+, buildPythonPackage
-+, fetchPypi
-+# Build dependencies
-+, glibcLocales
-+# Test dependencies
-+, nose
-+, pygments
-+, testpath
-+, isPy27
-+, mock
-+# Runtime dependencies
-+, backports_shutil_get_terminal_size
-+, decorator
-+, pathlib2
-+, pickleshare
-+, requests
-+, simplegeneric
-+, traitlets
-+, prompt_toolkit
-+, pexpect
-+, appnope
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "ipython";
-+  version = "5.8.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "4bac649857611baaaf76bc82c173aa542f7486446c335fe1a6c05d0d491c8906";
-+  };
-+
-+  prePatch = stdenv.lib.optionalString stdenv.isDarwin ''
-+    substituteInPlace setup.py --replace "'gnureadline'" " "
-+  '';
-+
-+  buildInputs = [ glibcLocales ];
-+
-+  checkInputs = [ nose pygments testpath ] ++ lib.optional isPy27 mock;
-+
-+  propagatedBuildInputs = [
-+    backports_shutil_get_terminal_size decorator pickleshare prompt_toolkit
-+    simplegeneric traitlets requests pathlib2 pexpect
-+  ] ++ lib.optionals stdenv.isDarwin [ appnope ];
-+
-+  LC_ALL="en_US.UTF-8";
-+
-+  doCheck = false; # Circular dependency with ipykernel
-+
-+  checkPhase = ''
-+    nosetests
-+  '';
-+
-+  meta = {
-+    description = "IPython: Productive Interactive Computing";
-+    homepage = http://ipython.org/;
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ bjornfor orivej lnl7 ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 50cbc4a8e913..c523a38c2171 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3535,7 +3535,10 @@ in {
+diff --git a/pkgs/development/python-modules/notebook/2.nix b/pkgs/development/python-modules/notebook/2.nix
+index 8a49f761ced2..d081a5a92fbe 100644
+--- a/pkgs/development/python-modules/notebook/2.nix
++++ b/pkgs/development/python-modules/notebook/2.nix
+@@ -25,11 +25,11 @@
  
-   ipyparallel = callPackage ../development/python-modules/ipyparallel { };
+ buildPythonPackage rec {
+   pname = "notebook";
+-  version = "6.0.1";
++  version = "5.7.8";
  
--  ipython = callPackage ../development/python-modules/ipython { };
-+  ipython = if pythonOlder "3.5" then
-+      callPackage ../development/python-modules/ipython/5.nix { }
-+    else
-+      callPackage ../development/python-modules/ipython { };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "660976fe4fe45c7aa55e04bf4bccb9f9566749ff637e9020af3422f9921f9a5d";
++    sha256 = "573e0ae650c5d76b18b6e564ba6d21bf321d00847de1d215b418acb64f056eb8";
+   };
  
-   ipython_genutils = callPackage ../development/python-modules/ipython_genutils { };
- 
+   LC_ALL = "en_US.utf8";
