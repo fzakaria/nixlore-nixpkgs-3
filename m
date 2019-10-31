@@ -1,39 +1,37 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flow: 0.110.0 -> 0.111.0
-Date: Wed, 30 Oct 2019 23:58:10 +0000
-Message-ID: <72336.patch.5f8269701f98@nixpkgs.nixlore.dev>
-In-Reply-To: <72336@nixpkgs.nixlore.dev>
-References: <72336@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uhd: fix outdated python module (Mako)
+Date: Thu, 31 Oct 2019 00:00:11 +0000
+Message-ID: <72337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72336/commits/5f8269701f98f7b8193684edb2ed9bb153b188c0
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72337
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/facebook/flow/releases/tag/v0.111.0
----
- pkgs/development/tools/analysis/flow/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+The UHD build is currently broken.
+`pyramid_mako` does not work anymore with python-2.7. According to `http://files.ettus.com/manual/page_build_guide.html` the module python.Mako is required. Replacing it in the input seems to make it work again.
 
-diff --git a/pkgs/development/tools/analysis/flow/default.nix b/pkgs/development/tools/analysis/flow/default.nix
-index f3dd54ac1217..b309f559f366 100644
---- a/pkgs/development/tools/analysis/flow/default.nix
-+++ b/pkgs/development/tools/analysis/flow/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "flow";
--  version = "0.110.0";
-+  version = "0.111.0";
- 
-   src = fetchFromGitHub {
-     owner  = "facebook";
-     repo   = "flow";
-     rev    = "refs/tags/v${version}";
--    sha256 = "0w0z4pgwwvi12kvfg5xdjc83qw030a0c58cgr5rz3xzw2pgbdfm2";
-+    sha256 = "17w26b17n81kc1igmr6dgm6y2aa1ng0cbhbhwwz3iwsf0dm6db1l";
-   };
- 
-   installPhase = ''
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @fpletz @tomberek @bjornfor
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72337
+base-commit: 6ceb1924ff7c643f75f03c59d49aa7a75ca811cc
