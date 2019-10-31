@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electrum.ltc: 3.1.3.1 -> 3.3.8.1
-Date: Thu, 31 Oct 2019 09:28:24 +0000
-Message-ID: <68555.c548283156@nixpkgs.nixlore.dev>
-In-Reply-To: <68555@nixpkgs.nixlore.dev>
-References: <68555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice-fresh: 6.3.0.4 -> 6.3.2.1
+Date: Thu, 31 Oct 2019 11:43:37 +0000
+Message-ID: <68414.c548331677@nixpkgs.nixlore.dev>
+In-Reply-To: <68414@nixpkgs.nixlore.dev>
+References: <68414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68555#issuecomment-548283156
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68414#issuecomment-548331677
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cold not make it work for some reason, I will take a look over the weekend.
+Also tried to build the -kde variant but it crashes when I do _File->Open..._: https://gist.github.com/mmilata/c2cd91600b6b415349da7ba85cf6b952
