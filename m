@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "mogorman" <mogorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] enlightenment.efl: 1.22.5 -> 1.23.1
-Date: Thu, 31 Oct 2019 14:01:53 +0000
-Message-ID: <72027.merged.1572530513@nixpkgs.nixlore.dev>
-In-Reply-To: <72027@nixpkgs.nixlore.dev>
-References: <72027@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild switch causes my gnome wayland session to restart
+Date: Thu, 31 Oct 2019 14:14:38 +0000
+Message-ID: <71818.c548395557@nixpkgs.nixlore.dev>
+In-Reply-To: <71818@nixpkgs.nixlore.dev>
+References: <71818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72027
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71818#issuecomment-548395557
+X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e37a766086e2b1a2a908e57553d027cb828488d.
+i dont believe the issue has been resolved. it hasnt happened to me again,but im fairly sure the next time i upgrade and there is something that will call wayland/gnome to restart it will.
