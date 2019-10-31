@@ -1,15 +1,15 @@
-From: "chessai" <chessai@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libck: init at 0.7.0
-Date: Thu, 31 Oct 2019 12:43:27 +0000
-Message-ID: <72144.c548355207@nixpkgs.nixlore.dev>
-In-Reply-To: <72144@nixpkgs.nixlore.dev>
-References: <72144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jormungandr: 0.7.0-rc2 -> 0.7.0-rc3
+Date: Thu, 31 Oct 2019 12:44:22 +0000
+Message-ID: <72360.merged.1572525862@nixpkgs.nixlore.dev>
+In-Reply-To: <72360@nixpkgs.nixlore.dev>
+References: <72360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72144#issuecomment-548355207
-X-GitHub-Login: chessai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72360
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mmahut thanks!
+Merged into master as c90cae257b0e5b69cd9156cba398d7dd6a52d32f.
