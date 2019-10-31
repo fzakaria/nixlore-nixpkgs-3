@@ -1,116 +1,128 @@
 From: "John Ericson" <git@JohnEricson.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/15] lld 8: Backport commit to fix library lookup
-Date: Thu, 31 Oct 2019 13:31:25 +0000
-Message-ID: <72366.patch.b32d69de7dad@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/15] clang 8: Allow both ld.lld and lld-link to be used for windows builds
+Date: Thu, 31 Oct 2019 13:31:26 +0000
+Message-ID: <72366.patch.d9f72c0305f3@nixpkgs.nixlore.dev>
 In-Reply-To: <72366@nixpkgs.nixlore.dev>
 References: <72366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72366/commits/b32d69de7dad3839a12c421faccd03501a1599c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72366/commits/d9f72c0305f38e13b413ccadec8ec8a82e283467
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should look for MSVC- and GNU-style names/exensions.
 ---
- .../llvm/8/lld-mingw-search-harder.patch      | 76 +++++++++++++++++++
- .../compilers/llvm/8/lld/default.nix          |  2 +
- 2 files changed, 78 insertions(+)
- create mode 100644 pkgs/development/compilers/llvm/8/lld-mingw-search-harder.patch
+ .../compilers/llvm/8/clang/default.nix        |  2 +
+ .../compilers/llvm/8/clang/msvc-lld.patch     | 89 +++++++++++++++++++
+ 2 files changed, 91 insertions(+)
+ create mode 100644 pkgs/development/compilers/llvm/8/clang/msvc-lld.patch
 
-diff --git a/pkgs/development/compilers/llvm/8/lld-mingw-search-harder.patch b/pkgs/development/compilers/llvm/8/lld-mingw-search-harder.patch
-new file mode 100644
-index 000000000000..de1e5ffadb93
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/8/lld-mingw-search-harder.patch
-@@ -0,0 +1,76 @@
-+commit 447022647c36a64e710165a41a19443b10f74327
-+Author: Martin Storsjo <martin@martin.st>
-+Date:   Thu Oct 10 08:52:39 2019 +0000
-+
-+    [LLD] [MinGW] Look for other library patterns with -l
-+    
-+    GNU ld looks for a number of other patterns than just lib<name>.dll.a
-+    and lib<name>.a.
-+    
-+    GNU ld does support linking directly against a DLL without using an
-+    import library. If that's the only match for a -l argument, point out
-+    that the user needs to use an import library, instead of leaving the
-+    user with a puzzling message about the -l argument not being found
-+    at all.
-+    
-+    Also convert an existing case of fatal() into error().
-+    
-+    Differential Revision: https://reviews.llvm.org/D68689
-+    
-+    git-svn-id: https://llvm.org/svn/llvm-project/lld/trunk@374292 91177308-0d34-0410-b5e6-96231b3b80d8
-+    
-+    (cherry-pick of 5cd168d52a1de34c2a08ba8b58d1e6002e72885b)
-+
-+diff --git a/MinGW/Driver.cpp b/MinGW/Driver.cpp
-+index 2b2af1839..866ef2084 100644
-+--- a/MinGW/Driver.cpp
-++++ b/MinGW/Driver.cpp
-+@@ -115,11 +115,26 @@ searchLibrary(StringRef Name, ArrayRef<StringRef> SearchPaths, bool BStatic) {
-+   }
-+ 
-+   for (StringRef Dir : SearchPaths) {
-+-    if (!BStatic)
-++    if (!BStatic) {
-+       if (Optional<std::string> S = findFile(Dir, "lib" + Name + ".dll.a"))
-+         return *S;
-++      if (Optional<std::string> S = findFile(Dir, Name + ".dll.a"))
-++        return *S;
-++    }
-+     if (Optional<std::string> S = findFile(Dir, "lib" + Name + ".a"))
-+       return *S;
-++    if (!BStatic) {
-++      if (Optional<std::string> S = findFile(Dir, Name + ".lib"))
-++        return *S;
-++      if (Optional<std::string> S = findFile(Dir, "lib" + Name + ".dll")) {
-++        fatal("lld doesn't support linking directly against " + *S +
-++              ", use an import library");
-++      }
-++      if (Optional<std::string> S = findFile(Dir, Name + ".dll")) {
-++        fatal("lld doesn't support linking directly against " + *S +
-++              ", use an import library");
-++      }
-++    }
-+   }
-+   fatal("unable to find library -l" + Name);
-+ }
-+diff --git a/test/MinGW/lib.test b/test/MinGW/lib.test
-+index 56104d6d9..7342aa3a1 100644
-+--- a/test/MinGW/lib.test
-++++ b/test/MinGW/lib.test
-+@@ -19,3 +19,16 @@ RUN: echo > %t/lib/libbar.a
-+ RUN: ld.lld -### -m i386pep -Bstatic -lfoo -Bdynamic -lbar -L%t/lib | FileCheck -check-prefix=LIB5 %s
-+ LIB5:      libfoo.a
-+ LIB5-SAME: libbar.dll.a
-++
-++RUN: echo > %t/lib/noprefix.dll.a
-++RUN: echo > %t/lib/msvcstyle.lib
-++RUN: ld.lld -### -m i386pep -L%t/lib -lnoprefix -lmsvcstyle | FileCheck -check-prefix=OTHERSTYLES %s
-++OTHERSTYLES: noprefix.dll.a
-++OTHERSTYLES-SAME: msvcstyle.lib
-++
-++RUN: echo > %t/lib/libnoimplib.dll
-++RUN: echo > %t/lib/noprefix_noimplib.dll
-++RUN: not ld.lld -### -m i386pep -L%t/lib -lnoimplib 2>&1 | FileCheck -check-prefix=UNSUPPORTED-DLL1 %s
-++RUN: not ld.lld -### -m i386pep -L%t/lib -lnoprefix_noimplib 2>&1 | FileCheck -check-prefix=UNSUPPORTED-DLL2 %s
-++UNSUPPORTED-DLL1: lld doesn't support linking directly against {{.*}}libnoimplib.dll, use an import library
-++UNSUPPORTED-DLL2: lld doesn't support linking directly against {{.*}}noprefix_noimplib.dll, use an import library
-diff --git a/pkgs/development/compilers/llvm/8/lld/default.nix b/pkgs/development/compilers/llvm/8/lld/default.nix
-index cb5ef45dcd7a..f4dec6f91831 100644
---- a/pkgs/development/compilers/llvm/8/lld/default.nix
-+++ b/pkgs/development/compilers/llvm/8/lld/default.nix
-@@ -13,6 +13,8 @@ stdenv.mkDerivation {
-   src = fetch "lld" "121xhxrlvwy3k5nf6p1wv31whxlb635ssfkci8z93mwv4ja1xflz";
+diff --git a/pkgs/development/compilers/llvm/8/clang/default.nix b/pkgs/development/compilers/llvm/8/clang/default.nix
+index 8f44ffc0615d..11c65bfbeabd 100644
+--- a/pkgs/development/compilers/llvm/8/clang/default.nix
++++ b/pkgs/development/compilers/llvm/8/clang/default.nix
+@@ -53,6 +53,8 @@ let
+       ./compiler-rt-baremetal.patch
+       # make clang -xhip use $PATH to find executables
+       ./HIP-use-PATH-8.patch
++      # https://reviews.llvm.org/D69769
++      ./msvc-lld.patch
+     ];
  
-   patches = [
-+    # https://reviews.llvm.org/D68689 backport
-+    ./lld-mingw-search-harder.patch
-     # https://reviews.llvm.org/D69768
-     ./lld-mingw-multiple.patch
-   ];
+     postPatch = ''
+diff --git a/pkgs/development/compilers/llvm/8/clang/msvc-lld.patch b/pkgs/development/compilers/llvm/8/clang/msvc-lld.patch
+new file mode 100644
+index 000000000000..e1651d515dec
+--- /dev/null
++++ b/pkgs/development/compilers/llvm/8/clang/msvc-lld.patch
+@@ -0,0 +1,89 @@
++commit 418f133acf9724564ddc30f9ac79c04648e3eb20
++Author: John Ericson <git@JohnEricson.me>
++Date:   Sun Nov 3 13:04:53 2019 -0500
++
++    [Clang][Driver] Don't pun -fuse-ld=lld as -fuse-ld=lld-link with msvc
++    
++    Summary:
++    Besides the Mingw toolchain, there is also the CrossWindows toolchain,
++    which means GNU-style cli but genuine windows headers + libraries. LLD's
++    MinGW driver is as good a fit as binutil's ld, but there is no easy way
++    to select it when lld was being rewritten to lld-link.
++    
++    This makes lld always be the GNU-style one, consistent with the non-msvc
++    case. It's a small breaking change for Windows, but the only
++    straightforward way.
++    
++    It may seem silly to worry about the gnu-style flags, but it is useful
++    for mixing software designed with MinGW in mind with "real" windows
++    software that needs a MSVC C++ ABI, C++ threads, etc.
++    
++    Testing in conjunction with https://github.com/NixOS/nixpkgs/pull/72366,
++    which might be the first fully automated way to cross compile to
++    Windows.  I haven't taught Nixpkgs to wrap clang-cl like it wraps clang,
++    so even for some packages that have separate MSVC and MinGW builds
++    systems (e.g. zlib, opensll), I seem to be having better luck with the
++    MinGW-style builds so am going with that.
++    
++    Backport of D69760 for release 8
++    
++    Subscribers: mstorsjo, cfe-commits
++    
++    Tags: #clang
++    
++    Differential Revision: https://reviews.llvm.org/D69769
++
++diff --git a/lib/Driver/Driver.cpp b/lib/Driver/Driver.cpp
++index a784e218f1..8185836c65 100644
++--- a/lib/Driver/Driver.cpp
+++++ b/lib/Driver/Driver.cpp
++@@ -4592,8 +4592,8 @@ const ToolChain &Driver::getToolChain(const ArgList &Args,
++         break;
++       case llvm::Triple::MSVC:
++       case llvm::Triple::UnknownEnvironment:
++-        if (Args.getLastArgValue(options::OPT_fuse_ld_EQ)
++-                .startswith_lower("bfd"))
+++        auto linkerFlavor = Args.getLastArgValue(options::OPT_fuse_ld_EQ);
+++        if (linkerFlavor.startswith_lower("bfd") || linkerFlavor.equals_lower("lld"))
++           TC = llvm::make_unique<toolchains::CrossWindowsToolChain>(
++               *this, Target, Args);
++         else
++diff --git a/lib/Driver/ToolChains/MSVC.cpp b/lib/Driver/ToolChains/MSVC.cpp
++index a164fd68e2..1a0da36d06 100644
++--- a/lib/Driver/ToolChains/MSVC.cpp
+++++ b/lib/Driver/ToolChains/MSVC.cpp
++@@ -475,13 +475,10 @@ void visualstudio::Linker::ConstructJob(Compilation &C, const JobAction &JA,
++ 
++   std::vector<const char *> Environment;
++ 
++-  // We need to special case some linker paths.  In the case of lld, we need to
++-  // translate 'lld' into 'lld-link', and in the case of the regular msvc
+++  // We need to special case some linker paths.  In the case of the regular msvc
++   // linker, we need to use a special search algorithm.
++   llvm::SmallString<128> linkPath;
++   StringRef Linker = Args.getLastArgValue(options::OPT_fuse_ld_EQ, "link");
++-  if (Linker.equals_lower("lld"))
++-    Linker = "lld-link";
++ 
++   if (Linker.equals_lower("link")) {
++     // If we're using the MSVC linker, it's not sufficient to just use link
++diff --git a/test/Driver/fuse-ld.c b/test/Driver/fuse-ld.c
++index b043ce624e..9444a33aa7 100644
++--- a/test/Driver/fuse-ld.c
+++++ b/test/Driver/fuse-ld.c
++@@ -78,8 +78,13 @@
++ // RUN: %clang %s -### -fuse-ld=lld \
++ // RUN:     -target i686-unknown-windows-msvc 2>&1 \
++ // RUN:   | FileCheck %s --check-prefix CHECK-WINDOWS-MSVC-LLD
++-// CHECK-WINDOWS-MSVC-LLD: "{{.*}}lld-link"
++-// CHECK-WINDOWS-MSVC-LLD-SAME: "-out:{{.*}}"
+++// CHECK-WINDOWS-MSVC-LLD: "{{.*}}ld.lld"
+++// CHECK-WINDOWS-MSVC-LLD-SAME: "-o"
+++
+++// RUN: %clang-cl %s -### -fuse-ld=lld \
+++// RUN:   | FileCheck %s --check-prefix CHECK-WINDOWS-MSVC-LLD
+++// CHECK-cl-WINDOWS-MSVC-LLD: "{{.*}}ld.lld"
+++// CHECK-cl-WINDOWS-MSVC-LLD-SAME: "-o"
++ 
++ // RUN: %clang %s -### -fuse-ld=lld-link \
++ // RUN:     -target i686-unknown-windows-msvc 2>&1 \
