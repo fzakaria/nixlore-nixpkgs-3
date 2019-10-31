@@ -1,45 +1,37 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Flask patch reversion causing breakage in development mode
-Date: Thu, 31 Oct 2019 02:28:12 +0000
-Message-ID: <72345.c548190489@nixpkgs.nixlore.dev>
-In-Reply-To: <72345@nixpkgs.nixlore.dev>
-References: <72345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maestral: 0.4.0 -> 0.4.2
+Date: Thu, 31 Oct 2019 02:32:19 +0000
+Message-ID: <72346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72345#issuecomment-548190489
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72346
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It might be reasonable to "just" write the wrapper in python. An extremely cursory skim of 42924 concurs.
+##### Motivation for this change
 
-Anyway. here's a repro to `nix build -f repro.nix`:
-```nix
-let
-  pkgs = import ((import <nixpkgs> {}).fetchFromGitHub {
-    owner = "NixOS";
-    repo = "nixpkgs";
-    rev = "def9d09806849d5a3c02d7a856ee26168541743d"; #master as of oct 31, 2019
-    sha256 = "0x4lj4dc5wg7694i8phaa486a7bjhgfcwl37xp6p47q1qw7ngbkx";
-    }) {};
-  #pkgs = import <nixpkgs>;
+Regular update. Daily driver here.
 
-  inherit (pkgs) runCommand python37Packages writeText;
+###### Things done
 
-  testscript = writeText "test.py" ''
-    from flask import Flask
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-    app = Flask(__name__)
+###### Notify maintainers
 
-    @app.route('/')
-    def index():
-        return 'Hello World'
-    '';
-in
-  runCommand "flask-test" { buildInputs = [ python37Packages.flask ]; } ''
-    FLASK_ENV=development FLASK_APP=${testscript} flask run    
-    #FLASK_APP=${testscript} flask run   
-    exit 1 # always fail, its just a test
-    ''
-```
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72346
+base-commit: def9d09806849d5a3c02d7a856ee26168541743d
