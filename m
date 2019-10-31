@@ -1,243 +1,192 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] treewide: JAVA_HOME may not always be defined
-Date: Thu, 31 Oct 2019 02:33:52 +0000
-Message-ID: <72347.patch.373236ccfffe@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] stdenv: Don't stop `set -u`-ing
+Date: Thu, 31 Oct 2019 02:33:53 +0000
+Message-ID: <72347.patch.9df7efe0c6bf@nixpkgs.nixlore.dev>
 In-Reply-To: <72347@nixpkgs.nixlore.dev>
 References: <72347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72347/commits/373236ccfffe7053b1503a8992ddff7ebae3ed6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72347/commits/9df7efe0c6bf936240d2cc83b57331c1c565ad01
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Before, we very carefully unapplied and reapplied `set -u` so the rest
+of Nixpkgs could continue to not fail on undefined variables. Let's rip
+off the band-aid.
 ---
- .../compilers/adoptopenjdk-bin/jdk-darwin-base.nix            | 2 +-
- .../development/compilers/adoptopenjdk-bin/jdk-linux-base.nix | 2 +-
- pkgs/development/compilers/graalvm/default.nix                | 2 +-
- pkgs/development/compilers/graalvm/enterprise-edition.nix     | 2 +-
- pkgs/development/compilers/openjdk/11.nix                     | 2 +-
- pkgs/development/compilers/openjdk/8.nix                      | 2 +-
- pkgs/development/compilers/openjdk/darwin/11.nix              | 2 +-
- pkgs/development/compilers/openjdk/darwin/8.nix               | 2 +-
- pkgs/development/compilers/openjdk/darwin/default.nix         | 2 +-
- pkgs/development/compilers/openjdk/default.nix                | 2 +-
- pkgs/development/compilers/oraclejdk/jdk-linux-base.nix       | 2 +-
- pkgs/development/compilers/zulu/8.nix                         | 2 +-
- pkgs/development/compilers/zulu/default.nix                   | 2 +-
- pkgs/development/tools/build-managers/apache-ant/1.9.nix      | 4 ++--
- pkgs/development/tools/build-managers/apache-ant/default.nix  | 4 ++--
- 15 files changed, 17 insertions(+), 17 deletions(-)
+ nixos/doc/manual/release-notes/rl-2003.xml |  7 ++++
+ pkgs/stdenv/generic/setup.sh               | 45 ++--------------------
+ 2 files changed, 10 insertions(+), 42 deletions(-)
 
-diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk-darwin-base.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk-darwin-base.nix
-index 03857627952d..3b9cb752b9b8 100644
---- a/pkgs/development/compilers/adoptopenjdk-bin/jdk-darwin-base.nix
-+++ b/pkgs/development/compilers/adoptopenjdk-bin/jdk-darwin-base.nix
-@@ -37,7 +37,7 @@ let cpuName = stdenv.hostPlatform.parsed.cpu.name;
+diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
+index f001a18b1c1f..3e6a5d6d6fa5 100644
+--- a/nixos/doc/manual/release-notes/rl-2003.xml
++++ b/nixos/doc/manual/release-notes/rl-2003.xml
+@@ -125,6 +125,13 @@
+       <link linkend="opt-networking.interfaces">networking.interfaces.&lt;name&gt;.…</link> options.
+     </para>
+    </listitem>
++   <listitem>
++    <para>
++      The stdenv now runs all bash with <literal>set -u</literal>, to catch the use of undefined variables.
++      Before, it itself used <literal>set -u</literal> but was careful to unset it so other packages' code ran as before.
++      Now, all bash code is held to the same high standard, and the rather complex stateful manipulation of the options can be discarded.
++    </para>
++   </listitem>
+   </itemizedlist>
+  </section>
  
-     # Set JAVA_HOME automatically.
-     cat <<EOF >> $out/nix-support/setup-hook
--    if [ -z "\$JAVA_HOME" ]; then export JAVA_HOME=$out; fi
-+    if [ -z "\''${JAVA_HOME-}" ]; then export JAVA_HOME=$out; fi
-     EOF
-   '';
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index 0962a1ec2fc0..c381f6e106ec 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -17,10 +17,6 @@ fi
+ # code). The hooks for <hookName> are the shell function or variable
+ # <hookName>, and the values of the shell array ‘<hookName>Hooks’.
+ runHook() {
+-    local oldOpts="-u"
+-    shopt -qo nounset || oldOpts="+u"
+-    set -u # May be called from elsewhere, so do `set -u`.
+-
+     local hookName="$1"
+     shift
+     local hooksSlice="${hookName%Hook}Hooks[@]"
+@@ -30,10 +26,8 @@ runHook() {
+     # undefined.
+     for hook in "_callImplicitHook 0 $hookName" ${!hooksSlice+"${!hooksSlice}"}; do
+         _eval "$hook" "$@"
+-        set -u # To balance `_eval`
+     done
  
-diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix
-index 509050209fb2..fe38f2b21633 100644
---- a/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix
-+++ b/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix
-@@ -54,7 +54,7 @@ let result = stdenv.mkDerivation rec {
+-    set "$oldOpts"
+     return 0
+ }
  
-     # Set JAVA_HOME automatically.
-     cat <<EOF >> "$out/nix-support/setup-hook"
--    if [ -z "\$JAVA_HOME" ]; then export JAVA_HOME=$out; fi
-+    if [ -z "\''${JAVA_HOME-}" ]; then export JAVA_HOME=$out; fi
-     EOF
-   '';
+@@ -41,10 +35,6 @@ runHook() {
+ # Run all hooks with the specified name, until one succeeds (returns a
+ # zero exit code). If none succeed, return a non-zero exit code.
+ runOneHook() {
+-    local oldOpts="-u"
+-    shopt -qo nounset || oldOpts="+u"
+-    set -u # May be called from elsewhere, so do `set -u`.
+-
+     local hookName="$1"
+     shift
+     local hooksSlice="${hookName%Hook}Hooks[@]"
+@@ -56,10 +46,8 @@ runOneHook() {
+             ret=0
+             break
+         fi
+-        set -u # To balance `_eval`
+     done
  
-diff --git a/pkgs/development/compilers/graalvm/default.nix b/pkgs/development/compilers/graalvm/default.nix
-index 61e3b6c16aee..5108ce185449 100644
---- a/pkgs/development/compilers/graalvm/default.nix
-+++ b/pkgs/development/compilers/graalvm/default.nix
-@@ -270,7 +270,7 @@ in rec {
-       # Set JAVA_HOME automatically.
-       mkdir -p $out/nix-support
-       cat <<EOF > $out/nix-support/setup-hook
--      if [ -z "\$JAVA_HOME" ]; then export JAVA_HOME=$out; fi
-+      if [ -z "\''${JAVA_HOME-}" ]; then export JAVA_HOME=$out; fi
-       EOF
-     '';
-     postFixup = openjdk.postFixup or null;
-diff --git a/pkgs/development/compilers/graalvm/enterprise-edition.nix b/pkgs/development/compilers/graalvm/enterprise-edition.nix
-index 84cb38aa8d11..e180455cb7cd 100644
---- a/pkgs/development/compilers/graalvm/enterprise-edition.nix
-+++ b/pkgs/development/compilers/graalvm/enterprise-edition.nix
-@@ -72,7 +72,7 @@ let
-       # Set JAVA_HOME automatically.
-       mkdir -p $out/nix-support
-       cat <<EOF > $out/nix-support/setup-hook
--      if [ -z "\$JAVA_HOME" ]; then export JAVA_HOME=$out; fi
-+      if [ -z "\''${JAVA_HOME-}" ]; then export JAVA_HOME=$out; fi
-       EOF
-     '';
+-    set "$oldOpts"
+     return "$ret"
+ }
  
-diff --git a/pkgs/development/compilers/openjdk/11.nix b/pkgs/development/compilers/openjdk/11.nix
-index 57911f2d58e6..e365b9b28b35 100644
---- a/pkgs/development/compilers/openjdk/11.nix
-+++ b/pkgs/development/compilers/openjdk/11.nix
-@@ -106,7 +106,7 @@ let
-       # Set JAVA_HOME automatically.
-       mkdir -p $out/nix-support
-       cat <<EOF > $out/nix-support/setup-hook
--      if [ -z "\$JAVA_HOME" ]; then export JAVA_HOME=$out/lib/openjdk; fi
-+      if [ -z "\''${JAVA_HOME-}" ]; then export JAVA_HOME=$out/lib/openjdk; fi
-       EOF
-     '';
+@@ -70,17 +58,13 @@ runOneHook() {
+ # environment variables) and from shell scripts (as functions). If you
+ # want to allow multiple hooks, use runHook instead.
+ _callImplicitHook() {
+-    set -u
+     local def="$1"
+     local hookName="$2"
+     if declare -F "$hookName" > /dev/null; then
+-        set +u
+         "$hookName"
+     elif type -p "$hookName" > /dev/null; then
+-        set +u
+         source "$hookName"
+     elif [ -n "${!hookName:-}" ]; then
+-        set +u
+         eval "${!hookName}"
+     else
+         return "$def"
+@@ -96,13 +80,10 @@ _callImplicitHook() {
+ # command can take them
+ _eval() {
+     if declare -F "$1" > /dev/null 2>&1; then
+-        set +u
+         "$@" # including args
+     else
+-        set +u
+         eval "$1"
+     fi
+-    # `run*Hook` reenables `set -u`
+ }
  
-diff --git a/pkgs/development/compilers/openjdk/8.nix b/pkgs/development/compilers/openjdk/8.nix
-index 1a5848cd1a68..ff3d03321e21 100644
---- a/pkgs/development/compilers/openjdk/8.nix
-+++ b/pkgs/development/compilers/openjdk/8.nix
-@@ -231,7 +231,7 @@ let
-       # Set JAVA_HOME automatically.
-       mkdir -p $out/nix-support
-       cat <<EOF > $out/nix-support/setup-hook
--      if [ -z "\$JAVA_HOME" ]; then export JAVA_HOME=$out/lib/openjdk; fi
-+      if [ -z "\''${JAVA_HOME-}" ]; then export JAVA_HOME=$out/lib/openjdk; fi
-       EOF
-     '';
  
-diff --git a/pkgs/development/compilers/openjdk/darwin/11.nix b/pkgs/development/compilers/openjdk/darwin/11.nix
-index 4c808302b4fa..0b659b95aa8b 100644
---- a/pkgs/development/compilers/openjdk/darwin/11.nix
-+++ b/pkgs/development/compilers/openjdk/darwin/11.nix
-@@ -44,7 +44,7 @@ let
+@@ -190,12 +171,12 @@ addToSearchPath() {
+ # so it is defined here but tried after the hook.
+ _addRpathPrefix() {
+     if [ "${NIX_NO_SELF_RPATH:-0}" != 1 ]; then
+-        export NIX_LDFLAGS="-rpath $1/lib $NIX_LDFLAGS"
++        export NIX_LDFLAGS="-rpath $1/lib ${NIX_LDFLAGS-}"
+         if [ -n "${NIX_LIB64_IN_SELF_RPATH:-}" ]; then
+-            export NIX_LDFLAGS="-rpath $1/lib64 $NIX_LDFLAGS"
++            export NIX_LDFLAGS="-rpath $1/lib64 ${NIX_LDFLAGS-}"
+         fi
+         if [ -n "${NIX_LIB32_IN_SELF_RPATH:-}" ]; then
+-            export NIX_LDFLAGS="-rpath $1/lib32 $NIX_LDFLAGS"
++            export NIX_LDFLAGS="-rpath $1/lib32 ${NIX_LDFLAGS-}"
+         fi
+     fi
+ }
+@@ -489,11 +470,7 @@ activatePackage() {
+     (( "$hostOffset" <= "$targetOffset" )) || exit -1
  
-       # Set JAVA_HOME automatically.
-       cat <<EOF >> $out/nix-support/setup-hook
--      if [ -z "\$JAVA_HOME" ]; then export JAVA_HOME=$out; fi
-+      if [ -z "\''${JAVA_HOME-}" ]; then export JAVA_HOME=$out; fi
-       EOF
-     '';
+     if [ -f "$pkg" ]; then
+-        local oldOpts="-u"
+-        shopt -qo nounset || oldOpts="+u"
+-        set +u
+         source "$pkg"
+-        set "$oldOpts"
+     fi
  
-diff --git a/pkgs/development/compilers/openjdk/darwin/8.nix b/pkgs/development/compilers/openjdk/darwin/8.nix
-index 045901b1bae6..f804046b83dd 100644
---- a/pkgs/development/compilers/openjdk/darwin/8.nix
-+++ b/pkgs/development/compilers/openjdk/darwin/8.nix
-@@ -44,7 +44,7 @@ let
+     # Only dependencies whose host platform is guaranteed to match the
+@@ -512,11 +489,7 @@ activatePackage() {
+     fi
  
-       # Set JAVA_HOME automatically.
-       cat <<EOF >> $out/nix-support/setup-hook
--      if [ -z "\$JAVA_HOME" ]; then export JAVA_HOME=$out; fi
-+      if [ -z "\''${JAVA_HOME-}" ]; then export JAVA_HOME=$out; fi
-       EOF
-     '';
+     if [[ -f "$pkg/nix-support/setup-hook" ]]; then
+-        local oldOpts="-u"
+-        shopt -qo nounset || oldOpts="+u"
+-        set +u
+         source "$pkg/nix-support/setup-hook"
+-        set "$oldOpts"
+     fi
+ }
  
-diff --git a/pkgs/development/compilers/openjdk/darwin/default.nix b/pkgs/development/compilers/openjdk/darwin/default.nix
-index 58e4ba990149..c954a8e2cf85 100644
---- a/pkgs/development/compilers/openjdk/darwin/default.nix
-+++ b/pkgs/development/compilers/openjdk/darwin/default.nix
-@@ -44,7 +44,7 @@ let
+@@ -1264,19 +1237,11 @@ showPhaseHeader() {
  
-       # Set JAVA_HOME automatically.
-       cat <<EOF >> $out/nix-support/setup-hook
--      if [ -z "\$JAVA_HOME" ]; then export JAVA_HOME=$out; fi
-+      if [ -z "\''${JAVA_HOME-}" ]; then export JAVA_HOME=$out; fi
-       EOF
-     '';
+ genericBuild() {
+     if [ -f "${buildCommandPath:-}" ]; then
+-        local oldOpts="-u"
+-        shopt -qo nounset || oldOpts="+u"
+-        set +u
+         source "$buildCommandPath"
+-        set "$oldOpts"
+         return
+     fi
+     if [ -n "${buildCommand:-}" ]; then
+-        local oldOpts="-u"
+-        shopt -qo nounset || oldOpts="+u"
+-        set +u
+         eval "$buildCommand"
+-        set "$oldOpts"
+         return
+     fi
  
-diff --git a/pkgs/development/compilers/openjdk/default.nix b/pkgs/development/compilers/openjdk/default.nix
-index 094bd57e6e98..03121daf961f 100644
---- a/pkgs/development/compilers/openjdk/default.nix
-+++ b/pkgs/development/compilers/openjdk/default.nix
-@@ -114,7 +114,7 @@ let
-       # Set JAVA_HOME automatically.
-       mkdir -p $out/nix-support
-       cat <<EOF > $out/nix-support/setup-hook
--      if [ -z "\$JAVA_HOME" ]; then export JAVA_HOME=$out/lib/openjdk; fi
-+      if [ -z "\''${JAVA_HOME-}" ]; then export JAVA_HOME=$out/lib/openjdk; fi
-       EOF
-     '';
+@@ -1306,11 +1271,7 @@ genericBuild() {
  
-diff --git a/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix b/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix
-index e80d81dc5a00..2f1e827a26a5 100644
---- a/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix
-+++ b/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix
-@@ -156,7 +156,7 @@ let result = stdenv.mkDerivation rec {
+         # Evaluate the variable named $curPhase if it exists, otherwise the
+         # function named $curPhase.
+-        local oldOpts="-u"
+-        shopt -qo nounset || oldOpts="+u"
+-        set +u
+         eval "${!curPhase:-$curPhase}"
+-        set "$oldOpts"
  
-     # Set JAVA_HOME automatically.
-     cat <<EOF >> $out/nix-support/setup-hook
--    if [ -z "\$JAVA_HOME" ]; then export JAVA_HOME=$out; fi
-+    if [ -z "\''${JAVA_HOME-}" ]; then export JAVA_HOME=$out; fi
-     EOF
-   '';
- 
-diff --git a/pkgs/development/compilers/zulu/8.nix b/pkgs/development/compilers/zulu/8.nix
-index d4caabc6cb83..d05ec1a682aa 100644
---- a/pkgs/development/compilers/zulu/8.nix
-+++ b/pkgs/development/compilers/zulu/8.nix
-@@ -58,7 +58,7 @@ in stdenv.mkDerivation {
- 
-     # Set JAVA_HOME automatically.
-     cat <<EOF >> $out/nix-support/setup-hook
--    if [ -z "\$JAVA_HOME" ]; then export JAVA_HOME=$out; fi
-+    if [ -z "\''${JAVA_HOME-}" ]; then export JAVA_HOME=$out; fi
-     EOF
-   '';
- 
-diff --git a/pkgs/development/compilers/zulu/default.nix b/pkgs/development/compilers/zulu/default.nix
-index 5f345c87355f..5fe2473bac6d 100644
---- a/pkgs/development/compilers/zulu/default.nix
-+++ b/pkgs/development/compilers/zulu/default.nix
-@@ -55,7 +55,7 @@ in stdenv.mkDerivation {
- 
-     # Set JAVA_HOME automatically.
-     cat <<EOF >> $out/nix-support/setup-hook
--    if [ -z "\$JAVA_HOME" ]; then export JAVA_HOME=$out; fi
-+    if [ -z "\''${JAVA_HOME-}" ]; then export JAVA_HOME=$out; fi
-     EOF
-   '';
- 
-diff --git a/pkgs/development/tools/build-managers/apache-ant/1.9.nix b/pkgs/development/tools/build-managers/apache-ant/1.9.nix
-index 0a86aaeb6ca0..661e16d83e82 100644
---- a/pkgs/development/tools/build-managers/apache-ant/1.9.nix
-+++ b/pkgs/development/tools/build-managers/apache-ant/1.9.nix
-@@ -46,14 +46,14 @@ stdenv.mkDerivation {
-       # JRE by looking for java.  The latter allows just the JRE to be
-       # used with (say) ECJ as the compiler.  Finally, allow the GNU
-       # JVM.
--      if [ -z "\$JAVA_HOME" ]; then
-+      if [ -z "\''${JAVA_HOME-}" ]; then
-           for i in javac java gij; do
-               if p="\$(type -p \$i)"; then
-                   export JAVA_HOME="\$(${coreutils}/bin/dirname \$(${coreutils}/bin/dirname \$(${coreutils}/bin/readlink -f \$p)))"
-                   break
-               fi
-           done
--          if [ -z "\$JAVA_HOME" ]; then
-+          if [ -z "\''${JAVA_HOME-}" ]; then
-               echo "\$0: cannot find the JDK or JRE" >&2
-               exit 1
-           fi
-diff --git a/pkgs/development/tools/build-managers/apache-ant/default.nix b/pkgs/development/tools/build-managers/apache-ant/default.nix
-index 8d1e09eeb338..28e86e291755 100644
---- a/pkgs/development/tools/build-managers/apache-ant/default.nix
-+++ b/pkgs/development/tools/build-managers/apache-ant/default.nix
-@@ -46,14 +46,14 @@ stdenv.mkDerivation {
-       # JRE by looking for java.  The latter allows just the JRE to be
-       # used with (say) ECJ as the compiler.  Finally, allow the GNU
-       # JVM.
--      if [ -z "\$JAVA_HOME" ]; then
-+      if [ -z "\''${JAVA_HOME-}" ]; then
-           for i in javac java gij; do
-               if p="\$(type -p \$i)"; then
-                   export JAVA_HOME="\$(${coreutils}/bin/dirname \$(${coreutils}/bin/dirname \$(${coreutils}/bin/readlink -f \$p)))"
-                   break
-               fi
-           done
--          if [ -z "\$JAVA_HOME" ]; then
-+          if [ -z "\''${JAVA_HOME-}" ]; then
-               echo "\$0: cannot find the JDK or JRE" >&2
-               exit 1
-           fi
+         if [ "$curPhase" = unpackPhase ]; then
+             cd "${sourceRoot:-.}"
