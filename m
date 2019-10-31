@@ -1,39 +1,31 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] check-nwc-health: fix source URL
-Date: Thu, 31 Oct 2019 04:23:39 +0000
-Message-ID: <72350@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] check-nwc-health: fix source URL
+Date: Thu, 31 Oct 2019 04:23:40 +0000
+Message-ID: <72350.patch.e64f741583f9@nixpkgs.nixlore.dev>
+In-Reply-To: <72350@nixpkgs.nixlore.dev>
+References: <72350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72350/commits/e64f741583f97e148fbd746f578e63ad41d31e89
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-Upstream URL was wrong.
-
-Fixes check-{mssql,nwc,ups}-health
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72350
-base-commit: b861611b73517a6866fd76ab08c01c8cde6d0dea
+ pkgs/servers/monitoring/plugins/labs_consol_de.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/monitoring/plugins/labs_consol_de.nix b/pkgs/servers/monitoring/plugins/labs_consol_de.nix
+index b09990e31209..a703c80b61a4 100644
+--- a/pkgs/servers/monitoring/plugins/labs_consol_de.nix
++++ b/pkgs/servers/monitoring/plugins/labs_consol_de.nix
+@@ -14,7 +14,7 @@ let
+     inherit pname version;
+ 
+     src = fetchurl {
+-      url = "https://labs.consol.de/assets/downloads/nagios/${pname}-${version}.tar.bz";
++      url = "https://labs.consol.de/assets/downloads/nagios/${pname}-${version}.tar.gz";
+       inherit sha256;
+     };
+ 
