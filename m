@@ -1,117 +1,116 @@
 From: "John Ericson" <git@JohnEricson.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/15] lld 8: Support --allow-multiple-definitions in MinGW frontend
-Date: Thu, 31 Oct 2019 13:31:24 +0000
-Message-ID: <72366.patch.b2c3c80acc4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/15] lld 8: Backport commit to fix library lookup
+Date: Thu, 31 Oct 2019 13:31:25 +0000
+Message-ID: <72366.patch.b32d69de7dad@nixpkgs.nixlore.dev>
 In-Reply-To: <72366@nixpkgs.nixlore.dev>
 References: <72366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72366/commits/b2c3c80acc4de2ced28683cf913daa7e88473a9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72366/commits/b32d69de7dad3839a12c421faccd03501a1599c0
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is needed for building C++ with clang with ld.lld rather than
-lld-link.
+We should look for MSVC- and GNU-style names/exensions.
 ---
- .../compilers/llvm/8/lld-mingw-multiple.patch | 73 +++++++++++++++++++
- .../compilers/llvm/8/lld/default.nix          |  5 ++
+ .../llvm/8/lld-mingw-search-harder.patch      | 76 +++++++++++++++++++
+ .../compilers/llvm/8/lld/default.nix          |  2 +
  2 files changed, 78 insertions(+)
- create mode 100644 pkgs/development/compilers/llvm/8/lld-mingw-multiple.patch
+ create mode 100644 pkgs/development/compilers/llvm/8/lld-mingw-search-harder.patch
 
-diff --git a/pkgs/development/compilers/llvm/8/lld-mingw-multiple.patch b/pkgs/development/compilers/llvm/8/lld-mingw-multiple.patch
+diff --git a/pkgs/development/compilers/llvm/8/lld-mingw-search-harder.patch b/pkgs/development/compilers/llvm/8/lld-mingw-search-harder.patch
 new file mode 100644
-index 000000000000..8af021c76f5b
+index 000000000000..de1e5ffadb93
 --- /dev/null
-+++ b/pkgs/development/compilers/llvm/8/lld-mingw-multiple.patch
-@@ -0,0 +1,73 @@
-+commit e043d67f365d01401d6bd8cf3d49926e922c9c93
-+Author: John Ericson <git@JohnEricson.me>
-+Date:   Sun Nov 3 12:26:55 2019 -0500
++++ b/pkgs/development/compilers/llvm/8/lld-mingw-search-harder.patch
+@@ -0,0 +1,76 @@
++commit 447022647c36a64e710165a41a19443b10f74327
++Author: Martin Storsjo <martin@martin.st>
++Date:   Thu Oct 10 08:52:39 2019 +0000
 +
-+    [MinGW] Support --allow-multiple-definition
++    [LLD] [MinGW] Look for other library patterns with -l
 +    
-+    Summary:
-+    We want the Clang CrossWindows toolchain to work with ld.lld and ld.bfd
-+    alike, and it uses this, so we need to support this.
++    GNU ld looks for a number of other patterns than just lib<name>.dll.a
++    and lib<name>.a.
 +    
-+    Backport of D69767
++    GNU ld does support linking directly against a DLL without using an
++    import library. If that's the only match for a -l argument, point out
++    that the user needs to use an import library, instead of leaving the
++    user with a puzzling message about the -l argument not being found
++    at all.
 +    
-+    Subscribers: llvm-commits, mstorsjo
++    Also convert an existing case of fatal() into error().
 +    
-+    Tags: #llvm
++    Differential Revision: https://reviews.llvm.org/D68689
 +    
-+    Differential Revision: https://reviews.llvm.org/D69768
++    git-svn-id: https://llvm.org/svn/llvm-project/lld/trunk@374292 91177308-0d34-0410-b5e6-96231b3b80d8
++    
++    (cherry-pick of 5cd168d52a1de34c2a08ba8b58d1e6002e72885b)
 +
 +diff --git a/MinGW/Driver.cpp b/MinGW/Driver.cpp
-+index def769bb9..2b2af1839 100644
++index 2b2af1839..866ef2084 100644
 +--- a/MinGW/Driver.cpp
 ++++ b/MinGW/Driver.cpp
-+@@ -146,6 +146,8 @@ bool mingw::link(ArrayRef<const char *> ArgsArr, raw_ostream &Diag) {
++@@ -115,11 +115,26 @@ searchLibrary(StringRef Name, ArrayRef<StringRef> SearchPaths, bool BStatic) {
++   }
 + 
-+   if (auto *A = Args.getLastArg(OPT_subs))
-+     Add("-subsystem:" + StringRef(A->getValue()));
-++  if (Args.hasFlag(OPT_allow_multiple_definition, OPT_no_allow_multiple_definition, false))
-++    Add("-force:multiple");
-+   if (auto *A = Args.getLastArg(OPT_out_implib))
-+     Add("-implib:" + StringRef(A->getValue()));
-+   if (auto *A = Args.getLastArg(OPT_stack))
-+diff --git a/MinGW/Options.td b/MinGW/Options.td
-+index 0cda2447e..0cac9b6ec 100644
-+--- a/MinGW/Options.td
-++++ b/MinGW/Options.td
-+@@ -4,8 +4,18 @@ class F<string name>: Flag<["--", "-"], name>;
-+ class J<string name>: Joined<["--", "-"], name>;
-+ class S<string name>: Separate<["--", "-"], name>;
-+ 
-++multiclass B<string name, string help1, string help2> {
-++  def NAME: Flag<["--", "-"], name>, HelpText<help1>;
-++  def no_ # NAME: Flag<["--", "-"], "no-" # name>, HelpText<help2>;
-++}
++   for (StringRef Dir : SearchPaths) {
++-    if (!BStatic)
+++    if (!BStatic) {
++       if (Optional<std::string> S = findFile(Dir, "lib" + Name + ".dll.a"))
++         return *S;
+++      if (Optional<std::string> S = findFile(Dir, Name + ".dll.a"))
+++        return *S;
+++    }
++     if (Optional<std::string> S = findFile(Dir, "lib" + Name + ".a"))
++       return *S;
+++    if (!BStatic) {
+++      if (Optional<std::string> S = findFile(Dir, Name + ".lib"))
+++        return *S;
+++      if (Optional<std::string> S = findFile(Dir, "lib" + Name + ".dll")) {
+++        fatal("lld doesn't support linking directly against " + *S +
+++              ", use an import library");
+++      }
+++      if (Optional<std::string> S = findFile(Dir, Name + ".dll")) {
+++        fatal("lld doesn't support linking directly against " + *S +
+++              ", use an import library");
+++      }
+++    }
++   }
++   fatal("unable to find library -l" + Name);
++ }
++diff --git a/test/MinGW/lib.test b/test/MinGW/lib.test
++index 56104d6d9..7342aa3a1 100644
++--- a/test/MinGW/lib.test
+++++ b/test/MinGW/lib.test
++@@ -19,3 +19,16 @@ RUN: echo > %t/lib/libbar.a
++ RUN: ld.lld -### -m i386pep -Bstatic -lfoo -Bdynamic -lbar -L%t/lib | FileCheck -check-prefix=LIB5 %s
++ LIB5:      libfoo.a
++ LIB5-SAME: libbar.dll.a
 ++
-+ def L: JoinedOrSeparate<["-"], "L">, MetaVarName<"<dir>">,
-+   HelpText<"Add a directory to the library search path">;
+++RUN: echo > %t/lib/noprefix.dll.a
+++RUN: echo > %t/lib/msvcstyle.lib
+++RUN: ld.lld -### -m i386pep -L%t/lib -lnoprefix -lmsvcstyle | FileCheck -check-prefix=OTHERSTYLES %s
+++OTHERSTYLES: noprefix.dll.a
+++OTHERSTYLES-SAME: msvcstyle.lib
 ++
-++defm allow_multiple_definition: B<"allow-multiple-definition",
-++    "Allow multiple definitions",
-++    "Do not allow multiple definitions (default)">;
-++
-+ def dynamicbase: F<"dynamicbase">, HelpText<"Enable ASLR">;
-+ def entry: S<"entry">, MetaVarName<"<entry>">,
-+   HelpText<"Name of entry point symbol">;
-+diff --git a/test/MinGW/driver.test b/test/MinGW/driver.test
-+index 3222bb111..3426d6461 100644
-+--- a/test/MinGW/driver.test
-++++ b/test/MinGW/driver.test
-+@@ -37,6 +37,14 @@ RUN: ld.lld -### foo.o -m i386pep -obar.exe | FileCheck -check-prefix=OUT %s
-+ RUN: ld.lld -### foo.o -m i386pep -o bar.exe | FileCheck -check-prefix=OUT %s
-+ OUT: -out:bar.exe
-+ 
-++RUN: ld.lld -### foo.o -m i386pep --allow-multiple-definitions | FileCheck -check-prefix=FORCE_MULTIPLE %s
-++RUN: ld.lld -### foo.o -m i386pep --no-allow-multiple-definitions --allow-multiple-definitions | FileCheck -check-prefix=FORCE_MULTIPLE %s
-++FORCE_MULTIPLE: -force:multiple
-++
-++RUN: ld.lld -### foo.o -m i386pep --no-allow-multiple-definitions | FileCheck -check-prefix=NO_FORCE_MULTIPLE %s
-++RUN: ld.lld -### foo.o -m i386pep --allow-multiple-definitions --no-allow-multiple-definitions | FileCheck -check-prefix=NO_FORCE_MULTIPLE %s
-++NO_FORCE_MULTIPLE-NOT: -force:multiple
-++
-+ RUN: ld.lld -### foo.o -m i386pep --out-implib bar | FileCheck -check-prefix=IMPLIB %s
-+ RUN: ld.lld -### foo.o -m i386pep --out-implib=bar | FileCheck -check-prefix=IMPLIB %s
-+ IMPLIB: -implib:bar
+++RUN: echo > %t/lib/libnoimplib.dll
+++RUN: echo > %t/lib/noprefix_noimplib.dll
+++RUN: not ld.lld -### -m i386pep -L%t/lib -lnoimplib 2>&1 | FileCheck -check-prefix=UNSUPPORTED-DLL1 %s
+++RUN: not ld.lld -### -m i386pep -L%t/lib -lnoprefix_noimplib 2>&1 | FileCheck -check-prefix=UNSUPPORTED-DLL2 %s
+++UNSUPPORTED-DLL1: lld doesn't support linking directly against {{.*}}libnoimplib.dll, use an import library
+++UNSUPPORTED-DLL2: lld doesn't support linking directly against {{.*}}noprefix_noimplib.dll, use an import library
 diff --git a/pkgs/development/compilers/llvm/8/lld/default.nix b/pkgs/development/compilers/llvm/8/lld/default.nix
-index 8009beb7bc13..cb5ef45dcd7a 100644
+index cb5ef45dcd7a..f4dec6f91831 100644
 --- a/pkgs/development/compilers/llvm/8/lld/default.nix
 +++ b/pkgs/development/compilers/llvm/8/lld/default.nix
-@@ -12,6 +12,11 @@ stdenv.mkDerivation {
- 
+@@ -13,6 +13,8 @@ stdenv.mkDerivation {
    src = fetch "lld" "121xhxrlvwy3k5nf6p1wv31whxlb635ssfkci8z93mwv4ja1xflz";
  
-+  patches = [
-+    # https://reviews.llvm.org/D69768
-+    ./lld-mingw-multiple.patch
-+  ];
-+
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ llvm libxml2 ];
- 
+   patches = [
++    # https://reviews.llvm.org/D68689 backport
++    ./lld-mingw-search-harder.patch
+     # https://reviews.llvm.org/D69768
+     ./lld-mingw-multiple.patch
+   ];
