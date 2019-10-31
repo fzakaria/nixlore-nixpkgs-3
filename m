@@ -1,27 +1,42 @@
-From: "tbenst" <tbenst@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3packages.stytra: init at 0.8.26
-Date: Thu, 31 Oct 2019 18:19:51 +0000
-Message-ID: <72353.rc341297550@nixpkgs.nixlore.dev>
-In-Reply-To: <72353.rc340990913@nixpkgs.nixlore.dev>
-References: <72353@nixpkgs.nixlore.dev> <72353.rc340990913@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stdenv/check-meta: getEnv if the attribute is unset
+Date: Thu, 31 Oct 2019 18:20:16 +0000
+Message-ID: <72376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72353#discussion_r341297550
-X-GitHub-Login: tbenst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72376
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/stytra/default.nix b/pkgs/development/python-modules/stytra/default.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +  colorspacious = callPackage ./colorspacious.nix {};
-> +  qimage2ndarray = callPackage ./qimage2ndarray.nix {};
-> +  flammkuchen = callPackage ./flammkuchen.nix {};
-> +  lightparam = callPackage ./lightparam.nix {};
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    format = "wheel";
+There were two issues:
 
-ah, thanks for the clarification!
+* builtins.getEnv was called deep into the nixpkgs tree making it hard
+  to discover. This is solved by moving the call into
+  pkgs/top-level/impure.nix
+* when the config was explicitly set by the user to false, it would
+  still try and load the environment variable. This meant that it was
+  not possible to guarantee the same outcome on two different systems.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72376
+base-commit: e3907717cc7dce19037f9544be499374b07ca798
