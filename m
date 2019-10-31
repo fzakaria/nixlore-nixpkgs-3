@@ -1,41 +1,39 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Ansible: Fix connection plugins and add support for NETCONF
-Date: Thu, 31 Oct 2019 14:56:26 +0000
-Message-ID: <72370@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ansible: Fix use of connection plugins
+Date: Thu, 31 Oct 2019 14:56:27 +0000
+Message-ID: <72370.patch.926fd7a02749@nixpkgs.nixlore.dev>
+In-Reply-To: <72370@nixpkgs.nixlore.dev>
+References: <72370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72370/commits/926fd7a02749d0c1f935dff907eec6d5716c5903
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Ansible tries to execute the ansible-connection script as a python
+script from within it's task executor. This does not work when it is
+encapsulated in a shell script. Therefore remove the call to the python
+interpreter and use the wrapped version directly.
 
-###### Things done
-
-1. Patches Ansible to use the unwrapped version of `ansible-connection`, as it executes it through a python interpreter, which currently results in a SyntaxError. Fixes #71342
-
-2. Includes `ncclient` to add support for netconf connections to configure network hardware.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-  - Before: `/nix/store/8hz5c81n1cfgwczn267y1prdizhw55q8-python3.7-ansible-2.8.4	 220.9M`
-  - After: `/nix/store/azxh8l7bvkga12yk10zm0qscc5ai6cah-python3.7-ansible-2.8.4	 228.4M`
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @joamaki @costrouc
-
+Fixes #71342
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72370
-base-commit: 471869c9185fb610e67940a701eb13b1cfb335a4
+ pkgs/development/python-modules/ansible/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/python-modules/ansible/default.nix b/pkgs/development/python-modules/ansible/default.nix
+index fcc984faf8c2..6730edf4ed0a 100644
+--- a/pkgs/development/python-modules/ansible/default.nix
++++ b/pkgs/development/python-modules/ansible/default.nix
+@@ -29,6 +29,10 @@ buildPythonPackage rec {
+ 
+   prePatch = ''
+     sed -i "s,/usr/,$out," lib/ansible/constants.py
++
++    # ansible-connection is wrapped, so make sure it's not passed
++    # through the python interpreter.
++    sed -i "s/\[python, /[/" lib/ansible/executor/task_executor.py
+   '';
+ 
+   postInstall = ''
