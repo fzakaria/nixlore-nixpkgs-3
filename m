@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Mounium" <Mounium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.emacs: fx: do not set EDITOR = [ ]
-Date: Thu, 31 Oct 2019 13:59:17 +0000
-Message-ID: <69318.closed.1572530357@nixpkgs.nixlore.dev>
-In-Reply-To: <69318@nixpkgs.nixlore.dev>
-References: <69318@nixpkgs.nixlore.dev>
+Subject: Re: Unable to adjust laptop monitor brightness with plasma 5.16
+Date: Thu, 31 Oct 2019 17:47:00 +0000
+Message-ID: <69150.c548492130@nixpkgs.nixlore.dev>
+In-Reply-To: <69150@nixpkgs.nixlore.dev>
+References: <69150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69318
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69150#issuecomment-548492130
+X-GitHub-Login: Mounium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+It works here again as well
