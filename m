@@ -1,27 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] glibc: Fix building with musl on GCC 8
-Date: Thu, 31 Oct 2019 01:28:01 +0000
-Message-ID: <71480.rc340927449@nixpkgs.nixlore.dev>
-In-Reply-To: <71480.rc337128336@nixpkgs.nixlore.dev>
-References: <71480@nixpkgs.nixlore.dev> <71480.rc337128336@nixpkgs.nixlore.dev>
+Date: Thu, 31 Oct 2019 01:52:30 +0000
+Message-ID: <71480.merged.1572486750@nixpkgs.nixlore.dev>
+In-Reply-To: <71480@nixpkgs.nixlore.dev>
+References: <71480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71480#discussion_r340927449
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71480
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glibc/default.nix b/pkgs/development/libraries/glibc/default.nix
-> @@ -40,7 +40,21 @@ callPackage ./common.nix { inherit stdenv; } {
-> [...]
-> +        # TODO: This (returning a string or `null`, instead of a list) is to
-> +        #       not trigger a mass rebuild due to the introduction of the
-> +        #       musl-specific flags below.
-> +        #       At next change to non-musl glibc builds, remove this `then`
-> +        #       and the above condition, instead keeping only the `else` below.
-> +        then (if withGd then "-Wno-error=stringop-truncation" else null)
-> +        else
-> +          builtins.concatLists [
-
-Yeah that works.
+Merged into master as def9d09806849d5a3c02d7a856ee26168541743d.
