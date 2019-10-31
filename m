@@ -1,22 +1,17 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [needs help] mindustry-bin: init at 5.0 v99
-Date: Thu, 31 Oct 2019 16:22:18 +0000
-Message-ID: <72198.c548455725@nixpkgs.nixlore.dev>
-In-Reply-To: <72198@nixpkgs.nixlore.dev>
-References: <72198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nexus: 3.18.1-01 -> 3.19.1-01
+Date: Thu, 31 Oct 2019 16:27:28 +0000
+Message-ID: <72193.r310015161@nixpkgs.nixlore.dev>
+In-Reply-To: <72193@nixpkgs.nixlore.dev>
+References: <72193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72198#issuecomment-548455725
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72193#pullrequestreview-310015161
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh no, JAR packaging strikes again....
-I played this on my phone from fdroid, it's certainly worth packaging.
+Approved.
 
-I wonder how crazy it would be to just depend on steam-run... way oversized closure, but it would run :D
-
-The other side of the horse is in fact that we would ideally want a build from source.
-@wamserma  have you looked a https://github.com/NixOS/nixpkgs/issues/17342#issuecomment-506920779 ?
-I don't know how much it will help, but it might.
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
