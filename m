@@ -1,29 +1,18 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Ansible: Fix connection plugins and add support for NETCONF
-Date: Thu, 31 Oct 2019 15:09:42 +0000
-Message-ID: <72370.rc341194596@nixpkgs.nixlore.dev>
-In-Reply-To: <72370.patch.d61c571a2f28@nixpkgs.nixlore.dev>
-References: <72370@nixpkgs.nixlore.dev> <72370.patch.d61c571a2f28@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver: use github release as src
+Date: Thu, 31 Oct 2019 15:10:34 +0000
+Message-ID: <72310.c548422429@nixpkgs.nixlore.dev>
+In-Reply-To: <72310@nixpkgs.nixlore.dev>
+References: <72310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72370#discussion_r341194596
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72310#issuecomment-548422429
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ansible/default.nix b/pkgs/development/python-modules/ansible/default.nix
-> @@ -29,6 +30,10 @@ buildPythonPackage rec {
->  
->    prePatch = ''
->      sed -i "s,/usr/,$out," lib/ansible/constants.py
-> +
-> +    # Use the unwrapped version of ansible-connection as ansible executes
-> +    # it directly through the python interpreter.
-> +    sed -i "s,ansible-connection,.ansible-connection-wrapped," lib/ansible/executor/task_executor.py
+In this instance, the explanation seems to be: https://github.com/dbeaver/dbeaver/issues/7029
+There is a possibility that the release asset linked to the Github tag might also change soon...
 
-Removing `python` from
-```
-[python, ansible_connection, to_text(os.getppid())]
-```
-is likely more robust. It would also be worth upstreaming that change IMO.
+And it seems older releases where replaced too -> hash mismatch for v6.1.5 on r19.09 hydra job...
