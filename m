@@ -1,17 +1,15 @@
-From: "coreyoconnor" <coreyoconnor@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.tensorflow build is broken on master
-Date: Thu, 31 Oct 2019 17:36:01 +0000
-Message-ID: <71578.c548487648@nixpkgs.nixlore.dev>
-In-Reply-To: <71578@nixpkgs.nixlore.dev>
-References: <71578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 8.5.5 -> 9.0
+Date: Thu, 31 Oct 2019 18:25:49 +0000
+Message-ID: <71839.merged.1572546349@nixpkgs.nixlore.dev>
+In-Reply-To: <71839@nixpkgs.nixlore.dev>
+References: <71839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71578#issuecomment-548487648
-X-GitHub-Login: coreyoconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71839
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In my case, I only wanted a jupyter notebook service and went with running the tensorflow container:
-
-* https://github.com/coreyoconnor/nix_configs/blob/master/tensorderp.nix
+Merged into master as 7cd83236b91c2da03c1651689e825b40260786fa.
