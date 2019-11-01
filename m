@@ -1,32 +1,26 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.flask-cors: fix build
-Date: Fri, 01 Nov 2019 23:33:11 +0000
-Message-ID: <72479.r310736699@nixpkgs.nixlore.dev>
-In-Reply-To: <72479@nixpkgs.nixlore.dev>
-References: <72479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] veracrypt: 1.23-Hotfix-2 -> 1.24-Hotfix1
+Date: Fri, 01 Nov 2019 23:51:48 +0000
+Message-ID: <72409.rc341785637@nixpkgs.nixlore.dev>
+In-Reply-To: <72409.patch.17e7fb2fefd0@nixpkgs.nixlore.dev>
+References: <72409@nixpkgs.nixlore.dev> <72409.patch.17e7fb2fefd0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72479#pullrequestreview-310736699
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72409#discussion_r341785637
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/veracrypt/default.nix b/pkgs/applications/misc/veracrypt/default.nix
+> @@ -4,12 +4,12 @@ with stdenv.lib;
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "veracrypt";
+> -  version = "1.23";
+> -  minorVersion = "-Hotfix-2";
+> +  version = "1.24";
+> +  hotfix = "-Hotfix1";
 
-`nix-review` passes on NixOS (failures are unrelated)
-diff LGTM
-commits LGTM
-
-```
-[4 built (5 failed), 84 copied (154.0 MiB), 40.5 MiB DL]
-error: build of '/nix/store/ahpxpabmhmlkgja9c0aqx5a8lzmh7wnz-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/72479
-5 package failed to build:
-python37Packages.alerta-server python37Packages.blaze python37Packages.runway-python python38Packages.alerta-server python38Packages.runway-python
-
-4 package were build:
-flexget python27Packages.flask-cors python37Packages.flask-cors python38Packages.flask-cors
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+This won't let `nix` know there is an update if an Hotfix2 gets released because it will still be version 1.24
+So we should define `version = "1.24-Hotfix1";` instead
