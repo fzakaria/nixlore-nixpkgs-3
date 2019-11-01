@@ -1,15 +1,27 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform: 0.12.12 -> 0.12.13
-Date: Fri, 01 Nov 2019 16:31:49 +0000
-Message-ID: <72439.merged.1572625909@nixpkgs.nixlore.dev>
-In-Reply-To: <72439@nixpkgs.nixlore.dev>
-References: <72439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoin: install desktop file and pixmaps
+Date: Fri, 01 Nov 2019 16:32:18 +0000
+Message-ID: <72418.rc341651342@nixpkgs.nixlore.dev>
+In-Reply-To: <72418.rc341643738@nixpkgs.nixlore.dev>
+References: <72418@nixpkgs.nixlore.dev> <72418.rc341643738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72439
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72418#discussion_r341651342
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb229fc3dce43126093ad9580fd48c2d8054a85b.
+> diff --git a/pkgs/applications/blockchains/bitcoin.nix b/pkgs/applications/blockchains/bitcoin.nix
+> @@ -1,17 +1,27 @@
+> [...]
+> +  packaging = fetchFromGitHub {
+> +    owner = "bitcoin-core";
+> +    repo = "packaging";
+> +    rev = "a48094dca1113fb6096768993d1b80d1a4ab5871";
+> +    sha256 = "0kkbpw4kcxffdik35vvf35vdkcpjfacj1m6vxr73v4f1fzw1kx9m";
+> +  };
+> +
+> +  src = fetchFromGitHub {
+
+I can also only copy pixmaps from GitHub and build from existing source
