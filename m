@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gnupg: add dbus dependencies for gnome3 pinentry
-Date: Fri, 01 Nov 2019 13:07:02 +0000
-Message-ID: <72391.c548781192@nixpkgs.nixlore.dev>
-In-Reply-To: <72391@nixpkgs.nixlore.dev>
-References: <72391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rubyPackages: remove global v8 pinning
+Date: Fri, 01 Nov 2019 13:10:39 +0000
+Message-ID: <72419.c548782261@nixpkgs.nixlore.dev>
+In-Reply-To: <72419@nixpkgs.nixlore.dev>
+References: <72419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72391#issuecomment-548781192
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72419#issuecomment-548782261
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for fixing this @urkud :stars:
+Very nice! Can we also update meta for the v8_3* packages, so it's clear they don't work on aarch64?
