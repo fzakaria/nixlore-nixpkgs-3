@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gocryptfs: 1.7 -> 1.7.1
-Date: Fri, 01 Nov 2019 21:48:45 +0000
-Message-ID: <72485.r310711696@nixpkgs.nixlore.dev>
-In-Reply-To: <72485@nixpkgs.nixlore.dev>
-References: <72485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qmapshack: 1.13.2 -> 1.14.0
+Date: Fri, 01 Nov 2019 21:50:46 +0000
+Message-ID: <72448.merged.1572645046@nixpkgs.nixlore.dev>
+In-Reply-To: <72448@nixpkgs.nixlore.dev>
+References: <72448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72485#pullrequestreview-310711696
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72448
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Merged into master as 7a09b911eb90fb324b110d6ab0ed8f7c5c3de186.
