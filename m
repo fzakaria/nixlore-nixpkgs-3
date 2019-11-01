@@ -1,20 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gnupg: add dbus dependencies for gnome3 pinentry
-Date: Fri, 01 Nov 2019 02:31:16 +0000
-Message-ID: <72391.r310267239@nixpkgs.nixlore.dev>
-In-Reply-To: <72391@nixpkgs.nixlore.dev>
-References: <72391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nexus: 3.18.1-01 -> 3.19.1-01
+Date: Fri, 01 Nov 2019 02:55:45 +0000
+Message-ID: <72193.r310271832@nixpkgs.nixlore.dev>
+In-Reply-To: <72193@nixpkgs.nixlore.dev>
+References: <72193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72391#pullrequestreview-310267239
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72193#pullrequestreview-310271832
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Please squash your commits together and have the commit title be 
-```
-nixos/gnupg: add dbus dependencies for gnome3 pinentry
-```
+Reviewed-by: zaninime <zaninime@users.noreply.github.com>
