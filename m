@@ -1,15 +1,35 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "jwijenbergh" <jwijenbergh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubocop: 0.75.0 -> 0.76.0
-Date: Fri, 01 Nov 2019 01:42:07 +0000
-Message-ID: <72286.merged.1572572527@nixpkgs.nixlore.dev>
-In-Reply-To: <72286@nixpkgs.nixlore.dev>
-References: <72286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tealdeer: 1.1.0 -> 1.2.0
+Date: Fri, 01 Nov 2019 02:05:03 +0000
+Message-ID: <72402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72286
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72402
+X-GitHub-Login: jwijenbergh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d901b961a950ecf6731659dcebabab74d1fe7f8d.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @davidak
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72402
+base-commit: 87955cb30ac75bcddd3af7ebab64361cee9dfdd3
