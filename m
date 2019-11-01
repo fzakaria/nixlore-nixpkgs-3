@@ -1,36 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dblatex: 0.3.10 -> 0.3.11
-Date: Fri, 01 Nov 2019 19:03:58 +0000
-Message-ID: <72472.patch.9925f6e323f4@nixpkgs.nixlore.dev>
-In-Reply-To: <72472@nixpkgs.nixlore.dev>
-References: <72472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btrbk: 0.28.3 -> 0.29.0
+Date: Fri, 01 Nov 2019 19:11:02 +0000
+Message-ID: <72456.r310644721@nixpkgs.nixlore.dev>
+In-Reply-To: <72456@nixpkgs.nixlore.dev>
+References: <72456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72472/commits/9925f6e323f439c9d51ea606fd4a866b2b52b903
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72456#pullrequestreview-310644721
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/tex/dblatex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/typesetting/tex/dblatex/default.nix b/pkgs/tools/typesetting/tex/dblatex/default.nix
-index c4eaf4e1df46..cc9432f6f22d 100644
---- a/pkgs/tools/typesetting/tex/dblatex/default.nix
-+++ b/pkgs/tools/typesetting/tex/dblatex/default.nix
-@@ -21,11 +21,11 @@ assert enableAllFeatures ->
-   ghostscript != null;
- 
- stdenv.mkDerivation rec {
--  name = "dblatex-0.3.10";
-+  name = "dblatex-0.3.11";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/dblatex/${name}.tar.bz2";
--    sha256 = "1yicd861rqz78i2khl35j7nvc0ccv4jx4hzqrbhll17082vrdmkg";
-+    sha256 = "0rp1bc2lgisigscq1i7zxfd2qdaxxxld6khbcxss4pq7fpi9fzkv";
-   };
- 
-   buildInputs = [ python2 libxslt tex ]
+`nix-review` passes on NixOS
+diff LGTM
+executable seems to work
+leaf package
+
+```
+[388 built, 363 copied (788.1 MiB), 302.7 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/72456
+1 package were build:
+btrbk
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
