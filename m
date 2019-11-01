@@ -1,69 +1,37 @@
-From: "mdedetrich" <mdedetrich@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Bluetooth headsets require manual restart of daemon-reload/pulseaudio
-Date: Fri, 01 Nov 2019 15:17:45 +0000
-Message-ID: <72436@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ledger-udev-rules: update to 2019-05-30
+Date: Fri, 01 Nov 2019 15:19:18 +0000
+Message-ID: <72437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72436
-X-GitHub-Login: mdedetrich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72437
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-This bug report is to solve the issue described in the NixOS wiki here https://nixos.wiki/wiki/Bluetooth, specifically
+Fixes #71201
 
-> You will need to restart PulseAudio; try systemctl --user daemon-reload; systemctl --user restart pulseaudio. 
+###### Motivation for this change
 
-This issue occurs when you try and connect headsets via bluetooth when using pulseaudio. Sometimes you can't hear anything and running
+###### Things done
 
-```sh
-systemctl --user daemon-reload; systemctl --user restart pulseaudio. 
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-temporarily solves the issue.
+###### Notify maintainers
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Connect bluetooth earphones
-2. Sometimes audio does not play through the earphone
-
-**Expected behavior**
-For bluetooth earphones/headphones to consistently work pairing them without manually having to run `systemctl --user daemon-reload; systemctl --user restart pulseaudio` as a workaround.
-
-**Metadata**
-Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.3.7, NixOS, 20.03pre198214.4cd2cb43fb3 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.1`
- - channels(root): `"nixos-20.03pre198214.4cd2cb43fb3, nixpkgs-unstable-20.03pre197053.d08a7431561"`
- - channels(mdedetrich): `"nixpkgs-19.09pre188239.c0e56afddbc"`
- - nixpkgs: `/home/mdedetrich/.nix-defexpr/channels/nixpkgs`
-```
-
-Maintainer information:
-Relevant nix configuration
-```
-  hardware.pulseaudio = {
-    enable = true;
-    support32Bit = true;
-    extraModules = [ pkgs.pulseaudio-modules-bt ];
-    package = pkgs.pulseaudioFull;
-    tcp = {
-      enable = true;
-      anonymousClients.allowedIpRanges = ["127.0.0.1"];
-    };
-  };
-
-  hardware.bluetooth = {
-    enable = true;
-  };
-
-```
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/72436
+GitHub: https://github.com/NixOS/nixpkgs/pull/72437
+base-commit: 5d6d502b47f568d18d8d531e8130727007ad2ecd
