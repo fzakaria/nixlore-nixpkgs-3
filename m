@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalafmt: 2.2.1 -> 2.2.2
-Date: Fri, 01 Nov 2019 10:49:36 +0000
-Message-ID: <72414.merged.1572605376@nixpkgs.nixlore.dev>
-In-Reply-To: <72414@nixpkgs.nixlore.dev>
-References: <72414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/ceph: Rename old ceph test and add new multi-node test
+Date: Fri, 01 Nov 2019 11:05:00 +0000
+Message-ID: <72094.c548750555@nixpkgs.nixlore.dev>
+In-Reply-To: <72094@nixpkgs.nixlore.dev>
+References: <72094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72414
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72094#issuecomment-548750555
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e87072bf6957a69adf3153b8430d6f10dd5320ec.
+@lejonet this looks really nice, thanks :-)
+
+Can you add/rename in `nixos/tests/all-tess.nix`?
