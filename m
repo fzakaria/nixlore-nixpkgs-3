@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.flask-cors: fix build
-Date: Fri, 01 Nov 2019 20:38:16 +0000
-Message-ID: <72479.r310684135@nixpkgs.nixlore.dev>
-In-Reply-To: <72479@nixpkgs.nixlore.dev>
-References: <72479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [needs help] mindustry-bin: init at 5.0 v99
+Date: Fri, 01 Nov 2019 20:39:02 +0000
+Message-ID: <72198.c548942464@nixpkgs.nixlore.dev>
+In-Reply-To: <72198@nixpkgs.nixlore.dev>
+References: <72198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72479#pullrequestreview-310684135
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72198#issuecomment-548942464
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-although this allows for the tests to pass, is it invalidating the point of the tests? I'm not super familiar with flask-cors, but it could be making assumptions about when flask is meant to throw exceptions, just ignoring the tests might not assure that the package is still working correctly.
+#72306
