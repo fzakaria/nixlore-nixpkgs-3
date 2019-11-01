@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] contrast: init at 0.0.2
-Date: Thu, 31 Oct 2019 13:55:48 +0000
-Message-ID: <69030.merged.1572530148@nixpkgs.nixlore.dev>
-In-Reply-To: <69030@nixpkgs.nixlore.dev>
-References: <69030@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 75: sqlite-3.28.0: 1 advisory
+Date: Fri, 01 Nov 2019 11:01:03 +0000
+Message-ID: <68583.c548749534@nixpkgs.nixlore.dev>
+In-Reply-To: <68583@nixpkgs.nixlore.dev>
+References: <68583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69030
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68583#issuecomment-548749534
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e26c2baeaef6bbc0f44c54aab887829afe9d31d4.
+@ckauhaus @andir: This one is resolved now for 19.09 and master.
