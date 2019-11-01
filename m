@@ -1,15 +1,27 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs-cmake-mode: do not run `configure`
-Date: Fri, 01 Nov 2019 16:37:04 +0000
-Message-ID: <72210.merged.1572626224@nixpkgs.nixlore.dev>
-In-Reply-To: <72210@nixpkgs.nixlore.dev>
-References: <72210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoin: install desktop file and pixmaps
+Date: Fri, 01 Nov 2019 16:42:04 +0000
+Message-ID: <72418.rc341655000@nixpkgs.nixlore.dev>
+In-Reply-To: <72418.rc341643738@nixpkgs.nixlore.dev>
+References: <72418@nixpkgs.nixlore.dev> <72418.rc341643738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72210
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72418#discussion_r341655000
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8930e0c21d5a9ae277858feee68ddc10af0a4ff0.
+> diff --git a/pkgs/applications/blockchains/bitcoin.nix b/pkgs/applications/blockchains/bitcoin.nix
+> @@ -1,17 +1,27 @@
+> [...]
+> +  packaging = fetchFromGitHub {
+> +    owner = "bitcoin-core";
+> +    repo = "packaging";
+> +    rev = "a48094dca1113fb6096768993d1b80d1a4ab5871";
+> +    sha256 = "0kkbpw4kcxffdik35vvf35vdkcpjfacj1m6vxr73v4f1fzw1kx9m";
+> +  };
+> +
+> +  src = fetchFromGitHub {
+
+perhaps it would be better if we added the pixmaps to the packaging repo?
