@@ -1,16 +1,15 @@
-From: "onixie" <onixie@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: etcd not init etcd.pem with services.kubernetes.roles master
-Date: Fri, 25 Oct 2019 07:46:52 +0000
-Message-ID: <59364.c546243201@nixpkgs.nixlore.dev>
-In-Reply-To: <59364@nixpkgs.nixlore.dev>
-References: <59364@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 65: mupdf-1.14.0: 3 advisories
+Date: Fri, 01 Nov 2019 16:54:55 +0000
+Message-ID: <59167.c548865854@nixpkgs.nixlore.dev>
+In-Reply-To: <59167@nixpkgs.nixlore.dev>
+References: <59167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59364#issuecomment-546243201
-X-GitHub-Login: onixie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59167#issuecomment-548865854
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Gonzih 
-Thanks. hostname works for me.
+CVE's covered in https://github.com/NixOS/nixpkgs/issues/70113 and fixed in unstable and 19.09.
