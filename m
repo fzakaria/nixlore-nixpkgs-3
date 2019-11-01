@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qsampler: 0.5.6 -> 0.6.0
-Date: Fri, 01 Nov 2019 08:38:14 +0000
-Message-ID: <71863.merged.1572597494@nixpkgs.nixlore.dev>
-In-Reply-To: <71863@nixpkgs.nixlore.dev>
-References: <71863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite: 3.28.0 backport fix for CVE-2019-16168
+Date: Fri, 01 Nov 2019 09:13:12 +0000
+Message-ID: <71695.c548718681@nixpkgs.nixlore.dev>
+In-Reply-To: <71695@nixpkgs.nixlore.dev>
+References: <71695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71863
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71695#issuecomment-548718681
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87955cb30ac75bcddd3af7ebab64361cee9dfdd3.
+Since people don't want the newer sqlite version on 19.09 I'll just merge this in. At least this topic will then be resolved.
