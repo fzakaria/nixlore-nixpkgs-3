@@ -1,36 +1,15 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Disabling ipv6 globally does not apply to all adapters
-Date: Fri, 01 Nov 2019 16:52:34 +0000
-Message-ID: <72451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] imagemagick6: 6.9.10-68 -> 6.9.10-69, imagemagick7: 7.0.8-68 -> 7.0.9-0
+Date: Fri, 01 Nov 2019 16:59:36 +0000
+Message-ID: <72098.merged.1572627576@nixpkgs.nixlore.dev>
+In-Reply-To: <72098@nixpkgs.nixlore.dev>
+References: <72098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72451
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72098
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NixOS version: 19.09
-
-I disabled ipv6 via `networking.enableIPv6 = false;` like described in the manual, but it doesn't apply for my wifi adapter as you can see:
-
-```
-$ sudo sysctl -a | grep disable_ipv6
-net.ipv6.conf.all.disable_ipv6 = 1
-net.ipv6.conf.br-7e76217ab500.disable_ipv6 = 1
-net.ipv6.conf.default.disable_ipv6 = 1
-net.ipv6.conf.docker0.disable_ipv6 = 1
-net.ipv6.conf.lo.disable_ipv6 = 1
-net.ipv6.conf.tun0.disable_ipv6 = 1
-net.ipv6.conf.tun1.disable_ipv6 = 1
-net.ipv6.conf.vboxnet0.disable_ipv6 = 1
-net.ipv6.conf.virbr0.disable_ipv6 = 1
-net.ipv6.conf.virbr0-nic.disable_ipv6 = 1
-net.ipv6.conf.wlp2s0.disable_ipv6 = 0
-
-```
-
-The interface has ipv6 addresses and when I try to ping google it uses ipv6.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/72451
+Merged into master as 9ebe6211faba3cac02ee151a601b99657211c4ca.
