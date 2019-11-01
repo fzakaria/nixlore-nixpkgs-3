@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccls: 0.20190823.3 -> 0.20190823.4
-Date: Fri, 01 Nov 2019 20:39:24 +0000
-Message-ID: <72462.merged.1572640764@nixpkgs.nixlore.dev>
-In-Reply-To: <72462@nixpkgs.nixlore.dev>
-References: <72462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [19.09] imagemagick bumps
+Date: Fri, 01 Nov 2019 20:41:51 +0000
+Message-ID: <72453.r310685793@nixpkgs.nixlore.dev>
+In-Reply-To: <72453@nixpkgs.nixlore.dev>
+References: <72453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72462
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72453#pullrequestreview-310685793
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67b79add8c08e3fe44ec8c62f5ccf6f4e855b921.
+Approved.
+
+WFM macos 10.13
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
