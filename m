@@ -1,45 +1,35 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.timescaledb: 1.4.2 -> 1.5.0
-Date: Fri, 01 Nov 2019 15:41:58 +0000
-Message-ID: <72440.patch.bfdbbeb45293@nixpkgs.nixlore.dev>
-In-Reply-To: <72440@nixpkgs.nixlore.dev>
-References: <72440@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresqlPackages.pg_topn: 2.2.2 -> 2.3.0
+Date: Fri, 01 Nov 2019 15:45:37 +0000
+Message-ID: <72441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72440/commits/bfdbbeb452938691e78f404a7df26521c40179c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72441
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/timescale/timescaledb/releases/tag/1.5.0
----
- pkgs/servers/sql/postgresql/ext/timescaledb.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-index ef3dc4894d7b..296e7e0a41a4 100644
---- a/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-+++ b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-@@ -8,7 +8,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "timescaledb";
--  version = "1.4.2";
-+  version = "1.5.0";
- 
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ postgresql openssl ];
-@@ -17,10 +17,10 @@ stdenv.mkDerivation rec {
-     owner  = "timescale";
-     repo   = "timescaledb";
-     rev    = "refs/tags/${version}";
--    sha256 = "06mchpfjh4kskxq5r8b84870gl37xcqdf14n96qjb4nbyw9l8xcc";
-+    sha256 = "0qw7yp2vh3fkx43zlnj8xsvd0d68rcmdcl3p9jpmr97hyl376xf2";
-   };
- 
--  cmakeFlags = [ "-DSEND_TELEMETRY_DEFAULT=OFF" ];
-+  cmakeFlags = [ "-DSEND_TELEMETRY_DEFAULT=OFF" "-DREGRESS_CHECKS=OFF" ];
- 
-   # Fix the install phase which tries to install into the pgsql extension dir,
-   # and cannot be manually overridden. This is rather fragile but works OK.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72441
+base-commit: 5d6d502b47f568d18d8d531e8130727007ad2ecd
