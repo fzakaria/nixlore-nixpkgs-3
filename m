@@ -1,17 +1,25 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] RFC: Emacs 27 derivation
-Date: Fri, 01 Nov 2019 11:07:35 +0000
-Message-ID: <65300.c548751138@nixpkgs.nixlore.dev>
-In-Reply-To: <65300@nixpkgs.nixlore.dev>
-References: <65300@nixpkgs.nixlore.dev>
+Subject: Re: lutris-free: GOG integration broken due to missing dependency
+Date: Fri, 01 Nov 2019 16:24:31 +0000
+Message-ID: <65416.c548852036@nixpkgs.nixlore.dev>
+In-Reply-To: <65416@nixpkgs.nixlore.dev>
+References: <65416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65300#issuecomment-548751138
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65416#issuecomment-548852036
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ar1a I'd actually like to close this PR, if a user wants bleeding edge emacs we now have the emacs overlay: https://github.com/nix-community/emacs-overlay.
+Having very similar issues with the 'lutris' package on nixos 19.09
 
-Are you fine with this?
+I'm trying to use Battle.net from blizzard and getting the following error:
+
+```
+00f7:err:winediag:gnutls_initialize failed to load libgnutls, no support for encryption
+00f7:err:winediag:gnutls_initialize failed to load libgnutls, no support for pfx import/export
+00f7:err:winediag:schan_imp_init Failed to load libgnutls, secure connections will not be available.
+```
+
+edit: this issue is unrelated and resolved through #73214
