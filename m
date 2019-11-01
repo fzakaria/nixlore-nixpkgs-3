@@ -1,12 +1,12 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qtcreator 4.9.1 -> 4.10.0
-Date: Fri, 01 Nov 2019 13:35:24 +0000
-Message-ID: <70573.rc341573751@nixpkgs.nixlore.dev>
+Date: Fri, 01 Nov 2019 13:37:04 +0000
+Message-ID: <70573.rc341574335@nixpkgs.nixlore.dev>
 In-Reply-To: <70573.rc339527380@nixpkgs.nixlore.dev>
 References: <70573@nixpkgs.nixlore.dev> <70573.rc339527380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70573#discussion_r341573751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70573#discussion_r341574335
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,6 +23,4 @@ Content-Transfer-Encoding: 8bit
 > + {
 > +-    removeClangSystemHeaderPaths(builtInHeaderPaths);
 
-Looking at the code [1], it appears that "removeClangSystemHeaderPaths" removes the system clang include directories. It's not clear at all why we should disable this. Perhaps it is supposed to be able to find includes from `clang_qt_vendor` instead?
-
-[1] https://github.com/qt-creator/qt-creator/blob/master/src/plugins/cpptools/headerpathfilter.cpp
+Also is this an issue that is seen in 4.10.0 only or 4.9.1 as well?
