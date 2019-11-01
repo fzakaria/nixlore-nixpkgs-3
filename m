@@ -1,39 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] busybox: 1.30.1 -> 1.31.1
-Date: Fri, 01 Nov 2019 17:06:03 +0000
-Message-ID: <72452.patch.45118cd305b6@nixpkgs.nixlore.dev>
-In-Reply-To: <72452@nixpkgs.nixlore.dev>
-References: <72452@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [19.09] imagemagick bumps
+Date: Fri, 01 Nov 2019 17:13:29 +0000
+Message-ID: <72453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72452/commits/45118cd305b6aa1375ad46bbb9da191e3b1279ff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72453
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/busybox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Backport imagemagick version bumps to 19.09. Contains CVE fixes.
 
-diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
-index 40b44514f1b3..41ac6e94ab37 100644
---- a/pkgs/os-specific/linux/busybox/default.nix
-+++ b/pkgs/os-specific/linux/busybox/default.nix
-@@ -34,14 +34,14 @@ let
- in
- 
- stdenv.mkDerivation rec {
--  name = "busybox-1.30.1";
-+  name = "busybox-1.31.1";
- 
-   # Note to whoever is updating busybox: please verify that:
-   # nix-build pkgs/stdenv/linux/make-bootstrap-tools.nix -A test
-   # still builds after the update.
-   src = fetchurl {
-     url = "https://busybox.net/downloads/${name}.tar.bz2";
--    sha256 = "1p7vbnwj60q6zkzrzq3pa8ybb7mviv2aa5a8g7s4hh6kvfj0879x";
-+    sha256 = "1659aabzp8w4hayr4z8kcpbk2z1q2wqhw7i1yb0l72b45ykl1yfh";
-   };
- 
-   hardeningDisable = [ "format" "pie" ]
+See https://github.com/NixOS/nixpkgs/pull/71099 and https://github.com/NixOS/nixpkgs/pull/72098 for details. Might break gscan2pdf.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @veprbl
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72453
+base-commit: 20c33217307160291510c5c1e38b14e193a7e8e4
