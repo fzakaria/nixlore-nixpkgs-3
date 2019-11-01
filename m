@@ -1,41 +1,42 @@
-From: "mm--" <mm--@users.noreply.github.com>
+From: "Josh Moller-Mara" <jmm@cns.nyu.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [19.09] rPackages.RMariaDB, rPackages.RMySQL: Fix builds
-Date: Fri, 01 Nov 2019 09:19:07 +0000
-Message-ID: <72413@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rPackages.RMySQL: Fix build
+Date: Fri, 01 Nov 2019 09:19:08 +0000
+Message-ID: <72413.patch.ff7cd0e91a81@nixpkgs.nixlore.dev>
+In-Reply-To: <72413@nixpkgs.nixlore.dev>
+References: <72413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72413/commits/ff7cd0e91a810ca2317281d3f7f03c92063454c1
 X-GitHub-Login: mm--
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`rPackages.RMySQL` was failing to build for me.
-When searching for this problem I came cross issue #62412  whichshowed that `rPackages.RMariaDB` was failing to build as well.
-
-It looks like both packages needed to depend on the `dev` output of the `mariadb.connector-c` and `mysql.connector-c`. `RMariaDB` also needed `patchShebangs` for its configure script.
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
-Tested this on NixOS 19.09 as well as a multi-user Nix installation on an Ubuntu machine.
-
+RMySQL was not building as `mysql_config` (which the config script
+uses to determine C flags) is in pkgs.mysql.connector-c.dev but not
+pkgs.mysql.connector-c
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72413
-base-commit: 02ad40a8ff637b6c42167017abd9fed5aae6c5c2
+ pkgs/development/r-modules/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index 4c8935d92221..3881c742e84b 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -325,7 +325,7 @@ let
+     rmatio = [ pkgs.zlib.dev ];
+     Rmpfr = [ pkgs.gmp pkgs.mpfr.dev ];
+     Rmpi = [ pkgs.openmpi ];
+-    RMySQL = [ pkgs.zlib pkgs.mysql.connector-c pkgs.openssl.dev ];
++    RMySQL = [ pkgs.zlib pkgs.mysql.connector-c.dev pkgs.openssl.dev ];
+     RNetCDF = [ pkgs.netcdf pkgs.udunits ];
+     RODBCext = [ pkgs.libiodbc ];
+     RODBC = [ pkgs.libiodbc ];
+@@ -813,7 +813,6 @@ let
+     });
+ 
+     RMySQL = old.RMySQL.overrideDerivation (attrs: {
+-      MYSQL_DIR=pkgs.mysql.connector-c;
+       preConfigure = ''
+         patchShebangs configure
+       '';
