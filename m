@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] build-support/rust: Add target option
-Date: Fri, 01 Nov 2019 15:46:48 +0000
-Message-ID: <71899.merged.1572623208@nixpkgs.nixlore.dev>
-In-Reply-To: <71899@nixpkgs.nixlore.dev>
-References: <71899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release-lib.nix: initialize pkgs for the currentSystem
+Date: Fri, 01 Nov 2019 19:57:04 +0000
+Message-ID: <71791.c548929575@nixpkgs.nixlore.dev>
+In-Reply-To: <71791@nixpkgs.nixlore.dev>
+References: <71791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71899
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71791#issuecomment-548929575
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56240d7f20a2cc4b931a89617c37403586dc5b74.
+Why does `release-lib` need `pkgs` at all? If it is just for my `assertTrue` then I am sure we can do something better.
