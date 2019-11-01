@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alembic: 1.7.11 -> 1.7.12
-Date: Fri, 01 Nov 2019 17:21:48 +0000
-Message-ID: <72454.patch.db781bcc4a57@nixpkgs.nixlore.dev>
-In-Reply-To: <72454@nixpkgs.nixlore.dev>
-References: <72454@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trac: init at 1.4
+Date: Fri, 01 Nov 2019 17:22:39 +0000
+Message-ID: <72455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72454/commits/db781bcc4a57c69b38206c2a9b640f03f20f651a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72455
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/alembic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/alembic/default.nix b/pkgs/development/libraries/alembic/default.nix
-index 263acfed63a0..0c3ba0abaa9a 100644
---- a/pkgs/development/libraries/alembic/default.nix
-+++ b/pkgs/development/libraries/alembic/default.nix
-@@ -3,13 +3,13 @@
- stdenv.mkDerivation rec
- {
-   pname = "alembic";
--  version = "1.7.11";
-+  version = "1.7.12";
- 
-   src = fetchFromGitHub {
-     owner = "alembic";
-     repo = "alembic";
-     rev = version;
--    sha256 = "1lalbqn4cwf0vp4hiq72gwpd7kq501j21rnjb380mv26pk7r2ivz";
-+    sha256 = "0a9icrv6pwh2b73lywq1aj7i19pmzpg59iy3ngal8vq4zdciylqc";
-   };
- 
-   outputs = [ "bin" "dev" "out" "lib" ];
+trac: init at 1.4
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72455
+base-commit: 548985b1a7f1631ca8ab3f968b0b00a704df8845
