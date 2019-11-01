@@ -1,26 +1,39 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Doc: How to check that "all depending packages build"
-Date: Fri, 01 Nov 2019 03:35:20 +0000
-Message-ID: <72403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] displaylink: make it work!
+Date: Fri, 01 Nov 2019 04:52:05 +0000
+Message-ID: <72404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72403
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72404
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-The documentation states that i should check that "all depending packages build". But how?
+We need a newer linuxPackages.evdi as well as an xorg.conf fragment in order for things to work with kernel 5.3.
 
-https://nixos.org/nixpkgs/manual/#chap-reviewing-contributions
+Written from a USB3.0 connected displaylink screen, so this works.
 
-The "Building the package locally." point has two options: doing it manually and rebasing onto nixos-unstable or using nix-review.
+###### Things done
 
-The manual part leaves you with a nixpkgs checkout. Please explain how to build a package (nix build ...) AND how to build all depending packages.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Does nix-review build all depending packages? If so, please add that information there! Of not, explain how to do it.
+###### Notify maintainers
+
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/72403
+GitHub: https://github.com/NixOS/nixpkgs/pull/72404
+base-commit: d901b961a950ecf6731659dcebabab74d1fe7f8d
