@@ -1,15 +1,17 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dhcpcd: 8.0.6 -> 8.1.1
-Date: Fri, 01 Nov 2019 07:34:10 +0000
-Message-ID: <71365.c548695105@nixpkgs.nixlore.dev>
-In-Reply-To: <71365@nixpkgs.nixlore.dev>
-References: <71365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] testing: Configure the login shell of the backdoor service
+Date: Fri, 01 Nov 2019 09:48:57 +0000
+Message-ID: <71083.c548728969@nixpkgs.nixlore.dev>
+In-Reply-To: <71083@nixpkgs.nixlore.dev>
+References: <71083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71365#issuecomment-548695105
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71083#issuecomment-548728969
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's being worked on in https://github.com/rsmarples/dhcpcd/pull/11
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/74
