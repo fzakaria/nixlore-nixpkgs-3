@@ -1,19 +1,15 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pazi: 0.4.0 -> 0.4.1
-Date: Fri, 01 Nov 2019 18:04:26 +0000
-Message-ID: <72442.r310610018@nixpkgs.nixlore.dev>
-In-Reply-To: <72442@nixpkgs.nixlore.dev>
-References: <72442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/qemu-vm: Option to use squashfs Nix store closure instead of virtfs access to host's store
+Date: Fri, 01 Nov 2019 18:04:42 +0000
+Message-ID: <72354.c548891531@nixpkgs.nixlore.dev>
+In-Reply-To: <72354@nixpkgs.nixlore.dev>
+References: <72354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72442#pullrequestreview-310610018
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72354#issuecomment-548891531
+X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-buils and runs fine :+1: thanks
-
-Reviewed-by: bbigras <bbigras@users.noreply.github.com>
+@GrahamcOfBorg test qemu-private-store
