@@ -1,16 +1,38 @@
-From: "lejonet" <lejonet@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/ceph: Rename old ceph test and add new multi-node test
-Date: Fri, 01 Nov 2019 20:50:57 +0000
-Message-ID: <72094.c548946193@nixpkgs.nixlore.dev>
-In-Reply-To: <72094@nixpkgs.nixlore.dev>
-References: <72094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [r19.09] perlPackages.libapreq2: add patch for CVE-2019-12412
+Date: Fri, 01 Nov 2019 20:51:34 +0000
+Message-ID: <72483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72094#issuecomment-548946193
-X-GitHub-Login: lejonet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72483
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@srhb 
-Now both tests are written with the framework of an authoritative dataset in the beginning being used to store the constants and then substituted into the testscript and configuration as needed.
+###### Motivation for this change
+https://security-tracker.debian.org/tracker/CVE-2019-12412
+
+Backport of #70479
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72483
+base-commit: 82b699861c27819b859abe28b17ebcfe4745a197
