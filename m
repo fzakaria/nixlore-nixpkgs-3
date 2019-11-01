@@ -1,15 +1,17 @@
-From: "vlaci" <vlaci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Standard library headers are not found with ccls
-Date: Fri, 18 Oct 2019 11:10:42 +0000
-Message-ID: <56841.c543679010@nixpkgs.nixlore.dev>
-In-Reply-To: <56841@nixpkgs.nixlore.dev>
-References: <56841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] nixos/kubernetes: stabilize cluster deployment/startup across machines
+Date: Fri, 01 Nov 2019 15:26:21 +0000
+Message-ID: <56789.c548830433@nixpkgs.nixlore.dev>
+In-Reply-To: <56789@nixpkgs.nixlore.dev>
+References: <56789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56841#issuecomment-543679010
-X-GitHub-Login: vlaci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56789#issuecomment-548830433
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have not done anything other then adding a package override to use ccls from unstable.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/kubernetes-network-malfunction-after-upgrading-to-19-09/4620/1
