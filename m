@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libglvnd, ocl-icd, vulkan-loader: Add /run/opengl-driver(-32) to RUNPATH.
-Date: Fri, 01 Nov 2019 12:24:54 +0000
-Message-ID: <60985.c548769954@nixpkgs.nixlore.dev>
-In-Reply-To: <60985@nixpkgs.nixlore.dev>
-References: <60985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] frostwire-bin: 6.7.4 -> 6.8.3
+Date: Fri, 01 Nov 2019 19:48:55 +0000
+Message-ID: <60971.c548927158@nixpkgs.nixlore.dev>
+In-Reply-To: <60971@nixpkgs.nixlore.dev>
+References: <60971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60985#issuecomment-548769954
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60971#issuecomment-548927158
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/building-with-cuda-on-nixpkgs/4462/8
+@tomberek could you open an issue to track this problem?
+Since it exists with previous versions already, let's not block the version update for all users on it.
