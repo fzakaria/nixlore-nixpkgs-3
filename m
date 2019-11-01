@@ -1,45 +1,37 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Thunderbird has no Wayland support
-Date: Fri, 01 Nov 2019 04:56:46 +0000
-Message-ID: <72405@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eksctl: 0.7.0 -> 0.8.0
+Date: Fri, 01 Nov 2019 05:40:40 +0000
+Message-ID: <72406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72405
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72406
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Thunderbird supports Wayland upstream, as well as in other distros such as Gentoo[1], but that support is disabled in NixOS. 
+###### Motivation for this change
+Update `eksctl` to the latest release.
+- https://github.com/weaveworks/eksctl/releases/tag/0.8.0
 
-\[1\]: https://gitweb.gentoo.org/repo/gentoo.git/tree/mail-client/thunderbird/thunderbird-68.2.1.ebuild#n512
+###### Things done
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Setup / use Wayland WM (such as Sway)
-2. Install pkgs.thunderbird
-3. See that it runs on xWayland and is blurry on HiDPI displays.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Expected behavior**
-I expected Thundrbird to respect `MOZ_ENABLE_WAYLAND` and launched in wayland-native form.
+###### Notify maintainers
 
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.3.8, NixOS, 20.03pre199922.2f92befaf36 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.1`
- - channels(root): `"nixos-20.03pre199922.2f92befaf36"`
- - channels(bemeurer): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-attribute: thunderbird
-```
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/72405
+GitHub: https://github.com/NixOS/nixpkgs/pull/72406
+base-commit: 53a7ae01852779bd297b7e5e42860f158375404d
