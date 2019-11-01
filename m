@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "aespinosa" <aespinosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svaba: init at 1.1.0
-Date: Fri, 01 Nov 2019 02:06:55 +0000
-Message-ID: <72326.c548637853@nixpkgs.nixlore.dev>
-In-Reply-To: <72326@nixpkgs.nixlore.dev>
-References: <72326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nexus: 3.18.1-01 -> 3.19.1-01
+Date: Fri, 01 Nov 2019 02:11:32 +0000
+Message-ID: <72193.r310263611@nixpkgs.nixlore.dev>
+In-Reply-To: <72193@nixpkgs.nixlore.dev>
+References: <72193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72326#issuecomment-548637853
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72193#pullrequestreview-310263611
+X-GitHub-Login: aespinosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/explicit-runhook-in-derivation/4614/14
+lgtm
+
+Reviewed-by: aespinosa <aespinosa@users.noreply.github.com>
