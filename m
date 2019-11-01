@@ -1,38 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esptool: 2.7 -> 2.8
-Date: Fri, 01 Nov 2019 22:49:40 +0000
-Message-ID: <72492.patch.c07e12d5fb7d@nixpkgs.nixlore.dev>
-In-Reply-To: <72492@nixpkgs.nixlore.dev>
-References: <72492@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jormungandr: 0.7.0-rc3 -> 0.7.0-rc4
+Date: Fri, 01 Nov 2019 22:49:53 +0000
+Message-ID: <72493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72492/commits/c07e12d5fb7d34e54c0289fdb6088043eab37ed0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72493
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/esptool/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/esptool/default.nix b/pkgs/tools/misc/esptool/default.nix
-index 8793685069a0..5d39405fa31e 100644
---- a/pkgs/tools/misc/esptool/default.nix
-+++ b/pkgs/tools/misc/esptool/default.nix
-@@ -2,13 +2,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "esptool";
--  version = "2.7";
-+  version = "2.8";
- 
-   src = fetchFromGitHub {
-     owner = "espressif";
-     repo = "esptool";
-     rev = "v${version}";
--    sha256 = "1p5hx0rhs986ffqz78rdxg7jayndsq632399xby39k17kvd3mb31";
-+    sha256 = "01g8r449kllsmvwxzxgm243c9p7kpj5b9bkrh569zcgg9k2s0xa0";
-   };
- 
-   checkInputs = with python3.pkgs; [ flake8 flake8-future-import flake8-import-order openssl ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72493
+base-commit: d00701b84ca3e3e509c5fb6c1e22e0f075fb8326
