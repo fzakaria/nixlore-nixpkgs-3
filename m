@@ -1,15 +1,15 @@
 From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbs: 1.13.1 -> 1.14.0
-Date: Fri, 01 Nov 2019 08:02:29 +0000
-Message-ID: <71861.merged.1572595349@nixpkgs.nixlore.dev>
-In-Reply-To: <71861@nixpkgs.nixlore.dev>
-References: <71861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spirv-headers: 1.4.1 -> 1.5.1
+Date: Fri, 01 Nov 2019 08:10:58 +0000
+Message-ID: <71882.merged.1572595858@nixpkgs.nixlore.dev>
+In-Reply-To: <71882@nixpkgs.nixlore.dev>
+References: <71882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71882
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4cac5a494a2be41ed41a35d40b14aed45da6f2e8.
+Merged into master as aa3bf368620f1a8584bbd6633c3b5bc52c0b0f04.
