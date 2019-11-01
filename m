@@ -1,15 +1,15 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: riot-desktop starts and just displays "Riot is misconfigured"
-Date: Fri, 01 Nov 2019 21:11:16 +0000
-Message-ID: <64543.c548952311@nixpkgs.nixlore.dev>
-In-Reply-To: <64543@nixpkgs.nixlore.dev>
-References: <64543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins: Init various coc extension plugins
+Date: Fri, 01 Nov 2019 23:46:15 +0000
+Message-ID: <64426.c548985718@nixpkgs.nixlore.dev>
+In-Reply-To: <64426@nixpkgs.nixlore.dev>
+References: <64426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64543#issuecomment-548952311
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64426#issuecomment-548985718
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@commando-crypto Because of restrictions enforced by most web browsers, Riot web doesn't work when accessed with `file://...`. You need to either use the Electron wrapper (riot-desktop) or serve riot-web with a web server (`cd /nix/store/mw1z2jb1pckvwvwqjpdkwy60gsrwzq03-riot-web-1.5.0; python3 -m http.server 8080`).
+@rvolosatovs, no progress unfortunately, I tried a couple of times but didn't get to far before hitting issues.
