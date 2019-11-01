@@ -1,33 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "sylvainf911" <sylvainf911@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add package for pkgdiff
-Date: Fri, 01 Nov 2019 19:54:22 +0000
-Message-ID: <72312.r310664272@nixpkgs.nixlore.dev>
-In-Reply-To: <72312@nixpkgs.nixlore.dev>
-References: <72312@nixpkgs.nixlore.dev>
+Subject: Re: Darwin breakage is blocking nixpkgs-unstable and staging-19.09
+Date: Fri, 01 Nov 2019 19:55:58 +0000
+Message-ID: <72146.c548929256@nixpkgs.nixlore.dev>
+In-Reply-To: <72146@nixpkgs.nixlore.dev>
+References: <72146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72312#pullrequestreview-310664272
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72146#issuecomment-548929256
+X-GitHub-Login: sylvainf911
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nix-review pr 72312` [1](https://github.com/Mic92/nix-review)
-
-  1 package were build:
-- pkgdiff
-
----
-```console
-$ ./results/pkgdiff/bin/pkgdiff --version
-Package Changes Analyzer (PkgDiff) 1.7.2
-Copyright (C) 2016 Andrey Ponomarenko's ABI Laboratory
-License: GNU GPL <http://www.gnu.org/licenses/>
-This program is free software: you can redistribute it and/or modify it.
-
-Written by Andrey Ponomarenko.
-```
-
-Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
+It seems the nixpkgs-unstable is now redirecting to a recent build.
