@@ -1,23 +1,19 @@
 From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] opensmtpd: 6.4.2p1 -> 6.6.1p1
-Date: Thu, 31 Oct 2019 23:59:52 +0000
-Message-ID: <72390.rc341410874@nixpkgs.nixlore.dev>
-In-Reply-To: <72390.patch.96588508bb91@nixpkgs.nixlore.dev>
-References: <72390@nixpkgs.nixlore.dev> <72390.patch.96588508bb91@nixpkgs.nixlore.dev>
+Date: Fri, 01 Nov 2019 00:02:09 +0000
+Message-ID: <72390.r310239817@nixpkgs.nixlore.dev>
+In-Reply-To: <72390@nixpkgs.nixlore.dev>
+References: <72390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72390#discussion_r341410874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72390#pullrequestreview-310239817
 X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mail/opensmtpd/default.nix b/pkgs/servers/mail/opensmtpd/default.nix
-> @@ -21,8 +21,6 @@ stdenv.mkDerivation rec {
->    # See https://github.com/OpenSMTPD/OpenSMTPD/issues/885 for the `sh bootstrap`
->    # requirement
->    postPatch = ''
-> -    substituteInPlace smtpd/parse.y \
-> -      --replace "/usr/libexec/" "$out/libexec/opensmtpd/"
+One important comment about the removed substitution below.
 
-This substitution has apparently been replaced with a `PATH_LIBEXEC` `#define`, which we should override so that `PATH_LIBEXEC"/mail/mda"` etc. still works on OpenSMTPD.
+Also, I seem to remember from the mailing list that 6.6.0p2 is underway/almost coming, fixing issues with some platforms -- don't know whether it'd be worth it to wait for p2 to do the upgrade here, though.
+
+@ofborg build opensmtpd.tests
