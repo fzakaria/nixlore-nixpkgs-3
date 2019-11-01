@@ -1,22 +1,35 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jabref: 3.8.1 -> 4.3.1
-Date: Fri, 01 Nov 2019 15:15:19 +0000
-Message-ID: <72423.c548826249@nixpkgs.nixlore.dev>
-In-Reply-To: <72423@nixpkgs.nixlore.dev>
-References: <72423@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chezmoi: 1.5.5 -> 1.7.2
+Date: Fri, 01 Nov 2019 15:17:10 +0000
+Message-ID: <72435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72423#issuecomment-548826249
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72435
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build also fails on ofborg.  Did you run `nix-review wip`?  This will only check the *uncommitted* changes:
-```
-$ nix-review --help
-...
-    wip         review the uncommited changes in the working tree
-```
+###### Motivation for this change
 
-If you've already committed the changes, then it won't do anything AFAIR.  Personally, I typically run `nix-build -A $attr` manually for the attributes that are changed (or depend on the changes).
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @jhillyerd
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72435
+base-commit: 5d6d502b47f568d18d8d531e8130727007ad2ecd
