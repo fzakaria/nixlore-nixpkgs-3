@@ -1,37 +1,38 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cointop: 1.3.4 -> 1.3.6
-Date: Fri, 01 Nov 2019 13:47:12 +0000
-Message-ID: <72421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cointop: 1.3.4 -> 1.3.6
+Date: Fri, 01 Nov 2019 13:47:13 +0000
+Message-ID: <72421.patch.314334b7055f@nixpkgs.nixlore.dev>
+In-Reply-To: <72421@nixpkgs.nixlore.dev>
+References: <72421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72421/commits/314334b7055f7d8c8dac6677f1f6952c3c75e5bb
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to latest
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72421
-base-commit: f46d93458e2d236db1d698bcf5ba25a64494fd4d
+ pkgs/applications/misc/cointop/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/cointop/default.nix b/pkgs/applications/misc/cointop/default.nix
+index 099b06c078d4..cba9c1d4227b 100644
+--- a/pkgs/applications/misc/cointop/default.nix
++++ b/pkgs/applications/misc/cointop/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoPackage rec {
+   pname = "cointop";
+-  version = "1.3.4";
++  version = "1.3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "miguelmota";
+     repo = pname;
+     rev = version;
+-    sha256 = "0nw6vzp0c5r8bwnlvgzj4hzdah44p5pp03d2bcr1lkw8np8fy65n";
++    sha256 = "0xm616yjqf6qq98yjbdj6lihib2p4fh6jd91dcb59arkbs2l1nbg";
+   };
+ 
+   goPackagePath = "github.com/miguelmota/cointop";
