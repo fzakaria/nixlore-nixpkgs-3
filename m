@@ -1,34 +1,37 @@
-From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
+From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `yed` fails on 19.09 on some platforms
-Date: Fri, 01 Nov 2019 21:19:53 +0000
-Message-ID: <72431.c548954717@nixpkgs.nixlore.dev>
-In-Reply-To: <72431@nixpkgs.nixlore.dev>
-References: <72431@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gocryptfs: 1.7 -> 1.7.1
+Date: Fri, 01 Nov 2019 21:20:58 +0000
+Message-ID: <72485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72431#issuecomment-548954717
-X-GitHub-Login: matthew-piziak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72485
+X-GitHub-Login: charles-dyfis-net
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Going further I've also added a `gdk_scale` parameter for high-DPI screens, but this necessitates using `jdk11`.
+###### Motivation for this change
 
-```
-yed = pkgs.yed.overrideAttrs (attrs: rec {
-  version = "3.19.1.1"; # works where "3.19.1" does not
-  src = pkgs.fetchzip {
-    url = "https://www.yworks.com/resources/yed/demo/${attrs.pname}-${version}.zip";
-    sha256 = "0px88rc1slf7n1n8lpk56hf29ppbnnd4lrqfyggihcr0pxmw157c";
-  };
-  gdk_scale = 2;
-  installPhase = ''
-    mkdir -p $out/yed
-    cp -r * $out/yed
-    mkdir -p $out/bin
-    makeWrapper ${pkgs.jdk11}/bin/java $out/bin/yed \
-      --add-flags "-jar $out/yed/yed.jar --" \
-      --set GDK_SCALE ${toString gdk_scale}
-  '';
-});
-```
+gocryptfs 1.7.1 fixes a race condition that could potentially lead to data corruption, and drops the need for an out-of-tree patch for successful build on MacOS..
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @flokli @offlinehacker
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72485
+base-commit: 9f4d7c9941117d4e01222451b6f7c11dd41020a9
