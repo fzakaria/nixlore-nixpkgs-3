@@ -1,26 +1,15 @@
-From: "PlumpMath" <PlumpMath@users.noreply.github.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging requests: IfcOpenShell (python module)
-Date: Fri, 01 Nov 2019 18:28:09 +0000
-Message-ID: <72468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.09] backport #71851 handbrake: fix missing audio
+Date: Fri, 01 Nov 2019 18:31:27 +0000
+Message-ID: <72410.c548901437@nixpkgs.nixlore.dev>
+In-Reply-To: <72410@nixpkgs.nixlore.dev>
+References: <72410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72468
-X-GitHub-Login: PlumpMath
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72410#issuecomment-548901437
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Open source IFC library and geometry engine
-base c++
-http://ifcopenshell.org/python.html
-
-**Metadata**
-
-* homepage URL: http://ifcopenshell.org/
-* source URL: https://github.com/IfcOpenShell/IfcOpenShell
-* license: lgpl 3.0
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/72468
+@GrahamcOfBorg test handbrake
