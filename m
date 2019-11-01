@@ -1,15 +1,15 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eprover: 2.3 -> 2.4
-Date: Fri, 01 Nov 2019 22:30:50 +0000
-Message-ID: <72486.merged.1572647450@nixpkgs.nixlore.dev>
-In-Reply-To: <72486@nixpkgs.nixlore.dev>
-References: <72486@nixpkgs.nixlore.dev>
+Subject: Re: libpthread.so.0: error adding symbols: DSO missing from command line
+Date: Fri, 01 Nov 2019 22:31:46 +0000
+Message-ID: <72277.c548972411@nixpkgs.nixlore.dev>
+In-Reply-To: <72277@nixpkgs.nixlore.dev>
+References: <72277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72486
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72277#issuecomment-548972411
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d00701b84ca3e3e509c5fb6c1e22e0f075fb8326.
+Looks like https://github.com/NixOS/nixpkgs/issues/53001
