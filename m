@@ -1,45 +1,33 @@
-From: "Josh Moller-Mara" <jmm@cns.nyu.edu>
+From: "Tomahna" <Tomahna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rPackages.RMariaDB: Fix build
-Date: Fri, 01 Nov 2019 09:19:09 +0000
-Message-ID: <72413.patch.bf9c4ad361e2@nixpkgs.nixlore.dev>
-In-Reply-To: <72413@nixpkgs.nixlore.dev>
-References: <72413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scalafmt: 2.2.1 -> 2.2.2
+Date: Fri, 01 Nov 2019 09:22:35 +0000
+Message-ID: <72414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72413/commits/bf9c4ad361e21e7b46f0ea18eccf3c0308c40949
-X-GitHub-Login: mm--
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72414
+X-GitHub-Login: Tomahna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Issue #62412 reported that the configure script was not running.
-It needed `patchShebangs` as well as the `mariadb.connector-c.dev` library.
----
- pkgs/development/r-modules/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 3881c742e84b..02e866d4034e 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -325,6 +325,7 @@ let
-     rmatio = [ pkgs.zlib.dev ];
-     Rmpfr = [ pkgs.gmp pkgs.mpfr.dev ];
-     Rmpi = [ pkgs.openmpi ];
-+    RMariaDB = [ pkgs.mariadb.connector-c.dev ];
-     RMySQL = [ pkgs.zlib pkgs.mysql.connector-c.dev pkgs.openssl.dev ];
-     RNetCDF = [ pkgs.netcdf pkgs.udunits ];
-     RODBCext = [ pkgs.libiodbc ];
-@@ -812,6 +813,12 @@ let
-       LIBAPPARMOR_HOME = pkgs.libapparmor;
-     });
- 
-+    RMariaDB = old.RMariaDB.overrideDerivation (attrs: {
-+      preConfigure = ''
-+        patchShebangs configure
-+      '';
-+    });
-+
-     RMySQL = old.RMySQL.overrideDerivation (attrs: {
-       preConfigure = ''
-         patchShebangs configure
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72414
+base-commit: 87955cb30ac75bcddd3af7ebab64361cee9dfdd3
