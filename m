@@ -1,12 +1,12 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] imagemagick7: 7.0.8-58 -> 7.0.8-66
-Date: Fri, 01 Nov 2019 17:13:30 +0000
-Message-ID: <72453.patch.2f152b720809@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] imagemagick7: 7.0.8-66 -> 7.0.8-68
+Date: Fri, 01 Nov 2019 17:13:31 +0000
+Message-ID: <72453.patch.29d1e33e0a1c@nixpkgs.nixlore.dev>
 In-Reply-To: <72453@nixpkgs.nixlore.dev>
 References: <72453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72453/commits/2f152b72080915cc040387b2c1e8199f00cc4d68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72453/commits/29d1e33e0a1c5ccf33db5467d76aca90ce187d97
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ https://github.com/ryantm/nixpkgs-update tools. This update was made
 based on information from
 https://repology.org/metapackage/imagemagick/versions
 
-(cherry picked from commit 5852497f3cc75799652a89b66a0e9c6b17e66635)
+(cherry picked from commit eb6ad6e95919dca04a9126090f473b08992de424)
 ---
  pkgs/applications/graphics/ImageMagick/7.0.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/graphics/ImageMagick/7.0.nix b/pkgs/applications/graphics/ImageMagick/7.0.nix
-index 654363d36f24..bd557f7b832f 100644
+index bd557f7b832f..2c8430302c7b 100644
 --- a/pkgs/applications/graphics/ImageMagick/7.0.nix
 +++ b/pkgs/applications/graphics/ImageMagick/7.0.nix
 @@ -13,8 +13,8 @@ let
      else throw "ImageMagick is not supported on this platform.";
  
    cfg = {
--    version = "7.0.8-58";
--    sha256 = "0yfw32nydwy7ag7ina1zc6yssa146x4v35hjv6v59bci9mmj9fb1";
-+    version = "7.0.8-66";
-+    sha256 = "0wih8ag5i6qg2zhbjrlcripb5ic5l6i1z04chnlgykb84n5pcirv";
+-    version = "7.0.8-66";
+-    sha256 = "0wih8ag5i6qg2zhbjrlcripb5ic5l6i1z04chnlgykb84n5pcirv";
++    version = "7.0.8-68";
++    sha256 = "07p3gdqdfmip7066n8v7ark8kgffg7miiin814lj4zg6p3h0aja7";
      patches = [];
    };
  in
