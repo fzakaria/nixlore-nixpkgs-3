@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cfr: 0.147 -> 0.148
-Date: Fri, 01 Nov 2019 23:29:41 +0000
-Message-ID: <72482.c548983085@nixpkgs.nixlore.dev>
-In-Reply-To: <72482@nixpkgs.nixlore.dev>
-References: <72482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.flask-cors: fix build
+Date: Fri, 01 Nov 2019 23:32:25 +0000
+Message-ID: <72479.c548983552@nixpkgs.nixlore.dev>
+In-Reply-To: <72479@nixpkgs.nixlore.dev>
+References: <72479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72482#issuecomment-548983085
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72479#issuecomment-548983552
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nox-review` happy for me macos 10.13, binary executes.
+well, i guess slight broken is better than completely broken....
