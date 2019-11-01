@@ -1,35 +1,61 @@
-From: "witkamp" <witkamp@users.noreply.github.com>
+From: "Theodore Witkamp" <theodore.witkamp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] muparser: add darwin support
-Date: Fri, 01 Nov 2019 23:25:04 +0000
-Message-ID: <72499@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] muparser: add darwin support
+Date: Fri, 01 Nov 2019 23:25:05 +0000
+Message-ID: <72499.patch.e6e5e764be62@nixpkgs.nixlore.dev>
+In-Reply-To: <72499@nixpkgs.nixlore.dev>
+References: <72499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72499/commits/e6e5e764be62ce02bbe7a9d562943d5bd5eb81d5
 X-GitHub-Login: witkamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Support Darwin
-
-###### Add setfile dependency
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72499
-base-commit: a1b46bd1252517a0c0c773ba7387f845d7f6232f
+ pkgs/development/libraries/muparser/default.nix | 8 +++++---
+ pkgs/top-level/all-packages.nix                 | 4 +++-
+ 2 files changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/muparser/default.nix b/pkgs/development/libraries/muparser/default.nix
+index d058322660cf..4d3fe41dff82 100644
+--- a/pkgs/development/libraries/muparser/default.nix
++++ b/pkgs/development/libraries/muparser/default.nix
+@@ -1,4 +1,4 @@
+-{stdenv, fetchurl, unzip}:
++{stdenv, fetchurl, unzip, setfile}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "muparser";
+@@ -10,12 +10,14 @@ stdenv.mkDerivation rec {
+     sha256 = "00l92k231yb49wijzkspa2l58mapn6vh2dlxnlg0pawjjfv33s6z";
+   };
+ 
+-  buildInputs = [ unzip ];
++  buildInputs = [
++    unzip
++  ] ++ stdenv.lib.optionals stdenv.isDarwin [setfile];
+ 
+   meta = {
+     homepage = http://muparser.sourceforge.net;
+     description = "An extensible high performance math expression parser library written in C++";
+     license = stdenv.lib.licenses.mit;
+-    platforms = stdenv.lib.platforms.linux;
++    platforms = stdenv.lib.platforms.linux ++ stdenv.lib.platforms.darwin;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 65bc24a6fd65..7e96578e0951 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12710,7 +12710,9 @@ in
+ 
+   mumlib = callPackage ../development/libraries/mumlib { };
+ 
+-  muparser = callPackage ../development/libraries/muparser { };
++  muparser = callPackage ../development/libraries/muparser {
++    inherit (darwin.stubs) setfile;
++  };
+ 
+   mutest = callPackage ../development/libraries/mutest { };
+ 
