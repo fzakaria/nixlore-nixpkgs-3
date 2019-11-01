@@ -1,21 +1,58 @@
-From: "ironpinguin" <ironpinguin@users.noreply.github.com>
+From: "adrianparvino" <adrianparvino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nexus: 3.18.1-01 -> 3.19.1-01
-Date: Fri, 01 Nov 2019 05:50:21 +0000
-Message-ID: <72193.r310300727@nixpkgs.nixlore.dev>
-In-Reply-To: <72193@nixpkgs.nixlore.dev>
-References: <72193@nixpkgs.nixlore.dev>
+Subject: nixops: containers are incompatible with unstable nixos-container.pl
+Date: Fri, 01 Nov 2019 06:16:29 +0000
+Message-ID: <72407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72193#pullrequestreview-310300727
-X-GitHub-Login: ironpinguin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72407
+X-GitHub-Login: adrianparvino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Describe the bug**
+NixOps is unable to `cat /etc/os-release`, stuck at
+```
+container0> IP address is 10.233.5.2
+```
 
-lgtm
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Create the following NixOps file:
 
-as expected nexus works like before
+containers.nix
+```nix
+{
+  container0 = {
+    deployment.targetEnv = "container";
+  };
+}
+```
 
-Reviewed-by: ironpinguin <ironpinguin@users.noreply.github.com>
+2. nixops create -d containers containers.nix
+3. nixops deploy -d containers
+
+**Expected behavior**
+NixOps containers should deploy as per 19.09
+
+**Metadata**
+Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.80, NixOS, 20.03.git.3600af2 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.1`
+ - channels(root): `"nixos-19.09.976.c75de8bc12c"`
+ - nixpkgs: `/etc/nixos/nixpkgs`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/72407
