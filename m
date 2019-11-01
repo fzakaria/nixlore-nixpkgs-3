@@ -1,24 +1,18 @@
-From: "PlumpMath" <PlumpMath@users.noreply.github.com>
+From: "tadeokondrak" <tadeokondrak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging requests: MathMod
-Date: Fri, 01 Nov 2019 18:32:40 +0000
-Message-ID: <72469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vapoursynth-editor: use qt's mkDerivation
+Date: Fri, 01 Nov 2019 18:37:34 +0000
+Message-ID: <72465.c548903542@nixpkgs.nixlore.dev>
+In-Reply-To: <72465@nixpkgs.nixlore.dev>
+References: <72465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72469
-X-GitHub-Login: PlumpMath
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72465#issuecomment-548903542
+X-GitHub-Login: tadeokondrak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Mathematical modelling software
+> This program is already wrapped, so wrapQtAppsHook will ignore wrapping it. This is because it ignores scripts.
 
-**Metadata**
-
-* homepage URL: https://www.facebook.com/parisolab/
-* source URL: https://github.com/parisolab/mathmod
-* license: gpl2
-* platforms: cross-platform
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/72469
+It does seem to work anyway, but wrapping a program twice probably isn't great.  
+Fixed, if it looks good I'll make a backport PR.
