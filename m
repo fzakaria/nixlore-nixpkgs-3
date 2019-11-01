@@ -1,15 +1,29 @@
-From: "jkarni" <jkarni@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildStackProject: fails downloading resolver
-Date: Tue, 29 Oct 2019 13:27:43 +0000
-Message-ID: <32005.c547418865@nixpkgs.nixlore.dev>
-In-Reply-To: <32005@nixpkgs.nixlore.dev>
-References: <32005@nixpkgs.nixlore.dev>
+Subject: Re: mdadm services are missing
+Date: Fri, 01 Nov 2019 22:24:20 +0000
+Message-ID: <31840.c548970859@nixpkgs.nixlore.dev>
+In-Reply-To: <31840@nixpkgs.nixlore.dev>
+References: <31840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32005#issuecomment-547418865
-X-GitHub-Login: jkarni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31840#issuecomment-548970859
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would a good approach be to have `buildStackProject` take a hash for the stackage snapshot (like `fetchgit` etc), in which case we can allow ourselves impure downloads?
+NixOS uses upstream mdadm systemd services since version 19.09. Closing.
+
+But I still think NixOS lack some mdadm support in the initrd that other distros have, so I'm running with this snippet to ensure degraded arrays can be used for rootfs:
+
+```
+  boot.initrd.preLVMCommands = ''
+    for dev in /dev/md*; do
+        if [ -b "$dev" ]; then
+            mdadm --run "$dev"
+        fi
+    done
+  '';
+```
+
+But that is for another issue. About the initrd.
