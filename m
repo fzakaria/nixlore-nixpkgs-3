@@ -1,15 +1,15 @@
-From: "sylvainf911" <sylvainf911@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Darwin breakage is blocking nixpkgs-unstable and staging-19.09
-Date: Fri, 01 Nov 2019 19:55:58 +0000
-Message-ID: <72146.c548929256@nixpkgs.nixlore.dev>
-In-Reply-To: <72146@nixpkgs.nixlore.dev>
-References: <72146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncthing: simple versioning
+Date: Fri, 01 Nov 2019 19:58:29 +0000
+Message-ID: <72268.c548930009@nixpkgs.nixlore.dev>
+In-Reply-To: <72268@nixpkgs.nixlore.dev>
+References: <72268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72146#issuecomment-548929256
-X-GitHub-Login: sylvainf911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72268#issuecomment-548930009
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems the nixpkgs-unstable is now redirecting to a recent build.
+If someone were to implement the other types of versioning would they be able to do so in a backwards compatible way with this PR?
