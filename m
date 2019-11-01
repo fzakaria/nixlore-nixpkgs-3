@@ -1,25 +1,37 @@
-From: "HappyEnt" <HappyEnt@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Duplicate AUCTeX package
-Date: Fri, 01 Nov 2019 15:24:02 +0000
-Message-ID: <72438@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform: 0.12.12 -> 0.12.13
+Date: Fri, 01 Nov 2019 15:25:34 +0000
+Message-ID: <72439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72438
-X-GitHub-Login: HappyEnt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72439
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-There are currently two ways to install AUCTeX 
- 1. Through a individually maintained top-level derivation that specifies additional native dependencies
-[pkgs/tools/typesetting/tex/auctex](https://github.com/NixOS/nixpkgs/blob/69d58ee24506e2b3b5aff347ae3b0791110340ec/pkgs/tools/typesetting/tex/auctex/default.nix)
- 2. Auto-generated from elpa
-https://github.com/NixOS/nixpkgs/blob/3702a4b833db1d76fa4e4e9979b6812624ef83aa/pkgs/applications/editors/emacs-modes/elpa-generated.nix#L222
 
-As suggested in irc, the top-level expression should propably be moved to [elpa-packages.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/emacs-modes/elpa-packages.nix) as override.
+###### Motivation for this change
+Changelog: https://github.com/hashicorp/terraform/releases/tag/v0.12.13
 
-/cc @adisbladis
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/72438
+GitHub: https://github.com/NixOS/nixpkgs/pull/72439
+base-commit: 5d6d502b47f568d18d8d531e8130727007ad2ecd
