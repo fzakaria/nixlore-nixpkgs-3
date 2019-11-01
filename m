@@ -1,15 +1,25 @@
-From: "mdedetrich" <mdedetrich@users.noreply.github.com>
+From: "HappyEnt" <HappyEnt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bluetooth headsets require manual restart of daemon-reload/pulseaudio
-Date: Fri, 01 Nov 2019 15:23:42 +0000
-Message-ID: <72436.c548829465@nixpkgs.nixlore.dev>
-In-Reply-To: <72436@nixpkgs.nixlore.dev>
-References: <72436@nixpkgs.nixlore.dev>
+Subject: Duplicate AUCTeX package
+Date: Fri, 01 Nov 2019 15:24:02 +0000
+Message-ID: <72438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72436#issuecomment-548829465
-X-GitHub-Login: mdedetrich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72438
+X-GitHub-Login: HappyEnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes I suspect thats the case, I will try out the new bluez once its in nixos-unstable
+## Issue description
+There are currently two ways to install AUCTeX 
+ 1. Through a individually maintained top-level derivation that specifies additional native dependencies
+[pkgs/tools/typesetting/tex/auctex](https://github.com/NixOS/nixpkgs/blob/69d58ee24506e2b3b5aff347ae3b0791110340ec/pkgs/tools/typesetting/tex/auctex/default.nix)
+ 2. Auto-generated from elpa
+https://github.com/NixOS/nixpkgs/blob/3702a4b833db1d76fa4e4e9979b6812624ef83aa/pkgs/applications/editors/emacs-modes/elpa-generated.nix#L222
+
+As suggested in irc, the top-level expression should propably be moved to [elpa-packages.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/emacs-modes/elpa-packages.nix) as override.
+
+/cc @adisbladis
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/72438
