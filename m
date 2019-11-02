@@ -1,15 +1,39 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: 2.62.1 -> 2.62.2
-Date: Sat, 02 Nov 2019 09:06:10 +0000
-Message-ID: <72518.merged.1572685570@nixpkgs.nixlore.dev>
-In-Reply-To: <72518@nixpkgs.nixlore.dev>
-References: <72518@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Update spacy to 2.2.2 + necessary dependency updates
+Date: Sat, 02 Nov 2019 09:06:50 +0000
+Message-ID: <72552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72518
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72552
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 85b61295139b10933fa262c6a25b02a240ea479d.
+###### Motivation for this change
+
+Update spaCy to 2.2.2, this PR also bundles the necessary updates to dependencies of spaCy.
+
+Tested using the `en_core_web_sm` model.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72552
+base-commit: 13afd7a45265cdeb6d0a90446d562dff21f0d4cd
