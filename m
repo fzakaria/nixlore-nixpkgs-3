@@ -1,27 +1,15 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.cachy: 0.2.0 -> 0.3.0
-Date: Sat, 02 Nov 2019 01:27:16 +0000
-Message-ID: <72445.rc341793622@nixpkgs.nixlore.dev>
-In-Reply-To: <72445.rc341792434@nixpkgs.nixlore.dev>
-References: <72445@nixpkgs.nixlore.dev> <72445.rc341792434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix sage dependencies
+Date: Sat, 02 Nov 2019 01:33:19 +0000
+Message-ID: <72357.c548997766@nixpkgs.nixlore.dev>
+In-Reply-To: <72357@nixpkgs.nixlore.dev>
+References: <72357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72445#discussion_r341793622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72357#issuecomment-548997766
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/poetry/default.nix b/pkgs/development/python-modules/poetry/default.nix
-> @@ -29,11 +33,20 @@ let
-> [...]
-> +  # used for tests, can't be used directly for install because
-> +  # it's missing a setup.py
-> +  githubSrc = fetchFromGitHub {
-> +    owner = "sdispater";
-> +    repo = "poetry";
-> +    rev = version;
-> +    sha256 = "004s747wkil5f00r0vjff73r6vhlrrcnfan2k7pl7gyf62wfp02a";
-> +  };
-
-yes, which is why i moved the version to the the let scope...
+@GrahamcOfBorg build sage
