@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-media-sdk: 19.2.1 -> 19.3.0
-Date: Sat, 02 Nov 2019 16:34:05 +0000
-Message-ID: <72535.merged.1572712445@nixpkgs.nixlore.dev>
-In-Reply-To: <72535@nixpkgs.nixlore.dev>
-References: <72535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove unnecessary `sentry-sdk` dependencies causing problems in python27 builds
+Date: Sat, 02 Nov 2019 16:42:40 +0000
+Message-ID: <72099.merged.1572712960@nixpkgs.nixlore.dev>
+In-Reply-To: <72099@nixpkgs.nixlore.dev>
+References: <72099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72535
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72099
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5627ea76c65ef295ac7ef206373a34f69ec517d6.
+Merged into master as 78288233869b22f92c4976f3a83d84a2b9adfda2.
