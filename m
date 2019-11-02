@@ -1,15 +1,35 @@
-From: "mawis" <mawis@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot optain certificates for new domains on Let's encrypt. (ACMEv2 required)
-Date: Sat, 02 Nov 2019 12:17:37 +0000
-Message-ID: <72571.c549038608@nixpkgs.nixlore.dev>
-In-Reply-To: <72571@nixpkgs.nixlore.dev>
-References: <72571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] syncthingtray: 0.10.1 -> 0.10.2
+Date: Sat, 02 Nov 2019 12:22:41 +0000
+Message-ID: <72573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72571#issuecomment-549038608
-X-GitHub-Login: mawis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72573
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to <https://community.letsencrypt.org/t/end-of-life-plan-for-acmev1/88430/7?u=mawis> This will fail on 2019-11-01 while working again for 6 days from 2019-11-02 to 2019-11-07 and then fail again starting at 2019-11-08. (I don't know which time zone applies.)
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72573
+base-commit: 10487fe2423d3e05ce64bb54aa14c732754d7e12
