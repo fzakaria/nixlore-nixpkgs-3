@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.cachy: 0.2.0 -> 0.3.0
-Date: Sat, 02 Nov 2019 01:38:44 +0000
-Message-ID: <72445.rc341794097@nixpkgs.nixlore.dev>
+Date: Sat, 02 Nov 2019 01:39:11 +0000
+Message-ID: <72445.rc341794119@nixpkgs.nixlore.dev>
 In-Reply-To: <72445.rc341792434@nixpkgs.nixlore.dev>
 References: <72445@nixpkgs.nixlore.dev> <72445.rc341792434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72445#discussion_r341794097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72445#discussion_r341794119
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    sha256 = "004s747wkil5f00r0vjff73r6vhlrrcnfan2k7pl7gyf62wfp02a";
 > +  };
 
-only way I thought i could sneak tests in... didn't want to break it
+plus, there's apparently no packages that use poetry to build... so i can't use them as a way to verify correctness :(
