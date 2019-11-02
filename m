@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] update(neomutt): 2019-10-25 -> 20191102
-Date: Sat, 02 Nov 2019 08:03:02 +0000
-Message-ID: <72522.c549021012@nixpkgs.nixlore.dev>
-In-Reply-To: <72522@nixpkgs.nixlore.dev>
-References: <72522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jruby: 9.2.8.0 -> 9.2.9.0
+Date: Sat, 02 Nov 2019 08:07:13 +0000
+Message-ID: <72528.merged.1572682033@nixpkgs.nixlore.dev>
+In-Reply-To: <72528@nixpkgs.nixlore.dev>
+References: <72528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72522#issuecomment-549021012
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72528
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tweaked the commit message to follow the style guide.
+Merged into master as f36b98dbd294fd566d9c660fb74f224be5ebe1bb.
