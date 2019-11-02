@@ -1,39 +1,60 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] octoprint: 1.3.11 -> 1.3.12
-Date: Sat, 02 Nov 2019 22:14:54 +0000
-Message-ID: <72630@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] octoprint: 1.3.11 -> 1.3.12
+Date: Sat, 02 Nov 2019 22:14:55 +0000
+Message-ID: <72630.patch.c1d87b7e835b@nixpkgs.nixlore.dev>
+In-Reply-To: <72630@nixpkgs.nixlore.dev>
+References: <72630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72630/commits/c1d87b7e835bce5370c300937ddb776752aee849
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New upstream version.  I also updated all the plugins to the latest versions.
-
-I didn't print anything yet, but octoprint is running fine.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @abbradar @peterhoeg
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72630
-base-commit: 5f5bfce078257ba9a882aaccf0bd8ac3d0232e78
+ pkgs/applications/misc/octoprint/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/octoprint/default.nix b/pkgs/applications/misc/octoprint/default.nix
+index c0bacc2c50d2..29a04627bef4 100644
+--- a/pkgs/applications/misc/octoprint/default.nix
++++ b/pkgs/applications/misc/octoprint/default.nix
+@@ -56,17 +56,18 @@ let
+     "websocket-client"
+     "wrapt"
+     "sentry-sdk"
++    "werkzeug" # 0.16 just deprecates some stuff
+   ];
+ 
+ in py.pkgs.buildPythonApplication rec {
+   pname = "OctoPrint";
+-  version = "1.3.11";
++  version = "1.3.12";
+ 
+   src = fetchFromGitHub {
+     owner  = "foosel";
+     repo   = "OctoPrint";
+     rev    = version;
+-    sha256 = "1102ki1819wsmkfg4riz4i0hjlr3w6nsvk8wrzqq0lc0s5ycf4jx";
++    sha256 = "1lmqssgwjyhknjf3x58g7cr0fqz7fs5a3rl07r69wfpch63ranyd";
+   };
+ 
+   propagatedBuildInputs = with py.pkgs; [
+@@ -75,7 +76,7 @@ in py.pkgs.buildPythonApplication rec {
+     psutil pyserial flask_login netaddr markdown sockjs-tornado
+     pylru pyyaml sarge feedparser netifaces click websocket_client
+     scandir chainmap future futures wrapt monotonic emoji
+-    frozendict cachelib sentry-sdk typing
++    frozendict cachelib sentry-sdk typing filetype
+   ] ++ lib.optionals stdenv.isDarwin [ py.pkgs.appdirs ];
+ 
+   checkInputs = with py.pkgs; [ nose mock ddt ];
+@@ -96,6 +97,6 @@ in py.pkgs.buildPythonApplication rec {
+     homepage = https://octoprint.org/;
+     description = "The snappy web interface for your 3D printer";
+     license = licenses.agpl3;
+-    maintainers = with maintainers; [ abbradar ];
++    maintainers = with maintainers; [ abbradar gebner ];
+   };
+ }
