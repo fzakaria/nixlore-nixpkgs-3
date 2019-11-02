@@ -1,22 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] update most packages I maintain
-Date: Fri, 01 Nov 2019 23:47:56 +0000
-Message-ID: <72020.rc341785081@nixpkgs.nixlore.dev>
-In-Reply-To: <72020.patch.2e836933a0c3@nixpkgs.nixlore.dev>
-References: <72020@nixpkgs.nixlore.dev> <72020.patch.2e836933a0c3@nixpkgs.nixlore.dev>
+Date: Sat, 02 Nov 2019 06:56:59 +0000
+Message-ID: <72020.rc341801473@nixpkgs.nixlore.dev>
+In-Reply-To: <72020.rc341784389@nixpkgs.nixlore.dev>
+References: <72020@nixpkgs.nixlore.dev> <72020.rc341784389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72020#discussion_r341785081
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72020#discussion_r341801473
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -4318,6 +4318,7 @@ in {
->    kmsxx = (callPackage ../development/libraries/kmsxx {
+> diff --git a/pkgs/development/libraries/kmsxx/default.nix b/pkgs/development/libraries/kmsxx/default.nix
+> @@ -1,25 +1,36 @@
+> [...]
+>  
+>    pythonPath = [ ];
+>    passthru.python = python;
+>  
+> +  preConfigure = ''
+> +    echo "install(TARGETS kmscube DESTINATION bin)" >> kmscube/CMakeLists.txt
+> +    echo "install(TARGETS kmsview kmscapture kmsblank wbcap wbm2m)" >> utils/CMakeLists.txt
+> +  '';
 
-so that certain hooks work correctly
-```suggestion
-  kmsxx = toPythonModule (callPackage ../development/libraries/kmsxx {
-```
+@jonringer Sure! https://github.com/tomba/kmsxx/pull/38
