@@ -1,25 +1,24 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gst-launch-1.0 needs glib-networking for SSL/TLS support
-Date: Sat, 02 Nov 2019 22:06:42 +0000
-Message-ID: <72579.c549085457@nixpkgs.nixlore.dev>
-In-Reply-To: <72579@nixpkgs.nixlore.dev>
-References: <72579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: default `environment.homeBinInPath` to false
+Date: Sat, 02 Nov 2019 22:09:40 +0000
+Message-ID: <72584.rc341827598@nixpkgs.nixlore.dev>
+In-Reply-To: <72584.patch.a06529b7adbf@nixpkgs.nixlore.dev>
+References: <72584@nixpkgs.nixlore.dev> <72584.patch.a06529b7adbf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72579#issuecomment-549085457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72584#discussion_r341827598
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They mentioned `wrapGAppsHook` because if `glib-networking` was added to `buildInputs` it would have produced a script to export 
-```
-GIO_EXTRA_MODULES=/nix/store/q96w3zn26siwl9nz9hq9nvhva6sp78q4-glib-networking-2.62.1/lib/gio/modules
-```
+> diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
+> @@ -125,6 +125,12 @@
+>        <link linkend="opt-networking.interfaces">networking.interfaces.&lt;name&gt;.…</link> options.
+>      </para>
+>     </listitem>
+> +   <listitem>
+> +     <para>
+> +       The option <literal>environment.homeBinInPath</literal> has been introduced and defaulted to <literal>false</literal>.
 
-So your issue would have been solved if `gst-launch-1.0` was wrapped and that entry was added for glib-networking's gio module.
-
-What we do in nixos, for applications that need glib-networking functionality but aren't wrapped, is set it in the global nixos environment
-https://github.com/NixOS/nixpkgs/blob/5f5bfce078257ba9a882aaccf0bd8ac3d0232e78/nixos/modules/services/desktops/gnome3/glib-networking.nix#L29
-
-I'm not sure if we should add `glib-networking` into gstreamer and wrap the example programs, but that would be the solution to this issue. For any application that uses gstreamer and gilb-networking, they'll use `wrapGAppsHook` and the environment for which the program should run will be ensured correctly.
+So the change in 20.03 is that `~/bin` will no longer be in path, it's important to users that did rely on this to know to enable this option. Can our release note explain this?
