@@ -1,15 +1,25 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "zopieux" <zopieux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jgmenu: 3.4 -> 3.5
-Date: Sat, 02 Nov 2019 14:56:30 +0000
-Message-ID: <72527.merged.1572706590@nixpkgs.nixlore.dev>
-In-Reply-To: <72527@nixpkgs.nixlore.dev>
-References: <72527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fancontrol: add test etc from #70933
+Date: Sat, 02 Nov 2019 15:05:42 +0000
+Message-ID: <72065.rc341814345@nixpkgs.nixlore.dev>
+In-Reply-To: <72065.rc339925537@nixpkgs.nixlore.dev>
+References: <72065@nixpkgs.nixlore.dev> <72065.rc339925537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72527
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72065#discussion_r341814345
+X-GitHub-Login: zopieux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7bc19a340a2eada42853e9370b1e9a6d354125e.
+> diff --git a/nixos/tests/fancontrol.nix b/nixos/tests/fancontrol.nix
+> @@ -0,0 +1,25 @@
+> +import ./make-test.nix ({ pkgs, ... } : {
+> +  name = "fancontrol";
+> +
+> +  machine =
+> +    { ... }:
+> +    { hardware.fancontrol.enable = true;
+> +      hardware.fancontrol.config = ''
+
+FYI, no, the fancontrol script won't go through any useful/greppable log output without these dummy lines.
