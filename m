@@ -1,29 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cfr: 0.147 -> 0.148
-Date: Sat, 02 Nov 2019 18:05:36 +0000
-Message-ID: <72482.r310781892@nixpkgs.nixlore.dev>
-In-Reply-To: <72482@nixpkgs.nixlore.dev>
-References: <72482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lxqt.libqtxdg: 3.3.1 -> 3.4.0
+Date: Sat, 02 Nov 2019 18:05:45 +0000
+Message-ID: <72182.c549067387@nixpkgs.nixlore.dev>
+In-Reply-To: <72182@nixpkgs.nixlore.dev>
+References: <72182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72482#pullrequestreview-310781892
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72182#issuecomment-549067387
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Resticting the platform to linux, as it fails to build on darwin.
 
-`nix-review` passes on NixOS
-diff LGTM
-executable seems to work
-leaf package
-
-```
-[3 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/72482
-1 package were build:
-cfr
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Doing the same for other components of LXQt that depends on `libqtxdg`.
