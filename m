@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] frostwire-bin: 6.7.4 -> 6.8.3
-Date: Sat, 02 Nov 2019 09:25:41 +0000
-Message-ID: <60971.merged.1572686741@nixpkgs.nixlore.dev>
+Date: Sat, 02 Nov 2019 09:49:12 +0000
+Message-ID: <60971.c549028284@nixpkgs.nixlore.dev>
 In-Reply-To: <60971@nixpkgs.nixlore.dev>
 References: <60971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60971
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60971#issuecomment-549028284
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 548985b1a7f1631ca8ab3f968b0b00a704df8845.
+@mmahut  `https://dl.frostwire.com/frostwire/6.8.3/frostwire-8.8.3.noarch.tar.gz` doesn't exist. All checks were failing. Plus it fails to run with Java 8 and now requires JRE to be Java11+
