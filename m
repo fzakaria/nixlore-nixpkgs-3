@@ -1,32 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.plumbum: 1.6.7 -> 1.6.8
-Date: Sat, 02 Nov 2019 23:33:53 +0000
-Message-ID: <72618.r310793225@nixpkgs.nixlore.dev>
-In-Reply-To: <72618@nixpkgs.nixlore.dev>
-References: <72618@nixpkgs.nixlore.dev>
+Subject: Re: GPG error: No pinentry
+Date: Sat, 02 Nov 2019 23:34:00 +0000
+Message-ID: <72597.c549090562@nixpkgs.nixlore.dev>
+In-Reply-To: <72597@nixpkgs.nixlore.dev>
+References: <72597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72618#pullrequestreview-310793225
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72597#issuecomment-549090562
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+`programs.gnupg.agent.enable = true` configures a per-user systemd.socket, which should spawn a pinentry.
 
-`nix-review` passes on NixOS (failure related to python3.8)
-diff LGTM
-flexget still seems to work
+To fix systems where this isn't configured properly, we could think about hardcoding gpg to the pinentry `ncurses` flavor, so we provide at least some usable pinentry - it currently seems to try to execute one from `${gpg.out}`, which is stupid:
 
 ```
-[7 built (1 failed), 1 copied (0.1 MiB), 0.0 MiB DL]
-error: build of '/nix/store/5haj3056mmgzwn9az39jlxjgv5wxid7g-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/72618
-1 package failed to build:
-python38Packages.rpyc
-
-6 package were build:
-flexget python27Packages.plumbum python27Packages.rpyc python37Packages.plumbum python37Packages.rpyc python38Packages.plumbum
+execve("/nix/store/rv2ihwxj7siybjv6558n8wqf853w01az-gnupg-2.2.17/bin/pinentry", ["pinentry"], 0x7ffff0004360 /* 53 vars */) = -1 ENOENT (No such file or directory)
 ```
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+--
+
+```
+-  pinentry-gnome = (stdenv.lib.getOutput "gnome" pinentry);
++  pinentry-gnome = (stdenv.lib.getOutput "gnome3" pinentry);
+```
+is definitely a bug - the output is called `gnome3` - no idea why `stdenv.lib.getOutput` doesn't fail eval.
+
+@jtojnar mind filing a PR?
