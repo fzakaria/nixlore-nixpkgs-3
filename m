@@ -1,36 +1,44 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openfst: 1.7.2 -> 1.7.4
-Date: Sat, 02 Nov 2019 17:02:17 +0000
-Message-ID: <72599.patch.a5554ea7a252@nixpkgs.nixlore.dev>
-In-Reply-To: <72599@nixpkgs.nixlore.dev>
-References: <72599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opencv4: 4.1.0 -> 4.1.2, addressing CVE-2019-14491, CVE-2019-14492 & CVE-2019-15939
+Date: Sat, 02 Nov 2019 17:05:38 +0000
+Message-ID: <72600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72599/commits/a5554ea7a252052ab333935f506e777bcf13a428
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72600
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/openfst/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://nvd.nist.gov/vuln/detail/CVE-2019-14491
+https://nvd.nist.gov/vuln/detail/CVE-2019-14492
+https://nvd.nist.gov/vuln/detail/CVE-2019-15939
 
-diff --git a/pkgs/development/libraries/openfst/default.nix b/pkgs/development/libraries/openfst/default.nix
-index 6554d025311b..51ed495a9959 100644
---- a/pkgs/development/libraries/openfst/default.nix
-+++ b/pkgs/development/libraries/openfst/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "openfst";
--  version = "1.7.2";
-+  version = "1.7.4";
- 
-   src = fetchurl {
-     url = "http://www.openfst.org/twiki/pub/FST/FstDownload/${pname}-${version}.tar.gz";
--    sha256 = "0fqgk8195kz21is09gwzwnrg7fr9526bi9mh4apyskapz27pbhr1";
-+    sha256 = "0drhq5348vbaccpa0z3jvd5hyv5bm2i9xrak1wb4yvl2mx77dbmh";
-   };
-   meta = {
-     description = "Library for working with finite-state transducers";
+Most internal downloads are unchanged except for "ade" which was bumped from v0.1.1d to v0.1.1f between these releases.
+
+Only failing reverse dependency is `winswitch` on linux which was failing already.
+
+Now for 3.x...
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @mdaiter @basvandijk
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72600
+base-commit: 78288233869b22f92c4976f3a83d84a2b9adfda2
