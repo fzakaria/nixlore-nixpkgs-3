@@ -1,101 +1,102 @@
-From: "nschoe" <nschoe@users.noreply.github.com>
+From: "chrissound" <chrissound@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gst-launch-1.0 needs glib-networking for SSL/TLS support
-Date: Sat, 02 Nov 2019 13:08:37 +0000
-Message-ID: <72579@nixpkgs.nixlore.dev>
+Subject: Containers with private networking + host's NAT enabled does not have external connectivity
+Date: Sat, 02 Nov 2019 13:08:42 +0000
+Message-ID: <72580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72579
-X-GitHub-Login: nschoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72580
+X-GitHub-Login: chrissound
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 **Describe the bug**
-Gstreamer cannot support SSL/TLS URIs.
+
+When choosing a private network for a container defined declaratively, as well as enable the networking NAT - the container would not have external access.
+
+It only starts to work correctly when I manually add a iptables postrouting `MASQUERADE` rule:
+`iptables -t nat -A POSTROUTING -o wlp2s0f0u7 -j MASQUERADE`
+
+Additional info here: https://unix.stackexchange.com/questions/548886/how-to-enable-internet-access-for-nixos-container-with-private-network/550029#550029
+
+The iptables rules generated is (without my workaround / manual fix):
+```
+sudo iptables -L -v -t nat
+Chain PREROUTING (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 nixos-nat-pre  all  --  any    any     anywhere             anywhere            
+
+Chain INPUT (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain OUTPUT (policy ACCEPT 8 packets, 605 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain POSTROUTING (policy ACCEPT 8 packets, 605 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+    8   605 nixos-nat-post  all  --  any    any     anywhere             anywhere            
+
+Chain DOCKER (0 references)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain LIBVIRT_PRT (0 references)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain nixos-nat-post (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 MASQUERADE  all  --  any    wlp2s0f0u8  anywhere             anywhere             mark match 0x1
+
+Chain nixos-nat-pre (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 MARK       all  --  ve-+   any     anywhere             anywhere             MARK set 0x1
+```
 
 **To Reproduce**
-Steps to reproduce the behavior:
-1. Enter a `nix-shell` environment with the gstreamer plugins:
-`nix-shell -p nix-shell -p gst_all_1.gst-plugins-base gst_all_1.gst-plugins-good`
-2. Try using a basic pipeline from gstreamer basic tutorial:
-`gst-launch-1.0 playbin uri=https://www.freedesktop.org/software/gstreamer-sdk/data/media/sintel_trailer-480p.webm`
+```
+    networking.nat.enable = true;
+    networking.nat.internalInterfaces = ["ve-+"];
+    networking.nat.externalInterface = "wlp2s0f0u8";
+
+  networking.firewall.enable = true;
+  networking.firewall.allowedTCPPorts =  [ 80 81 443 5900 2049 111 9000  24800 ];
+  networking.firewall.trustedInterfaces = [ "ve-+" "ve-nixbincache"];
+```
+
+And the container:
+```
+  containers.nixbincache = {
+    privateNetwork = true;
+    hostAddress = "192.168.140.10";
+    localAddress = "192.168.140.11";
+
+    config = { config, pkgs, ... }:
+    {
+
+      environment.systemPackages = with pkgs; [
+        traceroute
+      ];
+
+      networking.firewall.enable = false;
+      networking.firewall.rejectPackets = true;
+      networking.firewall.allowedTCPPorts =  [ 80 443 ];
+...
+```
 
 **Expected behavior**
-It should open the video and play it.
-
-**Error reported**
-I get this error:
-```
-Setting pipeline to PAUSED ...
-Pipeline is PREROLLING ...
-Got context from element 'source': gst.soup.session=context, session=(SoupSession)NULL, force=(boolean)false;
-ERROR: from element /GstPlayBin:playbin0/GstURIDecodeBin:uridecodebin0/GstSoupHTTPSrc:source: Secure connection setup failed.
-Additional debug info:
-../ext/soup/gstsouphttpsrc.c(1379): gst_soup_http_src_parse_status (): /GstPlayBin:playbin0/GstURIDecodeBin:uridecodebin0/GstSoupHTTPSrc:source:
-TLS/SSL support not available; install glib-networking (6), URL: https://www.freedesktop.org/software/gstreamer-sdk/data/media/sintel_trailer-480p.webm, Redirect to: (NULL)
-ERROR: pipeline doesn't want to preroll.
-Setting pipeline to NULL ...
-Freeing pipeline ...
-```
-**What I tried**
-
-1. So I tried getting in a new shell with `glib-networking` and `gnutls` added, it doesn't change anything.
-2. I asked around on #gstreamer (IRC), but all I got was "you need a gnutls enabled glib-networking". So I took a look at glib-networking/default.nix, it already has `gnutls` as a dependency. By looking at the meson options on the github for glib-networking, I saw that the feature `gnutls` was set to `auto`, so I added `-Dgnutls=enabled` in the `mesonFlags` array, in glib-networking/default.nix and tried entering the shell again, but I keep getting the same error.
-3. Somebody on #nixos (IRC) told me about `wrapGAppsHook`, which I did not understand, but from a quick look at the nixos manual, I tried adding it to glib-networking's dependencies and added `wrapGAppsHook` in its `nativeBuildInputs` list but again, it did not make the slight difference.
-
-So I don't understand what is going one nor what should be done.
-
-Please note that I then tried to use the uninstalled version of gstreamer, build with `gst-build`. Everything builds okay and all, but I have _the same problem_. So I don't know what is wrong :/
-
-For information, here is my shell.nix's `buildInputs` (for building and using the uninstalled `gst-build`):
-```
-buildInputs = [
-                glib
-                pkg-config
-                flex
-                cmake
-                bison
-                libsoup
-                libnice
-                gnutls
-                openssl
-                meson
-                python35
-                ninja
-                openh264
-                json-glib
-                glib-networking
-    ];
-```
-Not sure if this helps.
+I expect to have external access (being able to ping my router IP + ping an external internet IP), with the configuration above.
 
 **Metadata**
-Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
 ```
-- system: `"x86_64-linux"`
- - host os: `Linux 4.19.79, NixOS, 19.03.173592.e758436f986 (Koi)`
+nix run nixpkgs.nix-info -c nix-info -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.79, NixOS, 19.09.789.7952807791d (Loris)`
  - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.2.2`
- - channels(nschoe): `""`
- - channels(root): `"nixos-19.03.173592.e758436f986, unstable-20.03pre196725.94500c93dc2"`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3`
+ - channels(root): `"nixos-19.09.789.7952807791d, unstable-20.03pre194957.bef773ed53f"`
+ - channels(chris): `"nixos-19.03.173592.e758436f986, unstable-19.03pre166316.15eb4c361c7"`
  - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 ```
-I don't know how much this is related, but I tried running centricular's gstreamer-based, webrtc example, it compiled okay, but when run, I get:
-```
- ./webrtc-sendrecv --peer-id=2134
-Connecting to server...
-< HTTP/1.1 6 TLS/SSL support not available; install glib-networking
-< Soup-Debug-Timestamp: 1572699994
-< Soup-Debug: SoupMessage 0 (0x1add0c0)
-  
-The server did not accept the WebSocket handshake.
-
-(webrtc-sendrecv:13589): GLib-CRITICAL **: 14:06:34.305: g_main_loop_unref: assertion 'loop != NULL' failed
-```
-So it seems to be that this is a problem with the networking part of the glib? Something like that?
-
-Thanks for your time.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/72579
+GitHub: https://github.com/NixOS/nixpkgs/issues/72580
