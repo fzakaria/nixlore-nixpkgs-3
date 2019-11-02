@@ -1,35 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eudev: 3.2.8 -> 3.2.9
-Date: Sat, 02 Nov 2019 00:16:21 +0000
-Message-ID: <72502.patch.37c2d8fe1b60@nixpkgs.nixlore.dev>
-In-Reply-To: <72502@nixpkgs.nixlore.dev>
-References: <72502@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] notekit: init at unstable-FIXME
+Date: Sat, 02 Nov 2019 00:17:33 +0000
+Message-ID: <72503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72502/commits/37c2d8fe1b60b1e92fa2c112bd579f68be9127ce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72503
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/eudev/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/eudev/default.nix b/pkgs/os-specific/linux/eudev/default.nix
-index 9d836b30dc76..d087a9e2e26d 100644
---- a/pkgs/os-specific/linux/eudev/default.nix
-+++ b/pkgs/os-specific/linux/eudev/default.nix
-@@ -3,10 +3,10 @@ let
-   s = # Generated upstream information
-   rec {
-     baseName="eudev";
--    version = "3.2.8";
-+    version = "3.2.9";
-     name="${baseName}-${version}";
-     url="http://dev.gentoo.org/~blueness/eudev/eudev-${version}.tar.gz";
--    sha256 = "1f7n8dz01yr7qvk64401xw1xs1mj60d33d9brqy1q9siks799r31";
-+    sha256 = "1z6lfhhbjs6j7pbp6ybn17ywjsdl87ql6g1p3m2y26aa10cqcqc9";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72503
+base-commit: f2f36822ca740292f6005fe29e0fe2eddfb949c9
