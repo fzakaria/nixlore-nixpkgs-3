@@ -1,31 +1,31 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GPG error: No pinentry
-Date: Sat, 02 Nov 2019 23:34:00 +0000
-Message-ID: <72597.c549090562@nixpkgs.nixlore.dev>
-In-Reply-To: <72597@nixpkgs.nixlore.dev>
-References: <72597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.django_extensions: 2.2.3 -> 2.2.5
+Date: Sat, 02 Nov 2019 23:34:59 +0000
+Message-ID: <72632.r310793256@nixpkgs.nixlore.dev>
+In-Reply-To: <72632@nixpkgs.nixlore.dev>
+References: <72632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72597#issuecomment-549090562
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72632#pullrequestreview-310793256
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`programs.gnupg.agent.enable = true` configures a per-user systemd.socket, which should spawn a pinentry.
+Approved.
 
-To fix systems where this isn't configured properly, we could think about hardcoding gpg to the pinentry `ncurses` flavor, so we provide at least some usable pinentry - it currently seems to try to execute one from `${gpg.out}`, which is stupid:
-
-```
-execve("/nix/store/rv2ihwxj7siybjv6558n8wqf853w01az-gnupg-2.2.17/bin/pinentry", ["pinentry"], 0x7ffff0004360 /* 53 vars */) = -1 ENOENT (No such file or directory)
-```
-
---
+`nix-review` passes on NixOS (failures are broken on master)
+diff LGTM
 
 ```
--  pinentry-gnome = (stdenv.lib.getOutput "gnome" pinentry);
-+  pinentry-gnome = (stdenv.lib.getOutput "gnome3" pinentry);
-```
-is definitely a bug - the output is called `gnome3` - no idea why `stdenv.lib.getOutput` doesn't fail eval.
+[8 built (4 failed), 6 copied (74.0 MiB), 27.7 MiB DL]
+error: build of '/nix/store/v47y459nd5z01byr3gsrn5i6kin2azvn-env.drv' failed
+https://github.com/NixOS/nixpkgs/pull/72632
+4 package failed to build:
+python37Packages.hyperkitty python37Packages.mailman-web python38Packages.hyperkitty python38Packages.mailman-web
 
-@jtojnar mind filing a PR?
+4 package were build:
+paperless python27Packages.django_extensions python37Packages.django_extensions python38Packages.django_extensions
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
