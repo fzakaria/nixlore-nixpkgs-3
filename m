@@ -1,17 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vapoursynth: R47.2 -> R48
-Date: Sat, 02 Nov 2019 20:30:32 +0000
-Message-ID: <72398.c549078473@nixpkgs.nixlore.dev>
-In-Reply-To: <72398@nixpkgs.nixlore.dev>
-References: <72398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abcmidi: 2019.08.11 -> 2019.10.13
+Date: Sat, 02 Nov 2019 20:31:41 +0000
+Message-ID: <72444.r310787501@nixpkgs.nixlore.dev>
+In-Reply-To: <72444@nixpkgs.nixlore.dev>
+References: <72444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72398#issuecomment-549078473
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72444#pullrequestreview-310787501
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/64
+`nix-review` passes on NixOS
+diff LGTM
+executables seem to work (don't know howh to tests them properly)
+
+```
+[3 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/72444
+1 package were build:
+abcmidi
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
