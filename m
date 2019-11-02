@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mxnet: 1.4.1 -> 1.5.0
-Date: Fri, 01 Nov 2019 09:37:21 +0000
-Message-ID: <65997.c548725478@nixpkgs.nixlore.dev>
-In-Reply-To: <65997@nixpkgs.nixlore.dev>
-References: <65997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/phpfpm: module cleanup
+Date: Sat, 02 Nov 2019 18:49:13 +0000
+Message-ID: <65706.c549070702@nixpkgs.nixlore.dev>
+In-Reply-To: <65706@nixpkgs.nixlore.dev>
+References: <65706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65997#issuecomment-548725478
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65706#issuecomment-549070702
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python37Packages.optuna
+I think this probably needed release notes, since the user and group options are required now. I wonder what I should set these options to?
