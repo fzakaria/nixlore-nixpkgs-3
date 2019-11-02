@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libisofs: 1.5.0 -> 1.5.2
-Date: Sat, 02 Nov 2019 22:59:36 +0000
-Message-ID: <72545.merged.1572735576@nixpkgs.nixlore.dev>
-In-Reply-To: <72545@nixpkgs.nixlore.dev>
-References: <72545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.11.751 -> 0.12.907
+Date: Sat, 02 Nov 2019 23:06:18 +0000
+Message-ID: <72529.c549089059@nixpkgs.nixlore.dev>
+In-Reply-To: <72529@nixpkgs.nixlore.dev>
+References: <72529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72545
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72529#issuecomment-549089059
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d7166766d7142984049676251bcca160c3f1498.
+@jonringer are pre-built binaries not supported on ARM ?
