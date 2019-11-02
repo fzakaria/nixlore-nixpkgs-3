@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "c0deaddict" <c0deaddict@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ec2-utils: init at 0.5.1, include in amazon-image profile
-Date: Fri, 01 Nov 2019 20:57:45 +0000
-Message-ID: <67347.merged.1572641865@nixpkgs.nixlore.dev>
-In-Reply-To: <67347@nixpkgs.nixlore.dev>
-References: <67347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.moderngl_window: init at 1.2.0
+Date: Sat, 02 Nov 2019 13:14:00 +0000
+Message-ID: <67399.c549042669@nixpkgs.nixlore.dev>
+In-Reply-To: <67399@nixpkgs.nixlore.dev>
+References: <67399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67347
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67399#issuecomment-549042669
+X-GitHub-Login: c0deaddict
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b55a7a3a57dd77ee3c160b7e83074dafa177adff.
+No problem, i've split them up.
