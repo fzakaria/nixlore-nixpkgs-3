@@ -1,15 +1,16 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "denibertovic" <denibertovic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add namespace support to Wireguard module
-Date: Sat, 02 Nov 2019 15:17:40 +0000
-Message-ID: <71510.c549053001@nixpkgs.nixlore.dev>
-In-Reply-To: <71510@nixpkgs.nixlore.dev>
-References: <71510@nixpkgs.nixlore.dev>
+Subject: Re: Home assistant hangs on second onboarding screen indefinitely
+Date: Sat, 02 Nov 2019 17:33:07 +0000
+Message-ID: <71382.c549064798@nixpkgs.nixlore.dev>
+In-Reply-To: <71382@nixpkgs.nixlore.dev>
+References: <71382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71510#issuecomment-549053001
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71382#issuecomment-549064798
+X-GitHub-Login: denibertovic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added a few tests around namespaces.
+@bjornfor @waldheinz Yes, this does solve the issue for me as well! Thanks for pointing this out! 
+And thanks @sweber83 for the fix! :cake:
