@@ -1,38 +1,25 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] i2pd: 2.28.0 -> 2.29.0
-Date: Sat, 02 Nov 2019 07:09:08 +0000
-Message-ID: <72538.patch.b73637beeba5@nixpkgs.nixlore.dev>
-In-Reply-To: <72538@nixpkgs.nixlore.dev>
-References: <72538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esptool: 2.7 -> 2.8
+Date: Sat, 02 Nov 2019 07:16:30 +0000
+Message-ID: <72492.c549018300@nixpkgs.nixlore.dev>
+In-Reply-To: <72492@nixpkgs.nixlore.dev>
+References: <72492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72538/commits/b73637beeba5577d6358033d91d179a10e5e1b22
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72492#issuecomment-549018300
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/i2pd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/i2pd/default.nix b/pkgs/tools/networking/i2pd/default.nix
-index 10e821fa1524..971d8e696864 100644
---- a/pkgs/tools/networking/i2pd/default.nix
-+++ b/pkgs/tools/networking/i2pd/default.nix
-@@ -9,13 +9,13 @@ assert upnpSupport -> miniupnpc != null;
- 
- stdenv.mkDerivation rec {
-   pname = "i2pd";
--  version = "2.28.0";
-+  version = "2.29.0";
- 
-   src = fetchFromGitHub {
-     owner = "PurpleI2P";
-     repo = pname;
-     rev = version;
--    sha256 = "0pkqm5h3zvpbspj0xdc8j4yb1j2kc9gkw77mihc9g3rqifr7jvsv";
-+    sha256 = "1issg3aidwikk4g12sa8q81zzp0hd0g8wdy2dx4899z8yrscl300";
-   };
- 
-   buildInputs = with stdenv.lib; [ boost zlib openssl ]
+espefuse.py tries to import our wrapped `esptool`, which fails due being wrapped.
+```
+$ espefuse.py
+Traceback (most recent call last):
+  File "/nix/store/5y2fc4ii19wpmykibcadlfzavdhnz71y-esptool-2.8/bin/.espefuse.py-wrapped", line 22, in <module>
+    import esptool
+  File "/nix/store/5y2fc4ii19wpmykibcadlfzavdhnz71y-esptool-2.8/bin/esptool.py", line 2
+    export PATH='/nix/store/zdh16dcvjw99ybam59zd2ijb6bx138j0-python3-3.7.5/bin:/nix/store/5y2fc4ii19wpmykibcadlfzavdhnz71y-esptool-2.8/bin:/nix/store/2w9f7hqjnkv6xw63p3jvjr5z6m12d0w5-python3.7-pyserial-3.4/bin'${PATH:+':'}$PATH
+              ^
+SyntaxError: invalid syntax
+```
