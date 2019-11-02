@@ -1,49 +1,36 @@
-From: "voobscout" <voobscout@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: virtualisation/containers.nix - Typo in param separator for systemd-nspawn "--capability" option
-Date: Sat, 02 Nov 2019 13:53:54 +0000
-Message-ID: <72585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] just: 0.4.4 -> 0.4.5
+Date: Sat, 02 Nov 2019 13:56:08 +0000
+Message-ID: <72586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72585
-X-GitHub-Login: voobscout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72586
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**A typo in params separator**
-Instead of a comma (",") there is an empty space, hence systemd-nspawn is unable to properly parse the arguments.
-https://github.com/NixOS/nixpkgs/blob/aa344e3ceaa5c4b3f6f0f9bc4980466dc0e0bb57/nixos/modules/virtualisation/containers.nix#L152
+###### Motivation for this change
+Update `just` to the latest release.
+- https://github.com/casey/just/releases/tag/v0.4.5
+###### Things done
 
-**To Reproduce**
-```nix
-{ ... }:
-{
-  containers.any.additionalCapabilities = [ "CAP_SYS_ADMIN" "CAP_NET_ADMIN" ]; 
-}
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Expected behavior**
-systemd-nspawn should be invoked with a comma as the capability params separator
-```bash
---capability="CAP_SYS_ADMIN,CAP_NET_ADMIN"
-```
+###### Notify maintainers
 
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.3.8, NixOS, 19.03.173630.705cd7f814b (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(root): `"nixos-19.03.173630.705cd7f814b"`
- - nixpkgs: `/nix/store/kja47cva7a3n143bbcdla7xnwmnkq0fb-nixexprs.tar.xz`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-# a list of nixos modules affected by the problem
-module:
-- virtualisation/containers.nix
-```
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/72585
+GitHub: https://github.com/NixOS/nixpkgs/pull/72586
+base-commit: bb4bf2fb465c149612129ad3a9f3793ede1b7a6b
