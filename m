@@ -1,33 +1,47 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] theme-jade1: 3.3 -> 1.5
-Date: Sat, 02 Nov 2019 13:12:46 +0000
-Message-ID: <72581@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] theme-jade1: 3.3 -> 1.5
+Date: Sat, 02 Nov 2019 13:12:47 +0000
+Message-ID: <72581.patch.5188ec80c103@nixpkgs.nixlore.dev>
+In-Reply-To: <72581@nixpkgs.nixlore.dev>
+References: <72581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72581/commits/5188ec80c10340dcab43909d1b9105a5797152c6
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [1.5](https://github.com/madmaxms/theme-jade-1/releases)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72581
-base-commit: 523b9f792f755902103e99994310eeb6b286c58c
+ pkgs/misc/themes/jade1/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/misc/themes/jade1/default.nix b/pkgs/misc/themes/jade1/default.nix
+index ebeb7f2d8665..01221d450142 100644
+--- a/pkgs/misc/themes/jade1/default.nix
++++ b/pkgs/misc/themes/jade1/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "theme-jade1";
+-  version = "3.3";
++  version = "1.5";
+ 
+   src = fetchFromGitHub {
+     owner = "madmaxms";
+     repo = "theme-jade-1";
+     rev = "v${version}";
+-    sha256 = "06w06dvzs1llmzpyz3c5yycsw3gslsgikalfcq5l92d72z4kzfw7";
++    sha256 = "1m3150iyk8421mkwj4x2pv29wjzqdcnvvnp3bsg11k5kszsm27a8";
+   };
+ 
+   propagatedUserEnvPkgs = [ gtk-engine-murrine ];
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with stdenv.lib; {
+-    description = "A fork of the original Linux Mint theme with dark menus, more intensive green and some other modifications";
++    description = "Fork of the original Linux Mint theme with dark menus, more intensive green and some other modifications";
+     homepage = https://github.com/madmaxms/theme-jade-1;
+     license = with licenses; [ gpl3 ];
+     platforms = platforms.linux;
