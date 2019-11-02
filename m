@@ -1,65 +1,109 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/ceph: run unprivileged, use state directories, handle non-initialized clusters without config switch
-Date: Sat, 02 Nov 2019 17:41:10 +0000
-Message-ID: <72603@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/ceph: create /etc/ceph and /var/lib/ceph via tmpfiles
+Date: Sat, 02 Nov 2019 17:41:11 +0000
+Message-ID: <72603.patch.64c9c0830286@nixpkgs.nixlore.dev>
+In-Reply-To: <72603@nixpkgs.nixlore.dev>
+References: <72603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72603/commits/64c9c083028671f6c0f3a67446932e45984e2d87
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-    nixos/ceph: create /etc/ceph and /var/lib/ceph via tmpfiles
-
-    We seem to be relying on those being present during runtime anyways.
-
-    nixos/ceph: run unprivileged, use StateDirectory and tmpfiles, don't pass extraServiceConfig
-
-    Don't pass user and group to ceph, and rely on it to drop ceps, but let
-    systemd handle running it as the appropriate user.
-
-    Use StateDirectory to create directories in
-    /var/lib/ceph/${daemonType}/${clusterName}-${daemonId}.
-
-    There previously was a condition on daemonType being one of mds,mon,rgw
-    or mgr. We only instantiate makeServices with these types, and "osd" was
-    special.
-
-    In the osd case, test examples suggest it'd be in something like
-    /var/lib/ceph/osd/ceph-${cfg.osd0.name} - so it's not special at all,
-    but exactly the same. Worst case, we'd end up with a directory we're
-    simply not using.
-
-    Unfortunately, that's not enough, as some of these directories already
-    need to exist during initialization, so we use some tmpfiles rules to
-    ensure they already exist on boot, too.
-
-    After that, we however can remove all the manual steps needed to create
-    these directories.
-
-    This also inlines the extraServiceConfig into the makeService function,
-    as we have conditionals depending on daemonType there anyways.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+We seem to be relying on those being present during runtime anyways.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72603
-base-commit: 488e6b7a239812bf5243acf7a3f3f0054229aeab
+ nixos/modules/services/network-filesystems/ceph.nix |  2 ++
+ nixos/tests/ceph-multi-node.nix                     | 13 ++-----------
+ nixos/tests/ceph-single-node.nix                    |  7 ++-----
+ 3 files changed, 6 insertions(+), 16 deletions(-)
+
+diff --git a/nixos/modules/services/network-filesystems/ceph.nix b/nixos/modules/services/network-filesystems/ceph.nix
+index 656a2d21b868..887a6ff925d2 100644
+--- a/nixos/modules/services/network-filesystems/ceph.nix
++++ b/nixos/modules/services/network-filesystems/ceph.nix
+@@ -401,7 +401,9 @@ in
+         mkMerge targets;
+ 
+     systemd.tmpfiles.rules = [
++      "d /etc/ceph - ceph ceph - -"
+       "d /run/ceph 0770 ceph ceph -"
++      "d /var/lib/ceph - ceph ceph - -"
+     ];
+   };
+ }
+diff --git a/nixos/tests/ceph-multi-node.nix b/nixos/tests/ceph-multi-node.nix
+index 6698aac3f271..13d0851366eb 100644
+--- a/nixos/tests/ceph-multi-node.nix
++++ b/nixos/tests/ceph-multi-node.nix
+@@ -118,21 +118,12 @@ let
+     $monA->mustSucceed(
+       "mkdir -p /var/lib/ceph/mgr/ceph-${cfg.monA.name}",
+       "mkdir -p /var/lib/ceph/mon/ceph-${cfg.monA.name}",
+-      "chown ceph:ceph -R /var/lib/ceph/",
+-      "mkdir -p /etc/ceph",
+-      "chown ceph:ceph -R /etc/ceph"
+     );
+     $osd0->mustSucceed(
+       "mkdir -p /var/lib/ceph/osd/ceph-${cfg.osd0.name}",
+-      "chown ceph:ceph -R /var/lib/ceph/",
+-      "mkdir -p /etc/ceph",
+-      "chown ceph:ceph -R /etc/ceph"
+     );
+     $osd1->mustSucceed(
+       "mkdir -p /var/lib/ceph/osd/ceph-${cfg.osd1.name}",
+-      "chown ceph:ceph -R /var/lib/ceph/",
+-      "mkdir -p /etc/ceph",
+-      "chown ceph:ceph -R /etc/ceph"
+     );
+ 
+     # Bootstrap ceph-mon daemon
+@@ -216,7 +207,7 @@ let
+       "systemctl stop ceph-mgr-${cfg.monA.name}",
+       "systemctl stop ceph-mon-${cfg.monA.name}"
+     );
+-    
++
+     $monA->succeed("systemctl start ceph.target");
+     $monA->waitForUnit("ceph-mon-${cfg.monA.name}");
+     $monA->waitForUnit("ceph-mgr-${cfg.monA.name}");
+@@ -224,7 +215,7 @@ let
+     $osd0->waitForUnit("ceph-osd-${cfg.osd0.name}");
+     $osd1->succeed("systemctl start ceph.target");
+     $osd1->waitForUnit("ceph-osd-${cfg.osd1.name}");
+-    
++
+     $monA->succeed("ceph -s | grep 'mon: 1 daemons'");
+     $monA->waitUntilSucceeds("ceph -s | grep 'quorum ${cfg.monA.name}'");
+     $monA->waitUntilSucceeds("ceph osd stat | grep -e '2 osds: 2 up[^,]*, 2 in'");
+diff --git a/nixos/tests/ceph-single-node.nix b/nixos/tests/ceph-single-node.nix
+index 10b77cff5a31..cb37b4b43bcd 100644
+--- a/nixos/tests/ceph-single-node.nix
++++ b/nixos/tests/ceph-single-node.nix
+@@ -83,9 +83,6 @@ let
+       "mkdir -p /var/lib/ceph/mon/ceph-${cfg.monA.name}",
+       "mkdir -p /var/lib/ceph/osd/ceph-${cfg.osd0.name}",
+       "mkdir -p /var/lib/ceph/osd/ceph-${cfg.osd1.name}",
+-      "mkdir -p /etc/ceph",
+-      "chown ceph:ceph -R /etc/ceph",
+-      "chown ceph:ceph -R /var/lib/ceph/",
+     );
+ 
+     # Bootstrap ceph-mon daemon
+@@ -166,13 +163,13 @@ let
+       "systemctl stop ceph-mgr-${cfg.monA.name}",
+       "systemctl stop ceph-mon-${cfg.monA.name}"
+     );
+-    
++
+     $monA->succeed("systemctl start ceph.target");
+     $monA->waitForUnit("ceph-mon-${cfg.monA.name}");
+     $monA->waitForUnit("ceph-mgr-${cfg.monA.name}");
+     $monA->waitForUnit("ceph-osd-${cfg.osd0.name}");
+     $monA->waitForUnit("ceph-osd-${cfg.osd1.name}");
+-    
++
+     $monA->succeed("ceph -s | grep 'mon: 1 daemons'");
+     $monA->waitUntilSucceeds("ceph -s | grep 'quorum ${cfg.monA.name}'");
+     $monA->waitUntilSucceeds("ceph osd stat | grep -e '2 osds: 2 up[^,]*, 2 in'");
