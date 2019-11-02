@@ -1,27 +1,26 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.emcee: 3.0.0 -> 3.0.1
-Date: Sat, 02 Nov 2019 23:28:43 +0000
-Message-ID: <72635.r310793088@nixpkgs.nixlore.dev>
-In-Reply-To: <72635@nixpkgs.nixlore.dev>
-References: <72635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdf2djvu: 0.9.13 -> 0.9.14
+Date: Sat, 02 Nov 2019 23:28:56 +0000
+Message-ID: <72613.r310793093@nixpkgs.nixlore.dev>
+In-Reply-To: <72613@nixpkgs.nixlore.dev>
+References: <72613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72635#pullrequestreview-310793088
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72613#pullrequestreview-310793093
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-`nix-review` passes on NixOS
-diff LGTM
+Builds and runs
 
-```
-[5 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/72635
-3 package were build:
-python27Packages.emcee python37Packages.emcee python38Packages.emcee
+```console
+$ ./results/pdf2djvu/bin/pdf2djvu --version
+pdf2djvu 0.9.14
++ DjVuLibre 3.5.27
++ Poppler 0.74.0
 ```
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
