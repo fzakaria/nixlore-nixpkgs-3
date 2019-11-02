@@ -1,23 +1,23 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.bugwarrior: depend on jira, remove unused test deps
-Date: Sat, 02 Nov 2019 09:12:55 +0000
-Message-ID: <66234.rc341804337@nixpkgs.nixlore.dev>
-In-Reply-To: <66234.patch.703adfe5436c@nixpkgs.nixlore.dev>
-References: <66234@nixpkgs.nixlore.dev> <66234.patch.703adfe5436c@nixpkgs.nixlore.dev>
+Date: Sat, 02 Nov 2019 09:13:15 +0000
+Message-ID: <66234.rc341804340@nixpkgs.nixlore.dev>
+In-Reply-To: <66234@nixpkgs.nixlore.dev>
+References: <66234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66234#discussion_r341804337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66234#discussion_r341804340
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/bugwarrior/default.nix b/pkgs/development/python-modules/bugwarrior/default.nix
-> @@ -12,13 +12,13 @@ buildPythonPackage rec {
->      sha256 = "1pmznka5dxcdjfak0p1yh7lhfbfazmx8g9ysv57lsrkqy4n61qks";
->    };
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -1702,7 +1702,7 @@ in {
 >  
-> -  buildInputs = [ mock unittest2 nose /* jira megaplan */ ];
-> +  # buildInputs = [ mock unittest2 nose /* megaplan */ ];
+>    branca = callPackage ../development/python-modules/branca { };
+>  
+> -  bugwarrior = callPackage ../development/python-modules/bugwarrior { };
+> +  bugwarrior = disabledIf isPy27 (callPackage ../development/python-modules/bugwarrior { });
 
-these are `checkInputs`
+disabled should be put in the bugwarrior expression
