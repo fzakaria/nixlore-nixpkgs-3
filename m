@@ -1,31 +1,39 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/ceph: run unprivileged, use state directories, handle non-initialized clusters without config switch
-Date: Sat, 02 Nov 2019 23:20:23 +0000
-Message-ID: <72603.rc341829371@nixpkgs.nixlore.dev>
-In-Reply-To: <72603.rc341827983@nixpkgs.nixlore.dev>
-References: <72603@nixpkgs.nixlore.dev> <72603.rc341827983@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Tweak cross-compilation of some netbsd stuff
+Date: Sat, 02 Nov 2019 23:21:39 +0000
+Message-ID: <72639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72603#discussion_r341829371
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72639
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/ceph.nix b/nixos/modules/services/network-filesystems/ceph.nix
-> @@ -401,7 +400,13 @@ in
-> [...]
->        "d /run/ceph 0770 ceph ceph -"
-> -    ];
-> +      "d /var/lib/ceph - ceph ceph - -"]
-> +    ++ optionals cfg.mgr.enable [ "d /var/lib/ceph/mgr - ceph ceph - -"]
-> +    ++ optionals cfg.mon.enable [ "d /var/lib/ceph/mon - ceph ceph - -"]
-> +    ++ optionals cfg.osd.enable [ "d /var/lib/ceph/osd - ceph ceph - -"]
-> +    ++ (map (daemonName: "d /var/lib/ceph/mgr/${cfg.global.clusterName}-${daemonName} - ceph ceph - -") cfg.mgr.daemons)
-> +    ++ (map (daemonName: "d /var/lib/ceph/osd/${cfg.global.clusterName}-${daemonName} - ceph ceph - -") cfg.osd.daemons);
+###### Motivation for this change
 
-These are somewhat redundant with the `StateDirectory` directives in the individual units, which should be created by systemd when starting the units.
+_I have no idea what I am doing._
 
-However, as some work needs to be done to initialize the cluster before these units can be started, just relying on `StateDirectory` isn't enough, as the initialization tools would fail otherwise.
+I am dead set on getting systemd compiled with musl (almost there), and these things stood on my way, so I had to do _something_.
 
-I didn't want to duplicate everything from `StateDirectory` - happy for better suggestions w.r.t. cluster initialization.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @matthewbauer or @Ericson2314 or I don’t even know
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72639
+base-commit: a1c42b2ea3c66a768d19feaf7df8890d0b004304
