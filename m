@@ -1,15 +1,15 @@
-From: "urkud" <urkud@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inkscape: use latest poppler, use gtkspell2, drop `-fpermissive`
-Date: Sat, 02 Nov 2019 15:16:38 +0000
-Message-ID: <72491.c549052912@nixpkgs.nixlore.dev>
-In-Reply-To: <72491@nixpkgs.nixlore.dev>
-References: <72491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trac: init at 1.4
+Date: Sat, 02 Nov 2019 15:19:22 +0000
+Message-ID: <72455.c549053152@nixpkgs.nixlore.dev>
+In-Reply-To: <72455@nixpkgs.nixlore.dev>
+References: <72455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72491#issuecomment-549052912
-X-GitHub-Login: urkud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72455#issuecomment-549053152
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c Done.
+@risicle I agree, I just excluded it in platforms.
