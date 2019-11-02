@@ -1,16 +1,17 @@
-From: "denibertovic" <denibertovic@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Home assistant hangs on second onboarding screen indefinitely
-Date: Sat, 02 Nov 2019 17:33:07 +0000
-Message-ID: <71382.c549064798@nixpkgs.nixlore.dev>
-In-Reply-To: <71382@nixpkgs.nixlore.dev>
-References: <71382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/x11/libinput: Document values for option
+Date: Sat, 02 Nov 2019 20:30:33 +0000
+Message-ID: <71507.c549078475@nixpkgs.nixlore.dev>
+In-Reply-To: <71507@nixpkgs.nixlore.dev>
+References: <71507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71382#issuecomment-549064798
-X-GitHub-Login: denibertovic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71507#issuecomment-549078475
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor @waldheinz Yes, this does solve the issue for me as well! Thanks for pointing this out! 
-And thanks @sweber83 for the fix! :cake:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/64
