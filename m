@@ -1,19 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.night-theme-switcher: init at 2.1
-Date: Sat, 02 Nov 2019 22:23:33 +0000
-Message-ID: <72043.r310791214@nixpkgs.nixlore.dev>
-In-Reply-To: <72043@nixpkgs.nixlore.dev>
-References: <72043@nixpkgs.nixlore.dev>
+Subject: Re: Octoprint fails on 19.09 due to aiohttp-3.5.4 being incompatible with python2.7
+Date: Sat, 02 Nov 2019 22:32:55 +0000
+Message-ID: <71940.c549087135@nixpkgs.nixlore.dev>
+In-Reply-To: <71940@nixpkgs.nixlore.dev>
+References: <71940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72043#pullrequestreview-310791214
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71940#issuecomment-549087135
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, tested the extension and it works properly.
-
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+I've just backported the fix to the release channel.  Octoprint is now building again.
