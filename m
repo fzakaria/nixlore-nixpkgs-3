@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add installed tests
-Date: Sun, 20 Oct 2019 14:13:58 +0000
-Message-ID: <34987.c544256179@nixpkgs.nixlore.dev>
-In-Reply-To: <34987@nixpkgs.nixlore.dev>
-References: <34987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustCrate: add a postInstall hook
+Date: Sat, 02 Nov 2019 16:38:20 +0000
+Message-ID: <34906.c549060156@nixpkgs.nixlore.dev>
+In-Reply-To: <34906@nixpkgs.nixlore.dev>
+References: <34906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34987#issuecomment-544256179
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34906#issuecomment-549060156
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ibus apparently has something based on gdtr https://github.com/fujiwarat/ibus-anthy/commit/5a9e4858f1a2b6cad02ef1d272fc5bed959ec0bf, we should probably use that to prevent things like https://github.com/NixOS/nixpkgs/issues/68837 from reoccurring.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/explicit-runhook-in-derivation/4614/27
