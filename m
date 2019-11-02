@@ -1,15 +1,28 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3packages.stytra: init at 0.8.26
-Date: Sat, 02 Nov 2019 02:12:15 +0000
-Message-ID: <72353.r310751084@nixpkgs.nixlore.dev>
-In-Reply-To: <72353@nixpkgs.nixlore.dev>
-References: <72353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yacreader: 9.5.0 -> 9.6.2
+Date: Sat, 02 Nov 2019 02:30:54 +0000
+Message-ID: <72332.r310751830@nixpkgs.nixlore.dev>
+In-Reply-To: <72332@nixpkgs.nixlore.dev>
+References: <72332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72353#pullrequestreview-310751084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72332#pullrequestreview-310751830
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please remove all instances of pulling down wheels when a source distribution is available, the only way a wheel should be allowed is if there no way to pull down source through pypi or the repo
+Approved.
+
+`nix-review` passes on NixOS
+diff LGTM
+gui launches fine
+
+```
+[3 built, 6 copied (7.8 MiB), 1.5 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/72332
+1 package were build:
+yacreader
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
