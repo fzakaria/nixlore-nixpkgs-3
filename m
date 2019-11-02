@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.mongodb: 1.5.5 -> 1.6.0
-Date: Sat, 02 Nov 2019 07:48:08 +0000
-Message-ID: <72305.r310760445@nixpkgs.nixlore.dev>
-In-Reply-To: <72305@nixpkgs.nixlore.dev>
-References: <72305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildbot: 2.4.1 -> 2.5.0
+Date: Sat, 02 Nov 2019 07:49:03 +0000
+Message-ID: <72059.r310760466@nixpkgs.nixlore.dev>
+In-Reply-To: <72059@nixpkgs.nixlore.dev>
+References: <72059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72305#pullrequestreview-310760445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72059#pullrequestreview-310760466
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,14 @@ Approved.
 
 `nix-review` passes on NixOS
 diff LGTM
-outputs LGTM
-no idea how to test :)
+executables seem to work
+not sure how to test plugins
 
 ```
-[6 built, 8 copied (276.5 MiB), 57.5 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/72305
-4 package were build:
-phpPackages-unit.mongodb php72Packages.mongodb php73Packages-unit.mongodb phpPackages.mongodb
+[4 built, 2 copied (0.7 MiB), 0.2 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/72059
+13 package were build:
+buildbot buildbot-full buildbot-ui python37Packages.buildbot-plugins.console-view python37Packages.buildbot-plugins.grid-view python37Packages.buildbot-plugins.waterfall-view python37Packages.buildbot-plugins.wsgi-dashboards python37Packages.buildbot-plugins.www python38Packages.buildbot-plugins.console-view python38Packages.buildbot-plugins.grid-view python38Packages.buildbot-plugins.waterfall-view python38Packages.buildbot-plugins.wsgi-dashboards python38Packages.buildbot-plugins.www
 ```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
