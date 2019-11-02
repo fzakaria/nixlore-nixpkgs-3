@@ -1,36 +1,54 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] drumkv1: 0.9.10 -> 0.9.11
-Date: Sat, 02 Nov 2019 00:06:58 +0000
-Message-ID: <72500.patch.14df7a478e14@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] drumkv1: use Qt5's mkDerivation
+Date: Sat, 02 Nov 2019 00:06:59 +0000
+Message-ID: <72500.patch.5e6043b764d7@nixpkgs.nixlore.dev>
 In-Reply-To: <72500@nixpkgs.nixlore.dev>
 References: <72500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72500/commits/14df7a478e14cd1363f0219bb2b940b473223566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72500/commits/5e6043b764d772d23718e757bb1d4f4d82555ea9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/drumkv1/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/audio/drumkv1/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix             | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/audio/drumkv1/default.nix b/pkgs/applications/audio/drumkv1/default.nix
-index 604fe4c4ab71..8120ce5a6db8 100644
+index 8120ce5a6db8..b926ff09d22b 100644
 --- a/pkgs/applications/audio/drumkv1/default.nix
 +++ b/pkgs/applications/audio/drumkv1/default.nix
-@@ -2,11 +2,11 @@
+@@ -1,6 +1,6 @@
+-{ stdenv, fetchurl, pkgconfig, libjack2, alsaLib, libsndfile, liblo, lv2, qt5 }:
++{ mkDerivation, lib, fetchurl, pkgconfig, libjack2, alsaLib, libsndfile, liblo, lv2, qt5 }:
  
- stdenv.mkDerivation rec {
+-stdenv.mkDerivation rec {
++mkDerivation rec {
    pname = "drumkv1";
--  version = "0.9.10";
-+  version = "0.9.11";
+   version = "0.9.11";
  
-   src = fetchurl {
-     url = "mirror://sourceforge/drumkv1/${pname}-${version}.tar.gz";
--    sha256 = "0h08r6vq23dlnag67fcfcpx83wampx4fag82v4bgkqg2sdh64p3n";
-+    sha256 = "1wnjn175l0mz51k9pjf3pdzv54c4jlh63saavld9lm6zfgfs13d7";
-   };
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
  
-   buildInputs = [ libjack2 alsaLib libsndfile liblo lv2 qt5.qtbase qt5.qttools ];
+   nativeBuildInputs = [ pkgconfig ];
+ 
+-  meta = with stdenv.lib; {
++  meta = with lib; {
+     description = "An old-school drum-kit sampler synthesizer with stereo fx";
+     homepage = http://drumkv1.sourceforge.net/;
+     license = licenses.gpl2Plus;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3c4af7fab598..47fa0967cca6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22325,7 +22325,7 @@ in
+ 
+   displaycal = (newScope pythonPackages) ../applications/graphics/displaycal {};
+ 
+-  drumkv1 = callPackage ../applications/audio/drumkv1 { };
++  drumkv1 = libsForQt5.callPackage ../applications/audio/drumkv1 { };
+ 
+   duckmarines = callPackage ../games/duckmarines { love = love_0_10; };
+ 
