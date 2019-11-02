@@ -1,17 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: sequoia fails at checkPhase
-Date: Sat, 02 Nov 2019 21:56:19 +0000
-Message-ID: <70646.c549084748@nixpkgs.nixlore.dev>
+Date: Sat, 02 Nov 2019 22:22:00 +0000
+Message-ID: <70646.c549086459@nixpkgs.nixlore.dev>
 In-Reply-To: <70646@nixpkgs.nixlore.dev>
 References: <70646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70646#issuecomment-549084748
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70646#issuecomment-549086459
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @lheckemann I noticed you've marked sequoia as broken in [5aa4b19#diff-931adf691a3139ba4385037860e7e086](https://github.com/NixOS/nixpkgs/commit/5aa4b1994629ed0701b8b6d6e094da9d7d912721#diff-931adf691a3139ba4385037860e7e086) . Even if a package fails to build on hydra butt doesn't fail locally, does it mean we mark it as broken in its `meta`? Doesn't sound right to me..
+The point is, that we haven't even _tried_ playing with these settings. I would have  tried doing it my self but since I know nothing nor I have any effect on Hydra's deployment etc., I wouldn't even know how to test it.
 
-@doronbehar That's was the motivation for the issue being opened. If we bump `ulimit` in preCheck and unmark it as broken I think we should be good. ofborg can serve as testing perhaps similar to hydra.
+What bothers me is the fact it was marked as broken without any attempts by someone with more influence then me to debug it's failure to build only on hydra.
+
+Are we even sure this wasn't a failure that happened only once?
