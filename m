@@ -1,17 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] nixos/vimPlugins: add plugins + update
-Date: Sat, 02 Nov 2019 14:28:37 +0000
-Message-ID: <72241.r310772838@nixpkgs.nixlore.dev>
-In-Reply-To: <72241@nixpkgs.nixlore.dev>
-References: <72241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] veracrypt: 1.23-Hotfix-2 -> 1.24-Hotfix1
+Date: Sat, 02 Nov 2019 14:41:01 +0000
+Message-ID: <72409.c549049651@nixpkgs.nixlore.dev>
+In-Reply-To: <72409@nixpkgs.nixlore.dev>
+References: <72409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72241#pullrequestreview-310772838
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72409#issuecomment-549049651
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-LGTM except the naming issue.
+@c0bw3b applied in 081bab04ef6409076ee3cfc55f80f4e2522535df
