@@ -1,15 +1,15 @@
-From: "ersinakinci" <ersinakinci@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.coc-prettier: init at 1.1.10
-Date: Sat, 02 Nov 2019 05:38:46 +0000
-Message-ID: <72501.closed.1572673126@nixpkgs.nixlore.dev>
-In-Reply-To: <72501@nixpkgs.nixlore.dev>
-References: <72501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mame: init at 0.215
+Date: Sat, 02 Nov 2019 05:48:34 +0000
+Message-ID: <72319.c549013750@nixpkgs.nixlore.dev>
+In-Reply-To: <72319@nixpkgs.nixlore.dev>
+References: <72319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72501
-X-GitHub-Login: ersinakinci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72319#issuecomment-549013750
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@GrahamcOfBorg build mame
