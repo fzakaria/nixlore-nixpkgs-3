@@ -1,15 +1,23 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.bugwarrior: depend on jira, remove unused test deps
-Date: Sat, 02 Nov 2019 02:40:41 +0000
-Message-ID: <66234.c549003005@nixpkgs.nixlore.dev>
-In-Reply-To: <66234@nixpkgs.nixlore.dev>
-References: <66234@nixpkgs.nixlore.dev>
+Date: Sat, 02 Nov 2019 09:12:55 +0000
+Message-ID: <66234.rc341804337@nixpkgs.nixlore.dev>
+In-Reply-To: <66234.patch.703adfe5436c@nixpkgs.nixlore.dev>
+References: <66234@nixpkgs.nixlore.dev> <66234.patch.703adfe5436c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66234#issuecomment-549003005
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66234#discussion_r341804337
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/ping @Mic92, any chance you can help me out here too? :innocent:
+> diff --git a/pkgs/development/python-modules/bugwarrior/default.nix b/pkgs/development/python-modules/bugwarrior/default.nix
+> @@ -12,13 +12,13 @@ buildPythonPackage rec {
+>      sha256 = "1pmznka5dxcdjfak0p1yh7lhfbfazmx8g9ysv57lsrkqy4n61qks";
+>    };
+>  
+> -  buildInputs = [ mock unittest2 nose /* jira megaplan */ ];
+> +  # buildInputs = [ mock unittest2 nose /* megaplan */ ];
+
+these are `checkInputs`
