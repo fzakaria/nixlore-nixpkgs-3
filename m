@@ -1,40 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ps_mem: 3.12 -> 3.13
-Date: Sat, 02 Nov 2019 19:42:27 +0000
-Message-ID: <72611.patch.e1df35ff98c2@nixpkgs.nixlore.dev>
-In-Reply-To: <72611@nixpkgs.nixlore.dev>
-References: <72611@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-generate-config: Fix incorrectly named option
+Date: Sat, 02 Nov 2019 19:47:31 +0000
+Message-ID: <72612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72611/commits/e1df35ff98c2be3ebcdeedf78439a5c863326162
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72612
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/ps_mem/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This appears to be a typo from c2576266baaf02be2d4da39cf25ed48044b6245e
 
-diff --git a/pkgs/tools/system/ps_mem/default.nix b/pkgs/tools/system/ps_mem/default.nix
-index ad256e366566..bde4429c4813 100644
---- a/pkgs/tools/system/ps_mem/default.nix
-+++ b/pkgs/tools/system/ps_mem/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, pythonPackages, fetchFromGitHub }:
- 
- let
--  version = "3.12";
-+  version = "3.13";
-   pname = "ps_mem";
- in pythonPackages.buildPythonApplication {
-   name = "${pname}-${version}";
-@@ -10,7 +10,7 @@ in pythonPackages.buildPythonApplication {
-     owner = "pixelb";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0kcxlmfisbwf24p2k72njfyfp22fjr9p9zalg9b4w0yhnlzk24ph";
-+    sha256 = "0pgi9hvwfbkzvwicqlkwx4rwal1ikza018yxbwpnf7c80zw0zaw9";
-   };
- 
-   meta = with stdenv.lib; {
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @fpletz @flokli
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72612
+base-commit: 1ee040724a417d9e6e8e28dfd88a0c8c35070689
