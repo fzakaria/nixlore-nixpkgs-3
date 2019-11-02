@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devpi-server: 5.1.0 -> 5.2.0
-Date: Sat, 02 Nov 2019 18:21:06 +0000
-Message-ID: <72475.r310782534@nixpkgs.nixlore.dev>
-In-Reply-To: <72475@nixpkgs.nixlore.dev>
-References: <72475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catch2: 2.10.0 -> 2.10.2
+Date: Sat, 02 Nov 2019 18:25:34 +0000
+Message-ID: <72461.r310782703@nixpkgs.nixlore.dev>
+In-Reply-To: <72461@nixpkgs.nixlore.dev>
+References: <72461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72475#pullrequestreview-310782534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72461#pullrequestreview-310782703
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,17 +14,15 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-`nix-review` passes on NixOS (fixed broken package in a different PR)
+`nix-review` passes on NixOS
 diff LGTM
-executables seem to work
+nuspell executable seems to worko
 
 ```
-https://github.com/NixOS/nixpkgs/pull/72475
-1 package failed to build:
-devpi-client
-
-1 package were build:
-devpi-server
+[5 built, 3 copied (6.1 MiB), 0.6 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/72461
+3 package were build:
+catch2 fcppt nuspell
 ```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
