@@ -1,25 +1,27 @@
-From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/syncthing: simple versioning
-Date: Sat, 02 Nov 2019 09:36:09 +0000
-Message-ID: <72268.c549027454@nixpkgs.nixlore.dev>
-In-Reply-To: <72268@nixpkgs.nixlore.dev>
-References: <72268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] veracrypt: 1.23-Hotfix-2 -> 1.24-Hotfix1
+Date: Sat, 02 Nov 2019 09:37:45 +0000
+Message-ID: <72409.rc341804945@nixpkgs.nixlore.dev>
+In-Reply-To: <72409.rc341785855@nixpkgs.nixlore.dev>
+References: <72409@nixpkgs.nixlore.dev> <72409.rc341785855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72268#issuecomment-549027454
-X-GitHub-Login: mrVanDalo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72409#discussion_r341804945
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse  I guess not. One of the problems I had with understanding the other types for versioning is on how to model the different types as nixos module.
+> diff --git a/pkgs/applications/misc/veracrypt/default.nix b/pkgs/applications/misc/veracrypt/default.nix
+> @@ -4,12 +4,12 @@ with stdenv.lib;
+> [...]
+> -  minorVersion = "-Hotfix-2";
+> +  version = "1.24";
+> +  hotfix = "-Hotfix1";
+>  
+>    src = fetchurl {
+> -    url = "https://launchpad.net/${pname}/trunk/${version}/+download/VeraCrypt_${version}${minorVersion}_Source.zip";
+> -    sha256 = "229de81b2478cfa5fa73e74e60798a298cd616e9852b9f47b484c80bc2a2c259";
+> +    url = "https://launchpad.net/${pname}/trunk/${version}${toLower hotfix}/+download/VeraCrypt_${version}${hotfix}_Source.tar.bz2";
 
-Most simple setup, "keep n versions" and "keep versions for n days". Than it would be something like
-```
-versioning = {
-  type = enum ["none" "versions" "days"];
-  keep = int;
-};
-```
-
-But I guess this will instantly clash with the next type of version which is available by syncthing.
+Addressed in cffaa114cac2a2d0e448d8ef81041b4f644903cf
