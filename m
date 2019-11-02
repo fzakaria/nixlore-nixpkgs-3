@@ -1,40 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] love_11: 11.2 -> 11.3
-Date: Sat, 02 Nov 2019 12:50:58 +0000
-Message-ID: <72576.patch.aabf8498d3e3@nixpkgs.nixlore.dev>
-In-Reply-To: <72576@nixpkgs.nixlore.dev>
-References: <72576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iconpack-obsidian: 4.3 -> 4.9
+Date: Sat, 02 Nov 2019 12:53:47 +0000
+Message-ID: <72577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72576/commits/aabf8498d3e37cce0693e34826c57fda4fe33d0f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72577
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/love/11.1.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/interpreters/love/11.1.nix b/pkgs/development/interpreters/love/11.1.nix
-index 478b147d1f3d..6f3f7161a0b8 100644
---- a/pkgs/development/interpreters/love/11.1.nix
-+++ b/pkgs/development/interpreters/love/11.1.nix
-@@ -5,7 +5,7 @@
- 
- let
-   pname = "love";
--  version = "11.2";
-+  version = "11.3";
- in
- 
- stdenv.mkDerivation {
-@@ -14,7 +14,7 @@ stdenv.mkDerivation {
-     owner = "rude";
-     repo = "love";
-     rev = version;
--    sha256 = "0q1lsgc1621czrg49nmabq6am9sgxa9syxrwzlksqqr4dyzw4nmf";
-+    sha256 = "18gfp65ngb8k8g7hgbw2bhrwk2i7m56m21d39pk4484q9z8p4vm7";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+Update to version [4.9](https://github.com/madmaxms/iconpack-obsidian/releases)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72577
+base-commit: 10487fe2423d3e05ce64bb54aa14c732754d7e12
