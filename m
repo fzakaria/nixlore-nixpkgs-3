@@ -1,15 +1,17 @@
-From: "spinus" <spinus@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidenv: android licenses
-Date: Fri, 01 Nov 2019 18:43:00 +0000
-Message-ID: <67661.c548905402@nixpkgs.nixlore.dev>
-In-Reply-To: <67661@nixpkgs.nixlore.dev>
-References: <67661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Default gcc to gcc9
+Date: Sat, 02 Nov 2019 09:48:59 +0000
+Message-ID: <68029.c549028276@nixpkgs.nixlore.dev>
+In-Reply-To: <68029@nixpkgs.nixlore.dev>
+References: <68029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67661#issuecomment-548905402
-X-GitHub-Login: spinus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68029#issuecomment-549028276
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-who would be right person to check here?
+Rebased onto current master. Created hydra jobset: https://hydra.nixos.org/jobset/nixpkgs/gcc-9
+
+Already built firefox and its dependencies successfully. This might be an easy bump. \o/
