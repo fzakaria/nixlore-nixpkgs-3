@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] treewide: `set -u` everywhere
-Date: Sat, 02 Nov 2019 00:18:37 +0000
-Message-ID: <72347.c548990451@nixpkgs.nixlore.dev>
-In-Reply-To: <72347@nixpkgs.nixlore.dev>
-References: <72347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drawpile: 2.1.11 -> 2.1.12
+Date: Sat, 02 Nov 2019 00:19:11 +0000
+Message-ID: <72488.c548990521@nixpkgs.nixlore.dev>
+In-Reply-To: <72488@nixpkgs.nixlore.dev>
+References: <72488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72347#issuecomment-548990451
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72488#issuecomment-548990521
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/eval/1552118?compare=1551936&full=1#tabs-now-fail here is a comparison to the base commit, which is a nixpkgs-unstable eval.
+`nix-review` builds for me, non-nixos linux x86_64, binaries work.
