@@ -1,36 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ersinakinci" <ersinakinci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnu-efi: 3.0.9 -> 3.0.11
-Date: Sat, 02 Nov 2019 00:44:59 +0000
-Message-ID: <72505.patch.25eb02ab383d@nixpkgs.nixlore.dev>
-In-Reply-To: <72505@nixpkgs.nixlore.dev>
-References: <72505@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] vimPlugins.coc-prettier: Add override
+Date: Sat, 02 Nov 2019 00:51:45 +0000
+Message-ID: <72506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72505/commits/25eb02ab383d46b35024154cd659675764bf988e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72506
+X-GitHub-Login: ersinakinci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gnu-efi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/gnu-efi/default.nix b/pkgs/development/libraries/gnu-efi/default.nix
-index af225cc50f24..9c9f19b124d6 100644
---- a/pkgs/development/libraries/gnu-efi/default.nix
-+++ b/pkgs/development/libraries/gnu-efi/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnu-efi";
--  version = "3.0.9";
-+  version = "3.0.11";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/gnu-efi/${pname}-${version}.tar.bz2";
--    sha256 = "1w3p4aqlc5j93q44la7dc8cr3hky20zvsd0h0k2lyzhwmrzfl5b7";
-+    sha256 = "1ffnc4xbzfggs37ymrgfx76j56kk2644c081ivhr2bjkla9ag3gj";
-   };
- 
-   buildInputs = [ pciutils ];
+This PR adds an override for `vimPlugins.coc-prettier` as a partial fix for https://github.com/NixOS/nixpkgs/issues/64560. ~Depends on https://github.com/NixOS/nixpkgs/pull/72501.~ Previously depended on https://github.com/NixOS/nixpkgs/pull/72501, which has now been squashed into this PR.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @rvolosatovs
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72506
+base-commit: fb9b0e7d46b2cb74d8ea693065ab5d8a5a5c2fa1
