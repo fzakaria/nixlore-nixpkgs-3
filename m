@@ -1,36 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "vyp" <vyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libisofs: 1.5.0 -> 1.5.2
-Date: Sat, 02 Nov 2019 08:28:15 +0000
-Message-ID: <72545.patch.82e1ceeefbb9@nixpkgs.nixlore.dev>
-In-Reply-To: <72545@nixpkgs.nixlore.dev>
-References: <72545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trac: init at 1.4
+Date: Sat, 02 Nov 2019 08:28:58 +0000
+Message-ID: <72455.rc341803329@nixpkgs.nixlore.dev>
+In-Reply-To: <72455.rc341787414@nixpkgs.nixlore.dev>
+References: <72455@nixpkgs.nixlore.dev> <72455.rc341787414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72545/commits/82e1ceeefbb95233e7fca63e2c485bfbfd1e6d29
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72455#discussion_r341803329
+X-GitHub-Login: vyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libisofs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/misc/trac/default.nix b/pkgs/tools/misc/trac/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +    git
+> +    setuptools
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Integrated SCM, wiki, issue tracker and project environment";
+> +    homepage = "https://trac.edgewall.org/";
+> +    license = licenses.bsd2;
 
-diff --git a/pkgs/development/libraries/libisofs/default.nix b/pkgs/development/libraries/libisofs/default.nix
-index 59726094c4ae..2c1bb3b3b8e3 100644
---- a/pkgs/development/libraries/libisofs/default.nix
-+++ b/pkgs/development/libraries/libisofs/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libisofs";
--  version = "1.5.0";
-+  version = "1.5.2";
- 
-   src = fetchurl {
-     url = "http://files.libburnia-project.org/releases/${pname}-${version}.tar.gz";
--    sha256 = "001l3akf3wb6msl9man776w560iqyvsbwwzs7d7y7msx13irspys";
-+    sha256 = "002mcyqwg625a8hqvsrmgm26mhhfwj0j7rahfhsqirmk02b16npg";
-   };
- 
-   buildInputs = [ attr zlib ];
+Indeed, it's a bit confusing, BSD License 2 = 3-Clause BSD License = [`licenses.bsd3`](https://github.com/NixOS/nixpkgs/blob/47bd85469fbd507c12d8ec7f9650ab6dcbd8c274/lib/licenses.nix#L98) in nixpkgs.
+
+`licenses.bsd2` is the 2-Clause BSD License, which is the next license down on your wikipedia link. Or in other words, `licenses.bsd2` != BSD License 2, which is the source of confusion. :sweat_smile:
