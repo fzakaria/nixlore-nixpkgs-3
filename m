@@ -1,24 +1,58 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: default `environment.homeBinInPath` to false
-Date: Sat, 02 Nov 2019 22:09:40 +0000
-Message-ID: <72584.rc341827598@nixpkgs.nixlore.dev>
-In-Reply-To: <72584.patch.a06529b7adbf@nixpkgs.nixlore.dev>
-References: <72584@nixpkgs.nixlore.dev> <72584.patch.a06529b7adbf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/httpd: rewrite module to support overridable virtual hosts
+Date: Sat, 02 Nov 2019 22:11:10 +0000
+Message-ID: <72626.c549085780@nixpkgs.nixlore.dev>
+In-Reply-To: <72626@nixpkgs.nixlore.dev>
+References: <72626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72584#discussion_r341827598
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72626#issuecomment-549085780
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
-> @@ -125,6 +125,12 @@
->        <link linkend="opt-networking.interfaces">networking.interfaces.&lt;name&gt;.…</link> options.
->      </para>
->     </listitem>
-> +   <listitem>
-> +     <para>
-> +       The option <literal>environment.homeBinInPath</literal> has been introduced and defaulted to <literal>false</literal>.
+Example of current test configuration, keeping in mind I haven't rewritten the `servedDirs` or `servedFiles` options yet, so subject to change:
+```
+{
+  imports = [ /home/aaron/nixpkgs/nixos/modules/services/web-servers/apache-httpd/default.nix ];
+  disabledModules = [
+    "services/logging/awstats.nix"
+    "services/web-servers/apache-httpd/default.nix"
+  ];
 
-So the change in 20.03 is that `~/bin` will no longer be in path, it's important to users that did rely on this to know to enable this option. Can our release note explain this?
+  # run httpd as a non root user for enhanced security
+  systemd.services.httpd.serviceConfig = {
+    User = "wwwrun";
+    AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" "CAP_SETGID CAP_SETUID" ];
+    CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" "CAP_SETGID CAP_SETUID" ];
+  };
+
+  services.httpd = {
+    enable = true;
+    enablePHP = true;
+    adminAddr = "webmaster@example.org";
+    logPerVirtualHost = true;
+    virtualHosts = {
+      "test1.example.org" = {
+        documentRoot = "/var/www/test1.example.org";
+        addSSL = true;
+        enableACME = true;
+      };
+      "test2.example.org" = {
+        documentRoot = "/var/www/test2.example.org";
+        forceSSL = true;
+        useACMEHost = "test2.example.org";
+      };
+    };
+  };
+  
+  security.acme.certs."test1.example.org" = {
+    user = "wwwrun";
+    group = "wwwrun";
+    webroot = "/var/lib/acme/acme-challenges";
+  };
+}
+```
+
+cc @Izorkin as potentially interested party. If this PR is merged I think https://github.com/NixOS/nixpkgs/pull/56304 might no longer be required.
