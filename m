@@ -1,37 +1,32 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "Daniel Fullmer" <danielrf12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-generate-config: Fix incorrectly named option
-Date: Sat, 02 Nov 2019 19:47:31 +0000
-Message-ID: <72612@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-generate-config: Fix incorrectly named option
+Date: Sat, 02 Nov 2019 19:47:32 +0000
+Message-ID: <72612.patch.c7b123a81a91@nixpkgs.nixlore.dev>
+In-Reply-To: <72612@nixpkgs.nixlore.dev>
+References: <72612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72612/commits/c7b123a81a91ee26eb0cc5d875347d58d807925f
 X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This appears to be a typo from c2576266baaf02be2d4da39cf25ed48044b6245e
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @fpletz @flokli
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72612
-base-commit: 1ee040724a417d9e6e8e28dfd88a0c8c35070689
+ nixos/modules/installer/tools/tools.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
+index 9e6eead3c4d7..052e7fdd4fc1 100644
+--- a/nixos/modules/installer/tools/tools.nix
++++ b/nixos/modules/installer/tools/tools.nix
+@@ -123,7 +123,7 @@ in
+         # programs.gnupg.agent = {
+         #   enable = true;
+         #   enableSSHSupport = true;
+-        #   flavour = "gnome3";
++        #   pinentryFlavor = "gnome3";
+         # };
+ 
+         # List services that you want to enable:
