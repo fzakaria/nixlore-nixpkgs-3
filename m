@@ -1,41 +1,37 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libjpeg-turbo: Add flag to build static libraries as well
-Date: Sun, 03 Nov 2019 19:02:12 +0000
-Message-ID: <72735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libjpeg-turbo: Add flag to build static libraries as well
+Date: Sun, 03 Nov 2019 19:02:13 +0000
+Message-ID: <72735.patch.83dbd38821f1@nixpkgs.nixlore.dev>
+In-Reply-To: <72735@nixpkgs.nixlore.dev>
+References: <72735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72735/commits/83dbd38821f1bd2e76218cabbf428a4d982018e6
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#### Motivation for this change
-
-Being able to link `libjpeg` statically.
-
-Tested in https://github.com/nh2/static-haskell-nix/pull/65.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @vcunat 
-
-FYI @matthewbauer
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72735
-base-commit: 049c47c6f633192e7e138dfa800230de5467fbc9
+ pkgs/development/libraries/libjpeg-turbo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libjpeg-turbo/default.nix b/pkgs/development/libraries/libjpeg-turbo/default.nix
+index cb32b22f45e4..f05ac6d521bf 100644
+--- a/pkgs/development/libraries/libjpeg-turbo/default.nix
++++ b/pkgs/development/libraries/libjpeg-turbo/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, cmake, nasm }:
++{ stdenv, fetchurl, cmake, nasm, enableStatic ? false }:
+ 
+ stdenv.mkDerivation rec {
+ 
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake nasm ];
+ 
+   cmakeFlags = [
+-    "-DENABLE_STATIC=0"
++    "-DENABLE_STATIC=${if enableStatic then "1" else "0"}"
+   ];
+ 
+   doInstallCheck = true;
