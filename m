@@ -1,35 +1,19 @@
-From: "bennyandresen" <bennyandresen@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: bugfix: add markdown to inputs
-Date: Sun, 03 Nov 2019 17:49:08 +0000
-Message-ID: <72726.c549161515@nixpkgs.nixlore.dev>
-In-Reply-To: <72726@nixpkgs.nixlore.dev>
-References: <72726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-prefetch-github: 2.3.1 -> 2.3.2
+Date: Sun, 03 Nov 2019 17:49:38 +0000
+Message-ID: <72731.r310830009@nixpkgs.nixlore.dev>
+In-Reply-To: <72731@nixpkgs.nixlore.dev>
+References: <72731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72726#issuecomment-549161515
-X-GitHub-Login: bennyandresen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72731#pullrequestreview-310830009
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not sure if this needs a backport on 19.09.
-> 
-> One could run the executable off of that channel like
-> 
-> ```
-> nix run -f channel:nixos-19.09 calibre -c calibre
-> ```
-> 
-> and see if markdown things are working.
+Changes requested.
 
-@worldofpeace a backport to 19.09 is needed.
+Why do we have two versions of the same expression, one from pypi and another from GitHub?
 
-this fails:
-```
-nix run -f channel:nixos-19.09 calibre -c calibre
-```
-
-this works:
-```
-nix run -I ~/Projects/NixOS/ nixpkgs.calibre -c calibre
-```
+Couldn't we have one at `python-modules` and alias it in `all-packages.nix` with `toPythonApplication`?
