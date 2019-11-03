@@ -1,27 +1,21 @@
-From: "zokrezyl" <zokrezyl@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zmalllinugz: init at 5.3.8 (linux kernel version)
-Date: Sun, 03 Nov 2019 15:27:11 +0000
-Message-ID: <72714.rc341857274@nixpkgs.nixlore.dev>
-In-Reply-To: <72714.rc341856260@nixpkgs.nixlore.dev>
-References: <72714@nixpkgs.nixlore.dev> <72714.rc341856260@nixpkgs.nixlore.dev>
+Subject: Re: nix is not in binary cache for aarch64
+Date: Sun, 03 Nov 2019 15:29:08 +0000
+Message-ID: <72717.c549148112@nixpkgs.nixlore.dev>
+In-Reply-To: <72717@nixpkgs.nixlore.dev>
+References: <72717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72714#discussion_r341857274
-X-GitHub-Login: zokrezyl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72717#issuecomment-549148112
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/zmalllinugz/default.nix b/pkgs/os-specific/linux/zmalllinugz/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +    mkdir -p $out/kernel 
-> +    cp arch/x86/boot/bzImage $out/kernel
-> +    cp .config $out/kernel
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Smallest possible linux kernel for KVM";
-> +    longDescription = ''
+Seems that `nlohmann_json` timeouts in test `test-unicode_all` which checks 8860608 test cases and this does not fit into the 1500 second limit ([log](https://hydra.nixos.org/build/105048971/nixlog/1)).
 
-Well any package at the beginning is for "oneself". Hopefully it will be useful for others for any project that needs a simple kernel for VM's. As mentioned in the description this is an enabler for another project I am working on, but atm did not want to disclose too much. The build will be important to make the acceptance of the project smooth.
+Suggestion: increase the time limit for this particular test or decrease the number of cases for this test.
+
+Oddly enough this package has no maintainer, which is not ideal as this is a critical package because it's a direct dependency of `nix`.
+
+CCing @dtzWill as he did most of the package changes recently.
