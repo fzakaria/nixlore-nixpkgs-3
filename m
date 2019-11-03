@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shadow: replace gnome-doc-utils with itstool
-Date: Sun, 03 Nov 2019 09:01:41 +0000
-Message-ID: <72246.c549117262@nixpkgs.nixlore.dev>
-In-Reply-To: <72246@nixpkgs.nixlore.dev>
-References: <72246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] WIP: Windows cross compilation via LLVM
+Date: Sun, 03 Nov 2019 09:12:18 +0000
+Message-ID: <72366.c549118034@nixpkgs.nixlore.dev>
+In-Reply-To: <72366@nixpkgs.nixlore.dev>
+References: <72366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72246#issuecomment-549117262
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72366#issuecomment-549118034
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build shadow
+I drafted https://reviews.llvm.org/D69760 which hopefully will fix up some things. Next step might be making a `windres`-style CLI to `llvm-rc`, but hopefully that can be put off for a while.
