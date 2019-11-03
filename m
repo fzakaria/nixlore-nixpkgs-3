@@ -1,15 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mame: init at 0.215
-Date: Sun, 03 Nov 2019 19:18:54 +0000
-Message-ID: <72319.merged.1572808734@nixpkgs.nixlore.dev>
-In-Reply-To: <72319@nixpkgs.nixlore.dev>
-References: <72319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.cachy: 0.2.0 -> 0.3.0
+Date: Sun, 03 Nov 2019 19:23:25 +0000
+Message-ID: <72445.rc341867597@nixpkgs.nixlore.dev>
+In-Reply-To: <72445.rc341792434@nixpkgs.nixlore.dev>
+References: <72445@nixpkgs.nixlore.dev> <72445.rc341792434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72319
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72445#discussion_r341867597
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c4f09f695b475b11ef07020418ebd68698b1561.
+> diff --git a/pkgs/development/python-modules/poetry/default.nix b/pkgs/development/python-modules/poetry/default.nix
+> @@ -29,11 +33,20 @@ let
+> [...]
+> +  # used for tests, can't be used directly for install because
+> +  # it's missing a setup.py
+> +  githubSrc = fetchFromGitHub {
+> +    owner = "sdispater";
+> +    repo = "poetry";
+> +    rev = version;
+> +    sha256 = "004s747wkil5f00r0vjff73r6vhlrrcnfan2k7pl7gyf62wfp02a";
+> +  };
+
+the source can be used by using `format = "pyproject";`
