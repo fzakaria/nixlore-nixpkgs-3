@@ -1,24 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/13]_gimp:_2.10.12_=E2=86=92_2.10.14?=
-Date: Sun, 03 Nov 2019 16:39:02 +0000
-Message-ID: <72386.c549155526@nixpkgs.nixlore.dev>
-In-Reply-To: <72386@nixpkgs.nixlore.dev>
-References: <72386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mame: init at 0.215
+Date: Sun, 03 Nov 2019 16:46:15 +0000
+Message-ID: <72319.rc341861141@nixpkgs.nixlore.dev>
+In-Reply-To: <72319.patch.d296e58f6dcf@nixpkgs.nixlore.dev>
+References: <72319@nixpkgs.nixlore.dev> <72319.patch.d296e58f6dcf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72386#issuecomment-549155526
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72319#discussion_r341861141
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-../gegl/opencl/cl_gl.h:37:10: fatal error: 'OpenGL/CGLDevice.h' file not found
-#include <OpenGL/CGLDevice.h>
-         ^~~~~~~~~~~~~~~~~~~~
-```
-```
-jtojnar ,locate CGLDevice.h
-{^_^} Couldn't find in any packages
-```
-:woman_shrugging: @NixOS/darwin-maintainers
+> diff --git a/pkgs/misc/emulators/mame/default.nix b/pkgs/misc/emulators/mame/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +
+> +let
+> +  majorVersion = "0";
+> +  minorVersion = "215";
+> +
+> +  desktopItem = makeDesktopItem {
+> +    name = "MAME";
+> +    exec = "mame${if stdenv.is64bit then "64" else ""}";
+
+How about `optionalString stdenv.is64Bit "64"`?
