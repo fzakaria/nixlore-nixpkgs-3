@@ -1,10 +1,12 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "Kirill Elagin" <kirelagin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnu-efi: Use their crosscompilation support correctly
-Date: Sun, 03 Nov 2019 10:30:44 +0000
-Message-ID: <72694@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnu-efi: Use their crosscompilation support correctly
+Date: Sun, 03 Nov 2019 10:30:45 +0000
+Message-ID: <72694.patch.7cacaea1db76@nixpkgs.nixlore.dev>
+In-Reply-To: <72694@nixpkgs.nixlore.dev>
+References: <72694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72694/commits/7cacaea1db76e3e3969e12ae62a17d4399b649f4
 X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,27 +21,37 @@ build system.
 Test:
 
 * nix-build --arg crossSystem '(import <nixpkgs/lib>).systems.examples.musl64' '<nixpkgs>' -A gnu-efi
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72694
-base-commit: 7827d3f4497ed722fedca57fd4d5ca1a65c38256
+ pkgs/development/libraries/gnu-efi/default.nix | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/libraries/gnu-efi/default.nix b/pkgs/development/libraries/gnu-efi/default.nix
+index af225cc50f24..6ae1f47e38cd 100644
+--- a/pkgs/development/libraries/gnu-efi/default.nix
++++ b/pkgs/development/libraries/gnu-efi/default.nix
+@@ -1,4 +1,6 @@
+-{ stdenv, fetchurl, pciutils }: with stdenv.lib;
++{ stdenv, buildPackages, fetchurl, pciutils }:
++
++with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnu-efi";
+@@ -15,14 +17,9 @@ stdenv.mkDerivation rec {
+ 
+   makeFlags = [
+     "PREFIX=\${out}"
+-    "CC=${stdenv.cc.targetPrefix}gcc"
+-    "AS=${stdenv.cc.targetPrefix}as"
+-    "LD=${stdenv.cc.targetPrefix}ld"
+-    "AR=${stdenv.cc.targetPrefix}ar"
+-    "RANLIB=${stdenv.cc.targetPrefix}ranlib"
+-    "OBJCOPY=${stdenv.cc.targetPrefix}objcopy"
+-  ] ++ stdenv.lib.optional stdenv.isAarch32 "ARCH=arm"
+-    ++ stdenv.lib.optional stdenv.isAarch64 "ARCH=aarch64";
++    "HOSTCC=${buildPackages.stdenv.cc.targetPrefix}cc"
++    "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
++  ];
+ 
+   meta = with stdenv.lib; {
+     description = "GNU EFI development toolchain";
