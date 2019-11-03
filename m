@@ -1,32 +1,25 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "tkerber" <tkerber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Samsung M2070 still not working
-Date: Sun, 03 Nov 2019 18:57:57 +0000
-Message-ID: <71815.c549167482@nixpkgs.nixlore.dev>
-In-Reply-To: <71815@nixpkgs.nixlore.dev>
-References: <71815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libraspberrypi: init at 2019-10-22
+Date: Sun, 03 Nov 2019 20:23:31 +0000
+Message-ID: <72040.rc341870529@nixpkgs.nixlore.dev>
+In-Reply-To: <72040.rc341862320@nixpkgs.nixlore.dev>
+References: <72040@nixpkgs.nixlore.dev> <72040.rc341862320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71815#issuecomment-549167482
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72040#discussion_r341870529
+X-GitHub-Login: tkerber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pasqui23 <notifications@github.com> writes:
-> Printing does work,but sudo scanimage -L still doesn't list I did
-> succed in scanning by using an Ubuntu docker image and installing the
-> samsung unified driver v1.00.36 with apt,then issuing manual scanimage
+> diff --git a/pkgs/development/libraries/libcec/default.nix b/pkgs/development/libraries/libcec/default.nix
+> @@ -14,7 +14,11 @@ stdenv.mkDerivation {
+>    nativeBuildInputs = [ pkgconfig ];
+>    buildInputs = [ cmake udev libcec_platform ];
+>  
+> -  cmakeFlags = [ "-DBUILD_SHARED_LIBS=1" ];
+> +  cmakeFlags = [ "-DBUILD_SHARED_LIBS=1" ] ++
+> +    stdenv.lib.optionals (libraspberrypi != null) [
+> +      "-DRPI_INCLUDE_DIR=${libraspberrypi}/include"
 
-I just successfully scanned a few pages (even without restarting the
-scanner).  My scanner is M2070W, not M2070.
-
-$ nixos-version
-19.09.1019.c5aabb0d603 (Loris)
-
-$ scanimage -L
-[bjnp] create_broadcast_socket: ERROR - bind socket to local address failed - Address already in use
-device `smfp:usb;04e8;3469' is a Samsung  on USB Scanner
-
-$ sudo scanimage -L
-[bjnp] create_broadcast_socket: ERROR - bind socket to local address failed - Address already in use
-device `smfp:usb;04e8;3469;...' is a Samsung M2070 Series on USB Scanner
+Thanks for point this out! For some reason I'd assumed that the raspberry pi libraries didn't follow that standards well, but it turns out they do just fine.
