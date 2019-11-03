@@ -1,15 +1,16 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] du-dust: 0.2.3 -> 0.4.1.2
-Date: Sun, 03 Nov 2019 13:47:13 +0000
-Message-ID: <72688.merged.1572788833@nixpkgs.nixlore.dev>
-In-Reply-To: <72688@nixpkgs.nixlore.dev>
-References: <72688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] smplayer: 19.5.0 -> 19.10.0
+Date: Sun, 03 Nov 2019 13:47:29 +0000
+Message-ID: <72660.c549138208@nixpkgs.nixlore.dev>
+In-Reply-To: <72660@nixpkgs.nixlore.dev>
+References: <72660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72688
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72660#issuecomment-549138208
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9920076549d1d8fb4193285045bbd3022b3f21de.
+Yes. But the default would need to be in propagatedBuildInputs and _I suppose_ it wasn't done before because we didn't want to "force" one or the other into users' profiles.
+I'll just add some context in `longDescription`.
