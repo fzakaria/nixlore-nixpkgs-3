@@ -1,22 +1,40 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tre-command: init at 0.2.2
-Date: Sun, 03 Nov 2019 21:16:15 +0000
-Message-ID: <72738.rc341872949@nixpkgs.nixlore.dev>
-In-Reply-To: <72738.rc341872396@nixpkgs.nixlore.dev>
-References: <72738@nixpkgs.nixlore.dev> <72738.rc341872396@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dtc,python.pkgs.libfdt: drop python buildInput
+Date: Sun, 03 Nov 2019 21:16:42 +0000
+Message-ID: <72744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72738#discussion_r341872949
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72744
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -21304,6 +21304,8 @@ in
->  
->    tdrop = callPackage ../applications/misc/tdrop { };
->  
-> +  tre-command = callPackage ../tools/system/tre {};
+###### Motivation for this change
 
-I think you need to change the path here too.
+This doesn't seem to be necessary to build the library with
+`strictDeps = true`, or when cross-compiling.
+
+Would appreciate somebody who uses this with Python doing a sanity check for me.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72744
+base-commit: 3df93dbe0e4aa4d0779a2c6ecbf925c59e77ec89
