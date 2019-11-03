@@ -1,17 +1,27 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs-nox: Add alias for emacs26-nox
-Date: Sun, 03 Nov 2019 14:06:00 +0000
-Message-ID: <72683.r310818787@nixpkgs.nixlore.dev>
-In-Reply-To: <72683@nixpkgs.nixlore.dev>
-References: <72683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] smplayer: 19.5.0 -> 19.10.0
+Date: Sun, 03 Nov 2019 14:14:11 +0000
+Message-ID: <72660.rc341853645@nixpkgs.nixlore.dev>
+In-Reply-To: <72660.patch.9c1bcf7fa6c3@nixpkgs.nixlore.dev>
+References: <72660@nixpkgs.nixlore.dev> <72660.patch.9c1bcf7fa6c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72683#pullrequestreview-310818787
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72660#discussion_r341853645
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/video/smplayer/default.nix b/pkgs/applications/video/smplayer/default.nix
+> @@ -13,13 +14,12 @@ mkDerivation rec {
+> [...]
+> -  '';
+> +  makeFlags = [ "PREFIX=${placeholder "out"}" ];
+>  
+>    meta = {
+>      description = "A complete front-end for MPlayer";
+> -    homepage = http://smplayer.sourceforge.net/;
+> +    longDescription = "Either mplayer or mpv should also be installed for smplayer to play medias";
+> +    homepage = "https://www.smplayer.info";
 
-Reviewed-by: talyz <talyz@users.noreply.github.com>
+Has a consensus been reached on whether url should be quoted or not?
