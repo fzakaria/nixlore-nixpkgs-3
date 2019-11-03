@@ -1,15 +1,27 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PSA: systemd in initramfs
-Date: Sun, 03 Nov 2019 10:54:11 +0000
-Message-ID: <72401.c549124887@nixpkgs.nixlore.dev>
-In-Reply-To: <72401@nixpkgs.nixlore.dev>
-References: <72401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flexibee: 2019.3.0.3 -> 2019.3.0.7 and adding the server binary
+Date: Sun, 03 Nov 2019 10:55:32 +0000
+Message-ID: <72428.rc341845685@nixpkgs.nixlore.dev>
+In-Reply-To: <72428.patch.0534e9c4b3f1@nixpkgs.nixlore.dev>
+References: <72428@nixpkgs.nixlore.dev> <72428.patch.0534e9c4b3f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72401#issuecomment-549124887
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72428#discussion_r341845685
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And since I am already writing in this issue, here is a small status update: I tweaked the systemd expression to make optional dependencies really optional. This brought the systemd’s closure size down to 68 Mb, 27 of which is glibc. I am now trying to build it with musl, and I am almost there, all the dependencies successfully cross-compiled, and now I am just staring at systemd’s compilation errors that are a result of differences between glib and musl.
+> diff --git a/pkgs/applications/office/flexibee/default.nix b/pkgs/applications/office/flexibee/default.nix
+> @@ -11,16 +11,25 @@ stdenv.mkDerivation rec {
+> [...]
+> +
+> +
+>    installPhase = ''
+>      runHook preInstall
+>      cp -R usr/share/flexibee/ $out/
+>      install -Dm755 usr/bin/flexibee $out/bin/flexibee
+> +    install -Dm755 usr/sbin/flexibee-server $out/bin/flexibee-server
+>      wrapProgram  $out/bin/flexibee --set JAVA_HOME "${jre}"
+
+extra space after `wrapProgram`
