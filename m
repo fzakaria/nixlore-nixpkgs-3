@@ -1,36 +1,52 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "contrun" <contrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shairport-sync: 3.3.2 -> 3.3.4
-Date: Sun, 03 Nov 2019 04:38:34 +0000
-Message-ID: <72663.patch.cc7306ffd224@nixpkgs.nixlore.dev>
-In-Reply-To: <72663@nixpkgs.nixlore.dev>
-References: <72663@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pam_mount: change order of lines in pam_mount.conf
+Date: Sun, 03 Nov 2019 04:44:18 +0000
+Message-ID: <72664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72663/commits/cc7306ffd22496b1f7928294e3065e81e70c4be7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72664
+X-GitHub-Login: contrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/shairport-sync/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Change order of pam_mount.conf.xml so that users can override the preset configs.
 
-diff --git a/pkgs/servers/shairport-sync/default.nix b/pkgs/servers/shairport-sync/default.nix
-index 40b88c34e8d6..f97182612fda 100644
---- a/pkgs/servers/shairport-sync/default.nix
-+++ b/pkgs/servers/shairport-sync/default.nix
-@@ -2,11 +2,11 @@
- , libdaemon, popt, pkgconfig, libconfig, libpulseaudio, soxr }:
- 
- stdenv.mkDerivation rec {
--  version = "3.3.2";
-+  version = "3.3.4";
-   pname = "shairport-sync";
- 
-   src = fetchFromGitHub {
--    sha256 = "14f09sj2rxmixd5yjmwp82j49rxn1fvcxkvh7qjif893xgk98a3w";
-+    sha256 = "07rxf1la93g5y7yq49fglhxji8vizzr268p1ccf8ws8j025vbl7n";
-     rev = version;
-     repo = "shairport-sync";
-     owner = "mikebrady";
+My use case is to mount a gocryptfs (a fuse program) volume. I can not do that in current order.
+
+Because even if I change the `<fusermount>` and `<fuserumount>` by add below to extraVolumes
+```
+<fusemount>${pkgs.fuse}/bin/mount.fuse %(VOLUME) %(MNTPT) "%(before=\"-o \" OPTIONS)"</fusemount>
+<fuseumount>${pkgs.fuse}/bin/fusermount -u %(MNTPT)</fuseumount>
+```
+mount.fuse still does not work because it can not find `fusermount`. pam_mount will told stat /bin/fusermount failed.
+
+Fine, I can add a `<path>` section to extraVolumes
+```
+<path>${pkgs.fuse}/bin:${pkgs.coreutils}/bin:${pkgs.utillinux}/bin</path>
+```
+but then the `<path>` section is overridden by the hardcoded `<path>${pkgs.utillinux}/bin</path>` below. So it still does not work.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @flokli
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72664
+base-commit: 1c74b29b05a55f1a66afb595fd5796cb52879aa3
