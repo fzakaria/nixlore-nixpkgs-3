@@ -1,39 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/62] libuv: 1.32.0 -> 1.33.1
-Date: Sun, 03 Nov 2019 13:36:50 +0000
-Message-ID: <72712.patch.5728d7d0ae7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/62] Merge pull request #72518 from r-ryantm/auto-update/glib
+Date: Sun, 03 Nov 2019 13:36:51 +0000
+Message-ID: <72712.patch.85b61295139b@nixpkgs.nixlore.dev>
 In-Reply-To: <72712@nixpkgs.nixlore.dev>
 References: <72712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72712/commits/5728d7d0ae7fe40de56ac8c1a518e4abc0a0fa8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72712/commits/85b61295139b10933fa262c6a25b02a240ea479d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libuv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
-index f9b49a46ebf2..3c4f90edeccc 100644
---- a/pkgs/development/libraries/libuv/default.nix
-+++ b/pkgs/development/libraries/libuv/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, lib, fetchFromGitHub, autoconf, automake, libtool, pkgconfig, ApplicationServices, CoreServices }:
- 
- stdenv.mkDerivation rec {
--  version = "1.32.0";
-+  version = "1.33.1";
-   pname = "libuv";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1ifazxr5ssw2ay6j66acaxgfwq0x8130fvsyjs1wxvf2r9g4ds9w";
-+    sha256 = "13w60g9pc6998v8plslwpwn7f1hx3c1y4zhgmw025nyd504h5lak";
-   };
- 
-   postPatch = let
+[nixlore: commit 85b61295139b10933fa262c6a25b02a240ea479d is a merge and has no patch of its own.]
