@@ -1,15 +1,15 @@
-From: "Avaq" <Avaq@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twa: 1.8.0 -> 1.9.1
-Date: Sun, 03 Nov 2019 21:32:42 +0000
-Message-ID: <72742.c549181003@nixpkgs.nixlore.dev>
-In-Reply-To: <72742@nixpkgs.nixlore.dev>
-References: <72742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby.withPackages: preserve setup hooks
+Date: Sun, 03 Nov 2019 22:09:45 +0000
+Message-ID: <72743.merged.1572818985@nixpkgs.nixlore.dev>
+In-Reply-To: <72743@nixpkgs.nixlore.dev>
+References: <72743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72742#issuecomment-549181003
-X-GitHub-Login: Avaq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72743
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to 1.9.1 and retested. Upstream fixes confirmed.
+Merged into master as 547b5b7a73e8a780b6438cf1128388dbc51b002e.
