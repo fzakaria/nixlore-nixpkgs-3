@@ -1,22 +1,25 @@
-From: "gjabell" <gjabell@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] nixos/vimPlugins: add plugins + update
-Date: Sun, 03 Nov 2019 18:17:57 +0000
-Message-ID: <72241.rc341864890@nixpkgs.nixlore.dev>
-In-Reply-To: <72241.rc341812976@nixpkgs.nixlore.dev>
-References: <72241@nixpkgs.nixlore.dev> <72241.rc341812976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] WIP: Windows cross compilation via LLVM
+Date: Sun, 03 Nov 2019 18:35:50 +0000
+Message-ID: <72366.rc341865540@nixpkgs.nixlore.dev>
+In-Reply-To: <72366.rc341861660@nixpkgs.nixlore.dev>
+References: <72366@nixpkgs.nixlore.dev> <72366.rc341861660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72241#discussion_r341864890
-X-GitHub-Login: gjabell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72366#discussion_r341865540
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-> @@ -91,6 +91,18 @@ self: super: {
->      };
->    };
->  
-> +  # do not auto-update this one, as the name clashes with calendar-vim
+> diff --git a/pkgs/stdenv/cross/default.nix b/pkgs/stdenv/cross/default.nix
+> @@ -66,7 +66,7 @@ in lib.init bootStages ++ [
+>               (hostPlatform.isLinux && !buildPlatform.isLinux)
+>               [ buildPackages.patchelf ]
+>          ++ lib.optional
+> -             (let f = p: !p.isx86 || p.libc == "musl" || p.libc == "wasilibc" || p.isiOS; in f hostPlatform && !(f buildPlatform))
+> +             (let f = p: !p.isx86 || p.libc == "musl" || p.libc == "wasilibc" || p.isiOS || p.isWindows; in f hostPlatform && !(f buildPlatform))
 
-I'm fine with adding that as an alias in `plugin-list`; should the package definition stay where it is in `overrides.nix`? If it's added to `vim-plugin-list` I'm assuming it'll have a naming conflict with `calendar-vim`.
+Oh! I think I remembered some of the logic was to avoid adding it twice, if native already has it.
+
+We should just do a mass rebuild so everywhere sets it, always.
