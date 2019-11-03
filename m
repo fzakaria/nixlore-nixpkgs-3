@@ -1,28 +1,24 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "mdedetrich" <mdedetrich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] significantly reduce size of bootstrap gcc and binutils
-Date: Tue, 15 Oct 2019 03:53:00 +0000
-Message-ID: <36383.c542024459@nixpkgs.nixlore.dev>
-In-Reply-To: <36383@nixpkgs.nixlore.dev>
-References: <36383@nixpkgs.nixlore.dev>
+Subject: Re: Specify Version of Package in Build Inputs
+Date: Sun, 03 Nov 2019 12:31:44 +0000
+Message-ID: <36266.c549132101@nixpkgs.nixlore.dev>
+In-Reply-To: <36266@nixpkgs.nixlore.dev>
+References: <36266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36383#issuecomment-542024459
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36266#issuecomment-549132101
+X-GitHub-Login: mdedetrich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @dtzWill nobody asked, so let me try: why? If this is only used for bootrstrap, why care then?
-> 
-> If this is for cases, when some new platform has to be boostrapped on an embedded device, then we can use cross tools on a powerful machine for this (and copy closure thereafter), right?
+I would also echo @danbst post here https://github.com/NixOS/nixpkgs/issues/36266#issuecomment-370753857, would really like this functionality after being hit by not being able to pin specific package versions without huge complication.
 
-Thank you, this is a good question that slightly caught me off-guard.  Which is good :+1:.  Here's a few reasons I came up with:
+Furthermore just quoting this statement
+> This is common request from newcomers. "You say, you can handle multiple versions of same packages, then provide me version XXX for package YYY"
 
-* Any change to any package used during "bootstrap" requires building from base bootstrap-- which currently is around 4 "stages" before rid of the beginning seed.
-* There are significant amount of folks building w/o trusting NixOS's binary cache (it would appear), and this is relevant to all of them
-* Bloat is bad no matter where it is found
-* The size increase addressed here happened after last time $NIXOS_BUILD_ORACLE built, years ago, the bootstrap tarballs commonly used.  This PR fixes regressions introduced since then so any newly generated bootstrap (for trust or functionality reasons) doesn't require 2x the bits.
-* Bootstrap bits are trusted bits, fewer the better
-* Bootstrap bits (compressed) require longer to fetch and cost more to host, fewer the better
+> Which later translates to: "Hell, why it's so complicated to get a package version I want, given multiple simultaneous versions for a package is a core feature of Nix?"
 
-That's what I have now, anyone care to add or comment? (yes please)
+There is a bit of "misleading advertising" here in the sense that NixOS main selling points (as a linux distribution) is about having multiple package versions installed at the same time however in reality this is incredibly complex to do.
+
+Ironically, pinning a specific version is easier to do in distros like Arch. Even though its not sandboxed/is global at least its very painless/easy to do.
