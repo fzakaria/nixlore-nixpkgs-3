@@ -1,27 +1,16 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ihatemoney: init at 4.1 plus module and test
-Date: Sat, 02 Nov 2019 13:38:33 +0000
-Message-ID: <68973.rc341811496@nixpkgs.nixlore.dev>
-In-Reply-To: <68973.rc341805865@nixpkgs.nixlore.dev>
-References: <68973@nixpkgs.nixlore.dev> <68973.rc341805865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] Pantheon 5.1
+Date: Sun, 03 Nov 2019 16:44:27 +0000
+Message-ID: <69052.c549155955@nixpkgs.nixlore.dev>
+In-Reply-To: <69052@nixpkgs.nixlore.dev>
+References: <69052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68973#discussion_r341811496
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69052#issuecomment-549155955
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ihatemoney/default.nix b/pkgs/development/python-modules/ihatemoney/default.nix
-> @@ -0,0 +1,91 @@
-> [...]
-> +      psycopg2
-> +   ];
-> +
-> +   checkInputs = [
-> +      flask_testing
-> +   ];
-> +
-> +   passthru.tests = {
-
-I never knew that one. Thanks! :heart:
+They've made all their releases over the past two days. Let's go :night_with_stars: 
+(just waiting on eval...)
