@@ -1,27 +1,52 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "jglukasik" <jglukasik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.mpld3: init at 0.3
-Date: Sun, 03 Nov 2019 17:53:43 +0000
-Message-ID: <70457.rc341863929@nixpkgs.nixlore.dev>
-In-Reply-To: <70457.rc341863655@nixpkgs.nixlore.dev>
-References: <70457@nixpkgs.nixlore.dev> <70457.rc341863655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apacheHttpdPackages.mod_tile: init at unstable-2017-01-08
+Date: Sun, 03 Nov 2019 21:30:28 +0000
+Message-ID: <70365.c549180783@nixpkgs.nixlore.dev>
+In-Reply-To: <70365@nixpkgs.nixlore.dev>
+References: <70365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70457#discussion_r341863929
-X-GitHub-Login: unode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70365#issuecomment-549180783
+X-GitHub-Login: jglukasik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mpld3/default.nix b/pkgs/development/python-modules/mpld3/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  };
-> +
-> +  propagatedBuildInputs = [ matplotlib jinja2 ];
-> +  # Tests disabled as they need a working X display
-> +  doCheck = false;
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "D3 Viewer for Matplotlib";
+Sorry for the delay, and thanks for getting my attention back on this; I realized my `maintainers` line had an issue (I copied it in a different place that had `inherit (stdenv.lib) maintainers` at the top of the file). Just updated my commit with that fix ( `+  meta = with stdenv.lib; {` )
 
-This was a reference from some other location. Now fixed to not be vertically aligned.
+As for a config snippet, I've been using the following (real url replaced with XXXX here)
+```
+services = {
+    httpd = {
+       enable = true;
+       adminAddr = "fake@XXXX.com";
+       hostName = "XXXX.com";
+       extraModules = [
+         { name = "tile"; path = "${pkgs.apacheHttpdPackages.mod_tile}/modules/mod_tile.so"; }
+       ];
+    };
+};
+```
+
+This should enable a debug page at `/mod_tile`, which i confirm by running:
+```
+jgl@xps ~ $ curl XXXX.com/mod_tile
+NoResp200: 0
+NoResp304: 0
+NoResp404: 0
+NoResp503: 0
+NoResp5XX: 0
+NoRespOther: 0
+NoFreshCache: 0
+NoOldCache: 0
+NoVeryOldCache: 0
+NoFreshRender: 0
+NoOldRender: 0
+NoVeryOldRender: 0
+NoRespZoom00: 0
+NoTileBufferReads: 0
+DurationTileBufferReads: 0
+NoTileBufferReadZoom00: 0
+DurationTileBufferReadZoom00: 0
+jgl@xps ~ $ 
+```
