@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.mpld3: init at 0.3
-Date: Sun, 03 Nov 2019 17:46:37 +0000
-Message-ID: <70457.rc341863655@nixpkgs.nixlore.dev>
-In-Reply-To: <70457.patch.101d5c1290d8@nixpkgs.nixlore.dev>
-References: <70457@nixpkgs.nixlore.dev> <70457.patch.101d5c1290d8@nixpkgs.nixlore.dev>
+Date: Sun, 03 Nov 2019 17:53:43 +0000
+Message-ID: <70457.rc341863929@nixpkgs.nixlore.dev>
+In-Reply-To: <70457.rc341863655@nixpkgs.nixlore.dev>
+References: <70457@nixpkgs.nixlore.dev> <70457.rc341863655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70457#discussion_r341863655
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70457#discussion_r341863929
+X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  meta = with stdenv.lib; {
 > +    description = "D3 Viewer for Matplotlib";
 
-Please don't align these vertically, it's not a part of the nix style in the nixpkgs manual nor is it maintained.
-Prospective formatters are being created without this as well.
+This was a reference from some other location. Now fixed to not be vertically aligned.
