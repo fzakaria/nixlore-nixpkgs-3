@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networking: add fqdn to /etc/hosts
-Date: Sun, 03 Nov 2019 13:00:41 +0000
-Message-ID: <72077.c549134445@nixpkgs.nixlore.dev>
-In-Reply-To: <72077@nixpkgs.nixlore.dev>
-References: <72077@nixpkgs.nixlore.dev>
+Subject: Re: shadow: don't depend on gnome-doc-utils, use itstool
+Date: Sun, 03 Nov 2019 13:06:13 +0000
+Message-ID: <72242.c549134924@nixpkgs.nixlore.dev>
+In-Reply-To: <72242@nixpkgs.nixlore.dev>
+References: <72242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72077#issuecomment-549134445
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72242#issuecomment-549134924
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree with @zimbatm, but this would need some release notes, and maybe a better error message too.
+#72246 is now in staging-next
