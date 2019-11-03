@@ -1,15 +1,17 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "coreyoconnor" <coreyoconnor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] opensmtpd: 6.4.2p1 -> 6.6.1p1
-Date: Sat, 02 Nov 2019 23:52:15 +0000
-Message-ID: <72390.c549091457@nixpkgs.nixlore.dev>
-In-Reply-To: <72390@nixpkgs.nixlore.dev>
-References: <72390@nixpkgs.nixlore.dev>
+Subject: Re: keybase fails to start
+Date: Sun, 03 Nov 2019 03:09:28 +0000
+Message-ID: <72324.c549101015@nixpkgs.nixlore.dev>
+In-Reply-To: <72324@nixpkgs.nixlore.dev>
+References: <72324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72390#issuecomment-549091457
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72324#issuecomment-549101015
+X-GitHub-Login: coreyoconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds great to me, thanks!
+Funny enough: I learned about this aspect the same day you posted the issue. :)
+
+Systemd units also have a `ConditionGroup` which I suspect is more appropriate that `@system`. I haven't checked in detail, but I'm fairly sure we could change keybase to use `ConditionGroup` and have a more reliable experience.
