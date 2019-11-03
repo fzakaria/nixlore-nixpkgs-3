@@ -1,8 +1,8 @@
 From: "dduan" <dduan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tre-command: init at 0.2.2
-Date: Sun, 03 Nov 2019 19:33:12 +0000
-Message-ID: <72738.closed.1572809592@nixpkgs.nixlore.dev>
+Date: Sun, 03 Nov 2019 19:40:05 +0000
+Message-ID: <72738.reopened.1572810005@nixpkgs.nixlore.dev>
 In-Reply-To: <72738@nixpkgs.nixlore.dev>
 References: <72738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
