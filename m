@@ -1,27 +1,25 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flexibee: 2019.3.0.3 -> 2019.3.0.7 and adding the server binary
-Date: Sun, 03 Nov 2019 15:42:35 +0000
-Message-ID: <72428.rc341858097@nixpkgs.nixlore.dev>
-In-Reply-To: <72428.rc341845685@nixpkgs.nixlore.dev>
-References: <72428@nixpkgs.nixlore.dev> <72428.rc341845685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] networkmanager: fix PPPD_PATH
+Date: Sun, 03 Nov 2019 15:47:06 +0000
+Message-ID: <72362.rc341858324@nixpkgs.nixlore.dev>
+In-Reply-To: <72362.patch.d1d380729b3f@nixpkgs.nixlore.dev>
+References: <72362@nixpkgs.nixlore.dev> <72362.patch.d1d380729b3f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72428#discussion_r341858097
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72362#discussion_r341858324
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/flexibee/default.nix b/pkgs/applications/office/flexibee/default.nix
-> @@ -11,16 +11,25 @@ stdenv.mkDerivation rec {
-> [...]
+> diff --git a/pkgs/tools/networking/network-manager/default.nix b/pkgs/tools/networking/network-manager/default.nix
+> @@ -61,6 +61,10 @@ in stdenv.mkDerivation rec {
+>      # Meson does not support using different directories during build and
+>      # for installation like Autotools did with flags passed to make install.
+>      ./fix-install-paths.patch
 > +
-> +
->    installPhase = ''
->      runHook preInstall
->      cp -R usr/share/flexibee/ $out/
->      install -Dm755 usr/bin/flexibee $out/bin/flexibee
-> +    install -Dm755 usr/sbin/flexibee-server $out/bin/flexibee-server
->      wrapProgram  $out/bin/flexibee --set JAVA_HOME "${jre}"
+> +    # Fixes https://github.com/NixOS/nixpkgs/issues/72330
+> +    # Upstream MR: https://gitlab.freedesktop.org/NetworkManager/NetworkManager/merge_requests/323
+> +    ./0001-build-add-PPPD_PATH-to-config.h.meson.patch
 
-Thanks!
+Could we fetch the [backported patch](https://gitlab.freedesktop.org/NetworkManager/NetworkManager/commit/4c11364201c094ad19ab9980ea6051a82bd2a550.patch), now that it has been merged?
