@@ -1,18 +1,37 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] smplayer: 19.5.0 -> 19.10.0
-Date: Sun, 03 Nov 2019 13:06:26 +0000
-Message-ID: <72660.c549134940@nixpkgs.nixlore.dev>
-In-Reply-To: <72660@nixpkgs.nixlore.dev>
-References: <72660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freecad: 0.18.3 -> 0.18.4
+Date: Sun, 03 Nov 2019 13:16:50 +0000
+Message-ID: <72711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72660#issuecomment-549134940
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72711
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At first launch it complains that 
-> mplayer/mpw couldn't be launched. Check path to mplayer/mpv in the settings
+###### Motivation for this change
 
-~~I guess `mplayer` should be added as a default to buildInputs? It wouldn't prevent users to switch to mpv if available~~
+New upstream version.  The changes from 0.18.3 are just a few bugfixes.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72711
+base-commit: 266d3dd7f6fea59949fb69f68e3b3344bdf5466e
