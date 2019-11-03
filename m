@@ -1,32 +1,22 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "dduan" <dduan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dtc,python.pkgs.libfdt: drop python buildInput
-Date: Sun, 03 Nov 2019 21:16:43 +0000
-Message-ID: <72744.patch.b04523e11f02@nixpkgs.nixlore.dev>
-In-Reply-To: <72744@nixpkgs.nixlore.dev>
-References: <72744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tre-command: init at 0.2.2
+Date: Sun, 03 Nov 2019 21:18:28 +0000
+Message-ID: <72738.rc341873067@nixpkgs.nixlore.dev>
+In-Reply-To: <72738.rc341872396@nixpkgs.nixlore.dev>
+References: <72738@nixpkgs.nixlore.dev> <72738.rc341872396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72744/commits/b04523e11f021560cce3fccb205f7df727907c79
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72738#discussion_r341873067
+X-GitHub-Login: dduan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't seem to be necessary to build the library with
-strictDeps = true, or when cross-compiling.
----
- pkgs/development/compilers/dtc/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -21304,6 +21304,8 @@ in
+>  
+>    tdrop = callPackage ../applications/misc/tdrop { };
+>  
+> +  tre-command = callPackage ../tools/system/tre {};
 
-diff --git a/pkgs/development/compilers/dtc/default.nix b/pkgs/development/compilers/dtc/default.nix
-index eea75c5ace1f..b0d068558b3e 100644
---- a/pkgs/development/compilers/dtc/default.nix
-+++ b/pkgs/development/compilers/dtc/default.nix
-@@ -13,7 +13,6 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ flex bison pkgconfig which ] ++ lib.optionals pythonSupport [ python swig ];
--  buildInputs = lib.optionals pythonSupport [ python ];
- 
-   postPatch = ''
-     patchShebangs pylibfdt/
+Yup done
