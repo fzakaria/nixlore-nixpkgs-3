@@ -1,12 +1,12 @@
 From: "kolaente" <k@knt.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] Jetbrains Pycharm Community 2019.2.3 -> 2019.2.4
-Date: Sun, 03 Nov 2019 20:11:40 +0000
-Message-ID: <72740.patch.20899a2893b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] Jetbrains Pycharm Professional 2019.2.3 -> 2019.2.4
+Date: Sun, 03 Nov 2019 20:11:41 +0000
+Message-ID: <72740.patch.0050f130573a@nixpkgs.nixlore.dev>
 In-Reply-To: <72740@nixpkgs.nixlore.dev>
 References: <72740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72740/commits/20899a2893b9ea3d1c7417d01c6d20d190a8070b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72740/commits/0050f130573ac934167223a7935628c7e6c6aa93
 X-GitHub-Login: kolaente
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,21 +17,21 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index 7034161099b0..1d29ae8ab799 100644
+index 1d29ae8ab799..e90bc84537c6 100644
 --- a/pkgs/applications/editors/jetbrains/default.nix
 +++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -328,12 +328,12 @@ in
+@@ -341,12 +341,12 @@ in
  
-   pycharm-community = buildPycharm rec {
-     name = "pycharm-community-${version}";
+   pycharm-professional = buildPycharm rec {
+     name = "pycharm-professional-${version}";
 -    version = "2019.2.3"; /* updated by script */
 +    version = "2019.2.4"; /* updated by script */
-     description = "PyCharm Community Edition";
-     license = stdenv.lib.licenses.asl20;
+     description = "PyCharm Professional Edition";
+     license = stdenv.lib.licenses.unfree;
      src = fetchurl {
        url = "https://download.jetbrains.com/python/${name}.tar.gz";
--      sha256 = "02fynwi54libibgigwggh6xaf5p4046n0kjsqsck1kjbnrlghp10"; /* updated by script */
-+      sha256 = "00dl3yx13lw8qyc23dirw96vm2d8c6zsx73ds1ha8zycfh6hkxf8"; /* updated by script */
+-      sha256 = "19i3ll8p69n7jw7psv2nkhjq899gljwmc5ixpqhyl203rykavb7n"; /* updated by script */
++      sha256 = "14ab1cvypanwwn0k1hrx3rl964av6pvridgc19z49idw5wpgxgw7"; /* updated by script */
      };
-     wmClass = "jetbrains-pycharm-ce";
+     wmClass = "jetbrains-pycharm";
      update-channel = "PyCharm RELEASE";
