@@ -1,17 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] smplayer: 19.5.0 -> 19.10.0
-Date: Sun, 03 Nov 2019 14:05:36 +0000
-Message-ID: <72660.c549139754@nixpkgs.nixlore.dev>
-In-Reply-To: <72660@nixpkgs.nixlore.dev>
-References: <72660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs-nox: Add alias for emacs26-nox
+Date: Sun, 03 Nov 2019 14:06:00 +0000
+Message-ID: <72683.r310818787@nixpkgs.nixlore.dev>
+In-Reply-To: <72683@nixpkgs.nixlore.dev>
+References: <72683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72660#issuecomment-549139754
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72683#pullrequestreview-310818787
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yes. But the default would need to be in propagatedBuildInputs and I suppose it wasn't done before because we didn't want to "force" one or the other into users' profiles.
+Approved.
 
-I don't think putting mpv or mplayer in the buildInputs is going to do anything. It's probably looking for a binary `mpv` or `mplayer` in the PATH at runtime. So, it would have to be wrapped.
+Reviewed-by: talyz <talyz@users.noreply.github.com>
