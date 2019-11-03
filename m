@@ -1,19 +1,45 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "dduan" <dduan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ps_mem: 3.12 -> 3.13
-Date: Sun, 03 Nov 2019 07:30:58 +0000
-Message-ID: <72611.r310802932@nixpkgs.nixlore.dev>
-In-Reply-To: <72611@nixpkgs.nixlore.dev>
-References: <72611@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tre: init at 0.2.2
+Date: Sun, 03 Nov 2019 07:37:03 +0000
+Message-ID: <72675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72611#pullrequestreview-310802932
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72675
+X-GitHub-Login: dduan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+tre is a improved version of the command `tree`. It's main additions:
 
-Matches my commit here #72020 So let it go! I will drop mine
+1. colored output
+2. ignores paths specified in .gitignore
+3. editor alias for each entity listed
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Source/Homepage: https://github.com/dduan/tre
+
+###### Motivation for this change
+
+As the author, I'd love to make this CLI tool available to Nix/NixOS users.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+(I'd like to be the maintainer of this package. I'm the author of this command line tool)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72675
+base-commit: 07da1ca8b5198fa13f39506f7a525bbf6300cf7c
