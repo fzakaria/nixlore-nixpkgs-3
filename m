@@ -1,36 +1,36 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/62] libinput: 1.14.1 -> 1.14.3
-Date: Sun, 03 Nov 2019 13:37:02 +0000
-Message-ID: <72712.patch.b64bb00298a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/62] libmicrohttpd: 0.9.67 -> 0.9.68
+Date: Sun, 03 Nov 2019 13:37:03 +0000
+Message-ID: <72712.patch.786c92e169e7@nixpkgs.nixlore.dev>
 In-Reply-To: <72712@nixpkgs.nixlore.dev>
 References: <72712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72712/commits/b64bb00298a29fffceecc0ac68280bd60ecea873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72712/commits/786c92e169e7387284cc1c6d2efb3144a1f35508
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libinput/default.nix | 4 ++--
+ pkgs/development/libraries/libmicrohttpd/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libinput/default.nix b/pkgs/development/libraries/libinput/default.nix
-index 044ef2dd6a79..2085d27a1ee1 100644
---- a/pkgs/development/libraries/libinput/default.nix
-+++ b/pkgs/development/libraries/libinput/default.nix
-@@ -27,11 +27,11 @@ in
- with stdenv.lib;
+diff --git a/pkgs/development/libraries/libmicrohttpd/default.nix b/pkgs/development/libraries/libmicrohttpd/default.nix
+index 866edcc437cf..c83406269354 100644
+--- a/pkgs/development/libraries/libmicrohttpd/default.nix
++++ b/pkgs/development/libraries/libmicrohttpd/default.nix
+@@ -2,11 +2,11 @@
+ 
  stdenv.mkDerivation rec {
-   pname = "libinput";
--  version = "1.14.1";
-+  version = "1.14.3";
+   pname = "libmicrohttpd";
+-  version = "0.9.67";
++  version = "0.9.68";
  
    src = fetchurl {
-     url = "https://www.freedesktop.org/software/libinput/${pname}-${version}.tar.xz";
--    sha256 = "0w7fas37mp2k06f12i3lnj717lw73asziknj6z51kh1m50ja6cz3";
-+    sha256 = "1dy58j8dvr7ri34bx0lppmh5638m956azgwk501w373hi42kmsqg";
+     url = "mirror://gnu/libmicrohttpd/${pname}-${version}.tar.gz";
+-    sha256 = "1584lv2miq7sp7yjd58lcbddh3yh5p8f9gbygn1d96fh4ckqa7vy";
++    sha256 = "0q8bc4hrxn6llml7w2vam6n833x8injs39wgdkhwkawr50m6wwf5";
    };
  
-   outputs = [ "bin" "out" "dev" ];
+   outputs = [ "out" "dev" "devdoc" "info" ];
