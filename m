@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] man: 2.8.6.1 -> 2.8.7
-Date: Sun, 03 Nov 2019 09:40:55 +0000
-Message-ID: <71698.merged.1572774055@nixpkgs.nixlore.dev>
-In-Reply-To: <71698@nixpkgs.nixlore.dev>
-References: <71698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake-format: init at 0.6.0
+Date: Sun, 03 Nov 2019 10:26:30 +0000
+Message-ID: <72010.rc341844786@nixpkgs.nixlore.dev>
+In-Reply-To: <72010.rc340984464@nixpkgs.nixlore.dev>
+References: <72010@nixpkgs.nixlore.dev> <72010.rc340984464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71698
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72010#discussion_r341844786
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4c5687356ce903416013fc0b8b2f98945645ed76.
+> diff --git a/pkgs/development/tools/cmake-format/default.nix b/pkgs/development/tools/cmake-format/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +, flake8
+> +, jinja2
+> +, pylint
+> +, pyyaml
+> +}:
+> +
+> +buildPythonApplication rec {
+> +  pname = "cmake_format";
+
+I changed the `pname` to `cmake-format`.
