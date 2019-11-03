@@ -1,19 +1,19 @@
-From: "Gerschtli" <Gerschtli@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: add support for armv7l targets
-Date: Sun, 03 Nov 2019 15:11:06 +0000
-Message-ID: <72480.r310822057@nixpkgs.nixlore.dev>
-In-Reply-To: <72480@nixpkgs.nixlore.dev>
-References: <72480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flexibee: 2019.3.0.3 -> 2019.3.0.7 and adding the server binary
+Date: Sun, 03 Nov 2019 15:36:05 +0000
+Message-ID: <72428.c549148821@nixpkgs.nixlore.dev>
+In-Reply-To: <72428@nixpkgs.nixlore.dev>
+References: <72428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72480#pullrequestreview-310822057
-X-GitHub-Login: Gerschtli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72428#issuecomment-549148821
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Running `flexibee-server` ends up with error:
 
-Haven't tested it either, but diff LGTM.
+Yes, this will be run as a service under a specific user and systemd is needed to create these temporary files. It is a really nasty piece of software sadly.
 
-Reviewed-by: Gerschtli <Gerschtli@users.noreply.github.com>
+Service module is coming :)
