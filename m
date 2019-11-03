@@ -1,22 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: bugfix: add markdown to inputs
-Date: Sun, 03 Nov 2019 17:01:20 +0000
-Message-ID: <72726.c549157438@nixpkgs.nixlore.dev>
-In-Reply-To: <72726@nixpkgs.nixlore.dev>
-References: <72726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dokuwiki: init at 2018-04-22b
+Date: Sun, 03 Nov 2019 17:20:48 +0000
+Message-ID: <72725.merged.1572801648@nixpkgs.nixlore.dev>
+In-Reply-To: <72725@nixpkgs.nixlore.dev>
+References: <72725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72726#issuecomment-549157438
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72725
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if this needs a backport on 19.09.
-
-One could run the executable off of that channel like
-```
-nix run -f channel:nixos-19.09 calibre -c calibre
-```
-
-and see if markdown things are working.
+Merged into master as 084ae71601eeee9ddf17db587adc77ec0fd5f400.
