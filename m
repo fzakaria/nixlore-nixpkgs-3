@@ -1,36 +1,40 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/62] go: 1.13.3 -> 1.13.4
-Date: Sun, 03 Nov 2019 13:37:00 +0000
-Message-ID: <72712.patch.eb87a73fe065@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/62] harfbuzz: 2.6.2 -> 2.6.4
+Date: Sun, 03 Nov 2019 13:37:01 +0000
+Message-ID: <72712.patch.cfc2cc829162@nixpkgs.nixlore.dev>
 In-Reply-To: <72712@nixpkgs.nixlore.dev>
 References: <72712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72712/commits/eb87a73fe0656e735411399591ad87c2762673f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72712/commits/cfc2cc8291624f869d9e0d547ba74d8a7dc6939d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/go/1.13.nix | 4 ++--
+ pkgs/development/libraries/harfbuzz/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/go/1.13.nix b/pkgs/development/compilers/go/1.13.nix
-index 95c51e2e880b..9e8a6601724b 100644
---- a/pkgs/development/compilers/go/1.13.nix
-+++ b/pkgs/development/compilers/go/1.13.nix
-@@ -30,11 +30,11 @@ in
+diff --git a/pkgs/development/libraries/harfbuzz/default.nix b/pkgs/development/libraries/harfbuzz/default.nix
+index 361ac4f27aa0..42f68eea83f2 100644
+--- a/pkgs/development/libraries/harfbuzz/default.nix
++++ b/pkgs/development/libraries/harfbuzz/default.nix
+@@ -8,7 +8,7 @@
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "go";
--  version = "1.13.3";
-+  version = "1.13.4";
+ let
+-  version = "2.6.2";
++  version = "2.6.4";
+   inherit (stdenv.lib) optional optionals optionalString;
+ in
+ 
+@@ -17,7 +17,7 @@ stdenv.mkDerivation {
  
    src = fetchurl {
-     url = "https://dl.google.com/go/go${version}.src.tar.gz";
--    sha256 = "1pz3423gw3z2zwcmk9l2c6v68w5is39gndq7502c9mbm8c226wag";
-+    sha256 = "093n5v0bipaan0qqc02wash18r625y74r4zhmjwlc9zf8asfmnwm";
+     url = "https://www.freedesktop.org/software/harfbuzz/release/harfbuzz-${version}.tar.xz";
+-    sha256 = "097ncrkaawdzpgwlrpp4kwciq4z5pqz2n4f3yra5vc7jyxr6lk1v";
++    sha256 = "04iwq13w6zkdhljmsxrzgg4fyh04qnwfn57rgrl9kmijc7cvh4wl";
    };
  
-   # perl is used for testing go vet
+   postPatch = ''
