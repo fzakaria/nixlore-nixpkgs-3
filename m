@@ -1,34 +1,15 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Avaq" <Avaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git: drop extraneous sysconfdir trailing slash
-Date: Sun, 03 Nov 2019 21:29:57 +0000
-Message-ID: <72745.patch.4b63c915afab@nixpkgs.nixlore.dev>
-In-Reply-To: <72745@nixpkgs.nixlore.dev>
-References: <72745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] twa: 1.8.0 -> 1.9.1
+Date: Sun, 03 Nov 2019 21:32:42 +0000
+Message-ID: <72742.c549181003@nixpkgs.nixlore.dev>
+In-Reply-To: <72742@nixpkgs.nixlore.dev>
+References: <72742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72745/commits/4b63c915afab8c40520389b86687a05e7bc08b4b
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72742#issuecomment-549181003
+X-GitHub-Login: Avaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed while strace-ing that Git was trying to open
-/etc//gitconfig.  Not a big deal, but it is definitely more correct
-without the trailing slash.
----
- .../version-management/git-and-tools/git/default.nix            | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
-index 46bbc72fb3bd..a62668a2091b 100644
---- a/pkgs/applications/version-management/git-and-tools/git/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
-@@ -93,7 +93,7 @@ stdenv.mkDerivation {
-   ++ (if perlSupport then ["PERL_PATH=${perlPackages.perl}/bin/perl"] else ["NO_PERL=1"])
-   ++ (if pythonSupport then ["PYTHON_PATH=${python}/bin/python"] else ["NO_PYTHON=1"])
-   ++ stdenv.lib.optionals stdenv.isSunOS ["INSTALL=install" "NO_INET_NTOP=" "NO_INET_PTON="]
--  ++ (if stdenv.isDarwin then ["NO_APPLE_COMMON_CRYPTO=1"] else ["sysconfdir=/etc/"])
-+  ++ (if stdenv.isDarwin then ["NO_APPLE_COMMON_CRYPTO=1"] else ["sysconfdir=/etc"])
-   ++ stdenv.lib.optionals stdenv.hostPlatform.isMusl ["NO_SYS_POLL_H=1" "NO_GETTEXT=YesPlease"]
-   ++ stdenv.lib.optional withpcre2 "USE_LIBPCRE2=1";
- 
+Updated to 1.9.1 and retested. Upstream fixes confirmed.
