@@ -1,15 +1,25 @@
-From: "mogorman" <mogorman@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild switch causes my gnome wayland session to restart
-Date: Sun, 03 Nov 2019 15:55:25 +0000
-Message-ID: <71818.c549151114@nixpkgs.nixlore.dev>
-In-Reply-To: <71818@nixpkgs.nixlore.dev>
-References: <71818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libraspberrypi: init at 2019-10-22
+Date: Sun, 03 Nov 2019 17:12:33 +0000
+Message-ID: <72040.rc341862320@nixpkgs.nixlore.dev>
+In-Reply-To: <72040.patch.985d97d78568@nixpkgs.nixlore.dev>
+References: <72040@nixpkgs.nixlore.dev> <72040.patch.985d97d78568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71818#issuecomment-549151114
-X-GitHub-Login: mogorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72040#discussion_r341862320
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Happened for me the other day. i assumed this had something to do with gnome or wayland, as my setup hasn't changed other than that and I've never had this issue with graphic session being reset
+> diff --git a/pkgs/development/libraries/libcec/default.nix b/pkgs/development/libraries/libcec/default.nix
+> @@ -14,7 +14,11 @@ stdenv.mkDerivation {
+>    nativeBuildInputs = [ pkgconfig ];
+>    buildInputs = [ cmake udev libcec_platform ];
+>  
+> -  cmakeFlags = [ "-DBUILD_SHARED_LIBS=1" ];
+> +  cmakeFlags = [ "-DBUILD_SHARED_LIBS=1" ] ++
+> +    stdenv.lib.optionals (libraspberrypi != null) [
+> +      "-DRPI_INCLUDE_DIR=${libraspberrypi}/include"
+
+Usually cmake can use pkg-config to find these directories. Are you sure it's necessary here?
