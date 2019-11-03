@@ -1,22 +1,27 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.systems: handle mips family properly
-Date: Sun, 03 Nov 2019 16:26:35 +0000
-Message-ID: <72727.rc341860228@nixpkgs.nixlore.dev>
-In-Reply-To: <72727.patch.c98da738023e@nixpkgs.nixlore.dev>
-References: <72727@nixpkgs.nixlore.dev> <72727.patch.c98da738023e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnu-efi: Use their crosscompilation support correctly
+Date: Sun, 03 Nov 2019 16:29:17 +0000
+Message-ID: <72694.rc341860375@nixpkgs.nixlore.dev>
+In-Reply-To: <72694.patch.7cacaea1db76@nixpkgs.nixlore.dev>
+References: <72694@nixpkgs.nixlore.dev> <72694.patch.7cacaea1db76@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72727#discussion_r341860228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72694#discussion_r341860375
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-> @@ -90,6 +91,10 @@ rec {
->            powerpcle = "ppc";
->            powerpc64 = "ppc64";
->            powerpc64le = "ppc64le";
-> +          mips = "mips";
+> diff --git a/pkgs/development/libraries/gnu-efi/default.nix b/pkgs/development/libraries/gnu-efi/default.nix
+> @@ -15,14 +17,9 @@ stdenv.mkDerivation rec {
+> [...]
+> -    "AS=${stdenv.cc.targetPrefix}as"
+> -    "LD=${stdenv.cc.targetPrefix}ld"
+> -    "AR=${stdenv.cc.targetPrefix}ar"
+> -    "RANLIB=${stdenv.cc.targetPrefix}ranlib"
+> -    "OBJCOPY=${stdenv.cc.targetPrefix}objcopy"
+> -  ] ++ stdenv.lib.optional stdenv.isAarch32 "ARCH=arm"
+> -    ++ stdenv.lib.optional stdenv.isAarch64 "ARCH=aarch64";
+> +    "HOSTCC=${buildPackages.stdenv.cc.targetPrefix}cc"
 
-I think this is redundant - this attr set is just used to rewrite architectures when they are not the same in qemu. When they are the same, it is not necessary to include as the "or" clause covers this.
+We mostly assume that the "build" machine's compiler (HOSTCC to gnu-efi) is just "cc", but perhaps we shouldn't in some more complicated instances. /cc @Ericson2314
