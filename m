@@ -1,15 +1,17 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mindustry: init at 99 (and updates)
-Date: Sun, 03 Nov 2019 19:54:51 +0000
-Message-ID: <72306.c549172264@nixpkgs.nixlore.dev>
-In-Reply-To: <72306@nixpkgs.nixlore.dev>
-References: <72306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.cachy: 0.2.0 -> 0.3.0
+Date: Sun, 03 Nov 2019 19:56:24 +0000
+Message-ID: <72445.r310835925@nixpkgs.nixlore.dev>
+In-Reply-To: <72445@nixpkgs.nixlore.dev>
+References: <72445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72306#issuecomment-549172264
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72445#pullrequestreview-310835925
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM. Tested on NixOS 19.09.
+Changes requested.
+
+actually wait I think it can be done...
