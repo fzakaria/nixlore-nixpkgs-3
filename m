@@ -1,36 +1,58 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "evanjs" <evanjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.srsly: 0.1.0 -> 0.2.0
-Date: Sun, 03 Nov 2019 00:45:44 +0000
-Message-ID: <72647.patch.9598910dd802@nixpkgs.nixlore.dev>
-In-Reply-To: <72647@nixpkgs.nixlore.dev>
-References: <72647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-geiger: init at 0.7.3
+Date: Sun, 03 Nov 2019 00:48:24 +0000
+Message-ID: <72633.rc341831123@nixpkgs.nixlore.dev>
+In-Reply-To: <72633.rc341829855@nixpkgs.nixlore.dev>
+References: <72633@nixpkgs.nixlore.dev> <72633.rc341829855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72647/commits/9598910dd80227f4dbcbdf2e5f172bf2580ea316
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72633#discussion_r341831123
+X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/srsly/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/rust/cargo-geiger/default.nix b/pkgs/development/tools/rust/cargo-geiger/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "anderejd";
+> +    repo = pname;
+> +    rev = "${pname}-${version}";
+> +    sha256 = "1lm8dx19svdpg99zbpfcm1272n18y63sq756hf6k99zi51av17xc";
+> +  };
+> +
+> +  doCheck = false;
 
-diff --git a/pkgs/development/python-modules/srsly/default.nix b/pkgs/development/python-modules/srsly/default.nix
-index 17cd3e8c503e..2b87c38b0854 100644
---- a/pkgs/development/python-modules/srsly/default.nix
-+++ b/pkgs/development/python-modules/srsly/default.nix
-@@ -12,11 +12,11 @@
- 
- buildPythonPackage rec {
-   pname = "srsly";
--  version = "0.1.0";
-+  version = "0.2.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1l9yjp1w2vrkrynxrlrc0v47i2iq9059k4ni44nz23573xbdrh2w";
-+    sha256 = "0gha1xfh64mapvgn0sghnjsvmjdrh5rywhs3j3bhkvwk42kf40ma";
-   };
- 
-   propagatedBuildInputs = lib.optional (pythonOlder "3.4") pathlib;
+Network access.
+```
+---- test_package::case_3 stdout ----
+-------------- TEST START --------------
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Snapshot Differences ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Snapshot file: cargo-geiger/tests/snapshots/mod__test3_package_with_nested_deps.stderr.snap
+Snapshot: test3_package_with_nested_deps.stderr
+Source: cargo-geiger/tests/mod.rs:44
+Old: n.a.
+New: Sun,  3 Nov 2019 00:26:17 +0000
+
++new results
+────────────────────────────────────────────────────────────────────────────────
+stderr
+────────────┬───────────────────────────────────────────────────────────────────
+          1 │+error: failed to load source for a dependency on `itertools`
+          2 │+
+          3 │+Caused by:
+          4 │+  Unable to update https://github.com/rust-itertools/itertools.git?rev=8761fbefb3b209
+          5 │+
+          6 │+Caused by:
+          7 │+  failed to clone into: /build/git/db/itertools-eb89fd56766bcf43
+          8 │+
+          9 │+Caused by:
+         10 │+  failed to resolve address for github.com: Name or service not known; class=Net (12)
+         11 │+
+────────────┴───────────────────────────────────────────────────────────────────
+```
+
+Oddly enough, tests seemed to fail even outside of `nix-build` for the release I selected here, but passed on master.
+
+Regardless, it looks like they won't work without network connectivity.
