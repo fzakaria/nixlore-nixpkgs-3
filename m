@@ -1,17 +1,15 @@
-From: "coreyoconnor" <coreyoconnor@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: keybase fails to start
-Date: Sun, 03 Nov 2019 03:09:28 +0000
-Message-ID: <72324.c549101015@nixpkgs.nixlore.dev>
-In-Reply-To: <72324@nixpkgs.nixlore.dev>
-References: <72324@nixpkgs.nixlore.dev>
+Subject: Re: mdmonitor service in 19.09 is misconfigured and fails to start
+Date: Sun, 03 Nov 2019 03:20:16 +0000
+Message-ID: <72394.c549101543@nixpkgs.nixlore.dev>
+In-Reply-To: <72394@nixpkgs.nixlore.dev>
+References: <72394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72324#issuecomment-549101015
-X-GitHub-Login: coreyoconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72394#issuecomment-549101543
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Funny enough: I learned about this aspect the same day you posted the issue. :)
-
-Systemd units also have a `ConditionGroup` which I suspect is more appropriate that `@system`. I haven't checked in detail, but I'm fairly sure we could change keybase to use `ConditionGroup` and have a more reliable experience.
+Can confirm, I just updated the CI server for [static-haskell-nix](https://github.com/nh2/static-haskell-nix/) from 19.03 to 19.09 and found that the new service `mdmonitor.service` fails at startup.
