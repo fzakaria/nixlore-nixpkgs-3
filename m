@@ -1,15 +1,19 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: default `environment.homeBinInPath` to false
-Date: Sun, 03 Nov 2019 16:55:18 +0000
-Message-ID: <72584.c549156906@nixpkgs.nixlore.dev>
-In-Reply-To: <72584@nixpkgs.nixlore.dev>
-References: <72584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: bugfix: add markdown to inputs
+Date: Sun, 03 Nov 2019 16:57:24 +0000
+Message-ID: <72726.r310827527@nixpkgs.nixlore.dev>
+In-Reply-To: <72726@nixpkgs.nixlore.dev>
+References: <72726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72584#issuecomment-549156906
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72726#pullrequestreview-310827527
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc @edolstra
+Approved.
+
+LGTM, builds. Trace looks like it needs it.
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
