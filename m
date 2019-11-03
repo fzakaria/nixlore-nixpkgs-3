@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: Switch to system users
-Date: Sat, 02 Nov 2019 21:47:42 +0000
-Message-ID: <71055.c549084178@nixpkgs.nixlore.dev>
-In-Reply-To: <71055@nixpkgs.nixlore.dev>
-References: <71055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meshlab: 20180627-beta -> 20190129-beta
+Date: Sun, 03 Nov 2019 03:27:43 +0000
+Message-ID: <70937.merged.1572751663@nixpkgs.nixlore.dev>
+In-Reply-To: <70937@nixpkgs.nixlore.dev>
+References: <70937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71055#issuecomment-549084178
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70937
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I mentioned in the RFC that something like this should be added to the manual, haven't done that yet
+Merged into release-19.09 as 6ca8aa0d37e0848066d359da5674d19379bf5de2.
