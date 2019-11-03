@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] update most packages I maintain
-Date: Sun, 03 Nov 2019 07:59:02 +0000
-Message-ID: <72020.c549113697@nixpkgs.nixlore.dev>
-In-Reply-To: <72020@nixpkgs.nixlore.dev>
-References: <72020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [19.09] firefox 70 (staging)
+Date: Sun, 03 Nov 2019 09:15:53 +0000
+Message-ID: <71714.c549114626@nixpkgs.nixlore.dev>
+In-Reply-To: <71714@nixpkgs.nixlore.dev>
+References: <71714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72020#issuecomment-549113697
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71714#issuecomment-549114626
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer All is done. Thanks for suggestions!
+A suggestion to consider: perhaps keep default sqlite for all firefoxPackages except the latest one? (with `ffversion > 70`)
