@@ -1,13 +1,13 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "dduan" <dduan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tre-command: init at 0.2.2
-Date: Sun, 03 Nov 2019 21:05:25 +0000
-Message-ID: <72738.rc341872396@nixpkgs.nixlore.dev>
-In-Reply-To: <72738.patch.fcd88c820d54@nixpkgs.nixlore.dev>
-References: <72738@nixpkgs.nixlore.dev> <72738.patch.fcd88c820d54@nixpkgs.nixlore.dev>
+Date: Sun, 03 Nov 2019 21:05:49 +0000
+Message-ID: <72738.rc341872422@nixpkgs.nixlore.dev>
+In-Reply-To: <72738.rc341872396@nixpkgs.nixlore.dev>
+References: <72738@nixpkgs.nixlore.dev> <72738.rc341872396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72738#discussion_r341872396
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72738#discussion_r341872422
+X-GitHub-Login: dduan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  tre-command = callPackage ../tools/system/tre {};
 
-Any reason for renaming this?
+yes, there's a existing library named `tre` here already.
