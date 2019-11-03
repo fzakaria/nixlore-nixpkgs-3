@@ -1,15 +1,16 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alembic: 1.7.11 -> 1.7.12
-Date: Sun, 03 Nov 2019 09:28:08 +0000
-Message-ID: <72454.merged.1572773288@nixpkgs.nixlore.dev>
-In-Reply-To: <72454@nixpkgs.nixlore.dev>
-References: <72454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libtiff: 4.0.10 -> 4.1.0
+Date: Sun, 03 Nov 2019 09:29:17 +0000
+Message-ID: <72092.c549119171@nixpkgs.nixlore.dev>
+In-Reply-To: <72092@nixpkgs.nixlore.dev>
+References: <72092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72454
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72092#issuecomment-549119171
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36038807cac5ee21f9dc90b8ad3e3d57d78ababf.
+@JohnAZoidberg you may want to enable "Allow edits from maintainers" as that makes it easier for others to pick up your changes, modify them when needed, and submit them. Of course you do not have to if you do not want to!
+https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/allowing-changes-to-a-pull-request-branch-created-from-a-fork
