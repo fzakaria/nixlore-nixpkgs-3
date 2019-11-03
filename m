@@ -1,17 +1,36 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Spotify 1.0.96.181 -> 1.1.10.546
-Date: Sun, 03 Nov 2019 15:15:01 +0000
-Message-ID: <72596.c549146625@nixpkgs.nixlore.dev>
-In-Reply-To: <72596@nixpkgs.nixlore.dev>
-References: <72596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] p4v: Use openssl 1.0
+Date: Sun, 03 Nov 2019 15:21:31 +0000
+Message-ID: <72718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72596#issuecomment-549146625
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72718
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prior work: https://github.com/NixOS/nixpkgs/pull/57800, https://github.com/NixOS/nixpkgs/pull/65602
+I also tried updating to a version that's not 2y old, but that failed on qt runtime linking errors.
 
-Would be great if you could get this to work.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+    - p4v and p4merge start
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @nioncode
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72718
+base-commit: 458964dea2ccdc65c245bc22af0e3b55687e9d6b
