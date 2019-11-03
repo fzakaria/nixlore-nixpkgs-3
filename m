@@ -1,32 +1,34 @@
-From: "Jan Malakhovski" <oxij@oxij.org>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/62] mpv: enable openal support by default
-Date: Sun, 03 Nov 2019 13:36:35 +0000
-Message-ID: <72712.patch.4d680f3f3d58@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/62] libxml2Python: keep using python2
+Date: Sun, 03 Nov 2019 13:36:36 +0000
+Message-ID: <72712.patch.860b22f5765a@nixpkgs.nixlore.dev>
 In-Reply-To: <72712@nixpkgs.nixlore.dev>
 References: <72712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72712/commits/4d680f3f3d583ec67fef13d176fca1c31f294ea7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72712/commits/860b22f5765a49949bb1526921f1661d7e4cd7a2
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See the previous commit.
+as to not break too much
 ---
- pkgs/applications/video/mpv/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-index 7aedce98d56f..78e0544fa1d1 100644
---- a/pkgs/applications/video/mpv/default.nix
-+++ b/pkgs/applications/video/mpv/default.nix
-@@ -52,7 +52,7 @@
- , zimgSupport        ? true,           zimg          ? null
- , archiveSupport     ? false,          libarchive    ? null
- , jackaudioSupport   ? false,          libjack2      ? null
--, openalSupport      ? false,          openalSoft    ? null
-+, openalSupport      ? true,          openalSoft    ? null
- , vapoursynthSupport ? false,          vapoursynth   ? null
- }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1fe311ddd5aa..59c01407afb0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12727,7 +12727,9 @@ in
+     python = if stdenv.isDarwin then python2 else python3;
+   };
  
+-  libxml2Python = pkgs.buildEnv { # slightly hacky
++  libxml2Python = let
++    libxml2 = python2Packages.libxml2;
++  in pkgs.buildEnv { # slightly hacky
+     name = "libxml2+py-${res.libxml2.version}";
+     paths = with libxml2; [ dev bin py ];
+     inherit (libxml2) passthru;
