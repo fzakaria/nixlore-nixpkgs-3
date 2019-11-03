@@ -1,37 +1,46 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freecad: 0.18.3 -> 0.18.4
-Date: Sun, 03 Nov 2019 13:16:50 +0000
-Message-ID: <72711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freecad: 0.18.3 -> 0.18.4
+Date: Sun, 03 Nov 2019 13:16:51 +0000
+Message-ID: <72711.patch.cf5597809ede@nixpkgs.nixlore.dev>
+In-Reply-To: <72711@nixpkgs.nixlore.dev>
+References: <72711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72711/commits/cf5597809ede716a8daee57104bfc32d201ab0f6
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New upstream version.  The changes from 0.18.3 are just a few bugfixes.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72711
-base-commit: 266d3dd7f6fea59949fb69f68e3b3344bdf5466e
+ pkgs/applications/graphics/freecad/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/graphics/freecad/default.nix b/pkgs/applications/graphics/freecad/default.nix
+index ee7586709dcb..eb087c42ce0e 100644
+--- a/pkgs/applications/graphics/freecad/default.nix
++++ b/pkgs/applications/graphics/freecad/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, mkDerivation, fetchurl, fetchpatch, cmake, ninja, coin3d, xercesc, ode
++{ stdenv, mkDerivation, fetchFromGitHub, fetchpatch, cmake, ninja, coin3d, xercesc, ode
+ , eigen, qtbase, qttools, qtwebkit, opencascade-occt, gts, hdf5, vtk, medfile
+ , zlib, python3Packages, swig, gfortran, libXmu, soqt, libf2c, libGLU
+ , makeWrapper, pkgconfig, mpi ? null }:
+@@ -9,11 +9,13 @@ let
+   pythonPackages = python3Packages;
+ in mkDerivation rec {
+   pname = "freecad";
+-  version = "0.18.3";
++  version = "0.18.4";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/FreeCAD/FreeCAD/archive/${version}.tar.gz";
+-    sha256 = "07j7azgnicmd8cqnyskp15y44ykgj5qqz5y3w1jdynrv3yrvk1kz";
++  src = fetchFromGitHub {
++    owner = "FreeCAD";
++    repo = "FreeCAD";
++    rev = version;
++    sha256 = "1phs9a0px5fnzpyx930cz39p5dis0f0yajxzii3c3sazgkzrd55s";
+   };
+ 
+   nativeBuildInputs = [ cmake ninja pkgconfig pythonPackages.pyside2-tools ];
