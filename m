@@ -1,113 +1,68 @@
-From: "kolaente" <kolaente@users.noreply.github.com>
+From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Spotify 1.0.96.181 -> 1.1.10.546
-Date: Sun, 03 Nov 2019 12:03:48 +0000
-Message-ID: <72596.c549129885@nixpkgs.nixlore.dev>
-In-Reply-To: <72596@nixpkgs.nixlore.dev>
-References: <72596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yq: 2.7.2 -> 2.8.1
+Date: Sun, 03 Nov 2019 12:04:40 +0000
+Message-ID: <72707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72596#issuecomment-549129885
-X-GitHub-Login: kolaente
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72707
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running `patchelf --print-needed` on the new and old binary suggests there is only `libresolv.so.2` which is new, but that is included in `libc` afaik:
-```
-$ diff -y patchelf-old patchelf-new
-libasound.so.2							libasound.so.2
-libresolv.so.2						      <
-libcurl-gnutls.so.4						libcurl-gnutls.so.4
-libdl.so.2							libdl.so.2
-libatomic.so.1							libatomic.so.1
-libm.so.6							libm.so.6
-libX11.so.6							libX11.so.6
-libcef.so							libcef.so
-libz.so.1							libz.so.1
-libpthread.so.0							libpthread.so.0
-librt.so.1							librt.so.1
-libglib-2.0.so.0						libglib-2.0.so.0
-libgtk-x11-2.0.so.0						libgtk-x11-2.0.so.0
-libgdk-x11-2.0.so.0						libgdk-x11-2.0.so.0
-libatk-1.0.so.0							libatk-1.0.so.0
-libgio-2.0.so.0							libgio-2.0.so.0
-libpangoft2-1.0.so.0						libpangoft2-1.0.so.0
-libpangocairo-1.0.so.0						libpangocairo-1.0.so.0
-libgdk_pixbuf-2.0.so.0						libgdk_pixbuf-2.0.so.0
-libcairo.so.2							libcairo.so.2
-libpango-1.0.so.0						libpango-1.0.so.0
-libfontconfig.so.1						libfontconfig.so.1
-libgobject-2.0.so.0						libgobject-2.0.so.0
-libfreetype.so.6						libfreetype.so.6
-libgcc_s.so.1							libgcc_s.so.1
-libc.so.6							libc.so.6
-```
-Diffing the `ldd` output of the old and new binary indicates there is only `libatspi.so.0` which is new while `libresolv.so.2` is not needed anymore:
-```
-$ diff -y ldd-old ldd-new          
-	/nix/store/pnd2kl27sag76h23wa5kl95a76n3k9i3-glibc-2.2 |		/nix/store/qn76sklvyalzw9ilnxz6sh0020gl2qn6-glibc-2.2
-	libX11-xcb.so.1 => not found					libX11-xcb.so.1 => not found
-	libX11.so.6 => not found					libX11.so.6 => not found
-	libX11.so.6 => not found					libX11.so.6 => not found
-	libXcomposite.so.1 => not found					libXcomposite.so.1 => not found
-	libXcursor.so.1 => not found					libXcursor.so.1 => not found
-	libXdamage.so.1 => not found					libXdamage.so.1 => not found
-	libXext.so.6 => not found					libXext.so.6 => not found
-	libXfixes.so.3 => not found					libXfixes.so.3 => not found
-	libXi.so.6 => not found						libXi.so.6 => not found
-	libXrandr.so.2 => not found					libXrandr.so.2 => not found
-	libXrender.so.1 => not found					libXrender.so.1 => not found
-	libXss.so.1 => not found					libXss.so.1 => not found
-	libXtst.so.6 => not found					libXtst.so.6 => not found
-	libasound.so.2 => not found					libasound.so.2 => not found
-	libasound.so.2 => not found					libasound.so.2 => not found
-	libatk-1.0.so.0 => not found					libatk-1.0.so.0 => not found
-	libatk-1.0.so.0 => not found					libatk-1.0.so.0 => not found
-	libatk-bridge-2.0.so.0 => not found				libatk-bridge-2.0.so.0 => not found
-	libatomic.so.1 => not found					libatomic.so.1 => not found
-	libc.so.6 => /nix/store/pnd2kl27sag76h23wa5kl95a76n3k |		libatspi.so.0 => not found
-							      >		libc.so.6 => /nix/store/pnd2kl27sag76h23wa5kl95a76n3k
-	libcairo.so.2 => not found					libcairo.so.2 => not found
-	libcef.so => /nix/store/6a7r0pfr2srqf7hjj5akw636rdxaq |		libcef.so => /nix/store/8pr23qkga31sf0ma40107a7dnzpk0
-	libcurl-gnutls.so.4 => not found				libcurl-gnutls.so.4 => not found
-	libdbus-1.so.3 => not found					libdbus-1.so.3 => not found
-	libdl.so.2 => /nix/store/pnd2kl27sag76h23wa5kl95a76n3 |		libdl.so.2 => /nix/store/pnd2kl27sag76h23wa5kl95a76n3
-	libexpat.so.1 => not found					libexpat.so.1 => not found
-	libfontconfig.so.1 => not found					libfontconfig.so.1 => not found
-	libfontconfig.so.1 => not found					libfontconfig.so.1 => not found
-	libfreetype.so.6 => not found					libfreetype.so.6 => not found
-	libgcc_s.so.1 => /nix/store/pnd2kl27sag76h23wa5kl95a7 |		libgcc_s.so.1 => /nix/store/pnd2kl27sag76h23wa5kl95a7
-	libgdk-x11-2.0.so.0 => not found				libgdk-x11-2.0.so.0 => not found
-	libgdk_pixbuf-2.0.so.0 => not found				libgdk_pixbuf-2.0.so.0 => not found
-	libgio-2.0.so.0 => not found					libgio-2.0.so.0 => not found
-	libgio-2.0.so.0 => not found					libgio-2.0.so.0 => not found
-	libglib-2.0.so.0 => not found					libglib-2.0.so.0 => not found
-	libglib-2.0.so.0 => not found					libglib-2.0.so.0 => not found
-	libgobject-2.0.so.0 => not found				libgobject-2.0.so.0 => not found
-	libgobject-2.0.so.0 => not found				libgobject-2.0.so.0 => not found
-	libgtk-x11-2.0.so.0 => not found				libgtk-x11-2.0.so.0 => not found
-	libm.so.6 => /nix/store/pnd2kl27sag76h23wa5kl95a76n3k |		libm.so.6 => /nix/store/pnd2kl27sag76h23wa5kl95a76n3k
-	libnspr4.so => not found					libnspr4.so => not found
-	libnss3.so => not found						libnss3.so => not found
-	libnssutil3.so => not found					libnssutil3.so => not found
-	libpango-1.0.so.0 => not found					libpango-1.0.so.0 => not found
-	libpango-1.0.so.0 => not found					libpango-1.0.so.0 => not found
-	libpangocairo-1.0.so.0 => not found				libpangocairo-1.0.so.0 => not found
-	libpangocairo-1.0.so.0 => not found				libpangocairo-1.0.so.0 => not found
-	libpangoft2-1.0.so.0 => not found				libpangoft2-1.0.so.0 => not found
-	libpthread.so.0 => /nix/store/pnd2kl27sag76h23wa5kl95 |		libpthread.so.0 => /nix/store/pnd2kl27sag76h23wa5kl95
-	libresolv.so.2 => /nix/store/pnd2kl27sag76h23wa5kl95a |		librt.so.1 => /nix/store/pnd2kl27sag76h23wa5kl95a76n3
-	librt.so.1 => /nix/store/pnd2kl27sag76h23wa5kl95a76n3 <
-	libsmime3.so => not found					libsmime3.so => not found
-	libxcb.so.1 => not found					libxcb.so.1 => not found
-	libz.so.1 => not found						libz.so.1 => not found
-	linux-vdso.so.1 (0x00007fffba933000)		      |		linux-vdso.so.1 (0x00007fffda333000)
-```
-`libatspi.so.0` seems to come from `at-spi2-core.out`:
-```
-$ nix-locate libatspi.so.0 --top-level
-at-spi2-core.out                                      0 s /nix/store/pzmfn425raph0flmaxidf0nbsma4pib4-at-spi2-core-2.32.1/lib/libatspi.so.0
-```
-Since that was a new dependency, maybe that's where the problem is coming from?
+Semi-automatic update generated by https://github.com/ryantm/nixpkgs-update tools. This update was made based on information from https://repology.org/metapackage/yq/versions.
 
-(As you can probably tell by now, I'm still a noob with all this, any hints are appreciated)
+meta.description for yq is: '"Command-line YAML processor - jq wrapper for YAML documents."'.
+
+meta.homepage for yq is: '"https://github.com/kislyuk/yq"
+
+Checks done (click to expand)
+- built on NixOS
+- The tests defined in `passthru.tests`, if any, passed
+
+- 0 of 0 passed binary check by having a zero exit code.
+- 0 of 0 passed binary check by having the new version present in output.
+- found 2.8.1 with grep in /nix/store/gnyah9f8i4rzqs6knml4cwqa4hv6g5lq-yq-2.8.1
+- directory tree listing: https://gist.github.com/09708d53fa6b0bdee6278cfa8d65de12
+
+- du listing: https://gist.github.com/98295d7927084a3ae9bd065c1f66a9d6
+
+Rebuild report (if merged into master) (click to expand)
+4 total rebuild path(s)
+
+1 package rebuild(s)
+
+1 x86_64-linux rebuild(s)
+1 i686-linux rebuild(s)
+1 x86_64-darwin rebuild(s)
+1 aarch64-linux rebuild(s)
+
+First fifty rebuilds by attrpath
+yq
+
+Instructions to test this update (click to expand)
+Either download from Cachix:
+```
+nix-store -r /nix/store/gnyah9f8i4rzqs6knml4cwqa4hv6g5lq-yq-2.8.1 \
+  --option binary-caches 'https://cache.nixos.org/ https://r-ryantm.cachix.org/' \
+  --option trusted-public-keys '
+  r-ryantm.cachix.org-1:gkUbLkouDAyvBdpBX0JOdIiD2/DP1ldF3Z3Y6Gqcc4c=
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  '
+```
+(r-ryantm's Cachix cache is only trusted for this store-path realization.)
+
+Or, build yourself:
+```
+nix-build -A yq https://github.com/r-ryantm/nixpkgs/archive/1fafef9ce4168dd3c3071a1074c54bde2fee0243.tar.gz
+```
+After you've downloaded or built it, look at the files and if there are any, run the binaries:
+```
+ls -la /nix/store/gnyah9f8i4rzqs6knml4cwqa4hv6g5lq-yq-2.8.1
+ls -la /nix/store/gnyah9f8i4rzqs6knml4cwqa4hv6g5lq-yq-2.8.1/bin
+```
+cc @womfoo for testing.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72707
+base-commit: 561b40dacbf0ca4dd1bddffd65c3ac09b12b281a
