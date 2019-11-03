@@ -1,40 +1,32 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dtc,python.pkgs.libfdt: drop python buildInput
-Date: Sun, 03 Nov 2019 21:16:42 +0000
-Message-ID: <72744@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dtc,python.pkgs.libfdt: drop python buildInput
+Date: Sun, 03 Nov 2019 21:16:43 +0000
+Message-ID: <72744.patch.b04523e11f02@nixpkgs.nixlore.dev>
+In-Reply-To: <72744@nixpkgs.nixlore.dev>
+References: <72744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72744/commits/b04523e11f021560cce3fccb205f7df727907c79
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This doesn't seem to be necessary to build the library with
-`strictDeps = true`, or when cross-compiling.
-
-Would appreciate somebody who uses this with Python doing a sanity check for me.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+strictDeps = true, or when cross-compiling.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72744
-base-commit: 3df93dbe0e4aa4d0779a2c6ecbf925c59e77ec89
+ pkgs/development/compilers/dtc/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/dtc/default.nix b/pkgs/development/compilers/dtc/default.nix
+index eea75c5ace1f..b0d068558b3e 100644
+--- a/pkgs/development/compilers/dtc/default.nix
++++ b/pkgs/development/compilers/dtc/default.nix
+@@ -13,7 +13,6 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ flex bison pkgconfig which ] ++ lib.optionals pythonSupport [ python swig ];
+-  buildInputs = lib.optionals pythonSupport [ python ];
+ 
+   postPatch = ''
+     patchShebangs pylibfdt/
