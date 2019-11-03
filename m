@@ -1,22 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] veracrypt: 1.23-Hotfix-2 -> 1.24-Hotfix1
-Date: Sun, 03 Nov 2019 11:26:04 +0000
-Message-ID: <72409.r310811537@nixpkgs.nixlore.dev>
-In-Reply-To: <72409@nixpkgs.nixlore.dev>
-References: <72409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networking: add fqdn to /etc/hosts
+Date: Sun, 03 Nov 2019 11:32:26 +0000
+Message-ID: <72077.c549127625@nixpkgs.nixlore.dev>
+In-Reply-To: <72077@nixpkgs.nixlore.dev>
+References: <72077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72409#pullrequestreview-310811537
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72077#issuecomment-549127625
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds and runs on nixos
--> benchmarks, creating & mounting a volume
-
-I'll just wait for ofBorg builds to finish to merge.
-
-Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
+If `networking.hostName` could disallow the fqdn notation it would also allow to finally get rid of the confusion. A long long time ago, it made sense to map 1 host to 1 fqdn, but these days are long gone.
