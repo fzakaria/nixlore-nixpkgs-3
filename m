@@ -1,25 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] networkmanager: fix PPPD_PATH
-Date: Sun, 03 Nov 2019 15:48:45 +0000
-Message-ID: <72362.rc341858400@nixpkgs.nixlore.dev>
-In-Reply-To: <72362.rc341858324@nixpkgs.nixlore.dev>
-References: <72362@nixpkgs.nixlore.dev> <72362.rc341858324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Update spacy to 2.2.2 + necessary dependency updates
+Date: Sun, 03 Nov 2019 15:58:02 +0000
+Message-ID: <72552.c549151379@nixpkgs.nixlore.dev>
+In-Reply-To: <72552@nixpkgs.nixlore.dev>
+References: <72552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72362#discussion_r341858400
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72552#issuecomment-549151379
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/network-manager/default.nix b/pkgs/tools/networking/network-manager/default.nix
-> @@ -61,6 +61,10 @@ in stdenv.mkDerivation rec {
->      # Meson does not support using different directories during build and
->      # for installation like Autotools did with flags passed to make install.
->      ./fix-install-paths.patch
-> +
-> +    # Fixes https://github.com/NixOS/nixpkgs/issues/72330
-> +    # Upstream MR: https://gitlab.freedesktop.org/NetworkManager/NetworkManager/merge_requests/323
-> +    ./0001-build-add-PPPD_PATH-to-config.h.meson.patch
-
-oop, wrong patch.
+spacy was already failing on aarch64-linux, nix-review passes
