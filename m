@@ -1,19 +1,30 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networking: add fqdn to /etc/hosts
-Date: Sun, 03 Nov 2019 11:18:07 +0000
-Message-ID: <72077.r310811231@nixpkgs.nixlore.dev>
-In-Reply-To: <72077@nixpkgs.nixlore.dev>
-References: <72077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shadow: replace gnome-doc-utils with itstool
+Date: Sun, 03 Nov 2019 11:25:17 +0000
+Message-ID: <72246.rc341846730@nixpkgs.nixlore.dev>
+In-Reply-To: <72246.patch.555d824e31b6@nixpkgs.nixlore.dev>
+References: <72246@nixpkgs.nixlore.dev> <72246.patch.555d824e31b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72077#pullrequestreview-310811231
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72246#discussion_r341846730
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/shadow/default.nix b/pkgs/os-specific/linux/shadow/default.nix
+> @@ -30,14 +30,19 @@ stdenv.mkDerivation rec {
+> [...]
+>      ];
+>  
+>    patches =
+>      [ ./keep-path.patch
+>        # Obtain XML resources from XML catalog (patch adapted from gtk-doc)
+>        ./respect-xml-catalog-files-var.patch
+>        dots_in_usernames
+> +      # Allow building with itstool
 
-This fixes the problem of a non-qualified domain name for a lot of e-mail tools (alpine, GNU Mailutils)
-
-Reviewed-by: woffs <woffs@users.noreply.github.com>
+```suggestion
+      # Allow building with itstool
+      # https://github.com/shadow-maint/shadow/pull/184
+```
