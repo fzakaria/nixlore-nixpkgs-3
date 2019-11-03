@@ -1,37 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.telethon: 1.9.0 -> 1.10.8
-Date: Sun, 03 Nov 2019 00:55:33 +0000
-Message-ID: <72648.patch.7397bef268b0@nixpkgs.nixlore.dev>
-In-Reply-To: <72648@nixpkgs.nixlore.dev>
-References: <72648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [r19.09] opencv4: 4.1.0 -> 4.1.2, resolving CVE-2019-14491, CVE-2019-14492 & CVE-2019-15939
+Date: Sun, 03 Nov 2019 00:57:53 +0000
+Message-ID: <72649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72648/commits/7397bef268b075db2012135ece9b92ba695382ed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72649
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/telethon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Backport of #72600
 
-diff --git a/pkgs/development/python-modules/telethon/default.nix b/pkgs/development/python-modules/telethon/default.nix
-index 334163114a18..375667e91dc1 100644
---- a/pkgs/development/python-modules/telethon/default.nix
-+++ b/pkgs/development/python-modules/telethon/default.nix
-@@ -2,12 +2,12 @@
- 
- buildPythonPackage rec {
-   pname = "telethon";
--  version = "1.9.0";
-+  version = "1.10.8";
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "Telethon";
--    sha256 = "a8797ad5bfee2b350cfc9b73cbb30fc19c8f73c0db42471e0df1371b1a269edc";
-+    sha256 = "1v0zq6kdvcff6pygi8syylqndamz884gaby4v16p5brg5rz6k25g";
-   };
- 
-   propagatedBuildInputs = [
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72649
+base-commit: 12feda3aff5b563e6bc2999b3f8b1985ace3528f
