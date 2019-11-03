@@ -1,15 +1,28 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] systemd: add systemd-importd
-Date: Sun, 03 Nov 2019 13:35:35 +0000
-Message-ID: <70352.c549137223@nixpkgs.nixlore.dev>
-In-Reply-To: <70352@nixpkgs.nixlore.dev>
-References: <70352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.mpld3: init at 0.3
+Date: Sun, 03 Nov 2019 17:46:37 +0000
+Message-ID: <70457.rc341863655@nixpkgs.nixlore.dev>
+In-Reply-To: <70457.patch.101d5c1290d8@nixpkgs.nixlore.dev>
+References: <70457@nixpkgs.nixlore.dev> <70457.patch.101d5c1290d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70352#issuecomment-549137223
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70457#discussion_r341863655
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test systemd-nspawn
+> diff --git a/pkgs/development/python-modules/mpld3/default.nix b/pkgs/development/python-modules/mpld3/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  };
+> +
+> +  propagatedBuildInputs = [ matplotlib jinja2 ];
+> +  # Tests disabled as they need a working X display
+> +  doCheck = false;
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "D3 Viewer for Matplotlib";
+
+Please don't align these vertically, it's not a part of the nix style in the nixpkgs manual nor is it maintained.
+Prospective formatters are being created without this as well.
