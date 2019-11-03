@@ -1,78 +1,66 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] seafile-shared: 7.0.2 -> 7.0.5 and cleanup
-Date: Sun, 03 Nov 2019 02:43:36 +0000
-Message-ID: <72656.patch.e4b3cc9ced71@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] seafile-client: 6.2.11 -> 7.0.5
+Date: Sun, 03 Nov 2019 02:43:37 +0000
+Message-ID: <72656.patch.94e35fba8e1c@nixpkgs.nixlore.dev>
 In-Reply-To: <72656@nixpkgs.nixlore.dev>
 References: <72656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72656/commits/e4b3cc9ced7188c7c657770041ed839be0849208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72656/commits/94e35fba8e1c888f03754f458006c5233a584414
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/seafile-shared/default.nix | 35 ++++++++++++++++++++++------
- 1 file changed, 28 insertions(+), 7 deletions(-)
+ .../networking/seafile-client/default.nix     | 22 +++++++++----------
+ 1 file changed, 10 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/misc/seafile-shared/default.nix b/pkgs/misc/seafile-shared/default.nix
-index 1dcf16585f0b..6236b3a71ba8 100644
---- a/pkgs/misc/seafile-shared/default.nix
-+++ b/pkgs/misc/seafile-shared/default.nix
-@@ -1,27 +1,48 @@
--{stdenv, fetchFromGitHub, which, autoreconfHook, pkgconfig, curl, vala, python, intltool, fuse, ccnet}:
-+{stdenv, fetchFromGitHub, which, autoreconfHook, pkgconfig, vala, python2, curl, libevent, glib, libsearpc, sqlite, intltool, fuse, ccnet, libuuid }:
+diff --git a/pkgs/applications/networking/seafile-client/default.nix b/pkgs/applications/networking/seafile-client/default.nix
+index 16430d31e835..1b96e9fb663c 100644
+--- a/pkgs/applications/networking/seafile-client/default.nix
++++ b/pkgs/applications/networking/seafile-client/default.nix
+@@ -1,33 +1,31 @@
+-{ stdenv, mkDerivation, fetchFromGitHub, pkgconfig, cmake, qtbase, qttools
+-, seafile-shared, ccnet
++{ stdenv, lib, fetchFromGitHub, pkgconfig, cmake, qtbase, qttools
++, seafile-shared, ccnet, jansson, libsearpc
+ , withShibboleth ? true, qtwebengine }:
  
- stdenv.mkDerivation rec {
--  version = "7.0.2";
-   pname = "seafile-shared";
+-with stdenv.lib;
+-
+-mkDerivation rec {
+-  version = "6.2.11";
++stdenv.mkDerivation rec {
+   pname = "seafile-client";
 +  version = "7.0.5";
  
    src = fetchFromGitHub {
      owner = "haiwen";
-     repo = "seafile";
+     repo = "seafile-client";
      rev = "v${version}";
--    sha256 = "0633hhz2cky95y8mvrg9q2cyrnzpnzvn8fcq350wl4a64ij6wa04";
-+    sha256 = "162dnm3sf7bkrnyqd8bcb6il6f2cam9gnaxj6d5dn48k77fw9ryc";
+-    sha256 = "1b8jqmr2qd3bpb3sr4p5w2a76x5zlknkj922sxrvw1rdwqhkb2pj";
++    sha256 = "08ysmhvdpyzq2s16i3fvii252fzjrxly3da74x8y6wbyy8yywmjy";
    };
  
--  nativeBuildInputs = [ pkgconfig which autoreconfHook vala intltool ];
--  buildInputs = [ python fuse ];
--  propagatedBuildInputs = [ ccnet curl ];
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    vala
-+    pkgconfig
-+    python2
-+    python2.pkgs.wrapPython
-+  ];
-+
-+  buildInputs = [
-+    libuuid
-+    sqlite
-+    libsearpc
-+    libevent
-+    curl
-+  ];
+   nativeBuildInputs = [ pkgconfig cmake ];
+-  buildInputs = [ qtbase qttools seafile-shared ]
+-    ++ optional withShibboleth qtwebengine;
++  buildInputs = [ qtbase qttools seafile-shared jansson libsearpc ]
++    ++ lib.optional withShibboleth qtwebengine;
  
-   configureFlags = [
-     "--disable-server"
-     "--disable-console"
+   cmakeFlags = [ "-DCMAKE_BUILD_TYPE=Release" ]
+-    ++ optional withShibboleth "-DBUILD_SHIBBOLETH_SUPPORT=ON";
++    ++ lib.optional withShibboleth "-DBUILD_SHIBBOLETH_SUPPORT=ON";
+ 
+   qtWrapperArgs = [
+     "--suffix PATH : ${stdenv.lib.makeBinPath [ ccnet seafile-shared ]}"
    ];
  
-+  pythonPath = with python2.pkgs; [
-+    future
-+    libsearpc
-+  ];
-+
-+  postFixup = ''
-+    wrapPythonPrograms
-+  '';
-+
-   meta = with stdenv.lib; {
--    homepage = https://github.com/haiwen/seafile;
-+    homepage = "https://github.com/haiwen/seafile";
-     description = "Shared components of Seafile: seafile-daemon, libseafile, libseafile python bindings, manuals, and icons";
-     license = licenses.gpl3;
+-  meta = with stdenv.lib; {
+-    homepage = https://github.com/haiwen/seafile-client;
++  meta = with lib; {
++    homepage = "https://github.com/haiwen/seafile-client";
+     description = "Desktop client for Seafile, the Next-generation Open Source Cloud Storage";
+     license = licenses.asl20;
      platforms = platforms.linux;
