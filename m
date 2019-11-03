@@ -1,36 +1,36 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/62] gnu-efi: 3.0.9 -> 3.0.11
-Date: Sun, 03 Nov 2019 13:36:59 +0000
-Message-ID: <72712.patch.d598b503522f@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/62] go: 1.13.3 -> 1.13.4
+Date: Sun, 03 Nov 2019 13:37:00 +0000
+Message-ID: <72712.patch.eb87a73fe065@nixpkgs.nixlore.dev>
 In-Reply-To: <72712@nixpkgs.nixlore.dev>
 References: <72712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72712/commits/d598b503522f4e551978e3e365bcb6792521df4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72712/commits/eb87a73fe0656e735411399591ad87c2762673f7
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gnu-efi/default.nix | 4 ++--
+ pkgs/development/compilers/go/1.13.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gnu-efi/default.nix b/pkgs/development/libraries/gnu-efi/default.nix
-index af225cc50f24..9c9f19b124d6 100644
---- a/pkgs/development/libraries/gnu-efi/default.nix
-+++ b/pkgs/development/libraries/gnu-efi/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/compilers/go/1.13.nix b/pkgs/development/compilers/go/1.13.nix
+index 95c51e2e880b..9e8a6601724b 100644
+--- a/pkgs/development/compilers/go/1.13.nix
++++ b/pkgs/development/compilers/go/1.13.nix
+@@ -30,11 +30,11 @@ in
  
  stdenv.mkDerivation rec {
-   pname = "gnu-efi";
--  version = "3.0.9";
-+  version = "3.0.11";
+   pname = "go";
+-  version = "1.13.3";
++  version = "1.13.4";
  
    src = fetchurl {
-     url = "mirror://sourceforge/gnu-efi/${pname}-${version}.tar.bz2";
--    sha256 = "1w3p4aqlc5j93q44la7dc8cr3hky20zvsd0h0k2lyzhwmrzfl5b7";
-+    sha256 = "1ffnc4xbzfggs37ymrgfx76j56kk2644c081ivhr2bjkla9ag3gj";
+     url = "https://dl.google.com/go/go${version}.src.tar.gz";
+-    sha256 = "1pz3423gw3z2zwcmk9l2c6v68w5is39gndq7502c9mbm8c226wag";
++    sha256 = "093n5v0bipaan0qqc02wash18r625y74r4zhmjwlc9zf8asfmnwm";
    };
  
-   buildInputs = [ pciutils ];
+   # perl is used for testing go vet
