@@ -1,15 +1,15 @@
-From: "dduan" <dduan@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tre-command: init at 0.2.2
-Date: Sun, 03 Nov 2019 19:40:05 +0000
-Message-ID: <72738.reopened.1572810005@nixpkgs.nixlore.dev>
-In-Reply-To: <72738@nixpkgs.nixlore.dev>
-References: <72738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] update-python-libraries: update usage comments
+Date: Sun, 03 Nov 2019 19:46:02 +0000
+Message-ID: <72733.c549171501@nixpkgs.nixlore.dev>
+In-Reply-To: <72733@nixpkgs.nixlore.dev>
+References: <72733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72738
-X-GitHub-Login: dduan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72733#issuecomment-549171501
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+that's fair, I'll update the usage comment then, @FRidh
