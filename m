@@ -1,36 +1,39 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/62] glib: 2.62.1 -> 2.62.2
-Date: Sun, 03 Nov 2019 13:36:49 +0000
-Message-ID: <72712.patch.1c253da73de5@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/62] libuv: 1.32.0 -> 1.33.1
+Date: Sun, 03 Nov 2019 13:36:50 +0000
+Message-ID: <72712.patch.5728d7d0ae7f@nixpkgs.nixlore.dev>
 In-Reply-To: <72712@nixpkgs.nixlore.dev>
 References: <72712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72712/commits/1c253da73de589e125525f87cb83b8f551490216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72712/commits/5728d7d0ae7fe40de56ac8c1a518e4abc0a0fa8e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/glib/default.nix | 4 ++--
+ pkgs/development/libraries/libuv/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
-index 7c7d0aca75c7..f1dca25d404f 100644
---- a/pkgs/development/libraries/glib/default.nix
-+++ b/pkgs/development/libraries/glib/default.nix
-@@ -48,11 +48,11 @@ in
+diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
+index f9b49a46ebf2..3c4f90edeccc 100644
+--- a/pkgs/development/libraries/libuv/default.nix
++++ b/pkgs/development/libraries/libuv/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, lib, fetchFromGitHub, autoconf, automake, libtool, pkgconfig, ApplicationServices, CoreServices }:
  
  stdenv.mkDerivation rec {
-   pname = "glib";
--  version = "2.62.1";
-+  version = "2.62.2";
+-  version = "1.32.0";
++  version = "1.33.1";
+   pname = "libuv";
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/glib/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1pzrw2x9r0kyghrvwdbx3nqn2wcrrxy962f5gbdacwh83m705n9x";
-+    sha256 = "1wdkvqq6fkk99smmnjg7d999v4qhbgs7halwfcwz0vgp2fj29239";
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1ifazxr5ssw2ay6j66acaxgfwq0x8130fvsyjs1wxvf2r9g4ds9w";
++    sha256 = "13w60g9pc6998v8plslwpwn7f1hx3c1y4zhgmw025nyd504h5lak";
    };
  
-   patches = optionals stdenv.isDarwin [
+   postPatch = let
