@@ -1,19 +1,15 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-beta-bin-unwrapped: 69.0b16 -> 71.0b6
-Date: Sun, 03 Nov 2019 09:15:03 +0000
-Message-ID: <72601.r310806306@nixpkgs.nixlore.dev>
-In-Reply-To: <72601@nixpkgs.nixlore.dev>
-References: <72601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Tweak cross-compilation of some netbsd stuff
+Date: Sun, 03 Nov 2019 09:15:24 +0000
+Message-ID: <72639.merged.1572772524@nixpkgs.nixlore.dev>
+In-Reply-To: <72639@nixpkgs.nixlore.dev>
+References: <72639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72601#pullrequestreview-310806306
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72639
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM.  I have built and ran it successfully.
-
-Reviewed-by: taku0 <taku0@users.noreply.github.com>
+Merged into master as b2372b8d5efb6954edb18d4698a5106ff26c4c66.
