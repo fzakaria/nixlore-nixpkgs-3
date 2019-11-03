@@ -1,31 +1,30 @@
-From: "vyp" <vyp@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stone-phaser: init at 0.1.2
-Date: Sun, 03 Nov 2019 14:43:00 +0000
-Message-ID: <72710.rc341854885@nixpkgs.nixlore.dev>
-In-Reply-To: <72710.patch.19562e33bda9@nixpkgs.nixlore.dev>
-References: <72710@nixpkgs.nixlore.dev> <72710.patch.19562e33bda9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: default `environment.homeBinInPath` to false
+Date: Sun, 03 Nov 2019 14:53:00 +0000
+Message-ID: <72584.rc341855360@nixpkgs.nixlore.dev>
+In-Reply-To: <72584.rc341827598@nixpkgs.nixlore.dev>
+References: <72584@nixpkgs.nixlore.dev> <72584.rc341827598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72710#discussion_r341854885
-X-GitHub-Login: vyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72584#discussion_r341855360
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/stone-phaser/default.nix b/pkgs/applications/audio/stone-phaser/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ pkgconfig ];
-> +  buildInputs = [
-> +    xorg.libX11 cairo lv2 libjack2 mesa
-> +  ];
-> +
-> +  patchPhase = ''
-> +    patch -d dpf -p 1 -i "`pwd`/resources/patch/DPF-bypass.patch"
+> diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
+> @@ -125,6 +125,12 @@
+>        <link linkend="opt-networking.interfaces">networking.interfaces.&lt;name&gt;.…</link> options.
+>      </para>
+>     </listitem>
+> +   <listitem>
+> +     <para>
+> +       The option <literal>environment.homeBinInPath</literal> has been introduced and defaulted to <literal>false</literal>.
 
-```suggestion
-    patch -d dpf -p 1 -i "resources/patch/DPF-bypass.patch"
+Perhaps  if we just flip it around a bit. But it looks good :+1: 
+
 ```
-
-Is `pwd` needed here? The unpack phase should have copied the src to the current directory I think.
+Going forward, ~/bin/ in the users home directory will no longer be in PATH by default.
+If you depend on this you should set the option environment.homeBinInPath to true.
+The aforementioned option was added this release.
+```
