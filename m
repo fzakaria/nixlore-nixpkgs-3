@@ -1,21 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] More flexible systemd expression for minimal builds
-Date: Mon, 04 Nov 2019 23:23:48 +0000
-Message-ID: <72802.c549593246@nixpkgs.nixlore.dev>
+Date: Mon, 04 Nov 2019 23:31:14 +0000
+Message-ID: <72802.c549595062@nixpkgs.nixlore.dev>
 In-Reply-To: <72802@nixpkgs.nixlore.dev>
 References: <72802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72802#issuecomment-549593246
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72802#issuecomment-549595062
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you very much for that work! After a short sweep it looks fine.
-
-Can you elaborate how the intended use case for initramfs systemd is? Would the daemon remain after switching to stage2 or is it just to have the systemd tooling around in stage1?
-
-If the daemon would stay alive I'd rather have just one build for both stage1 & stage2 or we must do a re-exec aka "upgrade" when entering stage2.
-
-(I am aware that using it in stage1 is just one of the use cases this enables and that it is still out of scope for this PR.)
+@andir My plan is to build the most bare-bones version of systemd that I can without abusing their build system, in order to get the smallest possible closure size, throw it into initramfs and use to boot the system. When switching root for stage2 it will also re-exec into a fully-featured version of itself, hopefully correctly passing on all the accumulated state (I haven’t tried this yet, but I looked at the code, and I believe it should work.)
