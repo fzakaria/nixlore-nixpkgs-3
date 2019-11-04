@@ -1,38 +1,49 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] sourcehut.core: fix build
-Date: Mon, 04 Nov 2019 02:25:06 +0000
-Message-ID: <72757.patch.4c2c047b300b@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] sourcehut.gitsrht: build git-srht-shell
+Date: Mon, 04 Nov 2019 02:25:07 +0000
+Message-ID: <72757.patch.f25698dcd79c@nixpkgs.nixlore.dev>
 In-Reply-To: <72757@nixpkgs.nixlore.dev>
 References: <72757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72757/commits/4c2c047b300bbe395da7f2c839af75ae83afc1e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72757/commits/f25698dcd79c7d9d97c2a30bd3f76b9d21749d25
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/version-management/sourcehut/core.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../applications/version-management/sourcehut/git.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/version-management/sourcehut/core.nix b/pkgs/applications/version-management/sourcehut/core.nix
-index ef9136daefaf..67486bd28f3a 100644
---- a/pkgs/applications/version-management/sourcehut/core.nix
-+++ b/pkgs/applications/version-management/sourcehut/core.nix
-@@ -1,6 +1,7 @@
- { stdenv, fetchgit, fetchNodeModules, buildPythonPackage
- , pgpy, flask, bleach, misaka, humanize, markdown, psycopg2, pygments, requests
- , sqlalchemy, flask_login, beautifulsoup4, sqlalchemy-utils, celery, alembic
-+, importlib-metadata
- , sassc, nodejs
- , writeText }:
+diff --git a/pkgs/applications/version-management/sourcehut/git.nix b/pkgs/applications/version-management/sourcehut/git.nix
+index 39302057b1dc..b580e89c747e 100644
+--- a/pkgs/applications/version-management/sourcehut/git.nix
++++ b/pkgs/applications/version-management/sourcehut/git.nix
+@@ -6,9 +6,17 @@
+ let
+   version = "0.35.6";
  
-@@ -47,6 +48,7 @@ buildPythonPackage rec {
-     # Unofficial runtime dependencies?
-     celery
-     alembic
-+    importlib-metadata
-   ];
++  buildShell = src: buildGoModule {
++    inherit src version;
++    pname = "git-srht-shell";
++    goPackagePath = "git.sr.ht/~sircmpwn/git.sr.ht/gitsrht-shell";
++
++    modSha256 = "1v4npijqgv09ssrxf1y1b3syb2fs7smy7k9rcj3ynsfrn9xgfd9y";
++  };
++
+   buildDispatcher = src: buildGoModule {
+     inherit src version;
+-    pname = "git-sr-ht-dispatcher";
++    pname = "git-srht-dispatcher";
+     goPackagePath = "git.sr.ht/~sircmpwn/git.sr.ht/gitsrht-dispatch";
  
-   PKGVER = version;
+     modSha256 = "1lmgmlin460g09dph2hw6yz25d4agqwjhrjv0qqsis7df9qpf3i1";
+@@ -42,6 +50,7 @@ in buildPythonPackage rec {
+ 
+   postInstall = ''
+     mkdir -p $out/bin
++    cp ${buildShell "${src}/gitsrht-shell"}/bin/gitsrht-shell $out/bin/gitsrht-shell
+     cp ${buildDispatcher "${src}/gitsrht-dispatch"}/bin/gitsrht-dispatch $out/bin/gitsrht-dispatch
+   '';
+ 
