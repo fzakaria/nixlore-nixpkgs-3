@@ -1,90 +1,45 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gnome3.devhelp: clean up
-Date: Mon, 04 Nov 2019 17:22:06 +0000
-Message-ID: <72788.patch.1a3f284b9cfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gnome3.devhelp: fix blank pages
+Date: Mon, 04 Nov 2019 17:22:07 +0000
+Message-ID: <72788.patch.6160907f85f2@nixpkgs.nixlore.dev>
 In-Reply-To: <72788@nixpkgs.nixlore.dev>
 References: <72788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72788/commits/1a3f284b9cfcceeb69e1f6d98106a6620f8a0389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72788/commits/6160907f85f2e014e885599b0e19d5f302577783
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Format with nixpkgs-format
-* Quote URL
-* Fix license
 ---
- .../gnome-3/devtools/devhelp/default.nix      | 46 +++++++++++++++----
- 1 file changed, 38 insertions(+), 8 deletions(-)
+ pkgs/desktops/gnome-3/devtools/devhelp/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/pkgs/desktops/gnome-3/devtools/devhelp/default.nix b/pkgs/desktops/gnome-3/devtools/devhelp/default.nix
-index 8d731d829b21..0bc99515b34d 100644
+index 0bc99515b34d..080a332d7df6 100644
 --- a/pkgs/desktops/gnome-3/devtools/devhelp/default.nix
 +++ b/pkgs/desktops/gnome-3/devtools/devhelp/default.nix
-@@ -1,6 +1,21 @@
--{ stdenv, fetchurl, meson, ninja, pkgconfig, gnome3, gtk3, wrapGAppsHook
--, glib, amtk, appstream-glib, gobject-introspection, python3
--, webkitgtk, gettext, itstool, gsettings-desktop-schemas }:
-+{ stdenv
-+, fetchurl
-+, meson
-+, ninja
-+, pkgconfig
-+, gnome3
-+, gtk3
-+, wrapGAppsHook
-+, glib
-+, amtk
-+, appstream-glib
-+, gobject-introspection
-+, python3
-+, webkitgtk
-+, gettext
-+, itstool
-+, gsettings-desktop-schemas
-+}:
+@@ -15,6 +15,7 @@
+ , gettext
+ , itstool
+ , gsettings-desktop-schemas
++, shared-mime-info
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "devhelp";
-@@ -11,10 +26,25 @@ stdenv.mkDerivation rec {
-     sha256 = "0zpmn6fgkgiayvn4diia5df0s6s7dqrdnp3nrvpavsmgn0vhb4pg";
-   };
+@@ -54,6 +55,14 @@ stdenv.mkDerivation rec {
+     patchShebangs meson_post_install.py
+   '';
  
--  nativeBuildInputs = [ meson ninja pkgconfig gettext itstool wrapGAppsHook appstream-glib gobject-introspection python3 ];
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkgconfig
-+    gettext
-+    itstool
-+    wrapGAppsHook
-+    appstream-glib
-+    gobject-introspection
-+    python3
-+  ];
++  preFixup = ''
++    gappsWrapperArgs+=(
++      # Fix pages being blank
++      # https://gitlab.gnome.org/GNOME/devhelp/issues/14
++      --prefix XDG_DATA_DIRS : "${shared-mime-info}/share"
++    )
++  '';
 +
-   buildInputs = [
--    glib gtk3 webkitgtk amtk
--    gnome3.adwaita-icon-theme gsettings-desktop-schemas
-+    glib
-+    gtk3
-+    webkitgtk
-+    amtk
-+    gnome3.adwaita-icon-theme
-+    gsettings-desktop-schemas
-   ];
- 
-   doCheck = true;
-@@ -33,8 +63,8 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "API documentation browser for GNOME";
--    homepage = https://wiki.gnome.org/Apps/Devhelp;
--    license = licenses.gpl2;
-+    homepage = "https://wiki.gnome.org/Apps/Devhelp";
-+    license = licenses.gpl3Plus;
-     maintainers = gnome3.maintainers;
-     platforms = platforms.linux;
-   };
+   passthru = {
+     updateScript = gnome3.updateScript {
+       packageName = "devhelp";
