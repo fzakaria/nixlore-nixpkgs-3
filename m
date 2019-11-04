@@ -1,17 +1,15 @@
-From: "emanueleperuffo" <emanueleperuffo@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nautilus: all files in sftp mountpoint are application/octet-stream
-Date: Mon, 04 Nov 2019 13:53:27 +0000
-Message-ID: <70236.c549363007@nixpkgs.nixlore.dev>
-In-Reply-To: <70236@nixpkgs.nixlore.dev>
-References: <70236@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 76: giflib-5.1.4: 1 advisory
+Date: Mon, 04 Nov 2019 16:46:55 +0000
+Message-ID: <70092.c549442946@nixpkgs.nixlore.dev>
+In-Reply-To: <70092@nixpkgs.nixlore.dev>
+References: <70092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70236#issuecomment-549363007
-X-GitHub-Login: emanueleperuffo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70092#issuecomment-549442946
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I came across issue #48665.
-
-I tried, as suggested, to close all network shares, run `systemctl --user stop gvfs-daemon.service` and reopen the network shares. After this everything works as expected.
+We should keep 5.1.4 in 19.09 and apply the patch.
