@@ -1,19 +1,21 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] More flexible systemd expression for minimal builds
-Date: Mon, 04 Nov 2019 23:21:33 +0000
-Message-ID: <72802.c549592684@nixpkgs.nixlore.dev>
+Date: Mon, 04 Nov 2019 23:23:48 +0000
+Message-ID: <72802.c549593246@nixpkgs.nixlore.dev>
 In-Reply-To: <72802@nixpkgs.nixlore.dev>
 References: <72802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72802#issuecomment-549592684
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72802#issuecomment-549593246
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks really nice, but we should replace some of these optionals with multiple outputs, like debian has separate packages for the container management, remote journal and coredump functionality.
+Thank you very much for that work! After a short sweep it looks fine.
 
-In NixOS, we don't really want to override systemd system-wide, because it'd rebuild a lot of things.
+Can you elaborate how the intended use case for initramfs systemd is? Would the daemon remain after switching to stage2 or is it just to have the systemd tooling around in stage1?
 
-Multiple outputs are much nicer, because we can teach the NixOS systemd module on how to compose these outputs. Regular systems could still ship the full feature set, while smaller things like the minimal installer could ship a reduced feature set.
+If the daemon would stay alive I'd rather have just one build for both stage1 & stage2 or we must do a re-exec aka "upgrade" when entering stage2.
+
+(I am aware that using it in stage1 is just one of the use cases this enables and that it is still out of scope for this PR.)
