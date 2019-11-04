@@ -1,25 +1,15 @@
-From: "tkerber" <tkerber@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libraspberrypi: init at 2019-10-22
-Date: Sun, 03 Nov 2019 20:23:31 +0000
-Message-ID: <72040.rc341870529@nixpkgs.nixlore.dev>
-In-Reply-To: <72040.rc341862320@nixpkgs.nixlore.dev>
-References: <72040@nixpkgs.nixlore.dev> <72040.rc341862320@nixpkgs.nixlore.dev>
+Subject: Re: Samsung M2070 still not working
+Date: Mon, 04 Nov 2019 01:13:21 +0000
+Message-ID: <71815.c549199942@nixpkgs.nixlore.dev>
+In-Reply-To: <71815@nixpkgs.nixlore.dev>
+References: <71815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72040#discussion_r341870529
-X-GitHub-Login: tkerber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71815#issuecomment-549199942
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libcec/default.nix b/pkgs/development/libraries/libcec/default.nix
-> @@ -14,7 +14,11 @@ stdenv.mkDerivation {
->    nativeBuildInputs = [ pkgconfig ];
->    buildInputs = [ cmake udev libcec_platform ];
->  
-> -  cmakeFlags = [ "-DBUILD_SHARED_LIBS=1" ];
-> +  cmakeFlags = [ "-DBUILD_SHARED_LIBS=1" ] ++
-> +    stdenv.lib.optionals (libraspberrypi != null) [
-> +      "-DRPI_INCLUDE_DIR=${libraspberrypi}/include"
-
-Thanks for point this out! For some reason I'd assumed that the raspberry pi libraries didn't follow that standards well, but it turns out they do just fine.
+Maybe it's some other file that you have not yet put in that workaround
