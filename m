@@ -1,13 +1,13 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] WIP: Windows cross compilation via LLVM
-Date: Mon, 04 Nov 2019 18:57:49 +0000
-Message-ID: <72366.rc342214486@nixpkgs.nixlore.dev>
+Date: Mon, 04 Nov 2019 19:15:01 +0000
+Message-ID: <72366.rc342222287@nixpkgs.nixlore.dev>
 In-Reply-To: <72366.rc341861660@nixpkgs.nixlore.dev>
 References: <72366@nixpkgs.nixlore.dev> <72366.rc341861660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72366#discussion_r342214486
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72366#discussion_r342222287
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -             (let f = p: !p.isx86 || p.libc == "musl" || p.libc == "wasilibc" || p.isiOS; in f hostPlatform && !(f buildPlatform))
 > +             (let f = p: !p.isx86 || p.libc == "musl" || p.libc == "wasilibc" || p.isiOS || p.isWindows; in f hostPlatform && !(f buildPlatform))
 
-@matthewbauer We should make a `dontAutoreconf` for that.
+I'd prefer to not have an option for this. Status quo is probably okay. You can always add the hook yourself.
