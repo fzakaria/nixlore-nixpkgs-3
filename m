@@ -1,15 +1,19 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "DinCahill" <DinCahill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] asunder: 2.9.4 -> 2.9.5
-Date: Mon, 04 Nov 2019 16:09:26 +0000
-Message-ID: <72459.merged.1572883766@nixpkgs.nixlore.dev>
-In-Reply-To: <72459@nixpkgs.nixlore.dev>
-References: <72459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pin conkeror to firefox esr-5.2
+Date: Mon, 04 Nov 2019 16:16:45 +0000
+Message-ID: <72090.r311184974@nixpkgs.nixlore.dev>
+In-Reply-To: <72090@nixpkgs.nixlore.dev>
+References: <72090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72459
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72090#pullrequestreview-311184974
+X-GitHub-Login: DinCahill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a38273aaa58e67ec9c315b8995f9db78fb5f682d.
+Approved.
+
+Looks good. Binary tested working. :shipit:
+
+Reviewed-by: DinCahill <DinCahill@users.noreply.github.com>
