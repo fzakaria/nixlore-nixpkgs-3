@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "azazel75" <azazel75@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] deeptools: init at 3.3.1
-Date: Mon, 04 Nov 2019 10:18:28 +0000
-Message-ID: <70995.c549291427@nixpkgs.nixlore.dev>
-In-Reply-To: <70995@nixpkgs.nixlore.dev>
-References: <70995@nixpkgs.nixlore.dev>
+Subject: Re: Journalbeat service fails to start
+Date: Mon, 04 Nov 2019 10:22:49 +0000
+Message-ID: <70949.c549292837@nixpkgs.nixlore.dev>
+In-Reply-To: <70949@nixpkgs.nixlore.dev>
+References: <70949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70995#issuecomment-549291427
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70949#issuecomment-549292837
+X-GitHub-Login: azazel75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build deeptools python27Packages.deeptoolsintervals python27Packages.py2bit python27Packages.pybigwig python37Packages.deeptoolsintervals python37Packages.py2bit python37Packages.pybigwig python38Packages.deeptoolsintervals python38Packages.py2bit python38Packages.pybigwig
+I can confirm the bug as well, it started after the upgrade to 19.09
