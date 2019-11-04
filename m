@@ -1,15 +1,17 @@
-From: "PanAeon" <PanAeon@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simplenote: 1.8.0 -> 1.9.1
-Date: Mon, 04 Nov 2019 18:52:54 +0000
-Message-ID: <72669.c549495415@nixpkgs.nixlore.dev>
-In-Reply-To: <72669@nixpkgs.nixlore.dev>
-References: <72669@nixpkgs.nixlore.dev>
+Subject: Re: regression: thunderbird + enigmail not able to interact with gpg agent due to non-gui pinentry
+Date: Mon, 04 Nov 2019 19:03:43 +0000
+Message-ID: <72765.c549499737@nixpkgs.nixlore.dev>
+In-Reply-To: <72765@nixpkgs.nixlore.dev>
+References: <72765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72669#issuecomment-549495415
-X-GitHub-Login: PanAeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72765#issuecomment-549499737
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested on nixos, binary is working.
+> I think you are not seeing the difference. The logic is checking for `xfce` but in upgraded configs, the value is `xfce4-14`.
+
+Xfce 4.14 uses GTK 3 so we do not want GTK 2.
