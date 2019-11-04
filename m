@@ -1,63 +1,36 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.koji: 1.13.0 -> 1.14.3 (security)
-Date: Mon, 04 Nov 2019 20:59:51 +0000
-Message-ID: <72797.patch.0ea2bf108ae3@nixpkgs.nixlore.dev>
-In-Reply-To: <72797@nixpkgs.nixlore.dev>
-References: <72797@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [r19.03] file: add patch for CVE-2019-18218
+Date: Mon, 04 Nov 2019 21:02:09 +0000
+Message-ID: <72798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72797/commits/0ea2bf108ae3b3b598511f40c886fa535db07833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72798
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Addressing CVE-2019-17109
+###### Motivation for this change
+Backport of #72025
 
-Also added missing description, homepage & license. Re-disabled for py3k
-as the kojira executable doesn't seem to be happy with it.
+###### Things done
 
-(cherry picked from commit 605a7b31d78711a19f05796ef24cba1f4d22352f)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
 ---
- pkgs/development/python-modules/koji/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/python-modules/koji/default.nix b/pkgs/development/python-modules/koji/default.nix
-index 033ab8211350..47c42a1df45f 100644
---- a/pkgs/development/python-modules/koji/default.nix
-+++ b/pkgs/development/python-modules/koji/default.nix
-@@ -1,19 +1,19 @@
--{ stdenv, fetchurl, buildPythonPackage, pycurl, six, rpm, dateutil }:
-+{ stdenv, fetchurl, buildPythonPackage, isPy3k, pycurl, six, rpm, dateutil }:
- 
- buildPythonPackage rec {
-   pname = "koji";
--  version = "1.13.0";
-+  version = "1.14.3";
-   format = "other";
- 
-   src = fetchurl {
-     url = "https://releases.pagure.org/koji/${pname}-${version}.tar.bz2";
--    sha256 = "18b18rcbdqqw33g7h20hf5bpbci2ixdi05yda1fvpv30c1kkzd8w";
-+    sha256 = "0a3kn3qvspvx15imgzzzjsbvw6bqmbk29apbliqwifa9cj7pvb40";
-   };
- 
-   propagatedBuildInputs = [ pycurl six rpm dateutil ];
- 
-   # Judging from SyntaxError
--  #disabled = isPy3k;
-+  disabled = isPy3k;
- 
-   makeFlags = "DESTDIR=$(out)";
- 
-@@ -24,7 +24,9 @@ buildPythonPackage rec {
-   '';
- 
-   meta = {
--    maintainers = [ ];
-+    description = "An RPM-based build system";
-+    homepage = https://pagure.io/koji;
-+    license = stdenv.lib.licenses.lgpl21;
-     platforms = stdenv.lib.platforms.unix;
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/72798
+base-commit: 0391c19a73bbe758acf10f2766d1a54db08bd458
