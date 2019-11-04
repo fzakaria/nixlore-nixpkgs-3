@@ -1,27 +1,37 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python: add mesonpep517 as build system
-Date: Mon, 04 Nov 2019 16:49:43 +0000
-Message-ID: <72784.rc342154639@nixpkgs.nixlore.dev>
-In-Reply-To: <72784.patch.ef8ce71aa9f5@nixpkgs.nixlore.dev>
-References: <72784@nixpkgs.nixlore.dev> <72784.patch.ef8ce71aa9f5@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.reason:_3.5.0_=E2=86=92_3.5.1?=
+Date: Mon, 04 Nov 2019 16:53:01 +0000
+Message-ID: <72785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72784#discussion_r342154639
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72785
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mesonpep517/default.nix b/pkgs/development/python-modules/mesonpep517/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +, meson
-> +, ninja
-> +, intreehooks
-> +, pytoml
-> +, pythonOlder
-> +}:
-> +
-> +# TODO: offer meson as a Python package so we have dist-info folder.
+###### Motivation for this change
 
-It's silly, actually. We need it is as a Python package if packages start adding it as a build system requirement. However, it should not be needed considering meson is only an *application*; they do not actually import it.
+Ensure compatibility with OCaml 4.09
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @volth
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72785
+base-commit: b1b776b11c2e4b73e69d4bef7f33fd2bb215c286
