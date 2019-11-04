@@ -1,17 +1,23 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: delay/remove 4 deprecation warnings
-Date: Mon, 04 Nov 2019 18:51:20 +0000
-Message-ID: <72260.c549494812@nixpkgs.nixlore.dev>
-In-Reply-To: <72260@nixpkgs.nixlore.dev>
-References: <72260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] WIP: Windows cross compilation via LLVM
+Date: Mon, 04 Nov 2019 18:57:49 +0000
+Message-ID: <72366.rc342214486@nixpkgs.nixlore.dev>
+In-Reply-To: <72366.rc341861660@nixpkgs.nixlore.dev>
+References: <72366@nixpkgs.nixlore.dev> <72366.rc341861660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72260#issuecomment-549494812
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72366#discussion_r342214486
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-those are not used in nixpkgs at all, only as a compat layer.
+> diff --git a/pkgs/stdenv/cross/default.nix b/pkgs/stdenv/cross/default.nix
+> @@ -66,7 +66,7 @@ in lib.init bootStages ++ [
+>               (hostPlatform.isLinux && !buildPlatform.isLinux)
+>               [ buildPackages.patchelf ]
+>          ++ lib.optional
+> -             (let f = p: !p.isx86 || p.libc == "musl" || p.libc == "wasilibc" || p.isiOS; in f hostPlatform && !(f buildPlatform))
+> +             (let f = p: !p.isx86 || p.libc == "musl" || p.libc == "wasilibc" || p.isiOS || p.isWindows; in f hostPlatform && !(f buildPlatform))
 
-There is also that `deprecated.nix`, which has lots of to-delete stuff. Here I've tried to delay this "delete deprecated stuff" action.
+@matthewbauer We should make a `dontAutoreconf` for that.
