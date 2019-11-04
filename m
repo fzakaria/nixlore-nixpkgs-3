@@ -1,31 +1,15 @@
-From: "andrewrk" <andrewrk@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: regression: thunderbird + enigmail not able to interact with gpg agent due to non-gui pinentry
-Date: Mon, 04 Nov 2019 17:35:23 +0000
-Message-ID: <72765.c549464156@nixpkgs.nixlore.dev>
-In-Reply-To: <72765@nixpkgs.nixlore.dev>
-References: <72765@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.reason:_3.5.0_=E2=86=92_3.5.1?=
+Date: Mon, 04 Nov 2019 17:46:07 +0000
+Message-ID: <72785.c549468302@nixpkgs.nixlore.dev>
+In-Reply-To: <72785@nixpkgs.nixlore.dev>
+References: <72785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72765#issuecomment-549464156
-X-GitHub-Login: andrewrk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72785#issuecomment-549468302
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Desktop manager is 
-
-```
-  services.xserver = {
-    desktopManager.xfce4-14.enable = true;
-  };
-```
-
-I tried adding 
-
-```
-  programs.gnupg.agent.pinentryFlavor = "gtk2";
-```
-
-and running `systemctl --user daemon-reload`. That didn't make the changes take effect. But then I did `gpgconf --kill gpg-agent` and it worked. Thanks for the tips.
-
-It looks like that code `nixpkgs/nixos/modules/programs/gnupg.nix` needs to be updated to take into account xfce-4-14.
+@GrahamcOfBorg build reason
