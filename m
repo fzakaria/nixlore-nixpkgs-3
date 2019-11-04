@@ -1,15 +1,20 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rictydiminished-with-firacode: fonttools requires python3
-Date: Mon, 04 Nov 2019 15:23:35 +0000
-Message-ID: <72762.merged.1572881015@nixpkgs.nixlore.dev>
-In-Reply-To: <72762@nixpkgs.nixlore.dev>
-References: <72762@nixpkgs.nixlore.dev>
+Subject: PHP 7.4
+Date: Mon, 04 Nov 2019 15:34:04 +0000
+Message-ID: <72780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72762
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72780
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as faf06da0df5824cdb92f8ffe7c66c2c468b7a202.
+**Project description**
+Would like to test applications with PHP 7.4.
+I tried it myself and did overrideAttrs on php73 and changed the sources to php7.4. 
+But it fails every time with this line https://github.com/php/php-src/blob/5d6e923d46a89fe9cd8fb6c3a6da675aa67197b4/ext/mysqli/mysqli.c#L665
+I guess MYSQL_VERSION_ID is not defined. But I don't know why 🙈
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/72780
