@@ -1,64 +1,54 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: 19.09 Keras 2.2.4 is not compatible with Tensorflow 1.14 due to multi-gpu
-Date: Mon, 04 Nov 2019 21:58:24 +0000
-Message-ID: <72799@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] Drop Xfce 4.12 and promote Xfce module and packageset to 4.14
+Date: Mon, 04 Nov 2019 22:00:53 +0000
+Message-ID: <72800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72799
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72800
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
+In 19.09 we added a module to interact with Xfce 4.14.
+Phase two of my plan for Xfce was to remove the 4.14 subtree and merge it into 4.12.
+This means having only one Xfce module that tries to be the latest upstream version and one packageset. This is going to make maintenance a lot simpler and will make contributions more straightforward. In the past, I've noticed people misunderstand where they can contribute their changes for Xfce, what packages to update, why is there multiple sets? Xfce is an important part of nixpkgs and it will need new maintainers as time goes by. I hope to whoever picks this up formally or returns have a straightforward task at hand.
 
-On 19.09, the packaged versions for Keras and Tensorflow are: 2.2.4 and 1.14.
+###### Details of change
 
-This results in a bug:
+I've ported over all the expressions at `xfce4-14` to `xfce` using `mkXfceDerivation`.
+Existing expressions where there was no counterpart at `xfce4-14` have not been rewritten.
 
-```py
-import tensorflow as tf
-import numpy as np
-from keras.applications.resnet50 import ResNet50
-from keras.utils import multi_gpu_model
+In order for me to promote xfce 4.14 I felt the need to support the `thunarPlugins` interface, so I've synced that patch with upstream and uncommented the code.
 
-num_samples = 1000
-height = 224
-width = 224
-num_classes = 10
-
-model = ResNet50(
-    weights=None,
-    input_shape=(height, width, 3),
-    classes=num_classes)
-
-gpus = tf.config.experimental.list_physical_devices('GPU')
-print(gpus)
-parallel_model = multi_gpu_model(model, gpus=2)
+###### Things to check for
+To users this change should appear like a normal update and it shouldn't require any immediate changes.
+.
+Specifically users who have configurations using
 ```
+services.xserver.desktopManager.xfce4-14.enable.*
+```
+should get messages from `mkRenamedOptionModule` because we've renamed everything.
 
-Which results in an error: 
-`AttributeError: '_TfDeviceCaptureOp' object has no attribute '_set_device_from_string'`
+All attributes should be properly aliased, and removed attributes should have `throws` was informative messages without typographic errors.
 
-This error has been reported upstream:
+###### Things done
 
-* https://github.com/tensorflow/tensorflow/issues/30728
-* https://github.com/keras-team/keras/issues/13057
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-The only tensorflow version that works with 2.2.5 and 2.2.4 is tensorflow 1.13.
-
-So we can rollback to tensorflow 1.13, or backport Keras 2.3.0 to 19.09.
-
-**To Reproduce**
-
-Steps to reproduce the behavior:
-
-1. Checkout the latest 19.09 branch commit
-2. Use tensorflow and keras together
-
-**Expected behavior**
-
-No attribute error.
+###### ~Opened as a draft because there will probably be eval errors~
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/72799
+GitHub: https://github.com/NixOS/nixpkgs/pull/72800
+base-commit: 687debc45b22212dd18af3d683254a08c30533d0
