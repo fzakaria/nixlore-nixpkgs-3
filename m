@@ -1,67 +1,30 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "evanjs" <evanjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nomacs: switch to using opencv4
-Date: Mon, 04 Nov 2019 00:08:04 +0000
-Message-ID: <72749.patch.a035d8d4040a@nixpkgs.nixlore.dev>
-In-Reply-To: <72749@nixpkgs.nixlore.dev>
-References: <72749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-geiger: init at 0.7.3
+Date: Mon, 04 Nov 2019 00:17:21 +0000
+Message-ID: <72633.rc341882558@nixpkgs.nixlore.dev>
+In-Reply-To: <72633.rc341829855@nixpkgs.nixlore.dev>
+References: <72633@nixpkgs.nixlore.dev> <72633.rc341829855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72749/commits/a035d8d4040a269c048ca83287b8bdc455c9ee1c
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72633#discussion_r341882558
+X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-opencv2 has known, unfixed security vulnerabilities. nomacs itself
-states the minimum supported version is 3.4 & includes a script to
-install opencv4, suggesting it is supported
+> diff --git a/pkgs/development/tools/rust/cargo-geiger/default.nix b/pkgs/development/tools/rust/cargo-geiger/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "anderejd";
+> +    repo = pname;
+> +    rev = "${pname}-${version}";
+> +    sha256 = "1lm8dx19svdpg99zbpfcm1272n18y63sq756hf6k99zi51av17xc";
+> +  };
+> +
+> +  doCheck = false;
 
-darwin requires a patch to update its cmake file to make it less
-restrictive over this
----
- pkgs/applications/graphics/nomacs/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+Decided to settle on disabling a few tests for now.
+I was able to compile after skipping 3 out of 7 tests.
 
-diff --git a/pkgs/applications/graphics/nomacs/default.nix b/pkgs/applications/graphics/nomacs/default.nix
-index 62fae518b929..48a79e8844e8 100644
---- a/pkgs/applications/graphics/nomacs/default.nix
-+++ b/pkgs/applications/graphics/nomacs/default.nix
-@@ -1,6 +1,7 @@
- { stdenv
- , mkDerivation
- , fetchFromGitHub
-+, fetchpatch
- , cmake
- , pkgconfig
- 
-@@ -9,7 +10,7 @@
- , qtsvg
- 
- , exiv2
--, opencv
-+, opencv4
- , libraw
- , libtiff
- , quazip
-@@ -28,6 +29,12 @@ mkDerivation rec {
- 
-   patches = [
-     ./nomacs-iostream.patch
-+    (fetchpatch {
-+      name = "darwin-less-restrictive-opencv.patch";
-+      url = "https://github.com/nomacs/nomacs/commit/d182fce4bcd9a25bd15e3de065ca67849a32458c.patch";
-+      sha256 = "0j6sviwrjn69nqf59hjn30c4j838h8az7rnlwcx8ymlb21vd9x2h";
-+      stripLen = 1;
-+    })
-   ];
- 
-   enableParallelBuilding = true;
-@@ -43,7 +50,7 @@ mkDerivation rec {
-                  qttools
-                  qtsvg
-                  exiv2
--                 opencv
-+                 opencv4
-                  libraw
-                  libtiff
-                  quazip];
+I also added a note on how we might be able to run these in the future.
