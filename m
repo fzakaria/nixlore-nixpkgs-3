@@ -1,36 +1,25 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cytoolz: 0.10.0 -> 0.10.1
-Date: Mon, 04 Nov 2019 09:26:26 +0000
-Message-ID: <72769.patch.aa664af874c1@nixpkgs.nixlore.dev>
-In-Reply-To: <72769@nixpkgs.nixlore.dev>
-References: <72769@nixpkgs.nixlore.dev>
+Subject: Re: GPG error: No pinentry
+Date: Mon, 04 Nov 2019 09:26:52 +0000
+Message-ID: <72597.c549274360@nixpkgs.nixlore.dev>
+In-Reply-To: <72597@nixpkgs.nixlore.dev>
+References: <72597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72769/commits/aa664af874c185af9a366c766d7dd371f69230eb
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72597#issuecomment-549274360
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cytoolz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The GNOME fix is in https://github.com/NixOS/nixpkgs/commit/1c74b29b05a55f1a66afb595fd5796cb52879aa3
 
-diff --git a/pkgs/development/python-modules/cytoolz/default.nix b/pkgs/development/python-modules/cytoolz/default.nix
-index f95da9b75b22..1a142cae0f0f 100644
---- a/pkgs/development/python-modules/cytoolz/default.nix
-+++ b/pkgs/development/python-modules/cytoolz/default.nix
-@@ -10,11 +10,11 @@
- 
- buildPythonPackage rec {
-   pname = "cytoolz";
--  version = "0.10.0";
-+  version = "0.10.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "ed9f6a07c2bac70d6c597df360d0666d11d2adc90141d54c5c2db08b380a4fac";
-+    sha256 = "0p4a9nadsy1337gy2cnb5yanbn03j3zm6d9adyqad9bk3nlbpxc2";
-   };
- 
-   # Extension types
+@andrewrk There is an entry in 20.03 release notes:
+
+> GnuPG is now built without support for a graphical passphrase entry by default. Please enable the `gpg-agent` user service via the NixOS option `programs.gnupg.agent.enable`. Note that upstream recommends using `gpg-agent` and will spawn a `gpg-agent` on the first invocation of GnuPG anyway.
+
+You will also need to make sure you are not setting `GNUPGHOME` environment variable, or override the socket path in the `gnupg-agent.socket` accordingly.
+
+-----
+
+Actually, @flokli, this will not work on non-NixOS distros. What do you think about adding dummy `${gnupg}/bin/pinentry` that would try to run `pinentry from path`, falling back to `/run/current-system/sw/bin/pinentry` and `/usr/bin/pinentry`?
