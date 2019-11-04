@@ -1,15 +1,36 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "ijaketak" <ijaketak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: drop extraneous sysconfdir trailing slash
-Date: Mon, 04 Nov 2019 06:16:56 +0000
-Message-ID: <72745.merged.1572848216@nixpkgs.nixlore.dev>
-In-Reply-To: <72745@nixpkgs.nixlore.dev>
-References: <72745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rictydiminished-with-firacode: fonttools requires python3
+Date: Mon, 04 Nov 2019 06:18:27 +0000
+Message-ID: <72762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72745
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72762
+X-GitHub-Login: ijaketak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 32e3f4a4e8ab86a600f31065fae56db4a7a0072b.
+###### Motivation for this change
+Fix #72164
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @mt-caret
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72762
+base-commit: d690c20efd07b422c68529b8719454ee74f2f1df
