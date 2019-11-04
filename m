@@ -1,43 +1,48 @@
-From: "Marcello Sylvester Bauer" <sylv@sylv.io>
+From: "mudrii" <mudrii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/libinput: apply options to all device types
-Date: Mon, 04 Nov 2019 12:15:25 +0000
-Message-ID: <72774.patch.d6169284c46d@nixpkgs.nixlore.dev>
-In-Reply-To: <72774@nixpkgs.nixlore.dev>
-References: <72774@nixpkgs.nixlore.dev>
+Subject: fwupdmgr Failed to connect to daemon: Error calling StartServiceByName for org.freedesktop.fwupd:
+Date: Mon, 04 Nov 2019 12:19:16 +0000
+Message-ID: <72775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72774/commits/d6169284c46d751726a356be31ac77d52676eae2
-X-GitHub-Login: sylv-io
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72775
+X-GitHub-Login: mudrii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Instead of assign the libinput options to touchpad devices only, it
-should be appied by any device using libinput.
-Due to the fact that `40-libinput.conf` already defines libinput as
-driver for any detected input device, we can use `MatchDriver` to appy
-options.
----
- nixos/modules/services/x11/hardware/libinput.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Describe the bug**
+Error during a run of the fwupdmgr
+**Failed to connect to daemon: Error calling StartServiceByName for org.freedesktop.fwupd: GDBus.Error:org.freedesktop.systemd1.NoSuchUnit: Unit fwupd.service not found.**
 
-diff --git a/nixos/modules/services/x11/hardware/libinput.nix b/nixos/modules/services/x11/hardware/libinput.nix
-index 4a25232383d3..71065dfc26bb 100644
---- a/nixos/modules/services/x11/hardware/libinput.nix
-+++ b/nixos/modules/services/x11/hardware/libinput.nix
-@@ -209,12 +209,12 @@ in {
- 
-     services.xserver.config =
-       ''
--        # Automatically enable the libinput driver for all touchpads.
-+        # General libinput configuration.
-+        # See CONFIGURATION DETAILS section of man:libinput(4).
-         Section "InputClass"
-           Identifier "libinputConfiguration"
--          MatchIsTouchpad "on"
-+          MatchDriver "libinput"
-           ${optionalString (cfg.dev != null) ''MatchDevicePath "${cfg.dev}"''}
--          Driver "libinput"
-           Option "AccelProfile" "${cfg.accelProfile}"
-           ${optionalString (cfg.accelSpeed != null) ''Option "AccelSpeed" "${cfg.accelSpeed}"''}
-           ${optionalString (cfg.buttonMapping != null) ''Option "ButtonMapping" "${cfg.buttonMapping}"''}
+
+**To Reproduce**
+Steps to reproduce the behaviour:
+1. install package fwupd
+2. run fwupdmgr
+
+**Expected behaviour**
+run the application
+
+**Metadata**
+Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.3.8, NixOS, 19.09.1019.c5aabb0d603 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3`
+ - channels(root): `"nixos-19.09.1019.c5aabb0d603, home-manager, unstable-20.03pre196586.b943338ea58"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+@jtojnar
+
+
+The fix is to explicitly enable fwupd.enable = true;  in service
+```
+services.fwupd.enable = true;
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/72775
