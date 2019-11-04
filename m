@@ -1,38 +1,32 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] protobuf: 3.9.1 -> 3.9.2, 3.10.0 -> 3.10.1
-Date: Mon, 04 Nov 2019 01:12:35 +0000
-Message-ID: <72753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] protobuf3_9: 3.9.1 -> 3.9.2
+Date: Mon, 04 Nov 2019 01:12:36 +0000
+Message-ID: <72753.patch.8593904aca8d@nixpkgs.nixlore.dev>
+In-Reply-To: <72753@nixpkgs.nixlore.dev>
+References: <72753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72753/commits/8593904aca8d5a7922feae828db010f4f0d900e6
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Changelog:
-  + 3.9.2: https://github.com/protocolbuffers/protobuf/releases/tag/v3.9.2
-  + 3.10.1: https://github.com/protocolbuffers/protobuf/releases/tag/v3.10.1
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+Changelog: https://github.com/protocolbuffers/protobuf/releases/tag/v3.9.2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72753
-base-commit: f3977504165d24f946ed1ad8fdc6b2bf8229e5c0
+ pkgs/development/libraries/protobuf/3.9.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/protobuf/3.9.nix b/pkgs/development/libraries/protobuf/3.9.nix
+index a2f3e0e01646..e74d5c527b1d 100644
+--- a/pkgs/development/libraries/protobuf/3.9.nix
++++ b/pkgs/development/libraries/protobuf/3.9.nix
+@@ -1,6 +1,6 @@
+ { callPackage, ... }:
+ 
+ callPackage ./generic-v3.nix {
+-  version = "3.9.1";
+-  sha256 = "0vv85xb65dx6fa76fsnyps13kaamvwfzd8hr6ii1payr73x4zy2h";
++  version = "3.9.2";
++  sha256 = "080zxa9w1pxp5y05aiwc0c8mlqkkh98wmid4l7m99cliphsd4qnn";
+ }
