@@ -1,17 +1,33 @@
-From: "AmineChikhaoui" <AmineChikhaoui@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sd-image: Add the compressed file path for hydra.
-Date: Mon, 04 Nov 2019 04:28:08 +0000
-Message-ID: <72751.r310876152@nixpkgs.nixlore.dev>
-In-Reply-To: <72751@nixpkgs.nixlore.dev>
-References: <72751@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pyatmo: 2.3.2 requires requests
+Date: Mon, 04 Nov 2019 04:29:07 +0000
+Message-ID: <72760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72751#pullrequestreview-310876152
-X-GitHub-Login: AmineChikhaoui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72760
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Reviewed-by: AmineChikhaoui <AmineChikhaoui@users.noreply.github.com>
+Fixes pyatmo build (broken during a recent version bump).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72760
+base-commit: 22378e699682778075bcfb12cb6bf710261586f5
