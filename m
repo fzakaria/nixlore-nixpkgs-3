@@ -1,37 +1,55 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] sage: fix tests
-Date: Mon, 04 Nov 2019 10:43:12 +0000
-Message-ID: <72771@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] sage: ignore cmp deprecation in sagenb
+Date: Mon, 04 Nov 2019 10:43:13 +0000
+Message-ID: <72771.patch.af480796c9e4@nixpkgs.nixlore.dev>
+In-Reply-To: <72771@nixpkgs.nixlore.dev>
+References: <72771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72771/commits/af480796c9e447e63f2c3720543b8e1c148cf34b
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Breakage caused by a breaking change in pkgconfig (updated by 1efa71616fadd5c7f852173445b2db824534b99b) and a deprecation warning in attrs (b74344c07550ad56d5c8288ac686ae5eaffff919).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72771
-base-commit: fc323c26d031797559148122486041207a1c77c0
+ .../math/sage/patches/sagenb-cmp-deprecation.patch  | 13 +++++++++++++
+ pkgs/applications/science/math/sage/sagenb.nix      |  5 +++++
+ 2 files changed, 18 insertions(+)
+ create mode 100644 pkgs/applications/science/math/sage/patches/sagenb-cmp-deprecation.patch
+
+diff --git a/pkgs/applications/science/math/sage/patches/sagenb-cmp-deprecation.patch b/pkgs/applications/science/math/sage/patches/sagenb-cmp-deprecation.patch
+new file mode 100644
+index 000000000000..9f502a669517
+--- /dev/null
++++ b/pkgs/applications/science/math/sage/patches/sagenb-cmp-deprecation.patch
+@@ -0,0 +1,13 @@
++diff --git a/sagenb/__init__.py b/sagenb/__init__.py
++index 4db0d2cb..2fc5f01e 100644
++--- a/sagenb/__init__.py
+++++ b/sagenb/__init__.py
++@@ -1,3 +1,8 @@
++ # -*- coding: utf-8 -*
++   # init
+++import warnings
++ from . import storage
+++
+++# deprecation in attrs, needs to be fixed in twisted
+++warnings.filterwarnings('ignore', category=DeprecationWarning,
+++    message=r'The usage of `cmp` is deprecated and will be removed.*')
+diff --git a/pkgs/applications/science/math/sage/sagenb.nix b/pkgs/applications/science/math/sage/sagenb.nix
+index 03b5b7a3bbf9..77b2168ad974 100644
+--- a/pkgs/applications/science/math/sage/sagenb.nix
++++ b/pkgs/applications/science/math/sage/sagenb.nix
+@@ -26,6 +26,11 @@ buildPythonPackage rec {
+     sha256 = "0bxvhr03qh2nsjdfc4pyfiqrn9jhp3vf7irsc9gqx0185jlblbxs";
+   };
+ 
++  patches = [
++    # cmp deprecation in attrs needs to be handled in twisted
++    ./patches/sagenb-cmp-deprecation.patch
++  ];
++
+   propagatedBuildInputs = [
+     twisted
+     flask
