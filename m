@@ -1,32 +1,54 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] protobuf3_10: 3.10.0 -> 3.10.1
-Date: Mon, 04 Nov 2019 01:12:37 +0000
-Message-ID: <72753.patch.7960ff7d4ea5@nixpkgs.nixlore.dev>
-In-Reply-To: <72753@nixpkgs.nixlore.dev>
-References: <72753@nixpkgs.nixlore.dev>
+Subject: Nix-review is broken on master
+Date: Mon, 04 Nov 2019 01:27:02 +0000
+Message-ID: <72754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72753/commits/7960ff7d4ea5f55e43daa10e53251d4849e92fee
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72754
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/protocolbuffers/protobuf/releases/tag/v3.10.1
----
- pkgs/development/libraries/protobuf/3.10.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+Unable to evaluate due to bug
 
-diff --git a/pkgs/development/libraries/protobuf/3.10.nix b/pkgs/development/libraries/protobuf/3.10.nix
-index 3549d7af75e2..5ecb8e67f841 100644
---- a/pkgs/development/libraries/protobuf/3.10.nix
-+++ b/pkgs/development/libraries/protobuf/3.10.nix
-@@ -1,6 +1,6 @@
- { callPackage, ... }:
- 
- callPackage ./generic-v3.nix {
--  version = "3.10.0";
--  sha256 = "0cjwfm9v2gv6skzrq4m7w28810p2h3m1jj4kw6df3x8vvg7q842c";
-+  version = "3.10.1";
-+  sha256 = "1kbi2i1m5c7ss02ip8h0bdzvns4dgxx30a5c0iiph8g2ns02lr33";
- }
+```
+[17:22:13] jon@jon-desktop /home/jon/projects/nixpkgs (master)
+$ nix-review  pr 67399
+$ git fetch --force https://github.com/NixOS/nixpkgs master:refs/nix-review/0 pull/67399/head:refs/nix-review/1
+$ git worktree add /home/jon/.cache/nix-review/pr-67399-1/nixpkgs f3977504165d24f946ed1ad8fdc6b2bf8229e5c0
+Preparing worktree (detached HEAD f3977504165)
+HEAD is now at f3977504165 Merge pull request #72440 from marsam/update-timescaledb
+$ git merge --no-commit 83a03193c77b38495b3538bf952fd8b70d116c11
+Automatic merge went well; stopped before committing as requested
+error: value is a function while a set was expected
+https://github.com/NixOS/nixpkgs/pull/67399 failed to build
+$ git worktree prune
+```
+
+**To Reproduce**
+`$ nix-review  pr 67399`
+
+**Expected behavior**
+does a nix-review
+
+**Additional context**
+Add any other context about the problem here.
+
+**Metadata**
+```
+[17:26:31] jon@jon-desktop /home/jon/projects/nixpkgs (master)
+$ nix run nixpkgs.nix-info -c nix-info -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.3.5, NixOS, 20.03pre196725.94500c93dc2 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.1`
+ - channels(jon): `"home-manager, nixos-20.03pre199897.471869c9185"`
+ - channels(root): `"nixos-20.03pre196725.94500c93dc2"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/72754
