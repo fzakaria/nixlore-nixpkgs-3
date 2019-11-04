@@ -1,30 +1,25 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-geiger: init at 0.7.3
-Date: Mon, 04 Nov 2019 00:17:21 +0000
-Message-ID: <72633.rc341882558@nixpkgs.nixlore.dev>
-In-Reply-To: <72633.rc341829855@nixpkgs.nixlore.dev>
-References: <72633@nixpkgs.nixlore.dev> <72633.rc341829855@nixpkgs.nixlore.dev>
+Subject: Request to package jupyter-contrib-nbextensions
+Date: Mon, 04 Nov 2019 00:18:05 +0000
+Message-ID: <72750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72633#discussion_r341882558
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72750
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/cargo-geiger/default.nix b/pkgs/development/tools/rust/cargo-geiger/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "anderejd";
-> +    repo = pname;
-> +    rev = "${pname}-${version}";
-> +    sha256 = "1lm8dx19svdpg99zbpfcm1272n18y63sq756hf6k99zi51av17xc";
-> +  };
-> +
-> +  doCheck = false;
+**Project description**
 
-Decided to settle on disabling a few tests for now.
-I was able to compile after skipping 3 out of 7 tests.
+The jupyter-contrib-nbextensions adds a lot of unofficial notebook extensions to the jupyter environment. One of the useful ones the table of contents extension. There's already a vega extension in Nixpkgs, so we should add this one as well.
 
-I also added a note on how we might be able to run these in the future.
+**Metadata**
+
+* homepage URL: https://github.com/ipython-contrib/jupyter_contrib_nbextensions
+* source URL: https://jupyter-contrib-nbextensions.readthedocs.io/en/latest/install.html
+* license: https://github.com/ipython-contrib/jupyter_contrib_nbextensions/blob/master/COPYING.rst
+* platforms: unix, linux, darwin, ...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/72750
