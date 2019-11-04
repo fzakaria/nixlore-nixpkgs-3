@@ -1,17 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python: add mesonpep517 as build system
-Date: Mon, 04 Nov 2019 16:46:08 +0000
-Message-ID: <72784.c549442577@nixpkgs.nixlore.dev>
-In-Reply-To: <72784@nixpkgs.nixlore.dev>
-References: <72784@nixpkgs.nixlore.dev>
+Date: Mon, 04 Nov 2019 16:49:43 +0000
+Message-ID: <72784.rc342154639@nixpkgs.nixlore.dev>
+In-Reply-To: <72784.patch.ef8ce71aa9f5@nixpkgs.nixlore.dev>
+References: <72784@nixpkgs.nixlore.dev> <72784.patch.ef8ce71aa9f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72784#issuecomment-549442577
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72784#discussion_r342154639
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We will need to patch this to support multiple outputs:
+> diff --git a/pkgs/development/python-modules/mesonpep517/default.nix b/pkgs/development/python-modules/mesonpep517/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +, meson
+> +, ninja
+> +, intreehooks
+> +, pytoml
+> +, pythonOlder
+> +}:
+> +
+> +# TODO: offer meson as a Python package so we have dist-info folder.
 
-https://gitlab.com/thiblahute/mesonpep517/blob/d3ca51c80a7960b71b2f8852c235d9269cf2e038/mesonpep517/buildapi.py#L44-51
+It's silly, actually. We need it is as a Python package if packages start adding it as a build system requirement. However, it should not be needed considering meson is only an *application*; they do not actually import it.
