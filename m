@@ -1,30 +1,28 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] streamlit: init at 0.49.0
-Date: Mon, 04 Nov 2019 09:48:00 +0000
-Message-ID: <70909.rc341964918@nixpkgs.nixlore.dev>
-In-Reply-To: <70909.patch.bb553bb87eff@nixpkgs.nixlore.dev>
-References: <70909@nixpkgs.nixlore.dev> <70909.patch.bb553bb87eff@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] deeptools: init at 3.3.1
+Date: Mon, 04 Nov 2019 10:18:03 +0000
+Message-ID: <70995.r310974509@nixpkgs.nixlore.dev>
+In-Reply-To: <70995@nixpkgs.nixlore.dev>
+References: <70995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70909#discussion_r341964918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70995#pullrequestreview-310974509
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/machine-learning/streamlit/default.nix b/pkgs/applications/science/machine-learning/streamlit/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  , future, pillow, protobuf, requests, toml, tornado, tzlocal, validators, watchdog
-> +  , jinja2, setuptools
-> +}:
-> +
-> +buildPythonApplication rec {
-> +  pname = "streamlit";
-> +  version = "0.49.0";
-> +  format = "wheel";
+Approved.
 
-do you mind leaving a comment as to why wheel is chosen? it's highly not preferred, but seems to be the only distribution
-```suggestion
-  format = "wheel"; # only distribution available
+`nix-review` passes on NixOS
+diff LGTM
+deeptools seems to wokr
+
 ```
+[15 built, 1 copied (7.8 MiB), 2.1 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/70995
+10 package were build:
+deeptools python27Packages.deeptoolsintervals python27Packages.py2bit python27Packages.pybigwig python37Packages.deeptoolsintervals python37Packages.py2bit python37Packages.pybigwig python38Packages.deeptoolsintervals python38Packages.py2bit python38Packages.pybigwig
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
