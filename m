@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "borisbabic" <borisbabic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paperwork: add missing dependency
-Date: Mon, 04 Nov 2019 10:05:19 +0000
-Message-ID: <72640.c549287118@nixpkgs.nixlore.dev>
-In-Reply-To: <72640@nixpkgs.nixlore.dev>
-References: <72640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.pre-commit: 1.18.3 -> 1.20.0
+Date: Mon, 04 Nov 2019 10:34:21 +0000
+Message-ID: <72637.r310983281@nixpkgs.nixlore.dev>
+In-Reply-To: <72637@nixpkgs.nixlore.dev>
+References: <72637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72640#issuecomment-549287118
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72637#pullrequestreview-310983281
+X-GitHub-Login: borisbabic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not as trivial to backport, may have bring over a few other commits....
+Approved.
+
+Reviewed-by: borisbabic <borisbabic@users.noreply.github.com>
