@@ -1,39 +1,35 @@
-From: "Pierre Bourdon" <delroth@gmail.com>
+From: "Charg" <Charg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.pyatmo: 2.3.2 requires requests
-Date: Mon, 04 Nov 2019 04:29:08 +0000
-Message-ID: <72760.patch.2dde72548fd1@nixpkgs.nixlore.dev>
-In-Reply-To: <72760@nixpkgs.nixlore.dev>
-References: <72760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aws-okta: 0.20.1 -> 0.26.3
+Date: Mon, 04 Nov 2019 04:58:54 +0000
+Message-ID: <72761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72760/commits/2dde72548fd1bdf1964c58dbc8f2bb8dc861d726
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72761
+X-GitHub-Login: Charg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyatmo/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pyatmo/default.nix b/pkgs/development/python-modules/pyatmo/default.nix
-index bd1caba1d27b..56467d1e4a5e 100644
---- a/pkgs/development/python-modules/pyatmo/default.nix
-+++ b/pkgs/development/python-modules/pyatmo/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, requests
- }:
- 
- buildPythonPackage rec {
-@@ -12,6 +13,8 @@ buildPythonPackage rec {
-     sha256 = "2c76740e5adbf8b14d8f41d4f84ce23c0e8e738b18b926dc60858c35bf2fa8f2";
-   };
- 
-+  propagatedBuildInputs = [ requests ];
-+
-   # Upstream provides no unit tests.
-   doCheck = false;
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72761
+base-commit: 22378e699682778075bcfb12cb6bf710261586f5
