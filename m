@@ -1,36 +1,37 @@
-From: "ijaketak" <ijaketak@users.noreply.github.com>
+From: "Keito Kajitani" <ijaketak@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] liberation-sans-narrow: fonttools requires python3
-Date: Mon, 04 Nov 2019 06:25:14 +0000
-Message-ID: <72763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] liberation-sans-narrow: fonttools requires python3
+Date: Mon, 04 Nov 2019 06:25:15 +0000
+Message-ID: <72763.patch.33e9247b0f99@nixpkgs.nixlore.dev>
+In-Reply-To: <72763@nixpkgs.nixlore.dev>
+References: <72763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72763/commits/33e9247b0f99c445d86c88701bac3a0bde0c2e99
 X-GitHub-Login: ijaketak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix #72164
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @leenaars
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72763
-base-commit: d690c20efd07b422c68529b8719454ee74f2f1df
+ pkgs/data/fonts/liberation-sans-narrow/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/fonts/liberation-sans-narrow/default.nix b/pkgs/data/fonts/liberation-sans-narrow/default.nix
+index 4a14e095cf05..51af6a20baea 100644
+--- a/pkgs/data/fonts/liberation-sans-narrow/default.nix
++++ b/pkgs/data/fonts/liberation-sans-narrow/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, fontforge, pythonPackages, python }:
++{ stdenv, fetchFromGitHub, fontforge, python3Packages, python3 }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "liberation-sans-narrow";
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+     sha256 = "1qw554jbdnqkg6pjjl4cqkgsalq3398kzvww2naw30vykcz752bm";
+   };
+ 
+-  buildInputs = [ fontforge pythonPackages.fonttools python ];
++  buildInputs = [ fontforge python3Packages.fonttools python3 ];
+ 
+   installPhase = ''
+     find . -name '*Narrow*.ttf' -exec install -m444 -Dt $out/share/fonts/truetype {} \;
