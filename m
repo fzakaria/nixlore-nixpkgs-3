@@ -1,22 +1,36 @@
-From: "sylv-io" <sylv-io@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networking: add fqdn to /etc/hosts
-Date: Mon, 04 Nov 2019 11:36:59 +0000
-Message-ID: <72077.c549316473@nixpkgs.nixlore.dev>
-In-Reply-To: <72077@nixpkgs.nixlore.dev>
-References: <72077@nixpkgs.nixlore.dev>
+Subject: Re: keybase fails to start
+Date: Mon, 04 Nov 2019 12:24:21 +0000
+Message-ID: <72324.c549330700@nixpkgs.nixlore.dev>
+In-Reply-To: <72324@nixpkgs.nixlore.dev>
+References: <72324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72077#issuecomment-549316473
-X-GitHub-Login: sylv-io
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72324#issuecomment-549330700
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> feel free to cherry-pick my strict hostName change: [fc7a9b8](https://github.com/NixOS/nixpkgs/commit/fc7a9b82e30f819f4d08c33995002df1710bb28f)
+That's strange - here I have this:
 
-Thx, I did cherry-pick this commit but I agree with @flokli.
-Maybe it should be a warning first, until everyone adapted to the strict hostname annotation.
+```sh
+$ systemctl --user status keybase
+● keybase.service - Keybase service
+   Loaded: loaded (/nix/store/0qc32vgnad8grmkh5z0b1mhla6wli3gv-unit-keybase.service/keybase.service; enabled; vendor preset: enabled)
+   Active: active (running) since Mon 2019-11-04 19:58:04 +08; 24min ago
+ Main PID: 1142 (keybase)
+    Tasks: 14
+   Memory: 178.6M
+      CPU: 6.416s
+   CGroup: /user.slice/user-1000.slice/user@1000.service/keybase.slice/keybase.service
+           └─1142 /nix/store/7hfqb3s2fi8xz3qhkdjmfnghdv0jw3h5-keybase-4.6.0-bin/bin/keybase service --auto-forked
+```
 
-e.g.: networking.hostName = foo.bar.org; ->
-`warning: networking.hostName as fqdn is deprecated and should be separated by host and domain name. Please use following entries instead:
-networking.hostName=foo; networking.domain=bar.org;`
+and then:
+```sh
+$ groups
+users wheel cdrom dialout libvirtd vboxusers wireshark
+```
+
+There must be some other groups that's messing with things. @domenkozar, what does ```groups``` show on your side?
