@@ -1,44 +1,39 @@
 From: "Kirill Elagin" <kirelagin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] systemd: Optionally remove systemd-analyze
-Date: Mon, 04 Nov 2019 22:31:01 +0000
-Message-ID: <72802.patch.094a66a174cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] systemd: Do optimised build
+Date: Mon, 04 Nov 2019 22:31:02 +0000
+Message-ID: <72802.patch.62593e70c3f1@nixpkgs.nixlore.dev>
 In-Reply-To: <72802@nixpkgs.nixlore.dev>
 References: <72802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72802/commits/094a66a174cdb594c21a786abe0b52dc2856d282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72802/commits/62593e70c3f1e01d368f0cd110551ccc6571af26
 X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* It is very fat and not needed for a minimalistic build.
 ---
- pkgs/os-specific/linux/systemd/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/os-specific/linux/systemd/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 38f2517fccc4..621f0daf5078 100644
+index 621f0daf5078..ea249052f497 100644
 --- a/pkgs/os-specific/linux/systemd/default.nix
 +++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -36,6 +36,9 @@
- , withEfi ? stdenv.hostPlatform.isEfi
- , withImportd ? true
+@@ -113,6 +113,8 @@ stdenv.mkDerivation {
+   #dontAddPrefix = true;
  
-+# systemd-analyze is quite fat, so it is useful to drop it for minimal build
-+, withAnalyze ? true
-+
- , bashInteractive
- , debugShell ? "${bashInteractive}/bin/bash"
+   mesonFlags = [
++    "-Db_ndebug=true"
++    "-Db_lto=true"
+     "-Db_pie=true"
  
-@@ -275,6 +278,10 @@ stdenv.mkDerivation {
-     # "kernel-install" shouldn't be used on NixOS.
-     find $out -name "*kernel-install*" -exec rm {} \;
+     "-Drootprefix=${placeholder "out"}"
+@@ -195,6 +197,7 @@ stdenv.mkDerivation {
  
-+  '' + lib.optionalString (!withAnalyze) ''
-+    rm "$out"/bin/systemd-analyze
-+  '' + ''
-+
-     # Keep only libudev and libsystemd in the lib output.
-     mkdir -p $out/lib
-     mv $lib/lib/libnss* $out/lib/
+   preConfigure = ''
+     mesonFlagsArray+=(-Dntp-servers="0.nixos.pool.ntp.org 1.nixos.pool.ntp.org 2.nixos.pool.ntp.org 3.nixos.pool.ntp.org")
++    export AR="gcc-ar"  # For LTO
+     export LC_ALL="en_US.UTF-8";
+     # FIXME: patch this in systemd properly (and send upstream).
+     # already fixed in f00929ad622c978f8ad83590a15a765b4beecac9: (u)mount
