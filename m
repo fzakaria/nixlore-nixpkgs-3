@@ -1,48 +1,29 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] file: add patch for CVE-2019-18218
-Date: Mon, 04 Nov 2019 21:02:10 +0000
-Message-ID: <72798.patch.be28735bfe1a@nixpkgs.nixlore.dev>
-In-Reply-To: <72798@nixpkgs.nixlore.dev>
-References: <72798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtwebengine: add patch for CVE-2019-13720
+Date: Mon, 04 Nov 2019 21:07:30 +0000
+Message-ID: <72794.rc342270267@nixpkgs.nixlore.dev>
+In-Reply-To: <72794@nixpkgs.nixlore.dev>
+References: <72794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72798/commits/be28735bfe1a9cb307355cd32c4d8603df756136
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72794#discussion_r342270267
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-upstream patch https://github.com/file/file/commit/46a8443f76cec4b41ec736eca396984c74664f84.patch
-doesn't apply directly, debian have a version which has been adapted for
-5.37.
+> diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+> @@ -101,6 +101,16 @@ EOF
+> 
+>      substituteInPlace src/3rdparty/chromium/sandbox/mac/BUILD.gn \
+>        --replace 'libs = [ "sandbox" ]' 'libs = [ "/usr/lib/libsandbox.1.dylib" ]'
+> +
+> +    # patch for CVE-2019-13720, can be removed when it is included in the next upstream release
+> +    # https://bugreports.qt.io/browse/QTBUG-1019226
+> +    cd src/3rdparty
+> +    patch -p1 < ${fetchpatch {
 
-(cherry picked from commit 99273fc55533db11748750f5337f0791e8233cee)
----
- pkgs/tools/misc/file/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+I think what you are looking here is the `extraPrefix` argument to fetchpatch:
+https://github.com/NixOS/nixpkgs/blob/cb8423d19ba6ab9aa06e5c9fcf0fbae61aa9a12b/pkgs/build-support/fetchpatch/default.nix#L12
 
-diff --git a/pkgs/tools/misc/file/default.nix b/pkgs/tools/misc/file/default.nix
-index ed31d01f09d5..33d9972e867c 100644
---- a/pkgs/tools/misc/file/default.nix
-+++ b/pkgs/tools/misc/file/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, file, zlib, libgnurx }:
-+{ stdenv, fetchurl, fetchpatch, file, zlib, libgnurx }:
- 
- stdenv.mkDerivation rec {
-   name = "file-${version}";
-@@ -12,6 +12,14 @@ stdenv.mkDerivation rec {
-     sha256 = "0ya330cdkvfi2d28h8gvhghj4gnhysmifmryysl0a97xq2884q7v";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2019-18218.patch";
-+      url = "https://sources.debian.org/data/main/f/file/1:5.37-6/debian/patches/cherry-pick.FILE5_37-67-g46a8443f.limit-the-number-of-elements-in-a-vector-found-by-oss-fuzz.patch";
-+      sha256 = "1i22y91yndc3n2p2ngczp1lwil8l05sp8ciicil74xrc5f91y6mj";
-+    })
-+  ];
-+
-   nativeBuildInputs = stdenv.lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) file;
-   buildInputs = [ zlib ]
-               ++ stdenv.lib.optional stdenv.hostPlatform.isWindows libgnurx;
+The patch might fail for Qt 5.9 or 5.11, so we shouldn't try to apply the same one in every Qt version.
