@@ -1,25 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GPG error: No pinentry
-Date: Mon, 04 Nov 2019 09:26:52 +0000
-Message-ID: <72597.c549274360@nixpkgs.nixlore.dev>
-In-Reply-To: <72597@nixpkgs.nixlore.dev>
-References: <72597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] sourcehut: update 3
+Date: Mon, 04 Nov 2019 09:32:58 +0000
+Message-ID: <72757.r310950357@nixpkgs.nixlore.dev>
+In-Reply-To: <72757@nixpkgs.nixlore.dev>
+References: <72757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72597#issuecomment-549274360
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72757#pullrequestreview-310950357
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The GNOME fix is in https://github.com/NixOS/nixpkgs/commit/1c74b29b05a55f1a66afb595fd5796cb52879aa3
+Approved.
 
-@andrewrk There is an entry in 20.03 release notes:
+`nix-review` passes on NixOS
+diff LGTM
 
-> GnuPG is now built without support for a graphical passphrase entry by default. Please enable the `gpg-agent` user service via the NixOS option `programs.gnupg.agent.enable`. Note that upstream recommends using `gpg-agent` and will spawn a `gpg-agent` on the first invocation of GnuPG anyway.
+```
+[31 built, 9 copied (399.8 MiB), 99.3 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/72757
+12 package were build:
+python27Packages.sqlalchemy-utils python37Packages.sqlalchemy-utils python38Packages.sqlalchemy-utils sourcehut.buildsrht sourcehut.dispatchsrht sourcehut.gitsrht sourcehut.hgsrht sourcehut.listssrht sourcehut.mansrht sourcehut.metasrht sourcehut.pastesrht sourcehut.todosrht
+```
 
-You will also need to make sure you are not setting `GNUPGHOME` environment variable, or override the socket path in the `gnupg-agent.socket` accordingly.
-
------
-
-Actually, @flokli, this will not work on non-NixOS distros. What do you think about adding dummy `${gnupg}/bin/pinentry` that would try to run `pinentry from path`, falling back to `/run/current-system/sw/bin/pinentry` and `/usr/bin/pinentry`?
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
