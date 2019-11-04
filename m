@@ -1,37 +1,45 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.MySQLDiff: init at 0.60
-Date: Mon, 04 Nov 2019 17:35:17 +0000
-Message-ID: <72790@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.MySQLDiff: init at 0.60
+Date: Mon, 04 Nov 2019 17:35:18 +0000
+Message-ID: <72790.patch.440ec6e8266c@nixpkgs.nixlore.dev>
+In-Reply-To: <72790@nixpkgs.nixlore.dev>
+References: <72790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72790/commits/440ec6e8266c71e52b8fdbb715d8c13d28cb1935
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds the MySQL::Diff Perl module and `mysqldiff` script
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @volth
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72790
-base-commit: 5842a29159bf2b8287993706f17b3c424b47be0c
+ pkgs/top-level/perl-packages.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index dcd72f0267a0..e03441f82dad 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -12766,6 +12766,22 @@ let
+     };
+   };
+ 
++  MySQLDiff = buildPerlPackage rec {
++    pname = "MySQL-Diff";
++    version = "0.60";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/E/ES/ESTRABD/MySQL-Diff-0.60.tar.gz";
++      sha256 = "5d7080a4bd5714ff9ef536aa774a7adb3c6f0e760215ca6c39d8a3545344f956";
++    };
++    propagatedBuildInputs = [ FileSlurp StringShellQuote pkgs.mysql-client ];
++    meta = {
++      homepage = "https://github.com/estrabd/mysqldiff";
++      description = "Generates a database upgrade instruction set";
++      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
++      maintainers = [ maintainers.sgo ];
++    };
++  };
++
+   namespaceautoclean = buildPerlPackage {
+     pname = "namespace-autoclean";
+     version = "0.29";
