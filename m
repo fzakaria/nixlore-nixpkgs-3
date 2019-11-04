@@ -1,27 +1,36 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtwebengine: add patch for CVE-2019-13720
-Date: Mon, 04 Nov 2019 20:55:31 +0000
-Message-ID: <72794.rc342265461@nixpkgs.nixlore.dev>
-In-Reply-To: <72794.patch.00ac18cdea8b@nixpkgs.nixlore.dev>
-References: <72794@nixpkgs.nixlore.dev> <72794.patch.00ac18cdea8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [r19.03] pythonPackages.koji: 1.13.0 -> 1.14.3 (security)
+Date: Mon, 04 Nov 2019 20:59:49 +0000
+Message-ID: <72797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72794#discussion_r342265461
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72797
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/5.12/default.nix b/pkgs/development/libraries/qt-5/5.12/default.nix
-> @@ -79,6 +79,15 @@ let
-> [...]
-> +      # patch for CVE-2019-13720, can be removed when it is included in the next upstream release
-> +      # https://bugreports.qt.io/browse/QTBUG-1019226
-> +      (fetchpatch {
-> +        chromium/third_party/blink/renderer/modules/webaudio/convolver_node.cc
-> +        name = "qtwebengine-CVE-2019-13720.patch";
-> +        url = "https://code.qt.io/cgit/qt/qtwebengine-chromium.git/patch/?id=d6e5fc10";
-> +        sha256 = "0fa4c9silihsawhnlaknbcg28rqp53dy79azsfy6qzgyic27m2b5";
-> +        postFetch = "sed 's;chromium/third_party/blink/renderer/modules/webaudio/convolver_node.cc;src/tird_party/&;' -i $out";
+##### Motivation for this change
+Backport of #72202. Requires marking `fedpkg` as broken, but it has been broken without this patch since Feb so I don't think it's the end of the world.
 
-Watch out: there is a typo in "tird_party"
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @Ekleog
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72797
+base-commit: 658eed76bbf836cdb72e554fee85233fed27f2a8
