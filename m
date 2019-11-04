@@ -1,36 +1,48 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/phpfpm: fix apply global phpOptions
-Date: Mon, 04 Nov 2019 08:08:24 +0000
-Message-ID: <72767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/phpfpm: fix apply global phpOptions
+Date: Mon, 04 Nov 2019 08:08:25 +0000
+Message-ID: <72767.patch.9a27aceddafe@nixpkgs.nixlore.dev>
+In-Reply-To: <72767@nixpkgs.nixlore.dev>
+References: <72767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72767/commits/9a27aceddafe10d82d6fd4ddf58c2d477a6fbbfb
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixed apply of parameter `config.services.phpfpm.phpOptions`
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72767
-base-commit: 91b01aef6653c2b410a46d4bc6871f2ba226a792
+ nixos/modules/services/web-servers/phpfpm/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/web-servers/phpfpm/default.nix b/nixos/modules/services/web-servers/phpfpm/default.nix
+index 4ab7e3f0c0a9..095de64dfb14 100644
+--- a/nixos/modules/services/web-servers/phpfpm/default.nix
++++ b/nixos/modules/services/web-servers/phpfpm/default.nix
+@@ -31,7 +31,7 @@ let
+     '';
+     passAsFile = [ "nixDefaults" "phpOptions" ];
+   } ''
+-    cat $phpPackage/etc/php.ini $nixDefaultsPath $phpOptionsPath > $out
++    cat ${poolOpts.phpPackage}/etc/php.ini $nixDefaultsPath $phpOptionsPath > $out
+   '';
+ 
+   poolOpts = { name, ... }:
+@@ -69,8 +69,6 @@ let
+ 
+         phpOptions = mkOption {
+           type = types.lines;
+-          default = cfg.phpOptions;
+-          defaultText = "config.services.phpfpm.phpOptions";
+           description = ''
+             "Options appended to the PHP configuration file <filename>php.ini</filename> used for this PHP-FPM pool."
+           '';
+@@ -137,6 +135,7 @@ let
+       config = {
+         socket = if poolOpts.listen == "" then "${runtimeDir}/${name}.sock" else poolOpts.listen;
+         group = mkDefault poolOpts.user;
++        phpOptions = mkBefore cfg.phpOptions;
+ 
+         settings = mapAttrs (name: mkDefault){
+           listen = poolOpts.socket;
