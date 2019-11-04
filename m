@@ -1,28 +1,15 @@
-From: "Azulinho" <Azulinho@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nfstrace: init at 0.4.3.2
-Date: Mon, 04 Nov 2019 09:53:27 +0000
-Message-ID: <72747.rc341967278@nixpkgs.nixlore.dev>
-In-Reply-To: <72747.rc341912046@nixpkgs.nixlore.dev>
-References: <72747@nixpkgs.nixlore.dev> <72747.rc341912046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-geiger: init at 0.7.3
+Date: Mon, 04 Nov 2019 09:53:58 +0000
+Message-ID: <72633.c549283239@nixpkgs.nixlore.dev>
+In-Reply-To: <72633@nixpkgs.nixlore.dev>
+References: <72633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72747#discussion_r341967278
-X-GitHub-Login: Azulinho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72633#issuecomment-549283239
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/nfstrace/default.nix b/pkgs/tools/networking/nfstrace/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "epam";
-> +    repo = "nfstrace";
-> +    rev = "${version}";
-> +    sha256 = "sha256:1djsyn7i3xp969rnmsdaf5vwjiik9wylxxrc5nm7by00i76c1vsg";
-> +  };
-> +
-> +  buildInputs = [ cmake libpcap ];
-
-thanks a lot for the quick review @dtzWill 
-fixed it in dacbc00686cd3821e8d7020e32156ed23d7afd86 and rebased it back into a single commit.
+ty for enabling the tests which work well with sandbox :)
