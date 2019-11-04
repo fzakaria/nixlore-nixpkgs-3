@@ -1,48 +1,35 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Postfix policyd-spf issuing traceback on incoming mail, mails being falsely rejected
-Date: Mon, 04 Nov 2019 19:14:56 +0000
-Message-ID: <72791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL2: Keep .a files on `dontDisableStatic`; don't move them to $dev; prune .la
+Date: Mon, 04 Nov 2019 19:22:12 +0000
+Message-ID: <72736.rc342225664@nixpkgs.nixlore.dev>
+In-Reply-To: <72736.rc342116114@nixpkgs.nixlore.dev>
+References: <72736@nixpkgs.nixlore.dev> <72736.rc342116114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72791
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72736#discussion_r342225664
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Some emails on my postfix mailserver are being rejected due to the policyd-spf service crashing when processing the incoming mail.
+> diff --git a/pkgs/development/libraries/SDL2/default.nix b/pkgs/development/libraries/SDL2/default.nix
+> @@ -75,9 +75,19 @@ stdenv.mkDerivation rec {
+> [...]
+> +  # because the `.la` files are not pruned if static libs exist
+> +  # (see https://github.com/NixOS/nixpkgs/commit/fd97db43bcb05e37f6bb77f363f1e1e239d9de53)
+> +  # and they also don't carry the necessary `-L` paths of their
+> +  # X11 dependencies.
+> +  # For static linking, it is better to rely on `pkg-config` `.pc`
+> +  # files.
+>    postInstall = ''
+> -    moveToOutput lib/libSDL2main.a "$dev"
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Set up a mail server with https://gitlab.com/simple-nixos-mailserver/nixos-mailserver
-2. Receive mail from vultr.com
+You are right.
 
-**Expected behavior**
-The mail should be accepted. I would not expect to see a python traceback in my logs.
+It seems SDL2 does not quite respect `--disable-static`; it still generates `libSDL2main.a` and `libSDL2_test.a`.
 
-**Screenshots**
-https://termbin.com/ylzy
+I've force-pushed an `else` branch that deletes them.
 
-**Additional context**
-I think this bug reported on the debian mailing list is related:
-https://www.mail-archive.com/debian-bugs-dist@lists.debian.org/msg1701553.html
+It also generates `libSDL2main.la` and `libSDL2_test.la` which are prett useless given that the `.a` files they mention are nonexistent. Should I delete them, or do we not care?
 
-**Metadata**
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.3.5, NixOS, 20.03pre200231.7827d3f4497 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.1`
- - channels(root): `"nixos-20.03pre200231.7827d3f4497"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: postfix
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/72791
+Also, with what comand can I rebuild everything that depends on SDL2, so that I can check if anything used the `libSDL2main.a` that before was in the `$dev` output?
