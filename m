@@ -1,35 +1,40 @@
-From: "Charg" <Charg@users.noreply.github.com>
+From: "chris" <grkcharge@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aws-okta: 0.20.1 -> 0.26.3
-Date: Mon, 04 Nov 2019 04:58:54 +0000
-Message-ID: <72761@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aws-okta: 0.20.1 -> 0.26.3
+Date: Mon, 04 Nov 2019 04:58:55 +0000
+Message-ID: <72761.patch.e6ccc08e248a@nixpkgs.nixlore.dev>
+In-Reply-To: <72761@nixpkgs.nixlore.dev>
+References: <72761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72761/commits/e6ccc08e248a0763bf6d08e63bb4faeb035a3092
 X-GitHub-Login: Charg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72761
-base-commit: 22378e699682778075bcfb12cb6bf710261586f5
+ pkgs/tools/security/aws-okta/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/aws-okta/default.nix b/pkgs/tools/security/aws-okta/default.nix
+index 9067e6a4dbf8..1b98f58e619e 100644
+--- a/pkgs/tools/security/aws-okta/default.nix
++++ b/pkgs/tools/security/aws-okta/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   pname = "aws-okta";
+-  version = "0.20.1";
++  version = "0.26.3";
+ 
+   goPackagePath = "github.com/segmentio/aws-okta";
+ 
+@@ -10,7 +10,7 @@ buildGoPackage rec {
+     owner = "segmentio";
+     repo = "aws-okta";
+     rev = "v${version}";
+-    sha256 = "084lb9rp04vbpzmvsb2l92a4gp7c8g28x4xsagzwkqqpwi3fd15d";
++    sha256 = "0n6xm3yv0lxfapchzfrqi05hk918n4lh1hcp7gq7hybam93rld96";
+   };
+ 
+   goDeps = ./deps.nix;
