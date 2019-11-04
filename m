@@ -1,15 +1,25 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Fix QGIS in release-19.09
-Date: Mon, 04 Nov 2019 10:29:55 +0000
-Message-ID: <72249.c549295156@nixpkgs.nixlore.dev>
-In-Reply-To: <72249@nixpkgs.nixlore.dev>
-References: <72249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/check-meta: getEnv if the attribute is unset
+Date: Mon, 04 Nov 2019 10:32:11 +0000
+Message-ID: <72376.rc341983565@nixpkgs.nixlore.dev>
+In-Reply-To: <72376.rc341883853@nixpkgs.nixlore.dev>
+References: <72376@nixpkgs.nixlore.dev> <72376.rc341883853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72249#issuecomment-549295156
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72376#discussion_r341983565
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm assuming there's no outstanding objections, I re-did the nix-review and everything still passes as it did a week ago.
+> diff --git a/pkgs/top-level/impure.nix b/pkgs/top-level/impure.nix
+> @@ -82,7 +90,10 @@ in
+>  assert args ? localSystem -> !(args ? system || args ? platform);
+>  
+>  import ./. (builtins.removeAttrs args [ "system" "platform" ] // {
+> -  inherit config overlays crossSystem crossOverlays;
+> +  inherit overlays crossSystem crossOverlays;
+> +
+> +  config = defaultConfig // config;
+
+thanks for debugging this and sorry about the breakage!
