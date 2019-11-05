@@ -1,28 +1,36 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simplenote: 1.8.0 -> 1.9.1
-Date: Tue, 05 Nov 2019 09:59:32 +0000
-Message-ID: <72669.r311617404@nixpkgs.nixlore.dev>
-In-Reply-To: <72669@nixpkgs.nixlore.dev>
-References: <72669@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [staging] python3Packages.pytest: 5.2.2 -> 5.3.0, python3Packages.hypothesis: 4.41.0 -> 4.45.1
+Date: Tue, 05 Nov 2019 10:01:22 +0000
+Message-ID: <72825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72669#pullrequestreview-311617404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72825
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+noticed they were out of date
 
-`nix-review` passes on NixOS
-diff LGTM
-gui launches fine
+###### Things done
 
-```
-[3 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/72669
-1 package were build:
-simplenote
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72825
+base-commit: 68f06e44382bd925dd23bed99b82738db255b30f
