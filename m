@@ -1,27 +1,43 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Port gnome3 like tests to python and udisks2
-Date: Tue, 05 Nov 2019 23:21:12 +0000
-Message-ID: <72860.rc342848393@nixpkgs.nixlore.dev>
-In-Reply-To: <72860.patch.7d331eae2e7e@nixpkgs.nixlore.dev>
-References: <72860@nixpkgs.nixlore.dev> <72860.patch.7d331eae2e7e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cuda: make cudatoolkit & cudnn packages overrideable
+Date: Tue, 05 Nov 2019 23:21:52 +0000
+Message-ID: <72826.c550068525@nixpkgs.nixlore.dev>
+In-Reply-To: <72826@nixpkgs.nixlore.dev>
+References: <72826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72860#discussion_r342848393
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72826#issuecomment-550068525
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/packagekit.nix b/nixos/tests/packagekit.nix
-> @@ -13,12 +13,12 @@ import ./make-test.nix ({ pkgs, ... }: {
-> [...]
->  
->      # send a dbus message to activate the service
-> -    $machine->succeed("dbus-send --system --type=method_call --print-reply --dest=org.freedesktop.PackageKit /org/freedesktop/PackageKit org.freedesktop.DBus.Introspectable.Introspect");
-> +    machine.succeed("dbus-send --system --type=method_call --print-reply --dest=org.freedesktop.PackageKit /org/freedesktop/PackageKit org.freedesktop.DBus.Introspectable.Introspect")
->  
->      # so now it should be running
-> -    $machine->succeed("systemctl is-active packagekit.service");
-> +    machine.succeed("systemctl is-active packagekit.service")
+> I'm interested in how you would now override stuff. Maybe a short example in the commit message?
 
-Same for systemd
+What I've done in a local repo today was:
+
+```nix
+{
+  nixpkgs.overlays = [
+    (self: super: { inherit (super.callPackage (super.path + "/pkgs/…/cudatoolkit") {
+        addOpenGLRunpath = …;
+     }) cudatoolkit_10; })
+  ];
+}
+```
+
+The probably ugliest part about this is that `super.path` has to be used and I've to re-import the package definition. Ideally each of the derivations would allow overriding.
+
+Instead of the above `super.path` hack you can now do:
+
+```nix
+{
+  nixpkgs.overlays = [
+    (self: super: { inherit (super.cudatoolkitPackages.override {
+        addOpenGLRunpath = …;
+     }) cudatoolkit_10; })
+  ];
+}
+```
+
+Ideally we would be able to override each package. That is something I will work on in the next days once the more pressuring work has been done.
