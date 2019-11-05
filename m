@@ -1,32 +1,22 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Port tests to Python
-Date: Tue, 05 Nov 2019 08:05:42 +0000
-Message-ID: <72810.rc342423074@nixpkgs.nixlore.dev>
-In-Reply-To: <72810.patch.daa97862b58c@nixpkgs.nixlore.dev>
-References: <72810@nixpkgs.nixlore.dev> <72810.patch.daa97862b58c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] More flexible systemd expression for minimal builds
+Date: Tue, 05 Nov 2019 09:00:18 +0000
+Message-ID: <72802.c549727662@nixpkgs.nixlore.dev>
+In-Reply-To: <72802@nixpkgs.nixlore.dev>
+References: <72802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72810#discussion_r342423074
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72802#issuecomment-549727662
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/tor.nix b/nixos/tests/tor.nix
-> @@ -21,8 +21,11 @@ rec {
-> [...]
->  
->    testScript = ''
-> -    $client->waitForUnit("tor.service");
-> -    $client->waitForOpenPort(9051);
-> -    $client->succeed("echo GETINFO version | nc 127.0.0.1 9051") =~ /514 Authentication required./ or die;
-> +    client.wait_for_unit("tor.service")
-> +    client.wait_for_open_port(9051)
-> +    if not "514 Authentication required." in client.succeed(
+> Can you elaborate how the intended use case for initramfs systemd is? Would the daemon remain after switching to stage2 or is it just to have the systemd tooling around in stage1?
 
-Can't we use assert here?
-```py
-assert "514 Authentication required." in client.succeed("echo GETINFO version | nc 127.0.0.1 9051")
-```
+systemd-based initramfs usually uses `systemctl switch-root` to switch to the non-minimal systemd daemon inside stage-2.  It will then replace pid-1 with the new systemd system manager.
 
-and it should raise an `AssertionError`?
+https://www.freedesktop.org/wiki/Software/systemd/InitrdInterface/
+
+this manpage explains what a systemd-based initrd should look like:
+https://www.freedesktop.org/software/systemd/man/bootup.html#Bootup%20in%20the%20Initial%20RAM%20Disk%20(initrd)
