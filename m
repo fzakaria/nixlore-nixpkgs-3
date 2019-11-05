@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Port gnome3 like tests to python and udisks2
-Date: Tue, 05 Nov 2019 23:21:05 +0000
-Message-ID: <72860.rc342848365@nixpkgs.nixlore.dev>
+Date: Tue, 05 Nov 2019 23:21:12 +0000
+Message-ID: <72860.rc342848393@nixpkgs.nixlore.dev>
 In-Reply-To: <72860.patch.7d331eae2e7e@nixpkgs.nixlore.dev>
 References: <72860@nixpkgs.nixlore.dev> <72860.patch.7d331eae2e7e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72860#discussion_r342848365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72860#discussion_r342848393
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -13,12 +13,12 @@ import ./make-test.nix ({ pkgs, ... }: {
 > [...]
 >  
->    testScript = ''
-> -    startAll;
-> +    start_all()
->  
 >      # send a dbus message to activate the service
 > -    $machine->succeed("dbus-send --system --type=method_call --print-reply --dest=org.freedesktop.PackageKit /org/freedesktop/PackageKit org.freedesktop.DBus.Introspectable.Introspect");
 > +    machine.succeed("dbus-send --system --type=method_call --print-reply --dest=org.freedesktop.PackageKit /org/freedesktop/PackageKit org.freedesktop.DBus.Introspectable.Introspect")
+>  
+>      # so now it should be running
+> -    $machine->succeed("systemctl is-active packagekit.service");
+> +    machine.succeed("systemctl is-active packagekit.service")
 
-Was the dbus API added or will it come later?
+Same for systemd
