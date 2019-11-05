@@ -1,19 +1,15 @@
-From: "nkpart" <nkpart@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.glmnet: Add missing dependency
-Date: Tue, 05 Nov 2019 07:12:32 +0000
-Message-ID: <72389.c549693377@nixpkgs.nixlore.dev>
-In-Reply-To: <72389@nixpkgs.nixlore.dev>
-References: <72389@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.checkseum:_0.0.3_=E2=86=92_0.1.1?=
+Date: Tue, 05 Nov 2019 07:13:10 +0000
+Message-ID: <72216.merged.1572937990@nixpkgs.nixlore.dev>
+In-Reply-To: <72216@nixpkgs.nixlore.dev>
+References: <72216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72389#issuecomment-549693377
-X-GitHub-Login: nkpart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72216
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've done a bit more playing with the rPackages on Darwin, and I've realised this fix is only necessary on that platform. `rPackages.glmnet` works fine on linux using Nixpkgs master.
-
-I can't see any "prior art" which adds iconv for Darwin only, so not sure if that's the right thing to do.
-
-This kind of fix is also needed for `rPackages.lars` as well, and so there might be a bunch more.
+Merged into master as 8632698b067243c2693c0d050c0a58c8227f907f.
