@@ -1,23 +1,53 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] cc-wrapper, bintools-wrapper: Remove now unneeded `set {+,-}u`
-Date: Tue, 05 Nov 2019 19:22:33 +0000
-Message-ID: <72812.rc342751505@nixpkgs.nixlore.dev>
-In-Reply-To: <72812.rc342627888@nixpkgs.nixlore.dev>
-References: <72812@nixpkgs.nixlore.dev> <72812.rc342627888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/phpfpm: fix apply global phpOptions
+Date: Tue, 05 Nov 2019 19:46:57 +0000
+Message-ID: <72767.r311997047@nixpkgs.nixlore.dev>
+In-Reply-To: <72767@nixpkgs.nixlore.dev>
+References: <72767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72812#discussion_r342751505
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72767#pullrequestreview-311997047
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/cmake/setup-hook.sh b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
-> @@ -143,7 +143,7 @@ makeCmakeFindLibs(){
->            export CMAKE_LIBRARY_PATH="$CMAKE_LIBRARY_PATH${CMAKE_LIBRARY_PATH:+:}${flag:2}"
->            ;;
->          -F*)
-> -          export CMAKE_FRAMEWORK_PATH="$CMAKE_FRAMEWORK_PATH${CMAKE_FRAMEWORK_PATH:+:}${flag:2}"
-> +          export CMAKE_FRAMEWORK_PATH="${CMAKE_FRAMEWORK_PATH-}${CMAKE_FRAMEWORK_PATH:+:}${flag:2}"
+Changes requested.
 
-Oops! Good catch
+@Izorkin please try this instead:
+```
+~/nixpkgs> git diff
+diff --git a/nixos/modules/services/web-servers/phpfpm/default.nix b/nixos/modules/services/web-servers/phpfpm/default.nix
+index 4ab7e3f0c0a..f33a740abeb 100644
+--- a/nixos/modules/services/web-servers/phpfpm/default.nix
++++ b/nixos/modules/services/web-servers/phpfpm/default.nix
+@@ -69,8 +69,6 @@ let
+ 
+         phpOptions = mkOption {
+           type = types.lines;
+-          default = cfg.phpOptions;
+-          defaultText = "config.services.phpfpm.phpOptions";
+           description = ''
+             "Options appended to the PHP configuration file <filename>php.ini</filename> used for this PHP-FPM pool."
+           '';
+@@ -137,6 +135,7 @@ let
+       config = {
+         socket = if poolOpts.listen == "" then "${runtimeDir}/${name}.sock" else poolOpts.listen;
+         group = mkDefault poolOpts.user;
++        phpOptions = mkBefore cfg.phpOptions;
+ 
+         settings = mapAttrs (name: mkDefault){
+           listen = poolOpts.socket;
+```
+This would allow you to customize much further, more flexibility.
+```
+services.phpfpm.phpOptions = ''
+  ; changes to apply to every php.ini file
+'';
+services.phpfpm.pools.pool1.phpOptions = ''
+  ; changes which will be appended onto services.phpfpm.phpOptions for this pool
+'';
+services.phpfpm.pools.pool2.phpOptions = mkForce ''
+  ; changes which will overwrite services.phpfpm.phpOptions for this pool
+'';
+```
