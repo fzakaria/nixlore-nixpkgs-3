@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drawpile: 2.1.12 -> 2.1.13
-Date: Tue, 05 Nov 2019 19:56:21 +0000
-Message-ID: <72854.merged.1572983781@nixpkgs.nixlore.dev>
-In-Reply-To: <72854@nixpkgs.nixlore.dev>
-References: <72854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] More flexible systemd expression for minimal builds
+Date: Tue, 05 Nov 2019 20:15:17 +0000
+Message-ID: <72802.c550000357@nixpkgs.nixlore.dev>
+In-Reply-To: <72802@nixpkgs.nixlore.dev>
+References: <72802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72854
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72802#issuecomment-550000357
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91b01aef6653c2b410a46d4bc6871f2ba226a792.
+Alrighty, there is a conflict with #70352, should not be too hard to resolve, but I’ll need some time to make sure the minimal closure is not affected.
