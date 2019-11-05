@@ -1,15 +1,15 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clj-kondo: 2019.07.31-alpha -> 2019.08.21-alpha
-Date: Mon, 04 Nov 2019 17:48:10 +0000
-Message-ID: <68538.closed.1572889690@nixpkgs.nixlore.dev>
-In-Reply-To: <68538@nixpkgs.nixlore.dev>
-References: <68538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/moinmoin: init module
+Date: Tue, 05 Nov 2019 23:32:10 +0000
+Message-ID: <68327.c550071416@nixpkgs.nixlore.dev>
+In-Reply-To: <68327@nixpkgs.nixlore.dev>
+References: <68327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68538
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68327#issuecomment-550071416
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thx for the review everyone!
