@@ -1,37 +1,40 @@
-From: "fooker" <fooker@users.noreply.github.com>
+From: "Dustin Frisch" <fooker@lab.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/networkd: add `Name` as valid option to `Link`
-Date: Tue, 05 Nov 2019 22:39:12 +0000
-Message-ID: <72863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/networkd: add `Name` as valid option to `Link`
+Date: Tue, 05 Nov 2019 22:39:13 +0000
+Message-ID: <72863.patch.c1bba01e17bd@nixpkgs.nixlore.dev>
+In-Reply-To: <72863@nixpkgs.nixlore.dev>
+References: <72863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72863/commits/c1bba01e17bd641976d4bc9005a8c3942b390fa4
 X-GitHub-Login: fooker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This has been there since v209 [1]
+
 ```
 The interface name to use. This option has lower precedence than NamePolicy=, so for this setting to take effect, NamePolicy= must either be unset, empty, disabled, or all policies configured there must fail. Also see the example below with "Name=dmz0".
 
 Note that specifying a name that the kernel might use for another interface (for example "eth0") is dangerous because the name assignment done by udev will race with the assignment done by the kernel, and only one interface may use the name. Depending on the order of operations, either udev or the kernel will win, making the naming unpredictable. It is best to use some different prefix, for example "internal0"/"external0" or "lan0"/"lan1"/"lan3".
 ```
+
 [1] https://github.com/systemd/systemd/commit/43b3a5ef61859f06cdbaf26765cab8e1adac4296
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72863
-base-commit: c5aabb0d603e2c1ea05f5a93b3be82437f5ebf31
+ nixos/modules/system/boot/networkd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+index 85a106527fe0..c091d8630349 100644
+--- a/nixos/modules/system/boot/networkd.nix
++++ b/nixos/modules/system/boot/networkd.nix
+@@ -10,7 +10,7 @@ let
+ 
+   checkLink = checkUnitConfig "Link" [
+     (assertOnlyFields [
+-      "Description" "Alias" "MACAddressPolicy" "MACAddress" "NamePolicy" "OriginalName"
++      "Description" "Alias" "MACAddressPolicy" "MACAddress" "NamePolicy" "Name" "OriginalName"
+       "MTUBytes" "BitsPerSecond" "Duplex" "AutoNegotiation" "WakeOnLan" "Port"
+       "TCPSegmentationOffload" "TCP6SegmentationOffload" "GenericSegmentationOffload"
+       "GenericReceiveOffload" "LargeReceiveOffload" "RxChannels" "TxChannels"
