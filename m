@@ -1,31 +1,39 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/18] i-score: CMAKE_PREFIX_PATH can be undefined
-Date: Tue, 05 Nov 2019 03:08:45 +0000
-Message-ID: <72812.patch.2c1d9d8bc122@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/18] glib: Fix setup hook
+Date: Tue, 05 Nov 2019 03:08:46 +0000
+Message-ID: <72812.patch.770a4c7946a1@nixpkgs.nixlore.dev>
 In-Reply-To: <72812@nixpkgs.nixlore.dev>
 References: <72812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72812/commits/2c1d9d8bc1222abe8e597277eb1c3f1af2ac4423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72812/commits/770a4c7946a1c55bf6295a34a42e1c4b657d1088
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It was not robust against multiple matching directories, as the called
+function takes exactly 3 arguments.
 ---
- pkgs/applications/audio/i-score/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/glib/setup-hook.sh | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/audio/i-score/default.nix b/pkgs/applications/audio/i-score/default.nix
-index 2cc39e649434..f3928499413c 100644
---- a/pkgs/applications/audio/i-score/default.nix
-+++ b/pkgs/applications/audio/i-score/default.nix
-@@ -70,7 +70,7 @@ stdenv.mkDerivation rec {
-   ];
+diff --git a/pkgs/development/libraries/glib/setup-hook.sh b/pkgs/development/libraries/glib/setup-hook.sh
+index a1cb1f40c58a..20714ea7ab87 100644
+--- a/pkgs/development/libraries/glib/setup-hook.sh
++++ b/pkgs/development/libraries/glib/setup-hook.sh
+@@ -1,9 +1,11 @@
  
-   preConfigure = ''
--    export CMAKE_PREFIX_PATH="$CMAKE_PREFIX_PATH:$(echo "${jamomacore}/jamoma/share/cmake/Jamoma")"
-+    export CMAKE_PREFIX_PATH="''${CMAKE_PREFIX_PATH-}:$(echo "${jamomacore}/jamoma/share/cmake/Jamoma")"
-   '';
+ make_glib_find_gsettings_schemas() {
+     # For packages that need gschemas of other packages (e.g. empathy)
+-    if [ -d "$1"/share/gsettings-schemas/*/glib-2.0/schemas ]; then
+-        addToSearchPath GSETTINGS_SCHEMAS_PATH "$1/share/gsettings-schemas/"*
+-    fi
++    for maybe_dir in "$1"/share/gsettings-schemas/*/glib-2.0; do
++        if [[ -d "$maybe_dir/schemas" ]]; then
++            addToSearchPath GSETTINGS_SCHEMAS_PATH "$maybe_dir"
++        fi
++    done
+ }
+ addEnvHooks "$hostOffset" make_glib_find_gsettings_schemas
  
-   postInstall = ''rm $out/bin/i-score.sh'';
