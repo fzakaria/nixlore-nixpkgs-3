@@ -1,48 +1,37 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] arrow-cpp: 0.15.0 -> 0.15.1
-Date: Tue, 05 Nov 2019 17:21:55 +0000
-Message-ID: <72845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] arrow-cpp: 0.15.0 -> 0.15.1
+Date: Tue, 05 Nov 2019 17:21:56 +0000
+Message-ID: <72845.patch.f56b7dbd6acb@nixpkgs.nixlore.dev>
+In-Reply-To: <72845@nixpkgs.nixlore.dev>
+References: <72845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72845/commits/f56b7dbd6acb137022c028d969c976f9dce42928
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed @r-ryantm couldn't update it
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
-failures are broken on master
-```
-[4 built (2 failed), 48 copied (101.5 MiB), 48.1 MiB DL]
-error: build of '/nix/store/mc1ir421415ssw0mvsx31nk9mgc7y3vq-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/72845
-2 package failed to build:
-python37Packages.google_cloud_bigquery python37Packages.ibis-framework
-
-5 package were build:
-arrow-cpp python37Packages.awkward python37Packages.pyarrow python37Packages.uproot python37Packages.uproot-methods
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72845
-base-commit: 1eafac2ac66ce63ffc8e29a6b1e846c168ceb39f
+ pkgs/development/libraries/arrow-cpp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
+index aaf228e73a68..e277617c0ff8 100644
+--- a/pkgs/development/libraries/arrow-cpp/default.nix
++++ b/pkgs/development/libraries/arrow-cpp/default.nix
+@@ -12,12 +12,12 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "arrow-cpp";
+-  version = "0.15.0";
++  version = "0.15.1";
+ 
+   src = fetchurl {
+     url =
+       "mirror://apache/arrow/arrow-${version}/apache-arrow-${version}.tar.gz";
+-    sha256 = "0n7xrn5490r2snjl45pm2a4pr2x8a29sh8mpyi4nj5pr9f62s1yi";
++    sha256 = "1jbghpppabsix2rkxbnh41inj9lcxfz4q94p96xzxshh4g3mhb4s";
+   };
+ 
+   sourceRoot = "apache-arrow-${version}/cpp";
