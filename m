@@ -1,15 +1,33 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnu-efi: Use their crosscompilation support correctly
-Date: Tue, 05 Nov 2019 05:25:32 +0000
-Message-ID: <72694.c549667966@nixpkgs.nixlore.dev>
-In-Reply-To: <72694@nixpkgs.nixlore.dev>
-References: <72694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nvchecker: 1.4.4 -> 1.5
+Date: Tue, 05 Nov 2019 05:29:04 +0000
+Message-ID: <72811.r311507700@nixpkgs.nixlore.dev>
+In-Reply-To: <72811@nixpkgs.nixlore.dev>
+References: <72811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72694#issuecomment-549667966
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72811#pullrequestreview-311507700
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dropping `ARCH=arm` broke the native build on armv6l. The build system is buggy and incorrectly sets `ARCH=armv6l` is it is not manually specified, breaking the build. The bug is easy to fix, so I submitted a patch upstream: https://sourceforge.net/p/gnu-efi/patches/71/
+Approved.
+
+`nix-review` passes on NixOS
+diff LGTM
+executable seems to work
+
+```
+[2 built (1 failed), 27 copied (27.1 MiB), 5.3 MiB DL]
+error: build of '/nix/store/s9fw8sp3a3ch9665smyd9vrf9d5pm1ha-env.drv' failed
+https://github.com/NixOS/nixpkgs/pull/72811
+1 package failed to build:
+python38Packages.nvchecker
+
+1 package were build:
+python37Packages.nvchecker
+```
+python38 package fails due to pycurl failure
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
