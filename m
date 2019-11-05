@@ -1,17 +1,27 @@
-From: "silverhook" <silverhook@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skrooge: Fix build
-Date: Tue, 05 Nov 2019 13:06:26 +0000
-Message-ID: <71303.c549814669@nixpkgs.nixlore.dev>
-In-Reply-To: <71303@nixpkgs.nixlore.dev>
-References: <71303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/containers: custom network namespaces
+Date: Tue, 05 Nov 2019 19:48:58 +0000
+Message-ID: <71328.rc342764699@nixpkgs.nixlore.dev>
+In-Reply-To: <71328.patch.b6d0a66bb15f@nixpkgs.nixlore.dev>
+References: <71328@nixpkgs.nixlore.dev> <71328.patch.b6d0a66bb15f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71303#issuecomment-549814669
-X-GitHub-Login: silverhook
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71328#discussion_r342764699
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse, on a normal day, I’d love to take that opportunity and learn.
+> diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
+> @@ -89,6 +89,10 @@ let
+>          extraFlags+=" --private-network"
+>        fi
+>  
+> +      if [ -n "$NETWORK_NAMESPACE" ]; then
+> +        extraFlags+=" --network-namespace-path /run/netns/$NETWORK_NAMESPACE"
 
-But I’m currently over my head in other work, so I feel it would be irresponsible of me to commit to something I haven’t done before.
+```suggestion
+        extraFlags+=" --network-namespace-path=/run/netns/$NETWORK_NAMESPACE"
+```
+
+For consistency with other usages below.
