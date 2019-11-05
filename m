@@ -1,18 +1,36 @@
-From: "ThomasMader" <ThomasMader@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DMD (DRuntime & Phobos) as lib
-Date: Tue, 05 Nov 2019 07:33:33 +0000
-Message-ID: <72604.c549699090@nixpkgs.nixlore.dev>
-In-Reply-To: <72604@nixpkgs.nixlore.dev>
-References: <72604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] podman: v1.6.2 -> v1.6.3
+Date: Tue, 05 Nov 2019 07:41:09 +0000
+Message-ID: <72821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72604#issuecomment-549699090
-X-GitHub-Login: ThomasMader
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72821
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JonathanILevi Can you please create a minimal example to reproduce the problem?
+##### Motivation for this change
+Update podman to the latest release
 
-It's true that dynamic linking probably doesn't make much sense in NixOS for package building.
-You seem to only want to build your project for development reasons it seems and you are talking about dynamic linking right?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @vdemeester
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72821
+base-commit: a77d200dd364e31cbde6a2b9aaf1a3594d7589b9
