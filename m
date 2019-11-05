@@ -1,19 +1,21 @@
-From: "endocrimes" <endocrimes@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Vault: fix config when file backend is used
-Date: Tue, 05 Nov 2019 13:07:25 +0000
-Message-ID: <72787.r311718396@nixpkgs.nixlore.dev>
-In-Reply-To: <72787@nixpkgs.nixlore.dev>
-References: <72787@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [backport] ghcjs fixes
+Date: Tue, 05 Nov 2019 13:10:39 +0000
+Message-ID: <72830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72787#pullrequestreview-311718396
-X-GitHub-Login: endocrimes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72830
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-LGTM 👍
+These commits are already in `master`, but we need them in 19.09.
 
-Reviewed-by: endocrimes <endocrimes@users.noreply.github.com>
+cc: @TravisWhitaker @peti
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72830
+base-commit: 5e0ad55c2710f646bf3bc22fb7dc26f5d8209cec
