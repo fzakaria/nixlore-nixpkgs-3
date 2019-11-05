@@ -1,36 +1,48 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ansible_2_8: 2.8.6 -> 2.8.7
-Date: Tue, 05 Nov 2019 17:21:26 +0000
-Message-ID: <72844.patch.805582477c57@nixpkgs.nixlore.dev>
-In-Reply-To: <72844@nixpkgs.nixlore.dev>
-References: <72844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arrow-cpp: 0.15.0 -> 0.15.1
+Date: Tue, 05 Nov 2019 17:21:55 +0000
+Message-ID: <72845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72844/commits/805582477c57b3e76e719c366e676a148beda26e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72845
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/ansible/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+noticed @r-ryantm couldn't update it
 
-diff --git a/pkgs/tools/admin/ansible/default.nix b/pkgs/tools/admin/ansible/default.nix
-index 191f73ce58ca..7dde0e4764c6 100644
---- a/pkgs/tools/admin/ansible/default.nix
-+++ b/pkgs/tools/admin/ansible/default.nix
-@@ -7,11 +7,11 @@ rec {
- 
-   ansible_2_8 = with python3Packages; toPythonApplication (python3Packages.ansible.overrideAttrs(old: rec {
-     pname = "ansible";
--    version = "2.8.6";
-+    version = "2.8.7";
- 
-     src = fetchurl {
-       url = "https://releases.ansible.com/ansible/${pname}-${version}.tar.gz";
--      sha256 = "0mg3pj9bs9xg3sks2mbdyba9x191d88vavkbr3l264fnr4kkn81i";
-+      sha256 = "0iy90kqxs52nspfkhj1y7z4zf017jfm5qhdb01d8d4jd5g53k0l2";
-     };
-   }));
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+failures are broken on master
+```
+[4 built (2 failed), 48 copied (101.5 MiB), 48.1 MiB DL]
+error: build of '/nix/store/mc1ir421415ssw0mvsx31nk9mgc7y3vq-env.drv' failed
+https://github.com/NixOS/nixpkgs/pull/72845
+2 package failed to build:
+python37Packages.google_cloud_bigquery python37Packages.ibis-framework
+
+5 package were build:
+arrow-cpp python37Packages.awkward python37Packages.pyarrow python37Packages.uproot python37Packages.uproot-methods
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72845
+base-commit: 1eafac2ac66ce63ffc8e29a6b1e846c168ceb39f
