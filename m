@@ -1,24 +1,32 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] synthv1: 0.9.10 -> 0.9.11
-Date: Tue, 05 Nov 2019 09:39:51 +0000
-Message-ID: <72691.r311604480@nixpkgs.nixlore.dev>
-In-Reply-To: <72691@nixpkgs.nixlore.dev>
-References: <72691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.schema: Fix
+Date: Tue, 05 Nov 2019 09:42:29 +0000
+Message-ID: <72690.r311606189@nixpkgs.nixlore.dev>
+In-Reply-To: <72690@nixpkgs.nixlore.dev>
+References: <72690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72691#pullrequestreview-311604480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72690#pullrequestreview-311606189
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-could use some qt love
+Approved.
+
+`nix-review` passes on NixOS
+diff LGTM
+fixes broken build
 
 ```
-[nix-shell:/home/jon/.cache/nix-review/pr-72691]$ ./results/synthv1/bin/synthv1_jack --help
-qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
-This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+[7 built (1 failed), 15 copied (12.7 MiB), 6.1 MiB DL]
+error: build of '/nix/store/439xqsc9by2i95wkaqwyi12p23mnybir-env.drv' failed
+https://github.com/NixOS/nixpkgs/pull/72690
+1 package failed to build:
+dvc-with-remotes
 
-Aborted (core dumped)
+7 package were build:
+dvc python27Packages.internetarchive python27Packages.schema python37Packages.internetarchive python37Packages.schema python38Packages.internetarchive python38Packages.schema
 ```
-@worldofpeace
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
