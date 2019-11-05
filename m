@@ -1,15 +1,19 @@
-From: "marijanp" <marijanp@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Port tests to Python
-Date: Tue, 05 Nov 2019 15:01:55 +0000
-Message-ID: <72833.c549861380@nixpkgs.nixlore.dev>
-In-Reply-To: <72833@nixpkgs.nixlore.dev>
-References: <72833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zmalllinugz: init at 5.3.8 (linux kernel version)
+Date: Tue, 05 Nov 2019 15:03:34 +0000
+Message-ID: <72714.r311797460@nixpkgs.nixlore.dev>
+In-Reply-To: <72714@nixpkgs.nixlore.dev>
+References: <72714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72833#issuecomment-549861380
-X-GitHub-Login: marijanp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72714#pullrequestreview-311797460
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR can be marked as a WIP as I will continue port more of the tasks listed in https://github.com/NixOS/nixpkgs/issues/72828 the next few days. @flokli @tfc
+Changes requested.
+
+No, people's custom kernel builds should not be part of Nixpkgs.
+
+I'll leave it open for a bit to see if there is any additional feedback.
