@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: name -> pname
-Date: Tue, 05 Nov 2019 23:39:14 +0000
-Message-ID: <72836.merged.1572997154@nixpkgs.nixlore.dev>
-In-Reply-To: <72836@nixpkgs.nixlore.dev>
-References: <72836@nixpkgs.nixlore.dev>
+Subject: Re: nixos/tests: Leftover tasks towards unified Python integration tests
+Date: Tue, 05 Nov 2019 23:40:15 +0000
+Message-ID: <72828.c550073674@nixpkgs.nixlore.dev>
+In-Reply-To: <72828@nixpkgs.nixlore.dev>
+References: <72828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72836
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72828#issuecomment-550073674
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4dce5d71c65075057e773fb3290028e3e9c7db33.
+It would be nice if the driver had [type annotations](https://docs.python.org/3/library/typing.html) and was checked with [mypy](http://mypy-lang.org/).
