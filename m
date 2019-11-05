@@ -1,26 +1,17 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ipfs-cluster 0.9.0 -> 0.11.0
-Date: Tue, 05 Nov 2019 22:31:43 +0000
-Message-ID: <72820.rc342832220@nixpkgs.nixlore.dev>
-In-Reply-To: <72820.rc342641692@nixpkgs.nixlore.dev>
-References: <72820@nixpkgs.nixlore.dev> <72820.rc342641692@nixpkgs.nixlore.dev>
+Date: Tue, 05 Nov 2019 22:31:53 +0000
+Message-ID: <72820.r312088548@nixpkgs.nixlore.dev>
+In-Reply-To: <72820@nixpkgs.nixlore.dev>
+References: <72820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72820#discussion_r342832220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72820#pullrequestreview-312088548
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/ipfs-cluster/default.nix b/pkgs/applications/networking/ipfs-cluster/default.nix
-> @@ -1,35 +1,19 @@
-> -{ stdenv, buildGoPackage, fetchFromGitHub, fetchgx, gx-go }:
-> +{ stdenv, buildGoModule, fetchFromGitHub, fetchgx, gx-go }:
->  
-> -buildGoPackage rec {
-> -  pname = "ipfs-cluster";
-> -  version = "0.9.0";
-> +buildGoModule rec {
-> +  name = "ipfs-cluster";
+Approved.
 
-Yeah, that part of the manual should be updated. Note that in the manual the version is manually appended.
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
