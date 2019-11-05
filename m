@@ -1,15 +1,22 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Vault: fix config when file backend is used
-Date: Tue, 05 Nov 2019 15:59:33 +0000
-Message-ID: <72787.merged.1572969573@nixpkgs.nixlore.dev>
-In-Reply-To: <72787@nixpkgs.nixlore.dev>
-References: <72787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Nixos integration test ports
+Date: Tue, 05 Nov 2019 16:02:37 +0000
+Message-ID: <72835.rc342646162@nixpkgs.nixlore.dev>
+In-Reply-To: <72835.patch.45b339b73638@nixpkgs.nixlore.dev>
+References: <72835@nixpkgs.nixlore.dev> <72835.patch.45b339b73638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72835#discussion_r342646162
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2cb12e0eaa43813b06603c6d30b5308d3d623084.
+> diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+> @@ -642,6 +655,27 @@ def wait_for_x(self):
+>                  if status == 0:
+>                      return
+>  
+> +    def get_window_names(self):
+
+This probably is internal API, so `_get_window_names`?
