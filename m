@@ -1,39 +1,28 @@
-From: "Sascha Grunert" <sgrunert@suse.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] podman: v1.6.2 -> v1.6.3
-Date: Tue, 05 Nov 2019 07:41:10 +0000
-Message-ID: <72821.patch.b5d42984bb45@nixpkgs.nixlore.dev>
-In-Reply-To: <72821@nixpkgs.nixlore.dev>
-References: <72821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yacas: 1.6.1 -> 1.8.0
+Date: Tue, 05 Nov 2019 07:49:36 +0000
+Message-ID: <72696.r311547497@nixpkgs.nixlore.dev>
+In-Reply-To: <72696@nixpkgs.nixlore.dev>
+References: <72696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72821/commits/b5d42984bb450cc8fa68b76dc09d2b16cb59c1bf
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72696#pullrequestreview-311547497
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sascha Grunert <sgrunert@suse.com>
----
- pkgs/applications/virtualization/podman/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/virtualization/podman/default.nix b/pkgs/applications/virtualization/podman/default.nix
-index fa48c8b5e5ed..9d94ced0bf21 100644
---- a/pkgs/applications/virtualization/podman/default.nix
-+++ b/pkgs/applications/virtualization/podman/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoPackage rec {
-   pname = "podman";
--  version = "1.6.2";
-+  version = "1.6.3";
- 
-   src = fetchFromGitHub {
-     owner  = "containers";
-     repo   = "libpod";
-     rev    = "v${version}";
--    sha256 = "0cwyrzjjgxclnzc1yx6vm2bvq73mldwxfwalkprzlg8vpqbxji8y";
-+    sha256 = "0y87pylpff2xl796n5s2vrm90pspzqfw8h4a5gndn1mx18s09s69";
-   };
- 
-   goPackagePath = "github.com/containers/libpod";
+`nix-review` passes on NixOS
+diff LGTM
+executable seems to work
+
+```
+[3 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/72696
+1 package were build:
+yacas
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
