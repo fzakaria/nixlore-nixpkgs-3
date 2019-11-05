@@ -1,15 +1,16 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman: v1.6.2 -> v1.6.3
-Date: Tue, 05 Nov 2019 13:22:13 +0000
-Message-ID: <72821.merged.1572960133@nixpkgs.nixlore.dev>
-In-Reply-To: <72821@nixpkgs.nixlore.dev>
-References: <72821@nixpkgs.nixlore.dev>
+Subject: Re: nixos/tests: Leftover tasks towards unified Python integration tests
+Date: Tue, 05 Nov 2019 13:28:05 +0000
+Message-ID: <72828.c549822286@nixpkgs.nixlore.dev>
+In-Reply-To: <72828@nixpkgs.nixlore.dev>
+References: <72828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72821
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72828#issuecomment-549822286
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8853b8cdcb26371ee015415ea439a0bbad7998d1.
+cc @mmahut : `jormungandr` `metabase` `trezord`
+cc @1000101: `trickster`
