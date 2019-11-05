@@ -1,31 +1,36 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gjs: add separateDebugInfo
-Date: Tue, 05 Nov 2019 00:10:33 +0000
-Message-ID: <72805.patch.51de90ef4445@nixpkgs.nixlore.dev>
-In-Reply-To: <72805@nixpkgs.nixlore.dev>
-References: <72805@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] youtube-dl: 2019.10.29 -> 2019.11.05
+Date: Tue, 05 Nov 2019 00:12:27 +0000
+Message-ID: <72806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72805/commits/51de90ef44455651d389fd54f961021a099de52e
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72806
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gjs/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
+Update `youtube-dl` to the latest release.
+- https://github.com/ytdl-org/youtube-dl/releases/tag/2019.11.05
+###### Things done
 
-diff --git a/pkgs/development/libraries/gjs/default.nix b/pkgs/development/libraries/gjs/default.nix
-index 46550c3e50fc..6430be0b57fc 100644
---- a/pkgs/development/libraries/gjs/default.nix
-+++ b/pkgs/development/libraries/gjs/default.nix
-@@ -64,6 +64,8 @@ stdenv.mkDerivation rec {
-       --prefix GI_TYPELIB_PATH : "${stdenv.lib.makeSearchPath "lib/girepository-1.0" [ gtk3 atk pango.out gdk-pixbuf ]}:$installedTests/libexec/gjs/installed-tests"
-   '';
- 
-+  separateDebugInfo = stdenv.isLinux;
-+
-   passthru = {
-     updateScript = gnome3.updateScript {
-       packageName = "gjs";
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @bluescreen303 @phreedom @AndersonTorres @fuuzetsu @fpletz @enzime
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72806
+base-commit: 22906321fbc0d38372d7ae2657adb2597fc384c1
