@@ -1,24 +1,16 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zstd: add static option
-Date: Tue, 05 Nov 2019 20:15:02 +0000
-Message-ID: <72069.rc342776250@nixpkgs.nixlore.dev>
-In-Reply-To: <72069.rc341862782@nixpkgs.nixlore.dev>
-References: <72069@nixpkgs.nixlore.dev> <72069.rc341862782@nixpkgs.nixlore.dev>
+Subject: Re: PSA: systemd in initramfs
+Date: Tue, 05 Nov 2019 20:29:01 +0000
+Message-ID: <72401.c550005860@nixpkgs.nixlore.dev>
+In-Reply-To: <72401@nixpkgs.nixlore.dev>
+References: <72401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72069#discussion_r342776250
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72401#issuecomment-550005860
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/compression/zstd/default.nix b/pkgs/tools/compression/zstd/default.nix
-> @@ -59,4 +60,15 @@ stdenv.mkDerivation rec {
->      platforms = platforms.unix;
->      maintainers = with maintainers; [ orivej ];
->    };
-> -}
-> +} // stdenv.lib.optionalAttrs static {
-> +  nativeBuildInputs = [ cmake ];
-
-Done in the second commit.
+ah, that sounds indeed sufficient. We can check it later.
+findiso finds the iso from the initramfs (you give it the path on the grub kernel-line and it finds the iso from that) implementation is here: https://github.com/NixOS/nixpkgs/pull/69214/files#diff-7f6db71d0673ff55ffb22b0d8d86bf78R451
