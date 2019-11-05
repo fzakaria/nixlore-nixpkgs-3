@@ -1,46 +1,27 @@
-From: "Jan Hrnko" <jan.hrnko@satoshilabs.com>
+From: "kolaente" <kolaente@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/trezord: port test to python
-Date: Tue, 05 Nov 2019 20:47:40 +0000
-Message-ID: <72857.patch.23340a21b6e4@nixpkgs.nixlore.dev>
-In-Reply-To: <72857@nixpkgs.nixlore.dev>
-References: <72857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Spotify 1.0.96.181 -> 1.1.10.546
+Date: Tue, 05 Nov 2019 20:53:54 +0000
+Message-ID: <72596.c550015283@nixpkgs.nixlore.dev>
+In-Reply-To: <72596@nixpkgs.nixlore.dev>
+References: <72596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72857/commits/23340a21b6e42fe211da33d5531038fed94179a3
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72596#issuecomment-550015283
+X-GitHub-Login: kolaente
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/trezord.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+After reading through #65602, I got it to work with pulseaudio with this: https://github.com/NixOS/nixpkgs/pull/65602#issuecomment-517833663, effectivly just adding `libpulseaudio` to the deps.
 
-diff --git a/nixos/tests/trezord.nix b/nixos/tests/trezord.nix
-index 1c85bf539345..8d908a522492 100644
---- a/nixos/tests/trezord.nix
-+++ b/nixos/tests/trezord.nix
-@@ -1,7 +1,7 @@
--import ./make-test.nix ({ pkgs, ... }: {
-+import ./make-test-python.nix ({ pkgs, ... }: {
-   name = "trezord";
-   meta = with pkgs.stdenv.lib.maintainers; {
--    maintainers = [ mmahut ];
-+    maintainers = [ mmahut "1000101" ];
-   };
- 
-   nodes = {
-@@ -12,9 +12,9 @@ import ./make-test.nix ({ pkgs, ... }: {
-   };
- 
-   testScript = ''
--    startAll;
--    $machine->waitForUnit("trezord.service");
--    $machine->waitForOpenPort(21325);
--    $machine->waitUntilSucceeds("curl -L http://localhost:21325/status/ | grep Version");
-+    start_all()
-+    machine.wait_for_unit("trezord.service")
-+    machine.wait_for_open_port(21325)
-+    machine.wait_until_succeeds("curl -L http://localhost:21325/status/ | grep Version")
-   '';
- })
+My pulseaudio config is this:
+```
+hardware.pulseaudio = {
+  enable = true;
+  package = pkgs.pulseaudioFull;
+};
+```
+
+I could somewhat get it to work with alsa, but not good. I did not get any audio from other apps when running spotify with that... and it only started playing when I stopped everything else which produced audio. Using pulseaudio is a more stable experience for me.
+
+@timokau @angristan @ajs124 Could you test if this works for you?
