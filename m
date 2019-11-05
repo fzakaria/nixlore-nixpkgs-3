@@ -1,17 +1,27 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "zokrezyl" <zokrezyl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] signal-cli: enable dbus functionality
-Date: Tue, 05 Nov 2019 13:48:46 +0000
-Message-ID: <72829.c549829903@nixpkgs.nixlore.dev>
-In-Reply-To: <72829@nixpkgs.nixlore.dev>
-References: <72829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zmalllinugz: init at 5.3.8 (linux kernel version)
+Date: Tue, 05 Nov 2019 13:49:06 +0000
+Message-ID: <72714.rc342571422@nixpkgs.nixlore.dev>
+In-Reply-To: <72714.rc341856260@nixpkgs.nixlore.dev>
+References: <72714@nixpkgs.nixlore.dev> <72714.rc341856260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72829#issuecomment-549829903
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72714#discussion_r342571422
+X-GitHub-Login: zokrezyl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Since you're using and maintaining this more than I am, would you also like to add yourself or a co-author as a maintainer?
+> diff --git a/pkgs/os-specific/linux/zmalllinugz/default.nix b/pkgs/os-specific/linux/zmalllinugz/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +    mkdir -p $out/kernel 
+> +    cp arch/x86/boot/bzImage $out/kernel
+> +    cp .config $out/kernel
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Smallest possible linux kernel for KVM";
+> +    longDescription = ''
 
-Sure!
+@FRidh any chance to continue with this? Would really appreciate it.
