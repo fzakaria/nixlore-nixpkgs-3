@@ -1,15 +1,15 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/tests: Leftover tasks towards unified Python integration tests
-Date: Tue, 05 Nov 2019 23:55:16 +0000
-Message-ID: <72828.c550077412@nixpkgs.nixlore.dev>
-In-Reply-To: <72828@nixpkgs.nixlore.dev>
-References: <72828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.ansible: 2.8.4 -> 2.9.2
+Date: Tue, 05 Nov 2019 23:56:33 +0000
+Message-ID: <72844.c550077724@nixpkgs.nixlore.dev>
+In-Reply-To: <72844@nixpkgs.nixlore.dev>
+References: <72844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72828#issuecomment-550077412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72844#issuecomment-550077724
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-would also help with IDE experience, as it will warn you of type mismatches. At least pycharm will ;)
+yea, I will freeze the current version, and just add an ansible_2_9 entry, then people can opt into it.
