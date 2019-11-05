@@ -1,77 +1,50 @@
 From: "Marijan" <marijan.petricevic@hotmail.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] nixos/bcachefs: port test to python
-Date: Tue, 05 Nov 2019 14:57:24 +0000
-Message-ID: <72833.patch.f794de4e3178@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] nixos/beanstalkd: port test to python
+Date: Tue, 05 Nov 2019 14:57:25 +0000
+Message-ID: <72833.patch.db546221456f@nixpkgs.nixlore.dev>
 In-Reply-To: <72833@nixpkgs.nixlore.dev>
 References: <72833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72833/commits/f794de4e31787ae6307c4c14f79292be4ca85e2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72833/commits/db546221456fd56f058804afeaa65ae2d97a8b08
 X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/bcachefs.nix | 44 ++++++++++++++++++----------------------
- 1 file changed, 20 insertions(+), 24 deletions(-)
+ nixos/tests/beanstalkd.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/tests/bcachefs.nix b/nixos/tests/bcachefs.nix
-index 658676ef0ab9..0541e5803225 100644
---- a/nixos/tests/bcachefs.nix
-+++ b/nixos/tests/bcachefs.nix
+diff --git a/nixos/tests/beanstalkd.nix b/nixos/tests/beanstalkd.nix
+index fa2fbc2c92ab..4f4a454fb47f 100644
+--- a/nixos/tests/beanstalkd.nix
++++ b/nixos/tests/beanstalkd.nix
 @@ -1,4 +1,4 @@
--import ./make-test.nix ({ pkgs, ... }: {
-+import ./make-test-python.nix ({ pkgs, ... }: {
-   name = "bcachefs";
-   meta.maintainers = with pkgs.stdenv.lib.maintainers; [ chiiruno ];
+-import ./make-test.nix ({ pkgs, lib, ... }:
++import ./make-test-python.nix ({ pkgs, lib, ... }:
  
-@@ -10,29 +10,25 @@ import ./make-test.nix ({ pkgs, ... }: {
-   };
+ let
+   pythonEnv = pkgs.python3.withPackages (p: [p.beanstalkc]);
+@@ -34,12 +34,16 @@ in
+     };
  
    testScript = ''
--    $machine->succeed("modprobe bcachefs");
--    $machine->succeed("bcachefs version");
--    $machine->succeed("ls /dev");
-+    machine.succeed("modprobe bcachefs")
-+    machine.succeed("bcachefs version")
-+    machine.succeed("ls /dev")
-     
--    $machine->succeed(
--      "mkdir /tmp/mnt",
--
--      "udevadm settle",
--      "parted --script /dev/vdb mklabel msdos",
--      "parted --script /dev/vdb -- mkpart primary 1024M -1s",
--      "udevadm settle",
--
--      # Due to #32279, we cannot use encryption for this test yet
--      # "echo password | bcachefs format --encrypted /dev/vdb1",
--      # "echo password | bcachefs unlock /dev/vdb1",
--      "bcachefs format /dev/vdb1",
--      "mount -t bcachefs /dev/vdb1 /tmp/mnt",
--      "udevadm settle",
--
--      "bcachefs fs usage /tmp/mnt",
--
--      "umount /tmp/mnt",
--      "udevadm settle"
--    );
-+    machine.succeed(
-+        "mkdir /tmp/mnt",
-+        "udevadm settle",
-+        "parted --script /dev/vdb mklabel msdos",
-+        "parted --script /dev/vdb -- mkpart primary 1024M -1s",
-+        "udevadm settle",
-+        # Due to #32279, we cannot use encryption for this test yet
-+        # "echo password | bcachefs format --encrypted /dev/vdb1",
-+        # "echo password | bcachefs unlock /dev/vdb1",
-+        "bcachefs format /dev/vdb1",
-+        "mount -t bcachefs /dev/vdb1 /tmp/mnt",
-+        "udevadm settle",
-+        "bcachefs fs usage /tmp/mnt",
-+        "umount /tmp/mnt",
-+        "udevadm settle",
+-    startAll;
++    start_all()
+ 
+-    $machine->waitForUnit('beanstalkd.service');
++    machine.wait_for_unit("beanstalkd.service")
+ 
+-    $machine->succeed("${produce}");
+-    $machine->succeed("${consume}") eq "this is a job\n" or die;
+-    $machine->succeed("${consume}") eq "this is another job\n" or die;
++    machine.succeed("${produce}")
++    assert "this is a job\n" == machine.succeed(
++        "${consume}"
++    )
++    assert "this is another job\n" == machine.succeed(
++        "${consume}"
 +    )
    '';
  })
