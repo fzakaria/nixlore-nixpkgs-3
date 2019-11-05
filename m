@@ -1,33 +1,40 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/knot: add myself as maintainer for test
-Date: Tue, 05 Nov 2019 15:07:10 +0000
-Message-ID: <72834.patch.014970bc17d6@nixpkgs.nixlore.dev>
-In-Reply-To: <72834@nixpkgs.nixlore.dev>
-References: <72834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Nixos integration test ports
+Date: Tue, 05 Nov 2019 15:07:53 +0000
+Message-ID: <72835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72834/commits/014970bc17d6cb7718737041e1c4a8a10ef56503
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72835
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/knot.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+##### Motivation for this change
 
-diff --git a/nixos/tests/knot.nix b/nixos/tests/knot.nix
-index 7032bfc20a1b..0588cf86ac09 100644
---- a/nixos/tests/knot.nix
-+++ b/nixos/tests/knot.nix
-@@ -30,6 +30,10 @@ let
-   };
- in {
-   name = "knot";
-+  meta = with pkgs.stdenv.lib.maintainers; {
-+    maintainers = [ hexa ];
-+  };
-+
- 
-   nodes = {
-     master = { lib, ... }: {
+Processing the task list in issue #72828.
+
+###### Things done
+
+- implemented `require_active_unit`, `get_window_names`, and `wait_for_window`.
+- ported the tests `matrix-synapse.nix` and `firefox.nix`
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @flokli @marijanp
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72835
+base-commit: 1eafac2ac66ce63ffc8e29a6b1e846c168ceb39f
