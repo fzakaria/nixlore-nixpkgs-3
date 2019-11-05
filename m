@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gjs: various improvements
-Date: Tue, 05 Nov 2019 14:18:46 +0000
-Message-ID: <72805.c549842381@nixpkgs.nixlore.dev>
-In-Reply-To: <72805@nixpkgs.nixlore.dev>
-References: <72805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] signal-cli: enable dbus functionality
+Date: Tue, 05 Nov 2019 14:21:16 +0000
+Message-ID: <72829.r311765958@nixpkgs.nixlore.dev>
+In-Reply-To: <72829@nixpkgs.nixlore.dev>
+References: <72829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72805#issuecomment-549842381
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72829#pullrequestreview-311765958
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bah, it wants to execute `xcode-select --print-path`. Let’s just not build GIMP with JavaScript support on Darwin.
+Changes requested.
+
+Actually, I just noticed that `dbus_java` and `libmatthew_java` are Linux-only, it would be good to keep this working on darwin in the spirit of not breaking things that worked previously.
