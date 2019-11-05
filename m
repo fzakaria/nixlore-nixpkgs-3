@@ -1,15 +1,24 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openarena: Update link from oa_ded to openarena-server
-Date: Tue, 05 Nov 2019 10:03:28 +0000
-Message-ID: <72824.c549752967@nixpkgs.nixlore.dev>
-In-Reply-To: <72824@nixpkgs.nixlore.dev>
-References: <72824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.willow: 1.1 -> 1.3
+Date: Tue, 05 Nov 2019 10:09:56 +0000
+Message-ID: <72650.r311623807@nixpkgs.nixlore.dev>
+In-Reply-To: <72650@nixpkgs.nixlore.dev>
+References: <72650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72824#issuecomment-549752967
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72650#pullrequestreview-311623807
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, that is what I would do just to keep the binary name consistent. Do you want to send a patch for that then?
+Approved.
+
+```
+[5 built, 67 copied (226.4 MiB), 52.8 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/72650
+3 package were build:
+python27Packages.willow python37Packages.willow python38Packages.willow
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
