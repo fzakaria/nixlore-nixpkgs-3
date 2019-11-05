@@ -1,59 +1,53 @@
 From: "Jacek Galowicz" <jacek@galowicz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/tests: Implement python test-driver version of requireActiveUnit
-Date: Tue, 05 Nov 2019 15:07:54 +0000
-Message-ID: <72835.patch.9c54658226e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/matrix-synapse: Port integration test to python
+Date: Tue, 05 Nov 2019 15:07:55 +0000
+Message-ID: <72835.patch.fdb72f68ad51@nixpkgs.nixlore.dev>
 In-Reply-To: <72835@nixpkgs.nixlore.dev>
 References: <72835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72835/commits/9c54658226e99b4edfbb0d570d547a147d7d9eb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72835/commits/fdb72f68ad5179883af7d13d070a7bb36dab1603
 X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/lib/test-driver/test-driver.py | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+ nixos/tests/matrix-synapse.nix | 20 ++++++++++++--------
+ 1 file changed, 12 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
-index 45b7e229a5c6..2c137ab38372 100644
---- a/nixos/lib/test-driver/test-driver.py
-+++ b/nixos/lib/test-driver/test-driver.py
-@@ -4,7 +4,9 @@ from contextlib import contextmanager
- from xml.sax.saxutils import XMLGenerator
- import _thread
- import atexit
-+import json
- import os
-+import ptpython.repl
- import pty
- import queue
- import re
-@@ -15,7 +17,6 @@ import sys
- import tempfile
- import time
- import unicodedata
--import ptpython.repl
+diff --git a/nixos/tests/matrix-synapse.nix b/nixos/tests/matrix-synapse.nix
+index 882e4b75814b..fca53009083a 100644
+--- a/nixos/tests/matrix-synapse.nix
++++ b/nixos/tests/matrix-synapse.nix
+@@ -1,4 +1,4 @@
+-import ./make-test.nix ({ pkgs, ... } : let
++import ./make-test-python.nix ({ pkgs, ... } : let
  
- CHAR_TO_KEY = {
-     "A": "shift-a",
-@@ -344,6 +345,18 @@ class Machine:
-             )
-         return self.execute("systemctl {}".format(q))
  
-+    def require_unit_state(self, unit, require_state="active"):
-+        with self.nested(
-+            "checking if unit ‘{}’ has reached state '{}'".format(unit, require_state)
-+        ):
-+            info = self.get_unit_info(unit)
-+            state = info["ActiveState"]
-+            if state != require_state:
-+                raise Exception(
-+                    "Expected unit ‘{}’ to to be in state ".format(unit)
-+                    + "'active' but it is in state ‘{}’".format(state)
-+                )
-+
-     def execute(self, command):
-         self.connect()
+   runWithOpenSSL = file: cmd: pkgs.runCommand file {
+@@ -55,13 +55,17 @@ in {
+   };
  
+   testScript = ''
+-    startAll;
+-    $serverpostgres->waitForUnit("matrix-synapse.service");
+-    $serverpostgres->waitUntilSucceeds("curl -L --cacert ${ca_pem} https://localhost:8448/");
+-    $serverpostgres->requireActiveUnit("postgresql.service");
+-    $serversqlite->waitForUnit("matrix-synapse.service");
+-    $serversqlite->waitUntilSucceeds("curl -L --cacert ${ca_pem} https://localhost:8448/");
+-    $serversqlite->mustSucceed("[ -e /var/lib/matrix-synapse/homeserver.db ]");
++    start_all()
++    serverpostgres.wait_for_unit("matrix-synapse.service")
++    serverpostgres.wait_until_succeeds(
++        "curl -L --cacert ${ca_pem} https://localhost:8448/"
++    )
++    serverpostgres.require_unit_state("postgresql.service")
++    serversqlite.wait_for_unit("matrix-synapse.service")
++    serversqlite.wait_until_succeeds(
++        "curl -L --cacert ${ca_pem} https://localhost:8448/"
++    )
++    serversqlite.succeed("[ -e /var/lib/matrix-synapse/homeserver.db ]")
+   '';
+ 
+ })
