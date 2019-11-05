@@ -1,16 +1,19 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] More flexible systemd expression for minimal builds
-Date: Mon, 04 Nov 2019 23:59:35 +0000
-Message-ID: <72802.c549601809@nixpkgs.nixlore.dev>
-In-Reply-To: <72802@nixpkgs.nixlore.dev>
-References: <72802@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] gjs: various improvements
+Date: Tue, 05 Nov 2019 00:10:30 +0000
+Message-ID: <72805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72802#issuecomment-549601809
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72805
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~Ugggghh, ok, so it’s the very last commit. I have no clue how. Any ideas welcome.~
-Wait, no, I have no idea what is going on.
+* Move to top-level
+* Clean up the expression
+* ~~Try to build on Darwin~~
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72805
+base-commit: 50ea99cbc18d3f480a773de5250b4ef9c7f6d514
