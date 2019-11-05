@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go: 1.13.3 -> 1.13.4
-Date: Tue, 05 Nov 2019 19:14:11 +0000
-Message-ID: <72516.c549975250@nixpkgs.nixlore.dev>
-In-Reply-To: <72516@nixpkgs.nixlore.dev>
-References: <72516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] treewide: `set -u` everywhere
+Date: Tue, 05 Nov 2019 19:17:25 +0000
+Message-ID: <72347.c549976627@nixpkgs.nixlore.dev>
+In-Reply-To: <72347@nixpkgs.nixlore.dev>
+References: <72347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72516#issuecomment-549975250
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72347#issuecomment-549976627
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh Since most Go applications compile quickly using much less resources than other compilers, I don't believe you gain much by merging to staging. I've been merging Go upgrades directly to master. What do you think?
+@FRidh that is a commit pushed post merge. The job is now just for https://github.com/NixOS/nixpkgs/pull/72812 . Do ping me with any/all `set -u` related failures on staging though, and I will try to watch it too.
