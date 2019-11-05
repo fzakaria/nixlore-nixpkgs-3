@@ -1,22 +1,43 @@
-From: "JonathanILevi" <JonathanILevi@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DMD (DRuntime & Phobos) as lib
-Date: Tue, 05 Nov 2019 18:20:31 +0000
-Message-ID: <72604.c549952154@nixpkgs.nixlore.dev>
-In-Reply-To: <72604@nixpkgs.nixlore.dev>
-References: <72604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vcv-rack: 1.1.5 -> 1.1.6
+Date: Tue, 05 Nov 2019 18:22:08 +0000
+Message-ID: <72851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72604#issuecomment-549952154
-X-GitHub-Login: JonathanILevi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72851
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not thinking about release building currently.  I don't know whether dynamic linking or static linking makes more sense.  I am not actually even sure which I am doing now.
+###### Motivation for this change
 
-Here is a minimal example.  https://bitbucket.org/JonathanILevi/nix-d-link/src/master/
+<strike>It looks like upstream is about to release version 1.1.6 soon. I have updated the derivation for the latest master branch commit, trying out if we can drop one of our patches for 1.1.6.
 
-There is a shell.nix which is a modified version of the generated one (which tried to include `druntime` and `phobos2` packages).
-Once in a pure nix-shell (`nix-shell --pure`):  If you run `run-syslib.sh` it will crash because it was unable to find libs.  If you run `run-locallib.sh` it works by using local lib files which I extracted from my arch rig.
+To avoid duplicated effort I post it here already.</strike>
 
-@ThomasMader
+1.1.6 has been released.
+
+I added a few more explanatory comments. Please let me know if they are helpful or they can be improved.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72851
+base-commit: c86b0320f9b28184e8a7bc3ace5368e6980b92fb
