@@ -1,21 +1,39 @@
-From: "nkpart" <nkpart@users.noreply.github.com>
+From: "eraserhd" <eraserhd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nfstrace: init at 0.4.3.2
-Date: Tue, 05 Nov 2019 03:49:21 +0000
-Message-ID: <72747.c549651459@nixpkgs.nixlore.dev>
-In-Reply-To: <72747@nixpkgs.nixlore.dev>
-References: <72747@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tmuxPlugins.tmux-plumb: init at 0.1.1
+Date: Tue, 05 Nov 2019 03:59:11 +0000
+Message-ID: <72814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72747#issuecomment-549651459
-X-GitHub-Login: nkpart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72814
+X-GitHub-Login: eraserhd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! I had a play with getting this to build on Darwin. I was able to progress past the GCC flags by either using `gccStdenv` or a conditional in the `CXXFLAGS`. However I got stuck further on with this error:
+###### Motivation for this change
 
-```
-error: 'pthread_spinlock_t' does not name a type; did you mean 'pthread_rwlock_t'
-```
+Make this tmux plugin available in Nix
 
-Mac doesn't have pthread_spinlock_t , so I think this package will just never build on Darwin and it should be flagged off in platforms.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Closure size is 514,051,832 (dependency on plan9port)
+
+###### Notify maintainers
+
+No maintainers listed in tmux-plugins/default.nix!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72814
+base-commit: 02fb0b9b2aac42571c9c2a782d955e3bfecea07e
