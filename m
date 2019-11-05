@@ -1,35 +1,51 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.nvchecker: 1.4.4 -> 1.5
-Date: Tue, 05 Nov 2019 02:58:49 +0000
-Message-ID: <72811@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.nvchecker: 1.4.4 -> 1.5
+Date: Tue, 05 Nov 2019 02:58:50 +0000
+Message-ID: <72811.patch.4cdc41eb65d1@nixpkgs.nixlore.dev>
+In-Reply-To: <72811@nixpkgs.nixlore.dev>
+References: <72811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72811/commits/4cdc41eb65d1d46419c1a8928a329be2e7589414
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72811
-base-commit: aa499df7316f95ae46730468b5fb92a59e2ea516
+ .../python-modules/nvchecker/default.nix           | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/nvchecker/default.nix b/pkgs/development/python-modules/nvchecker/default.nix
+index f21624acf143..641db7008f8a 100644
+--- a/pkgs/development/python-modules/nvchecker/default.nix
++++ b/pkgs/development/python-modules/nvchecker/default.nix
+@@ -1,22 +1,20 @@
+-{ stdenv, buildPythonPackage, fetchPypi, pythonOlder, pytest, setuptools, structlog, pytest-asyncio, flaky, tornado, pycurl }:
++{ stdenv, buildPythonPackage, fetchPypi, pythonOlder, pytest, setuptools, structlog, pytest-asyncio, flaky, tornado, pycurl, pytest-httpbin }:
+ 
+ buildPythonPackage rec {
+   pname = "nvchecker";
+-  version = "1.4.4";
++  version = "1.5";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "6276ed2a897a30ccd71bfd7cf9e6b7842f37f3d5a86d7a70fe46f437c62b1875";
++    sha256 = "0973f7c3ea5ad65fb19837e8915882a9f2c2f21f5c2589005478697391fea2fd";
+   };
+ 
+   propagatedBuildInputs = [ setuptools structlog tornado pycurl ];
+-  checkInputs = [ pytest pytest-asyncio flaky ];
+-
+-  # requires network access
+-  doCheck = false;
++  checkInputs = [ pytest pytest-asyncio flaky pytest-httpbin ];
+ 
++  # disable `test_ubuntupkg` because it requires network
+   checkPhase = ''
+-    py.test
++    py.test -m "not needs_net" --ignore=tests/test_ubuntupkg.py
+   '';
+ 
+   disabled = pythonOlder "3.5";
