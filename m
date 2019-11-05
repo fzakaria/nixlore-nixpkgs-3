@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] networkmanager: fix PPPD_PATH
-Date: Tue, 05 Nov 2019 19:22:01 +0000
-Message-ID: <72362.merged.1572981721@nixpkgs.nixlore.dev>
-In-Reply-To: <72362@nixpkgs.nixlore.dev>
-References: <72362@nixpkgs.nixlore.dev>
+Subject: Re: PSA: systemd in initramfs
+Date: Tue, 05 Nov 2019 19:36:34 +0000
+Message-ID: <72401.c549984773@nixpkgs.nixlore.dev>
+In-Reply-To: <72401@nixpkgs.nixlore.dev>
+References: <72401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72362
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72401#issuecomment-549984773
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e6393df3de207a7e8bb4a2074895d9c96f99ff7b.
+Hey, I'm very interested in this, whats with features like copytoram or findiso? does systemd support them natively or do we have to reimplement them?
