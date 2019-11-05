@@ -1,40 +1,51 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Flakebi" <flakebi@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] skrooge: Fix build [19.09 backport]
-Date: Tue, 05 Nov 2019 23:58:54 +0000
-Message-ID: <72865@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] skrooge: Fix build
+Date: Tue, 05 Nov 2019 23:58:55 +0000
+Message-ID: <72865.patch.d5b554c64a91@nixpkgs.nixlore.dev>
+In-Reply-To: <72865@nixpkgs.nixlore.dev>
+References: <72865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72865/commits/d5b554c64a91b5fc62ac0900648b3bc63a208a0d
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit 1d5661cd808aaaa3931f3de85633d0a35fedce2a)
-
-###### Motivation for this change
-backport of https://github.com/NixOS/nixpkgs/pull/71303
-
-ping @Flakebi @silverhook
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72865
-base-commit: 9befcbb660ed8a53d32104e05cb5343e3d118ee0
+ pkgs/applications/office/skrooge/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/office/skrooge/default.nix b/pkgs/applications/office/skrooge/default.nix
+index dfa08b1924ef..fd68896ca673 100644
+--- a/pkgs/applications/office/skrooge/default.nix
++++ b/pkgs/applications/office/skrooge/default.nix
+@@ -1,4 +1,4 @@
+-{ mkDerivation, lib, fetchurl,
++{ mkDerivation, lib, fetchpatch, fetchurl,
+   cmake, extra-cmake-modules, qtwebengine, qtscript, grantlee,
+   kxmlgui, kwallet, kparts, kdoctools, kjobwidgets, kdesignerplugin,
+   kiconthemes, knewstuff, sqlcipher, qca-qt5, kactivities, karchive,
+@@ -14,6 +14,14 @@ mkDerivation rec {
+     sha256 = "0rakfngp7j2x7h1isg6lbc5kva6k1kg99dz0zl43dc28s15can1w";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "skrooge-2.20.0-missing-header.patch";
++      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/app-office/skrooge/files/skrooge-2.20.0-missing-header.patch?id=cb8c91474b0ae2f9e889f89afe2d9114dbd1784f";
++      sha256 = "154zsidx45h6qrcqjh6czjxrcwrcmbyv3yh2k1s40v8pzvjwzrld";
++    })
++  ];
++
+   nativeBuildInputs = [
+     cmake extra-cmake-modules kdoctools shared-mime-info
+   ];
+@@ -37,6 +45,5 @@ mkDerivation rec {
+     license = with licenses; [ gpl3 ];
+     maintainers = with maintainers; [ joko ];
+     homepage = https://skrooge.org/;
+-    broken = true;
+   };
+ }
