@@ -1,29 +1,33 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openarena: Update link from oa_ded to openarena-server
-Date: Tue, 05 Nov 2019 10:01:57 +0000
-Message-ID: <72824.c549752392@nixpkgs.nixlore.dev>
-In-Reply-To: <72824@nixpkgs.nixlore.dev>
-References: <72824@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cuda: make cudatoolkit & cudnn packages overrideable
+Date: Tue, 05 Nov 2019 10:02:08 +0000
+Message-ID: <72826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72824#issuecomment-549752392
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72826
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm happy with either name. What do you think the systemd unit name should be?
+###### Motivation for this change
 
-Binary = oa_ded
-Unit name = openarena-server
+I currently need to override some aspects of a specific cudatoolkit and cudnn packages. The current mechanism doesn't allow overriding any of the dependencies. By adding a `cudaPackages` and `cudnnPackages` attribute we are at least able to override the inputs of those packages and pick packages from the resulting attribute set as needed.
 
-?
+###### Things done
 
-On Tue, 5 Nov 2019, at 8:59 PM, Kevin Cox wrote:
-> @tomfitzhenry <https://github.com/tomfitzhenry>
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-> This preserves the previous behavior. Alternatively we can keep the binary name used in the distribution and update the nixos config and test.
-
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub <https://github.com/NixOS/nixpkgs/pull/72824?email_source=notifications&email_token=AAAO6536MYREJ3GJEWX3TGLQSE7X5A5CNFSM4JJAKAMKYY3PNVWWK3TUL52HS4DFVREXG43VMVBW63LNMVXHJKTDN5WW2ZLOORPWSZGOEDCIUDI#issuecomment-549751309>, or unsubscribe <https://github.com/notifications/unsubscribe-auth/AAAO65ZI6MK5FUKTFORQITTQSE7X5ANCNFSM4JJAKAMA>.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72826
+base-commit: e5b32b9719757ce10a6804cba58aa266640ad0b8
