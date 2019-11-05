@@ -1,39 +1,126 @@
-From: "marijanp" <marijanp@users.noreply.github.com>
+From: "Marijan" <marijan.petricevic94@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Port tests to Python
-Date: Tue, 05 Nov 2019 01:10:46 +0000
-Message-ID: <72810@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] nixos/openssh: port test to python
+Date: Tue, 05 Nov 2019 01:10:47 +0000
+Message-ID: <72810.patch.b786c1be0463@nixpkgs.nixlore.dev>
+In-Reply-To: <72810@nixpkgs.nixlore.dev>
+References: <72810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72810/commits/b786c1be04639fe19eabdfee09a923eab1c41984
 X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Now that PR https://github.com/NixOS/nixpkgs/pull/71684 (nixos: add python testing support) by @tfc got merged, I would like to port some/all of the tests to Python.
-
-###### Things done
-Ported the copy_file_from_host function to Python.
-Ported several tests to Python, which also conform the Black code style.
-Tests have been run and all of them succeed.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72810
-base-commit: d6292986d8d083b2a03b7dee0c29bdbd5639c94b
+ nixos/tests/openssh.nix | 94 ++++++++++++++++++++++-------------------
+ 1 file changed, 51 insertions(+), 43 deletions(-)
+
+diff --git a/nixos/tests/openssh.nix b/nixos/tests/openssh.nix
+index 8b9e2170f150..e9692b503272 100644
+--- a/nixos/tests/openssh.nix
++++ b/nixos/tests/openssh.nix
+@@ -1,4 +1,4 @@
+-import ./make-test.nix ({ pkgs, ... }:
++import ./make-test-python.nix ({ pkgs, ... }:
+ 
+ let inherit (import ./ssh-keys.nix pkgs)
+       snakeOilPrivateKey snakeOilPublicKey;
+@@ -58,47 +58,55 @@ in {
+   };
+ 
+   testScript = ''
+-    startAll;
+-
+-    my $key=`${pkgs.openssh}/bin/ssh-keygen -t ed25519 -f key -N ""`;
+-
+-    $server->waitForUnit("sshd");
+-
+-    subtest "manual-authkey", sub {
+-      $server->succeed("mkdir -m 700 /root/.ssh");
+-      $server->copyFileFromHost("key.pub", "/root/.ssh/authorized_keys");
+-      $server_lazy->succeed("mkdir -m 700 /root/.ssh");
+-      $server_lazy->copyFileFromHost("key.pub", "/root/.ssh/authorized_keys");
+-
+-      $client->succeed("mkdir -m 700 /root/.ssh");
+-      $client->copyFileFromHost("key", "/root/.ssh/id_ed25519");
+-      $client->succeed("chmod 600 /root/.ssh/id_ed25519");
+-
+-      $client->waitForUnit("network.target");
+-      $client->succeed("ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no server 'echo hello world' >&2");
+-      $client->succeed("ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no server 'ulimit -l' | grep 1024");
+-
+-      $client->succeed("ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no server_lazy 'echo hello world' >&2");
+-      $client->succeed("ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no server_lazy 'ulimit -l' | grep 1024");
+-
+-    };
+-
+-    subtest "configured-authkey", sub {
+-      $client->succeed("cat ${snakeOilPrivateKey} > privkey.snakeoil");
+-      $client->succeed("chmod 600 privkey.snakeoil");
+-      $client->succeed("ssh -o UserKnownHostsFile=/dev/null" .
+-                       " -o StrictHostKeyChecking=no -i privkey.snakeoil" .
+-                       " server true");
+-
+-      $client->succeed("ssh -o UserKnownHostsFile=/dev/null" .
+-                       " -o StrictHostKeyChecking=no -i privkey.snakeoil" .
+-                       " server_lazy true");
+-
+-    };
+-
+-    subtest "localhost-only", sub {
+-      $server_localhost_only->succeed("ss -nlt | grep '127.0.0.1:22'");
+-      $server_localhost_only_lazy->succeed("ss -nlt | grep '127.0.0.1:22'");
+-    }
++    start_all()
++
++    server.wait_for_unit("sshd")
++
++    with subtest("manual-authkey"):
++        client.succeed("mkdir -m 700 /root/.ssh")
++        client.succeed(
++            '${pkgs.openssh}/bin/ssh-keygen -t ed25519 -f /root/.ssh/id_ed25519 -N ""'
++        )
++        public_key = client.succeed(
++            "${pkgs.openssh}/bin/ssh-keygen -y -f /root/.ssh/id_ed25519"
++        )
++        public_key = public_key.strip()
++        client.succeed("chmod 600 /root/.ssh/id_ed25519")
++
++        server.succeed("mkdir -m 700 /root/.ssh")
++        server.succeed("echo '{}' > /root/.ssh/authorized_keys".format(public_key))
++        server_lazy.succeed("mkdir -m 700 /root/.ssh")
++        server_lazy.succeed("echo '{}' > /root/.ssh/authorized_keys".format(public_key))
++
++        client.wait_for_unit("network.target")
++        client.succeed(
++            "ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no server 'echo hello world' >&2"
++        )
++        client.succeed(
++            "ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no server 'ulimit -l' | grep 1024"
++        )
++
++        client.succeed(
++            "ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no server_lazy 'echo hello world' >&2"
++        )
++        client.succeed(
++            "ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no server_lazy 'ulimit -l' | grep 1024"
++        )
++
++    with subtest("configured-authkey"):
++        client.succeed(
++            "cat ${snakeOilPrivateKey} > privkey.snakeoil"
++        )
++        client.succeed("chmod 600 privkey.snakeoil")
++        client.succeed(
++            "ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -i privkey.snakeoil server true"
++        )
++        client.succeed(
++            "ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -i privkey.snakeoil server_lazy true"
++        )
++
++    with subtest("localhost-only"):
++        server_localhost_only.succeed("ss -nlt | grep '127.0.0.1:22'")
++        server_localhost_only_lazy.succeed("ss -nlt | grep '127.0.0.1:22'")
+   '';
+ })
