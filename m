@@ -1,15 +1,16 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aerc: Fix store references in default config
-Date: Tue, 05 Nov 2019 11:45:35 +0000
-Message-ID: <72169.merged.1572954335@nixpkgs.nixlore.dev>
-In-Reply-To: <72169@nixpkgs.nixlore.dev>
-References: <72169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.cachy: 0.2.0 -> 0.3.0
+Date: Tue, 05 Nov 2019 13:30:00 +0000
+Message-ID: <72445.c549822955@nixpkgs.nixlore.dev>
+In-Reply-To: <72445@nixpkgs.nixlore.dev>
+References: <72445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72169
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72445#issuecomment-549822955
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44efab627f360093318cf475b7cc0ecfdcfdeebf.
+Regarding poetry again. In the future pip will support self-hosting backends, so the `PYTHONPATH` part can be removed as soon as `poetry` implements it.
+https://discuss.python.org/t/pep-517-backend-bootstrapping/789
