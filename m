@@ -1,44 +1,46 @@
 From: "Claudio Bley" <cbley@exa-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] ntopng: Remove needless substitutions
-Date: Tue, 05 Nov 2019 22:08:08 +0000
-Message-ID: <72862.patch.400ac3dca362@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] ntopng: Remove dependency on luajit
+Date: Tue, 05 Nov 2019 22:08:09 +0000
+Message-ID: <72862.patch.785a94309d24@nixpkgs.nixlore.dev>
 In-Reply-To: <72862@nixpkgs.nixlore.dev>
 References: <72862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72862/commits/400ac3dca362a85a2637c30f6b81ddd702dc4786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72862/commits/785a94309d2401d1453e6baaacc1d0c6390d35cc
 X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-substituteStream(): WARNING: pattern '/bin/rm' doesn't match anything in file 'autogen.sh'
-...
-substituteStream(): WARNING: pattern '/usr/local' doesn't match anything in file 'src/Ntop.cpp'
-```
+The project unconditionally uses the Lua version part of its source tree as
+a third party module. They disabled the JIT compiler because of some memory issues.
 ---
- pkgs/tools/networking/ntopng/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/tools/networking/ntopng/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/tools/networking/ntopng/default.nix b/pkgs/tools/networking/ntopng/default.nix
-index 41a4f4b0d674..24f013557d25 100644
+index 24f013557d25..800929a5b75d 100644
 --- a/pkgs/tools/networking/ntopng/default.nix
 +++ b/pkgs/tools/networking/ntopng/default.nix
-@@ -40,7 +40,6 @@ in stdenv.mkDerivation rec {
+@@ -1,10 +1,10 @@
+ { stdenv, fetchFromGitHub, libpcap,/* gnutls, libgcrypt,*/ libxml2, glib
+ , geoip, geolite-legacy, sqlite, which, autoreconfHook, mariadb, readline80
+-, pkgconfig, groff, curl, json_c, luajit, zeromq, rrdtool, libmaxminddb
++, pkgconfig, groff, curl, json_c, zeromq, rrdtool, libmaxminddb
+ }:
+ 
+ # ntopng includes LuaJIT, mongoose, rrdtool and zeromq in its third-party/
+-# directory, but we use luajit, zeromq, and rrdtool from nixpkgs
++# directory, but we use zeromq, and rrdtool from nixpkgs
+ 
+ let
+   ndpi = fetchFromGitHub {
+@@ -35,7 +35,7 @@ in stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [ libpcap/* gnutls libgcrypt*/ libxml2 libmaxminddb glib geoip geolite-legacy
+-    sqlite curl json_c luajit zeromq mariadb readline80 rrdtool ];
++    sqlite curl json_c zeromq mariadb readline80 rrdtool ];
+ 
    nativeBuildInputs = [ autoreconfHook groff pkgconfig which ];
  
-   autoreconfPhase = ''
--    substituteInPlace autogen.sh --replace "/bin/rm" "rm"
-     $shell autogen.sh
-   '';
- 
-@@ -49,8 +48,6 @@ in stdenv.mkDerivation rec {
-   '';
- 
-   preBuild = ''
--    substituteInPlace src/Ntop.cpp --replace "/usr/local" "$out"
--
-     sed -e "s|\(#define CONST_DEFAULT_DATA_DIR\).*|\1 \"/var/lib/ntopng\"|g" \
-         -e "s|\(#define CONST_DEFAULT_DOCS_DIR\).*|\1 \"$out/share/ntopng/httpdocs\"|g" \
-         -e "s|\(#define CONST_DEFAULT_SCRIPTS_DIR\).*|\1 \"$out/share/ntopng/scripts\"|g" \
