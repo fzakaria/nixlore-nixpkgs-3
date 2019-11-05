@@ -1,58 +1,36 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/phpfpm: fix apply global phpOptions
-Date: Tue, 05 Nov 2019 20:20:22 +0000
-Message-ID: <72767.c550002393@nixpkgs.nixlore.dev>
-In-Reply-To: <72767@nixpkgs.nixlore.dev>
-References: <72767@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Port tests to Python
+Date: Tue, 05 Nov 2019 20:47:37 +0000
+Message-ID: <72857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72767#issuecomment-550002393
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72857
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This code:
-```
-        settings = mapAttrs (name: mkDefault){
-          listen = poolOpts.socket;
-          user = poolOpts.user;
-          group = poolOpts.group;
-```
-generates a file in this form
-```
-[test-01]
-group = wwwrun
-listen = 9000
-listen.allowed_clients = 127.0.0.1, 129.0.0.223, 129.0.0.48
-listen.backlog = 65536
-listen.group = wwwrun
-listen.mode = 0660
-listen.owner = wwwrun
-pm = dynamic
-pm.max_children = 20
-pm.max_requests = 400
-pm.max_spare_servers = 12
-pm.min_spare_servers = 2
-pm.start_servers = 4
-user = wwwrun
-```
-How to make lines displayed first:
-```
-[test-01]
-listen = 9000
-user = wwwrun
-group = wwwrun
-listen = 9000
-listen.allowed_clients = 127.0.0.1, 129.0.0.223, 129.0.0.48
-listen.backlog = 65536
-listen.group = wwwrun
-listen.mode = 0660
-listen.owner = wwwrun
-pm = dynamic
-pm.max_children = 20
-pm.max_requests = 400
-pm.max_spare_servers = 12
-pm.min_spare_servers = 2
-pm.start_servers = 4
-```
+###### Motivation for this change
+#72828
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @mmahut
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72857
+base-commit: 91b01aef6653c2b410a46d4bc6871f2ba226a792
