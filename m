@@ -1,30 +1,37 @@
-From: "bb010g" <bb010g@users.noreply.github.com>
+From: "matthuszagh" <matthuszagh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gst-launch-1.0 needs glib-networking for SSL/TLS support
-Date: Tue, 05 Nov 2019 03:10:30 +0000
-Message-ID: <72579.c549644178@nixpkgs.nixlore.dev>
-In-Reply-To: <72579@nixpkgs.nixlore.dev>
-References: <72579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] kicad: python2 -> python3
+Date: Tue, 05 Nov 2019 03:19:58 +0000
+Message-ID: <72813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72579#issuecomment-549644178
-X-GitHub-Login: bb010g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72813
+X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also is showing up for me on `gnome3.gnome-boxes`.
+###### Motivation for this change
+Python2 is EOL and KiCad [supports Python 3](http://kicad-pcb.org/blog/2019/03/KiCad-5.1.0-Release/).
 
-```
-(gnome-boxes:10211): Boxes-WARNING **: 19:05:18.627: downloader.vala:212: Error loading logo file 'https://gitlab.gnome.org/GNOME/gnome-boxes-logos/raw/master/logos/ubuntu.svg': TLS/SSL support not available; install glib-networking
-(gnome-boxes:10211): Boxes-WARNING **: 19:05:18.627: downloader.vala:212: Error loading logo file 'https://gitlab.gnome.org/GNOME/gnome-boxes-logos/raw/master/logos/ubuntu.svg': TLS/SSL support not available; install glib-networking
-(gnome-boxes:10211): Boxes-WARNING **: 19:05:18.754: downloader.vala:212: Error loading logo file 'https://gitlab.gnome.org/GNOME/gnome-boxes-logos/raw/master/logos/debian.svg': TLS/SSL support not available; install glib-networking
-(gnome-boxes:10211): Boxes-WARNING **: 19:05:18.754: downloader.vala:212: Error loading logo file 'https://gitlab.gnome.org/GNOME/gnome-boxes-logos/raw/master/logos/debian.svg': TLS/SSL support not available; install glib-networking
-(gnome-boxes:10211): Boxes-WARNING **: 19:05:18.755: downloader.vala:212: Error loading logo file 'https://gitlab.gnome.org/GNOME/gnome-boxes-logos/raw/master/logos/opensuse.svg': TLS/SSL support not available; install glib-networking
-(gnome-boxes:10211): Boxes-WARNING **: 19:05:18.755: downloader.vala:212: Error loading logo file 'https://gitlab.gnome.org/GNOME/gnome-boxes-logos/raw/master/logos/opensuse.svg': TLS/SSL support not available; install glib-networking
-(gnome-boxes:10211): Boxes-WARNING **: 19:05:18.958: downloader.vala:212: Error loading logo file 'https://gitlab.gnome.org/GNOME/gnome-boxes-logos/raw/master/logos/silverblue.svg': TLS/SSL support not available; install glib-networking
-(gnome-boxes:10211): Boxes-WARNING **: 19:05:18.958: downloader.vala:212: Error loading logo file 'https://gitlab.gnome.org/GNOME/gnome-boxes-logos/raw/master/logos/silverblue.svg': TLS/SSL support not available; install glib-networking
-(gnome-boxes:10211): Boxes-WARNING **: 19:05:18.960: downloader.vala:212: Error loading logo file 'https://gitlab.gnome.org/GNOME/gnome-boxes-logos/raw/master/logos/fedora.svg': TLS/SSL support not available; install glib-networking
-(gnome-boxes:10211): Boxes-WARNING **: 19:05:18.960: downloader.vala:212: Error loading logo file 'https://gitlab.gnome.org/GNOME/gnome-boxes-logos/raw/master/logos/fedora.svg': TLS/SSL support not available; install glib-networking
-(gnome-boxes:10211): Boxes-WARNING **: 19:05:19.040: downloader.vala:212: Error loading logo file 'https://gitlab.gnome.org/GNOME/gnome-boxes-logos/raw/master/logos/redhat.svg': TLS/SSL support not available; install glib-networking
-(gnome-boxes:10211): Boxes-WARNING **: 19:05:19.040: downloader.vala:212: Error loading logo file 'https://gitlab.gnome.org/GNOME/gnome-boxes-logos/raw/master/logos/redhat.svg': TLS/SSL support not available; install glib-networking
-```
+###### Things done
+Bump python version to 3, wx_python to Phoenix and gtk2 to gtk3.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72813
+base-commit: d2d009f4a6b930678c65f5ed13a4f48b3575e2a4
