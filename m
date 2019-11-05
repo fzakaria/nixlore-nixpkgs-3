@@ -1,17 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ipfs-cluster 0.9.0 -> 0.11.0
-Date: Tue, 05 Nov 2019 15:57:26 +0000
-Message-ID: <72820.r311836522@nixpkgs.nixlore.dev>
-In-Reply-To: <72820@nixpkgs.nixlore.dev>
-References: <72820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Vault: fix config when file backend is used
+Date: Tue, 05 Nov 2019 15:58:13 +0000
+Message-ID: <72787.c549885704@nixpkgs.nixlore.dev>
+In-Reply-To: <72787@nixpkgs.nixlore.dev>
+References: <72787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72820#pullrequestreview-311836522
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72787#issuecomment-549885704
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Looks good except for the name issue.
+rebased on latest master and converted vault vm test to python /cc #72828
