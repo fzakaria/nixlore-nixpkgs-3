@@ -1,39 +1,90 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ghostscript: add patches for CVE-2019-3839
-Date: Tue, 05 Nov 2019 00:29:17 +0000
-Message-ID: <72808.patch.6db96e97c881@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ghostscript: add patches for CVE-2019-10216, CVE-2019-14811, CVE-2019-14812, CVE-2019-14813 and some of CVE-2019-14817
+Date: Tue, 05 Nov 2019 00:29:18 +0000
+Message-ID: <72808.patch.7e2ddc63cc7e@nixpkgs.nixlore.dev>
 In-Reply-To: <72808@nixpkgs.nixlore.dev>
 References: <72808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72808/commits/6db96e97c88161be009f62015ef6a462432e8ebb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72808/commits/7e2ddc63cc7e21c950dcf7600dedf9090197e092
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f55969bbb365f63d4608876a4dc3522712d4c737)
----
- pkgs/misc/ghostscript/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+as with master, not all of the CVE-2019-14817 patch applies cleanly, but
+the parts that do should provide some protection
 
+(cherry picked from commit bd3f644a9067e3c70e296cca8a4cdbb8b6bbc2f5)
+---
+ .../ghostscript/9.26-CVE-2019-10216.patch     | 36 +++++++++++++++++++
+ pkgs/misc/ghostscript/default.nix             | 14 ++++++++
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/misc/ghostscript/9.26-CVE-2019-10216.patch
+
+diff --git a/pkgs/misc/ghostscript/9.26-CVE-2019-10216.patch b/pkgs/misc/ghostscript/9.26-CVE-2019-10216.patch
+new file mode 100644
+index 000000000000..d1c8dbcfe42b
+--- /dev/null
++++ b/pkgs/misc/ghostscript/9.26-CVE-2019-10216.patch
+@@ -0,0 +1,36 @@
++Based on upstream commit 5b85ddd19a8420a1bd2d5529325be35d78e94234
++--- a/Resource/Init/gs_type1.ps
+++++ b/Resource/Init/gs_type1.ps
++@@ -118,25 +118,25 @@
++                          ( to be the same as glyph: ) print 1 index //== exec } if
++                    3 index exch 3 index //.growput systemdict /superexec known {//superexec}{1183615869 internaldict /superexec get exec} ifelse
++                                                                  % scratch(string) RAGL(dict) AGL(dict) CharStrings(dict) cstring gname
++-                 }
+++                 }executeonly
++                  {pop} ifelse
++-               } forall
+++               } executeonly forall
++                pop pop
++-             }
+++             } executeonly
++              {
++                pop pop pop
++              } ifelse
++-           }
+++           } executeonly
++            {
++                                                                % scratch(string) RAGL(dict) AGL(dict) CharStrings(dict) cstring gname
++              pop pop
++            } ifelse
++-         } forall
+++         } executeonly forall
++          3 1 roll pop pop
++-     } if
+++     } executeonly if
++      pop
++      dup /.AGLprocessed~GS //true //.growput systemdict /superexec known {//superexec}{1183615869 internaldict /superexec get exec} ifelse
++-   } if
+++   } executeonly if
++ 
++    %% We need to excute the C .buildfont1 in a stopped context so that, if there
++    %% are errors we can put the stack back sanely and exit. Otherwise callers won't
 diff --git a/pkgs/misc/ghostscript/default.nix b/pkgs/misc/ghostscript/default.nix
-index 6a020fa3869a..b3be05fef179 100644
+index b3be05fef179..b44c38588edd 100644
 --- a/pkgs/misc/ghostscript/default.nix
 +++ b/pkgs/misc/ghostscript/default.nix
-@@ -51,6 +51,16 @@ stdenv.mkDerivation rec {
-       url = "http://git.ghostscript.com/?p=ghostpdl.git;a=patch;h=d3537a54740d78c5895ec83694a07b3e4f616f61";
-       sha256 = "1hr8bpi87bbg1kvv28kflmfh1dhzxw66p9q0ddvbrj72qd86p3kx";
+@@ -61,6 +61,20 @@ stdenv.mkDerivation rec {
+       url = "http://git.ghostscript.com/?p=ghostpdl.git;a=patch;h=db24f253409d5d085c2760c814c3e1d3fa2dac59";
+       sha256 = "1h6kpwc6ryr6jlxjr6bfnvmmf8x0kqmyjlx3hggqjs23n0wsr9p9";
      })
++    ./9.26-CVE-2019-10216.patch
 +    (fetchpatch {
-+      name = "CVE-2019-3839-part-1";
-+      url = "http://git.ghostscript.com/?p=ghostpdl.git;a=patch;h=4ec9ca74bed49f2a82acb4bf430eae0d8b3b75c9";
-+      sha256 = "0gn1n9fq5msrxxzspidcnmykp1iv3yvx5485fddmgrslr52ngcf9";
++        name = "CVE-2019-14811.CVE-2019-14812.CVE-2019-14813.patch";
++        url = "https://git.ghostscript.com/?p=ghostpdl.git;a=patch;h=885444fcbe10dc42787ecb76686c8ee4dd33bf33";
++        sha256 = "19928sr7xpx7iibk9gn127g0r1yv2lcfpwgk2ipzz4wgrs3f5j70";
 +    })
 +    (fetchpatch {
-+      name = "CVE-2019-3839-part-2";
-+      url = "http://git.ghostscript.com/?p=ghostpdl.git;a=patch;h=db24f253409d5d085c2760c814c3e1d3fa2dac59";
-+      sha256 = "1h6kpwc6ryr6jlxjr6bfnvmmf8x0kqmyjlx3hggqjs23n0wsr9p9";
++        name = "CVE-2019-14817-partial.patch";
++        url = "https://git.ghostscript.com/?p=ghostpdl.git;a=patch;h=cd1b1cacadac2479e291efe611979bdc1b3bdb19";
++        # patch doesn't apply cleanly to all files, but at least partially applying it fixes
++        # *some* of the problematic sites.
++        excludes = ["Resource/Init/pdf_font.ps" "Resource/Init/pdf_draw.ps"];
++        sha256 = "04sy05svm3d2hyyzq41x5aqg3cgg2shaq08ivdqsys95nlihccpn";
 +    })
    ];
  
