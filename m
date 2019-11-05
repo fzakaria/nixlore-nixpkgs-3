@@ -1,35 +1,30 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9-Patrick_Bubel?= <code@andre-bubel.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.jsonrpclib-pelix: Remove moredread as maintainer
-Date: Tue, 05 Nov 2019 18:43:51 +0000
-Message-ID: <72852@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.jsonrpclib-pelix: remove moredread as maintainer
+Date: Tue, 05 Nov 2019 18:43:52 +0000
+Message-ID: <72852.patch.c69c7fc4f2d6@nixpkgs.nixlore.dev>
+In-Reply-To: <72852@nixpkgs.nixlore.dev>
+References: <72852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72852/commits/c69c7fc4f2d629fd4a8b87405ee6a1ed32a97669
 X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-See https://github.com/NixOS/nixpkgs/issues/54249
-
-In short, I don't feel comfortable to maintain such a security critical dependency for a cryptocurrency package (`electrum` etc.) at the moment.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72852
-base-commit: 1a1bab34ccf6d96950366eb672d6a1c675b80a73
+ pkgs/development/python-modules/jsonrpclib-pelix/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/jsonrpclib-pelix/default.nix b/pkgs/development/python-modules/jsonrpclib-pelix/default.nix
+index 4697fb0c1133..2d017ca11015 100644
+--- a/pkgs/development/python-modules/jsonrpclib-pelix/default.nix
++++ b/pkgs/development/python-modules/jsonrpclib-pelix/default.nix
+@@ -18,6 +18,6 @@ buildPythonPackage rec {
+     description = "JSON RPC client library - Pelix compatible fork";
+     homepage = https://pypi.python.org/pypi/jsonrpclib-pelix/;
+     license = lib.licenses.asl20;
+-    maintainers = with maintainers; [ moredread ];
++    maintainers = with maintainers; [ ];
+   };
+ }
