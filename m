@@ -1,15 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert "lvm2: enable parallel building"
-Date: Tue, 05 Nov 2019 10:40:07 +0000
-Message-ID: <72823.c549766913@nixpkgs.nixlore.dev>
-In-Reply-To: <72823@nixpkgs.nixlore.dev>
-References: <72823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Port tests to Python
+Date: Tue, 05 Nov 2019 10:47:28 +0000
+Message-ID: <72810.rc342495150@nixpkgs.nixlore.dev>
+In-Reply-To: <72810.rc342423074@nixpkgs.nixlore.dev>
+References: <72810@nixpkgs.nixlore.dev> <72810.rc342423074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72823#issuecomment-549766913
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72810#discussion_r342495150
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kirelagin (thanks! Appreciated!)
+> diff --git a/nixos/tests/tor.nix b/nixos/tests/tor.nix
+> @@ -21,8 +21,11 @@ rec {
+> [...]
+>  
+>    testScript = ''
+> -    $client->waitForUnit("tor.service");
+> -    $client->waitForOpenPort(9051);
+> -    $client->succeed("echo GETINFO version | nc 127.0.0.1 9051") =~ /514 Authentication required./ or die;
+> +    client.wait_for_unit("tor.service")
+> +    client.wait_for_open_port(9051)
+> +    if not "514 Authentication required." in client.succeed(
+
+Yeah, `foo or die` idiom should be rewritten to `assert foo`
