@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 19.09 Keras 2.2.4 is not compatible with Tensorflow 1.14 due to multi-gpu
-Date: Tue, 05 Nov 2019 10:38:20 +0000
-Message-ID: <72799.c549766303@nixpkgs.nixlore.dev>
-In-Reply-To: <72799@nixpkgs.nixlore.dev>
-References: <72799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] More flexible systemd expression for minimal builds
+Date: Tue, 05 Nov 2019 10:38:30 +0000
+Message-ID: <72802.c549766364@nixpkgs.nixlore.dev>
+In-Reply-To: <72802@nixpkgs.nixlore.dev>
+References: <72802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72799#issuecomment-549766303
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72802#issuecomment-549766364
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That most likely means exchanging one bug for another. If you as a user cannot work with a specific version then as a user pick another version.
+Alright, an unscientifically chosen subset of tests (`{boot,login,systemd*}.nix`) passes.
