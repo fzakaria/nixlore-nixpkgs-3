@@ -1,95 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] busybox: 1.30.1 -> 1.31.1
-Date: Tue, 05 Nov 2019 09:57:11 +0000
-Message-ID: <72452.r311615740@nixpkgs.nixlore.dev>
-In-Reply-To: <72452@nixpkgs.nixlore.dev>
-References: <72452@nixpkgs.nixlore.dev>
+Subject: Re: scikit-learn fails to build with MKL
+Date: Tue, 05 Nov 2019 10:30:49 +0000
+Message-ID: <72351.closed.1572949849@nixpkgs.nixlore.dev>
+In-Reply-To: <72351@nixpkgs.nixlore.dev>
+References: <72351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72452#pullrequestreview-311615740
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72351
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nix-review pr 72452` [1](https://github.com/Mic92/nix-review)
-
-  1 package are marked as broken and were skipped:
-- nix-exec (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-
-  5 package failed to build:
-- citrix_workspace (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - citrix_workspace_19_3_0 (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - citrix_workspace_19_6_0 (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - citrix_workspace_19_8_0 (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - python38Packages.nixpkgs (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-
-  63 package were build:
-- bundix (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - busybox (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - busybox-sandbox-shell (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - cabal2nix (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - cachix (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - common-updater-scripts (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - crystal2nix (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - deepin.dde-kwin (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - deepin.dde-launcher (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - deepin.dde-session-ui (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - dep2nix (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - discover (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - disnix (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - disnixos (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - epson-escpr2 (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - fcron (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - fusionInventory (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - gnome3.gnome-packagekit (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - gnome3.gnome-software (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - simple-scan (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - go2nix (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - haskellPackages.cachix (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - haskellPackages.nix-paths (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - hydra (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - lightdm (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - lightdm-enso-os-greeter (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - lightdm-mini-greeter (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - lightdm_gtk_greeter (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - lightdm_qt (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - lispPackages.quicklisp-to-nix (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - lispPackages.quicklisp-to-nix-system-info (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - molly-guard (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - nix (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - nix-bundle (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - nix-du (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - nix-index (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - nix-pin (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - nix-plugins (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - nix-prefetch (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - nix-prefetch-bzr (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - nix-prefetch-cvs (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - nix-prefetch-docker (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - nix-prefetch-git (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - nix-prefetch-hg (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - nix-prefetch-scripts (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - nix-prefetch-svn (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - nix-review (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - nix-serve (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - nix-update-source (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - nixFlakes (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - nixUnstable (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - nixos-generators (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - nixui (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - packagekit (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - packagekit-qt (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - pantheon.elementary-greeter (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - pipework (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - python37Packages.nixpkgs (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - python37Packages.pythonix (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - python38Packages.pythonix (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - system-config-printer (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - vgo2nix (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-  - vulnix (citrix_workspace_19_10_0 ,citrix_workspace_unwrapped ,citrix_workspace_unwrapped_19_10_0 ,citrix_workspace_unwrapped_19_3_0 ,citrix_workspace_unwrapped_19_6_0 ,citrix_workspace_unwrapped_19_8_0 ,nixStable ,plasma5.discover ,gnome3.simple-scan)
-
----
-
-* all `citrixWorkspace` "failures" are not build failures, I just didn't have the sources available in my nix-store ;
-* `python38Packages.nixpkgs` is already failing on Hydra, not a regression.
+Closed.
