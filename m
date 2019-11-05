@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qtbitcointrader: 1.40.41 -> 1.40.43
-Date: Fri, 01 Nov 2019 19:04:53 +0000
-Message-ID: <69926.c548913277@nixpkgs.nixlore.dev>
-In-Reply-To: <69926@nixpkgs.nixlore.dev>
-References: <69926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Unset unused variables in setup.sh
+Date: Tue, 05 Nov 2019 19:43:12 +0000
+Message-ID: <69603.merged.1572982992@nixpkgs.nixlore.dev>
+In-Reply-To: <69603@nixpkgs.nixlore.dev>
+References: <69603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69926#issuecomment-548913277
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69603
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works for me, I've seen this xcb error before, so I assume its out of scope for this package.
+Merged into staging as 9ffedfef814f58ffef7499d23fcdc1025f6fc0df.
