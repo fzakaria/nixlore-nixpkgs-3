@@ -1,15 +1,18 @@
-From: "matthuszagh" <matthuszagh@users.noreply.github.com>
+From: "baracoder" <baracoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] openems: init at 0.35.0
-Date: Tue, 05 Nov 2019 03:24:52 +0000
-Message-ID: <69262.c549646926@nixpkgs.nixlore.dev>
-In-Reply-To: <69262@nixpkgs.nixlore.dev>
-References: <69262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet-sdk_3: init at 3.0.100
+Date: Tue, 05 Nov 2019 11:23:39 +0000
+Message-ID: <69392.c549781910@nixpkgs.nixlore.dev>
+In-Reply-To: <69392@nixpkgs.nixlore.dev>
+References: <69392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69262#issuecomment-549646926
-X-GitHub-Login: matthuszagh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69392#issuecomment-549781910
+X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a heads up, I believe the eval should succeed now that my name is in the maintainers list.
+@juselius @jonringer  There is now a preview of 3.1 available. Can you please check if the issues are fixed?
+See https://github.com/dotnet/core-setup/pull/8644 and https://devblogs.microsoft.com/dotnet/announcing-net-core-3-1-preview-2/
+
+Another note:  Would it make sense to move common code to `generic.nix` and just set version for the different versions?
