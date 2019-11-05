@@ -1,15 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.moderngl_window: init at 1.2.0
-Date: Mon, 04 Nov 2019 10:14:04 +0000
-Message-ID: <67399.c549290006@nixpkgs.nixlore.dev>
-In-Reply-To: <67399@nixpkgs.nixlore.dev>
-References: <67399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Do Not Merge [yet]] Update jupyterlab
+Date: Tue, 05 Nov 2019 05:01:57 +0000
+Message-ID: <67423.c549663661@nixpkgs.nixlore.dev>
+In-Reply-To: <67423@nixpkgs.nixlore.dev>
+References: <67423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67399#issuecomment-549290006
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67423#issuecomment-549663661
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build printrun python27Packages.gym python27Packages.pyglet python27Packages.pytmx python37Packages.gym python37Packages.moderngl-window python37Packages.pyglet python37Packages.pytmx python37Packages.roboschool python38Packages.gym python38Packages.moderngl-window python38Packages.pyglet python38Packages.pytmx python38Packages.roboschool
+At work we are developing an extension for JupyterLab.  I'd really like to be able to write a nix expression to be able to create a development environment for JupyterLab extensions.
+
+We are developing against a post-1.0 version of JupyterLab, so ideally I'd like to use this PR along with [`jupyterWith`](https://github.com/tweag/jupyterWith).
+
+@Infinisil Is there anything you need help with to get this PR in a state where it can be merged in?
