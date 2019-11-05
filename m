@@ -1,15 +1,19 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.CryptOpenSSLX509: init at 1.813
-Date: Tue, 05 Nov 2019 07:24:08 +0000
-Message-ID: <71904.c549696519@nixpkgs.nixlore.dev>
-In-Reply-To: <71904@nixpkgs.nixlore.dev>
-References: <71904@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.tensorflow build is broken on master
+Date: Tue, 05 Nov 2019 07:26:31 +0000
+Message-ID: <71578.c549697207@nixpkgs.nixlore.dev>
+In-Reply-To: <71578@nixpkgs.nixlore.dev>
+References: <71578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71904#issuecomment-549696519
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71578#issuecomment-549697207
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build perl528Packages.CryptOpenSSLX509 perl530Packages.CryptOpenSSLX509
+This seems to be an error in how the overlays directory gets folded over.... doing,
+```
+$ nix-shell -p "with import ./. { overlays = [ (import /home/jon/bazelOverlay.nix) ];}; python3Packages.tensorflow"
+```
+builds just fine.
