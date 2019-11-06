@@ -1,29 +1,29 @@
 From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyfda: init at 0.2.1
-Date: Wed, 06 Nov 2019 13:17:52 +0000
-Message-ID: <72875.r312411633@nixpkgs.nixlore.dev>
-In-Reply-To: <72875@nixpkgs.nixlore.dev>
-References: <72875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jasmin: init at 2.4
+Date: Wed, 06 Nov 2019 13:19:29 +0000
+Message-ID: <72855.rc343088866@nixpkgs.nixlore.dev>
+In-Reply-To: <72855.patch.446368e5290f@nixpkgs.nixlore.dev>
+References: <72855@nixpkgs.nixlore.dev> <72855.patch.446368e5290f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72875#pullrequestreview-312411633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72855#discussion_r343088866
 X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/compilers/jasmin/default.nix b/pkgs/development/compilers/jasmin/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    install -Dm644 jasmin.jar $out/share/java/jasmin.jar
+> +    mkdir -p $out/bin
+> +    makeWrapper ${jre}/bin/java $out/bin/jasmin \
+> +      --add-flags "-jar $out/share/java/jasmin.jar"
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "an assembler for the Java Virtual Machine";
 
-Does it work for you?
-When I try to start it, it fails to find the QT plugins:
-
+```suggestion
+    description = "An assembler for the Java Virtual Machine";
 ```
-> ./result/bin/pyfdax
-[   INFO] [pyfda.pyfda_rc:191] Using 'DejaVu Sans' font.
-qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
-This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
-
-fish: “./result/bin/pyfdax” terminated by signal SIGABRT (Abort)
-```
-
-See:  https://nixos.org/nixpkgs/manual/#sec-language-qt
