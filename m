@@ -1,42 +1,41 @@
-From: "Red Davies" <red@infect.me>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] icu: bugfix #71142 - Fixes icu-config reporting bad location
-Date: Wed, 06 Nov 2019 02:13:16 +0000
-Message-ID: <72869.patch.c8bfae0819a1@nixpkgs.nixlore.dev>
-In-Reply-To: <72869@nixpkgs.nixlore.dev>
-References: <72869@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add RNNoise, use it in Mumble
+Date: Wed, 06 Nov 2019 02:23:48 +0000
+Message-ID: <72870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72869/commits/c8bfae0819a1343bd435d7a6e22671594ecb5e5d
-X-GitHub-Login: redvers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72870
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/icu/base.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/icu/base.nix b/pkgs/development/libraries/icu/base.nix
-index 0a8cb7d46843..47ca63fca990 100644
---- a/pkgs/development/libraries/icu/base.nix
-+++ b/pkgs/development/libraries/icu/base.nix
-@@ -63,10 +63,16 @@ let
-     # remove dependency on bootstrap-tools in early stdenv build
-     postInstall = stdenv.lib.optionalString stdenv.isDarwin ''
-       sed -i 's/INSTALL_CMD=.*install/INSTALL_CMD=install/' $out/lib/icu/${version}/pkgdata.inc
--    '' + ''
-+    '' + (let
-+      replacements = [
-+        { from = "\${prefix}/include"; to = "${placeholder "dev"}/include"; } # --cppflags-searchpath
-+        { from = "\${pkglibdir}/Makefile.inc"; to = "${placeholder "dev"}/lib/icu/Makefile.inc"; } # --incfile
-+        { from = "\${pkglibdir}/pkgdata.inc"; to = "${placeholder "dev"}/lib/icu/pkgdata.inc"; } # --incpkgdatafile
-+      ];
-+    in ''
-       substituteInPlace "$dev/bin/icu-config" \
--        --replace \''${pkglibdir}/Makefile.inc "$dev/lib/icu/Makefile.inc"
--    '';
-+        ${lib.concatMapStringsSep " " (r: "--replace '${r.from}' '${r.to}'") replacements}
-+    '');
- 
-     postFixup = ''moveToOutput lib/icu "$dev" '';
-   };
+Vastly improves suppression of background and typing noises.
+
+![image](https://user-images.githubusercontent.com/399535/68262952-0aabdc00-0045-11ea-8c82-0508e1372373.png)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+Me as new maintainer.
+
+@chpatrick to test, then we can remove `WIP`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72870
+base-commit: 0cad3f67340c092bb2dc88c985ace1f6bf00add3
