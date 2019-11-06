@@ -1,37 +1,33 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zabbix: minor version bump
-Date: Wed, 06 Nov 2019 02:30:18 +0000
-Message-ID: <72871@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zabbix40: 4.0.13 -> 4.0.14
+Date: Wed, 06 Nov 2019 02:30:19 +0000
+Message-ID: <72871.patch.e9a37289e042@nixpkgs.nixlore.dev>
+In-Reply-To: <72871@nixpkgs.nixlore.dev>
+References: <72871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72871/commits/e9a37289e042632fa8d22d4169d6a4116d0b292a
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://www.zabbix.com/rn/rn4.0.14
-https://www.zabbix.com/rn/rn4.4.1
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72871
-base-commit: 0cad3f67340c092bb2dc88c985ace1f6bf00add3
+ pkgs/servers/monitoring/zabbix/versions.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/zabbix/versions.nix b/pkgs/servers/monitoring/zabbix/versions.nix
+index 03e9464de014..e3324ef09fa4 100644
+--- a/pkgs/servers/monitoring/zabbix/versions.nix
++++ b/pkgs/servers/monitoring/zabbix/versions.nix
+@@ -10,8 +10,8 @@ generic: {
+   };
+ 
+   v40 = generic {
+-    version = "4.0.13";
+-    sha256 = "1hz4sdj4nw8fh124dqd41ag2wv4rcp4snpxgk80nx76rssw6c9ny";
++    version = "4.0.14";
++    sha256 = "0igdxxfc61rqx6r7r81jsmv2d7nxw4whai211gk3y88dfm7l4xkb";
+   };
+ 
+   v30 = generic {
