@@ -1,59 +1,40 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ntopng: 2.0 -> 3.8
-Date: Wed, 06 Nov 2019 13:54:27 +0000
-Message-ID: <72862.c550318892@nixpkgs.nixlore.dev>
-In-Reply-To: <72862@nixpkgs.nixlore.dev>
-References: <72862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] gitlab: 12.4.1 -> 12.4.2
+Date: Wed, 06 Nov 2019 14:02:16 +0000
+Message-ID: <72894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72862#issuecomment-550318892
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72894
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Have you tried, or taken a look at, the ntopng nixos module (`./nixos/modules/services/networking/ntopng.nix`)? Does it need any changes?
+###### Motivation for this change
+- Update GitLab from 12.4.1 -> 12.4.2
+- Stop building GitLab components on macOS, since it, seemingly at random, [fails to fetch the sources on Hydra](https://hydra.nixos.org/build/104616339). This can cause Linux builds to fail too, since the failure gets cached. Since we don't build the rails app for macOS, I don't see any reason why the rest should be built.
+- Lower the allowed memory usage when compiling webpack assets to give the i686 build on Hydra a chance of succeeding. Is there any way to test this before merging?
 
-No, I have not tried it.
+###### Things done
 
-I am also still a bit confused about the ntopng and ntopng-edge separation and what it means; and why the former needs the mysql / mariasql client library, ie. why it is not simply optional.
+- Tested basic functionality in local VM
 
-> I ask because it mentions redis used for persistent storage, which maybe is something mariadb is used for?
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Matter of fact, it does run without mariadb, just like it did before. It is only an option for dumping:
-```
-[--dump-flows|-F] <mode>            | Dump expired flows. Mode:
-                                    | es            Dump in ElasticSearch database
-                                    |   Format:
-                                    |   es;<mapping type>;<idx name>;<es URL>;<http auth>
-                                    |   Example:
-                                    |   es;ntopng;ntopng-%Y.%m.%d;http://localhost:9200/_bulk;
-                                    |   Notes:
-                                    |   The <idx name> accepts the strftime() format.
-                                    |   <mapping type>s have been removed starting at
-                                    |   ElasticSearch version 6. <mapping type> values whill therefore be
-                                    |   ignored when using versions greater than or equal to 6.
-                                    |
-                                    | logstash      Dump in LogStash engine
-                                    |   Format:
-                                    |   logstash;<host>;<proto>;<port>
-                                    |   Example:
-                                    |   logstash;localhost;tcp;5510
-                                    |
-                                    | mysql         Dump in MySQL database
-                                    |   Format:
-                                    |   mysql;<host[@port]|socket>;<dbname>;<table name>;<user>;<pw>
-                                    |   mysql;localhost;ntopng;flows;root;
-                                    |
-                                    | mysql-nprobe  Read from an nProbe-generated MySQL database
-                                    |   Format:
-                                    |   mysql-nprobe;<host|socket>;<dbname>;<prefix>;<user>;<pw>
-                                    |   mysql-nprobe;localhost;ntopng;nf;root;
-                                    |   Notes:
-                                    |    The <prefix> must be the same as used in nProbe.
-                                    |    Only one ntopng -i <interface> is allowed.
-                                    |    Flows are only read. Dump is assumed to be done by nProbe.
-                                    |   Example:
-                                    |     ./nprobe ... --mysql="localhost:ntopng:nf:root:root"
-                                    |     ./ntopng ... --dump-flows="mysql-nprobe;localhost;ntopng;nf;root;root"
-```
+###### Notify maintainers
+
+cc @flokli @fpletz @globin @krav @bgamari
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72894
+base-commit: d8e7f7e2466680462202cf2e72c7bf453b326bed
