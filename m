@@ -1,23 +1,39 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Boot test port fix
-Date: Wed, 06 Nov 2019 23:30:50 +0000
-Message-ID: <72947.rc343382979@nixpkgs.nixlore.dev>
-In-Reply-To: <72947.patch.52ee1026b01b@nixpkgs.nixlore.dev>
-References: <72947@nixpkgs.nixlore.dev> <72947.patch.52ee1026b01b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lego: 3.0.2 -> 3.1.0
+Date: Wed, 06 Nov 2019 23:31:56 +0000
+Message-ID: <72952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72947#discussion_r343382979
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72952
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
-> @@ -597,7 +597,7 @@ def create_socket(path):
->  
->          def process_serial_output():
->              for line in self.process.stdout:
-> -                line = line.decode().replace("\r", "").rstrip()
-> +                line = line.decode(errors="ignore").replace("\r", "").rstrip()
+###### Motivation for this change
 
-is this just to safe guard against binary output?
+lego 3.0.2 won't build anymore because one of the go dependencies cannot be downloaded due to the commit being missing.
+
+This should probably be backported to 19.09.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @andrew-d
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72952
+base-commit: 848399f448201d0d2f2096e07c09d86899ccc235
