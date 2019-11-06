@@ -1,17 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dhcpcd service mysteriously starting after NixOS 19.03 -> 19.09 update
-Date: Wed, 06 Nov 2019 17:50:43 +0000
-Message-ID: <72416.c550424873@nixpkgs.nixlore.dev>
-In-Reply-To: <72416@nixpkgs.nixlore.dev>
-References: <72416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leatherman: 1.8.0 -> 1.9.0
+Date: Wed, 06 Nov 2019 18:25:54 +0000
+Message-ID: <72553.r312647566@nixpkgs.nixlore.dev>
+In-Reply-To: <72553@nixpkgs.nixlore.dev>
+References: <72553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72416#issuecomment-550424873
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72553#pullrequestreview-312647566
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alexeymuranov Good eye. dcc4078492574089a92fef38db8cda527b375e0f has the issue why dcc4078492574089a92fef38db8cda527b375e0f^ does not. Probably the issue is the use of `//` instead of `mkMerge`. cc @worldofpeace.
+Approved.
 
-**Edit:** Indeed it evaluates to `{ _type = "if"; condition = `; content = `; useDHCP = false; wireless = `; }` so the first tow attrsets are lost.
+Result of `nix-review pr 72553` [1](https://github.com/Mic92/nix-review)
+
+  4 package were build:
+- cpp-hocon
+  - facter
+  - leatherman
+  - libwhereami
+
+And `facter` stills runs properly
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
