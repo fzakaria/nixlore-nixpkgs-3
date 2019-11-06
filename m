@@ -1,18 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-history-substring-search: 1.0.1 -> 1.0.2
-Date: Wed, 06 Nov 2019 12:19:35 +0000
-Message-ID: <72695.c550284798@nixpkgs.nixlore.dev>
-In-Reply-To: <72695@nixpkgs.nixlore.dev>
-References: <72695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Nixos integration test ports
+Date: Wed, 06 Nov 2019 12:19:57 +0000
+Message-ID: <72835.c550284935@nixpkgs.nixlore.dev>
+In-Reply-To: <72835@nixpkgs.nixlore.dev>
+References: <72835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72695#issuecomment-550284798
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72835#issuecomment-550284935
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backports:
-
-- 19.09: 6780988df1a
-- 19.03: 54fe0ae50ff
+@domenkozar
