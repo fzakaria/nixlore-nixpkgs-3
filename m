@@ -1,24 +1,43 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: name interpolation don't work in emscripten-packages.nix
-Date: Wed, 06 Nov 2019 16:48:45 +0000
-Message-ID: <72907@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cpio: 2.12 -> 2.13
+Date: Wed, 06 Nov 2019 16:50:05 +0000
+Message-ID: <72908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72907
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72908
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to use the new scheme with pname and version, but it fails here.
 
-```
-  xmlmirror = pkgs.buildEmscriptenPackage rec {
-    pname = "xmlmirror";
-    version = "unstable-2016-06-05";
-```
+###### Motivation for this change
 
-`error: undefined variable 'name' at /home/davidak/code/nixpkgs/pkgs/top-level/emscripten-packages.nix:117:29`
+See https://lists.gnu.org/archive/html/info-gnu/2019-11/msg00002.html
+for release information.
+
+Fixes CVE-2019-14866
+
+The CVE-2015-1197-cpio-2.12.patch that was used still applies, but since upstream says that this CVE have been fixed in 2.13, it should not be necessary anymore.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/72907
+GitHub: https://github.com/NixOS/nixpkgs/pull/72908
+base-commit: 699418dcaaa1e5d54a5a13e90a17bf80e8147f2e
