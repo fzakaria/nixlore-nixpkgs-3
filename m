@@ -1,49 +1,17 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "merijnb" <merijnb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.wurlitzer: add missing python2 dependencies
-Date: Wed, 06 Nov 2019 19:29:23 +0000
-Message-ID: <72928.patch.835eadd480f8@nixpkgs.nixlore.dev>
-In-Reply-To: <72928@nixpkgs.nixlore.dev>
-References: <72928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "python: jupyter_console: 5.2.0 -> 6.0.0"
+Date: Wed, 06 Nov 2019 19:30:45 +0000
+Message-ID: <72926.c550464977@nixpkgs.nixlore.dev>
+In-Reply-To: <72926@nixpkgs.nixlore.dev>
+References: <72926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72928/commits/835eadd480f8602f38e4d1d52931ff4c25792841
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72926#issuecomment-550464977
+X-GitHub-Login: merijnb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/wurlitzer/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+This is already "frozen", if you look at top-level/pythonPackages you'll see that 5.nix is only chosen for python versions below 3.5. This change is to a file named 5.nix, which really should be using a version that starts with 5. The default.nix is on 6.0.0 and that rightly sets the disabled flag. 
 
-diff --git a/pkgs/development/python-modules/wurlitzer/default.nix b/pkgs/development/python-modules/wurlitzer/default.nix
-index 8a4d96515d7c..b946d23acf60 100644
---- a/pkgs/development/python-modules/wurlitzer/default.nix
-+++ b/pkgs/development/python-modules/wurlitzer/default.nix
-@@ -1,8 +1,10 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, isPy27
- , mock
- , pytest
-+, selectors2
- }:
- 
- buildPythonPackage rec {
-@@ -14,6 +16,8 @@ buildPythonPackage rec {
-     sha256 = "0xndv47iwc9k8cp5r9r1z3r0xww0r5x5b7qsmn39gk2gsg0119c6";
-   };
- 
-+  propagatedBuildInputs = lib.optionals isPy27 [ selectors2 ];
-+
-   checkInputs = [ mock pytest ];
- 
-   checkPhase = ''
-@@ -25,4 +29,4 @@ buildPythonPackage rec {
-     homepage = https://github.com/minrk/wurlitzer;
-     license = lib.licenses.mit;
-   };
--}
-\ No newline at end of file
-+}
+The alternative is just deleting this 5.nix and leaving Python 2.7 users in the cold.
