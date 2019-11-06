@@ -1,15 +1,36 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Port gnome3 like tests to python and udisks2
-Date: Wed, 06 Nov 2019 12:07:39 +0000
-Message-ID: <72860.c550281010@nixpkgs.nixlore.dev>
-In-Reply-To: <72860@nixpkgs.nixlore.dev>
-References: <72860@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] manim: init at 0.1.10
+Date: Wed, 06 Nov 2019 12:10:28 +0000
+Message-ID: <72886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72860#issuecomment-550281010
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72886
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am a bit confused by the moving of the tests. In the package set, I thought the plan was to get rid of the `gnome3` namespace. Why not with tests then?
+###### Motivation for this change
+#60284
+
+cc @ajs124 @matthew-piziak
+
+Please try to use it. Should I add some documentation, to make clear, that it can only be run with `manim example.py FooScene` and not `python -m manim example.py FooScene`? (I'm not even sure if the latter works upstream, but they've got it in some documentation).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72886
+base-commit: 16281a9b5379819d305d60d2ae4edf595f1cfaba
