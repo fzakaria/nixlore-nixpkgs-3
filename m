@@ -1,55 +1,46 @@
-From: =?utf-8?q?Kristoffer_S=C3=B8holm?= <k.soeholm@gmail.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.pwntools: 3.12 -> 4.0b0
-Date: Wed, 06 Nov 2019 09:52:05 +0000
-Message-ID: <72879.patch.731ca2119484@nixpkgs.nixlore.dev>
-In-Reply-To: <72879@nixpkgs.nixlore.dev>
-References: <72879@nixpkgs.nixlore.dev>
+Subject: Re: PHP 7.4
+Date: Wed, 06 Nov 2019 10:11:06 +0000
+Message-ID: <72780.c550240805@nixpkgs.nixlore.dev>
+In-Reply-To: <72780@nixpkgs.nixlore.dev>
+References: <72780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72879/commits/731ca2119484b4b1c0a2b8e55b46e3e9bbf04ddc
-X-GitHub-Login: kristoff3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72780#issuecomment-550240805
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the broken build. I chose to go directly to 4.0 beta because
-stable is pretty old, and because 4.0 has python3 support.
----
- .../python-modules/pwntools/default.nix            | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pwntools/default.nix b/pkgs/development/python-modules/pwntools/default.nix
-index da7ddbc7dcb7..72ab1b5c405f 100644
---- a/pkgs/development/python-modules/pwntools/default.nix
-+++ b/pkgs/development/python-modules/pwntools/default.nix
-@@ -5,28 +5,18 @@
- , requests, tox, unicorn, intervaltree, fetchpatch }:
- 
- buildPythonPackage rec {
--  version = "3.12.0";
-+  version = "4.0.0b0";
-   pname = "pwntools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "09a7yhsyqxb4xf2r6mbn3p5zx1wp89lxq7lj34y4zbin6ns5929s";
-+    sha256 = "11f7x7rjad1nawn3r524lzxgz3nk89c6s3xycrscn3n86hh0zgid";
-   };
- 
-   propagatedBuildInputs = [ Mako packaging pysocks pygments ROPGadget capstone paramiko pip psutil pyelftools pyserial dateutil requests tox unicorn intervaltree ];
- 
--  disabled = isPy3k;
-   doCheck = false; # no setuptools tests for the package
- 
--  # Can be removed when 3.13.0 is released
--  patches = [
--    (fetchpatch {
--      url = "https://github.com/Gallopsled/pwntools/commit/9859f54a21404174dd17efee02f91521a2dd09c5.patch";
--      sha256 = "0p0h87npn1mwsd8ciab7lg74bk3ahlk5r0mjbvx4jhihl2gjc3z2";
--    })
--  ];
--
--
-   meta = with stdenv.lib; {
-     homepage = "http://pwntools.com";
-     description = "CTF framework and exploit development library";
+Error with libmysqlclient
+```
+/build/php-7.4.0RC5/ext/mysqli/php_mysqli_structs.h:57:10: fatal error: my_global.h: No such file or directory
+ #include <my_global.h>
+          ^~~~~~~~~~~~~
+```
+with mysqlnd
+```
+/build/php-7.4.0RC5/ext/mysqli/mysqli.c:696:22: error: operator '>' has no left operand
+ #if MYSQL_VERSION_ID > 50110 || defined(MYSQLI_USE_MYSQLND)
+                      ^
+/build/php-7.4.0RC5/ext/mysqli/mysqli.c:700:22: error: operator '>' has no left operand
+ #if MYSQL_VERSION_ID > 50605 || defined(MYSQLI_USE_MYSQLND)
+                      ^
+/build/php-7.4.0RC5/ext/mysqli/mysqli.c:717:23: error: operator '>=' has no left operand
+ #if (MYSQL_VERSION_ID >= 50611 && defined(CLIENT_CAN_HANDLE_EXPIRED_PASSWORDS)) || defined(MYSQLI_USE_MYSQLND)
+                       ^~
+/build/php-7.4.0RC5/ext/mysqli/mysqli.c:738:22: error: operator '>' has no left operand
+ #if MYSQL_VERSION_ID > 50003 || defined(MYSQLI_USE_MYSQLND)
+                      ^
+/build/php-7.4.0RC5/ext/mysqli/mysqli.c:746:22: error: operator '>' has no left operand
+ #if MYSQL_VERSION_ID > 50007 || defined(MYSQLI_USE_MYSQLND)
+                      ^
+/build/php-7.4.0RC5/ext/mysqli/mysqli.c:766:22: error: operator '>' has no left operand
+ #if MYSQL_VERSION_ID > 50001 || defined(MYSQLI_USE_MYSQLND)
+                      ^
+/build/php-7.4.0RC5/ext/mysqli/mysqli.c:770:23: error: operator '>' has no left operand
+ #if (MYSQL_VERSION_ID > 51122 && MYSQL_VERSION_ID < 60000) || (MYSQL_VERSION_ID > 60003) || defined(MYSQLI_USE_MYSQLND)
+                       ^
+/build/php-7.4.0RC5/ext/mysqli/mysqli.c:803:22: error: operator '>' has no left operand
+ #if MYSQL_VERSION_ID > 50002 || defined(MYSQLI_USE_MYSQLND)
+```
