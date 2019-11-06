@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apacheHttpdPackages.mod_tile: init at unstable-2017-01-08
-Date: Wed, 06 Nov 2019 01:45:56 +0000
-Message-ID: <70365.merged.1573004756@nixpkgs.nixlore.dev>
-In-Reply-To: <70365@nixpkgs.nixlore.dev>
-References: <70365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse service: blacklist local IPv6 addresses by default
+Date: Wed, 06 Nov 2019 12:13:59 +0000
+Message-ID: <70336.r312385653@nixpkgs.nixlore.dev>
+In-Reply-To: <70336@nixpkgs.nixlore.dev>
+References: <70336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70365
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70336#pullrequestreview-312385653
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0cad3f67340c092bb2dc88c985ace1f6bf00add3.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
