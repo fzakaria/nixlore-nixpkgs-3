@@ -1,36 +1,63 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "Jan Hrnko" <jan.hrnko@satoshilabs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] Port tests to Python
-Date: Wed, 06 Nov 2019 12:17:05 +0000
-Message-ID: <72887@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] nixos/trickster: port test to python
+Date: Wed, 06 Nov 2019 12:17:06 +0000
+Message-ID: <72887.patch.274fb7e0b98e@nixpkgs.nixlore.dev>
+In-Reply-To: <72887@nixpkgs.nixlore.dev>
+References: <72887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72887/commits/274fb7e0b98e19d284e64510cc101ea54d69bc34
 X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#72828
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72887
-base-commit: abe853b84c58ddbb7c5c07e80090d47480d56c11
+ nixos/tests/trickster.nix | 30 +++++++++++++++++++-----------
+ 1 file changed, 19 insertions(+), 11 deletions(-)
+
+diff --git a/nixos/tests/trickster.nix b/nixos/tests/trickster.nix
+index 1461a32bb07e..e2ca00980d53 100644
+--- a/nixos/tests/trickster.nix
++++ b/nixos/tests/trickster.nix
+@@ -1,4 +1,4 @@
+-import ./make-test.nix ({ pkgs, ... }: {
++import ./make-test-python.nix ({ pkgs, ... }: {
+   name = "trickster";
+   meta = with pkgs.stdenv.lib.maintainers; {
+     maintainers = [ "1000101" ];
+@@ -15,15 +15,23 @@ import ./make-test.nix ({ pkgs, ... }: {
+   };
+ 
+   testScript = ''
+-    startAll;
+-    $prometheus->waitForUnit("prometheus.service");
+-    $prometheus->waitForOpenPort(9090);
+-    $prometheus->waitUntilSucceeds("curl -L http://localhost:9090/metrics | grep 'promhttp_metric_handler_requests_total{code=\"500\"} 0'");
+-    $trickster->waitForUnit("trickster.service");
+-    $trickster->waitForOpenPort(8082);
+-    $trickster->waitForOpenPort(9090);
+-    $trickster->waitUntilSucceeds("curl -L http://localhost:8082/metrics | grep 'promhttp_metric_handler_requests_total{code=\"500\"} 0'");
+-    $trickster->waitUntilSucceeds("curl -L http://prometheus:9090/metrics | grep 'promhttp_metric_handler_requests_total{code=\"500\"} 0'");
+-    $trickster->waitUntilSucceeds("curl -L http://localhost:9090/metrics | grep 'promhttp_metric_handler_requests_total{code=\"500\"} 0'");
++    start_all()
++    prometheus.wait_for_unit("prometheus.service")
++    prometheus.wait_for_open_port(9090)
++    prometheus.wait_until_succeeds(
++        "curl -L http://localhost:9090/metrics | grep 'promhttp_metric_handler_requests_total{code=\"500\"} 0'"
++    )
++    trickster.wait_for_unit("trickster.service")
++    trickster.wait_for_open_port(8082)
++    trickster.wait_for_open_port(9090)
++    trickster.wait_until_succeeds(
++        "curl -L http://localhost:8082/metrics | grep 'promhttp_metric_handler_requests_total{code=\"500\"} 0'"
++    )
++    trickster.wait_until_succeeds(
++        "curl -L http://prometheus:9090/metrics | grep 'promhttp_metric_handler_requests_total{code=\"500\"} 0'"
++    )
++    trickster.wait_until_succeeds(
++        "curl -L http://localhost:9090/metrics | grep 'promhttp_metric_handler_requests_total{code=\"500\"} 0'"
++    )
+   '';
+ })
+\ No newline at end of file
