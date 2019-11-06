@@ -1,40 +1,41 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "Daniel Schaefer" <git@danielschaefer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] protocol: 20171226 -> 2019-03-28
-Date: Wed, 06 Nov 2019 18:43:13 +0000
-Message-ID: <72919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] protocol: 20171226 -> 2019-03-28
+Date: Wed, 06 Nov 2019 18:43:14 +0000
+Message-ID: <72919.patch.623f0b1a4404@nixpkgs.nixlore.dev>
+In-Reply-To: <72919@nixpkgs.nixlore.dev>
+References: <72919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72919/commits/623f0b1a44043683dfa435093840d5ed34e6511a
 X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-It's been quite a while.
-
-###### Things done
-
-Tested the newly supported DHCP protocol:
-```
-./result/bin/protocol dhcp
-```
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @teto
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72919
-base-commit: f28fad5e2fe777534f1c2719a40e69812085dfe5
+ pkgs/applications/networking/protocol/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/protocol/default.nix b/pkgs/applications/networking/protocol/default.nix
+index 7fdb062ef805..8785d2449b3e 100644
+--- a/pkgs/applications/networking/protocol/default.nix
++++ b/pkgs/applications/networking/protocol/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, buildPythonApplication, fetchFromGitHub }:
+ 
+ buildPythonApplication {
+-  pname = "protocol";
+-  version = "20171226";
++  pname = "protocol-unstable";
++  version = "2019-03-28";
+ 
+   src = fetchFromGitHub {
+     owner = "luismartingarcia";
+     repo = "protocol";
+-    rev = "d450da7d8a58595d8ef82f1d199a80411029fc7d";
+-    sha256 = "1g31s2xx0bw8ak5ag1c6mv0p0b8bj5dp3lkk9mxaf2ndj1m1qdkw";
++    rev = "4e8326ea6c2d288be5464c3a7d9398df468c0ada";
++    sha256 = "13l10jhf4vghanmhh3pn91b2jdciispxy0qadz4n08blp85qn9cm";
+   };
+ 
+   meta = with stdenv.lib; {
