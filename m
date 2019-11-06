@@ -1,50 +1,42 @@
-From: "Marius Bergmann" <marius@mtbit.de>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] terraform-provider-pass: init at 1.2.1
-Date: Wed, 06 Nov 2019 21:25:48 +0000
-Message-ID: <72939.patch.bc0a2adb2229@nixpkgs.nixlore.dev>
-In-Reply-To: <72939@nixpkgs.nixlore.dev>
-References: <72939@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.google_cloud_vision: fix tests
+Date: Wed, 06 Nov 2019 21:28:01 +0000
+Message-ID: <72940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72939/commits/bc0a2adb22299f737e2e8c6fba7b6d4acded109e
-X-GitHub-Login: mbrgm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72940
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/data.nix       | 8 ++++++++
- .../networking/cluster/terraform-providers/providers.txt  | 1 +
- 2 files changed, 9 insertions(+)
+###### Motivation for this change
+noticed it was broken reviewing another package
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/data.nix b/pkgs/applications/networking/cluster/terraform-providers/data.nix
-index b561637c1edd..6be9a5092baa 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/data.nix
-+++ b/pkgs/applications/networking/cluster/terraform-providers/data.nix
-@@ -792,6 +792,14 @@
-       version = "0.2.0";
-       sha256  = "0ic5b9djhnb1bs2bz3zdprgy3r55dng09xgc4d9l9fyp85g2amaz";
-     };
-+  pass =
-+    {
-+      owner   = "camptocamp";
-+      repo    = "terraform-provider-pass";
-+      rev     = "1.2.1";
-+      version = "1.2.1";
-+      sha256  = "1hf5mvgz5ycp7shiy8px205d9kwswfjmclg7mlh9a55bkraffahk";
-+    };
-   matchbox =
-     {
-       owner   = "poseidon";
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.txt b/pkgs/applications/networking/cluster/terraform-providers/providers.txt
-index 716f60508a92..bdde66006787 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.txt
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.txt
-@@ -11,6 +11,7 @@ terraform-providers terraform-provider- terraform-provider-\\(azure-classic\\|sc
- 
- # include providers from individual repos
- ajbosco/terraform-provider-segment
-+camptocamp/terraform-provider-pass
- poseidon/terraform-provider-matchbox
- spaceapegames/terraform-provider-wavefront
- tweag/terraform-provider-nixos
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+```
+[2 built, 2 copied (6.1 MiB), 1.8 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/72940
+2 package were build:
+python37Packages.google_cloud_vision python38Packages.google_cloud_vision
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72940
+base-commit: 8b8db86860fe2d51ebcfb0b005ff28d0a9ae669b
