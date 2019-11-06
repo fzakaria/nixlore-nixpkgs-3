@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skrooge: Fix build
-Date: Tue, 05 Nov 2019 23:59:09 +0000
-Message-ID: <71303.c550078361@nixpkgs.nixlore.dev>
-In-Reply-To: <71303@nixpkgs.nixlore.dev>
-References: <71303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixosTests.gnome3-flashback: init
+Date: Wed, 06 Nov 2019 03:24:58 +0000
+Message-ID: <71212.c550125550@nixpkgs.nixlore.dev>
+In-Reply-To: <71212@nixpkgs.nixlore.dev>
+References: <71212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71303#issuecomment-550078361
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71212#issuecomment-550125550
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Understood.
+@jtojnar I disabled the other tests and just made the metacity one available. We should get to reporting the issues with those sessions to gnome-session eventually. (hopefully before 20.03).
