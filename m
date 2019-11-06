@@ -1,23 +1,19 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: xib2nib: clean up
-Date: Wed, 06 Nov 2019 17:09:56 +0000
-Message-ID: <72910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opera: 62.0.3331.43 -> 64.0.3417.83
+Date: Wed, 06 Nov 2019 17:11:56 +0000
+Message-ID: <72587.r312602144@nixpkgs.nixlore.dev>
+In-Reply-To: <72587@nixpkgs.nixlore.dev>
+References: <72587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72910
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72587#pullrequestreview-312602144
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package xib2nib has a commit version packaged that is not even in the master branch, but a branch called "test"!
+Approved.
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/xib2nib/default.nix
-https://github.com/matthewbauer/xib2nib/commit/97c6a53aab83d919805efcae33cf80690e953d1e
+Runs properly
 
-@matthewbauer please get the repo in a clean state (merge commit to master branch, tag version e.g. 0.1) and update the nix package and add a version.
-
-or remove the nix package if it is not relevant anymore
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/72910
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
