@@ -1,21 +1,15 @@
-From: "womfoo" <womfoo@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] facetimehd-firmware: 1.43_4 -> 1.43_5
-Date: Wed, 06 Nov 2019 02:24:13 +0000
-Message-ID: <72804.r312161935@nixpkgs.nixlore.dev>
-In-Reply-To: <72804@nixpkgs.nixlore.dev>
-References: <72804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add RNNoise, use it in Mumble
+Date: Wed, 06 Nov 2019 02:26:06 +0000
+Message-ID: <72870.c550112843@nixpkgs.nixlore.dev>
+In-Reply-To: <72870@nixpkgs.nixlore.dev>
+References: <72870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72804#pullrequestreview-312161935
-X-GitHub-Login: womfoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72870#issuecomment-550112843
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested OK on my MacBookPro11,3 running nixos-unstable. This also needs to be backported to 19.09.
-
-Thanks for looking into this @offlinehacker!
-
-Reviewed-by: womfoo <womfoo@users.noreply.github.com>
+CC @clefru because I got RNNoise from [your NUR](https://github.com/nix-community/nur-combined/blob/16d7867eef4823f347da09db9a8d847bf532dfe7/repos/clefru/pkgs/rnnoise/default.nix), so you may like this upstreaming.
