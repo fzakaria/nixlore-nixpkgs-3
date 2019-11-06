@@ -1,17 +1,20 @@
-From: "redvers" <redvers@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icu: bugfix #71142 - Fixes icu-config reporting bad location
-Date: Wed, 06 Nov 2019 19:56:20 +0000
-Message-ID: <72869.c550475101@nixpkgs.nixlore.dev>
-In-Reply-To: <72869@nixpkgs.nixlore.dev>
-References: <72869@nixpkgs.nixlore.dev>
+Subject: Re: no xfburn on nixos 1909 (marked as broken)
+Date: Wed, 06 Nov 2019 19:57:28 +0000
+Message-ID: <72924.c550475544@nixpkgs.nixlore.dev>
+In-Reply-To: <72924@nixpkgs.nixlore.dev>
+References: <72924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72869#issuecomment-550475101
-X-GitHub-Login: redvers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72924#issuecomment-550475544
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Staging is the `staging` branch, this is the branch where large non-time-critical rebuilds get accumulated for some time before forcing a mass rebuild on master. I think GitHub allows you to edit Pull Request and change the target branch.
+xfce packages are wrapped in xfce attribute
+and the usual packageOverrides does not work
 
-Done!
+is there a way to override xfce4-14.xfburn package?
+
+is the a way to define new xfce package without having it inside nixpkgs?
