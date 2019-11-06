@@ -1,15 +1,17 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ntopng: 2.0 -> 3.8
-Date: Wed, 06 Nov 2019 20:29:24 +0000
-Message-ID: <72862.c550486999@nixpkgs.nixlore.dev>
-In-Reply-To: <72862@nixpkgs.nixlore.dev>
-References: <72862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] chromium: replace update.nix with Python impl
+Date: Wed, 06 Nov 2019 20:31:26 +0000
+Message-ID: <72932.r312723445@nixpkgs.nixlore.dev>
+In-Reply-To: <72932@nixpkgs.nixlore.dev>
+References: <72932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72862#issuecomment-550486999
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72932#pullrequestreview-312723445
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, one more thing that needs to change is that the new daemon requires one to change the password. The default user/password is accepted, but you have to give a new one. Which does not work currently, since it probably cannot store the password anywhere...
+Without having ran it, simply reading, this passes the sniff test. This looks like a manageability improvement.
+
+I'll leave the actual approval and validation to @aszlig :).
