@@ -1,23 +1,23 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.bugwarrior: depend on jira, remove unused test deps
-Date: Sat, 02 Nov 2019 09:13:15 +0000
-Message-ID: <66234.rc341804340@nixpkgs.nixlore.dev>
-In-Reply-To: <66234@nixpkgs.nixlore.dev>
-References: <66234@nixpkgs.nixlore.dev>
+Subject: Re: Test GDM in gnome3-xorg test
+Date: Wed, 06 Nov 2019 21:01:57 +0000
+Message-ID: <66443.c550498727@nixpkgs.nixlore.dev>
+In-Reply-To: <66443@nixpkgs.nixlore.dev>
+References: <66443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66234#discussion_r341804340
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66443#issuecomment-550498727
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -1702,7 +1702,7 @@ in {
->  
->    branca = callPackage ../development/python-modules/branca { };
->  
-> -  bugwarrior = callPackage ../development/python-modules/bugwarrior { };
-> +  bugwarrior = disabledIf isPy27 (callPackage ../development/python-modules/bugwarrior { });
+I could add something like
+```
+setXSession = session: "${gdbus} call --system -d org.freedesktop.Accounts -o /org/freedesktop/Accounts/User1000 -m org.freedesktop.Accounts.User.SetXSession ${session}";
 
-disabled should be put in the bugwarrior expression
+services.xserver.displayManager.job.preStart = setXSession "gnome-flashback-${wmName}";
+```
+
+for the flashback tests and probably rewrite the `gnome3-xorg` one. But I'm not sure if it's worth it just yet if there's development happening on the python testing driver.
+(this would be some functionality I'd want within it...)
