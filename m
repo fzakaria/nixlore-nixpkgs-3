@@ -1,49 +1,22 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: micro: can't copy text
-Date: Wed, 06 Nov 2019 16:18:54 +0000
-Message-ID: <72905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icu: bugfix #71142 - Fixes icu-config reporting bad location
+Date: Wed, 06 Nov 2019 16:32:31 +0000
+Message-ID: <72869.c550391058@nixpkgs.nixlore.dev>
+In-Reply-To: <72869@nixpkgs.nixlore.dev>
+References: <72869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72905
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72869#issuecomment-550391058
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-I can select text in the micro editor, but i can't copy it.
+> I think it should go to staging
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. open some textfile with micro
-2. select text
-3. press CTRL + C
-4. press CTRL + V
+I'm still a little new around these parts, so I'm guessing that means using a different branch other than master?
 
-**Expected behavior**
-The selected text should have been copyed and pasted like with any GUI text editor.
+Which would you like me to set it against?
+Also - I guess since we're jumping branches I would need to open a second PR?
 
-**Additional context**
-the program supports it https://github.com/zyedidia/micro#features
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.80, NixOS, 19.09.1019.c5aabb0d603 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3`
- - channels(root): `"nixos-19.09.1019.c5aabb0d603, nixos-hardware, nixos-unstable-20.03pre200231.7827d3f4497"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Using inside pantheon terminal.
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: micro
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/72905
+So, do that and leave this one in limbo?
