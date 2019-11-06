@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdevelop, kdev-php, kdev-python: 5.4.2 -> 5.4.3
-Date: Wed, 06 Nov 2019 03:10:47 +0000
-Message-ID: <71603.merged.1573009847@nixpkgs.nixlore.dev>
-In-Reply-To: <71603@nixpkgs.nixlore.dev>
-References: <71603@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 19.09.891 breaks manually configured wired connection in NetworkManager
+Date: Wed, 06 Nov 2019 09:33:36 +0000
+Message-ID: <71655.c550226094@nixpkgs.nixlore.dev>
+In-Reply-To: <71655@nixpkgs.nixlore.dev>
+References: <71655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71603
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71655#issuecomment-550226094
+X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec6579437c7ee95591c22738635e075e316754b0.
+Related (or duplicate): #72416.
