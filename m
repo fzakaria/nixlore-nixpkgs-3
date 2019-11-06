@@ -1,15 +1,15 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.5.0 -> 1.5.1
-Date: Wed, 06 Nov 2019 14:52:52 +0000
-Message-ID: <72885.c550344952@nixpkgs.nixlore.dev>
-In-Reply-To: <72885@nixpkgs.nixlore.dev>
-References: <72885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-studio: Fixed Flutter "TLS Error" on flutter pub get
+Date: Wed, 06 Nov 2019 14:59:17 +0000
+Message-ID: <72777.merged.1573052357@nixpkgs.nixlore.dev>
+In-Reply-To: <72777@nixpkgs.nixlore.dev>
+References: <72777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72885#issuecomment-550344952
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72777
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This might qualify as a security update as it's supposed to prevent a DoS attack.
+Merged into master as eeba5c8e0dbd560bbf206d28c1566e1e6c3025eb.
