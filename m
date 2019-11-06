@@ -1,15 +1,23 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcelog: 164 -> 165
-Date: Wed, 06 Nov 2019 17:18:29 +0000
-Message-ID: <72583.merged.1573060709@nixpkgs.nixlore.dev>
-In-Reply-To: <72583@nixpkgs.nixlore.dev>
-References: <72583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Port gnome3 like tests to python and udisks2
+Date: Wed, 06 Nov 2019 17:20:14 +0000
+Message-ID: <72860.c550412290@nixpkgs.nixlore.dev>
+In-Reply-To: <72860@nixpkgs.nixlore.dev>
+References: <72860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72583
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72860#issuecomment-550412290
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8948e9606911a498a791471cd5f4cc01de4cfe4.
+From IRC:
+> @worldofpeace 
+> jtojnar: what are the requested changes in https://github.com/NixOS/nixpkgs/pull/72860#issuecomment-550298269? I just wanted a good overview of the installed tests specifically, and having them under an attr nixosTests.gnome-installed-tests.* just made that easy. No relation to the gnome3 attr deprecation
+>
+> @jtojnar 
+> worldofpeace I would just use nixosTests.installed-tests, and maybe pester upstream to drop gnome from its name when I have some time
+>
+> @worldofpeace 
+> jtojnar: did that 👍️
