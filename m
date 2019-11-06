@@ -1,21 +1,24 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] chromium: replace update.nix with Python impl
-Date: Wed, 06 Nov 2019 21:29:35 +0000
-Message-ID: <72932.r312733289@nixpkgs.nixlore.dev>
-In-Reply-To: <72932@nixpkgs.nixlore.dev>
-References: <72932@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ffmpeg: add options for QuickSync and libaom AV1
+Date: Wed, 06 Nov 2019 21:30:03 +0000
+Message-ID: <72941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72932#pullrequestreview-312733289
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72941
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Allow users to optionally compile with support for Intel's QuickSync
+hardware accelerated encoding, and libaom AV1 encoding. Set to false by
+default.
 
-Thanks a lot for this, I guess it's time to get rid of the hash collision workaround :-)
+Also wondering if anybody would like to set any of these to true by default so users don't have to spend hours compiling for these features. If so I will make a separate pr to staging for that, since it will cause a massive rebuild.
 
-While I'd be happy to merge this right in, this unfortunately is a step backwards from the updater we have so far, so I commented on the specifics accordingly. So while it's not necessary to be a 100% in parity with the previous updater, the new updater has a few particular annoyances that I think need to be addressed.
 
-Also, since you changed a few things in the Nix expressions of Chromium itself, let's also ping @bendlas and @ivan here.
+cc @codyopel  @Fuuzetsu
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72941
+base-commit: c7fbf93ecc8d009c0b1598fb443fb3088b6489a8
