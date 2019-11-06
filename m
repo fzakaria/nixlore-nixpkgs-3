@@ -1,35 +1,35 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] chromium: replace update.nix with Python impl
-Date: Wed, 06 Nov 2019 20:17:21 +0000
-Message-ID: <72932@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] chromiumDev: 86.0.4238.0 -> 86.0.4240.8
+Date: Wed, 06 Nov 2019 20:17:22 +0000
+Message-ID: <72932.patch.5811b6c1cd8b@nixpkgs.nixlore.dev>
+In-Reply-To: <72932@nixpkgs.nixlore.dev>
+References: <72932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72932/commits/5811b6c1cd8b3a8c45e90945110461ca21c3616b
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-update.nix was a huuuuge hack, abusing checksum collisions, etc., and
-was extremely difficult to read and maintain, especially because
-values from update.nix were also used in the derivations themselves!
-
-I've replaced this with an implementation in Python, which I chose for
-readability.  Chromium is quite big, and we have to download three of
-them, so I added some parallelism.  It could still be faster, but this
-is good enough for now.
-
-I also removed some stuff that didn't ever seem to have been used,
-like i686 binary checksums (which didn't seem to exist even at the
-time the script was written).  Rather than generating Nix, I chose to
-generate JSON, since Python can do that in the standard library and
-Nix can read it.
-
-I also set update.py as an updateScript, so Chromium can now
-automatically be updated!
-
-Fixes #89635.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72932
-base-commit: 9dd3542a27c8c8bec271e52ee35ef242e997be6a
+ .../networking/browsers/chromium/upstream-info.nix          | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+index 5639ff2b6791..43d5893039bf 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+@@ -6,9 +6,9 @@
+     version = "85.0.4183.83";
+   };
+   dev = {
+-    sha256 = "16yj47x580i8p88m88f5bcs85qmrfwmyp9na7yrnk0lnq06wbj4i";
+-    sha256bin64 = "0i81xcfdn65j2i4vfx52v4a9vlar8y9ykqdhshymqfz4qqqk37d1";
+-    version = "86.0.4238.0";
++    sha256 = "1x0kbc7xp6599jyn461mbmchbixivnxm0jsyfq0snhxz8x81z55q";
++    sha256bin64 = "0y7drzxxfn0vmfq0m426l8xvkgyajb8pjydi0d7kzk6i92sjf45j";
++    version = "86.0.4240.8";
+   };
+   stable = {
+     sha256 = "0fz781bxx1rnjwfix2dgzq5w1lg3x6a9vd9k49gh4z5q092slr10";
