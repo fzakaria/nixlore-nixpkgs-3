@@ -1,18 +1,18 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Port gnome3 like tests to python and udisks2
-Date: Wed, 06 Nov 2019 01:01:17 +0000
-Message-ID: <72860.c550093085@nixpkgs.nixlore.dev>
-In-Reply-To: <72860@nixpkgs.nixlore.dev>
-References: <72860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnome3.gnome-boxes: add glib-networking
+Date: Wed, 06 Nov 2019 01:06:11 +0000
+Message-ID: <72853.c550094175@nixpkgs.nixlore.dev>
+In-Reply-To: <72853@nixpkgs.nixlore.dev>
+References: <72853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72860#issuecomment-550093085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72853#issuecomment-550094175
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar I've added a `gnome-installed-tests.nix` with the function and the tests.
-That does make all the tests under `nixosTests.gnome-installed-tests.*`.
+@dtzWill The issue is the gio module, wrapGAppsHook will add it to `GIO_EXTRA_MODULES`.
+Users who run into this aren't using the `glib-networking` module which sets this globally. We have this in the module because not every application is wrapped properly.
 
-Would you prefer having everything in one file like I've done, or perhaps the `colord = makeGnomeInstalledTests` could be split out?
+Though we'd like to remove that eventually, I think, so the proper solution is to bloat the closure of the app with `glib-networking`.
