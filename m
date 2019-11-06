@@ -1,39 +1,42 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "Ricardo M. Correia" <rcorreia@wizy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lego: 3.0.2 -> 3.1.0
-Date: Wed, 06 Nov 2019 23:31:56 +0000
-Message-ID: <72952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lego: 3.0.2 -> 3.1.0
+Date: Wed, 06 Nov 2019 23:31:57 +0000
+Message-ID: <72952.patch.0eab53f4687d@nixpkgs.nixlore.dev>
+In-Reply-To: <72952@nixpkgs.nixlore.dev>
+References: <72952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72952/commits/0eab53f4687df6bcd131e61195a748069872a387
 X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-lego 3.0.2 won't build anymore because one of the go dependencies cannot be downloaded due to the commit being missing.
-
-This should probably be backported to 19.09.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @andrew-d
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72952
-base-commit: 848399f448201d0d2f2096e07c09d86899ccc235
+ pkgs/tools/admin/lego/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/admin/lego/default.nix b/pkgs/tools/admin/lego/default.nix
+index bf4261682cf9..cdf25327f204 100644
+--- a/pkgs/tools/admin/lego/default.nix
++++ b/pkgs/tools/admin/lego/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "lego";
+-  version = "3.0.2";
++  version = "3.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "go-acme";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0q73522yblcjsyscsppwnxfw6m249zr9whb93bhv5i5z012gy6mx";
++    sha256 = "00m2w987czqj3l94834fpzc019pqi60jrqk4cnlfnc5mxjb0dbq1";
+   };
+ 
+-  modSha256 = "00pl8l8h01rfxyd0l4487x55kfqhpm0ls84kxmgz3vph7irm6hcq";
++  modSha256 = "0k3p11cji3p4nzr8aia8hp01wyx1qfx84259dwbfwg1b32ln8rkc";
+ 
+   meta = with lib; {
+     description = "Let's Encrypt client and ACME library written in Go";
