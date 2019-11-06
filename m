@@ -1,44 +1,41 @@
 From: "Jan Hrnko" <jan.hrnko@satoshilabs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/15] nixos/xautolock: port test to python
-Date: Wed, 06 Nov 2019 12:17:12 +0000
-Message-ID: <72887.patch.8060e760374d@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/15] nixos/telegraf: port test to python
+Date: Wed, 06 Nov 2019 12:17:13 +0000
+Message-ID: <72887.patch.c0c04737ed62@nixpkgs.nixlore.dev>
 In-Reply-To: <72887@nixpkgs.nixlore.dev>
 References: <72887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72887/commits/8060e760374d92a7ddc633bf2523a0cbec033178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72887/commits/c0c04737ed6279fb4e1a4640b5120c1ba32cb2c8
 X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/xautolock.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ nixos/tests/telegraf.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/tests/xautolock.nix b/nixos/tests/xautolock.nix
-index ee46d9e05b06..10e92b40e956 100644
---- a/nixos/tests/xautolock.nix
-+++ b/nixos/tests/xautolock.nix
+diff --git a/nixos/tests/telegraf.nix b/nixos/tests/telegraf.nix
+index 6776f8d8c37f..73f741b11357 100644
+--- a/nixos/tests/telegraf.nix
++++ b/nixos/tests/telegraf.nix
 @@ -1,4 +1,4 @@
--import ./make-test.nix ({ pkgs, lib, ... }:
-+import ./make-test-python.nix ({ pkgs, lib, ... }:
- 
- with lib;
- 
-@@ -15,10 +15,10 @@ with lib;
+-import ./make-test.nix ({ pkgs, ...} : {
++import ./make-test-python.nix ({ pkgs, ...} : {
+   name = "telegraf";
+   meta = with pkgs.stdenv.lib.maintainers; {
+     maintainers = [ mic92 ];
+@@ -22,9 +22,9 @@ import ./make-test.nix ({ pkgs, ...} : {
    };
  
    testScript = ''
--    $machine->start;
--    $machine->waitForX;
--    $machine->mustFail("pgrep xlock");
--    $machine->sleep(120);
--    $machine->mustSucceed("pgrep xlock");
-+    machine.start()
-+    machine.wait_for_x()
-+    machine.fail("pgrep xlock")
-+    machine.sleep(120)
-+    machine.succeed("pgrep xlock")
+-    startAll;
++    start_all()
+ 
+-    $machine->waitForUnit("telegraf.service");
+-    $machine->waitUntilSucceeds("grep -q example /tmp/metrics.out");
++    machine.wait_for_unit("telegraf.service")
++    machine.wait_until_succeeds("grep -q example /tmp/metrics.out")
    '';
  })
