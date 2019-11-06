@@ -1,24 +1,32 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lorri: init at version unstable-2019-10-30
-Date: Wed, 06 Nov 2019 15:59:55 +0000
-Message-ID: <72889.rc343178805@nixpkgs.nixlore.dev>
-In-Reply-To: <72889.patch.d8fffbc7af61@nixpkgs.nixlore.dev>
-References: <72889@nixpkgs.nixlore.dev> <72889.patch.d8fffbc7af61@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] nixos/tests: port some tests to python (loki, grafana, pgjwt, initrd-ssh, exporters)
+Date: Wed, 06 Nov 2019 16:02:04 +0000
+Message-ID: <72904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72889#discussion_r343178805
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72904
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/lorri/default.nix b/pkgs/tools/misc/lorri/default.nix
-> @@ -0,0 +1,33 @@
-> +{ stdenv, pkgs, fetchFromGitHub, rustPlatform, CoreServices, Security
-> +, cf-private }:
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "lorri";
-> +  version = "rolling-release-2019-10-30";
+###### Things done
+Migrated most of the tests I maintain from the perl driver to python.
 
-I think we wanted to push this as 0.5 (should also put that into the `Cargo.toml` in upstream).
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+/cc #72828
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72904
+base-commit: 85f3d86bea70fe0d76a7e3520966c58604f8e5e9
