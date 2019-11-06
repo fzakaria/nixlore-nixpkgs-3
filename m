@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] crosvm: init at 77.0.3865.105
-Date: Sun, 03 Nov 2019 09:55:20 +0000
-Message-ID: <52352.rc341841468@nixpkgs.nixlore.dev>
-In-Reply-To: <52352.patch.d3b0f178ef74@nixpkgs.nixlore.dev>
-References: <52352@nixpkgs.nixlore.dev> <52352.patch.d3b0f178ef74@nixpkgs.nixlore.dev>
+Date: Wed, 06 Nov 2019 18:08:26 +0000
+Message-ID: <52352.rc343247030@nixpkgs.nixlore.dev>
+In-Reply-To: <52352.rc341841468@nixpkgs.nixlore.dev>
+References: <52352@nixpkgs.nixlore.dev> <52352.rc341841468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52352#discussion_r341841468
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52352#discussion_r343247030
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > ++            seccomp_policy_dir: PathBuf::from(
 > ++                option_env!("DEFAULT_SECCOMP_POLICY_DIR").unwrap_or(SECCOMP_POLICY_DIR),
 
-Should this be the other way round so it can still be customised on the command line?
+It should still be customizable from the command line, this order refers to the compile time option being used over the default path, not over the argument.
