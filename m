@@ -1,17 +1,15 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests: Ignore shutdown/crash if not booted
-Date: Wed, 06 Nov 2019 15:30:11 +0000
-Message-ID: <72899.r312521154@nixpkgs.nixlore.dev>
-In-Reply-To: <72899@nixpkgs.nixlore.dev>
-References: <72899@nixpkgs.nixlore.dev>
+Subject: Re: Recent versions of nixpkgs evidence problems with pip (Python)
+Date: Wed, 06 Nov 2019 15:32:52 +0000
+Message-ID: <72796.c550363524@nixpkgs.nixlore.dev>
+In-Reply-To: <72796@nixpkgs.nixlore.dev>
+References: <72796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72899#pullrequestreview-312521154
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72796#issuecomment-550363524
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: tfc <tfc@users.noreply.github.com>
+Also, i noticed you're using 18.09, you may want to bump to a more recent nixos version
