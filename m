@@ -1,61 +1,43 @@
 From: "Jan Hrnko" <jan.hrnko@satoshilabs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/15] nixos/upnp: port test to python
-Date: Wed, 06 Nov 2019 12:17:09 +0000
-Message-ID: <72887.patch.38b2e18faa52@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/15] nixos/morty: port test to python
+Date: Wed, 06 Nov 2019 12:17:10 +0000
+Message-ID: <72887.patch.650ccb604b48@nixpkgs.nixlore.dev>
 In-Reply-To: <72887@nixpkgs.nixlore.dev>
 References: <72887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72887/commits/38b2e18faa526f2a4cf55f0ed5c18906bfa2627d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72887/commits/650ccb604b48596330cc02c8db5c62ca0322d75e
 X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/upnp.nix | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ nixos/tests/morty.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/tests/upnp.nix b/nixos/tests/upnp.nix
-index 98344aee3efa..d2e7fdd4fbeb 100644
---- a/nixos/tests/upnp.nix
-+++ b/nixos/tests/upnp.nix
-@@ -5,7 +5,7 @@
- # this succeeds an external client will try to connect to the port
- # mapping.
- 
+diff --git a/nixos/tests/morty.nix b/nixos/tests/morty.nix
+index eab123bd50f8..64c5a27665d6 100644
+--- a/nixos/tests/morty.nix
++++ b/nixos/tests/morty.nix
+@@ -1,4 +1,4 @@
 -import ./make-test.nix ({ pkgs, ... }:
 +import ./make-test-python.nix ({ pkgs, ... }:
  
- let
-   internalRouterAddress = "192.168.3.1";
-@@ -75,20 +75,20 @@ in
+ {
+   name = "morty";
+@@ -22,11 +22,9 @@ import ./make-test.nix ({ pkgs, ... }:
    testScript =
-     { nodes, ... }:
+     { ... }:
      ''
--      startAll;
-+      start_all()
- 
-       # Wait for network and miniupnpd.
--      $router->waitForUnit("network-online.target");
--      # $router->waitForUnit("nat");
--      $router->waitForUnit("firewall.service");
--      $router->waitForUnit("miniupnpd");
-+      router.wait_for_unit("network-online.target")
-+      # $router.wait_for_unit("nat")
-+      router.wait_for_unit("firewall.service")
-+      router.wait_for_unit("miniupnpd")
- 
--      $client1->waitForUnit("network-online.target");
-+      client1.wait_for_unit("network-online.target")
- 
--      $client1->succeed("upnpc -a ${internalClient1Address} 9000 9000 TCP");
-+      client1.succeed("upnpc -a ${internalClient1Address} 9000 9000 TCP")
- 
--      $client1->waitForUnit("httpd");
--      $client2->waitUntilSucceeds("curl http://${externalRouterAddress}:9000/");
-+      client1.wait_for_unit("httpd")
-+      client2.wait_until_succeeds("curl http://${externalRouterAddress}:9000/")
+-      $mortyProxyWithKey->waitForUnit("default.target");
+-
+-      $mortyProxyWithKey->waitForOpenPort(3001);
+-      $mortyProxyWithKey->succeed("curl -L 127.0.0.1:3001 | grep MortyProxy");
+-
++      mortyProxyWithKey.wait_for_unit("default.target")
++      mortyProxyWithKey.wait_for_open_port(3001)
++      mortyProxyWithKey.succeed("curl -L 127.0.0.1:3001 | grep MortyProxy")
      '';
  
  })
