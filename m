@@ -1,27 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] gimp3: init at 3.0.2
-Date: Tue, 05 Nov 2019 23:15:04 +0000
-Message-ID: <67576.rc342846582@nixpkgs.nixlore.dev>
-In-Reply-To: <67576.rc342731326@nixpkgs.nixlore.dev>
-References: <67576@nixpkgs.nixlore.dev> <67576.rc342731326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] targetcli: 2.1.fb49 -> 2.1.51
+Date: Wed, 06 Nov 2019 12:39:48 +0000
+Message-ID: <67749.c550291704@nixpkgs.nixlore.dev>
+In-Reply-To: <67749@nixpkgs.nixlore.dev>
+References: <67749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67576#discussion_r342846582
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67749#issuecomment-550291704
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/gimp/default.nix b/pkgs/applications/graphics/gimp/default.nix
-> @@ -28,50 +32,73 @@
-> [...]
-> +    libxslt
-> +    gobject-introspection
-> +    wrapGAppsHook
-> +    perl
->    ];
->  
->    buildInputs = [
-> +    python3
+It sure looks like the Python framework is on-par and we're going all in: https://github.com/NixOS/nixpkgs/issues/72828
 
-Bah. Hoping for C wrappers before GIMP 3 is released.
+I'm quite stumped by this sudden change without a proper RFC or announcement :/
