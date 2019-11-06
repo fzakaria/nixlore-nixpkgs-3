@@ -1,15 +1,18 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release-lib.nix: initialize pkgs for the currentSystem
-Date: Tue, 05 Nov 2019 20:57:44 +0000
-Message-ID: <71791.c550016657@nixpkgs.nixlore.dev>
-In-Reply-To: <71791@nixpkgs.nixlore.dev>
-References: <71791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd.network.dhcpNetworks: init nixos option
+Date: Wed, 06 Nov 2019 00:49:16 +0000
+Message-ID: <72044.c550090436@nixpkgs.nixlore.dev>
+In-Reply-To: <72044@nixpkgs.nixlore.dev>
+References: <72044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71791#issuecomment-550016657
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72044#issuecomment-550090436
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@basvandijk if it is just used by consumers of `release-lib.nix` and not `release-lib.nix` itself, then let's definitely get rid of it. I agree that the underlying issue of getting rid of this Linux assumption is worth fixing, and my change doesn't directly help with that, but at least the Linux assumptions are not obfuscated with tech debt with my change.
+> `useNetworkd` is still marked as experimental, and defaulting to dhcp on a lot of interfaces leads to multiple problems, as explained in #71790 and linked issues.
+
+Yep, in fact, I think I can now get rid of a couple of `linkConfig.Unmanaged` for docker and virbr, now.
+Thanks, for your work on this! @flokli
