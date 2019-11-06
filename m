@@ -1,27 +1,37 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ntopng: 2.0 -> 3.8
-Date: Wed, 06 Nov 2019 14:20:45 +0000
-Message-ID: <72862.rc343119538@nixpkgs.nixlore.dev>
-In-Reply-To: <72862.rc342995950@nixpkgs.nixlore.dev>
-References: <72862@nixpkgs.nixlore.dev> <72862.rc342995950@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cri-o: 1.15.2 -> 1.16.0
+Date: Wed, 06 Nov 2019 14:21:00 +0000
+Message-ID: <72895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72862#discussion_r343119538
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72895
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/ntopng/default.nix b/pkgs/tools/networking/ntopng/default.nix
-> @@ -1,41 +1,44 @@
-> [...]
->  # ntopng includes LuaJIT, mongoose, rrdtool and zeromq in its third-party/
->  # directory, but we use luajit, zeromq, and rrdtool from nixpkgs
->  
-> -stdenv.mkDerivation rec {
-> -  name = "ntopng-2.0";
-> +let
-> +  ndpi = fetchurl {
-> +    url = "https://github.com/ntop/nDPI/archive/2.6.tar.gz";
+###### Motivation for this change
 
-Too bad, but what do I do then? I mean, after fetching the files, say via `fetchFromGitHub`, I need to put it into the build directory, since it needs to be writable. Do I have to make it a (sub-)derivation then?
+Update CRI-O to the latest release
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72895
+base-commit: fc323c26d031797559148122486041207a1c77c0
