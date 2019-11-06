@@ -1,40 +1,34 @@
-From: "marijanp" <marijanp@users.noreply.github.com>
+From: "Marijan" <marijan.petricevic@hotmail.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Port remaining test-driver functions to python
-Date: Wed, 06 Nov 2019 21:48:48 +0000
-Message-ID: <72943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/tests: implemented python test-driver version of dumpTTYContents
+Date: Wed, 06 Nov 2019 21:48:49 +0000
+Message-ID: <72943.patch.01f79dfc9e2e@nixpkgs.nixlore.dev>
+In-Reply-To: <72943@nixpkgs.nixlore.dev>
+References: <72943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72943/commits/01f79dfc9e2e132479ff053ed79ead82731327b7
 X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Processing the task list in issue https://github.com/NixOS/nixpkgs/issues/72828.
-
-Implementation of dumpTTYContents and forwardPort.
-Note: Both functions are not used in any test so far.
-
-###### Things done
-The functions conform the Black code style.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @tfc @flokli @worldofpeace
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72943
-base-commit: 4835c83e3a1a855015fdeb2b236b03d70c490110
+ nixos/lib/test-driver/test-driver.py | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+index c6baf75003a6..bc2c719295c5 100644
+--- a/nixos/lib/test-driver/test-driver.py
++++ b/nixos/lib/test-driver/test-driver.py
+@@ -494,6 +494,11 @@ class Machine:
+             if ret.returncode != 0:
+                 raise Exception("Cannot convert screenshot")
+ 
++    def dump_tty_contents(self, tty):
++        """Debugging: Dump the contents of the TTY<n>
++        """
++        self.execute("fold -w 80 /dev/vcs{} | systemd-cat".format(tty))
++
+     def get_screen_text(self):
+         if shutil.which("tesseract") is None:
+             raise Exception("get_screen_text used but enableOCR is false")
