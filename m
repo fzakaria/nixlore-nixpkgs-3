@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/httpd: module cleanup
-Date: Wed, 06 Nov 2019 21:04:39 +0000
-Message-ID: <72789.merged.1573074279@nixpkgs.nixlore.dev>
-In-Reply-To: <72789@nixpkgs.nixlore.dev>
-References: <72789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkmanager: fix merging options
+Date: Wed, 06 Nov 2019 21:05:00 +0000
+Message-ID: <72916.r312742259@nixpkgs.nixlore.dev>
+In-Reply-To: <72916@nixpkgs.nixlore.dev>
+References: <72916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72789
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72916#pullrequestreview-312742259
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dec234f986dec6a6011ca5dc11ed6bd07298d867.
+Approved.
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
