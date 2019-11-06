@@ -1,47 +1,64 @@
-From: "Azulinho" <Azulinho@users.noreply.github.com>
+From: "Azulinho" <mail@azulinho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gripgen: init at 0.8
-Date: Wed, 06 Nov 2019 13:51:57 +0000
-Message-ID: <72893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gripgen: init at 0.8
+Date: Wed, 06 Nov 2019 13:51:58 +0000
+Message-ID: <72893.patch.125615b37886@nixpkgs.nixlore.dev>
+In-Reply-To: <72893@nixpkgs.nixlore.dev>
+References: <72893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72893/commits/125615b3788616e9ebfcc62d28a2511496ac639b
 X-GitHub-Login: Azulinho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-grip (gripgen) was missing in nixpkgs,
-http://sc0ty.pl/2016/12/grip-indexed-grep/
-
-grip allows me to grep through a 120GB source codebase in less than 10 secs
-```
- >>> du -sm .
-121056	.
-
- >>> time /home/azul/tmp/grip-on-nixpkgs/azulinho-nixpkgs/result/bin/grip 'stuff'  >/dev/null
-
-real	0m9.658s
-user	0m8.131s
-sys	0m0.778s
-
-```
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] (not-applicable - new pkg) ~~Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`~~
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72893
-base-commit: f2ecbaa6cfe35bc1cebed8a9f3df513cdbc47836
+ pkgs/tools/text/gripgen/default.nix | 25 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/tools/text/gripgen/default.nix
+
+diff --git a/pkgs/tools/text/gripgen/default.nix b/pkgs/tools/text/gripgen/default.nix
+new file mode 100644
+index 000000000000..3ba5236590f4
+--- /dev/null
++++ b/pkgs/tools/text/gripgen/default.nix
+@@ -0,0 +1,25 @@
++{ boost, catch2, cmake, fetchFromGitHub, stdenv }:
++
++stdenv.mkDerivation rec {
++  pname = "gripgen";
++  version = "0.8";
++
++  src = fetchFromGitHub {
++    owner = "sc0ty";
++    repo = "grip";
++    rev = "v${version}";
++    sha256 = "0bkqarylgzhis6fpj48qbifcd6a26cgnq8784hgnm707rq9kb0rx";
++  };
++
++  buildInputs = [ boost catch2 ];
++  nativeBuildInputs = [ cmake ];
++
++  doCheck = true;
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/sc0ty/grip/";
++    description = "Indexed grep - fast search (grep like) in huge stack of files.";
++    license = licenses.gpl3;
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e0a6b21a1621..73a1c04d1312 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1774,6 +1774,8 @@ in
+ 
+   gringo = callPackage ../tools/misc/gringo { };
+ 
++  gripgen = callPackage ../tools/text/gripgen { };
++
+   grobi = callPackage ../tools/X11/grobi { };
+ 
+   gscan2pdf = callPackage ../applications/graphics/gscan2pdf { };
