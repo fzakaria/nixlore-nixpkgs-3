@@ -1,36 +1,58 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "Astro" <astro@spaceboyz.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.hail: add patches to relax cabal dependencies
-Date: Wed, 06 Nov 2019 19:10:44 +0000
-Message-ID: <72923@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.hail: add patches to relax cabal dependencies
+Date: Wed, 06 Nov 2019 19:10:45 +0000
+Message-ID: <72923.patch.0b67141f746d@nixpkgs.nixlore.dev>
+In-Reply-To: <72923@nixpkgs.nixlore.dev>
+References: <72923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72923/commits/0b67141f746d0600991e0429550596cf8bf71075
 X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Didn't build.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @ehmry
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72923
-base-commit: c45e32d7a4b54e4cd89baca69c11ed9f1ee049a9
+ .../haskell-modules/configuration-common.nix   | 18 ++++++++++++++++++
+ .../configuration-hackage2nix.yaml             |  1 -
+ 2 files changed, 18 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index c9ac52c46ea9..457fe747a8df 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1292,4 +1292,22 @@ self: super: {
+   # https://github.com/Happstack/web-routes-th/pull/3
+   web-routes-th = doJailbreak super.web-routes-th;
+ 
++  # Remove for hail > 0.2.0.0
++  hail = overrideCabal super.hail (drv: {
++    patches = [
++      (pkgs.fetchpatch {
++        # Relax dependency constraints,
++        # upstream PR: https://github.com/james-preston/hail/pull/13
++        url = "https://patch-diff.githubusercontent.com/raw/james-preston/hail/pull/13.patch";
++        sha256 = "039p5mqgicbhld2z44cbvsmam3pz0py3ybaifwrjsn1y69ldsmkx";
++      })
++      (pkgs.fetchpatch {
++        # Relax dependency constraints,
++        # upstream PR: https://github.com/james-preston/hail/pull/15
++        url = "https://patch-diff.githubusercontent.com/raw/james-preston/hail/pull/15.patch";
++        sha256 = "03kdvr8hxi6isb8yxp5rgcmz855n19m1yacn3d56a4i58j2mldjw";
++      })
++    ];
++  });
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index a81bf6a29233..8eebd44334c4 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -5263,7 +5263,6 @@ broken-packages:
+   - Haggressive
+   - hahp
+   - haiji
+-  - hail
+   - hailgun
+   - hailgun-send
+   - hailgun-simple
