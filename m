@@ -1,41 +1,34 @@
-From: "Jan Hrnko" <jan.hrnko@satoshilabs.com>
+From: "fooker" <fooker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/15] nixos/telegraf: port test to python
+Subject: [PATCH 0/1] nixos/networkd: Add more valid values for RequiredForOnline
 Date: Wed, 06 Nov 2019 12:17:13 +0000
-Message-ID: <72887.patch.c0c04737ed62@nixpkgs.nixlore.dev>
-In-Reply-To: <72887@nixpkgs.nixlore.dev>
-References: <72887@nixpkgs.nixlore.dev>
+Message-ID: <72888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72887/commits/c0c04737ed6279fb4e1a4640b5120c1ba32cb2c8
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72888
+X-GitHub-Login: fooker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/telegraf.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+`RequiredForOnline` allows for a boolean value or operational state.
+This adds the values for all valid the operational states.
 
-diff --git a/nixos/tests/telegraf.nix b/nixos/tests/telegraf.nix
-index 6776f8d8c37f..73f741b11357 100644
---- a/nixos/tests/telegraf.nix
-+++ b/nixos/tests/telegraf.nix
-@@ -1,4 +1,4 @@
--import ./make-test.nix ({ pkgs, ...} : {
-+import ./make-test-python.nix ({ pkgs, ...} : {
-   name = "telegraf";
-   meta = with pkgs.stdenv.lib.maintainers; {
-     maintainers = [ mic92 ];
-@@ -22,9 +22,9 @@ import ./make-test.nix ({ pkgs, ...} : {
-   };
- 
-   testScript = ''
--    startAll;
-+    start_all()
- 
--    $machine->waitForUnit("telegraf.service");
--    $machine->waitUntilSucceeds("grep -q example /tmp/metrics.out");
-+    machine.wait_for_unit("telegraf.service")
-+    machine.wait_until_succeeds("grep -q example /tmp/metrics.out")
-   '';
- })
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72888
+base-commit: abe853b84c58ddbb7c5c07e80090d47480d56c11
