@@ -1,22 +1,18 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PHP 7.4
-Date: Wed, 06 Nov 2019 14:35:49 +0000
-Message-ID: <72780.c550337205@nixpkgs.nixlore.dev>
-In-Reply-To: <72780@nixpkgs.nixlore.dev>
-References: <72780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyfda: init at 0.2.1
+Date: Wed, 06 Nov 2019 14:37:13 +0000
+Message-ID: <72875.c550337765@nixpkgs.nixlore.dev>
+In-Reply-To: <72875@nixpkgs.nixlore.dev>
+References: <72875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72780#issuecomment-550337205
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72875#issuecomment-550337765
+X-GitHub-Login: sbourdeauducq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No correct detect path to sed
-```
-./configure: line 3831: /nix/store/5bzp9gfa14j4a1rbxxf6d574a4qgmqi9-gnused-4: No such file or directory
-```
-correct path
-```
-/nix/store/5bzp9gfa14j4a1rbxxf6d574a4qgmqi9-gnused-4.7/bin/sed
-```
+> Does it work for you?
+
+Yes, when the nixpkgs versions used for pyfda is the same as the one currently running on the system. Otherwise, I get the same error also.
+Is it possible to have different Qt versions like that? I don't see other pyqt5 applications doing anything special.
