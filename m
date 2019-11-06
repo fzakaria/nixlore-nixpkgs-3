@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reaper: 5.983 -> 5.984
-Date: Wed, 06 Nov 2019 17:06:08 +0000
-Message-ID: <72654.merged.1573059968@nixpkgs.nixlore.dev>
-In-Reply-To: <72654@nixpkgs.nixlore.dev>
-References: <72654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpio: 2.12 -> 2.13
+Date: Wed, 06 Nov 2019 17:08:34 +0000
+Message-ID: <72908.c550407307@nixpkgs.nixlore.dev>
+In-Reply-To: <72908@nixpkgs.nixlore.dev>
+References: <72908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72654
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72908#issuecomment-550407307
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as afa48f16f265fd3e88073bca7929e1e103bd3dc3.
+@c0bw3b my bad (I did remove it, but got it included again by mistake when I checked it did not apply anymore…). Thanks for spotting it.
