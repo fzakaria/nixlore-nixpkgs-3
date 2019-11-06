@@ -1,50 +1,48 @@
 From: "Jan Hrnko" <jan.hrnko@satoshilabs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/15] nixos/rss2email: port test to python
-Date: Wed, 06 Nov 2019 12:17:19 +0000
-Message-ID: <72887.patch.4ffdd43d2da6@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/15] nixos/signal-desktop: port test to python
+Date: Wed, 06 Nov 2019 12:17:20 +0000
+Message-ID: <72887.patch.8920cbc8aabd@nixpkgs.nixlore.dev>
 In-Reply-To: <72887@nixpkgs.nixlore.dev>
 References: <72887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72887/commits/4ffdd43d2da6917b16238cd5754ec233d5e66fef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72887/commits/8920cbc8aabd292c7a7838b9497e36d8d4f4588b
 X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/rss2email.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ nixos/tests/signal-desktop.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/tests/rss2email.nix b/nixos/tests/rss2email.nix
-index 492d47da9f56..d62207a417b8 100644
---- a/nixos/tests/rss2email.nix
-+++ b/nixos/tests/rss2email.nix
+diff --git a/nixos/tests/signal-desktop.nix b/nixos/tests/signal-desktop.nix
+index 605b9c3e1301..c746d46dc550 100644
+--- a/nixos/tests/signal-desktop.nix
++++ b/nixos/tests/signal-desktop.nix
 @@ -1,4 +1,4 @@
--import ./make-test.nix {
-+import ./make-test-python.nix {
-   name = "opensmtpd";
+-import ./make-test.nix ({ pkgs, ...} :
++import ./make-test-python.nix ({ pkgs, ...} :
  
-   nodes = {
-@@ -53,14 +53,14 @@ import ./make-test.nix {
-   };
- 
-   testScript = ''
+ {
+   name = "signal-desktop";
+@@ -24,14 +24,14 @@ import ./make-test.nix ({ pkgs, ...} :
+   testScript = { nodes, ... }: let
+     user = nodes.machine.config.users.users.alice;
+   in ''
 -    startAll;
+-    $machine->waitForX;
 +    start_all()
++    machine.wait_for_x()
  
--    $server->waitForUnit("network-online.target");
--    $server->waitForUnit("opensmtpd");
--    $server->waitForUnit("dovecot2");
--    $server->waitForUnit("nginx");
--    $server->waitForUnit("rss2email");
-+    server.wait_for_unit("network-online.target")
-+    server.wait_for_unit("opensmtpd")
-+    server.wait_for_unit("dovecot2")
-+    server.wait_for_unit("nginx")
-+    server.wait_for_unit("rss2email")
+     # start signal desktop
+-    $machine->execute("su - alice -c signal-desktop &");
++    machine.execute("su - alice -c signal-desktop &")
  
--    $server->waitUntilSucceeds('check-mail-landed >&2');
-+    server.wait_until_succeeds("check-mail-landed >&2")
+     # wait for the "Link your phone to Signal Desktop" message
+-    $machine->waitForText(qr/Link your phone to Signal Desktop/);
+-    $machine->screenshot("signal_desktop");
++    machine.wait_for_text("Link your phone to Signal Desktop")
++    machine.screenshot("signal_desktop")
    '';
- }
+ })
