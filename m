@@ -1,28 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: xvfb-run: update and clean up
-Date: Wed, 06 Nov 2019 16:36:54 +0000
-Message-ID: <72906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icu: bugfix #71142 - Fixes icu-config reporting bad location
+Date: Wed, 06 Nov 2019 16:45:30 +0000
+Message-ID: <72869.c550396886@nixpkgs.nixlore.dev>
+In-Reply-To: <72869@nixpkgs.nixlore.dev>
+References: <72869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72906
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72869#issuecomment-550396886
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed that our package has no version. It is fetched from some weird arch repo.
-
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/misc/xvfb-run/default.nix
-
-The official source is now: https://salsa.debian.org/xorg-team/xserver/xorg-server/tree/debian-unstable/debian/local
-
-debian packages it in the package xvfb, so it's version is used in other distros like Alpine and Gentoo. We should do that too!
-
-https://packages.debian.org/sid/xvfb
-https://packages.debian.org/sid/amd64/xvfb/filelist
-https://repology.org/project/xvfb-run/versions
-
-The package has no maintainer. Feel free to grab it!
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/72906
+Staging is the `staging` branch, this is the branch where large non-time-critical rebuilds get accumulated for some time before forcing a mass rebuild on master. I think GitHub allows you to edit Pull Request and change the target branch.
