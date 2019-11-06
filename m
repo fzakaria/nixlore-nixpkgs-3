@@ -1,88 +1,46 @@
 From: "Marijan" <marijan.petricevic@hotmail.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] nixos/couchdb: port test to python
-Date: Wed, 06 Nov 2019 20:27:56 +0000
-Message-ID: <72935.patch.dd188ae2dcd3@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] nixos/dnscrypt-proxy: port test to python
+Date: Wed, 06 Nov 2019 20:27:57 +0000
+Message-ID: <72935.patch.f04daa6f3828@nixpkgs.nixlore.dev>
 In-Reply-To: <72935@nixpkgs.nixlore.dev>
 References: <72935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72935/commits/dd188ae2dcd305d7a4dfdcfa7b3c74db171454fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72935/commits/f04daa6f382803076d83382bc382cc610699c81e
 X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/couchdb.nix | 56 ++++++++++++++++++++++++++++-------------
- 1 file changed, 38 insertions(+), 18 deletions(-)
+ nixos/tests/dnscrypt-proxy.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/tests/couchdb.nix b/nixos/tests/couchdb.nix
-index 48ea48eebbb3..10e95701acdb 100644
---- a/nixos/tests/couchdb.nix
-+++ b/nixos/tests/couchdb.nix
+diff --git a/nixos/tests/dnscrypt-proxy.nix b/nixos/tests/dnscrypt-proxy.nix
+index 13bc9d3d9168..98153d5c9047 100644
+--- a/nixos/tests/dnscrypt-proxy.nix
++++ b/nixos/tests/dnscrypt-proxy.nix
 @@ -1,4 +1,4 @@
--import ./make-test.nix ({ pkgs, lib, ...}:
-+import ./make-test-python.nix ({ pkgs, lib, ...}:
+-import ./make-test.nix ({ pkgs, ... }: {
++import ./make-test-python.nix ({ pkgs, ... }: {
+   name = "dnscrypt-proxy";
+   meta = with pkgs.stdenv.lib.maintainers; {
+     maintainers = [ joachifm ];
+@@ -23,11 +23,13 @@ import ./make-test.nix ({ pkgs, ... }: {
+   };
  
- with lib;
+   testScript = ''
+-    $client->waitForUnit("dnsmasq");
++    client.wait_for_unit("dnsmasq")
  
-@@ -35,22 +35,42 @@ with lib;
-         fi
-       '';
-   in ''
--    startAll;
--
--    $couchdb1->waitForUnit("couchdb.service");
--    $couchdb1->waitUntilSucceeds("${curlJqCheck "GET" "" ".couchdb" "Welcome"}");
--    $couchdb1->waitUntilSucceeds("${curlJqCheck "GET" "_all_dbs" ". | length" "2"}");
--    $couchdb1->succeed("${curlJqCheck "PUT" "foo" ".ok" "true"}");
--    $couchdb1->succeed("${curlJqCheck "GET" "_all_dbs" ". | length" "3"}");
--    $couchdb1->succeed("${curlJqCheck "DELETE" "foo" ".ok" "true"}");
--    $couchdb1->succeed("${curlJqCheck "GET" "_all_dbs" ". | length" "2"}");
--
--    $couchdb2->waitForUnit("couchdb.service");
--    $couchdb2->waitUntilSucceeds("${curlJqCheck "GET" "" ".couchdb" "Welcome"}");
--    $couchdb2->waitUntilSucceeds("${curlJqCheck "GET" "_all_dbs" ". | length" "0"}");
--    $couchdb2->succeed("${curlJqCheck "PUT" "foo" ".ok" "true"}");
--    $couchdb2->succeed("${curlJqCheck "GET" "_all_dbs" ". | length" "1"}");
--    $couchdb2->succeed("${curlJqCheck "DELETE" "foo" ".ok" "true"}");
--    $couchdb2->succeed("${curlJqCheck "GET" "_all_dbs" ". | length" "0"}");
-+    start_all()
-+
-+    couchdb1.wait_for_unit("couchdb.service")
-+    couchdb1.wait_until_succeeds(
-+        "${curlJqCheck "GET" "" ".couchdb" "Welcome"}"
+     # The daemon is socket activated; sending a single ping should activate it.
+-    $client->fail("systemctl is-active dnscrypt-proxy");
+-    $client->execute("${pkgs.iputils}/bin/ping -c1 example.com");
+-    $client->waitUntilSucceeds("systemctl is-active dnscrypt-proxy");
++    client.fail("systemctl is-active dnscrypt-proxy")
++    client.execute(
++        "${pkgs.iputils}/bin/ping -c1 example.com"
 +    )
-+    couchdb1.wait_until_succeeds(
-+        "${curlJqCheck "GET" "_all_dbs" ". | length" "2"}"
-+    )
-+    couchdb1.succeed("${curlJqCheck "PUT" "foo" ".ok" "true"}")
-+    couchdb1.succeed(
-+        "${curlJqCheck "GET" "_all_dbs" ". | length" "3"}"
-+    )
-+    couchdb1.succeed(
-+        "${curlJqCheck "DELETE" "foo" ".ok" "true"}"
-+    )
-+    couchdb1.succeed(
-+        "${curlJqCheck "GET" "_all_dbs" ". | length" "2"}"
-+    )
-+
-+    couchdb2.wait_for_unit("couchdb.service")
-+    couchdb2.wait_until_succeeds(
-+        "${curlJqCheck "GET" "" ".couchdb" "Welcome"}"
-+    )
-+    couchdb2.wait_until_succeeds(
-+        "${curlJqCheck "GET" "_all_dbs" ". | length" "0"}"
-+    )
-+    couchdb2.succeed("${curlJqCheck "PUT" "foo" ".ok" "true"}")
-+    couchdb2.succeed(
-+        "${curlJqCheck "GET" "_all_dbs" ". | length" "1"}"
-+    )
-+    couchdb2.succeed(
-+        "${curlJqCheck "DELETE" "foo" ".ok" "true"}"
-+    )
-+    couchdb2.succeed(
-+        "${curlJqCheck "GET" "_all_dbs" ". | length" "0"}"
-+    )
++    client.wait_until_succeeds("systemctl is-active dnscrypt-proxy")
    '';
  })
