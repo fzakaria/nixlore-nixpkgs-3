@@ -1,44 +1,35 @@
-From: "Daniel Schaefer" <git@danielschaefer.me>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests: Ignore shutdown/crash if not booted
-Date: Wed, 06 Nov 2019 15:18:31 +0000
-Message-ID: <72899.patch.afbfef93a7a6@nixpkgs.nixlore.dev>
-In-Reply-To: <72899@nixpkgs.nixlore.dev>
-References: <72899@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coloursum: 0.1.0 -> 0.2.0
+Date: Wed, 06 Nov 2019 15:21:36 +0000
+Message-ID: <72900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72899/commits/afbfef93a7a66e8faf9f16481eb4314106b504b0
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72900
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Condition seems to be inverted. Crash and shutdown only make sense, when
-the machine is booted; i.e. we return immediately otherwise.
-In the Perl test driver this is:
+###### Motivation for this change
 
-    return unless $self->{booted};
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
 ---
- nixos/lib/test-driver/test-driver.py | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
-index 45b7e229a5c6..c6baf75003a6 100644
---- a/nixos/lib/test-driver/test-driver.py
-+++ b/nixos/lib/test-driver/test-driver.py
-@@ -611,14 +611,14 @@ class Machine:
-         self.log("QEMU running (pid {})".format(self.pid))
- 
-     def shutdown(self):
--        if self.booted:
-+        if not self.booted:
-             return
- 
-         self.shell.send("poweroff\n".encode())
-         self.wait_for_shutdown()
- 
-     def crash(self):
--        if self.booted:
-+        if not self.booted:
-             return
- 
-         self.log("forced crash")
+GitHub: https://github.com/NixOS/nixpkgs/pull/72900
+base-commit: eeba5c8e0dbd560bbf206d28c1566e1e6c3025eb
