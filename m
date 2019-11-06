@@ -1,37 +1,37 @@
-From: "Marijan" <marijan.petricevic@hotmail.de>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests: implemented python test-driver version of forwardPort
-Date: Wed, 06 Nov 2019 21:48:50 +0000
-Message-ID: <72943.patch.9915a8ca45ff@nixpkgs.nixlore.dev>
-In-Reply-To: <72943@nixpkgs.nixlore.dev>
-References: <72943@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Backport nlohmann_json: disable tests for now since they timeout
+Date: Wed, 06 Nov 2019 21:53:58 +0000
+Message-ID: <72944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72943/commits/9915a8ca45ff0867739d2cefe0be622d8c817368
-X-GitHub-Login: marijanp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72944
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/lib/test-driver/test-driver.py | 8 ++++++++
- 1 file changed, 8 insertions(+)
+###### Motivation for this change
 
-diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
-index bc2c719295c5..3992250221db 100644
---- a/nixos/lib/test-driver/test-driver.py
-+++ b/nixos/lib/test-driver/test-driver.py
-@@ -650,6 +650,14 @@ class Machine:
-     def sleep(self, secs):
-         time.sleep(secs)
- 
-+    def forward_port(self, host_port=8080, guest_port=80):
-+        """Forward a TCP port on the host to a TCP port on the guest.
-+        Useful during interactive testing.
-+        """
-+        self.send_monitor_command(
-+            "hostfwd_add tcp::{}-:{}".format(host_port, guest_port)
-+        )
-+
-     def block(self):
-         """Make the machine unreachable by shutting down eth1 (the multicast
-         interface used to talk to the other VMs).  We keep eth0 up so that
+Backport of https://github.com/NixOS/nixpkgs/pull/72925 to NixOS 19.09
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @grahamc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72944
+base-commit: cbb30f08d30dcf639a42bdd0533c422101e7e73a
