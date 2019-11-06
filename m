@@ -1,18 +1,28 @@
-From: "fishi0x01" <fishi0x01@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skypeforlinux: 8.51.0.72 -> 8.54.0.85
-Date: Wed, 06 Nov 2019 09:23:54 +0000
-Message-ID: <72850.c550222093@nixpkgs.nixlore.dev>
-In-Reply-To: <72850@nixpkgs.nixlore.dev>
-References: <72850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] ntopng: 2.0 -> 3.8
+Date: Wed, 06 Nov 2019 09:34:02 +0000
+Message-ID: <72862.rc342994411@nixpkgs.nixlore.dev>
+In-Reply-To: <72862.patch.99b8cc475952@nixpkgs.nixlore.dev>
+References: <72862@nixpkgs.nixlore.dev> <72862.patch.99b8cc475952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72850#issuecomment-550222093
-X-GitHub-Login: fishi0x01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72862#discussion_r342994411
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for pointing this out @c0bw3b :bowing_man:  
-I will read the guideline more thoroughly :+1: 
+> diff --git a/pkgs/tools/networking/ntopng/default.nix b/pkgs/tools/networking/ntopng/default.nix
+> @@ -1,41 +1,44 @@
+> [...]
+> -    ./0002-Remove-requirement-to-have-writeable-callback-dir.patch
+> -    ./0003-New-libpcap-defines-SOCKET.patch
+>    ];
+>  
+> -  buildInputs = [ libpcap/* gnutls libgcrypt*/ libxml2 glib geoip geolite-legacy
+> -    sqlite which autoreconfHook git pkgconfig groff curl json_c luajit zeromq
+> +  buildInputs = [ libpcap/* gnutls libgcrypt*/ libxml2 libmaxminddb glib geoip geolite-legacy
+> +    sqlite which autoreconfHook git pkgconfig groff curl json_c luajit zeromq mariadb readline80
 
-I adjusted the commit message as you suggested :)
+`autoreconfHook` and `pkgconfig` belong in `nativeBuildInputs`. Maybe `which` and `groff` too?
+\+ is `git` still necessary now that you fetch nDPI with nix fetchers?
