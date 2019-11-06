@@ -1,33 +1,40 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "marijanp" <marijanp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] chromium: replace update.nix with Python impl
-Date: Wed, 06 Nov 2019 21:47:44 +0000
-Message-ID: <72932.rc343345343@nixpkgs.nixlore.dev>
-In-Reply-To: <72932.rc343322507@nixpkgs.nixlore.dev>
-References: <72932@nixpkgs.nixlore.dev> <72932.rc343322507@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Port remaining test-driver functions to python
+Date: Wed, 06 Nov 2019 21:48:48 +0000
+Message-ID: <72943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72932#discussion_r343345343
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72943
+X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/chromium/update.py b/pkgs/applications/networking/browsers/chromium/update.py
-> @@ -0,0 +1,51 @@
-> [...]
-> +from os.path import dirname
-> +from urllib.request import urlopen
-> +
-> +DEB_URL = "https://dl.google.com/linux/chrome/deb/pool/main/g"
-> +BUCKET_URL = "https://commondatastorage.googleapis.com/chromium-browser-official";
-> +
-> +def nix_prefetch_url(url, hash="sha256"):
-> +    out = subprocess.check_output(["nix-prefetch-url", "--type", hash, url])
+###### Motivation for this change
+Processing the task list in issue https://github.com/NixOS/nixpkgs/issues/72828.
 
-Addendum to that and to explain the reason for the `builtins.tryEval (builtins.fetchurl url)` hack:
+Implementation of dumpTTYContents and forwardPort.
+Note: Both functions are not used in any test so far.
 
-The old updater not only checked the main omahaproxy URL but also  `http://omahaproxy.appspot.com/history` and whenever a given tarball doesn't exist in the main URL, the updater would walk back the history until it finds a version where the tarball actually exists. 
+###### Things done
+The functions conform the Black code style.
 
-This is done only via a `curl -I` (HTTP HEAD) request and is used to get an overview of all the latest versions that *actually* exist in the upstream bucket.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Only the result of this is compared against the existing `upstream-info.nix`, so that the updater always produced a valid result of the latest *available* versions, even if some upstream tarballs are non-existing.
+###### Notify maintainers
+
+cc @tfc @flokli @worldofpeace
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72943
+base-commit: 4835c83e3a1a855015fdeb2b236b03d70c490110
