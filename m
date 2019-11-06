@@ -1,22 +1,21 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "Daniel Schaefer" <git@danielschaefer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] multipath-tools: Fix prefix
-Date: Wed, 06 Nov 2019 18:22:26 +0000
-Message-ID: <72917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] multipath-tools: Fix prefix
+Date: Wed, 06 Nov 2019 18:22:27 +0000
+Message-ID: <72917.patch.27aa4bf49b5f@nixpkgs.nixlore.dev>
+In-Reply-To: <72917@nixpkgs.nixlore.dev>
+References: <72917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72917/commits/27aa4bf49b5f037b581da9162e96a209cba32c24
 X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-udev rules and manpages in section 8 were installed into `$out/usr`.
-
-Note that there is no `mandir` variable in the Makefiles and `SYSTEMDPATH` is used for systemd units and udev rules.
+udev rules and manpages in section 8 were installed into $out/usr
 
 Results in the following derivation output diff:
-```diff
+
  lib/systemd/system
  lib/systemd/system/multipathd.service
  lib/systemd/system/multipathd.socket
@@ -62,25 +61,24 @@ Results in the following derivation output diff:
 -usr/share/man/man8/mpathpersist.8.gz
 -usr/share/man/man8/multipath.8.gz
 -usr/share/man/man8/multipathd.8.gz
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72917
-base-commit: 9a5ef400fc8481ca4db9fbaafc22b2d5a4aa3e43
+ pkgs/os-specific/linux/multipath-tools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/multipath-tools/default.nix b/pkgs/os-specific/linux/multipath-tools/default.nix
+index 628b14b6a483..9a76e5873d4f 100644
+--- a/pkgs/os-specific/linux/multipath-tools/default.nix
++++ b/pkgs/os-specific/linux/multipath-tools/default.nix
+@@ -27,10 +27,10 @@ stdenv.mkDerivation rec {
+   makeFlags = [
+     "LIB=lib"
+     "prefix=$(out)"
+-    "mandir=$(out)/share/man/man8"
++    "man8dir=$(out)/share/man/man8"
+     "man5dir=$(out)/share/man/man5"
+     "man3dir=$(out)/share/man/man3"
+-    "unitdir=$(out)/lib/systemd/system"
++    "SYSTEMDPATH=lib"
+   ];
+ 
+   meta = with stdenv.lib; {
