@@ -1,27 +1,19 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyfda: init at 0.2.1
-Date: Wed, 06 Nov 2019 13:03:50 +0000
-Message-ID: <72875.rc343082071@nixpkgs.nixlore.dev>
-In-Reply-To: <72875.patch.16ddedf201b4@nixpkgs.nixlore.dev>
-References: <72875@nixpkgs.nixlore.dev> <72875.patch.16ddedf201b4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skypeforlinux: 8.51.0.72 -> 8.54.0.85
+Date: Wed, 06 Nov 2019 13:03:54 +0000
+Message-ID: <72850.r312412748@nixpkgs.nixlore.dev>
+In-Reply-To: <72850@nixpkgs.nixlore.dev>
+References: <72850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72875#discussion_r343082071
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72850#pullrequestreview-312412748
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/misc/pyfda/default.nix b/pkgs/applications/science/misc/pyfda/default.nix
-> @@ -0,0 +1,56 @@
-> +{ stdenv, python3Packages }:
-> +
-> +python3Packages.buildPythonApplication rec {
-> +  pname = "pyfda";
-> +  version = "0.2.1";
-> +
-> +  src = python3Packages.fetchPypi {
+Approved.
 
-```suggestion
-  src = fetchPypi {
-```
+I've tested it locally on x64 NixOS and it runs as expected.
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
