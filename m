@@ -1,34 +1,37 @@
 From: "Marijan" <marijan.petricevic@hotmail.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/tests: implemented python test-driver version of dumpTTYContents
-Date: Wed, 06 Nov 2019 21:48:49 +0000
-Message-ID: <72943.patch.01f79dfc9e2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests: implemented python test-driver version of forwardPort
+Date: Wed, 06 Nov 2019 21:48:50 +0000
+Message-ID: <72943.patch.9915a8ca45ff@nixpkgs.nixlore.dev>
 In-Reply-To: <72943@nixpkgs.nixlore.dev>
 References: <72943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72943/commits/01f79dfc9e2e132479ff053ed79ead82731327b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72943/commits/9915a8ca45ff0867739d2cefe0be622d8c817368
 X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/lib/test-driver/test-driver.py | 5 +++++
- 1 file changed, 5 insertions(+)
+ nixos/lib/test-driver/test-driver.py | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
-index c6baf75003a6..bc2c719295c5 100644
+index bc2c719295c5..3992250221db 100644
 --- a/nixos/lib/test-driver/test-driver.py
 +++ b/nixos/lib/test-driver/test-driver.py
-@@ -494,6 +494,11 @@ class Machine:
-             if ret.returncode != 0:
-                 raise Exception("Cannot convert screenshot")
+@@ -650,6 +650,14 @@ class Machine:
+     def sleep(self, secs):
+         time.sleep(secs)
  
-+    def dump_tty_contents(self, tty):
-+        """Debugging: Dump the contents of the TTY<n>
++    def forward_port(self, host_port=8080, guest_port=80):
++        """Forward a TCP port on the host to a TCP port on the guest.
++        Useful during interactive testing.
 +        """
-+        self.execute("fold -w 80 /dev/vcs{} | systemd-cat".format(tty))
++        self.send_monitor_command(
++            "hostfwd_add tcp::{}-:{}".format(host_port, guest_port)
++        )
 +
-     def get_screen_text(self):
-         if shutil.which("tesseract") is None:
-             raise Exception("get_screen_text used but enableOCR is false")
+     def block(self):
+         """Make the machine unreachable by shutting down eth1 (the multicast
+         interface used to talk to the other VMs).  We keep eth0 up so that
