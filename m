@@ -1,15 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] chromium: replace update.nix with Python impl
-Date: Wed, 06 Nov 2019 21:35:13 +0000
-Message-ID: <72932.c550510713@nixpkgs.nixlore.dev>
-In-Reply-To: <72932@nixpkgs.nixlore.dev>
-References: <72932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkmanager: fix merging options
+Date: Wed, 06 Nov 2019 21:35:36 +0000
+Message-ID: <72916.c550510852@nixpkgs.nixlore.dev>
+In-Reply-To: <72916@nixpkgs.nixlore.dev>
+References: <72916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72932#issuecomment-550510713
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72916#issuecomment-550510852
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alyssais: Note also the [eval error from `ofborg`](https://gist.github.com/GrahamcOfBorg/a85461d702044bfd4663027de1484368).
+aha! Yes, I've been having some problems and had to manually stop dhcpcd when using NetworkManager. But since that problem only appeared after the iwd changes were merged, I assumed the problem must lie somewhere else.
