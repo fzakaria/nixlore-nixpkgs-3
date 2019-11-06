@@ -1,36 +1,63 @@
 From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python: npyscreen: init at 4.10.5
-Date: Wed, 06 Nov 2019 22:38:36 +0000
-Message-ID: <72948@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python: npyscreen: init at 4.10.5
+Date: Wed, 06 Nov 2019 22:38:37 +0000
+Message-ID: <72948.patch.76f6b6b15abb@nixpkgs.nixlore.dev>
+In-Reply-To: <72948@nixpkgs.nixlore.dev>
+References: <72948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72948/commits/76f6b6b15abb07310a0ac4136053da4a0f69b82a
 X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add python module for tui applications. (e.g. [signal-curses](https://github.com/jwoglom/signal-curses))
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72948
-base-commit: 92216681ccb5b4424bdcab14e0081ba8209a4186
+ .../python-modules/npyscreen/default.nix      | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/npyscreen/default.nix
+
+diff --git a/pkgs/development/python-modules/npyscreen/default.nix b/pkgs/development/python-modules/npyscreen/default.nix
+new file mode 100644
+index 000000000000..4f5f3b1f1a8e
+--- /dev/null
++++ b/pkgs/development/python-modules/npyscreen/default.nix
+@@ -0,0 +1,24 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++}:
++
++buildPythonPackage rec {
++  pname = "npyscreen";
++  version = "4.10.5";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0vhjwn0dan3zmffvh80dxb4x67jysvvf1imp6pk4dsfslpwy0bk2";
++  };
++
++  doCheck = false;
++
++  meta = with lib; {
++    homepage = "https://npyscreen.readthedocs.io/";
++    description = "python widget library and application framework for programming terminal or console applications";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ "0x4A6F" ];
++  };
++}
++
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8d9cd6d8a66b..ebb9149b590d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -811,6 +811,8 @@ in {
+ 
+   nltk = callPackage ../development/python-modules/nltk { };
+ 
++  npyscreen = callPackage ../development/python-modules/npyscreen { };
++
+   ntlm-auth = callPackage ../development/python-modules/ntlm-auth { };
+ 
+   nvchecker = callPackage ../development/python-modules/nvchecker { };
