@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "yrashk" <yrashk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.pyglet: Fix missing libraries
-Date: Tue, 05 Nov 2019 12:47:39 +0000
-Message-ID: <70967.c549808604@nixpkgs.nixlore.dev>
-In-Reply-To: <70967@nixpkgs.nixlore.dev>
-References: <70967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamlit: init at 0.49.0
+Date: Wed, 06 Nov 2019 04:28:44 +0000
+Message-ID: <70909.c550138182@nixpkgs.nixlore.dev>
+In-Reply-To: <70909@nixpkgs.nixlore.dev>
+References: <70909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70967#issuecomment-549808604
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70909#issuecomment-550138182
+X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported to 19.09 in 5e0ad55c2710f646bf3bc22fb7dc26f5d8209cec
+@jonringer I updated the PR as per your latest suggestion.
