@@ -1,65 +1,40 @@
 From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rnnoise: Init at 0.0.1
-Date: Wed, 06 Nov 2019 02:23:49 +0000
-Message-ID: <72870.patch.e47df96d3c25@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mumble: Add RNNoise support.
+Date: Wed, 06 Nov 2019 02:23:50 +0000
+Message-ID: <72870.patch.02dc6ff5bccf@nixpkgs.nixlore.dev>
 In-Reply-To: <72870@nixpkgs.nixlore.dev>
 References: <72870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72870/commits/e47df96d3c25d152ec5e2f3be5e04cd97cb15e2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72870/commits/02dc6ff5bccfcecd78da039e53e2b3ea8f420390
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Imported from
-
-https://github.com/nix-community/nur-combined/blob/16d7867eef4823f347da09db9a8d847bf532dfe7/repos/clefru/pkgs/rnnoise/default.nix
+Vastly improves suppression of background and typing noises.
 ---
- .../development/libraries/rnnoise/default.nix | 23 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/libraries/rnnoise/default.nix
+ pkgs/applications/networking/mumble/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/rnnoise/default.nix b/pkgs/development/libraries/rnnoise/default.nix
-new file mode 100644
-index 000000000000..fe6b75446b21
---- /dev/null
-+++ b/pkgs/development/libraries/rnnoise/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, lib, fetchFromGitHub, autoreconfHook }:
-+
-+stdenv.mkDerivation (rec {
-+  name = "rnnoise-${version}";
-+  version = "0.0.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "xiph";
-+    repo = "rnnoise";
-+    rev = "91ef401f4c3536c6de999ac609262691ec888c4c";
-+    sha256 = "1h2ibg67gfcwnpvkq1rx0sngf9lk9j8pqsmsmmk5hclvrr2lp3yb";
-+  };
-+
-+  nativeBuildInputs = [ autoreconfHook ];
-+
-+  meta = with lib; {
-+    homepage = https://people.xiph.org/~jm/demo/rnnoise/;
-+    description = "Recurrent neural network for audio noise reduction.";
-+    license = licenses.bsd3;
-+    maintainers = [ maintainers.nh2 ];
-+    platforms = platforms.all;
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e56298b2ebde..082ea2755a3f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6000,6 +6000,8 @@ in
+diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
+index b3d945710f09..fe4c9f32b210 100644
+--- a/pkgs/applications/networking/mumble/default.nix
++++ b/pkgs/applications/networking/mumble/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv, fetchurl, fetchFromGitHub, fetchpatch, pkgconfig, qt5
+ , avahi, boost, libopus, libsndfile, protobuf, speex, libcap
+ , alsaLib, python
++, rnnoise
+ , jackSupport ? false, libjack2 ? null
+ , speechdSupport ? false, speechd ? null
+ , pulseSupport ? false, libpulseaudio ? null
+@@ -73,7 +74,7 @@ let
+     type = "mumble";
  
-   rng-tools = callPackage ../tools/security/rng-tools { };
- 
-+  rnnoise = callPackage ../development/libraries/rnnoise { };
-+
-   rnv = callPackage ../tools/text/xml/rnv { };
- 
-   rounded-mgenplus = callPackage ../data/fonts/rounded-mgenplus { };
+     nativeBuildInputs = [ qt5.qttools ];
+-    buildInputs = [ libopus libsndfile speex qt5.qtsvg ]
++    buildInputs = [ libopus libsndfile speex qt5.qtsvg rnnoise ]
+       ++ optional stdenv.isLinux alsaLib
+       ++ optional jackSupport libjack2
+       ++ optional speechdSupport speechd
