@@ -1,24 +1,19 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "dguibert" <dguibert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jasmin: init at 2.4
-Date: Wed, 06 Nov 2019 13:30:59 +0000
-Message-ID: <72855.c550309450@nixpkgs.nixlore.dev>
-In-Reply-To: <72855@nixpkgs.nixlore.dev>
-References: <72855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paraview: 5.6.0 -> 5.6.3 (and fix it)
+Date: Wed, 06 Nov 2019 13:37:19 +0000
+Message-ID: <72891.r312433468@nixpkgs.nixlore.dev>
+In-Reply-To: <72891@nixpkgs.nixlore.dev>
+References: <72891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72855#issuecomment-550309450
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72891#pullrequestreview-312433468
+X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried it. The hello world example [here](http://jasmin.sourceforge.net/about.html) can be assembled and run like:
+Approved.
 
-```
-> ./result/bin/jasmin HelloWorld.jasmin
-Generated: HelloWorld.class
-> java -cp . HelloWorld
-Hello World!
-```
+LGTM
 
-I think it'd be cool, to have a test that tests this, using the `test` attribute: https://nixos.org/nixpkgs/manual/#sec-standard-meta-attributes
+Reviewed-by: dguibert <dguibert@users.noreply.github.com>
