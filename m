@@ -1,22 +1,28 @@
-From: "redvers" <redvers@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icu: bugfix #71142 - Fixes icu-config reporting bad location
-Date: Wed, 06 Nov 2019 16:32:31 +0000
-Message-ID: <72869.c550391058@nixpkgs.nixlore.dev>
-In-Reply-To: <72869@nixpkgs.nixlore.dev>
-References: <72869@nixpkgs.nixlore.dev>
+Subject: xvfb-run: update and clean up
+Date: Wed, 06 Nov 2019 16:36:54 +0000
+Message-ID: <72906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72869#issuecomment-550391058
-X-GitHub-Login: redvers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72906
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think it should go to staging
+I noticed that our package has no version. It is fetched from some weird arch repo.
 
-I'm still a little new around these parts, so I'm guessing that means using a different branch other than master?
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/misc/xvfb-run/default.nix
 
-Which would you like me to set it against?
-Also - I guess since we're jumping branches I would need to open a second PR?
+The official source is now: https://salsa.debian.org/xorg-team/xserver/xorg-server/tree/debian-unstable/debian/local
 
-So, do that and leave this one in limbo?
+debian packages it in the package xvfb, so it's version is used in other distros like Alpine and Gentoo. We should do that too!
+
+https://packages.debian.org/sid/xvfb
+https://packages.debian.org/sid/amd64/xvfb/filelist
+https://repology.org/project/xvfb-run/versions
+
+The package has no maintainer. Feel free to grab it!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/72906
