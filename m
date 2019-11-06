@@ -1,25 +1,37 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] displaylink: 4.4.24 -> 5.2.14
-Date: Wed, 06 Nov 2019 00:26:54 +0000
-Message-ID: <72858.rc342865609@nixpkgs.nixlore.dev>
-In-Reply-To: <72858.patch.079849e09654@nixpkgs.nixlore.dev>
-References: <72858@nixpkgs.nixlore.dev> <72858.patch.079849e09654@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dive: 0.8.0 -> 0.9.0
+Date: Wed, 06 Nov 2019 00:28:47 +0000
+Message-ID: <72866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72858#discussion_r342865609
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72866
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/displaylink/default.nix b/pkgs/os-specific/linux/displaylink/default.nix
-> @@ -67,6 +67,7 @@ in stdenv.mkDerivation rec {
->  
->    meta = with stdenv.lib; {
->      description = "DisplayLink DL-5xxx, DL-41xx and DL-3x00 Driver for Linux";
-> +    maintainers = with lib.maintainers; [ nshalman eyJhb abbradar peterhoeg ];
 
-need to add yourself as a maintainer see #72738 for an example
-```suggestion
-    maintainers = with lib.maintainers; [ nshalman eyJhb abbradar peterhoeg ];
-```
+###### Motivation for this change
+Changelog: https://github.com/wagoodman/dive/releases/tag/v0.9.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72866
+base-commit: ebaedb0e11c6513fce3d007395452f2f2339efe0
