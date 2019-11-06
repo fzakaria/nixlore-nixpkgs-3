@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dhcpcd service mysteriously starting after NixOS 19.03 -> 19.09 update
-Date: Wed, 06 Nov 2019 18:30:09 +0000
-Message-ID: <72416.c550440947@nixpkgs.nixlore.dev>
-In-Reply-To: <72416@nixpkgs.nixlore.dev>
-References: <72416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetty: 9.4.16.v20190411 -> 9.4.22.v20191022
+Date: Wed, 06 Nov 2019 18:30:59 +0000
+Message-ID: <72533.merged.1573065059@nixpkgs.nixlore.dev>
+In-Reply-To: <72533@nixpkgs.nixlore.dev>
+References: <72533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72416#issuecomment-550440947
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72533
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar https://github.com/NixOS/nixpkgs/commit/b4044a3f2a56b95e76e8091a8e5d9c52fa24a3b6 is on master while not on 19.09, thusly the issue started here.
+Merged into master as f28fad5e2fe777534f1c2719a40e69812085dfe5.
