@@ -1,15 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Port tests to Python
-Date: Wed, 06 Nov 2019 17:31:18 +0000
-Message-ID: <72833.c550416909@nixpkgs.nixlore.dev>
-In-Reply-To: <72833@nixpkgs.nixlore.dev>
-References: <72833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Spotify 1.0.96.181 -> 1.1.10.546
+Date: Wed, 06 Nov 2019 17:32:52 +0000
+Message-ID: <72596.r312615547@nixpkgs.nixlore.dev>
+In-Reply-To: <72596@nixpkgs.nixlore.dev>
+References: <72596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72833#issuecomment-550416909
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72596#pullrequestreview-312615547
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @marijanp :sparkles:
+Approved.
+
+Works for me as well. Probably no use in trying to support alsa when upstream clearly doesn't care for it.
+
+Reviewed-by: timokau <timokau@users.noreply.github.com>
