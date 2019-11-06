@@ -1,15 +1,18 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "pio2398" <pio2398@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtommath: 1.1.0 -> 1.2.0
-Date: Wed, 06 Nov 2019 09:46:16 +0000
-Message-ID: <72554.merged.1573033576@nixpkgs.nixlore.dev>
-In-Reply-To: <72554@nixpkgs.nixlore.dev>
-References: <72554@nixpkgs.nixlore.dev>
+Subject: Re: appimage-run: GLib-GIO-ERROR**: No GSettings schemas are installed on the system
+Date: Wed, 06 Nov 2019 11:02:38 +0000
+Message-ID: <72282.c550260507@nixpkgs.nixlore.dev>
+In-Reply-To: <72282@nixpkgs.nixlore.dev>
+References: <72282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72554
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72282#issuecomment-550260507
+X-GitHub-Login: pio2398
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b69a51a08bc3a5e84d89fbe79d033049fb66ab4e.
+@Vonfry  Yes, I was able to choose sync directory thanks to your previous comment. I was hoping you manage to run fuse based pCloudDrive directory.
+For now I use rclone fuse adapter but it is much slower then pCloud app adapter. Now I can test sync directory option.
+
+Any way thanks for script because is much better than my. :+1:
