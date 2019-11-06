@@ -1,36 +1,46 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "Markus Hauck" <markus1189@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jo: 1.2 -> 1.3
-Date: Wed, 06 Nov 2019 17:35:28 +0000
-Message-ID: <72913@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jo: 1.2 -> 1.3
+Date: Wed, 06 Nov 2019 17:35:29 +0000
+Message-ID: <72913.patch.e68fce04b1ba@nixpkgs.nixlore.dev>
+In-Reply-To: <72913@nixpkgs.nixlore.dev>
+References: <72913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72913/commits/e68fce04b1bab38ac61b7f3caed38652388f2b35
 X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update jo to 1.3 (https://github.com/jpmens/jo/releases/tag/1.3)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-I'm the only maintainer ;)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72913
-base-commit: 0923ffb2f64c97fbd8324e5cab5ebe1d694572f0
+ pkgs/development/tools/jo/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/jo/default.nix b/pkgs/development/tools/jo/default.nix
+index 2417f4cbfd1d..9e5d29a6bb23 100644
+--- a/pkgs/development/tools/jo/default.nix
++++ b/pkgs/development/tools/jo/default.nix
+@@ -1,19 +1,19 @@
+-{stdenv, fetchFromGitHub, autoreconfHook}:
++{stdenv, fetchFromGitHub, autoreconfHook, pandoc, pkgconfig}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "jo";
+-  version = "1.2";
++  version = "1.3";
+ 
+   src = fetchFromGitHub {
+     owner  = "jpmens";
+     repo = "jo";
+     rev = version;
+-    sha256 ="03b22zb5034ccqyp4ynfzknxagb3jz2dppl0kqz2nv4a08aglpmy";
++    sha256 ="11miqg0i83drwkn66b4333vhfdw62al11dyfgp30alg6pcab3icl";
+   };
+ 
+   enableParallelBuilding = true;
+ 
+-  nativeBuildInputs = [ autoreconfHook ];
++  nativeBuildInputs = [ autoreconfHook pandoc pkgconfig ];
+ 
+   meta = with stdenv.lib; {
+     description = "A small utility to create JSON objects";
