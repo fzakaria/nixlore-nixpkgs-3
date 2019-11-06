@@ -1,61 +1,19 @@
-From: "Kyle Sferrazza" <kyle.sferrazza@gmail.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] denemo: add WrapGAppsHook
-Date: Wed, 06 Nov 2019 15:55:16 +0000
-Message-ID: <72903.patch.5f373708ddec@nixpkgs.nixlore.dev>
-In-Reply-To: <72903@nixpkgs.nixlore.dev>
-References: <72903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lorri: init at version unstable-2019-10-30
+Date: Wed, 06 Nov 2019 15:58:49 +0000
+Message-ID: <72889.rc343178104@nixpkgs.nixlore.dev>
+In-Reply-To: <72889.patch.d8fffbc7af61@nixpkgs.nixlore.dev>
+References: <72889@nixpkgs.nixlore.dev> <72889.patch.d8fffbc7af61@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72903/commits/5f373708ddec0e1754fc7d69c2b5bbbf016f22ad
-X-GitHub-Login: kylesferrazza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72889#discussion_r343178104
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closes #52958
+> diff --git a/pkgs/tools/misc/lorri/runtime-closure.nix.template b/pkgs/tools/misc/lorri/runtime-closure.nix.template
+> @@ -0,0 +1,39 @@
+> +# Unchanged copy of https://raw.githubusercontent.com/target/lorri/03f10395943449b1fc5026d3386ab8c94c520ee3/nix/runtime-closure.nix.template
 
-remove wrapProgram in favor of gappsWrapperArgs
-move gettext and pkgconfig to nativeBuildInputs
----
- pkgs/applications/audio/denemo/default.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/applications/audio/denemo/default.nix b/pkgs/applications/audio/denemo/default.nix
-index 331e3fb96989..f3adec4fece2 100644
---- a/pkgs/applications/audio/denemo/default.nix
-+++ b/pkgs/applications/audio/denemo/default.nix
-@@ -2,7 +2,7 @@
- , libjack2, gettext, intltool, guile_2_0, lilypond
- , glib, libxml2, librsvg, libsndfile, aubio
- , gtk3, gtksourceview, evince, fluidsynth, rubberband
--, portaudio, portmidi, fftw, makeWrapper }:
-+, portaudio, portmidi, fftw, wrapGAppsHook }:
- 
- stdenv.mkDerivation rec {
-   pname = "denemo";
-@@ -14,17 +14,21 @@ stdenv.mkDerivation rec {
-   };
- 
-   buildInputs = [
--    libjack2 gettext guile_2_0 lilypond pkgconfig glib libxml2 librsvg libsndfile
-+    libjack2 guile_2_0 lilypond glib libxml2 librsvg libsndfile
-     aubio gtk3 gtksourceview evince fluidsynth rubberband portaudio fftw portmidi
--    makeWrapper
-   ];
- 
--  postInstall = ''
--    wrapProgram $out/bin/denemo --prefix PATH : ${lilypond}/bin
-+  preFixup = ''
-+    gappsWrapperArgs+=(
-+      --prefix PATH : "${lilypond}/bin"
-+    )
-   '';
- 
-   nativeBuildInputs = [
-+    wrapGAppsHook
-     intltool
-+    gettext
-+    pkgconfig
-   ];
- 
-   meta = with stdenv.lib; {
+We should add an updater (and maybe a linter) that automatically copies these.
