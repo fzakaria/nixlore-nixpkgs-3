@@ -1,92 +1,59 @@
 From: "Marijan" <marijan.petricevic@hotmail.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] nixos/cjdns: port test to python
-Date: Wed, 06 Nov 2019 20:27:53 +0000
-Message-ID: <72935.patch.3695e600cc9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] nixos/docker: port test to python
+Date: Wed, 06 Nov 2019 20:27:54 +0000
+Message-ID: <72935.patch.e2c20c62303c@nixpkgs.nixlore.dev>
 In-Reply-To: <72935@nixpkgs.nixlore.dev>
 References: <72935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72935/commits/3695e600cc9c148375079fe406914bee8d4e5f53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72935/commits/e2c20c62303c29101b46be6b3a37706c8ded46b7
 X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/cjdns.nix | 47 +++++++++++++++++++++++--------------------
- 1 file changed, 25 insertions(+), 22 deletions(-)
+ nixos/tests/docker.nix | 22 ++++++++++++----------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
-diff --git a/nixos/tests/cjdns.nix b/nixos/tests/cjdns.nix
-index 6660eecf05b9..d72236d415d4 100644
---- a/nixos/tests/cjdns.nix
-+++ b/nixos/tests/cjdns.nix
-@@ -17,7 +17,7 @@ let
- 
- in
+diff --git a/nixos/tests/docker.nix b/nixos/tests/docker.nix
+index d67b2f8743d8..8fda7c1395ef 100644
+--- a/nixos/tests/docker.nix
++++ b/nixos/tests/docker.nix
+@@ -1,6 +1,6 @@
+ # This test runs docker and checks if simple container starts
  
 -import ./make-test.nix ({ pkgs, ...} : {
 +import ./make-test-python.nix ({ pkgs, ...} : {
-   name = "cjdns";
+   name = "docker";
    meta = with pkgs.stdenv.lib.maintainers; {
-     maintainers = [ ehmry ];
-@@ -83,36 +83,39 @@ import ./make-test.nix ({ pkgs, ...} : {
+     maintainers = [ nequissimus offline ];
+@@ -31,17 +31,19 @@ import ./make-test.nix ({ pkgs, ...} : {
+     };
  
-   testScript =
-     ''
--      startAll;
-+      import re
+   testScript = ''
+-    startAll;
++    start_all()
  
--      $alice->waitForUnit("cjdns.service");
--      $bob->waitForUnit("cjdns.service");
--      $carol->waitForUnit("cjdns.service");
-+      start_all()
+-    $docker->waitForUnit("sockets.target");
+-    $docker->succeed("tar cv --files-from /dev/null | docker import - scratchimg");
+-    $docker->succeed("docker run -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10");
+-    $docker->succeed("docker ps | grep sleeping");
+-    $docker->succeed("sudo -u hasprivs docker ps");
+-    $docker->fail("sudo -u noprivs docker ps");
+-    $docker->succeed("docker stop sleeping");
++    docker.wait_for_unit("sockets.target")
++    docker.succeed("tar cv --files-from /dev/null | docker import - scratchimg")
++    docker.succeed(
++        "docker run -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10"
++    )
++    docker.succeed("docker ps | grep sleeping")
++    docker.succeed("sudo -u hasprivs docker ps")
++    docker.fail("sudo -u noprivs docker ps")
++    docker.succeed("docker stop sleeping")
  
--      sub cjdnsIp {
--          my ($machine) = @_;
--          my $ip = (split /[ \/]+/, $machine->succeed("ip -o -6 addr show dev tun0"))[3];
--          $machine->log("has ip $ip");
--          return $ip;
--      }
-+      alice.wait_for_unit("cjdns.service")
-+      bob.wait_for_unit("cjdns.service")
-+      carol.wait_for_unit("cjdns.service")
- 
--      my $aliceIp6 = cjdnsIp $alice;
--      my $bobIp6   = cjdnsIp $bob;
--      my $carolIp6 = cjdnsIp $carol;
-+
-+      def cjdns_ip(machine):
-+          res = machine.succeed("ip -o -6 addr show dev tun0")
-+          ip = re.split("\s+|/", res)[3]
-+          machine.log("has ip {}".format(ip))
-+          return ip
-+
-+
-+      alice_ip6 = cjdns_ip(alice)
-+      bob_ip6 = cjdns_ip(bob)
-+      carol_ip6 = cjdns_ip(carol)
- 
-       # ping a few times each to let the routing table establish itself
- 
--      $alice->succeed("ping -c 4 $carolIp6");
--      $bob->succeed("ping -c 4 $carolIp6");
-+      alice.succeed("ping -c 4 {}".format(carol_ip6))
-+      bob.succeed("ping -c 4 {}".format(carol_ip6))
- 
--      $carol->succeed("ping -c 4 $aliceIp6");
--      $carol->succeed("ping -c 4 $bobIp6");
-+      carol.succeed("ping -c 4 {}".format(alice_ip6))
-+      carol.succeed("ping -c 4 {}".format(bob_ip6))
- 
--      $alice->succeed("ping -c 4 $bobIp6");
--      $bob->succeed("ping -c 4 $aliceIp6");
-+      alice.succeed("ping -c 4 {}".format(bob_ip6))
-+      bob.succeed("ping -c 4 {}".format(alice_ip6))
- 
--      $alice->waitForUnit("httpd.service");
-+      alice.wait_for_unit("httpd.service")
- 
--      $bob->succeed("curl --fail -g http://[$aliceIp6]");
-+      bob.succeed("curl --fail -g http://[{}]".format(alice_ip6))
-     '';
+     # Must match version twice to ensure client and server versions are correct
+-    $docker->succeed('[ $(docker version | grep ${pkgs.docker.version} | wc -l) = "2" ]');
++    docker.succeed('[ $(docker version | grep ${pkgs.docker.version} | wc -l) = "2" ]')
+   '';
  })
