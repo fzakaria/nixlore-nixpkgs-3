@@ -1,68 +1,34 @@
-From: "Thomas Friese" <tasmo@tasmo.de>
+From: "kristoff3r" <kristoff3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neomutt: add autocrypt
-Date: Wed, 06 Nov 2019 09:49:53 +0000
-Message-ID: <72878.patch.689b96305ac3@nixpkgs.nixlore.dev>
-In-Reply-To: <72878@nixpkgs.nixlore.dev>
-References: <72878@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pwntools: 3.12 -> 4.0b0
+Date: Wed, 06 Nov 2019 09:52:04 +0000
+Message-ID: <72879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72878/commits/689b96305ac3e07b7a1f4c03f63e36e5eab53faa
-X-GitHub-Login: tasmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72879
+X-GitHub-Login: kristoff3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to Neomutt's autocrypt manual
-<https://neomutt.org/guide/autocryptdoc.html>, autocrypt needs to be
-enabled in the `configureFlags` and `sqlite` is a new dependency.
----
- maintainers/maintainer-list.nix                             | 6 ++++++
- .../applications/networking/mailreaders/neomutt/default.nix | 5 +++--
- 2 files changed, 9 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Fixes the broken build. I chose to go directly to 4.0 beta because stable is pretty old, and because 4.0 has python3 support.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 2db4184e160a..17028bc8fcbc 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6491,6 +6491,12 @@
-     githubId = 506181;
-     name = "Peter Marheine";
-   };
-+  tasmo = {
-+    email = "tasmo@tasmo.de";
-+    github = "tasmo";
-+    githubId = 102685;
-+    name = "Thomas Friese";
-+  };
-   tavyc = {
-     email = "octavian.cerna@gmail.com";
-     github = "tavyc";
-diff --git a/pkgs/applications/networking/mailreaders/neomutt/default.nix b/pkgs/applications/networking/mailreaders/neomutt/default.nix
-index 4fe86d08d06b..81dc935f40d1 100644
---- a/pkgs/applications/networking/mailreaders/neomutt/default.nix
-+++ b/pkgs/applications/networking/mailreaders/neomutt/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchFromGitHub, gettext, makeWrapper, tcl, which, writeScript
- , ncurses, perl , cyrus_sasl, gss, gpgme, kerberos, libidn, libxml2, notmuch, openssl
--, lmdb, libxslt, docbook_xsl, docbook_xml_dtd_42, mailcap, runtimeShell
-+, lmdb, libxslt, docbook_xsl, docbook_xml_dtd_42, mailcap, runtimeShell, sqlite
- }:
- 
- stdenv.mkDerivation rec {
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     cyrus_sasl gss gpgme kerberos libidn ncurses
-     notmuch openssl perl lmdb
--    mailcap
-+    mailcap sqlite
-   ];
- 
-   nativeBuildInputs = [
-@@ -50,6 +50,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   configureFlags = [
-+    "--enable-autocrypt"
-     "--gpgme"
-     "--gss"
-     "--lmdb"
+Closes  #72172
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72879
+base-commit: b69a51a08bc3a5e84d89fbe79d033049fb66ab4e
