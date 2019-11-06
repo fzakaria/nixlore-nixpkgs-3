@@ -1,36 +1,26 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/dhcpcd: restart dhcpcd if exit hook changed
-Date: Wed, 06 Nov 2019 20:04:39 +0000
-Message-ID: <72931.patch.51d182150953@nixpkgs.nixlore.dev>
-In-Reply-To: <72931@nixpkgs.nixlore.dev>
-References: <72931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix package metadata like version and homepage
+Date: Wed, 06 Nov 2019 20:07:37 +0000
+Message-ID: <72922.rc343302633@nixpkgs.nixlore.dev>
+In-Reply-To: <72922.patch.61de71343f5f@nixpkgs.nixlore.dev>
+References: <72922@nixpkgs.nixlore.dev> <72922.patch.61de71343f5f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72931/commits/51d18215095368b5ec7fb701987d4428df609467
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72922#discussion_r343302633
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change ensures that `dhcpcd.service` is restarted as soon as the
-exit hook changes. I use this hook to do additional configuration for my
-network (like setting a route via the given gateway to my WireGuard) and
-when changing parts of this exit hook I'd expect to get this activated
-when switching to my new configuration.
----
- nixos/modules/services/networking/dhcpcd.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/tools/misc/venus/default.nix b/pkgs/tools/misc/venus/default.nix
+> @@ -5,11 +5,12 @@ let
+>  in
+>  
+>  stdenv.mkDerivation rec {
+> -  name = "venus-${rev}";
+> +  pname = "venus";
+> +  version = "unstable-2011-02-18";
+>  
+>    src = fetchurl {
 
-diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
-index 7b2786034552..b4f9e3d702a2 100644
---- a/nixos/modules/services/networking/dhcpcd.nix
-+++ b/nixos/modules/services/networking/dhcpcd.nix
-@@ -165,6 +165,8 @@ in
-         before = [ "network-online.target" ];
-         after = [ "systemd-udev-settle.service" ];
- 
-+        restartTriggers = [ exitHook ];
-+
-         # Stopping dhcpcd during a reconfiguration is undesirable
-         # because it brings down the network interfaces configured by
-         # dhcpcd.  So do a "systemctl restart" instead.
+We can just use `fetchFromGitHub` which uses the tarball internally. Also https://github.com/rubys/venus/tarball/9de21094a8cf565bdfcf75688e121a5ad1f5397b is a tar.gz. GitHub does not support bzip tarballs afaik.
