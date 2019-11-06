@@ -1,20 +1,64 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libtiff: 4.0.10 -> 4.1.0
-Date: Wed, 06 Nov 2019 16:09:51 +0000
-Message-ID: <72092.c550380528@nixpkgs.nixlore.dev>
-In-Reply-To: <72092@nixpkgs.nixlore.dev>
-References: <72092@nixpkgs.nixlore.dev>
+Subject: Re: dhcpcd service mysteriously starting after NixOS 19.03 -> 19.09 update
+Date: Wed, 06 Nov 2019 16:24:36 +0000
+Message-ID: <72416.c550387293@nixpkgs.nixlore.dev>
+In-Reply-To: <72416@nixpkgs.nixlore.dev>
+References: <72416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72092#issuecomment-550380528
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72416#issuecomment-550387293
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"Allow edits from maintainers" is enabled, like always by default. Did you try pushing something to my branch and it didn't work?
-Sorry not coming back to this PR.
+One difference I see is that on 19.03:
 
-Yes, 4.1.0 includes all patches. Should we backport the new version?
-Skimming through the [changelog](https://gitlab.com/libtiff/libtiff/blob/master/ChangeLog) I don't see any immediately obvious incompatibilities but I'm not sure about some changes.
-So I'd suggest to backport just the patching commit.
+```ShellSession
+$ nixos-option -I nixos-config=/etc/nixos/configuration.nix networking.useDHCP
+Value:
+false
+
+Default:
+true
+
+…
+
+Declared by:
+  "/home/jtojnar/Projects/nixpkgs/nixos/modules/tasks/network-interfaces.nix"
+
+Defined by:
+  "/home/jtojnar/Projects/nixpkgs/nixos/modules/services/networking/networkmanager.nix"
+```
+
+whereas on 19.09:
+
+```ShellSession
+Value:
+true
+
+Default:
+true
+
+…
+
+Declared by:
+  "/home/jtojnar/Projects/nixpkgs/nixos/modules/tasks/network-interfaces.nix"
+
+Defined by:
+  "/home/jtojnar/Projects/nixpkgs/nixos/modules/tasks/network-interfaces.nix"
+```
+
+so now the following condition evaluates to `true`:
+
+https://github.com/NixOS/nixpkgs/blob/d1473e031e9feb711ee2de8f823a04b984a068cf/nixos/modules/services/networking/dhcpcd.nix#L13-L14
+
+**Edit:** Weirdly, https://github.com/NixOS/nixpkgs/blob/250fe56c099fbacef6e871af1003776375d09fca/nixos/modules/services/networking/networkmanager.nix#L520 is still there, and
+
+```ShellSession
+$ nixos-option -I nixos-config=/etc/nixos/configuration.nix networking.networkmanager.enable
+Value:
+true
+```
+
+so I do not see why it is not `false` any more. It is not being set to not `false` anywhere but the default value and tests, so the value from `networkmanager.nix` should still prevail.
