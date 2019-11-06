@@ -1,33 +1,40 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rdkafka: 1.2.0 -> 1.2.2
-Date: Wed, 06 Nov 2019 18:41:23 +0000
-Message-ID: <72562.r312656905@nixpkgs.nixlore.dev>
-In-Reply-To: <72562@nixpkgs.nixlore.dev>
-References: <72562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] protocol: 20171226 -> 2019-03-28
+Date: Wed, 06 Nov 2019 18:43:13 +0000
+Message-ID: <72919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72562#pullrequestreview-312656905
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72919
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
+It's been quite a while.
 
-Upstream changelog:
+###### Things done
 
-> 
-> Warning: v1.2.1 has a producer performance regression which may affect high-throughput producer applications. We recommend such users to stay on v1.2.0.
-> 
-> v1.2.1 is a maintenance release:
-> 
-> * Properly handle new Kafka-framed SASL GSSAPI frame semantics on Windows (#2542).
-> This bug was introduced in v1.2.0 and broke GSSAPI authentication on Windows.
-> * Fix msgq (re)insertion code to avoid O(N^2) insert sort operations on retry (#2508)
-> The msgq insert code now properly handles interleaved and overlapping
-> message range inserts, which may occur during Producer retries for
-> high-throughput applications.
-> * configure: added --disable-c11threads to avoid using libc-provided C11 threads.
-> * configure: added more autoconf compatibility options to ignore
+Tested the newly supported DHCP protocol:
+```
+./result/bin/protocol dhcp
+```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-We should probably wait for the next patch release.
+###### Notify maintainers
+
+cc @teto
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72919
+base-commit: f28fad5e2fe777534f1c2719a40e69812085dfe5
