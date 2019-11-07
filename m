@@ -1,17 +1,27 @@
-From: "oneingan" <oneingan@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome2.gnome_vfs: openssl-1.1 patch
-Date: Thu, 07 Nov 2019 17:08:45 +0000
-Message-ID: <72986.c551173359@nixpkgs.nixlore.dev>
-In-Reply-To: <72986@nixpkgs.nixlore.dev>
-References: <72986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] signal-cli: enable dbus functionality
+Date: Thu, 07 Nov 2019 17:12:12 +0000
+Message-ID: <72829.rc343770405@nixpkgs.nixlore.dev>
+In-Reply-To: <72829.patch.a39fbee89e22@nixpkgs.nixlore.dev>
+References: <72829@nixpkgs.nixlore.dev> <72829.patch.a39fbee89e22@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72986#issuecomment-551173359
-X-GitHub-Login: oneingan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72829#discussion_r343770405
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess not, but them are called by openjdk packages when `enableGnome2` is true (default).
+> diff --git a/pkgs/applications/networking/instant-messengers/signal-cli/default.nix b/pkgs/applications/networking/instant-messengers/signal-cli/default.nix
+> @@ -10,16 +10,24 @@ stdenv.mkDerivation rec {
+>      sha256 = "1gvdifscyxmxn2dwlkqi684ahy5kbcj84mqda0m8l4aa8iaq1d59";
+>    };
+>  
+> -  buildInputs = [ makeWrapper ];
+> +  buildInputs = [ libmatthew_java dbus dbus_java ];
 
-ping: @edwtjo
+This should fix evaluation on macOS:
+```suggestion
+```
+
+It is not required on Linux as far as I can see? Otherwise an additional `lib.optional` fixes it.
