@@ -1,86 +1,49 @@
 From: "Jana Traue" <jana.traue@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] nixos/quake3: convert test to python
-Date: Thu, 07 Nov 2019 15:59:30 +0000
-Message-ID: <72985.patch.8b12f0ddcc02@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] nixos/wireguard: convert default test to python
+Date: Thu, 07 Nov 2019 15:59:31 +0000
+Message-ID: <72985.patch.baec88a11994@nixpkgs.nixlore.dev>
 In-Reply-To: <72985@nixpkgs.nixlore.dev>
 References: <72985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72985/commits/8b12f0ddcc02ed2fd5fa5fc8d465cae765668f04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72985/commits/baec88a119949d5a4875a9063c0a199901c0415f
 X-GitHub-Login: cptrodolfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/quake3.nix | 42 +++++++++++++++++++++---------------------
- 1 file changed, 21 insertions(+), 21 deletions(-)
+ nixos/tests/wireguard/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/tests/quake3.nix b/nixos/tests/quake3.nix
-index 4253ce4a8672..4d57e2197904 100644
---- a/nixos/tests/quake3.nix
-+++ b/nixos/tests/quake3.nix
-@@ -1,4 +1,4 @@
--import ./make-test.nix ({ pkgs, ...} :
-+import ./make-test-python.nix ({ pkgs, ...} :
+diff --git a/nixos/tests/wireguard/default.nix b/nixos/tests/wireguard/default.nix
+index b0797b963235..8206823a9181 100644
+--- a/nixos/tests/wireguard/default.nix
++++ b/nixos/tests/wireguard/default.nix
+@@ -2,7 +2,7 @@ let
+   wg-snakeoil-keys = import ./snakeoil-keys.nix;
+ in
  
- let
+-import ../make-test.nix ({ pkgs, ...} : {
++import ../make-test-python.nix ({ pkgs, ...} : {
+   name = "wireguard";
+   meta = with pkgs.stdenv.lib.maintainers; {
+     maintainers = [ ma27 ];
+@@ -86,12 +86,12 @@ import ../make-test.nix ({ pkgs, ...} : {
+   };
  
-@@ -59,37 +59,37 @@ rec {
+   testScript = ''
+-    startAll;
++    start_all()
  
-   testScript =
-     ''
--      startAll;
-+      start_all()
+-    $peer0->waitForUnit("wireguard-wg0.service");
+-    $peer1->waitForUnit("wireguard-wg0.service");
++    peer0.wait_for_unit("wireguard-wg0.service")
++    peer1.wait_for_unit("wireguard-wg0.service")
  
--      $server->waitForUnit("quake3-server");
--      $client1->waitForX;
--      $client2->waitForX;
-+      server.wait_for_unit("quake3-server")
-+      client1.wait_for_x()
-+      client2.wait_for_x()
- 
--      $client1->execute("quake3 +set r_fullscreen 0 +set name Foo +connect server &");
--      $client2->execute("quake3 +set r_fullscreen 0 +set name Bar +connect server &");
-+      client1.execute("quake3 +set r_fullscreen 0 +set name Foo +connect server &")
-+      client2.execute("quake3 +set r_fullscreen 0 +set name Bar +connect server &")
- 
--      $server->waitUntilSucceeds("grep -q 'Foo.*entered the game' /tmp/log");
--      $server->waitUntilSucceeds("grep -q 'Bar.*entered the game' /tmp/log");
-+      server.wait_until_succeeds("grep -q 'Foo.*entered the game' /tmp/log")
-+      server.wait_until_succeeds("grep -q 'Bar.*entered the game' /tmp/log")
- 
--      $server->sleep(10); # wait for a while to get a nice screenshot
-+      server.sleep(10)  # wait for a while to get a nice screenshot
- 
--      $client1->block();
-+      client1.block()
- 
--      $server->sleep(20);
-+      server.sleep(20)
- 
--      $client1->screenshot("screen1");
--      $client2->screenshot("screen2");
-+      client1.screenshot("screen1")
-+      client2.screenshot("screen2")
- 
--      $client1->unblock();
-+      client1.unblock()
- 
--      $server->sleep(10);
-+      server.sleep(10)
- 
--      $client1->screenshot("screen3");
--      $client2->screenshot("screen4");
-+      client1.screenshot("screen3")
-+      client2.screenshot("screen4")
- 
--      $client1->shutdown();
--      $client2->shutdown();
--      $server->stopJob("quake3-server");
-+      client1.shutdown()
-+      client2.shutdown()
-+      server.stop_job("quake3-server")
-     '';
- 
+-    $peer1->succeed("ping -c5 fc00::1");
+-    $peer1->succeed("ping -c5 10.23.42.1")
++    peer1.succeed("ping -c5 fc00::1")
++    peer1.succeed("ping -c5 10.23.42.1")
+   '';
  })
