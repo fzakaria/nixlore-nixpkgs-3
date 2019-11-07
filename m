@@ -1,94 +1,68 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/24] libretro: Dont use libGLU_combined
-Date: Thu, 07 Nov 2019 20:38:49 +0000
-Message-ID: <72999.patch.7668f680da51@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/24] qt512.qtbase: Fix darwin build
+Date: Thu, 07 Nov 2019 20:38:50 +0000
+Message-ID: <72999.patch.c9774cb6e509@nixpkgs.nixlore.dev>
 In-Reply-To: <72999@nixpkgs.nixlore.dev>
 References: <72999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72999/commits/7668f680da515eac57a9b9805da5331dcc725428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72999/commits/c9774cb6e509938b112fb7cd3a7928e90e4bccb5
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/emulators/retroarch/cores.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/development/libraries/qt-5/5.12/default.nix |  1 +
+ .../0013-define-kiosurfacesuccess.patch          | 16 ++++++++++++++++
+ .../libraries/qt-5/modules/qtbase.nix            |  2 +-
+ 3 files changed, 18 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/libraries/qt-5/5.12/qtbase.patch.d/0013-define-kiosurfacesuccess.patch
 
-diff --git a/pkgs/misc/emulators/retroarch/cores.nix b/pkgs/misc/emulators/retroarch/cores.nix
-index 9cc8a74c5d7e..c8171f6c2337 100644
---- a/pkgs/misc/emulators/retroarch/cores.nix
-+++ b/pkgs/misc/emulators/retroarch/cores.nix
-@@ -276,7 +276,7 @@ in with stdenv.lib.licenses;
-     };
-     description = "libretro wrapper for desmume NDS emulator";
-     license = gpl2;
--    extraBuildInputs = [ libpcap libGLU_combined xorg.libX11 ];
-+    extraBuildInputs = [ libpcap libGLU libGL xorg.libX11 ];
-   }).override {
-     makefile = "desmume/src/frontend/libretro/Makefile.libretro";
-     configurePhase = "cd desmume/src/frontend/libretro";
-@@ -292,7 +292,7 @@ in with stdenv.lib.licenses;
-     };
-     description = "libretro wrapper for desmume NDS emulator from 2015";
-     license = gpl2;
--    extraBuildInputs = [ libpcap libGLU_combined xorg.libX11 ];
-+    extraBuildInputs = [ libpcap libGLU libGL xorg.libX11 ];
-   }).override {
-     makefile = "desmume/Makefile.libretro";
-     configurePhase = "cd desmume";
-@@ -311,7 +311,7 @@ in with stdenv.lib.licenses;
-     broken = true;
- 
-     extraBuildInputs = [
--      cmake curl libGLU_combined pcre pkgconfig sfml
-+      cmake curl libGLU libGL pcre pkgconfig sfml
-       gettext hidapi
-       libevdev udev
-     ] ++ (with xorg; [ libSM libX11 libXi libpthreadstubs libxcb xcbutil libXext libXrandr libXinerama libXxf86vm ]);
-@@ -478,7 +478,7 @@ in with stdenv.lib.licenses;
-     description = "Port of MAME to libretro";
-     license = gpl2Plus;
- 
--    extraBuildInputs = [ alsaLib libGLU_combined portaudio python27 xorg.libX11 ];
-+    extraBuildInputs = [ alsaLib libGLU libGL portaudio python27 xorg.libX11 ];
-   }).override {
-     postPatch = ''
-       # Prevent the failure during the parallel building of:
-@@ -614,7 +614,7 @@ in with stdenv.lib.licenses;
-     description = "Libretro port of Mupen64 Plus, GL only";
-     license = gpl2;
- 
--    extraBuildInputs = [ libGLU_combined libpng nasm xorg.libX11 ];
-+    extraBuildInputs = [ libGLU libGL libpng nasm xorg.libX11 ];
-   }).override {
-     makefile = "Makefile";
-     buildPhase = "make";
-@@ -658,7 +658,7 @@ in with stdenv.lib.licenses;
-     description = "Parallel Mupen64plus rewrite for libretro.";
-     license = gpl2;
- 
--    extraBuildInputs = [ libGLU_combined libpng ];
-+    extraBuildInputs = [ libGLU libGL libpng ];
-   }).override {
-     makefile = "Makefile";
-     buildPhase = "make";
-@@ -718,7 +718,7 @@ in with stdenv.lib.licenses;
-     };
-     description = "ppsspp libretro port";
-     license = gpl2;
--    extraBuildInputs = [ cmake libGLU_combined ffmpeg python37 xorg.libX11 ];
-+    extraBuildInputs = [ cmake libGLU libGL ffmpeg python37 xorg.libX11 ];
-   }).override {
-     cmakeFlags = "-DLIBRETRO=ON";
-     makefile = "Makefile";
-@@ -778,7 +778,7 @@ in with stdenv.lib.licenses;
-     };
-     description = "Libretro port of ScummVM";
-     license = gpl2;
--    extraBuildInputs = [ fluidsynth libjpeg libvorbis libGLU_combined SDL ];
-+    extraBuildInputs = [ fluidsynth libjpeg libvorbis libGLU libGL SDL ];
-   }).override {
-     makefile = "backends/platform/libretro/build/Makefile";
-     buildPhase = "cd backends/platform/libretro/build && make";
+diff --git a/pkgs/development/libraries/qt-5/5.12/default.nix b/pkgs/development/libraries/qt-5/5.12/default.nix
+index 2800f2d77978..8d27f3a0d4ba 100644
+--- a/pkgs/development/libraries/qt-5/5.12/default.nix
++++ b/pkgs/development/libraries/qt-5/5.12/default.nix
+@@ -54,6 +54,7 @@ let
+       optionals stdenv.isDarwin [
+         ./qtbase.patch.d/0001-qtbase-mkspecs-mac.patch
+         ./qtbase.patch.d/0002-qtbase-mac.patch
++        ./qtbase.patch.d/0013-define-kiosurfacesuccess.patch
+       ]
+       ++ [
+         ./qtbase.patch.d/0003-qtbase-mkspecs.patch
+diff --git a/pkgs/development/libraries/qt-5/5.12/qtbase.patch.d/0013-define-kiosurfacesuccess.patch b/pkgs/development/libraries/qt-5/5.12/qtbase.patch.d/0013-define-kiosurfacesuccess.patch
+new file mode 100644
+index 000000000000..a43a46d8a69b
+--- /dev/null
++++ b/pkgs/development/libraries/qt-5/5.12/qtbase.patch.d/0013-define-kiosurfacesuccess.patch
+@@ -0,0 +1,16 @@
++diff --git a/src/plugins/platforms/cocoa/qiosurfacegraphicsbuffer.mm b/src/plugins/platforms/cocoa/qiosurfacegraphicsbuffer.mm
++index a367487e..c3aeca1d 100644
++--- a/src/plugins/platforms/cocoa/qiosurfacegraphicsbuffer.mm
+++++ b/src/plugins/platforms/cocoa/qiosurfacegraphicsbuffer.mm
++@@ -49,6 +49,11 @@
++ // but was only added in the 10.14 SDK, so declare it just in case.
++ extern "C" CFPropertyListRef CGColorSpaceCopyPropertyList(CGColorSpaceRef space);
++ 
+++// Introduced in 10.13: http://codeworkshop.net/objc-diff/sdkdiffs/macos/10.13/IOSurface.html
+++#if !defined(kIOSurfaceSuccess)
+++#define kIOSurfaceSuccess KERN_SUCCESS
+++#endif
+++
++ QT_BEGIN_NAMESPACE
++ 
++ Q_LOGGING_CATEGORY(lcQpaIOSurface, "qt.qpa.backingstore.iosurface");
+diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
+index d1ec209c95d0..3dbdb2a9770b 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtbase.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtbase.nix
+@@ -58,7 +58,7 @@ stdenv.mkDerivation {
+           # TODO: move to buildInputs, this should not be propagated.
+           AGL AppKit ApplicationServices Carbon Cocoa CoreAudio CoreBluetooth
+           CoreLocation CoreServices DiskArbitration Foundation OpenGL
+-          darwin.libobjc libiconv MetalKit
++          darwin.libobjc libiconv MetalKit IOKit
+         ]
+       else
+         [
