@@ -1,40 +1,47 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] linux: 5.4-rc5 -> 5.4-rc6
-Date: Thu, 07 Nov 2019 15:58:41 +0000
-Message-ID: <72985.patch.c97ca709c1d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] inkscape: fix darwin build
+Date: Thu, 07 Nov 2019 15:58:42 +0000
+Message-ID: <72985.patch.9b773fd98a02@nixpkgs.nixlore.dev>
 In-Reply-To: <72985@nixpkgs.nixlore.dev>
 References: <72985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72985/commits/c97ca709c1d64927f1dcfbb6cc732e9ddd154039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72985/commits/9b773fd98a02e93cf02e68727096a01da7cc6735
 X-GitHub-Login: cptrodolfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-testing.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Cairo is also a dependency now.
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-testing.nix b/pkgs/os-specific/linux/kernel/linux-testing.nix
-index 9c91c91eeb44..8096684b1375 100644
---- a/pkgs/os-specific/linux/kernel/linux-testing.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-testing.nix
-@@ -3,7 +3,7 @@
- with stdenv.lib;
+    /tmp/nix-build-inkscape-0.92.4.drv-0/inkscape-0.92.4/src/display/drawing-context.h:20:10: fatal error: 'cairo.h' file not found
+    #include <cairo.h>
+             ^~~~~~~~~
+    1 error generated.
+---
+ pkgs/applications/graphics/inkscape/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/inkscape/default.nix b/pkgs/applications/graphics/inkscape/default.nix
+index c945412bc2c9..e3fa897aec63 100644
+--- a/pkgs/applications/graphics/inkscape/default.nix
++++ b/pkgs/applications/graphics/inkscape/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchurl, pkgconfig, perlPackages, libXft
+ , libpng, zlib, popt, boehmgc, libxml2, libxslt, glib, gtkmm2
+ , glibmm, libsigcxx, lcms, boost, gettext, makeWrapper
+-, gsl, gtkspell2, python2, poppler, imagemagick, libwpg, librevenge
++, gsl, gtkspell2, cairo, python2, poppler, imagemagick, libwpg, librevenge
+ , libvisio, libcdr, libexif, potrace, cmake
+ , librsvg, wrapGAppsHook
+ }:
+@@ -52,7 +52,8 @@ stdenv.mkDerivation rec {
+     librsvg # for loading icons
  
- buildLinux (args // rec {
--  version = "5.4-rc5";
-+  version = "5.4-rc6";
-   extraMeta.branch = "5.4";
+     python2Env perlPackages.perl
+-  ] ++ stdenv.lib.optional (!stdenv.isDarwin) gtkspell2;
++  ] ++ stdenv.lib.optional (!stdenv.isDarwin) gtkspell2
++    ++ stdenv.lib.optional stdenv.isDarwin cairo;
  
-   # modDirVersion needs to be x.y.z, will always add .0
-@@ -11,7 +11,7 @@ buildLinux (args // rec {
+   enableParallelBuilding = true;
  
-   src = fetchurl {
-     url = "https://git.kernel.org/torvalds/t/linux-${version}.tar.gz";
--    sha256 = "0047f1vq93cq9qa0550dnilci0qxy4ygc6brhcr6xbwqakglwr18";
-+    sha256 = "0ypazqr6z0n8fwaawxca0i56bwd4g4q2bw5qwayf0f4402m34xdh";
-   };
- 
-   # Should the testing kernels ever be built on Hydra?
