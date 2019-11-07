@@ -1,17 +1,25 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Boot test port fix
-Date: Thu, 07 Nov 2019 17:17:41 +0000
-Message-ID: <72947.r313503047@nixpkgs.nixlore.dev>
-In-Reply-To: <72947@nixpkgs.nixlore.dev>
-References: <72947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-esr v52: build on Hydra
+Date: Thu, 07 Nov 2019 17:26:55 +0000
+Message-ID: <72969.c551181016@nixpkgs.nixlore.dev>
+In-Reply-To: <72969@nixpkgs.nixlore.dev>
+References: <72969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72947#pullrequestreview-313503047
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72969#issuecomment-551181016
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@7c6f434c I've tried to run it in empty env - still segfault.
+```
+[danbst@station:~/dev/nixpkgs]$ env -i DISPLAY=:0 ./result/bin/firefox --no-remote
+Segmentation fault (core dumped)
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+[danbst@station:~/dev/nixpkgs]$ nix-store -qR result | grep glibc
+/nix/store/2kcrj1ksd2a14bm5sky182fv2xwfhfap-glibc-2.26-131
+```
+The working version has glibc 2.27, same as my system.
+
+Anyway, I'll close the PR as I found two ways to achieve what I want without hacks. I may add a binary esr 52 attribute in a separate PR. Thanks, Michael!
