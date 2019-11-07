@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "tex" <tex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatbuffers: 1.10.0 -> 1.11.0
-Date: Fri, 01 Nov 2019 08:31:23 +0000
-Message-ID: <60527.c548708339@nixpkgs.nixlore.dev>
-In-Reply-To: <60527@nixpkgs.nixlore.dev>
-References: <60527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grip-0.8: indexed grip
+Date: Thu, 07 Nov 2019 19:48:55 +0000
+Message-ID: <60182.c551235648@nixpkgs.nixlore.dev>
+In-Reply-To: <60182@nixpkgs.nixlore.dev>
+References: <60182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60527#issuecomment-548708339
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60182#issuecomment-551235648
+X-GitHub-Login: tex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build kodi
+@aanderse Hi, please see changes.
