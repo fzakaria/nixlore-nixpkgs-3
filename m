@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssh-agent: fix syntax problem from #71139
-Date: Thu, 07 Nov 2019 23:34:13 +0000
-Message-ID: <73004.c551315148@nixpkgs.nixlore.dev>
-In-Reply-To: <73004@nixpkgs.nixlore.dev>
-References: <73004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grpc: 1.24.3 -> 1.25.0
+Date: Thu, 07 Nov 2019 23:41:14 +0000
+Message-ID: <72892.c551317023@nixpkgs.nixlore.dev>
+In-Reply-To: <72892@nixpkgs.nixlore.dev>
+References: <72892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73004#issuecomment-551315148
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72892#issuecomment-551317023
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+Yes, it fixes `pythonPackages.grpcio-tools` on armv6l, but `grpc` fails due to the same issue, but that started happening with the update to 1.24.3, so that shouldn't block this PR. I will try to fix it upstream when I get a chance.
