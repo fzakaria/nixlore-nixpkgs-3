@@ -1,46 +1,55 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.cliff: fix build and add tests
-Date: Thu, 07 Nov 2019 00:54:08 +0000
-Message-ID: <72957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.cliff: fix build and add tests
+Date: Thu, 07 Nov 2019 00:54:09 +0000
+Message-ID: <72957.patch.ff52c41ec3a3@nixpkgs.nixlore.dev>
+In-Reply-To: <72957@nixpkgs.nixlore.dev>
+References: <72957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72957/commits/ff52c41ec3a3c9d824a786164daa1fd29764492a
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed it was broken when reviewing other packages
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-```
-[2 built (1 failed), 100 copied (707.8 MiB), 103.7 MiB DL]
-error: build of '/nix/store/0r1nfh4h5w0ybk5spvdhixnj5gfw2wx2-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/72957
-1 package failed to build:
-python37Packages.optuna
-
-2 package were build:
-python37Packages.cliff python38Packages.cliff
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72957
-base-commit: a46c78142e37924698ad714362136bc8d4db1721
+ .../python-modules/cliff/default.nix          | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cliff/default.nix b/pkgs/development/python-modules/cliff/default.nix
+index d8ecd2553e8c..7882c98e524d 100644
+--- a/pkgs/development/python-modules/cliff/default.nix
++++ b/pkgs/development/python-modules/cliff/default.nix
+@@ -9,6 +9,10 @@
+ , pyyaml
+ , unicodecsv
+ , cmd2
++, pytest
++, mock
++, testtools
++, fixtures
+ }:
+ 
+ buildPythonPackage rec {
+@@ -31,10 +35,17 @@ buildPythonPackage rec {
+     unicodecsv
+   ];
+ 
+-  # test dependencies are complex
+-  # and would require about 20 packages
+-  # to be added
+-  doCheck = false;
++  # remove version constraints
++  postPatch = ''
++    sed -i '/cmd2/c\cmd2' requirements.txt
++  '';
++
++  checkInputs = [ fixtures mock pytest testtools ];
++  # add some tests
++  checkPhase = ''
++    pytest cliff/tests/test_{utils,app,command,help,lister}.py \
++      -k 'not interactive_mode'
++  '';
+ 
+   meta = with lib; {
+     description = "Command Line Interface Formulation Framework";
