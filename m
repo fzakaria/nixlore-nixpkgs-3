@@ -1,29 +1,24 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] lib/types: Introduce lazyAttrsOf
-Date: Thu, 07 Nov 2019 12:51:36 +0000
-Message-ID: <70138.rc343633145@nixpkgs.nixlore.dev>
-In-Reply-To: <70138.patch.b48717d1eb9d@nixpkgs.nixlore.dev>
-References: <70138@nixpkgs.nixlore.dev> <70138.patch.b48717d1eb9d@nixpkgs.nixlore.dev>
+Date: Thu, 07 Nov 2019 13:30:28 +0000
+Message-ID: <70138.r313315661@nixpkgs.nixlore.dev>
+In-Reply-To: <70138@nixpkgs.nixlore.dev>
+References: <70138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70138#discussion_r343633145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70138#pullrequestreview-313315661
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/development/option-types.xml b/nixos/doc/manual/development/option-types.xml
-> @@ -298,6 +298,31 @@
-> [...]
-> +    <term>
-> +     <varname>types.lazyAttrsOf</varname> <replaceable>t</replaceable>
-> +    </term>
-> +    <listitem>
-> +     <para>
-> +      An attribute set of where all the values are of
-> +      <replaceable>t</replaceable> type. Multiple definitions result in the
-> +      joined attribute set. This is the lazy version of <varname>types.attrsOf
+### `mkIf false`
 
-```suggestion
-      merged attribute set where duplicate attributes are merged according to <replaceable>t</replaceable>. This is a lazy version of <varname>types.attrsOf
-```
+I don't think this *needs* to be part of this PR, but I'd like to share my thoughts.
+
+We could add an 'empty' or 'placeholder' value to the type in cases where `mkIf false ...` *can* be assigned a sane value. It is up to the consuming code to handle this case correctly though.
+It requires some care from the module author though, because the 'empty' object must be treated the same as an attribute that doesn't exist.
+
+In my implementation (thanks Domen for linking) I wrote a single generic function that can do both. In hindsight that approach complicated the code unnecessarily. If it's implemented it should probably be a separate type `lazyAttrsWithDefault emptyValue t`.
+
+I wrote it that way to make the type to match the capability of `attrsOf` as closely as possible but I'm not certain that it's a useful niche to fill.
