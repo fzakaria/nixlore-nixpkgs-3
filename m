@@ -1,37 +1,30 @@
-From: "otwieracz" <otwieracz@users.noreply.github.com>
+From: "Slawomir Gonet" <slawek@otwiera.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Remove sqlite patch from sqlite-replication as it's incompatible
-Date: Thu, 07 Nov 2019 19:49:46 +0000
-Message-ID: <72997@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Remove sqlite patch from sqlite-replication as it's incompatible
+Date: Thu, 07 Nov 2019 19:49:47 +0000
+Message-ID: <72997.patch.cd9a31586ae5@nixpkgs.nixlore.dev>
+In-Reply-To: <72997@nixpkgs.nixlore.dev>
+References: <72997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72997/commits/cd9a31586ae5c1c391d2b98438212dc89ed04be7
 X-GitHub-Login: otwieracz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-Removed CVE patch from `sqlite-replication` package as it wasn't applying and it seems unrelevant.
-
-In `master` there is already `sqlite-3.30` which does not have this patch at all, so it's only relevant to `19.09`.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72997
-base-commit: efe4afd0420e576571b4552a225642948a0f7040
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f614f8e87f99..4c45dcc61522 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13677,6 +13677,7 @@ in
+       echo "D 2019-03-09T15:45:46" > manifest
+       echo -n "8250984a368079bb1838d48d99f8c1a6282e00bc" > manifest.uuid
+     '';
++    patches = [];
+   });
+ 
+   dqlite = callPackage ../development/libraries/dqlite { };
