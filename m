@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zsh-syntax-highlighting: Fix highlighting when ohMyZsh is enabled
-Date: Thu, 07 Nov 2019 22:29:57 +0000
-Message-ID: <71825.merged.1573165797@nixpkgs.nixlore.dev>
-In-Reply-To: <71825@nixpkgs.nixlore.dev>
-References: <71825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/42] azure-cli: init at 2.0.76
+Date: Thu, 07 Nov 2019 22:35:36 +0000
+Message-ID: <71797.c551297867@nixpkgs.nixlore.dev>
+In-Reply-To: <71797@nixpkgs.nixlore.dev>
+References: <71797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71825
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71797#issuecomment-551297867
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c403d66b8552027d06988aa651d016196fe1f26c.
+@fridh does this look good to you?
