@@ -1,15 +1,39 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gripgen: init at 0.8
-Date: Thu, 07 Nov 2019 11:42:02 +0000
-Message-ID: <72893.c551044489@nixpkgs.nixlore.dev>
-In-Reply-To: <72893@nixpkgs.nixlore.dev>
-References: <72893@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Init pghero
+Date: Thu, 07 Nov 2019 11:46:56 +0000
+Message-ID: <72975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72893#issuecomment-551044489
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72975
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/60182
+###### Motivation for this change
+
+Adds the `pghero` package, a Ruby webservice that provides a dashboard to view postgresql info and get optimization recommendations and the like.
+
+To be merged after https://github.com/NixOS/nixpkgs/pull/72967
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @alyssais @zimbatm
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72975
+base-commit: f2ecbaa6cfe35bc1cebed8a9f3df513cdbc47836
