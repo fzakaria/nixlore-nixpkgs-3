@@ -1,27 +1,27 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite-replication: fix build + CVE-2019-16168
-Date: Thu, 07 Nov 2019 23:00:40 +0000
-Message-ID: <73002.rc343919364@nixpkgs.nixlore.dev>
-In-Reply-To: <73002.rc343918200@nixpkgs.nixlore.dev>
-References: <73002@nixpkgs.nixlore.dev> <73002.rc343918200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] cc-wrapper, bintools-wrapper: Remove now unneeded `set {+,-}u`
+Date: Thu, 07 Nov 2019 23:04:33 +0000
+Message-ID: <72812.rc343920502@nixpkgs.nixlore.dev>
+In-Reply-To: <72812.patch.b78e84097fab@nixpkgs.nixlore.dev>
+References: <72812@nixpkgs.nixlore.dev> <72812.patch.b78e84097fab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73002#discussion_r343919364
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72812#discussion_r343920502
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -13677,6 +13677,14 @@ in
+> diff --git a/pkgs/development/libraries/gdk-pixbuf/setup-hook.sh b/pkgs/development/libraries/gdk-pixbuf/setup-hook.sh
+> @@ -2,9 +2,9 @@ findGdkPixbufLoaders() {
 > [...]
->        echo -n "8250984a368079bb1838d48d99f8c1a6282e00bc" > manifest.uuid
->      '';
-> +
-> +    patchFlags = "-p0";
-> +    patches = [
-> +      # Fixes CVE-2019-16168 for non-amalgamated 3.27.2 as the other patch used
-> +      # within the sqlite package itself does not apply here.
-> +      ../development/libraries/sqlite/cve_2019_16168_327_backport.patch
+>  	# choose the longest loaders.cache
+>  	local loadersCache="$1/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache"
+> -	if [ -f "$loadersCache" ]; then
+> -		if [ -f "$GDK_PIXBUF_MODULE_FILE" ]; then
+> -			if [ $(cat "$loadersCache"|wc -l) -gt $(cat "$GDK_PIXBUF_MODULE_FILE"|wc -l) ]; then
+> +	if [[ -f "$loadersCache" ]]; then
+> +		if [[ -f "${GDK_PIXBUF_MODULE_FILE-}" ]]; then
+> +			if [[ "$(cat "$loadersCache" | wc -l)" < "$(cat "$GDK_PIXBUF_MODULE_FILE" | wc -l)" ]]; then
 
-Ah, good to know. I will address this here for this issue only and will make a fixing PR for the regular sqlite then too (will poke you then).
+Should not this rather be `>`
