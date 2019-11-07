@@ -1,15 +1,15 @@
-From: "ersinakinci" <ersinakinci@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins: Init various coc extension plugins
-Date: Sat, 02 Nov 2019 00:11:31 +0000
-Message-ID: <64426.c548989356@nixpkgs.nixlore.dev>
-In-Reply-To: <64426@nixpkgs.nixlore.dev>
-References: <64426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.myfitnesspal: init at 1.13.3
+Date: Thu, 07 Nov 2019 21:50:44 +0000
+Message-ID: <64422.merged.1573163444@nixpkgs.nixlore.dev>
+In-Reply-To: <64422@nixpkgs.nixlore.dev>
+References: <64422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64426#issuecomment-548989356
-X-GitHub-Login: ersinakinci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64422
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@malob @rvolosatovs, I've made some progress and have fixed `vimPlugins.coc-prettier` on my local machine. Will post in https://github.com/NixOS/nixpkgs/issues/64560 to keep the discussion in one place.
+Merged into master as dae8a71748ee2adb1913e88a00b38fb3bcb94557.
