@@ -1,23 +1,55 @@
-From: "andrew-d" <andrew-d@users.noreply.github.com>
+From: "alexvorobiev" <alexvorobiev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lego: 3.0.2 -> 3.1.0
-Date: Thu, 07 Nov 2019 03:41:30 +0000
-Message-ID: <72952.r313094279@nixpkgs.nixlore.dev>
-In-Reply-To: <72952@nixpkgs.nixlore.dev>
-References: <72952@nixpkgs.nixlore.dev>
+Subject: jupyterlab_server fails to install (missing json5)
+Date: Thu, 07 Nov 2019 04:20:45 +0000
+Message-ID: <72965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72952#pullrequestreview-313094279
-X-GitHub-Login: andrew-d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72965
+X-GitHub-Login: alexvorobiev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Looks like you've got a hash mismatch:
+**Describe the bug**
+jupyterlab_server (a dependency of jupyterlab) fails to install due to missing json5:
 
 ```
-hash mismatch in fixed-output derivation '/nix/store/dmx51z9kdsd4cp3jc47ml7rm9sp8hz64-lego-3.1.0-go-modules':
-  wanted: sha256:0jhhzwz0z8wg9a6y0r32vsigzxblzwqykjgkmwrik06kph0dz7dc
-  got:    sha256:0k3p11cji3p4nzr8aia8hp01wyx1qfx84259dwbfwg1b32ln8rkc
+...
+installing
+Executing pipInstallPhase
+/opt/revr/tmp/nix-build-python3.7-jupyterlab_server-1.0.6.drv-0/jupyterlab_server-1.0.6/dist /opt/revr/tmp/nix-build-python3.7-jupyterlab_server-1.0.6.drv-0/jupyterlab_server-1
+.0.6
+Processing ./jupyterlab_server-1.0.6-py3-none-any.whl
+ERROR: Could not find a version that satisfies the requirement json5 (from jupyterlab-server==1.0.6) (from versions: none)
+ERROR: No matching distribution found for json5 (from jupyterlab-server==1.0.6)
+builder for '/nix/store/izjzs7nna7kasqfvkjjia68x72yl6x7p-python3.7-jupyterlab_server-1.0.6.drv' failed with exit code 1
+error: build of '/nix/store/izjzs7nna7kasqfvkjjia68x72yl6x7p-python3.7-jupyterlab_server-1.0.6.drv' failed
 ```
+**To Reproduce**
+```
+nix-env -iA nixpkgs.python37Packages.jupyterlab_server
+```
+
+**Metadata**
+Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
+```
+copying path '/nix/store/rj7dxlrqv236l1avwlgsw2ax59fiwi4f-nix-info' from 'https://cache.nixos.org'...
+[1 copied, 0.0 MiB DL]
+ - system: `"x86_64-linux"`
+ - host os: `Linux 3.10.0-862.34.2.el7.x86_64, Red Hat Enterprise Linux Server, 7.5 (Maipo)`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.3`
+ - channels(alex): `"nixpkgs-20.03pre199995.895874d2145"`
+ - nixpkgs: `/u/alex/.nix-defexpr/channels_alex/nixpkgs`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: jupyterlab_server jupyterlab
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/72965
