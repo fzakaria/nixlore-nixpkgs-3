@@ -1,31 +1,37 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "cptrodolfox" <cptrodolfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/dnschain: use forwardZonesRecurse in pdns-recursor
-Date: Thu, 07 Nov 2019 16:38:23 +0000
-Message-ID: <72987.patch.38d573426a18@nixpkgs.nixlore.dev>
-In-Reply-To: <72987@nixpkgs.nixlore.dev>
-References: <72987@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] hapistrano: fix broken package
+Date: Thu, 07 Nov 2019 16:42:51 +0000
+Message-ID: <72988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72987/commits/38d573426a1815e419f0551af9dbe7f8ebe8eac2
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72988
+X-GitHub-Login: cptrodolfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/dnschain.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Fix haspitrano broken package, the package was failing when building in the test phase.
 
-diff --git a/nixos/modules/services/networking/dnschain.nix b/nixos/modules/services/networking/dnschain.nix
-index 5b58ea9b0c91..b837bf816a15 100644
---- a/nixos/modules/services/networking/dnschain.nix
-+++ b/nixos/modules/services/networking/dnschain.nix
-@@ -137,7 +137,7 @@ in
-       ];
- 
-     services.pdns-recursor = mkIf cfgs.pdns-recursor.resolveDNSChainQueries {
--      forwardZones =
-+      forwardZonesRecurse =
-         { bit = "127.0.0.1:${toString cfg.dns.port}";
-           dns = "127.0.0.1:${toString cfg.dns.port}";
-         };
+###### Things done
+Added build packages git and zsh, to the configuration-nix.nix
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72988
+base-commit: c45e32d7a4b54e4cd89baca69c11ed9f1ee049a9
