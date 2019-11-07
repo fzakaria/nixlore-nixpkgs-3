@@ -1,15 +1,15 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] macvim: snapshot-157 -> snapshot-161
-Date: Thu, 07 Nov 2019 21:27:16 +0000
-Message-ID: <71380.c551272203@nixpkgs.nixlore.dev>
+Date: Thu, 07 Nov 2019 21:50:59 +0000
+Message-ID: <71380.merged.1573163459@nixpkgs.nixlore.dev>
 In-Reply-To: <71380@nixpkgs.nixlore.dev>
 References: <71380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71380#issuecomment-551272203
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71380
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@c0bw3b Done. I was unaware of that attribute or I would have used it sooner.
+Merged into master as d5cb3fc09bbcd52064eb111f751a5ea20e5cfdac.
