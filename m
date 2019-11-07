@@ -1,63 +1,63 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/24] mesa: 19.2.1 -> 19.2.3
-Date: Thu, 07 Nov 2019 20:38:35 +0000
-Message-ID: <72999.patch.1733a6f94156@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/24] xorg.xorgserver: Fix build with mesa 19.2.3
+Date: Thu, 07 Nov 2019 20:38:36 +0000
+Message-ID: <72999.patch.a6929e9ff3f8@nixpkgs.nixlore.dev>
 In-Reply-To: <72999@nixpkgs.nixlore.dev>
 References: <72999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72999/commits/1733a6f94156b849a8b8b567607cd693615ff6b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72999/commits/a6929e9ff3f8e521bd0d2b892c57a50c7e660553
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/mesa/default.nix | 4 ++--
- pkgs/development/libraries/mesa/stubs.nix   | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/servers/x11/xorg/default.nix   |  2 +-
+ pkgs/servers/x11/xorg/overrides.nix | 12 +++++++++++-
+ 2 files changed, 12 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index caeb8dba8a63..1e7a716fcea8 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -27,7 +27,7 @@
- with stdenv.lib;
+diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+index 8ad6867a8907..ec7246c4eb0d 100644
+--- a/pkgs/servers/x11/xorg/default.nix
++++ b/pkgs/servers/x11/xorg/default.nix
+@@ -2691,7 +2691,7 @@ lib.makeScope newScope (self: with self; {
+     meta.platforms = stdenv.lib.platforms.unix;
+   }) {};
  
- let
--  version = "19.2.1";
-+  version = "19.2.3";
-   branch  = versions.major version;
- in
+-  xorgserver = callPackage ({ stdenv, pkgconfig, fetchurl, xorgproto, openssl, libX11, libXau, libXaw, libxcb, xcbutil, xcbutilwm, xcbutilimage, xcbutilkeysyms, xcbutilrenderutil, libXdmcp, libXfixes, libxkbfile, libXmu, libXpm, libXrender, libXres, libXt }: stdenv.mkDerivation {
++  xorgserver = callPackage ({ stdenv, fetchpatch, pkgconfig, fetchurl, xorgproto, openssl, libX11, libXau, libXaw, libxcb, xcbutil, xcbutilwm, xcbutilimage, xcbutilkeysyms, xcbutilrenderutil, libXdmcp, libXfixes, libxkbfile, libXmu, libXpm, libXrender, libXres, libXt }: stdenv.mkDerivation {
+     name = "xorg-server-1.20.5";
+     builder = ./builder.sh;
+     src = fetchurl {
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index e6a94daee106..71ac752a6cf6 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -592,6 +592,16 @@ self: super:
+         propagatedBuildInputs = [ libpciaccess epoxy ] ++ commonPropagatedBuildInputs ++ lib.optionals stdenv.isLinux [
+           udev
+         ];
++        # patchPhase is not working, this is a hack but we can remove it in the next xorg-server release
++        preConfigure = let
++          headerFix = fetchpatch {
++            url = "https://gitlab.freedesktop.org/xorg/xserver/commit/741bd73429e337071f49509ddcc5fb392e20b0f6.patch";
++            sha256 = "0qjiin9pkggl3c33lfkpn9a9z8ldjpb3y47cflsjkfn868gsk8ri";
++            excludes = [ "hw/xwayland/xwayland-glx.c" ];  # File not in release yet
++          };
++        in ''
++          patch -p1 < ${headerFix}
++        '';
+         prePatch = stdenv.lib.optionalString stdenv.hostPlatform.isMusl ''
+           export CFLAGS+=" -D__uid_t=uid_t -D__gid_t=gid_t"
+         '';
+@@ -629,8 +639,8 @@ self: super:
+           libAppleWM xorgproto
+         ];
  
-@@ -42,7 +42,7 @@ stdenv.mkDerivation {
-       "ftp://ftp.freedesktop.org/pub/mesa/older-versions/${branch}.x/${version}/mesa-${version}.tar.xz"
-       "https://mesa.freedesktop.org/archive/mesa-${version}.tar.xz"
-     ];
--    sha256 = "4cc53ca1a8d12c6ff0e5ea44a5213c05c88447ab50d7e28bb350cd29199f01e9";
-+    sha256 = "0ish3izys9rr8rpr8h56a0jmnrvacn16k8pblv4xqhgy0hjy9rjy";
-   };
- 
-   prePatch = "patchShebangs .";
-diff --git a/pkgs/development/libraries/mesa/stubs.nix b/pkgs/development/libraries/mesa/stubs.nix
-index 5cb6ac3d4d13..a53f2dc28e77 100644
---- a/pkgs/development/libraries/mesa/stubs.nix
-+++ b/pkgs/development/libraries/mesa/stubs.nix
-@@ -51,7 +51,7 @@ stdenv.mkDerivation {
-     ln -s ${libglvnd.out}/lib $out/lib
- 
-     mkdir -p $dev/{,lib/pkgconfig,nix-support}
--    echo "$out" > $dev/nix-support/propagated-build-inputs
-+    echo "$out ${libglvnd} ${libglvnd.dev}" > $dev/nix-support/propagated-build-inputs
-     ln -s ${mesa.dev}/include $dev/include
- 
-     genPkgConfig() {
-@@ -63,7 +63,7 @@ stdenv.mkDerivation {
-     Description: $lib library
-     Version: ${mesa.version}
-     Libs: -L${libglvnd.out}/lib -l$lib
--    Cflags: -I${mesa.dev}/include
-+    Cflags: -I${mesa.dev}/include -I${libglvnd.dev}/include
-     EOF
-     }
- 
+-        # XQuartz patchset
+         patches = [
++          # XQuartz patchset
+           (fetchpatch {
+             url = "https://github.com/XQuartz/xorg-server/commit/e88fd6d785d5be477d5598e70d105ffb804771aa.patch";
+             sha256 = "1q0a30m1qj6ai924afz490xhack7rg4q3iig2gxsjjh98snikr1k";
