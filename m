@@ -1,15 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "siscia" <siscia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmtime: 20190521 -> 20191018
-Date: Thu, 07 Nov 2019 22:04:27 +0000
-Message-ID: <71316.merged.1573164267@nixpkgs.nixlore.dev>
-In-Reply-To: <71316@nixpkgs.nixlore.dev>
-References: <71316@nixpkgs.nixlore.dev>
+Subject: Re: Impossible to build expat
+Date: Thu, 07 Nov 2019 22:05:33 +0000
+Message-ID: <71075.c551287808@nixpkgs.nixlore.dev>
+In-Reply-To: <71075@nixpkgs.nixlore.dev>
+References: <71075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71316
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71075#issuecomment-551287808
+X-GitHub-Login: siscia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff12e10d124b8019c257cf80c39f85831d638208.
+I moved to unstable for this reason.
+
+Anyway, I believe that having stuff like python3 broken in a tagged release is somehow bad and kind of a big deal...
