@@ -1,33 +1,38 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "philandstuff" <philandstuff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite-replication: fix build + CVE-2019-16168
-Date: Thu, 07 Nov 2019 22:10:51 +0000
-Message-ID: <73002.c551289732@nixpkgs.nixlore.dev>
-In-Reply-To: <73002@nixpkgs.nixlore.dev>
-References: <73002@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ssh-agent: fix syntax problem from #71139
+Date: Thu, 07 Nov 2019 22:13:46 +0000
+Message-ID: <73004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73002#issuecomment-551289732
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73004
+X-GitHub-Login: philandstuff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To ease review, a diff of the original vs modified patch:
+Oops, in #71139 a missing `+` broke things quite badly.  Thanks @Izorkin for the
+report and @mebubo for diagnosing the problem.
 
-```
---- vpatch?from=4f5b2d938194fab7&to=98357d8c1263920b	2019-11-07 23:09:05.442763233 +0100
-+++ cve_2019_16168_327_backport.patch	2019-11-07 22:48:12.912811831 +0100
-@@ -1,8 +1,11 @@
-+This is a backport of https://www.sqlite.org/src/vpatch?from=4f5b2d938194fab7&to=98357d8c1263920b
-+with a tiny adjustment for 3.27.2 for the sqlite-replication package.
-+
- Index: src/analyze.c
- ==================================================================
- --- src/analyze.c
- +++ src/analyze.c
--@@ -1448,11 +1448,13 @@
-+@@ -1495,11 +1495,13 @@
-      pIndex->noSkipScan = 0;
-      while( z[0] ){
-        if( sqlite3_strglob("unordered*", z)==0 ){
-```
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @globin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73004
+base-commit: b23aa70952480a18dd50364c33c95793efa2a943
