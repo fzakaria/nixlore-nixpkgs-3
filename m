@@ -1,48 +1,33 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Not allowed to have a loginless system
-Date: Thu, 07 Nov 2019 22:07:05 +0000
-Message-ID: <73003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite-replication: fix build + CVE-2019-16168
+Date: Thu, 07 Nov 2019 22:10:51 +0000
+Message-ID: <73002.c551289732@nixpkgs.nixlore.dev>
+In-Reply-To: <73002@nixpkgs.nixlore.dev>
+References: <73002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73003
-X-GitHub-Login: pstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73002#issuecomment-551289732
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-There are reasons to want a system, that has no user that can log in by SSH or with their password, for example in a declarative container
+To ease review, a diff of the original vs modified patch:
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. set up a minimal declarative container
-2. set `users.mutableUsers = false;`
-3. nix asserts that I will be locked out from the system and refuses to build the configuration with
 ```
-building Nix...
-building the system configuration...
-error:
-Failed assertions:
-- Neither the root account nor any wheel user has a password or SSH authorized key.
-You must set one to prevent being locked out of your system.
+--- vpatch?from=4f5b2d938194fab7&to=98357d8c1263920b	2019-11-07 23:09:05.442763233 +0100
++++ cve_2019_16168_327_backport.patch	2019-11-07 22:48:12.912811831 +0100
+@@ -1,8 +1,11 @@
++This is a backport of https://www.sqlite.org/src/vpatch?from=4f5b2d938194fab7&to=98357d8c1263920b
++with a tiny adjustment for 3.27.2 for the sqlite-replication package.
++
+ Index: src/analyze.c
+ ==================================================================
+ --- src/analyze.c
+ +++ src/analyze.c
+-@@ -1448,11 +1448,13 @@
++@@ -1495,11 +1495,13 @@
+      pIndex->noSkipScan = 0;
+      while( z[0] ){
+        if( sqlite3_strglob("unordered*", z)==0 ){
 ```
-
-**Expected behavior**
-nix generates me a container that I can log in with `nixos-container root-login $containername`, or maybe I don't want to log into it at all (because it's a disposable VM or something of the like). I think there should be a check whether the generated system is a container and an additional "I know what I'm doing" override for other cases. I'll create a PR once we agreed on what's best.
-
-
-Maintainer information:
-```
-yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module: containers
-```
-
-Code causing the problem: https://github.com/NixOS/nixpkgs/blob/6445a7cf7d471e8629011b53d8a4a6999e68f7cc/nixos/modules/config/users-groups.nix#L576
-
-mentioning @edolstra since you added the check.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/73003
