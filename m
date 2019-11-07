@@ -1,31 +1,43 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] libxmlb: correct test attr
-Date: Thu, 07 Nov 2019 13:47:40 +0000
-Message-ID: <72979.patch.8267058ad7ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] flatpak: add test to passthru
+Date: Thu, 07 Nov 2019 13:47:41 +0000
+Message-ID: <72979.patch.40151a94d340@nixpkgs.nixlore.dev>
 In-Reply-To: <72979@nixpkgs.nixlore.dev>
 References: <72979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72979/commits/8267058ad7ff04d8061d929538dafa7770bc4b52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72979/commits/40151a94d340a5d3fd401dc0e75eaa452fd41fea
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libxmlb/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/flatpak/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libxmlb/default.nix b/pkgs/development/libraries/libxmlb/default.nix
-index 0469cf13b0cd..75fffa83d24b 100644
---- a/pkgs/development/libraries/libxmlb/default.nix
-+++ b/pkgs/development/libraries/libxmlb/default.nix
-@@ -62,7 +62,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/flatpak/default.nix b/pkgs/development/libraries/flatpak/default.nix
+index edb3c27ebf54..c0cbb763d36f 100644
+--- a/pkgs/development/libraries/flatpak/default.nix
++++ b/pkgs/development/libraries/flatpak/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchurl, autoreconfHook, docbook_xml_dtd_412, docbook_xml_dtd_42, docbook_xml_dtd_43, docbook_xsl, which, libxml2
+ , gobject-introspection, gtk-doc, intltool, libxslt, pkgconfig, xmlto, appstream-glib, substituteAll, glibcLocales, yacc, xdg-dbus-proxy, p11-kit
+-, bubblewrap, bzip2, dbus, glib, gpgme, json-glib, libarchive, libcap, libseccomp, coreutils, gettext, hicolor-icon-theme, fuse
++, bubblewrap, bzip2, dbus, glib, gpgme, json-glib, libarchive, libcap, libseccomp, coreutils, gettext, hicolor-icon-theme, fuse, nixosTests
+ , libsoup, lzma, ostree, polkit, python3, systemd, xorg, valgrind, glib-networking, wrapGAppsHook, gnome3, gsettings-desktop-schemas, librsvg }:
  
-   passthru = {
-     tests = {
--      installed-tests = nixosTests.libxmlb;
-+      installed-tests = nixosTests.installed-tests.libxmlb;
-     };
-   };
+ stdenv.mkDerivation rec {
+@@ -76,6 +76,12 @@ stdenv.mkDerivation rec {
+     patchShebangs tests
+   '';
  
++  passthru = {
++    tests = {
++      installedTests = nixosTests.installed-tests.flatpak;
++    };
++  };
++
+   meta = with stdenv.lib; {
+     description = "Linux application sandboxing and distribution framework";
+     homepage = https://flatpak.org/;
