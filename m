@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] RFC: Emacs 27 derivation
-Date: Fri, 01 Nov 2019 17:18:53 +0000
-Message-ID: <65300.closed.1572628733@nixpkgs.nixlore.dev>
-In-Reply-To: <65300@nixpkgs.nixlore.dev>
-References: <65300@nixpkgs.nixlore.dev>
+Subject: Re: wireshark-cli: error nixos-rebuild build
+Date: Thu, 07 Nov 2019 06:28:18 +0000
+Message-ID: <65474.closed.1573108098@nixpkgs.nixlore.dev>
+In-Reply-To: <65474@nixpkgs.nixlore.dev>
+References: <65474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65300
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65474
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
