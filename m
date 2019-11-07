@@ -1,25 +1,25 @@
-From: "Jacek Galowicz" <jacek@galowicz.de>
+From: "Jana Traue" <jana.traue@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] nixos/postgres: Port test to python
-Date: Thu, 07 Nov 2019 15:59:27 +0000
-Message-ID: <72985.patch.8eead58520f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] nixos/gitea: convert test to python
+Date: Thu, 07 Nov 2019 15:59:28 +0000
+Message-ID: <72985.patch.9b33b5d38c3f@nixpkgs.nixlore.dev>
 In-Reply-To: <72985@nixpkgs.nixlore.dev>
 References: <72985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72985/commits/8eead58520f45f55cec40b7d7f0ca47e458356a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72985/commits/9b33b5d38c3f2f93ff03e195b090ed1b25f6d51c
 X-GitHub-Login: cptrodolfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/postgresql.nix | 44 +++++++++++++++++++++-----------------
- 1 file changed, 24 insertions(+), 20 deletions(-)
+ nixos/tests/gitea.nix | 30 ++++++++++++++++--------------
+ 1 file changed, 16 insertions(+), 14 deletions(-)
 
-diff --git a/nixos/tests/postgresql.nix b/nixos/tests/postgresql.nix
-index ae5d6d095ea2..e71c38882881 100644
---- a/nixos/tests/postgresql.nix
-+++ b/nixos/tests/postgresql.nix
+diff --git a/nixos/tests/gitea.nix b/nixos/tests/gitea.nix
+index b8ab6dabc8c1..ffbc07cfbb21 100644
+--- a/nixos/tests/gitea.nix
++++ b/nixos/tests/gitea.nix
 @@ -3,7 +3,7 @@
    pkgs ? import ../.. { inherit system config; }
  }:
@@ -28,57 +28,56 @@ index ae5d6d095ea2..e71c38882881 100644
 +with import ../lib/testing-python.nix { inherit system pkgs; };
  with pkgs.lib;
  
- let
-@@ -40,29 +40,33 @@ let
-       backupName = if backup-all then "all" else "postgres";
-       backupService = if backup-all then "postgresqlBackup" else "postgresqlBackup-postgres";
-     in ''
--      sub check_count {
--        my ($select, $nlines) = @_;
--        return 'test $(sudo -u postgres psql postgres -tAc "' . $select . '"|wc -l) -eq ' . $nlines;
--      }
-+      def check_count(statement, lines):
-+          return 'test $(sudo -u postgres psql postgres -tAc "{}"|wc -l) -eq {}'.format(
-+              statement, lines
-+          )
-+
-+
-+      machine.start()
-+      machine.wait_for_unit("postgresql")
+ {
+@@ -18,11 +18,11 @@ with pkgs.lib;
+       };
  
--      $machine->start;
--      $machine->waitForUnit("postgresql");
-       # postgresql should be available just after unit start
--      $machine->succeed("cat ${test-sql} | sudo -u postgres psql");
--      $machine->shutdown; # make sure that postgresql survive restart (bug #1735)
--      sleep(2);
--      $machine->start;
--      $machine->waitForUnit("postgresql");
--      $machine->fail(check_count("SELECT * FROM sth;", 3));
--      $machine->succeed(check_count("SELECT * FROM sth;", 5));
--      $machine->fail(check_count("SELECT * FROM sth;", 4));
--      $machine->succeed(check_count("SELECT xpath(\'/test/text()\', doc) FROM xmltest;", 1));
-+      machine.succeed(
-+          "cat ${test-sql} | sudo -u postgres psql"
-+      )
-+      machine.shutdown()  # make sure that postgresql survive restart (bug #1735)
-+      time.sleep(2)
-+      machine.start()
-+      machine.wait_for_unit("postgresql")
-+      machine.fail(check_count("SELECT * FROM sth;", 3))
-+      machine.succeed(check_count("SELECT * FROM sth;", 5))
-+      machine.fail(check_count("SELECT * FROM sth;", 4))
-+      machine.succeed(check_count("SELECT xpath('/test/text()', doc) FROM xmltest;", 1))
+     testScript = ''
+-      startAll;
++      start_all()
  
-       # Check backup service
--      $machine->succeed("systemctl start ${backupService}.service");
--      $machine->succeed("zcat /var/backup/postgresql/${backupName}.sql.gz | grep '<test>ok</test>'");
--      $machine->succeed("stat -c '%a' /var/backup/postgresql/${backupName}.sql.gz | grep 600");
--      $machine->shutdown;
-+      machine.succeed("systemctl start ${backupService}.service")
-+      machine.succeed("zcat /var/backup/postgresql/${backupName}.sql.gz | grep '<test>ok</test>'")
-+      machine.succeed("stat -c '%a' /var/backup/postgresql/${backupName}.sql.gz | grep 600")
-+      machine.shutdown()
+-      $machine->waitForUnit('gitea.service');
+-      $machine->waitForOpenPort('3000');
+-      $machine->succeed("curl --fail http://localhost:3000/");
++      machine.wait_for_unit("gitea.service")
++      machine.wait_for_open_port(3000)
++      machine.succeed("curl --fail http://localhost:3000/")
      '';
- 
    };
+ 
+@@ -37,11 +37,11 @@ with pkgs.lib;
+       };
+ 
+     testScript = ''
+-      startAll;
++      start_all()
+ 
+-      $machine->waitForUnit('gitea.service');
+-      $machine->waitForOpenPort('3000');
+-      $machine->succeed("curl --fail http://localhost:3000/");
++      machine.wait_for_unit("gitea.service")
++      machine.wait_for_open_port(3000)
++      machine.succeed("curl --fail http://localhost:3000/")
+     '';
+   };
+ 
+@@ -56,12 +56,14 @@ with pkgs.lib;
+       };
+ 
+     testScript = ''
+-      startAll;
++      start_all()
+ 
+-      $machine->waitForUnit('gitea.service');
+-      $machine->waitForOpenPort('3000');
+-      $machine->succeed("curl --fail http://localhost:3000/");
+-      $machine->succeed("curl --fail http://localhost:3000/user/sign_up | grep 'Registration is disabled. Please contact your site administrator.'");
++      machine.wait_for_unit("gitea.service")
++      machine.wait_for_open_port(3000)
++      machine.succeed("curl --fail http://localhost:3000/")
++      machine.succeed(
++          "curl --fail http://localhost:3000/user/sign_up | grep 'Registration is disabled. Please contact your site administrator.'"
++      )
+     '';
+   };
+ }
