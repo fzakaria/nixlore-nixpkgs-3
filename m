@@ -1,19 +1,32 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@univ-paris-diderot.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix allowUnfreePredicate example following the introduction of pname.
-Date: Thu, 07 Nov 2019 14:50:36 +0000
-Message-ID: <72981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: fix allowUnfreePredicate example following the introduction of pname
+Date: Thu, 07 Nov 2019 14:50:37 +0000
+Message-ID: <72981.patch.b9ac3655fa80@nixpkgs.nixlore.dev>
+In-Reply-To: <72981@nixpkgs.nixlore.dev>
+References: <72981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72981/commits/b9ac3655fa80685939b97dd6ad772692f02e973a
 X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The introduction of `pname` (making `name` optional) apparently broke the example code provided in the documentation (tested with package `skype` which only defines a `pname` and no `name`). This change fixes it. Note that if specifying a `pname` became compulsory, we could further simplify the example.
-
+Co-Authored-By: Dmitry Kalinkin <dmitry.kalinkin@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72981
-base-commit: b937c4c734afffe5cf7bf83d1f85e861b7a8c68c
+ doc/using/configuration.xml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/doc/using/configuration.xml b/doc/using/configuration.xml
+index a68ae739f52e..6406c3af3ec5 100644
+--- a/doc/using/configuration.xml
++++ b/doc/using/configuration.xml
+@@ -142,7 +142,7 @@
+ <programlisting>
+ {
+   allowUnfreePredicate = (pkg: builtins.elem
+-    (builtins.parseDrvName pkg.name).name [
++    (pkg.pname or (builtins.parseDrvName pkg.name).name) [
+       "flashplayer"
+       "vscode"
+     ]);
