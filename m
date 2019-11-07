@@ -1,54 +1,51 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] comic-neue: 2.2 -> 2.3
-Date: Thu, 07 Nov 2019 15:59:46 +0000
-Message-ID: <72985.patch.a5d9600125f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] python3Packages.nvchecker: 1.4.4 -> 1.5
+Date: Thu, 07 Nov 2019 15:59:47 +0000
+Message-ID: <72985.patch.c855dceacf55@nixpkgs.nixlore.dev>
 In-Reply-To: <72985@nixpkgs.nixlore.dev>
 References: <72985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72985/commits/a5d9600125f6e74d39bf33feca038036022f929d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72985/commits/c855dceacf55060540b89151dc8d1aadd118406c
 X-GitHub-Login: cptrodolfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/comic-neue/default.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ .../python-modules/nvchecker/default.nix           | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/data/fonts/comic-neue/default.nix b/pkgs/data/fonts/comic-neue/default.nix
-index 2615d0260f0d..6dcefe900556 100644
---- a/pkgs/data/fonts/comic-neue/default.nix
-+++ b/pkgs/data/fonts/comic-neue/default.nix
-@@ -1,7 +1,7 @@
- { lib, fetchzip }:
+diff --git a/pkgs/development/python-modules/nvchecker/default.nix b/pkgs/development/python-modules/nvchecker/default.nix
+index f21624acf143..641db7008f8a 100644
+--- a/pkgs/development/python-modules/nvchecker/default.nix
++++ b/pkgs/development/python-modules/nvchecker/default.nix
+@@ -1,22 +1,20 @@
+-{ stdenv, buildPythonPackage, fetchPypi, pythonOlder, pytest, setuptools, structlog, pytest-asyncio, flaky, tornado, pycurl }:
++{ stdenv, buildPythonPackage, fetchPypi, pythonOlder, pytest, setuptools, structlog, pytest-asyncio, flaky, tornado, pycurl, pytest-httpbin }:
  
- let
--  version = "2.2";
-+  version = "2.3";
- in fetchzip rec {
-   name = "comic-neue-${version}";
+ buildPythonPackage rec {
+   pname = "nvchecker";
+-  version = "1.4.4";
++  version = "1.5";
  
-@@ -9,15 +9,15 @@ in fetchzip rec {
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "6276ed2a897a30ccd71bfd7cf9e6b7842f37f3d5a86d7a70fe46f437c62b1875";
++    sha256 = "0973f7c3ea5ad65fb19837e8915882a9f2c2f21f5c2589005478697391fea2fd";
+   };
  
-   postFetch = ''
-     mkdir -vp $out/share/{doc,fonts}
--    unzip -j $downloadedFile comic-neue-2.2/\*.otf   -d $out/share/fonts/opentype
--    unzip -j $downloadedFile comic-neue-2.2/\*.ttf   -d $out/share/fonts/truetype
--    unzip -j $downloadedFile comic-neue-2.2/\*.eot   -d $out/share/fonts/EOT
--    unzip -j $downloadedFile comic-neue-2.2/\*.woff  -d $out/share/fonts/WOFF
--    unzip -j $downloadedFile comic-neue-2.2/\*.woff2 -d $out/share/fonts/WOFF2
--    unzip -j $downloadedFile comic-neue-2.2/\*.pdf comic-neue-2.2/FONTLOG.txt comic-neue-2.2/OFL-FAQ.txt comic-neue-2.2/SIL-License.txt -d $out/share/doc/${name}
-+    unzip -j $downloadedFile OTF/\*.otf   -d $out/share/fonts/opentype
-+    unzip -j $downloadedFile Web/\*.ttf   -d $out/share/fonts/truetype
-+    unzip -j $downloadedFile Web/\*.eot   -d $out/share/fonts/EOT
-+    unzip -j $downloadedFile Web/\*.woff  -d $out/share/fonts/WOFF
-+    unzip -j $downloadedFile Web/\*.woff2 -d $out/share/fonts/WOFF2
-+    unzip -j $downloadedFile \*.pdf FONTLOG.txt OFL-FAQ.txt SIL-License.txt -d $out/share/doc/${name}
+   propagatedBuildInputs = [ setuptools structlog tornado pycurl ];
+-  checkInputs = [ pytest pytest-asyncio flaky ];
+-
+-  # requires network access
+-  doCheck = false;
++  checkInputs = [ pytest pytest-asyncio flaky pytest-httpbin ];
+ 
++  # disable `test_ubuntupkg` because it requires network
+   checkPhase = ''
+-    py.test
++    py.test -m "not needs_net" --ignore=tests/test_ubuntupkg.py
    '';
  
--  sha256 = "1yypq5aqqzv3q1c6vx5130mi2iwihzzvrawhwqpwsfjl0p25sq9q";
-+  sha256 = "1gs4vhys0m3qsw06qaxzyi81f06w5v66kbyl64yw3pq2rb656779";
- 
-   meta = with lib; {
-     homepage = http://comicneue.com/;
+   disabled = pythonOlder "3.5";
