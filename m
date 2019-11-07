@@ -1,89 +1,71 @@
-From: "gnidorah" <gnidorah@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] pakcs: 2.1.2 -> 2.2.0
-Date: Thu, 07 Nov 2019 15:59:06 +0000
-Message-ID: <72985.patch.b7dc9e131f58@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] python3Packages.solo-python: 0.0.15 -> 0.0.18
+Date: Thu, 07 Nov 2019 15:59:07 +0000
+Message-ID: <72985.patch.5842a29159bf@nixpkgs.nixlore.dev>
 In-Reply-To: <72985@nixpkgs.nixlore.dev>
 References: <72985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72985/commits/b7dc9e131f5855d254717e2b2b054400b20aef8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72985/commits/5842a29159bf2b8287993706f17b3c424b47be0c
 X-GitHub-Login: cptrodolfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/compilers/pakcs/curry-base.nix |  2 +-
- .../compilers/pakcs/curry-frontend.nix         | 18 ++++++++++--------
- pkgs/development/compilers/pakcs/default.nix   |  4 ++--
- 3 files changed, 13 insertions(+), 11 deletions(-)
+ .../python-modules/solo-python/default.nix    | 25 +++++++++++++++----
+ 1 file changed, 20 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/compilers/pakcs/curry-base.nix b/pkgs/development/compilers/pakcs/curry-base.nix
-index 2d98699d2836..b34a2146383c 100644
---- a/pkgs/development/compilers/pakcs/curry-base.nix
-+++ b/pkgs/development/compilers/pakcs/curry-base.nix
-@@ -3,7 +3,7 @@
- }:
- mkDerivation {
-   pname = "curry-base";
--  version = "1.0.0";
-+  version = "1.1.0";
-   src = ./.;
-   libraryHaskellDepends = [
-     base containers directory extra filepath mtl parsec pretty time
-diff --git a/pkgs/development/compilers/pakcs/curry-frontend.nix b/pkgs/development/compilers/pakcs/curry-frontend.nix
-index d94bef9ec7f5..b169578c7c38 100644
---- a/pkgs/development/compilers/pakcs/curry-frontend.nix
-+++ b/pkgs/development/compilers/pakcs/curry-frontend.nix
-@@ -1,21 +1,23 @@
--{ mkDerivation, base, Cabal, containers, curry-base, directory
--, extra, filepath, mtl, network-uri, pretty, process, set-extra
--, stdenv, transformers
-+{ mkDerivation, base, bytestring, Cabal, containers, curry-base
-+, directory, extra, file-embed, filepath, mtl, network-uri, pretty
-+, process, set-extra, stdenv, template-haskell, transformers
- }:
- mkDerivation {
-   pname = "curry-frontend";
--  version = "1.0.2";
-+  version = "1.0.4";
-   src = ./.;
-   isLibrary = true;
-   isExecutable = true;
-   enableSeparateDataOutput = true;
-   libraryHaskellDepends = [
--    base containers curry-base directory extra filepath mtl network-uri
--    pretty process set-extra transformers
-+    base bytestring containers curry-base directory extra file-embed
-+    filepath mtl network-uri pretty process set-extra template-haskell
-+    transformers
-   ];
-   executableHaskellDepends = [
--    base containers curry-base directory extra filepath mtl network-uri
--    pretty process set-extra transformers
-+    base bytestring containers curry-base directory extra file-embed
-+    filepath mtl network-uri pretty process set-extra template-haskell
-+    transformers
-   ];
-   testHaskellDepends = [ base Cabal curry-base filepath ];
-   homepage = "http://curry-language.org";
-diff --git a/pkgs/development/compilers/pakcs/default.nix b/pkgs/development/compilers/pakcs/default.nix
-index 0b46bd1f24de..94b6daa888e5 100644
---- a/pkgs/development/compilers/pakcs/default.nix
-+++ b/pkgs/development/compilers/pakcs/default.nix
-@@ -4,13 +4,13 @@
- , curl, git, unzip, gnutar, coreutils, sqlite }:
+diff --git a/pkgs/development/python-modules/solo-python/default.nix b/pkgs/development/python-modules/solo-python/default.nix
+index 7b2b578eed8c..829874f25ad5 100644
+--- a/pkgs/development/python-modules/solo-python/default.nix
++++ b/pkgs/development/python-modules/solo-python/default.nix
+@@ -1,21 +1,22 @@
+-{ lib, buildPythonPackage, fetchFromGitHub
++{ lib, buildPythonPackage, fetchFromGitHub, pythonOlder
+ , click, ecdsa, fido2, intelhex, pyserial, pyusb, requests}:
  
- let
--  name = "pakcs-2.1.2";
-+  name = "pakcs-2.2.0";
+  buildPythonPackage rec {
+   pname = "solo-python";
+-  version = "0.0.15";
++  version = "0.0.18";
+   format = "flit";
++  disabled = pythonOlder "3.6"; # only python>=3.6 is supported
  
-   # Don't switch to development release without a reason, because its
-   # source updates without version bump. Prefer current release instead.
-   src = fetchurl {
-     url = "https://www.informatik.uni-kiel.de/~pakcs/download/${name}-src.tar.gz";
--    sha256 = "0i0nprli3knc7zlp5qkqkpiq3ny36v52hnvgph376l3ajjds7wf6";
-+    sha256 = "0c0a6cp9lwha5i90kv9ya2zi1ggnvkf4gwjfzbffgwwa77s2wz2l";
+   src = fetchFromGitHub {
+     owner = "solokeys";
+     repo = pname;
+     rev = version;
+-    sha256 = "14na9s65hxzx141bdv0j7rx1wi3cv85jzpdivsq1rwp6hdhiazr1";
++    sha256 = "01mgppjvxlr93vrgz7bzisghpg1vqyaj4cg5wngk0h499iyx4d9q";
    };
  
-   curry-frontend = (haskellPackages.override {
+-  # TODO: remove ASAP
++  # replaced pinned fido, with unrestricted fido version
+   patchPhase = ''
+-    substituteInPlace pyproject.toml --replace "fido2 == 0.7.0" "fido2 >= 0.7.0"
++    sed -i '/fido2/c\"fido2",' pyproject.toml
+   '';
+ 
+   propagatedBuildInputs = [
+@@ -28,6 +29,20 @@
+     requests
+   ];
+ 
++  # allow for writable directory for darwin
++  preBuild = ''
++    export HOME=$TMPDIR
++  '';
++
++  # repo doesn't contain tests, ensure imports aren't broken
++  pythonImportsCheck = [
++    "solo"
++    "solo.cli"
++    "solo.commands"
++    "solo.fido2"
++    "solo.operations"
++  ];
++
+   meta = with lib; {
+     description = "Python tool and library for SoloKeys";
+     homepage = "https://github.com/solokeys/solo-python";
