@@ -1,40 +1,38 @@
-From: "Daniel Schaefer" <git@danielschaefer.me>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cadaver: Enable readline support
-Date: Thu, 07 Nov 2019 01:31:29 +0000
-Message-ID: <72960.patch.34cd476e09ee@nixpkgs.nixlore.dev>
-In-Reply-To: <72960@nixpkgs.nixlore.dev>
-References: <72960@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/awstats: drop module
+Date: Thu, 07 Nov 2019 01:47:48 +0000
+Message-ID: <72961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72960/commits/34cd476e09ee1d1a65c26a7fcb5419397e3adcd0
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72961
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/cadaver/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+The `awstats` module has never been maintained after initially added to `nixpkgs` and should be removed, or have someone take ownership of it.
 
-diff --git a/pkgs/tools/networking/cadaver/default.nix b/pkgs/tools/networking/cadaver/default.nix
-index 75a05108b8bf..95012208129a 100644
---- a/pkgs/tools/networking/cadaver/default.nix
-+++ b/pkgs/tools/networking/cadaver/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, fetchpatch, openssl }:
-+{ stdenv, fetchurl, fetchpatch, openssl, readline }:
- 
- stdenv.mkDerivation rec {
-   name = "cadaver-0.23.3";
-@@ -16,9 +16,9 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
--  configureFlags = [ "--with-ssl" ];
-+  configureFlags = [ "--with-ssl" "--with-readline" ];
- 
--  buildInputs = [ openssl ];
-+  buildInputs = [ openssl readline ];
- 
-   meta = with stdenv.lib; {
-     description = "A command-line WebDAV client";
+ping @vcunat @griff
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72961
+base-commit: 3780b9e69caae0c5e69836e1e823a111b52264d3
