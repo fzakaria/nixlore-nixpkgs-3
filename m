@@ -1,109 +1,84 @@
 From: "Jacek Galowicz" <jacek@galowicz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] nixos/bittorrent: Port test to python
-Date: Thu, 07 Nov 2019 15:59:26 +0000
-Message-ID: <72985.patch.75d3e810d684@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] nixos/postgres: Port test to python
+Date: Thu, 07 Nov 2019 15:59:27 +0000
+Message-ID: <72985.patch.8eead58520f4@nixpkgs.nixlore.dev>
 In-Reply-To: <72985@nixpkgs.nixlore.dev>
 References: <72985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72985/commits/75d3e810d68418b27d3e888bafe5c033c11735c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72985/commits/8eead58520f45f55cec40b7d7f0ca47e458356a8
 X-GitHub-Login: cptrodolfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/bittorrent.nix | 58 +++++++++++++++++++++++---------------
- 1 file changed, 36 insertions(+), 22 deletions(-)
+ nixos/tests/postgresql.nix | 44 +++++++++++++++++++++-----------------
+ 1 file changed, 24 insertions(+), 20 deletions(-)
 
-diff --git a/nixos/tests/bittorrent.nix b/nixos/tests/bittorrent.nix
-index 3b1169a1b7f2..e5be652c7112 100644
---- a/nixos/tests/bittorrent.nix
-+++ b/nixos/tests/bittorrent.nix
-@@ -6,7 +6,7 @@
- # which only works if the first client successfully uses the UPnP-IGD
- # protocol to poke a hole in the NAT.
+diff --git a/nixos/tests/postgresql.nix b/nixos/tests/postgresql.nix
+index ae5d6d095ea2..e71c38882881 100644
+--- a/nixos/tests/postgresql.nix
++++ b/nixos/tests/postgresql.nix
+@@ -3,7 +3,7 @@
+   pkgs ? import ../.. { inherit system config; }
+ }:
  
--import ./make-test.nix ({ pkgs, ... }:
-+import ./make-test-python.nix ({ pkgs, ... }:
+-with import ../lib/testing.nix { inherit system pkgs; };
++with import ../lib/testing-python.nix { inherit system pkgs; };
+ with pkgs.lib;
  
  let
+@@ -40,29 +40,33 @@ let
+       backupName = if backup-all then "all" else "postgres";
+       backupService = if backup-all then "postgresqlBackup" else "postgresqlBackup-postgres";
+     in ''
+-      sub check_count {
+-        my ($select, $nlines) = @_;
+-        return 'test $(sudo -u postgres psql postgres -tAc "' . $select . '"|wc -l) -eq ' . $nlines;
+-      }
++      def check_count(statement, lines):
++          return 'test $(sudo -u postgres psql postgres -tAc "{}"|wc -l) -eq {}'.format(
++              statement, lines
++          )
++
++
++      machine.start()
++      machine.wait_for_unit("postgresql")
  
-@@ -108,42 +108,56 @@ in
-   testScript =
-     { nodes, ... }:
-     ''
--      startAll;
-+      start_all()
- 
-       # Wait for network and miniupnpd.
--      $router->waitForUnit("network-online.target");
--      $router->waitForUnit("miniupnpd");
-+      router.wait_for_unit("network-online.target")
-+      router.wait_for_unit("miniupnpd")
- 
-       # Create the torrent.
--      $tracker->succeed("mkdir /tmp/data");
--      $tracker->succeed("cp ${file} /tmp/data/test.tar.bz2");
--      $tracker->succeed("transmission-create /tmp/data/test.tar.bz2 --private --tracker http://${externalTrackerAddress}:6969/announce --outfile /tmp/test.torrent");
--      $tracker->succeed("chmod 644 /tmp/test.torrent");
-+      tracker.succeed("mkdir /tmp/data")
-+      tracker.succeed(
-+          "cp ${file} /tmp/data/test.tar.bz2"
+-      $machine->start;
+-      $machine->waitForUnit("postgresql");
+       # postgresql should be available just after unit start
+-      $machine->succeed("cat ${test-sql} | sudo -u postgres psql");
+-      $machine->shutdown; # make sure that postgresql survive restart (bug #1735)
+-      sleep(2);
+-      $machine->start;
+-      $machine->waitForUnit("postgresql");
+-      $machine->fail(check_count("SELECT * FROM sth;", 3));
+-      $machine->succeed(check_count("SELECT * FROM sth;", 5));
+-      $machine->fail(check_count("SELECT * FROM sth;", 4));
+-      $machine->succeed(check_count("SELECT xpath(\'/test/text()\', doc) FROM xmltest;", 1));
++      machine.succeed(
++          "cat ${test-sql} | sudo -u postgres psql"
 +      )
-+      tracker.succeed(
-+          "transmission-create /tmp/data/test.tar.bz2 --private --tracker http://${externalTrackerAddress}:6969/announce --outfile /tmp/test.torrent"
-+      )
-+      tracker.succeed("chmod 644 /tmp/test.torrent")
++      machine.shutdown()  # make sure that postgresql survive restart (bug #1735)
++      time.sleep(2)
++      machine.start()
++      machine.wait_for_unit("postgresql")
++      machine.fail(check_count("SELECT * FROM sth;", 3))
++      machine.succeed(check_count("SELECT * FROM sth;", 5))
++      machine.fail(check_count("SELECT * FROM sth;", 4))
++      machine.succeed(check_count("SELECT xpath('/test/text()', doc) FROM xmltest;", 1))
  
-       # Start the tracker.  !!! use a less crappy tracker
--      $tracker->waitForUnit("network-online.target");
--      $tracker->waitForUnit("opentracker.service");
--      $tracker->waitForOpenPort(6969);
-+      tracker.wait_for_unit("network-online.target")
-+      tracker.wait_for_unit("opentracker.service")
-+      tracker.wait_for_open_port(6969)
- 
-       # Start the initial seeder.
--      $tracker->succeed("transmission-remote --add /tmp/test.torrent --no-portmap --no-dht --download-dir /tmp/data");
-+      tracker.succeed(
-+          "transmission-remote --add /tmp/test.torrent --no-portmap --no-dht --download-dir /tmp/data"
-+      )
- 
-       # Now we should be able to download from the client behind the NAT.
--      $tracker->waitForUnit("httpd");
--      $client1->waitForUnit("network-online.target");
--      $client1->succeed("transmission-remote --add http://${externalTrackerAddress}/test.torrent --download-dir /tmp >&2 &");
--      $client1->waitForFile("/tmp/test.tar.bz2");
--      $client1->succeed("cmp /tmp/test.tar.bz2 ${file}");
-+      tracker.wait_for_unit("httpd")
-+      client1.wait_for_unit("network-online.target")
-+      client1.succeed(
-+          "transmission-remote --add http://${externalTrackerAddress}/test.torrent --download-dir /tmp >&2 &"
-+      )
-+      client1.wait_for_file("/tmp/test.tar.bz2")
-+      client1.succeed(
-+          "cmp /tmp/test.tar.bz2 ${file}"
-+      )
- 
-       # Bring down the initial seeder.
--      # $tracker->stopJob("transmission");
-+      # tracker.stop_job("transmission")
- 
-       # Now download from the second client.  This can only succeed if
-       # the first client created a NAT hole in the router.
--      $client2->waitForUnit("network-online.target");
--      $client2->succeed("transmission-remote --add http://${externalTrackerAddress}/test.torrent --no-portmap --no-dht --download-dir /tmp >&2 &");
--      $client2->waitForFile("/tmp/test.tar.bz2");
--      $client2->succeed("cmp /tmp/test.tar.bz2 ${file}");
-+      client2.wait_for_unit("network-online.target")
-+      client2.succeed(
-+          "transmission-remote --add http://${externalTrackerAddress}/test.torrent --no-portmap --no-dht --download-dir /tmp >&2 &"
-+      )
-+      client2.wait_for_file("/tmp/test.tar.bz2")
-+      client2.succeed(
-+          "cmp /tmp/test.tar.bz2 ${file}"
-+      )
+       # Check backup service
+-      $machine->succeed("systemctl start ${backupService}.service");
+-      $machine->succeed("zcat /var/backup/postgresql/${backupName}.sql.gz | grep '<test>ok</test>'");
+-      $machine->succeed("stat -c '%a' /var/backup/postgresql/${backupName}.sql.gz | grep 600");
+-      $machine->shutdown;
++      machine.succeed("systemctl start ${backupService}.service")
++      machine.succeed("zcat /var/backup/postgresql/${backupName}.sql.gz | grep '<test>ok</test>'")
++      machine.succeed("stat -c '%a' /var/backup/postgresql/${backupName}.sql.gz | grep 600")
++      machine.shutdown()
      '';
  
- })
+   };
