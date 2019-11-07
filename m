@@ -1,37 +1,46 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/24] libtxc_dxtn_s2tc: Don't use libGLU_combined
-Date: Thu, 07 Nov 2019 20:38:40 +0000
-Message-ID: <72999.patch.1dc80934f0be@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/24] vtk: Fix build with mesa 19.2.3
+Date: Thu, 07 Nov 2019 20:38:41 +0000
+Message-ID: <72999.patch.87e4e71e0ff2@nixpkgs.nixlore.dev>
 In-Reply-To: <72999@nixpkgs.nixlore.dev>
 References: <72999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72999/commits/1dc80934f0be86542c043c6632f6b66c9c1bc421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72999/commits/87e4e71e0ff2b921c6d75b79acb4493738186cbf
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libtxc_dxtn_s2tc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/vtk/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libtxc_dxtn_s2tc/default.nix b/pkgs/development/libraries/libtxc_dxtn_s2tc/default.nix
-index 4959674f0ad2..f9f44f5a6531 100644
---- a/pkgs/development/libraries/libtxc_dxtn_s2tc/default.nix
-+++ b/pkgs/development/libraries/libtxc_dxtn_s2tc/default.nix
+diff --git a/pkgs/development/libraries/vtk/default.nix b/pkgs/development/libraries/vtk/default.nix
+index 3cb8998485a9..482d691fc7c6 100644
+--- a/pkgs/development/libraries/vtk/default.nix
++++ b/pkgs/development/libraries/vtk/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchurl, autoreconfHook, libGLU_combined }:
-+{ stdenv, fetchurl, autoreconfHook, libGL, libGLU }:
+-{ stdenv, fetchurl, cmake, libGLU_combined, libX11, xorgproto, libXt, libtiff
++{ stdenv, fetchurl, cmake, libGLU, libGL, libX11, xorgproto, libXt, libtiff
+ , qtLib ? null
+ # Darwin support
+ , Cocoa, CoreServices, DiskArbitration, IOKit, CFNetwork, Security, GLUT, OpenGL
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
  
- let version = "1.0"; in
+   buildInputs = [ libtiff ]
+     ++ optional (qtLib != null) qtLib
+-    ++ optionals stdenv.isLinux [ libGLU_combined libX11 xorgproto libXt ]
++    ++ optionals stdenv.isLinux [ libGLU libGL libX11 xorgproto libXt ]
+     ++ optionals stdenv.isDarwin [ xpc Cocoa CoreServices DiskArbitration IOKit
+                                    CFNetwork Security ApplicationServices CoreText
+                                    IOSurface ImageIO OpenGL GLUT ];
+@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
+   # built and requiring one of the shared objects.
+   # At least, we use -fPIC for other packages to be able to use this in shared
+   # objects.
+-  cmakeFlags = [ "-DCMAKE_C_FLAGS=-fPIC" "-DCMAKE_CXX_FLAGS=-fPIC" "-DVTK_USE_SYSTEM_TIFF=1" ]
++  cmakeFlags = [ "-DCMAKE_C_FLAGS=-fPIC" "-DCMAKE_CXX_FLAGS=-fPIC" "-DVTK_USE_SYSTEM_TIFF=1" "-DOPENGL_INCLUDE_DIR=${libGL}/include" ]
+     ++ optional (qtLib != null) [ "-DVTK_USE_QT:BOOL=ON" ]
+     ++ optional stdenv.isDarwin "-DOPENGL_INCLUDE_DIR=${OpenGL}/Library/Frameworks";
  
-@@ -12,7 +12,7 @@ stdenv.mkDerivation {
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
--  buildInputs = [ libGLU_combined ];
-+  buildInputs = [ libGL libGLU ];
- 
-   meta = {
-     description = "A patent-free S3TC compatible implementation";
