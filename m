@@ -1,49 +1,38 @@
-From: "Oleksii Filonenko" <brightone@protonmail.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] topgrade: 3.3.0 -> 3.4.0
-Date: Thu, 07 Nov 2019 12:56:46 +0000
-Message-ID: <72976.patch.e4ee075a661f@nixpkgs.nixlore.dev>
-In-Reply-To: <72976@nixpkgs.nixlore.dev>
-References: <72976@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] appimageTools: add at-spi2-core to multiPkgs
+Date: Thu, 07 Nov 2019 12:57:32 +0000
+Message-ID: <72977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72976/commits/e4ee075a661f31a1079cea070e92bc299da22595
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72977
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/topgrade/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/topgrade/default.nix b/pkgs/tools/misc/topgrade/default.nix
-index 29df6a2c214a..8514b4b9b594 100644
---- a/pkgs/tools/misc/topgrade/default.nix
-+++ b/pkgs/tools/misc/topgrade/default.nix
-@@ -2,22 +2,22 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "topgrade";
--  version = "3.3.0";
-+  version = "3.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "r-darwish";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "08vhn0w4px0j7ln1zq5zh3nplcv0xdh6z3rb8sczgjkvgi0xi4qn";
-+    sha256 = "14p7lpdp85ay5p2r9npm2adp9njcssi47mb1fh2iyn8lp51d22bi";
-   };
- 
--  cargoSha256 = "0nwhv7j2wbzh6h4jrxsgcyvqi4sj021k74myj5y44asignacvx3i";
-+  cargoSha256 = "07h8d8fm20dp9xcz9vic63xnx2rbvanf2ivks1jiv32iy0kgz74p";
- 
-   meta = with stdenv.lib; {
-     description = "Upgrade all the things";
-     homepage = "https://github.com/r-darwish/topgrade";
-     license = licenses.gpl3;
-     platforms = platforms.all;
--    maintainers = [ maintainers.filalex77 ];
-+    maintainers = with maintainers; [ filalex77 ];
-   };
- }
+I would like to nominate this change for a backport. We are having a problem with this and I
+think it might be worth to backport, as I have seen a number of these issues already. Number of images are missing this dependency as on most impure systems it is carried out with ```at-spi2-atk```.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @tilpner @disassembler @lheckemann @1000101
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72977
+base-commit: abb66c39bf2388113a68048d226919e82b0c6e88
