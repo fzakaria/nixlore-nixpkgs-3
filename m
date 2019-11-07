@@ -1,17 +1,16 @@
-From: "inigomartinez" <inigomartinez@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bash-completion 2.9 breaks packages installing custom completions
-Date: Thu, 07 Nov 2019 09:04:50 +0000
-Message-ID: <71662.c550988095@nixpkgs.nixlore.dev>
-In-Reply-To: <71662@nixpkgs.nixlore.dev>
-References: <71662@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.tensorflow build is broken on master
+Date: Thu, 07 Nov 2019 09:08:10 +0000
+Message-ID: <71578.c550989233@nixpkgs.nixlore.dev>
+In-Reply-To: <71578@nixpkgs.nixlore.dev>
+References: <71578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71662#issuecomment-550988095
-X-GitHub-Login: inigomartinez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71578#issuecomment-550989233
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh I'm sorry if I questioned this procedure. I also agree with you about undoing a change that makes you not to build it anymore.
-
-What I meant to say is that there is a different approach which, in addition to solving the build problem, also solves another problem present in some gnome packages.
+I'm pretty sure that there is something wrong with the opengl-driver runpath (for libcuda): https://github.com/NixOS/nixpkgs/commit/1c429acbffc650d960ec64014e9af92c8f2577f3#diff-02b80aedf2ac4a1f97ca849034b2e240
+Couldn't really find it in any of the outputs of `readelf -d`
