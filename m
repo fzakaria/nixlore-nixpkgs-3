@@ -1,66 +1,86 @@
-From: "Julian Stecklina" <julian.stecklina@cyberus-technology.de>
+From: "Jana Traue" <jana.traue@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] nixos/emacs-daemon: convert test to python
-Date: Thu, 07 Nov 2019 15:59:29 +0000
-Message-ID: <72985.patch.2af2d59fd611@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] nixos/quake3: convert test to python
+Date: Thu, 07 Nov 2019 15:59:30 +0000
+Message-ID: <72985.patch.8b12f0ddcc02@nixpkgs.nixlore.dev>
 In-Reply-To: <72985@nixpkgs.nixlore.dev>
 References: <72985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72985/commits/2af2d59fd611ae6ee3ed8e7867243bdd6945f020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72985/commits/8b12f0ddcc02ed2fd5fa5fc8d465cae765668f04
 X-GitHub-Login: cptrodolfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/emacs-daemon.nix | 23 +++++++++++++----------
- 1 file changed, 13 insertions(+), 10 deletions(-)
+ nixos/tests/quake3.nix | 42 +++++++++++++++++++++---------------------
+ 1 file changed, 21 insertions(+), 21 deletions(-)
 
-diff --git a/nixos/tests/emacs-daemon.nix b/nixos/tests/emacs-daemon.nix
-index 3594e35e343c..b89d9b1bde69 100644
---- a/nixos/tests/emacs-daemon.nix
-+++ b/nixos/tests/emacs-daemon.nix
+diff --git a/nixos/tests/quake3.nix b/nixos/tests/quake3.nix
+index 4253ce4a8672..4d57e2197904 100644
+--- a/nixos/tests/quake3.nix
++++ b/nixos/tests/quake3.nix
 @@ -1,4 +1,4 @@
--import ./make-test.nix ({ pkgs, ...} : {
-+import ./make-test-python.nix ({ pkgs, ...} : {
-   name = "emacs-daemon";
-   meta = with pkgs.stdenv.lib.maintainers; {
-     maintainers = [ ];
-@@ -21,25 +21,28 @@ import ./make-test.nix ({ pkgs, ...} : {
-       environment.variables.TEST_SYSTEM_VARIABLE = "system variable";
-     };
+-import ./make-test.nix ({ pkgs, ...} :
++import ./make-test-python.nix ({ pkgs, ...} :
  
--  testScript =
--    ''
--      $machine->waitForUnit("multi-user.target");
-+  testScript = ''
-+      machine.wait_for_unit("multi-user.target")
+ let
  
-       # checks that the EDITOR environment variable is set
--      $machine->succeed("test \$(basename \"\$EDITOR\") = emacseditor");
-+      machine.succeed('test $(basename "$EDITOR") = emacseditor')
+@@ -59,37 +59,37 @@ rec {
  
-       # waits for the emacs service to be ready
--      $machine->waitUntilSucceeds("systemctl --user status emacs.service | grep 'Active: active'");
-+      machine.wait_until_succeeds(
-+          "systemctl --user status emacs.service | grep 'Active: active'"
-+      )
+   testScript =
+     ''
+-      startAll;
++      start_all()
  
-       # connects to the daemon
--      $machine->succeed("emacsclient --create-frame \$EDITOR &");
-+      machine.succeed("emacsclient --create-frame $EDITOR &")
+-      $server->waitForUnit("quake3-server");
+-      $client1->waitForX;
+-      $client2->waitForX;
++      server.wait_for_unit("quake3-server")
++      client1.wait_for_x()
++      client2.wait_for_x()
  
-       # checks that Emacs shows the edited filename
--      $machine->waitForText("emacseditor");
-+      machine.wait_for_text("emacseditor")
+-      $client1->execute("quake3 +set r_fullscreen 0 +set name Foo +connect server &");
+-      $client2->execute("quake3 +set r_fullscreen 0 +set name Bar +connect server &");
++      client1.execute("quake3 +set r_fullscreen 0 +set name Foo +connect server &")
++      client2.execute("quake3 +set r_fullscreen 0 +set name Bar +connect server &")
  
-       # makes sure environment variables are accessible from Emacs
--      $machine->succeed("emacsclient --eval '(getenv \"TEST_SYSTEM_VARIABLE\")'") =~ /system variable/ or die;
-+      machine.succeed(
-+          "emacsclient --eval '(getenv \"TEST_SYSTEM_VARIABLE\")' | grep -q 'system variable'"
-+      )
+-      $server->waitUntilSucceeds("grep -q 'Foo.*entered the game' /tmp/log");
+-      $server->waitUntilSucceeds("grep -q 'Bar.*entered the game' /tmp/log");
++      server.wait_until_succeeds("grep -q 'Foo.*entered the game' /tmp/log")
++      server.wait_until_succeeds("grep -q 'Bar.*entered the game' /tmp/log")
  
--      $machine->screenshot("emacsclient");
-+      machine.screenshot("emacsclient")
+-      $server->sleep(10); # wait for a while to get a nice screenshot
++      server.sleep(10)  # wait for a while to get a nice screenshot
+ 
+-      $client1->block();
++      client1.block()
+ 
+-      $server->sleep(20);
++      server.sleep(20)
+ 
+-      $client1->screenshot("screen1");
+-      $client2->screenshot("screen2");
++      client1.screenshot("screen1")
++      client2.screenshot("screen2")
+ 
+-      $client1->unblock();
++      client1.unblock()
+ 
+-      $server->sleep(10);
++      server.sleep(10)
+ 
+-      $client1->screenshot("screen3");
+-      $client2->screenshot("screen4");
++      client1.screenshot("screen3")
++      client2.screenshot("screen4")
+ 
+-      $client1->shutdown();
+-      $client2->shutdown();
+-      $server->stopJob("quake3-server");
++      client1.shutdown()
++      client2.shutdown()
++      server.stop_job("quake3-server")
      '';
+ 
  })
