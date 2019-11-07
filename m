@@ -1,29 +1,23 @@
 From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] hapistrano: fix broken package
-Date: Thu, 07 Nov 2019 20:42:12 +0000
-Message-ID: <72988.rc343864187@nixpkgs.nixlore.dev>
-In-Reply-To: <72988.patch.da2a8454ccca@nixpkgs.nixlore.dev>
-References: <72988@nixpkgs.nixlore.dev> <72988.patch.da2a8454ccca@nixpkgs.nixlore.dev>
+Date: Thu, 07 Nov 2019 20:43:52 +0000
+Message-ID: <72988.r313623406@nixpkgs.nixlore.dev>
+In-Reply-To: <72988@nixpkgs.nixlore.dev>
+References: <72988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72988#discussion_r343864187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72988#pullrequestreview-313623406
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-> @@ -500,8 +500,8 @@ self: super: builtins.intersectAttrs super {
->    # requires autotools to build
->    secp256k1 = addBuildTools super.secp256k1 [ pkgs.buildPackages.autoconf pkgs.buildPackages.automake pkgs.buildPackages.libtool ];
->  
-> -  # tests require git
-> -  hapistrano = addBuildTool super.hapistrano pkgs.buildPackages.git;
-> +  # tests require git and zsh
-> +  hapistrano = addBuildTool super.hapistrano [ pkgs.buildPackages.git pkgs.buildPackages.zsh ];
+Changes requested.
 
-```suggestion
-  hapistrano = addBuildTools super.hapistrano [ pkgs.buildPackages.git pkgs.buildPackages.zsh ];
-```
+@cptrodolfox Thanks for sending this fix.
 
-This should be `addBuildTools` instead of `addBuildTool`.
+Aside from the one comment below, you'll also have to modify the `pkgs/development/haskell-modules/configuration-hackage2nix.yaml` file to mark `hapistrano` as non-broken.
+
+Here's a video explaining how to do that:
+
+https://discourse.nixos.org/t/video-tutorial-how-to-fix-broken-haskell-packages-in-nix/3968
