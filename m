@@ -1,17 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] texlive: 2018 -> 2019, poppler: 0.74.0 -> 0.81.0
-Date: Wed, 06 Nov 2019 20:46:57 +0000
-Message-ID: <71419.c550493448@nixpkgs.nixlore.dev>
-In-Reply-To: <71419@nixpkgs.nixlore.dev>
-References: <71419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] testing: Configure the login shell of the backdoor service
+Date: Thu, 07 Nov 2019 00:27:39 +0000
+Message-ID: <71083.c550563752@nixpkgs.nixlore.dev>
+In-Reply-To: <71083@nixpkgs.nixlore.dev>
+References: <71083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71419#issuecomment-550493448
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71083#issuecomment-550563752
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased on master to fix breakage in inkscape that happened after #72491
-
-@GrahamcOfBorg build texlive.combined.scheme-small poppler cups-filters inkscape
+Zillions of conflicts, because many(all?) tests are being rewritten to Python. Should be trivial to rebase for you, though.
