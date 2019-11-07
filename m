@@ -1,83 +1,66 @@
-From: "Jana Traue" <jana.traue@cyberus-technology.de>
+From: "Julian Stecklina" <julian.stecklina@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] nixos/gitea: convert test to python
-Date: Thu, 07 Nov 2019 15:59:28 +0000
-Message-ID: <72985.patch.9b33b5d38c3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] nixos/emacs-daemon: convert test to python
+Date: Thu, 07 Nov 2019 15:59:29 +0000
+Message-ID: <72985.patch.2af2d59fd611@nixpkgs.nixlore.dev>
 In-Reply-To: <72985@nixpkgs.nixlore.dev>
 References: <72985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72985/commits/9b33b5d38c3f2f93ff03e195b090ed1b25f6d51c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72985/commits/2af2d59fd611ae6ee3ed8e7867243bdd6945f020
 X-GitHub-Login: cptrodolfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/gitea.nix | 30 ++++++++++++++++--------------
- 1 file changed, 16 insertions(+), 14 deletions(-)
+ nixos/tests/emacs-daemon.nix | 23 +++++++++++++----------
+ 1 file changed, 13 insertions(+), 10 deletions(-)
 
-diff --git a/nixos/tests/gitea.nix b/nixos/tests/gitea.nix
-index b8ab6dabc8c1..ffbc07cfbb21 100644
---- a/nixos/tests/gitea.nix
-+++ b/nixos/tests/gitea.nix
-@@ -3,7 +3,7 @@
-   pkgs ? import ../.. { inherit system config; }
- }:
+diff --git a/nixos/tests/emacs-daemon.nix b/nixos/tests/emacs-daemon.nix
+index 3594e35e343c..b89d9b1bde69 100644
+--- a/nixos/tests/emacs-daemon.nix
++++ b/nixos/tests/emacs-daemon.nix
+@@ -1,4 +1,4 @@
+-import ./make-test.nix ({ pkgs, ...} : {
++import ./make-test-python.nix ({ pkgs, ...} : {
+   name = "emacs-daemon";
+   meta = with pkgs.stdenv.lib.maintainers; {
+     maintainers = [ ];
+@@ -21,25 +21,28 @@ import ./make-test.nix ({ pkgs, ...} : {
+       environment.variables.TEST_SYSTEM_VARIABLE = "system variable";
+     };
  
--with import ../lib/testing.nix { inherit system pkgs; };
-+with import ../lib/testing-python.nix { inherit system pkgs; };
- with pkgs.lib;
+-  testScript =
+-    ''
+-      $machine->waitForUnit("multi-user.target");
++  testScript = ''
++      machine.wait_for_unit("multi-user.target")
  
- {
-@@ -18,11 +18,11 @@ with pkgs.lib;
-       };
+       # checks that the EDITOR environment variable is set
+-      $machine->succeed("test \$(basename \"\$EDITOR\") = emacseditor");
++      machine.succeed('test $(basename "$EDITOR") = emacseditor')
  
-     testScript = ''
--      startAll;
-+      start_all()
- 
--      $machine->waitForUnit('gitea.service');
--      $machine->waitForOpenPort('3000');
--      $machine->succeed("curl --fail http://localhost:3000/");
-+      machine.wait_for_unit("gitea.service")
-+      machine.wait_for_open_port(3000)
-+      machine.succeed("curl --fail http://localhost:3000/")
-     '';
-   };
- 
-@@ -37,11 +37,11 @@ with pkgs.lib;
-       };
- 
-     testScript = ''
--      startAll;
-+      start_all()
- 
--      $machine->waitForUnit('gitea.service');
--      $machine->waitForOpenPort('3000');
--      $machine->succeed("curl --fail http://localhost:3000/");
-+      machine.wait_for_unit("gitea.service")
-+      machine.wait_for_open_port(3000)
-+      machine.succeed("curl --fail http://localhost:3000/")
-     '';
-   };
- 
-@@ -56,12 +56,14 @@ with pkgs.lib;
-       };
- 
-     testScript = ''
--      startAll;
-+      start_all()
- 
--      $machine->waitForUnit('gitea.service');
--      $machine->waitForOpenPort('3000');
--      $machine->succeed("curl --fail http://localhost:3000/");
--      $machine->succeed("curl --fail http://localhost:3000/user/sign_up | grep 'Registration is disabled. Please contact your site administrator.'");
-+      machine.wait_for_unit("gitea.service")
-+      machine.wait_for_open_port(3000)
-+      machine.succeed("curl --fail http://localhost:3000/")
-+      machine.succeed(
-+          "curl --fail http://localhost:3000/user/sign_up | grep 'Registration is disabled. Please contact your site administrator.'"
+       # waits for the emacs service to be ready
+-      $machine->waitUntilSucceeds("systemctl --user status emacs.service | grep 'Active: active'");
++      machine.wait_until_succeeds(
++          "systemctl --user status emacs.service | grep 'Active: active'"
 +      )
+ 
+       # connects to the daemon
+-      $machine->succeed("emacsclient --create-frame \$EDITOR &");
++      machine.succeed("emacsclient --create-frame $EDITOR &")
+ 
+       # checks that Emacs shows the edited filename
+-      $machine->waitForText("emacseditor");
++      machine.wait_for_text("emacseditor")
+ 
+       # makes sure environment variables are accessible from Emacs
+-      $machine->succeed("emacsclient --eval '(getenv \"TEST_SYSTEM_VARIABLE\")'") =~ /system variable/ or die;
++      machine.succeed(
++          "emacsclient --eval '(getenv \"TEST_SYSTEM_VARIABLE\")' | grep -q 'system variable'"
++      )
+ 
+-      $machine->screenshot("emacsclient");
++      machine.screenshot("emacsclient")
      '';
-   };
- }
+ })
