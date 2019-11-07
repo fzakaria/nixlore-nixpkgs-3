@@ -1,37 +1,38 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/24] ftgl: Don't use libGLU_combined
-Date: Thu, 07 Nov 2019 20:38:45 +0000
-Message-ID: <72999.patch.317958d27bda@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/24] fltk: Don't use libGLU_combined
+Date: Thu, 07 Nov 2019 20:38:46 +0000
+Message-ID: <72999.patch.803f9cce9d90@nixpkgs.nixlore.dev>
 In-Reply-To: <72999@nixpkgs.nixlore.dev>
 References: <72999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72999/commits/317958d27bda023f5cab5d811910baaa931ae7a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72999/commits/803f9cce9d90d5e67b88d08409092472ad565c4b
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/ftgl/default.nix | 4 ++--
+ pkgs/development/libraries/fltk/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/ftgl/default.nix b/pkgs/development/libraries/ftgl/default.nix
-index 289a57399854..a99228efcf4d 100644
---- a/pkgs/development/libraries/ftgl/default.nix
-+++ b/pkgs/development/libraries/ftgl/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, freetype, libGLU_combined, OpenGL }:
-+{ stdenv, fetchurl, freetype, libGL, libGLU, OpenGL }:
+diff --git a/pkgs/development/libraries/fltk/default.nix b/pkgs/development/libraries/fltk/default.nix
+index a22b5eef8d2e..6f185e38d839 100644
+--- a/pkgs/development/libraries/fltk/default.nix
++++ b/pkgs/development/libraries/fltk/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, pkgconfig, xlibsWrapper, xorgproto, libXi
+-, freeglut, libGLU_combined, libjpeg, zlib, libXft, libpng
++, freeglut, libGL, libGLU, libjpeg, zlib, libXft, libpng
+ , libtiff, freetype, Cocoa, AGL, GLUT
+ }:
  
- let
-   name = "ftgl-2.1.3-rc5";
-@@ -15,7 +15,7 @@ stdenv.mkDerivation {
-     ++ (if stdenv.isDarwin then
-       [ OpenGL ]
-     else
--      [ libGLU_combined ])
-+      [ libGL libGLU ])
-     ;
+@@ -19,7 +19,7 @@ stdenv.mkDerivation {
+   patches = stdenv.lib.optionals stdenv.isDarwin [ ./nsosv.patch ];
  
-   enableParallelBuilding = true;
+   nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ libGLU_combined libjpeg zlib libpng libXft ]
++  buildInputs = [ libGLU libGL libjpeg zlib libpng libXft ]
+     ++ stdenv.lib.optional stdenv.isDarwin [ AGL Cocoa GLUT ];
+ 
+   propagatedBuildInputs = [ xorgproto ]
