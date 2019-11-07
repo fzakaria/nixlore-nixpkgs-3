@@ -1,15 +1,23 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Port remaining test-driver functions to python
-Date: Thu, 07 Nov 2019 20:23:28 +0000
-Message-ID: <72943.merged.1573158208@nixpkgs.nixlore.dev>
-In-Reply-To: <72943@nixpkgs.nixlore.dev>
-References: <72943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] signal-cli: enable dbus functionality
+Date: Thu, 07 Nov 2019 20:26:21 +0000
+Message-ID: <72829.rc343857568@nixpkgs.nixlore.dev>
+In-Reply-To: <72829.rc343770405@nixpkgs.nixlore.dev>
+References: <72829@nixpkgs.nixlore.dev> <72829.rc343770405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72943
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72829#discussion_r343857568
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e7ddf233a5c85ec2a49b8bdabf57ca0c028c9ac.
+> diff --git a/pkgs/applications/networking/instant-messengers/signal-cli/default.nix b/pkgs/applications/networking/instant-messengers/signal-cli/default.nix
+> @@ -10,16 +10,24 @@ stdenv.mkDerivation rec {
+>      sha256 = "1gvdifscyxmxn2dwlkqi684ahy5kbcj84mqda0m8l4aa8iaq1d59";
+>    };
+>  
+> -  buildInputs = [ makeWrapper ];
+> +  buildInputs = [ libmatthew_java dbus dbus_java ];
+
+Yeah I somehow forgot to commit that one. Is fixed.
