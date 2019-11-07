@@ -1,55 +1,37 @@
-From: "alexvorobiev" <alexvorobiev@users.noreply.github.com>
+From: "ashkitten" <ashkitten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: jupyterlab_server fails to install (missing json5)
-Date: Thu, 07 Nov 2019 04:20:45 +0000
-Message-ID: <72965@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dolphinEmuMaster: 5.0-10879 -> 5.0-11109
+Date: Thu, 07 Nov 2019 06:29:03 +0000
+Message-ID: <72966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72965
-X-GitHub-Login: alexvorobiev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72966
+X-GitHub-Login: ashkitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-jupyterlab_server (a dependency of jupyterlab) fails to install due to missing json5:
+###### Motivation for this change
 
-```
-...
-installing
-Executing pipInstallPhase
-/opt/revr/tmp/nix-build-python3.7-jupyterlab_server-1.0.6.drv-0/jupyterlab_server-1.0.6/dist /opt/revr/tmp/nix-build-python3.7-jupyterlab_server-1.0.6.drv-0/jupyterlab_server-1
-.0.6
-Processing ./jupyterlab_server-1.0.6-py3-none-any.whl
-ERROR: Could not find a version that satisfies the requirement json5 (from jupyterlab-server==1.0.6) (from versions: none)
-ERROR: No matching distribution found for json5 (from jupyterlab-server==1.0.6)
-builder for '/nix/store/izjzs7nna7kasqfvkjjia68x72yl6x7p-python3.7-jupyterlab_server-1.0.6.drv' failed with exit code 1
-error: build of '/nix/store/izjzs7nna7kasqfvkjjia68x72yl6x7p-python3.7-jupyterlab_server-1.0.6.drv' failed
-```
-**To Reproduce**
-```
-nix-env -iA nixpkgs.python37Packages.jupyterlab_server
-```
+progress report came out today, so should be relatively bug-free
 
-**Metadata**
-Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
-```
-copying path '/nix/store/rj7dxlrqv236l1avwlgsw2ax59fiwi4f-nix-info' from 'https://cache.nixos.org'...
-[1 copied, 0.0 MiB DL]
- - system: `"x86_64-linux"`
- - host os: `Linux 3.10.0-862.34.2.el7.x86_64, Red Hat Enterprise Linux Server, 7.5 (Maipo)`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3`
- - channels(alex): `"nixpkgs-20.03pre199995.895874d2145"`
- - nixpkgs: `/u/alex/.nix-defexpr/channels_alex/nixpkgs`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: jupyterlab_server jupyterlab
-# a list of nixos modules affected by the problem
-module:
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/72965
+GitHub: https://github.com/NixOS/nixpkgs/pull/72966
+base-commit: 85f3d86bea70fe0d76a7e3520966c58604f8e5e9
