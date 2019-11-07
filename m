@@ -1,25 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "curiousleo" <curiousleo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Boot test port fix
-Date: Thu, 07 Nov 2019 07:59:58 +0000
-Message-ID: <72947.rc343515771@nixpkgs.nixlore.dev>
-In-Reply-To: <72947.rc343382979@nixpkgs.nixlore.dev>
-References: <72947@nixpkgs.nixlore.dev> <72947.rc343382979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lorri: init at version unstable-2019-10-30
+Date: Thu, 07 Nov 2019 08:38:48 +0000
+Message-ID: <72889.rc343528540@nixpkgs.nixlore.dev>
+In-Reply-To: <72889.rc343159027@nixpkgs.nixlore.dev>
+References: <72889@nixpkgs.nixlore.dev> <72889.rc343159027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72947#discussion_r343515771
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72889#discussion_r343528540
+X-GitHub-Login: curiousleo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
-> @@ -597,7 +597,7 @@ def create_socket(path):
->  
->          def process_serial_output():
->              for line in self.process.stdout:
-> -                line = line.decode().replace("\r", "").rstrip()
-> +                line = line.decode(errors="ignore").replace("\r", "").rstrip()
+> diff --git a/nixos/modules/services/development/lorri.nix b/nixos/modules/services/development/lorri.nix
+> @@ -0,0 +1,57 @@
+> +{ config, lib, pkgs, ... }:
 
-It's probably escape sequences in general, not just color codes.
-
-We should try to `decode('unicode_escape')` instead of throwing them away - it might be useful to keep them, at least if we want to render colored text in the html output at some point…
+I'm guessing this means it should be in a separate PR too? I'll do that for now.
