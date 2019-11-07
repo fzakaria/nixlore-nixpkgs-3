@@ -1,44 +1,23 @@
-From: "Daniel Schaefer" <git@danielschaefer.me>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] twmn: Use QT's makeDerivation
-Date: Thu, 07 Nov 2019 13:21:47 +0000
-Message-ID: <72978.patch.b9c8fb0c5bf6@nixpkgs.nixlore.dev>
-In-Reply-To: <72978@nixpkgs.nixlore.dev>
-References: <72978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-esr v52: build on Hydra
+Date: Thu, 07 Nov 2019 13:31:45 +0000
+Message-ID: <72969.c551079891@nixpkgs.nixlore.dev>
+In-Reply-To: <72969@nixpkgs.nixlore.dev>
+References: <72969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72978/commits/b9c8fb0c5bf6ffb458306d3b82dc0e4bf8982a86
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72969#issuecomment-551079891
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could not find libQt5Widgets.so.5 and SIBABRTs.
----
- pkgs/applications/misc/twmn/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+>Maybe I can go forward with adding `firefox-bin-52esr` attribute, then I will no longer need source-based Firefox. :thinking: But what is this `generated` attribute about?
 
-diff --git a/pkgs/applications/misc/twmn/default.nix b/pkgs/applications/misc/twmn/default.nix
-index 2aef45748cac..cd58219721c9 100644
---- a/pkgs/applications/misc/twmn/default.nix
-+++ b/pkgs/applications/misc/twmn/default.nix
-@@ -1,6 +1,6 @@
--{ stdenv, fetchFromGitHub, qtbase, qtx11extras, qmake, pkgconfig, boost }:
-+{ lib, mkDerivation, fetchFromGitHub, qtbase, qtx11extras, qmake, pkgconfig, boost }:
- 
--stdenv.mkDerivation {
-+mkDerivation {
-   name = "twmn-git-2018-10-01";
- 
-   src = fetchFromGitHub {
-@@ -29,8 +29,8 @@ stdenv.mkDerivation {
-   meta = {
-     description = "A notification system for tiling window managers";
-     homepage = https://github.com/sboli/twmn;
--    platforms = with stdenv.lib.platforms; linux;
--    maintainers = [ stdenv.lib.maintainers.matejc ];
--    license = stdenv.lib.licenses.lgpl3;
-+    platforms = with lib.platforms; linux;
-+    maintainers = [ lib.maintainers.matejc ];
-+    license = lib.licenses.lgpl3;
-   };
- }
+Generated is probably version information provided by update generator
+
+>> Have you tried to use old build with different LOCALE_ARCHIVE value (pointing to the _old_ version of the locale archive suitable for that old glibc)?
+>
+>no, but I don't think it fails because of locales. In some iteration of debugging I found that chain of calls was `firefox` -> `ffmpeg` -> `systemd-lib` -> `glibc`. I tried then to disable `pulseaudio`, but it caused `ffmpeg` rebuild, so I gave up. Also, even when I add `config.firefox.ffmpeg = false;` it still uses ffmpeg.
+
+Hm. FFmpeg itself should be taken from the closure (and be old), it shouldn't be a problem per se? Another thing that comes from the environment is LD_LIBRARY_PATH with OpenGL drivers, maybe you also need to pin and override (in the _environment_) those?
