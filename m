@@ -1,39 +1,45 @@
-From: "manveru" <manveru@users.noreply.github.com>
+From: "Michael Fellinger" <michael.fellinger@iohk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Init pghero
-Date: Thu, 07 Nov 2019 11:46:56 +0000
-Message-ID: <72975@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gem-config: add pg_query
+Date: Thu, 07 Nov 2019 11:46:57 +0000
+Message-ID: <72975.patch.b14a5c010174@nixpkgs.nixlore.dev>
+In-Reply-To: <72975@nixpkgs.nixlore.dev>
+References: <72975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72975/commits/b14a5c0101743cb1bb62a3c36f6b274ebabc4a2d
 X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds the `pghero` package, a Ruby webservice that provides a dashboard to view postgresql info and get optimization recommendations and the like.
-
-To be merged after https://github.com/NixOS/nixpkgs/pull/72967
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @alyssais @zimbatm
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/72975
-base-commit: f2ecbaa6cfe35bc1cebed8a9f3df513cdbc47836
+ .../ruby-modules/gem-config/default.nix          | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+index 157e15e375f6..199811ba7331 100644
+--- a/pkgs/development/ruby-modules/gem-config/default.nix
++++ b/pkgs/development/ruby-modules/gem-config/default.nix
+@@ -416,6 +416,22 @@ in
+     ];
+   };
+ 
++  pg_query = attrs:
++    let
++      libpg_query = fetchurl {
++        url = "https://codeload.github.com/lfittl/libpg_query/tar.gz/10-1.0.1";
++        sha256 = "0m5jv134hgw2vcfkqlnw80fr3wmrdvgrvk1ndcx9s44bzi5nsp47";
++      };
++    in {
++
++      dontBuild = false;
++      postPatch = ''
++        substituteInPlace ext/pg_query/extconf.rb \
++          --replace "'https://codeload.github.com/lfittl/libpg_query/tar.gz/' + LIB_PG_QUERY_TAG" \
++                    "'${libpg_query}'"
++      '';
++    };
++
+   puma = attrs: {
+     buildInputs = [ openssl ];
+   };
