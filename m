@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant: add support for python_script component
-Date: Thu, 07 Nov 2019 17:38:50 +0000
-Message-ID: <70258.c551185891@nixpkgs.nixlore.dev>
-In-Reply-To: <70258@nixpkgs.nixlore.dev>
-References: <70258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.spacy_models: add Norwegian and Lithuanian models
+Date: Thu, 07 Nov 2019 21:31:00 +0000
+Message-ID: <70306.c551273799@nixpkgs.nixlore.dev>
+In-Reply-To: <70306@nixpkgs.nixlore.dev>
+References: <70306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70258#issuecomment-551185891
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70306#issuecomment-551273799
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hmm, very possible
+cc @danieldk @sdll
