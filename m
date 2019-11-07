@@ -1,51 +1,93 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] python3Packages.nvchecker: 1.4.4 -> 1.5
-Date: Thu, 07 Nov 2019 15:59:47 +0000
-Message-ID: <72985.patch.c855dceacf55@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_096/100]_ocamlPackages.checkseum:_0.0.3_=E2=86=92_0.1.1?=
+Date: Thu, 07 Nov 2019 15:59:48 +0000
+Message-ID: <72985.patch.8632698b0672@nixpkgs.nixlore.dev>
 In-Reply-To: <72985@nixpkgs.nixlore.dev>
 References: <72985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72985/commits/c855dceacf55060540b89151dc8d1aadd118406c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72985/commits/8632698b067243c2693c0d050c0a58c8227f907f
 X-GitHub-Login: cptrodolfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This fixes the “decompress” library on non-x86_64 platforms
 ---
- .../python-modules/nvchecker/default.nix           | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+ .../ocaml-modules/checkseum/default.nix       | 45 +++++++------------
+ .../ocaml-modules/decompress/default.nix      |  1 -
+ 2 files changed, 16 insertions(+), 30 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nvchecker/default.nix b/pkgs/development/python-modules/nvchecker/default.nix
-index f21624acf143..641db7008f8a 100644
---- a/pkgs/development/python-modules/nvchecker/default.nix
-+++ b/pkgs/development/python-modules/nvchecker/default.nix
-@@ -1,22 +1,20 @@
--{ stdenv, buildPythonPackage, fetchPypi, pythonOlder, pytest, setuptools, structlog, pytest-asyncio, flaky, tornado, pycurl }:
-+{ stdenv, buildPythonPackage, fetchPypi, pythonOlder, pytest, setuptools, structlog, pytest-asyncio, flaky, tornado, pycurl, pytest-httpbin }:
+diff --git a/pkgs/development/ocaml-modules/checkseum/default.nix b/pkgs/development/ocaml-modules/checkseum/default.nix
+index 18e06d260f4e..731dd476c5d7 100644
+--- a/pkgs/development/ocaml-modules/checkseum/default.nix
++++ b/pkgs/development/ocaml-modules/checkseum/default.nix
+@@ -1,41 +1,28 @@
+-{ stdenv, fetchurl, ocaml, findlib, dune, alcotest, cmdliner, fmt, optint, rresult }:
++{ lib, fetchurl, buildDunePackage
++, bigarray-compat, optint
++, cmdliner, fmt, rresult
++, alcotest
++}:
  
- buildPythonPackage rec {
-   pname = "nvchecker";
--  version = "1.4.4";
-+  version = "1.5";
+-if !stdenv.lib.versionAtLeast ocaml.version "4.03"
+-then throw "checkseum is not available for OCaml ${ocaml.version}"
+-else
++buildDunePackage rec {
++  version = "0.1.1";
++  pname = "checkseum";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "6276ed2a897a30ccd71bfd7cf9e6b7842f37f3d5a86d7a70fe46f437c62b1875";
-+    sha256 = "0973f7c3ea5ad65fb19837e8915882a9f2c2f21f5c2589005478697391fea2fd";
+-# The C implementation is not portable: x86 only
+-let hasC = stdenv.isi686 || stdenv.isx86_64; in
+-
+-stdenv.mkDerivation rec {
+-  version = "0.0.3";
+-  name = "ocaml${ocaml.version}-checkseum-${version}";
+   src = fetchurl {
+-    url = "https://github.com/mirage/checkseum/releases/download/v0.0.3/checkseum-v0.0.3.tbz";
+-    sha256 = "12j45zsvil1ynwx1x8fbddhqacc8r1zf7f6h576y3f3yvbg7l1fm";
++    url = "https://github.com/mirage/checkseum/releases/download/v${version}/checkseum-v${version}.tbz";
++    sha256 = "0aa2r1l65a5hcgciw6n8r5ij4gpgg0cf9k24isybxiaiz63k94d3";
    };
  
-   propagatedBuildInputs = [ setuptools structlog tornado pycurl ];
--  checkInputs = [ pytest pytest-asyncio flaky ];
+-  postPatch = stdenv.lib.optionalString (!hasC) ''
+-    rm -r bin src-c
+-  '';
 -
--  # requires network access
--  doCheck = false;
-+  checkInputs = [ pytest pytest-asyncio flaky pytest-httpbin ];
+-  buildInputs = [ ocaml findlib dune alcotest cmdliner fmt rresult ];
+-  propagatedBuildInputs = [ optint ];
+-
+-  buildPhase = "dune build";
+-
+-  doCheck = hasC;
+-  checkPhase = "dune runtest";
+-
+-  inherit (dune) installPhase;
++  buildInputs = [ cmdliner fmt rresult ];
++  propagatedBuildInputs = [ bigarray-compat optint ];
++  checkInputs = lib.optionals doCheck [ alcotest ];
  
-+  # disable `test_ubuntupkg` because it requires network
-   checkPhase = ''
--    py.test
-+    py.test -m "not needs_net" --ignore=tests/test_ubuntupkg.py
-   '';
+-  passthru = { inherit hasC; };
++  doCheck = true;
  
-   disabled = pythonOlder "3.5";
+   meta = {
+     homepage = "https://github.com/mirage/checkseum";
+     description = "ADLER-32 and CRC32C Cyclic Redundancy Check";
+-    license = stdenv.lib.licenses.mit;
+-    maintainers = [ stdenv.lib.maintainers.vbgl ];
+-    inherit (ocaml.meta) platforms;
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.vbgl ];
+   };
+ }
+diff --git a/pkgs/development/ocaml-modules/decompress/default.nix b/pkgs/development/ocaml-modules/decompress/default.nix
+index 828d3a98f9de..753f894e0850 100644
+--- a/pkgs/development/ocaml-modules/decompress/default.nix
++++ b/pkgs/development/ocaml-modules/decompress/default.nix
+@@ -22,6 +22,5 @@ buildDunePackage rec {
+ 		license = lib.licenses.mit;
+ 		maintainers = [ lib.maintainers.vbgl ];
+ 		homepage = "https://github.com/mirage/decompress";
+-		broken = !checkseum.hasC;
+ 	};
+ }
