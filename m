@@ -1,52 +1,31 @@
 From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] phodav: 2.2 -> 2.3
-Date: Thu, 07 Nov 2019 15:58:58 +0000
-Message-ID: <72985.patch.2632156cf592@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] pythonPackages.pykde4: fix url Became incorrect after #66585
+Date: Thu, 07 Nov 2019 15:58:59 +0000
+Message-ID: <72985.patch.f7c032ee008e@nixpkgs.nixlore.dev>
 In-Reply-To: <72985@nixpkgs.nixlore.dev>
 References: <72985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72985/commits/2632156cf592bbdce7d54b6e2de7af7e2c14035b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72985/commits/f7c032ee008ea0762b46817fb132a1cbe5db4bce
 X-GitHub-Login: cptrodolfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/phodav/default.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/pykde4/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/networking/phodav/default.nix b/pkgs/tools/networking/phodav/default.nix
-index 320e7614c7c3..0d7b30ae1526 100644
---- a/pkgs/tools/networking/phodav/default.nix
-+++ b/pkgs/tools/networking/phodav/default.nix
-@@ -1,20 +1,24 @@
- { stdenv, fetchurl
--, intltool, pkgconfig, glib, libsoup }:
-+, pkgconfig, libsoup, meson, ninja }:
- 
- let
--  version = "2.2";
-+  version = "2.3";
- in stdenv.mkDerivation rec {
-   pname = "phodav";
-   inherit version;
+diff --git a/pkgs/development/python-modules/pykde4/default.nix b/pkgs/development/python-modules/pykde4/default.nix
+index d2c66c8cd2c3..5be43a412e52 100644
+--- a/pkgs/development/python-modules/pykde4/default.nix
++++ b/pkgs/development/python-modules/pykde4/default.nix
+@@ -19,7 +19,7 @@ in stdenv.mkDerivation rec {
+   pname = "pykde4";
  
    src = fetchurl {
-     url = "http://ftp.gnome.org/pub/GNOME/sources/phodav/${version}/${pname}-${version}.tar.xz";
--    sha256 = "1hap0lncbcmivnflh0fbx7y58ry78p9wgj7z03r64ic0kvf0a0q8";
-+    sha256 = "0ndy5qva6bq7vhk06jq2d4nr5fp98xsdwypg42vjz91h9ii1xxkf";
+-    url = "mirror://kde/stable/${version}/src/${pname}-${version}-${version}.tar.xz";
++    url = "mirror://kde/stable/${version}/src/${pname}-${version}.tar.xz";
+     sha256 = "1z40gnkyjlv6ds3cmpzvv99394rhmydr6rxx7qj33m83xnsxgfbz";
    };
  
--  buildInputs = [ intltool glib libsoup ];
-+  mesonFlags = [
-+    "-Davahi=disabled"
-+    "-Dsystemd=disabled"
-+    "-Dgtk_doc=disabled"
-+  ];
- 
--  nativeBuildInputs = [ pkgconfig ];
-+  nativeBuildInputs = [ libsoup pkgconfig meson ninja ];
- 
-   meta = with stdenv.lib; {
-     description = "WebDav server implementation and library using libsoup";
