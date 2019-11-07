@@ -1,23 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Test GDM in gnome3-xorg test
-Date: Wed, 06 Nov 2019 21:01:57 +0000
-Message-ID: <66443.c550498727@nixpkgs.nixlore.dev>
-In-Reply-To: <66443@nixpkgs.nixlore.dev>
-References: <66443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] setup.sh: rewrite stripHash
+Date: Thu, 07 Nov 2019 21:27:45 +0000
+Message-ID: <66161.c551272409@nixpkgs.nixlore.dev>
+In-Reply-To: <66161@nixpkgs.nixlore.dev>
+References: <66161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66443#issuecomment-550498727
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66161#issuecomment-551272409
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I could add something like
-```
-setXSession = session: "${gdbus} call --system -d org.freedesktop.Accounts -o /org/freedesktop/Accounts/User1000 -m org.freedesktop.Accounts.User.SetXSession ${session}";
-
-services.xserver.displayManager.job.preStart = setXSession "gnome-flashback-${wmName}";
-```
-
-for the flashback tests and probably rewrite the `gnome3-xorg` one. But I'm not sure if it's worth it just yet if there's development happening on the python testing driver.
-(this would be some functionality I'd want within it...)
+I've read through this and I still don't get what real problem does this solve?
