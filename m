@@ -1,39 +1,36 @@
-From: "Sascha Grunert" <sgrunert@suse.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] podman: v1.6.2 -> v1.6.3
-Date: Thu, 07 Nov 2019 15:59:51 +0000
-Message-ID: <72985.patch.b5d42984bb45@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] avocode: 3.9.3 -> 3.9.6
+Date: Thu, 07 Nov 2019 15:59:52 +0000
+Message-ID: <72985.patch.d15b9b15619f@nixpkgs.nixlore.dev>
 In-Reply-To: <72985@nixpkgs.nixlore.dev>
 References: <72985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72985/commits/b5d42984bb450cc8fa68b76dc09d2b16cb59c1bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72985/commits/d15b9b15619fb1d753319321bc44d71802cfdece
 X-GitHub-Login: cptrodolfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sascha Grunert <sgrunert@suse.com>
 ---
- pkgs/applications/virtualization/podman/default.nix | 4 ++--
+ pkgs/applications/graphics/avocode/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/podman/default.nix b/pkgs/applications/virtualization/podman/default.nix
-index fa48c8b5e5ed..9d94ced0bf21 100644
---- a/pkgs/applications/virtualization/podman/default.nix
-+++ b/pkgs/applications/virtualization/podman/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/applications/graphics/avocode/default.nix b/pkgs/applications/graphics/avocode/default.nix
+index 20cbd6fc5cf8..1497fe199914 100644
+--- a/pkgs/applications/graphics/avocode/default.nix
++++ b/pkgs/applications/graphics/avocode/default.nix
+@@ -5,11 +5,11 @@
  
- buildGoPackage rec {
-   pname = "podman";
--  version = "1.6.2";
-+  version = "1.6.3";
+ stdenv.mkDerivation rec {
+   pname = "avocode";
+-  version = "3.9.3";
++  version = "3.9.6";
  
-   src = fetchFromGitHub {
-     owner  = "containers";
-     repo   = "libpod";
-     rev    = "v${version}";
--    sha256 = "0cwyrzjjgxclnzc1yx6vm2bvq73mldwxfwalkprzlg8vpqbxji8y";
-+    sha256 = "0y87pylpff2xl796n5s2vrm90pspzqfw8h4a5gndn1mx18s09s69";
+   src = fetchurl {
+     url = "https://media.avocode.com/download/avocode-app/${version}/avocode-${version}-linux.zip";
+-    sha256 = "1ki2fpn70p1rzf52q8511a90n7y7dqi86fs2a48qhass1abxlpqx";
++    sha256 = "0jnl461dg2s5panrw12707bv34g6wxc1pxc90awnja13yq0z6bfc";
    };
  
-   goPackagePath = "github.com/containers/libpod";
+   libPath = stdenv.lib.makeLibraryPath (with xorg; [
