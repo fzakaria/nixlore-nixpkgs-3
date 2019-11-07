@@ -1,16 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsass: 3.6.1 -> 3.6.3
-Date: Thu, 07 Nov 2019 08:48:41 +0000
-Message-ID: <72934.c550982407@nixpkgs.nixlore.dev>
-In-Reply-To: <72934@nixpkgs.nixlore.dev>
-References: <72934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix package metadata like version and homepage
+Date: Thu, 07 Nov 2019 08:51:26 +0000
+Message-ID: <72922.r313184323@nixpkgs.nixlore.dev>
+In-Reply-To: <72922@nixpkgs.nixlore.dev>
+References: <72922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72934#issuecomment-550982407
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72922#pullrequestreview-313184323
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-3.6.2 got reverted though I think that issue got resolved.
-https://github.com/sass/libsass/issues/3006
+Approved.
+
+I'm reviewing my part (vapoursynth). Thanks, I didn't know the "R" wasn't part of the version.
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
