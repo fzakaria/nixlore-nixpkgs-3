@@ -1,16 +1,15 @@
-From: "kolaente" <kolaente@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] jetbrains.* 2019.2.3 -> 2019.2.4 (mostly)
-Date: Thu, 07 Nov 2019 21:53:33 +0000
-Message-ID: <72740.c551283042@nixpkgs.nixlore.dev>
-In-Reply-To: <72740@nixpkgs.nixlore.dev>
-References: <72740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.geary: add patch for longer client test timeout
+Date: Thu, 07 Nov 2019 21:57:31 +0000
+Message-ID: <72998.c551284583@nixpkgs.nixlore.dev>
+In-Reply-To: <72998@nixpkgs.nixlore.dev>
+References: <72998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72740#issuecomment-551283042
-X-GitHub-Login: kolaente
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72998#issuecomment-551284583
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like we need to wait a bit 
-https://twitter.com/GoLandIDE/status/1192558666760826880?s=19
+Aargh, I would expect Debian to be better. At least add mention a patch source.
