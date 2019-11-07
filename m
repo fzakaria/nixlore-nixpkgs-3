@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flexibee: 2019.3.0.3 -> 2019.3.0.7 and adding the server binary
-Date: Thu, 07 Nov 2019 18:44:36 +0000
-Message-ID: <72428.merged.1573152276@nixpkgs.nixlore.dev>
-In-Reply-To: <72428@nixpkgs.nixlore.dev>
-References: <72428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vivaldi: fix patched paths
+Date: Thu, 07 Nov 2019 18:53:05 +0000
+Message-ID: <72207.c551214160@nixpkgs.nixlore.dev>
+In-Reply-To: <72207@nixpkgs.nixlore.dev>
+References: <72207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72428
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72207#issuecomment-551214160
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9dbfad74550169a9e48a48c70d3fe27f2a66699.
+Applied patch and rebased onto master.
