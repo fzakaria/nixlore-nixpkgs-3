@@ -1,20 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-esr v52: build on Hydra
-Date: Thu, 07 Nov 2019 15:29:15 +0000
-Message-ID: <72969.c551128425@nixpkgs.nixlore.dev>
-In-Reply-To: <72969@nixpkgs.nixlore.dev>
-References: <72969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] ntopng: 2.0 -> 3.8
+Date: Thu, 07 Nov 2019 15:44:10 +0000
+Message-ID: <72862.rc343721864@nixpkgs.nixlore.dev>
+In-Reply-To: <72862.rc342995950@nixpkgs.nixlore.dev>
+References: <72862@nixpkgs.nixlore.dev> <72862.rc342995950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72969#issuecomment-551128425
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72862#discussion_r343721864
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->/nix/store/vgfiav03nk4z7mnnzfqkgszhgabsbv3i-glib-networking-2.62.0/lib/gio/modules/libgiognutls.so: undefined symbol: g_task_set_name
->Failed to load module: /nix/store/vgfiav03nk4z7mnnzfqkgszhgabsbv3i-glib-networking-2.62.0/lib/gio/modules/libgiognutls.so
+> diff --git a/pkgs/tools/networking/ntopng/default.nix b/pkgs/tools/networking/ntopng/default.nix
+> @@ -1,41 +1,44 @@
+> [...]
+>  # ntopng includes LuaJIT, mongoose, rrdtool and zeromq in its third-party/
+>  # directory, but we use luajit, zeromq, and rrdtool from nixpkgs
+>  
+> -stdenv.mkDerivation rec {
+> -  name = "ntopng-2.0";
+> +let
+> +  ndpi = fetchurl {
+> +    url = "https://github.com/ntop/nDPI/archive/2.6.tar.gz";
 
-Hmm, I would just run it in an empty/almost empty environment — it gets the plugin path somewhere, do we want to play whack-a-mole?
-
-Note that the currently-not-segfaulting version might start to segfault as your environment gets a reference to some newer version of _something_
+After some back-and-forth, I managed to change it to use `fetchFromGitHub` instead.
