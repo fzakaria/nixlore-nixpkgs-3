@@ -1,15 +1,34 @@
-From: "oneingan" <oneingan@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome2.gnome_vfs: openssl-1.1 patch
-Date: Thu, 07 Nov 2019 16:33:43 +0000
-Message-ID: <72986.c551158453@nixpkgs.nixlore.dev>
-In-Reply-To: <72986@nixpkgs.nixlore.dev>
-References: <72986@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/dnschain: use forwardZonesRecurse in pdns-recursor
+Date: Thu, 07 Nov 2019 16:38:21 +0000
+Message-ID: <72987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72986#issuecomment-551158453
-X-GitHub-Login: oneingan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72987
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry about not nix-review. The list of deps is too big for my laptop. Tested openjdk11 and working well.
+###### Motivation for this change
+The resolution of .bit domains is currently broken due to a change in pdns-recursor 4.2.0.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test (pdns-recursor.nix)
+- [x] Tested on my server
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72987
+base-commit: 2c09cfc097daef5b85d21fe906441b5702bb2101
