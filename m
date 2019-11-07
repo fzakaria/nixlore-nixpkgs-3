@@ -1,39 +1,66 @@
 From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add filalex77
-Date: Thu, 07 Nov 2019 10:41:29 +0000
-Message-ID: <72971.patch.8e53c1687212@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ruplacer: init at 0.4.1
+Date: Thu, 07 Nov 2019 10:41:30 +0000
+Message-ID: <72971.patch.8bb77379459c@nixpkgs.nixlore.dev>
 In-Reply-To: <72971@nixpkgs.nixlore.dev>
 References: <72971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72971/commits/8e53c1687212a4322d0c9767a72c8b3174afd60e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72971/commits/8bb77379459c20d2d367bb7b3907fffa15ffc525
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/tools/text/ruplacer/default.nix | 25 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  4 ++++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/tools/text/ruplacer/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 2db4184e160a..37ac2af066a1 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2245,6 +2245,16 @@
-     githubId = 8182846;
-     name = "Francesco Gazzetta";
-   };
-+  filalex77 = {
-+    email = "brightone@protonmail.com";
-+    github = "filalex77";
-+    githubId = 12615679;
-+    name = "Oleksii Filonenko";
-+    keys = [{
-+      longkeyid = "rsa3072/0xA1BC8428323ECFE8";
-+      fingerprint = "F549 3B7F 9372 5578 FDD3  D0B8 A1BC 8428 323E CFE8";
-+    }];
+diff --git a/pkgs/tools/text/ruplacer/default.nix b/pkgs/tools/text/ruplacer/default.nix
+new file mode 100644
+index 000000000000..7fdde0b3a694
+--- /dev/null
++++ b/pkgs/tools/text/ruplacer/default.nix
+@@ -0,0 +1,25 @@
++{ stdenv, fetchFromGitHub, rustPlatform, Security }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "ruplacer";
++  version = "0.4.1";
++
++  src = fetchFromGitHub {
++    owner = "TankerHQ";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0yj753d9wsnp4s5a71ph241jym5rfz3161a1v3qxfc4w23v86j1q";
 +  };
-   FireyFly = {
-     email = "nix@firefly.nu";
-     github = "FireyFly";
++
++  cargoSha256 = "1lzw4x40j25khf68x5srj8i05c11ls5y7km206vxn19vsy9ah4k9";
++
++  buildInputs = (stdenv.lib.optional stdenv.isDarwin Security);
++
++  meta = with stdenv.lib; {
++    description = "Find and replace text in source files";
++    homepage = "https://github.com/TankerHQ/ruplacer";
++    license = [ licenses.bsd3 ];
++    maintainers = with maintainers; [ filalex77 ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5476aea81a19..7755ab00cde8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6057,6 +6057,10 @@ in
+ 
+   runzip = callPackage ../tools/archivers/runzip { };
+ 
++  ruplacer = callPackage ../tools/text/ruplacer {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
++
+   rw = callPackage ../tools/misc/rw { };
+ 
+   rxp = callPackage ../tools/text/xml/rxp { };
