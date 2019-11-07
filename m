@@ -1,15 +1,15 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "alexvorobiev" <alexvorobiev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.jsonrpclib-pelix: Remove moredread as maintainer
-Date: Thu, 07 Nov 2019 17:46:13 +0000
-Message-ID: <72852.c551188671@nixpkgs.nixlore.dev>
-In-Reply-To: <72852@nixpkgs.nixlore.dev>
-References: <72852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add the missing pyjson5 module
+Date: Thu, 07 Nov 2019 17:53:10 +0000
+Message-ID: <72974.c551191318@nixpkgs.nixlore.dev>
+In-Reply-To: <72974@nixpkgs.nixlore.dev>
+References: <72974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72852#issuecomment-551188671
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72974#issuecomment-551191318
+X-GitHub-Login: alexvorobiev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:/ OK in that case please remove me after all please. :)
+Thanks for the fix! Should the derivation for jupyterlab_server be updated as well to add the dependency on pyjson5?
