@@ -1,25 +1,17 @@
-From: "cptrodolfox" <cptrodolfox@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hapistrano: fix broken package
-Date: Thu, 07 Nov 2019 21:33:11 +0000
-Message-ID: <72988.rc343885815@nixpkgs.nixlore.dev>
-In-Reply-To: <72988.rc343864187@nixpkgs.nixlore.dev>
-References: <72988@nixpkgs.nixlore.dev> <72988.rc343864187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] mesa: 19.2.1 -> 19.2.3 (and associated fixes)
+Date: Thu, 07 Nov 2019 21:35:49 +0000
+Message-ID: <72999.c551275895@nixpkgs.nixlore.dev>
+In-Reply-To: <72999@nixpkgs.nixlore.dev>
+References: <72999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72988#discussion_r343885815
-X-GitHub-Login: cptrodolfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72999#issuecomment-551275895
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-> @@ -500,8 +500,8 @@ self: super: builtins.intersectAttrs super {
->    # requires autotools to build
->    secp256k1 = addBuildTools super.secp256k1 [ pkgs.buildPackages.autoconf pkgs.buildPackages.automake pkgs.buildPackages.libtool ];
->  
-> -  # tests require git
-> -  hapistrano = addBuildTool super.hapistrano pkgs.buildPackages.git;
-> +  # tests require git and zsh
-> +  hapistrano = addBuildTool super.hapistrano [ pkgs.buildPackages.git pkgs.buildPackages.zsh ];
+> It actually fails on master 
 
-Thanks, I will keep it in mind for the future.
+I should have made it more clear :) What I mean by "still failing" is that it's failing since before the PR.
