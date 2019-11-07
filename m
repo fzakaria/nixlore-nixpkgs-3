@@ -1,38 +1,33 @@
 From: "Chuck" <chuck@intelligence.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] Per reviewer request, cast the other side.
-Date: Thu, 07 Nov 2019 15:58:25 +0000
-Message-ID: <72985.patch.88183eb484e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] Use std::get_if
+Date: Thu, 07 Nov 2019 15:58:26 +0000
+Message-ID: <72985.patch.c457766a1f30@nixpkgs.nixlore.dev>
 In-Reply-To: <72985@nixpkgs.nixlore.dev>
 References: <72985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72985/commits/88183eb484e14eb12aecd2788f6178fe95ec6256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72985/commits/c457766a1f3034eb0ae5e30d7524c05cf4925dea
 X-GitHub-Login: cptrodolfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think this matters.  As long as one or the other of these is
-a std::string, I get an operator== that looks at content rather than
-pointer equality.  I picked casting the constant over casting the dynamic
-thing in hopes that the compiler would have a better chance at optimizing
-away any runtime cost.
-
-Deferring to reviewer.
 ---
- nixos/modules/installer/tools/nixos-option/nixos-option.cc | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/installer/tools/nixos-option/nixos-option.cc | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/installer/tools/nixos-option/nixos-option.cc b/nixos/modules/installer/tools/nixos-option/nixos-option.cc
-index fc9315423dd0..536d67c2d09a 100644
+index 536d67c2d09a..b81342715c29 100644
 --- a/nixos/modules/installer/tools/nixos-option/nixos-option.cc
 +++ b/nixos/modules/installer/tools/nixos-option/nixos-option.cc
-@@ -140,7 +140,7 @@ bool isOption(Context * ctx, const Value & v)
-         if (evaluated_type.type != tString) {
-             return false;
+@@ -340,8 +340,8 @@ void printMultiLineString(Out & out, const Value & v)
+ void printValue(Context * ctx, Out & out, std::variant<Value, std::exception_ptr> maybe_value, const std::string & path)
+ {
+     try {
+-        if (std::holds_alternative<std::exception_ptr>(maybe_value)) {
+-            std::rethrow_exception(std::get<std::exception_ptr>(maybe_value));
++        if (auto ex = std::get_if<std::exception_ptr>(&maybe_value)) {
++            std::rethrow_exception(*ex);
          }
--        return evaluated_type.string.s == static_cast<std::string>("option");
-+        return static_cast<std::string>(evaluated_type.string.s) == "option";
-     } catch (Error &) {
-         return false;
-     }
+         Value v = evaluateValue(ctx, &std::get<Value>(maybe_value));
+         if (ctx->state->isDerivation(v)) {
