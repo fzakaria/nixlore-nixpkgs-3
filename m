@@ -1,31 +1,31 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/13] libgdata: correct test attr
-Date: Thu, 07 Nov 2019 13:47:38 +0000
-Message-ID: <72979.patch.630cb4151e73@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/13] fwupd: correct test attr
+Date: Thu, 07 Nov 2019 13:47:39 +0000
+Message-ID: <72979.patch.25454dbad8eb@nixpkgs.nixlore.dev>
 In-Reply-To: <72979@nixpkgs.nixlore.dev>
 References: <72979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72979/commits/630cb4151e7343f2fd72eaede9f065d5a921b38a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72979/commits/25454dbad8eb29b4a60fcee792f5a85fea61fda7
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libgdata/default.nix | 2 +-
+ pkgs/os-specific/linux/firmware/fwupd/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libgdata/default.nix b/pkgs/development/libraries/libgdata/default.nix
-index c7ff6d10da39..6830d47df74b 100644
---- a/pkgs/development/libraries/libgdata/default.nix
-+++ b/pkgs/development/libraries/libgdata/default.nix
-@@ -74,7 +74,7 @@ stdenv.mkDerivation rec {
-     };
+diff --git a/pkgs/os-specific/linux/firmware/fwupd/default.nix b/pkgs/os-specific/linux/firmware/fwupd/default.nix
+index 75144799d014..785693272191 100644
+--- a/pkgs/os-specific/linux/firmware/fwupd/default.nix
++++ b/pkgs/os-specific/linux/firmware/fwupd/default.nix
+@@ -262,7 +262,7 @@ stdenv.mkDerivation rec {
+     ];
  
      tests = {
--      installedTests = nixosTests.libgdata;
-+      installedTests = nixosTests.installed-tests.libgdata;
+-      installedTests = nixosTests.fwupd;
++      installedTests = nixosTests.installed-tests.fwupd;
      };
    };
  
