@@ -1,29 +1,40 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Prevent `mkIf`'s from being `//`'d, and co.
-Date: Thu, 07 Nov 2019 00:45:15 +0000
-Message-ID: <72949.rc343402147@nixpkgs.nixlore.dev>
-In-Reply-To: <72949.patch.7a71057cd6d1@nixpkgs.nixlore.dev>
-References: <72949@nixpkgs.nixlore.dev> <72949.patch.7a71057cd6d1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.09] nixos/networkmanager: fix merging options
+Date: Thu, 07 Nov 2019 00:53:11 +0000
+Message-ID: <72951.r312970676@nixpkgs.nixlore.dev>
+In-Reply-To: <72951@nixpkgs.nixlore.dev>
+References: <72951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72949#discussion_r343402147
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72951#pullrequestreview-312970676
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -141,7 +144,11 @@ rec {
-> [...]
->        };
->  
-> -  applyIfFunction = key: f: args@{ config, options, lib, ... }: if isFunction f then
-> +
-> +  applyIfFunction = key: f: args@{ config, options, lib, ... }:
-> +    # We only want to apply module arguments if we're actually dealing with a
-> +    # module function, an opaque wrapper isn't one
-> +    if isFunction f && ! isOpaqueWrapper f then
+Approved.
 
-This right here is a bit hacky. It's needed because the module system assumes that if you have a function as a module, it must be a NixOS module function. This worked fine with `imports = [ (mkMerge [ ... ]) ];` previously, because `mkMerge` didn't return a function but an attrset. But with this change it does. So we need to prevent it trying to call the opaque wrapper function (which is really just an implementation detail) with NixOS arguments.
+I've tested building the configuration from the gnome3 test doing
+```
+systemctl status dhcpcd.service
+```
 
-I'll argue that the module system allowing both attribute sets and functions as modules on a guessing basis is hacky already, so this is just a counter-hack!
+Before this change the output I got was:
+```
+Nov 07 00:51:12 nixos dhcpcd[559]: Failed to reload-or-try-restart chronyd.service: Unit chronyd.service not found.
+Nov 07 00:51:12 nixos dhcpcd[559]: forked to background, child pid 848
+Nov 07 00:51:12 nixos systemd[1]: Started DHCP Client.
+Nov 07 00:51:12 nixos dhcpcd[848]: eth0: Router Advertisement from fe80::2
+Nov 07 00:51:12 nixos dhcpcd[848]: eth0: adding address fec0::1bde:24f5:4889:63d3/64
+Nov 07 00:51:12 nixos dhcpcd[848]: eth0: adding route to fec0::/64
+Nov 07 00:51:12 nixos dhcpcd[848]: eth0: adding default route via fe80::2
+Nov 07 00:51:12 nixos dhcpcd[848]: eth0: pid 0 deleted address fec0::1bde:24f5:4889:63d3/64
+Nov 07 00:51:12 nixos dhcpcd[848]: eth0: deleting default route via fe80::2
+Nov 07 00:51:12 nixos dhcpcd[848]: eth0: adding default route via fe80::2
+```
+
+And the unit was active.
+
+With this change it does not exist :+1:
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
