@@ -1,73 +1,30 @@
-From: "Daniel Schaefer" <git@danielschaefer.me>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rpm: 4.14.2.1 -> 4.15.1
-Date: Thu, 07 Nov 2019 00:01:51 +0000
-Message-ID: <72956.patch.f56b70378ebc@nixpkgs.nixlore.dev>
-In-Reply-To: <72956@nixpkgs.nixlore.dev>
-References: <72956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix missing pypi package for tables
+Date: Thu, 07 Nov 2019 00:10:27 +0000
+Message-ID: <72930.r312899285@nixpkgs.nixlore.dev>
+In-Reply-To: <72930@nixpkgs.nixlore.dev>
+References: <72930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72956/commits/f56b70378ebcbf551e52598e7c77ad8b8e744161
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72930#pullrequestreview-312899285
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's only compatible with Python3 now.
----
- pkgs/tools/package-management/rpm/default.nix | 8 ++++----
- pkgs/top-level/all-packages.nix               | 4 +++-
- pkgs/top-level/python-packages.nix            | 2 +-
- 3 files changed, 8 insertions(+), 6 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/package-management/rpm/default.nix b/pkgs/tools/package-management/rpm/default.nix
-index fdcf9832e667..fee282de52fc 100644
---- a/pkgs/tools/package-management/rpm/default.nix
-+++ b/pkgs/tools/package-management/rpm/default.nix
-@@ -1,15 +1,15 @@
--{ stdenv
-+{ stdenv, lib
- , pkgconfig, autoreconfHook
- , fetchurl, cpio, zlib, bzip2, file, elfutils, libbfd, libarchive, nspr, nss, popt, db, xz, python, lua
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "rpm";
--  version = "4.14.2.1";
-+  version = "4.15.1";
- 
-   src = fetchurl {
--    url = "http://ftp.rpm.org/releases/rpm-4.14.x/rpm-${version}.tar.bz2";
--    sha256 = "1nmck2fq9h85fgs3zhh6w1avlw5y16cbz5khd459ry3jfd5w4f8i";
-+    url = "http://ftp.rpm.org/releases/rpm-${lib.versions.majorMinor version}.x/rpm-${version}.tar.bz2";
-+    sha256 = "0c6jwail90fhha3bpx70w4a2i8ycxwvnx6zwxm121l8wc3wlbvyx";
-   };
- 
-   outputs = [ "out" "dev" "man" ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6d3741cae398..c228ff5050f5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6389,7 +6389,9 @@ in
- 
-   rpiboot-unstable = callPackage ../development/misc/rpiboot/unstable.nix { };
- 
--  rpm = callPackage ../tools/package-management/rpm { };
-+  rpm = callPackage ../tools/package-management/rpm {
-+    python = python3;
-+  };
- 
-   rpm-ostree = callPackage ../tools/misc/rpm-ostree {
-     gperf = gperf_3_0;
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8a376a5abcbb..91bbf8e94693 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5693,7 +5693,7 @@ in {
- 
-   rply = callPackage ../development/python-modules/rply {};
- 
--  rpm = toPythonModule (pkgs.rpm.override{inherit python;});
-+  rpm = disabledIf (!isPy3k) (toPythonModule (pkgs.rpm.override{ inherit python; }));
- 
-   rpmfluff = callPackage ../development/python-modules/rpmfluff {};
- 
+nix-review (x86_64-linux, NixOS with sandboxing)
+```
+1 package are marked as broken and were skipped:
+python37Packages.imgaug
+
+23 package failed to build:
+python37Packages.atomman python37Packages.blaze python37Packages.dask-ml python37Packages.dftfit python37Packages.google_cloud_bigquery python37Packages.hvplot python37Packages.ibis-framework python37Packages.imbalanced-learn python37Packages.intake python37Packages.lammps-cython python37Packages.mesa python37Packages.nipype python37Packages.odo python37Packages.optuna python37Packages.pymatgen python37Packages.pymatgen-lammps python37Packages.rl-coach python37Packages.slicedimage python37Packages.starfish python37Packages.streamz python37Packages.sumo python37Packages.sunpy python37Packages.vega
+
+56 package were build:
+csvs-to-sqlite paperwork python37Packages.Quandl python37Packages.acoustics python37Packages.altair python37Packages.aplpy python37Packages.awkward python37Packages.bkcharts python37Packages.caffe python37Packages.cnvkit python37Packages.cufflinks python37Packages.dask python37Packages.dask-glm python37Packages.dask-image python37Packages.dask-jobqueue python37Packages.dask-mpi python37Packages.dask-xgboost python37Packages.datashader python37Packages.distributed python37Packages.drms python37Packages.fastparquet python37Packages.geopandas python37Packages.glymur python37Packages.google_cloud_monitoring python37Packages.histbook python37Packages.holoviews python37Packages.image-match python37Packages.osmnx python37Packages.pandas python37Packages.partd python37Packages.phik python37Packages.pims python37Packages.pvlib python37Packages.pyarrow python37Packages.pybids python37Packages.pyfftw python37Packages.pymc3 python37Packages.pytrends python37Packages.scikit-bio python37Packages.scikitimage python37Packages.seaborn python37Packages.statsmodels python37Packages.stumpy python37Packages.tables python37Packages.tablib python37Packages.trackpy python37Packages.uproot python37Packages.uproot-methods python37Packages.vega_datasets python37Packages.vidstab python37Packages.wrf-python python37Packages.xarray python37Packages.xgboost python38Packages.tables streamlit visidata
+```
+None of the failures appear to be due to this bump.
+
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
