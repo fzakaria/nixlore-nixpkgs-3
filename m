@@ -1,48 +1,42 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/13] flatpak-builder: add test to passthru
-Date: Thu, 07 Nov 2019 13:47:44 +0000
-Message-ID: <72979.patch.40910462a8a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] colord: add test to passthru
+Date: Thu, 07 Nov 2019 13:47:45 +0000
+Message-ID: <72979.patch.247422c1873c@nixpkgs.nixlore.dev>
 In-Reply-To: <72979@nixpkgs.nixlore.dev>
 References: <72979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72979/commits/40910462a8a170808d1ca9515c92f0fc0b794278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72979/commits/247422c1873c616ee16b4931c38e2d11eb5ae2fd
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/flatpak-builder/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ pkgs/tools/misc/colord/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/tools/flatpak-builder/default.nix b/pkgs/development/tools/flatpak-builder/default.nix
-index f7d344506d57..1bb5c23645d6 100644
---- a/pkgs/development/tools/flatpak-builder/default.nix
-+++ b/pkgs/development/tools/flatpak-builder/default.nix
-@@ -1,6 +1,7 @@
+diff --git a/pkgs/tools/misc/colord/default.nix b/pkgs/tools/misc/colord/default.nix
+index 91fb208f5c05..54379ec08f07 100644
+--- a/pkgs/tools/misc/colord/default.nix
++++ b/pkgs/tools/misc/colord/default.nix
+@@ -1,5 +1,6 @@
  { stdenv
  , fetchurl
- , substituteAll
 +, nixosTests
+ , bash-completion
+ , glib
+ , polkit
+@@ -97,6 +98,12 @@ stdenv.mkDerivation rec {
+   PKG_CONFIG_BASH_COMPLETION_COMPLETIONSDIR= "${placeholder "out"}/share/bash-completion/completions";
+   PKG_CONFIG_UDEV_UDEVDIR = "${placeholder "out"}/lib/udev";
  
- , autoreconfHook
- , docbook_xml_dtd_412
-@@ -131,7 +132,16 @@ in stdenv.mkDerivation rec {
-   '';
- 
-   passthru = {
--    installedTestsDependencies = [ gnupg ostree python2 gnumake ];
-+    installedTestsDependencies = [
-+      gnupg
-+      ostree
-+      python2
-+      gnumake
-+    ];
-+
++  passthru = {
 +    tests = {
-+      installedTests = nixosTests.installed-tests.flatpak-builder;
++      installedTests = nixosTests.installed-tests.colord;
 +    };
-   };
- 
++  };
++
    meta = with stdenv.lib; {
+     description = "System service to manage, install and generate color profiles to accurately color manage input and output devices";
+     homepage = https://www.freedesktop.org/software/colord/;
