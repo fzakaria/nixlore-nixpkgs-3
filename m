@@ -1,47 +1,19 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/samba: port test to python
-Date: Fri, 08 Nov 2019 22:33:21 +0000
-Message-ID: <73080.patch.ece9c41343fe@nixpkgs.nixlore.dev>
-In-Reply-To: <73080@nixpkgs.nixlore.dev>
-References: <73080@nixpkgs.nixlore.dev>
+Subject: Re: sublime3: open new link does not work
+Date: Fri, 08 Nov 2019 22:37:36 +0000
+Message-ID: <73077.c552017703@nixpkgs.nixlore.dev>
+In-Reply-To: <73077@nixpkgs.nixlore.dev>
+References: <73077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73080/commits/ece9c41343feb9493e06c7162a15d94e92e6a9d3
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73077#issuecomment-552017703
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/samba.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+I never encountered this problem in GNOME. Strace also prints that it uses `xdg-open`. I tried changing the default web browser to Epiphany but it launched there correctly as well.
 
-diff --git a/nixos/tests/samba.nix b/nixos/tests/samba.nix
-index 2802e00a5b1a..142269752b34 100644
---- a/nixos/tests/samba.nix
-+++ b/nixos/tests/samba.nix
-@@ -1,4 +1,4 @@
--import ./make-test.nix ({ pkgs, ... }:
-+import ./make-test-python.nix ({ pkgs, ... }:
- 
- {
-   name = "samba";
-@@ -36,12 +36,12 @@ import ./make-test.nix ({ pkgs, ... }:
- 
-   testScript =
-     ''
--      $server->start;
--      $server->waitForUnit("samba.target");
--      $server->succeed("mkdir -p /public; echo bar > /public/foo");
-+      server.start()
-+      server.wait_for_unit("samba.target")
-+      server.succeed("mkdir -p /public; echo bar > /public/foo")
- 
--      $client->start;
--      $client->waitForUnit("remote-fs.target");
--      $client->succeed("[[ \$(cat /public/foo) = bar ]]");
-+      client.start()
-+      client.wait_for_unit("remote-fs.target")
-+      client.succeed("[[ $(cat /public/foo) = bar ]]")
-     '';
- })
+The `LD_PRELOAD` is suspicious. It appears that xdg-open [just](https://gitlab.freedesktop.org/xdg/xdg-utils/blob/0547886c0a7ae79145998495a6e3af6a1450d0c7/scripts/xdg-open.in#L131) calls kde-open on KDE, no idea how that works internally. But libredirect caused some issues in the past so maybe it is somehow interacting.
+
+Could you obtain output of running `env LD_PRELOAD=… strace -f xdg-open "https://nixos.org"`?
