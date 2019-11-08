@@ -1,49 +1,30 @@
-From: "Arian van Putten" <arian.vanputten@gmail.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wire-desktop: Add arianvp to maintainer list
-Date: Fri, 08 Nov 2019 08:47:22 +0000
-Message-ID: <73028.patch.1d51430cdc3c@nixpkgs.nixlore.dev>
-In-Reply-To: <73028@nixpkgs.nixlore.dev>
-References: <73028@nixpkgs.nixlore.dev>
+Subject: Re: Aarch hydra packages are backed up
+Date: Fri, 08 Nov 2019 09:00:32 +0000
+Message-ID: <73022.c551444506@nixpkgs.nixlore.dev>
+In-Reply-To: <73022@nixpkgs.nixlore.dev>
+References: <73022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73028/commits/1d51430cdc3c1a6d2f32d3faa12bf03e7c9aad02
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73022#issuecomment-551444506
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix                             | 6 ++++++
- .../networking/instant-messengers/wire-desktop/default.nix  | 2 +-
- 2 files changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 44260ac1f25a..9b350a8cd0a9 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -569,6 +569,12 @@
-     githubId = 718812;
-     name = "Antoine R. Dumont";
-   };
-+  arianvp = {
-+    email = "arian.vanputten@gmail.com";
-+    github = "arianvp";
-+    githubId = 628387;
-+    name = "Arian van Putten";
-+  };
-   aristid = {
-     email = "aristidb@gmail.com";
-     github = "aristidb";
-diff --git a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-index 13ac4ceb138d..f395c2a80550 100644
---- a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-@@ -43,7 +43,7 @@ let
-     homepage = https://wire.com/;
-     downloadPage = https://wire.com/download/;
-     license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ toonn worldofpeace ];
-+    maintainers = with maintainers; [ arianvp toonn worldofpeace ];
-     platforms = [ "x86_64-darwin" "x86_64-linux" ];
-   };
- 
+https://status.nixos.org/grafana/d/MJw9PcAiz/hydra-jobs?orgId=1&from=1573030762914&to=1573203562915&refresh=30s&var-machine=All&panelId=15&fullscreen
+
+sent from the sky
+
+On Fri, Nov 8, 2019, at 8:38 AM, Jon wrote:
+> There's several thousand aarch64 hydra jobs that aren't being processed :(
+
+> see:
+> https://hydra.nixos.org/jobset/nixpkgs/trunk
+
+> cc @grahamc <https://github.com/grahamc> @FRidh <https://github.com/FRidh>
+
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub <https://github.com/NixOS/nixpkgs/issues/73022?email_source=notifications&email_token=AAASXLGTQFNXDZ4DEBF7PT3QSUJQHA5CNFSM4JKTWHS2YY3PNVWWK3TUL52HS4DFUVEXG43VMWVGG33NNVSW45C7NFSM4HX4OGQA>, or unsubscribe <https://github.com/notifications/unsubscribe-auth/AAASXLF7MUIJA5N4KIK6IT3QSUJQHANCNFSM4JKTWHSQ>.
