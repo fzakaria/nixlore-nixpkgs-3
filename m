@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/redis: fix merging
-Date: Fri, 08 Nov 2019 16:49:05 +0000
-Message-ID: <73049.c551903616@nixpkgs.nixlore.dev>
-In-Reply-To: <73049@nixpkgs.nixlore.dev>
-References: <73049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] framac: 19.0 -> 19.1
+Date: Fri, 08 Nov 2019 17:02:10 +0000
+Message-ID: <73015.r314334958@nixpkgs.nixlore.dev>
+In-Reply-To: <73015@nixpkgs.nixlore.dev>
+References: <73015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73049#issuecomment-551903616
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73015#pullrequestreview-314334958
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be backported to 19.09 aswell due to https://github.com/NixOS/nixpkgs/pull/71585
+Approved.
+
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
