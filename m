@@ -1,19 +1,19 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package tests
-Date: Fri, 08 Nov 2019 21:26:47 +0000
-Message-ID: <27604.c551995703@nixpkgs.nixlore.dev>
+Date: Fri, 08 Nov 2019 22:52:36 +0000
+Message-ID: <27604.c552021623@nixpkgs.nixlore.dev>
 In-Reply-To: <27604@nixpkgs.nixlore.dev>
 References: <27604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27604#issuecomment-551995703
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27604#issuecomment-552021623
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Profpatsch, @7c6f434c, @timokau what is the status of this effort?
+@davidak IMHO `checkPhase` is not a good place since it cannot be run independently of the package build. Tweaking the test would mean rebuilding the whole package, and so would disabling flaky test.
 
-Was the whole idea abandoned after https://github.com/NixOS/nixpkgs/pull/36842 was rejected?
+Me and @worldofpeace are adding new nixos tests to `passthru.tests` ([example](https://github.com/NixOS/nixpkgs/blob/3928e7f6b1d597d20bf4bf23a2b633e1a7c061f8/pkgs/development/libraries/flatpak/default.nix#L79-L83)). r-ryantm runs derivations listed in that attribute (https://github.com/ryantm/nixpkgs-update/pull/118) and ofborg might do that as well (https://github.com/NixOS/ofborg/pull/410).
 
-I'm still waiting for a good way to annotate packages with simple tests. Do you agree that checkPhase inside the derivation is currently the best way to do it? Would it be useful if package maintainers add it to their packages? Especially in the context of https://github.com/ryantm/nixpkgs-update/issues/13 and possibly duplicated effort. @ryantm
+I think using `runCommand` in there might also work nicely.
