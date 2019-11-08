@@ -1,47 +1,38 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] slirp4netns: 0.3.0 -> 0.4.2
-Date: Fri, 08 Nov 2019 03:55:06 +0000
-Message-ID: <73016.patch.b3b18141c4df@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] podman: 1.6.2 -> 1.6.3
+Date: Fri, 08 Nov 2019 03:55:07 +0000
+Message-ID: <73016.patch.35ba43f113a4@nixpkgs.nixlore.dev>
 In-Reply-To: <73016@nixpkgs.nixlore.dev>
 References: <73016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73016/commits/b3b18141c4df4e8ca4007f6f4ab2e35ad9ec6ac2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73016/commits/35ba43f113a4d7da0d0c30c324ee82bbcfb7e47e
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/slirp4netns/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/applications/virtualization/podman/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/slirp4netns/default.nix b/pkgs/tools/networking/slirp4netns/default.nix
-index b64cf5cdd9b2..57c362e6dab7 100644
---- a/pkgs/tools/networking/slirp4netns/default.nix
-+++ b/pkgs/tools/networking/slirp4netns/default.nix
-@@ -1,19 +1,20 @@
--{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, glib }:
-+{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig
-+, glib, libcap, libseccomp }:
+diff --git a/pkgs/applications/virtualization/podman/default.nix b/pkgs/applications/virtualization/podman/default.nix
+index fa48c8b5e5ed..9d94ced0bf21 100644
+--- a/pkgs/applications/virtualization/podman/default.nix
++++ b/pkgs/applications/virtualization/podman/default.nix
+@@ -5,13 +5,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "slirp4netns";
--  version = "0.3.0";
-+  version = "0.4.2";
+ buildGoPackage rec {
+   pname = "podman";
+-  version = "1.6.2";
++  version = "1.6.3";
  
    src = fetchFromGitHub {
-     owner = "rootless-containers";
-     repo = "slirp4netns";
-     rev = "v${version}";
--    sha256 = "079m44l4l0p1c2sbkpzsy6zpv94glwmrc72ip2djcscnaq4b1763";
-+    sha256 = "0i0rhb7n2i2nmbvdqdx83vi3kw4r17p7p099sr857cr3f3c221qx";
+     owner  = "containers";
+     repo   = "libpod";
+     rev    = "v${version}";
+-    sha256 = "0cwyrzjjgxclnzc1yx6vm2bvq73mldwxfwalkprzlg8vpqbxji8y";
++    sha256 = "0y87pylpff2xl796n5s2vrm90pspzqfw8h4a5gndn1mx18s09s69";
    };
  
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
- 
--  buildInputs = [ glib ];
-+  buildInputs = [ glib libcap libseccomp ];
- 
-   enableParallelBuilding = true;
- 
+   goPackagePath = "github.com/containers/libpod";
