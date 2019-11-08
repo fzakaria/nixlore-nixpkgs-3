@@ -1,25 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Ansible: Fix connection plugins and add support for NETCONF
-Date: Fri, 08 Nov 2019 22:06:43 +0000
-Message-ID: <72370.rc344385489@nixpkgs.nixlore.dev>
-In-Reply-To: <72370.rc341194596@nixpkgs.nixlore.dev>
-References: <72370@nixpkgs.nixlore.dev> <72370.rc341194596@nixpkgs.nixlore.dev>
+Subject: Re: PSA: systemd in initramfs
+Date: Fri, 08 Nov 2019 22:48:44 +0000
+Message-ID: <72401.c552020466@nixpkgs.nixlore.dev>
+In-Reply-To: <72401@nixpkgs.nixlore.dev>
+References: <72401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72370#discussion_r344385489
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72401#issuecomment-552020466
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ansible/default.nix b/pkgs/development/python-modules/ansible/default.nix
-> @@ -29,6 +30,10 @@ buildPythonPackage rec {
->  
->    prePatch = ''
->      sed -i "s,/usr/,$out," lib/ansible/constants.py
-> +
-> +    # Use the unwrapped version of ansible-connection as ansible executes
-> +    # it directly through the python interpreter.
-> +    sed -i "s,ansible-connection,.ansible-connection-wrapped," lib/ansible/executor/task_executor.py
+> the /boot device is not mounted in the initrd anymore 
 
-Is this still an issue for you?
+How should it? The kernel doesn't know how the on-cd bootloader previously read from the boot file system, so looping over each available file system in the initrd is the only thing it can do. This could be made a bit smarter by having the bootloader obtain the uuid of that filesystem, and passing it in too, but `findiso=` is made the way it is, so it's probably not on us to change that.
