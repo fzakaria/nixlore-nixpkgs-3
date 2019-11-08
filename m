@@ -1,53 +1,19 @@
-From: "Godefroid Chapelle" <gotcha@bubblenet.be>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins.vimelette: init at 2019-05-02
-Date: Fri, 08 Nov 2019 14:14:48 +0000
-Message-ID: <73047.patch.61bd6c862034@nixpkgs.nixlore.dev>
-In-Reply-To: <73047@nixpkgs.nixlore.dev>
-References: <73047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncmpc: 0.35 -> 0.36
+Date: Fri, 08 Nov 2019 14:15:18 +0000
+Message-ID: <73000.c551843424@nixpkgs.nixlore.dev>
+In-Reply-To: <73000@nixpkgs.nixlore.dev>
+References: <73000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73047/commits/61bd6c86203430e713facefeb078585999010726
-X-GitHub-Login: gotcha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73000#issuecomment-551843424
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 11 +++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 12 insertions(+)
+There doesn't seem to have been any bumps of mpd since December 2018. So no backport to 19.03.
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 2b7505a2b3e0..30a3e7ed8438 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -5404,6 +5404,17 @@ let
-     };
-   };
- 
-+  vimelette = buildVimPluginFrom2Nix {
-+    pname = "vimelette";
-+    version = "2019-05-02";
-+    src = fetchFromGitHub {
-+      owner = "gotcha";
-+      repo = "vimelette";
-+      rev = "662f47fe0da2625dc743532832fa39f490388fa7";
-+      sha256 = "094xyqba64dndgr5gfcqp6hy3siw90niyrrwz0avs924abss6adg";
-+    };
-+  };
-+
-   vimfiler-vim = buildVimPluginFrom2Nix {
-     pname = "vimfiler-vim";
-     version = "2019-07-30";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 45ed73001601..87cc0ec0d4fe 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -105,6 +105,7 @@ godlygeek/tabular
- google/vim-codefmt
- google/vim-jsonnet
- google/vim-maktaba
-+gotcha/vimelette
- gregsexton/gitv
- guns/vim-clojure-highlight
- guns/vim-clojure-static
+Okay, in that case I'll better revert the ncmpc bump for now on 19.09. We definitely don't want to bump mpd on the stable branches to 0.21 or apply that patch as it adds a new feature.
+
+Thanks a lot for the explanations and the research! We should bump mpd on master soon. :)
