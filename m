@@ -1,74 +1,80 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/20] pythonPackages.flask-bcrypt: init at 0.7.1
-Date: Fri, 08 Nov 2019 21:03:39 +0000
-Message-ID: <73074.patch.d758b24e802d@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/20] pythonPackages.snakebite: init at 2.11.0
+Date: Fri, 08 Nov 2019 21:03:40 +0000
+Message-ID: <73074.patch.effe7f8a09e9@nixpkgs.nixlore.dev>
 In-Reply-To: <73074@nixpkgs.nixlore.dev>
 References: <73074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73074/commits/d758b24e802d4bfbd2049145184f0e2b4b9a71ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73074/commits/effe7f8a09e9de4dd9b08d1bace3b7be7b13bb7b
 X-GitHub-Login: ingenieroariel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/flask-bcrypt/default.nix   | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/flask-bcrypt/default.nix
+ .../python-modules/snakebite/default.nix      | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/snakebite/default.nix
 
-diff --git a/pkgs/development/python-modules/flask-bcrypt/default.nix b/pkgs/development/python-modules/flask-bcrypt/default.nix
+diff --git a/pkgs/development/python-modules/snakebite/default.nix b/pkgs/development/python-modules/snakebite/default.nix
 new file mode 100644
-index 000000000000..dfcdad18f9c6
+index 000000000000..1d08570d7276
 --- /dev/null
-+++ b/pkgs/development/python-modules/flask-bcrypt/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/python-modules/snakebite/default.nix
+@@ -0,0 +1,41 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
-+, flask
-+, bcrypt
-+, python
++, fetchPypi
++, tox
++, virtualenv
++, protobuf
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "flask-bcrypt";
-+  version = "0.7.1";
++  pname = "snakebite";
++  version = "2.11.0";
 +
-+  src = fetchFromGitHub {
-+    owner = "maxcountryman";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "0036gag3nj7fzib23lbbpwhlrn1s0kkrfwk5pd90y4cjcfqh8z9x";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "085238b4944cb9c658ee62d5794de936ac3d0c337c504b2cc86424a205ae978a";
 +  };
 +
-+  propagatedBuildInputs = [
-+    flask
-+    bcrypt
++  checkInputs = [
++    tox
++    virtualenv
 +  ];
 +
-+  checkPhase = ''
-+    ${python.interpreter} test_bcrypt.py
++  propagatedBuildInputs = [
++    protobuf
++  ];
++
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "'argparse'" ""
 +  '';
 +
++  # tests require hadoop hdfs
++  doCheck = false;
++
 +  meta = with lib; {
-+    description = "Brcrypt hashing for Flask";
-+    homepage = https://github.com/maxcountryman/flask-bcrypt;
-+    license = licenses.bsd3;
++    description = "Pure Python HDFS client";
++    homepage = http://github.com/spotify/snakebite;
++    license = licenses.asl20;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ee43a0be4870..5e6d2a396237 100644
+index 5e6d2a396237..696ef8e34745 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3215,6 +3215,8 @@ in {
+@@ -5869,6 +5869,8 @@ in {
  
-   flask-babelex = callPackage ../development/python-modules/flask-babelex { };
+   toposort = callPackage ../development/python-modules/toposort { };
  
-+  flask-bcrypt = callPackage ../development/python-modules/flask-bcrypt { };
++  snakebite = callPackage ../development/python-modules/snakebite { };
 +
-   flask-bootstrap = callPackage ../development/python-modules/flask-bootstrap { };
+   snapperGUI = callPackage ../development/python-modules/snappergui { };
  
-   flask-caching = callPackage ../development/python-modules/flask-caching { };
+   dm-sonnet = callPackage ../development/python-modules/dm-sonnet { };
