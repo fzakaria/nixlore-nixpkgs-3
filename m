@@ -1,17 +1,22 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Connecting an Android MTP device fails
-Date: Fri, 08 Nov 2019 09:48:19 +0000
-Message-ID: <71509.c551477617@nixpkgs.nixlore.dev>
-In-Reply-To: <71509@nixpkgs.nixlore.dev>
-References: <71509@nixpkgs.nixlore.dev>
+Subject: Re: Impossible to build expat
+Date: Fri, 08 Nov 2019 10:23:42 +0000
+Message-ID: <71075.c551529244@nixpkgs.nixlore.dev>
+In-Reply-To: <71075@nixpkgs.nixlore.dev>
+References: <71075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71509#issuecomment-551477617
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71075#issuecomment-551529244
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It works in PCManFM but fails in Dolphin. Also, I think I've got the problem even before I upgraded to 19.09, after I installed 5.3-rc7 kernel in 19.03...
+I think the patch itself was in the binary cache
+```
+these paths will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/y90p1vnkkmk24svdwfbc5kh4rdiv5si9-CVE-2019-15903.patch
+copying path '/nix/store/y90p1vnkkmk24svdwfbc5kh4rdiv5si9-CVE-2019-15903.patch' from 'https://cache.nixos.org'...
+```
 
-It is broken in 4.19.81 as well. I think it broke sometime (roughly 1-2 weeks) before 19.09 became stable.
+I assume you use a different `/nix/store` location or something else that's preventing you from substituting the patch.
