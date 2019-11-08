@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libco-canonical: fix pkgconfig includedir
-Date: Fri, 08 Nov 2019 20:04:29 +0000
-Message-ID: <73020.merged.1573243469@nixpkgs.nixlore.dev>
-In-Reply-To: <73020@nixpkgs.nixlore.dev>
-References: <73020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] cc-wrapper, bintools-wrapper: Remove now unneeded `set {+,-}u`
+Date: Fri, 08 Nov 2019 20:26:15 +0000
+Message-ID: <72812.merged.1573244775@nixpkgs.nixlore.dev>
+In-Reply-To: <72812@nixpkgs.nixlore.dev>
+References: <72812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73020
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72812
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85a94a2578094cd66f6e40f1ce3596bcfe90ec73.
+Merged into staging as 5132cc822a768ce389ea7dc7d3a016647a356bd2.
