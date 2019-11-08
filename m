@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cassandra: Port test to python
-Date: Fri, 08 Nov 2019 13:41:23 +0000
-Message-ID: <72897.merged.1573220483@nixpkgs.nixlore.dev>
-In-Reply-To: <72897@nixpkgs.nixlore.dev>
-References: <72897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python-modules/neurotools: remove
+Date: Fri, 08 Nov 2019 13:45:24 +0000
+Message-ID: <73045.c551817512@nixpkgs.nixlore.dev>
+In-Reply-To: <73045@nixpkgs.nixlore.dev>
+References: <73045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72897
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73045#issuecomment-551817512
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbb8b6d40a8b2f62aa9b957cbcf6857709f408a6.
+> Needed for #72999
+
+Actually it's not required for that PR to fix previously broken packages :)
