@@ -1,65 +1,88 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/20] pythonPackages.json-merge-patch: init at 0.2
-Date: Fri, 08 Nov 2019 21:03:24 +0000
-Message-ID: <73074.patch.02bbcabecf91@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/20] pythonPackages.mongoengine: init at 0.18.2
+Date: Fri, 08 Nov 2019 21:03:25 +0000
+Message-ID: <73074.patch.3fb612cdc92c@nixpkgs.nixlore.dev>
 In-Reply-To: <73074@nixpkgs.nixlore.dev>
 References: <73074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73074/commits/02bbcabecf91b997daeeb5a5bfff2f1eed6a7e41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73074/commits/3fb612cdc92cd057e7a9ada1359045ee21cdd040
 X-GitHub-Login: ingenieroariel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../json-merge-patch/default.nix              | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/json-merge-patch/default.nix
+ .../python-modules/mongoengine/default.nix    | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mongoengine/default.nix
 
-diff --git a/pkgs/development/python-modules/json-merge-patch/default.nix b/pkgs/development/python-modules/json-merge-patch/default.nix
+diff --git a/pkgs/development/python-modules/mongoengine/default.nix b/pkgs/development/python-modules/mongoengine/default.nix
 new file mode 100644
-index 000000000000..dbcddf73bd22
+index 000000000000..db20d9442ef1
 --- /dev/null
-+++ b/pkgs/development/python-modules/json-merge-patch/default.nix
-@@ -0,0 +1,26 @@
++++ b/pkgs/development/python-modules/mongoengine/default.nix
+@@ -0,0 +1,49 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
++, fetchFromGitHub
++, pymongo
++, six
++, blinker
++, nose
++, pillow
++, coverage
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "json-merge-patch";
-+  version = "0.2";
++  pname = "mongoengine";
++  version = "0.18.2";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "09898b6d427c08754e2a97c709cf2dfd7e28bd10c5683a538914975eab778d39";
++  src = fetchFromGitHub {
++    owner = "MongoEngine";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0gx091h9rcykdj233srrl3dfc0ly52p6r4qc9ah6z0f694kmqj1v";
 +  };
 +
++  propagatedBuildInputs = [
++    pymongo
++    six
++  ];
++
++  checkInputs = [
++    nose
++    pillow
++    coverage
++    blinker
++  ];
++
 +  postPatch = ''
-+    substituteInPlace json_merge_patch/tests.py \
-+      --replace "import lib as merge" "import json_merge_patch.lib as merge"
++    substituteInPlace setup.py \
++      --replace "coverage==4.2" "coverage"
 +  '';
 +
++  # tests require mongodb running in background
++  doCheck = false;
++
 +  meta = with lib; {
-+    description = "JSON Merge Patch library";
-+    homepage = https://github.com/open-contracting/json-merge-patch;
-+    license = licenses.bsd3;
++    description = "MongoEngine is a Python Object-Document Mapper for working with MongoDB";
++    homepage = http://mongoengine.org/;
++    license = licenses.mit;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7bf1f4b6cdac..d28c9544daf9 100644
+index d28c9544daf9..c0dcf661265a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1976,6 +1976,8 @@ in {
+@@ -4480,6 +4480,8 @@ in {
  
-   jsonlines = callPackage ../development/python-modules/jsonlines { };
+   mongodict = callPackage ../development/python-modules/mongodict { };
  
-+  json-merge-patch = callPackage ../development/python-modules/json-merge-patch { };
++  mongoengine = callPackage ../development/python-modules/mongoengine { };
 +
-   jsonrpc-async = callPackage ../development/python-modules/jsonrpc-async { };
+   repoze_who = callPackage ../development/python-modules/repoze_who { };
  
-   jsonrpc-base = callPackage ../development/python-modules/jsonrpc-base { };
+   vobject = callPackage ../development/python-modules/vobject { };
