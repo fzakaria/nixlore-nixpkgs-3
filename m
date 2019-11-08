@@ -1,30 +1,43 @@
-From: "Minijackson" <minijackson@riseup.net>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/tests: add shiori to all-tests.nix
-Date: Fri, 08 Nov 2019 17:01:02 +0000
-Message-ID: <73063.patch.26acc9e63d91@nixpkgs.nixlore.dev>
-In-Reply-To: <73063@nixpkgs.nixlore.dev>
-References: <73063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] jellyfin: update to 10.4.1, port test to python
+Date: Fri, 08 Nov 2019 17:08:09 +0000
+Message-ID: <73064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73063/commits/26acc9e63d9151b331651cc658276a6ba1d628ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73064
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 636c4e93e9b3..9db505a27d41 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -244,6 +244,7 @@ in
-   rxe = handleTest ./rxe.nix {};
-   samba = handleTest ./samba.nix {};
-   sddm = handleTest ./sddm.nix {};
-+  shiori = handleTest ./shiori.nix {};
-   signal-desktop = handleTest ./signal-desktop.nix {};
-   simple = handleTest ./simple.nix {};
-   slim = handleTest ./slim.nix {};
+Release notes:
+
+https://github.com/jellyfin/jellyfin/releases/tag/v10.4.1
+
+Please note that there is a potential compatibility issue with the base URL (explained in detail, with fix in the release notes).
+
+Link to python "meta" PR: #72828
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @nyanloutre
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73064
+base-commit: 88551f981a8feba519467c7eb85f0595528600ef
