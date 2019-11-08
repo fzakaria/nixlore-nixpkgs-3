@@ -1,32 +1,28 @@
-From: "Christian Kampka" <christian@kampka.net>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kops_1_14: 1.14.0 -> 1.14.1
-Date: Fri, 08 Nov 2019 10:43:12 +0000
-Message-ID: <73035.patch.1349b2630364@nixpkgs.nixlore.dev>
-In-Reply-To: <73035@nixpkgs.nixlore.dev>
-References: <73035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terraform-providers: bump versions
+Date: Fri, 08 Nov 2019 10:50:14 +0000
+Message-ID: <72782.c551568004@nixpkgs.nixlore.dev>
+In-Reply-To: <72782@nixpkgs.nixlore.dev>
+References: <72782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73035/commits/1349b26303643cfb1dfcc0bc796eeefbda3677c4
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72782#issuecomment-551568004
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kops/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Something seems to be wrong with `terraform-providers.scaleway`.
 
-diff --git a/pkgs/applications/networking/cluster/kops/default.nix b/pkgs/applications/networking/cluster/kops/default.nix
-index 0b4959d3b9b3..7e513edf612d 100644
---- a/pkgs/applications/networking/cluster/kops/default.nix
-+++ b/pkgs/applications/networking/cluster/kops/default.nix
-@@ -62,7 +62,7 @@ in rec {
-   };
-   
-   kops_1_14 = mkKops {
--    version = "1.14.0";
--    sha256 = "0zd2plsdn45wf73qspv9yaxa0crwfy5h6ws3lvw96vxvrkhl96l2";
-+    version = "1.14.1";
-+    sha256 = "0ikd8qwrjh8s1sc95g18sm0q6p33swz2m1rjd8zw34mb2w9jv76n";
-   };
- }
+nix-review log:
+
+```
+[104 built (1 failed), 78 copied (2045.6 MiB), 458.3 MiB DL]
+error: build of '/nix/store/c5p4pfx24a5s03v8wix9ivwm6fj5hmaa-env.drv' failed
+https://github.com/NixOS/nixpkgs/pull/72782
+4 package failed to build:
+terraform-full terraform-providers.scaleway terraform_0_11-full terragrunt
+
+50 package were build:
+terraform-providers.acme terraform-providers.alicloud terraform-providers.archive terraform-providers.aws terraform-providers.azuread terraform-providers.azurerm terraform-providers.azurestack terraform-providers.bigip terraform-providers.cloudflare terraform-providers.datadog terraform-providers.digitalocean terraform-providers.docker terraform-providers.fastly terraform-providers.flexibleengine terraform-providers.github terraform-providers.google terraform-providers.google-beta terraform-providers.hcloud terraform-providers.heroku terraform-providers.huaweicloud terraform-providers.kubernetes terraform-providers.local terraform-providers.mailgun terraform-providers.mysql terraform-providers.nomad terraform-providers.ns1 terraform-providers.nutanix terraform-providers.oci terraform-providers.openstack terraform-providers.opentelekomcloud terraform-providers.opsgenie terraform-providers.oraclepaas terraform-providers.packet terraform-providers.pagerduty terraform-providers.panos terraform-providers.postgresql terraform-providers.powerdns terraform-providers.random terraform-providers.secret terraform-providers.selectel terraform-providers.spotinst terraform-providers.tencentcloud terraform-providers.tfe terraform-providers.tls terraform-providers.triton terraform-providers.ucloud terraform-providers.vault terraform-providers.vsphere terraform-providers.yandex terraform_plugins_test
+```
