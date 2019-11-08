@@ -1,15 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sauerbraten-r5000: installation fails on NixOS 18.03
-Date: Sat, 12 Oct 2019 12:58:10 +0000
-Message-ID: <45088.closed.1570885090@nixpkgs.nixlore.dev>
-In-Reply-To: <45088@nixpkgs.nixlore.dev>
-References: <45088@nixpkgs.nixlore.dev>
+Subject: Re: Paraview 5.5.2 aborts on startup
+Date: Fri, 08 Nov 2019 09:43:31 +0000
+Message-ID: <45496.c551470639@nixpkgs.nixlore.dev>
+In-Reply-To: <45496@nixpkgs.nixlore.dev>
+References: <45496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45088
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45496#issuecomment-551470639
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Fixed by #72891
