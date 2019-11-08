@@ -1,55 +1,35 @@
-From: "idontgetoutmuch" <idontgetoutmuch@users.noreply.github.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pymc3 does not install on macos
-Date: Fri, 08 Nov 2019 10:32:41 +0000
-Message-ID: <73034@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kops_1_14: 1.14.0 -> 1.14.1
+Date: Fri, 08 Nov 2019 10:43:11 +0000
+Message-ID: <73035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73034
-X-GitHub-Login: idontgetoutmuch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73035
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-pymc3 does not install on macos.
+###### Motivation for this change
 
-**To Reproduce**
-```
-bash-3.2$ nix-shell -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/19.09.tar.gz -p 'python37.withPackages(ps: with ps; [ numpy pymc3 ])'
-...
-building '/nix/store/lj3kdvy25ssixzk5yplaqm6jxxqc0vs5-clblas-2.12.drv'...
-building '/nix/store/2a521df6qn32nqwkckk4iqjc72g2nvga-g++-wrapped.drv'...
-g++: not found
-builder for '/nix/store/2a521df6qn32nqwkckk4iqjc72g2nvga-g++-wrapped.drv' failed with exit code 1
-cannot build derivation '/nix/store/8iq8qgzh6v04sik3ymizsfmgm7rk85d3-python3.7-Theano-1.0.4.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/bcabcraxdlbi8jvrm415j27xgx60nbs2-python3-3.7.4-env.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/bcabcraxdlbi8jvrm415j27xgx60nbs2-python3-3.7.4-env.drv' failed
-```
+###### Things done
 
-**Expected behavior**
-A clear and concise description of what you expected to happen.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
+###### Notify maintainers
 
-**Additional context**
-Add any other context about the problem here.
-
-**Metadata**
-Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
-
-```
-bash-3.2$ nix run nixpkgs.nix-info -c nix-info -m
-error: attribute 'nixpkgs' in selection path 'nixpkgs.nix-info' not found
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+cc @zimbatm
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/73034
+GitHub: https://github.com/NixOS/nixpkgs/pull/73035
+base-commit: 438a0cd40b2e40c0b85f6ea2eafaca094bd16bae
