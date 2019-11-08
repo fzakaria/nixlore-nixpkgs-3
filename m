@@ -1,36 +1,33 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/tinydns: port test to python
-Date: Fri, 08 Nov 2019 16:20:09 +0000
-Message-ID: <73059@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/tinydns: order service after network.target
+Date: Fri, 08 Nov 2019 16:20:10 +0000
+Message-ID: <73059.patch.cbd9e9e01f89@nixpkgs.nixlore.dev>
+In-Reply-To: <73059@nixpkgs.nixlore.dev>
+References: <73059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73059/commits/cbd9e9e01f89c68b25d108a78600521c2cb52039
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#72828
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @worldofpeace @tfc
-
+In cases where you boot up really quickly (like in the VM test on a
+non-busy host), tinydns might want to bind before the loopback interface
+is fully up. Order tinydns after network.target to fix that.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73059
-base-commit: 9fe4e068123146afda5f2b9a6d630ba76d1daff5
+ nixos/modules/services/networking/tinydns.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/networking/tinydns.nix b/nixos/modules/services/networking/tinydns.nix
+index 7b2c464ab46b..79507b2ebcdd 100644
+--- a/nixos/modules/services/networking/tinydns.nix
++++ b/nixos/modules/services/networking/tinydns.nix
+@@ -37,6 +37,7 @@ with lib;
+     systemd.services.tinydns = {
+       description = "djbdns tinydns server";
+       wantedBy = [ "multi-user.target" ];
++      after = [ "network.target" ];
+       path = with pkgs; [ daemontools djbdns ];
+       preStart = ''
+         rm -rf /var/lib/tinydns
