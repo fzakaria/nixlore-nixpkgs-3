@@ -1,40 +1,25 @@
-From: "Minijackson" <minijackson@riseup.net>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/jellyfin: port test to python (#72828)
-Date: Fri, 08 Nov 2019 17:08:11 +0000
-Message-ID: <73064.patch.40297480158e@nixpkgs.nixlore.dev>
-In-Reply-To: <73064@nixpkgs.nixlore.dev>
-References: <73064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samba: remove redundant dependency on network.target
+Date: Fri, 08 Nov 2019 17:08:26 +0000
+Message-ID: <73061.c551911161@nixpkgs.nixlore.dev>
+In-Reply-To: <73061@nixpkgs.nixlore.dev>
+References: <73061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73064/commits/40297480158e3b2fd40f84f314cc0e2f516ce961
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73061#issuecomment-551911161
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/jellyfin.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+@flokli this code https://github.com/NixOS/nixpkgs/blob/a8b2e302c66f6e1c2186508aef58526976804ed3/nixos/modules/services/network-filesystems/samba.nix#L232
+already adds 
 
-diff --git a/nixos/tests/jellyfin.nix b/nixos/tests/jellyfin.nix
-index b60c6eb94f46..65360624d487 100644
---- a/nixos/tests/jellyfin.nix
-+++ b/nixos/tests/jellyfin.nix
-@@ -1,4 +1,4 @@
--import ./make-test.nix ({ lib, ...}:
-+import ./make-test-python.nix ({ lib, ...}:
- 
- {
-   name = "jellyfin";
-@@ -9,8 +9,8 @@ import ./make-test.nix ({ lib, ...}:
-     { services.jellyfin.enable = true; };
- 
-   testScript = ''
--    $machine->waitForUnit('jellyfin.service');
--    $machine->waitForOpenPort('8096');
--    $machine->succeed("curl --fail http://localhost:8096/");
-+    machine.wait_for_unit("jellyfin.service")
-+    machine.wait_for_open_port(8096)
-+    machine.succeed("curl --fail http://localhost:8096/")
-   '';
- })
+Results samba-smbd.service:
+```
+[Unit]
+After=network.target network.target
+Description=Samba Service Daemon smbd
+PartOf=samba.target
+X-Restart-Triggers=/nix/store/v15knwrimnswxs3xwfkbj380n40lqc86-smb.conf
+```
