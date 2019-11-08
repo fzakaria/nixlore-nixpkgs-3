@@ -1,20 +1,15 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zoneminder: fix nginx config
-Date: Thu, 07 Nov 2019 08:30:40 +0000
-Message-ID: <65971.r313173776@nixpkgs.nixlore.dev>
+Date: Fri, 08 Nov 2019 09:05:28 +0000
+Message-ID: <65971.merged.1573203928@nixpkgs.nixlore.dev>
 In-Reply-To: <65971@nixpkgs.nixlore.dev>
 References: <65971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65971#pullrequestreview-313173776
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65971
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I don't use it either, so I didn't test it fully after my change.
-The slash looks good.
-
-Reviewed-by: JohnAZoidberg <JohnAZoidberg@users.noreply.github.com>
+Merged into master as d2f083160f4284f20b8c4f72d69ee1b848be0654.
