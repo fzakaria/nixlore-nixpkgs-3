@@ -1,39 +1,36 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "Evan Stoll" <evanjsx@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitkraken: 6.3.0 -> 6.3.1
-Date: Fri, 08 Nov 2019 14:17:29 +0000
-Message-ID: <73048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitkraken: 6.3.0 -> 6.3.1
+Date: Fri, 08 Nov 2019 14:17:30 +0000
+Message-ID: <73048.patch.42addc6564cf@nixpkgs.nixlore.dev>
+In-Reply-To: <73048@nixpkgs.nixlore.dev>
+References: <73048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73048/commits/42addc6564cfc95aabd8c69610ccbedac85b0915
 X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://support.gitkraken.com/release-notes/current/#version-631
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @xNWDD
-___
-Created and pushed this branch using GitKraken 6.3.1.
-Common operations seem to work fine.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73048
-base-commit: a2f62bc8fea19afa4f0788e921cfbd66e513eb59
+ pkgs/applications/version-management/gitkraken/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/gitkraken/default.nix b/pkgs/applications/version-management/gitkraken/default.nix
+index 01a73e6c2129..acd2da712197 100644
+--- a/pkgs/applications/version-management/gitkraken/default.nix
++++ b/pkgs/applications/version-management/gitkraken/default.nix
+@@ -13,11 +13,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "gitkraken";
+-  version = "6.3.0";
++  version = "6.3.1";
+ 
+   src = fetchurl {
+     url = "https://release.axocdn.com/linux/GitKraken-v${version}.deb";
+-    sha256 = "06hjzkkrg2f9lb72ik16zgv813cxsv679szfdzrfygbb6wxnkjyp";
++    sha256 = "071i3z6jym6f5nfy2mq36m45jywpk53w1vpzr2n599pabdkavj89";
+   };
+ 
+   libPath = makeLibraryPath [
