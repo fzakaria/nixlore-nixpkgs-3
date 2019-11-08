@@ -1,40 +1,42 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "marius851000" <mariusdavid@laposte.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnash: fix compilation with libgif 5.2
-Date: Fri, 08 Nov 2019 12:23:56 +0000
-Message-ID: <73040@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnash: fix compilation due to misdetection of the libgif version
+Date: Fri, 08 Nov 2019 12:23:57 +0000
+Message-ID: <73040.patch.13c781d445a4@nixpkgs.nixlore.dev>
+In-Reply-To: <73040@nixpkgs.nixlore.dev>
+References: <73040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73040/commits/13c781d445a43b73dca823c1d8c9a8879cdbdf65
 X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-gnash doesn't compile
-
-###### Things done
-
-Added a patch to gnash that correct the verification for libgif, after it's 5.2 update.
-
-I will try to send the patch upstream.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @rnhmjoj
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73040
-base-commit: b94b8ca3878df09f79d42f197bd7c9bf2740bae7
+ pkgs/misc/gnash/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/misc/gnash/default.nix b/pkgs/misc/gnash/default.nix
+index e866a1937d69..2efaa98d67b0 100644
+--- a/pkgs/misc/gnash/default.nix
++++ b/pkgs/misc/gnash/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchgit, autoreconfHook
++{ stdenv, fetchgit, fetchpatch, autoreconfHook
+ , pkgconfig, libtool, boost, SDL
+ , glib, pango, gettext, curl, xorg
+ , libpng, libjpeg, giflib, speex, atk
+@@ -93,6 +93,13 @@ stdenv.mkDerivation {
+     ++ optionals enablePlugins   [ xulrunner npapi_sdk ]
+     ++ optionals enableGTK       [ gtk2 gnome2.gtkglext gnome2.GConf ];
+ 
++  patches = [
++    (fetchpatch { # fix compilation due to bad detection of libgif version: https://savannah.gnu.org/patch/index.php?9873
++      url = "https://savannah.gnu.org/patch/download.php?file_id=47859";
++      sha256 = "0aimayzgi5065gkcfcr8d5lkd9c0471q7dqmln42hjzq847n6d5y";
++    })
++  ];
++
+   configureFlags = with stdenv.lib; [
+     "--with-boost-incl=${boost.dev}/include"
+     "--with-boost-lib=${boost.out}/lib"
