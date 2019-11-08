@@ -1,27 +1,15 @@
-From: "Thesola10" <Thesola10@users.noreply.github.com>
+From: "nico202" <nico202@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boxfort: unstable-2019-09-19 -> unstable-2019-10-09
-Date: Fri, 08 Nov 2019 13:02:15 +0000
-Message-ID: <73037.rc344162894@nixpkgs.nixlore.dev>
-In-Reply-To: <73037.rc344157627@nixpkgs.nixlore.dev>
-References: <73037@nixpkgs.nixlore.dev> <73037.rc344157627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] mesa: 19.2.1 -> 19.2.3 (and associated fixes)
+Date: Fri, 08 Nov 2019 13:07:56 +0000
+Message-ID: <72999.c551763916@nixpkgs.nixlore.dev>
+In-Reply-To: <72999@nixpkgs.nixlore.dev>
+References: <72999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73037#discussion_r344162894
-X-GitHub-Login: Thesola10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72999#issuecomment-551763916
+X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/boxfort/default.nix b/pkgs/development/libraries/boxfort/default.nix
-> @@ -1,31 +1,35 @@
-> [...]
-> +    meson
-> +    ninja
->    ];
->  
-> -  checkInputs = with python37Packages; [ cram ];
-> +  preConfigure = ''
-> +    patchShebangs ci/isdir.py
-> +  '';
-
-I remember having had to deal with it on my personal PR, probably because I was already using `2019-10-09` before
+I'm sorry but I'm not using neurotools anymore, and it is not a dependency of anything. Since python2 is at EOL and neurotools has not been updated, might we drop it?
