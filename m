@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Port tests to Python
-Date: Fri, 08 Nov 2019 13:50:04 +0000
-Message-ID: <72935.merged.1573221004@nixpkgs.nixlore.dev>
-In-Reply-To: <72935@nixpkgs.nixlore.dev>
-References: <72935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncmpc: 0.35 -> 0.36
+Date: Fri, 08 Nov 2019 13:51:36 +0000
+Message-ID: <73000.c551826565@nixpkgs.nixlore.dev>
+In-Reply-To: <73000@nixpkgs.nixlore.dev>
+References: <73000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72935
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73000#issuecomment-551826565
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd439bc01f6ca6550765f4ce976371b93feda531.
+Hmm, weird, we seem to have mpd 0.20.23 on master, 19.09 and even 19.03.
