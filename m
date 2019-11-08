@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/magnetico: fixes
-Date: Fri, 08 Nov 2019 16:09:40 +0000
-Message-ID: <72012.c551888143@nixpkgs.nixlore.dev>
-In-Reply-To: <72012@nixpkgs.nixlore.dev>
-References: <72012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] thunderbird, thunderbird-bin: 68.1.1 -> 68.2.2 [Critical security fixes]
+Date: Fri, 08 Nov 2019 16:36:04 +0000
+Message-ID: <72006.merged.1573230964@nixpkgs.nixlore.dev>
+In-Reply-To: <72006@nixpkgs.nixlore.dev>
+References: <72006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72012#issuecomment-551888143
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72006
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping
+Merged into master as b62f324fa9d66d009cc96c98b5e625e249131342.
