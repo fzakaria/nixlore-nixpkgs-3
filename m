@@ -1,13 +1,13 @@
-From: "rizary" <rizary@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/digital-ocean-image: init (rebase)
-Date: Fri, 08 Nov 2019 07:09:25 +0000
-Message-ID: <66978.rc344012655@nixpkgs.nixlore.dev>
-In-Reply-To: <66978.patch.8bba28260af2@nixpkgs.nixlore.dev>
-References: <66978@nixpkgs.nixlore.dev> <66978.patch.8bba28260af2@nixpkgs.nixlore.dev>
+Date: Fri, 08 Nov 2019 07:19:19 +0000
+Message-ID: <66978.rc344014852@nixpkgs.nixlore.dev>
+In-Reply-To: <66978.rc344012655@nixpkgs.nixlore.dev>
+References: <66978@nixpkgs.nixlore.dev> <66978.rc344012655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66978#discussion_r344012655
-X-GitHub-Login: rizary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66978#discussion_r344014852
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,8 @@ Content-Transfer-Encoding: 8bit
 > +let
 > +  cfg = config.virtualisation.digitalOceanImage;
 
-Hi! @arcnmx, I am planning to use this custom image. But I am confused about where is this `digitalOceanImage` located? Because in the file `digital-ocean-image.nix`, I only found `digitalOcean`.
+You'll have to manually import the module file before you can use it.
+
+This seems to be a convention all images use. Not sure if it's a good one. 
+
+E.g.. https://github.com/nix-community/nixos-generators/blob/master/formats/gce.nix
