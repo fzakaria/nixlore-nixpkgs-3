@@ -1,15 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [r19.03] qemu: add patches for CVE-2019-13164 & CVE-2019-14378
-Date: Fri, 08 Nov 2019 10:07:18 +0000
-Message-ID: <73009.merged.1573207638@nixpkgs.nixlore.dev>
-In-Reply-To: <73009@nixpkgs.nixlore.dev>
-References: <73009@nixpkgs.nixlore.dev>
+Subject: Re: Aarch hydra packages are backed up
+Date: Fri, 08 Nov 2019 10:10:15 +0000
+Message-ID: <73022.c551509624@nixpkgs.nixlore.dev>
+In-Reply-To: <73022@nixpkgs.nixlore.dev>
+References: <73022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73009
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73022#issuecomment-551509624
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.03 as 78e1f59812b144fa1a28d4d3b70ff7667519f3ae.
+oh, i guess it's just chugging along then, sorry for bothering you :)
