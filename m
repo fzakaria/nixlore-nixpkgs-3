@@ -1,32 +1,35 @@
-From: "MtP76" <m.github.com@poikonen.de>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/applications/audio/spotifyd/default.nix
-Date: Fri, 08 Nov 2019 12:48:13 +0000
-Message-ID: <73042.patch.da2ff94ce709@nixpkgs.nixlore.dev>
-In-Reply-To: <73042@nixpkgs.nixlore.dev>
-References: <73042@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] open-policy-agent: init at 0.15.0
+Date: Fri, 08 Nov 2019 12:54:02 +0000
+Message-ID: <73043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73042/commits/da2ff94ce70935d1083e478e2fb20c982ac49ba5
-X-GitHub-Login: MtP76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73043
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Alexey Shmalko <rasen.dubi@gmail.com>
----
- pkgs/applications/audio/spotifyd/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/spotifyd/default.nix b/pkgs/applications/audio/spotifyd/default.nix
-index 095d0bb3fdcb..2e1bd1c21e43 100644
---- a/pkgs/applications/audio/spotifyd/default.nix
-+++ b/pkgs/applications/audio/spotifyd/default.nix
-@@ -21,7 +21,7 @@ rustPlatform.buildRustPackage rec {
-   cargoBuildFlags = [
-     "--no-default-features"
-     "--features"
--    "${stdenv.lib.optionalString withALSA "alsa_backend,"}${stdenv.lib.optionalString withPulseAudio "pulseaudio_backend,"}${stdenv.lib.optionalString withPortAudio "portaudio_backend,"}${stdenv.lib.optionalString withDBUS "dbus_mpris, dbus_keyring,"}"
-+    "${stdenv.lib.optionalString withALSA "alsa_backend,"}${stdenv.lib.optionalString withPulseAudio "pulseaudio_backend,"}${stdenv.lib.optionalString withPortAudio "portaudio_backend,"}${stdenv.lib.optionalString withDBUS "dbus_mpris,dbus_keyring,"}"
-   ];
- 
-   nativeBuildInputs = [ pkgconfig ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73043
+base-commit: 9d0c1c1e8441d3c8d31f590c08d38857abb5c8b5
