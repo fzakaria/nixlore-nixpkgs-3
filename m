@@ -1,16 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PSA: systemd in initramfs
-Date: Fri, 08 Nov 2019 22:54:06 +0000
-Message-ID: <72401.c552022043@nixpkgs.nixlore.dev>
-In-Reply-To: <72401@nixpkgs.nixlore.dev>
-References: <72401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildbot: 2.4.1 -> 2.5.0
+Date: Fri, 08 Nov 2019 23:41:49 +0000
+Message-ID: <72059.c552033303@nixpkgs.nixlore.dev>
+In-Reply-To: <72059@nixpkgs.nixlore.dev>
+References: <72059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72401#issuecomment-552022043
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72059#issuecomment-552033303
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, and @arianvp, that cmdline is wrong. `findiso=` would point to a path relative to the inside of the boot disk partition, so something like `isos/nixos-….iso`, whereas `root=` is a block device of the real systems root.
-The bash script inside stage 1 looks for `isos/nixos-….iso` file inside all partitions, and symlinks it to `/dev/root`, which is the default for `root=`.
+Can this be merged?
