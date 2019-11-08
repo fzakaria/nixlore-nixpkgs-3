@@ -1,16 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NFS4 server with Kerberos does not work
-Date: Fri, 08 Nov 2019 15:11:09 +0000
-Message-ID: <72722.c551865120@nixpkgs.nixlore.dev>
-In-Reply-To: <72722@nixpkgs.nixlore.dev>
-References: <72722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: use rustc 1.38.0
+Date: Fri, 08 Nov 2019 15:24:09 +0000
+Message-ID: <73050.merged.1573226649@nixpkgs.nixlore.dev>
+In-Reply-To: <73050@nixpkgs.nixlore.dev>
+References: <73050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72722#issuecomment-551865120
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73050
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you tell me the configuration you used? I've never set up kerberos but I'll give it a go.
-It we can make it work NFSv4 + kerberos would make for a good NixOS test.
+Merged into master as 0b4b9651b8e7f53c1a6824697f7cda35572624a6.
