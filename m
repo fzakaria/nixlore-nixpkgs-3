@@ -1,62 +1,31 @@
-From: "klntsky" <klntsky@gmail.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] picat: 1.9 -> 2.7
-Date: Fri, 08 Nov 2019 18:39:40 +0000
-Message-ID: <73068.patch.4060d27b43ff@nixpkgs.nixlore.dev>
-In-Reply-To: <73068@nixpkgs.nixlore.dev>
-References: <73068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.crypto-commons: init at unstable-2019-11-08
+Date: Fri, 08 Nov 2019 18:49:25 +0000
+Message-ID: <73069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73068/commits/4060d27b43ffb4d434343adb2a178830f5066ccc
-X-GitHub-Login: klntsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73069
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/picat/default.nix | 22 +++++++++++---------
- 1 file changed, 12 insertions(+), 10 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/picat/default.nix b/pkgs/development/compilers/picat/default.nix
-index b520a5e703c8..71e812b4c8f0 100644
---- a/pkgs/development/compilers/picat/default.nix
-+++ b/pkgs/development/compilers/picat/default.nix
-@@ -1,27 +1,29 @@
--{ stdenv, fetchurl }:
-+{ stdenv, fetchurl, zlib, gcc7Stdenv }:
- 
--stdenv.mkDerivation {
--  name = "picat-1.9-4";
-+gcc7Stdenv.mkDerivation {
-+  name = "picat-2.7b12";
- 
-   src = fetchurl {
--    url = http://picat-lang.org/download/picat19_src.tar.gz;
--    sha256 = "0wvl95gf4pjs93632g4wi0mw1glzzhjp9g4xg93ll2zxggbxibli";
-+    url = http://picat-lang.org/download/picat27b12_src.tar.gz;
-+    sha256 = "0hqfrgi5qlq3l5wnpxfk8spk9zly13npzaas57fbhsn7sdaksjj6";
-   };
- 
--  ARCH = if stdenv.hostPlatform.system == "i686-linux" then "linux32"
--         else if stdenv.hostPlatform.system == "x86_64-linux" then "linux64"
--         else throw "Unsupported system";
-+  ARCH = if stdenv.hostPlatform.system == "x86_64-linux" then "linux64"
-+    else if stdenv.hostPlatform.system == "x86_64-darwin" then "mac64"
-+    else throw "Unsupported system";
- 
-   hardeningDisable = [ "format" ];
- 
-+  buildInputs = [ zlib ];
-+
-   buildPhase = ''
-     cd emu
--    make -f Makefile.picat.$ARCH
-+    make -f Makefile.$ARCH
-   '';
- 
-   installPhase = ''
-     mkdir -p $out/bin
--    cp picat_$ARCH $out/bin/picat
-+    cp picat $out/bin/picat
-   '';
- 
-   meta = {
+Make the awesome p4-team/crypto-commons available for CTF players using NixOS!
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73069
+base-commit: ac8d8508781139da77c48b61a3770275c7e2b59d
