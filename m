@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lorri: init at version unstable-2019-10-30
-Date: Fri, 08 Nov 2019 14:25:09 +0000
-Message-ID: <72889.rc344196783@nixpkgs.nixlore.dev>
-In-Reply-To: <72889.rc343180509@nixpkgs.nixlore.dev>
-References: <72889@nixpkgs.nixlore.dev> <72889.rc343180509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gitlab: 12.4.1 -> 12.4.2
+Date: Fri, 08 Nov 2019 14:27:28 +0000
+Message-ID: <72894.c551848108@nixpkgs.nixlore.dev>
+In-Reply-To: <72894@nixpkgs.nixlore.dev>
+References: <72894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72889#discussion_r344196783
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72894#issuecomment-551848108
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/lorri/default.nix b/pkgs/tools/misc/lorri/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  nativeBuildInputs = [ pkgs.nix pkgs.direnv pkgs.which ];
-> +  buildInputs =
-> +    stdenv.lib.optionals stdenv.isDarwin [ CoreServices Security cf-private ];
-> +
-> +  cargoSha256 = "1daff4plh7hwclfp21hkx4fiflh9r80y2c7k2sd3zm4lmpy0jpfz";
-> +
-> +  # Note that https://travis-ci.org/target/lorri/builds/605036891 passed.
-> +  doCheck = false;
-
-@curiousleo you can just point the NIX_PATH to $src. No need to have these nix files locally.
+backported to 19.09 in 84c3cf6b270, ce24a926ace, 23af4044501.
