@@ -1,36 +1,25 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushell: init at 0.2.0
-Date: Fri, 08 Nov 2019 01:58:47 +0000
-Message-ID: <68279.c551349610@nixpkgs.nixlore.dev>
-In-Reply-To: <68279@nixpkgs.nixlore.dev>
-References: <68279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dante: add darwin support
+Date: Fri, 08 Nov 2019 08:14:27 +0000
+Message-ID: <68418.rc344028793@nixpkgs.nixlore.dev>
+In-Reply-To: <68418.rc326790070@nixpkgs.nixlore.dev>
+References: <68418@nixpkgs.nixlore.dev> <68418.rc326790070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68279#issuecomment-551349610
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68418#discussion_r344028793
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As @timokau mentioned, this does seem to build fine on stable.
-Just tested with the nixpkgs mozilla overlay in a pure nix shell locally with 1.39.0.
-e.g.
-``` nix
-with import <nixpkgs> {};
-let
-  inherit (stdenv) lib;
-  moz_overlay = import (builtins.fetchTarball https://github.com/mozilla/nixpkgs-mozilla/archive/master.tar.gz);
-  pkgs = import <nixpkgs> { overlays = [ moz_overlay ]; };
-in
-  stdenv.mkDerivation {
-    name = "rust-env";
-    buildInputs = with pkgs; [
-        # Additional Dependencies
-        (pkgs.latest.rustChannels.stable.rust.override { extensions = [ "rust-src" "rust-std" "rustfmt-preview" "clippy-preview" ]; })
-        pkgconfig
-        openssl
-      ];
-    }
-```
-We should be good to go once 1.39.0 is built on hydra.
-Just note the latest version is `0_5_0`, rather than e.g. `0.5.0`.
+> diff --git a/pkgs/servers/dante/default.nix b/pkgs/servers/dante/default.nix
+> @@ -11,15 +11,16 @@ stdenv.mkDerivation rec {
+>  
+>    buildInputs = [ pam libkrb5 cyrus_sasl miniupnpc ];
+>  
+> -  configureFlags = [
+> -    "--with-libc=libc.so.6"
+> -  ];
+> +  configureFlags = if stdenv.isDarwin then ["--with-libc=libc.dylib"]
+
+I think I misunderstood what this was for then, sounds like it's probably not necessary on darwin at all in that case.
