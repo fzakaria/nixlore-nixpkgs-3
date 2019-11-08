@@ -1,27 +1,22 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "oneingan" <oneingan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openconnect: Add darwin support
-Date: Fri, 08 Nov 2019 13:00:19 +0000
-Message-ID: <71318.rc344162207@nixpkgs.nixlore.dev>
-In-Reply-To: <71318.rc341809119@nixpkgs.nixlore.dev>
-References: <71318@nixpkgs.nixlore.dev> <71318.rc341809119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etcher: init at 1.5.60
+Date: Fri, 08 Nov 2019 15:27:09 +0000
+Message-ID: <71404.c551871301@nixpkgs.nixlore.dev>
+In-Reply-To: <71404@nixpkgs.nixlore.dev>
+References: <71404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71318#discussion_r344162207
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71404#issuecomment-551871301
+X-GitHub-Login: oneingan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/openconnect/default.nix b/pkgs/tools/networking/openconnect/default.nix
-> @@ -14,21 +20,23 @@ stdenv.mkDerivation rec {
-> [...]
->      "--without-openssl-version-check"
->    ];
->  
-> +  buildInputs = [ openssl gnutls gmp libxml2 stoken zlib ]
-> +    ++ stdenv.lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.PCSC;
->    nativeBuildInputs = [ pkgconfig ];
-> -  propagatedBuildInputs = [ vpnc openssl gnutls gmp libxml2 stoken zlib ];
-> +  propagatedBuildInputs = [ vpnc ];
+Getting this error in a xmonad desktop environment (no gnome) when I try to open image selection dialog:
 
-@LnL7 Ok. I removed vpnc completely from buildInputs.
+```
+(electron:14866): GLib-GIO-ERROR **: 15:25:23.928: No GSettings schemas are installed on the system
+Trace/breakpoint trap (core dumped)
+```
+
+Related: #50985 #55057
