@@ -1,38 +1,27 @@
-From: "Yurii Rashkovskii" <yrashk@gmail.com>
+From: "lordcirth" <lordcirth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] framac: 19.0 -> 19.1
-Date: Fri, 08 Nov 2019 01:54:56 +0000
-Message-ID: <73015.patch.02898c30a41c@nixpkgs.nixlore.dev>
-In-Reply-To: <73015@nixpkgs.nixlore.dev>
-References: <73015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] ntopng: 2.0 -> 3.8
+Date: Fri, 08 Nov 2019 01:56:06 +0000
+Message-ID: <72862.c551348946@nixpkgs.nixlore.dev>
+In-Reply-To: <72862@nixpkgs.nixlore.dev>
+References: <72862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73015/commits/02898c30a41cc650477e102734bccb4c0607d3c2
-X-GitHub-Login: yrashk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72862#issuecomment-551348946
+X-GitHub-Login: lordcirth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/frama-c/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+Testing on Ubuntu 18.04:
 
-diff --git a/pkgs/development/tools/analysis/frama-c/default.nix b/pkgs/development/tools/analysis/frama-c/default.nix
-index 8f1709933707..701db7a158fc 100644
---- a/pkgs/development/tools/analysis/frama-c/default.nix
-+++ b/pkgs/development/tools/analysis/frama-c/default.nix
-@@ -23,13 +23,12 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "frama-c";
--  version = "19.0";
-+  version = "19.1";
-   slang   = "Potassium";
- 
-   src = fetchurl {
-     url    = "http://frama-c.com/download/frama-c-${version}-${slang}.tar.gz";
--    sha256 = "190n1n4k0xbycz25bn0d2gnfxd8w6scz3nlixl7w2k2jvpqlcs3n";
--
-+    sha256 = "16xsc4jv3ycs5dqprpkh9isr6l2w6i4bq83msqmkdc7l7hf53vrd";
-   };
- 
-   preConfigure = lib.optionalString stdenv.cc.isClang "configureFlagsArray=(\"--with-cpp=clang -E -C\")";
+```
+lordcirth@nezha:~/gitRepos/nixpkgs$ nix-build -A redis -o redis
+lordcirth@nezha:~/gitRepos/nixpkgs$ nix-build -A ntopng -o ntopng
+lordcirth@nezha:~/gitRepos/nixpkgs$ ./redis/bin/redis-server
+lordcirth@nezha:~/gitRepos/nixpkgs$ mkdir /var/lib/ntopng
+# I didn't want to create an ntopng user just for this
+lordcirth@nezha:~/gitRepos/nixpkgs$ chmod 777 /var/lib/ntopng
+lordcirth@nezha:~/gitRepos/nixpkgs$ sudo ./ntopng/bin/ntopng
+```
+
+Seems to work.
