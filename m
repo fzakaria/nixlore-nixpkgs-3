@@ -1,32 +1,31 @@
 From: "Christine Koppelt" <cko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] gputils: add missing description
-Date: Fri, 08 Nov 2019 20:25:13 +0000
-Message-ID: <73072.patch.a09f706715cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] amarok: add missing description & homepage
+Date: Fri, 08 Nov 2019 20:25:14 +0000
+Message-ID: <73072.patch.e2ef3521cad1@nixpkgs.nixlore.dev>
 In-Reply-To: <73072@nixpkgs.nixlore.dev>
 References: <73072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73072/commits/a09f706715cf86c93ea9af75d9df8790a547b3cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73072/commits/e2ef3521cad140e9a88b25a793666151da9217c4
 X-GitHub-Login: cko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/gputils/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/applications/audio/amarok/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/tools/misc/gputils/default.nix b/pkgs/development/tools/misc/gputils/default.nix
-index 37a7a8c931c3..2ad496bfb887 100644
---- a/pkgs/development/tools/misc/gputils/default.nix
-+++ b/pkgs/development/tools/misc/gputils/default.nix
-@@ -10,7 +10,8 @@ stdenv.mkDerivation rec {
-   };
+diff --git a/pkgs/applications/audio/amarok/default.nix b/pkgs/applications/audio/amarok/default.nix
+index c72815d5ca25..cd951701e771 100644
+--- a/pkgs/applications/audio/amarok/default.nix
++++ b/pkgs/applications/audio/amarok/default.nix
+@@ -33,6 +33,8 @@ mkDerivation rec {
+   enableParallelBuilding = true;
  
-   meta = with stdenv.lib; {
--    homepage = https://gputils.sourceforge.io/;
-+    homepage = "https://gputils.sourceforge.io";
-+    description = "A collection of tools for the Microchip (TM) PIC microcontrollers. It includes gpasm, gplink, and gplib";
+   meta = with lib; {
++    homepage = "https://amarok.kde.org";
++    description = "A powerful music player with an intuitive interface";
      license = licenses.gpl2;
-     maintainers = with maintainers; [ yorickvp ];
-     platforms = platforms.linux;
+     maintainers = with maintainers; [ peterhoeg ];
+   };
