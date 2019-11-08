@@ -1,33 +1,37 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins.youcompleteme: fix python interpreter
-Date: Fri, 08 Nov 2019 23:27:03 +0000
-Message-ID: <73081.patch.19c6b30d73b4@nixpkgs.nixlore.dev>
-In-Reply-To: <73081@nixpkgs.nixlore.dev>
-References: <73081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/users:added users.allowLoginless option
+Date: Fri, 08 Nov 2019 23:28:03 +0000
+Message-ID: <73082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73081/commits/19c6b30d73b46bd9b412993bfa6076ec1b365abf
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73082
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/overrides.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Fixes https://github.com/NixOS/nixpkgs/issues/73003
+Also made security.initialRootPassword a renamed option
 
-diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-index 73dd2bdec5e1..19902174a83b 100644
---- a/pkgs/misc/vim-plugins/overrides.nix
-+++ b/pkgs/misc/vim-plugins/overrides.nix
-@@ -430,8 +430,8 @@ self: super: {
-   youcompleteme = super.youcompleteme.overrideAttrs(old: {
-     buildPhase = ''
-       substituteInPlace plugin/youcompleteme.vim \
--        --replace "'ycm_python_interpreter_path', '''" \
--        "'ycm_python_interpreter_path', '${python3}/bin/python'"
-+        --replace "'ycm_path_to_python_interpreter', '''" \
-+        "'ycm_path_to_python_interpreter', '${python3}/bin/python3'"
- 
-       rm -r third_party/ycmd
-       ln -s ${ycmd}/lib/ycmd third_party
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73082
+base-commit: 3022fde292ea03af1b5350947965f742f7a7386f
