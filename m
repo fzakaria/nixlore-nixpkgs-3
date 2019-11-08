@@ -1,29 +1,19 @@
-From: "Oleksii Filonenko" <brightone@protonmail.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Apply changes from code review
-Date: Fri, 08 Nov 2019 11:55:09 +0000
-Message-ID: <73038.patch.c3bece90929e@nixpkgs.nixlore.dev>
-In-Reply-To: <73038@nixpkgs.nixlore.dev>
-References: <73038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncmpc: 0.35 -> 0.36
+Date: Fri, 08 Nov 2019 12:14:00 +0000
+Message-ID: <73000.r314164371@nixpkgs.nixlore.dev>
+In-Reply-To: <73000@nixpkgs.nixlore.dev>
+References: <73000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73038/commits/c3bece90929ecf9e1581c257a4fbbb3c6ac63e92
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73000#pullrequestreview-314164371
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: zimbatm <zimbatm@users.noreply.github.com>
----
- pkgs/applications/misc/epr/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/applications/misc/epr/default.nix b/pkgs/applications/misc/epr/default.nix
-index aa5b36fe83a0..f67c15f0a994 100644
---- a/pkgs/applications/misc/epr/default.nix
-+++ b/pkgs/applications/misc/epr/default.nix
-@@ -1,4 +1,4 @@
--{ lib, python3Packages, fetchFromGitHub, ncurses }:
-+{ lib, python3Packages, fetchFromGitHub }:
- 
- python3Packages.buildPythonApplication rec {
-   pname = "epr";
+Thanks! Will also backport to 19.09.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
