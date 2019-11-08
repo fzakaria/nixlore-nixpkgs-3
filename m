@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/smokeping: port test to python
-Date: Fri, 08 Nov 2019 20:34:39 +0000
-Message-ID: <73057.c551980422@nixpkgs.nixlore.dev>
-In-Reply-To: <73057@nixpkgs.nixlore.dev>
-References: <73057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: 7.66.0 -> 7.67.0
+Date: Fri, 08 Nov 2019 20:38:30 +0000
+Message-ID: <73062.c551981541@nixpkgs.nixlore.dev>
+In-Reply-To: <73062@nixpkgs.nixlore.dev>
+References: <73062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73057#issuecomment-551980422
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73062#issuecomment-551981541
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/65
+@GrahamcOfBorg build curl
