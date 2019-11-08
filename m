@@ -1,20 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Firefox failing to build due to rustc update
-Date: Fri, 08 Nov 2019 07:44:32 +0000
-Message-ID: <73023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.09] opencv3: 3.4.7 -> 3.4.8, addressing CVE-2019-14491, CVE-2019-14492 & CVE-2019-15939
+Date: Fri, 08 Nov 2019 07:51:38 +0000
+Message-ID: <72955.c551423434@nixpkgs.nixlore.dev>
+In-Reply-To: <72955@nixpkgs.nixlore.dev>
+References: <72955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73023
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72955#issuecomment-551423434
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Firefox is faililng to build due to log limit being exceeded.
-
-see: https://hydra.nixos.org/build/105989750/nixlog/1
-
-cc @worldofpeace @taku0
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/73023
+Fixed by: https://github.com/NixOS/nixpkgs/pull/72993
