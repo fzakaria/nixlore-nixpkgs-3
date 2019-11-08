@@ -1,17 +1,27 @@
-From: "siscia" <siscia@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Impossible to build expat
-Date: Fri, 08 Nov 2019 12:00:29 +0000
-Message-ID: <71075.c551669133@nixpkgs.nixlore.dev>
-In-Reply-To: <71075@nixpkgs.nixlore.dev>
-References: <71075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openconnect: Add darwin support
+Date: Fri, 08 Nov 2019 13:00:19 +0000
+Message-ID: <71318.rc344162207@nixpkgs.nixlore.dev>
+In-Reply-To: <71318.rc341809119@nixpkgs.nixlore.dev>
+References: <71318@nixpkgs.nixlore.dev> <71318.rc341809119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71075#issuecomment-551669133
-X-GitHub-Login: siscia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71318#discussion_r344162207
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes indeed I am rebuild everything for unrelated reasons.
+> diff --git a/pkgs/tools/networking/openconnect/default.nix b/pkgs/tools/networking/openconnect/default.nix
+> @@ -14,21 +20,23 @@ stdenv.mkDerivation rec {
+> [...]
+>      "--without-openssl-version-check"
+>    ];
+>  
+> +  buildInputs = [ openssl gnutls gmp libxml2 stoken zlib ]
+> +    ++ stdenv.lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.PCSC;
+>    nativeBuildInputs = [ pkgconfig ];
+> -  propagatedBuildInputs = [ vpnc openssl gnutls gmp libxml2 stoken zlib ];
+> +  propagatedBuildInputs = [ vpnc ];
 
-Glad that it is clarified!
+@LnL7 Ok. I removed vpnc completely from buildInputs.
