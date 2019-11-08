@@ -1,36 +1,44 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/pppd: port test to python
-Date: Fri, 08 Nov 2019 16:11:05 +0000
-Message-ID: <73056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/pppd: port test to python
+Date: Fri, 08 Nov 2019 16:11:06 +0000
+Message-ID: <73056.patch.24b540d3ce52@nixpkgs.nixlore.dev>
+In-Reply-To: <73056@nixpkgs.nixlore.dev>
+References: <73056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73056/commits/24b540d3ce52ec0a26b9077622463604bf0b539a
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#72828
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @tfc @worldofpeace
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73056
-base-commit: 9fe4e068123146afda5f2b9a6d630ba76d1daff5
+ nixos/tests/pppd.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/tests/pppd.nix b/nixos/tests/pppd.nix
+index 91f811859093..bda0aa75bb50 100644
+--- a/nixos/tests/pppd.nix
++++ b/nixos/tests/pppd.nix
+@@ -1,4 +1,4 @@
+-import ./make-test.nix (
++import ./make-test-python.nix (
+   let
+     chap-secrets = {
+       text = ''"flynn" * "reindeerflotilla" *'';
+@@ -53,10 +53,10 @@ import ./make-test.nix (
+         environment.etc."ppp/chap-secrets" = chap-secrets;
+       };
+     };
+-  
++
+     testScript = ''
+-      startAll;
+-      $client->waitUntilSucceeds("ping -c1 -W1 192.0.2.1");
+-      $server->waitUntilSucceeds("ping -c1 -W1 192.0.2.2");
++      start_all()
++      client.wait_until_succeeds("ping -c1 -W1 192.0.2.1")
++      server.wait_until_succeeds("ping -c1 -W1 192.0.2.2")
+     '';
+-  })  
++  })
