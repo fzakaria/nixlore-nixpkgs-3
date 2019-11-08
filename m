@@ -1,88 +1,83 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/20] pythonPackages.flask-mongoengine: init at 0.9.5
-Date: Fri, 08 Nov 2019 21:03:27 +0000
-Message-ID: <73074.patch.9c983fbf04ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/20] pythonPackages.flask-babelex: init at 0.9.3
+Date: Fri, 08 Nov 2019 21:03:28 +0000
+Message-ID: <73074.patch.68520f783aac@nixpkgs.nixlore.dev>
 In-Reply-To: <73074@nixpkgs.nixlore.dev>
 References: <73074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73074/commits/9c983fbf04ced95de6d0ec65f8b5a04858955271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73074/commits/68520f783aac51515ac45f095369ee268e211706
 X-GitHub-Login: ingenieroariel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../flask-mongoengine/default.nix             | 47 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/flask-mongoengine/default.nix
+ .../python-modules/flask-babelex/default.nix  | 44 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flask-babelex/default.nix
 
-diff --git a/pkgs/development/python-modules/flask-mongoengine/default.nix b/pkgs/development/python-modules/flask-mongoengine/default.nix
+diff --git a/pkgs/development/python-modules/flask-babelex/default.nix b/pkgs/development/python-modules/flask-babelex/default.nix
 new file mode 100644
-index 000000000000..5e61a2415b7c
+index 000000000000..c94cbaf891c1
 --- /dev/null
-+++ b/pkgs/development/python-modules/flask-mongoengine/default.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/development/python-modules/flask-babelex/default.nix
+@@ -0,0 +1,44 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
++, fetchPypi
 +, flask
-+, flask_wtf
-+, mongoengine
-+, six
-+, nose
-+, rednose
-+, coverage
++, Babel
++, speaklater
++, jinja2
++, pytest
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "flask-mongoengine";
-+  version = "0.9.5";
++  pname = "flask-babelex";
++  version = "0.9.3";
 +
-+  src = fetchFromGitHub {
-+    owner = "MongoEngine";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "05hfddf1dm594wnjyqhj0zmjfsf1kpmx1frjwhypgzx4hf62qcmr";
++  src = fetchPypi {
++    inherit version;
++    pname = "Flask-BabelEx";
++    sha256 = "cf79cdedb5ce860166120136b0e059e9d97b8df07a3bc2411f6243de04b754b4";
 +  };
 +
 +  propagatedBuildInputs = [
 +    flask
-+    flask_wtf
-+    mongoengine
-+    six
++    Babel
++    speaklater
++    jinja2
 +  ];
 +
-+  # they set test requirements to setup_requirements...
-+  buildInputs = [
-+    nose
-+    rednose
-+    coverage
++  checkInputs = [
++    pytest
 +  ];
 +
-+  # tests require working mongodb connection
-+  doCheck = false;
++  checkPhase = ''
++    pytest tests/tests.py -k "not test_init_app \
++                              and not test_custom_locale_selector \
++                              and not test_basics"
++  '';
 +
 +  meta = with lib; {
-+    description = "Flask-MongoEngine is a Flask extension that provides integration with MongoEngine and WTF model forms";
-+    homepage = https://github.com/mongoengine/flask-mongoengine;
++    description = "Adds i18n/l10n support to Flask applications";
++    homepage = http://github.com/mrjoes/flask-babelex;
 +    license = licenses.bsd3;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f84886dd5431..67ef5d8bba19 100644
+index 67ef5d8bba19..ef3e040b05e2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3231,6 +3231,10 @@ in {
+@@ -3205,6 +3205,8 @@ in {
  
-   flask_migrate = callPackage ../development/python-modules/flask-migrate { };
+   flask-babel = callPackage ../development/python-modules/flask-babel { };
  
-+  flask-mongoengine = callPackage ../development/python-modules/flask-mongoengine { };
++  flask-babelex = callPackage ../development/python-modules/flask-babelex { };
 +
-+  flask_oauthlib = callPackage ../development/python-modules/flask-oauthlib { };
-+
-   flask-paginate = callPackage ../development/python-modules/flask-paginate { };
+   flask-bootstrap = callPackage ../development/python-modules/flask-bootstrap { };
  
-   flask_principal = callPackage ../development/python-modules/flask-principal { };
+   flask-caching = callPackage ../development/python-modules/flask-caching { };
