@@ -1,67 +1,52 @@
 From: "Kai Wohlfahrt" <kai.wohlfahrt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pytest-black: patch black dependency
-Date: Fri, 08 Nov 2019 15:48:12 +0000
-Message-ID: <73053.patch.b8669db9955b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] portend: patch for black 19.10b0
+Date: Fri, 08 Nov 2019 15:48:13 +0000
+Message-ID: <73053.patch.b973925e3f76@nixpkgs.nixlore.dev>
 In-Reply-To: <73053@nixpkgs.nixlore.dev>
 References: <73053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73053/commits/b8669db9955b87e4e9d65fa6573d34f937c35190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73053/commits/b973925e3f7699b7dbbabe619eb342ed32f11ca4
 X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change is pending upstream in #29, but it is stale.
 ---
- pkgs/development/python-modules/black/default.nix   |  2 +-
- .../python-modules/pytest-black/black-version.patch | 13 +++++++++++++
- .../python-modules/pytest-black/default.nix         |  1 +
- 3 files changed, 15 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/python-modules/pytest-black/black-version.patch
+ .../python-modules/portend/black-19.10b0.patch      | 13 +++++++++++++
+ pkgs/development/python-modules/portend/default.nix |  1 +
+ 2 files changed, 14 insertions(+)
+ create mode 100644 pkgs/development/python-modules/portend/black-19.10b0.patch
 
-diff --git a/pkgs/development/python-modules/black/default.nix b/pkgs/development/python-modules/black/default.nix
-index 6a2ed87162b8..00678ca420d3 100644
---- a/pkgs/development/python-modules/black/default.nix
-+++ b/pkgs/development/python-modules/black/default.nix
-@@ -14,7 +14,7 @@ buildPythonPackage rec {
-     sha256 = "0f8mr0yzj78q1dx7v6ggbgfir2wv0n5z2shfbbvfdq7910xbgvf2";
-   };
- 
--  buildInputs = [ setuptools_scm ];
-+  nativeBuildInputs = [ setuptools_scm ];
-   checkInputs =  [ pytest glibcLocales ];
- 
-   # Necessary for the tests to pass on Darwin with sandbox enabled.
-diff --git a/pkgs/development/python-modules/pytest-black/black-version.patch b/pkgs/development/python-modules/pytest-black/black-version.patch
+diff --git a/pkgs/development/python-modules/portend/black-19.10b0.patch b/pkgs/development/python-modules/portend/black-19.10b0.patch
 new file mode 100644
-index 000000000000..93bb4180930c
+index 000000000000..e781139e3192
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-black/black-version.patch
++++ b/pkgs/development/python-modules/portend/black-19.10b0.patch
 @@ -0,0 +1,13 @@
-+diff --git a/setup.py b/setup.py
-+index 5c9ce5f..84b148a 100644
-+--- a/setup.py
-++++ b/setup.py
-+@@ -26,6 +26,6 @@ setup(
-+     python_requires=">=2.7",
-+     install_requires=[
-+         "pytest>=3.5.0",
-+-        'black==19.3b0; python_version >= "3.6"',
-++        'black; python_version >= "3.6"',
-+         "toml",
-+     ],
-+     use_scm_version=True,
++diff --git a/test_portend.py b/test_portend.py
++index b2de8c2..3f90276 100644
++--- a/test_portend.py
+++++ b/test_portend.py
++@@ -21,7 +21,7 @@ def socket_infos():
++ 
++ 
++ def id_for_info(info):
++-    af, = info[:1]
+++    (af,) = info[:1]
++     return str(af)
++ 
++ 
 \ No newline at end of file
-diff --git a/pkgs/development/python-modules/pytest-black/default.nix b/pkgs/development/python-modules/pytest-black/default.nix
-index 508dbdf0863c..b129f9eec4b3 100644
---- a/pkgs/development/python-modules/pytest-black/default.nix
-+++ b/pkgs/development/python-modules/pytest-black/default.nix
-@@ -14,6 +14,7 @@ buildPythonPackage rec {
-     sha256 = "03gwwy1h3qnfh6vpfhgsa5ag53a9sw1g42sc2s8a2hilwb7yrfvm";
+diff --git a/pkgs/development/python-modules/portend/default.nix b/pkgs/development/python-modules/portend/default.nix
+index b7d730d6ae00..9cc88983a303 100644
+--- a/pkgs/development/python-modules/portend/default.nix
++++ b/pkgs/development/python-modules/portend/default.nix
+@@ -10,6 +10,7 @@ buildPythonPackage rec {
+     sha256 = "19dc27bfb3c72471bd30a235a4d5fbefef8a7e31cab367744b5d87a205e7bfd9";
    };
  
-+  patches = [ ./black-version.patch ];
-   nativeBuildInputs = [ setuptools_scm ];
- 
-   propagatedBuildInputs = [ black pytest toml ];
++  patches = [ ./black-19.10b0.patch ];
+   postPatch = ''
+     substituteInPlace pytest.ini --replace "--flake8" ""
+   '';
