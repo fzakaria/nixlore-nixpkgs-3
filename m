@@ -1,22 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vim-youcompleteme: fix python interpreter
-Date: Fri, 08 Nov 2019 23:44:33 +0000
-Message-ID: <73081.rc344408113@nixpkgs.nixlore.dev>
-In-Reply-To: <73081.patch.896ccae5d062@nixpkgs.nixlore.dev>
-References: <73081@nixpkgs.nixlore.dev> <73081.patch.896ccae5d062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dictances: init at 1.5.0
+Date: Fri, 08 Nov 2019 23:45:38 +0000
+Message-ID: <73079.rc344408305@nixpkgs.nixlore.dev>
+In-Reply-To: <73079.patch.071766c0ffbd@nixpkgs.nixlore.dev>
+References: <73079@nixpkgs.nixlore.dev> <73079.patch.071766c0ffbd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73081#discussion_r344408113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73079#discussion_r344408305
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -8606,6 +8606,7 @@ in
->      inherit (darwin.apple_sdk.frameworks) Security;
->    };
->    rustracerd = callPackage ../development/tools/rust/racerd {
-> +    inherit (rustPackages_1_38_0) rustPlatform;
+> diff --git a/pkgs/development/python-modules/dictances/default.nix b/pkgs/development/python-modules/dictances/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    inherit pname version;
+> +    sha256 = "1xc89j6n5j9i8jk6qv2y87wcny3aq5g06w26b91z1ycm8mkyayzy";
+> +  };
+> +
+> +  # Missing some nixpkgs
+> +  doCheck = false;
+> +
+> +  disabled = !isPy3k;
 
-Is this a related change?
+please move this under version :)
