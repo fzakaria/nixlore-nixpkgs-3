@@ -1,25 +1,25 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Add ledger_agent, trezor_agent and keepkey_agent packages
-Date: Fri, 08 Nov 2019 21:59:26 +0000
-Message-ID: <69153.rc344383392@nixpkgs.nixlore.dev>
-In-Reply-To: <69153.patch.d43ef23e6adf@nixpkgs.nixlore.dev>
-References: <69153@nixpkgs.nixlore.dev> <69153.patch.d43ef23e6adf@nixpkgs.nixlore.dev>
+Date: Fri, 08 Nov 2019 21:59:30 +0000
+Message-ID: <69153.rc344383411@nixpkgs.nixlore.dev>
+In-Reply-To: <69153.patch.a75f3883effe@nixpkgs.nixlore.dev>
+References: <69153@nixpkgs.nixlore.dev> <69153.patch.a75f3883effe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69153#discussion_r344383392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69153#discussion_r344383411
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/keepkey_agent/default.nix b/pkgs/development/python-modules/keepkey_agent/default.nix
+> diff --git a/pkgs/development/python-modules/ledger_agent/default.nix b/pkgs/development/python-modules/ledger_agent/default.nix
 > @@ -0,0 +1,29 @@
 > [...]
-> +    keepkey libagent setuptools wheel
+> +    ledgerblue libagent setuptools wheel
 > +  ];
 > +
 > +  meta = with stdenv.lib; {
-> +    description = "Using KeepKey as hardware-based SSH/PGP agent";
+> +    description = "Using Ledger as hardware-based SSH/PGP agent";
 > +    homepage = https://github.com/romanz/trezor-agent;
 > +    license = licenses.gpl3;
 > +    maintainers = with maintainers; [ hkjn np mmahut ];
