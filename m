@@ -1,40 +1,38 @@
-From: "wakira" <wakira@users.noreply.github.com>
+From: "Sheng Wang" <sheng@a64.work>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] audacity: use gtk version passed through wxwidgets
-Date: Fri, 08 Nov 2019 15:54:05 +0000
-Message-ID: <73055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] audacity: use gtk version passed through wxwidgets
+Date: Fri, 08 Nov 2019 15:54:06 +0000
+Message-ID: <73055.patch.ecf124f17111@nixpkgs.nixlore.dev>
+In-Reply-To: <73055@nixpkgs.nixlore.dev>
+References: <73055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73055/commits/ecf124f1711133e723b649fd5e3714a100b6181b
 X-GitHub-Login: wakira
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Make possible to build against gtk3, which is useful for HiDPI displays.
-
-###### Motivation for this change
-audacity looks pretty bad with HiDPI scaling on gtk2. This change removes hard dependency on gtk2, which should prevent build failure when wxWidgets is overridden to build against gtk3.
-
-\* The option to use gtk3 is not very obvious. Maybe we should use an alternative approach, such as a `withGtk3` option that overrides the gtk version in wxWidgets?
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @the-kenny
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73055
-base-commit: 8e069a159735a7837fd6cbc90fafd4fd1ae864ea
+ pkgs/applications/audio/audacity/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/audacity/default.nix b/pkgs/applications/audio/audacity/default.nix
+index 6be40a7b93aa..deb77061a39a 100644
+--- a/pkgs/applications/audio/audacity/default.nix
++++ b/pkgs/applications/audio/audacity/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, wxGTK30, pkgconfig, file, gettext, gtk2,
++{ stdenv, fetchurl, wxGTK30, pkgconfig, file, gettext,
+   libvorbis, libmad, libjack2, lv2, lilv, serd, sord, sratom, suil, alsaLib, libsndfile, soxr, flac, lame,
+   expat, libid3tag, ffmpeg, soundtouch, /*, portaudio - given up fighting their portaudio.patch */
+   autoconf, automake, libtool
+@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [
+     file gettext wxGTK30 expat alsaLib
+-    libsndfile soxr libid3tag libjack2 lv2 lilv serd sord sratom suil gtk2
++    libsndfile soxr libid3tag libjack2 lv2 lilv serd sord sratom suil wxGTK30.gtk
+     ffmpeg libmad lame libvorbis flac soundtouch
+     autoconf automake libtool # for the preConfigure phase
+   ]; #ToDo: detach sbsms
