@@ -1,40 +1,32 @@
-From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] webkitgtk: 2.26.1 -> 2.26.2
-Date: Fri, 08 Nov 2019 15:33:16 +0000
-Message-ID: <73052.patch.333395295983@nixpkgs.nixlore.dev>
-In-Reply-To: <73052@nixpkgs.nixlore.dev>
-References: <73052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lorri: init at version unstable-2019-10-30
+Date: Fri, 08 Nov 2019 15:34:15 +0000
+Message-ID: <72889.rc344231578@nixpkgs.nixlore.dev>
+In-Reply-To: <72889.rc343180509@nixpkgs.nixlore.dev>
+References: <72889@nixpkgs.nixlore.dev> <72889.rc343180509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73052/commits/333395295983bde7f53e798565a6a66991887b45
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72889#discussion_r344231578
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/webkitgtk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/misc/lorri/default.nix b/pkgs/tools/misc/lorri/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  nativeBuildInputs = [ pkgs.nix pkgs.direnv pkgs.which ];
+> +  buildInputs =
+> +    stdenv.lib.optionals stdenv.isDarwin [ CoreServices Security cf-private ];
+> +
+> +  cargoSha256 = "1daff4plh7hwclfp21hkx4fiflh9r80y2c7k2sd3zm4lmpy0jpfz";
+> +
+> +  # Note that https://travis-ci.org/target/lorri/builds/605036891 passed.
+> +  doCheck = false;
 
-diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index 7d48b68d14c7..f20d12359c98 100644
---- a/pkgs/development/libraries/webkitgtk/default.nix
-+++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -16,7 +16,7 @@ assert stdenv.isDarwin -> !enableGtk2Plugins;
- with stdenv.lib;
- stdenv.mkDerivation rec {
-   pname = "webkitgtk";
--  version = "2.26.1";
-+  version = "2.26.2";
- 
-   meta = {
-     description = "Web content rendering engine, GTK port";
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://webkitgtk.org/releases/${pname}-${version}.tar.xz";
--    sha256 = "0mfikjfjhwcnrxbzdyh3fl9bbs2azgbdnx8h5910h41b3n022jvb";
-+    sha256 = "04k5h0sid9azsqz9pyq436v1rx4lnfrhvmcgmicqb0c0g9iz103b";
-   };
- 
-   patches = optionals stdenv.isLinux [
+Yep, you can do something like
+
+```
+preCheck = ''
+  export NIX_PATH=nixpkgs=${src}/nix/bogus-nixpkgs
+''
