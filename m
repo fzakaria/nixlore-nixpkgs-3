@@ -1,88 +1,72 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/20] pythonPackages.mongoengine: init at 0.18.2
-Date: Fri, 08 Nov 2019 21:03:25 +0000
-Message-ID: <73074.patch.3fb612cdc92c@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/20] pythonPackages.wtf-peewee: init at 3.0.0
+Date: Fri, 08 Nov 2019 21:03:26 +0000
+Message-ID: <73074.patch.ad8b178b0bd2@nixpkgs.nixlore.dev>
 In-Reply-To: <73074@nixpkgs.nixlore.dev>
 References: <73074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73074/commits/3fb612cdc92cd057e7a9ada1359045ee21cdd040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73074/commits/ad8b178b0bd24c195785b8b507f3b3d97eb400c6
 X-GitHub-Login: ingenieroariel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mongoengine/default.nix    | 49 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/mongoengine/default.nix
+ .../python-modules/wtf-peewee/default.nix     | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/wtf-peewee/default.nix
 
-diff --git a/pkgs/development/python-modules/mongoengine/default.nix b/pkgs/development/python-modules/mongoengine/default.nix
+diff --git a/pkgs/development/python-modules/wtf-peewee/default.nix b/pkgs/development/python-modules/wtf-peewee/default.nix
 new file mode 100644
-index 000000000000..db20d9442ef1
+index 000000000000..a01aaa4631af
 --- /dev/null
-+++ b/pkgs/development/python-modules/mongoengine/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/wtf-peewee/default.nix
+@@ -0,0 +1,33 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
-+, pymongo
-+, six
-+, blinker
-+, nose
-+, pillow
-+, coverage
++, fetchPypi
++, peewee
++, wtforms
++, python
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "mongoengine";
-+  version = "0.18.2";
++  pname = "wtf-peewee";
++  version = "3.0.0";
 +
-+  src = fetchFromGitHub {
-+    owner = "MongoEngine";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0gx091h9rcykdj233srrl3dfc0ly52p6r4qc9ah6z0f694kmqj1v";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "acd05d136c8595da3327fcf9176fa85fdcec1f2aac51d235e46e6fc7a0871283";
 +  };
 +
 +  propagatedBuildInputs = [
-+    pymongo
-+    six
++    peewee
++    wtforms
 +  ];
 +
-+  checkInputs = [
-+    nose
-+    pillow
-+    coverage
-+    blinker
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "coverage==4.2" "coverage"
++  checkPhase = ''
++    ${python.interpreter} runtests.py
 +  '';
 +
-+  # tests require mongodb running in background
-+  doCheck = false;
-+
 +  meta = with lib; {
-+    description = "MongoEngine is a Python Object-Document Mapper for working with MongoDB";
-+    homepage = http://mongoengine.org/;
++    description = "WTForms integration for peewee models";
++    homepage = https://github.com/coleifer/wtf-peewee/;
 +    license = licenses.mit;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d28c9544daf9..c0dcf661265a 100644
+index c0dcf661265a..f84886dd5431 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4480,6 +4480,8 @@ in {
+@@ -3257,6 +3257,8 @@ in {
  
-   mongodict = callPackage ../development/python-modules/mongodict { };
+   wtforms = callPackage ../development/python-modules/wtforms { };
  
-+  mongoengine = callPackage ../development/python-modules/mongoengine { };
++  wtf-peewee = callPackage ../development/python-modules/wtf-peewee { };
 +
-   repoze_who = callPackage ../development/python-modules/repoze_who { };
- 
-   vobject = callPackage ../development/python-modules/vobject { };
+   graph-tool = callPackage ../development/python-modules/graph-tool/2.x.x.nix {
+     inherit (pkgs) pkgconfig;
+   };
