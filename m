@@ -1,15 +1,15 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "Azulinho" <Azulinho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: phantomjs2 does not build on darwin
-Date: Thu, 07 Nov 2019 13:03:16 +0000
-Message-ID: <22172.c551070093@nixpkgs.nixlore.dev>
-In-Reply-To: <22172@nixpkgs.nixlore.dev>
-References: <22172@nixpkgs.nixlore.dev>
+Subject: Re: NixOS EBS AMI has a default root filesystem size that's uncomfortably small
+Date: Fri, 08 Nov 2019 11:59:03 +0000
+Message-ID: <22211.c551667108@nixpkgs.nixlore.dev>
+In-Reply-To: <22211@nixpkgs.nixlore.dev>
+References: <22211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22172#issuecomment-551070093
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22211#issuecomment-551667108
+X-GitHub-Login: Azulinho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can somebody on darwin please verify whether it works now?
+@ORESoftware https://tech.mybuilder.com/how-to-expand-a-linux-aws-ebs-root-partition-volume-without-rebooting/
