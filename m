@@ -1,52 +1,27 @@
-From: "aaronjanse" <aaronjanse@users.noreply.github.com>
+From: "berbiche" <berbiche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Cursor is too tiny on HiDPI displays
-Date: Wed, 06 Nov 2019 17:03:55 +0000
-Message-ID: <34603.c550405277@nixpkgs.nixlore.dev>
+Date: Fri, 08 Nov 2019 22:17:43 +0000
+Message-ID: <34603.c552011579@nixpkgs.nixlore.dev>
 In-Reply-To: <34603@nixpkgs.nixlore.dev>
 References: <34603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34603#issuecomment-550405277
-X-GitHub-Login: aaronjanse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34603#issuecomment-552011579
+X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In case it helps anyone, here are the options I set for my hidpi machine:
+Thanks for your sharing your configuration.
 
-```nix
-{
-  environment.variables = {
-    GDK_SCALE = "2";
-    GDK_DPI_SCALE = "0.5";
-    QT_AUTO_SCREEN_SCALE_FACTOR = "1";
-  };
+This configuration is somewhat undesirable though because I don't use a fix setup and the scaling I need would change based on the monitors I have at my disposition.
 
-  services.xserver.dpi = 227;
-}
-```
+My use-case is that of a student walking around campus with its laptop and connecting it to various displays with different resolutions and DPIs.
 
-For the cursor, I currently use this for home-manager (under `home-manager.users.ajanse`):
+For instance, I need scaling for my laptop's display (15" 4k at 1.5 scale, effectively 2560x1440) while I also use standard 1080p monitors that do not require scaling.
 
-```nix
-{
-  xsession.pointerCursor = {
-    name = "Vanilla-DMZ";
-    package = pkgs.vanilla-dmz;
-    size = 128;
-  };
-}
-```
+> Is there a reason that the above options aren't the default in NixOS when services.xserver.dpi is above a certain value?
 
-But I think I think I used to use the non-home-manager code:
-```nix
-{
-  displayManager.lightdm.greeters.gtk.cursorTheme = {
-    name = "Vanilla-DMZ";
-    package = pkgs.vanilla-dmz;
-    size = 64;
-  };
-}
-```
+While not a bad solution, __the proposed solution is constrained to a homogeneous environment__.
 
-Assuming the nobody wants tiny scaling on a hidpi screen, is there a reason that the above options aren't the default in NixOS when `services.xserver.dpi` is above a certain value?
+Not to lessen the efforts made by the contributors to the project, but it _just works™_ on Manjaro (and probably other distros), without any explicit configurations or environment variables (so it is feasible, but how?)
