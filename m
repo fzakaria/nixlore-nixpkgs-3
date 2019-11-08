@@ -1,19 +1,17 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "lazka" <lazka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libco-canonical: fix pkgconfig includedir
-Date: Fri, 08 Nov 2019 17:02:26 +0000
-Message-ID: <73020.r314335091@nixpkgs.nixlore.dev>
-In-Reply-To: <73020@nixpkgs.nixlore.dev>
-References: <73020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsass: 3.6.1 -> 3.6.3
+Date: Fri, 08 Nov 2019 17:09:40 +0000
+Message-ID: <72934.c551911601@nixpkgs.nixlore.dev>
+In-Reply-To: <72934@nixpkgs.nixlore.dev>
+References: <72934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73020#pullrequestreview-314335091
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72934#issuecomment-551911601
+X-GitHub-Login: lazka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Yeah, though this might be a new problem: [sass/libsass#3033](https://github.com/sass/libsass/issues/3033). Apparently building arc-theme takes tons of ram/time.
 
-Looks good to me!
-
-Reviewed-by: wucke13 <wucke13@users.noreply.github.com>
+Same for the default gtk theme.
