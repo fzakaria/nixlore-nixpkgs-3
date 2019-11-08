@@ -1,19 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Not allowed to have a loginless system
-Date: Fri, 08 Nov 2019 07:00:29 +0000
-Message-ID: <73003.c551410476@nixpkgs.nixlore.dev>
-In-Reply-To: <73003@nixpkgs.nixlore.dev>
-References: <73003@nixpkgs.nixlore.dev>
+Subject: tor-browser: Installation fails because all mirrors are down for 8.5.5
+Date: Fri, 08 Nov 2019 07:23:56 +0000
+Message-ID: <73021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73003#issuecomment-551410476
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73021
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->There are reasons to want a system, that has no user that can log in by SSH or with their password, for example in a declarative container
+NixOS ver: 19.09
+The tor-browser package is broken. The installation fails, since the tor project took down the mirrors for version 8.5.5.
 
-Is it an option to set a randomly-generated `hashedPassword` (the hash itself would be generated, not obtained by honestly hashing a password)? Recovering the password from such a hash is probably harder than a lot of other attack vectors.
-
-But an override «doLockOutEveryone» sounds fine.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/73021
