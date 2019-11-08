@@ -1,33 +1,46 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vim-youcompleteme: fix python interpreter
-Date: Fri, 08 Nov 2019 23:27:01 +0000
-Message-ID: <73081@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rustracerd: fix build
+Date: Fri, 08 Nov 2019 23:27:02 +0000
+Message-ID: <73081.patch.896ccae5d062@nixpkgs.nixlore.dev>
+In-Reply-To: <73081@nixpkgs.nixlore.dev>
+References: <73081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73081/commits/896ccae5d0624b698e56721e8e52c6c64b3298e4
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The variables where renamed, perhaps it would be better to use a patch here instead.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73081
-base-commit: ac8d8508781139da77c48b61a3770275c7e2b59d
+ pkgs/development/tools/rust/racerd/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                | 1 +
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/racerd/default.nix b/pkgs/development/tools/rust/racerd/default.nix
+index a665b466ef4e..9457a08556af 100644
+--- a/pkgs/development/tools/rust/racerd/default.nix
++++ b/pkgs/development/tools/rust/racerd/default.nix
+@@ -19,8 +19,8 @@ buildRustPackage rec {
+ 
+   cargoSha256 = "07130587drrdkrk7aqb8pl8i3p485qr6xh1m86630ydlnb9z6s6i";
+ 
+-  buildInputs = [ makeWrapper ]
+-                ++ stdenv.lib.optional stdenv.isDarwin Security;
++  nativeBuildInputs = [ makeWrapper ];
++  buildInputs = stdenv.lib.optional stdenv.isDarwin Security;
+ 
+   RUST_SRC_PATH = rustPlatform.rustcSrc;
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6617efc69895..1413403e733f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8606,6 +8606,7 @@ in
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
+   rustracerd = callPackage ../development/tools/rust/racerd {
++    inherit (rustPackages_1_38_0) rustPlatform;
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
+   rust-bindgen = callPackage ../development/tools/rust/bindgen { };
