@@ -1,15 +1,15 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.grpcio-tools: fix undefined symbol error on armv6l
-Date: Thu, 07 Nov 2019 23:42:11 +0000
-Message-ID: <67808.closed.1573170131@nixpkgs.nixlore.dev>
-In-Reply-To: <67808@nixpkgs.nixlore.dev>
-References: <67808@nixpkgs.nixlore.dev>
+Subject: Re: packaging request: texlab
+Date: Fri, 08 Nov 2019 06:26:51 +0000
+Message-ID: <67934.c551402640@nixpkgs.nixlore.dev>
+In-Reply-To: <67934@nixpkgs.nixlore.dev>
+References: <67934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67808
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67934#issuecomment-551402640
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I think Texlab can now be packaged, rustc 1.39.0 is released and merged to master, see #72980.
