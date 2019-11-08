@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.crypto-commons: init at unstable-2019-11-08
-Date: Fri, 08 Nov 2019 23:52:48 +0000
-Message-ID: <73069.rc344409485@nixpkgs.nixlore.dev>
+Date: Fri, 08 Nov 2019 23:54:17 +0000
+Message-ID: <73069.rc344409730@nixpkgs.nixlore.dev>
 In-Reply-To: <73069.patch.ab98be76b7a1@nixpkgs.nixlore.dev>
 References: <73069@nixpkgs.nixlore.dev> <73069.patch.ab98be76b7a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73069#discussion_r344409485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73069#discussion_r344409730
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,7 +24,11 @@ Content-Transfer-Encoding: 8bit
 > +  checkInputs = [ gmpy2 ];
 > +
 
+because there's no tests, at least verify you can import it correctly.
 ```suggestion
-  # repository doesn't include tests
-  doCheck = false;
+
+  pythonImportsCheck = [
+    "crypto_commons.generic"
+    "crypto_commons.rsa.rsa_commons"
+  ];
 ```
