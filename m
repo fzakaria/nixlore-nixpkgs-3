@@ -1,28 +1,23 @@
-From: "andys8" <andys8@users.noreply.github.com>
+From: "rizary" <rizary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qutebrowser on ubuntu core dump
-Date: Fri, 08 Nov 2019 12:17:13 +0000
-Message-ID: <66755.c551692499@nixpkgs.nixlore.dev>
-In-Reply-To: <66755@nixpkgs.nixlore.dev>
-References: <66755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/digital-ocean-image: init (rebase)
+Date: Fri, 08 Nov 2019 14:25:04 +0000
+Message-ID: <66978.rc344196744@nixpkgs.nixlore.dev>
+In-Reply-To: <66978.rc344012655@nixpkgs.nixlore.dev>
+References: <66978@nixpkgs.nixlore.dev> <66978.rc344012655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66755#issuecomment-551692499
-X-GitHub-Login: andys8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66978#discussion_r344196744
+X-GitHub-Login: rizary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Confirming issue. Can't run qutebrowser on ubuntu 18.04, too.
-```shell
-13:16:57 WARNING: qglx_findConfig: Failed to finding matching FBConfig for QSurfaceFormat(version 2.0, options QFlags<QSurfaceFormat::FormatOption>(), depthBufferSize -1, redBufferSize 1, greenBufferSize 1, blueBufferSize 1, alphaBufferSize -1, stencilBufferSize -1, samples -1, swapBehavior QSurfaceFormat::SingleBuffer, swapInterval 1, colorSpace QSurfaceFormat::DefaultColorSpace, profile  QSurfaceFormat::NoProfile)
-13:16:57 WARNING: qglx_findConfig: Failed to finding matching FBConfig for QSurfaceFormat(version 2.0, options QFlags<QSurfaceFormat::FormatOption>(), depthBufferSize -1, redBufferSize 1, greenBufferSize 1, blueBufferSize 1, alphaBufferSize -1, stencilBufferSize -1, samples -1, swapBehavior QSurfaceFormat::SingleBuffer, swapInterval 1, colorSpace QSurfaceFormat::DefaultColorSpace, profile  QSurfaceFormat::NoProfile)
-13:16:57 CRITICAL: Could not initialize GLX
-Fatal Python error: Aborted
+> diff --git a/nixos/modules/virtualisation/digital-ocean-image.nix b/nixos/modules/virtualisation/digital-ocean-image.nix
+> @@ -0,0 +1,69 @@
+> +{ config, lib, pkgs, ... }:
+> +
+> +with lib;
+> +let
+> +  cfg = config.virtualisation.digitalOceanImage;
 
-Current thread 0x00007feb3aada1c0 (most recent call first):
-  File "/nix/store/0dall7nx9i0wl90kck2n9ihy215x2yfi-qutebrowser-1.8.1/lib/python3.7/site-packages/qutebrowser/app.py", line 814 in __init__
-  File "/nix/store/0dall7nx9i0wl90kck2n9ihy215x2yfi-qutebrowser-1.8.1/lib/python3.7/site-packages/qutebrowser/app.py", line 105 in run
-  File "/nix/store/0dall7nx9i0wl90kck2n9ihy215x2yfi-qutebrowser-1.8.1/lib/python3.7/site-packages/qutebrowser/qutebrowser.py", line 200 in main
-  File "/nix/store/0dall7nx9i0wl90kck2n9ihy215x2yfi-qutebrowser-1.8.1/bin/.qutebrowser-wrapped", line 9 in <module>
-fish: Process 11601, “qutebrowser” “qutebrowser | xclip -selection…” terminated by signal SIGABRT (Abort)
-```
+@arianvp thank you! Yes, I think I have misunderstanding about the use of `cfg = config.virtualisation.digitalOceanImage` here.
