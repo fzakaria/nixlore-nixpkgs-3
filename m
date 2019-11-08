@@ -1,96 +1,79 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/20] pythonPackages.prance: init at 0.15.0
-Date: Fri, 08 Nov 2019 21:03:35 +0000
-Message-ID: <73074.patch.4cb6a88b3811@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/20] pythonPackages.apispec: init at 2.0.2
+Date: Fri, 08 Nov 2019 21:03:36 +0000
+Message-ID: <73074.patch.b9367e7a18be@nixpkgs.nixlore.dev>
 In-Reply-To: <73074@nixpkgs.nixlore.dev>
 References: <73074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73074/commits/4cb6a88b3811f9bcf59805bba33b67d97314d129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73074/commits/b9367e7a18beec097a7801dd9092eaa111644da3
 X-GitHub-Login: ingenieroariel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/prance/default.nix         | 57 +++++++++++++++++++
+ .../python-modules/apispec/default.nix        | 40 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/prance/default.nix
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/apispec/default.nix
 
-diff --git a/pkgs/development/python-modules/prance/default.nix b/pkgs/development/python-modules/prance/default.nix
+diff --git a/pkgs/development/python-modules/apispec/default.nix b/pkgs/development/python-modules/apispec/default.nix
 new file mode 100644
-index 000000000000..38133172ecf7
+index 000000000000..6d4277a87d5b
 --- /dev/null
-+++ b/pkgs/development/python-modules/prance/default.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/development/python-modules/apispec/default.nix
+@@ -0,0 +1,40 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, chardet
 +, pyyaml
-+, requests
-+, six
-+, semver
++, prance
++, marshmallow
 +, pytest
-+, pytestcov
-+, pytestrunner
-+, sphinx
++, mock
 +, openapi-spec-validator
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "prance";
-+  version = "0.15.0";
++  pname = "apispec";
++  version = "2.0.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "793f96dc8bba73bf4342f57b3570f5e0a94c30e60f0c802a2aaa302759dd8610";
++    sha256 = "11d1aaf620a80f67ded7688fcaf14fa4fd975d566876b5db69b067ffbfe4d1d9";
 +  };
 +
-+  buildInputs = [
-+    pytestrunner
-+  ];
-+
-+  propagatedBuildInputs = [
-+    chardet
-+    pyyaml
-+    requests
-+    six
-+    semver
-+  ];
-+
 +  checkInputs = [
-+    pytest
-+    pytestcov
++    pyyaml
++    prance
 +    openapi-spec-validator
++    marshmallow
++    pytest
++    mock
 +  ];
 +
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "tests_require = dev_require," "tests_require = None,"
++  checkPhase = ''
++    pytest
 +  '';
 +
-+  # many tests require network connection
-+  doCheck = false;
-+
 +  meta = with lib; {
-+    description = "Resolving Swagger/OpenAPI 2.0 and 3.0.0 Parser";
-+    homepage = https://github.com/jfinkhaeuser/prance;
++    description = "A pluggable API specification generator. Currently supports the OpenAPI Specification (f.k.a. the Swagger specification";
++    homepage = https://github.com/marshmallow-code/apispec;
 +    license = licenses.mit;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 32fe52b28994..bbfb671019ad 100644
+index bbfb671019ad..b79a175e171a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4437,6 +4437,8 @@ in {
+@@ -1440,6 +1440,8 @@ in {
  
-   praw = if isPy3k then callPackage ../development/python-modules/praw { }
-     else callPackage ../development/python-modules/praw/6.3.nix { };
-+  
-+  prance = callPackage ../development/python-modules/prance { };
+   apipkg = callPackage ../development/python-modules/apipkg {};
  
-   prawcore = callPackage ../development/python-modules/prawcore { };
++  apispec = callPackage ../development/python-modules/apispec {};
++
+   appdirs = callPackage ../development/python-modules/appdirs { };
  
+   appleseed = disabledIf isPy3k
