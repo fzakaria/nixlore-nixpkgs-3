@@ -1,19 +1,49 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sublime3: open new link does not work
-Date: Fri, 08 Nov 2019 22:37:36 +0000
-Message-ID: <73077.c552017703@nixpkgs.nixlore.dev>
-In-Reply-To: <73077@nixpkgs.nixlore.dev>
-References: <73077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [r19.03] varnish6: add patch for CVE-2019-15892
+Date: Fri, 08 Nov 2019 22:48:30 +0000
+Message-ID: <73078.r314500225@nixpkgs.nixlore.dev>
+In-Reply-To: <73078@nixpkgs.nixlore.dev>
+References: <73078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73077#issuecomment-552017703
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73078#pullrequestreview-314500225
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I never encountered this problem in GNOME. Strace also prints that it uses `xdg-open`. I tried changing the default web browser to Epiphany but it launched there correctly as well.
+Approved.
 
-The `LD_PRELOAD` is suspicious. It appears that xdg-open [just](https://gitlab.freedesktop.org/xdg/xdg-utils/blob/0547886c0a7ae79145998495a6e3af6a1450d0c7/scripts/xdg-open.in#L131) calls kde-open on KDE, no idea how that works internally. But libredirect caused some issues in the past so maybe it is somehow interacting.
+I also checked the other versions and branches via: https://nvd.nist.gov/vuln/detail/CVE-2019-15892
 
-Could you obtain output of running `env LD_PRELOAD=… strace -f xdg-open "https://nixos.org"`?
+Release 19.09
+
+    4.1.10 (good)
+    5.2.1 (good)
+    6.2.1 (good)
+
+Release 19.03
+
+    4.1.10 (good)
+    5.2.1 (good)
+    6.1.1 (VULN - what this PR addresses)
+
+master
+
+    6.0.5 (good)
+    6.2.2 (good)
+    6.3.1 (good)
+
+On varnish's release page https://varnish-cache.org/releases/index.html they list:
+
+    6.3.1
+    6.2.2
+    6.0.5
+
+"All releases not mentioned above are End-Of-Life and unsupported"
+
+This is the reason there is no point release and why @risicle needed to pull the debian patch.
+
+Looks good to me.
+
+Reviewed-by: redvers <redvers@users.noreply.github.com>
