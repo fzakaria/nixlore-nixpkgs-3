@@ -1,40 +1,40 @@
 From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] jellyfin: 10.4.0 -> 10.4.1
-Date: Fri, 08 Nov 2019 17:08:10 +0000
-Message-ID: <73064.patch.0214bf46b40a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/jellyfin: port test to python (#72828)
+Date: Fri, 08 Nov 2019 17:08:11 +0000
+Message-ID: <73064.patch.40297480158e@nixpkgs.nixlore.dev>
 In-Reply-To: <73064@nixpkgs.nixlore.dev>
 References: <73064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73064/commits/0214bf46b40af68989d57995c1efe1af2734898b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73064/commits/40297480158e3b2fd40f84f314cc0e2f516ce961
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please check the release note about the base URL change:
-
-https://github.com/jellyfin/jellyfin/releases/tag/v10.4.1
 ---
- pkgs/servers/jellyfin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/jellyfin.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/jellyfin/default.nix b/pkgs/servers/jellyfin/default.nix
-index 356ae7fee174..1f91e318c7f7 100644
---- a/pkgs/servers/jellyfin/default.nix
-+++ b/pkgs/servers/jellyfin/default.nix
-@@ -18,12 +18,12 @@ let
+diff --git a/nixos/tests/jellyfin.nix b/nixos/tests/jellyfin.nix
+index b60c6eb94f46..65360624d487 100644
+--- a/nixos/tests/jellyfin.nix
++++ b/nixos/tests/jellyfin.nix
+@@ -1,4 +1,4 @@
+-import ./make-test.nix ({ lib, ...}:
++import ./make-test-python.nix ({ lib, ...}:
  
- in stdenv.mkDerivation rec {
-   pname = "jellyfin";
--  version = "10.4.0";
-+  version = "10.4.1";
+ {
+   name = "jellyfin";
+@@ -9,8 +9,8 @@ import ./make-test.nix ({ lib, ...}:
+     { services.jellyfin.enable = true; };
  
-   # Impossible to build anything offline with dotnet
-   src = fetchurl {
-     url = "https://github.com/jellyfin/jellyfin/releases/download/v${version}/jellyfin_${version}_portable.tar.gz";
--    sha256 = "0a3n2g8xcxz9syj21v3f3jbzksw22bg0dksbakkvs1kphaygk5q2";
-+    sha256 = "0lv1xd3bfbf9khiqlahry2im1mvgl3cj5m3zfd7mf61il5rz70f9";
-   };
- 
-   buildInputs = [
+   testScript = ''
+-    $machine->waitForUnit('jellyfin.service');
+-    $machine->waitForOpenPort('8096');
+-    $machine->succeed("curl --fail http://localhost:8096/");
++    machine.wait_for_unit("jellyfin.service")
++    machine.wait_for_open_port(8096)
++    machine.succeed("curl --fail http://localhost:8096/")
+   '';
+ })
