@@ -1,15 +1,15 @@
-From: "nico202" <nico202@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] mesa: 19.2.1 -> 19.2.3 (and associated fixes)
-Date: Fri, 08 Nov 2019 13:29:41 +0000
-Message-ID: <72999.c551794901@nixpkgs.nixlore.dev>
-In-Reply-To: <72999@nixpkgs.nixlore.dev>
-References: <72999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: keep multiple version
+Date: Fri, 08 Nov 2019 13:34:39 +0000
+Message-ID: <73039.merged.1573220079@nixpkgs.nixlore.dev>
+In-Reply-To: <73039@nixpkgs.nixlore.dev>
+References: <73039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72999#issuecomment-551794901
-X-GitHub-Login: nico202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73039
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@adisbladis: done
+Merged into master as e4a6fba808691a16a29a14e42b9904c5395d9e56.
