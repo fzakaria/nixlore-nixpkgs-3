@@ -1,26 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] More flexible systemd expression for minimal builds
-Date: Sat, 09 Nov 2019 10:34:46 +0000
-Message-ID: <72802.rc344438511@nixpkgs.nixlore.dev>
-In-Reply-To: <72802.patch.a80a7197a5c2@nixpkgs.nixlore.dev>
-References: <72802@nixpkgs.nixlore.dev> <72802.patch.a80a7197a5c2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpm: 4.14.2.1 -> 4.15.1
+Date: Sat, 09 Nov 2019 10:35:56 +0000
+Message-ID: <72956.rc344438538@nixpkgs.nixlore.dev>
+In-Reply-To: <72956.rc344378833@nixpkgs.nixlore.dev>
+References: <72956@nixpkgs.nixlore.dev> <72956.rc344378833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72802#discussion_r344438511
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72956#discussion_r344438538
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -137,6 +197,7 @@ in stdenv.mkDerivation {
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -4929,7 +4929,7 @@ in {
 >  
->    preConfigure = ''
->      mesonFlagsArray+=(-Dntp-servers="0.nixos.pool.ntp.org 1.nixos.pool.ntp.org 2.nixos.pool.ntp.org 3.nixos.pool.ntp.org")
-> +    export AR="gcc-ar"  # For LTO
+>    rply = callPackage ../development/python-modules/rply {};
+>  
+> -  rpm = toPythonModule (pkgs.rpm.override{inherit python;});
+> +  rpm = disabledIf (!isPy3k) (toPythonModule (pkgs.rpm.override{ inherit python; }));
 
-This might need a prefix for cross compiling:
-
-```
-export AR="${stdenv.cc.targetPrefix}gcc-ar"
-```
+If the override is removed, it always build with the default python3 version in nixpkgs. I.e. `nix-build -A python36Packages.rpm` and `nix-build -A python37Packages.rpm` would be the same derivation, when they shouldn't be.
