@@ -1,27 +1,21 @@
 From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] notion: 3-2019050101 -> 4.0.0
-Date: Sat, 09 Nov 2019 09:47:41 +0000
-Message-ID: <70610.rc344437024@nixpkgs.nixlore.dev>
-In-Reply-To: <70610.rc343560446@nixpkgs.nixlore.dev>
-References: <70610@nixpkgs.nixlore.dev> <70610.rc343560446@nixpkgs.nixlore.dev>
+Date: Sat, 09 Nov 2019 09:49:57 +0000
+Message-ID: <70610.c552084015@nixpkgs.nixlore.dev>
+In-Reply-To: <70610@nixpkgs.nixlore.dev>
+References: <70610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70610#discussion_r344437024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70610#issuecomment-552084015
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/notion/default.nix b/pkgs/applications/window-managers/notion/default.nix
-> @@ -1,39 +1,32 @@
-> [...]
-> -    description = "Tiling tabbed window manager, follow-on to the ion window manager";
-> -    homepage = http://notion.sourceforge.net;
-> +    description = "Tiling tabbed window manager";
-> +    homepage = https://notionwm.net;
->      platforms = platforms.linux;
-> -    license   = licenses.notion_lgpl;
-> +    license   = licenses.lgpl21;
->      maintainers = with maintainers; [jfb];
+Thanks for the review! Updated the PR.
 
-Added myself to the list ;)
+Still to do:
+* Actually release Notion 4.0.0
+* Update to that tag, drop the `-unstable` again
+* Verify `notion -version` works correctly
+* Undraft :tada:
