@@ -1,13 +1,13 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixosTests.plasma5: port to python
-Date: Sat, 09 Nov 2019 21:45:55 +0000
-Message-ID: <73134.rc344463196@nixpkgs.nixlore.dev>
-In-Reply-To: <73134.patch.87f32247658c@nixpkgs.nixlore.dev>
-References: <73134@nixpkgs.nixlore.dev> <73134.patch.87f32247658c@nixpkgs.nixlore.dev>
+Date: Sat, 09 Nov 2019 21:48:19 +0000
+Message-ID: <73134.rc344463286@nixpkgs.nixlore.dev>
+In-Reply-To: <73134.rc344463196@nixpkgs.nixlore.dev>
+References: <73134@nixpkgs.nixlore.dev> <73134.rc344463196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73134#discussion_r344463196
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73134#discussion_r344463286
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    $machine->waitForWindow(" Dolphin");
 > +    # Run Dolphin
 
-how about making these comments subtests? That would be nice as it would give this semantic info in the log
+I thought of this, but I noticed a test passing with `3 of 4 test passed`?
