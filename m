@@ -1,20 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "thpham" <thpham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtwebengine: add patch for CVE-2019-13720
-Date: Sat, 09 Nov 2019 09:53:38 +0000
-Message-ID: <72794.c552084296@nixpkgs.nixlore.dev>
-In-Reply-To: <72794@nixpkgs.nixlore.dev>
-References: <72794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] facetimehd-firmware: 1.43_4 -> 1.43_5
+Date: Sat, 09 Nov 2019 10:12:05 +0000
+Message-ID: <72804.rc344437875@nixpkgs.nixlore.dev>
+In-Reply-To: <72804.patch.c11565988461@nixpkgs.nixlore.dev>
+References: <72804@nixpkgs.nixlore.dev> <72804.patch.c11565988461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72794#issuecomment-552084296
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72804#discussion_r344437875
+X-GitHub-Login: thpham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for running nix-review.
-These are some other resources I could find, but I'm not sure which should be linked:
-https://www.mail-archive.com/qutebrowser@lists.qutebrowser.org/msg00645.html
-https://git.archlinux.org/svntogit/packages.git/commit/trunk?h=packages/qt5-webengine&id=3946bcd53cc07b3c56a9ac0409cc748c5fa0ad4c
+> diff --git a/pkgs/os-specific/linux/firmware/facetimehd-firmware/default.nix b/pkgs/os-specific/linux/firmware/facetimehd-firmware/default.nix
+> @@ -2,16 +2,16 @@
+> [...]
+>    # and https://github.com/patjak/bcwc_pcie/blob/5a7083bd98b38ef3bd223f7ee531d58f4fb0fe7c/firmware/Makefile#L3-L9
+>    # and https://github.com/patjak/bcwc_pcie/blob/5a7083bd98b38ef3bd223f7ee531d58f4fb0fe7c/firmware/extract-firmware.sh
+>  
+>    # From the Makefile:
+> -  dmgUrl = "https://support.apple.com/downloads/DL1877/en_US/osxupd10.11.5.dmg";
+> -  dmgRange = "205261917-208085450"; # the whole download is 1.3GB, this cuts it down to 2MB
+> +  dmgUrl = "https://updates.cdn-apple.com/2019/cert/041-88431-20191011-e7ee7d98-2878-4cd9-bc0a-d98b3a1e24b1/OSXUpd10.11.5.dmg";
+> +  dmgRange = "204909802-207733123"; # the whole download is 1.3GB, this cuts it down to 2MB
 
-I think it is critical that we can ship this soon, since it is a remote arbitrary code execution in browsers that some of us use being exploited in the wild. The maintainers or members of the security team can push changes to my branch as they see fit.
+How do you define this range ?
