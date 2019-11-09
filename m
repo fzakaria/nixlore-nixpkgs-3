@@ -1,17 +1,35 @@
-From: "lejonet" <lejonet@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ceph: Clarify comments in tests and add source reference for the bootstraping method
-Date: Sat, 09 Nov 2019 16:42:25 +0000
-Message-ID: <73109.c552116417@nixpkgs.nixlore.dev>
-In-Reply-To: <73109@nixpkgs.nixlore.dev>
-References: <73109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.measurement: now python3 only
+Date: Sat, 09 Nov 2019 16:43:04 +0000
+Message-ID: <73122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73109#issuecomment-552116417
-X-GitHub-Login: lejonet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73122
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This might be obsoleted by the latest push to #72603.
+###### Motivation for this change
 
-At least the first comment, the one describing the reason why we nuked the ceph.target. So perhaps what we should do is that we close this PR and you just port the comment before the testscript variable to #72603?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73122
+base-commit: 2a7e228c0c54d97a24caceff3041367ddd4d3f1a
