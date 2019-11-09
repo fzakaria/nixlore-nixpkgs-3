@@ -1,48 +1,19 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] documentation: show combining python35.withPackages and mkShell
-Date: Sat, 09 Nov 2019 09:27:28 +0000
-Message-ID: <73100.patch.e17903c7cd15@nixpkgs.nixlore.dev>
-In-Reply-To: <73100@nixpkgs.nixlore.dev>
-References: <73100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samba: remove redundant dependency on network.target
+Date: Sat, 09 Nov 2019 09:30:10 +0000
+Message-ID: <73061.c552082577@nixpkgs.nixlore.dev>
+In-Reply-To: <73061@nixpkgs.nixlore.dev>
+References: <73061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73100/commits/e17903c7cd15bb2728e5e4a0db74c0d569c93ab8
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73061#issuecomment-552082577
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this had me stumped - thanks to adisbladis on irc
----
- doc/languages-frameworks/python.section.md | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+> You meant to say that `samba-smbd.service`, `samba-nmbd.service` and `samba-winbind.service` are part of `samba.target`, which already has an `After=network.target`, right?
 
-diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-index 02bff8666e29..1bedebd11902 100644
---- a/doc/languages-frameworks/python.section.md
-+++ b/doc/languages-frameworks/python.section.md
-@@ -144,6 +144,24 @@ What's happening here?
- 2. Then we create a Python 3.5 environment with the `withPackages` function.
- 3. The `withPackages` function expects us to provide a function as an argument that takes the set of all python packages and returns a list of packages to include in the environment. Here, we select the packages `numpy` and `toolz` from the package set.
- 
-+To combine this with `mkShell` you can:
-+
-+```nix
-+with import <nixpkgs> {};
-+
-+let
-+  pythonEnv = python35.withPackages (ps: [
-+    ps.numpy
-+    ps.toolz
-+  ]);
-+in mkShell {
-+  buildInputs = [
-+    pythonEnv
-+    hello
-+  ];
-+}
-+```
-+
- ##### Execute command with `--run`
- A convenient option with `nix-shell` is the `--run`
- option, with which you can execute a command in the `nix-shell`. We can
+Yes.
+
+How to correctly rename PR?
