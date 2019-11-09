@@ -1,16 +1,15 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushell: init at 0.2.0
-Date: Fri, 08 Nov 2019 14:39:07 +0000
-Message-ID: <68279.c551852530@nixpkgs.nixlore.dev>
-In-Reply-To: <68279@nixpkgs.nixlore.dev>
-References: <68279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] editorconfig-checker: init at 2.0.2
+Date: Sat, 09 Nov 2019 14:50:42 +0000
+Message-ID: <68476.merged.1573311042@nixpkgs.nixlore.dev>
+In-Reply-To: <68476@nixpkgs.nixlore.dev>
+References: <68476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68279#issuecomment-551852530
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68476
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like it builds on 1.39.0, but ~all 17 tests fail :D~ One or more of the test groups are failing (cd operations)
-Going to poke them a bit before I make a PR.
+Merged into master as e3fe458e8191d3b23867115f3c99f5f390511bee.
