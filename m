@@ -1,15 +1,16 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sequoia: 0.10.0 -> 0.11.0
-Date: Sat, 09 Nov 2019 18:52:05 +0000
-Message-ID: <73104.c552126910@nixpkgs.nixlore.dev>
-In-Reply-To: <73104@nixpkgs.nixlore.dev>
-References: <73104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.crypto-commons: init at unstable-2019-11-08
+Date: Sat, 09 Nov 2019 18:52:56 +0000
+Message-ID: <73069.c552126985@nixpkgs.nixlore.dev>
+In-Reply-To: <73069@nixpkgs.nixlore.dev>
+References: <73069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73104#issuecomment-552126910
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73069#issuecomment-552126985
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possibly telling: https://gist.github.com/risicle/aa6fb3ccd0f962540c9be0b6cb12635c
+Ah, I think you are right: this package does not have to be in `nixpkgs`.
+I had never heard of NUR, I am giving it a go now :)
