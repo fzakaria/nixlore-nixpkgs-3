@@ -1,35 +1,38 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] imapfilter: 2.6.13 -> 2.6.14
-Date: Sat, 09 Nov 2019 10:12:40 +0000
-Message-ID: <73103@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imapfilter: 2.6.13 -> 2.6.14
+Date: Sat, 09 Nov 2019 10:12:41 +0000
+Message-ID: <73103.patch.802d52076c24@nixpkgs.nixlore.dev>
+In-Reply-To: <73103@nixpkgs.nixlore.dev>
+References: <73103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73103/commits/802d52076c241b616c0007498c8522ce5deb8007
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @fuuzetsu
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73103
-base-commit: 8302338ae99b81db102cceec8212b5c5dcce4e3f
+ pkgs/applications/networking/mailreaders/imapfilter.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/imapfilter.nix b/pkgs/applications/networking/mailreaders/imapfilter.nix
+index 7d7972c3e582..9f05020f2c3f 100644
+--- a/pkgs/applications/networking/mailreaders/imapfilter.nix
++++ b/pkgs/applications/networking/mailreaders/imapfilter.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "imapfilter";
+-  version = "2.6.13";
++  version = "2.6.14";
+ 
+   src = fetchFromGitHub {
+     owner = "lefcha";
+     repo = "imapfilter";
+     rev = "v${version}";
+-    sha256 = "02997rnnvid3rfkxmlgjpbspi4svdmq8r8wd2zvf25iadim3hxqi";
++    sha256 = "09aq9gw1vz0zl6k4fb4zdm6cpjhddsl13asfjx3qy21pbw0azmj6";
+   };
+ 
+   makeFlagsArray = "PREFIX=$(out)";
