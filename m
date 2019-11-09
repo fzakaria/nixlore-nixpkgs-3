@@ -1,31 +1,33 @@
 From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/20] xchm: support GTK3
-Date: Sat, 09 Nov 2019 23:19:32 +0000
-Message-ID: <73145.patch.37e502fb6806@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/20] dolphinEmu: use wxGTK with GTK2
+Date: Sat, 09 Nov 2019 23:19:33 +0000
+Message-ID: <73145.patch.f37c8aafc796@nixpkgs.nixlore.dev>
 In-Reply-To: <73145@nixpkgs.nixlore.dev>
 References: <73145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73145/commits/37e502fb6806569f88c815bf0dbe913906138db8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73145/commits/f37c8aafc796002983c2b689d1bec370484fd868
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/xchm/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/misc/xchm/default.nix b/pkgs/applications/misc/xchm/default.nix
-index 6a5e62f54e1e..ce6cc86c2b6e 100644
---- a/pkgs/applications/misc/xchm/default.nix
-+++ b/pkgs/applications/misc/xchm/default.nix
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-   configureFlags = [ "--with-wx-prefix=${wxGTK30}" ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7c227bbb198b..9a9eeb3c70d7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2786,7 +2786,9 @@ in
  
-   preConfigure = ''
--    export LDFLAGS="$LDFLAGS $(${wxGTK30}/bin/wx-config --libs | sed -e s@-pthread@@) -lwx_gtk2u_aui-3.0"
-+    export LDFLAGS="$LDFLAGS $(${wxGTK30}/bin/wx-config --libs | sed -e s@-pthread@@) -lwx_gtk3u_aui-3.0"
-   '';
+   dotnetfx40 = callPackage ../development/libraries/dotnetfx40 { };
  
-   meta = with stdenv.lib; {
+-  dolphinEmu = callPackage ../misc/emulators/dolphin-emu { };
++  dolphinEmu = callPackage ../misc/emulators/dolphin-emu {
++    wxGTK30 = wxGTK30.override { withGtk2 = true; };
++  };
+   dolphinEmuMaster = qt5.callPackage ../misc/emulators/dolphin-emu/master.nix {
+     inherit (darwin.apple_sdk.frameworks) CoreBluetooth ForceFeedback IOKit OpenGL;
+   };
