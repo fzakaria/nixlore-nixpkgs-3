@@ -1,23 +1,40 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "phi-gamma" <phi-gamma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyfin: update to 10.4.1, port test to python
-Date: Sat, 09 Nov 2019 08:43:00 +0000
-Message-ID: <73064.c552079533@nixpkgs.nixlore.dev>
-In-Reply-To: <73064@nixpkgs.nixlore.dev>
-References: <73064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ncmpc: optionally use pcre
+Date: Sat, 09 Nov 2019 08:52:18 +0000
+Message-ID: <73098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73064#issuecomment-552079533
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73098
+X-GitHub-Login: phi-gamma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On the more technical side of things, how would we proceed on implementing this? I think the best would be to remove the BaseUrl only if we upgraded from 10.4.0, and only if the BaseUrl is `/jellyfin`, but even then, this might be what the end user wanted.
+###### Motivation for this change
 
-I don't know how you would check that we just did the upgrade path 10.4.0 -> 10.4.1
+Allow using regex for searching in ncmpc. It is quite handy with
+larger libraries.
 
-I'm not really fond of adding code that modifies user settings without their knowledge
+###### Things done
 
-I just checked using the nixos test, the default BaseUrl for 10.4.1 is empty, so it really seems that any user that does any other upgrade path than 10.4.0 -> 10.4.1 shouldn't be affected.
+Compiled, packaged, run. Checked that the binary is linked against libpcre.
 
-I'm not familiar with the rules of the unstable channel, but I think it should be reasonnable to leave it as is, and let affected users look for the release notes or this PR, instead of introducing changes that would potentially affect everyone. I'm open for discussion though ^^
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73098
+base-commit: eebdaa936fb03ed8879ae74e2d7a24656d2d454d
