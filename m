@@ -1,15 +1,15 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mopidy-iris: 3.41.1 -> 3.42.1
-Date: Sat, 09 Nov 2019 19:23:58 +0000
-Message-ID: <72412.c552129433@nixpkgs.nixlore.dev>
-In-Reply-To: <72412@nixpkgs.nixlore.dev>
-References: <72412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] AnyDesk 5.1.2 -> 5.4.1
+Date: Sat, 09 Nov 2019 21:34:39 +0000
+Message-ID: <72399.merged.1573335279@nixpkgs.nixlore.dev>
+In-Reply-To: <72399@nixpkgs.nixlore.dev>
+References: <72399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72412#issuecomment-552129433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72399
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Tomahna upstream is at 3.42.2 now it seems
+Merged into master as 935c56b785ce38f12d478992fc559119c627f4c3.
