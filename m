@@ -1,17 +1,19 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "demin-dmitriy" <demin-dmitriy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlab: init at 1.6.0
-Date: Sat, 09 Nov 2019 02:02:10 +0000
-Message-ID: <73087.c552054796@nixpkgs.nixlore.dev>
-In-Reply-To: <73087@nixpkgs.nixlore.dev>
-References: <73087@nixpkgs.nixlore.dev>
+Subject: Re: sublime3: open new link does not work
+Date: Sat, 09 Nov 2019 02:59:32 +0000
+Message-ID: <73077.c552059309@nixpkgs.nixlore.dev>
+In-Reply-To: <73077@nixpkgs.nixlore.dev>
+References: <73077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73087#issuecomment-552054796
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73077#issuecomment-552059309
+X-GitHub-Login: demin-dmitriy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All tests pass and I manually verified the binary using Emacs as a client.
+I'm testing this on Ubuntu. (And because of that what I am seeing might be totally unrelated to what you are seeing)
 
-@doronbehar I added you as a maintainer, is that ok with you?
+`xdg-open` launches other programs which it finds in `PATH`. Those programs use their own dynamic linker, however `LD_PRELOAD` makes that dynamic linker to load different version of libc (I think) and just segfaults.
+
+I'm not sure that that is the real reason of the issue, because I'm lacking detailed knowledge of how dynamic linker works.
