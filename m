@@ -1,76 +1,33 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] khard: 0.14.0 -> 0.15.1
-Date: Sat, 09 Nov 2019 15:48:02 +0000
-Message-ID: <73117.patch.7e7427e2c05f@nixpkgs.nixlore.dev>
-In-Reply-To: <73117@nixpkgs.nixlore.dev>
-References: <73117@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.facile:_1.1.3_=E2=86=92_1.1.4?=
+Date: Sat, 09 Nov 2019 15:52:14 +0000
+Message-ID: <73118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73117/commits/7e7427e2c05f71ae94b3a4d6e497ef11cff0ddf9
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73118
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/khard/default.nix | 38 +++++-------------------
- 1 file changed, 7 insertions(+), 31 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/khard/default.nix b/pkgs/applications/misc/khard/default.nix
-index 99b9c38d53f8..1c6708c51c97 100644
---- a/pkgs/applications/misc/khard/default.nix
-+++ b/pkgs/applications/misc/khard/default.nix
-@@ -1,36 +1,15 @@
--{ stdenv, fetchurl, glibcLocales, python3 }:
-+{ stdenv, glibcLocales, python3 }:
- 
--let
--  python = python3.override {
--    packageOverrides = self: super: {
--
--      # https://github.com/pimutils/khal/issues/780
--      python-dateutil = super.python-dateutil.overridePythonAttrs (oldAttrs: rec {
--        version = "2.6.1";
--        src = oldAttrs.src.override {
--          inherit version;
--          sha256 = "891c38b2a02f5bb1be3e4793866c8df49c7d19baabf9c1bad62547e0b4866aca";
--        };
--      });
--
--    };
--  };
--
--in with python.pkgs; buildPythonApplication rec {
--  version = "0.14.0";
-+python3.pkgs.buildPythonApplication rec {
-+  version = "0.15.1";
-   pname = "khard";
--  namePrefix = "";
- 
--  src = fetchurl {
--    url = "https://github.com/scheibler/khard/archive/v${version}.tar.gz";
--    sha256 = "0m1pc67jz663yfc0xzfpknymn8jj2bpfxaph3pl0mjd3h1zjfyaq";
-+  src = python3.pkgs.fetchPypi {
-+    inherit pname version;
-+    sha256 = "18ba2xgfq8sw0bg6xmlfjpizid1hkzgswcfcc54gl21y2dwfda2w";
-   };
- 
--  # setup.py reads the UTF-8 encoded readme.
--  LC_ALL = "en_US.UTF-8";
--  buildInputs = [ glibcLocales ];
--
--  propagatedBuildInputs = [
-+  propagatedBuildInputs = with python3.pkgs; [
-     atomicwrites
-     configobj
-     vobject
-@@ -43,9 +22,6 @@ in with python.pkgs; buildPythonApplication rec {
-     install -D misc/zsh/_khard $out/share/zsh/site-functions/_khard
-   '';
- 
--  # Fails; but there are no tests anyway.
--  doCheck = false;
--
-   meta = {
-     homepage = https://github.com/scheibler/khard;
-     description = "Console carddav client";
+Current package fails to build.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73118
+base-commit: 1f49029aceac8129da026ebcc6dfe1eaaa65b979
