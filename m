@@ -1,37 +1,40 @@
-From: "contrun" <contrun@users.noreply.github.com>
+From: "YI" <uuuuuu@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] keepassxc: add additional cmake options
-Date: Sat, 09 Nov 2019 04:42:52 +0000
-Message-ID: <73092@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keepassxc: add additional cmake options
+Date: Sat, 09 Nov 2019 04:42:53 +0000
+Message-ID: <73092.patch.06decf0432fc@nixpkgs.nixlore.dev>
+In-Reply-To: <73092@nixpkgs.nixlore.dev>
+References: <73092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73092/commits/06decf0432fc342e64442264022a06311f5a83f2
 X-GitHub-Login: contrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @jonafato
-
-This patch adds support for touchid on macos and libsecret support on linux. The flags are taken from [here](https://github.com/keepassxreboot/keepassxc/blob/develop/INSTALL.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73092
-base-commit: 2991ba6462aa9c3e05096f522e4af4cfc6bd9239
+ pkgs/applications/misc/keepassx/community.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/misc/keepassx/community.nix b/pkgs/applications/misc/keepassx/community.nix
+index 8670371b0061..6701c910a1fc 100644
+--- a/pkgs/applications/misc/keepassx/community.nix
++++ b/pkgs/applications/misc/keepassx/community.nix
+@@ -26,6 +26,8 @@
+ , withKeePassKeeShareSecure ? true
+ , withKeePassSSHAgent ? true
+ , withKeePassNetworking ? false
++, withKeePassTouchID ? true
++, withKeePassFDOSecrets ? true
+ }:
+ 
+ with stdenv.lib;
+@@ -69,6 +71,8 @@ stdenv.mkDerivation rec {
+   ++ (optional withKeePassKeeShare "-DWITH_XC_KEESHARE=ON")
+   ++ (optional withKeePassKeeShareSecure "-DWITH_XC_KEESHARE_SECURE=ON")
+   ++ (optional withKeePassNetworking "-DWITH_XC_NETWORKING=ON")
++  ++ (optional (withKeePassTouchID && stdenv.isDarwin) "-DWITH_XC_TOUCHID=ON")
++  ++ (optional (withKeePassFDOSecrets && stdenv.isLinux) "-DWITH_XC_FDOSECRETS=ON")
+   ++ (optional withKeePassSSHAgent "-DWITH_XC_SSHAGENT=ON");
+ 
+   doCheck = true;
