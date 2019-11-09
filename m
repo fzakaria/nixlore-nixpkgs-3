@@ -1,15 +1,23 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crystal: 0.30.1 -> 0.31.1
-Date: Sat, 09 Nov 2019 17:43:32 +0000
-Message-ID: <73031.merged.1573321412@nixpkgs.nixlore.dev>
-In-Reply-To: <73031@nixpkgs.nixlore.dev>
-References: <73031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpm: 4.14.2.1 -> 4.15.1
+Date: Sat, 09 Nov 2019 17:46:41 +0000
+Message-ID: <72956.rc344454479@nixpkgs.nixlore.dev>
+In-Reply-To: <72956.rc344378833@nixpkgs.nixlore.dev>
+References: <72956@nixpkgs.nixlore.dev> <72956.rc344378833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73031
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72956#discussion_r344454479
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e9e7210eba89606ac3216de4d7fc0d950e4b837a.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -4929,7 +4929,7 @@ in {
+>  
+>    rply = callPackage ../development/python-modules/rply {};
+>  
+> -  rpm = toPythonModule (pkgs.rpm.override{inherit python;});
+> +  rpm = disabledIf (!isPy3k) (toPythonModule (pkgs.rpm.override{ inherit python; }));
+
+oh right, there's no callPackage, LGTM then
