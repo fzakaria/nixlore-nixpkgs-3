@@ -1,13 +1,13 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] facetimehd-firmware: 1.43_4 -> 1.43_5
-Date: Sat, 09 Nov 2019 10:14:23 +0000
-Message-ID: <72804.rc344437971@nixpkgs.nixlore.dev>
+Date: Sat, 09 Nov 2019 10:15:22 +0000
+Message-ID: <72804.rc344438001@nixpkgs.nixlore.dev>
 In-Reply-To: <72804.rc344437875@nixpkgs.nixlore.dev>
 References: <72804@nixpkgs.nixlore.dev> <72804.rc344437875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72804#discussion_r344437971
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72804#discussion_r344438001
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  dmgUrl = "https://updates.cdn-apple.com/2019/cert/041-88431-20191011-e7ee7d98-2878-4cd9-bc0a-d98b3a1e24b1/OSXUpd10.11.5.dmg";
 > +  dmgRange = "204909802-207733123"; # the whole download is 1.3GB, this cuts it down to 2MB
 
-@thpham https://github.com/patjak/facetimehd-firmware/issues/1#issuecomment-549585472
+See here: https://github.com/patjak/facetimehd-firmware/issues/1#issuecomment-549585472
