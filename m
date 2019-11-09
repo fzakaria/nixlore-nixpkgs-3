@@ -1,35 +1,49 @@
-From: "groodt" <groodt@users.noreply.github.com>
+From: "Greg Roodt" <greg@canva.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fluxctl: 1.13.3 -> 1.15.0
-Date: Sat, 09 Nov 2019 01:05:52 +0000
-Message-ID: <73085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fluxctl: 1.13.3 -> 1.15.0
+Date: Sat, 09 Nov 2019 01:05:53 +0000
+Message-ID: <73085.patch.854bbfd22e4c@nixpkgs.nixlore.dev>
+In-Reply-To: <73085@nixpkgs.nixlore.dev>
+References: <73085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73085/commits/854bbfd22e4cbb2887e7e89898e5a948f573edc7
 X-GitHub-Login: groodt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @Gonzih
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73085
-base-commit: a1c3a7fa24acb3500bbbd9f201ef19df507195b2
+ pkgs/applications/networking/cluster/fluxctl/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/fluxctl/default.nix b/pkgs/applications/networking/cluster/fluxctl/default.nix
+index b0f679322659..abd1abdc89ae 100644
+--- a/pkgs/applications/networking/cluster/fluxctl/default.nix
++++ b/pkgs/applications/networking/cluster/fluxctl/default.nix
+@@ -2,22 +2,22 @@
+ 
+ buildGoModule rec {
+   pname = "fluxctl";
+-  version = "1.13.3";
++  version = "1.15.0";
+ 
+   src = fetchFromGitHub {
+     owner = "weaveworks";
+     repo = "flux";
+     rev = version;
+-    sha256 = "0l2gc9p2jz1zyl527rr0r3qklm4j86d4biviq8a30jl9rsx6z4cy";
++    sha256 = "1aqcamhiivy733l2avc18b0k72sg0d8iqbsqvnj1344kqx6jgxf6";
+   };
+ 
+-  modSha256 = "1q5g9hd0ansdc2acpysf6wi74q50w0psrpyhk4y6mm6kjvhlcn87";
++  modSha256 = "1dz1cb2513drb2lr5gbl7w05ksrq5rvkqdcjnlkdc00mypjb2ms5";
+ 
+   subPackages = [ "cmd/fluxctl" ];
+ 
+   meta = with stdenv.lib; {
+     description = "CLI client for Flux, the GitOps Kubernetes operator";
+-    homepage = https://github.com/weaveworks/flux;
++    homepage = https://github.com/fluxcd/flux;
+     license = licenses.asl20;
+     maintainers = with maintainers; [ Gonzih ];
+   };
