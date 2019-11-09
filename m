@@ -1,19 +1,36 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sublime3: open new link does not work
-Date: Sat, 09 Nov 2019 16:21:04 +0000
-Message-ID: <73077.c552114588@nixpkgs.nixlore.dev>
-In-Reply-To: <73077@nixpkgs.nixlore.dev>
-References: <73077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages.typescript-language-server: add typescript dependency
+Date: Sat, 09 Nov 2019 16:29:24 +0000
+Message-ID: <73119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73077#issuecomment-552114588
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73119
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I will prepare the expression and the virtual image. Probably my configuration causes the issue.
+###### Motivation for this change
+typescript-language-server is a wrapper around tsserver and is useless without it.
 
-Oh, I didn't even mean to blame your config :) 
+###### Things done
 
-I'm just suspecting that the combination of several components causes the issue and in that case it's (most likely) still a NixOS bug.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @malob
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73119
+base-commit: f75d62941d8ad616bfc334ae19d71a0a6677dd19
