@@ -1,15 +1,15 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: keepassxc: aborting with `libgcc_s.so.1 must be installed for pthread_cancel to work`
-Date: Sat, 09 Nov 2019 07:54:58 +0000
-Message-ID: <72818.c552076420@nixpkgs.nixlore.dev>
-In-Reply-To: <72818@nixpkgs.nixlore.dev>
-References: <72818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-bindgen: 0.51.0 -> 0.51.1
+Date: Sat, 09 Nov 2019 08:05:11 +0000
+Message-ID: <73025.merged.1573286711@nixpkgs.nixlore.dev>
+In-Reply-To: <73025@nixpkgs.nixlore.dev>
+References: <73025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72818#issuecomment-552076420
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73025
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@d-goldin what's your keepassxc path? Mine is `/nix/store/l1l85wlapggm9jiqyxxbj2gggmljn75m-keepassxc-2.5.0`.
+Merged into master as 364ae632c664542161a1cd55275d11258b6b51d4.
