@@ -1,45 +1,89 @@
 From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/20] fityk: apply patch to support GTK3
-Date: Sat, 09 Nov 2019 23:19:40 +0000
-Message-ID: <73145.patch.581426a9d743@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/20] golly-beta: remove because stable golly is newer
+Date: Sat, 09 Nov 2019 23:19:41 +0000
+Message-ID: <73145.patch.634d282c5f26@nixpkgs.nixlore.dev>
 In-Reply-To: <73145@nixpkgs.nixlore.dev>
 References: <73145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73145/commits/581426a9d743267c846ebff3352c86a661fc2fa8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73145/commits/634d282c5f26de5938af7951d38b41211b885898
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/misc/fityk/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ pkgs/applications/science/misc/golly/beta.nix | 51 -------------------
+ pkgs/top-level/all-packages.nix               |  1 -
+ 2 files changed, 52 deletions(-)
+ delete mode 100644 pkgs/applications/science/misc/golly/beta.nix
 
-diff --git a/pkgs/applications/science/misc/fityk/default.nix b/pkgs/applications/science/misc/fityk/default.nix
-index 8d0336f58282..f8b81be07c9b 100644
---- a/pkgs/applications/science/misc/fityk/default.nix
-+++ b/pkgs/applications/science/misc/fityk/default.nix
-@@ -1,5 +1,5 @@
--{ stdenv, fetchFromGitHub, autoreconfHook, wxGTK30, boost, lua, zlib, bzip2
--, xylib, readline, gnuplot, swig3 }:
-+{ stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, wxGTK30, boost, lua, zlib
-+, bzip2, xylib, readline, gnuplot, swig3 }:
+diff --git a/pkgs/applications/science/misc/golly/beta.nix b/pkgs/applications/science/misc/golly/beta.nix
+deleted file mode 100644
+index 99159fba5b43..000000000000
+--- a/pkgs/applications/science/misc/golly/beta.nix
++++ /dev/null
+@@ -1,51 +0,0 @@
+-{stdenv, fetchgit
+-, wxGTK, perl, python2, zlib, libGLU_combined, libX11
+-, automake, autoconf
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "golly";
+-  version = "2.8.99.2.20161122";
+-  #src = fetchurl {
+-  #  url="mirror://sourceforge/project/golly/golly/golly-2.8/golly-2.8-src.tar.gz";
+-  #  sha256="0a4vn2hm7h4b47v2iwip1z3n9y8isf79v08aipl2iqms2m3p5204";
+-  #};
+-  src = fetchgit {
+-    url = "git://git.code.sf.net/p/golly/code";
+-    rev = "93495edf3c9639332c6eb43ca7149c69629ee5d8";
+-    sha256 = "1j308s9zlqkr3wnl1l32s5zk7r3g4ijwawkkysl8j5ik9sibi2gk";
+-  };
+-
+-  setSourceRoot = ''
+-    export sourceRoot="$(echo */gui-wx/configure)"
+-  '';
+-
+-  nativeBuildInputs = [autoconf automake];
+-
+-  buildInputs = [
+-    wxGTK perl python2 zlib libGLU_combined libX11
+-  ];
+-
+-  # Link against Python explicitly as it is needed for scripts
+-  makeFlags=[
+-    "AM_LDFLAGS="
+-  ];
+-  NIX_LDFLAGS="-l${python2.libPrefix} -lperl -ldl -lGL";
+-  preConfigure=''
+-    export NIX_LDFLAGS="$NIX_LDFLAGS -L$(dirname "$(find ${perl} -name libperl.so)")"
+-    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE
+-      -DPYTHON_SHLIB=$(basename "$(
+-        readlink -f ${python2}/lib/libpython*.so)")"
+-
+-    sh autogen.sh
+-  '';
+-
+-  meta = {
+-    inherit version;
+-    description = "Cellular automata simulation program";
+-    license = stdenv.lib.licenses.gpl2;
+-    maintainers = [stdenv.lib.maintainers.raskin];
+-    platforms = stdenv.lib.platforms.linux;
+-    downloadPage = "https://sourceforge.net/projects/golly/files/golly";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 682152c9f0c7..f849ea9f64cd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24160,7 +24160,6 @@ in
+   gravit = callPackage ../applications/science/astronomy/gravit { };
  
- let
-   name    = "fityk";
-@@ -15,6 +15,14 @@ stdenv.mkDerivation {
-     sha256 = "0kmrjjjwrh6xgw590awcd52b86kksmv6rfgih75zvpiavr1ygwsi";
-   };
+   golly = callPackage ../applications/science/misc/golly { wxGTK = wxGTK30; };
+-  golly-beta = callPackage ../applications/science/misc/golly/beta.nix { wxGTK = wxGTK30; };
  
-+  patches = [
-+    # Allow building with GTK 3
-+    (fetchpatch {
-+      url = "https://salsa.debian.org/science-team/fityk/raw/67b995963dba56914d25ab3bbcd420fcba24861d/debian/patches/permit-gtk3.patch";
-+      sha256 = "12by8w0gd0n8qkljn7lhlz9lhdswpkygkpszm77anrqz54hd3gqr";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ autoreconfHook ];
-   buildInputs = [ wxGTK30 boost lua zlib bzip2 xylib readline
-     gnuplot swig3 ];
+   megam = callPackage ../applications/science/misc/megam { };
+ 
