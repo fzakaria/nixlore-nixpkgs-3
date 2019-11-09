@@ -1,15 +1,15 @@
-From: "endocrimes" <endocrimes@users.noreply.github.com>
+From: "rtimush" <rtimush@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'master' into f-calibre-conf
-Date: Sat, 09 Nov 2019 12:53:48 +0000
-Message-ID: <73110.patch.7ffc93292cde@nixpkgs.nixlore.dev>
-In-Reply-To: <73110@nixpkgs.nixlore.dev>
-References: <73110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cfn-lint: propagate setuptools
+Date: Sat, 09 Nov 2019 12:59:27 +0000
+Message-ID: <73065.c552098138@nixpkgs.nixlore.dev>
+In-Reply-To: <73065@nixpkgs.nixlore.dev>
+References: <73065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73110/commits/7ffc93292cde32fb73e4ed68c2170070cfb6f7ae
-X-GitHub-Login: endocrimes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73065#issuecomment-552098138
+X-GitHub-Login: rtimush
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 7ffc93292cde32fb73e4ed68c2170070cfb6f7ae is a merge and has no patch of its own.]
+@jonringer sure, rebased and retargeted the PR (not sure though if it's what you meant).
