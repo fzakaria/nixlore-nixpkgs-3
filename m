@@ -1,15 +1,15 @@
 From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] opensmtpd: 6.4.2p1 -> 6.6.1p1
-Date: Sat, 09 Nov 2019 15:23:14 +0000
-Message-ID: <72390.c552109820@nixpkgs.nixlore.dev>
+Date: Sat, 09 Nov 2019 15:23:39 +0000
+Message-ID: <72390.c552109855@nixpkgs.nixlore.dev>
 In-Reply-To: <72390@nixpkgs.nixlore.dev>
 References: <72390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72390#issuecomment-552109820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72390#issuecomment-552109855
 X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build opensmtpd.test
+@ofborg build opensmtpd.tests
