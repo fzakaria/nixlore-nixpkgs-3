@@ -1,101 +1,52 @@
-From: "Dima" <dgoldin+github@protonmail.ch>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] sqlite: fixing cve patch name
-Date: Sat, 09 Nov 2019 23:46:44 +0000
-Message-ID: <73147.patch.ce6136f99fe2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] gst-plugins-base: apply patch for CVE-2019-9928
+Date: Sat, 09 Nov 2019 23:46:45 +0000
+Message-ID: <73147.patch.2d56259ea978@nixpkgs.nixlore.dev>
 In-Reply-To: <73147@nixpkgs.nixlore.dev>
 References: <73147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73147/commits/ce6136f99fe2c2be9df16edc7ee987d3205fddf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73147/commits/2d56259ea97871ec40dec2c463163a79bb28ec4d
 X-GitHub-Login: hax404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To make vulnix and similar tooling recognize the patch
-correctly.
+(cherry-picked from a92c42d19 and 832f46a703)
+Fixes #70097, closes PR #70284.
 ---
- .../libraries/sqlite/CVE-2019-16168.patch     | 26 +++++++++++++++++++
- .../libraries/sqlite/cve_2019_16168.patch     | 26 -------------------
- pkgs/development/libraries/sqlite/default.nix |  2 +-
- 3 files changed, 27 insertions(+), 27 deletions(-)
- create mode 100644 pkgs/development/libraries/sqlite/CVE-2019-16168.patch
- delete mode 100644 pkgs/development/libraries/sqlite/cve_2019_16168.patch
+ .../gstreamer/legacy/gst-plugins-base/default.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/sqlite/CVE-2019-16168.patch b/pkgs/development/libraries/sqlite/CVE-2019-16168.patch
-new file mode 100644
-index 000000000000..17a9d5a16b3a
---- /dev/null
-+++ b/pkgs/development/libraries/sqlite/CVE-2019-16168.patch
-@@ -0,0 +1,26 @@
-+This fix is based on https://www.sqlite.org/src/vpatch?from=4f5b2d938194fab7&to=98357d8c1263920b
-+and is adapted to the "amalgamated" source release.
-+
-+It addresses https://nvd.nist.gov/vuln/detail/CVE-2019-16168
-+
-+--- a/sqlite3.c	2019-07-10 20:07:04.000000000 +0200
-++++ b/sqlite3.c	2019-10-17 13:51:00.899376230 +0200
-+@@ -105933,7 +105933,9 @@
-+       if( sqlite3_strglob("unordered*", z)==0 ){
-+         pIndex->bUnordered = 1;
-+       }else if( sqlite3_strglob("sz=[0-9]*", z)==0 ){
-+-        pIndex->szIdxRow = sqlite3LogEst(sqlite3Atoi(z+3));
-++        int sz = sqlite3Atoi(z+3);
-++        if( sz<2 ) sz = 2;
-++        pIndex->szIdxRow = sqlite3LogEst(sz);
-+       }else if( sqlite3_strglob("noskipscan*", z)==0 ){
-+         pIndex->noSkipScan = 1;
-+       }
-+@@ -143260,6 +143262,7 @@
-+     ** it to pNew->rRun, which is currently set to the cost of the index
-+     ** seek only. Then, if this is a non-covering index, add the cost of
-+     ** visiting the rows in the main table.  */
-++    assert( pSrc->pTab->szTabRow>0 );
-+     rCostIdx = pNew->nOut + 1 + (15*pProbe->szIdxRow)/pSrc->pTab->szTabRow;
-+     pNew->rRun = sqlite3LogEstAdd(rLogSize, rCostIdx);
-+     if( (pNew->wsFlags & (WHERE_IDX_ONLY|WHERE_IPK))==0 ){
-diff --git a/pkgs/development/libraries/sqlite/cve_2019_16168.patch b/pkgs/development/libraries/sqlite/cve_2019_16168.patch
-deleted file mode 100644
-index 17a9d5a16b3a..000000000000
---- a/pkgs/development/libraries/sqlite/cve_2019_16168.patch
-+++ /dev/null
-@@ -1,26 +0,0 @@
--This fix is based on https://www.sqlite.org/src/vpatch?from=4f5b2d938194fab7&to=98357d8c1263920b
--and is adapted to the "amalgamated" source release.
--
--It addresses https://nvd.nist.gov/vuln/detail/CVE-2019-16168
--
----- a/sqlite3.c	2019-07-10 20:07:04.000000000 +0200
--+++ b/sqlite3.c	2019-10-17 13:51:00.899376230 +0200
--@@ -105933,7 +105933,9 @@
--       if( sqlite3_strglob("unordered*", z)==0 ){
--         pIndex->bUnordered = 1;
--       }else if( sqlite3_strglob("sz=[0-9]*", z)==0 ){
---        pIndex->szIdxRow = sqlite3LogEst(sqlite3Atoi(z+3));
--+        int sz = sqlite3Atoi(z+3);
--+        if( sz<2 ) sz = 2;
--+        pIndex->szIdxRow = sqlite3LogEst(sz);
--       }else if( sqlite3_strglob("noskipscan*", z)==0 ){
--         pIndex->noSkipScan = 1;
--       }
--@@ -143260,6 +143262,7 @@
--     ** it to pNew->rRun, which is currently set to the cost of the index
--     ** seek only. Then, if this is a non-covering index, add the cost of
--     ** visiting the rows in the main table.  */
--+    assert( pSrc->pTab->szTabRow>0 );
--     rCostIdx = pNew->nOut + 1 + (15*pProbe->szIdxRow)/pSrc->pTab->szTabRow;
--     pNew->rRun = sqlite3LogEstAdd(rLogSize, rCostIdx);
--     if( (pNew->wsFlags & (WHERE_IDX_ONLY|WHERE_IPK))==0 ){
-diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
-index b00cac66a279..4098cac4393c 100644
---- a/pkgs/development/libraries/sqlite/default.nix
-+++ b/pkgs/development/libraries/sqlite/default.nix
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
-   patches = [
-     # CVE-2019-16168: backported patch for a division by zero caused crash
-     # Once we can upgrade to >= 3.30 this should be removed.
--    ./cve_2019_16168.patch
-+    ./CVE-2019-16168.patch
-   ];
+diff --git a/pkgs/development/libraries/gstreamer/legacy/gst-plugins-base/default.nix b/pkgs/development/libraries/gstreamer/legacy/gst-plugins-base/default.nix
+index db75705c825a..eed9d423fdb9 100644
+--- a/pkgs/development/libraries/gstreamer/legacy/gst-plugins-base/default.nix
++++ b/pkgs/development/libraries/gstreamer/legacy/gst-plugins-base/default.nix
+@@ -1,4 +1,4 @@
+-{ fetchurl, stdenv, pkgconfig, gstreamer, xorg, alsaLib, cdparanoia
++{ fetchurl, fetchpatch, stdenv, pkgconfig, gstreamer, xorg, alsaLib, cdparanoia
+ , libogg, libtheora, libvorbis, freetype, pango, liboil, glib, cairo, orc
+ , libintl
+ , ApplicationServices
+@@ -18,11 +18,18 @@ stdenv.mkDerivation rec {
+     sha256 = "0jp6hjlra98cnkal4n6bdmr577q8mcyp3c08s3a02c4hjhw5rr0z";
+   };
  
-   configureFlags = [ "--enable-threadsafe" ] ++ optional interactive "--enable-readline";
+-  patchPhase = ''
++  patches = [
++    ./gcc-4.9.patch
++    (fetchpatch {
++      url = "https://gitlab.freedesktop.org/gstreamer/gst-plugins-base/commit/f672277509705c4034bc92a141eefee4524d15aa.patch";
++      name = "CVE-2019-9928.patch";
++      sha256 = "1dlamsmyr7chrb6vqqmwikqvvqcx5l7k72p98448qm6k59ndnimc";
++    })
++  ];
++
++  postPatch = ''
+     sed -i 's@/bin/echo@echo@g' configure
+     sed -i -e 's/^   /\t/' docs/{libs,plugins}/Makefile.in
+-
+-    patch -p1 < ${./gcc-4.9.patch}
+   '';
+ 
+   outputs = [ "out" "dev" ];
