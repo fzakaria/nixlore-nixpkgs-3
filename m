@@ -1,16 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tor-browser: Installation fails because all mirrors are down for 8.5.5
-Date: Sat, 09 Nov 2019 07:21:28 +0000
-Message-ID: <73021.c552074392@nixpkgs.nixlore.dev>
-In-Reply-To: <73021@nixpkgs.nixlore.dev>
-References: <73021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gitlab: 12.4.1 -> 12.4.2
+Date: Sat, 09 Nov 2019 07:23:11 +0000
+Message-ID: <72894.c552074509@nixpkgs.nixlore.dev>
+In-Reply-To: <72894@nixpkgs.nixlore.dev>
+References: <72894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73021#issuecomment-552074392
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72894#issuecomment-552074509
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps need to backport #71839
-cc @offline @matejc @doublec @thoughtpolice @joachifm
+@flokli Ah, yeah, that seems to be due to [this issue](https://github.com/libgit2/git2go/issues/487) in git2go. Thanks for backporting!
