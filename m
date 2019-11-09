@@ -1,33 +1,39 @@
-From: =?utf-8?q?Vojt=C4=9Bch_K=C3=A1n=C4=9B?= <vojtech.kane@gmail.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fbida: extend description
-Date: Sat, 09 Nov 2019 20:13:53 +0000
-Message-ID: <73133.patch.4427dd43c943@nixpkgs.nixlore.dev>
-In-Reply-To: <73133@nixpkgs.nixlore.dev>
-References: <73133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixosTests.plasma5: port to python
+Date: Sat, 09 Nov 2019 20:14:07 +0000
+Message-ID: <73134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73133/commits/4427dd43c9438957f63b7c895d59b620078693af
-X-GitHub-Login: vojta001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73134
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add the tools names to the package description to make it discoverable
-by e.g. `nix search`
----
- pkgs/applications/graphics/fbida/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/issues/72828
 
-diff --git a/pkgs/applications/graphics/fbida/default.nix b/pkgs/applications/graphics/fbida/default.nix
-index f5560a9b2032..3e64783df316 100644
---- a/pkgs/applications/graphics/fbida/default.nix
-+++ b/pkgs/applications/graphics/fbida/default.nix
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with stdenv.lib; {
--    description = "Image viewing and manipulation programs";
-+    description = "Image viewing and manipulation programs including fbi, fbgs, ida, exiftran and thumbnail.cgi";
-     homepage = https://www.kraxel.org/blog/linux/fbida/;
-     license = licenses.gpl2;
-     maintainers = with maintainers; [ pSub ];
+Note, a known issue with this test is the desktop doesn't actually get drawn or the panel before it exits.
+This is problematic, and wait_for_window actually doesn't check if it's visible or not, so the desktop being broken visually isn't part of the tests coverage. Not sure if there's an API with plasma to check if everything is initialized and stable.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73134
+base-commit: 9b67ea9106102d882f53d62890468071900b9647
