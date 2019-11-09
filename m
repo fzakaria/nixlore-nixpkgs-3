@@ -1,20 +1,19 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nushell: init at 0.5.0
-Date: Sat, 09 Nov 2019 19:01:09 +0000
-Message-ID: <73121.c552127642@nixpkgs.nixlore.dev>
-In-Reply-To: <73121@nixpkgs.nixlore.dev>
-References: <73121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jellyfin: update to 10.4.1, port test to python
+Date: Sat, 09 Nov 2019 19:07:49 +0000
+Message-ID: <73064.c552128149@nixpkgs.nixlore.dev>
+In-Reply-To: <73064@nixpkgs.nixlore.dev>
+References: <73064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73121#issuecomment-552127642
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73064#issuecomment-552128149
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > If only we could set the home directory for the duration of the checkPhase, I think?
-> 
-> Thanks for the hint. I've added it as `preCheck` phase and the tests pass
+I think "unstable" implies things might break, and we aim to add release notes in the same PRs that change behaviour.
 
-Wow. That’s _all_ it took?!?
-Duly noted. Thanks!
+People using the unstable channel should be able to traverse GitHub, at least open an issue, better, use the search functionality ;-)
+
+I have some ideas in terms of improving the docs, including the unstable docs, so release notes for unstable could be shown there, too.
