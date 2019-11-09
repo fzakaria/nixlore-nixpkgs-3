@@ -1,38 +1,24 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.websockets: 8.0.2 -> 8.1
-Date: Sat, 09 Nov 2019 18:55:12 +0000
-Message-ID: <73128.patch.4673a673d713@nixpkgs.nixlore.dev>
-In-Reply-To: <73128@nixpkgs.nixlore.dev>
-References: <73128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jellyfin: update to 10.4.1, port test to python
+Date: Sat, 09 Nov 2019 18:55:28 +0000
+Message-ID: <73064.c552127173@nixpkgs.nixlore.dev>
+In-Reply-To: <73064@nixpkgs.nixlore.dev>
+References: <73064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73128/commits/4673a673d71332bb96260a16e0b7f9e6c7f3346b
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73064#issuecomment-552127173
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/websockets/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+One of the things I liked about nixos was manual migration could usually be handled in nixos. but since this involves user settings, I don't think there's much we can do aside from users having to figure this out. Though as @alyssais mentioned, having a release note isn't going to help people using unstable.
 
-diff --git a/pkgs/development/python-modules/websockets/default.nix b/pkgs/development/python-modules/websockets/default.nix
-index 9202d02ad5b9..1e1e1ef58a8e 100644
---- a/pkgs/development/python-modules/websockets/default.nix
-+++ b/pkgs/development/python-modules/websockets/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonPackage rec {
-   pname = "websockets";
--  version = "8.0.2";
-+  version = "8.1";
- 
-   src = fetchFromGitHub {
-     owner = "aaugustin";
-     repo = pname;
-     rev = version;
--    sha256 = "02fgb8gib4z5fqv30brz3mhxmblw9bw0978fhpjdrkj7wvqrz5h8";
-+    sha256 = "05jbqcbjg50ydwl0fijhdlqcq7fl6v99kjva66kmmzzza7vwa872";
-   };
- 
-   disabled = pythonOlder "3.3";
+I'm not sure what to do for unstable users... The only thing better I can think of is opening an issue with these details. We lack a way to give `News` items to unstable users, so we could at least make it simple for them from searching on github.
+
+I can think of a bunch of more ugly options, but I don't think I would want to request someone to actually pursue them. As this stands, we lack a way to support unstable users in this way, so likely they're familiar with traversing github :smile: 
+
+###### Issue title could be something like
+```
+jellyfin>=10.4.1 update requires manual intervention
+```
