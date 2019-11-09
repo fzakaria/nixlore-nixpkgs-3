@@ -1,20 +1,19 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add namespace support to Wireguard module
-Date: Sat, 09 Nov 2019 11:02:10 +0000
-Message-ID: <71510.c552089283@nixpkgs.nixlore.dev>
-In-Reply-To: <71510@nixpkgs.nixlore.dev>
-References: <71510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] plasma-5: 5.16.5 -> 5.17.0
+Date: Sat, 09 Nov 2019 14:24:54 +0000
+Message-ID: <71232.c552105164@nixpkgs.nixlore.dev>
+In-Reply-To: <71232@nixpkgs.nixlore.dev>
+References: <71232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71510#issuecomment-552089283
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71232#issuecomment-552105164
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Renamed the options:
+> I've actually noticed plasma's startuptime regress since using qt wrappers, not sure how that produces an overhead, but if you look at any of the screenshots of the vm tests it rarely draws the desktop upon completion.
 
-* `creationNamespace` -> `socketNamespace`
-* `destinationNamespace` -> `interfaceNamespace`
+Right, any kind of wrappers make start-up very slow because the shell is quite slow. We could replace Bash with a more minimal shell.
 
-The naming [comes from](https://github.com/NixOS/nixpkgs/pull/60983#issuecomment-493675579) @zx2c4 himself, and trades visual descriptiveness for technical accuracy.
+(The truth is, it may not be possible to support Qt/KDE without an FHS chroot. :frowning:)
