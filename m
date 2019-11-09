@@ -1,61 +1,35 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Daniel Schaefer" <git@danielschaefer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] Merge #72054: gdal: add patch for CVE-2019-17545
-Date: Sat, 09 Nov 2019 23:46:46 +0000
-Message-ID: <73147.patch.e6fdae925504@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] libtiff: Patch CVE-2019-7663 (PR #72092)
+Date: Sat, 09 Nov 2019 23:46:47 +0000
+Message-ID: <73147.patch.92ffb5e8ab1c@nixpkgs.nixlore.dev>
 In-Reply-To: <73147@nixpkgs.nixlore.dev>
 References: <73147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73147/commits/e6fdae925504b9f10685f66a71ef641d93225b2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73147/commits/92ffb5e8ab1c1bfda22bf970817a5b2084b6c784
 X-GitHub-Login: hax404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 019fcab7f5ce06aa76e081142e048ddc42b795b6)
+(cherry picked from commit 5270c3a03ee5657551f16b31da057dda81c8b0f9)
 ---
- pkgs/development/libraries/gdal/2.4.0.nix   |  9 +++++++++
- pkgs/development/libraries/gdal/default.nix | 10 +++++++++-
- 2 files changed, 18 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/libtiff/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/libraries/gdal/2.4.0.nix b/pkgs/development/libraries/gdal/2.4.0.nix
-index 39a8f6a993b8..79b72589681f 100644
---- a/pkgs/development/libraries/gdal/2.4.0.nix
-+++ b/pkgs/development/libraries/gdal/2.4.0.nix
-@@ -16,6 +16,15 @@ stdenv.mkDerivation rec {
-     sha256 = "09qgy36z0jc9w05373m4n0vm4j54almdzql6z9p9zr9pdp61syf3";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2019-17545.patch";
-+      url = "https://github.com/OSGeo/gdal/commit/8cd2d2eb6327cf782a74dae263ffa6f89f46c93d.patch";
-+      stripLen = 1;
-+      sha256 = "06h88a659jcqf6ps1m91qy78s6s9krbkwnz28f5qh7032vlp6qpw";
+diff --git a/pkgs/development/libraries/libtiff/default.nix b/pkgs/development/libraries/libtiff/default.nix
+index c35923071b0b..fba174d171f6 100644
+--- a/pkgs/development/libraries/libtiff/default.nix
++++ b/pkgs/development/libraries/libtiff/default.nix
+@@ -23,6 +23,11 @@ stdenv.mkDerivation rec {
+       name = "CVE-2019-6128.patch";
+       sha256 = "03yvsfq6dxjd3v8ypfwz6cpz2iymqwcbawqqlmkh40dayi7fgizr";
+     })
++    (fetchurl {
++      url = "https://gitlab.com/libtiff/libtiff/commit/802d3cbf3043be5dce5317e140ccb1c17a6a2d39.patch";
++      name = "CVE-2019-7663.patch";
++      sha256 = "01nq5z1l55clasy4aqr0r2rgiaxay1108vni2nzd8lx4qc5q09hx";
 +    })
-+  ];
-+
-   buildInputs = [ unzip libjpeg libtiff libgeotiff libpng proj openssl sqlite
-     libspatialite poppler hdf4 qhull giflib expat libxml2 proj ]
-   ++ (with pythonPackages; [ python numpy wrapPython ])
-diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
-index 37e772f4062e..39371353fcd2 100644
---- a/pkgs/development/libraries/gdal/default.nix
-+++ b/pkgs/development/libraries/gdal/default.nix
-@@ -20,7 +20,15 @@ stdenv.mkDerivation rec {
- 
-   sourceRoot = "source/gdal";
- 
--  patches = [ ./001.3_0_1.darwin.patch ];
-+  patches = [
-+    ./001.3_0_1.darwin.patch
-+    (fetchpatch {
-+      name = "CVE-2019-17545.patch";
-+      url = "https://github.com/OSGeo/gdal/commit/148115fcc40f1651a5d15fa34c9a8c528e7147bb.patch";
-+      stripLen = 1;
-+      sha256 = "0hai59hhvrci9xwjw4lp3wc1brn00imngmqrbbs8v9yr3b0fzbgs";
-+    })
-+  ];
- 
-   nativeBuildInputs = [ autoreconfHook ];
- 
+     # Manual backport of https://gitlab.com/libtiff/libtiff/commit/1b5e3b6a23827c33acf19ad50ce5ce78f12b3773.patch
+     ./CVE-2019-14973.patch
+   ];
