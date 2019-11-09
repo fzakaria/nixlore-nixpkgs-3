@@ -1,31 +1,36 @@
-From: "Georg Haas" <hax404foogit@hax404.de>
+From: "hax404" <hax404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tor-browser-bundle-bin: add hax404 to contributors
-Date: Sat, 09 Nov 2019 23:37:35 +0000
-Message-ID: <73146.patch.4895e3d70bb2@nixpkgs.nixlore.dev>
-In-Reply-To: <73146@nixpkgs.nixlore.dev>
-References: <73146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] backport: tor-browser-bundle-bin: 8.5.5 -> 9.0.1
+Date: Sat, 09 Nov 2019 23:46:42 +0000
+Message-ID: <73147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73146/commits/4895e3d70bb2e0dfc1c5a9bef32b1644e303fd09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73147
 X-GitHub-Login: hax404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/tor-browser-bundle-bin/default.nix      | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Version Update. This pull request cherry-picks https://github.com/NixOS/nixpkgs/commit/773fc558a0ec1dc7ade69dffaa91ae703ee7a82e and backports https://github.com/NixOS/nixpkgs/pull/73146 to release-19.09
 
-diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-index bf09759fbbc9..0494de837084 100644
---- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-@@ -397,7 +397,7 @@ stdenv.mkDerivation rec {
-     longDescription = tor-browser-bundle.meta.longDescription;
-     homepage = "https://www.torproject.org/";
-     platforms = attrNames srcs;
--    maintainers = with maintainers; [ offline matejc doublec thoughtpolice joachifm ];
-+    maintainers = with maintainers; [ offline matejc doublec thoughtpolice joachifm hax404 ];
-     hydraPlatforms = [];
-     # MPL2.0+, GPL+, &c.  While it's not entirely clear whether
-     # the compound is "libre" in a strict sense (some components place certain
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS (32 and 64bit)
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @offline @matejc @doublec @thoughtpolice @joachifm
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73147
+base-commit: cb2cdab71368885ce6408b3ad7cfcf544a8c38a0
