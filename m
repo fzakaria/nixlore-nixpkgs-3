@@ -1,17 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nushell: init at 0.5.0
-Date: Sat, 09 Nov 2019 18:42:15 +0000
-Message-ID: <73121.c552126170@nixpkgs.nixlore.dev>
-In-Reply-To: <73121@nixpkgs.nixlore.dev>
-References: <73121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.datasette: 0.29.3 -> 0.30.2
+Date: Sat, 09 Nov 2019 18:47:48 +0000
+Message-ID: <73127.c552126582@nixpkgs.nixlore.dev>
+In-Reply-To: <73127@nixpkgs.nixlore.dev>
+References: <73127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73121#issuecomment-552126170
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73127#issuecomment-552126582
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->If only we could set the home directory for the duration of the checkPhase, I think?
-
-Thanks for the hint. I've added it as `preCheck` phase and the tests pass
+@GrahamcOfBorg build python3Packages.datasette
