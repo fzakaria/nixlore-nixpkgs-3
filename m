@@ -1,51 +1,69 @@
-From: "Evils" <evils.devils@protonmail.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/20] rigsofrods: wxGTK30 withGtk2 = true
-Date: Sat, 09 Nov 2019 23:19:34 +0000
-Message-ID: <73145.patch.c69b60ac68a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/20] slade: 3.1.1.5 -> 3.1.7, support GTK3
+Date: Sat, 09 Nov 2019 23:19:35 +0000
+Message-ID: <73145.patch.a8af82bc6898@nixpkgs.nixlore.dev>
 In-Reply-To: <73145@nixpkgs.nixlore.dev>
 References: <73145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73145/commits/c69b60ac68a264b4780d82f8a051fd08fa7eb725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73145/commits/a8af82bc6898284648f5aa94e3bfa7f2dcf61e9a
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/rigsofrods/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix   | 1 +
- 2 files changed, 3 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/slade/default.nix | 14 ++++++++------
+ pkgs/top-level/all-packages.nix          |  2 +-
+ 2 files changed, 9 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/games/rigsofrods/default.nix b/pkgs/games/rigsofrods/default.nix
-index 09550339f83d..21fde7b8be98 100644
---- a/pkgs/games/rigsofrods/default.nix
-+++ b/pkgs/games/rigsofrods/default.nix
-@@ -1,5 +1,5 @@
- { fetchFromGitHub, stdenv, wxGTK30, freeimage, cmake, zziplib, libGLU_combined, boost,
--  pkgconfig, libuuid, openal, ogre, ois, curl, gtk2, mygui, unzip,
-+  pkgconfig, libuuid, openal, ogre, ois, curl, mygui, unzip,
-   angelscript, ogrepaged, mysocketw, libxcb
-   }:
+diff --git a/pkgs/applications/misc/slade/default.nix b/pkgs/applications/misc/slade/default.nix
+index d2d5e9548a0c..79eb0dc5d205 100644
+--- a/pkgs/applications/misc/slade/default.nix
++++ b/pkgs/applications/misc/slade/default.nix
+@@ -1,24 +1,26 @@
+-{ stdenv, fetchFromGitHub, cmake, pkgconfig, wxGTK, gtk2, sfml, fluidsynth, curl, freeimage, ftgl, glew, zip }:
++{ stdenv, fetchFromGitHub, cmake, pkgconfig, zip, which, wrapGAppsHook
++, wxGTK, sfml, fluidsynth, curl, freeimage, ftgl, glew
++}:
  
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+ stdenv.mkDerivation rec {
+   pname = "slade";
+-  version = "3.1.1.5";
++  version = "3.1.7";
  
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ wxGTK30 freeimage cmake zziplib libGLU_combined boost
--    libuuid openal ogre ois curl gtk2 mygui unzip angelscript
-+    libuuid openal ogre ois curl wxGTK30.gtk mygui unzip angelscript
-     ogrepaged mysocketw libxcb ];
- 
-   meta = {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9a9eeb3c70d7..6d5ff0c56850 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22929,6 +22929,7 @@ in
-     mygui = mygui.override {
-       withOgre = true;
-     };
-+    wxGTK30 = wxGTK30.override { withGtk2 = true; };
+   src = fetchFromGitHub {
+     owner = "sirjuddington";
+     repo = "SLADE";
+     rev = version;
+-    sha256 = "0mdn59jm6ab4cdh99bgvadif3wdlqmk5mq635gg7krq35njgw6f6";
++    sha256 = "1yfq7ghg9whys7a07xfcza8rwyfhnrcz6qi5bay1ilj3ml4m12zy";
    };
  
-   riko4 = callPackage ../games/riko4 { };
+-  nativeBuildInputs = [ cmake pkgconfig zip ];
+-  buildInputs = [ wxGTK gtk2 sfml fluidsynth curl freeimage ftgl glew ];
++  nativeBuildInputs = [ cmake pkgconfig zip which wrapGAppsHook ];
++  buildInputs = [ wxGTK wxGTK.gtk sfml fluidsynth curl freeimage ftgl glew ];
+ 
+   enableParallelBuilding = true;
+ 
+   meta = with stdenv.lib; {
+     description = "Doom editor";
+-    homepage = http://slade.mancubus.net/;
++    homepage = "http://slade.mancubus.net/";
+     license = licenses.gpl2;
+     platforms = [ "x86_64-linux" "i686-linux" ];
+     maintainers = with maintainers; [ abbradar ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6d5ff0c56850..b0a90562ebd1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2798,7 +2798,7 @@ in
+   doom-bcc = callPackage ../games/zdoom/bcc-git.nix { };
+ 
+   slade = callPackage ../applications/misc/slade {
+-    wxGTK = wxGTK30;
++    wxGTK = wxGTK30.override { withWebKit = true; };
+   };
+ 
+   sladeUnstable = callPackage ../applications/misc/slade/git.nix {
