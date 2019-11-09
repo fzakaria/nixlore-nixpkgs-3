@@ -1,26 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Gnome nixpkgs documention doesn't explain manual wrapping
-Date: Sat, 09 Nov 2019 04:32:16 +0000
-Message-ID: <73091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] python3Packages.apache-airflow init 1.10.5
+Date: Sat, 09 Nov 2019 04:33:15 +0000
+Message-ID: <73074.rc344428627@nixpkgs.nixlore.dev>
+In-Reply-To: <73074.rc344412255@nixpkgs.nixlore.dev>
+References: <73074@nixpkgs.nixlore.dev> <73074.rc344412255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73091
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73074#discussion_r344428627
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-People would like to know clearly how to wrap manually using wrapGAppsHook.
+> diff --git a/pkgs/development/python-modules/wtf-peewee/default.nix b/pkgs/development/python-modules/wtf-peewee/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [
+> +    peewee
+> +    wtforms
+> +  ];
+> +
+> +  checkPhase = ''
+> +    ${python.interpreter} runtests.py
 
-It would need to simply explain to use `dontWrapGApps = true` and to use `wrapGApp`.
-We sort of explain this in the FAQ section, but it could be better if this was in the main content.
-
-Qt documentation has a similar explanation 
-* https://nixos.org/nixpkgs/manual/#sec-language-qt
-> Set dontWrapQtApps to stop applications from being wrapped automatically. It is required to wrap applications manually with wrapQtApp, using the syntax of wrapProgram executable makeWrapperArgs : 
-
-And a code example.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/73091
+${python.interpreter} is correct, it allows for other interpreters such as pypy
