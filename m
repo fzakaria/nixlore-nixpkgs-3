@@ -1,17 +1,26 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: packaging request: texlab
-Date: Fri, 08 Nov 2019 18:15:41 +0000
-Message-ID: <67934.c551934724@nixpkgs.nixlore.dev>
-In-Reply-To: <67934@nixpkgs.nixlore.dev>
-References: <67934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slirp4netns: 0.3.0 -> 0.4.2
+Date: Sat, 09 Nov 2019 16:44:26 +0000
+Message-ID: <67692.rc344452100@nixpkgs.nixlore.dev>
+In-Reply-To: <67692.patch.f94d457e5cd8@nixpkgs.nixlore.dev>
+References: <67692@nixpkgs.nixlore.dev> <67692.patch.f94d457e5cd8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67934#issuecomment-551934724
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67692#discussion_r344452100
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I managed to come up with a solution to a similar issue with `gotify-server` in https://github.com/NixOS/nixpkgs/pull/70441 where technically a separate ("private") package which consisted of a `node_modules` directory was needed for the build to work inside the sandbox.
+> diff --git a/pkgs/tools/networking/slirp4netns/default.nix b/pkgs/tools/networking/slirp4netns/default.nix
+> @@ -1,27 +1,27 @@
+> -{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, glib }:
+> +{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, glib, libcap, libseccomp }:
+>  
+>  stdenv.mkDerivation rec {
+> -  pname = "slirp4netns";
+> -  version = "0.3.0";
+> +  name = "slirp4netns-${version}";
+> +  version = "0.4.1";
 
-A similar workaround is needed here, but with [node2nix](https://github.com/svanderburg/node2nix).
+The commit states 0.4.2, but the version here is 0.4.1.
