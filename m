@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "kragniz" <kragniz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.tensorflow build is broken on master
-Date: Sat, 09 Nov 2019 18:39:38 +0000
-Message-ID: <71578.c552125967@nixpkgs.nixlore.dev>
-In-Reply-To: <71578@nixpkgs.nixlore.dev>
-References: <71578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sailsd: 0.2.0 -> 0.3.0
+Date: Sat, 09 Nov 2019 19:55:35 +0000
+Message-ID: <72036.c552131877@nixpkgs.nixlore.dev>
+In-Reply-To: <72036@nixpkgs.nixlore.dev>
+References: <72036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71578#issuecomment-552125967
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72036#issuecomment-552131877
+X-GitHub-Login: kragniz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh, then maybe it could be improved. I'm not super familiar with the cuda toolchain
+@GrahamcOfBorg build sailsd
