@@ -1,17 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] mesa: 19.2.1 -> 19.2.3 (and associated fixes)
-Date: Sat, 09 Nov 2019 18:12:25 +0000
-Message-ID: <72999.c552123837@nixpkgs.nixlore.dev>
-In-Reply-To: <72999@nixpkgs.nixlore.dev>
-References: <72999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] terraform-providers: update and improve update script
+Date: Sat, 09 Nov 2019 18:15:01 +0000
+Message-ID: <72939.c552124090@nixpkgs.nixlore.dev>
+In-Reply-To: <72939@nixpkgs.nixlore.dev>
+References: <72939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72999#issuecomment-552123837
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72939#issuecomment-552124090
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer Hehe :) I'm using this from my 5700XT and it works great!
-
-If you'd like to try it out with a bit less rebuilds I cherry picked the same commits on master in https://github.com/adisbladis/nixpkgs/tree/mesa-19_2_3-master.
+I think it's okay. Perfect is the enemy of good and all that. As long as it's maintainable.
