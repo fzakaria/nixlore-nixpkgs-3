@@ -1,78 +1,46 @@
 From: "Jan Hrnko" <jan.hrnko@satoshilabs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/14] nixos/incron: port test to python
-Date: Sat, 09 Nov 2019 19:50:51 +0000
-Message-ID: <73131.patch.1e70152489d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/14] nixos/minidlna: port test to python
+Date: Sat, 09 Nov 2019 19:50:52 +0000
+Message-ID: <73131.patch.caa0cadaed90@nixpkgs.nixlore.dev>
 In-Reply-To: <73131@nixpkgs.nixlore.dev>
 References: <73131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73131/commits/1e70152489d36bdcacf3ded3ab73c48599a531e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73131/commits/caa0cadaed90d71de5c82d312719a635aafb8225
 X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/incron.nix | 32 ++++++++++++++++----------------
- 1 file changed, 16 insertions(+), 16 deletions(-)
+ nixos/tests/minidlna.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/tests/incron.nix b/nixos/tests/incron.nix
-index e39bbb5f096b..b22ee4c9a037 100644
---- a/nixos/tests/incron.nix
-+++ b/nixos/tests/incron.nix
+diff --git a/nixos/tests/minidlna.nix b/nixos/tests/minidlna.nix
+index 7bf1bed69d06..d852c7f60bc4 100644
+--- a/nixos/tests/minidlna.nix
++++ b/nixos/tests/minidlna.nix
 @@ -1,4 +1,4 @@
--import ./make-test.nix ({ pkgs, lib, ... }:
-+import ./make-test-python.nix ({ pkgs, lib, ... }:
+-import ./make-test.nix ({ pkgs, ... }: {
++import ./make-test-python.nix ({ pkgs, ... }: {
+   name = "minidlna";
  
- {
-   name = "incron";
-@@ -19,34 +19,34 @@ import ./make-test.nix ({ pkgs, lib, ... }:
-     };
+   nodes = {
+@@ -29,11 +29,11 @@ import ./make-test.nix ({ pkgs, ... }: {
  
-   testScript = ''
+   testScript =
+   ''
 -    startAll;
+-    $server->succeed("mkdir -p /tmp/stuff && chown minidlna: /tmp/stuff");
+-    $server->waitForUnit("minidlna");
+-    $server->waitForOpenPort("8200");
+-    $server->succeed("curl --fail http://localhost:8200/");
+-    $client->succeed("curl --fail http://server:8200/");
 +    start_all()
- 
--    $machine->waitForUnit("multi-user.target");
--    $machine->waitForUnit("incron.service");
-+    machine.wait_for_unit("multi-user.target")
-+    machine.wait_for_unit("incron.service")
- 
--    $machine->succeed("test -d /test");
-+    machine.succeed("test -d /test")
-     # create some activity for incron to monitor
--    $machine->succeed("touch /test/file");
--    $machine->succeed("echo foo >> /test/file");
--    $machine->succeed("mv /test/file /root");
--    $machine->succeed("mv /root/file /test");
-+    machine.succeed("touch /test/file")
-+    machine.succeed("echo foo >> /test/file")
-+    machine.succeed("mv /test/file /root")
-+    machine.succeed("mv /root/file /test")
- 
--    $machine->sleep(1);
-+    machine.sleep(1)
- 
-     # touch /test/file
--    $machine->succeed("grep '/test/file IN_CREATE' /root/incron.log");
-+    machine.succeed("grep '/test/file IN_CREATE' /root/incron.log")
- 
-     # echo foo >> /test/file
--    $machine->succeed("grep '/test/file IN_MODIFY' /root/incron.log");
--    $machine->succeed("grep '/test/file IN_CLOSE_WRITE' /root/incron.log");
-+    machine.succeed("grep '/test/file IN_MODIFY' /root/incron.log")
-+    machine.succeed("grep '/test/file IN_CLOSE_WRITE' /root/incron.log")
- 
-     # mv /test/file /root
--    $machine->succeed("grep '/test/file IN_MOVED_FROM' /root/incron.log");
-+    machine.succeed("grep '/test/file IN_MOVED_FROM' /root/incron.log")
- 
-     # mv /root/file /test
--    $machine->succeed("grep '/test/file IN_MOVED_TO' /root/incron.log");
-+    machine.succeed("grep '/test/file IN_MOVED_TO' /root/incron.log")
- 
-     # ensure something unexpected is not present
--    $machine->fail("grep 'IN_OPEN' /root/incron.log");
-+    machine.fail("grep 'IN_OPEN' /root/incron.log")
++    server.succeed("mkdir -p /tmp/stuff && chown minidlna: /tmp/stuff")
++    server.wait_for_unit("minidlna")
++    server.wait_for_open_port("8200")
++    server.succeed("curl --fail http://localhost:8200/")
++    client.succeed("curl --fail http://server:8200/")
    '';
  })
