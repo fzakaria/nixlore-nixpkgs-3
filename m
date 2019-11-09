@@ -1,75 +1,87 @@
 From: "Andrew Dunham" <andrew@du.nham.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] gvisor-containerd-shim: init at 2019-10-09
-Date: Sat, 09 Nov 2019 07:55:30 +0000
-Message-ID: <73097.patch.1f0512faf681@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixosTests.gvisor: add test for gvisor and gvisor as a Docker runtime
+Date: Sat, 09 Nov 2019 07:55:31 +0000
+Message-ID: <73097.patch.c37902dfd196@nixpkgs.nixlore.dev>
 In-Reply-To: <73097@nixpkgs.nixlore.dev>
 References: <73097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73097/commits/1f0512faf681045fc523f1ae693460c30f313a02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73097/commits/c37902dfd196bd493fcd8fc1492790ac64be0d58
 X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../virtualization/gvisor/containerd-shim.nix | 36 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/applications/virtualization/gvisor/containerd-shim.nix
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/gvisor.nix    | 49 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 50 insertions(+)
+ create mode 100644 nixos/tests/gvisor.nix
 
-diff --git a/pkgs/applications/virtualization/gvisor/containerd-shim.nix b/pkgs/applications/virtualization/gvisor/containerd-shim.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index df65ef249e8a..fbc8b511f3b6 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -103,6 +103,7 @@ in
+   grafana = handleTest ./grafana.nix {};
+   graphite = handleTest ./graphite.nix {};
+   graylog = handleTest ./graylog.nix {};
++  gvisor = handleTest ./gvisor.nix {};
+   hadoop.hdfs = handleTestOn [ "x86_64-linux" ] ./hadoop/hdfs.nix {};
+   hadoop.yarn = handleTestOn [ "x86_64-linux" ] ./hadoop/yarn.nix {};
+   handbrake = handleTestOn ["x86_64-linux"] ./handbrake.nix {};
+diff --git a/nixos/tests/gvisor.nix b/nixos/tests/gvisor.nix
 new file mode 100644
-index 000000000000..0161a117def3
+index 000000000000..4d68a1d8a5f8
 --- /dev/null
-+++ b/pkgs/applications/virtualization/gvisor/containerd-shim.nix
-@@ -0,0 +1,36 @@
-+{ lib, fetchFromGitHub, buildGoModule, go-bindata }:
++++ b/nixos/tests/gvisor.nix
+@@ -0,0 +1,49 @@
++# This test runs a container through gvisor and checks if simple container starts
 +
-+buildGoModule rec {
-+  name = "gvisor-containerd-shim-${version}";
-+  version = "2019-10-09";
-+
-+  src = fetchFromGitHub {
-+    owner  = "google";
-+    repo   = "gvisor-containerd-shim";
-+    rev    = "f299b553afdd8455a0057862004061ea12e660f5";
-+    sha256 = "077bhrmjrpcxv1z020yxhx2c4asn66j21gxlpa6hz0av3lfck9lm";
++import ./make-test-python.nix ({ pkgs, ...} : {
++  name = "gvisor";
++  meta = with pkgs.stdenv.lib.maintainers; {
++    maintainers = [ andrew-d ];
 +  };
 +
-+  modSha256 = "1jdhgbrn59ahnabwnig99i21f6kimmqx9f3dg10ffwfs3dx0gzlg";
++  nodes = {
++    gvisor =
++      { pkgs, ... }:
++        {
++          virtualisation.docker = {
++            enable = true;
++            extraOptions = "--add-runtime runsc=${pkgs.gvisor}/bin/runsc";
++          };
 +
-+  buildPhase = ''
-+    make
++          networking = {
++            dhcpcd.enable = false;
++            defaultGateway = "192.168.1.1";
++            interfaces.eth1.ipv4.addresses = pkgs.lib.mkOverride 0 [
++              { address = "192.168.1.2"; prefixLength = 24; }
++            ];
++          };
++        };
++    };
++
++  testScript = ''
++    start_all()
++
++    gvisor.wait_for_unit("network.target")
++    gvisor.wait_for_unit("sockets.target")
++
++    # Start by verifying that gvisor itself works
++    output = gvisor.succeed(
++        "${pkgs.gvisor}/bin/runsc -alsologtostderr do ${pkgs.coreutils}/bin/echo hello world"
++    )
++    assert output.strip() == "hello world"
++
++    # Also test the Docker runtime
++    gvisor.succeed("tar cv --files-from /dev/null | docker import - scratchimg")
++    gvisor.succeed(
++        "docker run -d --name=sleeping --runtime=runsc -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10"
++    )
++    gvisor.succeed("docker ps | grep sleeping")
++    gvisor.succeed("docker stop sleeping")
 +  '';
++})
 +
-+  doCheck = true;
-+  checkPhase = ''
-+    make test
-+  '';
-+
-+  installPhase = ''
-+    make install DESTDIR="$out"
-+  '';
-+
-+  meta = with lib; {
-+    description = "containerd shim for gVisor";
-+    homepage    = https://github.com/google/gvisor-containerd-shim;
-+    license     = licenses.asl20;
-+    maintainers = with maintainers; [ andrew-d ];
-+    platforms   = [ "x86_64-linux" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 08d693eda015..d0f6834dbc01 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19223,6 +19223,8 @@ in
- 
-   gvisor = callPackage ../applications/virtualization/gvisor { };
- 
-+  gvisor-containerd-shim = callPackage ../applications/virtualization/gvisor/containerd-shim.nix { };
-+
-   guvcview = callPackage ../os-specific/linux/guvcview { };
- 
-   gxmessage = callPackage ../applications/misc/gxmessage { };
