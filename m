@@ -1,35 +1,37 @@
-From: "nezumi1503" <nezumi1503@users.noreply.github.com>
+From: "cko" <cko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Mathematica 12.0.0 `ZLIB_1.2.9' not found
-Date: Sat, 09 Nov 2019 18:05:42 +0000
-Message-ID: <73125@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sablotron: remove
+Date: Sat, 09 Nov 2019 18:06:00 +0000
+Message-ID: <73126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73125
-X-GitHub-Login: nezumi1503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73126
+X-GitHub-Login: cko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-When I run mathematica 12.0.0, following error occurs:
-> /nix/store/7l7mjyck0390zymiqmn32c8m7lc28v2n-mathematica-12.0.0/libexec/Mathematica/SystemFiles/FrontEnd/Binaries/Linux-x86-64/Mathematica: /nix/store/7l7mjyck0390zymiqmn32c8m7lc28v2n-mathematica-12.0.0/libexec/Mathematica/SystemFiles/Libraries/Linux-x86-64/libz.so.1: version `ZLIB_1.2.9' not found (required by /nix/store/bcw1cimbj66vlck3lv3hh770cqhxp1zb-libpng-apng-1.6.37/lib/libpng16.so.16)
+##### Motivation for this change 
+* Sablotron hasn't been updated for 9 years ( see: https://sourceforge.net/projects/sablotron/files/ )
+* It is no longer required for LibreOffice. I haven't found the exact place, but there are a couple of hints here an there eg. https://bugs.documentfoundation.org/show_bug.cgi?id=37001#c8 and https://github.com/LibreOffice/core/commit/c97f34c72b151cd6820cbae5ad94743ec0379de3 . Beside two comments it isn't referenced anywhere in the LibreOffice source code anymore.  
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix-env -iA nixos.mathematica` as a normal user.
-2. Run mathematica in the shell.
-3. The error occurs.
+###### Things done
 
-**Expected behavior**
-Should run without errors.
-**Metadata**
-- system: `"x86_64-linux"`
- - host os: `Linux 5.3.9, NixOS, 19.09.1155.bae4d7daa01 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3`
- - channels(root): `"nixos-19.09.1155.bae4d7daa01"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @7c6f434c
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/73125
+GitHub: https://github.com/NixOS/nixpkgs/pull/73126
+base-commit: e9e7210eba89606ac3216de4d7fc0d950e4b837a
