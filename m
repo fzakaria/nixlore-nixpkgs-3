@@ -1,62 +1,79 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixosTests.plasma5: drop sddm ocr theme
-Date: Sat, 09 Nov 2019 20:14:08 +0000
-Message-ID: <73134.patch.e4962aa6a7ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixosTests.plasma5: port to python
+Date: Sat, 09 Nov 2019 20:14:09 +0000
+Message-ID: <73134.patch.87f32247658c@nixpkgs.nixlore.dev>
 In-Reply-To: <73134@nixpkgs.nixlore.dev>
 References: <73134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73134/commits/e4962aa6a7ef1c6c4fe00740b6e818905f3e7f96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73134/commits/87f32247658c0e2cd5b5dffbd70d7adae3d941d3
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OCR in this test has been disabled.
 ---
- nixos/tests/plasma5.nix | 17 ++---------------
- 1 file changed, 2 insertions(+), 15 deletions(-)
+ nixos/tests/plasma5.nix | 51 +++++++++++++++++++++++------------------
+ 1 file changed, 29 insertions(+), 22 deletions(-)
 
 diff --git a/nixos/tests/plasma5.nix b/nixos/tests/plasma5.nix
-index 614fc9bf316e..c0c2a86b41cf 100644
+index c0c2a86b41cf..6884f17aabbe 100644
 --- a/nixos/tests/plasma5.nix
 +++ b/nixos/tests/plasma5.nix
-@@ -1,4 +1,4 @@
--import ./make-test.nix ({ pkgs, ...} :
-+import ./make-test-python.nix ({ pkgs, ...} :
- 
- {
-   name = "plasma5";
-@@ -7,23 +7,11 @@ import ./make-test.nix ({ pkgs, ...} :
-   };
- 
-   machine = { ... }:
--  let
--    sddm_theme = pkgs.stdenv.mkDerivation {
--      name = "breeze-ocr-theme";
--      phases = "buildPhase";
--      buildCommand = ''
--        mkdir -p $out/share/sddm/themes/
--        cp -r ${pkgs.plasma-workspace}/share/sddm/themes/breeze $out/share/sddm/themes/breeze-ocr-theme
--        chmod -R +w $out/share/sddm/themes/breeze-ocr-theme
--        printf "[General]\ntype=color\ncolor=#1d99f3\nbackground=\n" > $out/share/sddm/themes/breeze-ocr-theme/theme.conf
--      '';
--    };
--  in
+@@ -26,27 +26,34 @@ import ./make-test-python.nix ({ pkgs, ...} :
+     user = nodes.machine.config.users.users.alice;
+     xdo = "${pkgs.xdotool}/bin/xdotool";
+   in ''
+-    startAll;
+-    # wait for log in
+-    $machine->waitForFile("/home/alice/.Xauthority");
+-    $machine->succeed("xauth merge ~alice/.Xauthority");
+-
+-    $machine->waitUntilSucceeds("pgrep plasmashell");
+-    $machine->waitForWindow("^Desktop ");
+-
+-    # Check that logging in has given the user ownership of devices.
+-    $machine->succeed("getfacl -p /dev/snd/timer | grep -q alice");
+-
+-    $machine->execute("su - alice -c 'DISPLAY=:0.0 dolphin &'");
+-    $machine->waitForWindow(" Dolphin");
+-
+-    $machine->execute("su - alice -c 'DISPLAY=:0.0 konsole &'");
+-    $machine->waitForWindow("Konsole");
+-
+-    $machine->execute("su - alice -c 'DISPLAY=:0.0 systemsettings5 &'");
+-    $machine->waitForWindow("Settings");
+-
+-    $machine->execute("${xdo} key Alt+F1 sleep 10");
+-    $machine->screenshot("screen");
++    with subtest("Wait for login"):
++        start_all()
++        machine.wait_for_file("${user.home}/.Xauthority")
++        machine.succeed("xauth merge ${user.home}/.Xauthority")
 +
-   {
-     imports = [ ./common/user-account.nix ];
-     services.xserver.enable = true;
-     services.xserver.displayManager.sddm.enable = true;
--    services.xserver.displayManager.sddm.theme = "breeze-ocr-theme";
-     services.xserver.desktopManager.plasma5.enable = true;
-     services.xserver.desktopManager.default = "plasma5";
-     services.xserver.displayManager.sddm.autoLogin = {
-@@ -32,7 +20,6 @@ import ./make-test.nix ({ pkgs, ...} :
-     };
-     hardware.pulseaudio.enable = true; # needed for the factl test, /dev/snd/* exists without them but udev doesn't care then
-     virtualisation.memorySize = 1024;
--    environment.systemPackages = [ sddm_theme ];
-   };
- 
-   testScript = { nodes, ... }: let
++    with subtest("Check plasmashell started"):
++        machine.wait_until_succeeds("pgrep plasmashell")
++        machine.wait_for_window("^Desktop ")
++
++    with subtest("Check that logging in has given the user ownership of devices"):
++        machine.succeed("getfacl -p /dev/snd/timer | grep -q ${user.name}")
++
++    with subtest("Run Dolphin"):
++        machine.execute("su - ${user.name} -c 'DISPLAY=:0.0 dolphin &'")
++        machine.wait_for_window(" Dolphin")
++
++    with subtest("Run Konsole"):
++        machine.execute("su - ${user.name} -c 'DISPLAY=:0.0 konsole &'")
++        machine.wait_for_window("Konsole")
++
++    with subtest("Run systemsettings"):
++        machine.execute("su - ${user.name} -c 'DISPLAY=:0.0 systemsettings5 &'")
++        machine.wait_for_window("Settings")
++
++    with subtest("Wait to get a screenshot"):
++        machine.execute(
++            "${xdo} key Alt+F1 sleep 10"
++        )
++        machine.screenshot("screen")
+   '';
+ })
