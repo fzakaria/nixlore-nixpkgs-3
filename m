@@ -1,17 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "cko" <cko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mariadb: remove development components
-Date: Sat, 09 Nov 2019 15:44:58 +0000
-Message-ID: <70924.c552111613@nixpkgs.nixlore.dev>
-In-Reply-To: <70924@nixpkgs.nixlore.dev>
-References: <70924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seg3d: remove
+Date: Sat, 09 Nov 2019 23:36:09 +0000
+Message-ID: <70774.c552147353@nixpkgs.nixlore.dev>
+In-Reply-To: <70774@nixpkgs.nixlore.dev>
+References: <70774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70924#issuecomment-552111613
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70774#issuecomment-552147353
+X-GitHub-Login: cko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update package to version 10.3.20
-
-сс @thoughtpolice @matthewbauer @Mic92
+@jtojnar I saw that you added #73126 to "Picking up garbage". This might be a candidate as well.
