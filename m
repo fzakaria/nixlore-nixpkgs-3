@@ -1,53 +1,38 @@
-From: "Vladyslav M" <dywedir@gra.red>
+From: "vojta001" <vojta001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coloursum: fix darwin build
-Date: Sat, 09 Nov 2019 20:13:07 +0000
-Message-ID: <73132.patch.c59b180a6217@nixpkgs.nixlore.dev>
-In-Reply-To: <73132@nixpkgs.nixlore.dev>
-References: <73132@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fbida: extend description
+Date: Sat, 09 Nov 2019 20:13:52 +0000
+Message-ID: <73133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73132/commits/c59b180a6217c71bf27244cc905bddee2ad7d2b7
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73133
+X-GitHub-Login: vojta001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/coloursum/default.nix | 4 +++-
- pkgs/top-level/all-packages.nix       | 4 +++-
- 2 files changed, 6 insertions(+), 2 deletions(-)
+Add the tools names to the package description to make it discoverable by e.g. `nix search`
 
-diff --git a/pkgs/tools/text/coloursum/default.nix b/pkgs/tools/text/coloursum/default.nix
-index 133b9968850c..5cac5a9f90e5 100644
---- a/pkgs/tools/text/coloursum/default.nix
-+++ b/pkgs/tools/text/coloursum/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, rustPlatform }:
-+{ stdenv, fetchFromGitHub, rustPlatform, Security }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "coloursum";
-@@ -13,6 +13,8 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoSha256 = "091flc5ymx0y43ld6bdmig5cy479b90bkmwv3yaysi5kpr28skvh";
- 
-+  buildInputs = stdenv.lib.optional stdenv.isDarwin Security;
-+
-   meta = with stdenv.lib; {
-     description = "Colourise your checksum output";
-     homepage = "https://github.com/ticky/coloursum";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 763985880650..781d206b0656 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1456,7 +1456,9 @@ in
- 
-   colorls = callPackage ../tools/system/colorls { };
- 
--  coloursum = callPackage ../tools/text/coloursum { };
-+  coloursum = callPackage ../tools/text/coloursum {
-+    inherit (darwin.apple_sdk.frameworks) Security;
-+  };
- 
-   compsize = callPackage ../os-specific/linux/compsize { };
- 
+###### Motivation for this change
+I was looking for `exiftran` but could not find it using `nix search` since neither the package name, nor the description, contains it.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @pSub
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73133
+base-commit: e8aadfe74c1e2b20ed606ff759c0e46f940e03ff
