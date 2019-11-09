@@ -1,8 +1,8 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Grafana - Migration failed err: pq: relation \"UQE_user_login\" already exists"
-Date: Sat, 09 Nov 2019 11:25:58 +0000
-Message-ID: <64281.closed.1573298758@nixpkgs.nixlore.dev>
+Date: Sat, 09 Nov 2019 11:26:02 +0000
+Message-ID: <64281.reopened.1573298762@nixpkgs.nixlore.dev>
 In-Reply-To: <64281@nixpkgs.nixlore.dev>
 References: <64281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
