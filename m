@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neomutt: add autocrypt
-Date: Sat, 09 Nov 2019 16:02:39 +0000
-Message-ID: <72878.merged.1573315359@nixpkgs.nixlore.dev>
-In-Reply-To: <72878@nixpkgs.nixlore.dev>
-References: <72878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boxfort: unstable-2019-09-19 -> unstable-2019-10-09
+Date: Sat, 09 Nov 2019 16:08:58 +0000
+Message-ID: <73037.c552113550@nixpkgs.nixlore.dev>
+In-Reply-To: <73037@nixpkgs.nixlore.dev>
+References: <73037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72878
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73037#issuecomment-552113550
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb512ea853877c5057ff9006794fbe66a4b760d5.
+Builds on macos 10.13
