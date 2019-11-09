@@ -1,55 +1,35 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Impossible to override libxml2 and libxslt with pythonSupport = false
-Date: Sat, 09 Nov 2019 10:08:53 +0000
-Message-ID: <73102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] imapfilter: 2.6.13 -> 2.6.14
+Date: Sat, 09 Nov 2019 10:12:40 +0000
+Message-ID: <73103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73102
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73103
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-It appears that there is no simple way to override libxml2 and libxslt with pythonSupport = false
+###### Motivation for this change
 
-**To Reproduce**
-```nix
-with import <nixpkgs> {
-  overlays = [
-    (self: super: {
-      libxslt = super.libxslt.override { pythonSupport = false; };
-      libxml2 = super.libxml2.override { pythonSupport = false; };
-    })
-  ];
-};
+###### Things done
 
-libxslt
-```
-```
-# nix-instantiate test.nix --show-trace
-error: while evaluating the attribute 'libxslt.override' at nixpkgs/pkgs/top-level/all-packages.nix:12864:3:
-while evaluating 'callPackageWith' at nixpkgs/lib/customisation.nix:117:35, called from /home/veprbl/nixpkgs/pkgs/top-level/all-packages.nix:12864:13:
-while evaluating 'makeOverridable' at nixpkgs/lib/customisation.nix:67:24, called from /home/veprbl/nixpkgs/lib/customisation.nix:121:8:
-while evaluating anonymous function at nixpkgs/pkgs/development/libraries/libxslt/default.nix:1:1, called from /home/veprbl/nixpkgs/lib/customisation.nix:69:16:
-assertion failed at nixpkgs/pkgs/development/libraries/libxslt/default.nix:7:1
-```
-**Expected behavior**
-Straightforward override should work
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Metadata**
- - version: `nix-env (Nix) 2.3`
- - channels(veprbl): `"nixpkgs-20.03pre194957.bef773ed53f"`
+###### Notify maintainers
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-  - libxml2
-  - libxslt
-# a list of nixos modules affected by the problem
-module:
-```
+cc @fuuzetsu
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/73102
+GitHub: https://github.com/NixOS/nixpkgs/pull/73103
+base-commit: 8302338ae99b81db102cceec8212b5c5dcce4e3f
