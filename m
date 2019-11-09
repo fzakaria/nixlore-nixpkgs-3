@@ -1,37 +1,38 @@
-From: "lodi" <lodi@users.noreply.github.com>
+From: "lodi" <anthony.lodi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libco-canonical: v19.1 -> v20
-Date: Sat, 09 Nov 2019 03:47:56 +0000
-Message-ID: <73089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libco-canonical: v19.1 -> v20
+Date: Sat, 09 Nov 2019 03:47:57 +0000
+Message-ID: <73089.patch.8812b2c10c70@nixpkgs.nixlore.dev>
+In-Reply-To: <73089@nixpkgs.nixlore.dev>
+References: <73089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73089/commits/8812b2c10c7020dc20b7adad6a873ca7ce7de182
 X-GitHub-Login: lodi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version bump.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @wucke13
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73089
-base-commit: 8496f9556c3773ed8b4623335ce890acdcd7d12d
+ pkgs/development/libraries/libco-canonical/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libco-canonical/default.nix b/pkgs/development/libraries/libco-canonical/default.nix
+index bd0bbac5f6f3..56974fcca7b6 100644
+--- a/pkgs/development/libraries/libco-canonical/default.nix
++++ b/pkgs/development/libraries/libco-canonical/default.nix
+@@ -4,13 +4,13 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "libco-canonical";
+-  version = "19.1";
++  version = "20";
+ 
+   src = fetchFromGitHub {
+     owner = "canonical";
+     repo = "libco";
+     rev = "v${version}";
+-    sha256 = "03a0fq8f8gc4hjzcf0zsjib4mzag47rxrrg9b5r6bx53vj5rhj78";
++    sha256 = "0r5b1r0sxngx349s5a3zkkvfw5by9y492kr34b25gjspzvjchlxq";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
