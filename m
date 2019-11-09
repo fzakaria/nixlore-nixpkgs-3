@@ -1,13 +1,13 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "griff" <griff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/dovecot: More sieve options and precompiling of scripts
-Date: Mon, 04 Nov 2019 07:45:31 +0000
-Message-ID: <35536.rc341926404@nixpkgs.nixlore.dev>
+Date: Sat, 09 Nov 2019 15:51:27 +0000
+Message-ID: <35536.rc344449793@nixpkgs.nixlore.dev>
 In-Reply-To: <35536.rc181696904@nixpkgs.nixlore.dev>
 References: <35536@nixpkgs.nixlore.dev> <35536.rc181696904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35536#discussion_r341926404
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35536#discussion_r344449793
+X-GitHub-Login: griff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      beforeScript = mkOption {
 > +        type = types.nullOr types.path;
 
-> On the other hand if this option was a string and I prefer to store my sieve scripts in files I would have to use fileContents to load the data from the file, only for the module to write that content to a different file which seems a waste
+@wmertens I know. I guess I just like `writeText` more than `fileContents`.
 
-Yes, but using a string is standard… and it's not like there's not a lot of copying going on during builds ;)
+I have considered supporting both `strings` and `path` by making the value an `attrset` like `environment.etc` or `services.rspamd.locals` but a `listOf attrset` is not as nice to work with as the named submodules like `environment.etc` and `services.rspamd.locals`.
