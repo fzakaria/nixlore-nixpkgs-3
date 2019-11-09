@@ -1,37 +1,75 @@
-From: "lejonet" <lejonet@users.noreply.github.com>
+From: "Daniel Kuehn" <daniel@kuehn.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/ceph: Clarify comments in tests and add source reference for the bootstraping method
-Date: Sat, 09 Nov 2019 12:20:30 +0000
-Message-ID: <73109@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/ceph: Clarify comments in tests and add source reference for the bootstraping method
+Date: Sat, 09 Nov 2019 12:20:31 +0000
+Message-ID: <73109.patch.4aae620864c0@nixpkgs.nixlore.dev>
+In-Reply-To: <73109@nixpkgs.nixlore.dev>
+References: <73109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73109/commits/4aae620864c0fe5e06d6514c9a4b4e98361aa9bf
 X-GitHub-Login: lejonet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-As is highlighted in #72603, the comments in the ceph tests weren't clear on why something were done. This PR adds more descriptive comments in the tests to avoid confusion in the future.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @srhb @johanot @flokli
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73109
-base-commit: 07b407743de858d8b0b4be1ce23ae2fa018f8d89
+ nixos/tests/ceph-multi-node.nix  | 10 +++++++++-
+ nixos/tests/ceph-single-node.nix | 10 +++++++++-
+ 2 files changed, 18 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/tests/ceph-multi-node.nix b/nixos/tests/ceph-multi-node.nix
+index 6698aac3f271..b13bd1cbf8dc 100644
+--- a/nixos/tests/ceph-multi-node.nix
++++ b/nixos/tests/ceph-multi-node.nix
+@@ -50,7 +50,11 @@ let
+ 
+     services.ceph = cephConfig;
+ 
+-    # So that we don't have to battle systemd when bootstraping
++    # This is only set to stop systemd from trying to start the daemons before 
++    # any of them are initialized. This is purely cosmetic and is used to 
++    # minimize the noise generated in the testlog. (Each daemon sends several 
++    # error messages if you try to start them before they are initialized, 
++    # which clutters the testlog but are otherwise completely harmless.)
+     systemd.targets.ceph.wantedBy = lib.mkForce [];
+   };
+ 
+@@ -107,6 +111,10 @@ let
+     };
+   }; };
+ 
++  # Following deployment is based on the manual deployment described here:
++  # https://docs.ceph.com/docs/master/install/manual-deployment/
++  # For other ways to deploy a ceph cluster, look at the documentation at
++  # https://docs.ceph.com/docs/master/
+   testscript = { ... }: ''
+     startAll;
+ 
+diff --git a/nixos/tests/ceph-single-node.nix b/nixos/tests/ceph-single-node.nix
+index 10b77cff5a31..1422b93fdae1 100644
+--- a/nixos/tests/ceph-single-node.nix
++++ b/nixos/tests/ceph-single-node.nix
+@@ -47,7 +47,11 @@ let
+ 
+     services.ceph = cephConfig;
+ 
+-    # So that we don't have to battle systemd when bootstraping
++    # This is only set to stop systemd from trying to start the daemons before 
++    # any of them are initialized. This is purely cosmetic and is used to 
++    # minimize the noise generated in the testlog. (Each daemon sends several 
++    # error messages if you try to start them before they are initialized, 
++    # which clutters the testlog but are otherwise completely harmless.)
+     systemd.targets.ceph.wantedBy = lib.mkForce [];
+   };
+ 
+@@ -72,6 +76,10 @@ let
+     };
+   }; };
+ 
++  # Following deployment is based on the manual deployment described here:
++  # https://docs.ceph.com/docs/master/install/manual-deployment/
++  # For other ways to deploy a ceph cluster, look at the documentation at
++  # https://docs.ceph.com/docs/master/
+   testscript = { ... }: ''
+     startAll;
+ 
