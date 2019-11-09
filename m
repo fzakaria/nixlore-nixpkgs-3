@@ -1,24 +1,37 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyfin: update to 10.4.1, port test to python
-Date: Sat, 09 Nov 2019 18:55:28 +0000
-Message-ID: <73064.c552127173@nixpkgs.nixlore.dev>
-In-Reply-To: <73064@nixpkgs.nixlore.dev>
-References: <73064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fierce: 1.3.0 -> 1.4.0
+Date: Sat, 09 Nov 2019 18:55:53 +0000
+Message-ID: <73129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73064#issuecomment-552127173
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73129
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One of the things I liked about nixos was manual migration could usually be handled in nixos. but since this involves user settings, I don't think there's much we can do aside from users having to figure this out. Though as @alyssais mentioned, having a release note isn't going to help people using unstable.
+###### Motivation for this change
 
-I'm not sure what to do for unstable users... The only thing better I can think of is opening an issue with these details. We lack a way to give `News` items to unstable users, so we could at least make it simple for them from searching on github.
+Upstream release
 
-I can think of a bunch of more ugly options, but I don't think I would want to request someone to actually pursue them. As this stands, we lack a way to support unstable users in this way, so likely they're familiar with traversing github :smile: 
+###### Things done
 
-###### Issue title could be something like
-```
-jellyfin>=10.4.1 update requires manual intervention
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73129
+base-commit: 8e1380b981fc8976a8071b7c4d3f269b5afa6969
