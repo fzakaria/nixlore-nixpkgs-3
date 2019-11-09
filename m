@@ -1,36 +1,41 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "Jan Hrnko" <jan.hrnko@satoshilabs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] Port tests to python
-Date: Sat, 09 Nov 2019 19:50:40 +0000
-Message-ID: <73131@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] nixos/fancontrol: port test to python
+Date: Sat, 09 Nov 2019 19:50:41 +0000
+Message-ID: <73131.patch.e31441ba9ef8@nixpkgs.nixlore.dev>
+In-Reply-To: <73131@nixpkgs.nixlore.dev>
+References: <73131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73131/commits/e31441ba9ef845c192fc61917eee2d6078f2d27d
 X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#72828
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73131
-base-commit: ce139ed229670d2a97af7d9501282827f782b938
+ nixos/tests/fancontrol.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/tests/fancontrol.nix b/nixos/tests/fancontrol.nix
+index 83ddbb54c5bb..356cd57ffa1a 100644
+--- a/nixos/tests/fancontrol.nix
++++ b/nixos/tests/fancontrol.nix
+@@ -1,4 +1,4 @@
+-import ./make-test.nix ({ pkgs, ... } : {
++import ./make-test-python.nix ({ pkgs, ... } : {
+   name = "fancontrol";
+ 
+   machine =
+@@ -19,7 +19,10 @@ import ./make-test.nix ({ pkgs, ... } : {
+ 
+   # This configuration cannot be valid for the test VM, so it's expected to get an 'outdated' error.
+   testScript = ''
+-    $machine->waitForUnit("fancontrol.service");
+-    $machine->waitUntilSucceeds("journalctl -eu fancontrol | grep 'Configuration appears to be outdated'");
++    start_all()
++    machine.wait_for_unit("fancontrol.service")
++    machine.wait_until_succeeds(
++        "journalctl -eu fancontrol | grep 'Configuration appears to be outdated'"
++    )
+   '';
+ })
