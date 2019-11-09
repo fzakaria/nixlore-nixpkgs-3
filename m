@@ -1,30 +1,27 @@
-From: "angordeyev" <angordeyev@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sublime3: open new link does not work
-Date: Sat, 09 Nov 2019 00:05:00 +0000
-Message-ID: <73077.c552037836@nixpkgs.nixlore.dev>
-In-Reply-To: <73077@nixpkgs.nixlore.dev>
-References: <73077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] python3Packages.apache-airflow init 1.10.5
+Date: Sat, 09 Nov 2019 00:05:40 +0000
+Message-ID: <73074.rc344411558@nixpkgs.nixlore.dev>
+In-Reply-To: <73074.patch.7af3a955c968@nixpkgs.nixlore.dev>
+References: <73074@nixpkgs.nixlore.dev> <73074.patch.7af3a955c968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73077#issuecomment-552037836
-X-GitHub-Login: angordeyev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73074#discussion_r344411558
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/pkgs/development/python-modules/flask-admin/default.nix b/pkgs/development/python-modules/flask-admin/default.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +
+> +  checkPhase = ''
+> +    # disable tests that require mongodb, postresql
+> +    rm flask_admin/tests/mongoengine/test_basic.py
+> +    rm flask_admin/tests/pymongo/__init__.py
+> +    rm flask_admin/tests/test_form_upload.py
+> +    rm flask_admin/tests/sqla/test_postgres.py
+> +    rm flask_admin/tests/geoa/test_basic.py
 
-Thank you, I am not sure about what log you want to obtain, here are some details:
-
-The output of env int the system console does not contain LD_PRELOAD, it is only in Sublimetext.
-```
-'LD_PRELOAD': '/nix/store/najvrr9mppdrgjh529l79w8px36wn58z-gcc-8.3.0-lib/lib64/libgcc_s.so.1:/nix/store/b6fp8g085zyhq02vivdzdirb4mgp5ggi-openssl-1.1.1d/lib/libssl.so:/nix/store/5dn03xfw3wimm78nfpg67p1zj1025sbc-bzip2-1.0.6.0.1/lib/libbz2.so:/nix/store/gq60l1b9yv2b66m0d6g95anakr1bcbya-libredirect-0/lib/libredirect.so'
-```
-xdg-open from the system console works correctly, it opens the default browser. I thought that the bug was in the xdg-open NixOS implementation first, but xdg-open itself works correctly which made me think the bug is in the package.
-
-The output from calling 
-strace -f xdg-open "https://nixos.org":
-```
-execve("/run/current-system/sw/bin/xdg-open", ["xdg-open", "https://nixos.org"], 0x7ffe188bdca0 /* 94 vars */) = 0
-....
-execve("/run/current-system/sw/bin/kde-open5", ["kde-open5", "https://nixos.org"], 0x2006008 /* 94 vars */) = 0 
-```
+instead of removing these files, can you pass them via `-I` to `nosetests`?
