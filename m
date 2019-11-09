@@ -1,15 +1,19 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtwebengine: add patch for CVE-2019-13720
-Date: Sat, 09 Nov 2019 14:08:54 +0000
-Message-ID: <72794.c552103912@nixpkgs.nixlore.dev>
-In-Reply-To: <72794@nixpkgs.nixlore.dev>
-References: <72794@nixpkgs.nixlore.dev>
+Subject: Re: Kontact is crashing on startup with message "KSycoca unavailable."
+Date: Sat, 09 Nov 2019 14:15:20 +0000
+Message-ID: <72681.c552104417@nixpkgs.nixlore.dev>
+In-Reply-To: <72681@nixpkgs.nixlore.dev>
+References: <72681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72794#issuecomment-552103912
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72681#issuecomment-552104417
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, also testing backports
+> However, if I copy one of the other `ksycoca_de_*` files in the cache directory as the missing name, I can start kontact via konsole. But I still cant start kontact via icon.
+
+This is because it wants a different name, because the environment is different, but there's not really anything to do about that.
+
+Could you please run `nix-store -qR $(nix-build '<nixpkgs>' -A kontact --no-out-link)` and post the results?
