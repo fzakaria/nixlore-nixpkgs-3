@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/awstats: drop module
-Date: Sat, 09 Nov 2019 11:33:16 +0000
-Message-ID: <72961.closed.1573299196@nixpkgs.nixlore.dev>
-In-Reply-To: <72961@nixpkgs.nixlore.dev>
-References: <72961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lttng-tools: 2.10.8 -> 2.11.0
+Date: Sat, 09 Nov 2019 11:38:51 +0000
+Message-ID: <72567.merged.1573299531@nixpkgs.nixlore.dev>
+In-Reply-To: <72567@nixpkgs.nixlore.dev>
+References: <72567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72961
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72567
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as e922e10deca2c6640281a41b0ad3db14cd943d7b.
