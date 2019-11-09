@@ -1,52 +1,58 @@
 From: "Jan Hrnko" <jan.hrnko@satoshilabs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/14] nixos/fluentd: port test to python
-Date: Sat, 09 Nov 2019 19:50:46 +0000
-Message-ID: <73131.patch.c999eab3e784@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/14] nixos/hibernate: port test to python
+Date: Sat, 09 Nov 2019 19:50:47 +0000
+Message-ID: <73131.patch.66c991126406@nixpkgs.nixlore.dev>
 In-Reply-To: <73131@nixpkgs.nixlore.dev>
 References: <73131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73131/commits/c999eab3e78484e75d44536f8e20229fc738d2ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73131/commits/66c9911264069b24151d4aaedcf6f2c1129650af
 X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/fluentd.nix | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+ nixos/tests/hibernate.nix | 23 ++++++++++++-----------
+ 1 file changed, 12 insertions(+), 11 deletions(-)
 
-diff --git a/nixos/tests/fluentd.nix b/nixos/tests/fluentd.nix
-index e5c4c3d21631..918f2f87db17 100644
---- a/nixos/tests/fluentd.nix
-+++ b/nixos/tests/fluentd.nix
-@@ -1,4 +1,4 @@
--import ./make-test.nix ({ pkgs, lib, ... }: {
-+import ./make-test-python.nix ({ pkgs, lib, ... }: {
-   name = "fluentd";
+diff --git a/nixos/tests/hibernate.nix b/nixos/tests/hibernate.nix
+index 274aa7becc82..8251c6e7ef85 100644
+--- a/nixos/tests/hibernate.nix
++++ b/nixos/tests/hibernate.nix
+@@ -1,6 +1,6 @@
+ # Test whether hibernation from partition works.
  
-   machine = { pkgs, ... }: {
-@@ -33,14 +33,17 @@ import ./make-test.nix ({ pkgs, lib, ... }: {
-       inherit testMessage;
-     });
-   in ''
--    $machine->start;
--    $machine->waitForUnit('fluentd.service');
--    $machine->waitForOpenPort(9880);
-+    machine.start()
-+    machine.wait_for_unit("fluentd.service")
-+    machine.wait_for_open_port(9880)
+-import ./make-test.nix (pkgs: {
++import ./make-test-python.nix (pkgs: {
+   name = "hibernate";
  
--    $machine->succeed("curl -fsSL -X POST -H 'Content-type: application/json' -d @${payload} http://localhost:9880/test.tag");
-+    machine.succeed(
-+        "curl -fsSL -X POST -H 'Content-type: application/json' -d @${payload} http://localhost:9880/test.tag"
-+    )
+   nodes = {
+@@ -28,16 +28,17 @@ import ./make-test.nix (pkgs: {
  
--    $machine->succeed("systemctl stop fluentd"); # blocking flush
-+    # blocking flush
-+    machine.succeed("systemctl stop fluentd")
+   testScript =
+     ''
+-      $machine->waitForUnit("multi-user.target");
+-      $machine->succeed("mkswap /dev/vdb");
+-      $machine->succeed("swapon -a");
+-      $machine->startJob("listener");
+-      $machine->waitForOpenPort(4444);
+-      $machine->succeed("systemctl hibernate &");
+-      $machine->waitForShutdown;
+-      $probe->waitForUnit("multi-user.target");
+-      $machine->start;
+-      $probe->waitUntilSucceeds("echo test | nc machine 4444 -N");
++      machine.start()
++      machine.wait_for_unit("multi-user.target")
++      machine.succeed("mkswap /dev/vdb")
++      machine.succeed("swapon -a")
++      machine.start_job("listener")
++      machine.wait_for_open_port(4444)
++      machine.succeed("systemctl hibernate &")
++      machine.wait_for_shutdown()
++      probe.wait_for_unit("multi-user.target")
++      machine.start()
++      probe.wait_until_succeeds("echo test | nc machine 4444 -N")
+     '';
  
--    $machine->succeed("grep '${testMessage}' /tmp/current-log");
-+    machine.succeed("grep '${testMessage}' /tmp/current-log")
-   '';
  })
