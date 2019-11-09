@@ -1,38 +1,64 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.xmonad: port to python
-Date: Sat, 09 Nov 2019 20:26:31 +0000
-Message-ID: <73137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.xmonad: port to python
+Date: Sat, 09 Nov 2019 20:26:32 +0000
+Message-ID: <73137.patch.4f2daa7b2959@nixpkgs.nixlore.dev>
+In-Reply-To: <73137@nixpkgs.nixlore.dev>
+References: <73137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73137/commits/4f2daa7b29591c569efcae87aaec0abad618e1b1
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#72828
-
-I'm not sure if this test was broken before this.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73137
-base-commit: e8aadfe74c1e2b20ed606ff759c0e46f940e03ff
+ nixos/tests/xmonad.nix | 32 +++++++++++++++++---------------
+ 1 file changed, 17 insertions(+), 15 deletions(-)
+
+diff --git a/nixos/tests/xmonad.nix b/nixos/tests/xmonad.nix
+index 79c15ccffecd..c2e5ba60d7bc 100644
+--- a/nixos/tests/xmonad.nix
++++ b/nixos/tests/xmonad.nix
+@@ -1,4 +1,4 @@
+-import ./make-test.nix ({ pkgs, ...} : {
++import ./make-test-python.nix ({ pkgs, ...} : {
+   name = "xmonad";
+   meta = with pkgs.stdenv.lib.maintainers; {
+     maintainers = [ nequissimus ];
+@@ -21,19 +21,21 @@ import ./make-test.nix ({ pkgs, ...} : {
+     };
+   };
+ 
+-  testScript = { ... }: ''
+-    $machine->waitForX;
+-    $machine->waitForFile("/home/alice/.Xauthority");
+-    $machine->succeed("xauth merge ~alice/.Xauthority");
+-    $machine->sendKeys("alt-ctrl-x");
+-    $machine->waitForWindow(qr/alice.*machine/);
+-    $machine->sleep(1);
+-    $machine->screenshot("terminal");
+-    $machine->waitUntilSucceeds("xmonad --restart");
+-    $machine->sleep(3);
+-    $machine->sendKeys("alt-shift-ret");
+-    $machine->waitForWindow(qr/alice.*machine/);
+-    $machine->sleep(1);
+-    $machine->screenshot("terminal");
++  testScript = { nodes, ... }: let
++    user = nodes.machine.config.users.users.alice;
++  in ''
++    machine.wait_for_x()
++    machine.wait_for_file("${user.home}/.Xauthority")
++    machine.succeed("xauth merge ${user.home}/.Xauthority")
++    machine.send_chars("alt-ctrl-x")
++    machine.wait_for_window("${user.name}.*machine")
++    machine.sleep(1)
++    machine.screenshot("terminal")
++    machine.wait_until_succeeds("xmonad --restart")
++    machine.sleep(3)
++    machine.send_chars("alt-shift-ret")
++    machine.wait_for_window("${user.name}.*machine")
++    machine.sleep(1)
++    machine.screenshot("terminal")
+   '';
+ })
