@@ -1,169 +1,41 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ceph: fix build and cleanup expression
-Date: Sun, 10 Nov 2019 23:39:33 +0000
-Message-ID: <73187.patch.05590b3efdc9@nixpkgs.nixlore.dev>
-In-Reply-To: <73187@nixpkgs.nixlore.dev>
-References: <73187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] spike: init at 1.0.0
+Date: Sun, 10 Nov 2019 23:46:58 +0000
+Message-ID: <73188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73187/commits/05590b3efdc9884de47faaac8db3711103386705
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73188
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-correct platforms. ceph currently doesn't build on aarch64-linux. So
-let's not lie in meta.platforms.
+###### Motivation for this change
 
-ceph: fix multiple output
-We currently just move $out/share/ceph/mgr to
-$lib/lib/ceph, and then remove all references to $out with a find
-command.
+Spike is the RISC-V ISA simulator of the RISC-V project. It aids in developing RISC-V software.
 
-I checked $out, the only reference to $out is in
-$lib/lib/ceph/libceph-common.so.0, coming from src/common/options.cc:
-https://github.com/ceph/ceph/blob/master/src/common/options.cc#L5050:
+###### Open Questions
 
->  Option("mgr_module_path", Option::TYPE_STR, Option::LEVEL_ADVANCED)
->  .set_default(CEPH_DATADIR "/mgr")
->  .add_service("mgr")
->  .set_description("Filesystem path to manager modules."),
+I've pulled in cross compiled versions of `hello` and the RISC-V proxy kernel in the spike integration test. As far as I can see, this is the first integration test that relies on cross-compilation and I'm not sure that this is ok.
 
-Just removing the reference might break some behaviour - it should point
-to $lib/ceph/mgr instead.
+###### Things done
 
-We can fix this in a much more elegant fashion by just passing a custom
-CMAKE_INSTALL_DATADIR to the build system.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-ceph: fix outdated Boost::python substitutions
+###### Notify maintainers
 
-Instead of substituting in CMakeLists.txt files, one now needs to set
-MGR_PYTHON_VERSION.
+cc @shlevy
 
-ceph: clean up PYTHONPATH wrapping
-
-Set `pythonPath` instead of exporting PYTHONPATH.
-
-Use `toPythonPath` to construct the PYTHONPATH where we need manual
-wrapping. There's no ceph-volume, only ceph-mgr.
-
-ceph: set doCheck = false explicitly
-
-and describe why.
-
-ceph: patch more shebangs
-
-ceph: use system-provided gtest and rocksdb
 ---
- pkgs/tools/filesystems/ceph/default.nix | 35 ++++++++++++-------------
- 1 file changed, 17 insertions(+), 18 deletions(-)
-
-diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
-index 141d21951a88..3066be27772e 100644
---- a/pkgs/tools/filesystems/ceph/default.nix
-+++ b/pkgs/tools/filesystems/ceph/default.nix
-@@ -6,9 +6,10 @@
- , libxml2, zlib, lz4
- , openldap, lttng-ust
- , babeltrace, gperf
-+, gtest
- , cunit, snappy
- , rocksdb, makeWrapper
--, leveldb, oathToolkit, removeReferencesTo
-+, leveldb, oathToolkit
- 
- # Optional Dependencies
- , yasm ? null, fcgi ? null, expat ? null
-@@ -108,14 +109,14 @@ in rec {
-     nativeBuildInputs = [
-       cmake
-       pkgconfig which git python3Packages.wrapPython makeWrapper
-+      python3Packages.python # for the toPythonPath function
-       (ensureNewerSourcesHook { year = "1980"; })
-     ];
- 
-     buildInputs = cryptoLibsMap.${cryptoStr} ++ [
-       boost ceph-python-env libxml2 optYasm optLibatomic_ops optLibs3
--      malloc zlib openldap lttng-ust babeltrace gperf cunit
-+      malloc zlib openldap lttng-ust babeltrace gperf gtest cunit
-       snappy rocksdb lz4 oathToolkit leveldb
--      removeReferencesTo
-     ] ++ optionals stdenv.isLinux [
-       linuxHeaders utillinux libuuid udev keyutils optLibaio optLibxfs optZfs
-       # ceph 14
-@@ -124,54 +125,52 @@ in rec {
-       optFcgi optExpat optCurl optFuse optLibedit
-     ];
- 
-+    pythonPath = [ ceph-python-env "${placeholder "out"}/${ceph-python-env.sitePackages}" ];
-+
-     preConfigure =''
-       substituteInPlace src/common/module.c --replace "/sbin/modinfo"  "modinfo"
-       substituteInPlace src/common/module.c --replace "/sbin/modprobe" "modprobe"
--      # Since Boost 1.67 this seems to have changed
--      substituteInPlace CMakeLists.txt --replace "list(APPEND BOOST_COMPONENTS python)" "list(APPEND BOOST_COMPONENTS python37)"
--      substituteInPlace src/CMakeLists.txt --replace "Boost::python " "Boost::python37 "
- 
-       # for pybind/rgw to find internal dep
-       export LD_LIBRARY_PATH="$PWD/build/lib:$LD_LIBRARY_PATH"
-       # install target needs to be in PYTHONPATH for "*.pth support" check to succeed
--      export PYTHONPATH=${ceph-python-env}/lib/python3.7/site-packages:$lib/lib/python3.7/site-packages/:$out/lib/python3.7/site-packages/
- 
--      patchShebangs src/spdk
-+      patchShebangs src/script src/spdk src/test src/tools
-     '';
- 
-     cmakeFlags = [
-       "-DWITH_PYTHON3=ON"
-       "-DWITH_SYSTEM_ROCKSDB=OFF"
-+      "-DCMAKE_INSTALL_DATADIR=${placeholder "lib"}/lib"
-+
- 
-       "-DWITH_SYSTEM_BOOST=ON"
-+      "-DWITH_SYSTEM_ROCKSDB=ON"
-+      "-DWITH_SYSTEM_GTEST=ON"
-+      "-DMGR_PYTHON_VERSION=${ceph-python-env.python.pythonVersion}"
-       "-DWITH_SYSTEMD=OFF"
-       "-DWITH_TESTS=OFF"
-       # TODO breaks with sandbox, tries to download stuff with npm
-       "-DWITH_MGR_DASHBOARD_FRONTEND=OFF"
-     ];
- 
--    preFixup = ''
--      find $lib -type f -exec remove-references-to -t $out '{}' +
--      mv $out/share/ceph/mgr $lib/lib/ceph/
--    '';
--
-     postFixup = ''
--      export PYTHONPATH="${ceph-python-env}/lib/python3.7/site-packages:$lib/lib/ceph/mgr:$out/lib/python3.7/site-packages/"
-       wrapPythonPrograms
--      wrapProgram $out/bin/ceph-mgr --prefix PYTHONPATH ":" "${ceph-python-env}/lib/python3.7/site-packages:$lib/lib/ceph/mgr:$out/lib/python3.7/site-packages/"
--      wrapProgram $out/bin/ceph-volume --prefix PYTHONPATH ":" "${ceph-python-env}/lib/python3.7/site-packages:$lib/lib/ceph/mgr:$out/lib/python3.7/site-packages/"
-+      wrapProgram $out/bin/ceph-mgr --prefix PYTHONPATH ":" "$(toPythonPath ${placeholder "out"}):$(toPythonPath ${ceph-python-env})"
-     '';
- 
-     enableParallelBuilding = true;
- 
-     outputs = [ "out" "lib" "dev" "doc" "man" ];
- 
-+    doCheck = false; # uses pip to install things from the internet
-+
-     meta = {
-       homepage = https://ceph.com/;
-       description = "Distributed storage system";
-       license = with licenses; [ lgpl21 gpl2 bsd3 mit publicDomain ];
-       maintainers = with maintainers; [ adev ak krav johanot ];
--      platforms = platforms.unix;
-+      platforms = [ "x86_64-linux" ];
-     };
- 
-     passthru.version = version;
-@@ -183,7 +182,7 @@ in rec {
-         description = "Tools needed to mount Ceph's RADOS Block Devices";
-         license = with licenses; [ lgpl21 gpl2 bsd3 mit publicDomain ];
-         maintainers = with maintainers; [ adev ak johanot krav ];
--        platforms = platforms.unix;
-+        platforms = [ "x86_64-linux" ];
-       };
-     } ''
-       mkdir -p $out/{bin,etc,lib/python3.7/site-packages}
+GitHub: https://github.com/NixOS/nixpkgs/pull/73188
+base-commit: 9b51c5145ad58d49cefdba24d5bc53abb6017143
