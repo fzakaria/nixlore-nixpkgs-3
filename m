@@ -1,63 +1,44 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nushell: init at 0.5.0
-Date: Sun, 10 Nov 2019 21:08:38 +0000
-Message-ID: <73121.c552234267@nixpkgs.nixlore.dev>
-In-Reply-To: <73121@nixpkgs.nixlore.dev>
-References: <73121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libxml2: 2.9.9 -> 2.9.10, libxslt: 1.1.33 -> 1.1.34, addressing CVE-2019-18197
+Date: Sun, 10 Nov 2019 21:10:49 +0000
+Message-ID: <73178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73121#issuecomment-552234267
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73178
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I think I got it working for both systems.
-Compiles fine on Linux and Darwin and they both have the `binaryview` command which is an optional feature.
-``` diff
-diff --git a/pkgs/shells/nushell/default.nix b/pkgs/shells/nushell/default.nix
-index 6e075b7ceee..767aa9eecfa 100644
---- a/pkgs/shells/nushell/default.nix
-+++ b/pkgs/shells/nushell/default.nix
-@@ -3,8 +3,12 @@
- , rustPlatform
- , openssl
- , pkg-config
-+, allFeatures ? true
-+, xorg
-+, python3
- , libiconv
- , Security
-+, AppKit
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -23,7 +27,10 @@ rustPlatform.buildRustPackage rec {
-   nativeBuildInputs = [ pkg-config ];
- 
-   buildInputs = stdenv.lib.optionals stdenv.isLinux [ openssl ]
--    ++ stdenv.lib.optionals stdenv.isDarwin [ libiconv Security ];
-+    ++ stdenv.lib.optionals stdenv.isDarwin [ libiconv Security ]
-+    ++ stdenv.lib.optionals allFeatures [ (if stdenv.isDarwin then AppKit else xorg.libX11) python3 ];
-+
-+  cargoBuildFlags = stdenv.lib.optional allFeatures "--features all";
- 
-   preCheck = ''
-     export HOME=$TMPDIR
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ee936c9a1b2..3c6ef4685d7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16531,7 +16531,7 @@ in
-   musl = callPackage ../os-specific/linux/musl { };
- 
-   nushell = callPackage ../shells/nushell {
--    inherit (darwin.apple_sdk.frameworks) Security;
-+    inherit (darwin.apple_sdk.frameworks) AppKit Security;
-   };
- 
-   nettools = if stdenv.isLinux then callPackage ../os-specific/linux/net-tools { }
-```
+###### Motivation for this change
+https://nvd.nist.gov/vuln/detail/CVE-2019-18197
 
-The only weird item I think is the dep on python3 for all-features.
-Can't figure out where it comes from (at least with just (`rip`)`grep` :man_shrugging:
+`libxslt` 1.1.34 requires `libxml2` 2.9.10. To get `libxml2` 2.9.10 building successfully I had to disable a couple of the python tests. These tests had actually _always_ been failing on previous versions with python >= 3.5 - the results had just been previously ignored by the makefiles. We're also not the only ones to have had this problem: https://mail.gnome.org/archives/xml/2017-August/msg00014.html
+
+I also checked the new `libxslt` does indeed include the fixes for the patches I removed in the bump.
+
+Anyway, I clearly have not done a full rebuild - I OOM'd my laptop just trying to compute the rebuilds.
+
+Supersedes #72549
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73178
+base-commit: 539e94030c226562433e5ff96299dffb0641427a
