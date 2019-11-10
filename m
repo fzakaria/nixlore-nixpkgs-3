@@ -1,51 +1,37 @@
-From: "andrewrk" <andrewrk@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gvim crashes with Got X error "BadMatch (invalid parameter attributes)"
-Date: Sun, 10 Nov 2019 19:34:53 +0000
-Message-ID: <73174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcc: Clean up cross configure flags and name prefix for 19.09
+Date: Sun, 10 Nov 2019 19:38:37 +0000
+Message-ID: <73175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73174
-X-GitHub-Login: andrewrk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73175
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gvim crashes with the following output:
+###### Motivation for this change
 
-```
-BadMatch (invalid parameter attributes)
-Vim: Got X error
-Vim: preserving files...
-Vim: Finished.
-```
+Backport of #73173
 
-This happens frequently, and seems to be related to when I switch desktops, but I cannot reliably reproduce it. This behavior regressed when I updated from XFCE 4.12 to XFCE 4.14.
+###### Things done
 
-I will update this bug report with more reproducing steps if and when I figure out how to reproduce it reliably. This regression has persisted through several months of unstable updates, and is highly disruptive to my productivity.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
+###### Notify maintainers
 
-**To Reproduce**
-1. Start a gvim instance
-2. Switch desktops and do an unknown thing that causes the problem
-3. Switch desktops back to the gvim instance and notice that it has crashed
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.3.8, NixOS, 20.03pre199897.471869c9185 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.1`
- - channels(root): `"nixos-20.03pre199897.471869c9185"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/73174
+GitHub: https://github.com/NixOS/nixpkgs/pull/73175
+base-commit: daf14e278f77c148be38f30fd8cb0265973b58ef
