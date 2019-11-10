@@ -1,24 +1,36 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "ikervagyok" <ikervagyok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] php74: init at 7.4.0
-Date: Sun, 10 Nov 2019 13:10:20 +0000
-Message-ID: <73151.rc344491209@nixpkgs.nixlore.dev>
-In-Reply-To: <73151.rc344489842@nixpkgs.nixlore.dev>
-References: <73151@nixpkgs.nixlore.dev> <73151.rc344489842@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] steam: add libva as a dependency, otherwise steam doesn't start anymore
+Date: Sun, 10 Nov 2019 13:10:37 +0000
+Message-ID: <73157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73151#discussion_r344491209
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73157
+X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-> @@ -113,8 +114,9 @@ let
->        configureFlags = [
->          "--with-config-file-scan-dir=/etc/php.d"
->        ]
-> -      ++ optional (versionOlder version "7.3") "--with-pcre-regex=${pcre.dev} PCRE_LIBDIR=${pcre}"
-> -      ++ optional (versionAtLeast version "7.3") "--with-pcre-regex=${pcre2.dev} PCRE_LIBDIR=${pcre2}"
-> +      ++ optional ((versionOlder version "7.3") && (!versionAtLeast version "7.4")) "--with-pcre-regex=${pcre.dev} PCRE_LIBDIR=${pcre}"
+###### Motivation for this change
+make steam work again
 
-Any reason why not the bundled one?
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @jagajaga
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73157
+base-commit: 4bdf29c94b889e6c515f95f884853188450085aa
