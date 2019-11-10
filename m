@@ -1,12 +1,12 @@
 From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] kicad: python2 -> python3
-Date: Sun, 10 Nov 2019 07:57:29 +0000
-Message-ID: <72813.rc344477328@nixpkgs.nixlore.dev>
+Date: Sun, 10 Nov 2019 08:56:07 +0000
+Message-ID: <72813.rc344479719@nixpkgs.nixlore.dev>
 In-Reply-To: <72813.rc344475060@nixpkgs.nixlore.dev>
 References: <72813@nixpkgs.nixlore.dev> <72813.rc344475060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72813#discussion_r344477328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72813#discussion_r344479719
 X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,5 @@ Content-Transfer-Encoding: 8bit
 >      buildPythonPath "$out $pythonPath"
 >      gappsWrapperArgs+=(--set PYTHONPATH "$program_PYTHONPATH")
 
-i can't launch the python shell from pcbnew, got something working, just cleaning up the commit
+ok, fixed [here](https://github.com/Evils-Devils/nixpkgs/commit/500a1bf8715073263535101442d6109ca758aea7)
+also had to wrap pcbnew, otherwise python doesn't work if you run it directly
