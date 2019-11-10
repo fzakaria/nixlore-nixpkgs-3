@@ -1,20 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qalculate-gtk: add icon theme
-Date: Sun, 10 Nov 2019 23:04:46 +0000
-Message-ID: <73171.c552244673@nixpkgs.nixlore.dev>
-In-Reply-To: <73171@nixpkgs.nixlore.dev>
-References: <73171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.lightdm: port to python
+Date: Sun, 10 Nov 2019 23:05:52 +0000
+Message-ID: <73135.merged.1573427152@nixpkgs.nixlore.dev>
+In-Reply-To: <73135@nixpkgs.nixlore.dev>
+References: <73135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73171#issuecomment-552244673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73135
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm going to quote the nixpkgs manual on icon themes in gtk applications:
-> https://nixos.org/nixpkgs/manual/#ssec-gnome-packaging
-> When an application uses icons, an icon theme should be available in XDG_DATA_DIRS. The package for the default, icon-less hicolor-icon-theme contains a setup hook that will pick up icon themes from buildInputs and pass it to our wrapper. Unfortunately, relying on that would mean every user has to download the theme included in the package expression no matter their preference. For that reason, we leave the installation of icon theme on the user. If you use one of the desktop environments, you probably already have an icon theme installed. 
-
-
-So we prefer that we didn't add this icon theme to the package. And instead configure your system to include a icon theme for the application.
+Merged into master as 8cf9315425f7ce45e96d6e9114f7dfadd3906529.
