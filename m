@@ -1,82 +1,109 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/slurm: fix X11 with spank module
-Date: Sun, 10 Nov 2019 21:11:38 +0000
-Message-ID: <73179.patch.8219a3b7135f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/slurm: add option for external slurmdbd.conf
+Date: Sun, 10 Nov 2019 21:11:39 +0000
+Message-ID: <73179.patch.472e165b563f@nixpkgs.nixlore.dev>
 In-Reply-To: <73179@nixpkgs.nixlore.dev>
 References: <73179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73179/commits/8219a3b7135f11035884df8196136f69f522bca1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73179/commits/472e165b563f87c99275385b1a6979b7f3c01668
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Fix path in module for slurm to find plugstack.conf
-* Fix configure flags so that slurm can be compiled
-  without internal X11 support (required for spank-x11).
+Slurmdbd requires a password database which is stored in slurmdbd.conf.
+A seperate config file avoids that the password ends up in the nix store.
+
+Slurmdbd does 19.5 does not support MySQL socket conections.
+Adapated the slurm test to provide username and password.
 ---
- nixos/modules/services/computing/slurm/slurm.nix | 12 ++++++++----
- pkgs/servers/computing/slurm/default.nix         |  3 ++-
- 2 files changed, 10 insertions(+), 5 deletions(-)
+ .../services/computing/slurm/slurm.nix        | 39 ++++++++++++++++++-
+ nixos/tests/slurm.nix                         |  7 +++-
+ 2 files changed, 44 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/services/computing/slurm/slurm.nix b/nixos/modules/services/computing/slurm/slurm.nix
-index d1a1383e45b0..28907c13c242 100644
+index 28907c13c242..c70d999ca96d 100644
 --- a/nixos/modules/services/computing/slurm/slurm.nix
 +++ b/nixos/modules/services/computing/slurm/slurm.nix
-@@ -18,7 +18,7 @@ let
-       ${optionalString (cfg.controlAddr != null) ''controlAddr=${cfg.controlAddr}''}
-       ${toString (map (x: "NodeName=${x}\n") cfg.nodeName)}
-       ${toString (map (x: "PartitionName=${x}\n") cfg.partitionName)}
--      PlugStackConfig=${plugStackConfig}
-+      PlugStackConfig=${plugStackConfig}/plugstack.conf
-       ProctrackType=${cfg.procTrackType}
-       ${cfg.extraConfig}
-     '';
-@@ -48,7 +48,6 @@ let
-     name = "etc-slurm";
-     paths = [ configFile cgroupConfig plugStackConfig ] ++ cfg.extraConfigPaths;
-   };
--
- in
+@@ -39,6 +39,8 @@ let
+      DbdHost=${cfg.dbdserver.dbdHost}
+      SlurmUser=${cfg.user}
+      StorageType=accounting_storage/mysql
++     StorageUser=${cfg.dbdserver.storageUser}
++     ${optionalString (cfg.dbdserver.storagePass != null) "StoragePass=${cfg.dbdserver.storagePass}"}
+      ${cfg.dbdserver.extraConfig}
+    '';
  
- {
-@@ -112,7 +111,7 @@ in
+@@ -85,6 +87,37 @@ in
+           '';
+         };
  
-       package = mkOption {
-         type = types.package;
--        default = pkgs.slurm;
-+        default = pkgs.slurm.override { enableX11 = ! cfg.enableSrunX11; };
-         defaultText = "pkgs.slurm";
-         example = literalExample "pkgs.slurm-full";
-         description = ''
-@@ -178,9 +177,14 @@ in
-           If enabled srun will accept the option "--x11" to allow for X11 forwarding
-           from within an interactive session or a batch job. This activates the
-           slurm-spank-x11 module. Note that this option also enables
--          'services.openssh.forwardX11' on the client.
-+          <option>services.openssh.forwardX11</option> on the client.
- 
-           This option requires slurm to be compiled without native X11 support.
-+          The default behavior is to re-compile the slurm package with native X11
-+          support disabled if this option is set to true.
++        storageUser = mkOption {
++          type = types.str;
++          default = cfg.user;
++          description = ''
++            Database user name.
++          '';
++        };
 +
-+          To use the native X11 support add <literal>PrologFlags=X11</literal> in <option>extraConfig</option>.
-+          Note that this method will only work RSA SSH host keys.
-         '';
-       };
++        storagePass = mkOption {
++          type = types.nullOr types.str;
++          default = null;
++          description = ''
++            Database password. Note that this password will be publicable
++            readable in the nix store. Use <option>configFile</option>
++            to store the and config file and password outside the nix store.
++          '';
++        };
++
++        configFile = mkOption {
++          type = types.nullOr types.str;
++          default = null;
++          description = ''
++            Path to <literal>slurmdbd.conf</literal>. The password for the database connection
++            is stored in the config file. Use this option to specfify a path
++            outside the nix store. If this option is unset a configuration file
++            will be generated. See also:
++            <citerefentry><refentrytitle>slurmdbd.conf</refentrytitle>
++            <manvolnum>8</manvolnum></citerefentry>.
++          '';
++        };
++
+         extraConfig = mkOption {
+           type = types.lines;
+           default = "";
+@@ -360,7 +393,11 @@ in
+       requires = [ "munged.service" "mysql.service" ];
  
-diff --git a/pkgs/servers/computing/slurm/default.nix b/pkgs/servers/computing/slurm/default.nix
-index 916c681ab16d..e0c7e635d6c5 100644
---- a/pkgs/servers/computing/slurm/default.nix
-+++ b/pkgs/servers/computing/slurm/default.nix
-@@ -48,7 +48,8 @@ stdenv.mkDerivation rec {
-       "--with-zlib=${zlib}"
-       "--sysconfdir=/etc/slurm"
-     ] ++ (optional (gtk2 == null)  "--disable-gtktest")
--      ++ (optional enableX11 "--with-libssh2=${libssh2.dev}");
-+      ++ (optional enableX11 "--with-libssh2=${libssh2.dev}")
-+      ++ (optional (!enableX11) "--disable-x11");
+       # slurm strips the last component off the path
+-      environment.SLURM_CONF = "${slurmdbdConf}/slurm.conf";
++      environment.SLURM_CONF =
++        if (cfg.dbdserver.configFile == null) then
++          "${slurmdbdConf}/slurm.conf"
++        else
++          cfg.dbdserver.configFile;
  
- 
-   preConfigure = ''
+       serviceConfig = {
+         Type = "forking";
+diff --git a/nixos/tests/slurm.nix b/nixos/tests/slurm.nix
+index 4c2cd3c3d264..c0243441ad61 100644
+--- a/nixos/tests/slurm.nix
++++ b/nixos/tests/slurm.nix
+@@ -54,10 +54,15 @@ in {
+         networking.firewall.enable = false;
+         services.slurm.dbdserver = {
+           enable = true;
++          storagePass = "password123";
+         };
+         services.mysql = {
+           enable = true;
+-          package = pkgs.mysql;
++          package = pkgs.mariadb;
++          initialScript = pkgs.writeText "mysql-init.sql" ''
++            CREATE USER 'slurm'@'localhost' IDENTIFIED BY 'password123';
++            GRANT ALL PRIVILEGES ON slurm_acct_db.* TO 'slurm'@'localhost';
++          '';
+           ensureDatabases = [ "slurm_acct_db" ];
+           ensureUsers = [{
+             ensurePermissions = { "slurm_acct_db.*" = "ALL PRIVILEGES"; };
