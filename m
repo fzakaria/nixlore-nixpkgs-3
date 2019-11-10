@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "demin-dmitriy" <demin-dmitriy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcc: Deduplicate `preConfigure` and `configureFlags`
-Date: Sun, 10 Nov 2019 21:45:55 +0000
-Message-ID: <73181.merged.1573422355@nixpkgs.nixlore.dev>
-In-Reply-To: <73181@nixpkgs.nixlore.dev>
-References: <73181@nixpkgs.nixlore.dev>
+Subject: Re: sublime3: open new link does not work
+Date: Sun, 10 Nov 2019 21:47:53 +0000
+Message-ID: <73077.c552238095@nixpkgs.nixlore.dev>
+In-Reply-To: <73077@nixpkgs.nixlore.dev>
+References: <73077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73181
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73077#issuecomment-552238095
+X-GitHub-Login: demin-dmitriy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.09 as fecedd4433db80f9af12084942a23831f5d04d31.
+@angordeyev This is a problem with `libredirect`, which is nixpkgs-specific hack to rewrite at run-time file paths that application tries to open. (This has nothing to do with Linux internals). It's used rarely that's why this bug wasn't detected earlier.
+
+I think we keep this issue open until it's fixed. Somebody will make MR for `libredirect` (maybe it will be me, maybe even soon) which will fix this issue.
