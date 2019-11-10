@@ -1,27 +1,29 @@
 From: "urbas" <urbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rustc: add support for armv7l targets
-Date: Sun, 10 Nov 2019 11:57:32 +0000
-Message-ID: <72480.rc344487709@nixpkgs.nixlore.dev>
-In-Reply-To: <72480.rc344417274@nixpkgs.nixlore.dev>
-References: <72480@nixpkgs.nixlore.dev> <72480.rc344417274@nixpkgs.nixlore.dev>
+Date: Sun, 10 Nov 2019 12:18:09 +0000
+Message-ID: <72480.rc344488622@nixpkgs.nixlore.dev>
+In-Reply-To: <72480.rc344416707@nixpkgs.nixlore.dev>
+References: <72480@nixpkgs.nixlore.dev> <72480.rc344416707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72480#discussion_r344487709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72480#discussion_r344488622
 X-GitHub-Login: urbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/e2fsprogs/default.nix b/pkgs/tools/filesystems/e2fsprogs/default.nix
-> @@ -1,5 +1,21 @@
+> diff --git a/pkgs/development/compilers/rust/default.nix b/pkgs/development/compilers/rust/default.nix
+> @@ -5,13 +5,22 @@
 > [...]
-> +    "m_mmp_bad_csum"
-> +    "m_mmp_bad_magic"
-> +    "t_mmp_1on"
-> +    "t_mmp_2off"
-> +  ] ++
-> +    # Remove a test that fails on 32bit ARMv7 architectures
-> +    # https://github.com/NixOS/nixpkgs/issues/72473
-> +    (lib.optional (stdenv.hostPlatform.parsed.cpu.name == "armv7l") "m_hugefile");
+>        inherit rustc cargo;
+>      };
+>  
+> +    toRustTarget = nixTarget: {
+> +        x86_64-pc-mingw32 = "x86_64-pc-windows-gnu";
+> +      }.${nixTarget} or (
+> +        let
+> +          armMatch = builtins.match "armv7[al]-(.*)" nixTarget;
 
-Tbh, it feels wrong to disable tests just because of Raspbian. If it works on NixOS, I'd rather keep the test enabled. Besides, this commit doesn't technically fit the title of the pull request. I'll remove this commit.
+My fixes look extremely similar to yours. I also see they well predate mine. I am sorry, I wasn't aware of them.
+
+Btw, I also agree with your suggestions. I can fix this PR. However, I can also retract this pull request so you can go ahead and create yours. Let me know which way you'd prefer.
