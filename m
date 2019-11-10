@@ -1,28 +1,24 @@
-From: "endocrimes" <endocrimes@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/kubernetes: ensure kubelet cert contains a well-formed user
-Date: Sun, 10 Nov 2019 16:11:23 +0000
-Message-ID: <73139.rc344500575@nixpkgs.nixlore.dev>
-In-Reply-To: <73139.patch.183a7f719073@nixpkgs.nixlore.dev>
-References: <73139@nixpkgs.nixlore.dev> <73139.patch.183a7f719073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] php74: init at 7.4.0
+Date: Sun, 10 Nov 2019 16:11:53 +0000
+Message-ID: <73151.rc344500608@nixpkgs.nixlore.dev>
+In-Reply-To: <73151.rc344489842@nixpkgs.nixlore.dev>
+References: <73151@nixpkgs.nixlore.dev> <73151.rc344489842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73139#discussion_r344500575
-X-GitHub-Login: endocrimes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73151#discussion_r344500608
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/kubernetes/kubelet.nix b/nixos/modules/services/cluster/kubernetes/kubelet.nix
-> @@ -6,6 +6,12 @@ let
->    top = config.services.kubernetes;
->    cfg = top.kubelet;
->  
-> +  kubeletRbacUser =
-> +    if top.kubelet.hostname == "" then
-> +      throw "kubelet.hostname must be set. This is probably caused by networking.hostName being empty."
-> +    else
-> +      "system:node:${top.kubelet.hostname}";
+> diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+> @@ -113,8 +114,9 @@ let
+>        configureFlags = [
+>          "--with-config-file-scan-dir=/etc/php.d"
+>        ]
+> -      ++ optional (versionOlder version "7.3") "--with-pcre-regex=${pcre.dev} PCRE_LIBDIR=${pcre}"
+> -      ++ optional (versionAtLeast version "7.3") "--with-pcre-regex=${pcre2.dev} PCRE_LIBDIR=${pcre2}"
+> +      ++ optional ((versionOlder version "7.3") && (!versionAtLeast version "7.4")) "--with-pcre-regex=${pcre.dev} PCRE_LIBDIR=${pcre}"
 
-```suggestion
-      "system:node:${cfg.hostname}";
-```
+fixed, thanks!
