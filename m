@@ -1,13 +1,13 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] php74: init at 7.4.0
-Date: Sun, 10 Nov 2019 13:03:29 +0000
-Message-ID: <73151.rc344490870@nixpkgs.nixlore.dev>
+Date: Sun, 10 Nov 2019 13:10:20 +0000
+Message-ID: <73151.rc344491209@nixpkgs.nixlore.dev>
 In-Reply-To: <73151.rc344489842@nixpkgs.nixlore.dev>
 References: <73151@nixpkgs.nixlore.dev> <73151.rc344489842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73151#discussion_r344490870
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73151#discussion_r344491209
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -      ++ optional (versionAtLeast version "7.3") "--with-pcre-regex=${pcre2.dev} PCRE_LIBDIR=${pcre2}"
 > +      ++ optional ((versionOlder version "7.3") && (!versionAtLeast version "7.4")) "--with-pcre-regex=${pcre.dev} PCRE_LIBDIR=${pcre}"
 
-In version 7.3 uses the parameter `"--with-pcre-regex"`, and in the version 7.4 `"--with-external-pcre"`
+Any reason why not the bundled one?
