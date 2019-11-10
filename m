@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "curiousleo" <curiousleo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monero: 0.14.1.0 -> 0.15.0.0
-Date: Sun, 10 Nov 2019 20:57:40 +0000
-Message-ID: <73124.c552233281@nixpkgs.nixlore.dev>
-In-Reply-To: <73124@nixpkgs.nixlore.dev>
-References: <73124@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sequoia: 0.10.0 -> 0.11.0
+Date: Sun, 10 Nov 2019 21:04:50 +0000
+Message-ID: <73177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73124#issuecomment-552233281
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73177
+X-GitHub-Login: curiousleo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged at 84c44d8cafd909105a78bfcf191a0f6c7858c54d.
+Closed in favour of https://github.com/NixOS/nixpkgs/pull/73104.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73177
+base-commit: 1782f6c8264d20454baa8337c8846721ffb20790
