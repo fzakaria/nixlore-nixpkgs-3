@@ -1,18 +1,26 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nushell: init at 0.5.0
-Date: Sun, 10 Nov 2019 02:15:05 +0000
-Message-ID: <73121.c552155543@nixpkgs.nixlore.dev>
-In-Reply-To: <73121@nixpkgs.nixlore.dev>
-References: <73121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] wxGTK: use GTK 3 by default
+Date: Sun, 10 Nov 2019 02:59:53 +0000
+Message-ID: <73145.rc344470325@nixpkgs.nixlore.dev>
+In-Reply-To: <73145.patch.217a055bac68@nixpkgs.nixlore.dev>
+References: <73145@nixpkgs.nixlore.dev> <73145.patch.217a055bac68@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73121#issuecomment-552155543
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73145#discussion_r344470325
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested on `NixOS 19.09` and` macOS 10.13.6`.
-Seems to compile and work fine.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -5268,7 +5268,7 @@ in {
+>    wxPython = self.wxPython30;
+>  
+>    wxPython30 = callPackage ../development/python-modules/wxPython/3.0.nix {
+> -    wxGTK = pkgs.wxGTK30;
+> +    wxGTK = pkgs.wxGTK30.override { withGtk2 = false; };
 
-Thanks again!
+isn't this exactly what you're trying to avoid?
+```suggestion
+    wxGTK = pkgs.wxGTK30;
+```
