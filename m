@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "zokrezyl" <zokrezyl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] mesa: 19.2.1 -> 19.2.3 (and associated fixes)
-Date: Sun, 10 Nov 2019 13:08:38 +0000
-Message-ID: <72999.merged.1573391318@nixpkgs.nixlore.dev>
-In-Reply-To: <72999@nixpkgs.nixlore.dev>
-References: <72999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zmalllinugz: init at 5.3.8 (linux kernel version)
+Date: Sun, 10 Nov 2019 13:45:04 +0000
+Message-ID: <72714.closed.1573393504@nixpkgs.nixlore.dev>
+In-Reply-To: <72714@nixpkgs.nixlore.dev>
+References: <72714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72999
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72714
+X-GitHub-Login: zokrezyl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 119b1b630d35f1c2d4ee42225ce2226facbfe962.
+Closed without merging.
