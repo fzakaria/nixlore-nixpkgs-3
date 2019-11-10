@@ -1,54 +1,17 @@
-From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qalculate-gtk: add icon theme
-Date: Sun, 10 Nov 2019 18:51:45 +0000
-Message-ID: <73171.patch.195c23711a31@nixpkgs.nixlore.dev>
-In-Reply-To: <73171@nixpkgs.nixlore.dev>
-References: <73171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] wxGTK: use GTK 3 by default
+Date: Sun, 10 Nov 2019 19:00:28 +0000
+Message-ID: <73145.c552222980@nixpkgs.nixlore.dev>
+In-Reply-To: <73145@nixpkgs.nixlore.dev>
+References: <73145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73171/commits/195c23711a31a9f45082cb8a5471d94530fda4b7
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73145#issuecomment-552222980
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/qalculate-gtk/default.nix | 5 +++--
- pkgs/top-level/all-packages.nix                          | 4 +++-
- 2 files changed, 6 insertions(+), 3 deletions(-)
+`rigsofrods` has a similar problem; master supports GTK 3, but there has not been an official release since 2016. It seems like upstream considered 4.8rc5 to be a stable release. I tried to update it, but ran into a bunch of runtime issues (crashes, missing textures), so I think I'll just have it use GTK2 for now.
 
-diff --git a/pkgs/applications/science/math/qalculate-gtk/default.nix b/pkgs/applications/science/math/qalculate-gtk/default.nix
-index fccd83aa86fa..8f647fb9a216 100644
---- a/pkgs/applications/science/math/qalculate-gtk/default.nix
-+++ b/pkgs/applications/science/math/qalculate-gtk/default.nix
-@@ -1,4 +1,5 @@
--{ stdenv, fetchFromGitHub, intltool, autoreconfHook, pkgconfig, libqalculate, gtk3, wrapGAppsHook }:
-+{ stdenv, fetchFromGitHub, intltool, autoreconfHook, pkgconfig, libqalculate, gtk3, wrapGAppsHook
-+, adwaita-icon-theme }:
- 
- stdenv.mkDerivation rec {
-   pname = "qalculate-gtk";
-@@ -18,7 +19,7 @@ stdenv.mkDerivation rec {
-   hardeningDisable = [ "format" ];
- 
-   nativeBuildInputs = [ intltool pkgconfig autoreconfHook wrapGAppsHook ];
--  buildInputs = [ libqalculate gtk3 ];
-+  buildInputs = [ libqalculate gtk3 adwaita-icon-theme ];
-   enableParallelBuilding = true;
- 
-   meta = with stdenv.lib; {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e8a205aafd36..6ef441d1b050 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5843,7 +5843,9 @@ in
- 
-   q-text-as-data = callPackage ../tools/misc/q-text-as-data { };
- 
--  qalculate-gtk = callPackage ../applications/science/math/qalculate-gtk { };
-+  qalculate-gtk = callPackage ../applications/science/math/qalculate-gtk {
-+    inherit (gnome3) adwaita-icon-theme;
-+   };
- 
-   qastools = libsForQt5.callPackage ../tools/audio/qastools { };
- 
+I don't know how aggressive we should be in switching to GTK3. Should I apply the patches Debian and Fedora have written to add GTK3 support to the packages that don't officially support it?
