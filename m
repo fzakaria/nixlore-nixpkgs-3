@@ -1,38 +1,35 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "Soner Sayakci" <s.sayakci@shopware.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phpPackages.xdebug: 2.7.1 -> 2.8.0
-Date: Sun, 10 Nov 2019 10:06:46 +0000
-Message-ID: <73153@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpPackages.xdebug: 2.7.1 -> 2.8.0
+Date: Sun, 10 Nov 2019 10:06:47 +0000
+Message-ID: <73153.patch.3e775d8f89b0@nixpkgs.nixlore.dev>
+In-Reply-To: <73153@nixpkgs.nixlore.dev>
+References: <73153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73153/commits/3e775d8f89b071b2e61848a1eb3f4069b4061250
 X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#### Motivation for this change
-
-xdebug 2.8.0 supports PHP7.4. https://xdebug.org/updates
-I have tested the built with all php versions
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @etu
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73153
-base-commit: f40b8471e745a44929bcc93e6ac76498ebd66fce
+ pkgs/top-level/php-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index cdb1c19bce50..47fe47a08b7e 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -617,10 +617,10 @@ let
+   };
+ 
+   xdebug = buildPecl {
+-    version = "2.7.1";
++    version = "2.8.0";
+     pname = "xdebug";
+ 
+-    sha256 = "1hr4gy87a3gp682ggwp831xk1fxasil9wan8cxv23q3m752x3sdp";
++    sha256 = "0r62501fdp63zz81scz2x1pq3qzpjafya96g12j0jx7crdz127fb";
+ 
+     doCheck = true;
+     checkTarget = "test";
