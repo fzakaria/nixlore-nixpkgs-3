@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shattered-pixel-dungeon: 0.7.5e -> 0.7.5f
-Date: Sun, 10 Nov 2019 13:02:35 +0000
-Message-ID: <72968.merged.1573390955@nixpkgs.nixlore.dev>
-In-Reply-To: <72968@nixpkgs.nixlore.dev>
-References: <72968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] mesa: 19.2.1 -> 19.2.3 (and associated fixes)
+Date: Sun, 10 Nov 2019 13:08:33 +0000
+Message-ID: <72999.c552193284@nixpkgs.nixlore.dev>
+In-Reply-To: <72999@nixpkgs.nixlore.dev>
+References: <72999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72968
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72999#issuecomment-552193284
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4bdf29c94b889e6c515f95f884853188450085aa.
+After a full `nox-review` on `x86_64-linux` (with only the failures listed in this PR) and a partial but fairly extensive Darwin rebuild (most graphical packages don't build on Darwin to begin with) I feel pretty good about this PR.
