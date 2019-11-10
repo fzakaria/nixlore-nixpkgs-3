@@ -1,15 +1,27 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [r19.03] jhead: add patches for CVE-2019-1010301, CVE-2019-1010302
-Date: Sun, 10 Nov 2019 13:44:54 +0000
-Message-ID: <73115.merged.1573393494@nixpkgs.nixlore.dev>
-In-Reply-To: <73115@nixpkgs.nixlore.dev>
-References: <73115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.geopy: 1.20 -> unstable-2019-11-10
+Date: Sun, 10 Nov 2019 13:56:51 +0000
+Message-ID: <73158.rc344493537@nixpkgs.nixlore.dev>
+In-Reply-To: <73158.patch.6d12f065e912@nixpkgs.nixlore.dev>
+References: <73158@nixpkgs.nixlore.dev> <73158.patch.6d12f065e912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73115
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73158#discussion_r344493537
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.03 as e5bd0cfcd530f261670dfc7ea54cf416841179e5.
+> diff --git a/pkgs/development/python-modules/geopy/default.nix b/pkgs/development/python-modules/geopy/default.nix
+> @@ -1,31 +1,64 @@
+> [...]
+> +
+> +    buildInputs = commonBuildInputs;
+> +    propagatedBuildInputs = [];
+>    };
+>  
+> -  doCheck = false;  # too much
+> +  geopy37 = {
+> +    version = "2.0.0";
+
+If they haven't released 2.0.0 you cannot call it that. Please mark it as unstable and add the date as version. See the [manual](https://nixos.org/nixpkgs/manual/#sec-package-naming)
