@@ -1,15 +1,15 @@
-From: "angordeyev" <angordeyev@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sublime3: open new link does not work
-Date: Sun, 10 Nov 2019 21:32:44 +0000
-Message-ID: <73077.c552236550@nixpkgs.nixlore.dev>
-In-Reply-To: <73077@nixpkgs.nixlore.dev>
-References: <73077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/slurm: fix test and X11 options
+Date: Sun, 10 Nov 2019 21:33:41 +0000
+Message-ID: <73179.c552236653@nixpkgs.nixlore.dev>
+In-Reply-To: <73179@nixpkgs.nixlore.dev>
+References: <73179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73077#issuecomment-552236550
-X-GitHub-Login: angordeyev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73179#issuecomment-552236653
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@demin-dmitriy Cool. What do we have to do next? I am a little far from the Linux internals and NixOS development process, the problem is not local to the package.
+@GrahamcOfBorg test slurm
