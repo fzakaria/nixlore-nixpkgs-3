@@ -1,29 +1,25 @@
-From: "urbas" <urbas@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: add support for armv7l targets
-Date: Sun, 10 Nov 2019 12:18:09 +0000
-Message-ID: <72480.rc344488622@nixpkgs.nixlore.dev>
-In-Reply-To: <72480.rc344416707@nixpkgs.nixlore.dev>
-References: <72480@nixpkgs.nixlore.dev> <72480.rc344416707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crawl: 0.23.2 -> 0.24.0
+Date: Sun, 10 Nov 2019 13:13:28 +0000
+Message-ID: <72155.r314613905@nixpkgs.nixlore.dev>
+In-Reply-To: <72155@nixpkgs.nixlore.dev>
+References: <72155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72480#discussion_r344488622
-X-GitHub-Login: urbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72155#pullrequestreview-314613905
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/default.nix b/pkgs/development/compilers/rust/default.nix
-> @@ -5,13 +5,22 @@
-> [...]
->        inherit rustc cargo;
->      };
->  
-> +    toRustTarget = nixTarget: {
-> +        x86_64-pc-mingw32 = "x86_64-pc-windows-gnu";
-> +      }.${nixTarget} or (
-> +        let
-> +          armMatch = builtins.match "armv7[al]-(.*)" nixTarget;
+Approved.
 
-My fixes look extremely similar to yours. I also see they well predate mine. I am sorry, I wasn't aware of them.
+Builds and runs (tutorial) on nixos
 
-Btw, I also agree with your suggestions. I can fix this PR. However, I can also retract this pull request so you can go ahead and create yours. Let me know which way you'd prefer.
+Result of `nix-review pr 72155` [1](https://github.com/Mic92/nix-review)
+
+  2 package were build:
+- crawl
+  - crawlTiles
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
