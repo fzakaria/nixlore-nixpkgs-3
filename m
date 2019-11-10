@@ -1,23 +1,17 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Fix package metadata like version and homepage
-Date: Sun, 10 Nov 2019 20:37:15 +0000
-Message-ID: <72922.rc344513679@nixpkgs.nixlore.dev>
-In-Reply-To: <72922.patch.61de71343f5f@nixpkgs.nixlore.dev>
-References: <72922@nixpkgs.nixlore.dev> <72922.patch.61de71343f5f@nixpkgs.nixlore.dev>
+Date: Sun, 10 Nov 2019 20:38:01 +0000
+Message-ID: <72922.r314639633@nixpkgs.nixlore.dev>
+In-Reply-To: <72922@nixpkgs.nixlore.dev>
+References: <72922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72922#discussion_r344513679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72922#pullrequestreview-314639633
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/xf86-input-cmt/default.nix b/pkgs/os-specific/linux/xf86-input-cmt/default.nix
-> @@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
->      description = "Chromebook touchpad driver.";
->      license = licenses.bsd3;
->      platforms = platforms.linux;
-> -    homepage = "www.github.com/hugegreenbug/xf86-input-cmt";
-> +    homepage = "https://www.github.com/hugegreenbug/xf86-input-cmt";
+Approved.
 
-Could take `homepage` from `src.meta` here.
+Reviewed-by: ghost <ghost@users.noreply.github.com>
