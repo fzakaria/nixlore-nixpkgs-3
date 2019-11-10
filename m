@@ -1,19 +1,29 @@
-From: "mmai" <mmai@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] funkwhale: init at 0.20.0
-Date: Sun, 03 Nov 2019 13:18:05 +0000
-Message-ID: <53416.c549135838@nixpkgs.nixlore.dev>
-In-Reply-To: <53416@nixpkgs.nixlore.dev>
-References: <53416@nixpkgs.nixlore.dev>
+Subject: Re: makeOverridable forces its original attrset rendering assert+override unusable
+Date: Sun, 10 Nov 2019 21:27:33 +0000
+Message-ID: <53487.c552236018@nixpkgs.nixlore.dev>
+In-Reply-To: <53487@nixpkgs.nixlore.dev>
+References: <53487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53416#issuecomment-549135838
-X-GitHub-Login: mmai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53487#issuecomment-552236018
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh @Infinisil I didn't managed to set a structure resembling what you describe. Looking at the mailman package code and the documentation didn't help.
+@kirelagin
+In your analysis you seem to conclude that the regression has happened in 9e4202d273e05c4585466385bc383581ac74d142. I would argue this is not true. Consider this:
+```
+nix-repl> ((assert false; 239) // { override = 30; }).override
+error: assertion failed at (string):1:3
+```
+This seems to prove that the `//` is not as lazy as one could think. I guess, it must, at very least, evaluate its first argument to ensure that it is an attrset to begin with.
 
-I'm really sorry to say that  at this point I am not able to work on this anymore. I feel that my python and nixos abilities are to shallow and I invested way more time than initially planned, and I see that we are far from having a stable package (the master branch already breaks python dependencies).
+I tried to tweak the implementation of `makeOverridable` to ignore the original failure. If the problem was just with the evaluation of `builtins.isAttrs ff`, then it would be easy to just wrap it with `builtins.tryEval` and optimistically assume that "if it doesn't evaluate, it's an attrset". But one also needs to wrap the `ff` in `(ff // { override = ...`, which I don't know how to do in a satisfactory way.
 
-Feel free to close the pull request.
+Another way would be to get rid of the asserts that are now polluting the nixpkgs. For example I was always puzzled by these:
+https://github.com/NixOS/nixpkgs/blob/84c44d8cafd909105a78bfcf191a0f6c7858c54d/pkgs/misc/ghostscript/default.nix#L9
+Is it really a concern that someone will accidentally evaluate this in a context where `cups = null` and that will cause a subtle failure?
+
+The asserts stand in the way of naively evaluating nixpkgs and this complicates a lot of the introspection that can be done. Those few that actually implement some more sensible constraints can be implemented via `meta.broken` instead.
