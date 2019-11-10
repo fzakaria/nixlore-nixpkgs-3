@@ -1,15 +1,29 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riot-desktop: fix missing tray icon
-Date: Sun, 10 Nov 2019 18:36:25 +0000
-Message-ID: <73054.c552220919@nixpkgs.nixlore.dev>
-In-Reply-To: <73054@nixpkgs.nixlore.dev>
-References: <73054@nixpkgs.nixlore.dev>
+Subject: Re: nixos/tests: Leftover tasks towards unified Python integration tests
+Date: Sun, 10 Nov 2019 18:38:21 +0000
+Message-ID: <72828.c552221099@nixpkgs.nixlore.dev>
+In-Reply-To: <72828@nixpkgs.nixlore.dev>
+References: <72828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73054#issuecomment-552220919
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72828#issuecomment-552221099
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR message has valuable info I'd like to see in the commit message.
+> Why is it called differently?
+
+```perl
+# nixos/lib/test-driver/Machine.pm
+
+sub mustFail {
+    fail @_;
+}
+
+sub mustSucceed {
+    succeed @_;
+}
+```
+
+They are synonyms of each other, so i dropped the `mustXXX` counterparts.
