@@ -1,15 +1,37 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/3]_Merge_remote-tracking_branch_'upstream/master'_into?= =?utf-8?q?_gcc-dedup-configu=E2=80=A6?=
-Date: Sun, 10 Nov 2019 21:13:47 +0000
-Message-ID: <73180.patch.62e154ff8dff@nixpkgs.nixlore.dev>
-In-Reply-To: <73180@nixpkgs.nixlore.dev>
-References: <73180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gcc: Deduplicate `preConfigure` and `configureFlags`
+Date: Sun, 10 Nov 2019 21:14:00 +0000
+Message-ID: <73181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73180/commits/62e154ff8dffedcea14caee4129df76bf2cbbf26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73181
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 62e154ff8dffedcea14caee4129df76bf2cbbf26 is a merge and has no patch of its own.]
+###### Motivation for this change
+
+Backport of #73180
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73181
+base-commit: 32dfdb0b54dde5b0b2549b687453cda2d8f777ee
