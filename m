@@ -1,15 +1,15 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.xdebug: 2.7.1 -> 2.8.0
-Date: Sun, 10 Nov 2019 11:12:35 +0000
-Message-ID: <73153.closed.1573384355@nixpkgs.nixlore.dev>
-In-Reply-To: <73153@nixpkgs.nixlore.dev>
-References: <73153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] php74: init at 7.4.0
+Date: Sun, 10 Nov 2019 11:19:09 +0000
+Message-ID: <73151.c552185398@nixpkgs.nixlore.dev>
+In-Reply-To: <73151@nixpkgs.nixlore.dev>
+References: <73151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73153
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73151#issuecomment-552185398
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@GrahamcOfBorg build php74
