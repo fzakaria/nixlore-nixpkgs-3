@@ -1,117 +1,98 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dpdk: build with meson
-Date: Sun, 10 Nov 2019 23:12:30 +0000
-Message-ID: <73186.patch.fe9d6cb8a72f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] odp-dpdk: 1.19.0.0_DPDK_17.11 -> 1.22.0.0_DPDK_18.11
+Date: Sun, 10 Nov 2019 23:12:31 +0000
+Message-ID: <73186.patch.8f97966907fc@nixpkgs.nixlore.dev>
 In-Reply-To: <73186@nixpkgs.nixlore.dev>
 References: <73186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73186/commits/fe9d6cb8a72f8c8687749b8944662822a9afc143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73186/commits/8f97966907fcbe5d7a9f7b77da9a2266df4db241
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Build with dpdk 18.11.5 instead of 17.11.9
 ---
- pkgs/os-specific/linux/dpdk/default.nix | 70 +++++++++++++------------
- 1 file changed, 36 insertions(+), 34 deletions(-)
+ pkgs/os-specific/linux/odp-dpdk/default.nix | 50 +++++++++++++--------
+ 1 file changed, 32 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/dpdk/default.nix b/pkgs/os-specific/linux/dpdk/default.nix
-index 7525fc8e405b..104fccd6955b 100644
---- a/pkgs/os-specific/linux/dpdk/default.nix
-+++ b/pkgs/os-specific/linux/dpdk/default.nix
-@@ -1,9 +1,13 @@
--{ stdenv, lib, kernel, fetchurl, pkgconfig, numactl, shared ? false }:
-+{ stdenv, lib
-+, kernel
-+, fetchurl
-+, pkgconfig, meson, ninja
-+, libbsd, numactl, libbpf, zlib, libelf, jansson, openssl, libpcap
-+, doxygen, python3
-+, shared ? false }:
- 
- let
+diff --git a/pkgs/os-specific/linux/odp-dpdk/default.nix b/pkgs/os-specific/linux/odp-dpdk/default.nix
+index 789668cb89e5..0bdc22da918d 100644
+--- a/pkgs/os-specific/linux/odp-dpdk/default.nix
++++ b/pkgs/os-specific/linux/odp-dpdk/default.nix
+@@ -1,42 +1,56 @@
+ { stdenv, fetchurl, autoreconfHook, pkgconfig
+-, dpdk, libconfig, libpcap, numactl, openssl
++, dpdk, libconfig, libpcap, numactl, openssl, zlib, libbsd, libelf, jansson
+ }: let
 -
-   kver = kernel.modDirVersion or null;
--
-   mod = kernel != null;
+-  dpdk_17_11 = dpdk.overrideAttrs (old: rec {
+-    version = "17.11.9";
++  dpdk_18_11 = dpdk.overrideAttrs (old: rec {
++    version = "18.11.5";
+     src = fetchurl {
+       url = "https://fast.dpdk.org/rel/dpdk-${version}.tar.xz";
+-      sha256 = "0vrcc9mdjs5fk69lh7bigsk9208dfmjsz3jxaddkjlvk2hds1id6";
++      sha256 = "0000000000000000000000000000000000000000000000000000";
+     };
+   });
  
  in stdenv.mkDerivation rec {
-@@ -15,40 +19,38 @@ in stdenv.mkDerivation rec {
-     sha256 = "141bqqy4w6nzs9z70x7yv94a4gmxjfal46pxry9bwdh3zi1jwnyd";
+   pname = "odp-dpdk";
+-  version = "1.19.0.0_DPDK_17.11";
++  version = "1.22.0.0_DPDK_18.11";
+ 
+   src = fetchurl {
+     url = "https://git.linaro.org/lng/odp-dpdk.git/snapshot/${pname}-${version}.tar.gz";
+-    sha256 = "05bwjaxl9hqc6fbkp95nniq11g3kvzmlxw0bq55i7p2v35nv38px";
++    sha256 = "1m8xhmfjqlj2gkkigq5ka3yh0xgzrcpfpaxp1pnh8d1g99094vbx";
    };
  
--  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ numactl ] ++ lib.optional mod kernel.moduleBuildDependencies;
+-  nativeBuildInputs = [ autoreconfHook pkgconfig ];
+-  buildInputs = [ dpdk_17_11 libconfig libpcap numactl openssl ];
 -
--  RTE_KERNELDIR = if mod then "${kernel.dev}/lib/modules/${kver}/build" else "/var/empty";
+-  RTE_SDK = "${dpdk_17_11}/share/dpdk";
 -  RTE_TARGET = "x86_64-native-linuxapp-gcc";
--
--  # we need sse3 instructions to build
--  NIX_CFLAGS_COMPILE = [ "-msse3" ];
--  hardeningDisable = [ "pic" ];
 +  nativeBuildInputs = [
-+    doxygen
-+    meson
-+    ninja
++    autoreconfHook
 +    pkgconfig
-+    python3
-+    python3.pkgs.sphinx
 +  ];
 +  buildInputs = [
-+    jansson
-+    libbpf
-+    libbsd
-+    libelf
++    dpdk_18_11
++    libconfig
 +    libpcap
 +    numactl
-+    openssl.dev
++    openssl
 +    zlib
-+  ] ++ lib.optionals mod kernel.moduleBuildDependencies;
++    libbsd
++    libelf
++    jansson
++  ];
  
-   postPatch = ''
--    cat >>config/defconfig_$RTE_TARGET <<EOF
--# Build static or shared libraries.
--CONFIG_RTE_BUILD_SHARED_LIB=${if shared then "y" else "n"}
--EOF
--  '' + lib.optionalString (!mod) ''
--    cat >>config/defconfig_$RTE_TARGET <<EOF
--# Do not build kernel modules.
--CONFIG_RTE_EAL_IGB_UIO=n
--CONFIG_RTE_KNI_KMOD=n
--EOF
-+    patchShebangs config/arm
-   '';
+-  dontDisableStatic = true;
++  # for some reason, /build/odp-dpdk-1.22.0.0_DPDK_18.11/lib/.libs ends up in all binaries,
++  # while it should be $out/lib instead.
++  # prepend rpath with the proper location, the /build will get removed during rpath shrinking
++  preFixup = ''
++    for prog in $out/bin/*; do
++      patchelf --set-rpath $out/lib:`patchelf --print-rpath $prog` $prog
++    done
++  '';
  
--  configurePhase = ''
--    make T=${RTE_TARGET} config
--  '';
--
--  installTargets = [ "install-runtime" "install-sdk" "install-kmod" ]; # skip install-doc
--
--  installFlags = [
--    "prefix=$(out)"
--  ] ++ lib.optionals mod [
--    "kerneldir=$(kmod)/lib/modules/${kver}"
+-  configureFlags = [
+-    "--disable-shared"
+-    "--with-dpdk-path=${dpdk_17_11}"
 -  ];
-+  mesonFlags = [
-+    "-Denable_docs=true"
-+    "-Denable_kmods=${if kernel != null then "true" else "false"}"
-+  ]
-+  ++ lib.optionals (shared == false) [
-+    "-Ddefault_library=static"
-+  ]
-+  ++ lib.optional stdenv.isx86_64 "-Dmachine=nehalem"
-+  ++ lib.optional (kernel != null) "-Dkernel_dir=${kernel.dev}/lib/modules/${kernel.modDirVersion}";
++  # binaries will segfault otherwise
++  dontStrip = true;
  
-   outputs = [ "out" ] ++ lib.optional mod "kmod";
- 
-@@ -58,7 +60,7 @@ EOF
-     description = "Set of libraries and drivers for fast packet processing";
-     homepage = http://dpdk.org/;
-     license = with licenses; [ lgpl21 gpl2 bsd2 ];
+   meta = with stdenv.lib; {
+     description = "Open Data Plane optimized for DPDK";
+     homepage = https://www.opendataplane.org;
+     license = licenses.bsd3;
 -    platforms =  [ "x86_64-linux" ];
 +    platforms =  platforms.linux;
-     maintainers = with maintainers; [ domenkozar magenbluten orivej ];
+     maintainers = [ maintainers.abuibrahim ];
    };
  }
