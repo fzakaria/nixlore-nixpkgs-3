@@ -1,38 +1,24 @@
-From: "Lengyel Balazs" <ikervagyok@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steam: add libva as a dependency, otherwise steam doesn't start anymore
-Date: Sun, 10 Nov 2019 13:10:38 +0000
-Message-ID: <73157.patch.9aa511ac2ab6@nixpkgs.nixlore.dev>
-In-Reply-To: <73157@nixpkgs.nixlore.dev>
-References: <73157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] php74: init at 7.4.0
+Date: Sun, 10 Nov 2019 13:17:07 +0000
+Message-ID: <73151.rc344491498@nixpkgs.nixlore.dev>
+In-Reply-To: <73151.rc344489842@nixpkgs.nixlore.dev>
+References: <73151@nixpkgs.nixlore.dev> <73151.rc344489842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73157/commits/9aa511ac2ab6649df06e093eec4240553f308bb3
-X-GitHub-Login: ikervagyok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73151#discussion_r344491498
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/steam/chrootenv.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+> @@ -113,8 +114,9 @@ let
+>        configureFlags = [
+>          "--with-config-file-scan-dir=/etc/php.d"
+>        ]
+> -      ++ optional (versionOlder version "7.3") "--with-pcre-regex=${pcre.dev} PCRE_LIBDIR=${pcre}"
+> -      ++ optional (versionAtLeast version "7.3") "--with-pcre-regex=${pcre2.dev} PCRE_LIBDIR=${pcre2}"
+> +      ++ optional ((versionOlder version "7.3") && (!versionAtLeast version "7.4")) "--with-pcre-regex=${pcre.dev} PCRE_LIBDIR=${pcre}"
 
-diff --git a/pkgs/games/steam/chrootenv.nix b/pkgs/games/steam/chrootenv.nix
-index b2bca7ca7b97..832ef0370bf6 100644
---- a/pkgs/games/steam/chrootenv.nix
-+++ b/pkgs/games/steam/chrootenv.nix
-@@ -20,6 +20,7 @@ let
-       # https://github.com/ValveSoftware/steam-for-linux/issues/5909 is resolved
-       lsb-release
-       # Errors in output without those
-+      libva
-       pciutils
-       python2
-       # Games' dependencies
-@@ -75,6 +76,7 @@ in buildFHSUserEnv rec {
-     xorg.libX11
-     xorg.libXfixes
-     libGL
-+    libva
- 
-     # Not formally in runtime but needed by some games
-     at-spi2-atk
+See https://fedoraproject.org/wiki/Bundled_Libraries
