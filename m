@@ -1,30 +1,17 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Port tests to python
-Date: Sun, 10 Nov 2019 10:17:02 +0000
-Message-ID: <73131.c552181328@nixpkgs.nixlore.dev>
-In-Reply-To: <73131@nixpkgs.nixlore.dev>
-References: <73131@nixpkgs.nixlore.dev>
+Subject: Re: xmobar - needs a patch to use the DateZone plugin
+Date: Sun, 10 Nov 2019 10:18:04 +0000
+Message-ID: <73152.c552181396@nixpkgs.nixlore.dev>
+In-Reply-To: <73152@nixpkgs.nixlore.dev>
+References: <73152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73131#issuecomment-552181328
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73152#issuecomment-552181396
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test roundcube
-@GrahamcOfBorg test fancontrol
-@GrahamcOfBorg test deluge
-@GrahamcOfBorg test clickhouse
-@GrahamcOfBorg test firewall
-@GrahamcOfBorg test fish
-@GrahamcOfBorg test fluentd
-@GrahamcOfBorg test hibernate
-@GrahamcOfBorg test hound
-@GrahamcOfBorg test handbrake
-@GrahamcOfBorg test icingaweb2
-@GrahamcOfBorg test incron
-@GrahamcOfBorg test minidlna
-@GrahamcOfBorg test jackett
-@GrahamcOfBorg test miniflux
-@GrahamcOfBorg test haproxy
+Ah, OK. I figured out how to get a patch applied. The magic happens in `nixpkgs/pkgs/development/haskell-modules/configuration-nix.nix`.
+
+No worries, I'll fix this issue.
