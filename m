@@ -1,17 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvm_9: disable failing tests on 32-bit ARM
-Date: Sun, 10 Nov 2019 08:23:45 +0000
-Message-ID: <73083.r314596462@nixpkgs.nixlore.dev>
-In-Reply-To: <73083@nixpkgs.nixlore.dev>
-References: <73083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] backport: tor-browser-bundle-bin: 8.5.5 -> 9.0.1
+Date: Sun, 10 Nov 2019 08:24:20 +0000
+Message-ID: <73147.c552173718@nixpkgs.nixlore.dev>
+In-Reply-To: <73147@nixpkgs.nixlore.dev>
+References: <73147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73083#pullrequestreview-314596462
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73147#issuecomment-552173718
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+9.0 has already been backported.
