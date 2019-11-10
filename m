@@ -1,27 +1,37 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] php74: init at 7.4.0
-Date: Sun, 10 Nov 2019 14:44:56 +0000
-Message-ID: <73151.rc344496052@nixpkgs.nixlore.dev>
-In-Reply-To: <73151.rc344490023@nixpkgs.nixlore.dev>
-References: <73151@nixpkgs.nixlore.dev> <73151.rc344490023@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] monero: 0.14.1.2 -> 0.15.0.0
+Date: Sun, 10 Nov 2019 14:50:34 +0000
+Message-ID: <73162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73151#discussion_r344496052
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73162
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-> @@ -268,4 +273,11 @@ in {
-> [...]
->      extraPatches = optional stdenv.isDarwin ./php73-darwin-isfinite.patch;
->    };
-> +
-> +  php74 = generic {
-> +    version = "7.4.0RC5";
-> +    sha256 = "1qcnm12b7wgs4i9i0gqa8ff3469wnxjf354jv8kwcakgw2pk57rj";
-> +
-> +    extraPatches = [ ./php74-bug-78788.patch ];
+###### Motivation for this change
 
-Added comment.
+Continuing the update in #73124. This PR takes care of monero-gui.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change
+- [x] Tested execution of all binary files
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @ehmry
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73162
+base-commit: 04d63387a4ddb67b75f3fb853175c1d2322614e4
