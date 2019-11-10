@@ -1,30 +1,15 @@
 From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.geopy: 1.20 -> unstable-2019-11-10
-Date: Sun, 10 Nov 2019 13:58:59 +0000
-Message-ID: <73158.rc344493658@nixpkgs.nixlore.dev>
-In-Reply-To: <73158.patch.6d12f065e912@nixpkgs.nixlore.dev>
-References: <73158@nixpkgs.nixlore.dev> <73158.patch.6d12f065e912@nixpkgs.nixlore.dev>
+Date: Sun, 10 Nov 2019 13:59:10 +0000
+Message-ID: <73158.r314618050@nixpkgs.nixlore.dev>
+In-Reply-To: <73158@nixpkgs.nixlore.dev>
+References: <73158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73158#discussion_r344493658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73158#pullrequestreview-314618050
 X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/geopy/default.nix b/pkgs/development/python-modules/geopy/default.nix
-> @@ -1,31 +1,64 @@
-> [...]
-> -  doCheck = false;  # too much
-> +  geopy37 = {
-> +    version = "2.0.0";
-> +    disabled = !isPy37;
->  
-> -  buildInputs = [ mock tox pylint ];
-> +    src = fetchFromGitHub {
-> +      owner  = "geopy";
-
-```suggestion
-      owner  = pname;
-      repo   = pname;
-```
+Changes requested.
