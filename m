@@ -1,15 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monero: 0.14.1.0 -> 0.15.0.0
-Date: Sun, 10 Nov 2019 11:33:34 +0000
-Message-ID: <73124.c552186368@nixpkgs.nixlore.dev>
-In-Reply-To: <73124@nixpkgs.nixlore.dev>
-References: <73124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bettercap: 2.24 -> 2.26.1
+Date: Sun, 10 Nov 2019 12:15:56 +0000
+Message-ID: <73142.r314608420@nixpkgs.nixlore.dev>
+In-Reply-To: <73142@nixpkgs.nixlore.dev>
+References: <73142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73124#issuecomment-552186368
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73142#pullrequestreview-314608420
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, monero looks all right but the GUI didn't build though. I'd rather update both package at the same time to avoid breaking monero-gui
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>
