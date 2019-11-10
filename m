@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "cpages" <cpages@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix package metadata like version and homepage
-Date: Sun, 10 Nov 2019 20:38:01 +0000
-Message-ID: <72922.r314639633@nixpkgs.nixlore.dev>
-In-Reply-To: <72922@nixpkgs.nixlore.dev>
-References: <72922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL2: Keep .a files on `dontDisableStatic`; don't move them to $dev; prune .la
+Date: Sun, 10 Nov 2019 21:18:39 +0000
+Message-ID: <72736.merged.1573420719@nixpkgs.nixlore.dev>
+In-Reply-To: <72736@nixpkgs.nixlore.dev>
+References: <72736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72922#pullrequestreview-314639633
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72736
+X-GitHub-Login: cpages
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Merged into staging as 539e94030c226562433e5ff96299dffb0641427a.
