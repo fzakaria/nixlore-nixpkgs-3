@@ -1,73 +1,71 @@
 From: "Marek Mahut" <marek.mahut@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libisds: init at 0.11
-Date: Sun, 10 Nov 2019 10:22:59 +0000
-Message-ID: <73154.patch.9b48dc3c5a9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] datovka: init at 4.14.0
+Date: Sun, 10 Nov 2019 10:23:00 +0000
+Message-ID: <73154.patch.46d309a89b04@nixpkgs.nixlore.dev>
 In-Reply-To: <73154@nixpkgs.nixlore.dev>
 References: <73154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73154/commits/9b48dc3c5a9a9770dce2d29335fce86876e614e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73154/commits/46d309a89b04a45bd2568fa2922a3d56b809e06a
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/libisds/default.nix | 34 +++++++++++++++++++
+ .../networking/datovka/default.nix            | 32 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/libraries/libisds/default.nix
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/applications/networking/datovka/default.nix
 
-diff --git a/pkgs/development/libraries/libisds/default.nix b/pkgs/development/libraries/libisds/default.nix
+diff --git a/pkgs/applications/networking/datovka/default.nix b/pkgs/applications/networking/datovka/default.nix
 new file mode 100644
-index 000000000000..4ed5a8309644
+index 000000000000..676737d2a77c
 --- /dev/null
-+++ b/pkgs/development/libraries/libisds/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/applications/networking/datovka/default.nix
+@@ -0,0 +1,32 @@
 +{ stdenv
++, mkDerivation
 +, fetchurl
-+, expat
-+, gpgme
-+, libgcrypt
 +, libxml2
-+, libxslt
-+, curl
-+, docbook_xsl
++, libisds
++, qmake
++, qtbase
++, qtsvg
++, pkg-config
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "libisds";
-+  version = "0.11";
++mkDerivation rec {
++  pname = "datovka";
++  version = "4.14.0";
 +
 +  src = fetchurl {
-+    url = "http://xpisar.wz.cz/${pname}/dist/${pname}-${version}.tar.xz";
-+    sha256 = "1cy161l7rl25xji2xpb9vjpvg02bc7mwd4fpp2sx9zhpifn5dfbr";
++    url = "https://secure.nic.cz/files/datove_schranky/${version}/${pname}-${version}.tar.xz";
++    sha256 = "0q7zlq522wdgwxgd3jxmxvr3awclcy0mbw3qaymwzn2b8d35168r";
 +  };
 +
-+  configureFlags = [
-+    "--with-docbook-xsl-stylesheets=${docbook_xsl}/xml/xsl/docbook"
-+  ];
++  buildInputs = [ libisds qmake qtbase qtsvg libxml2 ];
 +
-+  buildInputs = [ expat gpgme libgcrypt libxml2 libxslt curl docbook_xsl ];
++  nativeBuildInputs = [ pkg-config ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Client library for accessing SOAP services of Czech government-provided Databox infomation system";
-+    homepage = "http://xpisar.wz.cz/libisds/";
++    description = "Client application for operating Czech government-provided Databox infomation system";
++    homepage = "https://www.datovka.cz/";
 +    license = licenses.lgpl3;
 +    maintainers = [ maintainers.mmahut ];
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a5cb6ed6e103..461679e1486c 100644
+index 461679e1486c..e8a205aafd36 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4657,6 +4657,8 @@ in
+@@ -1500,6 +1500,8 @@ in
  
-   libircclient = callPackage ../development/libraries/libircclient { };
+   dateutils = callPackage ../tools/misc/dateutils { };
  
-+  libisds = callPackage ../development/libraries/libisds { };
++  datovka = libsForQt5.callPackage ../applications/networking/datovka { };
 +
-   libite = callPackage ../development/libraries/libite { };
+   ddar = callPackage ../tools/backup/ddar { };
  
-   liblangtag = callPackage ../development/libraries/liblangtag {
+   ddate = callPackage ../tools/misc/ddate { };
