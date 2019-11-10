@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] php74: init at 7.4.0
-Date: Sun, 10 Nov 2019 11:19:09 +0000
-Message-ID: <73151.c552185398@nixpkgs.nixlore.dev>
-In-Reply-To: <73151@nixpkgs.nixlore.dev>
-References: <73151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] datovka: init at 4.14.0
+Date: Sun, 10 Nov 2019 11:25:02 +0000
+Message-ID: <73154.c552185800@nixpkgs.nixlore.dev>
+In-Reply-To: <73154@nixpkgs.nixlore.dev>
+References: <73154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73151#issuecomment-552185398
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73154#issuecomment-552185800
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build php74
+LGTM tried the binary including logging into my account and it worked.
