@@ -1,15 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slirp4netns: 0.3.0 -> 0.4.2
-Date: Sat, 09 Nov 2019 16:46:03 +0000
-Message-ID: <67692.r314566816@nixpkgs.nixlore.dev>
-In-Reply-To: <67692@nixpkgs.nixlore.dev>
-References: <67692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plex-mpv-shim: init at 0.2
+Date: Sun, 10 Nov 2019 18:24:40 +0000
+Message-ID: <67860.c552219955@nixpkgs.nixlore.dev>
+In-Reply-To: <67860@nixpkgs.nixlore.dev>
+References: <67860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67692#pullrequestreview-314566816
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67860#issuecomment-552219955
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@averelld can you please rebase and update the package to `v1.1.1` (latest)?
