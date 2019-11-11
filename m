@@ -1,37 +1,36 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] arrow-cpp: fix on i686-linux
-Date: Mon, 11 Nov 2019 08:27:53 +0000
-Message-ID: <73203@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] arrow-cpp: fix on i686-linux
+Date: Mon, 11 Nov 2019 08:27:54 +0000
+Message-ID: <73203.patch.03e78496b6ff@nixpkgs.nixlore.dev>
+In-Reply-To: <73203@nixpkgs.nixlore.dev>
+References: <73203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73203/commits/03e78496b6ff3dd0524422de0fe8864fb22896e2
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Workaround #36947 for arrow-cpp
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @tobim
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73203
-base-commit: e994fdcac0aec2f77f50905732f4ea9a4445b7c2
+ pkgs/top-level/all-packages.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5fe2129fef67..881b4fce2c42 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10577,9 +10577,11 @@ in
+     stdenv = gcc6Stdenv;
+   };
+ 
+-  arrow-cpp = callPackage ../development/libraries/arrow-cpp {
++  arrow-cpp = callPackage ../development/libraries/arrow-cpp ({
+     gtest = gtest.override { static = true; };
+-  };
++  } // stdenv.lib.optionalAttrs (stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
++    stdenv = overrideCC stdenv buildPackages.gcc6; # hidden symbol `__divmoddi4'
++  });
+ 
+   assimp = callPackage ../development/libraries/assimp { };
+ 
