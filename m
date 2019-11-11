@@ -1,27 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/phpfpm: run as non root user for enhanced security
-Date: Mon, 11 Nov 2019 17:29:54 +0000
-Message-ID: <73223.rc344824320@nixpkgs.nixlore.dev>
-In-Reply-To: <73223.patch.67fc82e6cd42@nixpkgs.nixlore.dev>
-References: <73223@nixpkgs.nixlore.dev> <73223.patch.67fc82e6cd42@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_why3:_1.2.0_=E2=86=92_1.2.1?=
+Date: Mon, 11 Nov 2019 17:31:41 +0000
+Message-ID: <73215.r315047285@nixpkgs.nixlore.dev>
+In-Reply-To: <73215@nixpkgs.nixlore.dev>
+References: <73215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73223#discussion_r344824320
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73215#pullrequestreview-315047285
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/phpfpm/default.nix b/nixos/modules/services/web-servers/phpfpm/default.nix
-> @@ -269,8 +299,12 @@ in {
-> [...]
-> -          RuntimeDirectory = "phpfpm";
-> -          RuntimeDirectoryPreserve = true; # Relevant when multiple processes are running
-> +          User = poolOpts.user;
-> +          Group = poolOpts.group;
-> +          RuntimeDirectory = "phpfpm-${pool}";
-> +          RuntimeDirectoryMode = "0750";
-> +          AmbientCapabilities = [ "CAP_CHOWN" ];
-> +          CapabilityBoundingSet = [ "CAP_CHOWN" ];
+Approved.
 
-Are these options not required? - `[ "CAP_NET_BIND_SERVICE" "CAP_SETGID" "CAP_SETUID" "CAP_SYS_RESOURCE" ];`
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
