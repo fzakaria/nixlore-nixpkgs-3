@@ -1,32 +1,36 @@
-From: "Oleksii Filonenko" <brightone@protonmail.com>
+From: "tekeri" <tekeri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Fix cargoSha256
-Date: Mon, 11 Nov 2019 08:47:08 +0000
-Message-ID: <73206.patch.1eced9226339@nixpkgs.nixlore.dev>
-In-Reply-To: <73206@nixpkgs.nixlore.dev>
-References: <73206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.CDB_File: init at 0.99
+Date: Mon, 11 Nov 2019 08:49:34 +0000
+Message-ID: <73207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73206/commits/1eced92263395896c10cea69e5f60e8be5f43aeb
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73207
+X-GitHub-Login: tekeri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: zimbatm <zimbatm@users.noreply.github.com>
----
- pkgs/tools/misc/fselect/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Add a missing perl package CDB_File
 
-diff --git a/pkgs/tools/misc/fselect/default.nix b/pkgs/tools/misc/fselect/default.nix
-index 735afd5cf62a..b86e5ad997ae 100644
---- a/pkgs/tools/misc/fselect/default.nix
-+++ b/pkgs/tools/misc/fselect/default.nix
-@@ -11,7 +11,7 @@ rustPlatform.buildRustPackage rec {
-     sha256 = "0pg3ahx8rmzr585qa4vphd1vxcm1r3sx5iyi8ghg5nn6sibqy0z4";
-   };
- 
--  cargoSha256 = "0pg3ahx8rmzr585qa4vphd1vxcm1r3sx5iyi8ghg5nn6sibqy0z4";
-+  cargoSha256 = "0yf3xkxxlb9252r869wbiv3b3kpz4p5gp556sic63bp0acig6a76";
- 
-   meta = with stdenv.lib; {
-     description = "Find files with SQL-like queries";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @c0bw3b @stigtsp @7c6f434c
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73207
+base-commit: 542fb7715bc4117c62a33a57d2c82c087f7cd39d
