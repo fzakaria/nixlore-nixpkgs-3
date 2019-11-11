@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "demin-dmitriy" <demin-dmitriy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix mu version from unreleased to stable (revert to 1.2)
-Date: Mon, 11 Nov 2019 15:06:35 +0000
-Message-ID: <73067.c552481790@nixpkgs.nixlore.dev>
-In-Reply-To: <73067@nixpkgs.nixlore.dev>
-References: <73067@nixpkgs.nixlore.dev>
+Subject: Re: sublime3: open new link does not work
+Date: Mon, 11 Nov 2019 15:09:27 +0000
+Message-ID: <73077.c552483017@nixpkgs.nixlore.dev>
+In-Reply-To: <73077@nixpkgs.nixlore.dev>
+References: <73077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73067#issuecomment-552481790
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73077#issuecomment-552483017
+X-GitHub-Login: demin-dmitriy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/mu-4e-doesnt-work-anymore-after-nixos-unstable-update/4743/2
+@zimbatm that error happens because `open`, `open64`, `openat` calls to glibc are intercepted by `libredirect` and there is a bug in `libredirect` which creates file with wrong permissions when `O_TMPFILE` flag is passed.
