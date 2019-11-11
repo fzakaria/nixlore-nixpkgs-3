@@ -1,35 +1,33 @@
 From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] evolution-data-server: install gsettings schemas
-Date: Mon, 11 Nov 2019 13:57:54 +0000
-Message-ID: <73222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] evolution-data-server: install gsettings schemas
+Date: Mon, 11 Nov 2019 13:57:55 +0000
+Message-ID: <73222.patch.af70592bf9e0@nixpkgs.nixlore.dev>
+In-Reply-To: <73222@nixpkgs.nixlore.dev>
+References: <73222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73222/commits/af70592bf9e04dfa5977e415108548ad1852c2d8
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73222
-base-commit: 556a169f14f4970927b8c18a997dbf323ed9a865
+ pkgs/desktops/gnome-3/core/evolution-data-server/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/desktops/gnome-3/core/evolution-data-server/default.nix b/pkgs/desktops/gnome-3/core/evolution-data-server/default.nix
+index fa70ecea264a..6a9a7c64421c 100644
+--- a/pkgs/desktops/gnome-3/core/evolution-data-server/default.nix
++++ b/pkgs/desktops/gnome-3/core/evolution-data-server/default.nix
+@@ -48,6 +48,10 @@ stdenv.mkDerivation rec {
+     "-DINCLUDE_INSTALL_DIR=${placeholder "dev"}/include"
+   ];
+ 
++  postFixup = ''
++    cp -r $out/share/gsettings-schemas/${pname}-${version}/glib-2.0/schemas $out/share/glib-2.0/schemas
++  '';
++
+   passthru = {
+     updateScript = gnome3.updateScript {
+       packageName = "evolution-data-server";
