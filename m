@@ -1,26 +1,19 @@
-From: "betaboon" <betaboon@users.noreply.github.com>
+From: "robashton" <robashton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/installer: port to python
-Date: Mon, 11 Nov 2019 19:51:31 +0000
-Message-ID: <73237.rc344881499@nixpkgs.nixlore.dev>
-In-Reply-To: <73237.rc344843799@nixpkgs.nixlore.dev>
-References: <73237@nixpkgs.nixlore.dev> <73237.rc344843799@nixpkgs.nixlore.dev>
+Subject: Re: libX11 dev-dependency in intel-media-driver causes runtime problems
+Date: Mon, 11 Nov 2019 19:52:03 +0000
+Message-ID: <73236.c552589001@nixpkgs.nixlore.dev>
+In-Reply-To: <73236@nixpkgs.nixlore.dev>
+References: <73236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73237#discussion_r344881499
-X-GitHub-Login: betaboon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73236#issuecomment-552589001
+X-GitHub-Login: robashton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-> @@ -68,160 +67,167 @@ let
->                    , testCloneConfig
->                    }:
->      let
-> +
-> +      # FIXME taken from tests/boot.nix - should probably be moved to a common location
-> +      pythonDict = params: "\n    {\n        ${concatStringsSep ",\n        " (mapAttrsToList (name: param: "\"${name}\": \"${param}\"") params)},\n    }\n";
+I have looked further into it - and it looks like the driver helpfully calls out to dlopen for a few of these libraries, which are *not* linked - they're just made available during the build process.
 
-@FRidh just pushed a change. what do you think?
+I think the *correct* approach, from my reading - is to add options to the nix package for enableX11 (and enableDrm - libva-drm being loaded in much the same way), and then to explicitly add them to the linking process via additional flags to the build process if they've been enabled. 
 
-doesn't the change proposed #73241 run into the same issue with the linter ?
+In this way, they'll actually be linked sensibly and calls to dlopen will then succeed (in theory, from my reading, etc etc - I'm sure there is a gap between what I've understood and how it works in practise, but it's in this neighborhood for sure?)
