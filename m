@@ -1,32 +1,32 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixosTests.ceph-single-node: port to python
-Date: Mon, 11 Nov 2019 00:35:59 +0000
-Message-ID: <73190.patch.a796dbead515@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixosTests.ceph-multi-node: port to python
+Date: Mon, 11 Nov 2019 00:36:00 +0000
+Message-ID: <73190.patch.6815017dcdfb@nixpkgs.nixlore.dev>
 In-Reply-To: <73190@nixpkgs.nixlore.dev>
 References: <73190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73190/commits/a796dbead515ac966c576de9066d505fe86b9cab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73190/commits/6815017dcdfbd19e2f469f5cd368ea60d778cd6d
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/ceph-single-node.nix | 156 +++++++++++++++----------------
- 1 file changed, 78 insertions(+), 78 deletions(-)
+ nixos/tests/ceph-multi-node.nix | 162 ++++++++++++++++----------------
+ 1 file changed, 81 insertions(+), 81 deletions(-)
 
-diff --git a/nixos/tests/ceph-single-node.nix b/nixos/tests/ceph-single-node.nix
-index 041fbd7e8e64..da92a73e14d9 100644
---- a/nixos/tests/ceph-single-node.nix
-+++ b/nixos/tests/ceph-single-node.nix
+diff --git a/nixos/tests/ceph-multi-node.nix b/nixos/tests/ceph-multi-node.nix
+index ed493d6a1b34..52a0b5caf235 100644
+--- a/nixos/tests/ceph-multi-node.nix
++++ b/nixos/tests/ceph-multi-node.nix
 @@ -1,4 +1,4 @@
 -import ./make-test.nix ({pkgs, lib, ...}:
 +import ./make-test-python.nix ({pkgs, lib, ...}:
  
  let
    cfg = {
-@@ -74,100 +74,100 @@ let
+@@ -109,105 +109,105 @@ let
    # For other ways to deploy a ceph cluster, look at the documentation at
    # https://docs.ceph.com/docs/master/
    testscript = { ... }: ''
@@ -34,7 +34,11 @@ index 041fbd7e8e64..da92a73e14d9 100644
 +    start_all()
  
 -    $monA->waitForUnit("network.target");
+-    $osd0->waitForUnit("network.target");
+-    $osd1->waitForUnit("network.target");
 +    monA.wait_for_unit("network.target")
++    osd0.wait_for_unit("network.target")
++    osd1.wait_for_unit("network.target")
  
      # Bootstrap ceph-mon daemon
 -    $monA->mustSucceed(
@@ -43,6 +47,7 @@ index 041fbd7e8e64..da92a73e14d9 100644
 -      "sudo -u ceph ceph-authtool /tmp/ceph.mon.keyring --import-keyring /etc/ceph/ceph.client.admin.keyring",
 -      "monmaptool --create --add ${cfg.monA.name} ${cfg.monA.ip} --fsid ${cfg.clusterId} /tmp/monmap",
 -      "sudo -u ceph ceph-mon --mkfs -i ${cfg.monA.name} --monmap /tmp/monmap --keyring /tmp/ceph.mon.keyring",
+-      "sudo -u ceph mkdir -p /var/lib/ceph/mgr/ceph-${cfg.monA.name}/",
 -      "sudo -u ceph touch /var/lib/ceph/mon/ceph-${cfg.monA.name}/done",
 -      "systemctl start ceph-mon-${cfg.monA.name}"
 -    );
@@ -54,6 +59,7 @@ index 041fbd7e8e64..da92a73e14d9 100644
 +        "sudo -u ceph ceph-authtool /tmp/ceph.mon.keyring --import-keyring /etc/ceph/ceph.client.admin.keyring",
 +        "monmaptool --create --add ${cfg.monA.name} ${cfg.monA.ip} --fsid ${cfg.clusterId} /tmp/monmap",
 +        "sudo -u ceph ceph-mon --mkfs -i ${cfg.monA.name} --monmap /tmp/monmap --keyring /tmp/ceph.mon.keyring",
++        "sudo -u ceph mkdir -p /var/lib/ceph/mgr/ceph-${cfg.monA.name}/",
 +        "sudo -u ceph touch /var/lib/ceph/mon/ceph-${cfg.monA.name}/done",
 +        "systemctl start ceph-mon-${cfg.monA.name}",
 +    )
@@ -64,9 +70,8 @@ index 041fbd7e8e64..da92a73e14d9 100644
 -    $monA->succeed("ceph -s | grep 'mon: 1 daemons'");
 +    monA.succeed("ceph -s | grep 'mon: 1 daemons'")
  
-     # Start the ceph-mgr daemon, after copying in the keyring
+     # Start the ceph-mgr daemon, it has no deps and hardly any setup
 -    $monA->mustSucceed(
--      "sudo -u ceph mkdir -p /var/lib/ceph/mgr/ceph-${cfg.monA.name}/",
 -      "ceph auth get-or-create mgr.${cfg.monA.name} mon 'allow profile mgr' osd 'allow *' mds 'allow *' > /var/lib/ceph/mgr/ceph-${cfg.monA.name}/keyring",
 -      "systemctl start ceph-mgr-${cfg.monA.name}"
 -    );
@@ -74,7 +79,6 @@ index 041fbd7e8e64..da92a73e14d9 100644
 -    $monA->waitUntilSucceeds("ceph -s | grep 'quorum ${cfg.monA.name}'");
 -    $monA->waitUntilSucceeds("ceph -s | grep 'mgr: ${cfg.monA.name}(active,'");
 +    monA.succeed(
-+        "sudo -u ceph mkdir -p /var/lib/ceph/mgr/ceph-${cfg.monA.name}/",
 +        "ceph auth get-or-create mgr.${cfg.monA.name} mon 'allow profile mgr' osd 'allow *' mds 'allow *' > /var/lib/ceph/mgr/ceph-${cfg.monA.name}/keyring",
 +        "systemctl start ceph-mgr-${cfg.monA.name}",
 +    )
@@ -82,38 +86,53 @@ index 041fbd7e8e64..da92a73e14d9 100644
 +    monA.wait_until_succeeds("ceph -s | grep 'quorum ${cfg.monA.name}'")
 +    monA.wait_until_succeeds("ceph -s | grep 'mgr: ${cfg.monA.name}(active,'")
  
+     # Send the admin keyring to the OSD machines
+-    $monA->mustSucceed("cp /etc/ceph/ceph.client.admin.keyring /tmp/shared");
+-    $osd0->mustSucceed("cp /tmp/shared/ceph.client.admin.keyring /etc/ceph");
+-    $osd1->mustSucceed("cp /tmp/shared/ceph.client.admin.keyring /etc/ceph");
++    monA.succeed("cp /etc/ceph/ceph.client.admin.keyring /tmp/shared")
++    osd0.succeed("cp /tmp/shared/ceph.client.admin.keyring /etc/ceph")
++    osd1.succeed("cp /tmp/shared/ceph.client.admin.keyring /etc/ceph")
+ 
      # Bootstrap both OSDs
--    $monA->mustSucceed(
+-    $osd0->mustSucceed(
 -      "mkfs.xfs /dev/vdb",
--      "mkfs.xfs /dev/vdc",
 -      "mkdir -p /var/lib/ceph/osd/ceph-${cfg.osd0.name}",
 -      "mount /dev/vdb /var/lib/ceph/osd/ceph-${cfg.osd0.name}",
--      "mkdir -p /var/lib/ceph/osd/ceph-${cfg.osd1.name}",
--      "mount /dev/vdc /var/lib/ceph/osd/ceph-${cfg.osd1.name}",
 -      "ceph-authtool --create-keyring /var/lib/ceph/osd/ceph-${cfg.osd0.name}/keyring --name osd.${cfg.osd0.name} --add-key ${cfg.osd0.key}",
--      "ceph-authtool --create-keyring /var/lib/ceph/osd/ceph-${cfg.osd1.name}/keyring --name osd.${cfg.osd1.name} --add-key ${cfg.osd1.key}",
 -      "echo '{\"cephx_secret\": \"${cfg.osd0.key}\"}' | ceph osd new ${cfg.osd0.uuid} -i -",
+-    );
+-    $osd1->mustSucceed(
+-      "mkfs.xfs /dev/vdb",
+-      "mkdir -p /var/lib/ceph/osd/ceph-${cfg.osd1.name}",
+-      "mount /dev/vdb /var/lib/ceph/osd/ceph-${cfg.osd1.name}",
+-      "ceph-authtool --create-keyring /var/lib/ceph/osd/ceph-${cfg.osd1.name}/keyring --name osd.${cfg.osd1.name} --add-key ${cfg.osd1.key}",
 -      "echo '{\"cephx_secret\": \"${cfg.osd1.key}\"}' | ceph osd new ${cfg.osd1.uuid} -i -"
 -    );
-+    monA.succeed(
++    osd0.succeed(
 +        "mkfs.xfs /dev/vdb",
-+        "mkfs.xfs /dev/vdc",
 +        "mkdir -p /var/lib/ceph/osd/ceph-${cfg.osd0.name}",
 +        "mount /dev/vdb /var/lib/ceph/osd/ceph-${cfg.osd0.name}",
-+        "mkdir -p /var/lib/ceph/osd/ceph-${cfg.osd1.name}",
-+        "mount /dev/vdc /var/lib/ceph/osd/ceph-${cfg.osd1.name}",
 +        "ceph-authtool --create-keyring /var/lib/ceph/osd/ceph-${cfg.osd0.name}/keyring --name osd.${cfg.osd0.name} --add-key ${cfg.osd0.key}",
-+        "ceph-authtool --create-keyring /var/lib/ceph/osd/ceph-${cfg.osd1.name}/keyring --name osd.${cfg.osd1.name} --add-key ${cfg.osd1.key}",
 +        'echo \'{"cephx_secret": "${cfg.osd0.key}"}\' | ceph osd new ${cfg.osd0.uuid} -i -',
++    )
++    osd1.succeed(
++        "mkfs.xfs /dev/vdb",
++        "mkdir -p /var/lib/ceph/osd/ceph-${cfg.osd1.name}",
++        "mount /dev/vdb /var/lib/ceph/osd/ceph-${cfg.osd1.name}",
++        "ceph-authtool --create-keyring /var/lib/ceph/osd/ceph-${cfg.osd1.name}/keyring --name osd.${cfg.osd1.name} --add-key ${cfg.osd1.key}",
 +        'echo \'{"cephx_secret": "${cfg.osd1.key}"}\' | ceph osd new ${cfg.osd1.uuid} -i -',
 +    )
  
      # Initialize the OSDs with regular filestore
--    $monA->mustSucceed(
+-    $osd0->mustSucceed(
 -      "ceph-osd -i ${cfg.osd0.name} --mkfs --osd-uuid ${cfg.osd0.uuid}",
--      "ceph-osd -i ${cfg.osd1.name} --mkfs --osd-uuid ${cfg.osd1.uuid}",
 -      "chown -R ceph:ceph /var/lib/ceph/osd",
 -      "systemctl start ceph-osd-${cfg.osd0.name}",
+-    );
+-    $osd1->mustSucceed(
+-      "ceph-osd -i ${cfg.osd1.name} --mkfs --osd-uuid ${cfg.osd1.uuid}",
+-      "chown -R ceph:ceph /var/lib/ceph/osd",
 -      "systemctl start ceph-osd-${cfg.osd1.name}"
 -    );
 -    $monA->waitUntilSucceeds("ceph osd stat | grep -e '2 osds: 2 up[^,]*, 2 in'");
@@ -121,31 +140,27 @@ index 041fbd7e8e64..da92a73e14d9 100644
 -    $monA->waitUntilSucceeds("ceph -s | grep 'HEALTH_OK'");
 -
 -    $monA->mustSucceed(
--      "ceph osd pool create single-node-test 100 100",
--      "ceph osd pool ls | grep 'single-node-test'",
--      "ceph osd pool rename single-node-test single-node-other-test",
--      "ceph osd pool ls | grep 'single-node-other-test'"
+-      "ceph osd pool create multi-node-test 100 100",
+-      "ceph osd pool ls | grep 'multi-node-test'",
+-      "ceph osd pool rename multi-node-test multi-node-other-test",
+-      "ceph osd pool ls | grep 'multi-node-other-test'"
 -    );
 -    $monA->waitUntilSucceeds("ceph -s | grep '1 pools, 100 pgs'");
--    $monA->mustSucceed(
--      "ceph osd getcrushmap -o crush",
--      "crushtool -d crush -o decrushed",
--      "sed 's/step chooseleaf firstn 0 type host/step chooseleaf firstn 0 type osd/' decrushed > modcrush",
--      "crushtool -c modcrush -o recrushed",
--      "ceph osd setcrushmap -i recrushed",
--      "ceph osd pool set single-node-other-test size 2"
--    );
+-    $monA->mustSucceed("ceph osd pool set multi-node-other-test size 2");
 -    $monA->waitUntilSucceeds("ceph -s | grep 'HEALTH_OK'");
 -    $monA->waitUntilSucceeds("ceph -s | grep '100 active+clean'");
 -    $monA->mustFail(
 -      "ceph osd pool ls | grep 'multi-node-test'",
--      "ceph osd pool delete single-node-other-test single-node-other-test --yes-i-really-really-mean-it"
+-      "ceph osd pool delete multi-node-other-test multi-node-other-test --yes-i-really-really-mean-it"
 -    );
-+    monA.succeed(
++    osd0.succeed(
 +        "ceph-osd -i ${cfg.osd0.name} --mkfs --osd-uuid ${cfg.osd0.uuid}",
-+        "ceph-osd -i ${cfg.osd1.name} --mkfs --osd-uuid ${cfg.osd1.uuid}",
 +        "chown -R ceph:ceph /var/lib/ceph/osd",
 +        "systemctl start ceph-osd-${cfg.osd0.name}",
++    )
++    osd1.succeed(
++        "ceph-osd -i ${cfg.osd1.name} --mkfs --osd-uuid ${cfg.osd1.uuid}",
++        "chown -R ceph:ceph /var/lib/ceph/osd",
 +        "systemctl start ceph-osd-${cfg.osd1.name}",
 +    )
 +    monA.wait_until_succeeds("ceph osd stat | grep -e '2 osds: 2 up[^,]*, 2 in'")
@@ -153,42 +168,35 @@ index 041fbd7e8e64..da92a73e14d9 100644
 +    monA.wait_until_succeeds("ceph -s | grep 'HEALTH_OK'")
 +
 +    monA.succeed(
-+        "ceph osd pool create single-node-test 100 100",
-+        "ceph osd pool ls | grep 'single-node-test'",
-+        "ceph osd pool rename single-node-test single-node-other-test",
-+        "ceph osd pool ls | grep 'single-node-other-test'",
++        "ceph osd pool create multi-node-test 100 100",
++        "ceph osd pool ls | grep 'multi-node-test'",
++        "ceph osd pool rename multi-node-test multi-node-other-test",
++        "ceph osd pool ls | grep 'multi-node-other-test'",
 +    )
 +    monA.wait_until_succeeds("ceph -s | grep '1 pools, 100 pgs'")
-+    monA.succeed(
-+        "ceph osd getcrushmap -o crush",
-+        "crushtool -d crush -o decrushed",
-+        "sed 's/step chooseleaf firstn 0 type host/step chooseleaf firstn 0 type osd/' decrushed > modcrush",
-+        "crushtool -c modcrush -o recrushed",
-+        "ceph osd setcrushmap -i recrushed",
-+        "ceph osd pool set single-node-other-test size 2",
-+    )
++    monA.succeed("ceph osd pool set multi-node-other-test size 2")
 +    monA.wait_until_succeeds("ceph -s | grep 'HEALTH_OK'")
 +    monA.wait_until_succeeds("ceph -s | grep '100 active+clean'")
 +    monA.fail(
 +        "ceph osd pool ls | grep 'multi-node-test'",
-+        "ceph osd pool delete single-node-other-test single-node-other-test --yes-i-really-really-mean-it",
++        "ceph osd pool delete multi-node-other-test multi-node-other-test --yes-i-really-really-mean-it",
 +    )
  
-     # Shut down ceph by stopping ceph.target.
--    $monA->mustSucceed("systemctl stop ceph.target");
-+    monA.succeed("systemctl stop ceph.target")
+     # Shut down ceph on all machines in a very unpolite way
+-    $monA->crash;
+-    $osd0->crash;
+-    $osd1->crash;
++    monA.crash()
++    osd0.crash()
++    osd1.crash()
  
      # Start it up
--    $monA->succeed("systemctl start ceph.target");
--    $monA->waitForUnit("ceph-mon-${cfg.monA.name}");
--    $monA->waitForUnit("ceph-mgr-${cfg.monA.name}");
--    $monA->waitForUnit("ceph-osd-${cfg.osd0.name}");
--    $monA->waitForUnit("ceph-osd-${cfg.osd1.name}");
-+    monA.succeed("systemctl start ceph.target")
-+    monA.wait_for_unit("ceph-mon-${cfg.monA.name}")
-+    monA.wait_for_unit("ceph-mgr-${cfg.monA.name}")
-+    monA.wait_for_unit("ceph-osd-${cfg.osd0.name}")
-+    monA.wait_for_unit("ceph-osd-${cfg.osd1.name}")
+-    $osd0->start;
+-    $osd1->start;
+-    $monA->start;
++    osd0.start()
++    osd1.start()
++    monA.start()
  
      # Ensure the cluster comes back up again
 -    $monA->succeed("ceph -s | grep 'mon: 1 daemons'");
@@ -203,4 +211,4 @@ index 041fbd7e8e64..da92a73e14d9 100644
 +    monA.wait_until_succeeds("ceph -s | grep 'HEALTH_OK'")
    '';
  in {
-   name = "basic-single-node-ceph-cluster";
+   name = "basic-multi-node-ceph-cluster";
