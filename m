@@ -1,16 +1,15 @@
-From: "k0ral" <k0ral@users.noreply.github.com>
+From: "kuznero" <kuznero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aria2: 1.34.0 -> 1.35.0
-Date: Mon, 11 Nov 2019 17:08:58 +0000
-Message-ID: <73220.c552530152@nixpkgs.nixlore.dev>
-In-Reply-To: <73220@nixpkgs.nixlore.dev>
-References: <73220@nixpkgs.nixlore.dev>
+Subject: Re: Dotnet-sdk package is very out of date
+Date: Mon, 11 Nov 2019 17:26:05 +0000
+Message-ID: <73193.c552536603@nixpkgs.nixlore.dev>
+In-Reply-To: <73193@nixpkgs.nixlore.dev>
+References: <73193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73220#issuecomment-552530152
-X-GitHub-Login: k0ral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73193#issuecomment-552536603
+X-GitHub-Login: kuznero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM.
-Thank you ! :)
+@faldor20, will try to have a look shortly
