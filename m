@@ -1,15 +1,18 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arrow-cpp: fix on i686-linux
-Date: Mon, 11 Nov 2019 10:22:27 +0000
-Message-ID: <73203.c552382749@nixpkgs.nixlore.dev>
-In-Reply-To: <73203@nixpkgs.nixlore.dev>
-References: <73203@nixpkgs.nixlore.dev>
+Subject: Re: sublime3: open new link does not work
+Date: Mon, 11 Nov 2019 10:22:54 +0000
+Message-ID: <73077.c552382944@nixpkgs.nixlore.dev>
+In-Reply-To: <73077@nixpkgs.nixlore.dev>
+References: <73077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73203#issuecomment-552382749
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73077#issuecomment-552382944
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported in 100ee02305f39e75e8566bda60a7131c49809a03
+```
+kf5.kservice.sycoca: ERROR writing database "/home/andrey/.cache/ksycoca5_en_4v8+t83XVDI1ahgMTvpVh_Z_UiM=" . Disk full?
+```
+Double-checking that your disk is indeed not full. Then the next thing would be to check if you have write permissions on that file, is it owned by your user?
