@@ -1,26 +1,26 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Steam adds support for Linux namespaces
-Date: Mon, 11 Nov 2019 00:53:31 +0000
-Message-ID: <73191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libxml2: 2.9.9 -> 2.9.10, libxslt: 1.1.33 -> 1.1.34, addressing CVE-2019-18197
+Date: Mon, 11 Nov 2019 01:02:40 +0000
+Message-ID: <73178.rc344528984@nixpkgs.nixlore.dev>
+In-Reply-To: <73178.patch.c3c77ecfded8@nixpkgs.nixlore.dev>
+References: <73178@nixpkgs.nixlore.dev> <73178.patch.c3c77ecfded8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73191
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73178#discussion_r344528984
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Valve released Linux namespace (container) support for the steam-runtime as beta.
+> diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
+> @@ -53,6 +53,12 @@ stdenv.mkDerivation rec {
+>  
+>    enableParallelBuilding = true;
+>  
+> +  # disable test that's problematic with newer pythons: see
+> +  # https://mail.gnome.org/archives/xml/2017-August/msg00014.html
+> +  preCheck = if pythonSupport && !(python?pythonOlder && python.pythonOlder "3.5") then ''
 
-Official announcement: https://steamcommunity.com/app/221410/discussions/0/1638675549018366706/
-
-Phoronix article: https://www.phoronix.com/scan.php?page=news_item&px=Steam-Linux-Exp-Containers
-
-This issue if for discussion and maybe implementing this feature in our package.
-
-I start with a question: Will this help us to have a cleaner package?
-
-cc @abbradar @jagajaga @tadfisher @Synthetica9
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/73191
+```suggestion
+  preCheck = lib.optionalString (pythonSupport && !(python?pythonOlder && python.pythonOlder "3.5")) ''
+```
