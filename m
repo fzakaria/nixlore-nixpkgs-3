@@ -1,12 +1,12 @@
 From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] slirp4netns: 0.3.0 -> 0.4.2
-Date: Mon, 11 Nov 2019 07:58:53 +0000
-Message-ID: <67692.rc344592294@nixpkgs.nixlore.dev>
-In-Reply-To: <67692.rc344452160@nixpkgs.nixlore.dev>
-References: <67692@nixpkgs.nixlore.dev> <67692.rc344452160@nixpkgs.nixlore.dev>
+Date: Mon, 11 Nov 2019 07:59:13 +0000
+Message-ID: <67692.rc344592392@nixpkgs.nixlore.dev>
+In-Reply-To: <67692.rc344452100@nixpkgs.nixlore.dev>
+References: <67692@nixpkgs.nixlore.dev> <67692.rc344452100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67692#discussion_r344592294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67692#discussion_r344592392
 X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,5 +21,6 @@ Content-Transfer-Encoding: 8bit
 > -  pname = "slirp4netns";
 > -  version = "0.3.0";
 > +  name = "slirp4netns-${version}";
+> +  version = "0.4.1";
 
-A alright I will change it back.
+Yes, fixed that.
