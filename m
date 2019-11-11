@@ -1,16 +1,20 @@
-From: "Vskilet" <Vskilet@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roundcube: 1.3.10 -> 1.4.0
-Date: Mon, 11 Nov 2019 21:52:57 +0000
-Message-ID: <73169.c552633368@nixpkgs.nixlore.dev>
-In-Reply-To: <73169@nixpkgs.nixlore.dev>
-References: <73169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediathekview: 13.2.1 -> 13.5.0
+Date: Mon, 11 Nov 2019 21:53:59 +0000
+Message-ID: <73255.c552633745@nixpkgs.nixlore.dev>
+In-Reply-To: <73255@nixpkgs.nixlore.dev>
+References: <73255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73169#issuecomment-552633368
-X-GitHub-Login: Vskilet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73255#issuecomment-552633745
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I move from roundcube 1.3.10 to 1.4.0 with a 19.09-small version of nixpkgs. It's seem that this type of error already occured https://github.com/roundcube/roundcubemail/issues/6034
-So I search on database update script side. I'll keep you informed.
+```
+/nix/store/kld93k891myscac7dwhbzmk7shvp5dgl-mediathekview-13.2.1	  465469184
+/nix/store/wx089v8nbw8jw4qpz2j9qx1ncbl33aql-mediathekview-13.5.0	 1171387872
+````
+
+I guess that is due to the switch to OpenJDK, the derivation itself is only 64M, OpenJDK is about 1.1 GB.
