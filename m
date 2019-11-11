@@ -1,15 +1,27 @@
-From: "robashton" <robashton@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libX11 dev-dependency in intel-media-driver causes runtime problems
-Date: Mon, 11 Nov 2019 18:00:34 +0000
-Message-ID: <73236.c552548709@nixpkgs.nixlore.dev>
-In-Reply-To: <73236@nixpkgs.nixlore.dev>
-References: <73236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.geopy: 1.20 -> unstable-2019-11-10
+Date: Mon, 11 Nov 2019 18:00:36 +0000
+Message-ID: <73158.rc344836444@nixpkgs.nixlore.dev>
+In-Reply-To: <73158.patch.6d12f065e912@nixpkgs.nixlore.dev>
+References: <73158@nixpkgs.nixlore.dev> <73158.patch.6d12f065e912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73236#issuecomment-552548709
-X-GitHub-Login: robashton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73158#discussion_r344836444
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Should also add that I'm 80% sure that this is down to my unfamiliarity with nixos and it'll turn out I'm building the samples incorrectly.
+> diff --git a/pkgs/development/python-modules/geopy/default.nix b/pkgs/development/python-modules/geopy/default.nix
+> @@ -1,31 +1,33 @@
+> [...]
+> -    broken = true;
+> -  };
+> -
+> -}
+> +    meta = with stdenv.lib; {
+> +        homepage = "https://github.com/geopy/geopy";
+> +        description = "Python Geocoding Toolbox";
+> +        license = licenses.mit;
+
+Would you like to be the maintainer for this package?
