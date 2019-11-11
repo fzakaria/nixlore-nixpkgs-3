@@ -1,25 +1,38 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package elixir-ls
-Date: Mon, 11 Nov 2019 15:57:06 +0000
-Message-ID: <73231@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] profiles/graphical.nix: Drop systemWide pulseaudio in iso
+Date: Mon, 11 Nov 2019 16:10:34 +0000
+Message-ID: <73232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73231
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73232
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-From [project's homepage](https://github.com/elixir-lsp/elixir-ls/):
-> The Elixir Language Server provides a server that runs in the background, providing IDEs, editors, and other tools with information about Elixir Mix projects. It adheres to the Language Server Protocol, a standard for frontend-independent IDE support. Debugger integration is accomplished through the similar VS Code Debug Protocol.
+###### Motivation for this change
+It's not needed since #66338 and should have been done earlier.
 
-**Metadata**
+This is based on a follow-up on #56167.
 
-* homepage URL: https://github.com/elixir-lsp/elixir-ls/
-* source URL: https://github.com/elixir-lsp/elixir-ls/
-* license: asl20
-* platforms: unix
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/73231
+GitHub: https://github.com/NixOS/nixpkgs/pull/73232
+base-commit: 556a169f14f4970927b8c18a997dbf323ed9a865
