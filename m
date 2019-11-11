@@ -1,10 +1,12 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests: fix succeed() with multiple commands
-Date: Mon, 11 Nov 2019 00:30:28 +0000
-Message-ID: <73189@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests: fix succeed() with multiple commands
+Date: Mon, 11 Nov 2019 00:30:29 +0000
+Message-ID: <73189.patch.a8e9a93493bc@nixpkgs.nixlore.dev>
+In-Reply-To: <73189@nixpkgs.nixlore.dev>
+References: <73189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73189/commits/a8e9a93493bca33f59b6c893cd8af459b18ab619
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,28 +17,32 @@ execute any of the other commands.
 
 Now, return the last commands output.
 This should be documented in the method docstring.
-
-cc @Mic92 #73033
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @tfc @marijanp
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73189
-base-commit: 60390c81dc88da53863ab7c68445eaa9ecf20405
+ nixos/lib/test-driver/test-driver.py | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+index c8940d78af4e..c8d4936ac52a 100644
+--- a/nixos/lib/test-driver/test-driver.py
++++ b/nixos/lib/test-driver/test-driver.py
+@@ -381,15 +381,17 @@ class Machine:
+ 
+     def succeed(self, *commands):
+         """Execute each command and check that it succeeds."""
++        output = ""
+         for command in commands:
+             with self.nested("must succeed: {}".format(command)):
+-                status, output = self.execute(command)
++                (status, out) = self.execute(command)
+                 if status != 0:
+-                    self.log("output: {}".format(output))
++                    self.log("output: {}".format(out))
+                     raise Exception(
+                         "command `{}` failed (exit code {})".format(command, status)
+                     )
+-                return output
++                output += out
++        return output
+ 
+     def fail(self, *commands):
+         """Execute each command and check that it fails."""
