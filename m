@@ -1,34 +1,62 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fselect: init at 0.6.7
-Date: Mon, 11 Nov 2019 08:47:06 +0000
-Message-ID: <73206@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fselect: init at 0.6.7
+Date: Mon, 11 Nov 2019 08:47:07 +0000
+Message-ID: <73206.patch.615c6dda4978@nixpkgs.nixlore.dev>
+In-Reply-To: <73206@nixpkgs.nixlore.dev>
+References: <73206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73206/commits/615c6dda4978f69b1f598798d36722affa384665
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/73206)
+ pkgs/tools/misc/fselect/default.nix | 23 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/tools/misc/fselect/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/73206
-base-commit: e994fdcac0aec2f77f50905732f4ea9a4445b7c2
+diff --git a/pkgs/tools/misc/fselect/default.nix b/pkgs/tools/misc/fselect/default.nix
+new file mode 100644
+index 000000000000..735afd5cf62a
+--- /dev/null
++++ b/pkgs/tools/misc/fselect/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, fetchFromGitHub, rustPlatform }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "fselect";
++  version = "0.6.7";
++
++  src = fetchFromGitHub {
++    owner = "jhspetersson";
++    repo = "fselect";
++    rev = version;
++    sha256 = "0pg3ahx8rmzr585qa4vphd1vxcm1r3sx5iyi8ghg5nn6sibqy0z4";
++  };
++
++  cargoSha256 = "0pg3ahx8rmzr585qa4vphd1vxcm1r3sx5iyi8ghg5nn6sibqy0z4";
++
++  meta = with stdenv.lib; {
++    description = "Find files with SQL-like queries";
++    homepage = "https://github.com/jhspetersson/fselect";
++    license = with licenses; [ asl20 mit ];
++    maintainers = [ maintainers.filalex77 ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5fe2129fef67..fb4f2aeb8428 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1692,6 +1692,8 @@ in
+ 
+   firestarter = callPackage ../applications/misc/firestarter { };
+ 
++  fselect = callPackage ../tools/misc/fselect { };
++
+   fsmon = callPackage ../tools/misc/fsmon { };
+ 
+   fsql = callPackage ../tools/misc/fsql { };
