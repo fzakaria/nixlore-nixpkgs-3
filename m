@@ -1,15 +1,15 @@
-From: "elitak" <elitak@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio: update all versions
-Date: Mon, 11 Nov 2019 18:48:37 +0000
-Message-ID: <73165.c552565767@nixpkgs.nixlore.dev>
-In-Reply-To: <73165@nixpkgs.nixlore.dev>
-References: <73165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [r19.09] gdal: add patch for CVE-2019-17545
+Date: Mon, 11 Nov 2019 18:55:02 +0000
+Message-ID: <73116.merged.1573498502@nixpkgs.nixlore.dev>
+In-Reply-To: <73116@nixpkgs.nixlore.dev>
+References: <73116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73165#issuecomment-552565767
-X-GitHub-Login: elitak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73116
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good; built and ran fine for me.
+Merged into release-19.09 as 74047c177da266002741a6eb98353d2b99a1dec5.
