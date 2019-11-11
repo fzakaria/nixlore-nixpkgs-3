@@ -1,45 +1,67 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "betawaffle" <betawaffle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam adds support for Linux namespaces
-Date: Mon, 11 Nov 2019 13:32:27 +0000
-Message-ID: <73191.c552447036@nixpkgs.nixlore.dev>
-In-Reply-To: <73191@nixpkgs.nixlore.dev>
-References: <73191@nixpkgs.nixlore.dev>
+Subject: Confusing error during upgrade from 18.09 to 19.09
+Date: Mon, 11 Nov 2019 13:37:01 +0000
+Message-ID: <73221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73191#issuecomment-552447036
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73221
+X-GitHub-Login: betawaffle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When running steam beta (which includes support for the namespacing you mentioned) on NixOS, I receive the following errors:
+**Describe the bug**
+I decided to upgrade my router from 18.09 to 19.09, and I got what seemed like an unclear error message.
 
 ```
-Running Steam on nixos 19.09.1125.d628521d0b7 64-bit
-STEAM_RUNTIME has been set by the user to: /steamrt
-Error: You are missing the following 32-bit libraries, and Steam may not run:
-libva.so.2
-libva.so.2
-libva-x11.so.2
-/home/wucke13/.local/share/Steam/ubuntu12_32/steam
-Installing breakpad exception handler for appid(steam)/version(1573176642)
-Installing breakpad exception handler for appid(steam)/version(1573176642)
-Installing breakpad exception handler for appid(steam)/version(1573176642)
-Failed to load steamui.so - dlerror(): libva.so.2: cannot open shared object file: No such file or directory
-Installing breakpad exception handler for appid(steam)/version(1573176642)
-Installing breakpad exception handler for appid(steam)/version(1573176642)
-[2019-11-11 14:24:14] Startup - updater built Nov  7 2019 23:57:30
-[2019-11-11 14:24:14] Opted in to client beta 'publicbeta' via beta file
-You are in the 'publicbeta' client beta.
-Looks like steam didn't shutdown cleanly, scheduling immediate update check
-[2019-11-11 14:24:14] Checking for update on startup
-[2019-11-11 14:24:14] Checking for available updates...
-[2019-11-11 14:24:14] Downloading manifest: client-download.steampowered.com/client/steam_client_publicbeta_ubuntu12
-[2019-11-11 14:24:14] Download skipped by HTTP 304 Not Modified
-[2019-11-11 14:24:14] Nothing to do
-[2019-11-11 14:24:14] Verifying installation...
-[2019-11-11 14:24:14] Performing checksum verification of executable files
-[2019-11-11 14:24:15] Verification complete
-[2019-11-11 14:24:17] Shutdown
+trace: Systemd Link has extra fields [Name].
+error: The option value `systemd.network.links.10-att.linkConfig' in `/etc/nixos/att.nix' is not of type `attribute set of systemd options'.
 ```
-So we probably should ~add `libva.out`  to the steam derivation~ look into this issue too.
+
+I eventually worked around it, though I don't know if my workaround produced the desired networkd behavior or not.
+
+**To Reproduce**
+Try to apply a configuration with something like the following:
+
+```
+ systemd.network.links."10-att".linkConfig = {
+   Name = "att";
+   Description = "AT&T Router (for 802.1x auth)";
+};
+```
+
+My workaround was to comment out `Name` and use `extraConfig` to set the name. The systemd-networkd documentation _seems_ to indicate it is still a valid option for the `[Link]` section.
+
+**Expected behavior**
+I expected the error message to more obviously indicate what I was doing wrong. I suspect the `trace:` message was more useful to highlight than the part after `error:`.
+
+**Screenshots**
+~If applicable, add screenshots to help explain your problem.~
+
+**Additional context**
+I may be the only person trying to use systemd-networkd in this way on a router with NixOS.
+
+**Metadata**
+This is from **after** the workaround, but I was on 18.09 before.
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.105, NixOS, 19.09.1172.2d896998dc9 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3`
+ - channels(root): `"nixos-19.09.1172.2d896998dc9"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+Not sure what I'm supposed to do with the `Maintainer information` section above.
+
+cc @flokli, who asked to be highlighted about this.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/73221
