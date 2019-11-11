@@ -1,98 +1,385 @@
 From: "John Ericson" <git@JohnEricson.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] mcfgthreads: Init from git
-Date: Mon, 11 Nov 2019 05:36:26 +0000
-Message-ID: <73195.patch.06c5e811e6e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] mingw-w64 libc: Multiple outputs and parallel builds
+Date: Mon, 11 Nov 2019 05:36:27 +0000
+Message-ID: <73195.patch.999ef20129cf@nixpkgs.nixlore.dev>
 In-Reply-To: <73195@nixpkgs.nixlore.dev>
 References: <73195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73195/commits/06c5e811e6e0244a8e5a9645fd8347c719aab228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73195/commits/999ef20129cf0c4809a3d654f2378192f6b32ef1
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also deduplicate more of the GCC derivations.
 ---
- pkgs/os-specific/windows/default.nix          | 22 +++++++++++++++++--
- .../windows/mcfgthreads/default.nix           | 19 ++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +-
- 3 files changed, 40 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/os-specific/windows/mcfgthreads/default.nix
+ .../development/compilers/gcc/4.8/default.nix | 25 +++++------------
+ .../development/compilers/gcc/4.9/default.nix | 25 +++++------------
+ pkgs/development/compilers/gcc/5/default.nix  | 25 +++++------------
+ pkgs/development/compilers/gcc/6/default.nix  | 25 +++++------------
+ pkgs/development/compilers/gcc/7/default.nix  | 25 +++++------------
+ pkgs/development/compilers/gcc/8/default.nix  | 25 +++++------------
+ pkgs/development/compilers/gcc/9/default.nix  | 25 +++++------------
+ .../compilers/gcc/common/configure-flags.nix  |  2 +-
+ .../gcc/common/extra-target-flags.nix         | 28 +++++++++++++++++++
+ .../compilers/gcc/snapshot/default.nix        | 25 +++++------------
+ .../os-specific/windows/mingw-w64/default.nix |  4 +++
+ 11 files changed, 89 insertions(+), 145 deletions(-)
+ create mode 100644 pkgs/development/compilers/gcc/common/extra-target-flags.nix
 
-diff --git a/pkgs/os-specific/windows/default.nix b/pkgs/os-specific/windows/default.nix
-index 8c2f3ca54981..7f1634d5c0b3 100644
---- a/pkgs/os-specific/windows/default.nix
-+++ b/pkgs/os-specific/windows/default.nix
-@@ -1,4 +1,6 @@
--{ stdenv, newScope, crossLibcStdenv }:
-+{ stdenv, buildPackages
-+, newScope, overrideCC, crossLibcStdenv, libcCross
-+}:
+diff --git a/pkgs/development/compilers/gcc/4.8/default.nix b/pkgs/development/compilers/gcc/4.8/default.nix
+index 324599e49821..e8892e17b711 100644
+--- a/pkgs/development/compilers/gcc/4.8/default.nix
++++ b/pkgs/development/compilers/gcc/4.8/default.nix
+@@ -251,24 +251,13 @@ stdenv.mkDerivation ({
+     ++ optionals javaAwtGtk [ gmp mpfr ]
+   ));
  
- stdenv.lib.makeScope newScope (self: with self; {
+-  EXTRA_TARGET_FLAGS = optionals
+-    (targetPlatform != hostPlatform && libcCross != null)
+-    ([
+-      "-idirafter ${getDev libcCross}${libcCross.incdir or "/include"}"
+-    ] ++ optionals (! crossStageStatic) [
+-      "-B${libcCross.out}${libcCross.libdir or "/lib"}"
+-    ]);
+-
+-  EXTRA_TARGET_LDFLAGS = optionals
+-    (targetPlatform != hostPlatform && libcCross != null)
+-    ([
+-      "-Wl,-L${libcCross.out}${libcCross.libdir or "/lib"}"
+-    ] ++ (if crossStageStatic then [
+-        "-B${libcCross.out}${libcCross.libdir or "/lib"}"
+-      ] else [
+-        "-Wl,-rpath,${libcCross.out}${libcCross.libdir or "/lib"}"
+-        "-Wl,-rpath-link,${libcCross.out}${libcCross.libdir or "/lib"}"
+-    ]));
++  inherit
++    (import ../common/extra-target-flags.nix {
++      inherit stdenv crossStageStatic libcCross;
++    })
++    EXTRA_TARGET_FLAGS
++    EXTRA_TARGET_LDFLAGS
++    ;
  
-@@ -15,9 +17,25 @@ stdenv.lib.makeScope newScope (self: with self; {
-     stdenv = crossLibcStdenv;
+   passthru = {
+     inherit langC langCC langObjC langObjCpp langFortran langGo version;
+diff --git a/pkgs/development/compilers/gcc/4.9/default.nix b/pkgs/development/compilers/gcc/4.9/default.nix
+index 9d4d8a9b6ac2..4f6d32b33174 100644
+--- a/pkgs/development/compilers/gcc/4.9/default.nix
++++ b/pkgs/development/compilers/gcc/4.9/default.nix
+@@ -257,24 +257,13 @@ stdenv.mkDerivation ({
+     ++ optionals javaAwtGtk [ gmp mpfr ]
+   ));
+ 
+-  EXTRA_TARGET_FLAGS = optionals
+-    (targetPlatform != hostPlatform && libcCross != null)
+-    ([
+-      "-idirafter ${getDev libcCross}${libcCross.incdir or "/include"}"
+-    ] ++ optionals (! crossStageStatic) [
+-      "-B${libcCross.out}${libcCross.libdir or "/lib"}"
+-    ]);
+-
+-  EXTRA_TARGET_LDFLAGS = optionals
+-    (targetPlatform != hostPlatform && libcCross != null)
+-    ([
+-      "-Wl,-L${libcCross.out}${libcCross.libdir or "/lib"}"
+-    ] ++ (if crossStageStatic then [
+-        "-B${libcCross.out}${libcCross.libdir or "/lib"}"
+-      ] else [
+-        "-Wl,-rpath,${libcCross.out}${libcCross.libdir or "/lib"}"
+-        "-Wl,-rpath-link,${libcCross.out}${libcCross.libdir or "/lib"}"
+-    ]));
++  inherit
++    (import ../common/extra-target-flags.nix {
++      inherit stdenv crossStageStatic libcCross;
++    })
++    EXTRA_TARGET_FLAGS
++    EXTRA_TARGET_LDFLAGS
++    ;
+ 
+   passthru = {
+     inherit langC langCC langObjC langObjCpp langFortran langGo version;
+diff --git a/pkgs/development/compilers/gcc/5/default.nix b/pkgs/development/compilers/gcc/5/default.nix
+index d809c6c4e364..3c8cdde81036 100644
+--- a/pkgs/development/compilers/gcc/5/default.nix
++++ b/pkgs/development/compilers/gcc/5/default.nix
+@@ -264,24 +264,13 @@ stdenv.mkDerivation ({
+     ++ optionals javaAwtGtk [ gmp mpfr ]
+   ));
+ 
+-  EXTRA_TARGET_FLAGS = optionals
+-    (targetPlatform != hostPlatform && libcCross != null)
+-    ([
+-      "-idirafter ${getDev libcCross}${libcCross.incdir or "/include"}"
+-    ] ++ optionals (! crossStageStatic) [
+-      "-B${libcCross.out}${libcCross.libdir or "/lib"}"
+-    ]);
+-
+-  EXTRA_TARGET_LDFLAGS = optionals
+-    (targetPlatform != hostPlatform && libcCross != null)
+-    ([
+-      "-Wl,-L${libcCross.out}${libcCross.libdir or "/lib"}"
+-    ] ++ (if crossStageStatic then [
+-        "-B${libcCross.out}${libcCross.libdir or "/lib"}"
+-      ] else [
+-        "-Wl,-rpath,${libcCross.out}${libcCross.libdir or "/lib"}"
+-        "-Wl,-rpath-link,${libcCross.out}${libcCross.libdir or "/lib"}"
+-    ]));
++  inherit
++    (import ../common/extra-target-flags.nix {
++      inherit stdenv crossStageStatic libcCross;
++    })
++    EXTRA_TARGET_FLAGS
++    EXTRA_TARGET_LDFLAGS
++    ;
+ 
+   passthru = {
+     inherit langC langCC langObjC langObjCpp langFortran langGo version;
+diff --git a/pkgs/development/compilers/gcc/6/default.nix b/pkgs/development/compilers/gcc/6/default.nix
+index 1eec43cb320a..82cec33756d8 100644
+--- a/pkgs/development/compilers/gcc/6/default.nix
++++ b/pkgs/development/compilers/gcc/6/default.nix
+@@ -266,24 +266,13 @@ stdenv.mkDerivation ({
+     ++ optionals javaAwtGtk [ gmp mpfr ]
+   ));
+ 
+-  EXTRA_TARGET_FLAGS = optionals
+-    (targetPlatform != hostPlatform && libcCross != null)
+-    ([
+-      "-idirafter ${getDev libcCross}${libcCross.incdir or "/include"}"
+-    ] ++ optionals (! crossStageStatic) [
+-      "-B${libcCross.out}${libcCross.libdir or "/lib"}"
+-    ]);
+-
+-  EXTRA_TARGET_LDFLAGS = optionals
+-    (targetPlatform != hostPlatform && libcCross != null)
+-    ([
+-      "-Wl,-L${libcCross.out}${libcCross.libdir or "/lib"}"
+-    ] ++ (if crossStageStatic then [
+-        "-B${libcCross.out}${libcCross.libdir or "/lib"}"
+-      ] else [
+-        "-Wl,-rpath,${libcCross.out}${libcCross.libdir or "/lib"}"
+-        "-Wl,-rpath-link,${libcCross.out}${libcCross.libdir or "/lib"}"
+-    ]));
++  inherit
++    (import ../common/extra-target-flags.nix {
++      inherit stdenv crossStageStatic libcCross;
++    })
++    EXTRA_TARGET_FLAGS
++    EXTRA_TARGET_LDFLAGS
++    ;
+ 
+   passthru = {
+     inherit langC langCC langObjC langObjCpp langFortran langGo version;
+diff --git a/pkgs/development/compilers/gcc/7/default.nix b/pkgs/development/compilers/gcc/7/default.nix
+index 7a4b0ed32228..c500bb477a25 100644
+--- a/pkgs/development/compilers/gcc/7/default.nix
++++ b/pkgs/development/compilers/gcc/7/default.nix
+@@ -230,24 +230,13 @@ stdenv.mkDerivation ({
+ 
+   LIBRARY_PATH = optionals (targetPlatform == hostPlatform) (makeLibraryPath (optional (zlib != null) zlib));
+ 
+-  EXTRA_TARGET_FLAGS = optionals
+-    (targetPlatform != hostPlatform && libcCross != null)
+-    ([
+-      "-idirafter ${getDev libcCross}${libcCross.incdir or "/include"}"
+-    ] ++ optionals (! crossStageStatic) [
+-      "-B${libcCross.out}${libcCross.libdir or "/lib"}"
+-    ]);
+-
+-  EXTRA_TARGET_LDFLAGS = optionals
+-    (targetPlatform != hostPlatform && libcCross != null)
+-    ([
+-      "-Wl,-L${libcCross.out}${libcCross.libdir or "/lib"}"
+-    ] ++ (if crossStageStatic then [
+-        "-B${libcCross.out}${libcCross.libdir or "/lib"}"
+-      ] else [
+-        "-Wl,-rpath,${libcCross.out}${libcCross.libdir or "/lib"}"
+-        "-Wl,-rpath-link,${libcCross.out}${libcCross.libdir or "/lib"}"
+-    ]));
++  inherit
++    (import ../common/extra-target-flags.nix {
++      inherit stdenv crossStageStatic libcCross;
++    })
++    EXTRA_TARGET_FLAGS
++    EXTRA_TARGET_LDFLAGS
++    ;
+ 
+   passthru = {
+     inherit langC langCC langObjC langObjCpp langFortran langGo version;
+diff --git a/pkgs/development/compilers/gcc/8/default.nix b/pkgs/development/compilers/gcc/8/default.nix
+index c0df37bd5f8f..6ce10a784273 100644
+--- a/pkgs/development/compilers/gcc/8/default.nix
++++ b/pkgs/development/compilers/gcc/8/default.nix
+@@ -212,24 +212,13 @@ stdenv.mkDerivation ({
+ 
+   LIBRARY_PATH = optionals (targetPlatform == hostPlatform) (makeLibraryPath (optional (zlib != null) zlib));
+ 
+-  EXTRA_TARGET_FLAGS = optionals
+-    (targetPlatform != hostPlatform && libcCross != null)
+-    ([
+-      "-idirafter ${getDev libcCross}${libcCross.incdir or "/include"}"
+-    ] ++ optionals (! crossStageStatic) [
+-      "-B${libcCross.out}${libcCross.libdir or "/lib"}"
+-    ]);
+-
+-  EXTRA_TARGET_LDFLAGS = optionals
+-    (targetPlatform != hostPlatform && libcCross != null)
+-    ([
+-      "-Wl,-L${libcCross.out}${libcCross.libdir or "/lib"}"
+-    ] ++ (if crossStageStatic then [
+-        "-B${libcCross.out}${libcCross.libdir or "/lib"}"
+-      ] else [
+-        "-Wl,-rpath,${libcCross.out}${libcCross.libdir or "/lib"}"
+-        "-Wl,-rpath-link,${libcCross.out}${libcCross.libdir or "/lib"}"
+-    ]));
++  inherit
++    (import ../common/extra-target-flags.nix {
++      inherit stdenv crossStageStatic libcCross;
++    })
++    EXTRA_TARGET_FLAGS
++    EXTRA_TARGET_LDFLAGS
++    ;
+ 
+   passthru = {
+     inherit langC langCC langObjC langObjCpp langFortran langGo version;
+diff --git a/pkgs/development/compilers/gcc/9/default.nix b/pkgs/development/compilers/gcc/9/default.nix
+index 23a5eeafb8b8..0e78cffdef2c 100644
+--- a/pkgs/development/compilers/gcc/9/default.nix
++++ b/pkgs/development/compilers/gcc/9/default.nix
+@@ -211,24 +211,13 @@ stdenv.mkDerivation ({
+ 
+   LIBRARY_PATH = optionals (targetPlatform == hostPlatform) (makeLibraryPath (optional (zlib != null) zlib));
+ 
+-  EXTRA_TARGET_FLAGS = optionals
+-    (targetPlatform != hostPlatform && libcCross != null)
+-    ([
+-      "-idirafter ${getDev libcCross}${libcCross.incdir or "/include"}"
+-    ] ++ optionals (! crossStageStatic) [
+-      "-B${libcCross.out}${libcCross.libdir or "/lib"}"
+-    ]);
+-
+-  EXTRA_TARGET_LDFLAGS = optionals
+-    (targetPlatform != hostPlatform && libcCross != null)
+-    ([
+-      "-Wl,-L${libcCross.out}${libcCross.libdir or "/lib"}"
+-    ] ++ (if crossStageStatic then [
+-        "-B${libcCross.out}${libcCross.libdir or "/lib"}"
+-      ] else [
+-        "-Wl,-rpath,${libcCross.out}${libcCross.libdir or "/lib"}"
+-        "-Wl,-rpath-link,${libcCross.out}${libcCross.libdir or "/lib"}"
+-    ]));
++  inherit
++    (import ../common/extra-target-flags.nix {
++      inherit stdenv crossStageStatic libcCross;
++    })
++    EXTRA_TARGET_FLAGS
++    EXTRA_TARGET_LDFLAGS
++    ;
+ 
+   passthru = {
+     inherit langC langCC langObjC langObjCpp langFortran langGo version;
+diff --git a/pkgs/development/compilers/gcc/common/configure-flags.nix b/pkgs/development/compilers/gcc/common/configure-flags.nix
+index 0707e0871787..a0c9941e3c66 100644
+--- a/pkgs/development/compilers/gcc/common/configure-flags.nix
++++ b/pkgs/development/compilers/gcc/common/configure-flags.nix
+@@ -49,7 +49,7 @@ let
+       "--disable-decimal-float" # requires libc
+       "--disable-libmpx" # requires libc
+     ] ++ lib.optionals crossMingw [
+-      "--with-headers=${libcCross}/include"
++      "--with-headers=${lib.getDev libcCross}/include"
+       "--with-gcc"
+       "--with-gnu-as"
+       "--with-gnu-ld"
+diff --git a/pkgs/development/compilers/gcc/common/extra-target-flags.nix b/pkgs/development/compilers/gcc/common/extra-target-flags.nix
+new file mode 100644
+index 000000000000..1c2fad8fbc51
+--- /dev/null
++++ b/pkgs/development/compilers/gcc/common/extra-target-flags.nix
+@@ -0,0 +1,28 @@
++{ stdenv, crossStageStatic, libcCross }:
++
++let
++  inherit (stdenv) lib hostPlatform targetPlatform;
++in
++
++{
++  EXTRA_TARGET_FLAGS = let
++      mkFlags = dep: lib.optionals (targetPlatform != hostPlatform && dep != null) ([
++        "-idirafter ${lib.getDev dep}${dep.incdir or "/include"}"
++      ] ++ stdenv.lib.optionals (! crossStageStatic) [
++        "-B${lib.getLib dep}${dep.libdir or "/lib"}"
++      ]);
++    in mkFlags libcCross
++    ;
++
++  EXTRA_TARGET_LDFLAGS = let
++      mkFlags = dep: lib.optionals (targetPlatform != hostPlatform && dep != null) ([
++        "-Wl,-L${lib.getLib dep}${dep.libdir or "/lib"}"
++      ] ++ (if crossStageStatic then [
++          "-B${lib.getLib dep}${dep.libdir or "/lib"}"
++        ] else [
++          "-Wl,-rpath,${lib.getLib dep}${dep.libdir or "/lib"}"
++          "-Wl,-rpath-link,${lib.getLib dep}${dep.libdir or "/lib"}"
++      ]));
++    in mkFlags libcCross
++    ;
++}
+diff --git a/pkgs/development/compilers/gcc/snapshot/default.nix b/pkgs/development/compilers/gcc/snapshot/default.nix
+index d073edfb09c8..f431df03549b 100644
+--- a/pkgs/development/compilers/gcc/snapshot/default.nix
++++ b/pkgs/development/compilers/gcc/snapshot/default.nix
+@@ -184,24 +184,13 @@ stdenv.mkDerivation ({
+ 
+   LIBRARY_PATH = optionals (targetPlatform == hostPlatform) (makeLibraryPath (optional (zlib != null) zlib));
+ 
+-  EXTRA_TARGET_FLAGS = optionals
+-    (targetPlatform != hostPlatform && libcCross != null)
+-    ([
+-      "-idirafter ${getDev libcCross}${libcCross.incdir or "/include"}"
+-    ] ++ optionals (! crossStageStatic) [
+-      "-B${libcCross.out}${libcCross.libdir or "/lib"}"
+-    ]);
+-
+-  EXTRA_TARGET_LDFLAGS = optionals
+-    (targetPlatform != hostPlatform && libcCross != null)
+-    ([
+-      "-Wl,-L${libcCross.out}${libcCross.libdir or "/lib"}"
+-    ] ++ (if crossStageStatic then [
+-        "-B${libcCross.out}${libcCross.libdir or "/lib"}"
+-      ] else [
+-        "-Wl,-rpath,${libcCross.out}${libcCross.libdir or "/lib"}"
+-        "-Wl,-rpath-link,${libcCross.out}${libcCross.libdir or "/lib"}"
+-    ]));
++  inherit
++    (import ../common/extra-target-flags.nix {
++      inherit stdenv crossStageStatic libcCross;
++    })
++    EXTRA_TARGET_FLAGS
++    EXTRA_TARGET_LDFLAGS
++    ;
+ 
+   passthru = {
+     inherit langC langCC langObjC langObjCpp langFortran langGo version;
+diff --git a/pkgs/os-specific/windows/mingw-w64/default.nix b/pkgs/os-specific/windows/mingw-w64/default.nix
+index 022aaffe5961..7efc2e213133 100644
+--- a/pkgs/os-specific/windows/mingw-w64/default.nix
++++ b/pkgs/os-specific/windows/mingw-w64/default.nix
+@@ -11,11 +11,15 @@ in stdenv.mkDerivation {
+     sha256 = "00zq3z1hbzd5yzmskskjg79xrzwsqx7ihyprfaxy4hb897vf29sm";
    };
  
-+  crossThreadsStdenv = overrideCC crossLibcStdenv
-+    (if stdenv.hostPlatform.useLLVM or false
-+     then buildPackages.llvmPackages_8.lldClangNoLibcxx
-+     else buildPackages.gccCrossStageStatic.override (old: {
-+       bintools = old.bintools.override {
-+         libc = libcCross;
-+       };
-+       libc = libcCross;
-+     }));
++  outputs = [ "out" "dev" ];
 +
-   mingw_w64_headers = callPackage ./mingw-w64/headers.nix { };
+   configureFlags = [
+     "--enable-idl"
+     "--enable-secure-api"
+   ];
  
--  mingw_w64_pthreads = callPackage ./mingw-w64/pthreads.nix { };
-+  mingw_w64_pthreads = callPackage ./mingw-w64/pthreads.nix {
-+    stdenv = crossThreadsStdenv;
-+  };
++  enableParallelBuilding = true;
 +
-+  mcfgthreads = callPackage ./mcfgthreads {
-+    stdenv = crossThreadsStdenv;
-+  };
- 
-   pthreads = callPackage ./pthread-w32 { };
- 
-diff --git a/pkgs/os-specific/windows/mcfgthreads/default.nix b/pkgs/os-specific/windows/mcfgthreads/default.nix
-new file mode 100644
-index 000000000000..468e92a1e9d8
---- /dev/null
-+++ b/pkgs/os-specific/windows/mcfgthreads/default.nix
-@@ -0,0 +1,19 @@
-+{ stdenv, fetchFromGitHub, autoreconfHook }:
-+
-+stdenv.mkDerivation {
-+  pname = "mcfgthreads";
-+  version = "git";
-+  src = fetchFromGitHub {
-+    owner = "lhmouse";
-+    repo = "mcfgthread";
-+    rev = "9570e5ca7b98002d707c502c919d951bf256b9c6";
-+    sha256 = "10y2x3x601a7c1hkd6zlr3xpfsnlr05xl28v23clf619756a5755";
-+  };
-+  # Don't want prebuilt binaries sneaking in.
-+  postUnpack = ''
-+    rm -r "$sourceRoot/debug" "$sourceRoot/release"
-+  '';
-+  nativeBuildInputs = [
-+    autoreconfHook
-+  ];
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5a1b9cfab696..4ca16cc81e60 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7577,7 +7577,7 @@ in
-     ../development/compilers/gcc/libstdc++-hook.sh;
- 
-   crossLibcStdenv = overrideCC stdenv
--    (if stdenv.targetPlatform.useLLVM or false
-+    (if stdenv.hostPlatform.useLLVM or false
-      then buildPackages.llvmPackages_8.lldClangNoLibc
-      else buildPackages.gccCrossStageStatic);
- 
+   buildInputs = [ windows.mingw_w64_headers ];
+   dontStrip = true;
+   hardeningDisable = [ "stackprotector" "fortify" ];
