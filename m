@@ -1,13 +1,13 @@
-From: "tbenst" <tbenst@users.noreply.github.com>
+From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.imgaug: 0.3.0-patch
-Date: Wed, 06 Nov 2019 23:41:40 +0000
-Message-ID: <67494.rc343386084@nixpkgs.nixlore.dev>
-In-Reply-To: <67494.patch.a9336e4c28c2@nixpkgs.nixlore.dev>
-References: <67494@nixpkgs.nixlore.dev> <67494.patch.a9336e4c28c2@nixpkgs.nixlore.dev>
+Date: Mon, 11 Nov 2019 05:18:55 +0000
+Message-ID: <67494.rc344560866@nixpkgs.nixlore.dev>
+In-Reply-To: <67494.rc343386084@nixpkgs.nixlore.dev>
+References: <67494@nixpkgs.nixlore.dev> <67494.rc343386084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67494#discussion_r343386084
-X-GitHub-Login: tbenst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67494#discussion_r344560866
+X-GitHub-Login: Rakesh4G
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,7 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace requirements.txt \
 > +      --replace "opencv-python" ""
 
-I think should be `opencv-python-headless`
+> I think should be `opencv-python-headless`
+
+Hi @tbenst, currently i am using imgaug version `0.2.9` which uses ` opencv-python `.
+ `opencv-python-headless` is used in imgaug `0.3.0` onwards.
