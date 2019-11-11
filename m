@@ -1,24 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpxsee: 7.16 -> 7.17
-Date: Mon, 11 Nov 2019 09:17:12 +0000
-Message-ID: <73197.c552358232@nixpkgs.nixlore.dev>
-In-Reply-To: <73197@nixpkgs.nixlore.dev>
-References: <73197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] circus: fix incompatible dependency of python-circus
+Date: Mon, 11 Nov 2019 09:17:37 +0000
+Message-ID: <73199.c552358387@nixpkgs.nixlore.dev>
+In-Reply-To: <73199@nixpkgs.nixlore.dev>
+References: <73199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73197#issuecomment-552358232
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73199#issuecomment-552358387
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@womfoo, @jonringer I would like to enable build on darwin, but there is one install error at the end:
-```sh
-$ nix-build -A gpxsee
-...
-installing
-install flags: SHELL=/nix/store/5ys0r8acw7kx5daia5nshycrw0wwnn1g-bash-4.4-p23/bin/bash install
-xcrun: error: missing DEVELOPER_DIR path:
-...
-```
-Just in case, any ideas on how to resolve it? I've tried different suggestions about DEVELOPER_DIR with no luck so far.
+In the Python packages set only one version of a package at the time is allowed.
