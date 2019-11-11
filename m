@@ -1,27 +1,24 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio: update all versions
-Date: Mon, 11 Nov 2019 18:40:36 +0000
-Message-ID: <73165.rc344852230@nixpkgs.nixlore.dev>
-In-Reply-To: <73165.patch.6fad697f96ab@nixpkgs.nixlore.dev>
-References: <73165@nixpkgs.nixlore.dev> <73165.patch.6fad697f96ab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/installer: port to python
+Date: Mon, 11 Nov 2019 18:40:57 +0000
+Message-ID: <73237.rc344852377@nixpkgs.nixlore.dev>
+In-Reply-To: <73237.rc344843799@nixpkgs.nixlore.dev>
+References: <73237@nixpkgs.nixlore.dev> <73237.rc344843799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73165#discussion_r344852230
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73237#discussion_r344852377
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/factorio/default.nix b/pkgs/games/factorio/default.nix
-> @@ -175,10 +175,11 @@ let
-> [...]
->      demo = base // {
->  
-> -      buildInputs = [ makeWrapper ];
-> +      buildInputs = [ makeWrapper libpulseaudio ];
->  
->        libPath = stdenv.lib.makeLibraryPath [
->          alsaLib
-> +        libpulseaudio
+> diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
+> @@ -68,160 +67,167 @@ let
+>                    , testCloneConfig
+>                    }:
+>      let
+> +
+> +      # FIXME taken from tests/boot.nix - should probably be moved to a common location
+> +      pythonDict = params: "\n    {\n        ${concatStringsSep ",\n        " (mapAttrsToList (name: param: "\"${name}\": \"${param}\"") params)},\n    }\n";
 
-This addition probably means 17.x won't also need alsaLib. Can you check that, and if it's true, add a TODO to remove it when stable is updated?
+suppose we could also pass `indent=4` (ah no, that's only for writing)
