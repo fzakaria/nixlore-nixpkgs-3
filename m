@@ -1,13 +1,13 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tests/installer: port to python
-Date: Mon, 11 Nov 2019 18:36:27 +0000
-Message-ID: <73237.rc344850656@nixpkgs.nixlore.dev>
-In-Reply-To: <73237.rc344843799@nixpkgs.nixlore.dev>
-References: <73237@nixpkgs.nixlore.dev> <73237.rc344843799@nixpkgs.nixlore.dev>
+Date: Mon, 11 Nov 2019 18:37:10 +0000
+Message-ID: <73237.rc344850935@nixpkgs.nixlore.dev>
+In-Reply-To: <73237.rc344837113@nixpkgs.nixlore.dev>
+References: <73237@nixpkgs.nixlore.dev> <73237.rc344837113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73237#discussion_r344850656
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73237#discussion_r344850935
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +      # FIXME taken from tests/boot.nix - should probably be moved to a common location
 > +      pythonDict = params: "\n    {\n        ${concatStringsSep ",\n        " (mapAttrsToList (name: param: "\"${name}\": \"${param}\"") params)},\n    }\n";
 
-yes
+(Being handled in another comments chain.)
