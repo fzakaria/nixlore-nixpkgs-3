@@ -1,19 +1,15 @@
-From: "tekeri" <tekeri@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] circus: fix incompatible dependency of python-circus
-Date: Mon, 11 Nov 2019 10:23:43 +0000
-Message-ID: <73199.rc344644437@nixpkgs.nixlore.dev>
-In-Reply-To: <73199.rc344642931@nixpkgs.nixlore.dev>
-References: <73199@nixpkgs.nixlore.dev> <73199.rc344642931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fselect: init at 0.6.7
+Date: Mon, 11 Nov 2019 10:25:17 +0000
+Message-ID: <73206.merged.1573467917@nixpkgs.nixlore.dev>
+In-Reply-To: <73206@nixpkgs.nixlore.dev>
+References: <73206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73199#discussion_r344644437
-X-GitHub-Login: tekeri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73206
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/circus/default.nix b/pkgs/tools/networking/circus/default.nix
-> @@ -1,7 +1,7 @@
-> -{ stdenv, buildPythonPackage, fetchPypi
-
-~you mean add `python3Packages` to args and use referrence to `python3Packages.buildPythonPackage`?~
+Merged into master as 7b5194aee955fa26fb83719dbca7de2fec4df4d6.
