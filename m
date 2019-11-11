@@ -1,29 +1,36 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/phpfpm: run as non root user for enhanced security
-Date: Mon, 11 Nov 2019 14:32:02 +0000
-Message-ID: <73223.rc344737540@nixpkgs.nixlore.dev>
-In-Reply-To: <73223.patch.67fc82e6cd42@nixpkgs.nixlore.dev>
-References: <73223@nixpkgs.nixlore.dev> <73223.patch.67fc82e6cd42@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eksctl: 0.8.0 -> 0.9.0
+Date: Mon, 11 Nov 2019 14:53:26 +0000
+Message-ID: <73224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73223#discussion_r344737540
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73224
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/phpfpm/default.nix b/nixos/modules/services/web-servers/phpfpm/default.nix
-> @@ -199,21 +198,55 @@ in {
-> [...]
-> +                "pm.start_servers" = 10;
-> +                "pm.min_spare_servers" = 5;
-> +                "pm.max_spare_servers" = 20;
-> +                "pm.max_requests" = 500;
-> +              };
-> +            };
-> +          }
-> +        '';
+###### Motivation for this change
+Update `eksctl` to the latest release.
+- https://github.com/weaveworks/eksctl/releases/tag/0.9.0
+###### Things done
 
-@grahamc Please let me know if these examples sufficiently clarify the `user` and `group` properties for you.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-As mentioned in https://github.com/NixOS/nixpkgs/pull/65706#issuecomment-549077995 specifying a `user` and `group` was always required, and the only difference now is that the user gets a build time failure, as opposed to runtime.
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73224
+base-commit: 556a169f14f4970927b8c18a997dbf323ed9a865
