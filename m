@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: spyder exec python processes which don't inherit the python path
-Date: Mon, 11 Nov 2019 11:02:56 +0000
-Message-ID: <70986.c552397370@nixpkgs.nixlore.dev>
-In-Reply-To: <70986@nixpkgs.nixlore.dev>
-References: <70986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubernetes: 1.15.4 -> 1.16.3
+Date: Mon, 11 Nov 2019 15:25:06 +0000
+Message-ID: <70905.c552489412@nixpkgs.nixlore.dev>
+In-Reply-To: <70905@nixpkgs.nixlore.dev>
+References: <70905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70986#issuecomment-552397370
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70905#issuecomment-552489412
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've backported the fix to 19.09 as well.
+Got the tests to run locally and both (rbac, dns) succeeded. PTAL :)
