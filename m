@@ -1,25 +1,15 @@
-From: "betaboon" <betaboon@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/installer: port to python
-Date: Mon, 11 Nov 2019 19:07:55 +0000
-Message-ID: <73237.rc344863218@nixpkgs.nixlore.dev>
-In-Reply-To: <73237.rc344843799@nixpkgs.nixlore.dev>
-References: <73237@nixpkgs.nixlore.dev> <73237.rc344843799@nixpkgs.nixlore.dev>
+Subject: Re: Show that we have patches in version?
+Date: Mon, 11 Nov 2019 19:08:49 +0000
+Message-ID: <73228.c552573082@nixpkgs.nixlore.dev>
+In-Reply-To: <73228@nixpkgs.nixlore.dev>
+References: <73228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73237#discussion_r344863218
-X-GitHub-Login: betaboon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73228#issuecomment-552573082
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-> @@ -68,160 +67,167 @@ let
->                    , testCloneConfig
->                    }:
->      let
-> +
-> +      # FIXME taken from tests/boot.nix - should probably be moved to a common location
-> +      pythonDict = params: "\n    {\n        ${concatStringsSep ",\n        " (mapAttrsToList (name: param: "\"${name}\": \"${param}\"") params)},\n    }\n";
-
-yeah just stumbled on that too.
-gonna pick this up tomorrow
+nix-env has the flag `--leq` for such cases.
