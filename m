@@ -1,12 +1,12 @@
 From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tests/installer: port to python
-Date: Mon, 11 Nov 2019 18:02:48 +0000
-Message-ID: <73237.rc344837342@nixpkgs.nixlore.dev>
+Date: Mon, 11 Nov 2019 18:03:33 +0000
+Message-ID: <73237.rc344837651@nixpkgs.nixlore.dev>
 In-Reply-To: <73237.patch.d07ba9b7be87@nixpkgs.nixlore.dev>
 References: <73237@nixpkgs.nixlore.dev> <73237.patch.d07ba9b7be87@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73237#discussion_r344837342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73237#discussion_r344837651
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
 > @@ -68,160 +67,167 @@ let
 > [...]
-> -      # FIXME don't duplicate the -enable-kvm etc. flags here yet again!
-> -      qemuFlags =
-> -        (if system == "x86_64-linux" then "-m 768 " else "-m 512 ") +
-> -        (optionalString (system == "x86_64-linux") "-cpu kvm64 ") +
 > -        (optionalString (system == "aarch64-linux") "-enable-kvm -machine virt,gic-version=host -cpu host ");
 > +      makeMachineConfig = name: pythonDict ({
 > +        inherit name;
 > +        # FIXME don't duplicate the -enable-kvm etc. flags here yet again!
+> +        qemuFlags =
+> +          (if system == "x86_64-linux" then "-m 768 " else "-m 512 ") +
+> +          (optionalString (system == "x86_64-linux") "-cpu kvm64 ") +
+> +          (optionalString (system == "aarch64-linux") "-enable-kvm -machine virt,gic-version=host -cpu host ");
 
-Do you know what that comment was all about? Couldn't figure it out yesterday, though I did not dive into git blame and the history.
+Especially since we have `-enable-kvm` here!
