@@ -1,29 +1,24 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.geopy: 1.20 -> unstable-2019-11-10
-Date: Mon, 11 Nov 2019 18:01:53 +0000
-Message-ID: <73158.rc344836972@nixpkgs.nixlore.dev>
-In-Reply-To: <73158.patch.6d12f065e912@nixpkgs.nixlore.dev>
-References: <73158@nixpkgs.nixlore.dev> <73158.patch.6d12f065e912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/installer: port to python
+Date: Mon, 11 Nov 2019 18:02:13 +0000
+Message-ID: <73237.rc344837113@nixpkgs.nixlore.dev>
+In-Reply-To: <73237.patch.d07ba9b7be87@nixpkgs.nixlore.dev>
+References: <73237@nixpkgs.nixlore.dev> <73237.patch.d07ba9b7be87@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73158#discussion_r344836972
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73237#discussion_r344837113
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/geopy/default.nix b/pkgs/development/python-modules/geopy/default.nix
-> @@ -1,31 +1,33 @@
-> [...]
->  }:
->  
->  buildPythonPackage rec {
-> -  pname = "geopy";
-> -  version = "1.20.0";
-> -  disabled = !isPy27;
-> +    pname = "geopy";
-> +    version = "2.0-unstable-2019-11-10";
+> diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
+> @@ -68,160 +67,167 @@ let
+>                    , testCloneConfig
+>                    }:
+>      let
+> +
+> +      # FIXME taken from tests/boot.nix - should probably be moved to a common location
+> +      pythonDict = params: "\n    {\n        ${concatStringsSep ",\n        " (mapAttrsToList (name: param: "\"${name}\": \"${param}\"") params)},\n    }\n";
 
-```suggestion
-    version = "2019-11-10";
-```
+❌ Just noting here that we need a proper answer to the FIXME before merging this :).
