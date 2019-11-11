@@ -1,24 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tests/installer: port to python
-Date: Mon, 11 Nov 2019 19:10:18 +0000
-Message-ID: <73237.rc344864232@nixpkgs.nixlore.dev>
-In-Reply-To: <73237.rc344843799@nixpkgs.nixlore.dev>
-References: <73237@nixpkgs.nixlore.dev> <73237.rc344843799@nixpkgs.nixlore.dev>
+Date: Mon, 11 Nov 2019 19:13:10 +0000
+Message-ID: <73237.rc344865437@nixpkgs.nixlore.dev>
+In-Reply-To: <73237.rc344837342@nixpkgs.nixlore.dev>
+References: <73237@nixpkgs.nixlore.dev> <73237.rc344837342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73237#discussion_r344864232
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73237#discussion_r344865437
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
 > @@ -68,160 +67,167 @@ let
->                    , testCloneConfig
->                    }:
->      let
-> +
-> +      # FIXME taken from tests/boot.nix - should probably be moved to a common location
-> +      pythonDict = params: "\n    {\n        ${concatStringsSep ",\n        " (mapAttrsToList (name: param: "\"${name}\": \"${param}\"") params)},\n    }\n";
+> [...]
+> -      # FIXME don't duplicate the -enable-kvm etc. flags here yet again!
+> -      qemuFlags =
+> -        (if system == "x86_64-linux" then "-m 768 " else "-m 512 ") +
+> -        (optionalString (system == "x86_64-linux") "-cpu kvm64 ") +
+> -        (optionalString (system == "aarch64-linux") "-enable-kvm -machine virt,gic-version=host -cpu host ");
+> +      makeMachineConfig = name: pythonDict ({
+> +        inherit name;
+> +        # FIXME don't duplicate the -enable-kvm etc. flags here yet again!
 
-let's see what happens with https://github.com/NixOS/nixpkgs/pull/73241
+(btw, the change can go through without this being resolved, just wanted to point it out as it's being ported as-is.)
