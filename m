@@ -1,27 +1,17 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/installer: port to python
-Date: Mon, 11 Nov 2019 19:13:10 +0000
-Message-ID: <73237.rc344865437@nixpkgs.nixlore.dev>
-In-Reply-To: <73237.rc344837342@nixpkgs.nixlore.dev>
-References: <73237@nixpkgs.nixlore.dev> <73237.rc344837342@nixpkgs.nixlore.dev>
+Subject: Re: Show that we have patches in version?
+Date: Mon, 11 Nov 2019 19:16:54 +0000
+Message-ID: <73228.c552576137@nixpkgs.nixlore.dev>
+In-Reply-To: <73228@nixpkgs.nixlore.dev>
+References: <73228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73237#discussion_r344865437
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73228#issuecomment-552576137
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-> @@ -68,160 +67,167 @@ let
-> [...]
-> -      # FIXME don't duplicate the -enable-kvm etc. flags here yet again!
-> -      qemuFlags =
-> -        (if system == "x86_64-linux" then "-m 768 " else "-m 512 ") +
-> -        (optionalString (system == "x86_64-linux") "-cpu kvm64 ") +
-> -        (optionalString (system == "aarch64-linux") "-enable-kvm -machine virt,gic-version=host -cpu host ");
-> +      makeMachineConfig = name: pythonDict ({
-> +        inherit name;
-> +        # FIXME don't duplicate the -enable-kvm etc. flags here yet again!
+Unless you want to differentiate from the case when some dependencies get updated without changing the package itself, but I can't think of a reason to do that.  Note that adding patches isn't the only change that can happen in the expression, and even if package hasn't changed at all, some dependency (library) might have fixed security issues and thus you do want to "upgrade" that closure.  So far I can't really see any motivation to reflect any of this in package version or a similar field.
 
-(btw, the change can go through without this being resolved, just wanted to point it out as it's being ported as-is.)
+BTW, I prefer to use `--always` instead of `--leq`.  If "community" decided that downgrade is the best way, I don't see why override that decision _by default_.
