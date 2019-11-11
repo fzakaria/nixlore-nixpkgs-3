@@ -1,21 +1,38 @@
-From: "MarcFontaine" <MarcFontaine@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix ghc-paths-nix-ghcjs.patch
-Date: Mon, 11 Nov 2019 11:01:32 +0000
-Message-ID: <73170.c552396813@nixpkgs.nixlore.dev>
-In-Reply-To: <73170@nixpkgs.nixlore.dev>
-References: <73170@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.awkward1: init at 0.1.28
+Date: Mon, 11 Nov 2019 11:04:58 +0000
+Message-ID: <73212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73170#issuecomment-552396813
-X-GitHub-Login: MarcFontaine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73212
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cdepillabout thanks for looking at the PR.
-Yes, `nix-build -A haskell.packages.ghcjs.ghc-paths` was exactly my test for this patch.
-(should have added it to the description..)
+###### Motivation for this change
 
-I'm not very familiar the `ghcjs` either. I was trying to build a small `ghcjs` demo app which broke at the `ghc-paths` library and with this PR I got the build running past that point and build another thirty or so packages (before failing at something else, where I gave up).
-This is the relevant PR that broke the patch and which this PR is based on:
-https://github.com/simonmar/ghc-paths/commit/6497ecc2943c01b159a710eda12069015de7b1df
+Implement package awkward 1.0 development branch
+https://github.com/scikit-hep/awkward-1.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @costrouc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73212
+base-commit: 8795a23a86bce3e76f0a1889d182667ee53ac7c2
