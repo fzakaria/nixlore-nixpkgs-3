@@ -1,21 +1,25 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-deb: init at 1.21.1
-Date: Mon, 11 Nov 2019 18:14:46 +0000
-Message-ID: <73230.rc344841917@nixpkgs.nixlore.dev>
-In-Reply-To: <73230.patch.c154d4df142e@nixpkgs.nixlore.dev>
-References: <73230@nixpkgs.nixlore.dev> <73230.patch.c154d4df142e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/installer: port to python
+Date: Mon, 11 Nov 2019 18:19:12 +0000
+Message-ID: <73237.rc344843563@nixpkgs.nixlore.dev>
+In-Reply-To: <73237.patch.d07ba9b7be87@nixpkgs.nixlore.dev>
+References: <73237@nixpkgs.nixlore.dev> <73237.patch.d07ba9b7be87@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73230#discussion_r344841917
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73237#discussion_r344843563
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/cargo-deb/default.nix b/pkgs/tools/package-management/cargo-deb/default.nix
-> @@ -0,0 +1,25 @@
-> +{ stdenv, fetchurl, runCommand, fetchFromGitHub, rustPlatform, Security }:
+> diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+> @@ -710,6 +710,13 @@ def unblock(self):
+>          """
+>          self.send_monitor_command("set_link virtio-net-pci.1 on")
+>  
+> +    def copy_file_from_host(self, from_path, to_path):
+> +        """Copy a file to the machine.
+> +        """
+> +        with open(from_path, "r") as f:
 
-```suggestion
-{ stdenv, fetchurl, fetchFromGitHub, rustPlatform, Security }:
-```
+should this not be read as bytes?
