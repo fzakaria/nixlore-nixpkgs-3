@@ -1,35 +1,77 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9-Patrick_Bubel?= <code@andre-bubel.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mediathekview: 13.2.1 -> 13.5.0
-Date: Mon, 11 Nov 2019 21:51:00 +0000
-Message-ID: <73255@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mediathekview: 13.2.1 -> 13.5.0
+Date: Mon, 11 Nov 2019 21:51:01 +0000
+Message-ID: <73255.patch.72889fd7983c@nixpkgs.nixlore.dev>
+In-Reply-To: <73255@nixpkgs.nixlore.dev>
+References: <73255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73255/commits/72889fd7983c4770ba35aea89b0d0b34baebbb57
 X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version bump.
-
-It now works with OpenJDK again! :)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73255
-base-commit: 289c4b42392182be2da5d384421a63a7b0b14a99
+ .../video/mediathekview/default.nix           | 22 +++++++++++--------
+ pkgs/top-level/all-packages.nix               |  4 +---
+ 2 files changed, 14 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/video/mediathekview/default.nix b/pkgs/applications/video/mediathekview/default.nix
+index a5de209854b3..586779252b63 100644
+--- a/pkgs/applications/video/mediathekview/default.nix
++++ b/pkgs/applications/video/mediathekview/default.nix
+@@ -1,25 +1,29 @@
+ { stdenv, fetchurl, makeWrapper, jre }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "13.2.1";
++  version = "13.5.0";
+   pname = "mediathekview";
+   src = fetchurl {
+-    url = "https://download.mediathekview.de/stabil/MediathekView-${version}.tar.gz";
+-    sha256 = "11wg6klviig0h7pprfaygamsgqr7drqra2s4yxgfak6665033l2a";
++    url = "https://download.mediathekview.de/stabil/MediathekView-${version}-linux.tar.gz";
++    sha256 = "0n05w2d6sh03rjms7m9b5nj84cl16gkrc9nsn53kvldglmqmmrac";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
+   installPhase = ''
+-    mkdir -p $out/{lib,bin,share/mediathekview}
++    mkdir -p $out/{bin,lib}
+ 
+-    install -m644 MediathekView.jar $out/
+-    install -m644 -t $out/lib lib/*
+-    install -m755 bin/flv.sh $out/share/mediathekview
++    install -m644 MediathekView.jar $out/lib
+ 
+     makeWrapper ${jre}/bin/java $out/bin/mediathek \
+-      --add-flags "-cp '$out/lib/*' -jar $out/MediathekView.jar"
+-    '';
++      --add-flags "-Xmx1G -jar $out/lib/MediathekView.jar"
++
++    makeWrapper ${jre}/bin/java $out/bin/MediathekView \
++      --add-flags "-Xmx1G -jar $out/lib/MediathekView.jar"
++
++    makeWrapper ${jre}/bin/java $out/bin/MediathekView_ipv4 \
++      --add-flags "-Xmx1G -Djava.net.preferIPv4Stack=true -jar $out/lib/MediathekView.jar"
++  '';
+ 
+   meta = with stdenv.lib; {
+     description = "Offers access to the Mediathek of different tv stations (ARD, ZDF, Arte, etc.)";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 17bb758bed8a..b28ce662caaa 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19798,9 +19798,7 @@ in
+ 
+   mediainfo-gui = callPackage ../applications/misc/mediainfo-gui { };
+ 
+-  # mediathekview needs JavaFX, which currently only is available inside OracleJRE
+-  # we might be able to get rid of it, as soon as we have an OpenJRE with OpenJFX included
+-  mediathekview = callPackage ../applications/video/mediathekview { jre = oraclejre; };
++  mediathekview = callPackage ../applications/video/mediathekview { jre = openjdk11; };
+ 
+   meteo = callPackage ../applications/networking/weather/meteo { };
+ 
