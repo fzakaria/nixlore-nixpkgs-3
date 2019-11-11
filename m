@@ -1,54 +1,19 @@
-From: "ardumont" <ardumont@users.noreply.github.com>
+From: "ScarletHg" <ScarletHg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Raspberry Pi 4 support
-Date: Mon, 11 Nov 2019 12:10:16 +0000
-Message-ID: <63720.c552419451@nixpkgs.nixlore.dev>
+Date: Mon, 11 Nov 2019 15:28:59 +0000
+Message-ID: <63720.c552490873@nixpkgs.nixlore.dev>
 In-Reply-To: <63720@nixpkgs.nixlore.dev>
 References: <63720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63720#issuecomment-552419451
-X-GitHub-Login: ardumont
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63720#issuecomment-552490873
+X-GitHub-Login: ScarletHg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @ardumont this seems like your system config's boot section is not properly defined.
+>My main issue being that it always boots as if it was a fresh sd-card install (nixos-rebuild switch after that and back on my feet to my latest generation). I guess it's because the boot files are not updating during the generation switch (I am not sure whether i am at fault or not here).
 
-Yes, it sure does.
+I have run into this issue before with a new image! I resolved this by explicitly mounting the “firmware” partition as `/boot` in my configuration, and re-switching twice (I don't recall why twice but once was not enough for some reason in my specific case).
 
-But that's already what i declare though:
-
-```
-    loader = {
-      # NixOS wants to enable GRUB by default
-      grub.enable = false;
-      raspberryPi = {
-        enable = true;
-        version = 4;
-        # not working yet https://github.com/NixOS/nixpkgs/pull/70796#issuecomment-552238845
-        uboot = false;
-        # possibility to add some config.txt stanza
-        # firmwareConfig = ''
-      };
-      # Enables the generation of /boot/extlinux/extlinux.conf
-      generic-extlinux-compatible.enable = true;
-    };
-
-  # for the next point
-  fileSystems = {
-    "/" = {  # bootable as per other images
-      device = "/dev/disk/by-label/NIXOS_SD";
-      fsType = "ext4";
-    };
-    "/boot/firmware" = {  # for ease of introspection, it should not really be needed... i think?
-      device = "/dev/disk/by-label/FIRMWARE";
-      fsType = "vfat";
-    };
-  };
-
-```
-
-> Also, I think the bootloader assumes the firmware partition is mounted to /boot, while the sd image mounts it to /boot/firmware.
-
-That's the part where i'm a bit fuzzy reading through the different image definitions (and tryouts).
-So thanks for pointing it out. I'll have a look again there ;)
+There might be more that I did but I recall the issue in my case being that due to the faulty mounts, Nix was writing bootloader information to a `/boot` folder on the main partition, while the Pi firmware was reading from the boot/firmware partition. The missed connection there between Nix and the Pi firmware caused the Pi to always boot as fresh no matter how many times I ran the rebuild.
