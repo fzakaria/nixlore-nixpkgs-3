@@ -1,36 +1,47 @@
-From: "tekeri" <tekeri@users.noreply.github.com>
+From: "tekeri" <47343275+tekeri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] circus: fix incompatible dependency of python-circus
-Date: Mon, 11 Nov 2019 07:56:32 +0000
-Message-ID: <73199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] circus: fix incompatible dependency of python-circus
+Date: Mon, 11 Nov 2019 07:56:33 +0000
+Message-ID: <73199.patch.04e581cda208@nixpkgs.nixlore.dev>
+In-Reply-To: <73199@nixpkgs.nixlore.dev>
+References: <73199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73199/commits/04e581cda208dfc0a47cdd0d08fb930e67333181
 X-GitHub-Login: tekeri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix runtime failure
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @FRidh @volth @etu @xeji
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73199
-base-commit: 173bf3473cceef1f56b116f8ad43fb1262d8d4b6
+ pkgs/development/python-modules/circus/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/circus/default.nix b/pkgs/development/python-modules/circus/default.nix
+index a4f96ccaf68e..3f3696486f54 100644
+--- a/pkgs/development/python-modules/circus/default.nix
++++ b/pkgs/development/python-modules/circus/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, buildPythonPackage, fetchPypi
+-, iowait, psutil, pyzmq, tornado, mock }:
++, iowait, psutil, pyzmq, tornado_4, mock }:
+ 
+ buildPythonPackage rec {
+   pname = "circus";
+@@ -13,15 +13,14 @@ buildPythonPackage rec {
+   postPatch = ''
+     # relax version restrictions to fix build
+     substituteInPlace setup.py \
+-      --replace "pyzmq>=13.1.0,<17.0" "pyzmq>13.1.0" \
+-      --replace "tornado>=3.0,<5.0" "tornado>=3.0"
++      --replace "pyzmq>=13.1.0,<17.0" "pyzmq>13.1.0"
+   '';
+ 
+   checkInputs = [ mock ];
+ 
+   doCheck = false; # weird error
+ 
+-  propagatedBuildInputs = [ iowait psutil pyzmq tornado ];
++  propagatedBuildInputs = [ iowait psutil pyzmq tornado_4 ];
+ 
+   meta = with stdenv.lib; {
+     description = "A process and socket manager";
