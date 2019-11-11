@@ -1,19 +1,25 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "betaboon" <betaboon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] licensor: init at 2.0.0
-Date: Mon, 11 Nov 2019 19:39:07 +0000
-Message-ID: <73240.r315113572@nixpkgs.nixlore.dev>
-In-Reply-To: <73240@nixpkgs.nixlore.dev>
-References: <73240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/installer: port to python
+Date: Mon, 11 Nov 2019 19:50:06 +0000
+Message-ID: <73237.rc344880900@nixpkgs.nixlore.dev>
+In-Reply-To: <73237.rc344843563@nixpkgs.nixlore.dev>
+References: <73237@nixpkgs.nixlore.dev> <73237.rc344843563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73240#pullrequestreview-315113572
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73237#discussion_r344880900
+X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+> @@ -710,6 +710,13 @@ def unblock(self):
+>          """
+>          self.send_monitor_command("set_link virtio-net-pci.1 on")
+>  
+> +    def copy_file_from_host(self, from_path, to_path):
+> +        """Copy a file to the machine.
+> +        """
+> +        with open(from_path, "r") as f:
 
-Checked with `nix-review` and ran the executable.
-
-Reviewed-by: Moredread <Moredread@users.noreply.github.com>
+done
