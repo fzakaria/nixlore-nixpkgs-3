@@ -1,30 +1,37 @@
-From: "Oleksii Filonenko" <brightone@protonmail.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] antibody: add filalex77 as a maintainer
-Date: Mon, 11 Nov 2019 11:53:57 +0000
-Message-ID: <73216.patch.dfb9a1e16495@nixpkgs.nixlore.dev>
-In-Reply-To: <73216@nixpkgs.nixlore.dev>
-References: <73216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] update contributors documentation for nix-review
+Date: Mon, 11 Nov 2019 12:18:56 +0000
+Message-ID: <73217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73216/commits/dfb9a1e164956edc64b77e52f23e833fc65bbec6
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73217
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/zsh/antibody/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Useful for newcomers who want to do their review after committing and then stumbling across the PR checklist.
 
-diff --git a/pkgs/shells/zsh/antibody/default.nix b/pkgs/shells/zsh/antibody/default.nix
-index 88baa3959feb..e1bfc68dc4de 100644
---- a/pkgs/shells/zsh/antibody/default.nix
-+++ b/pkgs/shells/zsh/antibody/default.nix
-@@ -19,6 +19,6 @@ buildGoModule rec {
-     description = "The fastest shell plugin manager";
-     homepage = https://github.com/getantibody/antibody;
-     license = licenses.mit;
--    maintainers = with maintainers; [ worldofpeace ];
-+    maintainers = with maintainers; [ filalex77 worldofpeace ];
-   };
- }
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73217
+base-commit: 542fb7715bc4117c62a33a57d2c82c087f7cd39d
