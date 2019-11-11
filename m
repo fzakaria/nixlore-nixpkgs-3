@@ -1,26 +1,21 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "MarcFontaine" <MarcFontaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perlPackages.CacheKyotoTycoon: init at 0.16
-Date: Mon, 11 Nov 2019 11:01:17 +0000
-Message-ID: <73204.rc344659144@nixpkgs.nixlore.dev>
-In-Reply-To: <73204.patch.eb523b823cd4@nixpkgs.nixlore.dev>
-References: <73204@nixpkgs.nixlore.dev> <73204.patch.eb523b823cd4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix ghc-paths-nix-ghcjs.patch
+Date: Mon, 11 Nov 2019 11:01:32 +0000
+Message-ID: <73170.c552396813@nixpkgs.nixlore.dev>
+In-Reply-To: <73170@nixpkgs.nixlore.dev>
+References: <73170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73204#discussion_r344659144
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73170#issuecomment-552396813
+X-GitHub-Login: MarcFontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -1175,6 +1175,21 @@ let
->      };
->    };
->  
-> +  CacheKyotoTycoon = buildPerlModule {
-> +    pname = "Cache-KyotoTycoon";
-> +    version = "0.16";
-> +    src = fetchurl {
-> +      url = mirror://cpan/authors/id/T/TO/TOKUHIROM/Cache-KyotoTycoon-0.16.tar.gz;
+@cdepillabout thanks for looking at the PR.
+Yes, `nix-build -A haskell.packages.ghcjs.ghc-paths` was exactly my test for this patch.
+(should have added it to the description..)
 
-Please quote the URL. https://github.com/NixOS/rfcs/pull/45
+I'm not very familiar the `ghcjs` either. I was trying to build a small `ghcjs` demo app which broke at the `ghc-paths` library and with this PR I got the build running past that point and build another thirty or so packages (before failing at something else, where I gave up).
+This is the relevant PR that broke the patch and which this PR is based on:
+https://github.com/simonmar/ghc-paths/commit/6497ecc2943c01b159a710eda12069015de7b1df
