@@ -1,15 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] Merge remote-tracking branch 'upstream/master' into mingw-mcfthreads
-Date: Mon, 11 Nov 2019 05:36:33 +0000
-Message-ID: <73195.patch.16f0fe7fe377@nixpkgs.nixlore.dev>
-In-Reply-To: <73195@nixpkgs.nixlore.dev>
-References: <73195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.ffmpeg-python: init at 0.2.0
+Date: Mon, 11 Nov 2019 05:49:24 +0000
+Message-ID: <73194.rc344565379@nixpkgs.nixlore.dev>
+In-Reply-To: <73194.patch.327b6b51cec3@nixpkgs.nixlore.dev>
+References: <73194@nixpkgs.nixlore.dev> <73194.patch.327b6b51cec3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73195/commits/16f0fe7fe37722ccdc696cf7338cc3e5676346b0
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73194#discussion_r344565379
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 16f0fe7fe37722ccdc696cf7338cc3e5676346b0 is a merge and has no patch of its own.]
+> diff --git a/pkgs/development/python-modules/ffmpeg-python/default.nix b/pkgs/development/python-modules/ffmpeg-python/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  };
+> +
+> +  propagatedBuildInputs = [ future ];
+> +
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    description = "Python bindings for FFmpeg - with complex filtering support";
+
+shouldn't this be built against ffmpeg?
