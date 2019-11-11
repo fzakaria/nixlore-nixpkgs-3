@@ -1,17 +1,29 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python test driver does not handle incomplete shell syntax
-Date: Mon, 11 Nov 2019 12:46:50 +0000
-Message-ID: <73141.c552431872@nixpkgs.nixlore.dev>
-In-Reply-To: <73141@nixpkgs.nixlore.dev>
-References: <73141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dpdk: build with meson, odp-dpdk: -> 1.22.0.0
+Date: Mon, 11 Nov 2019 12:48:13 +0000
+Message-ID: <73186.rc344695535@nixpkgs.nixlore.dev>
+In-Reply-To: <73186.rc344636193@nixpkgs.nixlore.dev>
+References: <73186@nixpkgs.nixlore.dev> <73186.rc344636193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73141#issuecomment-552431872
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73186#discussion_r344695535
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is not a regression that is specific to the python version of the test driver, is it? I tried the same things on the perl driver and get the same results.
+> diff --git a/pkgs/os-specific/linux/dpdk/default.nix b/pkgs/os-specific/linux/dpdk/default.nix
+> @@ -1,54 +1,38 @@
+> [...]
+> -    "kerneldir=$(kmod)/lib/modules/${kver}"
+> -  ];
+> +  mesonFlags = [
+> +    "-Denable_docs=true"
+> +    "-Denable_kmods=${if kernel != null then "true" else "false"}"
+> +  ]
+> +  ++ lib.optional (shared == false) [ "-Ddefault_library=static" ]
+> +  ++ lib.optional stdenv.isx86_64 "-Dmachine=nehalem"
 
-Do you have any suggestions on how we could provide some safety from such effects for the user of the test driver shell?
+I we could make what's passed at `-Dmachine=` configurable, or users can always override `mesonFlags`. What did you mean?
+
+I would advice against `native` though, for reproducibility.
