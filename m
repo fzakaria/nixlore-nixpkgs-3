@@ -1,31 +1,36 @@
-From: "Jason Felice" <jason.m.felice@gmail.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fop: builds on all platforms
-Date: Mon, 11 Nov 2019 21:30:55 +0000
-Message-ID: <73252.patch.a1d72370dccf@nixpkgs.nixlore.dev>
-In-Reply-To: <73252@nixpkgs.nixlore.dev>
-References: <73252@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [r19.03] gdal: add patch for CVE-2019-17545
+Date: Mon, 11 Nov 2019 21:35:34 +0000
+Message-ID: <73253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73252/commits/a1d72370dccf0c11286bcb4aec0653227be9a213
-X-GitHub-Login: eraserhd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73253
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/fop/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Backport of #72054
 
-diff --git a/pkgs/tools/typesetting/fop/default.nix b/pkgs/tools/typesetting/fop/default.nix
-index a72ca6980774..c681eaa6ddc6 100644
---- a/pkgs/tools/typesetting/fop/default.nix
-+++ b/pkgs/tools/typesetting/fop/default.nix
-@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
-     '';
-     homepage = https://xmlgraphics.apache.org/fop/;
-     license = licenses.asl20;
--    platforms = platforms.linux;
-+    platforms = platforms.all;
-     maintainers = with maintainers; [ bjornfor ndowens ];
-   };
- }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73253
+base-commit: 91d04b9b23c3e94183f829bf411237ad0241cc8e
