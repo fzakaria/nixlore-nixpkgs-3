@@ -1,27 +1,27 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/installer: port to python
-Date: Mon, 11 Nov 2019 18:03:33 +0000
-Message-ID: <73237.rc344837651@nixpkgs.nixlore.dev>
-In-Reply-To: <73237.patch.d07ba9b7be87@nixpkgs.nixlore.dev>
-References: <73237@nixpkgs.nixlore.dev> <73237.patch.d07ba9b7be87@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] update contributors documentation for nix-review
+Date: Mon, 11 Nov 2019 18:03:35 +0000
+Message-ID: <73217.rc344837658@nixpkgs.nixlore.dev>
+In-Reply-To: <73217.patch.e4c26a9a205d@nixpkgs.nixlore.dev>
+References: <73217@nixpkgs.nixlore.dev> <73217.patch.e4c26a9a205d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73237#discussion_r344837651
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73217#discussion_r344837658
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-> @@ -68,160 +67,167 @@ let
-> [...]
-> -        (optionalString (system == "aarch64-linux") "-enable-kvm -machine virt,gic-version=host -cpu host ");
-> +      makeMachineConfig = name: pythonDict ({
-> +        inherit name;
-> +        # FIXME don't duplicate the -enable-kvm etc. flags here yet again!
-> +        qemuFlags =
-> +          (if system == "x86_64-linux" then "-m 768 " else "-m 512 ") +
-> +          (optionalString (system == "x86_64-linux") "-cpu kvm64 ") +
-> +          (optionalString (system == "aarch64-linux") "-enable-kvm -machine virt,gic-version=host -cpu host ");
+> diff --git a/doc/contributing/submitting-changes.xml b/doc/contributing/submitting-changes.xml
+> @@ -305,6 +305,11 @@ Additional information.
+>      review uncommitted changes:
+>  <screen>nix-shell -p nix-review --run "nix-review wip"</screen>
+>     </para>
+> +
+> +   <para>
+> +    review changes from last commit:
+> +<screen>nix-shell -p nix-review --run "nix-review ref HEAD"</screen>
 
-Especially since we have `-enable-kvm` here!
+```suggestion
+<screen>nix-shell -p nix-review --run "nix-review rev HEAD"</screen>
+```
