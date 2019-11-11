@@ -1,15 +1,35 @@
-From: "cptrodolfox" <cptrodolfox@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_6/6]_Merge_branch_'dotenv-fix'_of_github.com:stackbuilde?= =?utf-8?q?rs/nixpkgs_into_do=E2=80=A6?=
-Date: Mon, 11 Nov 2019 22:04:23 +0000
-Message-ID: <73256.patch.0278dbe30760@nixpkgs.nixlore.dev>
-In-Reply-To: <73256@nixpkgs.nixlore.dev>
-References: <73256@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: add key for moredread
+Date: Mon, 11 Nov 2019 22:05:34 +0000
+Message-ID: <73257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73256/commits/0278dbe3076038accce486587f26b4f1ddcb4c9a
-X-GitHub-Login: cptrodolfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73257
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 0278dbe3076038accce486587f26b4f1ddcb4c9a is a merge and has no patch of its own.]
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73257
+base-commit: 04c5e20496aa60deeebcb7b69b417c4292bd7df8
