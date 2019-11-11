@@ -1,38 +1,15 @@
-From: "Evan Stoll" <evan.stoll@rjginc.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nodePackages_10_x."@angular/cli": disable analytics
-Date: Mon, 11 Nov 2019 15:12:17 +0000
-Message-ID: <73225.patch.a68edf410690@nixpkgs.nixlore.dev>
-In-Reply-To: <73225@nixpkgs.nixlore.dev>
-References: <73225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evolution-data-server: install gsettings schemas
+Date: Mon, 11 Nov 2019 15:13:27 +0000
+Message-ID: <73222.r314959645@nixpkgs.nixlore.dev>
+In-Reply-To: <73222@nixpkgs.nixlore.dev>
+References: <73222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73225/commits/a68edf4106908ca1acf5490f163dc2da59e7c089
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73222#pullrequestreview-314959645
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@angular/cli fails to build due to the prompt for NG_CLI_ANALYTICS
-
-Set NG_CLI_ANALYTICS to false to skip this prompt and allow the build to
-continue
----
- pkgs/development/node-packages/default-v10.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/development/node-packages/default-v10.nix b/pkgs/development/node-packages/default-v10.nix
-index f79696207d3d..65b537ad50f7 100644
---- a/pkgs/development/node-packages/default-v10.nix
-+++ b/pkgs/development/node-packages/default-v10.nix
-@@ -7,6 +7,11 @@ let
-   };
- in
- nodePackages // {
-+  "@angular/cli" = nodePackages."@angular/cli".override {
-+    prePatch = ''
-+      export NG_CLI_ANALYTICS=false
-+    '';
-+  };
-   bower2nix = nodePackages.bower2nix.override {
-     buildInputs = [ pkgs.makeWrapper ];
-     postInstall = ''
+We are intentionally moving the files there to avoid conflict between two different `gschemas.compiled` files. If some application is trying to read the schemas directly, you will need to use `wrapGAppsHook` to make them available to it. See https://nixos.org/nixpkgs/manual/#sec-language-gnome for more information.
