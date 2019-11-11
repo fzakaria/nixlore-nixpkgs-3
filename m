@@ -1,15 +1,27 @@
-From: "kuznero" <kuznero@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dotnet-sdk package is very out of date
-Date: Mon, 11 Nov 2019 17:26:05 +0000
-Message-ID: <73193.c552536603@nixpkgs.nixlore.dev>
-In-Reply-To: <73193@nixpkgs.nixlore.dev>
-References: <73193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/phpfpm: run as non root user for enhanced security
+Date: Mon, 11 Nov 2019 17:29:54 +0000
+Message-ID: <73223.rc344824320@nixpkgs.nixlore.dev>
+In-Reply-To: <73223.patch.67fc82e6cd42@nixpkgs.nixlore.dev>
+References: <73223@nixpkgs.nixlore.dev> <73223.patch.67fc82e6cd42@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73193#issuecomment-552536603
-X-GitHub-Login: kuznero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73223#discussion_r344824320
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@faldor20, will try to have a look shortly
+> diff --git a/nixos/modules/services/web-servers/phpfpm/default.nix b/nixos/modules/services/web-servers/phpfpm/default.nix
+> @@ -269,8 +299,12 @@ in {
+> [...]
+> -          RuntimeDirectory = "phpfpm";
+> -          RuntimeDirectoryPreserve = true; # Relevant when multiple processes are running
+> +          User = poolOpts.user;
+> +          Group = poolOpts.group;
+> +          RuntimeDirectory = "phpfpm-${pool}";
+> +          RuntimeDirectoryMode = "0750";
+> +          AmbientCapabilities = [ "CAP_CHOWN" ];
+> +          CapabilityBoundingSet = [ "CAP_CHOWN" ];
+
+Are these options not required? - `[ "CAP_NET_BIND_SERVICE" "CAP_SETGID" "CAP_SETUID" "CAP_SYS_RESOURCE" ];`
