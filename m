@@ -1,34 +1,19 @@
-From: "cptrodolfox" <cptrodolfox@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Haskell's dotenv is broken.
-Date: Mon, 11 Nov 2019 19:37:40 +0000
-Message-ID: <73243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] licensor: init at 2.0.0
+Date: Mon, 11 Nov 2019 19:39:07 +0000
+Message-ID: <73240.r315113572@nixpkgs.nixlore.dev>
+In-Reply-To: <73240@nixpkgs.nixlore.dev>
+References: <73240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73243
-X-GitHub-Login: cptrodolfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73240#pullrequestreview-315113572
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Haskell's library dotenv is broken.
+Approved.
 
-**To Reproduce**
-nix-env -iA haskellPackages.dotenv
+Checked with `nix-review` and ran the executable.
 
-**Expected behavior**
-The dotenv library should be installed
-
-
-**Metadata**
-Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
- - system: `"x86_64-darwin"`
- - host os: `Darwin 18.7.0, macOS 10.14.6`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.1`
- - channels(warellano): `"nixpkgs-20.03pre199995.895874d2145"`
- - nixpkgs: `/Users/warellano/.nix-defexpr/channels/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/73243
+Reviewed-by: Moredread <Moredread@users.noreply.github.com>
