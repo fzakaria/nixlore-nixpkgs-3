@@ -1,16 +1,15 @@
-From: "v217" <v217@users.noreply.github.com>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Error_updating_nix_store_on_NFS:_removing_extended_attribut?= =?utf-8?q?e_=E2=80=98system.nfs4=5Facl=E2=80=99?=
-Date: Fri, 25 Oct 2019 14:59:39 +0000
-Message-ID: <29778.c546389287@nixpkgs.nixlore.dev>
-In-Reply-To: <29778@nixpkgs.nixlore.dev>
-References: <29778@nixpkgs.nixlore.dev>
+Subject: Re: mono50 doesn't include msbuild
+Date: Mon, 11 Nov 2019 23:07:39 +0000
+Message-ID: <29817.c552658139@nixpkgs.nixlore.dev>
+In-Reply-To: <29817@nixpkgs.nixlore.dev>
+References: <29817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29778#issuecomment-546389287
-X-GitHub-Login: v217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29817#issuecomment-552658139
+X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there an _easier_ workaround like granting the chattr rights to the user, who does the single-user-installation of `/nix` in ubuntu?  
-`sudo nix-env ...` does not work.
+This was fixed in #66299.
