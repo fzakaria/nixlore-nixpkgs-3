@@ -1,22 +1,23 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] php74: init at 7.4.0
-Date: Mon, 11 Nov 2019 06:15:04 +0000
-Message-ID: <73151.rc344569869@nixpkgs.nixlore.dev>
-In-Reply-To: <73151.rc344536125@nixpkgs.nixlore.dev>
-References: <73151@nixpkgs.nixlore.dev> <73151.rc344536125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests: fix succeed() with multiple commands
+Date: Mon, 11 Nov 2019 06:36:29 +0000
+Message-ID: <73189.rc344573888@nixpkgs.nixlore.dev>
+In-Reply-To: <73189.patch.a8e9a93493bc@nixpkgs.nixlore.dev>
+References: <73189@nixpkgs.nixlore.dev> <73189.patch.a8e9a93493bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73151#discussion_r344569869
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73189#discussion_r344573888
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-> @@ -61,6 +62,7 @@ let
->    , xmlrpcSupport ? (config.php.xmlrpc or false) && (libxml2Support)
->    , cgotoSupport ? config.php.cgoto or false
->    , valgrindSupport ? (config.php.valgrind or true) && (versionAtLeast version "7.2")
-> +  , ipv6Support ? config.php.ipv6 or false
+> diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+> @@ -389,7 +390,7 @@ def succeed(self, *commands):
+>                      raise Exception(
+>                          "command `{}` failed (exit code {})".format(command, status)
+>                      )
+> -                return output
+> +        return output
 
-ooops, fixed.
+the original perl code does `$res .= $out;` and then in the end `return $res`. We should do this accumulation, too.
