@@ -1,19 +1,19 @@
-From: "marijanp" <marijanp@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.xmonad: port to python
-Date: Mon, 11 Nov 2019 10:14:20 +0000
-Message-ID: <73137.r314804105@nixpkgs.nixlore.dev>
-In-Reply-To: <73137@nixpkgs.nixlore.dev>
-References: <73137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] circus: fix incompatible dependency of python-circus
+Date: Mon, 11 Nov 2019 10:20:08 +0000
+Message-ID: <73199.rc344642931@nixpkgs.nixlore.dev>
+In-Reply-To: <73199.patch.6eee1d67c70e@nixpkgs.nixlore.dev>
+References: <73199@nixpkgs.nixlore.dev> <73199.patch.6eee1d67c70e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73137#pullrequestreview-314804105
-X-GitHub-Login: marijanp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73199#discussion_r344642931
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/networking/circus/default.nix b/pkgs/tools/networking/circus/default.nix
+> @@ -1,7 +1,7 @@
+> -{ stdenv, buildPythonPackage, fetchPypi
 
-The changes are appropriate. We may contact the maintainer of the test to see if we can make this test succeed.
-
-Reviewed-by: marijanp <marijanp@users.noreply.github.com>
+pass in python3 instead of the python packages
