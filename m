@@ -1,24 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/installer: port to python
-Date: Mon, 11 Nov 2019 18:19:46 +0000
-Message-ID: <73237.rc344843799@nixpkgs.nixlore.dev>
-In-Reply-To: <73237.patch.d07ba9b7be87@nixpkgs.nixlore.dev>
-References: <73237@nixpkgs.nixlore.dev> <73237.patch.d07ba9b7be87@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/phpfpm: run as non root user for enhanced security
+Date: Mon, 11 Nov 2019 18:22:59 +0000
+Message-ID: <73223.rc344845025@nixpkgs.nixlore.dev>
+In-Reply-To: <73223.rc344824320@nixpkgs.nixlore.dev>
+References: <73223@nixpkgs.nixlore.dev> <73223.rc344824320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73237#discussion_r344843799
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73223#discussion_r344845025
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-> @@ -68,160 +67,167 @@ let
->                    , testCloneConfig
->                    }:
->      let
-> +
-> +      # FIXME taken from tests/boot.nix - should probably be moved to a common location
-> +      pythonDict = params: "\n    {\n        ${concatStringsSep ",\n        " (mapAttrsToList (name: param: "\"${name}\": \"${param}\"") params)},\n    }\n";
+> diff --git a/nixos/modules/services/web-servers/phpfpm/default.nix b/nixos/modules/services/web-servers/phpfpm/default.nix
+> @@ -269,8 +299,12 @@ in {
+> [...]
+> -          RuntimeDirectory = "phpfpm";
+> -          RuntimeDirectoryPreserve = true; # Relevant when multiple processes are running
+> +          User = poolOpts.user;
+> +          Group = poolOpts.group;
+> +          RuntimeDirectory = "phpfpm-${pool}";
+> +          RuntimeDirectoryMode = "0750";
+> +          AmbientCapabilities = [ "CAP_CHOWN" ];
+> +          CapabilityBoundingSet = [ "CAP_CHOWN" ];
 
-We should get rid of this abomination. Just pass in a JSON string instead.
+Updated. No longer using `AmbientCapabilities` or `CapabilitiesBoundingSet`.
