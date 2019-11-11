@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "oneingan" <oneingan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-manager:2019-10-23 -> 2019-10-29
-Date: Mon, 11 Nov 2019 19:07:34 +0000
-Message-ID: <72973.merged.1573499254@nixpkgs.nixlore.dev>
-In-Reply-To: <72973@nixpkgs.nixlore.dev>
-References: <72973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome2.gnome_vfs: openssl-1.1 patch
+Date: Mon, 11 Nov 2019 20:02:44 +0000
+Message-ID: <72986.c552592687@nixpkgs.nixlore.dev>
+In-Reply-To: <72986@nixpkgs.nixlore.dev>
+References: <72986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72973
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72986#issuecomment-552592687
+X-GitHub-Login: oneingan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23ed6ff63537140eb3bb9c65f016580b24f6bc32.
+Related: https://github.com/NixOS/nixpkgs/issues/73246
