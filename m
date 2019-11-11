@@ -1,35 +1,73 @@
-From: "jacereda" <jacereda@users.noreply.github.com>
+From: "Jorge Acereda" <jacereda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] yabai: init at 2.1.2
-Date: Mon, 11 Nov 2019 22:57:42 +0000
-Message-ID: <73260@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] yabai: init at 2.1.2
+Date: Mon, 11 Nov 2019 22:57:43 +0000
+Message-ID: <73260.patch.073d2cf3eedb@nixpkgs.nixlore.dev>
+In-Reply-To: <73260@nixpkgs.nixlore.dev>
+References: <73260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73260/commits/073d2cf3eedb3a933491b211af85493390b72f36
 X-GitHub-Login: jacereda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73260
-base-commit: 5fa8b82d3e09627613345fc86a421ce2d652be16
+ pkgs/os-specific/darwin/yabai/default.nix | 32 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  4 +++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/os-specific/darwin/yabai/default.nix
+
+diff --git a/pkgs/os-specific/darwin/yabai/default.nix b/pkgs/os-specific/darwin/yabai/default.nix
+new file mode 100644
+index 000000000000..c30b8b33c6b2
+--- /dev/null
++++ b/pkgs/os-specific/darwin/yabai/default.nix
+@@ -0,0 +1,32 @@
++{ stdenv, fetchFromGitHub
++, Carbon
++, Cocoa
++, CoreServices
++, IOKit
++, ScriptingBridge
++}:
++
++stdenv.mkDerivation rec {
++  pname = "yabai";
++  version = "2.1.2";
++  src = fetchFromGitHub {
++    owner = "koekeishiya";
++    repo = "yabai";
++    rev = "v${version}";
++    sha256 = "0bfag249kk5k25imwxassz0wp6682gjzkhr38dibbrrqvdwig3pg";
++  };
++
++  buildInputs = [ Carbon Cocoa CoreServices IOKit ScriptingBridge ];
++
++  installPhase = ''
++    install -d $out/bin
++    cp bin/yabai $out/bin
++  '';
++
++  meta = with stdenv.lib; {
++    description = "A tiling window manager for macOS based on binary space partitioning";
++    homepage = https://github.com/koekeishiya/yabai;
++    platforms = platforms.darwin;
++    license = licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 37ee1237d581..ce0fbc2a1d61 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -967,6 +967,10 @@ in
+     inherit (darwin.apple_sdk.frameworks) Carbon;
+   };
+ 
++  yabai = callPackage ../os-specific/darwin/yabai {
++    inherit (darwin.apple_sdk.frameworks) Carbon Cocoa CoreServices IOKit ScriptingBridge;
++  };
++
+   wiiload = callPackage ../development/tools/wiiload { };
+ 
+   xcodeenv = callPackage ../development/mobile/xcodeenv { };
