@@ -1,20 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.awkward1: init at 0.1.28
-Date: Mon, 11 Nov 2019 21:59:42 +0000
-Message-ID: <73212.c552635817@nixpkgs.nixlore.dev>
-In-Reply-To: <73212@nixpkgs.nixlore.dev>
-References: <73212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/slim: remove
+Date: Mon, 11 Nov 2019 22:03:02 +0000
+Message-ID: <73251.c552637111@nixpkgs.nixlore.dev>
+In-Reply-To: <73251@nixpkgs.nixlore.dev>
+References: <73251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73212#issuecomment-552635817
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73251#issuecomment-552637111
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On the other hand, a following check:
-```
-grep -Er '[a-z]_[0-9]+ = callPackage'  pkgs/top-level/python-packages.nix 
-grep -Er '[a-z][0-9]+ = callPackage'  pkgs/top-level/python-packages.nix
-```
-seems to indicate that if we want to maintain consistency, I should be instead renaming the attributes from`awkward_{0,1}` to `awkward{0,1}` despite the different convention currently preferred in the all-packages.nix
+https://github.com/NixOS/nixpkgs/blob/b90985c8e16c0e2816476a457cb7e32de99563ca/nixos/modules/services/x11/display-managers/default.nix#L3
+https://github.com/NixOS/nixpkgs/blob/b90985c8e16c0e2816476a457cb7e32de99563ca/nixos/modules/hardware/video/nvidia.nix#L78
+https://github.com/NixOS/nixpkgs/blob/b90985c8e16c0e2816476a457cb7e32de99563ca/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix#L29-L30
