@@ -1,20 +1,16 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "marijanp" <marijanp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fselect: init at 0.6.6
-Date: Mon, 11 Nov 2019 08:48:39 +0000
-Message-ID: <73044.c552348578@nixpkgs.nixlore.dev>
-In-Reply-To: <73044@nixpkgs.nixlore.dev>
-References: <73044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] test-driver: add mypy support
+Date: Mon, 11 Nov 2019 10:47:42 +0000
+Message-ID: <73033.r314821395@nixpkgs.nixlore.dev>
+In-Reply-To: <73033@nixpkgs.nixlore.dev>
+References: <73033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73044#issuecomment-552348578
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73033#pullrequestreview-314821395
+X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed in favor of #73206.
-
-Changes:
-- added myself as a maintainer
-- updated to 0.6.7
-- removed the patch (`Cargo.lock` added upstream in jhspetersson/fselect#61)
+@Mic92 I'm getting a Syntax Error in test-driver.py with your changes: SyntaxError: annotated name 'log' can't be global. (line 786)
+Edit: It seems to be caused by the forward references. After commenting it out I don't get the syntax error anymore.
