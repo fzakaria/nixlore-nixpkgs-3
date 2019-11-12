@@ -1,23 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] dotenv: fix broken package
-Date: Tue, 12 Nov 2019 01:36:42 +0000
-Message-ID: <73256.c552694065@nixpkgs.nixlore.dev>
-In-Reply-To: <73256@nixpkgs.nixlore.dev>
-References: <73256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] MinGW: Enable C++ threads with mcfgthreads for 19.09
+Date: Tue, 12 Nov 2019 01:45:50 +0000
+Message-ID: <73265.merged.1573523150@nixpkgs.nixlore.dev>
+In-Reply-To: <73265@nixpkgs.nixlore.dev>
+References: <73265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73256#issuecomment-552694065
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73265
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cptrodolfox I'm not quite sure I follow you.
-
-So `dotenv-0.8.0.2` (the current version in nixpkgs), is completely broken and there is no way to fix it?
-
-Even with your following fix?
-
-> ```nix
-> dotenv = addBuildTool super.dotenv pkgs.buildPackages.coreutils;
-> ```
+Merged into release-19.09 as ef8c34c4721761af0a9258129cad55be5bd9c696.
