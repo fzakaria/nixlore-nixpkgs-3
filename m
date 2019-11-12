@@ -1,15 +1,35 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Feature] Implement programs.fish.enableCompletion
-Date: Tue, 12 Nov 2019 10:45:11 +0000
-Message-ID: <73264.c552839283@nixpkgs.nixlore.dev>
-In-Reply-To: <73264@nixpkgs.nixlore.dev>
-References: <73264@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] atlantis: init at 0.10.1
+Date: Tue, 12 Nov 2019 10:45:31 +0000
+Message-ID: <73278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73264#issuecomment-552839283
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73278
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fish already has completions enabled by default. It is just that nobody created one for `nix-env`. There is [`fish_update_completions`](https://fishshell.com/docs/current/commands.html#fish_update_completions) tool that can generate completions files from manpages, which the module [runs](https://github.com/NixOS/nixpkgs/blob/6b0843d7e15699a7cd06dfc340c7c13779a19864/nixos/modules/programs/fish.nix#L202-L223) on `environment.systemPackages` but, obviously, it cannot figure out how to suggest attribute names.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73278
+base-commit: 967d29418ba410d63414eb394e33472b0d22dfcc
