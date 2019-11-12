@@ -1,17 +1,27 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gildas: 20191001_a -> 20191201_a
-Date: Tue, 12 Nov 2019 09:41:21 +0000
-Message-ID: <73041.r315401638@nixpkgs.nixlore.dev>
-In-Reply-To: <73041@nixpkgs.nixlore.dev>
-References: <73041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lorri: init at version unstable-2019-10-30
+Date: Tue, 12 Nov 2019 09:56:36 +0000
+Message-ID: <72889.rc345109924@nixpkgs.nixlore.dev>
+In-Reply-To: <72889.rc343186025@nixpkgs.nixlore.dev>
+References: <72889@nixpkgs.nixlore.dev> <72889.rc343186025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73041#pullrequestreview-315401638
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72889#discussion_r345109924
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/development/lorri.nix b/nixos/modules/services/development/lorri.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +          starts the lorri daemon as a service.
+> +        '';
+> +      };
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +    systemd.user.sockets.${socketUnit} = {
 
-Reviewed-by: bzizou <bzizou@users.noreply.github.com>
+I'd inline `${socketUnit}` - it's longer than just `lorri`, and not likely to change. In fact, it needs to be called the same way as the systemd user service anyway, so let's make this explicit.
