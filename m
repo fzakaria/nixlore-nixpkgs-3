@@ -1,15 +1,33 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlab: init at 1.6.0
-Date: Tue, 12 Nov 2019 12:17:53 +0000
-Message-ID: <73087.c552869661@nixpkgs.nixlore.dev>
-In-Reply-To: <73087@nixpkgs.nixlore.dev>
-References: <73087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.utop: fix source
+Date: Tue, 12 Nov 2019 12:28:50 +0000
+Message-ID: <73283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73087#issuecomment-552869661
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73283
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veprbl Do you conceive a way to make sure the conflicts will always be resolved without making manual changes to the auto generated "Do not edit!" `node-packages-v##.nix` files? I tend to think there isn't a safe way to do it. Hence the only way this PR could be merged is if someone with merge rights will merge it as soon as it will be updated (by @MetaDark running once more `node2nix`)..
+
+###### Motivation for this change
+By using the provided tbz file instead of the auto-generated GitHub tarball, we ensure that strings like `%%VERSION%%` have been properly generated.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73283
+base-commit: e3065afa4434bf19fd61e89f05145b5a868310b6
