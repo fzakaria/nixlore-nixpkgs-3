@@ -1,23 +1,25 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "cptrodolfox" <cptrodolfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nushell: init at 0.5.0
-Date: Tue, 12 Nov 2019 13:26:31 +0000
-Message-ID: <73121.c552892238@nixpkgs.nixlore.dev>
-In-Reply-To: <73121@nixpkgs.nixlore.dev>
-References: <73121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dotenv: fix broken package
+Date: Tue, 12 Nov 2019 13:28:02 +0000
+Message-ID: <73256.rc345203365@nixpkgs.nixlore.dev>
+In-Reply-To: <73256.rc345200527@nixpkgs.nixlore.dev>
+References: <73256@nixpkgs.nixlore.dev> <73256.rc345200527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73121#issuecomment-552892238
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73256#discussion_r345203365
+X-GitHub-Login: cptrodolfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@evanjs sorry for the delay, I've applied your patch adding you as co-author :)
->Can't figure out where it comes from (at least with just (rip)grep 
+> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+> @@ -624,5 +624,7 @@ self: super: builtins.intersectAttrs super {
+>    # need it during the build itself, too.
+>    cairo = addBuildTool super.cairo self.buildHaskellPackages.gtk2hs-buildtools;
+>    pango = disableHardening (addBuildTool super.pango self.buildHaskellPackages.gtk2hs-buildtools) ["fortify"];
+> -
+> +  
+> +  # Tests fails because of missing test file
+> +  dotenv = dontCheck super.dotenv;
 
-`cargoDeps` is [accesible outside of the derivation](https://github.com/marsam/nixpkgs/blob/a8942c6cbd737c4ce989caab5a5ae2a05b9a5d43/pkgs/build-support/rust/default.nix#L180), so you could do something like:
-```shell
-$ rg python3 $(nix-build -A nushell.cargoDeps)
-````
-![image](https://user-images.githubusercontent.com/65531/68675194-64207900-0525-11ea-8236-2e40dde0b5c4.png)
-in this case,  the python3 requirement comes from xcb as build dependency
+Thanks, I just moved the change.
