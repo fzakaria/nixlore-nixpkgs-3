@@ -1,17 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/slim: remove
-Date: Tue, 12 Nov 2019 21:02:38 +0000
-Message-ID: <73251.c553112869@nixpkgs.nixlore.dev>
-In-Reply-To: <73251@nixpkgs.nixlore.dev>
-References: <73251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcc: Deduplicate `preConfigure` and `configureFlags`
+Date: Tue, 12 Nov 2019 21:04:48 +0000
+Message-ID: <73181.c553113645@nixpkgs.nixlore.dev>
+In-Reply-To: <73181@nixpkgs.nixlore.dev>
+References: <73181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73251#issuecomment-553112869
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73181#issuecomment-553113645
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hmm, personally I would not remove stuff which still works and isn't maintained anymore. But I can see the point to not ship unmaintained stuff anymore and higher the burden for people to migrate to maintained grounds.
-
-@avnik maybe something like `services.xserver.displayManager.startx.enable` is something for you?
+It was because the MinGW change I also backported depends on it. I need that in turn for https://github.com/NixOS/nix/pull/3185, since Nix is CI'd against stable nixpkgs.
