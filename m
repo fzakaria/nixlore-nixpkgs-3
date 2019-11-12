@@ -1,35 +1,45 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/mailcatcher: add http.path option
-Date: Tue, 12 Nov 2019 15:18:56 +0000
-Message-ID: <73295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/mailcatcher: add http.path option
+Date: Tue, 12 Nov 2019 15:18:57 +0000
+Message-ID: <73295.patch.1759424fc69f@nixpkgs.nixlore.dev>
+In-Reply-To: <73295@nixpkgs.nixlore.dev>
+References: <73295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73295/commits/1759424fc69fa04eb840c6cd8d2041b9e95c1983
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73295
-base-commit: 27670961f5814c5e0276c44242bfec0ec938d084
+ nixos/modules/services/mail/mailcatcher.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/mail/mailcatcher.nix b/nixos/modules/services/mail/mailcatcher.nix
+index f5b4508b335c..84f06ed199dc 100644
+--- a/nixos/modules/services/mail/mailcatcher.nix
++++ b/nixos/modules/services/mail/mailcatcher.nix
+@@ -25,6 +25,13 @@ in
+         description = "The port address of the http server.";
+       };
+ 
++      http.path = mkOption {
++        type = with types; nullOr str;
++        default = null;
++        description = "Prefix to all HTTP paths.";
++        example = "/mailcatcher";
++      };
++
+       smtp.ip = mkOption {
+         type = types.str;
+         default = "127.0.0.1";
+@@ -53,7 +60,7 @@ in
+       serviceConfig = {
+         DynamicUser = true;
+         Restart = "always";
+-        ExecStart = "${pkgs.mailcatcher}/bin/mailcatcher --foreground --no-quit --http-ip ${cfg.http.ip} --http-port ${toString cfg.http.port} --smtp-ip ${cfg.smtp.ip} --smtp-port ${toString cfg.smtp.port}";
++        ExecStart = "${pkgs.mailcatcher}/bin/mailcatcher --foreground --no-quit --http-ip ${cfg.http.ip} --http-port ${toString cfg.http.port} --smtp-ip ${cfg.smtp.ip} --smtp-port ${toString cfg.smtp.port}" + optionalString (cfg.http.path != null) " --http-path ${cfg.http.path}";
+         AmbientCapabilities = optionalString (cfg.http.port < 1024 || cfg.smtp.port < 1024) "cap_net_bind_service";
+       };
+     };
