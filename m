@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qscintilla: Fix qt4 build [release-19.09]
-Date: Tue, 12 Nov 2019 23:13:22 +0000
-Message-ID: <73163.merged.1573600402@nixpkgs.nixlore.dev>
-In-Reply-To: <73163@nixpkgs.nixlore.dev>
-References: <73163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microcodeIntel: 20190918 -> 20191112
+Date: Tue, 12 Nov 2019 23:14:59 +0000
+Message-ID: <73301.c553161491@nixpkgs.nixlore.dev>
+In-Reply-To: <73301@nixpkgs.nixlore.dev>
+References: <73301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73163
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73301#issuecomment-553161491
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.09 as 191dc255ddfa2fd341d865ac428fd96b61c98514.
+cc #69048, previous bump.  LGTM but testing/input welcome :).
