@@ -1,50 +1,15 @@
-From: "John Ericson" <git@JohnEricson.me>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] cmake: CMAKE_*_PATH can be undefined
-Date: Tue, 12 Nov 2019 13:59:50 +0000
-Message-ID: <73287.patch.cdbbaa91edc3@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] Merge pull request #72362 from worldofpeace/nm-fix-pppd-path
+Date: Tue, 12 Nov 2019 13:59:51 +0000
+Message-ID: <73287.patch.e6393df3de20@nixpkgs.nixlore.dev>
 In-Reply-To: <73287@nixpkgs.nixlore.dev>
 References: <73287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73287/commits/cdbbaa91edc3179abee15b4597b8710aa8d0ca87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73287/commits/e6393df3de207a7e8bb4a2074895d9c96f99ff7b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/build-managers/cmake/setup-hook.sh           | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/tools/build-managers/cmake/setup-hook.sh b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
-index 8bd54d3bc13d..d5e88d773f67 100755
---- a/pkgs/development/tools/build-managers/cmake/setup-hook.sh
-+++ b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
-@@ -128,22 +128,22 @@ makeCmakeFindLibs(){
-   for flag in $NIX_CFLAGS_COMPILE $NIX_LDFLAGS; do
-     if test -n "$isystem_seen" && test -d "$flag"; then
-       isystem_seen=
--      export CMAKE_INCLUDE_PATH="$CMAKE_INCLUDE_PATH${CMAKE_INCLUDE_PATH:+:}${flag}"
-+      export CMAKE_INCLUDE_PATH="${CMAKE_INCLUDE_PATH-}${CMAKE_INCLUDE_PATH:+:}${flag}"
-     elif test -n "$iframework_seen" && test -d "$flag"; then
-       iframework_seen=
--      export CMAKE_FRAMEWORK_PATH="$CMAKE_FRAMEWORK_PATH${CMAKE_FRAMEWORK_PATH:+:}${flag}"
-+      export CMAKE_FRAMEWORK_PATH="${CMAKE_FRAMEWORK_PATH-}${CMAKE_FRAMEWORK_PATH:+:}${flag}"
-     else
-       isystem_seen=
-       iframework_seen=
-       case $flag in
-         -I*)
--          export CMAKE_INCLUDE_PATH="$CMAKE_INCLUDE_PATH${CMAKE_INCLUDE_PATH:+:}${flag:2}"
-+          export CMAKE_INCLUDE_PATH="${CMAKE_INCLUDE_PATH-}${CMAKE_INCLUDE_PATH:+:}${flag:2}"
-           ;;
-         -L*)
--          export CMAKE_LIBRARY_PATH="$CMAKE_LIBRARY_PATH${CMAKE_LIBRARY_PATH:+:}${flag:2}"
-+          export CMAKE_LIBRARY_PATH="${CMAKE_LIBRARY_PATH-}${CMAKE_LIBRARY_PATH:+:}${flag:2}"
-           ;;
-         -F*)
--          export CMAKE_FRAMEWORK_PATH="$CMAKE_FRAMEWORK_PATH${CMAKE_FRAMEWORK_PATH:+:}${flag:2}"
-+          export CMAKE_FRAMEWORK_PATH="${CMAKE_FRAMEWORK_PATH-}${CMAKE_FRAMEWORK_PATH:+:}${flag:2}"
-           ;;
-         -isystem)
-           isystem_seen=1
+[nixlore: commit e6393df3de207a7e8bb4a2074895d9c96f99ff7b is a merge and has no patch of its own.]
