@@ -1,35 +1,37 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python.pkgs.requests_oauthlib: 1.2.0 -> 1.3.0
-Date: Tue, 12 Nov 2019 14:54:02 +0000
-Message-ID: <73289@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python.pkgs.requests_oauthlib: 1.2.0 -> 1.3.0
+Date: Tue, 12 Nov 2019 14:54:03 +0000
+Message-ID: <73289.patch.af9421256d1b@nixpkgs.nixlore.dev>
+In-Reply-To: <73289@nixpkgs.nixlore.dev>
+References: <73289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73289/commits/af9421256d1bc60bdb417bdec3fbfa573c138b12
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Release notes:
-
- - Instagram compliance fix
- - Added force_querystring argument to fetch_token() method on OAuth2Session
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73289
-base-commit: 27670961f5814c5e0276c44242bfec0ec938d084
+ pkgs/development/python-modules/requests-oauthlib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/requests-oauthlib/default.nix b/pkgs/development/python-modules/requests-oauthlib/default.nix
+index be37a48f00cb..dd802abdb557 100644
+--- a/pkgs/development/python-modules/requests-oauthlib/default.nix
++++ b/pkgs/development/python-modules/requests-oauthlib/default.nix
+@@ -2,12 +2,12 @@
+ , oauthlib, requests }:
+ 
+ buildPythonPackage rec {
+-  version = "1.2.0";
++  version = "1.3.0";
+   pname = "requests-oauthlib";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "bd6533330e8748e94bf0b214775fed487d309b8b8fe823dc45641ebcd9a32f57";
++    sha256 = "0smaxs5ixng4z0k6dsgmm6s972ka3p6a2ykdpnl23mqzlw0ic9ml";
+   };
+ 
+   doCheck = false;        # Internet tests fail when building in chroot
