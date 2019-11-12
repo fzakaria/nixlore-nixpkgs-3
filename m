@@ -1,20 +1,39 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "gameboo" <gameboo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: add QA documentation
-Date: Tue, 12 Nov 2019 16:23:40 +0000
-Message-ID: <73296.rc345306598@nixpkgs.nixlore.dev>
-In-Reply-To: <73296.patch.d2d1c533b012@nixpkgs.nixlore.dev>
-References: <73296@nixpkgs.nixlore.dev> <73296.patch.d2d1c533b012@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] texstudio: fix qt wrapping and explicitly receive qt attributes
+Date: Tue, 12 Nov 2019 16:24:10 +0000
+Message-ID: <73298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73296#discussion_r345306598
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73298
+X-GitHub-Login: gameboo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/1_39_0.nix b/pkgs/development/compilers/rust/1_39_0.nix
-> @@ -1,3 +1,8 @@
-> +# After updating check ...
-> +# 1. if rustc can produce rust binaries on x86_64-linux, aarch64-linux and x86_64-darwin:
+mkDerivation fixes the qt wrapping issue
 
-Don't really agree with this. For example, I have no ability to test on aarch64 or macOS.
+###### Motivation for this change
+
+###### Things done
+
+@KoviRobi checked this on NixOS 19.09
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @Chaddai
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73298
+base-commit: 4eed2a56e6a512b184bb614ebfd26658ed11eef4
