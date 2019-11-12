@@ -1,56 +1,68 @@
 From: "John Ericson" <git@JohnEricson.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] lib: Switch to w64 vendor for MinGW
-Date: Tue, 12 Nov 2019 01:18:24 +0000
-Message-ID: <73265.patch.91718534f1f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] windows top-level: Clean up with makeScope
+Date: Tue, 12 Nov 2019 01:18:25 +0000
+Message-ID: <73265.patch.0a63190c3115@nixpkgs.nixlore.dev>
 In-Reply-To: <73265@nixpkgs.nixlore.dev>
 References: <73265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73265/commits/91718534f1f476a727b51a256c93885e57cf602d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73265/commits/0a63190c3115126e6a571b6ca555fa684b8bf4ed
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is needed for the `-municode` flag, supposedly.
 ---
- lib/systems/examples.nix | 4 ++--
- lib/systems/parse.nix    | 3 +++
- 2 files changed, 5 insertions(+), 2 deletions(-)
+ pkgs/os-specific/windows/default.nix | 34 +++++++++++++---------------
+ 1 file changed, 16 insertions(+), 18 deletions(-)
 
-diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
-index 511ae1979485..585156c24759 100644
---- a/lib/systems/examples.nix
-+++ b/lib/systems/examples.nix
-@@ -207,7 +207,7 @@ rec {
+diff --git a/pkgs/os-specific/windows/default.nix b/pkgs/os-specific/windows/default.nix
+index 4621c2da10fb..8c2f3ca54981 100644
+--- a/pkgs/os-specific/windows/default.nix
++++ b/pkgs/os-specific/windows/default.nix
+@@ -1,29 +1,27 @@
+-{ newScope, crossLibcStdenv }: let
++{ stdenv, newScope, crossLibcStdenv }:
  
-   # 32 bit mingw-w64
-   mingw32 = {
--    config = "i686-pc-mingw32";
-+    config = "i686-w64-mingw32";
-     libc = "msvcrt"; # This distinguishes the mingw (non posix) toolchain
-     platform = {};
-   };
-@@ -215,7 +215,7 @@ rec {
-   # 64 bit mingw-w64
-   mingwW64 = {
-     # That's the triplet they use in the mingw-w64 docs.
--    config = "x86_64-pc-mingw32";
-+    config = "x86_64-w64-mingw32";
-     libc = "msvcrt"; # This distinguishes the mingw (non posix) toolchain
-     platform = {};
-   };
-diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
-index 5e12df32ffdd..5a3805cf997a 100644
---- a/lib/systems/parse.nix
-+++ b/lib/systems/parse.nix
-@@ -208,6 +208,9 @@ rec {
-   vendors = setTypes types.openVendor {
-     apple = {};
-     pc = {};
-+    # Actually matters, unlocking some MinGW-w64-specific options in GCC. See
-+    # bottom of https://sourceforge.net/p/mingw-w64/wiki2/Unicode%20apps/
-+    w64 = {};
+-  callPackage = newScope self;
++stdenv.lib.makeScope newScope (self: with self; {
  
-     none = {};
-     unknown = {};
+-  self = {
+-    cygwinSetup = callPackage ./cygwin-setup { };
++  cygwinSetup = callPackage ./cygwin-setup { };
+ 
+-    jom = callPackage ./jom { };
++  jom = callPackage ./jom { };
+ 
+-    w32api = callPackage ./w32api { };
++  w32api = callPackage ./w32api { };
+ 
+-    mingwrt = callPackage ./mingwrt { };
+-    mingw_runtime = self.mingwrt;
++  mingwrt = callPackage ./mingwrt { };
++  mingw_runtime = mingwrt;
+ 
+-    mingw_w64 = callPackage ./mingw-w64 {
+-      stdenv = crossLibcStdenv;
+-    };
++  mingw_w64 = callPackage ./mingw-w64 {
++    stdenv = crossLibcStdenv;
++  };
+ 
+-    mingw_w64_headers = callPackage ./mingw-w64/headers.nix { };
++  mingw_w64_headers = callPackage ./mingw-w64/headers.nix { };
+ 
+-    mingw_w64_pthreads = callPackage ./mingw-w64/pthreads.nix { };
++  mingw_w64_pthreads = callPackage ./mingw-w64/pthreads.nix { };
+ 
+-    pthreads = callPackage ./pthread-w32 { };
++  pthreads = callPackage ./pthread-w32 { };
+ 
+-    wxMSW = callPackage ./wxMSW-2.8 { };
++  wxMSW = callPackage ./wxMSW-2.8 { };
+ 
+-    libgnurx = callPackage ./libgnurx { };
+-  };
+-in self
++  libgnurx = callPackage ./libgnurx { };
++})
