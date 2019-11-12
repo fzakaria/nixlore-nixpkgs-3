@@ -1,37 +1,37 @@
-From: "Andreas Baldeau" <andreas@baldeau.net>
+From: "tekeri" <tekeri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steam: Add libva to chrootenv
-Date: Tue, 12 Nov 2019 11:48:07 +0000
-Message-ID: <73281.patch.4d114d2e600d@nixpkgs.nixlore.dev>
-In-Reply-To: <73281@nixpkgs.nixlore.dev>
-References: <73281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pbis-open: init at 9.1.0
+Date: Tue, 12 Nov 2019 11:51:35 +0000
+Message-ID: <73282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73281/commits/4d114d2e600da39c298c023db06fcafe8a4658fb
-X-GitHub-Login: baldo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73282
+X-GitHub-Login: tekeri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After the newest update Steam itself complained about missing files
-and would not start:
+###### Motivation for this change
+For Active Directory integration. This PR only contains the package.
 
-* libva.so.2
-* libva-x11.so.2
+###### Things done
 
-(cherry picked from commit 5a13b856c49ca5fd9b4efc112d772fd657e7e198)
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @dtzWill @abbradar @vcunat @edolstra
+(members are chosen from linux-pam committers)
+
 ---
- pkgs/games/steam/chrootenv.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/games/steam/chrootenv.nix b/pkgs/games/steam/chrootenv.nix
-index b2bca7ca7b97..0de961e6d49f 100644
---- a/pkgs/games/steam/chrootenv.nix
-+++ b/pkgs/games/steam/chrootenv.nix
-@@ -75,6 +75,7 @@ in buildFHSUserEnv rec {
-     xorg.libX11
-     xorg.libXfixes
-     libGL
-+    libva
- 
-     # Not formally in runtime but needed by some games
-     at-spi2-atk
+GitHub: https://github.com/NixOS/nixpkgs/pull/73282
+base-commit: 1b5df99e7aefbeb7e0566bf819f502908399488c
