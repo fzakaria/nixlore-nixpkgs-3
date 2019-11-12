@@ -1,36 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] zotero: 5.0.73 -> 5.0.77 (#72693)
-Date: Tue, 12 Nov 2019 14:00:03 +0000
-Message-ID: <73287.patch.d3cf60344bed@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] glib: Fix setup hook
+Date: Tue, 12 Nov 2019 14:00:04 +0000
+Message-ID: <73287.patch.770a4c7946a1@nixpkgs.nixlore.dev>
 In-Reply-To: <73287@nixpkgs.nixlore.dev>
 References: <73287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73287/commits/d3cf60344bedc94b7f83528c8059cf19637c1a0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73287/commits/770a4c7946a1c55bf6295a34a42e1c4b657d1088
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It was not robust against multiple matching directories, as the called
+function takes exactly 3 arguments.
 ---
- pkgs/applications/office/zotero/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/glib/setup-hook.sh | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/office/zotero/default.nix b/pkgs/applications/office/zotero/default.nix
-index 334a380d9147..34dace1cadb0 100644
---- a/pkgs/applications/office/zotero/default.nix
-+++ b/pkgs/applications/office/zotero/default.nix
-@@ -34,11 +34,11 @@
+diff --git a/pkgs/development/libraries/glib/setup-hook.sh b/pkgs/development/libraries/glib/setup-hook.sh
+index a1cb1f40c58a..20714ea7ab87 100644
+--- a/pkgs/development/libraries/glib/setup-hook.sh
++++ b/pkgs/development/libraries/glib/setup-hook.sh
+@@ -1,9 +1,11 @@
  
- stdenv.mkDerivation rec {
-   pname = "zotero";
--  version = "5.0.73";
-+  version = "5.0.77";
+ make_glib_find_gsettings_schemas() {
+     # For packages that need gschemas of other packages (e.g. empathy)
+-    if [ -d "$1"/share/gsettings-schemas/*/glib-2.0/schemas ]; then
+-        addToSearchPath GSETTINGS_SCHEMAS_PATH "$1/share/gsettings-schemas/"*
+-    fi
++    for maybe_dir in "$1"/share/gsettings-schemas/*/glib-2.0; do
++        if [[ -d "$maybe_dir/schemas" ]]; then
++            addToSearchPath GSETTINGS_SCHEMAS_PATH "$maybe_dir"
++        fi
++    done
+ }
+ addEnvHooks "$hostOffset" make_glib_find_gsettings_schemas
  
-   src = fetchurl {
-     url = "https://download.zotero.org/client/release/${version}/Zotero-${version}_linux-x86_64.tar.bz2";
--    sha256 = "0m2i3l0gy22h6c7rk39cd17vyksyz5l5py2fn9pza8lcbypkwf3l";
-+    sha256 = "1dgxzprpb8f5wpmvlvkxix0xxckfgjsi3wfcy9mb221a17cv0029";
-   };
- 
-   buildInputs= [ wrapGAppsHook gsettings-desktop-schemas gtk3 gnome3.adwaita-icon-theme gnome3.dconf ];
