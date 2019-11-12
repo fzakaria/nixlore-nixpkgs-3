@@ -1,39 +1,32 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] GCC 6: Fix java support
-Date: Tue, 12 Nov 2019 14:58:00 +0000
-Message-ID: <73291@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] GCC 6: Fix java support
+Date: Tue, 12 Nov 2019 14:58:01 +0000
+Message-ID: <73291.patch.903bdf17098f@nixpkgs.nixlore.dev>
+In-Reply-To: <73291@nixpkgs.nixlore.dev>
+References: <73291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73291/commits/903bdf17098f3be43a2c887fdd4a2fc818c7305c
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Major version upper bound was one too low. Sorry!
-
-FIxes #73271
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+Major version upper bound was one too low.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73291
-base-commit: 27670961f5814c5e0276c44242bfec0ec938d084
+ pkgs/development/compilers/gcc/common/configure-flags.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/gcc/common/configure-flags.nix b/pkgs/development/compilers/gcc/common/configure-flags.nix
+index 96026a2d9321..115b018074c7 100644
+--- a/pkgs/development/compilers/gcc/common/configure-flags.nix
++++ b/pkgs/development/compilers/gcc/common/configure-flags.nix
+@@ -21,7 +21,7 @@
+ }:
+ 
+ assert cloog != null -> stdenv.lib.versionOlder version "5";
+-assert langJava -> stdenv.lib.versionOlder version "6";
++assert langJava -> stdenv.lib.versionOlder version "7";
+ 
+ let
+   inherit (stdenv)
