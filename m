@@ -1,44 +1,17 @@
-From: "toonn" <toonn@toonn.io>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/wpa_supplicant: fix unit-start script
-Date: Tue, 12 Nov 2019 17:09:25 +0000
-Message-ID: <73299.patch.82fc9ab5c860@nixpkgs.nixlore.dev>
-In-Reply-To: <73299@nixpkgs.nixlore.dev>
-References: <73299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.geopy: 1.20 -> unstable-2019-11-10
+Date: Tue, 12 Nov 2019 17:12:24 +0000
+Message-ID: <73158.r315700652@nixpkgs.nixlore.dev>
+In-Reply-To: <73158@nixpkgs.nixlore.dev>
+References: <73158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73299/commits/82fc9ab5c860720fa2c097e8dfe19261a9d5226e
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73158#pullrequestreview-315700652
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ever since setting up bonding the `wpa_supplicant-unit-start` script has
-been failing. This is because the file `bonding_masters` in
-`/sys/class/net/` is *not* a directory containing `uevent`.
+do you mind squashing the commits? I would do two, one where you freeze the python2 version, and another where you bump the python3 version, otherwise looks okay...
 
-Adding a test to verify the `uevent` path to be sourced exists resolves
-the problem.
----
- nixos/modules/services/networking/wpa_supplicant.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
-index 294c0d70edea..8f05c3949fba 100644
---- a/nixos/modules/services/networking/wpa_supplicant.nix
-+++ b/nixos/modules/services/networking/wpa_supplicant.nix
-@@ -236,9 +236,12 @@ in {
-         ${if ifaces == [] then ''
-           for i in $(cd /sys/class/net && echo *); do
-             DEVTYPE=
--            source /sys/class/net/$i/uevent
--            if [ "$DEVTYPE" = "wlan" -o -e /sys/class/net/$i/wireless ]; then
--              ifaces="$ifaces''${ifaces:+ -N} -i$i"
-+            UEVENT_PATH=/sys/class/net/$i/uevent
-+            if [ -e "$UEVENT_PATH" ]; then
-+              source "$UEVENT_PATH"
-+              if [ "$DEVTYPE" = "wlan" -o -e /sys/class/net/$i/wireless ]; then
-+                ifaces="$ifaces''${ifaces:+ -N} -i$i"
-+              fi
-             fi
-           done
-         '' else ''
+I would prefer to have some unit tests, generally these don't require network access.
