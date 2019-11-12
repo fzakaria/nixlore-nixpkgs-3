@@ -1,37 +1,37 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eagle: use mkDerivation provided by qt5
-Date: Tue, 12 Nov 2019 16:22:37 +0000
-Message-ID: <73297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eagle: use mkDerivation provided by qt5
+Date: Tue, 12 Nov 2019 16:22:38 +0000
+Message-ID: <73297.patch.a84607a0e9e9@nixpkgs.nixlore.dev>
+In-Reply-To: <73297@nixpkgs.nixlore.dev>
+References: <73297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73297/commits/a84607a0e9e92c0cbeb0aa8401f03637f50b8bdb
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes: #71649
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73297
-base-commit: 93fd7d88888c60ce32aa6241e09dd3804720f2b3
+ pkgs/applications/science/electronics/eagle/eagle.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/electronics/eagle/eagle.nix b/pkgs/applications/science/electronics/eagle/eagle.nix
+index 7789f4cf8bae..7cc71e4978a9 100644
+--- a/pkgs/applications/science/electronics/eagle/eagle.nix
++++ b/pkgs/applications/science/electronics/eagle/eagle.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, makeDesktopItem
++{ stdenv, mkDerivation, fetchurl, makeDesktopItem
+ , libXrender, libXrandr, libXcursor, libX11, libXext, libXi, libxcb
+  , libGL, glib, nss, nspr, expat, alsaLib
+ , qtbase, qtdeclarative, qtsvg, qtlocation, qtwebchannel, qtwebengine
+@@ -11,7 +11,7 @@ let
+       qtbase qtdeclarative qtsvg qtlocation qtwebchannel qtwebengine
+     ];
+   in
+-  stdenv.mkDerivation rec {
++  mkDerivation rec {
+     pname = "eagle";
+     version = "9.5.0";
+ 
