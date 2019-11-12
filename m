@@ -1,21 +1,36 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "tekeri" <tekeri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx-configtool: patch paths to fcitx-remote
-Date: Tue, 12 Nov 2019 11:27:16 +0000
-Message-ID: <73272.c552854192@nixpkgs.nixlore.dev>
-In-Reply-To: <73272@nixpkgs.nixlore.dev>
-References: <73272@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.LogJournald: init at 0.30
+Date: Tue, 12 Nov 2019 11:29:25 +0000
+Message-ID: <73279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73272#issuecomment-552854192
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73279
+X-GitHub-Login: tekeri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@oxalica Thanks for submitting this.
+###### Motivation for this change
+Add a missing perl module. It also provides a patch to fix build with newer systemd.
 
-Although I'd like some more documentation on why this is needed.  What does the `config.h.in` file look like?  Why does exec_prefix need to be replaced with the path to the fcitx derivation?
+###### Things done
 
-Also, is there any way to report this upstream so they can make it easier for us (instead of us having to manually edit the `config.h.in` files)?
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-What does `fcitx-remote -r` do, and why does `fcitx-remote` need to call it?
+###### Notify maintainers
+
+cc @stigtsp @7c6f434c
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73279
+base-commit: ba98027547275b21aeb6ba5f7ebc6524ce5cde6a
