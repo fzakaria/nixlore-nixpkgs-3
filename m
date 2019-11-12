@@ -1,47 +1,49 @@
-From: "Sascha Grunert" <sgrunert@suse.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildah: v1.11.4 -> v1.11.5
-Date: Tue, 12 Nov 2019 15:04:05 +0000
-Message-ID: <73293.patch.9fa0d680d850@nixpkgs.nixlore.dev>
-In-Reply-To: <73293@nixpkgs.nixlore.dev>
-References: <73293@nixpkgs.nixlore.dev>
+Subject: Chromium hangs in Vmware Guest
+Date: Tue, 12 Nov 2019 15:06:43 +0000
+Message-ID: <73294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73293/commits/9fa0d680d850a1ba0996abccdcee29d1e12b620d
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73294
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sascha Grunert <sgrunert@suse.com>
----
- pkgs/development/tools/buildah/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Describe the bug**
+Very often every 2-5 minutes chrome hangs inside the vmware box. This issue does not happen without open-vm-tools. Maybe just open-vm-tools is outdated? 🤔 
 
-diff --git a/pkgs/development/tools/buildah/default.nix b/pkgs/development/tools/buildah/default.nix
-index ace42560db89..bc723152178f 100644
---- a/pkgs/development/tools/buildah/default.nix
-+++ b/pkgs/development/tools/buildah/default.nix
-@@ -4,13 +4,13 @@
- 
- buildGoPackage rec {
-   pname = "buildah";
--  version = "1.11.4";
-+  version = "1.11.5";
- 
-   src = fetchFromGitHub {
-     owner  = "containers";
-     repo   = "buildah";
-     rev    = "v${version}";
--    sha256 = "11jdjrmyafy3fnnp4cdxh3fncjbcy7gggpzwp4n857ij7k2581hl";
-+    sha256 = "09bfv2pypd66dnqvrhgcg35fsahi2k0kn5dnnbfqc39g0vfz29r7";
-   };
- 
-   outputs = [ "bin" "man" "out" ];
-@@ -35,6 +35,6 @@ buildGoPackage rec {
-     description = "A tool which facilitates building OCI images";
-     homepage = "https://github.com/containers/buildah";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ Profpatsch vdemeester ];
-+    maintainers = with maintainers; [ Profpatsch vdemeester saschagrunert ];
-   };
- }
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Create a VM in VMware Workstation
+2. Install nixos with chrome and open chrome and surf
+3. After short time it hangs. (Happends on everything that depends on chromium)
+
+**Expected behavior**
+Not haning
+
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
+
+**Additional context**
+Add any other context about the problem here.
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.3.8, NixOS, 20.03pre200231.7827d3f4497 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.1`
+ - channels(root): `"nixos-20.03pre200231.7827d3f4497"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module: open-vm-tools
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/73294
