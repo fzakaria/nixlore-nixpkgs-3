@@ -1,15 +1,20 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] podman: 1.6.2 -> 1.6.3
-Date: Tue, 12 Nov 2019 17:00:26 +0000
-Message-ID: <73016.r315689842@nixpkgs.nixlore.dev>
-In-Reply-To: <73016@nixpkgs.nixlore.dev>
-References: <73016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfburn: 0.5.5 -> 0.6.1, tested on nixos x86_64
+Date: Tue, 12 Nov 2019 18:51:24 +0000
+Message-ID: <72953.c553055820@nixpkgs.nixlore.dev>
+In-Reply-To: <72953@nixpkgs.nixlore.dev>
+References: <72953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73016#pullrequestreview-315689842
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72953#issuecomment-553055820
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think there is a man page missing from this release. The commit https://github.com/containers/libpod/commit/079164c39193ee35641e2f4b680d8e69fe553625 is not part of v1.6.3. Does this hurt us?
+@worldofpeace
+> merged to 19.09 in 8ed1e7df1fff601eba1850853a1f8cd9aab9a7ad
+
+thanks a lot
+
+would it be possible to cherry pick this also to master?
