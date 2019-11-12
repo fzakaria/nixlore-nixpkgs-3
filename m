@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gettext: 0.19.8.1 -> 0.20.1
-Date: Tue, 12 Nov 2019 13:49:36 +0000
-Message-ID: <72946.merged.1573566576@nixpkgs.nixlore.dev>
-In-Reply-To: <72946@nixpkgs.nixlore.dev>
-References: <72946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] python3Packages.pycairo: 1.18.1 -> 1.18.2
+Date: Tue, 12 Nov 2019 14:05:23 +0000
+Message-ID: <72849.c552907214@nixpkgs.nixlore.dev>
+In-Reply-To: <72849@nixpkgs.nixlore.dev>
+References: <72849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72946
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72849#issuecomment-552907214
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3e267ad39b2b4a412509f43afc80294b7dd05852.
+@FRidh Yep, will do this shortly as I have the time. Thanks for the reminder :+1:
