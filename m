@@ -1,37 +1,98 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] vim: 8.1.2188 -> 8.1.2237
-Date: Tue, 12 Nov 2019 13:59:32 +0000
-Message-ID: <73287.patch.02c3bcee61b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] nixosTests.systemd-nspawn: add test
+Date: Tue, 12 Nov 2019 13:59:33 +0000
+Message-ID: <73287.patch.52ed193ec7f1@nixpkgs.nixlore.dev>
 In-Reply-To: <73287@nixpkgs.nixlore.dev>
 References: <73287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73287/commits/02c3bcee61b6bbe61f34b043c1b511776039ed00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73287/commits/52ed193ec7f167579b8acbb27d02283ae9e92eff
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This adds a test downloading an nspawn container via http, and ensures
+sha256sum verification and gpg signature verification work.
 ---
- pkgs/applications/editors/vim/common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/all-tests.nix      |  1 +
+ nixos/tests/systemd-nspawn.nix | 58 ++++++++++++++++++++++++++++++++++
+ 2 files changed, 59 insertions(+)
+ create mode 100644 nixos/tests/systemd-nspawn.nix
 
-diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
-index 9d22cdbf4a86..0a099ea630d3 100644
---- a/pkgs/applications/editors/vim/common.nix
-+++ b/pkgs/applications/editors/vim/common.nix
-@@ -1,12 +1,12 @@
- { lib, fetchFromGitHub }:
- rec {
--  version = "8.1.2188";
-+  version = "8.1.2237";
- 
-   src = fetchFromGitHub {
-     owner = "vim";
-     repo = "vim";
-     rev = "v${version}";
--    sha256 = "0ixq96l991b84sj66v63ds61yr75gx5zz411213yn6bz3s2fvlcv";
-+    sha256 = "1qwh3cw5zmjmnk07g0nc8nz8k5nlq9ilvvygnfdjy1fqg69q8p0h";
-   };
- 
-   enableParallelBuilding = true;
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 10564e063c69..67766cc1512d 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -269,6 +269,7 @@ in
+   systemd-confinement = handleTest ./systemd-confinement.nix {};
+   systemd-timesyncd = handleTest ./systemd-timesyncd.nix {};
+   systemd-networkd-wireguard = handleTest ./systemd-networkd-wireguard.nix {};
++  systemd-nspawn = handleTest ./systemd-nspawn.nix {};
+   pdns-recursor = handleTest ./pdns-recursor.nix {};
+   taskserver = handleTest ./taskserver.nix {};
+   telegraf = handleTest ./telegraf.nix {};
+diff --git a/nixos/tests/systemd-nspawn.nix b/nixos/tests/systemd-nspawn.nix
+new file mode 100644
+index 000000000000..c2039bb5980c
+--- /dev/null
++++ b/nixos/tests/systemd-nspawn.nix
+@@ -0,0 +1,58 @@
++import ./make-test.nix ({pkgs, lib, ...}:
++let
++  gpgKeyring = (pkgs.runCommand "gpg-keyring" { buildInputs = [ pkgs.gnupg ]; } ''
++    mkdir -p $out
++    export GNUPGHOME=$out
++    cat > foo <<EOF
++      %echo Generating a basic OpenPGP key
++      %no-protection
++      Key-Type: DSA
++      Key-Length: 1024
++      Subkey-Type: ELG-E
++      Subkey-Length: 1024
++      Name-Real: Joe Tester
++      Name-Email: joe@foo.bar
++      Expire-Date: 0
++      # Do a commit here, so that we can later print "done"
++      %commit
++      %echo done
++    EOF
++    gpg --batch --generate-key foo
++    rm $out/S.gpg-agent $out/S.gpg-agent.*
++    gpg --export joe@foo.bar -a > $out/pubkey.gpg
++  '');
++
++  nspawnImages = (pkgs.runCommand "localhost" { buildInputs = [ pkgs.coreutils pkgs.gnupg ]; } ''
++    mkdir -p $out
++    cd $out
++    dd if=/dev/urandom of=$out/testimage.raw bs=$((1024*1024+7)) count=5
++    sha256sum testimage.raw > SHA256SUMS
++    export GNUPGHOME="$(mktemp -d)"
++    cp -R ${gpgKeyring}/* $GNUPGHOME
++    gpg --batch --sign --detach-sign --output SHA256SUMS.gpg SHA256SUMS
++  '');
++in {
++  name = "opensmtpd";
++
++  nodes = {
++    server = { pkgs, ... }: {
++      networking.firewall.allowedTCPPorts = [ 80 ];
++      services.nginx = {
++        enable = true;
++        virtualHosts."server".root = nspawnImages;
++      };
++    };
++    client = { pkgs, ... }: {
++      environment.etc."systemd/import-pubring.gpg".source = "${gpgKeyring}/pubkey.gpg";
++    };
++  };
++
++  testScript = ''
++    startAll;
++
++    $server->waitForUnit("nginx.service");
++    $client->waitForUnit("network-online.target");
++    $client->succeed("machinectl pull-raw --verify=signature http://server/testimage.raw");
++    $client->succeed("cmp /var/lib/machines/testimage.raw ${nspawnImages}/testimage.raw");
++  '';
++})
