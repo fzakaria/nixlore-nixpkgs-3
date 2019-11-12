@@ -1,15 +1,15 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kde_applications: 19.08.1 -> 19.08.2
-Date: Tue, 12 Nov 2019 19:37:21 +0000
-Message-ID: <73172.c553079785@nixpkgs.nixlore.dev>
-In-Reply-To: <73172@nixpkgs.nixlore.dev>
-References: <73172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb: 10.3.18 -> 10.3.20
+Date: Tue, 12 Nov 2019 19:41:27 +0000
+Message-ID: <73267.c553081520@nixpkgs.nixlore.dev>
+In-Reply-To: <73267@nixpkgs.nixlore.dev>
+References: <73267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73172#issuecomment-553079785
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73267#issuecomment-553081520
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#73304 but I didn't test everything yet
+Though now I'm wondering why the build failure said `10.3.18`. I used `nix-review` off of the current working tree.
