@@ -1,79 +1,81 @@
-From: "fuwa" <fuwa25519@protonmail.com>
+From: "treffynnon" <treffynnon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wownero: 0.6.1.2 -> 0.7.0
-Date: Tue, 12 Nov 2019 05:00:58 +0000
-Message-ID: <73269.patch.ebb8052ac3c1@nixpkgs.nixlore.dev>
-In-Reply-To: <73269@nixpkgs.nixlore.dev>
-References: <73269@nixpkgs.nixlore.dev>
+Subject: [luaPackages.luasystem] Darwin install fails due to unecessary tight coupling with glibc
+Date: Tue, 12 Nov 2019 05:10:52 +0000
+Message-ID: <73270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73269/commits/ebb8052ac3c1b4f4057334d1c4b366913ac28f5e
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73270
+X-GitHub-Login: treffynnon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/wownero.nix | 29 ++++++++++++-----------
- 1 file changed, 15 insertions(+), 14 deletions(-)
+**Describe the bug**
+Installing the Lua module/package of `busted` fails on OSX with a notice stating it cannot be installed on darwin architecture.
 
-diff --git a/pkgs/applications/blockchains/wownero.nix b/pkgs/applications/blockchains/wownero.nix
-index 365afb5a2411..8b25e098b2fe 100644
---- a/pkgs/applications/blockchains/wownero.nix
-+++ b/pkgs/applications/blockchains/wownero.nix
-@@ -1,27 +1,25 @@
--{ stdenv, fetchFromGitHub, cmake, pkgconfig, git
--, boost, miniupnpc_2, openssl, unbound, cppzmq
--, zeromq, pcsclite, readline, libsodium, rapidjson
-+{ stdenv, fetchFromGitHub, cmake, boost, miniupnpc_2, openssl, unbound
-+, readline, libsodium, rapidjson
- }:
- 
- with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   pname = "wownero";
-+  version = "0.7.0";
- 
--  version = "0.6.1.2";
-   src = fetchFromGitHub {
-     owner = "wownero";
-     repo = "wownero";
-     rev    = "v${version}";
--    sha256 = "03q3pviyhrldpa3f4ly4d97jr39hvrz37chl102bap0790d9lk09";
-+    sha256 = "0lji24s6346qxcj4pmylv8byb8fnqzpmz81rx4i3zhc1bcsvdwas";
-     fetchSubmodules = true;
-   };
- 
--  nativeBuildInputs = [ cmake pkgconfig git ];
-+  nativeBuildInputs = [ cmake ];
- 
-   buildInputs = [
--    boost miniupnpc_2 openssl unbound rapidjson
--    cppzmq zeromq pcsclite readline libsodium
-+    boost miniupnpc_2 openssl unbound rapidjson readline libsodium
-   ];
- 
-   cmakeFlags = [
-@@ -30,13 +28,16 @@ stdenv.mkDerivation rec {
-   ];
- 
-   meta = {
--    description = "Wownero is a fork of the cryptocurrency Monero with primary alterations";
-+    description = ''
-+      A privacy-centric memecoin that was fairly launched on April 1, 2018 with
-+      no pre-mine, stealth-mine or ICO
-+    '';
-     longDescription = ''
--      Wownero’s emission is capped and supply is finite. Wownero is a fairly
--      launched coin with no premine. It’s not a fork of another blockchain. With
--      its own genesis block there is no degradation of privacy caused by ring
--      signatures using different participants for the same transaction outputs.
--      Unlike opposing forks.
-+      Wownero has a maximum supply of around 184 million WOW with a slow and
-+      steady emission over 50 years. It is a fork of Monero, but with its own
-+      genesis block, so there is no degradation of privacy due to ring
-+      signatures using different participants for the same tx outputs on
-+      opposing forks.
-     '';
-     homepage    = http://wownero.org/;
-     license     = licenses.bsd3;
+This is due to a tight coupling in the nix derivation for `luasystem` to `glibc` - this is performed in this override specification [lua-modules/overrides.nix#L228](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/lua-modules/overrides.nix#L228). Unfortunately, `glibc` is not available on darwin so this breaks the build for OSX.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Specify `(pkgs.lua.withPackages(ps: with ps; [ luasystem ]))`
+2. Attempt to build/nix-shell/rebuild on Darwin
+
+**Expected behavior**
+busted is built and installed.
+
+**Additional context**
+To workaround this I have the following `shell.nix` to get `busted` to install:
+```nix
+let
+  pkgs = import (
+    builtins.fetchTarball {
+      name = "nix-master-25fb1e59d6";
+      url = https://github.com/NixOS/nixpkgs/archive/25fb1e59d61b735f2e7c759c37feb449ce7eb8ae.tar.gz;
+      sha256 = "0bxb2qlp9cf1g78pa2mqllp7d0s0n8ypr7m39q3rl76adlmkr8qa";
+    }
+  ) {};
+  # remove the glibc override configured in https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/lua-modules/overrides.nix#L228
+  luaSystemNoGlibc = pkgs.luaPackages.luasystem.override({
+    buildInputs = [];
+  });
+  # tie the custom luasystem into the busted dependencies specification
+  bustedNoGlibc = with pkgs; luaPackages.busted.override({
+    propagatedBuildInputs = with luaPackages; [ lua lua_cliargs luafilesystem luaSystemNoGlibc dkjson say luassert lua-term penlight mediator_lua ];
+  });
+  # ignore collisions between versions of lua - they look to be the same - not sure why it happens
+  luaBusted = (pkgs.lua.withPackages(ps: with ps; [ bustedNoGlibc ])).override(args: {
+    ignoreCollisions = true;
+  });
+in
+  with pkgs;
+  stdenv.mkDerivation {
+    name = "nix-setup";
+    buildInputs = [
+      bashInteractive
+      # install the custom busted library
+      luaBusted
+    ];
+  }
+```
+
+**Metadata**
+
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 18.7.0, macOS 10.14.6`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.3.1`
+ - channels(simon): `"darwin, home-manager-19.09, nixpkgs-20.03pre197736.91d5b3f07d2"`
+ - nixpkgs: `/Users/simon/.nix-defexpr/channels/nixpkgs`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+  luaPackages.luasystem
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/73270
