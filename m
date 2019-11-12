@@ -1,37 +1,21 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ! fixup
-Date: Tue, 12 Nov 2019 16:24:12 +0000
-Message-ID: <73298.patch.df15147e1fc0@nixpkgs.nixlore.dev>
-In-Reply-To: <73298@nixpkgs.nixlore.dev>
-References: <73298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: add QA documentation
+Date: Tue, 12 Nov 2019 16:25:14 +0000
+Message-ID: <73296.rc345307491@nixpkgs.nixlore.dev>
+In-Reply-To: <73296.patch.d2d1c533b012@nixpkgs.nixlore.dev>
+References: <73296@nixpkgs.nixlore.dev> <73296.patch.d2d1c533b012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73298/commits/df15147e1fc070f9dc2cc5a7637798a889a448c3
-X-GitHub-Login: gameboo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73296#discussion_r345307491
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/texstudio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/rust/1_39_0.nix b/pkgs/development/compilers/rust/1_39_0.nix
+> @@ -1,3 +1,8 @@
+> +# After updating check ...
+> +# 1. if rustc can produce rust binaries on x86_64-linux, aarch64-linux and x86_64-darwin:
+> +#    i.e. nix build -f . fd or @GrahamcOfBorg build fd on github
 
-diff --git a/pkgs/applications/editors/texstudio/default.nix b/pkgs/applications/editors/texstudio/default.nix
-index 5a3ff7dc4f11..f986d79ec50b 100644
---- a/pkgs/applications/editors/texstudio/default.nix
-+++ b/pkgs/applications/editors/texstudio/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, mkDerivation, qmake, qtbase, qtscript, qtsvg,
-+{ lib, mkDerivation, fetchFromGitHub, qmake, qtbase, qtscript, qtsvg,
-   poppler, zlib, pkgconfig }:
- 
- mkDerivation rec {
-@@ -17,7 +17,7 @@ mkDerivation rec {
- 
-   qmakeFlags = [ "NO_APPDATA=True" ];
- 
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     description = "TeX and LaTeX editor";
-     longDescription=''
- 	Fork of TeXMaker, this editor is a full fledged IDE for
+What does `fd` mean? And to what directory does `-f .` refer?
