@@ -1,17 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: add QA documentation
-Date: Tue, 12 Nov 2019 17:00:06 +0000
-Message-ID: <73296.c552986364@nixpkgs.nixlore.dev>
-In-Reply-To: <73296@nixpkgs.nixlore.dev>
-References: <73296@nixpkgs.nixlore.dev>
+Subject: Re: pipenv broken on nixos-19.09
+Date: Tue, 12 Nov 2019 17:01:05 +0000
+Message-ID: <73254.c552986811@nixpkgs.nixlore.dev>
+In-Reply-To: <73254@nixpkgs.nixlore.dev>
+References: <73254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73296#issuecomment-552986364
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73254#issuecomment-552986811
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yeah. Maybe I should add this as well, we usually prefer to merge rustc updates to staging.
+> Would it make sense to have a test that would try to run pipenv install <something> after the build is completed so we catch a potential future regression like this one? I can give it a stab.
 
-Thanks, we should be doing this always. I can recall at least two occasions where this has taken up my time because there were urgent failures on master because of a rustc update. When it's on staging it isn't as urgent and we can fix it during its workflow.
+Unfortunately that can't really be done in a sandbox environment. Would need to prefetch the dependencies like @FRidh states.
+
+You could have a testScript which does the installation steps. But you would need to mention it in the expression, and it would have to be ran manually, not as part of the build. Not particularly elegant, but it's more than nothing.
