@@ -1,30 +1,37 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] qtbase-setup-hook: `postPhases` may be undefined
-Date: Tue, 12 Nov 2019 13:59:31 +0000
-Message-ID: <73287.patch.9b274e2962d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] vim: 8.1.2188 -> 8.1.2237
+Date: Tue, 12 Nov 2019 13:59:32 +0000
+Message-ID: <73287.patch.02c3bcee61b6@nixpkgs.nixlore.dev>
 In-Reply-To: <73287@nixpkgs.nixlore.dev>
 References: <73287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73287/commits/9b274e2962d9d133930a4fd03b2691fc4f6f56cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73287/commits/02c3bcee61b6bbe61f34b043c1b511776039ed00
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My earlier sed missed this because it already had `{..}`.
 ---
- pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/editors/vim/common.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh b/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh
-index 836e154148be..9f2a9f06f1ab 100644
---- a/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh
-+++ b/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh
-@@ -62,5 +62,5 @@ postPatchMkspecs() {
-     fi
- }
- if [ -z "${dontPatchMkspecs-}" ]; then
--    postPhases="${postPhases}${postPhases:+ }postPatchMkspecs"
-+    postPhases="${postPhases-}${postPhases:+ }postPatchMkspecs"
- fi
+diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
+index 9d22cdbf4a86..0a099ea630d3 100644
+--- a/pkgs/applications/editors/vim/common.nix
++++ b/pkgs/applications/editors/vim/common.nix
+@@ -1,12 +1,12 @@
+ { lib, fetchFromGitHub }:
+ rec {
+-  version = "8.1.2188";
++  version = "8.1.2237";
+ 
+   src = fetchFromGitHub {
+     owner = "vim";
+     repo = "vim";
+     rev = "v${version}";
+-    sha256 = "0ixq96l991b84sj66v63ds61yr75gx5zz411213yn6bz3s2fvlcv";
++    sha256 = "1qwh3cw5zmjmnk07g0nc8nz8k5nlq9ilvvygnfdjy1fqg69q8p0h";
+   };
+ 
+   enableParallelBuilding = true;
