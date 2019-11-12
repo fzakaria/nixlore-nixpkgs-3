@@ -1,27 +1,27 @@
-From: "curiousleo" <curiousleo@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lorri: init at version unstable-2019-10-30
-Date: Tue, 12 Nov 2019 10:42:24 +0000
-Message-ID: <72889.rc345132473@nixpkgs.nixlore.dev>
-In-Reply-To: <72889.rc345128268@nixpkgs.nixlore.dev>
-References: <72889@nixpkgs.nixlore.dev> <72889.rc345128268@nixpkgs.nixlore.dev>
+Date: Tue, 12 Nov 2019 11:05:53 +0000
+Message-ID: <72889.rc345143588@nixpkgs.nixlore.dev>
+In-Reply-To: <72889.rc345112805@nixpkgs.nixlore.dev>
+References: <72889@nixpkgs.nixlore.dev> <72889.rc345112805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72889#discussion_r345132473
-X-GitHub-Login: curiousleo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72889#discussion_r345143588
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/lorri/default.nix b/pkgs/tools/misc/lorri/default.nix
-> @@ -0,0 +1,49 @@
+> diff --git a/nixos/modules/services/development/lorri.nix b/nixos/modules/services/development/lorri.nix
+> @@ -0,0 +1,56 @@
 > [...]
-> +    sha256 = "0fcl79ndaziwd8d74mk1lsijz34p2inn64b4b4am3wsyk184brzq";
-> +  };
-> +
-> +  passthru.updateScript = with builtins; writeScript "copy-runtime-nix.sh" ''
-> +    #!${runtimeShell}
-> +    cp ${src}/nix/runtime.nix ${toString ./runtime.nix}
-> +    cp ${src}/nix/runtime-closure.nix.template ${toString ./runtime-closure.nix.template}
-> +  '';
+> +      description = "Socket for Lorri Daemon";
+> +      wantedBy = [ "sockets.target" ];
+> +      unitConfig = {
+> +        ConditionUser = "!@system";
+> +      };
+> +      socketConfig = {
+> +        ListenStream = "%t/${socketPath}";
+> +        RuntimeDirectory = "lorri";
 
-Done, thanks!
+I assume we should set `RuntimeDirectory` in `lorri.service` too - it also requires `%t/lorri` - just in case people manually start `lorri.service`, without `lorri.socket` being enabled.
