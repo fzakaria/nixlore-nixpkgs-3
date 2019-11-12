@@ -1,15 +1,15 @@
-From: "justinwoo" <justinwoo@users.noreply.github.com>
+From: "baldo" <baldo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] purescript: 0.13.3 -> 0.13.4
-Date: Tue, 12 Nov 2019 14:10:04 +0000
-Message-ID: <73156.c552908998@nixpkgs.nixlore.dev>
-In-Reply-To: <73156@nixpkgs.nixlore.dev>
-References: <73156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.09] steam: Add libva to chrootenv
+Date: Tue, 12 Nov 2019 14:11:15 +0000
+Message-ID: <73281.c552909453@nixpkgs.nixlore.dev>
+In-Reply-To: <73281@nixpkgs.nixlore.dev>
+References: <73281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73156#issuecomment-552908998
-X-GitHub-Login: justinwoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73281#issuecomment-552909453
+X-GitHub-Login: baldo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lgtm, how do we get this merged?
+@worldofpeace Done. Wasn't aware of that flag. Thanks for the pointer. :)
