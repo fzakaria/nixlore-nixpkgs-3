@@ -1,15 +1,15 @@
-From: "mawis" <mawis@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: eagle package broken
-Date: Tue, 12 Nov 2019 16:59:37 +0000
-Message-ID: <71649.c552986098@nixpkgs.nixlore.dev>
-In-Reply-To: <71649@nixpkgs.nixlore.dev>
-References: <71649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [staging] mariadb-connector-c: reduce closure size
+Date: Tue, 12 Nov 2019 17:08:09 +0000
+Message-ID: <71860.c552990103@nixpkgs.nixlore.dev>
+In-Reply-To: <71860@nixpkgs.nixlore.dev>
+References: <71860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71649#issuecomment-552986098
-X-GitHub-Login: mawis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71860#issuecomment-552990103
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for merging it :)
+This could still probably use some love, I'll try to get down to 0 regressions
