@@ -1,27 +1,23 @@
-From: "urbas" <urbas@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: add support for armv7l targets
-Date: Tue, 12 Nov 2019 19:41:15 +0000
-Message-ID: <72480.rc345406652@nixpkgs.nixlore.dev>
-In-Reply-To: <72480.rc344416707@nixpkgs.nixlore.dev>
-References: <72480@nixpkgs.nixlore.dev> <72480.rc344416707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] stdenv: enable __structuredAttrs
+Date: Tue, 12 Nov 2019 22:10:35 +0000
+Message-ID: <72074.rc345472380@nixpkgs.nixlore.dev>
+In-Reply-To: <72074@nixpkgs.nixlore.dev>
+References: <72074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72480#discussion_r345406652
-X-GitHub-Login: urbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074#discussion_r345472380
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/default.nix b/pkgs/development/compilers/rust/default.nix
-> @@ -5,13 +5,22 @@
-> [...]
->        inherit rustc cargo;
->      };
->  
-> +    toRustTarget = nixTarget: {
-> +        x86_64-pc-mingw32 = "x86_64-pc-windows-gnu";
-> +      }.${nixTarget} or (
-> +        let
-> +          armMatch = builtins.match "armv7[al]-(.*)" nixTarget;
+> diff --git a/pkgs/development/libraries/gstreamer/base/default.nix b/pkgs/development/libraries/gstreamer/base/default.nix
+> @@ -80,7 +80,7 @@ stdenv.mkDerivation rec {
+>      ++ lib.optional (!stdenv.isDarwin) libvisual
+>      ++ lib.optional enableAlsa alsaLib
+>      ++ lib.optionals enableX11 [ libXv pango ]
+> -    ++ lib.optional enableWayland wayland
+> +    ++ lib.optionals enableWayland [ wayland wayland-protocols ]
 
-I'll apply the fixes @lopsided98 recommended.
+Is perhaps now needing wayland-protocols symptomatic of an underlying issue that we should fix instead?
