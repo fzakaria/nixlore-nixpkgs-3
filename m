@@ -1,30 +1,37 @@
-From: "Herman Fries" <baracoder@googlemail.com>
+From: "kylesferrazza" <kylesferrazza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] dotnetPackages: Fix apphost binary
-Date: Tue, 12 Nov 2019 00:12:16 +0000
-Message-ID: <73262.patch.5f97a9683e8e@nixpkgs.nixlore.dev>
-In-Reply-To: <73262@nixpkgs.nixlore.dev>
-References: <73262@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] numix-solarized-gtk-theme: 20170810 -> 20180913
+Date: Tue, 12 Nov 2019 00:12:23 +0000
+Message-ID: <73263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73262/commits/5f97a9683e8e43977958a440600744f94e311011
-X-GitHub-Login: baracoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73263
+X-GitHub-Login: kylesferrazza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/dotnet/buildDotnet.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/dotnet/buildDotnet.nix b/pkgs/development/compilers/dotnet/buildDotnet.nix
-index 0c2222c4c83d..58e67ff008ae 100644
---- a/pkgs/development/compilers/dotnet/buildDotnet.nix
-+++ b/pkgs/development/compilers/dotnet/buildDotnet.nix
-@@ -49,6 +49,7 @@ in stdenv.mkDerivation rec {
-         patchelf --set-interpreter "${stdenv.cc.bintools.dynamicLinker}" $out/dotnet
-         patchelf --set-rpath "${rpath}" $out/dotnet
-         find $out -type f -name "*.so" -exec patchelf --set-rpath '$ORIGIN:${rpath}' {} \;
-+        find $out -type f -name "apphost" -exec patchelf --set-interpreter "${stdenv.cc.bintools.dynamicLinker}" --set-rpath '$ORIGIN:${rpath}' {} \;
-     '';
- 
-     doInstallCheck = true;
+Missing some of the newer schemes like SolarizedDarkCyan
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73263
+base-commit: e3b76760e38912e5b3298dfc19f9c75e7ed2ffd9
