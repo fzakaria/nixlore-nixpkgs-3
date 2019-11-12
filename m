@@ -1,67 +1,112 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] remove a few boost overrides optimistically
-Date: Tue, 12 Nov 2019 13:59:10 +0000
-Message-ID: <73287.patch.e74d57584fca@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] generic/setup.sh: Unset locally defined variables
+Date: Tue, 12 Nov 2019 13:59:11 +0000
+Message-ID: <73287.patch.1601a7fcce38@nixpkgs.nixlore.dev>
 In-Reply-To: <73287@nixpkgs.nixlore.dev>
 References: <73287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73287/commits/e74d57584fca7e1a4480feaced887c50538a3363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73287/commits/1601a7fcce389ae3f1b1b36676fd5545035566af
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build-tested the changes packages.
-
-May be more that can be cleaned up.
+setup.sh adds a bunch of variables that only it needs. To avoid
+polluting environments, we should unset these as soon as we are done
+with them.
 ---
- pkgs/top-level/all-packages.nix | 14 ++++----------
- 1 file changed, 4 insertions(+), 10 deletions(-)
+ pkgs/stdenv/generic/setup.sh | 35 ++++++++++++++++++++++-------------
+ 1 file changed, 22 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d3cc005daad5..aee984452a09 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3877,9 +3877,7 @@ in
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index 311292169ecd..95aef80fe7e8 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -280,6 +280,8 @@ for i in $initialPath; do
+     fi
+ done
  
-   i2p = callPackage ../tools/networking/i2p {};
++unset i
++
+ if (( "${NIX_DEBUG:-0}" >= 1 )); then
+     echo "initial path: $PATH"
+ fi
+@@ -309,11 +311,11 @@ declare -a pkgsBuildBuild pkgsBuildHost pkgsBuildTarget
+ declare -a pkgsHostHost pkgsHostTarget
+ declare -a pkgsTargetTarget
  
--  i2pd = callPackage ../tools/networking/i2pd {
--    boost = boost165;
--  };
-+  i2pd = callPackage ../tools/networking/i2pd { };
+-declare -ra pkgBuildAccumVars=(pkgsBuildBuild pkgsBuildHost pkgsBuildTarget)
+-declare -ra pkgHostAccumVars=(pkgsHostHost pkgsHostTarget)
+-declare -ra pkgTargetAccumVars=(pkgsTargetTarget)
++declare -a pkgBuildAccumVars=(pkgsBuildBuild pkgsBuildHost pkgsBuildTarget)
++declare -a pkgHostAccumVars=(pkgsHostHost pkgsHostTarget)
++declare -a pkgTargetAccumVars=(pkgsTargetTarget)
  
-   i-score = libsForQt5.callPackage ../applications/audio/i-score { };
+-declare -ra pkgAccumVarVars=(pkgBuildAccumVars pkgHostAccumVars pkgTargetAccumVars)
++declare -a pkgAccumVarVars=(pkgBuildAccumVars pkgHostAccumVars pkgTargetAccumVars)
  
-@@ -4458,9 +4456,7 @@ in
  
-   file-rename = callPackage ../tools/filesystems/file-rename { };
+ # Hooks
+@@ -322,11 +324,11 @@ declare -a envBuildBuildHooks envBuildHostHooks envBuildTargetHooks
+ declare -a envHostHostHooks envHostTargetHooks
+ declare -a envTargetTargetHooks
  
--  kea = callPackage ../tools/networking/kea {
--    boost = boost165;
--  };
-+  kea = callPackage ../tools/networking/kea { };
+-declare -ra pkgBuildHookVars=(envBuildBuildHook envBuildHostHook envBuildTargetHook)
+-declare -ra pkgHostHookVars=(envHostHostHook envHostTargetHook)
+-declare -ra pkgTargetHookVars=(envTargetTargetHook)
++declare -a pkgBuildHookVars=(envBuildBuildHook envBuildHostHook envBuildTargetHook)
++declare -a pkgHostHookVars=(envHostHostHook envHostTargetHook)
++declare -a pkgTargetHookVars=(envTargetTargetHook)
  
-   ispell = callPackage ../tools/text/ispell {};
+-declare -ra pkgHookVarVars=(pkgBuildHookVars pkgHostHookVars pkgTargetHookVars)
++declare -a pkgHookVarVars=(pkgBuildHookVars pkgHostHookVars pkgTargetHookVars)
  
-@@ -15110,9 +15106,7 @@ in
-     libtool = darwin.cctools;
-   };
+ # Add env hooks for all sorts of deps with the specified host offset.
+ addEnvHooks() {
+@@ -342,26 +344,26 @@ addEnvHooks() {
  
--  rippled = callPackage ../servers/rippled {
--    boost = boost167;
--  };
-+  rippled = callPackage ../servers/rippled { };
+ # Propagated dep files
  
-   rippled-validator-keys-tool = callPackage ../servers/rippled/validator-keys-tool.nix {
-     boost = boost167.override {
-@@ -18963,7 +18957,7 @@ in
-   k3d = callPackage ../applications/graphics/k3d {
-     inherit (pkgs.gnome2) gtkglext;
-     stdenv = gcc6Stdenv;
--    boost = boost166.override { enablePython = true; };
-+    boost = boost.override { enablePython = true; };
-   };
+-declare -ra propagatedBuildDepFiles=(
++declare -a propagatedBuildDepFiles=(
+     propagated-build-build-deps
+     propagated-native-build-inputs # Legacy name for back-compat
+     propagated-build-target-deps
+ )
+-declare -ra propagatedHostDepFiles=(
++declare -a propagatedHostDepFiles=(
+     propagated-host-host-deps
+     propagated-build-inputs # Legacy name for back-compat
+ )
+-declare -ra propagatedTargetDepFiles=(
++declare -a propagatedTargetDepFiles=(
+     propagated-target-target-deps
+ )
+-declare -ra propagatedDepFilesVars=(
++declare -a propagatedDepFilesVars=(
+     propagatedBuildDepFiles
+     propagatedHostDepFiles
+     propagatedTargetDepFiles
+ )
  
-   k9copy = libsForQt5.callPackage ../applications/video/k9copy {};
+ # Platform offsets: build = -1, host = 0, target = 1
+-declare -ra allPlatOffsets=(-1 0 1)
++declare -a allPlatOffsets=(-1 0 1)
+ 
+ 
+ # Mutually-recursively find all build inputs. See the dependency section of the
+@@ -605,6 +607,13 @@ _addToEnv() {
+ _addToEnv
+ 
+ 
++# Unset setup-specific declared variables
++unset allPlatOffsets
++unset pkgBuildAccumVars pkgHostAccumVars pkgTargetAccumVars pkgAccumVarVars
++unset pkgBuildHookVars pkgHostHookVars pkgTargetHookVars pkgHookVarVars
++unset propagatedBuildDepFiles propagatedHostDepFiles propagatedTargetDepFiles propagatedDepFilesVars
++
++
+ _addRpathPrefix "$out"
+ 
+ 
