@@ -1,19 +1,15 @@
-From: "ingenieroariel" <ingenieroariel@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] python3Packages.apache-airflow init 1.10.5
+Subject: Re: [PATCH 0/1] mariadb: 10.3.18 -> 10.3.20
 Date: Tue, 12 Nov 2019 19:53:21 +0000
-Message-ID: <73074.rc345412289@nixpkgs.nixlore.dev>
-In-Reply-To: <73074.rc344411087@nixpkgs.nixlore.dev>
-References: <73074@nixpkgs.nixlore.dev> <73074.rc344411087@nixpkgs.nixlore.dev>
+Message-ID: <73267.c553086596@nixpkgs.nixlore.dev>
+In-Reply-To: <73267@nixpkgs.nixlore.dev>
+References: <73267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73074#discussion_r345412289
-X-GitHub-Login: ingenieroariel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73267#issuecomment-553086596
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/apache-airflow/pendulum-fix.patch b/pkgs/development/python-modules/apache-airflow/pendulum-fix.patch
-> @@ -0,0 +1,41 @@
-> +diff --git a/airflow/settings.py b/airflow/settings.py
-
-Created: https://github.com/apache/airflow/pull/6561#issuecomment-553072328
+Ok forget that failure. I suspect what happened was `nix-review` just applied my staged changes (removing the patch) on top of the current nixpkgs instead of using the commit I had checked out. That would be explained by a variable named `CRYPT_LIBS` being broken. I'll let you know when my rebuild finishes.
