@@ -1,33 +1,36 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@univ-paris-diderot.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.utop: fix source
-Date: Tue, 12 Nov 2019 12:28:50 +0000
-Message-ID: <73283@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.utop: fix source
+Date: Tue, 12 Nov 2019 12:28:51 +0000
+Message-ID: <73283.patch.72ef651f55fd@nixpkgs.nixlore.dev>
+In-Reply-To: <73283@nixpkgs.nixlore.dev>
+References: <73283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73283/commits/72ef651f55fd2285716a5e61d6e458227e14da00
 X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-By using the provided tbz file instead of the auto-generated GitHub tarball, we ensure that strings like `%%VERSION%%` have been properly generated.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+By using the provided tbz file instead of the auto-generated GitHub
+tarball, we ensure that strings like %%VERSION%% have been properly
+generated.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73283
-base-commit: e3065afa4434bf19fd61e89f05145b5a868310b6
+ pkgs/development/tools/ocaml/utop/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/ocaml/utop/default.nix b/pkgs/development/tools/ocaml/utop/default.nix
+index 7662041a4882..290ab9b571f4 100644
+--- a/pkgs/development/tools/ocaml/utop/default.nix
++++ b/pkgs/development/tools/ocaml/utop/default.nix
+@@ -11,8 +11,8 @@ stdenv.mkDerivation rec {
+   version = "2.4.2";
+ 
+   src = fetchurl {
+-    url = "https://github.com/diml/utop/archive/${version}.tar.gz";
+-    sha256 = "0fl8524vmxb9yxjwrh5varvfp0ff3sgfp627knwbxxr69w45ad8h";
++    url = "https://github.com/ocaml-community/utop/releases/download/${version}/utop-${version}.tbz";
++    sha256 = "0y2v8rkfz19nlz8gh0lkh5wx5hyvw5gl4nw1kg8j2pw9jnilq5nb";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
