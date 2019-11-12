@@ -1,49 +1,35 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Chromium hangs in Vmware Guest
-Date: Tue, 12 Nov 2019 15:06:43 +0000
-Message-ID: <73294@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/mailcatcher: add http.path option
+Date: Tue, 12 Nov 2019 15:18:56 +0000
+Message-ID: <73295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73294
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73295
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Very often every 2-5 minutes chrome hangs inside the vmware box. This issue does not happen without open-vm-tools. Maybe just open-vm-tools is outdated? 🤔 
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Create a VM in VMware Workstation
-2. Install nixos with chrome and open chrome and surf
-3. After short time it hangs. (Happends on everything that depends on chromium)
+###### Things done
 
-**Expected behavior**
-Not haning
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
+###### Notify maintainers
 
-**Additional context**
-Add any other context about the problem here.
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.3.8, NixOS, 20.03pre200231.7827d3f4497 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.1`
- - channels(root): `"nixos-20.03pre200231.7827d3f4497"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module: open-vm-tools
-```
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/73294
+GitHub: https://github.com/NixOS/nixpkgs/pull/73295
+base-commit: 27670961f5814c5e0276c44242bfec0ec938d084
