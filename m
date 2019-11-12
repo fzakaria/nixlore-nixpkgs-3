@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: add QA documentation
-Date: Tue, 12 Nov 2019 16:53:57 +0000
-Message-ID: <73296.c552983261@nixpkgs.nixlore.dev>
-In-Reply-To: <73296@nixpkgs.nixlore.dev>
-References: <73296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.uvloop: 0.13.0 -> 0.14.0
+Date: Tue, 12 Nov 2019 16:54:18 +0000
+Message-ID: <73247.c552983461@nixpkgs.nixlore.dev>
+In-Reply-To: <73247@nixpkgs.nixlore.dev>
+References: <73247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73296#issuecomment-552983261
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73247#issuecomment-552983461
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any particular reason why rustc updates have been merged to master?
+I can't see any regressions, that didn't exist before, mreging
