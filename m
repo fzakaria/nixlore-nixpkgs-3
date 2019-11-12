@@ -1,19 +1,17 @@
-From: "frio" <frio@users.noreply.github.com>
+From: "robashton" <robashton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lutris: TLS not working because 'gnutls' cannot be loaded
-Date: Tue, 12 Nov 2019 00:19:52 +0000
-Message-ID: <73205.c552677238@nixpkgs.nixlore.dev>
-In-Reply-To: <73205@nixpkgs.nixlore.dev>
-References: <73205@nixpkgs.nixlore.dev>
+Subject: Re: libX11 dev-dependency in intel-media-driver causes runtime problems
+Date: Tue, 12 Nov 2019 00:21:47 +0000
+Message-ID: <73236.c552677591@nixpkgs.nixlore.dev>
+In-Reply-To: <73236@nixpkgs.nixlore.dev>
+References: <73236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73205#issuecomment-552677238
-X-GitHub-Login: frio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73236#issuecomment-552677591
+X-GitHub-Login: robashton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should also fix https://github.com/NixOS/nixpkgs/issues/65416, although I see you believe the issue is unrelated.  Thanks for this either way!
+Well I've got something that works locally (I haven't worked out how to get the iteration time down - the examples with nix-env I saw don't let me do the test I want to do (postFixup), so I have to keep building the darned thing from scratch to get that step to run in a directory where it's allowed, I'm sure I'll work that out at some point.
 
-For context, I tried the suggested fix in that ticket (add glib-networking to the package) without joy, and was attempting to add gnutls directly to the package but received errors about gnutls/Python 3 being incompatible.  I didn't think to change the chrootenv, doh.
-
-I'll have a play with your PR and the couple of hacks I've piled up to see if it/I can resolve #65416.
+Anyway, the culprit seems to be libigfxcmrt.so and I can probably get away with just patching that library (rpaths and such not being inherited for dynamically loaded libraries). I've got a nice simple test set up once the build takes place, so I just need to narrow down what libraries are dynamically loaded and under what circumstances and then make those libraries optional if they are so, I'm not convinced libdrm is optional so that might just be X11 in the end.
