@@ -1,53 +1,70 @@
-From: "Godefroid Chapelle" <gotcha@bubblenet.be>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins.vimelette: init at 2019-05-02
-Date: Tue, 12 Nov 2019 09:09:03 +0000
-Message-ID: <73273.patch.35767e091897@nixpkgs.nixlore.dev>
-In-Reply-To: <73273@nixpkgs.nixlore.dev>
-References: <73273@nixpkgs.nixlore.dev>
+Subject: builtins.fetchTarball is broken
+Date: Tue, 12 Nov 2019 09:09:42 +0000
+Message-ID: <73274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73273/commits/35767e0918977f8996dc241489fd3ba14b6a9ea1
-X-GitHub-Login: gotcha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73274
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 11 +++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 12 insertions(+)
+**Describe the bug**
+I get
+```
+sudo nixos-rebuild switch --fast                                                                                                                                                    1 ↵ 
+building the system configuration...
+unpacking 'https://github.com/rycee/home-manager/archive/master.tar.gz'...
+tar: Unknown option strip-components (see "tar --help")
+error: while evaluating the attribute 'config.system.build.toplevel' at /nix/var/nix/profiles/per-user/root/channels/nixos/nixos/lib/eval-config.nix:58:5:
+while evaluating the attribute 'config' at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/modules.nix:87:25:
+while evaluating 'yieldConfig' at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/modules.nix:74:29, called from /nix/var/nix/profiles/per-user/root/channels/nixos/lib/modules.nix:73:16:
+while evaluating 'mergeModules' at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/modules.nix:190:26, called from /nix/var/nix/profiles/per-user/root/channels/nixos/lib/modules.nix:64:17:
+while evaluating 'mergeModules'' at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/modules.nix:194:36, called from /nix/var/nix/profiles/per-user/root/channels/nixos/lib/modules.nix:191:5:
+while evaluating 'flip' at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/trivial.nix:138:16, called from /nix/var/nix/profiles/per-user/root/channels/nixos/lib/modules.nix:237:6:
+while evaluating 'byName' at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/modules.nix:217:25, called from /nix/var/nix/profiles/per-user/root/channels/nixos/lib/modules.nix:225:21:
+while evaluating 'reverseList' at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/lists.nix:393:17, called from /nix/var/nix/profiles/per-user/root/channels/nixos/lib/modules.nix:64:38:
+while evaluating 'filterModules' at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/modules.nix:93:31, called from /nix/var/nix/profiles/per-user/root/channels/nixos/lib/modules.nix:64:51:
+while evaluating 'closeModules' at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/modules.nix:101:27, called from /nix/var/nix/profiles/per-user/root/channels/nixos/lib/modules.nix:62:16:
+while evaluating anonymous function at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/lists.nix:116:29, called from undefined position:
+while evaluating anonymous function at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/modules.nix:103:50, called from /nix/var/nix/profiles/per-user/root/channels/nixos/lib/lists.nix:116:32:
+program 'tar' failed with exit code 1
+```
+when doing a `nixos-rebuild switch` with the following in `configuration.nix`:
+```
+imports=[
+ "${builtins.fetchTarball https://github.com/rycee/home-manager/archive/master.tar.gz }/nixos" 
+]
+```
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index e14f4c7fb31b..fb5e683bfc8b 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -4820,6 +4820,17 @@ let
-     };
-   };
- 
-+  vimelette = buildVimPluginFrom2Nix {
-+    pname = "vimelette";
-+    version = "2019-05-02";
-+    src = fetchFromGitHub {
-+      owner = "gotcha";
-+      repo = "vimelette";
-+      rev = "662f47fe0da2625dc743532832fa39f490388fa7";
-+      sha256 = "094xyqba64dndgr5gfcqp6hy3siw90niyrrwz0avs924abss6adg";
-+    };
-+  };
-+
-   vimoutliner = buildVimPluginFrom2Nix {
-     pname = "vimoutliner";
-     version = "2018-07-04";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 681f91f66486..5e322bd3051c 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -90,6 +90,7 @@ godlygeek/tabular
- google/vim-codefmt
- google/vim-jsonnet
- google/vim-maktaba
-+gotcha/vimelette
- gregsexton/gitv
- guns/xterm-color-table.vim
- hashivim/vim-terraform
+**Expected behavior**
+A clear and concise description of what you expected to happen.
+
+**Screenshots**
+The system builds normally
+
+
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.2.21, NixOS, 20.03pre200231.7827d3f4497 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.1`
+ - channels(root): `"nixos-20.03pre200231.7827d3f4497"`
+ - channels(paki): `"nixos-20.03pre196201.07d4df59626"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/73274
