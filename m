@@ -1,30 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "cptrodolfox" <cptrodolfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yara: 3.10.0 -> 3.11.0, fix build
-Date: Tue, 12 Nov 2019 00:09:51 +0000
-Message-ID: <73164.c552674869@nixpkgs.nixlore.dev>
-In-Reply-To: <73164@nixpkgs.nixlore.dev>
-References: <73164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dotenv: fix broken package
+Date: Tue, 12 Nov 2019 00:11:33 +0000
+Message-ID: <73256.c552675254@nixpkgs.nixlore.dev>
+In-Reply-To: <73256@nixpkgs.nixlore.dev>
+References: <73256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73164#issuecomment-552674869
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73256#issuecomment-552675254
+X-GitHub-Login: cptrodolfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We have build problems again:
-> 
-> ```makefile
-> make[1]: *** No rule to make target 'libyara/.libs/libyara.a', needed by 'yara'.  Stop.
-> make[1]: Leaving directory '/build/source'
-> make: *** [Makefile:1062: all-recursive] Error 1
-> ```
-> 
-> I could use the patch that was used before, but I don’t think this is the best idea based on this issue: [out-of-bounds read, write in yr_execute_code](https://github.com/VirusTotal/yara/issues/891).
-> 
-> What are some ideas for update this package?
-
-You could reuse the patch, but I think this would be simpler 
-* https://github.com/worldofpeace/nixpkgs/commit/7d0dd7b779993c780ae9723bcc601f56e32e4968
-
-and hopefully upstream can fix https://github.com/VirusTotal/yara/issues/1036.
+Hi @cdepillabout, thank you for the comment. But, I have one question to fix this package I had to use the newest version from Hackage. The error that caused this package to be broken came from upstream. That, It is why I had to modify configuration-hackage2nix.nix, to update the versions of the dotenv package, the megaparsec package, and the hspec-megaparsec package. If I can not modify this file, should I wait for when the update is ready here?
