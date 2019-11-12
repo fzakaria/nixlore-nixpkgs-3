@@ -1,27 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: add support for armv7l targets
-Date: Tue, 12 Nov 2019 13:34:38 +0000
-Message-ID: <72480.rc345206339@nixpkgs.nixlore.dev>
-In-Reply-To: <72480.rc344416707@nixpkgs.nixlore.dev>
-References: <72480@nixpkgs.nixlore.dev> <72480.rc344416707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncurses: add infocmp utility
+Date: Tue, 12 Nov 2019 13:39:09 +0000
+Message-ID: <72135.merged.1573565949@nixpkgs.nixlore.dev>
+In-Reply-To: <72135@nixpkgs.nixlore.dev>
+References: <72135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72480#discussion_r345206339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72135
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/default.nix b/pkgs/development/compilers/rust/default.nix
-> @@ -5,13 +5,22 @@
-> [...]
->        inherit rustc cargo;
->      };
->  
-> +    toRustTarget = nixTarget: {
-> +        x86_64-pc-mingw32 = "x86_64-pc-windows-gnu";
-> +      }.${nixTarget} or (
-> +        let
-> +          armMatch = builtins.match "armv7[al]-(.*)" nixTarget;
-
-How will you continue?
+Merged into staging as c7fbf93ecc8d009c0b1598fb443fb3088b6489a8.
