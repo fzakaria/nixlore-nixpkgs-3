@@ -1,96 +1,90 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] cc-wrapper, bintools-wrapper: Remove now unneeded `set {+,-}u`
-Date: Tue, 12 Nov 2019 13:59:41 +0000
-Message-ID: <73287.patch.fae8d2627db0@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] perl: fix errant references when cross-compiling
+Date: Tue, 12 Nov 2019 13:59:42 +0000
+Message-ID: <73287.patch.49afaab29436@nixpkgs.nixlore.dev>
 In-Reply-To: <73287@nixpkgs.nixlore.dev>
 References: <73287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73287/commits/fae8d2627db00bd07d0a80669be26648161c86c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73287/commits/49afaab294367f87a28f84e46667f12582fbde60
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/bintools-wrapper/default.nix   | 6 +-----
- pkgs/build-support/bintools-wrapper/setup-hook.sh | 3 ---
- pkgs/build-support/cc-wrapper/default.nix         | 4 ----
- pkgs/build-support/cc-wrapper/setup-hook.sh       | 3 ---
- 4 files changed, 1 insertion(+), 15 deletions(-)
+ .../development/interpreters/perl/default.nix | 26 ++++++++++++-------
+ 1 file changed, 17 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
-index 9f5395b635e0..4a56f00db49e 100644
---- a/pkgs/build-support/bintools-wrapper/default.nix
-+++ b/pkgs/build-support/bintools-wrapper/default.nix
-@@ -199,11 +199,7 @@ stdenv.mkDerivation {
-   ];
+diff --git a/pkgs/development/interpreters/perl/default.nix b/pkgs/development/interpreters/perl/default.nix
+index 2ecc5cbb2ef6..4503fd0bf49b 100644
+--- a/pkgs/development/interpreters/perl/default.nix
++++ b/pkgs/development/interpreters/perl/default.nix
+@@ -1,5 +1,5 @@
+ { config, lib, stdenv, fetchurl, pkgs, buildPackages, callPackage
+-, enableThreading ? stdenv ? glibc, makeWrapper
++, enableThreading ? stdenv ? glibc, coreutils, makeWrapper
+ }:
  
-   postFixup =
--    ''
--      set -u
--    ''
--
--    + optionalString (libc != null) (''
-+    optionalString (libc != null) (''
-       ##
-       ## General libc support
-       ##
-diff --git a/pkgs/build-support/bintools-wrapper/setup-hook.sh b/pkgs/build-support/bintools-wrapper/setup-hook.sh
-index 2e15fa95c794..a714bd151c90 100644
---- a/pkgs/build-support/bintools-wrapper/setup-hook.sh
-+++ b/pkgs/build-support/bintools-wrapper/setup-hook.sh
-@@ -2,8 +2,6 @@
- #
- # See comments in cc-wrapper's setup hook. This works exactly the same way.
+ with lib;
+@@ -35,7 +35,7 @@ let
  
--set -u
--
- # Skip setup hook if we're neither a build-time dep, nor, temporarily, doing a
- # native compile.
- #
-@@ -73,4 +71,3 @@ export NIX_HARDENING_ENABLE
+     # TODO: Add a "dev" output containing the header files.
+     outputs = [ "out" "man" "devdoc" ] ++
+-      stdenv.lib.optional crossCompiling "dev";
++      optional crossCompiling "dev";
+     setOutputFlags = false;
  
- # No local scope in sourced file
- unset -v role_pre role_post cmd upper_case
--set +u
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index cf2d38cd9978..d6037552ef6e 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -134,8 +134,6 @@ stdenv.mkDerivation {
+     disallowedReferences = [ stdenv.cc ];
+@@ -57,12 +57,20 @@ let
+       ++ optionals stdenv.isDarwin [ ./cpp-precomp.patch ./sw_vers.patch ]
+       ++ optional crossCompiling ./MakeMaker-cross.patch;
  
-   installPhase =
-     ''
--      set -u
--
-       mkdir -p $out/bin $out/nix-support
+-    postPatch = ''
+-      pwd="$(type -P pwd)"
++    # This is not done for native builds because pwd may need to come from
++    # bootstrap tools when building bootstrap perl.
++    postPatch = (if crossCompiling then ''
+       substituteInPlace dist/PathTools/Cwd.pm \
+-        --replace "/bin/pwd" "$pwd"
+-    '' + stdenv.lib.optionalString crossCompiling ''
++        --replace "/bin/pwd" '${coreutils}/bin/pwd'
+       substituteInPlace cnf/configure_tool.sh --replace "cc -E -P" "cc -E"
++    '' else ''
++      substituteInPlace dist/PathTools/Cwd.pm \
++        --replace "/bin/pwd" "$(type -P pwd)"
++    '') +
++    # Perl's build system uses the src variable, and its value may end up in
++    # the output in some cases (when cross-compiling)
++    ''
++      unset src
+     '';
  
-       wrap() {
-@@ -224,8 +222,6 @@ stdenv.mkDerivation {
+     # Build a thread-safe Perl with a dynamic libperls.o.  We need the
+@@ -85,7 +93,7 @@ let
+       ++ optional stdenv.isSunOS "-Dcc=gcc"
+       ++ optional enableThreading "-Dusethreads";
  
-   postFixup =
-     ''
--      set -u
--
-       # Backwards compatability for packages expecting this file, e.g. with
-       # `$NIX_CC/nix-support/dynamic-linker`.
-       #
-diff --git a/pkgs/build-support/cc-wrapper/setup-hook.sh b/pkgs/build-support/cc-wrapper/setup-hook.sh
-index 211b50632914..5b13f2683097 100644
---- a/pkgs/build-support/cc-wrapper/setup-hook.sh
-+++ b/pkgs/build-support/cc-wrapper/setup-hook.sh
-@@ -54,8 +54,6 @@
- # For more details, read the individual files where the mechanisms used to
- # accomplish this will be individually documented.
+-    configureScript = stdenv.lib.optionalString (!crossCompiling) "${stdenv.shell} ./Configure";
++    configureScript = optionalString (!crossCompiling) "${stdenv.shell} ./Configure";
  
--set -u
--
- # Skip setup hook if we're neither a build-time dep, nor, temporarily, doing a
- # native compile.
- #
-@@ -120,4 +118,3 @@ export NIX_HARDENING_ENABLE
+     dontAddPrefix = !crossCompiling;
  
- # No local scope in sourced file
- unset -v role_pre role_post
--set +u
+@@ -140,7 +148,7 @@ let
+             }" /no-such-path \
+           --replace "${stdenv.cc}" /no-such-path \
+           --replace "$man" /no-such-path
+-      '' + stdenv.lib.optionalString crossCompiling
++      '' + optionalString crossCompiling
+       ''
+         mkdir -p $dev/lib/perl5/cross_perl/${version}
+         for dir in cnf/{stub,cpan}; do
+@@ -172,7 +180,7 @@ let
+       platforms = platforms.all;
+       priority = 6; # in `buildEnv' (including the one inside `perl.withPackages') the library files will have priority over files in `perl`
+     };
+-  } // stdenv.lib.optionalAttrs (stdenv.buildPlatform != stdenv.hostPlatform) rec {
++  } // optionalAttrs (stdenv.buildPlatform != stdenv.hostPlatform) rec {
+     crossVersion = "980998f7d11baf97284426ca91f84681d49a08f5"; # Jul 20, 2019
+ 
+     perl-cross-src = fetchurl {
