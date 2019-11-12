@@ -1,75 +1,39 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.authlib: init at 0.13
-Date: Tue, 12 Nov 2019 14:56:11 +0000
-Message-ID: <73290.patch.ed691f99bdb9@nixpkgs.nixlore.dev>
-In-Reply-To: <73290@nixpkgs.nixlore.dev>
-References: <73290@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] GCC 6: Fix java support
+Date: Tue, 12 Nov 2019 14:58:00 +0000
+Message-ID: <73291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73290/commits/ed691f99bdb957fada71fbef780637dc3beddc93
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73291
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Jonathan Ringer <jonringer117@gmail.com>
----
- .../python-modules/authlib/default.nix        | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/authlib/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/authlib/default.nix b/pkgs/development/python-modules/authlib/default.nix
-new file mode 100644
-index 000000000000..579652c3f95e
---- /dev/null
-+++ b/pkgs/development/python-modules/authlib/default.nix
-@@ -0,0 +1,35 @@
-+{ stdenv
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pytest
-+, mock
-+, cryptography
-+, requests
-+}:
-+
-+buildPythonPackage rec {
-+  version = "0.13";
-+  pname = "authlib";
-+
-+  src = fetchFromGitHub {
-+    owner = "lepture";
-+    repo = "authlib";
-+    rev = "v${version}";
-+    sha256 = "1nv0jbsaqr9qjn7nnl55s42iyx655k7fsj8hs69652lqnfn5y3d5";
-+  };
-+
-+  propagatedBuildInputs = [ cryptography requests ];
-+
-+  checkInputs = [ mock pytest ];
-+
-+  checkPhase = ''
-+    PYTHONPATH=$PWD:$PYTHONPATH pytest tests/{core,files}
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/lepture/authlib;
-+    description = "The ultimate Python library in building OAuth and OpenID Connect servers. JWS,JWE,JWK,JWA,JWT included.";
-+    maintainers = with maintainers; [ flokli ];
-+    license = licenses.bsd3;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2321821a536e..fc924406f7b6 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -234,6 +234,8 @@ in {
- 
-   atomman = callPackage ../development/python-modules/atomman { };
- 
-+  authlib = callPackage ../development/python-modules/authlib { };
-+
-   # packages defined elsewhere
- 
-   amazon_kclpy = callPackage ../development/python-modules/amazon_kclpy { };
+Major version upper bound was one too low. Sorry!
+
+FIxes #73271
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73291
+base-commit: 27670961f5814c5e0276c44242bfec0ec938d084
