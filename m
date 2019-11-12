@@ -1,40 +1,33 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] git: 2.23.0 -> 2.24.0
-Date: Tue, 12 Nov 2019 13:59:38 +0000
-Message-ID: <73287.patch.0a9e548b2f8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] multiple-outputs setup hook: Remove accidentally added tab
+Date: Tue, 12 Nov 2019 13:59:39 +0000
+Message-ID: <73287.patch.c5cf0099967e@nixpkgs.nixlore.dev>
 In-Reply-To: <73287@nixpkgs.nixlore.dev>
 References: <73287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73287/commits/0a9e548b2f8c2a65ba5ee7b9b7695293c633af3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73287/commits/c5cf0099967e0f5011b9188d56de22c376465b88
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+I don't want to just rebase this away because the original commit is
+also in #72074.
 ---
- .../version-management/git-and-tools/git/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/build-support/setup-hooks/multiple-outputs.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
-index a62668a2091b..a6b53561771d 100644
---- a/pkgs/applications/version-management/git-and-tools/git/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
-@@ -21,7 +21,7 @@ assert sendEmailSupport -> perlSupport;
- assert svnSupport -> perlSupport;
- 
- let
--  version = "2.23.0";
-+  version = "2.24.0";
-   svn = subversionClient.override { perlBindings = perlSupport; };
- 
-   gitwebPerlLibs = with perlPackages; [ CGI HTMLParser CGIFast FCGI FCGIProcManager HTMLTagCloud ];
-@@ -33,7 +33,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz";
--    sha256 = "0rv0y45gcd3h191isppn77acih695v4pipdj031jvs9rd1ds0kr3";
-+    sha256 = "06rpakbwzck85ncfsgv4xmq3iwab9d4f5y6dqhl8nvb2fccxcwcz";
-   };
- 
-   outputs = [ "out" ];
+diff --git a/pkgs/build-support/setup-hooks/multiple-outputs.sh b/pkgs/build-support/setup-hooks/multiple-outputs.sh
+index 32d4e065875b..2e95495c96fd 100644
+--- a/pkgs/build-support/setup-hooks/multiple-outputs.sh
++++ b/pkgs/build-support/setup-hooks/multiple-outputs.sh
+@@ -9,7 +9,7 @@ _assignFirst() {
+     local varName="$1"
+     local REMOVE=REMOVE # slightly hacky - we allow REMOVE (i.e. not a variable name)
+     shift
+-	while (( $# )); do
++    while (( $# )); do
+         if [ -n "${!1-}" ]; then eval "${varName}"="$1"; return; fi
+         shift
+     done
