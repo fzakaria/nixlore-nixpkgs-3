@@ -1,41 +1,36 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "kolbycrouch" <kolbycrouch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] update contributors documentation for nix-review
-Date: Tue, 12 Nov 2019 09:47:43 +0000
-Message-ID: <73217.rc345105204@nixpkgs.nixlore.dev>
-In-Reply-To: <73217.rc345102412@nixpkgs.nixlore.dev>
-References: <73217@nixpkgs.nixlore.dev> <73217.rc345102412@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] retroarch: 1.7.8.4 -> 1.8.1
+Date: Tue, 12 Nov 2019 09:48:49 +0000
+Message-ID: <73275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73217#discussion_r345105204
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73275
+X-GitHub-Login: kolbycrouch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/contributing/submitting-changes.xml b/doc/contributing/submitting-changes.xml
-> @@ -305,6 +305,11 @@ Additional information.
->      review uncommitted changes:
->  <screen>nix-shell -p nix-review --run "nix-review wip"</screen>
->     </para>
-> +
-> +   <para>
-> +    review changes from last commit:
-> +<screen>nix-shell -p nix-review --run "nix-review rev HEAD"</screen>
+###### Motivation for this change
+Update version to latest and build with "--enable-kms" on Linux.
 
-Then for all three list items:
-```suggestion
-   <para>
-    review changes from pull request number 12345:
-<screen>run nixpkgs.nix-review -c nix-review pr 12345</screen>
-   </para>
+###### Things done
 
-   <para>
-    review uncommitted changes:
-<screen>run nixpkgs.nix-review -c nix-review wip</screen>
-   </para>
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-   <para>
-    review changes from last commit:
-<screen>run nixpkgs.nix-review -c nix-review rev HEAD</screen>
-   </para>
-```
+###### Notify maintainers
+
+cc @MP2E @edwtjo @matthewbauer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73275
+base-commit: 1395327b4e5f1bd1ac965467ad1c895ca1f7f462
