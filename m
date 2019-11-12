@@ -1,20 +1,23 @@
-From: "angerman" <angerman@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] MinGW: Enable C++ threads with mcfgthreads
-Date: Tue, 12 Nov 2019 06:46:16 +0000
-Message-ID: <73195.c552758660@nixpkgs.nixlore.dev>
-In-Reply-To: <73195@nixpkgs.nixlore.dev>
-References: <73195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] profiles/graphical.nix: Drop systemWide pulseaudio in iso
+Date: Tue, 12 Nov 2019 06:48:55 +0000
+Message-ID: <73232.c552759313@nixpkgs.nixlore.dev>
+In-Reply-To: <73232@nixpkgs.nixlore.dev>
+References: <73232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73195#issuecomment-552758660
-X-GitHub-Login: angerman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73232#issuecomment-552759313
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is pretty neat as it will likely allow to build `rocksdb`, however, we should note the following somewhere I believe:
+@worldofpeace 
 
-> This project uses a number of undocumented NT system calls for efficiency reasons and may be broken in future Windows versions.
-> The author gives no warranty for this project. Use it at your own risk.
+> Did the users of `graphical.nix` ever use a root user?
 
-I'm not sure what implications this might or might not incur wrt to building and distributing binaries for windows.
+Yes it did. That's why I added that line. I tested it myself both before and after adding the line on actual hardware.
+
+> It appears `Demo user account` is what's used in `demo.nix`, so I'm not sure this was ever needed.
+
+I'm not sure what `demo.nix` is for...
