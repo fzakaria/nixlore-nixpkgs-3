@@ -1,28 +1,15 @@
-From: "ifatuus" <ifatuus@users.noreply.github.com>
+From: "ingenieroariel" <ingenieroariel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Netalyzr closed down in March 2019
-Date: Tue, 12 Nov 2019 20:11:17 +0000
-Message-ID: <73308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] python3Packages.apache-airflow init 1.10.5
+Date: Tue, 12 Nov 2019 20:17:40 +0000
+Message-ID: <73074.c553096068@nixpkgs.nixlore.dev>
+In-Reply-To: <73074@nixpkgs.nixlore.dev>
+References: <73074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73308
-X-GitHub-Login: ifatuus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73074#issuecomment-553096068
+X-GitHub-Login: ingenieroariel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Under packages networking->netalyzr
-
-This service is no longer available.
-
-
-### Steps to reproduce
-
-
-
-## Technical details
-
-Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/73308
+@flokli I think I covered all the comments/suggestions with the new commit. If I missed anything please let me know. Thanks in advance!
