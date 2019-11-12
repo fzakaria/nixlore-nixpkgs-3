@@ -1,15 +1,36 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: add missing descriptions & homepages
-Date: Tue, 12 Nov 2019 23:34:32 +0000
-Message-ID: <73072.merged.1573601672@nixpkgs.nixlore.dev>
-In-Reply-To: <73072@nixpkgs.nixlore.dev>
-References: <73072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tdns-cli: init at 0.0.5
+Date: Tue, 12 Nov 2019 23:41:58 +0000
+Message-ID: <73313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73072
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73313
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6220c33845a8c0f93f52eb0fc4fd9ea6826d993.
+###### Motivation for this change
+Another useful Rust implementation of popular DNS tools.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @Mic92
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73313
+base-commit: 0ae46ca265f68e87f12b75d9465360293345ec99
