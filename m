@@ -1,22 +1,33 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] dotenv: fix broken package
-Date: Tue, 12 Nov 2019 13:44:22 +0000
-Message-ID: <73256.rc345211202@nixpkgs.nixlore.dev>
-In-Reply-To: <73256.patch.21019724ebdc@nixpkgs.nixlore.dev>
-References: <73256@nixpkgs.nixlore.dev> <73256.patch.21019724ebdc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yara: 3.10.0 -> 3.11.0, fix build
+Date: Tue, 12 Nov 2019 13:45:31 +0000
+Message-ID: <73164.rc345211849@nixpkgs.nixlore.dev>
+In-Reply-To: <73164.patch.29ebc933cedd@nixpkgs.nixlore.dev>
+References: <73164@nixpkgs.nixlore.dev> <73164.patch.29ebc933cedd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73256#discussion_r345211202
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73164#discussion_r345211849
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -275,6 +275,7 @@ self: super: {
->    dlist = dontCheck super.dlist;
->    docopt = dontCheck super.docopt;                      # http://hydra.cryp.to/build/499172/log/raw
->    dom-selector = dontCheck super.dom-selector;          # http://hydra.cryp.to/build/497670/log/raw
-> +  dotenv = dontCheck super.dotenv;
+> diff --git a/pkgs/tools/security/yara/default.nix b/pkgs/tools/security/yara/default.nix
+> @@ -1,21 +1,29 @@
+> [...]
+>    };
+>  
+> -  buildInputs = [ autoconf automake libtool pcre]
+> +  # See: https://github.com/VirusTotal/yara/issues/1036
+> +  # TODO: This patch should not be necessary in the next release
+> +  patches = [
+> +    (substituteAll {
+> +    src = ./fix-issue-1036.patch;
 
-This should be fixed with a more recent version of `dotenv`, right?  Could you add a comment here stating that, so that the nixpkgs maintainers know when we can remove this line?
+Github has a pretty cool feature, you can get a generated patch from a url
+```
+(fetchpatch {
+  url = "https://github.com/VirusTotal/yara/commit/04df811fa61fa54390b274bfcf56d7403c184404.patch";
+  sha256 = stdenv.lib.fakeSha256; # replace
+})
+```
