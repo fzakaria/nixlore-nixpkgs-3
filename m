@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "cptrodolfox" <cptrodolfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb: 10.3.18 -> 10.3.20
-Date: Tue, 12 Nov 2019 01:47:55 +0000
-Message-ID: <73267.c552696514@nixpkgs.nixlore.dev>
-In-Reply-To: <73267@nixpkgs.nixlore.dev>
-References: <73267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dotenv: fix broken package
+Date: Tue, 12 Nov 2019 01:57:52 +0000
+Message-ID: <73256.c552698668@nixpkgs.nixlore.dev>
+In-Reply-To: <73256@nixpkgs.nixlore.dev>
+References: <73256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73267#issuecomment-552696514
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73256#issuecomment-552698668
+X-GitHub-Login: cptrodolfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test mysql
+Not really, If you put dontCheck it will be fixed I think. Because, the build only fails in the test part.
