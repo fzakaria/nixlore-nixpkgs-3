@@ -1,15 +1,17 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Split gettext into multiple packages
-Date: Tue, 12 Nov 2019 14:13:57 +0000
-Message-ID: <73288.c552910512@nixpkgs.nixlore.dev>
-In-Reply-To: <73288@nixpkgs.nixlore.dev>
-References: <73288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.09] steam: Add libva to chrootenv
+Date: Tue, 12 Nov 2019 14:15:34 +0000
+Message-ID: <73281.c552911196@nixpkgs.nixlore.dev>
+In-Reply-To: <73281@nixpkgs.nixlore.dev>
+References: <73281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73288#issuecomment-552910512
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73281#issuecomment-552911196
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for opening this issue, I’ll try to work on it when possible.
+> @worldofpeace Done. Wasn't aware of that flag. Thanks for the pointer. :)
+
+Yep, we actually have it in the docs https://nixos.org/nixpkgs/manual/#submitting-changes-stable-release-branches.
