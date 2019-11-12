@@ -1,15 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/slurm: fix test and X11 options
-Date: Tue, 12 Nov 2019 20:49:30 +0000
-Message-ID: <73179.merged.1573591770@nixpkgs.nixlore.dev>
-In-Reply-To: <73179@nixpkgs.nixlore.dev>
-References: <73179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/slim: remove
+Date: Tue, 12 Nov 2019 21:02:38 +0000
+Message-ID: <73251.c553112869@nixpkgs.nixlore.dev>
+In-Reply-To: <73251@nixpkgs.nixlore.dev>
+References: <73251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73179
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73251#issuecomment-553112869
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6928cb22e943db64c6fef55d950449b8be9906f3.
+hmm, personally I would not remove stuff which still works and isn't maintained anymore. But I can see the point to not ship unmaintained stuff anymore and higher the burden for people to migrate to maintained grounds.
+
+@avnik maybe something like `services.xserver.displayManager.startx.enable` is something for you?
