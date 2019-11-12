@@ -1,41 +1,37 @@
 From: "Kyle Sferrazza" <kyle.sferrazza@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] maintainers: add kylesferrazza
-Date: Tue, 12 Nov 2019 20:10:32 +0000
-Message-ID: <73307.patch.55a58723542b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] canon-cups-ufr-2: add kylesferrazza as maintainer
+Date: Tue, 12 Nov 2019 20:10:33 +0000
+Message-ID: <73307.patch.151e9a810b17@nixpkgs.nixlore.dev>
 In-Reply-To: <73307@nixpkgs.nixlore.dev>
 References: <73307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73307/commits/55a58723542b4e2a82cc41d9442f7dfeeb7e24f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73307/commits/151e9a810b17fe6f8afacf39e12f528917c09e40
 X-GitHub-Login: kylesferrazza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/misc/cups/drivers/canon/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index bb7bc8bd8271..5a760c11cba9 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3700,6 +3700,18 @@
-     githubId = 449813;
-     name = "Roman Kuznetsov";
+diff --git a/pkgs/misc/cups/drivers/canon/default.nix b/pkgs/misc/cups/drivers/canon/default.nix
+index 4ce82e163828..adc4ead94b79 100644
+--- a/pkgs/misc/cups/drivers/canon/default.nix
++++ b/pkgs/misc/cups/drivers/canon/default.nix
+@@ -214,9 +214,12 @@ stdenv.mkDerivation {
+       --prefix PATH ":" "$out/bin"
+     '';
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     description = "CUPS Linux drivers for Canon printers";
+     homepage = http://www.canon.com/;
+-    license = stdenv.lib.licenses.unfree;
++    license = licenses.unfree;
++    maintainers = with maintainers; [
++      kylesferrazza
++    ];
    };
-+  kylesferrazza = {
-+    name = "Kyle Sferrazza";
-+    email = "kyle.sferrazza@gmail.com";
-+
-+    github = "kylesferrazza";
-+    githubId = 6677292;
-+
-+    keys = [{
-+      longkeyid = "rsa4096/81A1540948162372";
-+      fingerprint = "5A9A 1C9B 2369 8049 3B48  CF5B 81A1 5409 4816 2372";
-+    }];
-+  };
-   kylewlacy = {
-     email = "kylelacy+nix@pm.me";
-     github = "kylewlacy";
+ }
