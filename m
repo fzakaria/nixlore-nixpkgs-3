@@ -1,15 +1,15 @@
-From: "ingenieroariel" <ingenieroariel@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] python3Packages.apache-airflow init 1.10.5
-Date: Tue, 12 Nov 2019 20:17:40 +0000
-Message-ID: <73074.c553096068@nixpkgs.nixlore.dev>
-In-Reply-To: <73074@nixpkgs.nixlore.dev>
-References: <73074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] update contributors documentation for nix-review
+Date: Tue, 12 Nov 2019 20:41:31 +0000
+Message-ID: <73217.merged.1573591291@nixpkgs.nixlore.dev>
+In-Reply-To: <73217@nixpkgs.nixlore.dev>
+References: <73217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73074#issuecomment-553096068
-X-GitHub-Login: ingenieroariel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73217
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flokli I think I covered all the comments/suggestions with the new commit. If I missed anything please let me know. Thanks in advance!
+Merged into master as 331f45f7bb5a90ce2b5516a9ae34da566f54e69c.
