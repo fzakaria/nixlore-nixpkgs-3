@@ -1,15 +1,40 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] Merge #72092: libtiff: 4.0.10 -> 4.1.0 (security)
-Date: Tue, 12 Nov 2019 14:00:22 +0000
-Message-ID: <73287.patch.f364708ce9cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] kodi: Don't use libGLU_combined
+Date: Tue, 12 Nov 2019 14:00:23 +0000
+Message-ID: <73287.patch.f6eb4b065b20@nixpkgs.nixlore.dev>
 In-Reply-To: <73287@nixpkgs.nixlore.dev>
 References: <73287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73287/commits/f364708ce9cbe3fb67427110da567e6bc6277a6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73287/commits/f6eb4b065b2011d0a45cba8c77d3caccff9911de
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f364708ce9cbe3fb67427110da567e6bc6277a6b is a merge and has no patch of its own.]
+---
+ pkgs/applications/video/kodi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/kodi/default.nix b/pkgs/applications/video/kodi/default.nix
+index 7953cde24139..8edc99c5f028 100644
+--- a/pkgs/applications/video/kodi/default.nix
++++ b/pkgs/applications/video/kodi/default.nix
+@@ -8,7 +8,7 @@
+ , libXt, libXmu, libXext
+ , libXinerama, libXrandr
+ , libXtst, libXfixes, systemd
+-, alsaLib, libGLU_combined, glew, fontconfig, freetype, ftgl
++, alsaLib, libGLU, libGL, glew, fontconfig, freetype, ftgl
+ , libjpeg, jasper, libpng, libtiff
+ , libmpeg2, libsamplerate, libmad
+ , libogg, libvorbis, flac, libxslt
+@@ -156,7 +156,7 @@ in stdenv.mkDerivation {
+       openssl gperf tinyxml2 taglib libssh swig jre
+       libX11 xorgproto libXt libXmu libXext
+       libXinerama libXrandr libXtst libXfixes
+-      alsaLib libGLU_combined glew fontconfig freetype ftgl
++      alsaLib libGL libGLU glew fontconfig freetype ftgl
+       libjpeg jasper libpng libtiff
+       libmpeg2 libsamplerate libmad
+       libogg libvorbis flac libxslt systemd
