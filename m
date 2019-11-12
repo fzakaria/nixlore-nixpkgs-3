@@ -1,19 +1,19 @@
-From: "zupo" <zupo@users.noreply.github.com>
+From: "ingenieroariel" <ingenieroariel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pipenv broken on nixos-19.09
-Date: Tue, 12 Nov 2019 19:43:04 +0000
-Message-ID: <73254.c553082222@nixpkgs.nixlore.dev>
-In-Reply-To: <73254@nixpkgs.nixlore.dev>
-References: <73254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] python3Packages.apache-airflow init 1.10.5
+Date: Tue, 12 Nov 2019 19:53:21 +0000
+Message-ID: <73074.rc345412289@nixpkgs.nixlore.dev>
+In-Reply-To: <73074.rc344411087@nixpkgs.nixlore.dev>
+References: <73074@nixpkgs.nixlore.dev> <73074.rc344411087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73254#issuecomment-553082222
-X-GitHub-Login: zupo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73074#discussion_r345412289
+X-GitHub-Login: ingenieroariel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, of course, and the sandbox does not have network access either, so yes, installing `requests` wouldn't work.
+> diff --git a/pkgs/development/python-modules/apache-airflow/pendulum-fix.patch b/pkgs/development/python-modules/apache-airflow/pendulum-fix.patch
+> @@ -0,0 +1,41 @@
+> +diff --git a/airflow/settings.py b/airflow/settings.py
 
-What could potentially work is installing `pyjokes` ([which does not have dependencies](https://github.com/pyjokes/pyjokes/blob/master/pyjokes/__init__.py#L30)) from a local tarball that was put in place before the `checkPhase`. I don't know if this is possible.
-
-Yet another option is to ship a dummy python package with the `pipenv` pkg, that we can install locally with `pipenv install -e path/to/dummy/package`.
+Created: https://github.com/apache/airflow/pull/6561#issuecomment-553072328
