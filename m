@@ -1,17 +1,15 @@
-From: "jul1u5" <jul1u5@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [Feature] Implement programs.fish.enableCompletion
-Date: Tue, 12 Nov 2019 00:34:45 +0000
-Message-ID: <73264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.uvloop: 0.13.0 -> 0.14.0
+Date: Tue, 12 Nov 2019 01:03:01 +0000
+Message-ID: <73247.c552686345@nixpkgs.nixlore.dev>
+In-Reply-To: <73247@nixpkgs.nixlore.dev>
+References: <73247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73264
-X-GitHub-Login: jul1u5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73247#issuecomment-552686345
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-There already exists `programs.bash.enableCompletion` and 	`programs.zsh.enableCompletion` options, however, there is no such option for the fish shell. I think this could be very useful. Right now, there's no auto-completion in fish shell when trying to use commands like `nix-env -iA`.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/73264
+@GrahamcOfBorg build datasette mtprotoproxy python37Packages.asyncpg python37Packages.entrance python37Packages.entrance-with-router-features python37Packages.sanic python37Packages.starlette python37Packages.uvicorn python37Packages.uvloop python38Packages.entrance python38Packages.entrance-with-router-features python38Packages.sanic python38Packages.starlette python38Packages.uvicorn python38Packages.uvloop sourcehut.listssrht
