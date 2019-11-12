@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.soupsieve: 1.7.3 -> 1.9.3
-Date: Sat, 09 Nov 2019 17:45:12 +0000
-Message-ID: <65757.c552121688@nixpkgs.nixlore.dev>
-In-Reply-To: <65757@nixpkgs.nixlore.dev>
-References: <65757@nixpkgs.nixlore.dev>
+Subject: Re: Please increment Jupyterlab
+Date: Tue, 12 Nov 2019 16:54:22 +0000
+Message-ID: <65586.c552983487@nixpkgs.nixlore.dev>
+In-Reply-To: <65586@nixpkgs.nixlore.dev>
+References: <65586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65757#issuecomment-552121688
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65586#issuecomment-552983487
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-master is at 1.9.4, closing
+latest version available is in master
