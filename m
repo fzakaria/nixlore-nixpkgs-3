@@ -1,19 +1,21 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] Fix/clean up various ibus-engines
-Date: Tue, 12 Nov 2019 02:52:07 +0000
-Message-ID: <71442.c552710654@nixpkgs.nixlore.dev>
-In-Reply-To: <71442@nixpkgs.nixlore.dev>
-References: <71442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python.pkgs.tensorflow: 1.14.0 -> 1.15.0
+Date: Tue, 12 Nov 2019 09:41:49 +0000
+Message-ID: <71282.c552814685@nixpkgs.nixlore.dev>
+In-Reply-To: <71282@nixpkgs.nixlore.dev>
+References: <71282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71442#issuecomment-552710654
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71282#issuecomment-552814685
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I manually tested all the engines and they seem to work except for uniemoji and hangul.
+Thanks to @scentini in https://github.com/tensorflow/tensorflow/pull/33415, it builds now!
 
-Hopefully, the latest push fixes uniemoji (**edit:** it does) but hangul does not seem to print any errors so more debugging will be required.
+Things left to do:
+- some sanity checking
+- fill in the cuda hash
 
-Also we should try to write some tests.
+If anybody else wants to do some testing, now is the time.
