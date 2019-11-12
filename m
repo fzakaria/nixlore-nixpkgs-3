@@ -1,52 +1,42 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] SDL2: Keep .a files on `dontDisableStatic`; don't move them to $dev; prune .la.
-Date: Tue, 12 Nov 2019 14:00:20 +0000
-Message-ID: <73287.patch.57908c1624f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] gst-plugins-base: use fetchpatch for better hash stability
+Date: Tue, 12 Nov 2019 14:00:21 +0000
+Message-ID: <73287.patch.832f46a703ac@nixpkgs.nixlore.dev>
 In-Reply-To: <73287@nixpkgs.nixlore.dev>
 References: <73287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73287/commits/57908c1624f93fd5c77b5d6cd094ab6bca8577e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73287/commits/832f46a703ac46d93e3f5be6c1a39a9fb7f7e9f9
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Most other packages don't move `.a` files to "$dev", and that is because
-it makes the pkg-config `.pc` file wrong (the `libdir` is the non-dev one).
-
-Keeping them in the main output makes static linking of SDL2 work.
-
-See added comment about pruning of `.la` files.
+/cc original PR #70283.
 ---
- pkgs/development/libraries/SDL2/default.nix | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ .../libraries/gstreamer/legacy/gst-plugins-base/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/SDL2/default.nix b/pkgs/development/libraries/SDL2/default.nix
-index 8fe6bbe61130..e02ea05a7262 100644
---- a/pkgs/development/libraries/SDL2/default.nix
-+++ b/pkgs/development/libraries/SDL2/default.nix
-@@ -75,9 +75,21 @@ stdenv.mkDerivation rec {
-     ++ optional alsaSupport "--with-alsa-prefix=${alsaLib.out}/lib"
-     ++ optional stdenv.isDarwin "--disable-sdltest";
+diff --git a/pkgs/development/libraries/gstreamer/legacy/gst-plugins-base/default.nix b/pkgs/development/libraries/gstreamer/legacy/gst-plugins-base/default.nix
+index 5a942b49cc03..eed9d423fdb9 100644
+--- a/pkgs/development/libraries/gstreamer/legacy/gst-plugins-base/default.nix
++++ b/pkgs/development/libraries/gstreamer/legacy/gst-plugins-base/default.nix
+@@ -1,4 +1,4 @@
+-{ fetchurl, stdenv, pkgconfig, gstreamer, xorg, alsaLib, cdparanoia
++{ fetchurl, fetchpatch, stdenv, pkgconfig, gstreamer, xorg, alsaLib, cdparanoia
+ , libogg, libtheora, libvorbis, freetype, pango, liboil, glib, cairo, orc
+ , libintl
+ , ApplicationServices
+@@ -20,10 +20,10 @@ stdenv.mkDerivation rec {
  
-+  # We remove libtool .la files when static libs are requested,
-+  # because they make the builds of downstream libs like `SDL_tff`
-+  # fail with `cannot find -lXext, `-lXcursor` etc. linker errors
-+  # because the `.la` files are not pruned if static libs exist
-+  # (see https://github.com/NixOS/nixpkgs/commit/fd97db43bcb05e37f6bb77f363f1e1e239d9de53)
-+  # and they also don't carry the necessary `-L` paths of their
-+  # X11 dependencies.
-+  # For static linking, it is better to rely on `pkg-config` `.pc`
-+  # files.
-   postInstall = ''
--    moveToOutput lib/libSDL2main.a "$dev"
--    rm $out/lib/*.a
-+    if [ "$dontDisableStatic" -eq "1" ]; then
-+      rm $out/lib/*.la
-+    else
-+      rm $out/lib/*.a
-+    fi
-     moveToOutput bin/sdl2-config "$dev"
-   '';
+   patches = [
+     ./gcc-4.9.patch
+-    (fetchurl {
++    (fetchpatch {
+       url = "https://gitlab.freedesktop.org/gstreamer/gst-plugins-base/commit/f672277509705c4034bc92a141eefee4524d15aa.patch";
+       name = "CVE-2019-9928.patch";
+-      sha256 = "0hz3lsq3ppmaf329sbyi05y1qniqfj9vlp2f3z918383pvrcms4i";
++      sha256 = "1dlamsmyr7chrb6vqqmwikqvvqcx5l7k72p98448qm6k59ndnimc";
+     })
+   ];
  
