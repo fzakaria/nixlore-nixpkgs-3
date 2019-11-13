@@ -1,34 +1,48 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] celluloid: 0.17 -> 0.18
-Date: Wed, 13 Nov 2019 23:44:33 +0000
-Message-ID: <73371@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] celluloid: 0.17 -> 0.18
+Date: Wed, 13 Nov 2019 23:44:34 +0000
+Message-ID: <73371.patch.453dd49797b7@nixpkgs.nixlore.dev>
+In-Reply-To: <73371@nixpkgs.nixlore.dev>
+References: <73371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73371/commits/453dd49797b7c2fc485686d8f4f516a4721be301
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/celluloid-player/celluloid/releases/tag/v0.18
-
-Been using git master for a bit since mpv 30 was released.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Also don't sed out gtk-update-icon-cache, we have
+setup to remove these caches.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73371
-base-commit: fcb5d7ebf8c3877a78dc9b1633bae25a9a8fb86d
+ pkgs/applications/video/celluloid/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/video/celluloid/default.nix b/pkgs/applications/video/celluloid/default.nix
+index 47a82470137e..37c4c4bea350 100644
+--- a/pkgs/applications/video/celluloid/default.nix
++++ b/pkgs/applications/video/celluloid/default.nix
+@@ -16,13 +16,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "celluloid";
+-  version = "0.17";
++  version = "0.18";
+ 
+   src = fetchFromGitHub {
+     owner = "celluloid-player";
+     repo = "celluloid";
+     rev = "v${version}";
+-    sha256 = "0pnxjv6n2q6igxdr8wzbahcj7vccw4nfjdk8fjdnaivf2lyrpv2d";
++    sha256 = "1j8z75y98liirr41rlcn89cshvp1xp71cspcclm6wx455i7q2cg1";
+   };
+ 
+   nativeBuildInputs = [
+@@ -45,7 +45,6 @@ stdenv.mkDerivation rec {
+ 
+   postPatch = ''
+     patchShebangs meson-post-install.py src/generate-authors.py
+-    sed -i '/gtk-update-icon-cache/s/^/#/' meson-post-install.py
+   '';
+ 
+   doCheck = true;
