@@ -1,15 +1,32 @@
-From: "terlar" <terlar@users.noreply.github.com>
+From: "studiowena" <studiowena@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs: seq imported from ELPA while already provided by Emacs
-Date: Wed, 13 Nov 2019 15:15:35 +0000
-Message-ID: <73346.c553447645@nixpkgs.nixlore.dev>
-In-Reply-To: <73346@nixpkgs.nixlore.dev>
-References: <73346@nixpkgs.nixlore.dev>
+Subject: roundcube: Problem with upgrade from 1.4 RC1 to stable 1.4 Updating database schema
+Date: Wed, 13 Nov 2019 15:24:54 +0000
+Message-ID: <73347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73346#issuecomment-553447645
-X-GitHub-Login: terlar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73347
+X-GitHub-Login: studiowena
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any ideas what to do about this case, is there any other packages where there potentially is a later version contained within Emacs and an older one available in ELPA?
+Hi,
+
+Im updating roundcube with shell script
+`bin/installto.sh`
+
+everything goes OK but DB update failed with last line
+
+```
+Your configuration files are now up-to-date!
+Executing database schema update.
+Updating database schema (2013011000)... [OK]
+Updating database schema (2013042700)... [OK]
+Updating database schema (2013052500)... [FAILED]
+ERROR: Error in DDL upgrade 2013052500: [1050] Table 'cache_shared' already exists
+All done.
+```
+Dont know if its OK or i need to do something more?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/73347
