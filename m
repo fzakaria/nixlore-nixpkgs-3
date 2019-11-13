@@ -1,13 +1,13 @@
-From: "tekeri" <tekeri@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pbis-open: init at 9.1.0
-Date: Wed, 13 Nov 2019 08:36:49 +0000
-Message-ID: <73282.rc345626213@nixpkgs.nixlore.dev>
+Date: Wed, 13 Nov 2019 08:48:48 +0000
+Message-ID: <73282.rc345631072@nixpkgs.nixlore.dev>
 In-Reply-To: <73282.rc345611544@nixpkgs.nixlore.dev>
 References: <73282@nixpkgs.nixlore.dev> <73282.rc345611544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73282#discussion_r345626213
-X-GitHub-Login: tekeri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73282#discussion_r345631072
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --lw-initdir=$prefix/etc/init.d
 > +      $configureFlags"
 
-because it uses `$prefix` variable
+`${placeholder "prefix"}`
