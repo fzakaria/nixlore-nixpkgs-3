@@ -1,22 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlab: init at 1.6.0
-Date: Wed, 13 Nov 2019 19:56:50 +0000
-Message-ID: <73087.c553575334@nixpkgs.nixlore.dev>
-In-Reply-To: <73087@nixpkgs.nixlore.dev>
-References: <73087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus: 2.13.1 -> 2.14.0
+Date: Wed, 13 Nov 2019 19:57:27 +0000
+Message-ID: <73339.c553575572@nixpkgs.nixlore.dev>
+In-Reply-To: <73339@nixpkgs.nixlore.dev>
+References: <73339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73087#issuecomment-553575334
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73339#issuecomment-553575572
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps this should have gone into a separate node2nix package set like it's done in other instances:
+> Why do they want to send data to opencensus.io anyway?
 
-- https://github.com/NixOS/nixpkgs/tree/master/pkgs/misc/base16-builder
-- https://github.com/NixOS/nixpkgs/tree/master/pkgs/tools/security/bitwarden-cli
-- https://github.com/NixOS/nixpkgs/tree/master/pkgs/tools/networking/airfield
-- https://github.com/NixOS/nixpkgs/tree/master/pkgs/development/web/remarkjs
-- https://github.com/NixOS/nixpkgs/tree/master/pkgs/servers/rippled
-- https://github.com/NixOS/nixpkgs/tree/master/pkgs/servers/web-apps/codimd
+I don't think that's what they're doing; opencensus is the tracing and metrics library that prometheus is using.  It's just another OSS project.
