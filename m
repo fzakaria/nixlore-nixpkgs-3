@@ -1,27 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "herrwiese" <herrwiese@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pbis-open: init at 9.1.0
-Date: Wed, 13 Nov 2019 09:59:51 +0000
-Message-ID: <73282.rc345664935@nixpkgs.nixlore.dev>
-In-Reply-To: <73282.rc345611207@nixpkgs.nixlore.dev>
-References: <73282@nixpkgs.nixlore.dev> <73282.rc345611207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microcodeIntel: 20190918 -> 20191112
+Date: Wed, 13 Nov 2019 10:00:51 +0000
+Message-ID: <73301.r316122320@nixpkgs.nixlore.dev>
+In-Reply-To: <73301@nixpkgs.nixlore.dev>
+References: <73301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73282#discussion_r345664935
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73301#pullrequestreview-316122320
+X-GitHub-Login: herrwiese
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/pbis/default.nix b/pkgs/tools/security/pbis/default.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +    owner = "BeyondTrust";
-> +    repo = pname;
-> +    rev = version;
-> +    sha256 = "081jm34sf488nwz5wzs55d6rxx3sv566x6p4h1yqcjaw36174m8v";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    autoconf automake libtool perl flex bison
+Approved.
 
-disregard :)
+I'd like to see this in tree rather sooner than later, also backported to stable.
+
+Reviewed-by: herrwiese <herrwiese@users.noreply.github.com>
