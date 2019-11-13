@@ -1,27 +1,16 @@
-From: "tkerber" <tkerber@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zcash: 1.0.13 -> 2.1.0-1
-Date: Wed, 13 Nov 2019 16:50:13 +0000
-Message-ID: <73353.rc345875529@nixpkgs.nixlore.dev>
-In-Reply-To: <73353.rc345874254@nixpkgs.nixlore.dev>
-References: <73353@nixpkgs.nixlore.dev> <73353.rc345874254@nixpkgs.nixlore.dev>
+Subject: Aarch64 llvm hydra job times out
+Date: Wed, 13 Nov 2019 16:50:57 +0000
+Message-ID: <73354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73353#discussion_r345875529
-X-GitHub-Login: tkerber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73354
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/zcash/default.nix b/pkgs/applications/blockchains/zcash/default.nix
-> @@ -1,37 +1,30 @@
-> [...]
->  let librustzcash = callPackage ./librustzcash {};
->  in
->  with stdenv.lib;
->  stdenv.mkDerivation rec {
->  
-> -  name = "zcash" + (toString (optional (!withGui) "d")) + "-" + version;
-> -  version = "1.0.13";
-> +  name = "zcash-${version}";
+After 10 hours, the llvm.aarch64 job times out on hydra, example dependency: https://hydra.nixos.org/build/106471321
 
-Done :)
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/73354
