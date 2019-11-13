@@ -1,8 +1,8 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Show that we have patches in version?
-Date: Wed, 13 Nov 2019 12:08:42 +0000
-Message-ID: <73228.closed.1573646922@nixpkgs.nixlore.dev>
+Date: Wed, 13 Nov 2019 12:17:40 +0000
+Message-ID: <73228.reopened.1573647460@nixpkgs.nixlore.dev>
 In-Reply-To: <73228@nixpkgs.nixlore.dev>
 References: <73228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
