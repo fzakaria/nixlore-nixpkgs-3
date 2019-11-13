@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "kmcopper" <kmcopper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlab: init at 1.6.0
-Date: Wed, 13 Nov 2019 20:00:19 +0000
-Message-ID: <73087.c553576713@nixpkgs.nixlore.dev>
-In-Reply-To: <73087@nixpkgs.nixlore.dev>
-References: <73087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [19.09] Backport rng improvements
+Date: Wed, 13 Nov 2019 20:07:16 +0000
+Message-ID: <73314.c553579459@nixpkgs.nixlore.dev>
+In-Reply-To: <73314@nixpkgs.nixlore.dev>
+References: <73314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73087#issuecomment-553576713
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73314#issuecomment-553579459
+X-GitHub-Login: kmcopper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That was my original approach towards packaging this but @MetaDark has superseded me. I don't have a strong opinion as for the matter but you do point out an inconsistency..
+I figured the rng bias security improvement, adding jitterentropy, allowing qemu-guest to use rngd, general bug fixes, and no apparent breaking changes were good enough to backport. Feel free to correct me if I am wrong I am unclear with the nix backports policy but I feel it's good enough to warrant a backport of anything as long as it doesn't break anything else.
