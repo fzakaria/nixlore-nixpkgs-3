@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: p11-kit does not pass the tests
-Date: Wed, 13 Nov 2019 19:08:29 +0000
-Message-ID: <72838.c553553785@nixpkgs.nixlore.dev>
-In-Reply-To: <72838@nixpkgs.nixlore.dev>
-References: <72838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] More flexible systemd expression for minimal builds
+Date: Wed, 13 Nov 2019 21:04:38 +0000
+Message-ID: <72802.r316554684@nixpkgs.nixlore.dev>
+In-Reply-To: <72802@nixpkgs.nixlore.dev>
+References: <72802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72838#issuecomment-553553785
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72802#pullrequestreview-316554684
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you have sandboxing enabled?
+Is this really about optimized build, or about cross compilation?
+
+How does `gcc-ar` differ from `${stdenv.cc.targetPrefix}gcc-ar`?
