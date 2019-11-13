@@ -1,19 +1,16 @@
-From: "ingenieroariel" <ingenieroariel@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] python3Packages.apache-airflow init 1.10.5
-Date: Wed, 13 Nov 2019 23:00:03 +0000
-Message-ID: <73074.c553643673@nixpkgs.nixlore.dev>
-In-Reply-To: <73074@nixpkgs.nixlore.dev>
-References: <73074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [r19.09] samba: 4.10.8 -> 4.10.10, addressing CVE-2019-10218, CVE-2019-14833 & CVE-2019-14847
+Date: Wed, 13 Nov 2019 23:08:09 +0000
+Message-ID: <73366.c553646095@nixpkgs.nixlore.dev>
+In-Reply-To: <73366@nixpkgs.nixlore.dev>
+References: <73366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73074#issuecomment-553643673
-X-GitHub-Login: ingenieroariel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73366#issuecomment-553646095
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer He created the package as part of https://github.com/NixOS/nixpkgs/pull/65026 and that addition is on a commit made by him that this PR respects.
-
-I could add myself too if that is best practice (I did as much in the main airflow package) but it felt rude to just retroactively claim ownership.
-
-Still want me to add myself? No problem doing so as I want to keep airflow working on unstable.
+@GrahamcOfBorg test samba
+@GrahamcOfBorg build samba samba4Full gvfs
