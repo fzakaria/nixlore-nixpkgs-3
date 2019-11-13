@@ -1,19 +1,15 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship: 0.25.2 -> 0.26.4
-Date: Wed, 13 Nov 2019 18:45:05 +0000
-Message-ID: <73357.r316470034@nixpkgs.nixlore.dev>
-In-Reply-To: <73357@nixpkgs.nixlore.dev>
-References: <73357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [19.09] Backport rng improvements
+Date: Wed, 13 Nov 2019 18:46:45 +0000
+Message-ID: <73314.r316471165@nixpkgs.nixlore.dev>
+In-Reply-To: <73314@nixpkgs.nixlore.dev>
+References: <73314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73357#pullrequestreview-316470034
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73314#pullrequestreview-316471165
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-builds and runs fine, thanks :+1:
-
-Reviewed-by: bbigras <bbigras@users.noreply.github.com>
+What exactly doesn't work with current `rngd` on r19.09 that would warrant a backport?
