@@ -1,20 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "lejonet" <lejonet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE print manager fails to build
-Date: Wed, 13 Nov 2019 19:12:09 +0000
-Message-ID: <73334.c553555121@nixpkgs.nixlore.dev>
-In-Reply-To: <73334@nixpkgs.nixlore.dev>
-References: <73334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] WIP: nixos/ceph: port tests to python
+Date: Wed, 13 Nov 2019 19:15:22 +0000
+Message-ID: <73190.c553556289@nixpkgs.nixlore.dev>
+In-Reply-To: <73190@nixpkgs.nixlore.dev>
+References: <73190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73334#issuecomment-553555121
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73190#issuecomment-553556289
+X-GitHub-Login: lejonet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It appears a cups update happened and they deprecated `httpReconnect` for `http2Reconnect`.
-We should probably:
-1. Report it on KDE's tracker.
-They just need to use the different function in cups `http2Reconnect` that needs two other arguments.
-2. Ignore it here with the proper flag
-It's a warning being treated as an error. It should still work fine.
+> 4 spaces is what the python community does for code, so I am fine with that.
+
+Yeah, I'm completely fine with it too, just wanted to point it out, in case it wasn't intentional :)
