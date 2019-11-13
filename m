@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: multibootusb can not find the Qt platform plugin "xcb"
-Date: Tue, 12 Nov 2019 20:10:04 +0000
-Message-ID: <56921.c553093309@nixpkgs.nixlore.dev>
-In-Reply-To: <56921@nixpkgs.nixlore.dev>
-References: <56921@nixpkgs.nixlore.dev>
+Subject: Re: package request: Matlab
+Date: Wed, 13 Nov 2019 07:34:15 +0000
+Message-ID: <56887.c553277041@nixpkgs.nixlore.dev>
+In-Reply-To: <56887@nixpkgs.nixlore.dev>
+References: <56887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56921#issuecomment-553093309
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56887#issuecomment-553277041
+X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes. PRs appreciated :-)
+I could be packaged with a requirement to prefetch the installation zip file, like its done for the displaylink package
