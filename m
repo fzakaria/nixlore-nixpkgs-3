@@ -1,15 +1,19 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-revise: 0.5.0 -> 0.5.1
-Date: Wed, 13 Nov 2019 14:03:02 +0000
-Message-ID: <73338.merged.1573653782@nixpkgs.nixlore.dev>
-In-Reply-To: <73338@nixpkgs.nixlore.dev>
-References: <73338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules/vsftpd: Add virtual users support
+Date: Wed, 13 Nov 2019 14:11:53 +0000
+Message-ID: <73300.r316270667@nixpkgs.nixlore.dev>
+In-Reply-To: <73300@nixpkgs.nixlore.dev>
+References: <73300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73338
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73300#pullrequestreview-316270667
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25838a2f29c3f2b7364c5eefab6061a61ac19115.
+Approved.
+
+Looks good except for the pam service issue you already mentioned.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
