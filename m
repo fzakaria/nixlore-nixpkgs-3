@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i2pd: 2.28.0 -> 2.29.0
-Date: Wed, 13 Nov 2019 11:27:45 +0000
-Message-ID: <72538.merged.1573644465@nixpkgs.nixlore.dev>
-In-Reply-To: <72538@nixpkgs.nixlore.dev>
-References: <72538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncthing: simple versioning
+Date: Wed, 13 Nov 2019 11:27:56 +0000
+Message-ID: <72268.c553362190@nixpkgs.nixlore.dev>
+In-Reply-To: <72268@nixpkgs.nixlore.dev>
+References: <72268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72538
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72268#issuecomment-553362190
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7af822248be20413a89681be20bba56eeacbdd5.
+I just reverted this in 17b90543200de887c28ecfdd353fa4d5f076b8c8 because descriptions were missing for params and type. Should be easy to add.
