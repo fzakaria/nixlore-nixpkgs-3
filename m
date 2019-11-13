@@ -1,19 +1,49 @@
-From: "nightkr" <nightkr@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libinput-gestures: Add coreutils to $PATH
-Date: Wed, 13 Nov 2019 22:26:14 +0000
-Message-ID: <73363.r316600733@nixpkgs.nixlore.dev>
-In-Reply-To: <73363@nixpkgs.nixlore.dev>
-References: <73363@nixpkgs.nixlore.dev>
+Subject: mpv: Killed by SIGABRT because of missing libsndio.7.0.dylib
+Date: Wed, 13 Nov 2019 22:39:24 +0000
+Message-ID: <73367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73363#pullrequestreview-316600733
-X-GitHub-Login: nightkr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73367
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Describe the bug**
+`mpv` crashes with a `SIGABRT`:
 
-Sure, not like coreutils is a particularly onerous dependency anyway.
+```
+dyld: Library not loaded: libsndio.7.0.dylib
+  Referenced from: /nix/store/ci6zs90d2mpdd3pczlani1kmyw4ai5kn-mpv-0.30.0/bin/.mpv-wrapped
+  Reason: image not found
+```
 
-Reviewed-by: nightkr <nightkr@users.noreply.github.com>
+This happens regardless of what file I try to play, even a bare `mpv` invocation without arguments.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Install `mpv` from `nixpkgs-unstable` on macOS
+2. Run (or attempt to) `mpv` with or without arguments.
+
+**Expected behavior**
+I expected all dependencies, including this `libsndio` to be installed in the nix store.
+
+**Additional context**
+Running on macOS, using nix-darwin and home-manager.
+
+**Metadata**
+Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
+
+Will do when I get access to the machine again.
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: mpv
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/73367
