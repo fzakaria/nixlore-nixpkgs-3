@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eksctl: 0.8.0 -> 0.9.0
-Date: Wed, 13 Nov 2019 08:22:46 +0000
-Message-ID: <73224.r316064434@nixpkgs.nixlore.dev>
-In-Reply-To: <73224@nixpkgs.nixlore.dev>
-References: <73224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pg_flame: init at 1.1
+Date: Wed, 13 Nov 2019 08:23:57 +0000
+Message-ID: <73229.r316064986@nixpkgs.nixlore.dev>
+In-Reply-To: <73229@nixpkgs.nixlore.dev>
+References: <73229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73224#pullrequestreview-316064434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73229#pullrequestreview-316064986
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,13 @@ Approved.
 
 `nix-review` passes on NixOS
 diff LGTM
-executable seems to work
-leaf package
+executable shows usagae
 
 ```
-[4 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/73224
+[5 built, 1 copied (386.6 MiB), 97.4 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/73229
 1 package were build:
-eksctl
+pg_flame
 ```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
