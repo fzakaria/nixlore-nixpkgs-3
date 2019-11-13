@@ -1,35 +1,18 @@
-From: "Lucas Franceschino" <lucas.franceschino@inria.fr>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix with wrapQtApps
-Date: Wed, 13 Nov 2019 20:46:16 +0000
-Message-ID: <73364.patch.e19125815108@nixpkgs.nixlore.dev>
-In-Reply-To: <73364@nixpkgs.nixlore.dev>
-References: <73364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix grafana smtp enable typo
+Date: Wed, 13 Nov 2019 20:47:05 +0000
+Message-ID: <73280.c553594887@nixpkgs.nixlore.dev>
+In-Reply-To: <73280@nixpkgs.nixlore.dev>
+References: <73280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73364/commits/e19125815108a3a6b92e3613a8dff8db918b760b
-X-GitHub-Login: W95Psp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73280#issuecomment-553594887
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/ppsspp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/misc/emulators/ppsspp/default.nix b/pkgs/misc/emulators/ppsspp/default.nix
-index 619938ba5c64..1e75230a1399 100644
---- a/pkgs/misc/emulators/ppsspp/default.nix
-+++ b/pkgs/misc/emulators/ppsspp/default.nix
-@@ -1,10 +1,10 @@
--{ stdenv, fetchFromGitHub, cmake, pkgconfig, qtbase, qtmultimedia
-+{ stdenv, mkDerivation, fetchFromGitHub, cmake, pkgconfig, qtbase, qtmultimedia
- , glew, libzip, snappy, zlib, withGamepads ? true, SDL2 }:
- 
- assert withGamepads -> (SDL2 != null);
- with stdenv.lib;
- 
--stdenv.mkDerivation rec {
-+mkDerivation rec {
-   pname = "ppsspp";
-   version = "1.4.2";
- 
+do you mind changing the commit message and PR title to:
+```
+nixos/grafana: fix smtp enable typo
+```
