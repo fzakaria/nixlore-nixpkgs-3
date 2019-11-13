@@ -1,15 +1,15 @@
-From: "kolaente" <kolaente@users.noreply.github.com>
+From: "kristoff3r" <kristoff3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] jetbrains.* 2019.2.3 -> 2019.2.4 (mostly)
-Date: Wed, 13 Nov 2019 15:58:48 +0000
-Message-ID: <72740.c553467157@nixpkgs.nixlore.dev>
-In-Reply-To: <72740@nixpkgs.nixlore.dev>
-References: <72740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pwntools: 3.12 -> 4.0b0
+Date: Wed, 13 Nov 2019 17:47:41 +0000
+Message-ID: <72879.c553522215@nixpkgs.nixlore.dev>
+In-Reply-To: <72879@nixpkgs.nixlore.dev>
+References: <72879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72740#issuecomment-553467157
-X-GitHub-Login: kolaente
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72879#issuecomment-553522215
+X-GitHub-Login: kristoff3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@c0bw3b thanks! Should I backport this to 19.09?
+Can someone please merge this?
