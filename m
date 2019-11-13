@@ -1,15 +1,27 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [r19.03] opencv4: add patches for CVE-2019-14491, CVE-2019-14492, CVE-2019-14493 & CVE-2019-15939
-Date: Wed, 13 Nov 2019 15:54:42 +0000
-Message-ID: <73073.merged.1573660482@nixpkgs.nixlore.dev>
-In-Reply-To: <73073@nixpkgs.nixlore.dev>
-References: <73073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP p11-kit: use meson
+Date: Wed, 13 Nov 2019 16:01:04 +0000
+Message-ID: <73341.rc345845809@nixpkgs.nixlore.dev>
+In-Reply-To: <73341.patch.c66835b42ae3@nixpkgs.nixlore.dev>
+References: <73341@nixpkgs.nixlore.dev> <73341.patch.c66835b42ae3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73073
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73341#discussion_r345845809
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.03 as a08e88c7e51bad9c6e74bc1efb0bc8b3baebdf64.
+> diff --git a/pkgs/development/libraries/p11-kit/default.nix b/pkgs/development/libraries/p11-kit/default.nix
+> @@ -16,17 +16,12 @@ stdenv.mkDerivation rec {
+> [...]
+> -    "--localstatedir=/var"
+> -    "--without-trust-paths"
+> +  mesonFlags = [
+> +    "-Dsystem_config=${placeholder "out"}/etc"
+> +    "-Dsystemd=disabled"
+>    ]; # TODO: store trust anchors in a directory common to Nix and NixOS
+>  
+>    enableParallelBuilding = true;
+
+This can be removed. Meson builds in parallel by default.
