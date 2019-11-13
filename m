@@ -1,32 +1,26 @@
-From: "Wout Mertens" <Wout.Mertens@gmail.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos doc: clarify role of boot.debug1devices
-Date: Wed, 13 Nov 2019 15:36:00 +0000
-Message-ID: <73350.patch.3202f6446566@nixpkgs.nixlore.dev>
-In-Reply-To: <73350@nixpkgs.nixlore.dev>
-References: <73350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add checkPhase for pipenv
+Date: Wed, 13 Nov 2019 15:37:16 +0000
+Message-ID: <73349.rc345830233@nixpkgs.nixlore.dev>
+In-Reply-To: <73349.patch.ea59174c30c2@nixpkgs.nixlore.dev>
+References: <73349@nixpkgs.nixlore.dev> <73349.patch.ea59174c30c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73350/commits/3202f6446566ad4aa812c2fe25c84cec13609d7c
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73349#discussion_r345830233
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Jörg Thalheim <Mic92@users.noreply.github.com>
----
- nixos/doc/manual/administration/boot-problems.xml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/tools/pipenv/default.nix b/pkgs/development/tools/pipenv/default.nix
+> @@ -39,7 +39,11 @@ in buildPythonApplication rec {
+>  
+>    propagatedBuildInputs = runtimeDeps;
+>  
+> -  doCheck = false;
+> +  doCheck = true;
+> +  checkPhase = ''
+> +    export HOME=$PWD
+> +    $out/bin/pipenv install ${fetchPypi {pname="pyjokes"; version="0.6.0"; sha256="08860eedb78cbfa4618243c8db088f21c39823ece1fdaf0133e52d9c56e981a5";} }
 
-diff --git a/nixos/doc/manual/administration/boot-problems.xml b/nixos/doc/manual/administration/boot-problems.xml
-index abde448fcba7..5fa0b29e6d62 100644
---- a/nixos/doc/manual/administration/boot-problems.xml
-+++ b/nixos/doc/manual/administration/boot-problems.xml
-@@ -44,7 +44,7 @@
-     </term>
-     <listitem>
-      <para>
--      Like <literal>boot.debug1</literal>, but with some more devices loaded.
-+      Like <literal>boot.debug1</literal>, but runs stage1 until kernel modules are loaded and device nodes are created.
-       This may help with e.g. making the keyboard work.
-      </para>
-     </listitem>
+Could you replace the whole `${fetchPypi ...}` part with `${wheel.src}`. For that one we already have all the meta set up.
