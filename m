@@ -1,17 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xzoom: fix version
-Date: Wed, 13 Nov 2019 11:25:33 +0000
-Message-ID: <72178.r316173840@nixpkgs.nixlore.dev>
-In-Reply-To: <72178@nixpkgs.nixlore.dev>
-References: <72178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] stdenv: enable __structuredAttrs
+Date: Wed, 13 Nov 2019 11:26:16 +0000
+Message-ID: <72074.c553361579@nixpkgs.nixlore.dev>
+In-Reply-To: <72074@nixpkgs.nixlore.dev>
+References: <72074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72178#pullrequestreview-316173840
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074#issuecomment-553361579
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+https://discourse.nixos.org/t/nixos-weekly-14-hercules-ci-launch-performance-improvements-in-nixpkgs-single-dependency-kubernetes-clusters/4769/1
