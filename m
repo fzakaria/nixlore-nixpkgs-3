@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/magnetico: fixes
-Date: Wed, 13 Nov 2019 21:59:38 +0000
-Message-ID: <72012.c553623649@nixpkgs.nixlore.dev>
+Date: Wed, 13 Nov 2019 22:50:09 +0000
+Message-ID: <72012.c553640663@nixpkgs.nixlore.dev>
 In-Reply-To: <72012@nixpkgs.nixlore.dev>
 References: <72012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72012#issuecomment-553623649
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72012#issuecomment-553640663
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added the test to `all-tests.nix`, ported it to the python driver and fixed a race condition in.
+@GrahamcOfBorg test magnetico
