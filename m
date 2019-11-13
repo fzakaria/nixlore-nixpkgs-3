@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fava: add missing build input
-Date: Wed, 13 Nov 2019 08:13:25 +0000
-Message-ID: <73268.r316059952@nixpkgs.nixlore.dev>
-In-Reply-To: <73268@nixpkgs.nixlore.dev>
-References: <73268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wownero: 0.6.1.2 -> 0.7.0
+Date: Wed, 13 Nov 2019 08:15:04 +0000
+Message-ID: <73269.r316060704@nixpkgs.nixlore.dev>
+In-Reply-To: <73269@nixpkgs.nixlore.dev>
+References: <73269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73268#pullrequestreview-316059952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73269#pullrequestreview-316060704
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,13 +17,13 @@ Approved.
 `nix-review` passes on NixOS
 diff LGTM
 executable seems to work
-does in fact fix build
+leaf package
 
 ```
-[2 built, 1 copied (0.0 MiB), 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/73268
+[3 built, 7 copied (45.3 MiB), 5.8 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/73269
 1 package were build:
-fava
+wownero
 ```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
