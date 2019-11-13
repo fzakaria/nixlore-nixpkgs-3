@@ -1,41 +1,69 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nftables: update build configuration
-Date: Wed, 13 Nov 2019 10:34:48 +0000
-Message-ID: <73331@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nftables: update build configuration
+Date: Wed, 13 Nov 2019 10:34:49 +0000
+Message-ID: <73331.patch.cd81f438d5c3@nixpkgs.nixlore.dev>
+In-Reply-To: <73331@nixpkgs.nixlore.dev>
+References: <73331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73331/commits/cd81f438d5c3ee47ef7d3aef36d72ec5506d10a6
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add custom options:
- - `withDebugSymbols `- build with debug symbols
- - `withPython` - build with python package
-
-Fix error:
-`./configure: line 7055: /usr/bin/file: No such file or directory`
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73331
-base-commit: ba98027547275b21aeb6ba5f7ebc6524ce5cde6a
+ pkgs/os-specific/linux/nftables/default.nix | 28 ++++++++++++++-------
+ 1 file changed, 19 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/nftables/default.nix b/pkgs/os-specific/linux/nftables/default.nix
+index de3e3f6b37e9..c9f9a512ad8f 100644
+--- a/pkgs/os-specific/linux/nftables/default.nix
++++ b/pkgs/os-specific/linux/nftables/default.nix
+@@ -1,7 +1,9 @@
+-{ stdenv, fetchurl, pkgconfig, bison, flex
++{ stdenv, fetchurl, pkgconfig, bison, file, flex
+ , asciidoc, libxslt, findXMLCatalogs, docbook_xml_dtd_45, docbook_xsl
+ , libmnl, libnftnl, libpcap
+ , gmp, jansson, readline
++, withDebugSymbols ? false
++, withPython ? false , python3
+ , withXtables ? false , iptables
+ }:
+ 
+@@ -16,19 +18,27 @@ stdenv.mkDerivation rec {
+     sha256 = "1x8kalbggjq44j4916i6vyv1rb20dlh1dcsf9xvzqsry2j063djw";
+   };
+ 
+-  configureFlags = [
+-    "--with-json"
+-  ] ++ optional withXtables "--with-xtables";
+-
+   nativeBuildInputs = [
+-    pkgconfig bison flex
+-    asciidoc libxslt findXMLCatalogs docbook_xml_dtd_45 docbook_xsl
++    pkgconfig bison file flex
++    asciidoc docbook_xml_dtd_45 docbook_xsl findXMLCatalogs libxslt 
+   ];
+ 
+   buildInputs = [
+     libmnl libnftnl libpcap
+-    gmp readline jansson
+-  ] ++ optional withXtables iptables;
++    gmp jansson readline
++  ] ++ optional withXtables iptables
++    ++ optional withPython python3;
++
++  preConfigure = ''
++    substituteInPlace ./configure --replace /usr/bin/file ${file}/bin/file
++  '';
++
++  configureFlags = [
++    "--with-json"
++  ] ++ optional (!withDebugSymbols) "--disable-debug"
++    ++ optional (!withPython) "--disable-python"
++    ++ optional withPython "--enable-python"
++    ++ optional withXtables "--with-xtables";
+ 
+   meta = {
+     description = "The project that aims to replace the existing {ip,ip6,arp,eb}tables framework";
