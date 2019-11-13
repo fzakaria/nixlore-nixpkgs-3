@@ -1,40 +1,35 @@
-From: "Kai Wohlfahrt" <kai.wohlfahrt@gmail.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freebayes: 2017-08-23 -> 1.3.1 (2019-06-03)
-Date: Wed, 13 Nov 2019 13:16:54 +0000
-Message-ID: <73340.patch.3fc4c6e792b9@nixpkgs.nixlore.dev>
-In-Reply-To: <73340@nixpkgs.nixlore.dev>
-References: <73340@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] WIP p11-kit: use meson
+Date: Wed, 13 Nov 2019 13:21:05 +0000
+Message-ID: <73341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73340/commits/3fc4c6e792b9464f5df8b7683a8732f5b676418f
-X-GitHub-Login: kwohlfahrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73341
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/freebayes/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/biology/freebayes/default.nix b/pkgs/applications/science/biology/freebayes/default.nix
-index e1e84c9423bb..7d0a36e755f6 100644
---- a/pkgs/applications/science/biology/freebayes/default.nix
-+++ b/pkgs/applications/science/biology/freebayes/default.nix
-@@ -2,14 +2,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "freebayes";
--  version = "2017-08-23";
-+  version = "1.3.1";
- 
-   src = fetchFromGitHub {
-     name = "freebayes-${version}-src";
-     owner  = "ekg";
-     repo   = "freebayes";
--    rev    = "8d2b3a060da473e1f4f89be04edfce5cba63f1d3";
--    sha256 = "0yyrgk2639lz1yvg4jf0ccahnkic31dy77q05pb3i28rjf37v45z";
-+    rev    = "v${version}";
-+    sha256 = "035nriknjqq8gvil81vvsmvqwi35v80q8h1cw24vd1gdyn1x7bys";
-     fetchSubmodules = true;
-   };
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73341
+base-commit: 556df886126da1efab25d030daa1c98d17dec863
