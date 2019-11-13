@@ -1,17 +1,15 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus: 2.13.1 -> 2.14.0
-Date: Wed, 13 Nov 2019 19:57:27 +0000
-Message-ID: <73339.c553575572@nixpkgs.nixlore.dev>
-In-Reply-To: <73339@nixpkgs.nixlore.dev>
-References: <73339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdns-cli: init at 0.0.5
+Date: Wed, 13 Nov 2019 19:59:20 +0000
+Message-ID: <73313.merged.1573675160@nixpkgs.nixlore.dev>
+In-Reply-To: <73313@nixpkgs.nixlore.dev>
+References: <73313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73339#issuecomment-553575572
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73313
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why do they want to send data to opencensus.io anyway?
-
-I don't think that's what they're doing; opencensus is the tracing and metrics library that prometheus is using.  It's just another OSS project.
+Merged into master as f0f1e12a1caecb879077ec573fe52ea5e5c0191b.
