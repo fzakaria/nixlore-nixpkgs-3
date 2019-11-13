@@ -1,15 +1,15 @@
-From: "brainrake" <brainrake@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkd: Fix allowed values for IPv6PrefixDelegation
-Date: Wed, 13 Nov 2019 00:53:39 +0000
-Message-ID: <72884.c553186926@nixpkgs.nixlore.dev>
-In-Reply-To: <72884@nixpkgs.nixlore.dev>
-References: <72884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] displaylink: 4.4.24 -> 5.2.14
+Date: Wed, 13 Nov 2019 01:35:19 +0000
+Message-ID: <72858.merged.1573608919@nixpkgs.nixlore.dev>
+In-Reply-To: <72858@nixpkgs.nixlore.dev>
+References: <72858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72884#issuecomment-553186926
-X-GitHub-Login: brainrake
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72858
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to the above quote (from [the systemd docs](https://www.freedesktop.org/software/systemd/man/systemd.network.html)), it looks like "yes" is allowed though.
+Merged into master as 8e069a159735a7837fd6cbc90fafd4fd1ae864ea.
