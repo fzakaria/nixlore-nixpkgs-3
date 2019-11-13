@@ -1,49 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mpv: Killed by SIGABRT because of missing libsndio.7.0.dylib
-Date: Wed, 13 Nov 2019 22:39:24 +0000
-Message-ID: <73367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.09] profiles/graphical.nix: Drop systemWide pulseaudio in iso
+Date: Wed, 13 Nov 2019 22:49:09 +0000
+Message-ID: <73359.merged.1573685349@nixpkgs.nixlore.dev>
+In-Reply-To: <73359@nixpkgs.nixlore.dev>
+References: <73359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73367
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73359
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-`mpv` crashes with a `SIGABRT`:
-
-```
-dyld: Library not loaded: libsndio.7.0.dylib
-  Referenced from: /nix/store/ci6zs90d2mpdd3pczlani1kmyw4ai5kn-mpv-0.30.0/bin/.mpv-wrapped
-  Reason: image not found
-```
-
-This happens regardless of what file I try to play, even a bare `mpv` invocation without arguments.
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Install `mpv` from `nixpkgs-unstable` on macOS
-2. Run (or attempt to) `mpv` with or without arguments.
-
-**Expected behavior**
-I expected all dependencies, including this `libsndio` to be installed in the nix store.
-
-**Additional context**
-Running on macOS, using nix-darwin and home-manager.
-
-**Metadata**
-Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
-
-Will do when I get access to the machine again.
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: mpv
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/73367
+Merged into release-19.09 as 7cf395938ac8b5099d82c54d4a49d3558607e25b.
