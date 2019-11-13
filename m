@@ -1,27 +1,35 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boxfort: unstable-2019-09-19 -> unstable-2019-10-09
-Date: Wed, 13 Nov 2019 17:54:37 +0000
-Message-ID: <73037.rc345909444@nixpkgs.nixlore.dev>
-In-Reply-To: <73037.patch.5c1daebdfb6b@nixpkgs.nixlore.dev>
-References: <73037@nixpkgs.nixlore.dev> <73037.patch.5c1daebdfb6b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rdkafka: 1.2.0 -> 1.2.2
+Date: Wed, 13 Nov 2019 19:04:42 +0000
+Message-ID: <72562.c553552288@nixpkgs.nixlore.dev>
+In-Reply-To: <72562@nixpkgs.nixlore.dev>
+References: <72562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73037#discussion_r345909444
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72562#issuecomment-553552288
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/boxfort/default.nix b/pkgs/development/libraries/boxfort/default.nix
-> @@ -1,31 +1,35 @@
-> [...]
-> -
-> -  buildInputs = [
-> -    dyncall
-> -    gettext
-> -    libcsptr
-> -    nanomsg
-> +  nativeBuildInputs = [
-> +    git
+v1.2.2 changelog:
 
-Is git necessary for something, seems to build fine without it. `src` does not contain the `.git` directory anyway.
+> v1.2.2 fixes the producer performance regression introduced in v1.2.1 which may affect high-throughput producer applications.
+> 
+> Fixes
+> 
+> * Fix producer insert msgq regression in v1.2.1 
+> * Upgrade builtin lz4 to 1.9.2 (CVE-2019-17543)
+> * Don't trigger error when broker hostname changes
+> * Less strict message.max.bytes check for individual messages
+> * Don't call timespec_get() on OSX (since it was removed in recent XCode)
+> * configure: add --runstatedir for compatibility with autoconf
+> * LZ4 is available from ProduceRequest 0, not 3
+> * Address 12 code issues identified by Coverity static code analysis
+> 
+> Enhancements
+> 
+> * Add warnings for inconsistent security configuration.
+> * Optimizations to hdr histogram (stats) rollover.
+> * Reorganized examples and added a cleaner consumer example, added minimal C++ producer example.
+> * Print compression type per message-set when debug=msg
