@@ -1,33 +1,37 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] samba: remove no-longer-necessary darwin test hack
-Date: Wed, 13 Nov 2019 00:31:35 +0000
-Message-ID: <73315.patch.aef8f7b16b7d@nixpkgs.nixlore.dev>
-In-Reply-To: <73315@nixpkgs.nixlore.dev>
-References: <73315@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] rocksdb: Build with MinGW
+Date: Wed, 13 Nov 2019 00:42:11 +0000
+Message-ID: <73316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73315/commits/aef8f7b16b7dd55c67bae19113dec69fbb3a4fd6
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73316
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-test is skipped automatically now
----
- pkgs/servers/samba/4.x.nix | 3 ---
- 1 file changed, 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
-index 98d4c8df4f8b..80f97e9b601b 100644
---- a/pkgs/servers/samba/4.x.nix
-+++ b/pkgs/servers/samba/4.x.nix
-@@ -66,9 +66,6 @@ stdenv.mkDerivation rec {
-     sed -i "s,\(XML_CATALOG_FILES=\"\),\1$XML_CATALOG_FILES ,g" buildtools/wafsamba/wafsamba.py
- 
-     patchShebangs ./buildtools/bin
--  '' + optionalString stdenv.isDarwin ''
--     substituteInPlace libcli/dns/wscript_build \
--       --replace "bld.SAMBA_BINARY('resolvconftest'" "True or bld.SAMBA_BINARY('resolvconftest'"
-   '';
- 
-   configureFlags = [
+@angerman nerd sniped me.  Got all the debs building, now just need to make rocksdb itself work without `localtime_r`.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73316
+base-commit: 2b66f562e9f2528ed7c3d2a9910e83912ea24a9a
