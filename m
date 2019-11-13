@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.LogJournald: init at 0.30
-Date: Wed, 13 Nov 2019 11:20:35 +0000
-Message-ID: <73279.merged.1573644035@nixpkgs.nixlore.dev>
-In-Reply-To: <73279@nixpkgs.nixlore.dev>
-References: <73279@nixpkgs.nixlore.dev>
+Subject: Re: Show that we have patches in version?
+Date: Wed, 13 Nov 2019 11:20:36 +0000
+Message-ID: <73228.c553359676@nixpkgs.nixlore.dev>
+In-Reply-To: <73228@nixpkgs.nixlore.dev>
+References: <73228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73279
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73228#issuecomment-553359676
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc14075c4dc89b896d69405d78830aa56f23b8bf.
+OK, thanks all.
+
+Do we want to document that in the version section?
