@@ -1,32 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP p11-kit: use meson
-Date: Wed, 13 Nov 2019 17:13:58 +0000
-Message-ID: <73341.rc345888717@nixpkgs.nixlore.dev>
-In-Reply-To: <73341.patch.c66835b42ae3@nixpkgs.nixlore.dev>
-References: <73341@nixpkgs.nixlore.dev> <73341.patch.c66835b42ae3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdns-cli: init at 0.0.5
+Date: Wed, 13 Nov 2019 17:17:22 +0000
+Message-ID: <73313.rc345890444@nixpkgs.nixlore.dev>
+In-Reply-To: <73313.rc345867048@nixpkgs.nixlore.dev>
+References: <73313@nixpkgs.nixlore.dev> <73313.rc345867048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73341#discussion_r345888717
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73313#discussion_r345890444
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/p11-kit/default.nix b/pkgs/development/libraries/p11-kit/default.nix
-> @@ -16,17 +16,12 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/tools/networking/tdns-cli/default.nix b/pkgs/tools/networking/tdns-cli/default.nix
+> @@ -0,0 +1,22 @@
 > [...]
-> -  '';
-> -
-> -  configureFlags = [
-> -    "--sysconfdir=/etc"
-> -    "--localstatedir=/var"
-> -    "--without-trust-paths"
-> +  mesonFlags = [
-> +    "-Dsystem_config=${placeholder "out"}/etc"
+> +    sha256 = "0nn036in5j1h0vxkwif0lf7fn900zy4f4kxlzy6qdx3jakgmxvwh";
+> +  };
+> +
+> +  cargoSha256 = "0h41ws3jcxb90mhnznckfkfv0mpx6ykga7087bipbaw2fqhr7izd";
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "DNS tool that aims to replace dig and nsupdate";
+> +    homepage = https://github.com/rotty/tdns-cli;
 
-This should probably be 
-```suggestion
-    "-Dsystem_config=${placeholder "out"}/etc/pkcs11"
-```
-
-https://github.com/p11-glue/p11-kit/blob/ef2716d18e1098effb8f3a90653c6264b2fec426/meson.build#L288-L291
+Thank you; fixed.
