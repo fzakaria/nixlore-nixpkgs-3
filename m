@@ -1,15 +1,19 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] airsonic: 10.4.1 -> 10.4.2
-Date: Wed, 13 Nov 2019 12:25:52 +0000
-Message-ID: <72460.merged.1573647952@nixpkgs.nixlore.dev>
-In-Reply-To: <72460@nixpkgs.nixlore.dev>
-References: <72460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlassian-cli: 8.5.0 -> 9.0.0
+Date: Wed, 13 Nov 2019 12:31:19 +0000
+Message-ID: <72425.c553384080@nixpkgs.nixlore.dev>
+In-Reply-To: <72425@nixpkgs.nixlore.dev>
+References: <72425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72425#issuecomment-553384080
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6469c612cd4320a2bd480435fec0223aaa0ef1ea.
+Changelog:
+https://bobswift.atlassian.net/wiki/spaces/ACLI/pages/989036879/Release+Notes+9.0
+
+Special Compatibility Notice for CLI Version 9.x:
+https://bobswift.atlassian.net/wiki/spaces/ACLI/pages/988938644/Special+Compatibility+Notice+for+CLI+Version+9.x
