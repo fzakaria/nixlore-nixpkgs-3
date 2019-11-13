@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/acme: Fix allowKeysForGroup not applying immediately
-Date: Wed, 13 Nov 2019 22:51:35 +0000
-Message-ID: <72056.merged.1573685495@nixpkgs.nixlore.dev>
-In-Reply-To: <72056@nixpkgs.nixlore.dev>
-References: <72056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] busybox: 1.30.1 -> 1.31.1
+Date: Wed, 13 Nov 2019 23:07:54 +0000
+Message-ID: <72452.merged.1573686474@nixpkgs.nixlore.dev>
+In-Reply-To: <72452@nixpkgs.nixlore.dev>
+References: <72452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72056
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72452
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c482b65abecee8be56d8937ce377fb218fe81fee.
+Merged into master as 7b599dc25ec455ec4bab26ec2c5e099868201d73.
