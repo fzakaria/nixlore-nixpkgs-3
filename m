@@ -1,15 +1,19 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "ingenieroariel" <ingenieroariel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox-wrapper: rename gdkWayland->forceWayland; always use libglvnd
-Date: Wed, 13 Nov 2019 22:56:22 +0000
-Message-ID: <73365.c553642611@nixpkgs.nixlore.dev>
-In-Reply-To: <73365@nixpkgs.nixlore.dev>
-References: <73365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] python3Packages.apache-airflow init 1.10.5
+Date: Wed, 13 Nov 2019 23:00:03 +0000
+Message-ID: <73074.c553643673@nixpkgs.nixlore.dev>
+In-Reply-To: <73074@nixpkgs.nixlore.dev>
+References: <73074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73365#issuecomment-553642611
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73074#issuecomment-553643673
+X-GitHub-Login: ingenieroariel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI `libglvnd` is becoming a propagated input of `libGL` https://github.com/NixOS/nixpkgs/pull/72999/files#diff-183f9a17793cc3d409a82e827a38a21dR54
+@jonringer He created the package as part of https://github.com/NixOS/nixpkgs/pull/65026 and that addition is on a commit made by him that this PR respects.
+
+I could add myself too if that is best practice (I did as much in the main airflow package) but it felt rude to just retroactively claim ownership.
+
+Still want me to add myself? No problem doing so as I want to keep airflow working on unstable.
