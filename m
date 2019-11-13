@@ -1,34 +1,45 @@
-From: "kmcopper" <kmcopper@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [19.09] Backport rng improvements
-Date: Wed, 13 Nov 2019 00:26:05 +0000
-Message-ID: <73314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] qemu-guest: allow to override security.rngd
+Date: Wed, 13 Nov 2019 00:26:06 +0000
+Message-ID: <73314.patch.5c447d143fca@nixpkgs.nixlore.dev>
+In-Reply-To: <73314@nixpkgs.nixlore.dev>
+References: <73314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73314/commits/5c447d143fca4f13840119ea9a0116315d688eac
 X-GitHub-Login: kmcopper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Backports many rng improvements in master back down to the stable channel.
+... otherwise enabling it causes a merge conflict.
 
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+Enabling it was necessary to give enough entropy for the sshd daemon in
+my libvirt/nixops VM to generate keys see
+https://github.com/NixOS/nixops/issues/1199.
 
-###### Notify maintainers
-cc @c0bw3b @JohnAZoidberg @r-ryantm @teto
-
+(cherry picked from commit c27360ae47a76fe8de6a23a21e19e3d85e13dc0c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73314
-base-commit: 105e5282b20dc89c209604166a2731ecb43d9bb7
+ nixos/modules/profiles/qemu-guest.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/profiles/qemu-guest.nix b/nixos/modules/profiles/qemu-guest.nix
+index 315d04093b13..0ea70107f717 100644
+--- a/nixos/modules/profiles/qemu-guest.nix
++++ b/nixos/modules/profiles/qemu-guest.nix
+@@ -1,7 +1,7 @@
+ # Common configuration for virtual machines running under QEMU (using
+ # virtio).
+ 
+-{ ... }:
++{ lib, ... }:
+ 
+ {
+   boot.initrd.availableKernelModules = [ "virtio_net" "virtio_pci" "virtio_mmio" "virtio_blk" "virtio_scsi" "9p" "9pnet_virtio" ];
+@@ -15,5 +15,5 @@
+       hwclock -s
+     '';
+ 
+-  security.rngd.enable = false;
++  security.rngd.enable = lib.mkDefault false;
+ }
