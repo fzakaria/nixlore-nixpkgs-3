@@ -1,55 +1,36 @@
-From: "Kazimazi" <Kazimazi@users.noreply.github.com>
+From: "tkerber" <tkerber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cannot create DB with services.mysql.initialDatabases.
-Date: Wed, 13 Nov 2019 16:26:02 +0000
-Message-ID: <73352@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zcash: 1.0.13 -> 2.1.0-1
+Date: Wed, 13 Nov 2019 16:30:24 +0000
+Message-ID: <73353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73352
-X-GitHub-Login: Kazimazi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73353
+X-GitHub-Login: tkerber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Title describes it well. Mysql service installs and starts well except for I get these warnings on rebuild: 
-```
-> sudo nixos-rebuild switch
-[sudo] password for kazimazi:
-building Nix...
-building the system configuration...
-activating the configuration...
-warning: not applying GID change of group ‘mysql’ (1000 -> 84)
-warning: not applying UID change of user ‘mysql’ (498 -> 84)
-setting up /etc...
-reloading user units for kazimazi...
-setting up tmpfiles
-```
-Not sure if it has anything to do with my problem, anyways it's noteworthy.
+###### Motivation for this change
+Zcash is severely outdated, and is incompatible with the live network.
 
-I have something like this in `configurations.nix`
-```nix
-services.mysql = {
-      enable = true;
-      package = pkgs.mariadb; # or mysql, neither worked
-      initialDatabases = [ { name = "somekindofname"; } ];
-};
-```
-Checked DBs with: `> mysql`
+###### Things done
 
-**Expected behavior**
-DB gets created.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Ensured that relevant documentation is up to date
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.3.10, NixOS, 19.09.1208.ef8c34c4721 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3`
- - channels(root): `"nixos-19.09.1208.ef8c34c4721, nixos-unstable-20.03pre200231.7827d3f4497"`
- - channels(kazimazi): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+###### Notify maintainers
+
+cc @rht
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/73352
+GitHub: https://github.com/NixOS/nixpkgs/pull/73353
+base-commit: 0ae46ca265f68e87f12b75d9465360293345ec99
