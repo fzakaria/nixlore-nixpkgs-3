@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet-sdk_3: init at 3.0.100
-Date: Wed, 13 Nov 2019 19:09:11 +0000
-Message-ID: <69392.c553554033@nixpkgs.nixlore.dev>
-In-Reply-To: <69392@nixpkgs.nixlore.dev>
-References: <69392@nixpkgs.nixlore.dev>
+Subject: Re: Unable to adjust laptop monitor brightness with plasma 5.16
+Date: Wed, 13 Nov 2019 20:20:47 +0000
+Message-ID: <69150.c553584616@nixpkgs.nixlore.dev>
+In-Reply-To: <69150@nixpkgs.nixlore.dev>
+References: <69150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69392#issuecomment-553554033
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69150#issuecomment-553584616
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I work at microsoft, so it's likely that I will need to use dotnet soon. I probably will in time.
+This ideally should resolve into https://github.com/NixOS/nixos-hardware.
