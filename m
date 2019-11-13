@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlab: init at 1.6.0
-Date: Wed, 13 Nov 2019 12:37:12 +0000
-Message-ID: <73087.c553385972@nixpkgs.nixlore.dev>
-In-Reply-To: <73087@nixpkgs.nixlore.dev>
-References: <73087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: add QA documentation
+Date: Wed, 13 Nov 2019 12:37:35 +0000
+Message-ID: <73296.c553386110@nixpkgs.nixlore.dev>
+In-Reply-To: <73296@nixpkgs.nixlore.dev>
+References: <73296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73087#issuecomment-553385972
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73296#issuecomment-553386110
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hope there won't be a need for that, perhaps @marsam would be willing to review and merge this quickly? As this is a bit urgent, it will be harder to merge this once there will be merge conflicts..
+It now mentions, that rust updates should go to staging first and that one can ask other people for help to test rust on other platforms. In my experience this testing takes less than a week depending on how fast people respond but it is worth it to avoid unnecessary breakages in master.
