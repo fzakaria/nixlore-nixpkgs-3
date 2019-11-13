@@ -1,20 +1,34 @@
-From: "demin-dmitriy" <demin-dmitriy@users.noreply.github.com>
+From: "kmcopper" <kmcopper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libredirect: fix argument forwarding in `open*` functions
-Date: Wed, 13 Nov 2019 00:07:32 +0000
-Message-ID: <73266.c553175589@nixpkgs.nixlore.dev>
-In-Reply-To: <73266@nixpkgs.nixlore.dev>
-References: <73266@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [19.09] Backport rng improvements
+Date: Wed, 13 Nov 2019 00:26:05 +0000
+Message-ID: <73314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73266#issuecomment-553175589
-X-GitHub-Login: demin-dmitriy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73314
+X-GitHub-Login: kmcopper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar I'm not sure if I can write a good test that tests that `O_TMPFILE` is working.
-The problem is that `O_TMPFILE` is filesystem-dependent.
-From `man 2 open`:
-> O_TMPFILE requires support by the underlying filesystem; only a subset of Linux filesystems provide that support.  In the initial implementation, support was provided in the ext2, ext3, ext4, UDF, Minix, and shmem filesystems.  Support for other filesystems has subsequently been added as follows: XFS (Linux 3.15); Btrfs (Linux 3.16); F2FS (Linux 3.16); and ubifs (Linux 4.9).
+###### Motivation for this change
+Backports many rng improvements in master back down to the stable channel.
 
-So either there is a guarantee that during test a file within supported filesystem can be created, or we test only if we can and silently fail if unsupported filesystem is used. In the later case I wonder if that counts as breaking reproducibility.
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+cc @c0bw3b @JohnAZoidberg @r-ryantm @teto
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73314
+base-commit: 105e5282b20dc89c209604166a2731ecb43d9bb7
