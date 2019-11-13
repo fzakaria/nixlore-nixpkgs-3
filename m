@@ -1,13 +1,13 @@
-From: "tekeri" <tekeri@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pbis-open: init at 9.1.0
-Date: Wed, 13 Nov 2019 09:53:00 +0000
-Message-ID: <73282.rc345661412@nixpkgs.nixlore.dev>
+Date: Wed, 13 Nov 2019 09:58:09 +0000
+Message-ID: <73282.rc345664040@nixpkgs.nixlore.dev>
 In-Reply-To: <73282.rc345611207@nixpkgs.nixlore.dev>
 References: <73282@nixpkgs.nixlore.dev> <73282.rc345611207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73282#discussion_r345661412
-X-GitHub-Login: tekeri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73282#discussion_r345664040
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  nativeBuildInputs = [
 > +    autoconf automake libtool perl flex bison
 
-unfortunately it fails
-```
-autoreconfPhase
-autoreconf: 'configure.ac' or 'configure.in' is required
-builder for '/nix/store/i1yzghzcpyjbqd21wds5fdlsb65f5sw2-pbis-open-9.1.0.drv' failed with exit code 1```
+interesting, i saw autoconf, so I assumed it used configure.{ac,in}
