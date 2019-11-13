@@ -1,31 +1,25 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "sir4ur0n" <sir4ur0n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Joker is broken in nixos-19.09
-Date: Wed, 13 Nov 2019 11:21:31 +0000
-Message-ID: <73305.c553359978@nixpkgs.nixlore.dev>
-In-Reply-To: <73305@nixpkgs.nixlore.dev>
-References: <73305@nixpkgs.nixlore.dev>
+Subject: Upgrade OpenJDK to 13
+Date: Wed, 13 Nov 2019 11:22:44 +0000
+Message-ID: <73335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73305#issuecomment-553359978
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73335
+X-GitHub-Login: sir4ur0n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can reproduce on NixOS unstable.
+Following #73330 which was incorrectly tagged as a bug (and users can't change labels)
 
-```
-panic: runtime error: slice bounds out of range [:8] with capacity 0
+**Metadata**
+The current [OpenJDK version](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/openjdk/default.nix) is 12 (GA) while the 13 (GA) was [released on the 2019-09-17](https://openjdk.java.net/projects/jdk/13/).
 
-goroutine 1 [running]:
-github.com/candid82/joker/core.extractInt(...)
-	/build/source/core/pack.go:199
-github.com/candid82/joker/core.UnpackHeader(0x0, 0x0, 0x0, 0xc00011c540, 0xc0000da300, 0x0, 0x60, 0xc000123d38)
-	/build/source/core/pack.go:102 +0x7dd
-github.com/candid82/joker/core.processData(0x0, 0x0, 0x0)
-	/build/source/core/procs.go:1682 +0xf1
-github.com/candid82/joker/core.ProcessCoreData(...)
-	/build/source/core/procs.go:1692
-main.main()
-	/build/source/main.go:593 +0x2cc
-```
+It would be great to provide the 13 version.
+
+The default is OpenJDK13, or at least, the version 13 is available somewhere (e.g. as package `openjdk13`).
+
+JDK 13 provides several useful changes, including an improved switch syntax, a better GC, and a [major fix on HttpClient](https://bugs.openjdk.java.net/browse/JDK-8221395).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/73335
