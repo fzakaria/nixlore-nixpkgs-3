@@ -1,17 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "tekeri" <tekeri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nftables: build documentation
-Date: Wed, 13 Nov 2019 08:26:14 +0000
-Message-ID: <73324.c553292947@nixpkgs.nixlore.dev>
-In-Reply-To: <73324@nixpkgs.nixlore.dev>
-References: <73324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pbis-open: init at 9.1.0
+Date: Wed, 13 Nov 2019 08:36:49 +0000
+Message-ID: <73282.rc345626213@nixpkgs.nixlore.dev>
+In-Reply-To: <73282.rc345611544@nixpkgs.nixlore.dev>
+References: <73282@nixpkgs.nixlore.dev> <73282.rc345611544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73324#issuecomment-553292947
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73282#discussion_r345626213
+X-GitHub-Login: tekeri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would create a new PR.
+> diff --git a/pkgs/tools/security/pbis/default.nix b/pkgs/tools/security/pbis/default.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +    cd release
+> +    NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -isystem ${libxml2.dev}/include/libxml2 -Wno-error=format-overflow -Wno-error=array-bounds -Wno-error=pointer-sign -Wno-error=deprecated-declarations -Wno-error=unused-variable"
+> +    configureFlags="
+> +      --docdir=$prefix/share/doc
+> +      --mandir=$prefix/share/doc/man
+> +      --datadir=$prefix/share
+> +      --lw-initdir=$prefix/etc/init.d
+> +      $configureFlags"
 
-At least for me, it created man directories with what looked like correct man pages
+because it uses `$prefix` variable
