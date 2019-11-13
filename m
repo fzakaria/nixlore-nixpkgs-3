@@ -1,38 +1,31 @@
 From: "Kirill Boltaev" <aske@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] xits-math: 1.200 -> 1.301
-Date: Wed, 13 Nov 2019 10:20:33 +0000
-Message-ID: <73329.patch.be4491fbaf5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] xits-math: update homepage
+Date: Wed, 13 Nov 2019 10:20:34 +0000
+Message-ID: <73329.patch.369ee0a36117@nixpkgs.nixlore.dev>
 In-Reply-To: <73329@nixpkgs.nixlore.dev>
 References: <73329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73329/commits/be4491fbaf5eb4df00d4f0721265210cab6d741a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73329/commits/369ee0a361172e30e31bdec348a276b66dd334b3
 X-GitHub-Login: aske
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/xits-math/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/data/fonts/xits-math/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/data/fonts/xits-math/default.nix b/pkgs/data/fonts/xits-math/default.nix
-index 24e9f2a39357..a8b2cb5e6dc2 100644
+index a8b2cb5e6dc2..90e305bd7f5c 100644
 --- a/pkgs/data/fonts/xits-math/default.nix
 +++ b/pkgs/data/fonts/xits-math/default.nix
-@@ -2,13 +2,13 @@
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+   '';
  
- stdenv.mkDerivation rec {
-   pname = "xits-math";
--  version = "1.200";
-+  version = "1.301";
- 
-   src = fetchFromGitHub {
-     owner = "alif-type";
-     repo = "xits";
-     rev = "v${version}";
--    sha256 = "0s1qqqg3zv9k4wqn1vkx0z895fjccg96n58syc1d5f2wba9kyfcm";
-+    sha256 = "043g0gnjc7wn1szvrs0rc1vvrq1qmhqh45b0y2kwrlxsgprpv8ll";
-   };
- 
-   nativeBuildInputs = [ fontforge ] ++ (with python2Packages; [ python fonttools ]);
+   meta = with stdenv.lib; {
+-    homepage = https://github.com/khaledhosny/xits-math;
++    homepage = "https://github.com/alif-type/xits";
+     description = "OpenType implementation of STIX fonts with math support";
+     license = licenses.ofl;
+     platforms = platforms.all;
