@@ -1,8 +1,8 @@
 From: "ldesgoui" <ldesgoui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [Question] Using AMDVLK on NixOS? (Does it even matter?)
-Date: Wed, 13 Nov 2019 16:02:56 +0000
-Message-ID: <51123.closed.1573660976@nixpkgs.nixlore.dev>
+Date: Wed, 13 Nov 2019 23:00:13 +0000
+Message-ID: <51123.reopened.1573686013@nixpkgs.nixlore.dev>
 In-Reply-To: <51123@nixpkgs.nixlore.dev>
 References: <51123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
