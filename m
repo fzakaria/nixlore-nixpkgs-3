@@ -1,15 +1,15 @@
-From: "twhitehead" <twhitehead@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: spyder exec python processes which don't inherit the python path
-Date: Tue, 12 Nov 2019 18:22:35 +0000
-Message-ID: <70986.c553031183@nixpkgs.nixlore.dev>
-In-Reply-To: <70986@nixpkgs.nixlore.dev>
-References: <70986@nixpkgs.nixlore.dev>
+Subject: Re: munin-node cannot start
+Date: Wed, 13 Nov 2019 11:12:36 +0000
+Message-ID: <70930.c553356899@nixpkgs.nixlore.dev>
+In-Reply-To: <70930@nixpkgs.nixlore.dev>
+References: <70930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70986#issuecomment-553031183
-X-GitHub-Login: twhitehead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70930#issuecomment-553356899
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah right. Because it launches the sessions using the python on the path. Didn't think of that. :+1:
+@corngood great, thanks!
