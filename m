@@ -1,18 +1,19 @@
-From: "ingenieroariel" <ingenieroariel@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] python3Packages.apache-airflow init 1.10.5
-Date: Wed, 13 Nov 2019 14:58:36 +0000
-Message-ID: <73074.c553440152@nixpkgs.nixlore.dev>
-In-Reply-To: <73074@nixpkgs.nixlore.dev>
-References: <73074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdns-cli: init at 0.0.5
+Date: Wed, 13 Nov 2019 15:10:30 +0000
+Message-ID: <73313.c553445341@nixpkgs.nixlore.dev>
+In-Reply-To: <73313@nixpkgs.nixlore.dev>
+References: <73313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73074#issuecomment-553440152
-X-GitHub-Login: ingenieroariel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73313#issuecomment-553445341
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @flokli I have not yet thought about the module but it makes a lot of sense to get started on that after this gets merged.
+@jonringer Thanks for your input. I added the newline.
 
-Copying people from previous PRs who expressed interest in this being merged:
-cc @offlinehacker @costrouc @cawilliamson @volth @risicle @costrouc @Ericson2314
+> only thing is that the repo seems to be a semi-active 1-dev effort... otherwise LGTM
+
+Can't argue much against that except that I see it as a frontend to the larger *trust-dns* effort (65 contributors, 4.5 years of development). Of course, the usual tools still work well.
