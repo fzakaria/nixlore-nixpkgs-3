@@ -1,17 +1,19 @@
-From: "magenbluten" <magenbluten@users.noreply.github.com>
+From: "rlupton20" <rlupton20@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] rocksdb: Build with MinGW
-Date: Wed, 13 Nov 2019 22:02:04 +0000
-Message-ID: <73316.r316587872@nixpkgs.nixlore.dev>
-In-Reply-To: <73316@nixpkgs.nixlore.dev>
-References: <73316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helm: 2.15.1 -> 3.0.0
+Date: Wed, 13 Nov 2019 22:05:05 +0000
+Message-ID: <73351.r316589485@nixpkgs.nixlore.dev>
+In-Reply-To: <73351@nixpkgs.nixlore.dev>
+References: <73351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73316#pullrequestreview-316587872
-X-GitHub-Login: magenbluten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73351#pullrequestreview-316589485
+X-GitHub-Login: rlupton20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: magenbluten <magenbluten@users.noreply.github.com>
+Looks good to me.
+
+Reviewed-by: rlupton20 <rlupton20@users.noreply.github.com>
