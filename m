@@ -1,42 +1,31 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/30] deepin.qcef: 1.1.6 -> 1.1.7
-Date: Wed, 13 Nov 2019 11:31:07 +0000
-Message-ID: <73336.patch.6d0e29f9b4e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/30] deepin.qt5integration: 0.3.12 -> 5.0.0
+Date: Wed, 13 Nov 2019 11:31:08 +0000
+Message-ID: <73336.patch.4b33a62ca704@nixpkgs.nixlore.dev>
 In-Reply-To: <73336@nixpkgs.nixlore.dev>
 References: <73336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73336/commits/6d0e29f9b4e2c2a0717b4756e8cd259c40b65677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73336/commits/4b33a62ca70473e6ecc48ecb43e5b4971e6f1e17
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/deepin/qcef/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/desktops/deepin/qt5integration/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/deepin/qcef/default.nix b/pkgs/desktops/deepin/qcef/default.nix
-index ffbc230d2e2a..b43d74d15c7c 100644
---- a/pkgs/desktops/deepin/qcef/default.nix
-+++ b/pkgs/desktops/deepin/qcef/default.nix
-@@ -40,7 +40,7 @@ in
+diff --git a/pkgs/desktops/deepin/qt5integration/default.nix b/pkgs/desktops/deepin/qt5integration/default.nix
+index 97e60be6d678..0ffa3d006bca 100644
+--- a/pkgs/desktops/deepin/qt5integration/default.nix
++++ b/pkgs/desktops/deepin/qt5integration/default.nix
+@@ -4,7 +4,7 @@
  
  mkDerivation rec {
-   pname = "qcef";
--  version = "1.1.6";
-+  version = "1.1.7";
+   pname = "qt5integration";
+-  version = "0.3.12";
++  version = "5.0.0";
  
-   srcs = [
-     (fetchFromGitHub {
-@@ -53,8 +53,8 @@ mkDerivation rec {
-     (fetchFromGitHub {
-       owner = "linuxdeepin";
-       repo = "cef-binary";
--      rev = "059a0c9cef4e289a50dc7a2f4c91fe69db95035e";
--      sha256 = "1h7cq63n94y2a6fprq4g63admh49rcci7avl5z9kdimkhqb2jb84";
-+      rev = "fecf00339545d2819224333cc506d5aa22ae8008";
-+      sha256 = "06i1zc7ciy7d0qhndiwpjrsii0x5i5hg9j6ddi4w5yf1nzgsrj4n";
-       name = "cef-binary";
-     })
-   ];
+   src = fetchFromGitHub {
+     owner = "linuxdeepin";
