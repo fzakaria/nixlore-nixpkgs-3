@@ -1,27 +1,27 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] gstreamer 1.16.1
-Date: Wed, 13 Nov 2019 23:25:07 +0000
-Message-ID: <70690.rc346056790@nixpkgs.nixlore.dev>
-In-Reply-To: <70690.patch.c14398f8717a@nixpkgs.nixlore.dev>
-References: <70690@nixpkgs.nixlore.dev> <70690.patch.c14398f8717a@nixpkgs.nixlore.dev>
+Date: Wed, 13 Nov 2019 23:29:27 +0000
+Message-ID: <70690.rc346058092@nixpkgs.nixlore.dev>
+In-Reply-To: <70690.patch.b32481a6873b@nixpkgs.nixlore.dev>
+References: <70690@nixpkgs.nixlore.dev> <70690.patch.b32481a6873b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70690#discussion_r346056790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70690#discussion_r346058092
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libnice/default.nix b/pkgs/development/libraries/libnice/default.nix
-> @@ -21,34 +36,48 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/libraries/gstreamer/ges/default.nix b/pkgs/development/libraries/gstreamer/ges/default.nix
+> @@ -1,39 +1,63 @@
 > [...]
-> +    gst_all_1.gstreamer
-> +    gst_all_1.gst-plugins-base
-> +    gnutls
+> +    flex
+> +    perl
 > +  ];
-> +
+>  
+> -  propagatedBuildInputs = [ gst-plugins-base libxml2 ];
 > +  propagatedBuildInputs = [
-> +    glib
-> +    gupnp-igd
+> +    gst-plugins-base
+> +    libxml2
 
-I'm seeing `gupnp-igd` in `Requires.private`.
+I don't see `libxml2` in `gst-editing-services-1.0.pc`.
