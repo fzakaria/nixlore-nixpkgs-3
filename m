@@ -1,27 +1,29 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] python3Packages.apache-airflow init 1.10.5
-Date: Wed, 13 Nov 2019 21:04:27 +0000
-Message-ID: <73074.rc346000447@nixpkgs.nixlore.dev>
-In-Reply-To: <73074.patch.7af3a955c968@nixpkgs.nixlore.dev>
-References: <73074@nixpkgs.nixlore.dev> <73074.patch.7af3a955c968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] rocksdb: Build with MinGW
+Date: Wed, 13 Nov 2019 21:04:42 +0000
+Message-ID: <73316.rc346000585@nixpkgs.nixlore.dev>
+In-Reply-To: <73316.patch.774e88cd86c2@nixpkgs.nixlore.dev>
+References: <73316@nixpkgs.nixlore.dev> <73316.patch.774e88cd86c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73074#discussion_r346000447
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73316#discussion_r346000585
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/json-merge-patch/default.nix b/pkgs/development/python-modules/json-merge-patch/default.nix
-> @@ -0,0 +1,29 @@
+> diff --git a/pkgs/tools/compression/lz4/default.nix b/pkgs/tools/compression/lz4/default.nix
+> @@ -33,17 +34,27 @@ stdenv.mkDerivation rec {
 > [...]
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "09898b6d427c08754e2a97c709cf2dfd7e28bd10c5683a538914975eab778d39";
-> +  };
-> +
-> +  patches = [
-> +   (fetchpatch {
+>      ;
+>  
+>    doCheck = false; # tests take a very long time
+>    checkTarget = "test";
+>  
+> -  # TODO remove
+> -  postInstall = stdenv.lib.optionalString (!enableStatic) "rm $out/lib/*.a";
+> +  # TODO(@Ericson2314): Make resusable setup hook for this issue on Windows.
 
-could you explain why the patch is necessary in a comment? :)
+It looks like lz4 intentionally puts it in bindir. Perhaps the setup hook should instead add $out/bin to the `-L` lookups:
+
+https://github.com/lz4/lz4/blob/49c20c498b80e70bae3ae604ef468921d79d2121/lib/Makefile#L182-L187
