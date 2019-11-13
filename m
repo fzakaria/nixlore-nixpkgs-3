@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.tensorflow build is broken on master
-Date: Wed, 13 Nov 2019 16:11:32 +0000
-Message-ID: <71578.closed.1573661492@nixpkgs.nixlore.dev>
-In-Reply-To: <71578@nixpkgs.nixlore.dev>
-References: <71578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/magnetico: fixes
+Date: Wed, 13 Nov 2019 16:44:58 +0000
+Message-ID: <72012.c553487587@nixpkgs.nixlore.dev>
+In-Reply-To: <72012@nixpkgs.nixlore.dev>
+References: <72012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71578
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72012#issuecomment-553487587
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+It's not referenced in all-tests.nix ?
