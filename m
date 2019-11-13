@@ -1,44 +1,49 @@
-From: "Andrew Childs" <lorne@cons.org.nz>
+From: "pio2398" <pio2398@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nftables: build documentation
-Date: Wed, 13 Nov 2019 06:18:54 +0000
-Message-ID: <73324.patch.a997b39f3508@nixpkgs.nixlore.dev>
-In-Reply-To: <73324@nixpkgs.nixlore.dev>
-References: <73324@nixpkgs.nixlore.dev>
+Subject: flatpak-builder rofiles-fuse not available, doing without
+Date: Wed, 13 Nov 2019 06:33:48 +0000
+Message-ID: <73325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73324/commits/a997b39f35083d8dd215bb24aa54bf4df3456b30
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73325
+X-GitHub-Login: pio2398
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/nftables/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+**Describe the bug**
+flatpak-builder for some reasons can't use rofiles-fuse
 
-diff --git a/pkgs/os-specific/linux/nftables/default.nix b/pkgs/os-specific/linux/nftables/default.nix
-index 9b4f2f1c544a..de3e3f6b37e9 100644
---- a/pkgs/os-specific/linux/nftables/default.nix
-+++ b/pkgs/os-specific/linux/nftables/default.nix
-@@ -1,4 +1,5 @@
- { stdenv, fetchurl, pkgconfig, bison, flex
-+, asciidoc, libxslt, findXMLCatalogs, docbook_xml_dtd_45, docbook_xsl
- , libmnl, libnftnl, libpcap
- , gmp, jansson, readline
- , withXtables ? false , iptables
-@@ -16,11 +17,13 @@ stdenv.mkDerivation rec {
-   };
- 
-   configureFlags = [
--    "--disable-man-doc"
-     "--with-json"
-   ] ++ optional withXtables "--with-xtables";
- 
--  nativeBuildInputs = [ pkgconfig bison flex ];
-+  nativeBuildInputs = [
-+    pkgconfig bison flex
-+    asciidoc libxslt findXMLCatalogs docbook_xml_dtd_45 docbook_xsl
-+  ];
- 
-   buildInputs = [
-     libmnl libnftnl libpcap
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Try build any app using flatpak-builder
+
+**Expected behavior**
+flatpak-builder should use rofiles-fuse.
+
+**Screenshots**
+
+
+**Additional context**
+
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.3.10, NixOS, 19.09.1208.ef8c34c4721 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3`
+ - channels(root): `"nixos-19.09.1208.ef8c34c4721"`
+ - channels(piotrek): `"home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/73325
