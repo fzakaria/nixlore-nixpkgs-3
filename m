@@ -1,58 +1,37 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pdfpc fails to play video
-Date: Wed, 13 Nov 2019 02:48:12 +0000
-Message-ID: <73321@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zpool-trim.service: Enable choosing pools
+Date: Wed, 13 Nov 2019 03:11:14 +0000
+Message-ID: <73322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73321
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73322
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-pdfpc can't play example video, it freezes instead.
+###### Motivation for this change
 
-**To Reproduce**
+Unlike `services.zfs.autoScrub`, you can't choose which pools to affect with `services.zfs.trim`. This was an issue for me when my HDD pool caused any userland `zfs`/`zpool` processes to hang for some reason while it tried to trim the HDD pool (and failed after 5min, probably from systemd killing it, which then allowed the userland processes to continue). When I used this patch to only trim my SSD pool, everything went fine.
 
-1.
-```bash
-wget https://github.com/pdfpc/pdfpc/releases/download/v4.3.0/pdfpc-video-example.zip
-nix run nixpkgs.unzip -c unzip pdfpc-video-example.zip
-cd pdfpc-video-example
-nix-shell -p pdfpc -p gst_all_1.gst-plugins-base -p 'gst_all_1.gst-plugins-good.override {gtkSupport=true;}' -p gst_all_1.gst-plugins-bad -p gst_all_1.gst-plugins-ugly -I nixpkgs=channel:nixpkgs-unstable --run "pdfpc -wS video-example.pdf"
-```
-2. Go to slide 5
-3. Click on the video
+###### Things done
 
-**Expected behavior**
-A clear and concise description of what you expected to happen.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Additional context**
-I'm able to play the video using the gstreamer:
-```
-nix-shell -p pdfpc -p gst_all_1.gst-plugins-base -p 'gst_all_1.gst-plugins-good.override {gtkSupport=true;}' -p gst_all_1.gst-plugins-bad -p gst_all_1.gst-plugins-ugly -I nixpkgs=channel:nixpkgs-unstable --run "gst-launch-1.0 filesrc location=apollo17.avi ! decodebin ! videoconvert ! gtksink"
-```
+###### Notify maintainers
 
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.90, NixOS, 18.09.1810.c840631fe20 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
- - pdfpc
-# a list of nixos modules affected by the problem
-module:
-```
-
-Possibly related to #43551
-cc @pSub
+cc @Mic92, is this a good enough reason to go back to `script` from `ExecStart`? I could do it with a one-liner, but it just seemed very messy.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/73321
+GitHub: https://github.com/NixOS/nixpkgs/pull/73322
+base-commit: ca9be2e872694579a4a541d5d6f1b6f53bde1d12
