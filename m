@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ldesgoui" <ldesgoui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bluetooth audio not working in GNOME
-Date: Mon, 04 Nov 2019 02:41:54 +0000
-Message-ID: <51099.closed.1572835314@nixpkgs.nixlore.dev>
-In-Reply-To: <51099@nixpkgs.nixlore.dev>
-References: <51099@nixpkgs.nixlore.dev>
+Subject: Re: [Question] Using AMDVLK on NixOS? (Does it even matter?)
+Date: Wed, 13 Nov 2019 16:02:56 +0000
+Message-ID: <51123.closed.1573660976@nixpkgs.nixlore.dev>
+In-Reply-To: <51123@nixpkgs.nixlore.dev>
+References: <51123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51099
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51123
+X-GitHub-Login: ldesgoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
