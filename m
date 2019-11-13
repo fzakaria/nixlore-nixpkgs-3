@@ -1,33 +1,58 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libredirect: fix argument forwarding in `open*` functions
-Date: Wed, 13 Nov 2019 02:43:57 +0000
-Message-ID: <73266.r315971212@nixpkgs.nixlore.dev>
-In-Reply-To: <73266@nixpkgs.nixlore.dev>
-References: <73266@nixpkgs.nixlore.dev>
+Subject: pdfpc fails to play video
+Date: Wed, 13 Nov 2019 02:48:12 +0000
+Message-ID: <73321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73266#pullrequestreview-315971212
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73321
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Describe the bug**
+pdfpc can't play example video, it freezes instead.
 
-`nix-review` passes on NixOS (failures are broken on master)
-diff LGTM
+**To Reproduce**
 
+1.
+```bash
+wget https://github.com/pdfpc/pdfpc/releases/download/v4.3.0/pdfpc-video-example.zip
+nix run nixpkgs.unzip -c unzip pdfpc-video-example.zip
+cd pdfpc-video-example
+nix-shell -p pdfpc -p gst_all_1.gst-plugins-base -p 'gst_all_1.gst-plugins-good.override {gtkSupport=true;}' -p gst_all_1.gst-plugins-bad -p gst_all_1.gst-plugins-ugly -I nixpkgs=channel:nixpkgs-unstable --run "pdfpc -wS video-example.pdf"
 ```
-[29 built (6 failed), 57 copied (270.3 MiB), 65.2 MiB DL]
-error: build of '/nix/store/ibwl6l7pl6prp1c613ldkc2zj9b9g0mr-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/73266
-9 package failed to build:
-citrix_workspace citrix_workspace_19_3_0 citrix_workspace_19_6_0 citrix_workspace_19_8_0 freeoffice gdbgui python37Packages.flask-socketio python37Packages.python-engineio python37Packages.python-socketio
+2. Go to slide 5
+3. Click on the video
 
-10 package were build:
-libredirect python38Packages.flask-socketio python38Packages.python-engineio python38Packages.python-socketio softmaker-office sublime-merge sublime-merge-dev sublime3 sublime3-dev teamspeak_client
+**Expected behavior**
+A clear and concise description of what you expected to happen.
+
+**Additional context**
+I'm able to play the video using the gstreamer:
+```
+nix-shell -p pdfpc -p gst_all_1.gst-plugins-base -p 'gst_all_1.gst-plugins-good.override {gtkSupport=true;}' -p gst_all_1.gst-plugins-bad -p gst_all_1.gst-plugins-ugly -I nixpkgs=channel:nixpkgs-unstable --run "gst-launch-1.0 filesrc location=apollo17.avi ! decodebin ! videoconvert ! gtksink"
 ```
 
-didn't do any testing
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.90, NixOS, 18.09.1810.c840631fe20 (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+ - pdfpc
+# a list of nixos modules affected by the problem
+module:
+```
+
+Possibly related to #43551
+cc @pSub
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/73321
