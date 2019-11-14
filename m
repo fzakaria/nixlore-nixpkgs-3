@@ -1,16 +1,15 @@
-From: "gotcha" <gotcha@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [19.09] vimPlugins.vimelette: init at 2019-05-02
-Date: Thu, 14 Nov 2019 22:14:48 +0000
-Message-ID: <73273.c554105254@nixpkgs.nixlore.dev>
-In-Reply-To: <73273@nixpkgs.nixlore.dev>
-References: <73273@nixpkgs.nixlore.dev>
+Subject: Re: Mathematica 12.0.0 `ZLIB_1.2.9' not found
+Date: Thu, 14 Nov 2019 22:19:37 +0000
+Message-ID: <73125.closed.1573769977@nixpkgs.nixlore.dev>
+In-Reply-To: <73125@nixpkgs.nixlore.dev>
+References: <73125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73273#issuecomment-554105254
-X-GitHub-Login: gotcha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73125
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, it seems I first need to better understand how nixpkgs branches get turned into channels.
-@LnL7 @jonringer Any pointers ?
+Closed.
