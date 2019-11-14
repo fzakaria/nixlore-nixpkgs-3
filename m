@@ -1,50 +1,39 @@
-From: "waynee95" <waynee95@users.noreply.github.com>
+From: "kolaente" <kolaente@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Qt plugin issue when using steam-run
-Date: Thu, 14 Nov 2019 19:09:31 +0000
-Message-ID: <73414@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitea: 1.9.5 -> 1.9.6
+Date: Thu, 14 Nov 2019 19:13:47 +0000
+Message-ID: <73415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73414
-X-GitHub-Login: waynee95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73415
+X-GitHub-Login: kolaente
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just recently switched to NixOS, so I am pretty new to this. After posting this issue on the [nixos-discourse](https://discourse.nixos.org/t/qt-plugin-issue-when-using-steam-run/4759), I was asked to post this issue here. 
+###### Motivation for this change
 
-**Describe the bug**
-When I use steam-run to start a specific program I get the following issue:
-```
-This application failed to start because it could not find or load the Qt platform plugin "xcb".
+Gitea Bugfix release: https://blog.gitea.io/2019/11/gitea-1.9.6-is-released/
 
-Available platform plugins are: linuxfb, minimal, offscreen, xcb.
+Since 1.10 was also released, maybe we should drop this pr in favour of 1.10? See #73416 for the 1.10.0 version.
 
-Reinstalling the application may fix this problem.
-```
-That program is not freely available. The program in question is [RPG Maker MV](https://store.steampowered.com/app/363890/RPG_Maker_MV/).
+###### Things done
 
-This is the only program that I could not get working on my NixOS setup. So any help would be appreciated. 
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Use `run-steam` to start the program.
+###### Notify maintainers
 
-**Expected behavior**
-The program starts.
-
-**Screenshots**
-I can provide some, if needed. But I don't think they show anything not already told.
-
-**Additional context**
-I already tried starting it with normal steam, which does not work due to non-standard locations for libraries. When I run the program inside an FHS environment I get the same error.
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.80, NixOS, 19.09.891.80b42e630b2 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/73414
+GitHub: https://github.com/NixOS/nixpkgs/pull/73415
+base-commit: ec1a73201e48e30116a319dab4d0163d140cbbd1
