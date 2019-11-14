@@ -1,37 +1,39 @@
-From: "herrwiese" <herrwiese@users.noreply.github.com>
+From: "Andreas Wiese" <aw-nixos@meterriblecrew.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] microcodeIntel: 20191112 -> 20191113
-Date: Thu, 14 Nov 2019 09:32:34 +0000
-Message-ID: <73383@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] microcodeIntel: 20191112 -> 20191113
+Date: Thu, 14 Nov 2019 09:32:35 +0000
+Message-ID: <73383.patch.9811d579ce5e@nixpkgs.nixlore.dev>
+In-Reply-To: <73383@nixpkgs.nixlore.dev>
+References: <73383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73383/commits/9811d579ce5eedd88a41718764e4b0428f7e9117
 X-GitHub-Login: herrwiese
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/intel/Intel-Linux-Processor-Microcode-Data-Files/releases/tag/microcode-20191113
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @dtzWill
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73383
-base-commit: db3beda6b56563777254156351b9bed349cf7d07
+ pkgs/os-specific/linux/microcode/intel.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/microcode/intel.nix b/pkgs/os-specific/linux/microcode/intel.nix
+index bf76ec74b0ff..4ada201263f8 100644
+--- a/pkgs/os-specific/linux/microcode/intel.nix
++++ b/pkgs/os-specific/linux/microcode/intel.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "microcode-intel";
+-  version = "20191112";
++  version = "20191113";
+ 
+   src = fetchFromGitHub {
+     owner = "intel";
+     repo = "Intel-Linux-Processor-Microcode-Data-Files";
+     rev = "microcode-${version}";
+-    sha256 = "059hkl172kk5gcsv87z02vh3vdayk63qa6m6yrsipi1203dmyvzw";
++    sha256 = "04138j9n14197ybkh2vxfjy21wcgvbd183ya4b6k262y9nzjmvsa";
+   };
+ 
+   nativeBuildInputs = [ iucode-tool libarchive ];
