@@ -1,17 +1,35 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "python37Packages.pyspf: 2.0.12 -> 2.0.13"
-Date: Thu, 14 Nov 2019 23:13:45 +0000
-Message-ID: <73427.c554128179@nixpkgs.nixlore.dev>
-In-Reply-To: <73427@nixpkgs.nixlore.dev>
-References: <73427@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ledger-live-desktop: 1.15.0 -> 1.18.2
+Date: Thu, 14 Nov 2019 23:15:22 +0000
+Message-ID: <73428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73427#issuecomment-554128179
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73428
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you include a comment next to the version info that 2.0.13 should not be used. That way we likely notice it when the bot proposes the change again.
+###### Motivation for this change
 
-Good idea, done.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @thedavidmeister
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73428
+base-commit: c96e556ed7b968806974b2b473176c72d8abd0b6
