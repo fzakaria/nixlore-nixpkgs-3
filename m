@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: Remove libGLU_combined
-Date: Thu, 14 Nov 2019 11:37:20 +0000
-Message-ID: <73261.c553849726@nixpkgs.nixlore.dev>
-In-Reply-To: <73261@nixpkgs.nixlore.dev>
-References: <73261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starship: 0.25.2 -> 0.26.4
+Date: Thu, 14 Nov 2019 11:39:01 +0000
+Message-ID: <73357.merged.1573731541@nixpkgs.nixlore.dev>
+In-Reply-To: <73357@nixpkgs.nixlore.dev>
+References: <73357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73261#issuecomment-553849726
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73357
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there anything against having the `hooks` from `PostProcess.hs` in a file in Nixpkgs, and patch `cabal2nix` with that contents so we can avoid having to sync with another repo?
+Merged into master as 717c53e52fd063c0a9c35c86741688d21ce09497.
