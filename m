@@ -1,43 +1,36 @@
-From: "Roman Volosatovs" <rvolosatovs@riseup.net>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gofumpt: 2019-07-29 -> 2019-11-11
-Date: Thu, 14 Nov 2019 23:39:51 +0000
-Message-ID: <73429.patch.3fc91efae041@nixpkgs.nixlore.dev>
-In-Reply-To: <73429@nixpkgs.nixlore.dev>
-References: <73429@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gotools: 2019-09-05 -> 2019-11-14
+Date: Thu, 14 Nov 2019 23:40:31 +0000
+Message-ID: <73430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73429/commits/3fc91efae041f4ae0d5c8551ccb88b87c565d23d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73430
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/gofumpt/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
+Upstream update
 
-diff --git a/pkgs/development/tools/gofumpt/default.nix b/pkgs/development/tools/gofumpt/default.nix
-index 221058a461ef..5ca0d6cb1e03 100644
---- a/pkgs/development/tools/gofumpt/default.nix
-+++ b/pkgs/development/tools/gofumpt/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "gofumpt";
--  version = "2019-07-29";
-+  version = "2019-11-11";
- 
-   src = fetchFromGitHub {
-     owner = "mvdan";
-     repo = pname;
--    rev = "96300e3d49fbb3b7bc9c6dc74f8a5cc0ef46f84b";
--    sha256 = "169hwggbhlr6ga045d6sa7xsan3mnj19qbh63i3h4rynqlppzvpf";
-+    rev = "eb442649d62000da5d11671f3beb1afa1b746fd7";
-+    sha256 = "1cw9mmavxz8gxzzwsllvf5lwb2wwi19jbc7hcwxsi4ywp7a84gh0";
-   };
- 
--  modSha256 = "1g7dkl60zwlk4q2gwx2780xys8rf2c4kqyy8gr99s5y342wsbx2g";
-+  modSha256 = "1ladpxhr90awnms2qmlm2lz91wyh92fl3rqbfr54qngrkpkpbhr2";
- 
-   meta = with lib; {
-     description = "A stricter gofmt";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @kalbasit
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73430
+base-commit: d793d53b0d829090b8a38b14384dfcaae9ab1ae5
