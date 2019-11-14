@@ -1,31 +1,39 @@
-From: "Pasquale" <p3dimaria@hotmail.it>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/xserver: services.xserver.xkbOptions is now commas
-Date: Thu, 14 Nov 2019 14:11:59 +0000
-Message-ID: <73394.patch.f43d112ac253@nixpkgs.nixlore.dev>
-In-Reply-To: <73394@nixpkgs.nixlore.dev>
-References: <73394@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mkcert: 1.4.0 -> 1.4.1
+Date: Thu, 14 Nov 2019 14:24:02 +0000
+Message-ID: <73395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73394/commits/f43d112ac25318b77b8c31d49b430ad7b81626df
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73395
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/x11/xserver.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+[mkcert@v1.4.1](https://github.com/FiloSottile/mkcert/releases/tag/v1.4.1)
 
-diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
-index a8406544a72f..2247bf7ce4ab 100644
---- a/nixos/modules/services/x11/xserver.nix
-+++ b/nixos/modules/services/x11/xserver.nix
-@@ -329,7 +329,7 @@ in
-       };
- 
-       xkbOptions = mkOption {
--        type = types.str;
-+        type = types.commas;
-         default = "terminate:ctrl_alt_bksp";
-         example = "grp:caps_toggle, grp_led:scroll";
-         description = ''
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @marsam
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/73395)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73395
+base-commit: 65e7d9c8c94d934c494ab4486992112db6237dc5
