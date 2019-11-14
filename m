@@ -1,27 +1,32 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.authlib: init at 0.13
-Date: Thu, 14 Nov 2019 08:17:42 +0000
-Message-ID: <73290.rc346173824@nixpkgs.nixlore.dev>
-In-Reply-To: <73290.rc346087015@nixpkgs.nixlore.dev>
-References: <73290@nixpkgs.nixlore.dev> <73290.rc346087015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bazel: fix strict action env
+Date: Thu, 14 Nov 2019 08:43:56 +0000
+Message-ID: <73309.rc346183792@nixpkgs.nixlore.dev>
+In-Reply-To: <73309.patch.c0a6fc4a561e@nixpkgs.nixlore.dev>
+References: <73309@nixpkgs.nixlore.dev> <73309.patch.c0a6fc4a561e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73290#discussion_r346173824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73309#discussion_r346183792
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/authlib/default.nix b/pkgs/development/python-modules/authlib/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    repo = "authlib";
-> +    rev = "v${version}";
-> +    sha256 = "1nv0jbsaqr9qjn7nnl55s42iyx655k7fsj8hs69652lqnfn5y3d5";
-> +  };
+> diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
+> @@ -145,6 +146,10 @@ stdenv.mkDerivation rec {
+>      # This is breaking the build of any C target. This patch removes the last
+>      # argument if it's found to be an empty string.
+>      ./trim-last-argument-to-gcc-if-empty.patch
 > +
-> +  propagatedBuildInputs = [ cryptography requests ];
-> +
-> +  # FIXME import individually
+> +    # replace hard coded non hermetic paths by NIX_DEFAULT_BAZEL_SHELL_PATH
+> +    # we are doing this with a patch to ensure we systematically catch changes in this line
+> +    ./strict_action_env.patch
 
-Ah, that was leftover while still having the `with python3.pkgs;` inside, sorry. Fixed.
+please call the placeholder `@strictActionEnvPath@` (or similar), and do a `substituteAll` on the patch file before applying it, instead of the substitution in `postPatch`. You might want to move the comment from down there to here:
+
+```
+      # --experimental_strict_action_env (which will soon become the
+      # default, see bazelbuild/bazel#2574) hardcodes the default
+      # action environment to a value that on NixOS at least is bogus.
+      # So we hardcode it to something useful.
+```
