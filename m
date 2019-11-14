@@ -1,27 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gdm: make desktopManager.default work
-Date: Thu, 14 Nov 2019 21:50:45 +0000
-Message-ID: <73378.rc346564569@nixpkgs.nixlore.dev>
-In-Reply-To: <73378.patch.d8b50bfe4700@nixpkgs.nixlore.dev>
-References: <73378@nixpkgs.nixlore.dev> <73378.patch.d8b50bfe4700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meson: fix unknown compiler error
+Date: Thu, 14 Nov 2019 21:52:06 +0000
+Message-ID: <73423.c554097052@nixpkgs.nixlore.dev>
+In-Reply-To: <73423@nixpkgs.nixlore.dev>
+References: <73423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73378#discussion_r346564569
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73423#issuecomment-554097052
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/display-managers/set-session.py b/nixos/modules/services/x11/display-managers/set-session.py
-> @@ -0,0 +1,88 @@
-> [...]
-> +    session_dirs = []
-> +    for data_dir in system_data_dirs:
-> +        dir = os.path.join(data_dir, "wayland-sessions")
-> +        session_dirs.append(dir)
-> +        dir = os.path.join(data_dir, "xsessions")
-> +        session_dirs.append(dir)
-> +
-> +    session_files = []
+This blocks the channel, should we promote this change to merge to master?
 
-There is [`set`](https://docs.python.org/3.8/library/stdtypes.html#set-types-set-frozenset) for that. Or maybe [ordered-set](https://pypi.org/project/ordered-set/) if we care about the order.
+While I don't really agree with the i686 minimal iso blocking the channel https://github.com/NixOS/nixpkgs/commit/93aa83deb4923a2362814d952495aeab3ec49288, I'm guessing we might also need to change nixos-channel-scripts.
