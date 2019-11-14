@@ -1,39 +1,77 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "Daniel Schaefer" <git@danielschaefer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] yq: 2.8.1 -> 2.9.2
-Date: Thu, 14 Nov 2019 21:46:33 +0000
-Message-ID: <73424@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] yq: 2.8.1 -> 2.10.1
+Date: Thu, 14 Nov 2019 21:46:34 +0000
+Message-ID: <73424.patch.86c9f703cea7@nixpkgs.nixlore.dev>
+In-Reply-To: <73424@nixpkgs.nixlore.dev>
+References: <73424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73424/commits/86c9f703cea79bd7ad7471e0686da67b64a03404
 X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Lots of new releases in the meantime: https://github.com/kislyuk/yq/releases
-
-###### Things done
-
-Tested with `./result/bin/yq . somefile.yml` and `./result/bin/xq . somefile.xml`.
-There's not really much to break by altering the first argument since it just converts the file to JSON and pipes that including the first argument to jq.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @womfoo
-
+Co-authored-by: Drew Risinger <drewrisinger@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73424
-base-commit: d623b3cb071f87c59c2e5ccd73ed8ab74887445a
+ pkgs/development/tools/yq/default.nix | 26 ++++++++++++++++++++------
+ pkgs/top-level/all-packages.nix       |  4 +++-
+ 2 files changed, 23 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/tools/yq/default.nix b/pkgs/development/tools/yq/default.nix
+index c15fad015990..5a1590627a4e 100644
+--- a/pkgs/development/tools/yq/default.nix
++++ b/pkgs/development/tools/yq/default.nix
+@@ -1,17 +1,31 @@
+-{ lib, buildPythonApplication, fetchPypi, pyyaml, xmltodict, jq }:
++{ lib, buildPythonApplication, fetchPypi
++, pyyaml, xmltodict, jq, argcomplete
++, pytest, coverage, flake8, toml
++}:
+ 
+ buildPythonApplication rec {
+   pname = "yq";
+-  version = "2.8.1";
++  version = "2.10.1";
+ 
+-  propagatedBuildInputs = [ pyyaml xmltodict jq ];
++  propagatedBuildInputs = [ pyyaml xmltodict jq argcomplete ];
+ 
+-  # ValueError: underlying buffer has been detached
+-  doCheck = false;
++  doCheck = true;
++
++  checkInputs = [
++   pytest
++   coverage
++   flake8
++   jq
++   toml
++  ];
++
++  checkPhase = ''
++    pytest ./test/test.py
++  '';
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "042p3s011635rbjax9wvwjdrb1kyzw38a6qn59b0j0k7krz6rlr4";
++    sha256 = "1h6nnkp53mm4spwy8nyxwvh9j6p4lxvf20j4bgjskhnhaw3jl9gn";
+   };
+ 
+   meta = with lib; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a22878b284e8..ba9cec530f07 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11071,7 +11071,9 @@ in
+   yodl = callPackage ../development/tools/misc/yodl { };
+ 
+   yq = callPackage ../development/tools/yq {
+-    inherit (python3Packages) buildPythonApplication fetchPypi pyyaml xmltodict;
++    inherit (python3Packages)
++    buildPythonApplication fetchPypi pyyaml xmltodict argcomplete pytest
++    coverage flake8 toml;
+   };
+ 
+   yq-go = callPackage ../development/tools/yq-go { };
