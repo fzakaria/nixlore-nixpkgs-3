@@ -1,15 +1,15 @@
-From: "kolbycrouch" <kolbycrouch@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] celluloid: 0.17 -> 0.18
-Date: Thu, 14 Nov 2019 06:45:57 +0000
-Message-ID: <73371.c553750106@nixpkgs.nixlore.dev>
-In-Reply-To: <73371@nixpkgs.nixlore.dev>
-References: <73371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/libvirtd: install /etc/ethertypes
+Date: Thu, 14 Nov 2019 07:09:09 +0000
+Message-ID: <73211.c553756251@nixpkgs.nixlore.dev>
+In-Reply-To: <73211@nixpkgs.nixlore.dev>
+References: <73211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73371#issuecomment-553750106
-X-GitHub-Login: kolbycrouch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73211#issuecomment-553756251
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested on recent nixos-unstable. looks good to me.
+Ah right.. Thanks @fpletz
