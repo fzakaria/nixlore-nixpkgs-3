@@ -1,17 +1,28 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua5_1: Properly name CVE patch
-Date: Thu, 14 Nov 2019 16:39:00 +0000
-Message-ID: <72076.c553971341@nixpkgs.nixlore.dev>
-In-Reply-To: <72076@nixpkgs.nixlore.dev>
-References: <72076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrct2: 0.2.3 -> 0.2.4
+Date: Thu, 14 Nov 2019 16:44:11 +0000
+Message-ID: <72212.r317101763@nixpkgs.nixlore.dev>
+In-Reply-To: <72212@nixpkgs.nixlore.dev>
+References: <72212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72076#issuecomment-553971341
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72212#pullrequestreview-317101763
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JohnAZoidberg It matters in that respect that people run vulnix on their own systems. There they do obviously not have the global Vulnerability Roundup whitelist. Naming patches correctly helps to get better results on clean runs.
+Approved.
 
-So I encourage you to rebase this PR so that it can be cleanly merged.
+`nix-review` passes on NixOS
+diff LGTM
+leaf package
+
+```
+[5 built, 5 copied (2.6 MiB), 0.3 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/72212
+1 package were build:
+openrct2
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
