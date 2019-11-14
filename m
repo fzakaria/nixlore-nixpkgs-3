@@ -1,16 +1,26 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "matthuszagh" <matthuszagh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/tests: Leftover tasks towards unified Python integration tests
-Date: Thu, 14 Nov 2019 18:13:40 +0000
-Message-ID: <72828.c554011447@nixpkgs.nixlore.dev>
-In-Reply-To: <72828@nixpkgs.nixlore.dev>
-References: <72828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kicad: python2 -> python3
+Date: Thu, 14 Nov 2019 19:27:46 +0000
+Message-ID: <72813.rc346503652@nixpkgs.nixlore.dev>
+In-Reply-To: <72813.rc344475060@nixpkgs.nixlore.dev>
+References: <72813@nixpkgs.nixlore.dev> <72813.rc344475060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72828#issuecomment-554011447
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72813#discussion_r346503652
+X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mypy support for the driver has been added here https://github.com/NixOS/nixpkgs/pull/73033
-However the tests itself are not type checked yet. What makes this difficult is also the fact that dynamic variables are magically added when tests are run.
+> diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
+> @@ -103,11 +94,17 @@ in stdenv.mkDerivation rec {
+>      done
+>    '';
+>  
+> +# GSETTINGS_SCHEMAS_PATH includes gtk twice, so wrapProgram with ${wxGTK.gtk} is used instead of wrapGApp
+> +# since wrapGApp needs most of these set explicitly anyway (with dontWrapGApps = true;), lets not depend on it
+>    preFixup = ''
+>      buildPythonPath "$out $pythonPath"
+>      gappsWrapperArgs+=(--set PYTHONPATH "$program_PYTHONPATH")
+
+looks good to me. i've included it in the pr
