@@ -1,37 +1,39 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elogind: 239.5 -> 241.3
-Date: Thu, 14 Nov 2019 02:39:45 +0000
-Message-ID: <73376@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elogind: 239.5 -> 241.3
+Date: Thu, 14 Nov 2019 02:39:46 +0000
+Message-ID: <73376.patch.e6d947862790@nixpkgs.nixlore.dev>
+In-Reply-To: <73376@nixpkgs.nixlore.dev>
+References: <73376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73376/commits/e6d947862790f4f33bfb46fd5566416f6e597464
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Changelog: https://github.com/elogind/elogind/releases/tag/v241.3
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-myself
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73376
-base-commit: 5057d2f95042eccea1667c3cb7355c8a54bb066c
+ pkgs/applications/misc/elogind/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/elogind/default.nix b/pkgs/applications/misc/elogind/default.nix
+index acfbc7ec917f..c5978dac2d55 100644
+--- a/pkgs/applications/misc/elogind/default.nix
++++ b/pkgs/applications/misc/elogind/default.nix
+@@ -29,13 +29,13 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "elogind";
+-  version = "239.5";
++  version = "241.3";
+ 
+   src = fetchFromGitHub {
+     owner = "elogind";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1gdiy4vbx4gs2hnb79x14zi530mlq26glxpzp3c95w8l058wj4ba";
++    sha256 = "0jpb55prqq5cm3w2gy9766cbaqknjvbrbniyshb8bz1q31vf4jlq";
+   };
+ 
+   nativeBuildInputs = [
