@@ -1,41 +1,39 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "Tristan Helmich (omniIT)" <tristan.helmich@omniit.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [19.09] davmail: 5.2.0 -> 5.4.0
-Date: Thu, 14 Nov 2019 18:10:50 +0000
-Message-ID: <73413@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] davmail: 5.2.0 -> 5.4.0
+Date: Thu, 14 Nov 2019 18:10:51 +0000
+Message-ID: <73413.patch.6e28296a2ef5@nixpkgs.nixlore.dev>
+In-Reply-To: <73413@nixpkgs.nixlore.dev>
+References: <73413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73413/commits/6e28296a2ef56945b9764218cbd9fdd5d921bbab
 X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of #73333
 (cherry picked from commit 538815313cb935210f6ee0863fcb16dcefc88999)
 
 New release contains bug/security fixes.
-
-###### Motivation for this change
-
-###### Things done
-Tested this locally with the existing davmail module. Seems to be working fine.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @jonringer
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73413
-base-commit: 791e3871a783e6d944b3f3d3e943fbfa0a422e3f
+ pkgs/applications/networking/davmail/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/davmail/default.nix b/pkgs/applications/networking/davmail/default.nix
+index 589cd04057ee..a84de6380668 100644
+--- a/pkgs/applications/networking/davmail/default.nix
++++ b/pkgs/applications/networking/davmail/default.nix
+@@ -2,10 +2,10 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "davmail";
+-  version = "5.2.0";
++  version = "5.4.0";
+   src = fetchurl {
+-    url = "mirror://sourceforge/${pname}/${version}/${pname}-${version}-2961.zip";
+-    sha256 = "0jw6sjg7k7zg8ab0srz6cjjj5hnw5ppxx1w35sw055dlg54fh2m5";
++    url = "mirror://sourceforge/${pname}/${version}/${pname}-${version}-3135.zip";
++    sha256 = "05n2j5canh046744arvni6yfdsandvjkld93w3p7rg116jrh19gq";
+   };
+ 
+   sourceRoot = ".";
