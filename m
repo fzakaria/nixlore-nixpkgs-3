@@ -1,36 +1,34 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodejs-13_x: 13.0.1 -> 13.1.0
-Date: Thu, 14 Nov 2019 12:29:38 +0000
-Message-ID: <73390@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodejs-13_x: 13.0.1 -> 13.1.0
+Date: Thu, 14 Nov 2019 12:29:39 +0000
+Message-ID: <73390.patch.72d6831f21bb@nixpkgs.nixlore.dev>
+In-Reply-To: <73390@nixpkgs.nixlore.dev>
+References: <73390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73390/commits/72d6831f21bb3ad073e9e21470070f2607658f25
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Changelog: https://github.com/nodejs/node/releases/tag/v13.1.0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73390
-base-commit: c747894638a08b7a6dc096d6ef09a1094f1c260f
+ pkgs/development/web/nodejs/v13.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/web/nodejs/v13.nix b/pkgs/development/web/nodejs/v13.nix
+index 37d42e0ee771..df7e7ed92669 100644
+--- a/pkgs/development/web/nodejs/v13.nix
++++ b/pkgs/development/web/nodejs/v13.nix
+@@ -5,8 +5,8 @@ let
+ in
+   buildNodejs {
+     inherit enableNpm;
+-    version = "13.0.1";
+-    sha256 = "1n9w1kvdzdg2j0a41wdkqcl893209lc018sd49xpy1cnr169h6vr";
++    version = "13.1.0";
++    sha256 = "0s6b2k7i89j9mxwyz271fvm6bf8jcz2v5kzmn0v5icrkpmn0ab6l";
+ 
+     patches = stdenv.lib.optionals stdenv.isDarwin [ ./disable-libatomic-darwin-13_x.patch ];
+   }
