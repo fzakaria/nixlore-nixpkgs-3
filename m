@@ -1,26 +1,15 @@
-From: "matthuszagh" <matthuszagh@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kicad: python2 -> python3
-Date: Thu, 14 Nov 2019 19:27:46 +0000
-Message-ID: <72813.rc346503652@nixpkgs.nixlore.dev>
-In-Reply-To: <72813.rc344475060@nixpkgs.nixlore.dev>
-References: <72813@nixpkgs.nixlore.dev> <72813.rc344475060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protocol: 20171226 -> 2019-03-28
+Date: Thu, 14 Nov 2019 20:36:49 +0000
+Message-ID: <72919.merged.1573763809@nixpkgs.nixlore.dev>
+In-Reply-To: <72919@nixpkgs.nixlore.dev>
+References: <72919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72813#discussion_r346503652
-X-GitHub-Login: matthuszagh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72919
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
-> @@ -103,11 +94,17 @@ in stdenv.mkDerivation rec {
->      done
->    '';
->  
-> +# GSETTINGS_SCHEMAS_PATH includes gtk twice, so wrapProgram with ${wxGTK.gtk} is used instead of wrapGApp
-> +# since wrapGApp needs most of these set explicitly anyway (with dontWrapGApps = true;), lets not depend on it
->    preFixup = ''
->      buildPythonPath "$out $pythonPath"
->      gappsWrapperArgs+=(--set PYTHONPATH "$program_PYTHONPATH")
-
-looks good to me. i've included it in the pr
+Merged into master as a2aaa7cdf413c2a7c90b267008439e588ff060eb.
