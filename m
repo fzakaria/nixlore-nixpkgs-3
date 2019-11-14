@@ -1,19 +1,42 @@
-From: "tex" <tex@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: meson cross compile to windows does not work
-Date: Thu, 14 Nov 2019 21:01:22 +0000
-Message-ID: <73420@nixpkgs.nixlore.dev>
+Subject: Re: meson builds failing on i686-linux
+Date: Thu, 14 Nov 2019 21:02:43 +0000
+Message-ID: <73417.c554077964@nixpkgs.nixlore.dev>
+In-Reply-To: <73417@nixpkgs.nixlore.dev>
+References: <73417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73420
-X-GitHub-Login: tex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73417#issuecomment-554077964
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[1] milan@nixos> nix-build '<nixpkgs>' -A pkgsCross.mingwW64.meson                                                   /etc/nixos/nixpkgs
-warning: Nix search path entry '/etc/nixos/overlay' does not exist, ignoring
-error: attribute 'targetPlatform' missing, at /etc/nixos/nixpkgs/pkgs/development/tools/build-managers/meson/default.nix:70:17
-(use '--show-trace' to show detailed location information)
+Applying the following to Meson
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/73420
+```patch
+diff --git a/mesonbuild/environment.py b/mesonbuild/environment.py
+index dc8f099b..66a30754 100644
+--- a/mesonbuild/environment.py
++++ b/mesonbuild/environment.py
+@@ -678,6 +678,7 @@ class Environment:
+ 
+             try:
+                 p, out, err = Popen_safe(compiler + [arg])
++                print('::::::::::::', compiler, [arg], '++++', out, err)
+             except OSError as e:
+                 popen_exceptions[' '.join(compiler + [arg])] = e
+                 continue
+```
+
+revealed
+
+```
+:::::::::::: ['/nix/store/38rh09iclvs97fisbgy8fg6wxr33ijr1-gcc-wrapper-8.3.0/bin/cc'] [''] ++++  gcc: error: : No such file or directory
+```
+
+The error pointed me to [`_handle_exceptions`](https://github.com/mesonbuild/meson/blob/07389e23bc225adb9f9462e2fec1272ee24062e9/mesonbuild/environment.py#L729) method and the empty argument to:
+
+https://github.com/mesonbuild/meson/blob/07389e23bc225adb9f9462e2fec1272ee24062e9/mesonbuild/environment.py#L862-L864
+
+The hash contains `icl` so it matches some obscure compiler!
