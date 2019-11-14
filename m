@@ -1,21 +1,24 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: 1.15.4 -> 1.15.6
-Date: Thu, 14 Nov 2019 09:02:03 +0000
-Message-ID: <73382.r316796854@nixpkgs.nixlore.dev>
-In-Reply-To: <73382@nixpkgs.nixlore.dev>
-References: <73382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpv: fix build on darwin
+Date: Thu, 14 Nov 2019 09:11:40 +0000
+Message-ID: <73379.c553795325@nixpkgs.nixlore.dev>
+In-Reply-To: <73379@nixpkgs.nixlore.dev>
+References: <73379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73382#pullrequestreview-316796854
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73379#issuecomment-553795325
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hmm, I'm trying to test this but I guess I'm messing up the overlay?
 
-LGTM :+1: 
+```
+self: super:
+{ mpv = super.callPackage ~/src/nixpkgs/pkgs/applications/video/mpv/default.nix {};
+  sndio = super.callPackage ~/src/nixpkgs/pkgs/misc/sndio/default.nix {};
+}
+```
 
-(I'll rebase #70905 later on)
-
-Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
+Error when building is `error: cannot coerce a function to a string, at /nix/store/4b1b8qzvpp69lb12s3pv9qdz753rwqwj-nixpkgs-20.03pre201329.f1682a7f126/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:191:11`.
