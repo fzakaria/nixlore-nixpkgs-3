@@ -1,36 +1,31 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "Pasquale" <p3dimaria@hotmail.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/xserver:services.xserver.xkbOptions is now commas
-Date: Thu, 14 Nov 2019 14:11:58 +0000
-Message-ID: <73394@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/xserver: services.xserver.xkbOptions is now commas
+Date: Thu, 14 Nov 2019 14:11:59 +0000
+Message-ID: <73394.patch.f43d112ac253@nixpkgs.nixlore.dev>
+In-Reply-To: <73394@nixpkgs.nixlore.dev>
+References: <73394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73394/commits/f43d112ac25318b77b8c31d49b430ad7b81626df
 X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes https://github.com/NixOS/nixpkgs/issues/18646
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73394
-base-commit: 00915dcb631102871960800ba9b47a0ded2c3c92
+ nixos/modules/services/x11/xserver.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
+index a8406544a72f..2247bf7ce4ab 100644
+--- a/nixos/modules/services/x11/xserver.nix
++++ b/nixos/modules/services/x11/xserver.nix
+@@ -329,7 +329,7 @@ in
+       };
+ 
+       xkbOptions = mkOption {
+-        type = types.str;
++        type = types.commas;
+         default = "terminate:ctrl_alt_bksp";
+         example = "grp:caps_toggle, grp_led:scroll";
+         description = ''
