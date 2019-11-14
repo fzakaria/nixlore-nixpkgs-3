@@ -1,15 +1,25 @@
-From: "studiowena" <studiowena@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: roundcube: Problem with upgrade from 1.4 RC1 to stable 1.4 Updating database schema
-Date: Thu, 14 Nov 2019 17:33:44 +0000
-Message-ID: <73347.closed.1573752824@nixpkgs.nixlore.dev>
-In-Reply-To: <73347@nixpkgs.nixlore.dev>
-References: <73347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchgitPrivate: Remove fetcher
+Date: Thu, 14 Nov 2019 17:33:54 +0000
+Message-ID: <73406.r317135015@nixpkgs.nixlore.dev>
+In-Reply-To: <73406@nixpkgs.nixlore.dev>
+References: <73406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73347
-X-GitHub-Login: studiowena
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73406#pullrequestreview-317135015
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+only mention is the package itself
+```
+[09:33:24] jon@jon-desktop /home/jon/projects/nixpkgs (master)
+$ rg fetchgitPrivate
+pkgs/top-level/all-packages.nix
+253:  fetchgitPrivate = callPackage ../build-support/fetchgit/private.nix { };
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
