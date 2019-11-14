@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchgitPrivate: Remove fetcher
-Date: Thu, 14 Nov 2019 21:35:10 +0000
-Message-ID: <73406.c554090620@nixpkgs.nixlore.dev>
-In-Reply-To: <73406@nixpkgs.nixlore.dev>
-References: <73406@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] meson: fix unknown compiler error
+Date: Thu, 14 Nov 2019 21:41:30 +0000
+Message-ID: <73423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73406#issuecomment-554090620
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73423
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-probably more correct, would be make an alias of builtins.fetchgit
+Closes: https://github.com/NixOS/nixpkgs/issues/73417
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73423
+base-commit: 32b0cb0f46ec28a0a342bb206151d29958af9539
