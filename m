@@ -1,15 +1,27 @@
-From: "saboteurspk" <saboteurspk@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Phosh - Mobile-friendly replacement for the GNOME shell
-Date: Thu, 14 Nov 2019 07:33:15 +0000
-Message-ID: <72715.c553763053@nixpkgs.nixlore.dev>
-In-Reply-To: <72715@nixpkgs.nixlore.dev>
-References: <72715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lorri: init at version unstable-2019-10-30
+Date: Thu, 14 Nov 2019 11:56:30 +0000
+Message-ID: <72889.rc346271751@nixpkgs.nixlore.dev>
+In-Reply-To: <72889.rc343180509@nixpkgs.nixlore.dev>
+References: <72889@nixpkgs.nixlore.dev> <72889.rc343180509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72715#issuecomment-553763053
-X-GitHub-Login: saboteurspk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72889#discussion_r346271751
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just Squeekboard is missing. I think this is the main keyboard for Phosh. (I'm not sure what is the roadmap for Squeekboard and Virtboard)
+> diff --git a/pkgs/tools/misc/lorri/default.nix b/pkgs/tools/misc/lorri/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  nativeBuildInputs = [ pkgs.nix pkgs.direnv pkgs.which ];
+> +  buildInputs =
+> +    stdenv.lib.optionals stdenv.isDarwin [ CoreServices Security cf-private ];
+> +
+> +  cargoSha256 = "1daff4plh7hwclfp21hkx4fiflh9r80y2c7k2sd3zm4lmpy0jpfz";
+> +
+> +  # Note that https://travis-ci.org/target/lorri/builds/605036891 passed.
+> +  doCheck = false;
+
+Let’s just set it to `false` for now, to get it in. We are running the tests upstream anyway.
