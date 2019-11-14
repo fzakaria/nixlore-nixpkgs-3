@@ -1,42 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: meson builds failing on i686-linux
-Date: Thu, 14 Nov 2019 20:23:40 +0000
-Message-ID: <73417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.pulseaudio: 0.1 -> 0.2
+Date: Thu, 14 Nov 2019 20:24:15 +0000
+Message-ID: <73101.c554063717@nixpkgs.nixlore.dev>
+In-Reply-To: <73101@nixpkgs.nixlore.dev>
+References: <73101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73417
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73101#issuecomment-554063717
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The channel is currently blocked on the i686-linux minimal ISO not building.
-https://hydra.nixos.org/build/106718862
-
-It's both failing at `xorg.xorgproto` and `gtk-doc`
-
-Both of these packages use the meson build system and produce a similar output on failure
-```
-Project name: xorgproto
-Project version: 2019.1
-
-meson.build:21:0: ERROR: Unknown compiler(s): [['/nix/store/38rh09iclvs97fisbgy8fg6wxr33ijr1-gcc-wrapper-8.3.0/bin/cc']]
-```
-
-```
-Project name: gtk-doc
-Project version: 1.32
-
-meson.build:1:0: ERROR: Unknown compiler(s): [['/nix/store/38rh09iclvs97fisbgy8fg6wxr33ijr1-gcc-wrapper-8.3.0/bin/cc']]
-```
-
-cc @jtojnar @Ericson2314 @matthewbauer 
-
----
-
-It's another topic entirely if i686-linux should be able to block channels.
-In my opinion, it's not at the same tier of support to be able to have a channel blocking job like this.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/73417
+passed nix review
