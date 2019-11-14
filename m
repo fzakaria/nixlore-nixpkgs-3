@@ -1,37 +1,25 @@
-From: "nyanloutre" <paul@nyanlout.re>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ledger-live-desktop: 1.15.0 -> 1.18.2
-Date: Thu, 14 Nov 2019 23:15:23 +0000
-Message-ID: <73428.patch.9035001a37c4@nixpkgs.nixlore.dev>
-In-Reply-To: <73428@nixpkgs.nixlore.dev>
-References: <73428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediathekview: 13.2.1 -> 13.5.0
+Date: Thu, 14 Nov 2019 23:34:55 +0000
+Message-ID: <73255.rc346600193@nixpkgs.nixlore.dev>
+In-Reply-To: <73255.rc345683140@nixpkgs.nixlore.dev>
+References: <73255@nixpkgs.nixlore.dev> <73255.rc345683140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73428/commits/9035001a37c4bf37bef701a7fefdbdef6d9ff459
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73255#discussion_r346600193
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/ledger-live-desktop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -19798,9 +19798,7 @@ in
+>  
+>    mediainfo-gui = callPackage ../applications/misc/mediainfo-gui { };
+>  
+> -  # mediathekview needs JavaFX, which currently only is available inside OracleJRE
+> -  # we might be able to get rid of it, as soon as we have an OpenJRE with OpenJFX included
+> -  mediathekview = callPackage ../applications/video/mediathekview { jre = oraclejre; };
+> +  mediathekview = callPackage ../applications/video/mediathekview { jre = openjdk11; };
 
-diff --git a/pkgs/applications/blockchains/ledger-live-desktop/default.nix b/pkgs/applications/blockchains/ledger-live-desktop/default.nix
-index 09cb3c329b91..d5e84a71d276 100644
---- a/pkgs/applications/blockchains/ledger-live-desktop/default.nix
-+++ b/pkgs/applications/blockchains/ledger-live-desktop/default.nix
-@@ -2,12 +2,12 @@
- 
- let
-   pname = "ledger-live-desktop";
--  version = "1.15.0";
-+  version = "1.18.2";
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
-     url = "https://github.com/LedgerHQ/${pname}/releases/download/v${version}/${pname}-${version}-linux-x86_64.AppImage";
--    sha256 = "0r7gm7q7gj39v36jd5xz20931za94nf2fpf3clbghkhlbrm0kbnq";
-+    sha256 = "1giy8xg1yfv7b7gh98dmfc05wh54xqpd53nanacwcc7lakzizqnn";
-   };
- 
-   appimageContents = appimageTools.extractType2 {
+I'll look into it, put I thought that the default JRE is the OpenJDK...
