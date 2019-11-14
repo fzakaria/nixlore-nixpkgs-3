@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitAndTools.git-extras: 4.7.0 -> 5.0.0
-Date: Tue, 12 Nov 2019 19:30:46 +0000
-Message-ID: <70210.merged.1573587046@nixpkgs.nixlore.dev>
-In-Reply-To: <70210@nixpkgs.nixlore.dev>
-References: <70210@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 76: jquery-ui-1.11.4: 1 advisory
+Date: Thu, 14 Nov 2019 09:32:06 +0000
+Message-ID: <70101.c553803689@nixpkgs.nixlore.dev>
+In-Reply-To: <70101@nixpkgs.nixlore.dev>
+References: <70101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70210
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70101#issuecomment-553803689
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d0c1c1e8441d3c8d31f590c08d38857abb5c8b5.
+This package is not user-facing but should be upgraded nonetheless.
