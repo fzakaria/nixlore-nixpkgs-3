@@ -1,25 +1,35 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argp-standalone: Find ar when cross compiling
-Date: Thu, 14 Nov 2019 15:52:35 +0000
-Message-ID: <73369.r317061526@nixpkgs.nixlore.dev>
-In-Reply-To: <73369@nixpkgs.nixlore.dev>
-References: <73369@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/syncthing: add versioning
+Date: Thu, 14 Nov 2019 15:52:51 +0000
+Message-ID: <73405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73369#pullrequestreview-317061526
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73405
+X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-No regression on amd64 nixos
+###### Things done
 
-Result of `nix-review pr 73369` [1](https://github.com/Mic92/nix-review)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  2 package were build:
-- argp-standalone
-  - rng-tools
+###### Notify maintainers
 
-Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
+cc @FRidh
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73405
+base-commit: ab397825bf3250d8dfbc904f2916512afe469107
