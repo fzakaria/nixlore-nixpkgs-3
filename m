@@ -1,19 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Prevent `mkIf`'s from being `//`'d, and co.
-Date: Thu, 14 Nov 2019 02:49:31 +0000
-Message-ID: <72949.c553699654@nixpkgs.nixlore.dev>
-In-Reply-To: <72949@nixpkgs.nixlore.dev>
-References: <72949@nixpkgs.nixlore.dev>
+Subject: Re: keepassxc: aborting with `libgcc_s.so.1 must be installed for pthread_cancel to work`
+Date: Thu, 14 Nov 2019 03:51:55 +0000
+Message-ID: <72818.c553712730@nixpkgs.nixlore.dev>
+In-Reply-To: <72818@nixpkgs.nixlore.dev>
+References: <72818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72949#issuecomment-553699654
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72818#issuecomment-553712730
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doing a measurement on my system with 4 samples:
-- Without this change the rebuild eval time is 5.99 (stddev 0.06)
-- With this change it's 6.37 (stddev 0.04)
+@taku0 I can't reproduce this issue either.
 
-So that's about a 6% increase in evaluation time. Not sure if worth. It sure can prevent bugs, but the error message is really not that great, and 6% is kind of a lot. Wouldn't have to worry about that if https://github.com/NixOS/nixpkgs/issues/57477 was resolved
+What do you see when running `ldd /nix/store/l1l85wlapggm9jiqyxxbj2gggmljn75m-keepassxc-2.5.0/bin/.keepassxc-wrapped`?
