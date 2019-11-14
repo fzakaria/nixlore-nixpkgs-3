@@ -1,39 +1,39 @@
-From: "Sascha Grunert" <sgrunert@suse.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] conmon: v2.0.2 -> v2.0.3
-Date: Thu, 14 Nov 2019 14:26:34 +0000
-Message-ID: <73396.patch.05e0bf8945c9@nixpkgs.nixlore.dev>
-In-Reply-To: <73396@nixpkgs.nixlore.dev>
-References: <73396@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [19.09] signal-desktop: 1.27.4 -> 1.28.0 (backport)
+Date: Thu, 14 Nov 2019 14:36:38 +0000
+Message-ID: <73397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73396/commits/05e0bf8945c9d3b2eb52a1063864e65b2c28efbd
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73397
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sascha Grunert <sgrunert@suse.com>
----
- pkgs/applications/virtualization/conmon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+(cherry picked from commit 7b77666eb1e4ba5731c84551f50a7e55c3d8095f)
+Reason: Avoid an expired (unusable) release in the stable release
+(Signal-Desktop releases expire after 90 days).
 
-diff --git a/pkgs/applications/virtualization/conmon/default.nix b/pkgs/applications/virtualization/conmon/default.nix
-index 89df7dae4a47..a3576557f34c 100644
---- a/pkgs/applications/virtualization/conmon/default.nix
-+++ b/pkgs/applications/virtualization/conmon/default.nix
-@@ -9,13 +9,13 @@
- stdenv.mkDerivation rec {
-   project = "conmon";
-   name = "${project}-${version}";
--  version = "2.0.2";
-+  version = "2.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = project;
-     rev = "v${version}";
--    sha256 = "1ha5vhjlb12kshh0j1vpl1vjk8ym9w2j1x762y6zdspkdha1w3dv";
-+    sha256 = "0xsirdsgq84bsjb1xgzv3pnjhm9l13vwj79zd8rjdd7p28wsxb0y";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73397
+base-commit: c8ff042dac86a4dee0c3d4bbed5838156f041548
