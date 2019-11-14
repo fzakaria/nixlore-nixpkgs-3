@@ -1,30 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernix: v0.2.0
-Date: Thu, 14 Nov 2019 18:03:30 +0000
-Message-ID: <73385.rc346463485@nixpkgs.nixlore.dev>
-In-Reply-To: <73385.patch.c07a4675a3b0@nixpkgs.nixlore.dev>
-References: <73385@nixpkgs.nixlore.dev> <73385.patch.c07a4675a3b0@nixpkgs.nixlore.dev>
+Subject: Mitigating the JCC Intel erratum
+Date: Thu, 14 Nov 2019 18:07:01 +0000
+Message-ID: <73412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73385#discussion_r346463485
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73412
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/kubernix/default.nix b/pkgs/applications/networking/cluster/kubernix/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    owner = "saschagrunert";
-> +    repo = pname;
-> +    rev = version;
-> +    sha256 = "04dzfdzjwcwwaw9min322g30q0saxpq5kqzld4f22fmk820ki6gp";
-> +  };
-> +
-> +  cargoSha256 = "0n5k0ganbl6rwqskwdgvvxplwwzj5h90k9brkla4nq5w2rlqnrjl";
-> +  doCheck = false;
+**Describe the bug**
+See https://www.phoronix.com/scan.php?page=news_item&px=GNU-Assembler-Patches-JCC and https://www.extremetech.com/computing/301876-one-of-intels-recent-bug-fixes-carries-a-performance-penalty for details.
 
-can you try to scope the tests? I under stand a lot of them fail. Something like:
-```suggestion
-  checkPhase = "cargo test --test config";
-```
+Intel processors (Skylake through Cascade Lake) have a microcode bug affecting their conditional jump instructions, which occasionally causes hangs. The microcode mitigation fixes the immediate problem, but at a significant performance cost.
+
+A software fix requires setting `-mbranches-within-32B-boundaries` on gas/gcc calls. This will be available in binutils 2.34, and we should use it.
+
+However... this works by injecting NOPs into the resulting assembly, preventing it from containing any conditional jump instructions that straddle a 32-byte boundary. In other words, this will also reduce performance on processors that aren't affected, such all of AMD's.
+
+This isn't remotely the first such bug, and it won't be the last.
+
+I would propose that the impact is benchmarked, and if severe, that the x64 architecture is split into x64-amd and x64-intel such that they can be compiled with different compiler settings where appropriate. While the impact is _generally_ low, it can be much higher on some workloads.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/73412
