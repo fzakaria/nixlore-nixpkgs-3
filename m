@@ -1,85 +1,29 @@
-From: "Gemini Lasswell" <gazally@runbox.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.yggdrasil: port to python
-Date: Thu, 14 Nov 2019 17:56:17 +0000
-Message-ID: <73411.patch.45c1be7cae66@nixpkgs.nixlore.dev>
-In-Reply-To: <73411@nixpkgs.nixlore.dev>
-References: <73411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb: 10.3.18 -> 10.3.20
+Date: Thu, 14 Nov 2019 18:01:33 +0000
+Message-ID: <73267.r317151624@nixpkgs.nixlore.dev>
+In-Reply-To: <73267@nixpkgs.nixlore.dev>
+References: <73267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73411/commits/45c1be7cae661e14803c754a80bd89477fbae9a8
-X-GitHub-Login: gazally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73267#pullrequestreview-317151624
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/yggdrasil.nix | 40 ++++++++++++++++++++-------------------
- 1 file changed, 21 insertions(+), 19 deletions(-)
+Approved.
 
-diff --git a/nixos/tests/yggdrasil.nix b/nixos/tests/yggdrasil.nix
-index ddff35cce3a1..bb211f3860e3 100644
---- a/nixos/tests/yggdrasil.nix
-+++ b/nixos/tests/yggdrasil.nix
-@@ -19,7 +19,7 @@ let
-     SigningPrivateKey = "2a6c21550f3fca0331df50668ffab66b6dce8237bcd5728e571e8033b363e247de111da0ec781e45bf6c63ecb45a78c24d7d4655abfaeea83b26c36eb5c0fd5b";
-   };
- 
--in import ./make-test.nix ({ pkgs, ...} : {
-+in import ./make-test-python.nix ({ pkgs, ...} : {
-   name = "yggdrasil";
-   meta = with pkgs.stdenv.lib.maintainers; {
-     maintainers = [ gazally ];
-@@ -91,33 +91,35 @@ in import ./make-test.nix ({ pkgs, ...} : {
- 
-   testScript =
-     ''
-+      import re
-+
-       # Give Alice a head start so she is ready when Bob calls.
--      $alice->start;
--      $alice->waitForUnit("yggdrasil.service");
-+      alice.start()
-+      alice.wait_for_unit("yggdrasil.service")
- 
--      $bob->start;
--      $carol->start;
--      $bob->waitForUnit("yggdrasil.service");
--      $carol->waitForUnit("yggdrasil.service");
-+      bob.start()
-+      carol.start()
-+      bob.wait_for_unit("yggdrasil.service")
-+      carol.wait_for_unit("yggdrasil.service")
- 
--      $carol->waitUntilSucceeds("[ `ip -o -6 addr show dev ygg0 scope global | grep -v tentative | wc -l` -ge 1 ]");
--      my $carolIp6 = (split /[ \/]+/, $carol->succeed("ip -o -6 addr show dev ygg0 scope global"))[3];
-+      ip_addr_show = "ip -o -6 addr show dev ygg0 scope global"
-+      carol.wait_until_succeeds(f"[ `{ip_addr_show} | grep -v tentative | wc -l` -ge 1 ]")
-+      carol_ip6 = re.split(" +|/", carol.succeed(ip_addr_show))[3]
- 
-       # If Alice can talk to Carol, then Bob's outbound peering and Carol's
-       # local peering have succeeded and everybody is connected.
--      $alice->waitUntilSucceeds("ping -c 1 $carolIp6");
--      $alice->succeed("ping -c 1 ${bobIp6}");
--
--      $bob->succeed("ping -c 1 ${aliceIp6}");
--      $bob->succeed("ping -c 1 $carolIp6");
-+      alice.wait_until_succeeds(f"ping -c 1 {carol_ip6}")
-+      alice.succeed(f"ping -c 1 ${bobIp6}")
- 
--      $carol->succeed("ping -c 1 ${aliceIp6}");
--      $carol->succeed("ping -c 1 ${bobIp6}");
-+      bob.succeed("ping -c 1 ${aliceIp6}")
-+      bob.succeed(f"ping -c 1 {carol_ip6}")
- 
--      $carol->fail("journalctl -u dhcpcd | grep ygg0");
-+      carol.succeed("ping -c 1 ${aliceIp6}")
-+      carol.succeed("ping -c 1 ${bobIp6}")
- 
--      $alice->waitForUnit("httpd.service");
--      $carol->succeed("curl --fail -g http://[${aliceIp6}]");
-+      carol.fail("journalctl -u dhcpcd | grep ygg0")
- 
-+      alice.wait_for_unit("httpd.service")
-+      carol.succeed("curl --fail -g http://[${aliceIp6}]")
-     '';
- })
+`nix-review` passes on NixOS
+diff LGTM
+
+```
+https://github.com/NixOS/nixpkgs/pull/73267
+1 package are marked as broken and were skipped:
+unixODBCDrivers.mysql
+
+49 package were build:
+akonadi akregator automysqlbackup diesel-cli digikam kaddressbook kdeApplications.akonadi-calendar kdeApplications.akonadi-contacts kdeApplications.akonadi-import-wizard kdeApplications.akonadi-mime kdeApplications.akonadi-notes kdeApplications.akonadi-search kdeApplications.akonadiconsole kdeApplications.calendarsupport kdeApplications.eventviews kdeApplications.incidenceeditor kdeApplications.kalarm kdeApplications.kalarmcal kdeApplications.kdepim-addons kdeApplications.kdepim-apps-libs kdeApplications.kdepim-runtime kgpg kmail kdeApplications.kmail-account-wizard kdeApplications.kmailtransport kdeApplications.knotes kontact korganizer kdeApplications.libgravatar kdeApplications.libkdepim kdeApplications.libksieve kdeApplications.mailcommon kdeApplications.mailimporter kdeApplications.mbox-importer kdeApplications.messagelib kdeApplications.pim-data-exporter kdeApplications.pim-sieve-editor kdeApplications.pimcommon kmymoney lua51Packages.luadbi-mysql luaPackages.luadbi-mysql lua53Packages.luadbi-mysql luajitPackages.luadbi-mysql mysql shmig snabb trojita zanshin zoneminder
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
