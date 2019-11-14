@@ -1,19 +1,24 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gdm: make desktopManager.default work
-Date: Thu, 14 Nov 2019 20:58:09 +0000
-Message-ID: <73378.c554076349@nixpkgs.nixlore.dev>
-In-Reply-To: <73378@nixpkgs.nixlore.dev>
-References: <73378@nixpkgs.nixlore.dev>
+Subject: Re: meson builds failing on i686-linux
+Date: Thu, 14 Nov 2019 20:59:43 +0000
+Message-ID: <73417.c554076939@nixpkgs.nixlore.dev>
+In-Reply-To: <73417@nixpkgs.nixlore.dev>
+References: <73417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73378#issuecomment-554076349
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73417#issuecomment-554076939
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I'm not sure this will work right with desktopManager + windowManager
-> 
-> I think it should work, every dm+wm combo gets it's own `.desktop` file named `${dm}+${wm}.desktop`, so I can't see any real reason why it wouldn't work?
+That is just weird. On `cd87f1ba^` (3cf749b5) I see the following in logs:
 
-Oh, thanks for clearing that up. I wasn't sure if they were named that way.
+```
+C compiler for the host machine: /nix/store/d915ffl08q1yckm2laqwvjj55ykjq6vd-gcc-wrapper-8.3.0/bin/cc (gcc 8.3.0 "gcc (GCC) 8.3.0")
+```
+
+Comparing the two does not show anything suspicious:
+
+/nix/store/d915ffl08q1yckm2laqwvjj55ykjq6vd-gcc-wrapper-8.3.0/bin/cc
+/nix/store/38rh09iclvs97fisbgy8fg6wxr33ijr1-gcc-wrapper-8.3.0/bin/cc
