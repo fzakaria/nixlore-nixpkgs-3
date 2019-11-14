@@ -1,15 +1,42 @@
-From: "ingenieroariel" <ingenieroariel@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] python3Packages.apache-airflow init 1.10.5
-Date: Thu, 14 Nov 2019 20:20:06 +0000
-Message-ID: <73074.c554062219@nixpkgs.nixlore.dev>
-In-Reply-To: <73074@nixpkgs.nixlore.dev>
-References: <73074@nixpkgs.nixlore.dev>
+Subject: meson builds failing on i686-linux
+Date: Thu, 14 Nov 2019 20:23:40 +0000
+Message-ID: <73417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73074#issuecomment-554062219
-X-GitHub-Login: ingenieroariel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73417
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks all for the comments and reviews. Should I do a one package per commit and force push the branch or is this okay as is?
+**Describe the bug**
+The channel is currently blocked on the i686-linux minimal ISO not building.
+https://hydra.nixos.org/build/106718862
+
+It's both failing at `xorg.xorgproto` and `gtk-doc`
+
+Both of these packages use the meson build system and produce a similar output on failure
+```
+Project name: xorgproto
+Project version: 2019.1
+
+meson.build:21:0: ERROR: Unknown compiler(s): [['/nix/store/38rh09iclvs97fisbgy8fg6wxr33ijr1-gcc-wrapper-8.3.0/bin/cc']]
+```
+
+```
+Project name: gtk-doc
+Project version: 1.32
+
+meson.build:1:0: ERROR: Unknown compiler(s): [['/nix/store/38rh09iclvs97fisbgy8fg6wxr33ijr1-gcc-wrapper-8.3.0/bin/cc']]
+```
+
+cc @jtojnar @Ericson2314 @matthewbauer 
+
+---
+
+It's another topic entirely if i686-linux should be able to block channels.
+In my opinion, it's not at the same tier of support to be able to have a channel blocking job like this.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/73417
