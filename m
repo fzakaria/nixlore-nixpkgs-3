@@ -1,27 +1,36 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gdm: make desktopManager.default work
-Date: Thu, 14 Nov 2019 23:37:57 +0000
-Message-ID: <73378.rc346600999@nixpkgs.nixlore.dev>
-In-Reply-To: <73378.rc346568790@nixpkgs.nixlore.dev>
-References: <73378@nixpkgs.nixlore.dev> <73378.rc346568790@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gofumpt: 2019-07-29 -> 2019-11-11
+Date: Thu, 14 Nov 2019 23:39:50 +0000
+Message-ID: <73429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73378#discussion_r346600999
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73429
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/display-managers/set-session.py b/nixos/modules/services/x11/display-managers/set-session.py
-> @@ -0,0 +1,88 @@
-> [...]
-> +
-> +    # Sorta deal with duplicate wayland-sessions and xsessions.
-> +    # Needed for the situation in gnome-session.
-> +    for i, file in enumerate(session_files):
-> +        if len(session_files) < 2:
-> +            break
-> +        else:
-> +            if "/xsessions/" in file:
+###### Motivation for this change
+Upstream update
 
-yes
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @kalbasit
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73429
+base-commit: a71ae5ba52fa5c83b45a8b262ef0531bb4446e22
