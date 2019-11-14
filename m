@@ -1,42 +1,37 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "tadeokondrak" <tadeokondrak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: meson builds failing on i686-linux
-Date: Thu, 14 Nov 2019 21:02:43 +0000
-Message-ID: <73417.c554077964@nixpkgs.nixlore.dev>
-In-Reply-To: <73417@nixpkgs.nixlore.dev>
-References: <73417@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] discord-canary: 0.0.97 -> 0.0.98
+Date: Thu, 14 Nov 2019 21:04:01 +0000
+Message-ID: <73421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73417#issuecomment-554077964
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73421
+X-GitHub-Login: tadeokondrak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Applying the following to Meson
+###### Motivation for this change
 
-```patch
-diff --git a/mesonbuild/environment.py b/mesonbuild/environment.py
-index dc8f099b..66a30754 100644
---- a/mesonbuild/environment.py
-+++ b/mesonbuild/environment.py
-@@ -678,6 +678,7 @@ class Environment:
- 
-             try:
-                 p, out, err = Popen_safe(compiler + [arg])
-+                print('::::::::::::', compiler, [arg], '++++', out, err)
-             except OSError as e:
-                 popen_exceptions[' '.join(compiler + [arg])] = e
-                 continue
-```
+Discord no longer launches after a new update is released
 
-revealed
+###### Things done
 
-```
-:::::::::::: ['/nix/store/38rh09iclvs97fisbgy8fg6wxr33ijr1-gcc-wrapper-8.3.0/bin/cc'] [''] ++++  gcc: error: : No such file or directory
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-The error pointed me to [`_handle_exceptions`](https://github.com/mesonbuild/meson/blob/07389e23bc225adb9f9462e2fec1272ee24062e9/mesonbuild/environment.py#L729) method and the empty argument to:
+###### Notify maintainers
 
-https://github.com/mesonbuild/meson/blob/07389e23bc225adb9f9462e2fec1272ee24062e9/mesonbuild/environment.py#L862-L864
+cc @
 
-The hash contains `icl` so it matches some obscure compiler!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73421
+base-commit: df7cdb37ce97bc5ea91a9e6e1bf946ecaccbc86a
