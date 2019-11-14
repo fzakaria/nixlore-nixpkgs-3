@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform: 0.12.13 -> 0.12.14
-Date: Thu, 14 Nov 2019 15:30:20 +0000
-Message-ID: <73393.merged.1573745420@nixpkgs.nixlore.dev>
-In-Reply-To: <73393@nixpkgs.nixlore.dev>
-References: <73393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Thu, 14 Nov 2019 15:39:27 +0000
+Message-ID: <73287.c553943380@nixpkgs.nixlore.dev>
+In-Reply-To: <73287@nixpkgs.nixlore.dev>
+References: <73287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73393
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73287#issuecomment-553943380
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 136c6c1815805691052441bd7a30bb8a732ec651.
+@FRidh Mesa (which is in this staging push) had a pretty nasty regression fixed in https://github.com/NixOS/nixpkgs/pull/73402.
