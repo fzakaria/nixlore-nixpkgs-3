@@ -1,17 +1,25 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.awkward1: init at 0.1.28
+Subject: Re: [PATCH 0/1] argp-standalone: Find ar when cross compiling
 Date: Thu, 14 Nov 2019 15:52:35 +0000
-Message-ID: <73212.c553949710@nixpkgs.nixlore.dev>
-In-Reply-To: <73212@nixpkgs.nixlore.dev>
-References: <73212@nixpkgs.nixlore.dev>
+Message-ID: <73369.r317061526@nixpkgs.nixlore.dev>
+In-Reply-To: <73369@nixpkgs.nixlore.dev>
+References: <73369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73212#issuecomment-553949710
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73369#pullrequestreview-317061526
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veprbl the package should be named as it is named on PyPI, in normalized form. Checking on PyOI, I see `awkward` and `awkward1` for the names of the packages. This is what the attributes should be called.
+Approved.
 
-We suffix packages with e.g. `_1` if we include part of the version of the package in it. But here there is no need, because the two packages are simply named differently already.
+No regression on amd64 nixos
+
+Result of `nix-review pr 73369` [1](https://github.com/Mic92/nix-review)
+
+  2 package were build:
+- argp-standalone
+  - rng-tools
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
