@@ -1,19 +1,38 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elogind: 239.5 -> 241.3
-Date: Thu, 14 Nov 2019 03:53:17 +0000
-Message-ID: <73376.c553712992@nixpkgs.nixlore.dev>
-In-Reply-To: <73376@nixpkgs.nixlore.dev>
-References: <73376@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mpv: fix build on darwin
+Date: Thu, 14 Nov 2019 04:01:32 +0000
+Message-ID: <73379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73376#issuecomment-553712992
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73379
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why does ofborg say this rebuilds >= 11 packages on Darwin?
+###### Motivation for this change
+Fixes https://github.com/NixOS/nixpkgs/issues/73367
 
-Uh looks like the dep is pulled in for `polkit` on Darwin. Probably want to make that optional.
+cc: @toonn
 
-My fault in commit 1ca49b80cb97daa053fb48d6751a5cb591a09f75 / PR #72057.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73379
+base-commit: d0c73e88b3f9a50356f50c5d2db9a93b579139df
