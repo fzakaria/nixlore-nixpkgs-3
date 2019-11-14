@@ -1,40 +1,27 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "ingenieroariel" <ingenieroariel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mesa: 19.2.3 -> 19.2.4
-Date: Thu, 14 Nov 2019 15:15:16 +0000
-Message-ID: <73402.patch.e08831919ca0@nixpkgs.nixlore.dev>
-In-Reply-To: <73402@nixpkgs.nixlore.dev>
-References: <73402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] python3Packages.apache-airflow init 1.10.5
+Date: Thu, 14 Nov 2019 15:25:20 +0000
+Message-ID: <73074.rc346377338@nixpkgs.nixlore.dev>
+In-Reply-To: <73074.rc346000207@nixpkgs.nixlore.dev>
+References: <73074@nixpkgs.nixlore.dev> <73074.rc346000207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73402/commits/e08831919ca05908f810992687db5a4d144f5cee
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73074#discussion_r346377338
+X-GitHub-Login: ingenieroariel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mesa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/flask-openid/default.nix b/pkgs/development/python-modules/flask-openid/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    flask
+> +  ] ++ (if isPy27 then [ python-openid ] else [ python3-openid ]);
+> +
+> +  # no tests for repo...
+> +  doCheck = false;
 
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index 1e7a716fcea8..ca73f3bdeb6f 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -27,7 +27,7 @@
- with stdenv.lib;
- 
- let
--  version = "19.2.3";
-+  version = "19.2.4";
-   branch  = versions.major version;
- in
- 
-@@ -42,7 +42,7 @@ stdenv.mkDerivation {
-       "ftp://ftp.freedesktop.org/pub/mesa/older-versions/${branch}.x/${version}/mesa-${version}.tar.xz"
-       "https://mesa.freedesktop.org/archive/mesa-${version}.tar.xz"
-     ];
--    sha256 = "0ish3izys9rr8rpr8h56a0jmnrvacn16k8pblv4xqhgy0hjy9rjy";
-+    sha256 = "03z393jrd1cnh68k5h3mm5yap3hi1jzz3a417ccjxn5vgl7hl009";
-   };
- 
-   prePatch = "patchShebangs .";
+I checked on github and it seems there really are no tests: https://github.com/mitsuhiko/flask-openid/commit/83534279b9f10e615612b837738d2817b01bcf1a
