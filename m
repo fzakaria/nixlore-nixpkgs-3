@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mattermost: fix path in desktop file
-Date: Thu, 14 Nov 2019 17:40:30 +0000
-Message-ID: <73403.c553997922@nixpkgs.nixlore.dev>
-In-Reply-To: <73403@nixpkgs.nixlore.dev>
-References: <73403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix grafana smtp enable typo
+Date: Thu, 14 Nov 2019 17:44:56 +0000
+Message-ID: <73280.merged.1573753496@nixpkgs.nixlore.dev>
+In-Reply-To: <73280@nixpkgs.nixlore.dev>
+References: <73280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73403#issuecomment-553997922
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73280
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build mattermost-desktop
+Merged into master as 7fa1927638f60a34962c9c493a9d971a2463d58e.
