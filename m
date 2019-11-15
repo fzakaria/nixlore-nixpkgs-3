@@ -1,16 +1,18 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nginx reloading is bad UX
-Date: Fri, 15 Nov 2019 12:31:04 +0000
-Message-ID: <73455@nixpkgs.nixlore.dev>
+Subject: Re: Install of pandoc-placetable fails
+Date: Fri, 15 Nov 2019 12:32:57 +0000
+Message-ID: <73392.c554342704@nixpkgs.nixlore.dev>
+In-Reply-To: <73392@nixpkgs.nixlore.dev>
+References: <73392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73455
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73392#issuecomment-554342704
+X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, if you set `services.nginx.enableReload = true` and deploy an error in nginx configuration, there won't be any feedback to the user that reloading failed (unless you look at the logs).
+In the original pull request, `pandoc` was added to `executableHaskellDepends`.
+I take it this isn't enough?
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/73455
+Pull request opened.
