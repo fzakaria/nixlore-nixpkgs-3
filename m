@@ -1,30 +1,24 @@
 From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xerox6280: init at 1.0-1
-Date: Fri, 15 Nov 2019 17:41:12 +0000
-Message-ID: <73465.rc346936259@nixpkgs.nixlore.dev>
-In-Reply-To: <73465.patch.4ca73ab2588b@nixpkgs.nixlore.dev>
-References: <73465@nixpkgs.nixlore.dev> <73465.patch.4ca73ab2588b@nixpkgs.nixlore.dev>
+Date: Fri, 15 Nov 2019 17:41:57 +0000
+Message-ID: <73465.r317768446@nixpkgs.nixlore.dev>
+In-Reply-To: <73465@nixpkgs.nixlore.dev>
+References: <73465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73465#discussion_r346936259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73465#pullrequestreview-317768446
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/cups/drivers/xerox6280/default.nix b/pkgs/misc/cups/drivers/xerox6280/default.nix
-> @@ -0,0 +1,34 @@
-> +{ stdenv, rpm, cpio} :
-> +stdenv.mkDerivation {
-> +  pname = "Xerox-Phaser-6280";
-> +  version = "1.0-1";
+Changes requested.
 
-From the `meta.downloadPage`:
+Hi! :wave: Thanks for your first contribution!
 
-> Version: 1.0.0.0
+Some changes at first glance:
 
-```suggestion
-  version = "1.0.0.0";
-```
+ * A derivation, lost in directories, won't be useful, it will need an attribute name and reference in `pkgs/top-level/all-packages.nix`.
+ * Ideally, if not too much of a burden for you, it would be best that you split the addition of yourself to `maintainers/maintainer-list.nix` into a separate commit.
 
-Within Nixpkgs we use the upstream version numbering scheme.
+In addition to the inline comments.
