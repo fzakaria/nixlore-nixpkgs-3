@@ -1,15 +1,27 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_doc/contributing:_mention_the_word_=E2=80=9Cbac?= =?utf-8?q?kporting=E2=80=9D_for_grep-ability?=
-Date: Fri, 15 Nov 2019 14:11:53 +0000
-Message-ID: <73459.merged.1573827113@nixpkgs.nixlore.dev>
-In-Reply-To: <73459@nixpkgs.nixlore.dev>
-References: <73459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dpdk: build with meson, odp-dpdk: -> 1.22.0.0
+Date: Fri, 15 Nov 2019 14:18:10 +0000
+Message-ID: <73186.rc346842921@nixpkgs.nixlore.dev>
+In-Reply-To: <73186.rc345902204@nixpkgs.nixlore.dev>
+References: <73186@nixpkgs.nixlore.dev> <73186.rc345902204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73186#discussion_r346842921
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0f0cb6d2b71ca4fbd48bd58a1ab8b9e7949a1ed.
+> diff --git a/pkgs/os-specific/linux/dpdk/default.nix b/pkgs/os-specific/linux/dpdk/default.nix
+> @@ -1,54 +1,38 @@
+> [...]
+> -
+> -  RTE_KERNELDIR = if mod then "${kernel.dev}/lib/modules/${kver}/build" else "/var/empty";
+> -  RTE_TARGET = "x86_64-native-linuxapp-gcc";
+> -
+> -  # we need sse3 instructions to build
+> -  NIX_CFLAGS_COMPILE = [ "-msse3" ];
+> -  hardeningDisable = [ "pic" ];
+> +  nativeBuildInputs = [ pkgconfig meson ninja cmake doxygen python3.pkgs.sphinx python3 ];
+
+Updated.
