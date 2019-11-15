@@ -1,73 +1,29 @@
-From: "Joe Dupuis" <joe.dupuis@xylio.net>
+From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xerox6280: init at 1.0-1 Add xerox 6280 (DN/DT/N) printers ppd files.
-Date: Fri, 15 Nov 2019 17:31:11 +0000
-Message-ID: <73465.patch.4ca73ab2588b@nixpkgs.nixlore.dev>
-In-Reply-To: <73465@nixpkgs.nixlore.dev>
-References: <73465@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] multibootusb: Fix QT and refactor
+Date: Fri, 15 Nov 2019 17:33:03 +0000
+Message-ID: <73466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73465/commits/4ca73ab2588b0981b86465a061cf1863bd208e9a
-X-GitHub-Login: JoeDupuis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73466
+X-GitHub-Login: jD91mZM2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/cups/drivers/xerox6280/default.nix | 34 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/misc/cups/drivers/xerox6280/default.nix
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/misc/cups/drivers/xerox6280/default.nix b/pkgs/misc/cups/drivers/xerox6280/default.nix
-new file mode 100644
-index 000000000000..4f857166e2cd
---- /dev/null
-+++ b/pkgs/misc/cups/drivers/xerox6280/default.nix
-@@ -0,0 +1,34 @@
-+{ stdenv, rpm, cpio} :
-+stdenv.mkDerivation {
-+  pname = "Xerox-Phaser-6280";
-+  version = "1.0.0.0";
-+
-+  buildInputs = [rpm cpio];
-+
-+  src = fetchTarball {
-+    url = "http://download.support.xerox.com/pub/drivers/6280/drivers/linux/en/6280_Linux.tar";
-+    sha256 = "1xkawpj697bv82rd1f31nfs5bfq58jsgni5zq1cvqnn7layifv24";
-+  };
-+
-+  postUnpack = ''
-+    (
-+    cd source
-+    rpm2cpio English/Xerox-Phaser-6280-1.0-1.noarch.rpm | cpio -idmv
-+    )
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out
-+    mv usr/share $out/
-+  '';
-+
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://www.xerox.com/;
-+    description = "Print drivers for Xerox Phaser 6280 (DN/DT/N)";
-+    license = licenses.unfreeRedistributable;
-+    platforms = platforms.linux;
-+    downloadPage = "https://www.support.xerox.com/support/phaser-6280/downloads/enus.html?operatingSystem=linux&fileLanguage=en";
-+    maintainers = [ maintainers.twistedjoe ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0210a42d003c..5ea2c3697282 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25224,6 +25224,8 @@ in
- 
-   xcftools = callPackage ../tools/graphics/xcftools { };
- 
-+  xerox6280 = callPackage ../misc/cups/drivers/xerox6280 { };
-+
-   xhyve = callPackage ../applications/virtualization/xhyve {
-     inherit (darwin.apple_sdk.frameworks) Hypervisor vmnet;
-     inherit (darwin.apple_sdk.libs) xpc;
+Fixes #56921, see #65399.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73466
+base-commit: ab9968440863b910e0dc675fe16a18bd9ae245b9
