@@ -1,15 +1,15 @@
-From: "tilpner" <tilpner@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] weechatScripts.weechat-matrix: init at unstable-2019-11-10
-Date: Fri, 15 Nov 2019 15:16:46 +0000
-Message-ID: <73460.c554398639@nixpkgs.nixlore.dev>
-In-Reply-To: <73460@nixpkgs.nixlore.dev>
-References: <73460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kdeFrameworks: 5.62 -> 5.64; kdeApplications: 19.08.2 -> 19.08.3
+Date: Fri, 15 Nov 2019 15:31:22 +0000
+Message-ID: <73304.c554405252@nixpkgs.nixlore.dev>
+In-Reply-To: <73304@nixpkgs.nixlore.dev>
+References: <73304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73460#issuecomment-554398639
-X-GitHub-Login: tilpner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73304#issuecomment-554405252
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build weechatScripts.weechat-matrix
+ran nixosTests.plasma5 successfully
