@@ -1,15 +1,15 @@
-From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.geopy: 1.20 -> unstable-2019-11-10
-Date: Fri, 15 Nov 2019 07:46:23 +0000
-Message-ID: <73158.c554251265@nixpkgs.nixlore.dev>
-In-Reply-To: <73158@nixpkgs.nixlore.dev>
-References: <73158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add nginx perl modules
+Date: Fri, 15 Nov 2019 08:18:29 +0000
+Message-ID: <73198.c554259916@nixpkgs.nixlore.dev>
+In-Reply-To: <73198@nixpkgs.nixlore.dev>
+References: <73198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73158#issuecomment-554251265
-X-GitHub-Login: GuillaumeDesforges
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73198#issuecomment-554259916
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JohnAZoidberg thank you very much for your insightful reviews, hope I can be of help in the future
+I am not sure if there is a cheap example of a perl module to add as a NixOS test for Nginx or not. (Or maybe it is a part of your larger Perl strategy and I will see it in a week…)
