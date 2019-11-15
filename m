@@ -1,88 +1,102 @@
 From: "tilpner" <till@hoeppner.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.matrix-nio: init at 0.6
-Date: Fri, 15 Nov 2019 14:49:30 +0000
-Message-ID: <73460.patch.75062beaf246@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] weechatScripts.weechat-matrix: init at unstable-2019-11-10
+Date: Fri, 15 Nov 2019 14:49:31 +0000
+Message-ID: <73460.patch.8efa73b8cc21@nixpkgs.nixlore.dev>
 In-Reply-To: <73460@nixpkgs.nixlore.dev>
 References: <73460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73460/commits/75062beaf2466e019a6c428a2b72966bc88f6497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73460/commits/8efa73b8cc214a3cb3d93293cd625b8116a659f8
 X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/matrix-nio/default.nix     | 49 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/matrix-nio/default.nix
+ .../irc/weechat/scripts/default.nix           |  4 +-
+ .../scripts/weechat-matrix/default.nix        | 58 +++++++++++++++++++
+ 2 files changed, 61 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/applications/networking/irc/weechat/scripts/weechat-matrix/default.nix
 
-diff --git a/pkgs/development/python-modules/matrix-nio/default.nix b/pkgs/development/python-modules/matrix-nio/default.nix
-new file mode 100644
-index 000000000000..8658130d9f6a
---- /dev/null
-+++ b/pkgs/development/python-modules/matrix-nio/default.nix
-@@ -0,0 +1,49 @@
-+{ lib, buildPythonPackage, fetchFromGitHub, git,
-+  attrs, future, peewee, h11, h2, atomicwrites, pycryptodome, sphinx, Logbook, jsonschema,
-+  python-olm, unpaddedbase64, aiohttp }:
+diff --git a/pkgs/applications/networking/irc/weechat/scripts/default.nix b/pkgs/applications/networking/irc/weechat/scripts/default.nix
+index 81ee484f3b30..0880a32af92f 100644
+--- a/pkgs/applications/networking/irc/weechat/scripts/default.nix
++++ b/pkgs/applications/networking/irc/weechat/scripts/default.nix
+@@ -1,10 +1,12 @@
+-{ callPackage, luaPackages }:
++{ callPackage, luaPackages, python3Packages }:
+ 
+ {
+   weechat-matrix-bridge = callPackage ./weechat-matrix-bridge {
+     inherit (luaPackages) cjson luaffi;
+   };
+ 
++  weechat-matrix = python3Packages.callPackage ./weechat-matrix { };
 +
-+buildPythonPackage rec {
-+  pname = "nio";
-+  version = "0.6";
+   wee-slack = callPackage ./wee-slack { };
+ 
+   weechat-autosort = callPackage ./weechat-autosort { };
+diff --git a/pkgs/applications/networking/irc/weechat/scripts/weechat-matrix/default.nix b/pkgs/applications/networking/irc/weechat/scripts/weechat-matrix/default.nix
+new file mode 100644
+index 000000000000..ff6a7d947411
+--- /dev/null
++++ b/pkgs/applications/networking/irc/weechat/scripts/weechat-matrix/default.nix
+@@ -0,0 +1,58 @@
++{ buildPythonPackage, stdenv, python, fetchFromGitHub,
++  pyopenssl, webcolors, future, atomicwrites,
++  attrs, Logbook, pygments, cachetools, matrix-nio }:
++
++let
++  matrixUploadPython = python.withPackages (ps: with ps; [
++    magic
++  ]);
++in buildPythonPackage {
++  pname = "weechat-matrix";
++  version = "unstable-2019-11-10";
 +
 +  src = fetchFromGitHub {
 +    owner = "poljar";
-+    repo = "matrix-nio";
-+    rev = version;
-+    sha256 = "0pq5i6ks3pck2kq9m4p3pw9hbvkzs27xkyv68mjnfc6chp2g2mg9";
++    repo = "weechat-matrix";
++    rev = "69ad2a9c03d516c212d3d0700dbb2bfe654f6365";
++    sha256 = "1mfbkag5np2lgv6f31nyfnvavyh67jrrx6gxhzb8m99dd43lgs8c";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace 'python-olm>=3.1.0' ""
-+  '';
-+
-+  nativeBuildInputs = [
-+    git
-+  ];
-+
 +  propagatedBuildInputs = [
-+    attrs
++    pyopenssl
++    webcolors
 +    future
-+    peewee
-+    h11
-+    h2
 +    atomicwrites
-+    pycryptodome
-+    sphinx
++    attrs
 +    Logbook
-+    jsonschema
-+    python-olm
-+    unpaddedbase64
-+    aiohttp
++    pygments
++    cachetools
++    matrix-nio
 +  ];
 +
++  passthru.scripts = [ "matrix.py" ];
++
++  dontBuild = true;
 +  doCheck = false;
 +
-+  meta = with lib; {
-+    description = "A Python Matrix client library, designed according to sans I/O principles";
-+    homepage = "https://github.com/poljar/matrix-nio";
++  installPhase = ''
++    mkdir -p $out/share $out/bin
++    cp $src/main.py $out/share/matrix.py
++
++    cp $src/contrib/matrix_upload $out/bin/
++    substituteInPlace $out/bin/matrix_upload \
++      --replace '/usr/bin/env -S python3 -u' '${matrixUploadPython}/bin/python -u' 
++  
++    mkdir -p $out/${python.sitePackages}
++    cp -r $src/matrix $out/${python.sitePackages}/matrix
++  '';
++
++  dontPatchShebangs = true;
++
++  meta = with stdenv.lib; {
++    description = "A Python plugin for Weechat that lets Weechat communicate over the Matrix protocol";
++    homepage = "https://github.com/poljar/weechat-matrix";
 +    license = licenses.isc;
++    platforms = platforms.linux;
 +    maintainers = [ maintainers.tilpner ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index de346d3918fd..7f1980d40daa 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3849,6 +3849,8 @@ in {
- 
-   matrix-client = callPackage ../development/python-modules/matrix-client { };
- 
-+  matrix-nio = callPackage ../development/python-modules/matrix-nio { };
-+
-   mautrix-appservice = callPackage ../development/python-modules/mautrix-appservice { };
- 
-   maya = callPackage ../development/python-modules/maya { };
