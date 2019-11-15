@@ -1,27 +1,15 @@
-From: "urbas" <urbas@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: add support for armv7l targets
-Date: Fri, 15 Nov 2019 08:22:07 +0000
-Message-ID: <72480.rc346705375@nixpkgs.nixlore.dev>
-In-Reply-To: <72480.rc344416707@nixpkgs.nixlore.dev>
-References: <72480@nixpkgs.nixlore.dev> <72480.rc344416707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scaff: init at 0.1.1
+Date: Fri, 15 Nov 2019 08:35:21 +0000
+Message-ID: <72108.c554264943@nixpkgs.nixlore.dev>
+In-Reply-To: <72108@nixpkgs.nixlore.dev>
+References: <72108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72480#discussion_r346705375
-X-GitHub-Login: urbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72108#issuecomment-554264943
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/default.nix b/pkgs/development/compilers/rust/default.nix
-> @@ -5,13 +5,22 @@
-> [...]
->        inherit rustc cargo;
->      };
->  
-> +    toRustTarget = nixTarget: {
-> +        x86_64-pc-mingw32 = "x86_64-pc-windows-gnu";
-> +      }.${nixTarget} or (
-> +        let
-> +          armMatch = builtins.match "armv7[al]-(.*)" nixTarget;
-
-I now applied the fixes.
+@GrahamcOfBorg build scaff
