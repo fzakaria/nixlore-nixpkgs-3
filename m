@@ -1,126 +1,33 @@
-From: "AmineChikhaoui" <amine@chikhaoui.org>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mlpack: init at 3.2.1
-Date: Fri, 15 Nov 2019 19:57:41 +0000
-Message-ID: <73469.patch.101d0b827ad7@nixpkgs.nixlore.dev>
-In-Reply-To: <73469@nixpkgs.nixlore.dev>
-References: <73469@nixpkgs.nixlore.dev>
+Subject: runInLinuxVM does not work on non-Linux
+Date: Fri, 15 Nov 2019 20:11:18 +0000
+Message-ID: <73470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73469/commits/101d0b827ad7a0f23c50c6e57fda24d8995f92dc
-X-GitHub-Login: AmineChikhaoui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73470
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* ensmallen: init at 2.10.3
----
- .../libraries/ensmallen/default.nix           | 30 +++++++++++++++++++
- pkgs/development/libraries/mlpack/default.nix | 29 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               | 14 +++++++++
- 3 files changed, 73 insertions(+)
- create mode 100644 pkgs/development/libraries/ensmallen/default.nix
- create mode 100644 pkgs/development/libraries/mlpack/default.nix
+## Issue description
 
-diff --git a/pkgs/development/libraries/ensmallen/default.nix b/pkgs/development/libraries/ensmallen/default.nix
-new file mode 100644
-index 000000000000..e7bedec87e9c
---- /dev/null
-+++ b/pkgs/development/libraries/ensmallen/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, lib, armadillo, cmake, fetchFromGitHub, openmp ? null, enableOpenMP ? false }:
-+assert enableOpenMP -> openmp != null;
-+
-+stdenv.mkDerivation rec {
-+  pname = "ensmallen";
-+  version = "2.10.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "mlpack";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-pLpBPnFfkqd6M1wbmuxxTb+/XwE1PtcZyLgm7ozwDVk=";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  buildInputs = [ armadillo ] ++ (lib.optional enableOpenMP openmp);
-+
-+  cmakeFlags = [ "-DUSE_OPENMP=${if enableOpenMP then "ON" else "OFF"}" ];
-+
-+  enableParallelBuilding = true;
-+
-+  meta = with stdenv.lib; {
-+    description = "A header-only C++ library for mathematical optimization";
-+    homepage = "https://ensmallen.org/";
-+    license = licenses.bsd3;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ aminechikhaoui ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/mlpack/default.nix b/pkgs/development/libraries/mlpack/default.nix
-new file mode 100644
-index 000000000000..ae6692f36f79
---- /dev/null
-+++ b/pkgs/development/libraries/mlpack/default.nix
-@@ -0,0 +1,29 @@
-+{ stdenv, lib, armadillo, boost, cmake, fetchFromGitHub, ensmallen
-+, enableOpenMP ? false }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "mlpack";
-+  version = "3.2.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "mlpack";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-/UN/Pmt7m3s9pq4I3XTt0AbHEj3nbbdWeLLcs1TE+9w=";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ armadillo boost ensmallen ];
-+
-+  cmakeFlags = [ "-DUSE_OPENMP=${if enableOpenMP then "ON" else "OFF"}" ];
-+
-+  enableParallelBuilding = true;
-+
-+  meta = with stdenv.lib; {
-+    description = "A scalable C++ machine learning library";
-+    homepage = "https://www.mlpack.org/";
-+    license = licenses.bsd3;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ aminechikhaoui ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 79b78ab3ad8b..a7ebc825d997 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -857,6 +857,13 @@ in
- 
-   enpass = callPackage ../tools/security/enpass { };
- 
-+  ensmallen = callPackage ../development/libraries/ensmallen { };
-+
-+  ensmallenOpenMP = callPackage ../development/libraries/ensmallen {
-+    openmp = llvmPackages.openmp;
-+    enableOpenMP = true;
-+  };
-+
-   essentia-extractor = callPackage ../tools/audio/essentia-extractor { };
- 
-   esh = callPackage ../tools/text/esh { };
-@@ -1904,6 +1911,13 @@ in
- 
-   mlarchive2maildir = callPackage ../applications/networking/mailreaders/mlarchive2maildir { };
- 
-+  mlpack = callPackage ../development/libraries/mlpack {};
-+
-+  mlpackOpenMP = callPackage ../development/libraries/mlpack {
-+    ensmallen = ensmallenOpenMP;
-+    enableOpenMP = true;
-+  };
-+
-   monetdb = callPackage ../servers/sql/monetdb { };
- 
-   mousetweaks = callPackage ../applications/accessibility/mousetweaks {
+`runInLinuxVM` uses a single `pkgs` set do get both “native” packages (e.g. `pkgs.qemu`) and “host” packages (e.g. `pkgs.linux`). Therefore you can only run a VM only on the same OS (and architecture?), which sounds... weird... I mean, we are running a VM, aren’t?
+
+I kinda feel like this could be hooked to `crossSystem` somehow so that “native” packages are taken from “build” pkgs, and “host” packages are taken from “host” pkgs. I am not sure what consequences this will have, but I suppose that’s doable. Or we can, at least, pass two sets of pkgs.
+
+I am not sure if I am missing something, but this seems to be a relatively low hanging fruit.
+
+(Kinda somewhat tangentially related: #12039.)
+
+### Steps to reproduce
+
+On, e.g., macOS:
+```
+$ nix-build -E 'let pkgs = import <nixpkgs> {}; in pkgs.vmTools.runInLinuxVM pkgs.hello'
+error: assertion failed at /nix/store/<hash>-nixpkgs-<ver>/nixpkgs/pkgs/os-specific/linux/kernel/generic.nix:56:1
+```
+(the failing assert is `stdenv.isLinux`)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/73470
