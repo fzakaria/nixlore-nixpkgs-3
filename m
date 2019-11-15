@@ -1,35 +1,37 @@
-From: "yrashk" <yrashk@users.noreply.github.com>
+From: "Yurii Rashkovskii" <yrashk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] streamlit: 0.49.0 -> 0.50.2
-Date: Fri, 15 Nov 2019 07:36:21 +0000
-Message-ID: <73447@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] streamlit: 0.49.0 -> 0.50.2
+Date: Fri, 15 Nov 2019 07:36:22 +0000
+Message-ID: <73447.patch.a1a2d8d4c033@nixpkgs.nixlore.dev>
+In-Reply-To: <73447@nixpkgs.nixlore.dev>
+References: <73447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73447/commits/a1a2d8d4c03301e4e48eee3938687600fe34fcbd
 X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73447
-base-commit: 4a3a31be57a363f24de1e69410433c7e3edc8a76
+ .../science/machine-learning/streamlit/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/machine-learning/streamlit/default.nix b/pkgs/applications/science/machine-learning/streamlit/default.nix
+index f3d142739b8f..c7bdf0f12a40 100644
+--- a/pkgs/applications/science/machine-learning/streamlit/default.nix
++++ b/pkgs/applications/science/machine-learning/streamlit/default.nix
+@@ -6,12 +6,12 @@
+ 
+ buildPythonApplication rec {
+   pname = "streamlit";
+-  version = "0.49.0";
++  version = "0.50.2";
+   format = "wheel"; # the only distribution available
+ 
+   src = fetchPypi {
+     inherit pname version format;
+-    sha256 = "1g12z93yh85vcgf3g9banshllr5fhz8i4f9llymcnk6mafvcsiv7";
++    sha256 = "1wymv7qckafs0p2jdjlxjaf1xrhm3iyd185jkldanbb0na5n3ndz";
+   };
+ 
+   propagatedBuildInputs = [
