@@ -1,30 +1,16 @@
-From: "tekeri" <tekeri@users.noreply.github.com>
+From: "jul1u5" <jul1u5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add nginx perl modules
-Date: Fri, 15 Nov 2019 12:00:31 +0000
-Message-ID: <73198.c554333479@nixpkgs.nixlore.dev>
-In-Reply-To: <73198@nixpkgs.nixlore.dev>
-References: <73198@nixpkgs.nixlore.dev>
+Subject: Re: [Feature] Implement programs.fish.enableCompletion
+Date: Fri, 15 Nov 2019 12:15:42 +0000
+Message-ID: <73264.c554337617@nixpkgs.nixlore.dev>
+In-Reply-To: <73264@nixpkgs.nixlore.dev>
+References: <73264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73198#issuecomment-554333479
-X-GitHub-Login: tekeri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73264#issuecomment-554337617
+X-GitHub-Login: jul1u5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have some perl module suitable for NixOS test since perl_module support is just needed for my private module (single file)...
-
-FYI the following code can be used to run a perl module.
-```
-commonHttpConfig = ''
-      ...
-      perl_modules ${ nginx }/lib/perl5;
-      perl_modules ${ makePerlPath [ HTTPDate ] };
-      perl_modules ${ makePerlPath [ PHPSerialization ] };
-      perl_modules ${ makePerlPath [ URI ] };
-      perl_modules ${ ./perl_modules };
-      perl_require my_private_module.pm;
-      ...
-'';
-(...).locations."= /test".extraConfig = ''perl my_private_module::handler;'';
-```
+So, I guess I want to have better all-around completions for nix shell commands. `fish_update_completions` doesn't work that well, e.g., there's no auto-completion for subcommands and the documentation for the options is poorly extracted.
+I think it would be best to extend, improve and package [fish-nix-completions](https://github.com/haslersn/fish-nix-completions). Similarly to bash-nix-completions and zsh-nix-completions.
