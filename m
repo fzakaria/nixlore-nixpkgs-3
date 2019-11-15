@@ -1,22 +1,30 @@
-From: "JoeDupuis" <JoeDupuis@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xerox6280: init at 1.0-1
-Date: Fri, 15 Nov 2019 18:14:37 +0000
-Message-ID: <73465.rc346948419@nixpkgs.nixlore.dev>
-In-Reply-To: <73465.rc346936259@nixpkgs.nixlore.dev>
-References: <73465@nixpkgs.nixlore.dev> <73465.rc346936259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pplatex: init at unstable-2015-09-14
+Date: Fri, 15 Nov 2019 18:16:26 +0000
+Message-ID: <73461.rc346949101@nixpkgs.nixlore.dev>
+In-Reply-To: <73461.patch.a88693afaac4@nixpkgs.nixlore.dev>
+References: <73461@nixpkgs.nixlore.dev> <73461.patch.a88693afaac4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73465#discussion_r346948419
-X-GitHub-Login: JoeDupuis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73461#discussion_r346949101
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/cups/drivers/xerox6280/default.nix b/pkgs/misc/cups/drivers/xerox6280/default.nix
-> @@ -0,0 +1,34 @@
-> +{ stdenv, rpm, cpio} :
-> +stdenv.mkDerivation {
-> +  pname = "Xerox-Phaser-6280";
-> +  version = "1.0-1";
+> diff --git a/pkgs/tools/typesetting/tex/pplatex/default.nix b/pkgs/tools/typesetting/tex/pplatex/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  pkgconfig,
+> +  pcre,
+> +} :
+> +  stdenv.mkDerivation rec {
+> +    pname = "pplatex";
+> +    rev = "5cec891ad6aec0115081cdd114ae1cc4f1ed7c06";
+> +
+> +    version = "1.0-pre-${builtins.substring 0 6 rev}";
 
-Not sure what happened there. Thought I copy pasted it from upstream. Fixed
+If you decided to switch to the latest commit instead of the tag, then the convention for the version is described here https://nixos.org/nixpkgs/manual/#sec-package-naming
+```suggestion
+    version = "unstable-2015-09-14";
+```
