@@ -1,15 +1,19 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sailsd: 0.2.0 -> 0.3.0
-Date: Fri, 15 Nov 2019 08:39:41 +0000
-Message-ID: <72036.c554266239@nixpkgs.nixlore.dev>
-In-Reply-To: <72036@nixpkgs.nixlore.dev>
-References: <72036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/42] azure-cli: init at 2.0.76
+Date: Fri, 15 Nov 2019 09:20:38 +0000
+Message-ID: <71797.rc346727216@nixpkgs.nixlore.dev>
+In-Reply-To: <71797@nixpkgs.nixlore.dev>
+References: <71797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72036#issuecomment-554266239
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71797#discussion_r346727216
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-... I wonder why ofBorg does not do build the pkg. @grahamc any idea?
+> diff --git a/pkgs/development/python-modules/azure-mgmt-appconfiguration/azure-mgmt-apimanagement/default.nix b/pkgs/development/python-modules/azure-mgmt-appconfiguration/azure-mgmt-apimanagement/default.nix
+> @@ -0,0 +1,30 @@
+> +{ lib, buildPythonPackage, fetchPypi
+
+Duplicate file?
