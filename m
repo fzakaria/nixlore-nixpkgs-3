@@ -1,15 +1,35 @@
-From: "tex" <tex@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam: Add libva to chrootenv
-Date: Fri, 15 Nov 2019 21:12:45 +0000
-Message-ID: <73108.c554530312@nixpkgs.nixlore.dev>
-In-Reply-To: <73108@nixpkgs.nixlore.dev>
-References: <73108@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.gpyopt: init at unstable-2019-09-25
+Date: Fri, 15 Nov 2019 21:14:22 +0000
+Message-ID: <73473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73108#issuecomment-554530312
-X-GitHub-Login: tex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73473
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Worked for me, but now steam runs, but doesn't show anything in Store, Library, Community, ... tabs. There is only black area. Nothing. I can play games through icon in taskbar, but I cannot install any new games. On old Dell Latitude laptop, Intel integrated card.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [NA] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [NA] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [NA] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [NA] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73473
+base-commit: a27a14da2a592402ecb89abc040700b2cf90d3c7
