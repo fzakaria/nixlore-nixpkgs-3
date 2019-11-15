@@ -1,15 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] php74: init at 7.4.0
-Date: Fri, 15 Nov 2019 19:41:06 +0000
-Message-ID: <73151.c554500347@nixpkgs.nixlore.dev>
-In-Reply-To: <73151@nixpkgs.nixlore.dev>
-References: <73151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.llvm-hs: fix build on darwin
+Date: Fri, 15 Nov 2019 19:49:54 +0000
+Message-ID: <73434.merged.1573847394@nixpkgs.nixlore.dev>
+In-Reply-To: <73434@nixpkgs.nixlore.dev>
+References: <73434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73151#issuecomment-554500347
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73434
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-RC6 is out now
+Merged into haskell-updates as .
