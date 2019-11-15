@@ -1,13 +1,13 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "SRGOM" <SRGOM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] pplatex: init at unstable-2015-09-14
-Date: Fri, 15 Nov 2019 18:16:26 +0000
-Message-ID: <73461.rc346949101@nixpkgs.nixlore.dev>
-In-Reply-To: <73461.patch.a88693afaac4@nixpkgs.nixlore.dev>
-References: <73461@nixpkgs.nixlore.dev> <73461.patch.a88693afaac4@nixpkgs.nixlore.dev>
+Date: Fri, 15 Nov 2019 18:28:40 +0000
+Message-ID: <73461.rc346953969@nixpkgs.nixlore.dev>
+In-Reply-To: <73461.rc346949101@nixpkgs.nixlore.dev>
+References: <73461@nixpkgs.nixlore.dev> <73461.rc346949101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73461#discussion_r346949101
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73461#discussion_r346953969
+X-GitHub-Login: SRGOM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    version = "1.0-pre-${builtins.substring 0 6 rev}";
 
-If you decided to switch to the latest commit instead of the tag, then the convention for the version is described here https://nixos.org/nixpkgs/manual/#sec-package-naming
-```suggestion
-    version = "unstable-2015-09-14";
-```
+I decided because 23 commits  (some windows specific, but still) on HEAD vs 13 commits in rc2. Fixed
