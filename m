@@ -1,36 +1,35 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] postgresql: 9.5.19 -> 9.5.20, 9.6.15 -> 9.6.16, 10.10 -> 10.11, 11.5 -> 11.6, 12.0 -> 12.1
-Date: Fri, 15 Nov 2019 01:52:05 +0000
-Message-ID: <73436@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] postgresql_9_5: 9.5.19 -> 9.5.20
+Date: Fri, 15 Nov 2019 01:52:06 +0000
+Message-ID: <73436.patch.5a9ba33b70af@nixpkgs.nixlore.dev>
+In-Reply-To: <73436@nixpkgs.nixlore.dev>
+References: <73436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73436/commits/5a9ba33b70af6d9d70d4238f19699de5f8c5cc7a
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://www.postgresql.org/about/news/1994/
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+Release notes: https://www.postgresql.org/docs/9.5/release-9-5-20.html
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73436
-base-commit: 94d4fe854637b7e4b42c8342003f412f06f39cf6
+ pkgs/servers/sql/postgresql/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
+index 135844b5e68e..236a9c4f996f 100644
+--- a/pkgs/servers/sql/postgresql/default.nix
++++ b/pkgs/servers/sql/postgresql/default.nix
+@@ -180,9 +180,9 @@ let
+ in self: {
+ 
+   postgresql_9_5 = self.callPackage generic {
+-    version = "9.5.19";
++    version = "9.5.20";
+     psqlSchema = "9.5";
+-    sha256 = "1cqvbsyfs9048wbvdv0vhhaksjyjqv2vvh6ij4vqmjibc4kal34n";
++    sha256 = "03fygn3nn6l6ar66sldy5akdg1gynny3yxbrpvmmp5ygfnrm2mwj";
+     this = self.postgresql_9_5;
+     inherit self;
+   };
