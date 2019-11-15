@@ -1,27 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] tensorman: init at 0.1.0
-Date: Fri, 15 Nov 2019 11:25:51 +0000
-Message-ID: <73452.rc346779479@nixpkgs.nixlore.dev>
-In-Reply-To: <73452.patch.f751b3cddbc1@nixpkgs.nixlore.dev>
-References: <73452@nixpkgs.nixlore.dev> <73452.patch.f751b3cddbc1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron: libappindicator-gtk3 for tray icons
+Date: Fri, 15 Nov 2019 11:25:59 +0000
+Message-ID: <73058.c554324204@nixpkgs.nixlore.dev>
+In-Reply-To: <73058@nixpkgs.nixlore.dev>
+References: <73058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73452#discussion_r346779479
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73058#issuecomment-554324204
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/tensorman/default.nix b/pkgs/tools/misc/tensorman/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> + #   repo = "tensorman";
-> + #   rev = version;
-> + 
-> +cargoSha256 = "1gh5w6zzrvjk60bqaf355fagijy723rvmqjh4laksd96pmzdfwn9";
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Utility for easy management of Tensorflow containers";
-> +    homepage = https://github.com/pop-os/tensorman/;
-
-Please use quotas.
+@pacien , @worldofpeace Could I attract your attention to this PR which is complementary to #73054 (and needed to make it work ultimately) ?
