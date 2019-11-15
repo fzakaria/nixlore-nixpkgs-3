@@ -1,27 +1,31 @@
-From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freebayes: 2017-08-23 -> 1.3.1 (2019-06-03)
-Date: Fri, 15 Nov 2019 12:33:17 +0000
-Message-ID: <73340.rc346802317@nixpkgs.nixlore.dev>
-In-Reply-To: <73340.rc346445373@nixpkgs.nixlore.dev>
-References: <73340@nixpkgs.nixlore.dev> <73340.rc346445373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gdm: make desktopManager.default work
+Date: Fri, 15 Nov 2019 12:39:37 +0000
+Message-ID: <73378.rc346804437@nixpkgs.nixlore.dev>
+In-Reply-To: <73378.patch.d8b50bfe4700@nixpkgs.nixlore.dev>
+References: <73378@nixpkgs.nixlore.dev> <73378.patch.d8b50bfe4700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73340#discussion_r346802317
-X-GitHub-Login: kwohlfahrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73378#discussion_r346804437
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/freebayes/default.nix b/pkgs/applications/science/biology/freebayes/default.nix
-> @@ -2,14 +2,14 @@
+> diff --git a/nixos/modules/services/x11/display-managers/set-session.py b/nixos/modules/services/x11/display-managers/set-session.py
+> @@ -0,0 +1,84 @@
 > [...]
->  
->    src = fetchFromGitHub {
->      name = "freebayes-${version}-src";
->      owner  = "ekg";
->      repo   = "freebayes";
-> -    rev    = "8d2b3a060da473e1f4f89be04edfce5cba63f1d3";
-> -    sha256 = "0yyrgk2639lz1yvg4jf0ccahnkic31dy77q05pb3i28rjf37v45z";
-> +    rev    = "4cde5d32ff745018e0b8ec31e81a71e8bc9ecc6f";
+> +            session for session in session_files if is_session_wayland(session)
+> +        )
+> +    else:
+> +        session_files = OrderedSet(
+> +            session for session in session_files if is_session_xsession(session)
+> +        )
+> +
+> +    if len(session_files) < 1:
 
-I have no problem with this change, but how does automatic updating work?
+It's not like length can be negative:
+
+```suggestion
+    if len(session_files) == 0:
+```
