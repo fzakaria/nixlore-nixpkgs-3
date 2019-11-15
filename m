@@ -1,36 +1,38 @@
-From: "kim0" <kim0@users.noreply.github.com>
+From: "Ahmed Kamal" <email.ahmedkamal@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xmrig: 3.2.0 -> 5.0.0
-Date: Fri, 15 Nov 2019 01:25:20 +0000
-Message-ID: <73433@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xmrig: 3.2.0 -> 5.0.0
+Date: Fri, 15 Nov 2019 01:25:21 +0000
+Message-ID: <73433.patch.593771d2ea9e@nixpkgs.nixlore.dev>
+In-Reply-To: <73433@nixpkgs.nixlore.dev>
+References: <73433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73433/commits/593771d2ea9ef692b05ce935eb036aea7fbf5bac
 X-GitHub-Login: kim0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-xmrig: 3.2.0 -> 5.0.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @fpletz
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73433
-base-commit: d793d53b0d829090b8a38b14384dfcaae9ab1ae5
+ pkgs/applications/misc/xmrig/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/xmrig/default.nix b/pkgs/applications/misc/xmrig/default.nix
+index 8bd45e2f6138..265c4c173fc6 100644
+--- a/pkgs/applications/misc/xmrig/default.nix
++++ b/pkgs/applications/misc/xmrig/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "xmrig";
+-  version = "3.2.0";
++  version = "5.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "xmrig";
+     repo = "xmrig";
+     rev = "v${version}";
+-    sha256 = "1qb20v3wvd6scx0dnlcqvj947ng4h0lxlvl9kpz0a2a3l5425rjf";
++    sha256 = "17bgz1rpix1zgzzn4zz84jp7hl6b2k968h918y3av5asxn0mji49";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
