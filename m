@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: add introspection files to the libpulseaudio package
-Date: Fri, 15 Nov 2019 17:09:31 +0000
-Message-ID: <73463.c554445752@nixpkgs.nixlore.dev>
-In-Reply-To: <73463@nixpkgs.nixlore.dev>
-References: <73463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roundcube: 1.3.10 -> 1.4.0
+Date: Fri, 15 Nov 2019 17:09:43 +0000
+Message-ID: <73169.merged.1573837783@nixpkgs.nixlore.dev>
+In-Reply-To: <73169@nixpkgs.nixlore.dev>
+References: <73169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73463#issuecomment-554445752
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73169
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It ought to be sufficient to add `gobject-introspection` to PulseAudioʼs `nativeBuildInputs` and `--enable-introspection` to `configureFlags`.
+Merged into master as ab9968440863b910e0dc675fe16a18bd9ae245b9.
