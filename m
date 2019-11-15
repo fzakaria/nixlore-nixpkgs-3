@@ -1,15 +1,15 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] denemo: add WrapGAppsHook
-Date: Fri, 15 Nov 2019 00:55:11 +0000
-Message-ID: <72903.c554158405@nixpkgs.nixlore.dev>
+Date: Fri, 15 Nov 2019 06:51:34 +0000
+Message-ID: <72903.merged.1573800694@nixpkgs.nixlore.dev>
 In-Reply-To: <72903@nixpkgs.nixlore.dev>
 References: <72903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72903#issuecomment-554158405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72903
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Though, while at it, could you also clean up the package a bit. `gettext` and `pkgconfig` should move to `nativeBuildInputs` as well.
+Merged into master as 4a3a31be57a363f24de1e69410433c7e3edc8a76.
