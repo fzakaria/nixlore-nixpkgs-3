@@ -1,19 +1,17 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Install of pandoc-placetable fails
-Date: Fri, 15 Nov 2019 13:04:58 +0000
-Message-ID: <73392.c554351454@nixpkgs.nixlore.dev>
-In-Reply-To: <73392@nixpkgs.nixlore.dev>
-References: <73392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [19.09] lorri: init at unstable-2019-10-30 (backport)
+Date: Fri, 15 Nov 2019 13:30:19 +0000
+Message-ID: <73451.c554358889@nixpkgs.nixlore.dev>
+In-Reply-To: <73451@nixpkgs.nixlore.dev>
+References: <73451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73392#issuecomment-554351454
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73451#issuecomment-554358889
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> In the original pull request, pandoc was added to executableHaskellDepends
+@GrahamcOfBorg build lorri
 
-@unode Which PR are you talking about?
-
-In https://github.com/NixOS/cabal2nix/pull/426, it doesn't appear that `pandoc` is added to `executableHaskellDepends`.
+Removed the test
