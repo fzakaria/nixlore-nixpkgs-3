@@ -1,35 +1,32 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "jumper149" <jumper149@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] postgresql_12: 12.0 -> 12.1
-Date: Fri, 15 Nov 2019 01:52:10 +0000
-Message-ID: <73436.patch.f2c73ca22147@nixpkgs.nixlore.dev>
-In-Reply-To: <73436@nixpkgs.nixlore.dev>
-References: <73436@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] blugon: init at 1.11.4
+Date: Fri, 15 Nov 2019 02:11:04 +0000
+Message-ID: <73437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73436/commits/f2c73ca22147c2ba069ba8e9f073006986a8bc87
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73437
+X-GitHub-Login: jumper149
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://www.postgresql.org/docs/12/release-12-1.html
----
- pkgs/servers/sql/postgresql/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Was not in nixpkgs before.
 
-diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index d30bbc201f8a..440375db841d 100644
---- a/pkgs/servers/sql/postgresql/default.nix
-+++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -212,9 +212,9 @@ in self: {
-   };
- 
-   postgresql_12 = self.callPackage generic {
--    version = "12.0";
-+    version = "12.1";
-     psqlSchema = "12";
--    sha256 = "1ijm13gx1d9ai09n26nbdc77n9b8akh6pj21yy9vfn7p2mr3k8nd";
-+    sha256 = "1vc3hjcbgkdfczc1ipkk02rahabn7fabpb7qs203jxpnpamz76x0";
-     this = self.postgresql_12;
-     inherit self;
-   };
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73437
+base-commit: d793d53b0d829090b8a38b14384dfcaae9ab1ae5
