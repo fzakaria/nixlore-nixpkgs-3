@@ -1,28 +1,29 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dpdk: build with meson, odp-dpdk: -> 1.22.0.0
-Date: Fri, 15 Nov 2019 17:05:30 +0000
-Message-ID: <73186.rc346922850@nixpkgs.nixlore.dev>
-In-Reply-To: <73186.patch.fe9d6cb8a72f@nixpkgs.nixlore.dev>
-References: <73186@nixpkgs.nixlore.dev> <73186.patch.fe9d6cb8a72f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] weechatScripts.weechat-matrix: init at unstable-2019-11-10
+Date: Fri, 15 Nov 2019 17:05:49 +0000
+Message-ID: <73460.rc346922984@nixpkgs.nixlore.dev>
+In-Reply-To: <73460.patch.75062beaf246@nixpkgs.nixlore.dev>
+References: <73460@nixpkgs.nixlore.dev> <73460.patch.75062beaf246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73186#discussion_r346922850
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73460#discussion_r346922984
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/dpdk/default.nix b/pkgs/os-specific/linux/dpdk/default.nix
-> @@ -1,54 +1,55 @@
+> diff --git a/pkgs/development/python-modules/matrix-nio/default.nix b/pkgs/development/python-modules/matrix-nio/default.nix
+> @@ -0,0 +1,50 @@
 > [...]
-> -  RTE_KERNELDIR = if mod then "${kernel.dev}/lib/modules/${kver}/build" else "/var/empty";
-> -  RTE_TARGET = "x86_64-native-linuxapp-gcc";
-> -
-> -  # we need sse3 instructions to build
-> -  NIX_CFLAGS_COMPILE = [ "-msse3" ];
-> -  hardeningDisable = [ "pic" ];
-> +  nativeBuildInputs = [
-> +    #cmake
+> +    sha256 = "0pq5i6ks3pck2kq9m4p3pw9hbvkzs27xkyv68mjnfc6chp2g2mg9";
+> +  };
+> +
+> +  postPatch = ''
+> +    substituteInPlace setup.py \
+> +      --replace 'python-olm>=3.1.0' ""
+> +  '';
+> +
 
+extra newline
 ```suggestion
 ```
