@@ -1,22 +1,17 @@
-From: "sshisk" <sshisk@users.noreply.github.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nginx service: add nested locations support
-Date: Thu, 03 Oct 2019 10:19:12 +0000
-Message-ID: <40303.rc330965799@nixpkgs.nixlore.dev>
-In-Reply-To: <40303.rc326810375@nixpkgs.nixlore.dev>
-References: <40303@nixpkgs.nixlore.dev> <40303.rc326810375@nixpkgs.nixlore.dev>
+Subject: Re: package request: atlantis
+Date: Fri, 15 Nov 2019 19:18:34 +0000
+Message-ID: <40548.c554492585@nixpkgs.nixlore.dev>
+In-Reply-To: <40548@nixpkgs.nixlore.dev>
+References: <40548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40303#discussion_r330965799
-X-GitHub-Login: sshisk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40548#issuecomment-554492585
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/location-options.nix b/nixos/modules/services/web-servers/nginx/location-options.nix
-> @@ -7,6 +7,7 @@
->  
->  with lib;
->  
-> +let self =
+https://github.com/NixOS/nixpkgs/pull/73278 was merged
 
-You are right, I forgot to actually use `self`. Fixed that.
+This could be closed now.
