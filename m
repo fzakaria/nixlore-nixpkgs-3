@@ -1,38 +1,59 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "GTrunSec" <GTrunSec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.cherrypy: fix build
-Date: Fri, 15 Nov 2019 00:27:43 +0000
-Message-ID: <73432.patch.bc50af16a927@nixpkgs.nixlore.dev>
-In-Reply-To: <73432@nixpkgs.nixlore.dev>
-References: <73432@nixpkgs.nixlore.dev>
+Subject: Re: gcc7 libstdc++ on darwin fails to compile
+Date: Fri, 15 Nov 2019 00:52:31 +0000
+Message-ID: <73319.c554157727@nixpkgs.nixlore.dev>
+In-Reply-To: <73319@nixpkgs.nixlore.dev>
+References: <73319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73432/commits/bc50af16a927f08529b374264ac21929dd3ec5c3
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73319#issuecomment-554157727
+X-GitHub-Login: GTrunSec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-recent python releases have problems with test_null_bytes. see
-https://github.com/cherrypy/cherrypy/issues/1781
+> Several of us on irc are seeing this issue as well, across diverse packages.
+> 
+> ```
+> unpacking source archive /nix/store/s2fbsgci9j4rf1fjz9dvna9fmjj55p04-recode-3.7.6.tar.gz
+> source root is xorgproto-2019.1
+> setting SOURCE_DATE_EPOCH to timestamp 1561000386 of file xorgproto-2019.1/specs/xproto/Makefile.in
+> patching sources
+> configuring
+> meson flags: --buildtype=plain         --libdir=/nix/store/41yzass51vf1hg33q0s75sjlyzsm02p9-xorgproto-2019.1/lib --libexecdir=/nix/store/41yzass51vf1hg33q0s75sjlyzsm02p9-xorgproto-2019.1/libexec         --bindir=/nix/store/41yzass51vf1hg33q0s75sjlyzsm02p9-xorgproto-2019.1/bin --sbindir=/nix/store/41yzass51vf1hg33q0s75sjlyzsm02p9-xorgproto-2019.1/sbin         --includedir=/nix/store/41yzass51vf1hg33q0s75sjlyzsm02p9-xorgproto-2019.1/include         --mandir=/nix/store/41yzass51vf1hg33q0s75sjlyzsm02p9-xorgproto-2019.1/share/man --infodir=/nix/store/41yzass51vf1hg33q0s75sjlyzsm02p9-xorgproto-2019.1/share/info         --localedir=/nix/store/41yzass51vf1hg33q0s75sjlyzsm02p9-xorgproto-2019.1/share/locale         -Dauto_features=enabled         -Dwrap_mode=nodownload         --prefix=/nix/store/41yzass51vf1hg33q0s75sjlyzsm02p9-xorgproto-2019.1 -Dlegacy=true
+> source root is recode-3.7.6
+> setting SOURCE_DATE_EPOCH to timestamp 1568377737 of file recode-3.7.6/tests/Recode.c
+> patching sources
+> configuring
+> fixing libtool script ./build-aux/ltmain.sh
+> configure flags: --disable-static --disable-dependency-tracking --prefix=/nix/store/z3ra61zb6c9rfyh1r9hhraj1rf793qd9-recode-3.7.6
+> checking for a BSD-compatible install... /nix/store/gnw6yrqy249n62r4q8vy12ispviv3dav-coreutils-8.31/bin/install -c
+> checking whether build environment is sane... yes
+> checking for a thread-safe mkdir -p... /nix/store/gnw6yrqy249n62r4q8vy12ispviv3dav-coreutils-8.31/bin/mkdir -p
+> checking for gawk... gawk
+> checking whether make sets $(MAKE)... yes
+> checking whether make supports nested variables... yes
+> The Meson build system
+> Version: 0.51.2
+> Source dir: /build/xorgproto-2019.1
+> Build dir: /build/xorgproto-2019.1/build
+> Build type: native build
+> Project name: xorgproto
+> Project version: 2019.1
+> 
+> meson.build:21:0: ERROR: Unknown compiler(s): [['/nix/store/38rh09iclvs97fisbgy8fg6wxr33ijr1-gcc-wrapper-8.3.0/bin/cc']]
+> 
+> A full log can be found at /build/xorgproto-2019.1/build/meson-logs/meson-log.txt
+> checking build system type... x86_64-pc-linux-gnu
+> checking host system type... x86_64-pc-linux-gnu
+> checking for style of include used by make... GNU
+> checking for gcc... gcc
+> builder for '/nix/store/d6i093f12nlbyfnaclh4xwr9lnc395fk-xorgproto-2019.1.drv' failed with exit code 1
+> ```
+> 
+> https://gist.github.com/tbenst/30758ffed0d3c7b1a03515dd6b84e318
+> 
+> edit: I can confirm that [f5ddd10](https://github.com/NixOS/nixpkgs/commit/f5ddd103e70bdc5eef01ae7bc392b4851610d7da) does not have this issue
+> @hlolli maybe change the issue title to reflect that this Unknown compiler issue is broader than just libstdc++ & darwin?
 
-analogous to mainline's fix @ d57d67e1c48bf427524ac675540b3d5c7e43db42
----
- pkgs/development/python-modules/cherrypy/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/cherrypy/default.nix b/pkgs/development/python-modules/cherrypy/default.nix
-index 4a860c5510ca..1259aa67362c 100644
---- a/pkgs/development/python-modules/cherrypy/default.nix
-+++ b/pkgs/development/python-modules/cherrypy/default.nix
-@@ -43,8 +43,10 @@ in buildPythonPackage rec {
-     # 3 out of 5 SignalHandlingTests need network access
-     # test_2_File_Concurrency also fails upstream: https://github.com/cherrypy/cherrypy/issues/1306
-     # ...and skipping it makes 2 other tests fail
-+    # also skip test_null_bytes due to incompatibilities with lates pythons:
-+    # https://github.com/cherrypy/cherrypy/issues/1781
-     LANG=en_US.UTF-8 pytest -k "not SignalHandlingTests and not test_4_Autoreload \
--                            and not test_2_File_Concurrency and not test_3_Redirect and not test_4_File_deletion"
-+                            and not test_2_File_Concurrency and not test_3_Redirect and not test_4_File_deletion and not test_null_bytes"
-   '';
- 
-   meta = with lib; {
+It has been fixed by https://github.com/NixOS/nixpkgs/pull/73423
