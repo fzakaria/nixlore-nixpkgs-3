@@ -1,44 +1,38 @@
-From: "phdoerfler" <phdoerfler@users.noreply.github.com>
+From: "cw789" <cw789@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: p4merge.bin: error while loading shared libraries: libssl.so.1.0.0: cannot open shared object file: No such file or directory
-Date: Fri, 15 Nov 2019 12:55:20 +0000
-Message-ID: <73456@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] erlangR22: 22.0.4 -> 22.1.7
+Date: Fri, 15 Nov 2019 13:04:51 +0000
+Message-ID: <73457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73456
-X-GitHub-Login: phdoerfler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73457
+X-GitHub-Login: cw789
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-p4merge is unable to start due to missing library.
+Keeping things up-to-date.
+This will superseded PR https://github.com/NixOS/nixpkgs/pull/71285 & https://github.com/NixOS/nixpkgs/pull/69438 (which are open already too long in my opinion).
 
-### Steps to reproduce
+###### Things done
 
-```
-$ nix-env -i p4v
-$ p4merge
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-results in:
+###### Notify maintainers
 
-```
-/nix/store/ncg8s6hk1r0drb1lx55s1p40a4lz6bv5-p4v-2017.3.1601999/bin/p4merge.bin: error while loading shared libraries: libssl.so.1.0.0: cannot open shared object file: No such file or directory
-```
-
-## Technical details
-
-```
-$ nix run nixpkgs.nix-info -c nix-info -m
-- system: `"x86_64-linux"`
-- host os: `Linux 4.19.82, NixOS, 19.09.1125.d628521d0b7 (Loris)`
-- multi-user?: `yes`
-- sandbox: `yes`
-- version: `nix-env (Nix) 2.3`                                                                                                                                                                   - channels(philipp): `""`
-- channels(root): `"nixos-19.09.1125.d628521d0b7"`
-- nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
- ```
+cc @the-kenny  @sjmackenzie  @couchemar  @gleber
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/73456
+GitHub: https://github.com/NixOS/nixpkgs/pull/73457
+base-commit: d729fdcd6ecf5e9f56761fc5a2f3422ff0451a31
