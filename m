@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] signal-desktop: 1.27.4 -> 1.28.0
-Date: Fri, 15 Nov 2019 11:35:21 +0000
-Message-ID: <73426.c554326862@nixpkgs.nixlore.dev>
-In-Reply-To: <73426@nixpkgs.nixlore.dev>
-References: <73426@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nifticlib_and_niftyseg:_change_platform_from_li?= =?utf-8?q?nux_to_unix_sinc=E2=80=A6?=
+Date: Fri, 15 Nov 2019 11:37:57 +0000
+Message-ID: <73442.c554327547@nixpkgs.nixlore.dev>
+In-Reply-To: <73442@nixpkgs.nixlore.dev>
+References: <73442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73426#issuecomment-554326862
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73442#issuecomment-554327547
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported already in dd00d0f2ca6195bd5eee5e1b0b1c2a57fa860e5f.
+@GrahamcOfBorg build niftseg nifticlib
