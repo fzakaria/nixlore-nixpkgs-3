@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mtr: patch for "Error decoding localhost address"
-Date: Fri, 15 Nov 2019 22:37:23 +0000
-Message-ID: <73475.merged.1573857443@nixpkgs.nixlore.dev>
-In-Reply-To: <73475@nixpkgs.nixlore.dev>
-References: <73475@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnumeric:_1.12.45_=E2=86=92_1.12.46;_goffice:_0?= =?utf-8?q?.10.45_=E2=86=92_0.10.46?=
+Date: Fri, 15 Nov 2019 22:50:53 +0000
+Message-ID: <73070.merged.1573858253@nixpkgs.nixlore.dev>
+In-Reply-To: <73070@nixpkgs.nixlore.dev>
+References: <73070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73475
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73070
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c1a5a336ca104f9ec8419c9a0083901d281604a.
+Merged into master as c1966522d7d5fa54db068140d212cba18731dd98.
