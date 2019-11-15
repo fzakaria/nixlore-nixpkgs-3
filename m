@@ -1,15 +1,30 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: p4merge.bin: error while loading shared libraries: libssl.so.1.0.0: cannot open shared object file: No such file or directory
-Date: Fri, 15 Nov 2019 16:55:13 +0000
-Message-ID: <73456.c554440570@nixpkgs.nixlore.dev>
-In-Reply-To: <73456@nixpkgs.nixlore.dev>
-References: <73456@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.archinfo: init at 8.19.10.30
+Date: Fri, 15 Nov 2019 16:55:26 +0000
+Message-ID: <73464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73456#issuecomment-554440570
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73464
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @nathyong @nioncode
+###### Motivation for this change
+
+Making progress on #67413 : `archinfo` is one of the component of `angr`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73464
+base-commit: 01f0b323e79086f0f64542911715198a5a4ab8e7
