@@ -1,43 +1,36 @@
-From: "druimalban" <druimalban@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: git-annex: 5 out of 366 tests failed
-Date: Fri, 15 Nov 2019 01:34:36 +0000
-Message-ID: <73435@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] postgresql: 9.5.19 -> 9.5.20, 9.6.15 -> 9.6.16, 10.10 -> 10.11, 11.5 -> 11.6, 12.0 -> 12.1
+Date: Fri, 15 Nov 2019 01:52:05 +0000
+Message-ID: <73436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73435
-X-GitHub-Login: druimalban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73436
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-On Darwin, attempting to install the derivation results in it attempting to build it, and subsequent tests failing.
+###### Motivation for this change
+https://www.postgresql.org/about/news/1994/
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. nix-env -iA nixpkgs.gitAndTools.git-annex
+###### Things done
 
-**Expected behavior**
-I would expect it to fetch the package from cache, and otherwise the build and pass the tests, and install.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Additional context**
-This may well be specific to Darwin. I am unable to test otherwise.
+###### Notify maintainers
 
-I have attached the log of the build. It became rather long, so it's attached as a single file:
-[log.txt](https://github.com/NixOS/nixpkgs/files/3849414/log.txt)
-
-**Metadata**
-Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
-
-Unfortunately this didn't seem to work, presumably specific to Darwin. I'm using the channel nixpkgs-19.09-darwin, but it was also, up until a few weeks ago, a problem on nixpkgs-unstable.
-
-I'm using macOS Catalina (10.15). It seemed to be a problem on Mojave too but I can't confirm that for sure. I hope this is useful. If there is additional information required I am very happy to provide it.
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: nixpkgs.gitAndTools.git-annex
-```
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/73435
+GitHub: https://github.com/NixOS/nixpkgs/pull/73436
+base-commit: 94d4fe854637b7e4b42c8342003f412f06f39cf6
