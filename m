@@ -1,30 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "clefru" <clefru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.archinfo: init at 8.19.10.30
-Date: Fri, 15 Nov 2019 17:27:06 +0000
-Message-ID: <73464.rc346931046@nixpkgs.nixlore.dev>
-In-Reply-To: <73464.patch.a93a842e6fd6@nixpkgs.nixlore.dev>
-References: <73464@nixpkgs.nixlore.dev> <73464.patch.a93a842e6fd6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] weechatScripts.weechat-matrix: init at unstable-2019-11-10
+Date: Fri, 15 Nov 2019 17:30:28 +0000
+Message-ID: <73460.c554453543@nixpkgs.nixlore.dev>
+In-Reply-To: <73460@nixpkgs.nixlore.dev>
+References: <73460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73464#discussion_r346931046
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73460#issuecomment-554453543
+X-GitHub-Login: clefru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/archinfo/default.nix b/pkgs/development/python-modules/archinfo/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +, fetchFromGitHub
-> +, nose
-> +, pkgs
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "archinfo";
-> +  version = "8.19.10.30";
-
-```suggestion
-  version = "8.19.10.30";
-  disabled = !isPy3k;
-```
+@tilpner Works for me! Thank you so much for putting this together :)
