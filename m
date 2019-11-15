@@ -1,37 +1,51 @@
-From: "thefenriswolf" <thefenriswolf@users.noreply.github.com>
+From: "thefenriswolf" <stefan.rohrbacher97@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] tensorman: init at 0.1.0
-Date: Fri, 15 Nov 2019 11:20:59 +0000
-Message-ID: <73452@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] add tensorman
+Date: Fri, 15 Nov 2019 11:21:00 +0000
+Message-ID: <73452.patch.85c52d55ea33@nixpkgs.nixlore.dev>
+In-Reply-To: <73452@nixpkgs.nixlore.dev>
+References: <73452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73452/commits/85c52d55ea33c62273d4c96bf40516c27f58e952
 X-GitHub-Login: thefenriswolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Easy management of Tensorflow containers with Docker as the backend.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73452
-base-commit: 50d06185cafa6232dd3a317bbf87f2f7d1b2b453
+ pkgs/tools/misc/tensorman/default.nix | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+ create mode 100644 pkgs/tools/misc/tensorman/default.nix
+
+diff --git a/pkgs/tools/misc/tensorman/default.nix b/pkgs/tools/misc/tensorman/default.nix
+new file mode 100644
+index 000000000000..c6c47618ec6f
+--- /dev/null
++++ b/pkgs/tools/misc/tensorman/default.nix
+@@ -0,0 +1,26 @@
++#{ pkgconfig, stdenv, rustPlatform, rustc, cargo, docker, openssl, fetchzip }:
++
++rustPlatform.buildRustPackage rec {
++  name = "tensorman-${version}";
++  version = "0.1.0";
++
++ src = fetchzip{
++    url = "https://github.com/pop-os/tensorman/archive/master_eoan.zip";
++    sha256 = "10srpa3m6bdx0hx9w0p4n699j3c6hw8xx7l2p6r0g2d2d8nakwyf";
++  };
++
++ #  src = fetchFromGitHub { # revert this to fetch from Github when upstream has github releases
++ #   owner = "pop-os";
++ #   repo = "tensorman";
++ #   rev = version;
++ 
++cargoSha256 = "1gh5w6zzrvjk60bqaf355fagijy723rvmqjh4laksd96pmzdfwn9";
++
++  meta = with stdenv.lib; {
++    description = "Utility for easy management of Tensorflow containers";
++    homepage = https://github.com/pop-os/tensorman/;
++    license = stdenv.lib.licenses.gpl3;
++    platforms =  [ "x86_64-linux" ];
++    maintainers = [  ];
++  };
++}
