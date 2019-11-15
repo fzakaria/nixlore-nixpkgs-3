@@ -1,17 +1,15 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: add support for armv7l targets
-Date: Fri, 15 Nov 2019 20:38:01 +0000
-Message-ID: <72480.c554519265@nixpkgs.nixlore.dev>
-In-Reply-To: <72480@nixpkgs.nixlore.dev>
-References: <72480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avldrums: 0.3.5 -> 0.4.0
+Date: Fri, 15 Nov 2019 20:43:43 +0000
+Message-ID: <72127.c554521165@nixpkgs.nixlore.dev>
+In-Reply-To: <72127@nixpkgs.nixlore.dev>
+References: <72127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72480#issuecomment-554519265
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72127#issuecomment-554521165
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for not responding, but I can submit my own version of the PR if you want. I see that you integrated most of it already, but I noticed a couple of things still missing (in `.cargo/config` and bootstrapping hashes).
-
-Also, we put our mapping functions inside different attrsets (`rust` for me vs. `rustPlatform` for you). This doesn't much functional difference, but it might be good to get the opinion of a Rust maintainer about where it belongs.
+@marsam I'm gonna take you up on [your offer](https://github.com/NixOS/nixpkgs/pull/72267#issuecomment-548181566): ping!  ;)
