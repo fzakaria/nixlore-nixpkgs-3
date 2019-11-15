@@ -1,40 +1,43 @@
-From: "rwanyoike" <rwanyoike@users.noreply.github.com>
+From: "Raymond" <raymond.wanyoike@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mtr: patch for "Error decoding localhost address"
-Date: Fri, 15 Nov 2019 22:19:10 +0000
-Message-ID: <73475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mtr: patch for "Error decoding localhost address"
+Date: Fri, 15 Nov 2019 22:19:11 +0000
+Message-ID: <73475.patch.d0e1277dfda4@nixpkgs.nixlore.dev>
+In-Reply-To: <73475@nixpkgs.nixlore.dev>
+References: <73475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73475/commits/d0e1277dfda427990c00f3db1ada4cc5767b5754
 X-GitHub-Login: rwanyoike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix mtr `Error decoding localhost address` on macOS. Expected to be included in next release (0.94).
-
-PR upstream: https://github.com/traviscross/mtr/pull/315
-Issue: https://github.com/traviscross/mtr/issues/313
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73475
-base-commit: a27a14da2a592402ecb89abc040700b2cf90d3c7
+ pkgs/tools/networking/mtr/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/networking/mtr/default.nix b/pkgs/tools/networking/mtr/default.nix
+index 217f3b7d7cc8..18850fab3300 100644
+--- a/pkgs/tools/networking/mtr/default.nix
++++ b/pkgs/tools/networking/mtr/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchFromGitHub, autoreconfHook, pkgconfig
++{ stdenv, lib, fetchFromGitHub, fetchpatch, autoreconfHook, pkgconfig
+ , libcap, ncurses
+ , withGtk ? false, gtk2 ? null }:
+ 
+@@ -14,6 +14,14 @@ stdenv.mkDerivation rec {
+     rev    = "v${version}";
+     sha256 = "0n0zr9k61w7a9psnzgp7xnc7ll1ic2xzcvqsbbbyndg3v9rff6bw";
+   };
++  
++  patches = [
++    # https://github.com/traviscross/mtr/pull/315
++    (fetchpatch {
++      url = https://github.com/traviscross/mtr/pull/315.patch?full_index=1;
++      sha256 = "18qcsj9058snc2qhq6v6gdbqhz021gi5fgw9h7vfczv45gf0qasa";
++    })
++  ];
+ 
+   # we need this before autoreconfHook does its thing
+   postPatch = ''
