@@ -1,91 +1,19 @@
-From: "Lana Black" <lanablack@amok.cc>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-container: allow custom nixpkgs path.
-Date: Fri, 15 Nov 2019 13:35:39 +0000
-Message-ID: <73458.patch.2eb2da52fed9@nixpkgs.nixlore.dev>
-In-Reply-To: <73458@nixpkgs.nixlore.dev>
-References: <73458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [19.09] lorri: init at unstable-2019-10-30 (backport)
+Date: Fri, 15 Nov 2019 13:47:31 +0000
+Message-ID: <73451.c554364497@nixpkgs.nixlore.dev>
+In-Reply-To: <73451@nixpkgs.nixlore.dev>
+References: <73451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73458/commits/2eb2da52fed99151579fdb371987912a571a7537
-X-GitHub-Login: greydot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73451#issuecomment-554364497
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit adds --nixpkgs-path option to create and update operations, allowing
-the use of custom nixpkgs repos.
----
- .../nixos-container/nixos-container.pl        | 27 ++++++++++++-------
- 1 file changed, 17 insertions(+), 10 deletions(-)
+I disagree with dropping the test.
 
-diff --git a/pkgs/tools/virtualization/nixos-container/nixos-container.pl b/pkgs/tools/virtualization/nixos-container/nixos-container.pl
-index 2a9625501b65..ed71e158d544 100755
---- a/pkgs/tools/virtualization/nixos-container/nixos-container.pl
-+++ b/pkgs/tools/virtualization/nixos-container/nixos-container.pl
-@@ -22,13 +22,13 @@ $ENV{"NIXOS_CONFIG"} = "";
- sub showHelp {
-     print <<EOF;
- Usage: nixos-container list
--       nixos-container create <container-name> [--nixos-path <path>] [--system-path <path>] [--config-file <path>] [--config <string>] [--ensure-unique-name] [--auto-start] [--bridge <iface>] [--port <port>] [--host-address <string>] [--local-address <string>]
-+       nixos-container create <container-name> [--nixos-path <path>] [--nixpkgs-path <path>] [--system-path <path>] [--config-file <path>] [--config <string>] [--ensure-unique-name] [--auto-start] [--bridge <iface>] [--port <port>] [--host-address <string>] [--local-address <string>]
-        nixos-container destroy <container-name>
-        nixos-container start <container-name>
-        nixos-container stop <container-name>
-        nixos-container terminate <container-name>
-        nixos-container status <container-name>
--       nixos-container update <container-name> [--config <string>] [--config-file <path>]
-+       nixos-container update <container-name> [--nixpkgs-path <path>] [--config <string>] [--config-file <path>]
-        nixos-container login <container-name>
-        nixos-container root-login <container-name>
-        nixos-container run <container-name> -- args...
-@@ -47,6 +47,7 @@ my $port;
- my $extraConfig;
- my $signal;
- my $configFile;
-+my $nixpkgsPath;
- my $hostAddress;
- my $localAddress;
- 
-@@ -61,6 +62,7 @@ GetOptions(
-     "nixos-path=s" => \$nixosPath,
-     "config=s" => \$extraConfig,
-     "config-file=s" => \$configFile,
-+    "nixpkgs-path=s" => \$nixpkgsPath,
-     "host-address=s" => \$hostAddress,
-     "local-address=s" => \$localAddress,
-     ) or exit 1;
-@@ -201,10 +203,12 @@ if ($action eq "create") {
-         my $nixosConfigFile = "$root/etc/nixos/configuration.nix";
-         writeNixOSConfig $nixosConfigFile;
- 
--        system("nix-env", "-p", "$profileDir/system",
--               "-I", "nixos-config=$nixosConfigFile", "-f", "$nixenvF",
--               "--set", "-A", "system") == 0
--            or die "$0: failed to build initial container configuration\n";
-+        my @args = (("nix-env", "-p", "$profileDir/system",
-+                     "-I", "nixos-config=$nixosConfigFile"),
-+                    defined $nixpkgsPath ? ("-I", "nixpkgs=$nixpkgsPath") : (),
-+                    ("-f", "$nixenvF", "--set", "-A", "system")
-+                   );
-+        system(@args) == 0 or die "$0: failed to build initial container configuration\n";
-     }
- 
-     print "$containerName\n" if $ensureUniqueName;
-@@ -335,10 +339,13 @@ elsif ($action eq "update") {
-         writeNixOSConfig $nixosConfigFile;
-     }
- 
--    system("nix-env", "-p", "$profileDir/system",
--           "-I", "nixos-config=$nixosConfigFile", "-f", "<nixpkgs/nixos>",
--           "--set", "-A", "system") == 0
--        or die "$0: failed to build container configuration\n";
-+    my @args = (("nix-env", "-p", "$profileDir/system",
-+                 "-I", "nixos-config=$nixosConfigFile"),
-+                defined $nixpkgsPath ? ("-I", "nixpkgs=$nixpkgsPath") : (),
-+                ("-f", "<nixpkgs/nixos>", "--set", "-A", "system")
-+               );
-+
-+    system(@args) == 0 or die "$0: failed to build container configuration\n";
- 
-     if (isContainerRunning) {
-         print STDERR "reloading container...\n";
+It's trivial to port, and if we want to advertise lorris usability on the current stable release, we should ensure it works there - even if this means a little bit more backporting work.
+
+The cherry-picks missed the `-x` aswell, so I `cherry-pick -x`-ed again and while doing so, ported the test to perl aswell. PTAL.
