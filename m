@@ -1,15 +1,15 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnash: fix compilation with libgif 5.2
-Date: Fri, 15 Nov 2019 11:53:19 +0000
-Message-ID: <73040.c554331495@nixpkgs.nixlore.dev>
-In-Reply-To: <73040@nixpkgs.nixlore.dev>
-References: <73040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] manim: init at 0.1.10
+Date: Fri, 15 Nov 2019 13:56:58 +0000
+Message-ID: <72886.c554367611@nixpkgs.nixlore.dev>
+In-Reply-To: <72886@nixpkgs.nixlore.dev>
+References: <72886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73040#issuecomment-554331495
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72886#issuecomment-554367611
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@timokau I did that
+Any thoughts @ajs124 @matthew-piziak ?
