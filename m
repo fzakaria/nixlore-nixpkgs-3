@@ -1,27 +1,23 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernix: v0.2.0
-Date: Fri, 15 Nov 2019 07:29:41 +0000
-Message-ID: <73385.rc346690831@nixpkgs.nixlore.dev>
-In-Reply-To: <73385.rc346463485@nixpkgs.nixlore.dev>
-References: <73385@nixpkgs.nixlore.dev> <73385.rc346463485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.lwt_ppx: fix dependency propagation
+Date: Fri, 15 Nov 2019 07:31:48 +0000
+Message-ID: <73401.c554247722@nixpkgs.nixlore.dev>
+In-Reply-To: <73401@nixpkgs.nixlore.dev>
+References: <73401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73385#discussion_r346690831
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73401#issuecomment-554247722
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/kubernix/default.nix b/pkgs/applications/networking/cluster/kubernix/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    owner = "saschagrunert";
-> +    repo = pname;
-> +    rev = version;
-> +    sha256 = "04dzfdzjwcwwaw9min322g30q0saxpq5kqzld4f22fmk820ki6gp";
-> +  };
-> +
-> +  cargoSha256 = "0n5k0ganbl6rwqskwdgvvxplwwzj5h90k9brkla4nq5w2rlqnrjl";
-> +  doCheck = false;
+I found that PPX dependencies are tricky.
 
-I would need additional requirements to run the tests. Am I able to specify those somewhere?
+Consider for instance the `eliom` package: it propagates `lwt_ppx` but does not propagate `ppx_tools_versioned`. The `ocsigen-toolkit` package, that has `eliom` as input, needs the `lwt_ppx` library but does not use the `ppx_tools_versioned` library.
+
+The `ocsigen-toolkit` examples shows that it is not *necessary* that `lwt_ppx` propagate `ppx_tools_versioned` (since you may use the first without the last).
+
+However, it may be convenient and less surprising for the end user to do the propagation.
+
+I have no strong opinion on this particular case.
