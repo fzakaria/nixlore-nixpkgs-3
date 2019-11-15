@@ -1,15 +1,17 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron: libappindicator-gtk3 for tray icons
-Date: Fri, 15 Nov 2019 11:25:59 +0000
-Message-ID: <73058.c554324204@nixpkgs.nixlore.dev>
-In-Reply-To: <73058@nixpkgs.nixlore.dev>
-References: <73058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [19.09] lorri: init at unstable-2019-10-30 (backport)
+Date: Fri, 15 Nov 2019 11:26:06 +0000
+Message-ID: <73451.c554324241@nixpkgs.nixlore.dev>
+In-Reply-To: <73451@nixpkgs.nixlore.dev>
+References: <73451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73058#issuecomment-554324204
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73451#issuecomment-554324241
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pacien , @worldofpeace Could I attract your attention to this PR which is complementary to #73054 (and needed to make it work ultimately) ?
+> However, porting that to the perl code should be straightforward - can you port testScript to perl?
+
+Let’s just remove the test in the backport, so that we don’t have to backport them any time we improve them on master.
