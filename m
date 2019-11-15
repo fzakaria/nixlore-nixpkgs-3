@@ -1,22 +1,27 @@
 From: "complyue" <complyue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [haskell] locally built ghc still suffers from "libz.so" problem while prebuilt ghc overcame it already?
-Date: Fri, 15 Nov 2019 04:57:43 +0000
-Message-ID: <73443@nixpkgs.nixlore.dev>
+Subject: Re: [haskell] locally built ghc still suffers from "libz.so" problem while prebuilt ghc overcame it already?
+Date: Fri, 15 Nov 2019 05:10:28 +0000
+Message-ID: <73443.c554214975@nixpkgs.nixlore.dev>
+In-Reply-To: <73443@nixpkgs.nixlore.dev>
+References: <73443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73443#issuecomment-554214975
 X-GitHub-Login: complyue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is a question other than bug report, I have to create an issue to ask this as I've searched hard but found no one to reveal how the problem had been resolved, and I need help to distribute an experimental ghc branch as a runtime dep for my haskell package. I found nixpkgs works perfectly to auto fetch&build&install my ghc branch's sdist tarball, except this problem, which still persists in latest nixpkgs manual, as:
+I have difficulty in understanding this statement:
 
-> 15.9.4.7. Builds using Stack complain about missing system libraries
+> Consequently, Cabal won’t record any search paths for libz.so in the package description, which means that the package works fine inside of nix-shell, but once you leave the shell the shared object can no longer be found. 
 
-though I verified the prebuilt ghc 8.6.5 does NOT suffer this anymore, while the one I built locally from exactly the same source does.
+does `Cabal` above mean cabal the library bundled as one of core libs in ghc?
 
-any tip is appreciated, thanks in advance!
+I run both `cabal v2-build` and `stack build` inside a nix-shell, with their nix integration disabled, both succeeded with the pre-built ghc865, but failed at missing lib about "-lz" with a ghc865 I built locally with nix using an overlay like this:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/73443
+https://github.com/complyue/hadui/blob/nix/nixpkgs-overlays/ghc865ife-overlay.nix
+
+I've tested official sdist by replacing url&sha256 there, same result.
+
+It can be reproduced with `cabal get websockets` FYI.
