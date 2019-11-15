@@ -1,30 +1,40 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] ! s/darwin/unix/
-Date: Fri, 15 Nov 2019 15:46:04 +0000
-Message-ID: <73461.patch.a88693afaac4@nixpkgs.nixlore.dev>
-In-Reply-To: <73461@nixpkgs.nixlore.dev>
-References: <73461@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/lorri: add to environment.systemPackages
+Date: Fri, 15 Nov 2019 15:48:42 +0000
+Message-ID: <73462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73461/commits/a88693afaac4ca0eb70267bec665bb82ff5f61d1
-X-GitHub-Login: SRGOM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73462
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/tex/pplatex/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+most likely, people enabling the lorri module also want to use it,
+without explicitly having to add it to `users.users.<username>.packages`.
 
-diff --git a/pkgs/tools/typesetting/tex/pplatex/default.nix b/pkgs/tools/typesetting/tex/pplatex/default.nix
-index f7165993798d..01777f3dd428 100644
---- a/pkgs/tools/typesetting/tex/pplatex/default.nix
-+++ b/pkgs/tools/typesetting/tex/pplatex/default.nix
-@@ -27,6 +27,6 @@ stdenv.mkDerivation {
-     homepage = "https://github.com/stefanhepp/pplatex";
-     license = licenses.gpl3Plus;
-     maintainers = [ maintainers.srgom ];
--    platforms = platforms.darwin;
-+    platforms = platforms.unix;
-   };
- }
+cc @curiousleo @Profpatsch
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73462
+base-commit: 4583e293fd5f4df1246b658d802a1b519bc05cd8
