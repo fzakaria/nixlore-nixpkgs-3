@@ -1,27 +1,24 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dpdk: build with meson, odp-dpdk: -> 1.22.0.0
-Date: Fri, 15 Nov 2019 17:11:51 +0000
-Message-ID: <73186.rc346925249@nixpkgs.nixlore.dev>
-In-Reply-To: <73186.rc346922850@nixpkgs.nixlore.dev>
-References: <73186@nixpkgs.nixlore.dev> <73186.rc346922850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.archinfo: init at 8.19.10.30
+Date: Fri, 15 Nov 2019 17:26:05 +0000
+Message-ID: <73464.rc346930686@nixpkgs.nixlore.dev>
+In-Reply-To: <73464.patch.a93a842e6fd6@nixpkgs.nixlore.dev>
+References: <73464@nixpkgs.nixlore.dev> <73464.patch.a93a842e6fd6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73186#discussion_r346925249
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73464#discussion_r346930686
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/dpdk/default.nix b/pkgs/os-specific/linux/dpdk/default.nix
-> @@ -1,54 +1,55 @@
-> [...]
-> -  RTE_KERNELDIR = if mod then "${kernel.dev}/lib/modules/${kver}/build" else "/var/empty";
-> -  RTE_TARGET = "x86_64-native-linuxapp-gcc";
-> -
-> -  # we need sse3 instructions to build
-> -  NIX_CFLAGS_COMPILE = [ "-msse3" ];
-> -  hardeningDisable = [ "pic" ];
-> +  nativeBuildInputs = [
-> +    #cmake
+> diff --git a/pkgs/development/python-modules/archinfo/default.nix b/pkgs/development/python-modules/archinfo/default.nix
+> @@ -0,0 +1,29 @@
+> +{ buildPythonPackage
+> +, fetchFromGitHub
+> +, nose
+> +, pkgs
 
-fixed.
+```suggestion
+, lib
+```
