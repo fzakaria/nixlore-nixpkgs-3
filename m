@@ -1,56 +1,68 @@
 From: "tilpner" <till@hoeppner.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] olm: 3.0.0 -> 3.1.4
-Date: Fri, 15 Nov 2019 14:49:28 +0000
-Message-ID: <73460.patch.2189f7af8d9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.python-olm: init at (automatic) 3.1.4
+Date: Fri, 15 Nov 2019 14:49:29 +0000
+Message-ID: <73460.patch.a67c2001ba80@nixpkgs.nixlore.dev>
 In-Reply-To: <73460@nixpkgs.nixlore.dev>
 References: <73460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73460/commits/2189f7af8d9aaae7d01046060ec944590594098e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73460/commits/a67c2001ba8007f1bf0690905aa91095edd2d5d2
 X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/olm/default.nix | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ .../python-modules/python-olm/default.nix     | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-olm/default.nix
 
-diff --git a/pkgs/development/libraries/olm/default.nix b/pkgs/development/libraries/olm/default.nix
-index dd3f83a0130d..224c01e2c50a 100644
---- a/pkgs/development/libraries/olm/default.nix
-+++ b/pkgs/development/libraries/olm/default.nix
-@@ -2,18 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "olm";
--  version = "3.0.0";
--
--  meta = {
--    description = "Implements double cryptographic ratchet and Megolm ratchet";
--    license = stdenv.lib.licenses.asl20;
--    homepage = https://matrix.org/git/olm/about;
--    platforms = with stdenv.lib.platforms; darwin ++ linux;
--  };
-+  version = "3.1.4";
- 
-   src = fetchurl {
--    url = "https://matrix.org/git/olm/snapshot/${pname}-${version}.tar.gz";
--    sha256 = "1iivxjk458v9lhqgzp0c4k5azligsh9k3rk6irf9ssj29wzgjm2c";
-+    url = "https://matrix.org/git/olm/-/archive/${version}/${pname}-${version}.tar.gz";
-+    sha256 = "0f7azjxc77n4ib9nj3cwyk3vhk8r2dsyf7id6nvqyxqxwxn95a8w";
+diff --git a/pkgs/development/python-modules/python-olm/default.nix b/pkgs/development/python-modules/python-olm/default.nix
+new file mode 100644
+index 000000000000..4fc0ad66f95b
+--- /dev/null
++++ b/pkgs/development/python-modules/python-olm/default.nix
+@@ -0,0 +1,29 @@
++{ lib, buildPythonPackage, olm,
++  cffi, future, typing }:
++
++buildPythonPackage {
++  pname = "python-olm";
++  inherit (olm) src version;
++
++  sourceRoot = "${olm.name}/python";
++  buildInputs = [ olm ];
++
++  preBuild = ''
++    make include/olm/olm.h
++  '';
++
++  propagatedBuildInputs = [
++    cffi
++    future
++    typing
++  ];
++
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Python bindings for Olm";
++    homepage = "https://gitlab.matrix.org/matrix-org/olm/tree/master/python";
++    license = olm.meta.license;
++    maintainers = [ maintainers.tilpner ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f61ca230c075..de346d3918fd 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1149,6 +1149,8 @@ in {
+     igraph = pkgs.igraph;
    };
  
-   doCheck = true;
-@@ -25,4 +18,11 @@ stdenv.mkDerivation rec {
-   makeFlags = if stdenv.cc.isClang then [ "CC=cc" ] else null;
- 
-   installFlags = "PREFIX=$(out)";
++  python-olm = callPackage ../development/python-modules/python-olm { };
 +
-+  meta = {
-+    description = "Implements double cryptographic ratchet and Megolm ratchet";
-+    license = stdenv.lib.licenses.asl20;
-+    homepage = https://matrix.org/git/olm/about;
-+    platforms = with stdenv.lib.platforms; darwin ++ linux;
-+  };
- }
+   python3-openid = callPackage ../development/python-modules/python3-openid { };
+ 
+   python-packer = callPackage ../development/python-modules/python-packer { };
