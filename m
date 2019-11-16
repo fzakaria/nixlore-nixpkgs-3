@@ -1,72 +1,36 @@
-From: "Bignaux Ronan" <ronan@aimao.org>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rasm: init at 0.116
-Date: Sat, 16 Nov 2019 21:33:58 +0000
-Message-ID: <73518.patch.69b55de2fa38@nixpkgs.nixlore.dev>
-In-Reply-To: <73518@nixpkgs.nixlore.dev>
-References: <73518@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] giada: init at 0.15.4
+Date: Sat, 16 Nov 2019 21:37:20 +0000
+Message-ID: <73519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73518/commits/69b55de2fa38e326c9dbe604ac57610033b029de
-X-GitHub-Login: bignaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73519
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/rasm/default.nix | 33 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/compilers/rasm/default.nix
+###### Motivation for this change
+I use this application from time to time, so I packaged it.
 
-diff --git a/pkgs/development/compilers/rasm/default.nix b/pkgs/development/compilers/rasm/default.nix
-new file mode 100644
-index 000000000000..ced0855597c1
---- /dev/null
-+++ b/pkgs/development/compilers/rasm/default.nix
-@@ -0,0 +1,33 @@
-+{ stdenv, fetchurl, unzip }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "rasm";
-+  version = "0.117";
-+
-+  src = fetchurl {
-+    url = "www.roudoudou.com/export/cpc/rasm/${pname}_v0117_src.zip";
-+    sha256 = "1hwily4cfays59qm7qd1ax48i7cpbxhs5l9mfpyn7m2lxsfqrl3z";
-+  };
-+
-+  sourceRoot = ".";
-+
-+  nativeBuildInputs = [ unzip ];
-+
-+  buildPhase = ''
-+      # according to official documentation
-+      cc rasm_v*.c -O2 -lm -lrt -march=native -o rasm
-+  '';
-+
-+  installPhase = ''
-+    install -Dt $out/bin rasm
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = "http://www.roudoudou.com/rasm/";
-+    description = "Z80 assembler";
-+    # use -n option to display all licenses
-+    license = licenses.mit; # expat version
-+    maintainers = [ maintainers.genesis ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 914c4a013656..692a1807ca11 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8565,6 +8565,8 @@ in
- 
-   qbe = callPackage ../development/compilers/qbe { };
- 
-+  rasm = callPackage ../development/compilers/rasm { };
-+
-   rgbds = callPackage ../development/compilers/rgbds { };
- 
-   rtags = callPackage ../development/tools/rtags {
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73519
+base-commit: f5670ebd8e793aeb599c8f49794b3dafc31c27fd
