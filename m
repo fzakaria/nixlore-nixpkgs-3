@@ -1,44 +1,27 @@
-From: "marchgithub" <marchgithub@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Pipenv can't install anything
-Date: Sat, 16 Nov 2019 09:37:16 +0000
-Message-ID: <73489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-container: allow custom nixpkgs path.
+Date: Sat, 16 Nov 2019 09:40:05 +0000
+Message-ID: <73458.rc347084708@nixpkgs.nixlore.dev>
+In-Reply-To: <73458.patch.2eb2da52fed9@nixpkgs.nixlore.dev>
+References: <73458@nixpkgs.nixlore.dev> <73458.patch.2eb2da52fed9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73489
-X-GitHub-Login: marchgithub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73458#discussion_r347084708
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-pipenv will fail to install because pip can't find its required modules.
+> diff --git a/pkgs/tools/virtualization/nixos-container/nixos-container.pl b/pkgs/tools/virtualization/nixos-container/nixos-container.pl
+> @@ -201,10 +203,17 @@ sub writeNixOSConfig {
+> [...]
+>  
+> -        system("nix-env", "-p", "$profileDir/system",
+> -               "-I", "nixos-config=$nixosConfigFile", "-f", "$nixenvF",
+> -               "--set", "-A", "system") == 0
+> -            or die "$0: failed to build initial container configuration\n";
+> +        if (defined $nixpkgsPath) {
+> +            system("nix-env", "-p", "$profileDir/system",
+> +                   "-I", "nixos-config=$nixosConfigFile", "-I", "nixpkgs=$nixpkgsPath",
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Install pipenv in your system packages.
-2. Run pipenv install on a project with a Pipfile that has any dependencies.
-
-**Expected behavior**
-The pip script installed by pipenv should import its required modules correctly.
-
-**Screenshots**
-```[pipenv.exceptions.InstallError]: ['Traceback (most recent call last):', '  File "/home/$USER/.local/share/virtualenvs/[environment]/bin/pip", line 6, in <module>', '    from pip._internal.main import main', "ModuleNotFoundError: No module named 'pip._internal.main'"]```
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.80, NixOS, 19.09.891.80b42e630b2 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3`
- - channels($USER): `"home-manager-19.09.1172.2d896998dc9"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/73489
+It seems unfortunate to duplicate this block only to add one option. Can you try deduplicating it?
