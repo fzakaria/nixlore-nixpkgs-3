@@ -1,18 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] NixOS Python test driver: Python package and Sphinx docs
-Date: Sat, 16 Nov 2019 13:37:47 +0000
-Message-ID: <73496.c554638199@nixpkgs.nixlore.dev>
-In-Reply-To: <73496@nixpkgs.nixlore.dev>
-References: <73496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deployAndroidPackage: prefer local builds
+Date: Sat, 16 Nov 2019 13:37:48 +0000
+Message-ID: <73130.merged.1573911468@nixpkgs.nixlore.dev>
+In-Reply-To: <73130@nixpkgs.nixlore.dev>
+References: <73130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73496#issuecomment-554638199
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73130
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To check it out, 
-```
-cd nixos/lib && firefox $(nix-build -A testDriver.devdoc testing-python.nix)/html/index.html
-```
+Merged into master as 5d1c9cebd65053dcb043a0404b0fe0e97857b6c2.
