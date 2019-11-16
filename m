@@ -1,37 +1,43 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qdirstat: fix build
-Date: Sat, 16 Nov 2019 18:04:52 +0000
-Message-ID: <73511@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qdirstat: fix build
+Date: Sat, 16 Nov 2019 18:04:53 +0000
+Message-ID: <73511.patch.f4a62062b031@nixpkgs.nixlore.dev>
+In-Reply-To: <73511@nixpkgs.nixlore.dev>
+References: <73511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73511/commits/f4a62062b0319d5d4d8301d33950421345474eb8
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Failing on Hydra
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @gnidorah
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73511
-base-commit: 57a19cb5b66f8d222338434740e14c966696f1eb
+ pkgs/applications/misc/qdirstat/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/qdirstat/default.nix b/pkgs/applications/misc/qdirstat/default.nix
+index 1f35643dd761..21d4b0031792 100644
+--- a/pkgs/applications/misc/qdirstat/default.nix
++++ b/pkgs/applications/misc/qdirstat/default.nix
+@@ -19,7 +19,7 @@ in mkDerivation rec {
+ 
+   buildInputs = [ perlPackages.perl ];
+ 
+-  preBuild = ''
++  postPatch = ''
+     substituteInPlace scripts/scripts.pro \
+       --replace /bin/true ${coreutils}/bin/true
+ 
+@@ -37,9 +37,8 @@ in mkDerivation rec {
+     substituteInPlace src/StdCleanup.cpp \
+       --replace /bin/bash ${bash}/bin/bash
+   '';
+-  postPatch = ''
+-    export qmakeFlags="$qmakeFlags INSTALL_PREFIX=$out"
+-  '';
++
++  qmakeFlags = [ "INSTALL_PREFIX=${placeholder "out"}" ];
+ 
+   postInstall = ''
+     wrapProgram $out/bin/qdirstat-cache-writer \
