@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fbida: extend description
-Date: Sat, 16 Nov 2019 11:06:57 +0000
-Message-ID: <73133.merged.1573902417@nixpkgs.nixlore.dev>
-In-Reply-To: <73133@nixpkgs.nixlore.dev>
-References: <73133@nixpkgs.nixlore.dev>
+Subject: Re: Pipenv can't install anything
+Date: Sat, 16 Nov 2019 11:07:40 +0000
+Message-ID: <73489.c554627185@nixpkgs.nixlore.dev>
+In-Reply-To: <73489@nixpkgs.nixlore.dev>
+References: <73489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73133
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73489#issuecomment-554627185
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16281a9b5379819d305d60d2ae4edf595f1cfaba.
+As I wrote in that issue, you need to come with a reproducible example.
