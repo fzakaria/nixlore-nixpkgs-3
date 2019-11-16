@@ -1,37 +1,27 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "matthuszagh" <matthuszagh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fribidi: add patch for CVE-2019-18397
-Date: Sat, 16 Nov 2019 20:02:51 +0000
-Message-ID: <73516.patch.55b583d33400@nixpkgs.nixlore.dev>
-In-Reply-To: <73516@nixpkgs.nixlore.dev>
-References: <73516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asymptote: 2.47 -> 2.60
+Date: Sat, 16 Nov 2019 20:10:06 +0000
+Message-ID: <73474.rc347105563@nixpkgs.nixlore.dev>
+In-Reply-To: <73474.rc347086485@nixpkgs.nixlore.dev>
+References: <73474@nixpkgs.nixlore.dev> <73474.rc347086485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73516/commits/55b583d334005cc0e51226f7b73f33ee2aed3938
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73474#discussion_r347105563
+X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/fribidi/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+> diff --git a/pkgs/tools/graphics/asymptote/default.nix b/pkgs/tools/graphics/asymptote/default.nix
+> @@ -1,74 +1,72 @@
+> [...]
+> -    patchShebangs .
+> -    sed -e 's@epswrite@eps2write@g' -i runlabel.in
+> -    xz -d < ${texinfo.src} | tar --wildcards -x texinfo-'*'/doc/texinfo.tex
+> -    cp texinfo-*/doc/texinfo.tex doc/
+> -    rm *.tar.gz
+> -    configureFlags="$configureFlags --with-latex=$out/share/texmf/tex/latex --with-context=$out/share/texmf/tex/context/third"
+> +    HOME=$TMP
+> +    ./autogen.sh
 
-diff --git a/pkgs/development/libraries/fribidi/default.nix b/pkgs/development/libraries/fribidi/default.nix
-index 859258f59565..3b0b30f573b5 100644
---- a/pkgs/development/libraries/fribidi/default.nix
-+++ b/pkgs/development/libraries/fribidi/default.nix
-@@ -20,6 +20,14 @@ stdenv.mkDerivation rec {
-     sha256 = "0pckda4fcn0aw32lpycwdp25r2m7vca8zspq815ppi9gkwgg5das";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2019-18397.patch";
-+      url = "https://github.com/fribidi/fribidi/commit/034c6e9a1d296286305f4cfd1e0072b879f52568.patch";
-+      sha256 = "102xrbf1l5gvavkxd6csx8pj3rlgcw10c0y4h4d40yhn84b1p0y8";
-+    })
-+  ];
-+
-   postPatch = ''
-     patchShebangs test
-   '';
+Removing `HOME=$TMP` emits a bunch issues related to `homeless-shelter` so I've kept that in.
