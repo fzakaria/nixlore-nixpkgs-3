@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rclone: 1.49.5 -> 1.50.1
-Date: Sat, 16 Nov 2019 19:27:08 +0000
-Message-ID: <73439.merged.1573932428@nixpkgs.nixlore.dev>
-In-Reply-To: <73439@nixpkgs.nixlore.dev>
-References: <73439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamlit: 0.49.0 -> 0.50.2
+Date: Sat, 16 Nov 2019 19:51:06 +0000
+Message-ID: <73447.merged.1573933866@nixpkgs.nixlore.dev>
+In-Reply-To: <73447@nixpkgs.nixlore.dev>
+References: <73447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73447
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25e9aced4bebd1cd32a7f52e03a508afa93ca5b9.
+Merged into master as 9f9720a5673d4eb839a6f42d9c515adf31b2181a.
