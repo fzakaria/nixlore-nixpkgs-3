@@ -1,51 +1,23 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pynvim: 0.3.2 -> 0.4.0
-Date: Sat, 16 Nov 2019 09:26:52 +0000
-Message-ID: <73488.patch.56551d9915c5@nixpkgs.nixlore.dev>
-In-Reply-To: <73488@nixpkgs.nixlore.dev>
-References: <73488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-containers: allow writable api fs
+Date: Sat, 16 Nov 2019 09:28:28 +0000
+Message-ID: <73467.rc347084246@nixpkgs.nixlore.dev>
+In-Reply-To: <73467.patch.a0c869b505fe@nixpkgs.nixlore.dev>
+References: <73467@nixpkgs.nixlore.dev> <73467.patch.a0c869b505fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73488/commits/56551d9915c5599a700e7d7b9d46476675bcb131
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73467#discussion_r347084246
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pynvim/default.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+> diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
+> @@ -564,6 +570,18 @@ in
+>                '';
+>              };
+>  
+> +            writableAPIVFS = mkOption {
+> +              type = with types; either bool str;
 
-diff --git a/pkgs/development/python-modules/pynvim/default.nix b/pkgs/development/python-modules/pynvim/default.nix
-index e5e14f44e109..a4765434f74e 100644
---- a/pkgs/development/python-modules/pynvim/default.nix
-+++ b/pkgs/development/python-modules/pynvim/default.nix
-@@ -7,22 +7,21 @@
- , trollius
- , pythonOlder
- , isPyPy
-+, pytestrunner
- }:
- 
- buildPythonPackage rec {
-   pname = "pynvim";
--  version = "0.3.2";
-+  version = "0.4.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "01dybk4vs452pljn1q3il5z2sd313ki0lgiglc0xmjc6wp290r6g";
-+    sha256 = "1mp9ajsgrb9k2f3s8g7vdflj5mg02ii0d0wk4n6dmvjx52rqpzbi";
-   };
- 
--  checkInputs = [ nose ];
--
--  checkPhase = ''
--    nosetests
--  '';
-+  nativeBuildInputs = [
-+    pytestrunner
-+  ];
- 
-   # Tests require pkgs.neovim,
-   # which we cannot add because of circular dependency.
+Tip: you don't need the assertion above if you use types.enum here instead of str.
