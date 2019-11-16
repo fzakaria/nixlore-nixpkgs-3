@@ -1,35 +1,37 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Milan_P=C3=A4ssler?= <mil@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bird: compile with libssh for rpki support
-Date: Sat, 16 Nov 2019 23:49:16 +0000
-Message-ID: <73525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bird: compile with libssh for rpki support
+Date: Sat, 16 Nov 2019 23:49:17 +0000
+Message-ID: <73525.patch.b4f506f2278b@nixpkgs.nixlore.dev>
+In-Reply-To: <73525@nixpkgs.nixlore.dev>
+References: <73525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73525/commits/b4f506f2278b6f55849467864d47987936c9b143
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73525
-base-commit: 19b9dd603a2e4988f9ac19af868b952cdec85717
+ pkgs/servers/bird/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/bird/default.nix b/pkgs/servers/bird/default.nix
+index 7ac7bc8e918e..2cc27eda1d4d 100644
+--- a/pkgs/servers/bird/default.nix
++++ b/pkgs/servers/bird/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, fetchpatch, flex, bison, readline }:
++{ lib, stdenv, fetchurl, fetchpatch, flex, bison, readline, libssh }:
+ 
+ with lib;
+ 
+@@ -15,7 +15,7 @@ let
+       };
+ 
+       nativeBuildInputs = [ flex bison ];
+-      buildInputs = [ readline ];
++      buildInputs = [ readline libssh ];
+ 
+       patches = [
+         (./. + "/dont-create-sysconfdir-${builtins.substring 0 1 version}.patch")
