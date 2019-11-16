@@ -1,39 +1,19 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] grub: add support for passwords
-Date: Mon, 11 Nov 2019 18:26:10 +0000
-Message-ID: <65231.c552557882@nixpkgs.nixlore.dev>
-In-Reply-To: <65231@nixpkgs.nixlore.dev>
-References: <65231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] purple-matrix: pname, fix cflags, restore hardening
+Date: Sat, 16 Nov 2019 07:23:26 +0000
+Message-ID: <65427.c554612784@nixpkgs.nixlore.dev>
+In-Reply-To: <65427@nixpkgs.nixlore.dev>
+References: <65427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65231#issuecomment-552557882
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65427#issuecomment-554612784
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @0x4A6F please state what testing you have done and on what basis you are approving the PR.
+Dropped build system touchup, letting NIX_CFLAGS_COMPILE additions override the `-O0 -Werror`, thanks.  Only reason I initially removed the problematic flags was a trade-off ... to avoid needing to know what "default" cflags would be were those not specified.
 
-I've provisioned a system with `<nixpkgs>=this pr` and used some boilerplate with following config included.
-```
-# ./include/pr/pr-65231.nix
-{ config, pkgs, ... }:
-  
-# nix run nixpkgs.grub2
-# grub-mkpasswd-pbkdf2
+Benefit of this approach is it's less likely (I'd guess) to need attention in a future update :).
 
-{
-
-  boot.loader.grub.users = {
-    root = { password_pbkdf2 = "grub.pbkdf2.sha512.10000.redacted"; };
-  };
-
-}
-```
-- [x] booting default entry without `./include/pr/pr-65231.nix`
-- [x] booting default entry with `./include/pr/pr-65231.nix`
-- [x] denied access to available generations and editing cmdline (with wrong user or wrong password)
-- [x] accessing available generations (after input of user and valid password)
-- [x] editing cmdline of default entry  (after input of user and valid password)
-
-@JohnAZoidberg, if you could come up with other scenarios, I'm eager to test.
+I don't really have any preference, just explaining since was revisiting to address comment I missed for some time O:).
