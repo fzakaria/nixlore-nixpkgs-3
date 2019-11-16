@@ -1,88 +1,72 @@
-From: "Felix Springer" <felixspringer149@gmail.com>
+From: "KennethJ-USC" <KennethJ-USC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blugon: init at 1.11.4
-Date: Sat, 16 Nov 2019 00:35:54 +0000
-Message-ID: <73476.patch.08d2820fcc4b@nixpkgs.nixlore.dev>
-In-Reply-To: <73476@nixpkgs.nixlore.dev>
-References: <73476@nixpkgs.nixlore.dev>
+Subject: Krita crashes when using Wacom stylus in drawing area (similiar to #54470)
+Date: Sat, 16 Nov 2019 00:41:16 +0000
+Message-ID: <73477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73476/commits/08d2820fcc4b80bd13c31d100dec5a80783aa563
-X-GitHub-Login: jumper149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73477
+X-GitHub-Login: KennethJ-USC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix           |  6 +++++
- pkgs/applications/misc/blugon/default.nix | 31 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 3 files changed, 39 insertions(+)
- create mode 100644 pkgs/applications/misc/blugon/default.nix
+I'll start out by noting that this is extremely similar to #54470. 
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index c3463e8b0ae8..84abfc148ccf 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3380,6 +3380,12 @@
-     github = "juliendehos";
-     name = "Julien Dehos";
-   };
-+  jumper149 = {
-+    email = "felixspringer149@gmail.com";
-+    github = "jumper149";
-+    githubId = 39434424;
-+    name = "Felix Springer";
-+  };
-   justinwoo = {
-     email = "moomoowoo@gmail.com";
-     github = "justinwoo";
-diff --git a/pkgs/applications/misc/blugon/default.nix b/pkgs/applications/misc/blugon/default.nix
-new file mode 100644
-index 000000000000..e6f956cc0910
---- /dev/null
-+++ b/pkgs/applications/misc/blugon/default.nix
-@@ -0,0 +1,31 @@
-+{ stdenv, fetchFromGitHub, python3, libX11, libXrandr }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "blugon";
-+  version = "1.11.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "jumper149";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "0x320w2h5nlcgha4345i8ns15akb4kmrdgkh710s4r1n1by4x11r";
-+  };
-+
-+  buildInputs = [ python3 libX11 libXrandr ];
-+
-+  makeFlags = [ "PREFIX=$(out)" ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Simple and configurable Blue Light Filter for X";
-+    longDescription = ''
-+      blugon is a simple and fast Blue Light Filter, that is highly configurable and provides a command line interface.
-+      The program can be run just once or as a daemon (manually or via systemd).
-+      There are several different backends available.
-+      blugon calculates the screen color from your local time and configuration.
-+    '';
-+    license = licenses.asl20;
-+    homepage = "https://github.com/jumper149/blugon";
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ jumper149 ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dbcdb3cf4a1e..4836689c63e7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17996,6 +17996,8 @@ in
-                         libXi libXext libXfixes libXcomposite;
-   };
- 
-+  blugon = callPackage ../applications/misc/blugon { };
-+
-   bombono = callPackage ../applications/video/bombono {};
- 
-   bomi = libsForQt5.callPackage ../applications/video/bomi {
+**Krita crashes immediately after pen hovers over drawing area in any context.**
+
+#### Hardware:
+- Lenovo Thinkpad X230t
+- Intel Core i5-3320M @ 2.60GHz
+
+#### Software:
+- Lubuntu 19.04
+- **WM: i3**
+```
+$ i3 --version
+i3 version 4.16.1 (2019-01-27) © 2009 Michael Stapelberg and contributors
+```
+
+```
+$ xinput list
+⎡ Virtual core pointer                    	id=2	[master pointer  (3)]
+⎜   ↳ Virtual core XTEST pointer              	id=4	[slave  pointer  (2)]
+⎜   ↳ SynPS/2 Synaptics TouchPad              	id=13	[slave  pointer  (2)]
+⎜   ↳ TPPS/2 IBM TrackPoint                   	id=14	[slave  pointer  (2)]
+⎜   ↳ Wacom ISDv4 E6 Pen stylus               	id=10	[slave  pointer  (2)]
+⎜   ↳ Wacom ISDv4 E6 Pen eraser               	id=16	[slave  pointer  (2)]
+⎜   ↳ Wacom ISDv4 E6 Finger touch             	id=11	[slave  pointer  (2)]
+⎣ Virtual core keyboard                   	id=3	[master keyboard (2)]
+    ↳ Virtual core XTEST keyboard             	id=5	[slave  keyboard (3)]
+    ↳ Power Button                            	id=6	[slave  keyboard (3)]
+    ↳ Video Bus                               	id=7	[slave  keyboard (3)]
+    ↳ Sleep Button                            	id=8	[slave  keyboard (3)]
+    ↳ AT Translated Set 2 keyboard            	id=12	[slave  keyboard (3)]
+    ↳ ThinkPad Extra Buttons                  	id=15	[slave  keyboard (3)]
+    ↳ Integrated Camera: Integrated C         	id=9	[slave  keyboard (3)]
+```
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Open Krita
+2. Create new file (any template)
+3. Hover stylus over drawing area -> Krita crashes w/ error:
+
+```
+free(): double free detected in tcache 2
+Aborted (core dumped)
+```
+**Additional context**
+```
+$ xsetwacom --list devices
+Wacom ISDv4 E6 Pen stylus       	id: 10	type: STYLUS    
+Wacom ISDv4 E6 Pen eraser       	id: 16	type: ERASER    
+Wacom ISDv4 E6 Finger touch     	id: 11	type: TOUCH   
+```
+
+```
+$ krita --version
+krita 4.1.7.101
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/73477
