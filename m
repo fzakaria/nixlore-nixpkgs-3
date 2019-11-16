@@ -1,19 +1,37 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Suspend to RAM doesn't work with NVidia Prime / Thinkpad P1 Gen2
-Date: Sat, 16 Nov 2019 17:58:53 +0000
-Message-ID: <73494.c554659788@nixpkgs.nixlore.dev>
-In-Reply-To: <73494@nixpkgs.nixlore.dev>
-References: <73494@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qdirstat: fix build
+Date: Sat, 16 Nov 2019 18:04:52 +0000
+Message-ID: <73511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73494#issuecomment-554659788
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73511
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The limitation of memory is the most likely cause, on the Arch Linux front, seems like they use it [1], though not sure whether or not it's enabled by default. As for `HardDPMS`, on the latest few drivers it has been enabled by default.
+###### Motivation for this change
 
-Actually, judging from how Arch Linux installations work, the service are installed so they are used.
+Failing on Hydra
 
-[1] https://git.archlinux.org/svntogit/packages.git/tree/trunk/PKGBUILD?h=packages/nvidia-utils#n166
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @gnidorah
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73511
+base-commit: 57a19cb5b66f8d222338434740e14c966696f1eb
