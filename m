@@ -1,20 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] essentia: init at 2.1_beta5
-Date: Fri, 15 Nov 2019 17:32:25 +0000
-Message-ID: <70389.r317764772@nixpkgs.nixlore.dev>
-In-Reply-To: <70389@nixpkgs.nixlore.dev>
-References: <70389@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 76: libexif-0.6.21: 1 advisory
+Date: Sat, 16 Nov 2019 17:27:55 +0000
+Message-ID: <70104.closed.1573925275@nixpkgs.nixlore.dev>
+In-Reply-To: <70104@nixpkgs.nixlore.dev>
+References: <70104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70389#pullrequestreview-317764772
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70104
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would say squash this into 2 commits:
-
-```
-python3Packages.gaia: enable for python3
-essentia: init at 2.1_beta5
-```
+Closed.
