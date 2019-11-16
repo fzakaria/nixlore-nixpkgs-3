@@ -1,15 +1,15 @@
-From: "tilpner" <tilpner@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] weechatScripts.weechat-matrix: init at unstable-2019-11-10
-Date: Sat, 16 Nov 2019 12:12:55 +0000
-Message-ID: <73460.c554631493@nixpkgs.nixlore.dev>
-In-Reply-To: <73460@nixpkgs.nixlore.dev>
-References: <73460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [r19.03] pythonPackages.cherrypy: fix build
+Date: Sat, 16 Nov 2019 12:14:13 +0000
+Message-ID: <73432.c554631604@nixpkgs.nixlore.dev>
+In-Reply-To: <73432@nixpkgs.nixlore.dev>
+References: <73432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73460#issuecomment-554631493
-X-GitHub-Login: tilpner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73432#issuecomment-554631604
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer Thank you, I [pushed changes](https://github.com/NixOS/nixpkgs/compare/35cd0a90eafc12782c2889824b18cf632475108f..8efa73b8cc214a3cb3d93293cd625b8116a659f8) to address your comments.
+I think it was fixed similarly in mainline: https://github.com/NixOS/nixpkgs/commit/d57d67e1c48bf427524ac675540b3d5c7e43db42 - I'll add this info to the commit message.
