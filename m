@@ -1,25 +1,31 @@
-From: "tilpner" <tilpner@users.noreply.github.com>
+From: "tilpner" <till@hoeppner.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] weechatScripts: recurseIntoAttrs
-Date: Sat, 16 Nov 2019 12:54:28 +0000
-Message-ID: <73495@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] weechatScripts: recurseIntoAttrs
+Date: Sat, 16 Nov 2019 12:54:29 +0000
+Message-ID: <73495.patch.54816ec95901@nixpkgs.nixlore.dev>
+In-Reply-To: <73495@nixpkgs.nixlore.dev>
+References: <73495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73495/commits/54816ec9590193e01208a4a20d617ff049877101
 X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-In 8f86439f7583 @oxij marked the `weechatScripts` set as `dontRecurseIntoAttrs`.
-
-That didn't really change anything, just made it more explicit that those attributes are not traversed.
-
-This seems to cause @GrahamcOfBorg to not detect and test changes to these outputs, like in #73460.
-
-I don't know the policy on when (not) to use `recurseIntoAttrs`, so this is a question worded as a PR.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73495
-base-commit: 16281a9b5379819d305d60d2ae4edf595f1cfaba
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 914c4a013656..d7cd322e0825 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21762,7 +21762,7 @@ in
+ 
+   weechat = wrapWeechat weechat-unwrapped { };
+ 
+-  weechatScripts = dontRecurseIntoAttrs (callPackage ../applications/networking/irc/weechat/scripts { });
++  weechatScripts = recurseIntoAttrs (callPackage ../applications/networking/irc/weechat/scripts { });
+ 
+   westonLite = weston.override {
+     pango = null;
