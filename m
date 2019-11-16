@@ -1,16 +1,17 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] werkzeug: patch reloader to find nix wrapped python scripts
-Date: Thu, 31 Oct 2019 01:53:45 +0000
-Message-ID: <33094.c548183687@nixpkgs.nixlore.dev>
-In-Reply-To: <33094@nixpkgs.nixlore.dev>
-References: <33094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel config: CONFIG_DRM_DP_AUX_CHARDEV
+Date: Sat, 16 Nov 2019 10:25:43 +0000
+Message-ID: <33283.r317963988@nixpkgs.nixlore.dev>
+In-Reply-To: <33283@nixpkgs.nixlore.dev>
+References: <33283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33094#issuecomment-548183687
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33283#pullrequestreview-317963988
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@davidism thanks for leaving a note.
-https://github.com/NixOS/nixpkgs/issues/33093 may need to be reopened.
+Approved.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
