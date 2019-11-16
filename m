@@ -1,29 +1,27 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] microcodeIntel: add andir as maintainer
-Date: Sat, 16 Nov 2019 13:15:27 +0000
-Message-ID: <73497.patch.660e754074c5@nixpkgs.nixlore.dev>
-In-Reply-To: <73497@nixpkgs.nixlore.dev>
-References: <73497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernix: v0.2.0
+Date: Sat, 16 Nov 2019 13:17:54 +0000
+Message-ID: <73385.rc347091232@nixpkgs.nixlore.dev>
+In-Reply-To: <73385.rc346463485@nixpkgs.nixlore.dev>
+References: <73385@nixpkgs.nixlore.dev> <73385.rc346463485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73497/commits/660e754074c55f84e09b8fa377170b6c0fd81a60
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73385#discussion_r347091232
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/microcode/intel.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/applications/networking/cluster/kubernix/default.nix b/pkgs/applications/networking/cluster/kubernix/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +    owner = "saschagrunert";
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "04dzfdzjwcwwaw9min322g30q0saxpq5kqzld4f22fmk820ki6gp";
+> +  };
+> +
+> +  cargoSha256 = "0n5k0ganbl6rwqskwdgvvxplwwzj5h90k9brkla4nq5w2rlqnrjl";
+> +  doCheck = false;
 
-diff --git a/pkgs/os-specific/linux/microcode/intel.nix b/pkgs/os-specific/linux/microcode/intel.nix
-index 1e4f22b8ad7b..70b2580b6641 100644
---- a/pkgs/os-specific/linux/microcode/intel.nix
-+++ b/pkgs/os-specific/linux/microcode/intel.nix
-@@ -28,5 +28,6 @@ stdenv.mkDerivation rec {
-     description = "Microcode for Intel processors";
-     license = licenses.unfreeRedistributableFirmware;
-     platforms = platforms.linux;
-+    maintainers = with maintainers; [ andir ];
-   };
- }
+Sounds good
