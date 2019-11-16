@@ -1,15 +1,27 @@
 From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ensemble-chorus: init at unstable-15-02-2019
-Date: Sat, 16 Nov 2019 19:29:05 +0000
-Message-ID: <72746.c554666911@nixpkgs.nixlore.dev>
-In-Reply-To: <72746@nixpkgs.nixlore.dev>
-References: <72746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stone-phaser: init at 0.1.2
+Date: Sat, 16 Nov 2019 19:31:04 +0000
+Message-ID: <72710.rc347104310@nixpkgs.nixlore.dev>
+In-Reply-To: <72710.rc347101227@nixpkgs.nixlore.dev>
+References: <72710@nixpkgs.nixlore.dev> <72710.rc347101227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72746#issuecomment-554666911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72710#discussion_r347104310
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @marsam!
+> diff --git a/pkgs/applications/audio/stone-phaser/default.nix b/pkgs/applications/audio/stone-phaser/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ pkgconfig ];
+> +  buildInputs = [
+> +    xorg.libX11 cairo lv2 libjack2 mesa
+> +  ];
+> +
+> +  patchPhase = ''
+> +    patch -d dpf -p 1 -i "`pwd`/resources/patch/DPF-bypass.patch"
+
+Thanks for the feedback, all done!
