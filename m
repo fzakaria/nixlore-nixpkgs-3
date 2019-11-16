@@ -1,15 +1,22 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gxmatcheq-lv2: init at 0.1
-Date: Sat, 16 Nov 2019 19:01:47 +0000
-Message-ID: <71231.c554664754@nixpkgs.nixlore.dev>
-In-Reply-To: <71231@nixpkgs.nixlore.dev>
-References: <71231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gmrender-resurrect: cc96ede -> 0.0.8
+Date: Sat, 16 Nov 2019 19:11:47 +0000
+Message-ID: <71474.rc347103694@nixpkgs.nixlore.dev>
+In-Reply-To: <71474.patch.4c17cccf8880@nixpkgs.nixlore.dev>
+References: <71474@nixpkgs.nixlore.dev> <71474.patch.4c17cccf8880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71231#issuecomment-554664754
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71474#discussion_r347103694
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, thank you!
+> diff --git a/pkgs/tools/networking/gmrender-resurrect/default.nix b/pkgs/tools/networking/gmrender-resurrect/default.nix
+> @@ -1,7 +1,7 @@
+> -{ stdenv, fetchFromGitHub, autoconf, automake, pkgconfig, makeWrapper
+> +{ stdenv, fetchFromGitHub, fetchpatch, autoconf, automake, pkgconfig, makeWrapper
+
+```suggestion
+{ stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, pkgconfig, makeWrapper
+```
