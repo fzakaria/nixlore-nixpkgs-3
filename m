@@ -1,30 +1,17 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "greydot" <greydot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] efitools: fix build with gnu-efi >= 3.0.11
-Date: Sat, 16 Nov 2019 14:02:33 +0000
-Message-ID: <73503.patch.f6dfb1e15532@nixpkgs.nixlore.dev>
-In-Reply-To: <73503@nixpkgs.nixlore.dev>
-References: <73503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-container: allow custom nixpkgs path.
+Date: Sat, 16 Nov 2019 14:02:55 +0000
+Message-ID: <73458.c554640243@nixpkgs.nixlore.dev>
+In-Reply-To: <73458@nixpkgs.nixlore.dev>
+References: <73458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73503/commits/f6dfb1e155326b9ace3db163ffcf56297485d841
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73458#issuecomment-554640243
+X-GitHub-Login: greydot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/efitools/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> nixpkgs-path seems unnecessary specific. If you want to support this, then I am of the opinion it should listen to `NIX_PATH` instead. That makes me wonder also, why does it not have the same UI as other Nix tools with regard to `NIX_PATH` or `-I`?
 
-diff --git a/pkgs/tools/security/efitools/default.nix b/pkgs/tools/security/efitools/default.nix
-index 8a64a019fef0..33b6c3b672da 100644
---- a/pkgs/tools/security/efitools/default.nix
-+++ b/pkgs/tools/security/efitools/default.nix
-@@ -26,6 +26,7 @@ stdenv.mkDerivation rec {
-     sed -i -e 's#/usr/include/efi#${gnu-efi}/include/efi/#g' Make.rules
-     sed -i -e 's#/usr/lib64/gnuefi#${gnu-efi}/lib/#g' Make.rules
-     sed -i -e 's#$(DESTDIR)/usr#$(out)#g' Make.rules
-+    substituteInPlace lib/console.c --replace "EFI_WARN_UNKOWN_GLYPH" "EFI_WARN_UNKNOWN_GLYPH"
-     patchShebangs .
-   '';
- 
+Generalizing this and nixos-path into passing arbitrary -I paths is a nice idea, but it would break compatibility. Do we want that?
