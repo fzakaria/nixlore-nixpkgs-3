@@ -1,27 +1,15 @@
-From: "greydot" <greydot@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-container: allow custom nixpkgs path.
-Date: Sat, 16 Nov 2019 14:42:01 +0000
-Message-ID: <73458.rc347094230@nixpkgs.nixlore.dev>
-In-Reply-To: <73458.rc347084708@nixpkgs.nixlore.dev>
-References: <73458@nixpkgs.nixlore.dev> <73458.rc347084708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teamspeak-client: fix stuck build
+Date: Sat, 16 Nov 2019 14:59:42 +0000
+Message-ID: <73485.merged.1573916382@nixpkgs.nixlore.dev>
+In-Reply-To: <73485@nixpkgs.nixlore.dev>
+References: <73485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73458#discussion_r347094230
-X-GitHub-Login: greydot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73485
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/virtualization/nixos-container/nixos-container.pl b/pkgs/tools/virtualization/nixos-container/nixos-container.pl
-> @@ -201,10 +203,17 @@ sub writeNixOSConfig {
-> [...]
->  
-> -        system("nix-env", "-p", "$profileDir/system",
-> -               "-I", "nixos-config=$nixosConfigFile", "-f", "$nixenvF",
-> -               "--set", "-A", "system") == 0
-> -            or die "$0: failed to build initial container configuration\n";
-> +        if (defined $nixpkgsPath) {
-> +            system("nix-env", "-p", "$profileDir/system",
-> +                   "-I", "nixos-config=$nixosConfigFile", "-I", "nixpkgs=$nixpkgsPath",
-
-Ok, got this done as an args array.
+Merged into release-19.09 as 93633bbf48c9e0025d913ad40388ecfc1d21a307.
