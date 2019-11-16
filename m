@@ -1,38 +1,17 @@
-From: "nek0" <nek0@nek0.eu>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] texstudio: fix missing xcb platform plugin error
-Date: Sat, 16 Nov 2019 06:10:57 +0000
-Message-ID: <73484.patch.699974cabf19@nixpkgs.nixlore.dev>
-In-Reply-To: <73484@nixpkgs.nixlore.dev>
-References: <73484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vym: 2.6.11 -> 2.7.0
+Date: Sat, 16 Nov 2019 07:04:17 +0000
+Message-ID: <73483.c554611755@nixpkgs.nixlore.dev>
+In-Reply-To: <73483@nixpkgs.nixlore.dev>
+References: <73483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73484/commits/699974cabf1966b17c97ba3a035b604a575a2a2d
-X-GitHub-Login: nek0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73483#issuecomment-554611755
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/texstudio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Added some fixups I've apparently been sitting on since June? Anyway the first installs the vym manpage, the second fixes some strange installation into $out/vym as well as patches around hardcoded references to `/usr`.
 
-diff --git a/pkgs/applications/editors/texstudio/default.nix b/pkgs/applications/editors/texstudio/default.nix
-index f986d79ec50b..13b7f4db0c5b 100644
---- a/pkgs/applications/editors/texstudio/default.nix
-+++ b/pkgs/applications/editors/texstudio/default.nix
-@@ -1,5 +1,5 @@
- { lib, mkDerivation, fetchFromGitHub, qmake, qtbase, qtscript, qtsvg,
--  poppler, zlib, pkgconfig }:
-+  wrapQtAppsHook, poppler, zlib, pkgconfig }:
- 
- mkDerivation rec {
-   pname = "texstudio";
-@@ -12,7 +12,7 @@ mkDerivation rec {
-     sha256 = "0ck65fvz6mzfpqdb1ndgyvgxdnslrwhdr1swgck4gaghcrgbg3gq";
-   };
- 
--  nativeBuildInputs = [ qmake pkgconfig ];
-+  nativeBuildInputs = [ qmake wrapQtAppsHook pkgconfig ];
-   buildInputs = [ qtbase qtscript qtsvg poppler zlib ];
- 
-   qmakeFlags = [ "NO_APPDATA=True" ];
+As for the PR before those commits: please modify the commit message to adhere to the guidelines... the PR title is the right text :).  I didn't make this change to avoid force-pushing to your branch w/o discussion at least :).
