@@ -1,27 +1,22 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "d-xo" <d-xo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernix: v0.2.0
-Date: Sat, 16 Nov 2019 13:17:54 +0000
-Message-ID: <73385.rc347091232@nixpkgs.nixlore.dev>
-In-Reply-To: <73385.rc346463485@nixpkgs.nixlore.dev>
-References: <73385@nixpkgs.nixlore.dev> <73385.rc346463485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-containers: allow writable api fs
+Date: Sat, 16 Nov 2019 13:19:32 +0000
+Message-ID: <73467.rc347091296@nixpkgs.nixlore.dev>
+In-Reply-To: <73467.rc347086932@nixpkgs.nixlore.dev>
+References: <73467@nixpkgs.nixlore.dev> <73467.rc347086932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73385#discussion_r347091232
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73467#discussion_r347091296
+X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/kubernix/default.nix b/pkgs/applications/networking/cluster/kubernix/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    owner = "saschagrunert";
-> +    repo = pname;
-> +    rev = version;
-> +    sha256 = "04dzfdzjwcwwaw9min322g30q0saxpq5kqzld4f22fmk820ki6gp";
-> +  };
-> +
-> +  cargoSha256 = "0n5k0ganbl6rwqskwdgvvxplwwzj5h90k9brkla4nq5w2rlqnrjl";
-> +  doCheck = false;
+> diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
+> @@ -564,6 +570,18 @@ in
+>                '';
+>              };
+>  
+> +            writableAPIVFS = mkOption {
 
-Sounds good
+good question :grinning:, but I think that in this case it really is the `API_VFS` that is being made writable as none of the other `SYSTEMD_NSPAWN` environment variables have `API` in them.
