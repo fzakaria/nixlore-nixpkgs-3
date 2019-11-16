@@ -1,17 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texstudio: fix QT5
-Date: Sat, 16 Nov 2019 10:47:29 +0000
-Message-ID: <73484.c554625955@nixpkgs.nixlore.dev>
-In-Reply-To: <73484@nixpkgs.nixlore.dev>
-References: <73484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asymptote: 2.47 -> 2.60
+Date: Sat, 16 Nov 2019 10:48:06 +0000
+Message-ID: <73474.rc347086613@nixpkgs.nixlore.dev>
+In-Reply-To: <73474.patch.098a903ce214@nixpkgs.nixlore.dev>
+References: <73474@nixpkgs.nixlore.dev> <73474.patch.098a903ce214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73484#issuecomment-554625955
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73474#discussion_r347086613
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Like this?
+> diff --git a/pkgs/tools/graphics/asymptote/default.nix b/pkgs/tools/graphics/asymptote/default.nix
+> @@ -1,74 +1,72 @@
+> [...]
+> +    rm -f $out/share/info/dir
+> 
+> -    rm -rfv "$out"/share/texmf
+> -    mkdir -pv "$out"/share/emacs/site-lisp/${s.name}
+> -    mv -v "$out"/share/asymptote/*.el "$out"/share/emacs/site-lisp/${s.name}
+> +    rm -rf $out/share/texmf
+> +    mkdir -p $out/share/emacs/site-lisp/${name}
+> +    mv $out/share/asymptote/*.el $out/share/emacs/site-lisp/${name}
 
-Yes. Thanks!
+Should be possible with install as a single command.
