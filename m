@@ -1,24 +1,15 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-containers: allow writable api fs
-Date: Sat, 16 Nov 2019 10:59:51 +0000
-Message-ID: <73467.rc347086932@nixpkgs.nixlore.dev>
-In-Reply-To: <73467.patch.a0c869b505fe@nixpkgs.nixlore.dev>
-References: <73467@nixpkgs.nixlore.dev> <73467.patch.a0c869b505fe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam: use 32bit version of libva
+Date: Sat, 16 Nov 2019 11:02:48 +0000
+Message-ID: <73481.c554626862@nixpkgs.nixlore.dev>
+In-Reply-To: <73481@nixpkgs.nixlore.dev>
+References: <73481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73467#discussion_r347086932
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73481#issuecomment-554626862
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
-> @@ -564,6 +570,18 @@ in
->                '';
->              };
->  
-> +            writableAPIVFS = mkOption {
-
-Is the thing we're making writeable the `API_VFS`? Or should the env var be parsed as
-
-> [ "SYSTEMD_NSPAWN_API" "VFS" "WRITABLE" ]
+tested and it works, thanks!
