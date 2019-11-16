@@ -1,30 +1,307 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] NixOS Python test driver: use builtins.currentSystem
-Date: Sat, 16 Nov 2019 13:09:47 +0000
-Message-ID: <73496.patch.7283e0b36d50@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] NixOS Python test driver: document using sphinx
+Date: Sat, 16 Nov 2019 13:09:48 +0000
+Message-ID: <73496.patch.3b9162b22fdb@nixpkgs.nixlore.dev>
 In-Reply-To: <73496@nixpkgs.nixlore.dev>
 References: <73496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73496/commits/7283e0b36d5004bee9126be63847eaa8edb908c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73496/commits/3b9162b22fdb647232a4fd32e5b36d15a920c0c3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add the impure currentSystem for convenience when testing/building the
-driver.
 ---
- nixos/lib/testing-python.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../nixos_test_driver/doc/Makefile            |  19 ++
+ .../nixos_test_driver/doc/_static/empty       |   0
+ .../test-driver/nixos_test_driver/doc/conf.py | 178 ++++++++++++++++++
+ .../nixos_test_driver/doc/index.rst           |  20 ++
+ .../nixos_test_driver/doc/reference.rst       |   2 +
+ nixos/lib/testing-python.nix                  |  13 +-
+ 6 files changed, 231 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/lib/test-driver/nixos_test_driver/doc/Makefile
+ create mode 100644 nixos/lib/test-driver/nixos_test_driver/doc/_static/empty
+ create mode 100644 nixos/lib/test-driver/nixos_test_driver/doc/conf.py
+ create mode 100644 nixos/lib/test-driver/nixos_test_driver/doc/index.rst
+ create mode 100644 nixos/lib/test-driver/nixos_test_driver/doc/reference.rst
 
+diff --git a/nixos/lib/test-driver/nixos_test_driver/doc/Makefile b/nixos/lib/test-driver/nixos_test_driver/doc/Makefile
+new file mode 100644
+index 000000000000..db0584d07761
+--- /dev/null
++++ b/nixos/lib/test-driver/nixos_test_driver/doc/Makefile
+@@ -0,0 +1,19 @@
++# Minimal makefile for Sphinx documentation
++#
++
++# You can set these variables from the command line.
++SPHINXOPTS    = -W # Turn warnings into errors
++SPHINXBUILD   = sphinx-build
++SOURCEDIR     = .
++BUILDDIR      = _build
++
++# Put it first so that "make" without argument is like "make help".
++help:
++	@$(SPHINXBUILD) -M help "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O)
++
++.PHONY: help Makefile
++
++# Catch-all target: route all unknown targets to Sphinx using the new
++# "make mode" option.  $(O) is meant as a shortcut for $(SPHINXOPTS).
++%: Makefile
++	@$(SPHINXBUILD) -M $@ "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O)
+\ No newline at end of file
+diff --git a/nixos/lib/test-driver/nixos_test_driver/doc/_static/empty b/nixos/lib/test-driver/nixos_test_driver/doc/_static/empty
+new file mode 100644
+index 000000000000..e69de29bb2d1
+diff --git a/nixos/lib/test-driver/nixos_test_driver/doc/conf.py b/nixos/lib/test-driver/nixos_test_driver/doc/conf.py
+new file mode 100644
+index 000000000000..499eb0b75a47
+--- /dev/null
++++ b/nixos/lib/test-driver/nixos_test_driver/doc/conf.py
+@@ -0,0 +1,178 @@
++# -*- coding: utf-8 -*-
++#
++# Configuration file for the Sphinx documentation builder.
++#
++# This file does only contain a selection of the most common options. For a
++# full list see the documentation:
++# http://www.sphinx-doc.org/en/master/config
++
++# -- Path setup --------------------------------------------------------------
++
++# If extensions (or modules to document with autodoc) are in another directory,
++# add these directories to sys.path here. If the directory is relative to the
++# documentation root, use os.path.abspath to make it absolute, like shown here.
++#
++# import os
++# import sys
++# sys.path.insert(0, os.path.abspath('.'))
++
++
++# -- Project information -----------------------------------------------------
++
++project = 'NixOS test driver'
++copyright = '2019, Nixpkgs contributors'
++author = 'Nixpkgs contributors'
++
++# The short X.Y version
++version = ''
++# The full version, including alpha/beta/rc tags
++release = ''
++
++
++# -- General configuration ---------------------------------------------------
++
++# If your documentation needs a minimal Sphinx version, state it here.
++#
++# needs_sphinx = '1.0'
++
++# Add any Sphinx extension module names here, as strings. They can be
++# extensions coming with Sphinx (named 'sphinx.ext.*') or your custom
++# ones.
++extensions = [
++    'sphinx.ext.autodoc',
++    'sphinx.ext.napoleon',
++]
++
++# Add any paths that contain templates here, relative to this directory.
++templates_path = ['_templates']
++
++# The suffix(es) of source filenames.
++# You can specify multiple suffix as a list of string:
++#
++# source_suffix = ['.rst', '.md']
++source_suffix = '.rst'
++
++# The master toctree document.
++master_doc = 'index'
++
++# The language for content autogenerated by Sphinx. Refer to documentation
++# for a list of supported languages.
++#
++# This is also used if you do content translation via gettext catalogs.
++# Usually you set "language" from the command line for these cases.
++language = None
++
++# List of patterns, relative to source directory, that match files and
++# directories to ignore when looking for source files.
++# This pattern also affects html_static_path and html_extra_path.
++exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']
++
++# The name of the Pygments (syntax highlighting) style to use.
++pygments_style = None
++
++
++# -- Options for HTML output -------------------------------------------------
++
++# The theme to use for HTML and HTML Help pages.  See the documentation for
++# a list of builtin themes.
++#
++html_theme = 'alabaster'
++
++# Theme options are theme-specific and customize the look and feel of a theme
++# further.  For a list of options available for each theme, see the
++# documentation.
++#
++# html_theme_options = {}
++
++# Add any paths that contain custom static files (such as style sheets) here,
++# relative to this directory. They are copied after the builtin static files,
++# so a file named "default.css" will overwrite the builtin "default.css".
++html_static_path = ['_static']
++
++# Custom sidebar templates, must be a dictionary that maps document names
++# to template names.
++#
++# The default sidebars (for documents that don't match any pattern) are
++# defined by theme itself.  Builtin themes are using these templates by
++# default: ``['localtoc.html', 'relations.html', 'sourcelink.html',
++# 'searchbox.html']``.
++#
++# html_sidebars = {}
++
++
++# -- Options for HTMLHelp output ---------------------------------------------
++
++# Output file base name for HTML help builder.
++htmlhelp_basename = 'NixOStestdriverdoc'
++
++
++# -- Options for LaTeX output ------------------------------------------------
++
++latex_elements = {
++    # The paper size ('letterpaper' or 'a4paper').
++    #
++    # 'papersize': 'letterpaper',
++
++    # The font size ('10pt', '11pt' or '12pt').
++    #
++    # 'pointsize': '10pt',
++
++    # Additional stuff for the LaTeX preamble.
++    #
++    # 'preamble': '',
++
++    # Latex figure (float) alignment
++    #
++    # 'figure_align': 'htbp',
++}
++
++# Grouping the document tree into LaTeX files. List of tuples
++# (source start file, target name, title,
++#  author, documentclass [howto, manual, or own class]).
++latex_documents = [
++    (master_doc, 'NixOStestdriver.tex', 'NixOS test driver Documentation',
++     'Nixpkgs contributors', 'manual'),
++]
++
++
++# -- Options for manual page output ------------------------------------------
++
++# One entry per manual page. List of tuples
++# (source start file, name, description, authors, manual section).
++man_pages = [
++    (master_doc, 'nixostestdriver', 'NixOS test driver Documentation',
++     [author], 1)
++]
++
++
++# -- Options for Texinfo output ----------------------------------------------
++
++# Grouping the document tree into Texinfo files. List of tuples
++# (source start file, target name, title, author,
++#  dir menu entry, description, category)
++texinfo_documents = [
++    (master_doc, 'NixOStestdriver', 'NixOS test driver Documentation',
++     author, 'NixOStestdriver', 'One line description of project.',
++     'Miscellaneous'),
++]
++
++
++# -- Options for Epub output -------------------------------------------------
++
++# Bibliographic Dublin Core info.
++epub_title = project
++
++# The unique identifier of the text. This can be a ISBN number
++# or the project homepage.
++#
++# epub_identifier = ''
++
++# A unique identification for the text.
++#
++# epub_uid = ''
++
++# A list of files that should not be packed into the epub file.
++epub_exclude_files = ['search.html']
++
++
++# -- Extension configuration -------------------------------------------------
+diff --git a/nixos/lib/test-driver/nixos_test_driver/doc/index.rst b/nixos/lib/test-driver/nixos_test_driver/doc/index.rst
+new file mode 100644
+index 000000000000..9b7e073a98f8
+--- /dev/null
++++ b/nixos/lib/test-driver/nixos_test_driver/doc/index.rst
+@@ -0,0 +1,20 @@
++.. NixOS test driver documentation master file, created by
++   sphinx-quickstart on Sat Nov 16 12:56:43 2019.
++   You can adapt this file completely to your liking, but it should at least
++   contain the root `toctree` directive.
++
++Welcome to NixOS test driver's documentation!
++=============================================
++
++.. toctree::
++   :maxdepth: 2
++   :caption: Contents:
++   
++   reference
++
++Indices and tables
++==================
++
++* :ref:`genindex`
++* :ref:`modindex`
++* :ref:`search`
+diff --git a/nixos/lib/test-driver/nixos_test_driver/doc/reference.rst b/nixos/lib/test-driver/nixos_test_driver/doc/reference.rst
+new file mode 100644
+index 000000000000..cf8af6064e2a
+--- /dev/null
++++ b/nixos/lib/test-driver/nixos_test_driver/doc/reference.rst
+@@ -0,0 +1,2 @@
++.. automodule:: nixos_test_driver
++    :members:
+\ No newline at end of file
 diff --git a/nixos/lib/testing-python.nix b/nixos/lib/testing-python.nix
-index 902a4ca0f2c4..59b67d53a115 100644
+index 59b67d53a115..99f109c76f61 100644
 --- a/nixos/lib/testing-python.nix
 +++ b/nixos/lib/testing-python.nix
-@@ -1,4 +1,4 @@
--{ system
-+{ system ? builtins.currentSystem
- , pkgs ? import ../.. { inherit system config; }
-   # Use a minimal kernel?
- , minimal ? false
+@@ -24,7 +24,7 @@ in rec {
+ 
+     src = ./test-driver/nixos_test_driver;
+ 
+-    nativeBuildInputs = [ flit ];
++    nativeBuildInputs = [ flit sphinx ];
+     propagatedBuildInputs = [ ptpython ];
+     checkInputs = [ pylint black mypy ];
+ 
+@@ -44,6 +44,17 @@ in rec {
+     makeWrapperArgs = [
+       "--prefix PATH : ${lib.makeBinPath [ qemu_test vde2 netpbm coreutils ]}"
+     ];
++
++    outputs = [ "out" "devdoc" ];
++
++    postInstall = ''
++      pushd doc
++      make html
++      mkdir -p "$devdoc"
++      mv _build/html "$devdoc"
++      popd
++    '';
++
+   };
+ 
+   # Run an automated test suite in the given virtual network.
