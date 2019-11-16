@@ -1,36 +1,82 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Milan_P=C3=A4ssler?= <mil@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] giada: init at 0.15.4
-Date: Sat, 16 Nov 2019 21:37:20 +0000
-Message-ID: <73519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] giada: init at 0.15.4
+Date: Sat, 16 Nov 2019 21:37:21 +0000
+Message-ID: <73519.patch.cb0b0e93a380@nixpkgs.nixlore.dev>
+In-Reply-To: <73519@nixpkgs.nixlore.dev>
+References: <73519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73519/commits/cb0b0e93a380d85d901b056b5df3570841899678
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I use this application from time to time, so I packaged it.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73519
-base-commit: f5670ebd8e793aeb599c8f49794b3dafc31c27fd
+ pkgs/applications/audio/giada/default.nix | 43 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/applications/audio/giada/default.nix
+
+diff --git a/pkgs/applications/audio/giada/default.nix b/pkgs/applications/audio/giada/default.nix
+new file mode 100644
+index 000000000000..3c32365b97f5
+--- /dev/null
++++ b/pkgs/applications/audio/giada/default.nix
+@@ -0,0 +1,43 @@
++{ lib, stdenv, fetchFromGitHub, autoreconfHook,
++  fltk, jansson, rtmidi, libsamplerate, libsndfile,
++  jack2, alsaLib, libpulseaudio,
++  libXpm, libXinerama, libXcursor }:
++
++stdenv.mkDerivation rec {
++  pname = "giada";
++  version = "0.15.4";
++
++  src = fetchFromGitHub {
++    owner = "monocasual";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0a5lqzxs417alpjr42q5197v6dwgrc74434znszk4lfhivr88p8v";
++  };
++
++  configureFlags = [ "--target=linux" ];
++  nativeBuildInputs = [
++    autoreconfHook
++  ];
++  buildInputs = [
++    fltk
++    libsndfile
++    libsamplerate
++    jansson
++    rtmidi
++    libXpm
++    jack2
++    alsaLib
++    libpulseaudio
++    libXinerama
++    libXcursor
++  ];
++
++  meta = with lib; {
++    description = "A free, minimal, hardcore audio tool for DJs, live performers and electronic musicians";
++    homepage = "https://giadamusic.com/";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ petabyteboy ];
++    platforms = platforms.all;
++    broken = stdenv.hostPlatform.isAarch64; # produces build failure on aarch64-linux
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8b02d3e29da8..9b7d077ac005 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19021,6 +19021,8 @@ in
+ 
+   svox = callPackage ../applications/audio/svox { };
+ 
++  giada = callPackage ../applications/audio/giada {};
++
+   gkrellm = callPackage ../applications/misc/gkrellm {
+     inherit (darwin) IOKit;
+   };
