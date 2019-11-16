@@ -1,17 +1,29 @@
 From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] lazygit: 0.8 -> 0.10.6
-Date: Sat, 16 Nov 2019 10:41:23 +0000
-Message-ID: <73471.c554625537@nixpkgs.nixlore.dev>
-In-Reply-To: <73471@nixpkgs.nixlore.dev>
-References: <73471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asymptote: 2.47 -> 2.60
+Date: Sat, 16 Nov 2019 10:42:38 +0000
+Message-ID: <73474.rc347086424@nixpkgs.nixlore.dev>
+In-Reply-To: <73474.patch.098a903ce214@nixpkgs.nixlore.dev>
+References: <73474@nixpkgs.nixlore.dev> <73474.patch.098a903ce214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73471#issuecomment-554625537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73474#discussion_r347086424
 X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also please squash the commits together, make sure everything fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md) and tick that last box.
+> diff --git a/pkgs/tools/graphics/asymptote/default.nix b/pkgs/tools/graphics/asymptote/default.nix
+> @@ -1,74 +1,72 @@
+> [...]
+> -   ;
+> -in
+> -stdenv.mkDerivation {
+> -  inherit (s) name version;
+> -  inherit buildInputs;
+> +stdenv.mkDerivation rec {
+> +  version = "2.60";
+> +  name = "asymptote-${version}";
 
-For next time: It's nice to include a link to the new release and/or changelog in "Motivation" :)
+```suggestion
+  pname = "asymptote";
+```
