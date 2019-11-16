@@ -1,15 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "contrun" <contrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] weechatScripts.weechat-matrix: init at unstable-2019-11-10
-Date: Sat, 16 Nov 2019 02:33:38 +0000
-Message-ID: <73460.r317947192@nixpkgs.nixlore.dev>
-In-Reply-To: <73460@nixpkgs.nixlore.dev>
-References: <73460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/calibre-server: Add address configuration
+Date: Sat, 16 Nov 2019 03:54:25 +0000
+Message-ID: <73110.rc347074698@nixpkgs.nixlore.dev>
+In-Reply-To: <73110.patch.31cb85ae0720@nixpkgs.nixlore.dev>
+References: <73110@nixpkgs.nixlore.dev> <73110.patch.31cb85ae0720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73460#pullrequestreview-317947192
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73110#discussion_r347074698
+X-GitHub-Login: contrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-just kidding :), found some
+> diff --git a/nixos/modules/services/misc/calibre-server.nix b/nixos/modules/services/misc/calibre-server.nix
+> @@ -13,20 +13,34 @@ in
+> [...]
+>        };
+>  
+> -    };
+> +      listenAddress = mkOption {
+> +        default = "::";
+> +        example = "127.0.0.1";
+> +        description = ''
+> +          The interface on which to listen for connections. The value "::" will
+
+Should we change it to `The address on which to listen for connections`
