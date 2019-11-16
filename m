@@ -1,59 +1,37 @@
-From: =?utf-8?q?Milan_P=C3=A4ssler?= <mil@nyantec.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gortr: init at 0.13.0
-Date: Sat, 16 Nov 2019 21:54:40 +0000
-Message-ID: <73520.patch.fdadc79f6a2d@nixpkgs.nixlore.dev>
-In-Reply-To: <73520@nixpkgs.nixlore.dev>
-References: <73520@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tflint: 0.12.1 -> 0.13.1
+Date: Sat, 16 Nov 2019 22:05:36 +0000
+Message-ID: <73521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73520/commits/fdadc79f6a2d7edaa0dd7569c93efc96c2ea8bd1
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73521
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/gortr/default.nix  | 22 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/servers/gortr/default.nix
 
-diff --git a/pkgs/servers/gortr/default.nix b/pkgs/servers/gortr/default.nix
-new file mode 100644
-index 000000000000..375631d5cbf8
---- /dev/null
-+++ b/pkgs/servers/gortr/default.nix
-@@ -0,0 +1,22 @@
-+{ lib, fetchFromGitHub, buildGoModule }:
-+
-+buildGoModule rec {
-+  pname = "gortr";
-+  version = "0.13.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "cloudflare";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1kg42qynqqj05bvfwzd77mpl63y3gnkk15x2a4rspxf4w1ziaxkr";
-+  };
-+  modSha256 = "157dpalfz3z1s3mxq63xy6lrkwzyy9xzmvn7wsxkwznjq4djv1a1";
-+
-+  meta = with lib; {
-+    description = "The RPKI-to-Router server used at Cloudflare";
-+    homepage = "https://github.com/cloudflare/gortr/";
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ petabyteboy ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8b02d3e29da8..bb6ffacca292 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25545,4 +25545,6 @@ in
- 
-   sieveshell = with python3.pkgs; toPythonApplication managesieve;
- 
-+  gortr = callPackage ../servers/gortr {};
-+
- }
+###### Motivation for this change
+Changelog: https://github.com/terraform-linters/tflint/releases/tag/v0.13.1
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73521
+base-commit: 2594aa5917bf29ba8f4499dc661d6562fe736c22
