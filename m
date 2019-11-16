@@ -1,41 +1,38 @@
-From: "nek0" <nek0@users.noreply.github.com>
+From: "nek0" <nek0@nek0.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] texstudio: fix QT5
-Date: Sat, 16 Nov 2019 06:10:56 +0000
-Message-ID: <73484@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texstudio: fix missing xcb platform plugin error
+Date: Sat, 16 Nov 2019 06:10:57 +0000
+Message-ID: <73484.patch.699974cabf19@nixpkgs.nixlore.dev>
+In-Reply-To: <73484@nixpkgs.nixlore.dev>
+References: <73484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73484/commits/699974cabf1966b17c97ba3a035b604a575a2a2d
 X-GitHub-Login: nek0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-texstudio refused to start due to following error:
-```
-qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
-```
-Fix applied as described in [NixOS wiki](https://nixos.wiki/wiki/Qt#qt5).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @Chaddai
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73484
-base-commit: 9c691e6fd72f9ac8272e5b92e49ae96377eb5516
+ pkgs/applications/editors/texstudio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/texstudio/default.nix b/pkgs/applications/editors/texstudio/default.nix
+index f986d79ec50b..13b7f4db0c5b 100644
+--- a/pkgs/applications/editors/texstudio/default.nix
++++ b/pkgs/applications/editors/texstudio/default.nix
+@@ -1,5 +1,5 @@
+ { lib, mkDerivation, fetchFromGitHub, qmake, qtbase, qtscript, qtsvg,
+-  poppler, zlib, pkgconfig }:
++  wrapQtAppsHook, poppler, zlib, pkgconfig }:
+ 
+ mkDerivation rec {
+   pname = "texstudio";
+@@ -12,7 +12,7 @@ mkDerivation rec {
+     sha256 = "0ck65fvz6mzfpqdb1ndgyvgxdnslrwhdr1swgck4gaghcrgbg3gq";
+   };
+ 
+-  nativeBuildInputs = [ qmake pkgconfig ];
++  nativeBuildInputs = [ qmake wrapQtAppsHook pkgconfig ];
+   buildInputs = [ qtbase qtscript qtsvg poppler zlib ];
+ 
+   qmakeFlags = [ "NO_APPDATA=True" ];
