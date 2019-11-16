@@ -1,49 +1,42 @@
-From: "Lorenzo Manacorda" <lorenzo@mailbox.org>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] btrbk: add missing mbuffer dependency
-Date: Sat, 16 Nov 2019 15:47:23 +0000
-Message-ID: <73507.patch.053c153756f2@nixpkgs.nixlore.dev>
-In-Reply-To: <73507@nixpkgs.nixlore.dev>
-References: <73507@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [19.09] Revert "ncmpc: 0.35 -> 0.36"
+Date: Sat, 16 Nov 2019 15:52:08 +0000
+Message-ID: <73508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73507/commits/053c153756f24828193d1378b03a918952234c09
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73508
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See changelog: https://github.com/digint/btrbk/blob/v0.29.0/ChangeLog#L14
----
- pkgs/tools/backup/btrbk/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/backup/btrbk/default.nix b/pkgs/tools/backup/btrbk/default.nix
-index 71e1807603c8..cd45edfa2d5f 100644
---- a/pkgs/tools/backup/btrbk/default.nix
-+++ b/pkgs/tools/backup/btrbk/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, coreutils, bash, btrfs-progs, openssh, perl, perlPackages
--, utillinux, asciidoc, asciidoctor, makeWrapper }:
-+, utillinux, asciidoc, asciidoctor, mbuffer, makeWrapper }:
- 
- stdenv.mkDerivation rec {
-   pname = "btrbk";
-@@ -38,15 +38,15 @@ stdenv.mkDerivation rec {
-   preFixup = ''
-     wrapProgram $out/sbin/btrbk \
-       --set PERL5LIB $PERL5LIB \
--      --prefix PATH ':' "${stdenv.lib.makeBinPath [ btrfs-progs bash openssh ]}"
-+      --prefix PATH ':' "${stdenv.lib.makeBinPath [ btrfs-progs bash mbuffer openssh ]}"
-   '';
- 
-   meta = with stdenv.lib; {
-     description = "A backup tool for btrfs subvolumes";
--    homepage = http://digint.ch/btrbk;
-+    homepage = https://digint.ch/btrbk;
-     license = licenses.gpl3;
-     platforms = platforms.unix;
--    maintainers = with maintainers; [ the-kenny ];
-+    maintainers = with maintainers; [ asymmetric the-kenny ];
-     inherit version;
-   };
- }
+ncmpc 0.36 isn't compatible with mpd 0.20 which is the version packaged on
+the release-19.09 branch.
+
+See https://github.com/NixOS/nixpkgs/pull/73000#issuecomment-551786649.
+
+This reverts commit 245f5ec32226b13909901e1427314a6fa5daaff5.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @fpletz @phi-gamma
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73508
+base-commit: 93633bbf48c9e0025d913ad40388ecfc1d21a307
