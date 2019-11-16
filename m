@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vym: 2.6.11 -> 2.7.0
-Date: Sat, 16 Nov 2019 08:53:44 +0000
-Message-ID: <73483.c554618243@nixpkgs.nixlore.dev>
-In-Reply-To: <73483@nixpkgs.nixlore.dev>
-References: <73483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam: use 32bit version of libva
+Date: Sat, 16 Nov 2019 09:07:20 +0000
+Message-ID: <73481.c554619212@nixpkgs.nixlore.dev>
+In-Reply-To: <73481@nixpkgs.nixlore.dev>
+References: <73481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73483#issuecomment-554618243
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73481#issuecomment-554619212
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As for the PR before those commits: please modify the commit message to adhere to the guidelines... 
-
-Sorry about that, I submitted this PR quickly through the website and I'm not sure how to change a commit message via the web interface.
+I'm going to give this about another 8 hours, seeing as steam is broken on master and stable for those who chose to click "update"
