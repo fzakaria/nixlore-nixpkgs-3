@@ -1,15 +1,38 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add configuration for GitHub stale bot
-Date: Sat, 16 Nov 2019 14:36:50 +0000
-Message-ID: <73444.merged.1573915010@nixpkgs.nixlore.dev>
-In-Reply-To: <73444@nixpkgs.nixlore.dev>
-References: <73444@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] systemd-networkd: add DHCPServer test
+Date: Sat, 16 Nov 2019 14:39:48 +0000
+Message-ID: <73505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73444
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73505
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac2e87944c3b6c9f928ed6966534a3847a368f78.
+###### Motivation for this change
+
+* Demonstrate https://github.com/NixOS/nixpkgs/issues/73504
+* Stop such regressions happening in future.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73505
+base-commit: 9d81c54b3187e4225713a32dcae82930138e62b7
