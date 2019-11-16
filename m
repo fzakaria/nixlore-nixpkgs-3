@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stone-phaser: init at 0.1.2
-Date: Sat, 16 Nov 2019 18:01:28 +0000
-Message-ID: <72710.r317981859@nixpkgs.nixlore.dev>
-In-Reply-To: <72710@nixpkgs.nixlore.dev>
-References: <72710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libexif: fix CVE-2018-20030
+Date: Sat, 16 Nov 2019 18:14:28 +0000
+Message-ID: <72958.c554661041@nixpkgs.nixlore.dev>
+In-Reply-To: <72958@nixpkgs.nixlore.dev>
+References: <72958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72710#pullrequestreview-317981859
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72958#issuecomment-554661041
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I left a pair of comments. Besides that, LGTM
+@vcunat Ah nice! I looked at the fetchpatch code but for some reason missed the `excludes` part.
