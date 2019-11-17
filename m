@@ -1,17 +1,36 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.maxminddb: Init at 1.5.0
-Date: Sun, 17 Nov 2019 21:39:01 +0000
-Message-ID: <73579.c554790207@nixpkgs.nixlore.dev>
-In-Reply-To: <73579@nixpkgs.nixlore.dev>
-References: <73579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildpack: init at 0.5.0
+Date: Sun, 17 Nov 2019 21:39:41 +0000
+Message-ID: <73583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73579#issuecomment-554790207
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73583
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse So what's needed is the Geoip 2 database somewhere (see also my #73578 PR for which I have a module ready). Then, (this is probably the most important part), enable the Geoip 2 plugin in Matomo. If you load the PHP module (`extension=${pkgs.phpPackages.maxminddb}/lib/php/extensions/maxminddb.so`), Matomo says something like this in the Geolocation config:
+###### Motivation for this change
+Add https://github.com/buildpack/pack
 
-![image](https://user-images.githubusercontent.com/4971975/69014469-0956a980-098b-11ea-9587-13506303258f.png)
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73583
+base-commit: 1fb4a93c3a37e4fdb0caf82dc5b5dfb2d654057c
