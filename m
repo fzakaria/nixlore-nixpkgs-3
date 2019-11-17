@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [19.09] vimPlugins.vimelette: init at 2019-05-02
-Date: Sun, 17 Nov 2019 17:01:20 +0000
-Message-ID: <73273.c554765361@nixpkgs.nixlore.dev>
-In-Reply-To: <73273@nixpkgs.nixlore.dev>
-References: <73273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostscript: add patch for CVE-2019-14869
+Date: Sun, 17 Nov 2019 17:01:30 +0000
+Message-ID: <73500.merged.1574010090@nixpkgs.nixlore.dev>
+In-Reply-To: <73500@nixpkgs.nixlore.dev>
+References: <73500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73273#issuecomment-554765361
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73500
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-interesting, do darwin installations normally default to the darwin variants? (did you switch it to the channel, or was that selected for you?)
+Merged into staging as 77cce0d48915b31eca89963d419f05135dcdeb60.
