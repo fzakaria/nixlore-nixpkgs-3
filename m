@@ -1,31 +1,27 @@
-From: "nek0" <nek0@nek0.eu>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] lmms: add missing dependency
-Date: Sun, 17 Nov 2019 13:29:56 +0000
-Message-ID: <73558.patch.29f9e803fc15@nixpkgs.nixlore.dev>
-In-Reply-To: <73558@nixpkgs.nixlore.dev>
-References: <73558@nixpkgs.nixlore.dev>
+Subject: nixos test driver doesn't work with multiple emptyDiskImages
+Date: Sun, 17 Nov 2019 13:48:25 +0000
+Message-ID: <73559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73558/commits/29f9e803fc15dfa1ebb9022528cff8479d1a4447
-X-GitHub-Login: nek0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73559
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/lmms/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Describe a NixOS VM test that uses `emptyDiskImages` on more than one VM, and run it via `nixosTests.testName`.
 
-diff --git a/pkgs/applications/audio/lmms/default.nix b/pkgs/applications/audio/lmms/default.nix
-index 1435541fe71c..99503fc3942b 100644
---- a/pkgs/applications/audio/lmms/default.nix
-+++ b/pkgs/applications/audio/lmms/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchFromGitHub, cmake, pkgconfig, alsaLib ? null, fftwFloat, fltk13
- , fluidsynth_1 ? null, lame ? null, libgig ? null, libjack2 ? null, libpulseaudio ? null
- , libsamplerate, libsoundio ? null, libsndfile, libvorbis ? null, portaudio ? null
--, qtbase, qtx11extras, qttools, SDL ? null }:
-+, qtbase, qtx11extras, qttools, SDL ? null, mkDerivation }:
- 
- mkDerivation rec {
-   pname = "lmms";
+Observe it works with the perl test driver, but fails with the python test driver.
+
+The python test code shows something like this:
+```
+qemu-system-x86_64: -drive file=/build /empty0.qcow2,id=drive2,if=none,index=2,werror=report: Failed to get "write" lock
+```
+
+This seems to be caused due to some differences in passing around environment to the `startVM` script created in `qemu-vm.nix`, which causes it to not create the `empty$idx.qcow2` images in a per-vm tmpdir, but all in the same location (and by that, trying to use `empty0.qcow2` from two different VMs at once.
+
+cc @tfc @Mic92 @worldofpeace
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/73559
