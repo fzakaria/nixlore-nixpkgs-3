@@ -1,16 +1,19 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skypeforlinux: 8.51.0.72 -> 8.54.0.85
-Date: Sun, 17 Nov 2019 11:13:53 +0000
-Message-ID: <72850.c554735515@nixpkgs.nixlore.dev>
-In-Reply-To: <72850@nixpkgs.nixlore.dev>
-References: <72850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] More flexible systemd expression for minimal builds
+Date: Sun, 17 Nov 2019 14:22:31 +0000
+Message-ID: <72802.c554750499@nixpkgs.nixlore.dev>
+In-Reply-To: <72802@nixpkgs.nixlore.dev>
+References: <72802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72850#issuecomment-554735515
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72802#issuecomment-554750499
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was updated in #72822 for r19.09
-Is v8.51.0.86 not working ?
+@kirelagin can you squash a80a7197a5c2a9ea00c960c431fb8643930a3449 into 62593e70c3f1e01d368f0cd110551ccc6571af26, and while doing so, rebase on latest staging?
+
+I think this is in general pretty useful, but wonder if we should make sure a minimal systemd gets built somewhere, too (so we see if it suddenly fails to build or dramatically increases in size).
+
+I'd be fine with merging it in as-is, but with using it, we'd decrease the risk of bitrot.
