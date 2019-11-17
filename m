@@ -1,38 +1,37 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dpdk: 19.08 -> 19.08.2, 17.11.6 -> 17.11.9, addressing CVE-2019-14818
-Date: Sun, 17 Nov 2019 12:49:30 +0000
-Message-ID: <73555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dpdk: 19.08 -> 19.08.2 (security)
+Date: Sun, 17 Nov 2019 12:49:31 +0000
+Message-ID: <73555.patch.fa9a372e18f7@nixpkgs.nixlore.dev>
+In-Reply-To: <73555@nixpkgs.nixlore.dev>
+References: <73555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73555/commits/fa9a372e18f7e74f3b7a5a2b69e30c99a214b976
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nvd.nist.gov/vuln/detail/CVE-2019-14818
-
-Reverse dependency `spdk` already broken.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+addressing CVE-2019-14818
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73555
-base-commit: 793637684f584c33e89a9cb0c28ad40e6adce4d6
+ pkgs/os-specific/linux/dpdk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/dpdk/default.nix b/pkgs/os-specific/linux/dpdk/default.nix
+index 9a74b0bb4a86..7525fc8e405b 100644
+--- a/pkgs/os-specific/linux/dpdk/default.nix
++++ b/pkgs/os-specific/linux/dpdk/default.nix
+@@ -8,11 +8,11 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   name = "dpdk-${version}" + lib.optionalString mod "-${kernel.version}";
+-  version = "19.08";
++  version = "19.08.2";
+ 
+   src = fetchurl {
+     url = "https://fast.dpdk.org/rel/dpdk-${version}.tar.xz";
+-    sha256 = "0xgrkip2aji1c7jy5gk38zzwlp5ap1s6dmbcag5dnyy3bmwvmp9y";
++    sha256 = "141bqqy4w6nzs9z70x7yv94a4gmxjfal46pxry9bwdh3zi1jwnyd";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
