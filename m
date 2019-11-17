@@ -1,15 +1,36 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lnd: 0.7.1 -> 0.8.1
-Date: Sun, 17 Nov 2019 19:45:50 +0000
-Message-ID: <73567.c554779209@nixpkgs.nixlore.dev>
-In-Reply-To: <73567@nixpkgs.nixlore.dev>
-References: <73567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sidequest: 0.7.5 -> 0.7.6
+Date: Sun, 17 Nov 2019 20:05:44 +0000
+Message-ID: <73581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73567#issuecomment-554779209
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73581
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made an upstream issue for the version https://github.com/lightningnetwork/lnd/issues/3735
+###### Motivation for this change
+Upstream update
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @joepie91
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73581
+base-commit: 35f3ecab634e900c73163c3793f58f2d8a5e2adf
