@@ -1,35 +1,36 @@
-From: "hkjn" <hkjn@users.noreply.github.com>
+From: "Henrik Jonsson" <me@hkjn.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wasabiwallet: 1.1.9 -> 1.1.9.2
-Date: Sun, 17 Nov 2019 01:55:07 +0000
-Message-ID: <73529@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wasabiwallet: 1.1.9 -> 1.1.9.2
+Date: Sun, 17 Nov 2019 01:55:08 +0000
+Message-ID: <73529.patch.ce987860f637@nixpkgs.nixlore.dev>
+In-Reply-To: <73529@nixpkgs.nixlore.dev>
+References: <73529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73529/commits/ce987860f637e04e92e2251e1bc24bed9230eed7
 X-GitHub-Login: hkjn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @mmahut
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73529
-base-commit: f394b560a56d80b6be43876963b2fdccb37661dc
+ pkgs/applications/blockchains/wasabiwallet/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/wasabiwallet/default.nix b/pkgs/applications/blockchains/wasabiwallet/default.nix
+index 6a5532f92c95..9599dc9407c3 100644
+--- a/pkgs/applications/blockchains/wasabiwallet/default.nix
++++ b/pkgs/applications/blockchains/wasabiwallet/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "wasabiwallet";
+-  version = "1.1.9";
++  version = "1.1.9.2";
+ 
+   src = fetchurl {
+     url = "https://github.com/zkSNACKs/WalletWasabi/releases/download/v${version}/WasabiLinux-${version}.tar.gz";
+-    sha256 = "1dz05ivhadfjfp4yfpz492401yznm3rlnx7g4nqzxwh4cmqzisrm";
++    sha256 = "0qcgrw106rqcls6p5iq02sq3w6xrzhc5z7w8v5almbw7ikv6f0s2";
+   };
+ 
+   dontBuild = true;
