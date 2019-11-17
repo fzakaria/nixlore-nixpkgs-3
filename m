@@ -1,18 +1,17 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodePackages."@angular/cli": disable analytics
-Date: Sun, 17 Nov 2019 03:56:13 +0000
-Message-ID: <73225.c554701430@nixpkgs.nixlore.dev>
-In-Reply-To: <73225@nixpkgs.nixlore.dev>
-References: <73225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.09] steam: use 32bit version of libva
+Date: Sun, 17 Nov 2019 04:06:52 +0000
+Message-ID: <73512.c554702129@nixpkgs.nixlore.dev>
+In-Reply-To: <73512@nixpkgs.nixlore.dev>
+References: <73512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73225#issuecomment-554701430
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73512#issuecomment-554702129
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So this is sort of odd...
-I just came across [this](https://github.com/angular/angular-cli/pull/13983) commit, which said it fixed this sort of issue before.
+Not sure what to say @jonringer... Sorry for merging the previous PR I guess. I tested the previous PR and it fixed my broken `steam`. Kids were happy. I thought we had a winner...
 
-I wonder why it suddenly stopped working; maybe addressing that issue might be a better idea?
+Mildly curious what the issue is.
