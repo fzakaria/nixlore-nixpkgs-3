@@ -1,44 +1,56 @@
-From: "wedens" <wedens@users.noreply.github.com>
+From: "rossabaker" <rossabaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: USB sound card is not detected after updating 19.09 channel
-Date: Sun, 17 Nov 2019 03:46:09 +0000
-Message-ID: <73531@nixpkgs.nixlore.dev>
+Subject: zoom-us: Sign In with SSO hangs on "Connecting..."
+Date: Sun, 17 Nov 2019 03:47:17 +0000
+Message-ID: <73532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73531
-X-GitHub-Login: wedens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73532
+X-GitHub-Login: rossabaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 **Describe the bug**
-I tried upgrading from 19.09.1172.2d896998dc9 to more recent 19.09.1254.9104be2ee08, but after the upgrade my usb sound card (EMU 0404) is not being detected as sound device. 
+After entering the domain for Sign In with SSO and clicking "Continue", the zoom window turns white with message "Connecting...", and never finishes.  After closing and restarting zoom, the application starts back up as "Connecting..." until the `~/.zoom` directory is removed.  Sign In with SSO still doesn't work.
 
-It shows in `dmesg` and `lsusb` as USB device, but not as a sound device in `/dev/snd/`, `/sys/class/sound`, `aplay -l`, `pactl list sinks`.
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Run `zoom-us`
+2. Click "Sign in"
+3. Click "Sign in with SSO"
+4. Enter domain and click "Continue"
+5. Observe "Connecting..."
+6. Close zoom window.
+7. Run `zoom-us`
+8. Observe "Connecting..."
+9. Close zoom window.
+10. `rm -r ~/.zoom`
+11. Run `zoom-us`
+12. Back to Step 2: Sign In button is available, but won't work.
 
-Plugging it in to other USB port doesn't help.
+**Expected behavior**
+After step 4, a browser should launch to complete the single sign in.
 
-I downgraded the kernel to LTS (4.19) to check if upgrade from 5.3.9 to 5.3.11 caused the problem, and the problem is still there with LTS kernel.
+**Additional context**
+`embeddedBrowserForSSOLogin` in ~/.config/zoomus.conf defaults to `true`. The behavior is unchanged if I set this variable to false and relaunch.  `xdg-open` is never called.
 
-I've checked `dmesg`/`journalctl -b` and there are no obvious errors.
+`embeddedBrowserForFacebookLogin` and `embeddedBrowserForGoogleLogin` both default to false.  When clicked, the Facebook and Google signins invoke `xdg-open http://`, resulting in an empty browser window.  When those variables are set to true, `xdg-open` is not invoked, and the zoom window closes without presenting a browser.  The application remains open and the tray is responsive, but there is no signin.  The workaround in #69352 does not work for me.
 
-Rolling back to 19.09.1172.2d896998dc9 makes the sound card work again.
+All three login methods work on Debian Stable.
 
 **Metadata**
+
+```
  - system: `"x86_64-linux"`
- - host os: `Linux 5.3.11, NixOS, 19.09.1254.9104be2ee08 (Loris)`
+ - host os: `Linux 5.3.8, NixOS, 20.03.git.c1966522d7d (Markhor)`
  - multi-user?: `yes`
  - sandbox: `yes`
- - version: `nix-env (Nix) 2.3`
- - channels(root): `"nixos-19.09.1019.c5aabb0d603"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
+ - version: `nix-env (Nix) 2.3.1`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/4pir570j86g0byq1pchcgfh845gigihx-nixpkgs`
 ```
 
+My `nixpkgs` is pinned to c1966522d7d5fa54db068140d212cba18731dd98.
+
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/73531
+GitHub: https://github.com/NixOS/nixpkgs/issues/73532
