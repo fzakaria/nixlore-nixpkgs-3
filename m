@@ -1,59 +1,19 @@
-From: "Pascal Hertleif" <killercup@gmail.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-fuzz: 0.5.3 -> 0.5.4
-Date: Sun, 17 Nov 2019 18:29:20 +0000
-Message-ID: <73576.patch.2966c496787e@nixpkgs.nixlore.dev>
-In-Reply-To: <73576@nixpkgs.nixlore.dev>
-References: <73576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lnd: 0.7.1 -> 0.8.1
+Date: Sun, 17 Nov 2019 18:41:32 +0000
+Message-ID: <73567.r318036326@nixpkgs.nixlore.dev>
+In-Reply-To: <73567@nixpkgs.nixlore.dev>
+References: <73567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73576/commits/2966c496787eb1b1a3ce158097d6ab61bf819b0c
-X-GitHub-Login: killercup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73567#pullrequestreview-318036326
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/rust/cargo-fuzz/default.nix         | 28 ++++++-------------
- 1 file changed, 8 insertions(+), 20 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/rust/cargo-fuzz/default.nix b/pkgs/development/tools/rust/cargo-fuzz/default.nix
-index 7ccc85283599..c5b45b92c812 100644
---- a/pkgs/development/tools/rust/cargo-fuzz/default.nix
-+++ b/pkgs/development/tools/rust/cargo-fuzz/default.nix
-@@ -2,28 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-fuzz";
--  version = "0.5.3"; # Note to self: on 0.5.4, remove the hand-added Cargo.lock
-+  version = "0.5.4";
- 
--  src =
--    let
--      source = fetchFromGitHub {
--        owner = "rust-fuzz";
--        repo = "cargo-fuzz";
--        rev = version;
--        sha256 = "1l452fnjw7i10nrd4y4rssi5d457vgjp6rhdr9cnq32bjhdkprrs";
--      };
--      cargo-lock = fetchurl {
--        url = "https://gist.githubusercontent.com/Ekleog/7d5b62d13b7207aafa4c37d1bbdf2de7/raw/c6027fc1c531947f4d6836a3c4cba1b3e24df24c/Cargo.lock";
--        sha256 = "0d7b6kxfbfvwksybzrihylamg2zv5fmsk9m6xshryhwipskzzvmd";
--      };
--    in
--    runCommand "cargo-fuzz-src" {} ''
--      cp -R ${source} $out
--      chmod +w $out
--      cp ${cargo-lock} $out/Cargo.lock
--    '';
-+  src = fetchFromGitHub {
-+    owner = "rust-fuzz";
-+    repo = "cargo-fuzz";
-+    rev = version;
-+    sha256 = "0qy4xb7bxyw2x2ya7zmbkz48wxb69jcnvvj7021f1kyc6wdwcxs7";
-+  };
- 
--  cargoSha256 = "19kldw2sx0jd89q5q9cwmdcaan148s45fxlb2m0vdxwb69crb7yp";
-+  cargoSha256 = "1d42cmpg1yn1ql9isx26kxsxzf5rg6qw6j948skc5p054r0c9n3f";
- 
-   meta = with stdenv.lib; {
-     description = "Command line helpers for fuzzing";
+There is no non-beta release of this package, so having a beta release is okay.
+
+Reviewed-by: ryantm <ryantm@users.noreply.github.com>
