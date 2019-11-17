@@ -1,71 +1,19 @@
-From: "bluescreen303" <bluescreen303@users.noreply.github.com>
+From: "killercup" <killercup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NFS4 server with Kerberos does not work
-Date: Sun, 17 Nov 2019 15:28:43 +0000
-Message-ID: <72722.c554756693@nixpkgs.nixlore.dev>
-In-Reply-To: <72722@nixpkgs.nixlore.dev>
-References: <72722@nixpkgs.nixlore.dev>
+Subject: Re: zola 0.9.0 doesn't build on darwin
+Date: Sun, 17 Nov 2019 22:29:29 +0000
+Message-ID: <72972.c554794824@nixpkgs.nixlore.dev>
+In-Reply-To: <72972@nixpkgs.nixlore.dev>
+References: <72972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72722#issuecomment-554756693
-X-GitHub-Login: bluescreen303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72972#issuecomment-554794824
+X-GitHub-Login: killercup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the late reply!
+Oh, that goes in the right direction, @dywedir! But it might be easier: cargo also has a mechanism of excluding files!
 
-both machines have:
-```
-    networking.hosts."127.0.1.1" = [ "${config.networking.hostName}.lan" ];
+@Keats, I'm pinging you because zola fails to build on macOS with vendored dependecies. This is because sass-sys includes the original `libsass/test/e2e/unicode-pwd` files which happen to conflict after the unicode normalization that macOS applies.
 
-    krb5 = {
-        enable = true;
-        domain_realm.".lan" = "LAN";
-        libdefaults.default_realm = "LAN";
-        realms."LAN" = {
-            admin_server = "bluebox.lan";
-            kdc = "bluebox.lan";
-        };
-    };
-```
-
-bluebox (the server):
-```
-    networking = {
-        hostName = "bluebox";
-        firewall = {
-            enable = true;
-            allowedTCPPorts = [
-                                2049 # nfs
-                                88 # kerberos
-                                749 # kerberos admin
-                              ];
-      };
-    };
-    services = {
-        kerberos_server = {
-            enable = true;
-            realms."LAN" = {};
-        };
-        nfs.server = {
-            enable = true;
-            exports = ''
-                /mnt bluescreen.lan(rw,no_root_squash,crossmnt,sec=krb5) 
-            '';
-        };
-    };
-```
-
-bluescreen (the client):
-```
-    fileSystems."/bluebox" = {
-        device = "bluebox.lan:/mnt";
-        fsType = "nfs";
-        options = [ "x-systemd.automount" "noauto" "nfsvers=4.2" "sec=krb5"];
-    };
-```
-
-Other setup (which is manual / imperative) is kerberos itself. Described [here](https://serverfault.com/questions/989749/how-should-i-proceed-debugging-nfs4kerberos) 
-
-Everything works fine if I remove `sec=krb5`, so it's clear the issue lies in there.
-Client side seems fine as well, because the same thing (including sec=krb5) works when I point the filesystem to a debian-based machine. So it must be something on the nfsd (server) side on NixOS.
+Could I trouble you to release a new patch release of sass-sys that [excludes](https://doc.rust-lang.org/cargo/reference/manifest.html#the-exclude-and-include-fields-optional) this `libsass/test` directory in the Cargo.toml so it won't be part of the artifact on crates.io? If we then bump this dependency in zola (can be a local patch here first), it should build again.
