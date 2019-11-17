@@ -1,27 +1,37 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmobar: tzdata patch
-Date: Sun, 17 Nov 2019 08:14:02 +0000
-Message-ID: <73510.rc347123092@nixpkgs.nixlore.dev>
-In-Reply-To: <73510.patch.e168c9ae1eab@nixpkgs.nixlore.dev>
-References: <73510@nixpkgs.nixlore.dev> <73510.patch.e168c9ae1eab@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flow: 0.111.3 -> 0.112.0
+Date: Sun, 17 Nov 2019 08:14:25 +0000
+Message-ID: <73541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73510#discussion_r347123092
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73541
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-> @@ -636,4 +636,9 @@ self: super: builtins.intersectAttrs super {
->    # need it during the build itself, too.
->    cairo = addBuildTool super.cairo self.buildHaskellPackages.gtk2hs-buildtools;
->    pango = disableHardening (addBuildTool super.pango self.buildHaskellPackages.gtk2hs-buildtools) ["fortify"];
-> +
-> +  # The DateZone xmobar plugin has the hardcoded path /usr/share/zoneinfo
 
-Thanks for submitting the fix upstream!
+###### Motivation for this change
+Changelog: https://github.com/facebook/flow/releases/tag/v0.112.0
 
-Please edit this comment to link to https://github.com/jaor/xmobar/pull/411 so that the nixpkgs haskell maintainers know when this can be removed.
+###### Things done
 
-(Or you could just close this PR and wait for an upstream release to fix this problem...)
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73541
+base-commit: 1296f83a088333f7396f7e0f6f090cfab7de029e
