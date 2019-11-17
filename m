@@ -1,40 +1,17 @@
-From: "Flakebi" <flakebi@t-online.de>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dotnet-sdk: 2.2.401 -> 3.0.100
-Date: Sun, 17 Nov 2019 12:07:05 +0000
-Message-ID: <73551.patch.2a22c0c6e3a9@nixpkgs.nixlore.dev>
-In-Reply-To: <73551@nixpkgs.nixlore.dev>
-References: <73551@nixpkgs.nixlore.dev>
+Subject: Re: systemd-networkd's DHCPServer does not start a DHCP server.
+Date: Sun, 17 Nov 2019 12:07:17 +0000
+Message-ID: <73504.c554739182@nixpkgs.nixlore.dev>
+In-Reply-To: <73504@nixpkgs.nixlore.dev>
+References: <73504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73551/commits/2a22c0c6e3a914effcc06648b15e3d08449605c7
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73504#issuecomment-554739182
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/dotnet/sdk/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> I think this is an upstream bug - I asked in systemd/systemd#14010 (comment) for a backport to systemd-stable (which our systemd derivation bases on)
 
-diff --git a/pkgs/development/compilers/dotnet/sdk/default.nix b/pkgs/development/compilers/dotnet/sdk/default.nix
-index 984ab39c91ad..2795f7e4d8ec 100644
---- a/pkgs/development/compilers/dotnet/sdk/default.nix
-+++ b/pkgs/development/compilers/dotnet/sdk/default.nix
-@@ -12,14 +12,14 @@ let
-   rpath = stdenv.lib.makeLibraryPath [ stdenv.cc.cc libunwind libuuid icu openssl zlib curl ];
- in
-   stdenv.mkDerivation rec {
--    version = "2.2.401";
--    netCoreVersion = "2.2.6";
-+    version = "3.0.100";
-+    netCoreVersion = "3.0.0";
-     pname = "dotnet-sdk";
- 
-     src = fetchurl {
-       url = "https://dotnetcli.azureedge.net/dotnet/Sdk/${version}/${pname}-${version}-linux-x64.tar.gz";
-       # use sha512 from the download page
--      sha512 = "05w3zk7bcd8sv3k4kplf20j906and2006g1fggq7y6kaxrlhdnpd6jhy6idm8v5bz48wfxga5b4yys9qx0fp3p8yl7wi67qljpzrq88";
-+      sha512 = "766da31f9a0bcfbf0f12c91ea68354eb509ac2111879d55b656f19299c6ea1c005d31460dac7c2a4ef82b3edfea30232c82ba301fb52c0ff268d3e3a1b73d8f7";
-     };
- 
-     sourceRoot = ".";
+Great. I wasn't aware systemd provided a stable track. I'm happy to wait a day or two, to see if upstream backport the fix.
