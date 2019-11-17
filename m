@@ -1,15 +1,19 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/development/libraries: add missing descriptions and homepages
-Date: Sun, 17 Nov 2019 09:41:22 +0000
-Message-ID: <73312.merged.1573983682@nixpkgs.nixlore.dev>
-In-Reply-To: <73312@nixpkgs.nixlore.dev>
-References: <73312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Trivial] Fix IDs on docs for running tests
+Date: Sun, 17 Nov 2019 09:47:28 +0000
+Message-ID: <73526.r318010483@nixpkgs.nixlore.dev>
+In-Reply-To: <73526@nixpkgs.nixlore.dev>
+References: <73526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73312
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73526#pullrequestreview-318010483
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96476e6b2a82034c21f1ddc3476a5859a7d79e95.
+Approved.
+
+Built manual with `nix build -f nixos/release.nix manual` and looks good.
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
