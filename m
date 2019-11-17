@@ -1,37 +1,28 @@
-From: =?utf-8?q?Milan_P=C3=A4ssler?= <mil@nyantec.com>
+From: "jumper149" <jumper149@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bird: compile with libssh for rpki support
-Date: Sat, 16 Nov 2019 23:49:17 +0000
-Message-ID: <73525.patch.b4f506f2278b@nixpkgs.nixlore.dev>
-In-Reply-To: <73525@nixpkgs.nixlore.dev>
-References: <73525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blugon: init at 1.11.4
+Date: Sun, 17 Nov 2019 00:04:08 +0000
+Message-ID: <73476.rc347112169@nixpkgs.nixlore.dev>
+In-Reply-To: <73476.rc347087058@nixpkgs.nixlore.dev>
+References: <73476@nixpkgs.nixlore.dev> <73476.rc347087058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73525/commits/b4f506f2278b6f55849467864d47987936c9b143
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73476#discussion_r347112169
+X-GitHub-Login: jumper149
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/bird/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/blugon/default.nix b/pkgs/applications/misc/blugon/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "blugon";
+> +  version = "1.11.4";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "jumper149";
+> +    repo = "blugon";
+> +    rev = "c53b47eac7f9b23adeb62f8df10f38ffbc0dd156";
 
-diff --git a/pkgs/servers/bird/default.nix b/pkgs/servers/bird/default.nix
-index 7ac7bc8e918e..2cc27eda1d4d 100644
---- a/pkgs/servers/bird/default.nix
-+++ b/pkgs/servers/bird/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, fetchpatch, flex, bison, readline }:
-+{ lib, stdenv, fetchurl, fetchpatch, flex, bison, readline, libssh }:
- 
- with lib;
- 
-@@ -15,7 +15,7 @@ let
-       };
- 
-       nativeBuildInputs = [ flex bison ];
--      buildInputs = [ readline ];
-+      buildInputs = [ readline libssh ];
- 
-       patches = [
-         (./. + "/dont-create-sysconfdir-${builtins.substring 0 1 version}.patch")
+Created a [release](https://github.com/jumper149/blugon/tree/1.11.4).
+Commit hash stays the same.
