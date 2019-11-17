@@ -1,65 +1,37 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "rixed" <rixed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildpack: init at 0.5.0
-Date: Sun, 17 Nov 2019 21:39:42 +0000
-Message-ID: <73583.patch.d3df05e61d17@nixpkgs.nixlore.dev>
-In-Reply-To: <73583@nixpkgs.nixlore.dev>
-References: <73583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocaml-kafka: init at 0.4
+Date: Sun, 17 Nov 2019 21:48:17 +0000
+Message-ID: <73584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73583/commits/d3df05e61d17e20f9c345f45c80a12675b5ac087
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73584
+X-GitHub-Login: rixed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/buildpack/default.nix | 26 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/tools/buildpack/default.nix
+##### Motivation for this change
 
-diff --git a/pkgs/development/tools/buildpack/default.nix b/pkgs/development/tools/buildpack/default.nix
-new file mode 100644
-index 000000000000..8c1a2bbb62d4
---- /dev/null
-+++ b/pkgs/development/tools/buildpack/default.nix
-@@ -0,0 +1,26 @@
-+{ lib, buildGoPackage, fetchFromGitHub }:
-+
-+buildGoPackage rec {
-+  pname = "pack";
-+  version = "0.5.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "buildpack";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0yh62h7lz2i07gixccmfyxk607djp1nrs57rzk7nkxnjcj4jj5sr";
-+  };
-+
-+  goPackagePath = "github.com/buildpack/pack";
-+
-+  subPackages = [ "cmd/pack" ];
-+
-+  buildFlagsArray = [ "-ldflags=-s -w -X github.com/buildpack/pack/cmd.Version=${version}" ];
-+
-+  meta = with lib; {
-+    homepage = "https://buildpacks.io/";
-+    description = "Local CLI for building apps using Cloud Native Buildpacks";
-+    license = licenses.asl20;
-+    maintainers = [ maintainers.marsam ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 111f3df981f5..47a00d800804 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1249,6 +1249,8 @@ in
-     asciidoc = asciidoc-full;
-   };
- 
-+  buildpack = callPackage ../development/tools/buildpack { };
-+
-   buildtorrent = callPackage ../tools/misc/buildtorrent { };
- 
-   bustle = haskellPackages.bustle;
+Add the kafka bindings to OCaml
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+that's me
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73584
+base-commit: 758efb93480ed94d718c824a4472a3f5cae551c9
