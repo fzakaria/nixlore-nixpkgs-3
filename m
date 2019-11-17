@@ -1,52 +1,32 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] digikam: disable JPEG2000 support by default
-Date: Sun, 17 Nov 2019 22:28:59 +0000
-Message-ID: <73586.patch.acd905893148@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] k2pdfopt: disable JPEG2000 support by default
+Date: Sun, 17 Nov 2019 22:29:00 +0000
+Message-ID: <73586.patch.ab8889d8b18a@nixpkgs.nixlore.dev>
 In-Reply-To: <73586@nixpkgs.nixlore.dev>
 References: <73586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73586/commits/acd905893148adadf3e5ff080bba71cd940cf93a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73586/commits/ab8889d8b18aab8a80242b695256d5bcee19f8e8
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-jasper has several unfixed CVE and seems unmaintained
-Upstream open bug to replace it with OpenJPEG is:
-https://bugs.kde.org/show_bug.cgi?id=364231
+jasper has unfixed CVE
 ---
- pkgs/applications/graphics/digikam/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/k2pdfopt/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/graphics/digikam/default.nix b/pkgs/applications/graphics/digikam/default.nix
-index 1fc15af72441..1d9b06de29f6 100644
---- a/pkgs/applications/graphics/digikam/default.nix
-+++ b/pkgs/applications/graphics/digikam/default.nix
-@@ -26,7 +26,7 @@
- , exiv2
- , ffmpeg
- , flex
--, jasper
-+, jasper ? null, withJpeg2k ? false  # disable JPEG2000 support, jasper has unfixed CVE
- , lcms2
- , lensfun
- , libgphoto2
-@@ -70,7 +70,6 @@ mkDerivation rec {
-     exiv2
-     ffmpeg
-     flex
--    jasper
-     lcms2
-     lensfun
-     libgphoto2
-@@ -103,7 +102,8 @@ mkDerivation rec {
-     marble
-     oxygen
-     threadweaver
--  ];
-+  ]
-+  ++ lib.optionals withJpeg2k [ jasper ];
- 
-   enableParallelBuilding = true;
- 
+diff --git a/pkgs/applications/misc/k2pdfopt/default.nix b/pkgs/applications/misc/k2pdfopt/default.nix
+index a2eba8e08c27..aedfff40d702 100644
+--- a/pkgs/applications/misc/k2pdfopt/default.nix
++++ b/pkgs/applications/misc/k2pdfopt/default.nix
+@@ -3,7 +3,7 @@
+ , enableGSL ? true, gsl
+ , enableGhostScript ? true, ghostscript
+ , enableMuPDF ? true, mupdf
+-, enableJPEG2K ? true, jasper
++, enableJPEG2K ? false, jasper ? null  # disabled by default, jasper has unfixed CVE
+ , enableDJVU ? true, djvulibre
+ , enableGOCR ? false, gocr # Disabled by default due to crashes
+ , enableTesseract ? true, leptonica, tesseract4
