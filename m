@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grip-0.8: indexed grip
-Date: Fri, 15 Nov 2019 23:40:45 +0000
-Message-ID: <60182.c554571577@nixpkgs.nixlore.dev>
-In-Reply-To: <60182@nixpkgs.nixlore.dev>
-References: <60182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-packr: init at 1.13.7
+Date: Sun, 17 Nov 2019 10:16:00 +0000
+Message-ID: <60069.c554731435@nixpkgs.nixlore.dev>
+In-Reply-To: <60069@nixpkgs.nixlore.dev>
+References: <60069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60182#issuecomment-554571577
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60069#issuecomment-554731435
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tex We have always lacked a sufficiently good automated mechanism for copying all of the required DLLs into the `bin/` directory. But if you build `nix-build '<nixpkgs>' -A pkgsCross.mingwW64.threadsCross` you can get the DLL and copy it yourself.
+packr has been updated to v2. Should that be packaged instead?
+
+https://github.com/gobuffalo/packr/blob/master/v2/README.md
