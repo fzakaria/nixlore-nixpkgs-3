@@ -1,100 +1,39 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hyperspace: init at 1.1.4
-Date: Sun, 17 Nov 2019 14:35:17 +0000
-Message-ID: <73564.patch.b155ba0ce63b@nixpkgs.nixlore.dev>
-In-Reply-To: <73564@nixpkgs.nixlore.dev>
-References: <73564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] masterpdfeditor: 5.4.10 -> 5.4.38
+Date: Sun, 17 Nov 2019 14:38:02 +0000
+Message-ID: <73565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73564/commits/b155ba0ce63bfd0489eb677054910c45be6f8d2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73565
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/hyperspace/default.nix | 61 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 63 insertions(+)
- create mode 100644 pkgs/applications/misc/hyperspace/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/hyperspace/default.nix b/pkgs/applications/misc/hyperspace/default.nix
-new file mode 100644
-index 000000000000..f2d6295c8af2
---- /dev/null
-+++ b/pkgs/applications/misc/hyperspace/default.nix
-@@ -0,0 +1,61 @@
-+{ stdenv, fetchurl, lib
-+, autoPatchelfHook, dpkg
-+, libX11, libXext, libXi, libXau, libXrender, libXft, libXmu, libSM, libXcomposite, libXfixes, libXpm
-+, libXinerama, libXdamage, libICE, libXtst, libXaw, fontconfig, pango, cairo, glib, libxml2, atk, gtk3
-+, gdk-pixbuf, nss, nspr, libXScrnSaver, alsa-lib, udev, libdrm, libGL, mesa
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "hyperspace";
-+  version = "1.1.4";
-+
-+  src = fetchurl {
-+    url = "https://github.com/hyperspacedev/${pname}/releases/download/v${version}/${pname}_${version}_amd64.deb";
-+    sha256 = "TCkMe4uxgWWSzemJfsbxKYHB2vUavhI1248t5CcsD+8=";
-+  };
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    dpkg
-+  ];
-+
-+  unpackPhase = ''
-+    dpkg-deb -vx $src .
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out
-+
-+    mv ./usr/* $out/
-+
-+    mv ./opt/Hyperspace\ Desktop $out/share/hyperspace
-+
-+    mkdir -p $out/bin
-+    ln -s $out/share/hyperspace/hyperspace $out/bin/hyperspace
-+
-+    rm -vrf $out/share/hyperspace/{libGLESv2.so,libEGL.so,swiftshader}
-+
-+    substituteInPlace $out/share/applications/hyperspace.desktop \
-+     --replace 'Exec="/opt/Hyperspace Desktop/hyperspace"' \
-+               'Exec="$out/bin/hyperspace"'
-+  '';
-+
-+  buildInputs = [
-+    stdenv.cc.cc libX11 libXext libXi libXau libXrender libXft libXmu libSM libXcomposite libXfixes libXpm
-+    libXinerama libXdamage libICE libXtst libXaw fontconfig pango cairo glib libxml2 atk gtk3
-+    gdk-pixbuf nss nspr libXScrnSaver alsa-lib libdrm mesa
-+  ];
-+
-+  runtimeDependencies = [ libGL udev ];
-+
-+  dontBuild = true;
-+  dontStrip = true;
-+  dontPatchELF = true;
-+
-+  meta = with lib; {
-+    description = "A beautiful, fluffy client for the fediverse";
-+    homepage = "https://hyperspace.marquiskurt.net";
-+    license = licenses.npl4;
-+    maintainers = with maintainers; [ dtzWill ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7186cc886971..0ad7b85db3f0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25747,6 +25747,8 @@ with pkgs;
- 
-   hyperledger-fabric = callPackage ../tools/misc/hyperledger-fabric { };
- 
-+  hyperspace = callPackage ../applications/misc/hyperspace { };
-+
-   jackline = callPackage ../applications/networking/instant-messengers/jackline {
-     ocamlPackages = ocaml-ng.ocamlPackages_4_08;
-   };
+https://code-industry.net/what-is-new-in-master-pdf-editor-5/
+
+(rolling changelog, but should be at top for the immediate future.. :))
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @cmcdragonkai @flokli
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73565
+base-commit: 1296f83a088333f7396f7e0f6f090cfab7de029e
