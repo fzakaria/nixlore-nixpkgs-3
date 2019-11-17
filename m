@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kak-lsp: init at 6.0.1
-Date: Mon, 11 Nov 2019 21:22:32 +0000
-Message-ID: <54348.closed.1573507352@nixpkgs.nixlore.dev>
-In-Reply-To: <54348@nixpkgs.nixlore.dev>
-References: <54348@nixpkgs.nixlore.dev>
+Subject: Re: installer iso does not boot with AMD Ryzen 7 with Vega 10 integrated graphics
+Date: Sun, 17 Nov 2019 01:24:03 +0000
+Message-ID: <54378.c554691716@nixpkgs.nixlore.dev>
+In-Reply-To: <54378@nixpkgs.nixlore.dev>
+References: <54378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54348
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54378#issuecomment-554691716
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This is resolved if you update the BIOS firmware now.
