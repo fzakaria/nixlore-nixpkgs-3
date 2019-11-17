@@ -1,17 +1,27 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd-networkd: add DHCPServer test
-Date: Sun, 17 Nov 2019 13:09:39 +0000
-Message-ID: <73505.r318019450@nixpkgs.nixlore.dev>
-In-Reply-To: <73505@nixpkgs.nixlore.dev>
-References: <73505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dpdk: build with meson, odp-dpdk: -> 1.22.0.0
+Date: Sun, 17 Nov 2019 13:11:00 +0000
+Message-ID: <73186.rc347135619@nixpkgs.nixlore.dev>
+In-Reply-To: <73186.rc344636193@nixpkgs.nixlore.dev>
+References: <73186@nixpkgs.nixlore.dev> <73186.rc344636193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73505#pullrequestreview-318019450
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73186#discussion_r347135619
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/dpdk/default.nix b/pkgs/os-specific/linux/dpdk/default.nix
+> @@ -1,54 +1,38 @@
+> [...]
+> -    "kerneldir=$(kmod)/lib/modules/${kver}"
+> -  ];
+> +  mesonFlags = [
+> +    "-Denable_docs=true"
+> +    "-Denable_kmods=${if kernel != null then "true" else "false"}"
+> +  ]
+> +  ++ lib.optional (shared == false) [ "-Ddefault_library=static" ]
+> +  ++ lib.optional stdenv.isx86_64 "-Dmachine=nehalem"
 
-Reviewed-by: prusnak <prusnak@users.noreply.github.com>
+Okay :-)
