@@ -1,39 +1,30 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/samba: fix autostart service
-Date: Sun, 17 Nov 2019 15:50:14 +0000
-Message-ID: <73569@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/samba: fix autostart service
+Date: Sun, 17 Nov 2019 15:50:15 +0000
+Message-ID: <73569.patch.576fa2688d3e@nixpkgs.nixlore.dev>
+In-Reply-To: <73569@nixpkgs.nixlore.dev>
+References: <73569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73569/commits/576fa2688d3eb4e205fd26fe4c6bd07fc6ebd6a6
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixed autosart samba service.
-Discussion - https://github.com/NixOS/nixpkgs/pull/73061
-
-cc @flokli
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73569
-base-commit: e1e381f02f436e15aa89e787f19d739c2273472d
+ nixos/modules/services/network-filesystems/samba.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/network-filesystems/samba.nix b/nixos/modules/services/network-filesystems/samba.nix
+index 0315c1c71ee3..c66011afccbe 100644
+--- a/nixos/modules/services/network-filesystems/samba.nix
++++ b/nixos/modules/services/network-filesystems/samba.nix
+@@ -40,6 +40,7 @@ let
+   daemonService = appName: args:
+     { description = "Samba Service Daemon ${appName}";
+ 
++      after = [ (mkIf (cfg.enableNmbd && "${appName}" == "smbd") "samba-nmbd.service") ];
+       requiredBy = [ "samba.target" ];
+       partOf = [ "samba.target" ];
+ 
