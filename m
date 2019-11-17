@@ -1,27 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "judaew" <judaew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yabai: init at 2.1.2
-Date: Sun, 17 Nov 2019 22:29:58 +0000
-Message-ID: <73260.rc347163993@nixpkgs.nixlore.dev>
-In-Reply-To: <73260.patch.cdd99df55c80@nixpkgs.nixlore.dev>
-References: <73260@nixpkgs.nixlore.dev> <73260.patch.cdd99df55c80@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] keybase, keybase-gui: 4.7.2 -> 5.0.0; add dependence, license
+Date: Sun, 17 Nov 2019 22:31:25 +0000
+Message-ID: <73480.c554795013@nixpkgs.nixlore.dev>
+In-Reply-To: <73480@nixpkgs.nixlore.dev>
+References: <73480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73260#discussion_r347163993
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73480#issuecomment-554795013
+X-GitHub-Login: judaew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/yabai/default.nix b/pkgs/os-specific/darwin/yabai/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    install -d $out/bin
-> +    cp bin/yabai $out/bin
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "A tiling window manager for macOS based on binary space partitioning";
-> +    homepage = https://github.com/koekeishiya/yabai;
-> +    platforms = platforms.darwin;
-
-a maintainer would be cool
+@ryantm Please close this pull request [#72147](https://github.com/NixOS/nixpkgs/pull/72147) . The commit has been moved here and the change is already merged.
