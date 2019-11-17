@@ -1,41 +1,30 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/magnetico: order after network.target
-Date: Sun, 17 Nov 2019 10:19:08 +0000
-Message-ID: <73545.patch.c01eda58b0fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/tests: add magnetico test
+Date: Sun, 17 Nov 2019 10:19:09 +0000
+Message-ID: <73545.patch.728f74ef9cfd@nixpkgs.nixlore.dev>
 In-Reply-To: <73545@nixpkgs.nixlore.dev>
 References: <73545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73545/commits/c01eda58b0fa03db32a9757064c529a20bd59fb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73545/commits/728f74ef9cfd942d509c2554fbb4a47d4dfc3313
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 84648672421cb6a360cb226356c8209670fc8c27)
 ---
- nixos/modules/services/torrent/magnetico.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/all-tests.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/services/torrent/magnetico.nix b/nixos/modules/services/torrent/magnetico.nix
-index 926d02d85557..e2774281c803 100644
---- a/nixos/modules/services/torrent/magnetico.nix
-+++ b/nixos/modules/services/torrent/magnetico.nix
-@@ -177,7 +177,7 @@ in {
-     systemd.services.magneticod = {
-       description = "Magnetico DHT crawler";
-       wantedBy = [ "multi-user.target" ];
--      after    = [ "network-online.target" ];
-+      after    = [ "network.target" ];
- 
-       serviceConfig = {
-         User      = "magnetico";
-@@ -189,7 +189,7 @@ in {
-     systemd.services.magneticow = {
-       description = "Magnetico web interface";
-       wantedBy = [ "multi-user.target" ];
--      after    = [ "network-online.target" "magneticod.service"];
-+      after    = [ "network.target" "magneticod.service"];
- 
-       serviceConfig = {
-         User           = "magnetico";
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index f0a0414a81ca..c5191b9eb2d8 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -154,6 +154,7 @@ in
+   loki = handleTest ./loki.nix {};
+   #logstash = handleTest ./logstash.nix {};
+   lorri = handleTest ./lorri/default.nix {};
++  magnetico = handleTest ./magnetico.nix {};
+   mailcatcher = handleTest ./mailcatcher.nix {};
+   mathics = handleTest ./mathics.nix {};
+   matrix-synapse = handleTest ./matrix-synapse.nix {};
