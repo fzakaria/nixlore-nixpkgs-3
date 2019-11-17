@@ -1,15 +1,16 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] skypeforlinux: 8.51.0.72 -> 8.54.0.85
-Date: Sun, 17 Nov 2019 10:45:44 +0000
-Message-ID: <72850.c554733505@nixpkgs.nixlore.dev>
+Date: Sun, 17 Nov 2019 11:13:53 +0000
+Message-ID: <72850.c554735515@nixpkgs.nixlore.dev>
 In-Reply-To: <72850@nixpkgs.nixlore.dev>
 References: <72850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72850#issuecomment-554733505
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72850#issuecomment-554735515
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this could be a candidate for backporting to 19.09, as currently this seems broken. I think in such a case a version upgrade of such a leaf package is probably legitimate for the stable release.
+It was updated in #72822 for r19.09
+Is v8.51.0.86 not working ?
