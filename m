@@ -1,43 +1,31 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] libraw: disable JPEG2000 support by default
-Date: Sun, 17 Nov 2019 22:29:05 +0000
-Message-ID: <73586.patch.9ee141e8c4cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] openscenegraph: disable jasper by default
+Date: Sun, 17 Nov 2019 22:29:06 +0000
+Message-ID: <73586.patch.d2a536ff9a83@nixpkgs.nixlore.dev>
 In-Reply-To: <73586@nixpkgs.nixlore.dev>
 References: <73586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73586/commits/9ee141e8c4cd6b5dd3d71d9ebf9c763f97fb27ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73586/commits/d2a536ff9a832c4bbeb62db081c3f42500ff9800
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-jasper has many security issues and it's only used for some
-old Redcine cameras. See:
-https://github.com/LibRaw/LibRaw/issues/69
 ---
- pkgs/development/libraries/libraw/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/openscenegraph/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libraw/default.nix b/pkgs/development/libraries/libraw/default.nix
-index 62fa8c1a675b..00288e359dfb 100644
---- a/pkgs/development/libraries/libraw/default.nix
-+++ b/pkgs/development/libraries/libraw/default.nix
-@@ -1,4 +1,7 @@
--{ stdenv, fetchurl, lcms2, jasper, pkgconfig }:
-+{ stdenv, fetchurl, lcms2, pkgconfig
-+, jasper ? null, withJpeg2k ? false
-+# disable JPEG2000 support by default as jasper has many CVE
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "libraw";
-@@ -11,7 +14,7 @@ stdenv.mkDerivation rec {
- 
-   outputs = [ "out" "lib" "dev" "doc" ];
- 
--  buildInputs = [ jasper ];
-+  buildInputs = stdenv.lib.optionals withJpeg2k [ jasper ];
- 
-   propagatedBuildInputs = [ lcms2 ];
- 
+diff --git a/pkgs/development/libraries/openscenegraph/default.nix b/pkgs/development/libraries/openscenegraph/default.nix
+index 9be5018dc29b..b12ca67655b9 100644
+--- a/pkgs/development/libraries/openscenegraph/default.nix
++++ b/pkgs/development/libraries/openscenegraph/default.nix
+@@ -2,7 +2,7 @@
+   libX11, libXinerama, libXrandr, libGLU, libGL,
+   glib, ilmbase, libxml2, pcre, zlib,
+   jpegSupport ? true, libjpeg,
+-  jasperSupport ? true, jasper,
++  jasperSupport ? false, jasper,  # disable jasper by default (many CVE)
+   exrSupport ? false, openexr,
+   gifSupport ? true, giflib,
+   pngSupport ? true, libpng,
