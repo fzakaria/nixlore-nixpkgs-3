@@ -1,15 +1,15 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] async: init at 0.1.1
-Date: Sun, 17 Nov 2019 19:40:19 +0000
-Message-ID: <73575.merged.1574019619@nixpkgs.nixlore.dev>
-In-Reply-To: <73575@nixpkgs.nixlore.dev>
-References: <73575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lnd: 0.7.1 -> 0.8.1
+Date: Sun, 17 Nov 2019 19:43:20 +0000
+Message-ID: <73567.merged.1574019800@nixpkgs.nixlore.dev>
+In-Reply-To: <73567@nixpkgs.nixlore.dev>
+References: <73567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73567
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88ed6b2674fe2331004fd8064f5b9d6c121b380e.
+Merged into master as 35f3ecab634e900c73163c3793f58f2d8a5e2adf.
