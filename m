@@ -1,80 +1,51 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] grib-api: replace jasper with openjpeg
-Date: Sun, 17 Nov 2019 22:29:03 +0000
-Message-ID: <73586.patch.652a178840a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] libicns: replace jasper with openjpeg
+Date: Sun, 17 Nov 2019 22:29:04 +0000
+Message-ID: <73586.patch.329270e85208@nixpkgs.nixlore.dev>
 In-Reply-To: <73586@nixpkgs.nixlore.dev>
 References: <73586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73586/commits/652a178840a08527bfd41aa871820c66bd0b8c57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73586/commits/329270e8520820e5aebe43f78dd9a50eed4c565c
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/grib-api/default.nix            | 20 ++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/libicns/default.nix | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/grib-api/default.nix b/pkgs/development/libraries/grib-api/default.nix
-index 38243ce5a6d8..0c9e4bf31563 100644
---- a/pkgs/development/libraries/grib-api/default.nix
-+++ b/pkgs/development/libraries/grib-api/default.nix
-@@ -1,5 +1,5 @@
--{ fetchurl, stdenv,
--  cmake, netcdf, gfortran, jasper, libpng,
-+{ fetchurl, fetchpatch, stdenv,
-+  cmake, netcdf, gfortran, libpng, openjpeg,
-   enablePython ? false, pythonPackages }:
+diff --git a/pkgs/development/libraries/libicns/default.nix b/pkgs/development/libraries/libicns/default.nix
+index 298d6124505c..27ec8b17c0d2 100644
+--- a/pkgs/development/libraries/libicns/default.nix
++++ b/pkgs/development/libraries/libicns/default.nix
+@@ -1,14 +1,24 @@
+-{ stdenv, fetchurl, libpng, jasper }:
++{ stdenv, fetchurl, fetchpatch, autoreconfHook, libpng, openjpeg }:
  
- stdenv.mkDerivation rec{
-@@ -11,6 +11,13 @@ stdenv.mkDerivation rec{
-     sha256 = "0qbj12ap7yy2rl1pq629chnss2jl73wxdj1lwzv0xp87r6z5qdfl";
+ stdenv.mkDerivation rec {
+-  name = "libicns-0.8.1";
++  pname = "libicns";
++  version = "0.8.1";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/icns/${name}.tar.gz";
++    url = "mirror://sourceforge/icns/${pname}-${version}.tar.gz";
+     sha256 = "1hjm8lwap7bjyyxsyi94fh5817xzqhk4kb5y0b7mb6675xw10prk";
    };
  
+-  buildInputs = [ libpng jasper ];
 +  patches = [
 +    (fetchpatch {
-+      url = "https://salsa.debian.org/science-team/grib-api/raw/debian/1.28.0-2/debian/patches/openjpeg2.patch";
-+      sha256 = "05faxh51vlidiazxq1ssd3k4cjivk1adyn30k94mxqa1xnb2r2pc";
++      url = "https://sources.debian.org/data/main/libi/libicns/0.8.1-3.1/debian/patches/support-libopenjp2.patch";
++      sha256 = "0ss298lyzvydxvaxsadi6kbbjpwykd86jw3za76brcsg2dpssgas";
 +    })
 +  ];
 +
-   preConfigure = ''
-     # Fix "no member named 'inmem_' in 'jas_image_t'"
-     substituteInPlace "src/grib_jasper_encoding.c" --replace "image.inmem_    = 1;" ""
-@@ -19,8 +26,8 @@ stdenv.mkDerivation rec{
-   buildInputs = [ cmake
-                   netcdf
-                   gfortran
--                  jasper
-                   libpng
-+                  openjpeg
-                 ] ++ stdenv.lib.optionals enablePython [
-                   pythonPackages.python
-                 ];
-@@ -32,6 +39,7 @@ stdenv.mkDerivation rec{
-   cmakeFlags = [ "-DENABLE_PYTHON=${if enablePython then "ON" else "OFF"}"
-                  "-DENABLE_PNG=ON"
-                  "-DENABLE_FORTRAN=ON"
-+                 "-DOPENJPEG_INCLUDE_DIR=${openjpeg.dev}/include/${openjpeg.incDir}"
-                ];
++  nativeBuildInputs = [ autoreconfHook ];
++  buildInputs = [ libpng openjpeg ];
++  NIX_CFLAGS_COMPILE = [ "-I${openjpeg.dev}/include/${openjpeg.incDir}" ];
  
-   enableParallelBuilding = true;
-@@ -52,13 +60,15 @@ stdenv.mkDerivation rec{
-     homepage = https://software.ecmwf.int/wiki/display/GRIB/Home;
-     license = licenses.asl20;
-     platforms = with platforms; linux ++ darwin;
--    description = "ECMWF Library for the GRIB file format";
-+    description = "ECMWF Library for the GRIB file format -- DEPRECATED";
-     longDescription = ''
-       The ECMWF GRIB API is an application program interface accessible from C,
-       FORTRAN and Python programs developed for encoding and decoding WMO FM-92
-       GRIB edition 1 and edition 2 messages.
-+
-+      Please note: GRIB-API support is being discontinued at the end of 2018.
-+      After which there will be no further releases. Please upgrade to ecCodes
-     '';
-     maintainers = with maintainers; [ knedlsepp ];
-   };
- }
--
+   meta = with stdenv.lib; {
+     description = "Library for manipulation of the Mac OS icns resource format";
