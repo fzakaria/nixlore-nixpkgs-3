@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "cko" <cko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] birdtray: init at 1.6
-Date: Sun, 17 Nov 2019 18:35:10 +0000
-Message-ID: <73550.c554773237@nixpkgs.nixlore.dev>
-In-Reply-To: <73550@nixpkgs.nixlore.dev>
-References: <73550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] word2vec: fix build
+Date: Sun, 17 Nov 2019 18:51:19 +0000
+Message-ID: <73552.c554774624@nixpkgs.nixlore.dev>
+In-Reply-To: <73552@nixpkgs.nixlore.dev>
+References: <73552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73550#issuecomment-554773237
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73552#issuecomment-554774624
+X-GitHub-Login: cko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+@jonringer fixed
