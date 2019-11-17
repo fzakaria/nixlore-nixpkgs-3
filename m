@@ -1,37 +1,40 @@
-From: "nek0" <nek0@users.noreply.github.com>
+From: "nek0" <nek0@nek0.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] lmms: fix qt5
-Date: Sun, 17 Nov 2019 13:29:52 +0000
-Message-ID: <73558@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] lmms: fix qt5
+Date: Sun, 17 Nov 2019 13:29:53 +0000
+Message-ID: <73558.patch.3f0579f8fc8b@nixpkgs.nixlore.dev>
+In-Reply-To: <73558@nixpkgs.nixlore.dev>
+References: <73558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73558/commits/3f0579f8fc8b0eb28ab4e672ace9c0d063cc13e4
 X-GitHub-Login: nek0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-LMMS did not start, throwing a well known `qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""` error.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @cillianderoiste @yegortimoshenko
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73558
-base-commit: ce75a06a4a2b243e21607d7195cde1a66f8d7185
+ pkgs/applications/audio/lmms/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/lmms/default.nix b/pkgs/applications/audio/lmms/default.nix
+index d22065eb9fe0..d89b489a2477 100644
+--- a/pkgs/applications/audio/lmms/default.nix
++++ b/pkgs/applications/audio/lmms/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchFromGitHub, cmake, pkgconfig, alsaLib ? null, fftwFloat, fltk13
+ , fluidsynth_1 ? null, lame ? null, libgig ? null, libjack2 ? null, libpulseaudio ? null
+ , libsamplerate, libsoundio ? null, libsndfile, libvorbis ? null, portaudio ? null
+-, qtbase, qtx11extras, qttools, SDL ? null }:
++, qtbase, qtx11extras, qttools, wrapQtAppsHook, SDL ? null }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "lmms";
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+     fetchSubmodules = true;
+   };
+ 
+-  nativeBuildInputs = [ cmake qttools pkgconfig ];
++  nativeBuildInputs = [ cmake qttools pkgconfig wrapQtAppsHook ];
+ 
+   buildInputs = [
+     alsaLib
