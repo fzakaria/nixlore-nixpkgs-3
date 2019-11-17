@@ -1,22 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: add support for armv6l-linux and armv7l-linux
-Date: Sun, 17 Nov 2019 13:20:19 +0000
-Message-ID: <73472.rc347136185@nixpkgs.nixlore.dev>
-In-Reply-To: <73472.patch.83ac9c07e4df@nixpkgs.nixlore.dev>
-References: <73472@nixpkgs.nixlore.dev> <73472.patch.83ac9c07e4df@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-networkd: add DHCPServer test
+Date: Sun, 17 Nov 2019 13:24:58 +0000
+Message-ID: <73505.c554745411@nixpkgs.nixlore.dev>
+In-Reply-To: <73505@nixpkgs.nixlore.dev>
+References: <73505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73472#discussion_r347136185
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73505#issuecomment-554745411
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/1_39_0.nix b/pkgs/development/compilers/rust/1_39_0.nix
-> @@ -10,6 +10,7 @@ import ./default.nix {
->    bootstrapHashes = {
->      i686-unknown-linux-gnu = "41aed8a350e24a0cac1444ed99b3dd24a90bc581dd88cb420c6e547d6b5f57af";
->      x86_64-unknown-linux-gnu = "adda26b3f0609dbfbdc2019da4a20101879b9db2134fae322a4e863a069ec221";
-> +    arm-unknown-linux-gnueabihf = "0603a3d3d16ae8f3b3b117eb699e8f3ef7532a6f6d3c29d13e7d4614fc3c9e7a";
+> IIRC, there were some problems with useNetworkd in nixos vm tests, due to some assumptions in the testing infrastructure.
 
-Can you also update `print-hashes.sh` to include this?
+I did spend an unreasonable amount of time battling with the per-VLAN networks that the test infrastructure adds by default, but eventually found the solution of picking a lexiographically smaller unit file name, which:
+* works, by allowing me to override the default networks
+* is documented in the test
+* is small/simple enough to not impose a large maintenance burden.
