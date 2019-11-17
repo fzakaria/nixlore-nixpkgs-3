@@ -1,45 +1,80 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/12] gdk-pixbuf: disable JPEG2000 support
-Date: Sun, 17 Nov 2019 22:29:02 +0000
-Message-ID: <73586.patch.9aa62321ea9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] grib-api: replace jasper with openjpeg
+Date: Sun, 17 Nov 2019 22:29:03 +0000
+Message-ID: <73586.patch.652a178840a0@nixpkgs.nixlore.dev>
 In-Reply-To: <73586@nixpkgs.nixlore.dev>
 References: <73586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73586/commits/9aa62321ea9c2f7a355d4c549cf1f803c0283ca8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73586/commits/652a178840a08527bfd41aa871820c66bd0b8c57
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-jasper has unfixed CVE
-Upstream has no plan to switch to openjpeg AFAICT
 ---
- pkgs/development/libraries/gdk-pixbuf/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ .../libraries/grib-api/default.nix            | 20 ++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/gdk-pixbuf/default.nix b/pkgs/development/libraries/gdk-pixbuf/default.nix
-index f4c554395d45..9c2da3c5b695 100644
---- a/pkgs/development/libraries/gdk-pixbuf/default.nix
-+++ b/pkgs/development/libraries/gdk-pixbuf/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchurl, nixosTests, fixDarwinDylibNames, meson, ninja, pkgconfig, gettext, python3, libxml2, libxslt, docbook_xsl
- , docbook_xml_dtd_43, gtk-doc, glib, libtiff, libjpeg, libpng, libX11, gnome3
--, jasper, gobject-introspection, doCheck ? false, makeWrapper }:
-+, gobject-introspection, doCheck ? false, makeWrapper }:
+diff --git a/pkgs/development/libraries/grib-api/default.nix b/pkgs/development/libraries/grib-api/default.nix
+index 38243ce5a6d8..0c9e4bf31563 100644
+--- a/pkgs/development/libraries/grib-api/default.nix
++++ b/pkgs/development/libraries/grib-api/default.nix
+@@ -1,5 +1,5 @@
+-{ fetchurl, stdenv,
+-  cmake, netcdf, gfortran, jasper, libpng,
++{ fetchurl, fetchpatch, stdenv,
++  cmake, netcdf, gfortran, libpng, openjpeg,
+   enablePython ? false, pythonPackages }:
  
- let
-   pname = "gdk-pixbuf";
-@@ -31,11 +31,10 @@ in stdenv.mkDerivation rec {
-   ]
-     ++ stdenv.lib.optional stdenv.isDarwin fixDarwinDylibNames;
+ stdenv.mkDerivation rec{
+@@ -11,6 +11,13 @@ stdenv.mkDerivation rec{
+     sha256 = "0qbj12ap7yy2rl1pq629chnss2jl73wxdj1lwzv0xp87r6z5qdfl";
+   };
  
--  propagatedBuildInputs = [ glib libtiff libjpeg libpng jasper ];
-+  propagatedBuildInputs = [ glib libtiff libjpeg libpng ];
++  patches = [
++    (fetchpatch {
++      url = "https://salsa.debian.org/science-team/grib-api/raw/debian/1.28.0-2/debian/patches/openjpeg2.patch";
++      sha256 = "05faxh51vlidiazxq1ssd3k4cjivk1adyn30k94mxqa1xnb2r2pc";
++    })
++  ];
++
+   preConfigure = ''
+     # Fix "no member named 'inmem_' in 'jas_image_t'"
+     substituteInPlace "src/grib_jasper_encoding.c" --replace "image.inmem_    = 1;" ""
+@@ -19,8 +26,8 @@ stdenv.mkDerivation rec{
+   buildInputs = [ cmake
+                   netcdf
+                   gfortran
+-                  jasper
+                   libpng
++                  openjpeg
+                 ] ++ stdenv.lib.optionals enablePython [
+                   pythonPackages.python
+                 ];
+@@ -32,6 +39,7 @@ stdenv.mkDerivation rec{
+   cmakeFlags = [ "-DENABLE_PYTHON=${if enablePython then "ON" else "OFF"}"
+                  "-DENABLE_PNG=ON"
+                  "-DENABLE_FORTRAN=ON"
++                 "-DOPENJPEG_INCLUDE_DIR=${openjpeg.dev}/include/${openjpeg.incDir}"
+                ];
  
-   mesonFlags = [
-     "-Ddocs=true"
--    "-Djasper=true"
-     "-Dx11=true"
-     "-Dgir=${if gobject-introspection != null then "true" else "false"}"
-     "-Dgio_sniffing=false"
+   enableParallelBuilding = true;
+@@ -52,13 +60,15 @@ stdenv.mkDerivation rec{
+     homepage = https://software.ecmwf.int/wiki/display/GRIB/Home;
+     license = licenses.asl20;
+     platforms = with platforms; linux ++ darwin;
+-    description = "ECMWF Library for the GRIB file format";
++    description = "ECMWF Library for the GRIB file format -- DEPRECATED";
+     longDescription = ''
+       The ECMWF GRIB API is an application program interface accessible from C,
+       FORTRAN and Python programs developed for encoding and decoding WMO FM-92
+       GRIB edition 1 and edition 2 messages.
++
++      Please note: GRIB-API support is being discontinued at the end of 2018.
++      After which there will be no further releases. Please upgrade to ecCodes
+     '';
+     maintainers = with maintainers; [ knedlsepp ];
+   };
+ }
+-
