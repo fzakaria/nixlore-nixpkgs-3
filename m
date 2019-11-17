@@ -1,57 +1,36 @@
-From: "ahiaao" <ahiaao@waifu.club>
+From: "ahiaao" <ahiaao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] retext: properly wrap with wrapQtApp
-Date: Sun, 17 Nov 2019 07:53:43 +0000
-Message-ID: <73539.patch.145652462b9f@nixpkgs.nixlore.dev>
-In-Reply-To: <73539@nixpkgs.nixlore.dev>
-References: <73539@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] retext: properly wrap with wrapQtApp 19.09 backport
+Date: Sun, 17 Nov 2019 07:53:48 +0000
+Message-ID: <73540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73539/commits/145652462b9f89a29094f6b2b1e4c1faa2935c2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73540
 X-GitHub-Login: ahiaao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/retext/default.nix | 7 +++----
- pkgs/top-level/all-packages.nix              | 2 +-
- 2 files changed, 4 insertions(+), 5 deletions(-)
+###### Motivation for this change
+Backported #73539
 
-diff --git a/pkgs/applications/editors/retext/default.nix b/pkgs/applications/editors/retext/default.nix
-index 31b75c718206..e97423892616 100644
---- a/pkgs/applications/editors/retext/default.nix
-+++ b/pkgs/applications/editors/retext/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, python3, fetchFromGitHub, makeWrapper, buildEnv, aspellDicts
-+{ stdenv, python3, fetchFromGitHub, wrapQtAppsHook, buildEnv, aspellDicts
- # Use `lib.collect lib.isDerivation aspellDicts;` to make all dictionaries
- # available.
- , enchantAspellDicts ? with aspellDicts; [ en en-computers en-science ]
-@@ -42,12 +42,11 @@ in python.pkgs.buildPythonApplication {
- 
-   doCheck = false;
- 
--  nativeBuildInputs = [ makeWrapper ];
-+  nativeBuildInputs = [ wrapQtAppsHook ];
-   propagatedBuildInputs = [ pythonEnv ];
- 
-   postInstall = ''
--    mv $out/bin/retext $out/bin/.retext
--    makeWrapper "$out/bin/.retext" "$out/bin/retext" \
-+    wrapQtApp "$out/bin/retext" \
-       --set ASPELL_CONF "dict-dir ${buildEnv {
-         name = "aspell-all-dicts";
-         paths = map (path: "${path}/lib/aspell") enchantAspellDicts;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 24902dcc5dc2..6840e62bfc48 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5946,7 +5946,7 @@ in
- 
-   redsocks = callPackage ../tools/networking/redsocks { };
- 
--  retext = callPackage ../applications/editors/retext { };
-+  retext = libsForQt5.callPackage ../applications/editors/retext { };
- 
-   richgo = callPackage ../development/tools/richgo {  };
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @klntsky
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73540
+base-commit: fdb3cd2b7a6231bdfcaea3049d7d136f9c260ca7
