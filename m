@@ -1,29 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nvidia: include systemd power management
-Date: Sun, 17 Nov 2019 14:06:56 +0000
-Message-ID: <73530.rc347138573@nixpkgs.nixlore.dev>
-In-Reply-To: <73530.patch.9a269f555a64@nixpkgs.nixlore.dev>
-References: <73530@nixpkgs.nixlore.dev> <73530.patch.9a269f555a64@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernix: v0.2.0
+Date: Sun, 17 Nov 2019 14:12:29 +0000
+Message-ID: <73385.c554749608@nixpkgs.nixlore.dev>
+In-Reply-To: <73385@nixpkgs.nixlore.dev>
+References: <73385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73530#discussion_r347138573
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73385#issuecomment-554749608
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-> @@ -180,6 +189,25 @@ in
-> [...]
-> +        script = ''
-> +          logger -t ${type} -s "nvidia-${type}.service"
-> +          nvidia-sleep.sh "${type}"
-> +        '';
-> +
-> +        requiredBy = [ "systemd-${type}.service" ];
-> +      };
-> +    in builtins.listToAttrs (map (t: nameValuePair "nvidia-${t}" (nvidiaService t)) ["hibernate" "resume" "suspend"]);
+> also, it's hard to find documentation on the matter
 
-Reading through `man systemd-suspend.service`, I don't really get how this should work with `systemd-resume.service`, and wonder if `hybrid-sleep` and `suspend-then-hibernate` are missing.
-
-Would it be possible to add this to `/usr/lib/systemd/system-sleep/`? I assume nvidia also doesn't support https://www.freedesktop.org/wiki/Software/systemd/inhibit/, do they?
+Unfortunately its not that easily possible with the 0.2.0 release. I would suggest in changing this to the next version, where I would split up the independent tests that we can execute them here.
