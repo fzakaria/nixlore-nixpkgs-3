@@ -1,27 +1,19 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd-networkd: add DHCPServer test
-Date: Sun, 17 Nov 2019 12:34:12 +0000
-Message-ID: <73505.rc347133805@nixpkgs.nixlore.dev>
-In-Reply-To: <73505.rc347133089@nixpkgs.nixlore.dev>
-References: <73505@nixpkgs.nixlore.dev> <73505.rc347133089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pavucontrol, waybar: Use system style
+Date: Sun, 17 Nov 2019 12:37:06 +0000
+Message-ID: <73548.rc347133907@nixpkgs.nixlore.dev>
+In-Reply-To: <73548.patch.475e516e2a28@nixpkgs.nixlore.dev>
+References: <73548@nixpkgs.nixlore.dev> <73548.patch.475e516e2a28@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73505#discussion_r347133805
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73548#discussion_r347133907
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/systemd-networkd-dhcpserver.nix b/nixos/tests/systemd-networkd-dhcpserver.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +        useNetworkd = true;
-> +        useDHCP = false;
-> +        firewall.enable = false;
-> +        interfaces.eth1.useDHCP = true;
-> +      };
-> +    };
-> +  };
-> +  testScript = { ... }: ''
+> diff --git a/pkgs/applications/audio/pavucontrol/default.nix b/pkgs/applications/audio/pavucontrol/default.nix
+> @@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+>    buildInputs = [ libpulseaudio gtkmm3 libcanberra-gtk3 makeWrapper
 
-Done.
+You should remove `makeWrapper` and `preFixup` since that is already handled by `wrapGAppsHook`.
