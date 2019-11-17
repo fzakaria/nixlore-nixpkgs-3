@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slurm: 19.05.3.2 -> 19.05.4.1
-Date: Sun, 17 Nov 2019 20:16:17 +0000
-Message-ID: <73582.c554781832@nixpkgs.nixlore.dev>
-In-Reply-To: <73582@nixpkgs.nixlore.dev>
-References: <73582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libextractor: add patch for CVE-2019-15531
+Date: Sun, 17 Nov 2019 20:29:23 +0000
+Message-ID: <73573.c554783146@nixpkgs.nixlore.dev>
+In-Reply-To: <73573@nixpkgs.nixlore.dev>
+References: <73573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73582#issuecomment-554781832
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73573#issuecomment-554783146
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test slurm
+@risicle Does this need backporting to stable?
