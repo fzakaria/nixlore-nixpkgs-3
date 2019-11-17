@@ -1,61 +1,50 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/12] opencv: disable jasper by default
-Date: Sun, 17 Nov 2019 22:29:07 +0000
-Message-ID: <73586.patch.a13779a779d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/12] dcraw: mark as vulnerable
+Date: Sun, 17 Nov 2019 22:29:08 +0000
+Message-ID: <73586.patch.9a48332935d2@nixpkgs.nixlore.dev>
 In-Reply-To: <73586@nixpkgs.nixlore.dev>
 References: <73586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73586/commits/a13779a779d6fec1ec959c7b7a20d50fd5e13b49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73586/commits/9a48332935d2b1c33cc160d8ded248091dc3052e
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-jasper has many unfixed CVEs, upstream disable its use by default
-https://github.com/opencv/opencv/issues/14058
 ---
- pkgs/development/libraries/opencv/3.x.nix     | 2 +-
- pkgs/development/libraries/opencv/4.x.nix     | 2 +-
- pkgs/development/libraries/opencv/default.nix | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/graphics/dcraw/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/opencv/3.x.nix b/pkgs/development/libraries/opencv/3.x.nix
-index 874f95357596..97df84637ef7 100644
---- a/pkgs/development/libraries/opencv/3.x.nix
-+++ b/pkgs/development/libraries/opencv/3.x.nix
-@@ -9,7 +9,7 @@
- , enableTIFF      ? true, libtiff
- , enableWebP      ? true, libwebp
- , enableEXR ?     !stdenv.isDarwin, openexr, ilmbase
--, enableJPEG2K    ? true, jasper
-+, enableJPEG2K    ? false, jasper  # disable jasper by default (many CVE)
- , enableEigen     ? true, eigen
- , enableOpenblas  ? true, openblas
- , enableContrib   ? true
-diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
-index a5eb1029ad91..408368b89c40 100644
---- a/pkgs/development/libraries/opencv/4.x.nix
-+++ b/pkgs/development/libraries/opencv/4.x.nix
-@@ -9,7 +9,7 @@
- , enableTIFF      ? true, libtiff
- , enableWebP      ? true, libwebp
- , enableEXR ?     !stdenv.isDarwin, openexr, ilmbase
--, enableJPEG2K    ? true, jasper
-+, enableJPEG2K    ? false, jasper  # disable jasper by default (many CVE)
- , enableEigen     ? true, eigen
- , enableOpenblas  ? true, openblas
- , enableContrib   ? true
-diff --git a/pkgs/development/libraries/opencv/default.nix b/pkgs/development/libraries/opencv/default.nix
-index b91a1489eb69..db8a5e5a41bb 100644
---- a/pkgs/development/libraries/opencv/default.nix
-+++ b/pkgs/development/libraries/opencv/default.nix
-@@ -6,7 +6,7 @@
- , enablePNG ? true, libpng
- , enableTIFF ? true, libtiff
- , enableEXR ? (!stdenv.isDarwin), openexr, ilmbase
--, enableJPEG2K ? true, jasper
-+, enableJPEG2K ? false, jasper  # disable jasper by default (many CVE)
- , enableFfmpeg ? false, ffmpeg
- , enableGStreamer ? false, gst_all_1
- , enableEigen ? true, eigen
+diff --git a/pkgs/tools/graphics/dcraw/default.nix b/pkgs/tools/graphics/dcraw/default.nix
+index e4ceff36f92a..11ff4b743ddd 100644
+--- a/pkgs/tools/graphics/dcraw/default.nix
++++ b/pkgs/tools/graphics/dcraw/default.nix
+@@ -4,7 +4,7 @@ stdenv.mkDerivation rec {
+   name = "dcraw-9.28.0";
+ 
+   src = fetchurl {
+-    url = "https://www.cybercom.net/~dcoffin/dcraw/archive/${name}.tar.gz";
++    url = "https://www.dechifro.org/dcraw/archive/${name}.tar.gz";
+     sha256 = "1fdl3xa1fbm71xzc3760rsjkvf0x5jdjrvdzyg2l9ka24vdc7418";
+   };
+ 
+@@ -23,10 +23,17 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = {
+-    homepage = http://www.cybercom.net/~dcoffin/dcraw/;
++    homepage = https://www.dechifro.org/dcraw/;
+     description = "Decoder for many camera raw picture formats";
+     license = stdenv.lib.licenses.free;
+     platforms = stdenv.lib.platforms.unix; # Once had cygwin problems
+     maintainers = [ ];
++    knownVulnerabilities = [
++      "CVE-2018-19655"
++      "CVE-2018-19565"
++      "CVE-2018-19566"
++      "CVE-2018-19567"
++      "CVE-2018-19568"
++    ];
+   };
+ }
