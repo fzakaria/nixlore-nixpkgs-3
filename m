@@ -1,64 +1,17 @@
-From: "Andrew Childs" <lorne@cons.org.nz>
+From: "ahiaao" <ahiaao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/prometheus: add checkConfig
-Date: Sun, 17 Nov 2019 05:38:44 +0000
-Message-ID: <73534.patch.d32c0a582b00@nixpkgs.nixlore.dev>
-In-Reply-To: <73534@nixpkgs.nixlore.dev>
-References: <73534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [r19.03] pythonPackages.cherrypy: fix build
+Date: Sun, 17 Nov 2019 05:50:50 +0000
+Message-ID: <73432.c554715071@nixpkgs.nixlore.dev>
+In-Reply-To: <73432@nixpkgs.nixlore.dev>
+References: <73432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73534/commits/d32c0a582b0055e190ab7866915976b21077e4cd
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73432#issuecomment-554715071
+X-GitHub-Login: ahiaao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Workaround for https://github.com/prometheus/prometheus/issues/5222
----
- .../monitoring/prometheus/default.nix         | 27 ++++++++++++++-----
- 1 file changed, 21 insertions(+), 6 deletions(-)
+The v17 version of cherrypy we have is still broken on 19.09 and master. There are several packages broken on 19.09 due to this. Master on the other hand I think has indirectly v17 disabled likely due to a phasing out of  python2 in preparation for it's 2020 EOL. **Edit**: Maybe not, but it isn't being built by hydra 
 
-diff --git a/nixos/modules/services/monitoring/prometheus/default.nix b/nixos/modules/services/monitoring/prometheus/default.nix
-index 191c0bff9c84..598c7b9cf1ec 100644
---- a/nixos/modules/services/monitoring/prometheus/default.nix
-+++ b/nixos/modules/services/monitoring/prometheus/default.nix
-@@ -9,12 +9,13 @@ let
- 
-   # a wrapper that verifies that the configuration is valid
-   promtoolCheck = what: name: file:
--    pkgs.runCommand
--      "${name}-${replaceStrings [" "] [""] what}-checked"
--      { buildInputs = [ cfg.package ]; } ''
--    ln -s ${file} $out
--    promtool ${what} $out
--  '';
-+    if cfg.checkConfig then
-+      pkgs.runCommand
-+        "${name}-${replaceStrings [" "] [""] what}-checked"
-+        { buildInputs = [ cfg.package ]; } ''
-+      ln -s ${file} $out
-+      promtool ${what} $out
-+    '' else file;
- 
-   # Pretty-print JSON to a file
-   writePrettyJSON = name: x:
-@@ -596,6 +597,20 @@ in {
-         if Prometheus is served via a reverse proxy).
-       '';
-     };
-+
-+    checkConfig = mkOption {
-+      type = types.bool;
-+      default = true;
-+      description = ''
-+        Check configuration with <literal>promtool
-+        check</literal>. The call to <literal>promtool</literal> is
-+        subject to sandboxing by Nix. When credentials are stored in
-+        external files (<literal>password_file</literal>,
-+        <literal>bearer_token_file</literal>, etc), they will not be
-+        visible to <literal>promtool</literal> and it will report
-+        errors, despite a correct configuration.
-+      '';
-+    };
-   };
- 
-   config = mkIf cfg.enable {
+Both the patch on this PR and the one in d57d67e when ported fix release-19.09 (and likely master too if it was possible to build)
