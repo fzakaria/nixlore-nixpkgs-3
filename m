@@ -1,37 +1,32 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-serve: correct license
-Date: Sun, 17 Nov 2019 13:16:44 +0000
-Message-ID: <73557@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-serve: correct license
+Date: Sun, 17 Nov 2019 13:16:45 +0000
+Message-ID: <73557.patch.08f0e49ce93c@nixpkgs.nixlore.dev>
+In-Reply-To: <73557@nixpkgs.nixlore.dev>
+References: <73557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73557/commits/08f0e49ce93c44ac6f26a21c76c4c569c688945d
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 see: https://github.com/edolstra/nix-serve/pull/14
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73557
-base-commit: 3372d65468bf3113c7e29c4018adf9301e5cb509
+ pkgs/tools/package-management/nix-serve/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/package-management/nix-serve/default.nix b/pkgs/tools/package-management/nix-serve/default.nix
+index b191d1c32111..63f948db9db3 100644
+--- a/pkgs/tools/package-management/nix-serve/default.nix
++++ b/pkgs/tools/package-management/nix-serve/default.nix
+@@ -39,7 +39,7 @@ stdenv.mkDerivation {
+     homepage = https://github.com/edolstra/nix-serve;
+     description = "A utility for sharing a Nix store as a binary cache";
+     maintainers = [ maintainers.eelco ];
+-    license = licenses.gpl3;
++    license = licenses.lgpl21;
+     platforms = nix.meta.platforms;
+   };
+ }
