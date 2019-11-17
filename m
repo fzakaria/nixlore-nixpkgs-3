@@ -1,39 +1,40 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "Flakebi" <flakebi@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dotnet-sdk: 2.2.401 -> 3.0.100
-Date: Sun, 17 Nov 2019 12:07:04 +0000
-Message-ID: <73551@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dotnet-sdk: 2.2.401 -> 3.0.100
+Date: Sun, 17 Nov 2019 12:07:05 +0000
+Message-ID: <73551.patch.2a22c0c6e3a9@nixpkgs.nixlore.dev>
+In-Reply-To: <73551@nixpkgs.nixlore.dev>
+References: <73551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73551/commits/2a22c0c6e3a914effcc06648b15e3d08449605c7
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-.NET Core 3.0 was released on 2019-09-23.
-
-###### Things done
-I was able to compile, run and test a .NET Core 3.0 application.
-
-For one application I had a problem that dotnet searched for a non-existing binary (`obj/Debug/netcoreapp3.0/project`, without a `.dll` ending). But I don’t know if this is related to .NET Core or a fault of the application I tested.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @kuznero
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73551
-base-commit: a21cb752426a57888d8bc0ef957b45e7033177e7
+ pkgs/development/compilers/dotnet/sdk/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/dotnet/sdk/default.nix b/pkgs/development/compilers/dotnet/sdk/default.nix
+index 984ab39c91ad..2795f7e4d8ec 100644
+--- a/pkgs/development/compilers/dotnet/sdk/default.nix
++++ b/pkgs/development/compilers/dotnet/sdk/default.nix
+@@ -12,14 +12,14 @@ let
+   rpath = stdenv.lib.makeLibraryPath [ stdenv.cc.cc libunwind libuuid icu openssl zlib curl ];
+ in
+   stdenv.mkDerivation rec {
+-    version = "2.2.401";
+-    netCoreVersion = "2.2.6";
++    version = "3.0.100";
++    netCoreVersion = "3.0.0";
+     pname = "dotnet-sdk";
+ 
+     src = fetchurl {
+       url = "https://dotnetcli.azureedge.net/dotnet/Sdk/${version}/${pname}-${version}-linux-x64.tar.gz";
+       # use sha512 from the download page
+-      sha512 = "05w3zk7bcd8sv3k4kplf20j906and2006g1fggq7y6kaxrlhdnpd6jhy6idm8v5bz48wfxga5b4yys9qx0fp3p8yl7wi67qljpzrq88";
++      sha512 = "766da31f9a0bcfbf0f12c91ea68354eb509ac2111879d55b656f19299c6ea1c005d31460dac7c2a4ef82b3edfea30232c82ba301fb52c0ff268d3e3a1b73d8f7";
+     };
+ 
+     sourceRoot = ".";
