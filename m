@@ -1,40 +1,37 @@
-From: "krtk6160" <krtk6160@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] florestad: init at 0.10.0; floresta-cli: init at 0.6.0
-Date: Mon, 14 Dec 2026 06:57:11 +0000
-Message-ID: <596547.r6325933287@nixpkgs.nixlore.dev>
-In-Reply-To: <596547@nixpkgs.nixlore.dev>
-References: <596547@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-review: 2.0.1 -> 2.1.0
+Date: Sun, 17 Nov 2019 13:01:44 +0000
+Message-ID: <73556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596547#pullrequestreview-6325933287
-X-GitHub-Login: krtk6160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73556
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Tested locally on `x86_64-linux` with `nixpkgs-review` and did a quick end-to-end smoke test.
+Changelog: https://github.com/Mic92/nix-review/releases/tag/2.1.0
 
-## `nixpkgs-review` result
+###### Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Command: `nixpkgs-review pr 596547`
-Commit: `bbe8892fa0c57e6c524cd49ed1ed6734c9fa7d73`
+###### Notify maintainers
+
+cc @
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- floresta-cli
-- florestad
-
-- Verified `florestad v0.10.0` (493 workspace tests passed) and `floresta-cli 0.6.0` (4 tests passed).
-- Started the built `florestad` on `regtest`, queried `getblockchaininfo` and `uptime` with the built `floresta-cli` via cookie auth, and stopped it cleanly with `stop`.
-- Checked maintainer entry (`githubId = 83425029`), licenses (`MIT OR Apache-2.0`), and `nixfmt`.
-
-LGTM!
-
-Reviewed-by: krtk6160 <krtk6160@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/73556
+base-commit: 793637684f584c33e89a9cb0c28ad40e6adce4d6
