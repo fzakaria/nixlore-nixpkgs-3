@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoin: install desktop file and pixmaps
-Date: Sun, 17 Nov 2019 16:42:47 +0000
-Message-ID: <72418.r318030598@nixpkgs.nixlore.dev>
-In-Reply-To: <72418@nixpkgs.nixlore.dev>
-References: <72418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pidgin-opensteamworks: git-2018-08-02 -> 1.7
+Date: Sun, 17 Nov 2019 17:15:16 +0000
+Message-ID: <72295.merged.1574010916@nixpkgs.nixlore.dev>
+In-Reply-To: <72295@nixpkgs.nixlore.dev>
+References: <72295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72418#pullrequestreview-318030598
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72295
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 883ab83f6b0e1e26ab7150e350f8df989b837e72.
