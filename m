@@ -1,43 +1,35 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] masterpdfeditor: 5.4.10 -> 5.4.38
-Date: Sun, 17 Nov 2019 14:38:03 +0000
-Message-ID: <73565.patch.aad0960f196a@nixpkgs.nixlore.dev>
-In-Reply-To: <73565@nixpkgs.nixlore.dev>
-References: <73565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/adb: don't make android tools the system-wide mke2fs, lowPrio
+Date: Sun, 17 Nov 2019 14:42:23 +0000
+Message-ID: <73566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73565/commits/aad0960f196acf1d17627daa5b7b16908f5a0a85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73566
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://code-industry.net/what-is-new-in-master-pdf-editor-5/
----
- pkgs/applications/misc/masterpdfeditor/default.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/masterpdfeditor/default.nix b/pkgs/applications/misc/masterpdfeditor/default.nix
-index 1474ea2fc4f2..5df4a1b8d93c 100644
---- a/pkgs/applications/misc/masterpdfeditor/default.nix
-+++ b/pkgs/applications/misc/masterpdfeditor/default.nix
-@@ -1,15 +1,12 @@
- { stdenv, fetchurl, sane-backends, qtbase, qtsvg, nss, autoPatchelfHook, lib, wrapQtAppsHook }:
- 
--let
--  version = "5.4.10";
--
--in stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   pname = "masterpdfeditor";
--  inherit version;
-+  version = "5.4.38";
- 
-   src = fetchurl {
--    url = "https://code-industry.net/public/master-pdf-editor-${version}_qt5.amd64.tar.gz";
--    sha256 = "1902ahb2g9xanrip1n0ihr31az8sv9fsvzddnzf70kbwlfclnqf7";
-+    url = "https://code-industry.net/public/master-pdf-editor-${version}-qt5.amd64.tar.gz";
-+    sha256 = "0fidy8gd4mqvyfgmrwdiz8z53dyzihqqhgfrffj0z0idm2zi4mcq";
-   };
- 
-   nativeBuildInputs = [ autoPatchelfHook wrapQtAppsHook ];
+Noticed there was a conflict (non-fatal?) in logs after enabling the adb
+module, and wanted to be sure the system-wide binaries for `mke2fs` and
+such came from where it usually does :).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73566
+base-commit: 1296f83a088333f7396f7e0f6f090cfab7de029e
