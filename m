@@ -1,37 +1,55 @@
-From: "cko" <cko@users.noreply.github.com>
+From: "Christine Koppelt" <cko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] word2vec: fix build
-Date: Sun, 17 Nov 2019 12:12:04 +0000
-Message-ID: <73552@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] word2vec: fix build
+Date: Sun, 17 Nov 2019 12:12:05 +0000
+Message-ID: <73552.patch.d734c8ef5c3c@nixpkgs.nixlore.dev>
+In-Reply-To: <73552@nixpkgs.nixlore.dev>
+References: <73552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73552/commits/d734c8ef5c3cdfbc814bb6bc650d8516f0d443a8
 X-GitHub-Login: cko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-The package was marked broken, it turned out it was just lacking two dependencies.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @NikolaMandic
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73552
-base-commit: edbc28b6caebbcd82181b108aa6fedfa40bad428
+ pkgs/development/python-modules/word2vec/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/word2vec/default.nix b/pkgs/development/python-modules/word2vec/default.nix
+index 36b4b71e0524..706ee7324027 100644
+--- a/pkgs/development/python-modules/word2vec/default.nix
++++ b/pkgs/development/python-modules/word2vec/default.nix
+@@ -3,19 +3,23 @@
+ , fetchPypi
+ , cython
+ , numpy
++, scikitlearn
++, six
+ , python
++, isPy27
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "word2vec";
+   version = "0.10.2";
++  disabled = isPy27;
+ 
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "40f6f30a5f113ffbfc24c5ad5de23bfac897f4c1210fb93685b7fca5c4dee7db";
+   };
+ 
+-  propagatedBuildInputs = [ cython numpy ];
++  propagatedBuildInputs = [ cython numpy scikitlearn six ];
+ 
+   checkPhase = ''
+    cd word2vec/tests;
+@@ -27,7 +31,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/danielfrg/word2vec";
+     license     = licenses.asl20;
+     maintainers = with maintainers; [ NikolaMandic ];
+-    broken = true;
+   };
+ 
+ }
