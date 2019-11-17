@@ -1,15 +1,15 @@
-From: "uvNikita" <uvNikita@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam In-home-streaming has broken hardware decoding
-Date: Fri, 08 Nov 2019 10:18:13 +0000
-Message-ID: <52496.c551521212@nixpkgs.nixlore.dev>
-In-Reply-To: <52496@nixpkgs.nixlore.dev>
-References: <52496@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 56: jasper-2.0.14: 1 advisory
+Date: Sun, 17 Nov 2019 20:04:43 +0000
+Message-ID: <52248.c554780863@nixpkgs.nixlore.dev>
+In-Reply-To: <52248@nixpkgs.nixlore.dev>
+References: <52248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52496#issuecomment-551521212
-X-GitHub-Login: uvNikita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52248#issuecomment-554780863
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like the issue is finally fixed upstream: https://github.com/ValveSoftware/steam-for-linux/issues/5339#issuecomment-551350935.
+18.09 is EoS
