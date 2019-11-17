@@ -1,25 +1,35 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flow: 0.111.3 -> 0.112.0
-Date: Sun, 17 Nov 2019 08:35:40 +0000
-Message-ID: <73541.r318007253@nixpkgs.nixlore.dev>
-In-Reply-To: <73541@nixpkgs.nixlore.dev>
-References: <73541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smu: init at 1.5
+Date: Sun, 17 Nov 2019 08:42:27 +0000
+Message-ID: <73517.r318007560@nixpkgs.nixlore.dev>
+In-Reply-To: <73517@nixpkgs.nixlore.dev>
+References: <73517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73541#pullrequestreview-318007253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73517#pullrequestreview-318007560
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My build failed with:
+Approved.
+
+`nix-review` passes on NixOS
+diff LGTM
+commits LGTM
+outputs LGTM
+repo looks.... somewhat active
+executable shows usage
 
 ```
-  ocamlfind: [WARNING] Package `threads': Linking problems may arise because of the missing -thread or -vmthread switch
-  File "hack/heap/sharedMem.ml", line 1199, characters 21-55:
-  Error: This expression should not be a function, the expected type is
-  'a Hh_core.List.t
-  Command exited with code 2.
-  Compilation unsuccessful after building 181 targets (0 cached) in 00:00:27.
-  make: *** [Makefile:290: build-flow] Error 10
+[3 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/73517
+1 package were build:
+smu
 ```
+```
+[nix-shell:~/.cache/nix-review/pr-73517]$ nix path-info -Sh ./results/smu
+/nix/store/cpgz4fc1pvpkchklkk1vnx6vigsfcxmg-smu   26.9M
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
