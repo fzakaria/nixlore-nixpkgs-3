@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubeseal: init at 0.9.5
-Date: Sun, 17 Nov 2019 08:17:30 +0000
-Message-ID: <73538.c554723492@nixpkgs.nixlore.dev>
-In-Reply-To: <73538@nixpkgs.nixlore.dev>
-References: <73538@nixpkgs.nixlore.dev>
+Subject: Re: [haskell] locally built ghc still suffers from "libz.so" problem while prebuilt ghc overcame it already?
+Date: Sun, 17 Nov 2019 08:17:34 +0000
+Message-ID: <73443.c554723498@nixpkgs.nixlore.dev>
+In-Reply-To: <73443@nixpkgs.nixlore.dev>
+References: <73443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73538#issuecomment-554723492
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73443#issuecomment-554723498
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build kubeseal
+It sounds like you've fixed this problem?  I'll go ahead and close this issue.  If this isn't the case, please feel free to say something and I will reopen.
