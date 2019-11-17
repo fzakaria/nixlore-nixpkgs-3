@@ -1,17 +1,15 @@
-From: "FaustXVI" <FaustXVI@users.noreply.github.com>
+From: "rixed" <rixed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python virtualenv not working because of sys.prefix mismatch
-Date: Sun, 17 Nov 2019 18:50:39 +0000
-Message-ID: <66366.c554774570@nixpkgs.nixlore.dev>
-In-Reply-To: <66366@nixpkgs.nixlore.dev>
-References: <66366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.rider: 2019.1.2 -> 2019.2
+Date: Sun, 17 Nov 2019 22:40:30 +0000
+Message-ID: <66426.c554795827@nixpkgs.nixlore.dev>
+In-Reply-To: <66426@nixpkgs.nixlore.dev>
+References: <66426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66366#issuecomment-554774570
-X-GitHub-Login: FaustXVI
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66426#issuecomment-554795827
+X-GitHub-Login: rixed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, I am encountering this issue and don't understand the workaround you gave. In particular, I don't understand where to put the `python3.buildEnv` section you gave.
-Could you help me ?
-Thanks
+cc @Mic92 (also in maintainers)
