@@ -1,17 +1,22 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] systemd-networkd: add DHCPServer test
-Date: Sun, 17 Nov 2019 12:17:42 +0000
-Message-ID: <73505.r318016688@nixpkgs.nixlore.dev>
-In-Reply-To: <73505@nixpkgs.nixlore.dev>
-References: <73505@nixpkgs.nixlore.dev>
+Date: Sun, 17 Nov 2019 12:34:02 +0000
+Message-ID: <73505.rc347133795@nixpkgs.nixlore.dev>
+In-Reply-To: <73505.rc347132946@nixpkgs.nixlore.dev>
+References: <73505@nixpkgs.nixlore.dev> <73505.rc347132946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73505#pullrequestreview-318016688
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73505#discussion_r347133795
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/tests/systemd-networkd-dhcpserver.nix b/nixos/tests/systemd-networkd-dhcpserver.nix
+> @@ -0,0 +1,61 @@
+> +# This test predominantly tests systemd-networkd DHCP server, by
+> +# setting up a DHCP server and client, and ensuring they are mutually
+> +# reachable via the DHCP allocated address.
+> +import ./make-test.nix ({pkgs, ...}: {
 
-Tests are being written in Python now, see https://github.com/NixOS/nixpkgs/issues/72828
+Done.
