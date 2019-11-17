@@ -1,35 +1,38 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qownnotes: 19.10.10 -> 19.11.4
-Date: Sun, 17 Nov 2019 14:06:37 +0000
-Message-ID: <73560@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qownnotes: 19.10.10 -> 19.11.4
+Date: Sun, 17 Nov 2019 14:06:38 +0000
+Message-ID: <73560.patch.0bc5af8df187@nixpkgs.nixlore.dev>
+In-Reply-To: <73560@nixpkgs.nixlore.dev>
+References: <73560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73560/commits/0bc5af8df1871287ae6b53557e9538fe4e9f1be4
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @dtzWill :innocent:
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73560
-base-commit: 1296f83a088333f7396f7e0f6f090cfab7de029e
+ pkgs/applications/office/qownnotes/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/office/qownnotes/default.nix b/pkgs/applications/office/qownnotes/default.nix
+index 4152c08ebaf6..b646d0fc93f7 100644
+--- a/pkgs/applications/office/qownnotes/default.nix
++++ b/pkgs/applications/office/qownnotes/default.nix
+@@ -2,13 +2,13 @@
+ 
+ mkDerivation rec {
+   pname = "qownnotes";
+-  version = "19.10.10";
++  version = "19.11.14";
+ 
+   src = fetchurl {
+     url = "https://download.tuxfamily.org/${pname}/src/${pname}-${version}.tar.xz";
+     # Can grab official version like so:
+     # $ curl https://download.tuxfamily.org/qownnotes/src/qownnotes-19.1.8.tar.xz.sha256
+-    sha256 = "1zhszlrcmi8l96wq6hp48d8qv16jlyni02wf41dvh5r9ccfwlq42";
++    sha256 = "8faa67720443fc9a116feae3e7d641922a08814b9af4d973d348ff8a0ee0e35d";
+   };
+ 
+   nativeBuildInputs = [ qmake qttools ];
