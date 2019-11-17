@@ -1,50 +1,40 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] dcraw: mark as vulnerable
-Date: Sun, 17 Nov 2019 22:29:08 +0000
-Message-ID: <73586.patch.9a48332935d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] jasper: mark as vulnerable
+Date: Sun, 17 Nov 2019 22:29:09 +0000
+Message-ID: <73586.patch.a0d335ff39c4@nixpkgs.nixlore.dev>
 In-Reply-To: <73586@nixpkgs.nixlore.dev>
 References: <73586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73586/commits/9a48332935d2b1c33cc160d8ded248091dc3052e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73586/commits/a0d335ff39c4280456b293fb83582d7a0cc6b939
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/dcraw/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+Many memory issues remain unfixed or partially fixed:
+CVE-2018-18873 CVE-2018-19539 CVE-2018-19540 CVE-2018-19541
+CVE-2018-9252 CVE-2018-19542 CVE-2018-19543 CVE-2018-20570
+CVE-2018-20584 CVE-2018-20622 CVE-2018-9252
 
-diff --git a/pkgs/tools/graphics/dcraw/default.nix b/pkgs/tools/graphics/dcraw/default.nix
-index e4ceff36f92a..11ff4b743ddd 100644
---- a/pkgs/tools/graphics/dcraw/default.nix
-+++ b/pkgs/tools/graphics/dcraw/default.nix
-@@ -4,7 +4,7 @@ stdenv.mkDerivation rec {
-   name = "dcraw-9.28.0";
- 
-   src = fetchurl {
--    url = "https://www.cybercom.net/~dcoffin/dcraw/archive/${name}.tar.gz";
-+    url = "https://www.dechifro.org/dcraw/archive/${name}.tar.gz";
-     sha256 = "1fdl3xa1fbm71xzc3760rsjkvf0x5jdjrvdzyg2l9ka24vdc7418";
-   };
- 
-@@ -23,10 +23,17 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = {
--    homepage = http://www.cybercom.net/~dcoffin/dcraw/;
-+    homepage = https://www.dechifro.org/dcraw/;
-     description = "Decoder for many camera raw picture formats";
-     license = stdenv.lib.licenses.free;
-     platforms = stdenv.lib.platforms.unix; # Once had cygwin problems
-     maintainers = [ ];
+Debian/Ubuntu, OpenSuSE and Gentoo removed it entirely. See:
+https://github.com/mdadams/jasper/issues/208
+---
+ pkgs/development/libraries/jasper/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/libraries/jasper/default.nix b/pkgs/development/libraries/jasper/default.nix
+index 1bad3394b6ac..093fd0c5f28a 100644
+--- a/pkgs/development/libraries/jasper/default.nix
++++ b/pkgs/development/libraries/jasper/default.nix
+@@ -42,5 +42,10 @@ stdenv.mkDerivation rec {
+     platforms = platforms.unix;
+     license = licenses.jasper;
+     maintainers = with maintainers; [ pSub ];
 +    knownVulnerabilities = [
-+      "CVE-2018-19655"
-+      "CVE-2018-19565"
-+      "CVE-2018-19566"
-+      "CVE-2018-19567"
-+      "CVE-2018-19568"
++      "Numerous CVE unsolved upstream"
++      "See: https://github.com/NixOS/nixpkgs/pull/57681#issuecomment-475857499"
++      "See: https://github.com/mdadams/jasper/issues/208"
 +    ];
    };
  }
