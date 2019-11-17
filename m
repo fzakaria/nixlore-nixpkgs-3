@@ -1,27 +1,27 @@
-From: "bignaux" <bignaux@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rasm: init at 0.117
-Date: Sun, 17 Nov 2019 09:54:40 +0000
-Message-ID: <73518.rc347127239@nixpkgs.nixlore.dev>
-In-Reply-To: <73518.rc347125405@nixpkgs.nixlore.dev>
-References: <73518@nixpkgs.nixlore.dev> <73518.rc347125405@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.lwt4:_4.2.1_=E2=86=92_4.4.0?=
+Date: Sun, 17 Nov 2019 09:57:42 +0000
+Message-ID: <73356.rc347127346@nixpkgs.nixlore.dev>
+In-Reply-To: <73356.patch.159c8ad6a33b@nixpkgs.nixlore.dev>
+References: <73356@nixpkgs.nixlore.dev> <73356.patch.159c8ad6a33b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73518#discussion_r347127239
-X-GitHub-Login: bignaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73356#discussion_r347127346
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rasm/default.nix b/pkgs/development/compilers/rasm/default.nix
-> @@ -0,0 +1,37 @@
+> diff --git a/pkgs/development/ocaml-modules/lwt/4.x.nix b/pkgs/development/ocaml-modules/lwt/4.x.nix
+> @@ -1,28 +1,23 @@
 > [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "rasm";
-> +  version = "0.116";
-> +  name = "${pname}-${version}";
-> +
-> +  src = fetchurl {
-> +    name = "rasm_v0116_src.zip";
-> +    url = "http://www.cpcwiki.eu/forum/programming/rasm-z80-assembler-in-beta/?action=dlattach;attach=30015";
+> +    sha256 = "1l97zdcql7y13fhaq0m9n9xvxf712jg0w70r72fvv6j49xm4nlhi";
+>    };
+>  
+> -  postPatch = ''
+> -    substituteInPlace lwt.opam \
+> -    --replace 'version: "dev"' 'version: "${version}"'
+> -  '';
+> -
 
-it's the official url according http://www.roudoudou.com/rasm/ . If i've time i would contact author but you know, most of time, such people doesn't work with git and has no opensource culture. BTW I'll try later since it's a compatriot.
+What makes it safe to remove this patch?
