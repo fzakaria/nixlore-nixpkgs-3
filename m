@@ -1,15 +1,27 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "jumper149" <jumper149@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spike: init at 1.0.0
-Date: Sun, 17 Nov 2019 18:19:17 +0000
-Message-ID: <73188.merged.1574014757@nixpkgs.nixlore.dev>
-In-Reply-To: <73188@nixpkgs.nixlore.dev>
-References: <73188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blugon: init at 1.11.4
+Date: Sun, 17 Nov 2019 18:24:57 +0000
+Message-ID: <73476.rc347151163@nixpkgs.nixlore.dev>
+In-Reply-To: <73476.rc347137227@nixpkgs.nixlore.dev>
+References: <73476@nixpkgs.nixlore.dev> <73476.rc347137227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73188
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73476#discussion_r347151163
+X-GitHub-Login: jumper149
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce52d6b6ae684796dcd22bb9ced3f55fd927120f.
+> diff --git a/pkgs/applications/misc/blugon/default.nix b/pkgs/applications/misc/blugon/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    repo = "blugon";
+> +    rev = "c53b47eac7f9b23adeb62f8df10f38ffbc0dd156";
+> +    sha256 = "0x320w2h5nlcgha4345i8ns15akb4kmrdgkh710s4r1n1by4x11r";
+> +  };
+> +
+> +  buildInputs = [ python3 libX11 libXrandr ];
+> +
+> +  makeFlags = [ "PREFIX=$(out)" ];
+
+The `PREFIX` is also required for `make build`.
