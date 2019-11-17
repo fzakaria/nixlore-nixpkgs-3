@@ -1,35 +1,36 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpich: 3.3.2 -> 3.3.3
-Date: Sun, 17 Nov 2019 16:33:28 +0000
-Message-ID: <73571@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpich: 3.3.2 -> 3.3.3
+Date: Sun, 17 Nov 2019 16:33:29 +0000
+Message-ID: <73571.patch.688e9f1019c2@nixpkgs.nixlore.dev>
+In-Reply-To: <73571@nixpkgs.nixlore.dev>
+References: <73571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73571/commits/688e9f1019c251943da48fc3c9df0b927db2f789
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Minor update
-https://github.com/pmodels/mpich/blob/3.3.x/CHANGES
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73571
-base-commit: 6c45ecfdbee86ed80f858717901b20b90ec31dbc
+ pkgs/development/libraries/mpich/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/mpich/default.nix b/pkgs/development/libraries/mpich/default.nix
+index 2232bfb9a38b..21803de5e062 100644
+--- a/pkgs/development/libraries/mpich/default.nix
++++ b/pkgs/development/libraries/mpich/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation  rec {
+   pname = "mpich";
+-  version = "3.3.1";
++  version = "3.3.2";
+ 
+   src = fetchurl {
+     url = "https://www.mpich.org/static/downloads/${version}/mpich-${version}.tar.gz";
+-    sha256 = "1raism1r4jsx4cybc9ddyr1xkccbxm0l8j3ryrw8kslfkkr1wmgy";
++    sha256 = "1farz5zfx4cd0c3a0wb9pgfypzw0xxql1j1294z1sxslga1ziyjb";
+   };
+ 
+   configureFlags = [
