@@ -1,32 +1,42 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] k2pdfopt: disable JPEG2000 support by default
-Date: Sun, 17 Nov 2019 22:29:00 +0000
-Message-ID: <73586.patch.ab8889d8b18a@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] kodi: drop jasper dependency
+Date: Sun, 17 Nov 2019 22:29:01 +0000
+Message-ID: <73586.patch.0a443f4c7259@nixpkgs.nixlore.dev>
 In-Reply-To: <73586@nixpkgs.nixlore.dev>
 References: <73586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73586/commits/ab8889d8b18aab8a80242b695256d5bcee19f8e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73586/commits/0a443f4c72595d0fc1b678ad4f511429c13c8c65
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-jasper has unfixed CVE
+Unused since:
+https://github.com/xbmc/xbmc/commit/424c5138b6bbdbff686ca55e43682f0ee1d84017
 ---
- pkgs/applications/misc/k2pdfopt/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/video/kodi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/k2pdfopt/default.nix b/pkgs/applications/misc/k2pdfopt/default.nix
-index a2eba8e08c27..aedfff40d702 100644
---- a/pkgs/applications/misc/k2pdfopt/default.nix
-+++ b/pkgs/applications/misc/k2pdfopt/default.nix
-@@ -3,7 +3,7 @@
- , enableGSL ? true, gsl
- , enableGhostScript ? true, ghostscript
- , enableMuPDF ? true, mupdf
--, enableJPEG2K ? true, jasper
-+, enableJPEG2K ? false, jasper ? null  # disabled by default, jasper has unfixed CVE
- , enableDJVU ? true, djvulibre
- , enableGOCR ? false, gocr # Disabled by default due to crashes
- , enableTesseract ? true, leptonica, tesseract4
+diff --git a/pkgs/applications/video/kodi/default.nix b/pkgs/applications/video/kodi/default.nix
+index 8edc99c5f028..0302dd24646f 100644
+--- a/pkgs/applications/video/kodi/default.nix
++++ b/pkgs/applications/video/kodi/default.nix
+@@ -9,7 +9,7 @@
+ , libXinerama, libXrandr
+ , libXtst, libXfixes, systemd
+ , alsaLib, libGLU, libGL, glew, fontconfig, freetype, ftgl
+-, libjpeg, jasper, libpng, libtiff
++, libjpeg, libpng, libtiff
+ , libmpeg2, libsamplerate, libmad
+ , libogg, libvorbis, flac, libxslt
+ , lzo, libcdio, libmodplug, libass, libbluray
+@@ -157,7 +157,7 @@ in stdenv.mkDerivation {
+       libX11 xorgproto libXt libXmu libXext
+       libXinerama libXrandr libXtst libXfixes
+       alsaLib libGL libGLU glew fontconfig freetype ftgl
+-      libjpeg jasper libpng libtiff
++      libjpeg libpng libtiff
+       libmpeg2 libsamplerate libmad
+       libogg libvorbis flac libxslt systemd
+       lzo libcdio libmodplug libass libbluray
