@@ -1,17 +1,29 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] unit: 1.12.0 -> 1.13.0
-Date: Sun, 17 Nov 2019 22:04:39 +0000
-Message-ID: <73491.r318047908@nixpkgs.nixlore.dev>
-In-Reply-To: <73491@nixpkgs.nixlore.dev>
-References: <73491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asymptote: 2.47 -> 2.60
+Date: Sun, 17 Nov 2019 22:08:59 +0000
+Message-ID: <73474.rc347162832@nixpkgs.nixlore.dev>
+In-Reply-To: <73474.patch.098a903ce214@nixpkgs.nixlore.dev>
+References: <73474@nixpkgs.nixlore.dev> <73474.patch.098a903ce214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73491#pullrequestreview-318047908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73474#discussion_r347162832
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/graphics/asymptote/default.nix b/pkgs/tools/graphics/asymptote/default.nix
+> @@ -1,74 +1,74 @@
+> [...]
+> +  version = "2.60";
+> +  pname = "asymptote";
+>  
+> -  src = fetchurl {
+> -    inherit (s) url sha256;
+> +  src = fetchFromGitHub {
+> +    owner = "vectorgraphics";
+> +    repo = "asymptote";
 
-Since this involves hundreds of rebuilds it should probably target the `staging` branch.
+```suggestion
+    repo = pname;
+```
