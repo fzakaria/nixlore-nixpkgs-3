@@ -1,15 +1,34 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CodiMD does not provide options for storing db password outside the Nix store
-Date: Sun, 17 Nov 2019 04:20:50 +0000
-Message-ID: <73502.c554702919@nixpkgs.nixlore.dev>
-In-Reply-To: <73502@nixpkgs.nixlore.dev>
-References: <73502@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/firewall: fix inverted assertion for reverse path filtering
+Date: Sun, 17 Nov 2019 05:05:20 +0000
+Message-ID: <73533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73502#issuecomment-554702919
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73533
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems doable. Could create a set of `database` options, [much](https://nixos.org/nixos/options.html#services.moodle.database.) [like](https://nixos.org/nixos/options.html#services.zabbixserver.database.) [some](https://nixos.org/nixos/options.html#services.gitea.database.) [other](https://nixos.org/nixos/options.html#services.redmine.database.) [services](https://nixos.org/nixos/options.html#services.grafana.database.) [have](https://nixos.org/nixos/options.html#services.wordpress.%3Cname%3E.database.) and then use `jq` to patch in the `database.passwordFile` in the `systemd` `preStart` script.
+Previously the assertion passed if the kernel had support OR the
+filter was *enabled*. In the case of a kernel without support, the
+`checkReversePath` option defaulted to false, and then failed the
+assertion.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73533
+base-commit: df33807c923e51b8a9521b4bdd7fac1ccf9a5ffa
