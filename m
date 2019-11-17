@@ -1,39 +1,52 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] saga: remove jasper from inputs
-Date: Sun, 17 Nov 2019 22:28:58 +0000
-Message-ID: <73586.patch.93150004326c@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] digikam: disable JPEG2000 support by default
+Date: Sun, 17 Nov 2019 22:28:59 +0000
+Message-ID: <73586.patch.acd905893148@nixpkgs.nixlore.dev>
 In-Reply-To: <73586@nixpkgs.nixlore.dev>
 References: <73586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73586/commits/93150004326cac44a95affef39f1fba9175edc25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73586/commits/acd905893148adadf3e5ff080bba71cd940cf93a
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is unused since v2.2.6 (2016)
-https://sourceforge.net/p/saga-gis/bugs/224/
+jasper has several unfixed CVE and seems unmaintained
+Upstream open bug to replace it with OpenJPEG is:
+https://bugs.kde.org/show_bug.cgi?id=364231
 ---
- pkgs/applications/gis/saga/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/graphics/digikam/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/gis/saga/default.nix b/pkgs/applications/gis/saga/default.nix
-index feb79f444b81..90e7af9944d3 100644
---- a/pkgs/applications/gis/saga/default.nix
-+++ b/pkgs/applications/gis/saga/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, gdal, wxGTK30, proj, libiodbc, lzma, jasper,
-+{ stdenv, fetchurl, gdal, wxGTK30, proj, libiodbc, lzma,
-   libharu, opencv, vigra, postgresql, Cocoa,
-   unixODBC , poppler, hdf4, hdf5, netcdf, sqlite, qhull, giflib }:
+diff --git a/pkgs/applications/graphics/digikam/default.nix b/pkgs/applications/graphics/digikam/default.nix
+index 1fc15af72441..1d9b06de29f6 100644
+--- a/pkgs/applications/graphics/digikam/default.nix
++++ b/pkgs/applications/graphics/digikam/default.nix
+@@ -26,7 +26,7 @@
+ , exiv2
+ , ffmpeg
+ , flex
+-, jasper
++, jasper ? null, withJpeg2k ? false  # disable JPEG2000 support, jasper has unfixed CVE
+ , lcms2
+ , lensfun
+ , libgphoto2
+@@ -70,7 +70,6 @@ mkDerivation rec {
+     exiv2
+     ffmpeg
+     flex
+-    jasper
+     lcms2
+     lensfun
+     libgphoto2
+@@ -103,7 +102,8 @@ mkDerivation rec {
+     marble
+     oxygen
+     threadweaver
+-  ];
++  ]
++  ++ lib.optionals withJpeg2k [ jasper ];
  
-@@ -9,7 +9,7 @@ stdenv.mkDerivation {
-   # See https://groups.google.com/forum/#!topic/nix-devel/h_vSzEJAPXs
-   # for why the have additional buildInputs on darwin
-   buildInputs = [ gdal wxGTK30 proj libharu opencv vigra postgresql libiodbc lzma
--                  jasper qhull giflib ]
-+                  qhull giflib ]
-                 ++ stdenv.lib.optionals stdenv.isDarwin
-                   [ Cocoa unixODBC poppler hdf4.out hdf5 netcdf sqlite ];
+   enableParallelBuilding = true;
  
