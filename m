@@ -1,39 +1,64 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/prometheus: add checkConfig
-Date: Sun, 17 Nov 2019 05:38:43 +0000
-Message-ID: <73534@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/prometheus: add checkConfig
+Date: Sun, 17 Nov 2019 05:38:44 +0000
+Message-ID: <73534.patch.d32c0a582b00@nixpkgs.nixlore.dev>
+In-Reply-To: <73534@nixpkgs.nixlore.dev>
+References: <73534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73534/commits/d32c0a582b0055e190ab7866915976b21077e4cd
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Workaround for https://github.com/prometheus/prometheus/issues/5222
-
-###### Motivation for this change
-
-As is, it's not possible to use options like `password_file` that refer to locations outside of the sandbox.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73534
-base-commit: 08c3826eb90eb8743da50db0445041f3e15e1a49
+ .../monitoring/prometheus/default.nix         | 27 ++++++++++++++-----
+ 1 file changed, 21 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/services/monitoring/prometheus/default.nix b/nixos/modules/services/monitoring/prometheus/default.nix
+index 191c0bff9c84..598c7b9cf1ec 100644
+--- a/nixos/modules/services/monitoring/prometheus/default.nix
++++ b/nixos/modules/services/monitoring/prometheus/default.nix
+@@ -9,12 +9,13 @@ let
+ 
+   # a wrapper that verifies that the configuration is valid
+   promtoolCheck = what: name: file:
+-    pkgs.runCommand
+-      "${name}-${replaceStrings [" "] [""] what}-checked"
+-      { buildInputs = [ cfg.package ]; } ''
+-    ln -s ${file} $out
+-    promtool ${what} $out
+-  '';
++    if cfg.checkConfig then
++      pkgs.runCommand
++        "${name}-${replaceStrings [" "] [""] what}-checked"
++        { buildInputs = [ cfg.package ]; } ''
++      ln -s ${file} $out
++      promtool ${what} $out
++    '' else file;
+ 
+   # Pretty-print JSON to a file
+   writePrettyJSON = name: x:
+@@ -596,6 +597,20 @@ in {
+         if Prometheus is served via a reverse proxy).
+       '';
+     };
++
++    checkConfig = mkOption {
++      type = types.bool;
++      default = true;
++      description = ''
++        Check configuration with <literal>promtool
++        check</literal>. The call to <literal>promtool</literal> is
++        subject to sandboxing by Nix. When credentials are stored in
++        external files (<literal>password_file</literal>,
++        <literal>bearer_token_file</literal>, etc), they will not be
++        visible to <literal>promtool</literal> and it will report
++        errors, despite a correct configuration.
++      '';
++    };
+   };
+ 
+   config = mkIf cfg.enable {
