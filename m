@@ -1,27 +1,35 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos test driver doesn't work with multiple emptyDiskImages
-Date: Sun, 17 Nov 2019 13:48:25 +0000
-Message-ID: <73559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qownnotes: 19.10.10 -> 19.11.4
+Date: Sun, 17 Nov 2019 14:06:37 +0000
+Message-ID: <73560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73559
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73560
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Describe a NixOS VM test that uses `emptyDiskImages` on more than one VM, and run it via `nixosTests.testName`.
+###### Motivation for this change
 
-Observe it works with the perl test driver, but fails with the python test driver.
+###### Things done
 
-The python test code shows something like this:
-```
-qemu-system-x86_64: -drive file=/build /empty0.qcow2,id=drive2,if=none,index=2,werror=report: Failed to get "write" lock
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-This seems to be caused due to some differences in passing around environment to the `startVM` script created in `qemu-vm.nix`, which causes it to not create the `empty$idx.qcow2` images in a per-vm tmpdir, but all in the same location (and by that, trying to use `empty0.qcow2` from two different VMs at once.
+###### Notify maintainers
 
-cc @tfc @Mic92 @worldofpeace
+cc @dtzWill :innocent:
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/73559
+GitHub: https://github.com/NixOS/nixpkgs/pull/73560
+base-commit: 1296f83a088333f7396f7e0f6f090cfab7de029e
