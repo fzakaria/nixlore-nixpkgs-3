@@ -1,15 +1,32 @@
-From: "tmplt" <tmplt@users.noreply.github.com>
+From: "Tmplt" <tmplt@dragons.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] Merge remote-tracking branch 'upstream/staging' into wrap-gdb
-Date: Sun, 17 Nov 2019 17:58:46 +0000
-Message-ID: <73574.patch.95692734b05d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] gdb: don't propagate unwrapped gdb
+Date: Sun, 17 Nov 2019 17:58:47 +0000
+Message-ID: <73574.patch.6cff4ce58b28@nixpkgs.nixlore.dev>
 In-Reply-To: <73574@nixpkgs.nixlore.dev>
 References: <73574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73574/commits/95692734b05d0caa42c91b1446e18e8c82ce0a58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73574/commits/6cff4ce58b28af76e69fd2b4e0fd194207fe70ee
 X-GitHub-Login: tmplt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 95692734b05d0caa42c91b1446e18e8c82ce0a58 is a merge and has no patch of its own.]
+---
+ pkgs/development/tools/misc/gdb/wrapper.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/gdb/wrapper.nix b/pkgs/development/tools/misc/gdb/wrapper.nix
+index 7eccba747479..2313b0b897a8 100644
+--- a/pkgs/development/tools/misc/gdb/wrapper.nix
++++ b/pkgs/development/tools/misc/gdb/wrapper.nix
+@@ -5,8 +5,7 @@ let
+ in
+   stdenv.mkDerivation {
+     name = gdb.name;
+-    buildInputs = [ makeWrapper ];
+-    propagatedBuildInputs = [ gdb ];
++    nativeBuildInputs = [ makeWrapper ];
+     propagatedUserEnvPkgs = [ gdb ];
+     phases = "installPhase fixupPhase";
+ 
