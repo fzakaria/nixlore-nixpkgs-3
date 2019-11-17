@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Trivial] Fix IDs on docs for running tests
-Date: Sun, 17 Nov 2019 09:48:48 +0000
-Message-ID: <73526.c554729514@nixpkgs.nixlore.dev>
-In-Reply-To: <73526@nixpkgs.nixlore.dev>
-References: <73526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xserver:services.xserver.xkbOptions is now commas
+Date: Sun, 17 Nov 2019 09:48:49 +0000
+Message-ID: <73394.c554729515@nixpkgs.nixlore.dev>
+In-Reply-To: <73394@nixpkgs.nixlore.dev>
+References: <73394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73526#issuecomment-554729514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73394#issuecomment-554729515
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
