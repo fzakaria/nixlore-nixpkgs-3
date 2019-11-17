@@ -1,36 +1,44 @@
-From: "HugoReeves" <HugoReeves@users.noreply.github.com>
+From: "Hugo Reeves" <hugolreeves@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] croc: 6.2.0 -> 6.2.3
-Date: Sun, 17 Nov 2019 22:51:35 +0000
-Message-ID: <73587@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] croc: 6.2.0 -> 6.2.3
+Date: Sun, 17 Nov 2019 22:51:36 +0000
+Message-ID: <73587.patch.4893b2783c8c@nixpkgs.nixlore.dev>
+In-Reply-To: <73587@nixpkgs.nixlore.dev>
+References: <73587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73587/commits/4893b2783c8c6522bad1196f4b4fd58382a7c1cb
 X-GitHub-Login: HugoReeves
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bump croc version to latest patch: [v6.2.3 notes](https://github.com/schollz/croc/releases/tag/v6.2.3)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @ self
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73587
-base-commit: 6955816811a816facee685bbe39e6f3d1792ae99
+ pkgs/tools/networking/croc/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/croc/default.nix b/pkgs/tools/networking/croc/default.nix
+index b23b5a17e1fc..5a63581a28d6 100644
+--- a/pkgs/tools/networking/croc/default.nix
++++ b/pkgs/tools/networking/croc/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoModule rec {
+   pname = "croc";
+-  version = "6.2.0";
++  version = "6.2.3";
+ 
+   goPackagePath = "github.com/schollz/croc";
+ 
+@@ -10,10 +10,10 @@ buildGoModule rec {
+     owner = "schollz";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0pav0l7akzqgwj7yqkgbpl96kndlb41kg1vmb3g6xp7ykmbdsbbc";
++    sha256 = "13z3k0s7piwxxh87f04ldvxsd664jncwgmin397v5152bxadbgxp";
+   };
+ 
+-  modSha256 = "02w4p877nvv7dril7l9nmj8xf3fnghxnj8kglxkv541vabvlpq03";
++  modSha256 = "0d9xhlszgy839naj4v2l613sn3nckx87cwwz1sh1rjwxarp8gqa9";
+   subPackages = [ "." ];
+ 
+   meta = with stdenv.lib; {
