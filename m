@@ -1,17 +1,15 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openarena: fix service's binary name
-Date: Sun, 17 Nov 2019 22:57:25 +0000
-Message-ID: <73553.c554797502@nixpkgs.nixlore.dev>
-In-Reply-To: <73553@nixpkgs.nixlore.dev>
-References: <73553@nixpkgs.nixlore.dev>
+Subject: Re: macvim fails to install
+Date: Sun, 17 Nov 2019 22:58:29 +0000
+Message-ID: <73514.c554797607@nixpkgs.nixlore.dev>
+In-Reply-To: <73514@nixpkgs.nixlore.dev>
+References: <73514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73553#issuecomment-554797502
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73514#issuecomment-554797607
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> do you mind changing the commit name
-
-Done.
+I guess the link command for the `Vim` binary doesn't include `-headerpad_max_install_names`, just the one for `MacVim`.
