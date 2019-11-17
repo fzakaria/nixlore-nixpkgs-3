@@ -1,19 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "arturovm" <arturovm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] procs: 0.8.11 -> 0.8.13
-Date: Sat, 16 Nov 2019 16:53:32 +0000
-Message-ID: <72348.c554654303@nixpkgs.nixlore.dev>
-In-Reply-To: <72348@nixpkgs.nixlore.dev>
-References: <72348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graalvm8: 19.1.1 -> 19.2.1
+Date: Sun, 17 Nov 2019 02:08:16 +0000
+Message-ID: <72331.c554694419@nixpkgs.nixlore.dev>
+In-Reply-To: <72331@nixpkgs.nixlore.dev>
+References: <72331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72348#issuecomment-554654303
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72331#issuecomment-554694419
+X-GitHub-Login: arturovm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dalance @marsam just a heads-up that `procs` fails to build on Hydra for amd64 linux and darwin because of too many file descriptors used during check phase.
-See https://hydra.nixos.org/build/106523887 for example.
-
-https://github.com/rust-lang/rust/issues/7772 might be related.
-Setting `RUST_RT_TEST_THREADS` env var to a lower number should solve it but I haven't tried to reproduce and test locally
+Hi, I'm interested in getting this working on Darwin as well. I could take a look! I'm pretty new to Nix so this might take a little while. If this is a blocker for this PR, then I could do this on a separate branch.
