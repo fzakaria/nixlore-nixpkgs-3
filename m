@@ -1,19 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] monero: 0.14.1.0 -> 0.15.0.0 [backport]
-Date: Sun, 17 Nov 2019 19:55:03 +0000
-Message-ID: <73183.r318040215@nixpkgs.nixlore.dev>
-In-Reply-To: <73183@nixpkgs.nixlore.dev>
-References: <73183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang-tools: teach about nix's include path
+Date: Sun, 17 Nov 2019 20:30:46 +0000
+Message-ID: <73345.c554783265@nixpkgs.nixlore.dev>
+In-Reply-To: <73345@nixpkgs.nixlore.dev>
+References: <73345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73183#pullrequestreview-318040215
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73345#issuecomment-554783265
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-tested with nix-review, and started the gui app to create a wallet
-
-Reviewed-by: lassulus <lassulus@users.noreply.github.com>
+https://discourse.nixos.org/t/clang-tooling-woes-on-nixos/2314/15
