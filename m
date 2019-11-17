@@ -1,35 +1,32 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/adb: don't make android tools the system-wide mke2fs, lowPrio
-Date: Sun, 17 Nov 2019 14:42:23 +0000
-Message-ID: <73566@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/adb: don't make android tools the system-wide mke2fs, lowPrio
+Date: Sun, 17 Nov 2019 14:42:24 +0000
+Message-ID: <73566.patch.e3370694659f@nixpkgs.nixlore.dev>
+In-Reply-To: <73566@nixpkgs.nixlore.dev>
+References: <73566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73566/commits/e3370694659f1bec18cda068bb06076fdb962314
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Noticed there was a conflict (non-fatal?) in logs after enabling the adb
-module, and wanted to be sure the system-wide binaries for `mke2fs` and
-such came from where it usually does :).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73566
-base-commit: 1296f83a088333f7396f7e0f6f090cfab7de029e
+ nixos/modules/programs/adb.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/programs/adb.nix b/nixos/modules/programs/adb.nix
+index 250d8c252a3b..83bcfe886aa1 100644
+--- a/nixos/modules/programs/adb.nix
++++ b/nixos/modules/programs/adb.nix
+@@ -23,7 +23,8 @@ with lib;
+   ###### implementation
+   config = mkIf config.programs.adb.enable {
+     services.udev.packages = [ pkgs.android-udev-rules ];
+-    environment.systemPackages = [ pkgs.androidenv.androidPkgs_9_0.platform-tools ];
++    # Give platform-tools lower priority so mke2fs+friends are taken from other packages first
++    environment.systemPackages = [ (lowPrio pkgs.androidenv.androidPkgs_9_0.platform-tools) ];
+     users.groups.adbusers = {};
+   };
+ }
