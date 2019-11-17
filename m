@@ -1,22 +1,29 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux config: add support for xdp sockets and ebpf jit
-Date: Sun, 17 Nov 2019 13:38:07 +0000
-Message-ID: <73328.rc347137075@nixpkgs.nixlore.dev>
-In-Reply-To: <73328.patch.af808bd826c5@nixpkgs.nixlore.dev>
-References: <73328@nixpkgs.nixlore.dev> <73328.patch.af808bd826c5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blugon: init at 1.11.4
+Date: Sun, 17 Nov 2019 13:38:42 +0000
+Message-ID: <73476.rc347137104@nixpkgs.nixlore.dev>
+In-Reply-To: <73476.patch.08d2820fcc4b@nixpkgs.nixlore.dev>
+References: <73476@nixpkgs.nixlore.dev> <73476.patch.08d2820fcc4b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73328#discussion_r347137075
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73476#discussion_r347137104
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-> @@ -107,6 +107,11 @@ let
->        CLS_U32_PERF       = yes;
->        CLS_U32_MARK       = yes;
->        BPF_JIT            = mkIf (stdenv.hostPlatform.system == "x86_64-linux") yes;
-> +      BPF_JIT_ALWAYS_ON  = mkIf (stdenv.hostPlatform.system == "x86_64-linux") yes;
+> diff --git a/pkgs/applications/misc/blugon/default.nix b/pkgs/applications/misc/blugon/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "blugon";
+> +  version = "1.11.4";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "jumper149";
+> +    repo = "blugon";
+> +    rev = "c53b47eac7f9b23adeb62f8df10f38ffbc0dd156";
 
-arm and arm64 should have BPF JIT since quite some time, too.
+```suggestion
+    rev = version;
+```
