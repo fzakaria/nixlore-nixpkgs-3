@@ -1,17 +1,19 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-networkd's DHCPServer does not start a DHCP server.
-Date: Sun, 17 Nov 2019 12:07:17 +0000
-Message-ID: <73504.c554739182@nixpkgs.nixlore.dev>
-In-Reply-To: <73504@nixpkgs.nixlore.dev>
-References: <73504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasabiwallet: 1.1.9 -> 1.1.9.2
+Date: Sun, 17 Nov 2019 12:10:37 +0000
+Message-ID: <73529.r318016543@nixpkgs.nixlore.dev>
+In-Reply-To: <73529@nixpkgs.nixlore.dev>
+References: <73529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73504#issuecomment-554739182
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73529#pullrequestreview-318016543
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think this is an upstream bug - I asked in systemd/systemd#14010 (comment) for a backport to systemd-stable (which our systemd derivation bases on)
+Approved.
 
-Great. I wasn't aware systemd provided a stable track. I'm happy to wait a day or two, to see if upstream backport the fix.
+The built binary works
+
+Reviewed-by: prusnak <prusnak@users.noreply.github.com>
