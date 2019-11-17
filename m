@@ -1,42 +1,34 @@
-From: "Jonas Nick" <jonasd.nick@gmail.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lnd: 0.7.1 -> 0.8.1
-Date: Sun, 17 Nov 2019 15:35:39 +0000
-Message-ID: <73567.patch.c4090b6edf7c@nixpkgs.nixlore.dev>
-In-Reply-To: <73567@nixpkgs.nixlore.dev>
-References: <73567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixosTests.rxe: port to python
+Date: Sun, 17 Nov 2019 15:45:11 +0000
+Message-ID: <73568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73567/commits/c4090b6edf7c6e82bf0500fc347fa0d0e0418f24
-X-GitHub-Login: jonasnick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73568
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/lnd.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Port RXE test to python test framework https://github.com/NixOS/nixpkgs/issues/72828
 
-diff --git a/pkgs/applications/blockchains/lnd.nix b/pkgs/applications/blockchains/lnd.nix
-index 27f10c963c0f..fd18b3fa3997 100644
---- a/pkgs/applications/blockchains/lnd.nix
-+++ b/pkgs/applications/blockchains/lnd.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "lnd";
--  version = "0.7.1-beta";
-+  version = "0.8.1-beta";
- 
-   src = fetchFromGitHub {
-     owner = "lightningnetwork";
-     repo = "lnd";
-     rev = "v${version}";
--    sha256 = "1c0sm0lavdai4w6d283q54knggw9d42vvqmglnv2h9swbw1l23ry";
-+    sha256 = "0f9fx2y66l3wxiax2vl2966avamjarkv3vbn9dy0wbxkwg4pfayb";
-   };
- 
--  modSha256 = "13hjaf4bswk8g57lyxzdlqqp4a6ddl3qm6n4jja4b1h58mlbil73";
-+  modSha256 = "1i6xw2amkg4azvzybcl4pqxif9c0mv8ayrhz9hm8x85bz7i6a787";
- 
-   meta = with lib; {
-     description = "Lightning Network Daemon";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73568
+base-commit: e1e381f02f436e15aa89e787f19d739c2273472d
