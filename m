@@ -1,21 +1,19 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mitigating the JCC Intel erratum
-Date: Sun, 17 Nov 2019 18:16:19 +0000
-Message-ID: <73412.c554771638@nixpkgs.nixlore.dev>
-In-Reply-To: <73412@nixpkgs.nixlore.dev>
-References: <73412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spike: init at 1.0.0
+Date: Sun, 17 Nov 2019 18:18:39 +0000
+Message-ID: <73188.r318035237@nixpkgs.nixlore.dev>
+In-Reply-To: <73188@nixpkgs.nixlore.dev>
+References: <73188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73412#issuecomment-554771638
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73188#pullrequestreview-318035237
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hopefully the recent microcode releases (#73301, #73383, EDIT: and #73497, weee) include the mentioned change? Just to confirm... :)
+Approved.
 
-They should. To be clear though, the microcode update makes any such instructions enormously slower on the affected processors. That's an improvement on occasionally crashing the CPU, I suppose.
+tested with nix-review and by building the provided test
 
-> I think splitting the arch sets an important precedent, perhaps this should go through the RFC process?
-
-No objections, but I'm not sure how to get that started.
+Reviewed-by: lassulus <lassulus@users.noreply.github.com>
