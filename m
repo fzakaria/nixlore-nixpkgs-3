@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xserver:services.xserver.xkbOptions is now commas
-Date: Sun, 17 Nov 2019 10:58:30 +0000
-Message-ID: <73394.c554734360@nixpkgs.nixlore.dev>
-In-Reply-To: <73394@nixpkgs.nixlore.dev>
-References: <73394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] retext: properly wrap with wrapQtApp
+Date: Sun, 17 Nov 2019 11:00:24 +0000
+Message-ID: <73539.c554734516@nixpkgs.nixlore.dev>
+In-Reply-To: <73539@nixpkgs.nixlore.dev>
+References: <73539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73394#issuecomment-554734360
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73539#issuecomment-554734516
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice. I don't have much experience with NixOS modules, so thanks for clarifying. Since @Ericson2314 raised the initial issue and has merge rights himself, I think its best if he takes a look at this and ultimately merges it. If he's unresponsive for a couple of days feel free to ping me again.
+It looks alright to me: It's double wrapped but I think it's normal for pyQt applications, like qutebrowser.
