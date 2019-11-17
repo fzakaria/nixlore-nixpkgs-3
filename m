@@ -1,15 +1,27 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Trivial] Fix IDs on docs for running tests
-Date: Sun, 17 Nov 2019 10:48:18 +0000
-Message-ID: <73526.c554733662@nixpkgs.nixlore.dev>
-In-Reply-To: <73526@nixpkgs.nixlore.dev>
-References: <73526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xserver:services.xserver.xkbOptions is now commas
+Date: Sun, 17 Nov 2019 10:51:53 +0000
+Message-ID: <73394.c554733923@nixpkgs.nixlore.dev>
+In-Reply-To: <73394@nixpkgs.nixlore.dev>
+References: <73394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73526#issuecomment-554733662
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73394#issuecomment-554733923
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've amended the commit message in a squash&merge to adhere to the most convention that seemed most common (`git log nixos/doc/manual`).
+> This is a breaking change right? If so, maybe a changelog entry would be good.
+
+No, it shouldn't break any existing module or config:
+
+```
+nix-repl> lib.types.str.check "a,b,c"    
+true
+
+nix-repl> lib.types.commas.check "a,b,c"
+true
+```
+
+However if two modules set `xkbOptions` the values will be appended.
