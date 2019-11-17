@@ -1,15 +1,21 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] broot: 0.9.4 -> 0.10.2
-Date: Sat, 16 Nov 2019 13:03:06 +0000
-Message-ID: <68914.merged.1573909386@nixpkgs.nixlore.dev>
-In-Reply-To: <68914@nixpkgs.nixlore.dev>
-References: <68914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cfssl: 1.3.2 -> 1.3.3
+Date: Sun, 17 Nov 2019 10:55:30 +0000
+Message-ID: <68833.r318013346@nixpkgs.nixlore.dev>
+In-Reply-To: <68833@nixpkgs.nixlore.dev>
+References: <68833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68914
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68833#pullrequestreview-318013346
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed2819a231137a95787853954435098ea3be7faf.
+Approved.
+
+LGTM.
+
+@offlinehacker should this PR still be in draft?
+
+Reviewed-by: tomfitzhenry <tomfitzhenry@users.noreply.github.com>
