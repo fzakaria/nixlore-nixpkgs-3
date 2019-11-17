@@ -1,27 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xserver:services.xserver.xkbOptions is now commas
-Date: Sun, 17 Nov 2019 10:51:53 +0000
-Message-ID: <73394.c554733923@nixpkgs.nixlore.dev>
-In-Reply-To: <73394@nixpkgs.nixlore.dev>
-References: <73394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] retext: properly wrap with wrapQtApp 19.09 backport
+Date: Sun, 17 Nov 2019 10:54:16 +0000
+Message-ID: <73540.merged.1573988056@nixpkgs.nixlore.dev>
+In-Reply-To: <73540@nixpkgs.nixlore.dev>
+References: <73540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73394#issuecomment-554733923
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73540
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is a breaking change right? If so, maybe a changelog entry would be good.
-
-No, it shouldn't break any existing module or config:
-
-```
-nix-repl> lib.types.str.check "a,b,c"    
-true
-
-nix-repl> lib.types.commas.check "a,b,c"
-true
-```
-
-However if two modules set `xkbOptions` the values will be appended.
+Merged into release-19.09 as c0c062da7b3e20ec3b6c9416bc03cb3fc61df4b8.
