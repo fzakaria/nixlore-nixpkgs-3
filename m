@@ -1,40 +1,33 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "Flakebi" <flakebi@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] numix-icon-theme-circle: Fix dangling symlinks
-Date: Sun, 17 Nov 2019 11:37:25 +0000
-Message-ID: <73549@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] numix-icon-theme-circle: Fix dangling symlinks
+Date: Sun, 17 Nov 2019 11:37:26 +0000
+Message-ID: <73549.patch.437a8392570f@nixpkgs.nixlore.dev>
+In-Reply-To: <73549@nixpkgs.nixlore.dev>
+References: <73549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73549/commits/437a8392570f9df3ae4eb9ca3b7decaa24bc0bd2
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The panel folders in icon themes, e.g. `share/icons/Numix-Circle-Light/16/panel` are symlinks to the base theme. E.g. to `../../Numix-Light/16/panel`.
-The path it should resolve to is `/run/current-system/sw/share/icons/Numix-Light/16/panel`. However, as the real path is `/nix/store/41sz1f24wbfi0xjx5wpzdhb2b6yp3rlb-numix-icon-theme-circle-19.09.20/share/icons/Numix-Circle-Light/16/panel`, it resolves to `/nix/store/41sz1f24wbfi0xjx5wpzdhb2b6yp3rlb-numix-icon-theme-circle-19.09.20/share/icons/Numix-Light/16/panel` instead.
-The right path would be `/nix/store/4fjgbp26h1xsqjf54jfhlyi9vir80571-numix-icon-theme-19.09.20/share/icons/Numix-Light/16/panel` from the `numix-icon-theme` package, not `numix-icon-theme-circle`.
-
-###### Things done
-Patch symlink paths to point to the absolute path of the `numix-icon-theme` package.
-The link will be set to `realpath ${numix-icon-theme}/share/icons/Numix/16/../../Numix-Light/16/panel`.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @romildo
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73549
-base-commit: a21cb752426a57888d8bc0ef957b45e7033177e7
+ pkgs/data/icons/numix-icon-theme-circle/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/data/icons/numix-icon-theme-circle/default.nix b/pkgs/data/icons/numix-icon-theme-circle/default.nix
+index 5658f20c7446..ed4b2581e850 100644
+--- a/pkgs/data/icons/numix-icon-theme-circle/default.nix
++++ b/pkgs/data/icons/numix-icon-theme-circle/default.nix
+@@ -25,6 +25,10 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   postFixup = ''
++    for panel in $out/share/icons/*/*/panel; do
++      ln -sf $(realpath ${numix-icon-theme}/share/icons/Numix/16/$(readlink $panel)) $panel
++    done
++
+     for theme in $out/share/icons/*; do
+       gtk-update-icon-cache $theme
+     done
