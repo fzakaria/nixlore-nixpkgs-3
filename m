@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresql: 9.5.19 -> 9.5.20, 9.6.15 -> 9.6.16, 10.10 -> 10.11, 11.5 -> 11.6, 12.0 -> 12.1
-Date: Mon, 18 Nov 2019 12:54:45 +0000
-Message-ID: <73436.merged.1574081685@nixpkgs.nixlore.dev>
-In-Reply-To: <73436@nixpkgs.nixlore.dev>
-References: <73436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] python3Packages.apache-airflow init 1.10.5
+Date: Mon, 18 Nov 2019 13:28:41 +0000
+Message-ID: <73074.merged.1574083721@nixpkgs.nixlore.dev>
+In-Reply-To: <73074@nixpkgs.nixlore.dev>
+References: <73074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73436
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73074
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 378fd428b243a710b1a9ded883c97c4a9e840e04.
+Merged into master as 93f5c85d667eb77e5c924d23a501d6f416b4851f.
