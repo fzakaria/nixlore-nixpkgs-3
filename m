@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 77: openssl-1.0.2t: 2 advisories
-Date: Mon, 18 Nov 2019 09:28:17 +0000
-Message-ID: <73672@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 77: openssl-1.1.1d: 3 advisories
+Date: Mon, 18 Nov 2019 09:28:19 +0000
+Message-ID: <73673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73673
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,8 +14,9 @@ Content-Transfer-Encoding: 8bit
 
 * [x] [CVE-2016-7798](https://nvd.nist.gov/vuln/detail/CVE-2016-7798) (nixos-19.09, nixos-unstable)
 * [x] [CVE-2018-16395](https://nvd.nist.gov/vuln/detail/CVE-2018-16395) (nixos-19.09, nixos-unstable)
+* [x] [CVE-2019-190](https://nvd.nist.gov/vuln/detail/CVE-2019-190) (nixos-19.09, nixos-unstable)
 
 Scanned versions: nixos-19.09: 5f506b95f9f; nixos-unstable: c1966522d7d. May contain false positives.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/73672
+GitHub: https://github.com/NixOS/nixpkgs/issues/73673
