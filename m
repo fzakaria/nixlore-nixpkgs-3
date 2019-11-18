@@ -1,15 +1,27 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/eternal-terminal: add firewall information
-Date: Mon, 18 Nov 2019 15:12:13 +0000
-Message-ID: <71917.merged.1574089933@nixpkgs.nixlore.dev>
-In-Reply-To: <71917@nixpkgs.nixlore.dev>
-References: <71917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elastix: 4.9.0 -> 5.0.0 (and mark unbroken)
+Date: Mon, 18 Nov 2019 15:25:39 +0000
+Message-ID: <71710.rc347443145@nixpkgs.nixlore.dev>
+In-Reply-To: <71710.rc347107499@nixpkgs.nixlore.dev>
+References: <71710@nixpkgs.nixlore.dev> <71710.rc347107499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71917
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71710#discussion_r347443145
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 823852a6a9ca73b05f3b0be98b7b0495b6ab145b.
+> diff --git a/pkgs/development/libraries/science/biology/elastix/default.nix b/pkgs/development/libraries/science/biology/elastix/default.nix
+> @@ -2,12 +2,12 @@
+> [...]
+>  stdenv.mkDerivation rec {
+>    pname    = "elastix";
+> -  pversion = "4.9.0";
+> +  pversion = "5.0.0";
+>    name  = "${pname}-${pversion}";
+>  
+>    src = fetchurl {
+>      url    = "https://github.com/SuperElastix/${pname}/archive/${pversion}.tar.gz";
+
+Good catch, thanks.
