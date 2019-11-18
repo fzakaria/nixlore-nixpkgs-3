@@ -1,15 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hexdino: init at 0.1.0
-Date: Sun, 17 Nov 2019 23:40:32 +0000
-Message-ID: <72017.merged.1574034032@nixpkgs.nixlore.dev>
-In-Reply-To: <72017@nixpkgs.nixlore.dev>
-References: <72017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/eternal-terminal: add firewall information
+Date: Mon, 18 Nov 2019 15:10:55 +0000
+Message-ID: <71917.r318402174@nixpkgs.nixlore.dev>
+In-Reply-To: <71917@nixpkgs.nixlore.dev>
+References: <71917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72017
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71917#pullrequestreview-318402174
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84bfc7207dcb41694c3425582f6fce7fe0024d51.
+Approved.
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
