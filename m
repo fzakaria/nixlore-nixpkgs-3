@@ -1,13 +1,13 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] essentia-extractor: init at 2.1_beta2
-Date: Mon, 18 Nov 2019 04:43:15 +0000
-Message-ID: <73589.rc347199637@nixpkgs.nixlore.dev>
+Date: Mon, 18 Nov 2019 05:06:45 +0000
+Message-ID: <73589.rc347202851@nixpkgs.nixlore.dev>
 In-Reply-To: <73589.rc347194750@nixpkgs.nixlore.dev>
 References: <73589@nixpkgs.nixlore.dev> <73589.rc347194750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73589#discussion_r347199637
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73589#discussion_r347202851
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "essentia-extractor";
 > +  version = "2.1_beta2";
 
-Also, it's tagged `2.1_beta2` because that's the essentia version it was built from/linked with, but the example itself has version `1.0`.
+Okay, it sounds like you have good reasons for the beta version.
