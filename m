@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Mutter eglstreams
-Date: Mon, 18 Nov 2019 00:45:12 +0000
-Message-ID: <70295.c554807781@nixpkgs.nixlore.dev>
-In-Reply-To: <70295@nixpkgs.nixlore.dev>
-References: <70295@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 76: qemu-4.0.0: 3 advisories
+Date: Mon, 18 Nov 2019 08:39:27 +0000
+Message-ID: <70124.closed.1574066367@nixpkgs.nixlore.dev>
+In-Reply-To: <70124@nixpkgs.nixlore.dev>
+References: <70124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70295#issuecomment-554807781
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70124
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/gnome3-with-fractional-scaling-on-nvidia-graphics-card/4821/2
+Closed.
