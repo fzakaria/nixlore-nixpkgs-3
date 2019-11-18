@@ -1,24 +1,38 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "kylesferrazza" <kylesferrazza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: password-store derivation does not properly allow overriding
-Date: Mon, 18 Nov 2019 18:17:46 +0000
-Message-ID: <73701@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mongodb-compass: add wrapGAppsHook
+Date: Mon, 18 Nov 2019 18:32:51 +0000
+Message-ID: <73702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73701
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73702
+X-GitHub-Login: kylesferrazza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you create an overlay for the `pass` derivation, this works, but it fails to apply that override to the `pass` which is used by `pass.withExtensions`. This is due to `pass` being defined as such (where `generic` is a function that produces the derivation):
+###### Motivation for this change
+`mongodb-compass` crashes when opening the file chooser for a server CA.
 
-```
-generic (env (_: [])) {
-  withExtensions = extensions: generic (env extensions) {};
-}
-```
+###### Things done
 
-So when you overlay `pass`, you affect the outer derivation, but not the inner one brought into scope using `pass.withExtensions`.
+Added `wrapGAppsHook` and `gtk3` to `buildInputs`.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/73701
+GitHub: https://github.com/NixOS/nixpkgs/pull/73702
+base-commit: a6934e36534f8a87a78f877eee65c08fa9867ba5
