@@ -1,15 +1,20 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matomo: Fix consistency check
-Date: Mon, 18 Nov 2019 14:37:00 +0000
-Message-ID: <73577.c555042001@nixpkgs.nixlore.dev>
-In-Reply-To: <73577@nixpkgs.nixlore.dev>
-References: <73577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] network-manager: 1.20.4 -> 1.20.6
+Date: Mon, 18 Nov 2019 14:40:29 +0000
+Message-ID: <73598.r318378337@nixpkgs.nixlore.dev>
+In-Reply-To: <73598@nixpkgs.nixlore.dev>
+References: <73598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73577#issuecomment-555042001
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73598#pullrequestreview-318378337
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, I didn't really bother to find out where the inconsitencies came from, I just took the files Matomo complained about and added them to `filesToFix`
+Approved.
+
+Thanks, and we for sure need this because iwd will be broken in networkmanager without it #72321
+https://gitlab.freedesktop.org/NetworkManager/NetworkManager/blob/1.20.6/NEWS#L9
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
