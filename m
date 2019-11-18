@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_fwupd:_1.2.10_=E2=86=92_1.3.3?=
-Date: Mon, 18 Nov 2019 19:03:58 +0000
-Message-ID: <73700.c555161424@nixpkgs.nixlore.dev>
-In-Reply-To: <73700@nixpkgs.nixlore.dev>
-References: <73700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tasksh: enable on Darwin
+Date: Mon, 18 Nov 2019 19:23:31 +0000
+Message-ID: <73691.c555169176@nixpkgs.nixlore.dev>
+In-Reply-To: <73691@nixpkgs.nixlore.dev>
+References: <73691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73700#issuecomment-555161424
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73691#issuecomment-555169176
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do not have `genpeimg` to mark ASLR and DP/NX on EFI binary but it builds without it.
+Is there any reason it shouldn’t be platforms.unix? Or even platforms.all?
