@@ -1,36 +1,35 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [r19.09] fribidi: add patch for CVE-2019-18397
-Date: Mon, 18 Nov 2019 20:18:57 +0000
-Message-ID: <73707@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fribidi: add patch for CVE-2019-18397
+Date: Mon, 18 Nov 2019 20:18:58 +0000
+Message-ID: <73707.patch.48f0a534d8fc@nixpkgs.nixlore.dev>
+In-Reply-To: <73707@nixpkgs.nixlore.dev>
+References: <73707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73707/commits/48f0a534d8fccf9b943b015ebe2c52625d4d7c2b
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Backport of #73516
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+(adjusted cherry-pick from 55b583d334005cc0e51226f7b73f33ee2aed3938)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73707
-base-commit: e1cc8ff07406b5e032f542b38583a7ca71a4dc89
+ pkgs/development/libraries/fribidi/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/libraries/fribidi/default.nix b/pkgs/development/libraries/fribidi/default.nix
+index 9798347eaddf..f0c1f92262cf 100644
+--- a/pkgs/development/libraries/fribidi/default.nix
++++ b/pkgs/development/libraries/fribidi/default.nix
+@@ -25,6 +25,11 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/fribidi/fribidi/pull/88.patch";
+       sha256 = "1n4l6333vhbxfckwg101flmvq6bbygg66fjp69ddcjqaqb6gh9k9";
+     })
++    (fetchpatch {
++      name = "CVE-2019-18397.patch";
++      url = "https://github.com/fribidi/fribidi/commit/034c6e9a1d296286305f4cfd1e0072b879f52568.patch";
++      sha256 = "102xrbf1l5gvavkxd6csx8pj3rlgcw10c0y4h4d40yhn84b1p0y8";
++    })
+   ];
+ 
+   postPatch = ''
