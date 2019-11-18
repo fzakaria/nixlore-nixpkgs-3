@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Vulnerability roundup 77: gstreamer-0.10.36: 23 advisories
-Date: Mon, 18 Nov 2019 09:15:46 +0000
-Message-ID: <73646@nixpkgs.nixlore.dev>
+Date: Mon, 18 Nov 2019 09:27:46 +0000
+Message-ID: <73647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73647
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -39,4 +39,4 @@ Content-Transfer-Encoding: 8bit
 Scanned versions: nixos-19.09: 5f506b95f9f; nixos-unstable: c1966522d7d. May contain false positives.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/73646
+GitHub: https://github.com/NixOS/nixpkgs/issues/73647
