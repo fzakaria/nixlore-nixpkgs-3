@@ -1,15 +1,41 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "d-xo" <d-xo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode 1.40.0 -> 1.40.1
-Date: Mon, 18 Nov 2019 16:57:02 +0000
-Message-ID: <73610.merged.1574096222@nixpkgs.nixlore.dev>
-In-Reply-To: <73610@nixpkgs.nixlore.dev>
-References: <73610@nixpkgs.nixlore.dev>
+Subject: dante: client not built with preloading support.
+Date: Mon, 18 Nov 2019 17:00:05 +0000
+Message-ID: <73697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73610
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73697
+X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6934e36534f8a87a78f877eee65c08fa9867ba5.
+**Describe the bug**
+
+Running the `socksify` binary from the [dante](https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/dante/default.nix) package produces the following error message:
+
+`socksify: error: dante client not built with preloading support.`
+
+**To Reproduce**
+
+1. `nix run nixpkgs.dante -c socksify`
+
+**Metadata**
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.81, NixOS, 20.03pre-git (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.1`
+ - channels(me): `""`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/yhwija7420fay3zmqskmywbnyr143221-nixpkgs`
+
+Maintainer information:
+```yaml
+attribute:
+- dante
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/73697
