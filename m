@@ -1,15 +1,20 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 77: glibc-2.27: 8 advisories
-Date: Mon, 18 Nov 2019 09:15:35 +0000
-Message-ID: <73638.c554925247@nixpkgs.nixlore.dev>
-In-Reply-To: <73638@nixpkgs.nixlore.dev>
-References: <73638@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 77: gnome-shell-3.32.2: 1 advisory
+Date: Mon, 18 Nov 2019 09:15:36 +0000
+Message-ID: <73639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73638#issuecomment-554925247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73639
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: #70093, #59155, #58263, #57143
+[search](https://search.nix.gsc.io/?q=gnome-shell&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=gnome-shell+in%3Apath&type=Code)
+
+* [ ] [CVE-2019-3820](https://nvd.nist.gov/vuln/detail/CVE-2019-3820) (nixos-19.09)
+
+Scanned versions: nixos-19.09: 5f506b95f9f. May contain false positives.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/73639
