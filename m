@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "timstott" <timstott@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elasticsearch-curator: move out of python-packages
-Date: Mon, 18 Nov 2019 21:52:36 +0000
-Message-ID: <73717.c555226301@nixpkgs.nixlore.dev>
-In-Reply-To: <73717@nixpkgs.nixlore.dev>
-References: <73717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam: Add option to set pam-u2f appid
+Date: Mon, 18 Nov 2019 21:56:04 +0000
+Message-ID: <73591.r318657040@nixpkgs.nixlore.dev>
+In-Reply-To: <73591@nixpkgs.nixlore.dev>
+References: <73591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73717#issuecomment-555226301
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73591#pullrequestreview-318657040
+X-GitHub-Login: timstott
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test elk
+Approved.
+
+Reviewed-by: timstott <timstott@users.noreply.github.com>
