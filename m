@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 77: qemu-4.1.0: 1 advisory
-Date: Mon, 18 Nov 2019 09:41:38 +0000
-Message-ID: <73677.closed.1574070098@nixpkgs.nixlore.dev>
-In-Reply-To: <73677@nixpkgs.nixlore.dev>
-References: <73677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.CF: workaround intermittent CFRuntime.c failures
+Date: Mon, 18 Nov 2019 10:21:06 +0000
+Message-ID: <73572.c554951377@nixpkgs.nixlore.dev>
+In-Reply-To: <73572@nixpkgs.nixlore.dev>
+References: <73572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73677
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73572#issuecomment-554951377
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+That one was never merged.
