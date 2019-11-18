@@ -1,93 +1,42 @@
-From: "complyue" <complyue@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [haskell] locally built ghc still suffers from "libz.so" problem while prebuilt ghc overcame it already?
-Date: Mon, 18 Nov 2019 04:56:37 +0000
-Message-ID: <73443.c554851339@nixpkgs.nixlore.dev>
+Date: Mon, 18 Nov 2019 05:16:23 +0000
+Message-ID: <73443.c554855221@nixpkgs.nixlore.dev>
 In-Reply-To: <73443@nixpkgs.nixlore.dev>
 References: <73443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73443#issuecomment-554851339
-X-GitHub-Login: complyue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73443#issuecomment-554855221
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I verified that ghc865 fully built from source works without libz error, and as disabling my overlay can also get it pass, the culprit must reside in the way I crafted my overlay, and I further narrowed to two renamings, the 2 lines of comment starting with `# ***`:
-```nix
-# This is the Nix overlay to arm an experimental branch of GHC
-# as the default compiler, together with the full Haskell package
-# set (i.e. `haskellPackages`) with it.
-#
-# The compiler will be compiled from a source distribution, full
-# source of the branch is at this repository:
-#   https://gitlab.haskell.org/complyue/ghc/tree/ghc-8.6-ife
-self: super:
-let
+@complyue I'm still having trouble understanding what you're trying to do, and what exactly is causing it to fail.  Could you try explaining it using simpler language?
 
-  # mock the env at (<nixpkgs> + /pkgs/top-level/haskell-packages)
-  callPackage = super.newScope {
-    haskellLib = super.haskell.lib;
-    overrides = super.pkgs.haskell.packageOverrides;
-  };
+From what I can tell from your comments, it looks like _either_ of the following is causing the build to fail when you try to build `websockets` with cabal:
 
-  # the compiler
-  compiler865ife = super.haskell.compiler.ghc865.overrideAttrs (oldAttrs: {
+1. overriding the GHC derivation to rename it to something like `ghc-8.6.5-ife`
+2. naming the source tar-ball something like `ghc-8.6.5-ife-src.tar.xz`
 
-# use the official tarbal for reprod in
-#   https://github.com/NixOS/nixpkgs/issues/73443
-# src = super.fetchurl {
-#   url = "https://downloads.haskell.org/~ghc/8.6.5/ghc-8.6.5-src.tar.xz";
-#   sha256 = "0qg3zsmbk4rkwkc3jpas3zs74qaxmw4sp4v1mhsbj0a0dzls2jjd";
-# };
+Is this correct?
 
-    # *** either this rename will fail the build
-    name = "${oldAttrs.name}-ife";
+For 1., I don't know why this could be happening.  At what point are you seeing an error?  What is the exact error?
 
-    src = super.fetchurl {
-      # *** or this rename will fail the build
-      name = "ghc-8.6.5-ife-src.tar.xz";
-      url =
-        "https://gitlab.haskell.org/complyue/ghc-ife-sdist/raw/master/ghc-8.6.5-src.tar.xz";
-      sha256 = "0wf5v1ry3rlwhbsxlvka3qscdb4jz4jn7w3jckvwysh0fm1bavs5";
-    };
-  });
+A quick `grep` through the nixpkgs codebase makes it seem like `ghc.name` is being used a couple places to determine directory structure:
 
-
-  # the package set
-  haskellPackages865ife =
-    callPackage (<nixpkgs> + /pkgs/development/haskell-modules) {
-      buildHaskellPackages = super.buildPackages.haskell.packages.ghc865ife;
-      ghc = compiler865ife;
-      compilerConfig = callPackage (<nixpkgs>
-        + /pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix) { };
-    };
-
-in {
-
-  # put the compiler & package set to standard location
-  haskell = super.haskell // {
-    compiler = super.haskell.compiler // { ghc865ife = compiler865ife; };
-    packages = super.haskell.packages // { ghc865ife = haskellPackages865ife; };
-  };
-
-  # make this the default Haskell package set
-  haskellPackages = haskellPackages865ife;
-  # well the default can still be further overridden by other overlays
-
-}
+```console
+$ git grep 'ghc.name'
+pkgs/development/haskell-modules/generic-builder.nix:    (optionalString enableSeparateDataOutput "--datadir=$data/share/${ghc.name}")
+pkgs/development/haskell-modules/generic-builder.nix:    (optionalString (enableSharedExecutables && stdenv.isLinux) "--ghc-option=-optl=-Wl,-rpath=$out/lib/${ghc.name}/${pname}-${version}")
+pkgs/development/haskell-modules/generic-builder.nix:      ${buildPkgDb ghc.name "$packageConfDir"}
+pkgs/development/haskell-modules/generic-builder.nix:      local packageConfDir="$out/lib/${ghc.name}/package.conf.d"
+pkgs/development/haskell-modules/with-packages-wrapper.nix:  name = ghc.name + "-with-packages";
+pkgs/development/haskell-modules/with-packages-wrapper.nix:    local packageConfDir="$out/lib/${ghc.name}/package.conf.d";
 ```
-the buildings for renamed official sdist and unrenamed custom sdist is still in progress, I'll post the result once they are built so I can test with them.
 
-if you are interested to do the experiments I'm doing, this should get you a minimal working example:
-```bash
-cyue@cyuembpx:~$ mkdir /nix/issue73443
-cyue@cyuembpx:~$ cd /nix/issue73443/
-cyue@cyuembpx:/nix/issue73443$ cabal get websockets
-Unpacking to websockets-0.12.6.1/
-cyue@cyuembpx:/nix/issue73443$ curl -OL https://github.com/complyue/hadui/raw/nix/nixpkgs-overlays/ghc865ife-overlay.nix
+I guess it is possible this could be causing an error?
 
-cyue@cyuembpx:/nix/issue73443$ nix-shell -E 'with import <nixpkgs> {overlays=[(import ./ghc865ife-overlay.nix)];}; haskellPackages.shellFor {packages=p: [p.websockets];}'
+Maybe you could try the build without renaming the compiler?
 
-[nix-shell:/nix/issue73443]$ cd websockets-0.12.6.1/
-[nix-shell:/nix/issue73443/websockets-0.12.6.1]$ cabal v2-build
-```
+For 2., most of the time in nixpkgs, the `src`s aren't given names.  I'd suggest not adding a name here.  Atlhough I'd be surprised if this ended up causing an error.
