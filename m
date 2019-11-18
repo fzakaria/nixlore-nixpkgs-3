@@ -1,15 +1,43 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yadm: add missing dependencies
-Date: Mon, 18 Nov 2019 15:52:17 +0000
-Message-ID: <73615.c555077219@nixpkgs.nixlore.dev>
-In-Reply-To: <73615@nixpkgs.nixlore.dev>
-References: <73615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/matomo: backport module fix (19.09)
+Date: Mon, 18 Nov 2019 15:56:16 +0000
+Message-ID: <73692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73615#issuecomment-555077219
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73692
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure if there is an official policy, but my feeling is that it is nice to get everything to work by default unless there is some good reason not to, like the optional dependency causes a significant performance overhead.
+This is a backport of #69342.
+
+###### Motivation for this change
+
+The matomo module is broken in NixOS 19.09 as evidenced by the attached test:
+```
+$ nix-build nixos/tests/matomo.nix
+error: The option `services.phpfpm.pools.matomo.user' is used but not defined.
+(use '--show-trace' to show detailed location information)
+```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @Kiwi @florianjacob @aanderse
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73692
+base-commit: e6d584f6dd22b587d5cdf5019f5e7dd2be370f61
