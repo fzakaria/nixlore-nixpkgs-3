@@ -1,20 +1,17 @@
 From: "epage" <epage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Support `programs.bash.promptInit`
-Date: Mon, 18 Nov 2019 17:09:35 +0000
-Message-ID: <73698@nixpkgs.nixlore.dev>
+Subject: Re: Support `programs.bash.promptInit`
+Date: Mon, 18 Nov 2019 17:12:40 +0000
+Message-ID: <73698.c555114995@nixpkgs.nixlore.dev>
+In-Reply-To: <73698@nixpkgs.nixlore.dev>
+References: <73698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73698#issuecomment-555114995
 X-GitHub-Login: epage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NixOS provides `programs.bash.promptInit` which just gets put in the interactive shell
+I'm willing to implement this but first I wanted to check on an idea I had for implementing this.
 
-See https://github.com/NixOS/nixpkgs/blob/release-19.09/nixos/modules/programs/bash/bash.nix#L153
-
-but has the advantage of being able to be compose with other bash configuration because of the implicit set merging.  In contrast, I can't have two files that populate `programs.bash.initExtra`.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/73698
+I want to first refactor home-manager to structurally mirror `nixpkgs/nixos` so we can easily diff the two repos.  I'd then migrate configuration options over from `nixpkgs/nixos`, maintaining `home-manager`s defaults if they differ.  I then assume in `unstable` (and a 20.x), we could change the defaults to match `nixpkgs/nixos`.
