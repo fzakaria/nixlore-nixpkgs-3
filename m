@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 77: ncurses-6.1-20190112: 2 advisories
-Date: Mon, 18 Nov 2019 09:28:14 +0000
-Message-ID: <73669@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 77: ncurses-6.1-20190112-abi5-compat: 2 advisories
+Date: Mon, 18 Nov 2019 09:28:15 +0000
+Message-ID: <73670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73670
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,4 +18,4 @@ Content-Transfer-Encoding: 8bit
 Scanned versions: nixos-19.09: 5f506b95f9f; nixos-unstable: c1966522d7d. May contain false positives.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/73669
+GitHub: https://github.com/NixOS/nixpkgs/issues/73670
