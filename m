@@ -1,39 +1,45 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: "Silva Alejandro Ismael" <silva.alejandro.ismael@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/zsh-syntax-highlighting: backport Fix highlighting when ohMyZsh is enabled
-Date: Mon, 18 Nov 2019 16:41:31 +0000
-Message-ID: <73695@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/zsh-syntax-highlighting: Fix highlighting when ohMyZsh is enabled
+Date: Mon, 18 Nov 2019 16:41:32 +0000
+Message-ID: <73695.patch.2cf304a66b39@nixpkgs.nixlore.dev>
+In-Reply-To: <73695@nixpkgs.nixlore.dev>
+References: <73695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73695/commits/2cf304a66b39914df4d419e6889f85d334fadd2f
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+From https://github.com/zsh-users/zsh-syntax-highlighting#faq:
 
-Backport `zsh-syntax-highlighting` initialization order [fix](https://github.com/NixOS/nixpkgs/commit/35ae47e44bc3c05a1e8db4df857c7e43da535312).
+"It must be sourced after all custom widgets have been created
+(i.e., after all zle -N calls and after running compinit)."
 
-Fixes: #73386
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @AIDEA775
-
+zsh-syntax-highlighting must be sourced to the end.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73695
-base-commit: 69ed29f5f41107aca5fb674218a4f75619c22207
+ nixos/modules/programs/zsh/zsh-syntax-highlighting.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/programs/zsh/zsh-syntax-highlighting.nix b/nixos/modules/programs/zsh/zsh-syntax-highlighting.nix
+index 7184e5d9b9a8..c84d26a7921e 100644
+--- a/nixos/modules/programs/zsh/zsh-syntax-highlighting.nix
++++ b/nixos/modules/programs/zsh/zsh-syntax-highlighting.nix
+@@ -81,7 +81,7 @@ in
+     ];
+ 
+     programs.zsh.interactiveShellInit = with pkgs;
+-      lib.concatStringsSep "\n" ([
++      lib.mkAfter (lib.concatStringsSep "\n" ([
+         "source ${zsh-syntax-highlighting}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+       ] ++ optional (length(cfg.highlighters) > 0)
+         "ZSH_HIGHLIGHT_HIGHLIGHTERS=(${concatStringsSep " " cfg.highlighters})"
+@@ -95,6 +95,6 @@ in
+             styles: design:
+             "ZSH_HIGHLIGHT_STYLES[${styles}]='${design}'"
+           ) cfg.styles)
+-      );
++      ));
+   };
+ }
