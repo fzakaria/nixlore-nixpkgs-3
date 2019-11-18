@@ -1,32 +1,45 @@
-From: "ahiaao" <ahiaao@users.noreply.github.com>
+From: "ahiaao" <ahiaao@waifu.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python37Packages.blist: fix compatibility for python 3.7
-Date: Mon, 18 Nov 2019 03:34:18 +0000
-Message-ID: <73602@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python37Packages.blist: fix compatibility for python 3.7
+Date: Mon, 18 Nov 2019 03:34:19 +0000
+Message-ID: <73602.patch.dfae1b0fd75b@nixpkgs.nixlore.dev>
+In-Reply-To: <73602@nixpkgs.nixlore.dev>
+References: <73602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73602/commits/dfae1b0fd75ba9489191f83d68c16438f7480a98
 X-GitHub-Login: ahiaao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes https://hydra.nixos.org/build/106559618 and https://hydra.nixos.org/build/106558784
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73602
-base-commit: 6f54241af52240fa951caec7562ea2a6d421af88
+ pkgs/development/python-modules/blist/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/development/python-modules/blist/default.nix b/pkgs/development/python-modules/blist/default.nix
+index d6d55accaca7..90a4b99cda33 100644
+--- a/pkgs/development/python-modules/blist/default.nix
++++ b/pkgs/development/python-modules/blist/default.nix
+@@ -1,5 +1,6 @@
+ { stdenv
+ , buildPythonPackage
++, fetchpatch
+ , fetchPypi
+ , isPyPy
+ }:
+@@ -14,6 +15,15 @@ buildPythonPackage rec {
+     sha256 = "1hqz9pqbwx0czvq9bjdqjqh5bwfksva1is0anfazig81n18c84is";
+   };
+ 
++
++  patches = [
++    # Fix compatibility for Python 3.7 https://github.com/DanielStutzbach/blist/pull/78
++    (fetchpatch {
++      url = "https://github.com/DanielStutzbach/blist/commit/2dc1ec28ed68611fcec9ac1c68070c782d6b4b4e.patch";
++      sha256 = "0ma0z6ga80w3wzh3sidwd8ckfbgx4j1y7cc29q6j9ddrvxpf276y";
++    })
++  ];
++
+   meta = with stdenv.lib; {
+     homepage = http://stutzbachenterprises.com/blist/;
+     description = "A list-like type with better asymptotic performance and similar performance on small lists";
