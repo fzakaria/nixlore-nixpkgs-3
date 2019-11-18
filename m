@@ -1,38 +1,33 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] freeoffice: 971 -> 973
-Date: Mon, 18 Nov 2019 19:28:06 +0000
-Message-ID: <73704.patch.8549294bd1d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] freeoffice: missing 96x96 application icons in freeoffice 973
+Date: Mon, 18 Nov 2019 19:28:07 +0000
+Message-ID: <73704.patch.cc993f01ac2e@nixpkgs.nixlore.dev>
 In-Reply-To: <73704@nixpkgs.nixlore.dev>
 References: <73704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73704/commits/8549294bd1d50e6f9e14b1f7d64a8840128f8600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73704/commits/cc993f01ac2e97113b5aaf2a12a2756332e7bf83
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/softmaker/freeoffice.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/office/softmaker/generic.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/applications/office/softmaker/freeoffice.nix b/pkgs/applications/office/softmaker/freeoffice.nix
-index 8c862cb6ea4f..ff54f8ff90f0 100644
---- a/pkgs/applications/office/softmaker/freeoffice.nix
-+++ b/pkgs/applications/office/softmaker/freeoffice.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/office/softmaker/generic.nix b/pkgs/applications/office/softmaker/generic.nix
+index 56dc6a5e4f7f..82ac2b58f68a 100644
+--- a/pkgs/applications/office/softmaker/generic.nix
++++ b/pkgs/applications/office/softmaker/generic.nix
+@@ -96,6 +96,10 @@ in stdenv.mkDerivation rec {
+       done
+     done
  
- callPackage ./generic.nix (args // rec {
-   pname = "freeoffice";
--  version = "971";
-+  version = "973";
-   edition = "2018";
-   suiteName = "FreeOffice";
- 
-   src = fetchurl {
-     url = "https://www.softmaker.net/down/softmaker-freeoffice-${version}-amd64.tgz";
--    sha256 = "1h36pjbpbiy4cw383cbrwh1jx2kp1ay29734zailmhifz53gj44f";
-+    sha256 = "0xac4ynf1lfh8qmni5bhp4ybaamdfngva4bqaq21n1m4pgrx1ba5";
-   };
- 
-   archive = "freeoffice${edition}.tar.lzma";
++    # freeoffice 973 misses the 96x96 application icons, giving broken symbolic links
++    # remove broken symbolic links
++    find $out -xtype l -ls -exec rm {} \;
++
+     # Add desktop items
+     ${desktopItems.planmaker.buildCommand}
+     ${desktopItems.presentations.buildCommand}
