@@ -1,12 +1,12 @@
 From: "David Wood" <david@davidtw.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] lyra: init at 1.1
-Date: Mon, 18 Nov 2019 23:04:16 +0000
-Message-ID: <73723.patch.db83d81b08d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] sycl-info: init at unstable-2019-11-19
+Date: Mon, 18 Nov 2019 23:04:17 +0000
+Message-ID: <73723.patch.8a79688e8efb@nixpkgs.nixlore.dev>
 In-Reply-To: <73723@nixpkgs.nixlore.dev>
 References: <73723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73723/commits/db83d81b08d81748cb0da0f012bed0575b6cc472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73723/commits/8a79688e8efb7462cbc3a07585edf13b8f8e0767
 X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,59 +14,84 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: David Wood <david@davidtw.co>
 ---
- pkgs/development/libraries/lyra/default.nix | 32 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/libraries/lyra/default.nix
+ .../libraries/sycl-info/default.nix           | 57 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/libraries/sycl-info/default.nix
 
-diff --git a/pkgs/development/libraries/lyra/default.nix b/pkgs/development/libraries/lyra/default.nix
+diff --git a/pkgs/development/libraries/sycl-info/default.nix b/pkgs/development/libraries/sycl-info/default.nix
 new file mode 100644
-index 000000000000..3e73c9266a03
+index 000000000000..f294c887b0ce
 --- /dev/null
-+++ b/pkgs/development/libraries/lyra/default.nix
-@@ -0,0 +1,32 @@
-+{ stdenv, fetchFromGitHub, installShellFiles, meson, ninja }:
++++ b/pkgs/development/libraries/sycl-info/default.nix
+@@ -0,0 +1,57 @@
++{ stdenv
++, fetchFromGitHub
++, installShellFiles
++, cmake
++, ninja
++, ocl-icd
++, opencl-headers
++, lyra
++, nlohmann_json
++, ronn
++, doctest
++}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "lyra";
-+  version = "1.1";
++  pname = "sycl-info";
++  version = "unstable-2019-11-19";
 +
 +  src = fetchFromGitHub {
-+    owner = "bfgroup";
-+    repo = "lyra";
-+    rev = version;
-+    sha256 = "1wcwsmg41bmjir6pjrjxrwccqj25d9068ifi9m6xz6q3fhaq6s81";
++    owner = "codeplaysoftware";
++    repo = "sycl-info";
++    rev = "b47d498ee2d6b77ec21972de5882e8e12efecd6c";
++    sha256 = "0fy0y1rcfb11p3vijd8wym6xkaicav49pv2bv2l18rma929n1m1m";
 +  };
 +
-+  nativeBuildInputs = [ meson ninja ];
++  buildInputs = [
++    nlohmann_json
++    ronn
++    opencl-headers
++    ocl-icd
++    doctest
++    lyra
++  ];
 +
-+  enableParallelBuilding = true;
++  nativeBuildInputs = [
++    cmake
++    ninja
++  ];
 +
-+  postPatch = "sed -i s#/usr#$out#g meson.build";
++  cmakeFlags = [
++    "-DBUILD_TESTING=ON"
++    "-DBUILD_DOCS=ON"
++    "-DBUILD_SHARED_LIBS=ON"
++    "-DLYRA_INCLUDE_DIRS=${stdenv.lib.getDev lyra}/include"
++  ];
 +
-+  postInstall = ''
-+    mkdir -p $out/include
-+    cp -R $src/include/* $out/include
-+  '';
++  # Required for ronn to compile the manpage.
++  RUBYOPT = "-KU -E utf-8:utf-8";
 +
-+  meta = with stdenv.lib; {
-+    homepage = "https://github.com/bfgroup/Lyra";
-+    description = "A simple to use, composable, command line parser for C++ 11 and beyond";
-+    platforms = platforms.linux;
-+    license = licenses.boost;
-+    maintainers = with maintainers; [ davidtwco ];
-+  };
++  meta = with stdenv.lib;
++    {
++      homepage = "https://github.com/codeplaysoftware/sycl-info";
++      description = "Tool to show information about available SYCL implementations";
++      platforms = platforms.linux;
++      license = licenses.asl20;
++      maintainers = with maintainers; [ davidtwco ];
++    };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b85deee80a00..a5b9d866d280 100644
+index a5b9d866d280..ae9eccbb1195 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13311,6 +13311,8 @@ in
-     asciidoc = asciidoc-full;
-   };
+@@ -6708,6 +6708,8 @@ in
  
-+  lyra = callPackage ../development/libraries/lyra { };
+   svtplay-dl = callPackage ../tools/misc/svtplay-dl { };
+ 
++  sycl-info = callPackage ../development/libraries/sycl-info { };
 +
-   lzo = callPackage ../development/libraries/lzo { };
+   symengine = callPackage ../development/libraries/symengine { };
  
-   opencl-clang = callPackage ../development/libraries/opencl-clang { };
+   sysbench = callPackage ../development/tools/misc/sysbench {};
