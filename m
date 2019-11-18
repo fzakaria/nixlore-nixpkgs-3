@@ -1,17 +1,15 @@
-From: "DerTim1" <DerTim1@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pgroonga: 2.2.1 -> 2.2.2
-Date: Mon, 18 Nov 2019 05:54:00 +0000
-Message-ID: <73600.r318111127@nixpkgs.nixlore.dev>
-In-Reply-To: <73600@nixpkgs.nixlore.dev>
-References: <73600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.cartopy: fix tests 19.09 backport
+Date: Mon, 18 Nov 2019 06:27:42 +0000
+Message-ID: <73607.c554871829@nixpkgs.nixlore.dev>
+In-Reply-To: <73607@nixpkgs.nixlore.dev>
+References: <73607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73600#pullrequestreview-318111127
-X-GitHub-Login: DerTim1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73607#issuecomment-554871829
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: DerTim1 <DerTim1@users.noreply.github.com>
+really kind of want to scrutinize this because it's essentially my changes... but I'll pass on that for now :)
