@@ -1,35 +1,40 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresqlPackages.pg_hll: 2.12 -> 2.14
-Date: Mon, 18 Nov 2019 03:33:23 +0000
-Message-ID: <73601@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresqlPackages.pg_hll: 2.12 -> 2.14
+Date: Mon, 18 Nov 2019 03:33:24 +0000
+Message-ID: <73601.patch.e3da79893909@nixpkgs.nixlore.dev>
+In-Reply-To: <73601@nixpkgs.nixlore.dev>
+References: <73601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73601/commits/e3da79893909395b81aab876405c5f4ff77f62ed
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73601
-base-commit: 337714867a9e8d5eb9aff2f1cb335b7468965b50
+ pkgs/servers/sql/postgresql/ext/pg_hll.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/ext/pg_hll.nix b/pkgs/servers/sql/postgresql/ext/pg_hll.nix
+index 9a61e3c835da..deac1072e65c 100644
+--- a/pkgs/servers/sql/postgresql/ext/pg_hll.nix
++++ b/pkgs/servers/sql/postgresql/ext/pg_hll.nix
+@@ -2,7 +2,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "pg_hll";
+-  version = "2.12";
++  version = "2.14";
+ 
+   buildInputs = [ postgresql ];
+ 
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+     owner  = "citusdata";
+     repo   = "postgresql-hll";
+     rev    = "refs/tags/v${version}";
+-    sha256 = "1jdc9gjqc3dkjxv855q1p594j0awhrrymrcqnl5vw5vx2ny3bpgn";
++    sha256 = "13vphxkc9pn4bkpgab560bgdbl99li2b3p1n2rm5a78wswlsbsps";
+   };
+ 
+   installPhase = ''
