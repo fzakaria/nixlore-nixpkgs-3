@@ -1,27 +1,37 @@
-From: "thedavidmeister" <thedavidmeister@users.noreply.github.com>
+From: "Dema" <Dema@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: electrode-native
-Date: Mon, 18 Nov 2019 07:13:37 +0000
-Message-ID: <73609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode 1.40.0 -> 1.40.1
+Date: Mon, 18 Nov 2019 07:32:22 +0000
+Message-ID: <73610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73609
-X-GitHub-Login: thedavidmeister
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73610
+X-GitHub-Login: Dema
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+###### Motivation for this change
 
-> Electrode Native is a mobile platform that simplifies development and streamlines the integration of React Native components into existing mobile applications. Electrode Native requires minimal changes to the existing mobile code base and infrastructure. Using Electrode Native, you can leverage React Native potential in your mobile application.
+VSCode version upgrade 1.40.0 → 1.40.1
 
-https://www.electrode.io/site/native.html
+###### Things done
 
-**Metadata**
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-* homepage URL: https://www.electrode.io/site/docs/getting_started.html
-* source URL: https://github.com/electrode-io/electrode-native
-* license: apache
-* platforms: npm based, targets mobile devices
+###### Notify maintainers
+
+cc @eadwu @synthetica
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/73609
+GitHub: https://github.com/NixOS/nixpkgs/pull/73610
+base-commit: 41832d91008983d42ff609e3e38941b7adf00c21
