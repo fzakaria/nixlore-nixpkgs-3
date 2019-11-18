@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wagyu: init at 0.6.1
-Date: Sun, 17 Nov 2019 23:34:12 +0000
-Message-ID: <72417.merged.1574033652@nixpkgs.nixlore.dev>
-In-Reply-To: <72417@nixpkgs.nixlore.dev>
-References: <72417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] iwd: 0.22 -> 1.0
+Date: Mon, 18 Nov 2019 07:53:59 +0000
+Message-ID: <72321.c554896418@nixpkgs.nixlore.dev>
+In-Reply-To: <72321@nixpkgs.nixlore.dev>
+References: <72321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72417
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72321#issuecomment-554896418
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3179ef60a9e1df11db370fceb25906c87dbc9e9.
+`iwd` was bumped to 1.1 on master with 09f1e0995469dec3377f1f70bc7bcac87f1583e4, so I guess this is obsolete now?
