@@ -1,31 +1,17 @@
-From: "Victor Nawothnig" <Victor.Nawothnig@gmail.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Specify correct type for fuzzy worker
-Date: Mon, 18 Nov 2019 13:04:07 +0000
-Message-ID: <73689.patch.f42b4027064e@nixpkgs.nixlore.dev>
-In-Reply-To: <73689@nixpkgs.nixlore.dev>
-References: <73689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ids: Add types to allow overrides on static uids, gids
+Date: Mon, 18 Nov 2019 13:07:41 +0000
+Message-ID: <73614.r318316083@nixpkgs.nixlore.dev>
+In-Reply-To: <73614@nixpkgs.nixlore.dev>
+References: <73614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73689/commits/f42b4027064eefa13e44386a910e81ea63eef5f1
-X-GitHub-Login: dminuoso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73614#pullrequestreview-318316083
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/mail/rspamd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/modules/services/mail/rspamd.nix b/nixos/modules/services/mail/rspamd.nix
-index 4db35d9e89ab..7ef23ad17262 100644
---- a/nixos/modules/services/mail/rspamd.nix
-+++ b/nixos/modules/services/mail/rspamd.nix
-@@ -60,7 +60,7 @@ let
-       };
-       type = mkOption {
-         type = types.nullOr (types.enum [
--          "normal" "controller" "fuzzy_storage" "rspamd_proxy" "lua" "proxy"
-+          "normal" "controller" "fuzzy" "rspamd_proxy" "lua" "proxy"
-         ]);
-         description = ''
-           The type of this worker. The type <literal>proxy</literal> is
+Reviewed-by: teto <teto@users.noreply.github.com>
