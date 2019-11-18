@@ -1,19 +1,18 @@
-From: "Kiwi" <Kiwi@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matomo: Fix consistency check
-Date: Mon, 18 Nov 2019 11:42:39 +0000
-Message-ID: <73577.r318271086@nixpkgs.nixlore.dev>
-In-Reply-To: <73577@nixpkgs.nixlore.dev>
-References: <73577@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 77: slim-1.3.6: 1 advisory
+Date: Mon, 18 Nov 2019 11:49:43 +0000
+Message-ID: <73683.c554982610@nixpkgs.nixlore.dev>
+In-Reply-To: <73683@nixpkgs.nixlore.dev>
+References: <73683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73577#pullrequestreview-318271086
-X-GitHub-Login: Kiwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73683#issuecomment-554982610
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I believe this is a false positive.
+Slim (the login manager) is at version 1.3.6 (the newest release). The linked CVE is referring to "slim framework" (a PHP application).
 
-I've confirmed on my server that the Integrity check now passes. Thank you!
-
-I did notice something that was not your doing while reviewing that might as well be fixed right now... [There's a typo here](https://github.com/NixOS/nixpkgs/blob/99c0fe5ab3c5b635702f5ee19cca1c1f7c9d6981/pkgs/servers/web-apps/matomo/default.nix#L55) `s/evertything/everything/`
+Can someone double-check? :)
