@@ -1,15 +1,15 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-generate-config omits swapDevices
-Date: Mon, 18 Nov 2019 15:37:20 +0000
-Message-ID: <73596.c555070018@nixpkgs.nixlore.dev>
-In-Reply-To: <73596@nixpkgs.nixlore.dev>
-References: <73596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ids: Add types to allow overrides on static uids, gids
+Date: Mon, 18 Nov 2019 15:38:13 +0000
+Message-ID: <73614.merged.1574091493@nixpkgs.nixlore.dev>
+In-Reply-To: <73614@nixpkgs.nixlore.dev>
+References: <73614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73596#issuecomment-555070018
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73614
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I personally never had a problem with it, do you just run `mkswap` or do you also run `swapon`?
+Merged into master as 01037b305caf5b54f27550d81b13f77bf0d49033.
