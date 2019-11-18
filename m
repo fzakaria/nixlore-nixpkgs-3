@@ -1,35 +1,40 @@
-From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cargo-generate: enable tests
-Date: Mon, 18 Nov 2019 20:46:14 +0000
-Message-ID: <73709.patch.37e7ad7251d5@nixpkgs.nixlore.dev>
-In-Reply-To: <73709@nixpkgs.nixlore.dev>
-References: <73709@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jellyfin: use FFmpeg 4 as recommended
+Date: Mon, 18 Nov 2019 20:48:30 +0000
+Message-ID: <73710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73709/commits/37e7ad7251d5f2d403c6531959eaad1a46ba5ccf
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73710
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-generate/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/rust/cargo-generate/default.nix b/pkgs/development/tools/rust/cargo-generate/default.nix
-index f924bb06e09e..c49739165aa1 100644
---- a/pkgs/development/tools/rust/cargo-generate/default.nix
-+++ b/pkgs/development/tools/rust/cargo-generate/default.nix
-@@ -18,7 +18,11 @@ rustPlatform.buildRustPackage rec {
-   buildInputs = [ openssl  ]
-     ++ stdenv.lib.optionals stdenv.isDarwin [ Security libiconv curl ];
- 
--  doCheck = false;
-+  preCheck = ''
-+    export HOME=$(mktemp -d) USER=nixbld
-+    git config --global user.name Nixbld
-+    git config --global user.email nixbld@localhost.localnet
-+  '';
- 
-   meta = with stdenv.lib; {
-     description = "cargo, make me a project";
+The recommended version for FFmpeg is 4, as seen on startup of the service:
+````
+[WRN] FFmpeg validation: The minimum recommended ffmpeg version is 4.0
+````
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @nyanloutre @minijackson
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73710
+base-commit: 8aa5f30a8ff55906477c35b92a658d68c8157da3
