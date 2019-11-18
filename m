@@ -1,38 +1,41 @@
-From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
+From: "virusdave" <virusdave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cargo-crev: 0.12.0 -> 0.13.0
-Date: Mon, 18 Nov 2019 20:54:36 +0000
-Message-ID: <73711.patch.8f9f8363fc9e@nixpkgs.nixlore.dev>
-In-Reply-To: <73711@nixpkgs.nixlore.dev>
-References: <73711@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] substitute: init at 0
+Date: Mon, 18 Nov 2019 20:56:10 +0000
+Message-ID: <73712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73711/commits/8f9f8363fc9e3269a6e9ecac62bdbc3e79c397ab
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73712
+X-GitHub-Login: virusdave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-crev/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Similar to the colocated `substituteAll` script and derivation, this
+PR adds nix-level support for `substitute` directly.  This is useful,
+for instance, to be able to easily make tweaks to patch files for an
+existing derivation's existing patch files.
 
-diff --git a/pkgs/development/tools/rust/cargo-crev/default.nix b/pkgs/development/tools/rust/cargo-crev/default.nix
-index ed3468a5d7f1..01ca288fba8c 100644
---- a/pkgs/development/tools/rust/cargo-crev/default.nix
-+++ b/pkgs/development/tools/rust/cargo-crev/default.nix
-@@ -2,13 +2,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-crev";
--  version = "0.12.0";
-+  version = "0.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "crev-dev";
-     repo = "cargo-crev";
-     rev = "v${version}";
--    sha256 = "1vkqhjr8vw52wcxk575h39hp39ka3shx8hlxdkzpdbr40d126hdr";
-+    sha256 = "15b4spz080y411h7niwzb1rshhyd9cx7rc6bpa0myd2kzrfky7yl";
-   };
- 
-   cargoSha256 = "02bi6pzm1ys31zi1s5yzyw47dmdgclgkfjyyfa9h686640nakg8d";
+###### Motivation for this change
+Couldn't easily tweak an existing patchfile in an existing derivation.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @worldofpeace
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73712
+base-commit: 60e1709baefb8498103d598ca4f14ac39719d448
