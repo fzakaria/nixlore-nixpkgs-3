@@ -1,39 +1,61 @@
-From: "willghatch" <willghatch@users.noreply.github.com>
+From: "William G Hatch" <william@hatch.uno>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] endless-sky: 0.9.8 -> 0.9.10
-Date: Mon, 18 Nov 2019 22:23:04 +0000
-Message-ID: <73719@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] endless-sky: 0.9.8 -> 0.9.10
+Date: Mon, 18 Nov 2019 22:23:05 +0000
+Message-ID: <73719.patch.4fbb59ab99fb@nixpkgs.nixlore.dev>
+In-Reply-To: <73719@nixpkgs.nixlore.dev>
+References: <73719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73719/commits/4fbb59ab99fbeaae1fcdfa0447f9057b393c8e98
 X-GitHub-Login: willghatch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New upstream release
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [?] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-
-I ran that command inside my working git repo with the updated package definition.  It said it “No diff detected”.  I'm really not sure how that review tool is supposed to be run.  Is that what I'm supposed to do, or is it something completely different?  At any rate, I don't think any other package depends on endless-sky, but I'm not really sure how to verify that.
-
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @lheckemann
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73719
-base-commit: f89fff0154424a48234b3c5f9843a68fffbb00eb
+ pkgs/games/endless-sky/default.nix | 4 ++--
+ pkgs/games/endless-sky/fixes.patch | 9 ---------
+ 2 files changed, 2 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/games/endless-sky/default.nix b/pkgs/games/endless-sky/default.nix
+index 14bea8185c6f..5d1ed1c11a95 100644
+--- a/pkgs/games/endless-sky/default.nix
++++ b/pkgs/games/endless-sky/default.nix
+@@ -3,7 +3,7 @@
+ }:
+ 
+ let
+-  version = "0.9.8";
++  version = "0.9.10";
+ 
+ in
+ stdenv.mkDerivation {
+@@ -14,7 +14,7 @@ stdenv.mkDerivation {
+     owner = "endless-sky";
+     repo = "endless-sky";
+     rev = "v${version}";
+-    sha256 = "0i36lawypikbq8vvzfis1dn7yf6q0d2s1cllshfn7kmjb6pqfi6c";
++    sha256 = "1wax9qhxakydg6bs92d1jy2fki1n9r0wkps1np02y0pvm1fl189i";
+   };
+ 
+   enableParallelBuilding = true;
+diff --git a/pkgs/games/endless-sky/fixes.patch b/pkgs/games/endless-sky/fixes.patch
+index cad7a6acaed0..359e2ee4af3b 100644
+--- a/pkgs/games/endless-sky/fixes.patch
++++ b/pkgs/games/endless-sky/fixes.patch
+@@ -2,15 +2,6 @@ diff --git a/SConstruct b/SConstruct
+ index 48fd080..419b40d 100644
+ --- a/SConstruct
+ +++ b/SConstruct
+-@@ -1,7 +1,7 @@
+- import os
+- 
+- # Load any environment variables that alter the build.
+--env = Environment()
+-+env = Environment(ENV = os.environ)
+- if 'CCFLAGS' in os.environ:
+- 	env.Append(CCFLAGS = os.environ['CCFLAGS'])
+- if 'CXXFLAGS' in os.environ:
+ @@ -55,7 +55,7 @@ sky = env.Program("endless-sky", Glob("build/" + env["mode"] + "/*.cpp"))
+  
+  
