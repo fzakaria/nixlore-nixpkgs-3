@@ -1,41 +1,53 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.timescaledb: 1.5.0 -> 1.5.1
-Date: Mon, 18 Nov 2019 03:39:37 +0000
-Message-ID: <73605.patch.6f28e9b2d7cf@nixpkgs.nixlore.dev>
-In-Reply-To: <73605@nixpkgs.nixlore.dev>
-References: <73605@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] valgrind: Add perl as a native build input
+Date: Mon, 18 Nov 2019 03:40:36 +0000
+Message-ID: <73606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73605/commits/6f28e9b2d7cf70071d59b7daad59b8bbe3686845
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73606
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/timescale/timescaledb/releases/tag/1.5.1
----
- pkgs/servers/sql/postgresql/ext/timescaledb.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The changes in #67548 broke cross-compilation not for valgrind, but for
+software relying on valgrind at build-time.
 
-diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-index 296e7e0a41a4..0427de60aa52 100644
---- a/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-+++ b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-@@ -8,7 +8,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "timescaledb";
--  version = "1.5.0";
-+  version = "1.5.1";
- 
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ postgresql openssl ];
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-     owner  = "timescale";
-     repo   = "timescaledb";
-     rev    = "refs/tags/${version}";
--    sha256 = "0qw7yp2vh3fkx43zlnj8xsvd0d68rcmdcl3p9jpmr97hyl376xf2";
-+    sha256 = "1mgmkc42nksfsmjg463v03rj1v8gybwlzzi515gxz6ijx8604w4c";
-   };
- 
-   cmakeFlags = [ "-DSEND_TELEMETRY_DEFAULT=OFF" "-DREGRESS_CHECKS=OFF" ];
+###### Motivation for this change
+
+Building `libdrm` through cross-compilation fails.
+```
+../coregrind/link_tool_exe_linux: line 58: use: command not found
+../coregrind/link_tool_exe_linux: line 59: use: command not found
+../coregrind/link_tool_exe_linux: line 62: die: command not found
+../coregrind/link_tool_exe_linux: line 70: syntax error near unexpected token `$ala'
+../coregrind/link_tool_exe_linux: line 70: `    if (length($ala) < 3 || index($ala, "0x") != 0);'
+```
+This is perl being interpreted by the shell (bash).
+
+Bisecting points to d22b4859a16a3f3e01cf3e6dfaeefc4424ac00cb being the breaking change.
+
+I am not 100% sure that adding perl to both kind of buildInputs is the solution, are there any drawbacks, or dangers to doing so?
+
+###### Things done
+
+- ✔️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - ✔️ NixOS
+   - 🔲 macOS
+   - 🔲 other Linux distributions
+- 🔲 Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- 🔲 Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- 🔲 Tested execution of all binary files (usually in `./result/bin/`)
+- 🔲 Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- ✔️ Ensured that relevant documentation is up to date
+- ✔️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+* * *
+
+cc @FRidh (who commented on the PR)
+cc @Ericson2314 @matthewbauer (usual cross-compiling peeps)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73606
+base-commit: 9daa5b7a6d62b69f59017ce7c4f9eb2b0798be1b
