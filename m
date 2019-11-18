@@ -1,38 +1,36 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions.dash-to-panel: 23 -> 26
-Date: Mon, 18 Nov 2019 21:32:10 +0000
-Message-ID: <73714.patch.d47143d7eac3@nixpkgs.nixlore.dev>
-In-Reply-To: <73714@nixpkgs.nixlore.dev>
-References: <73714@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] unifiStable: 5.11.39 -> 5.12.22
+Date: Mon, 18 Nov 2019 21:39:35 +0000
+Message-ID: <73715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73714/commits/d47143d7eac3a0b94ba413461a6762c949a0baee
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73715
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/extensions/dash-to-panel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Bump unifi controller stable version.
 
-diff --git a/pkgs/desktops/gnome-3/extensions/dash-to-panel/default.nix b/pkgs/desktops/gnome-3/extensions/dash-to-panel/default.nix
-index f7f189e23bdc..33261472487f 100644
---- a/pkgs/desktops/gnome-3/extensions/dash-to-panel/default.nix
-+++ b/pkgs/desktops/gnome-3/extensions/dash-to-panel/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-shell-dash-to-panel";
--  version = "23";
-+  version = "26";
- 
-   src = fetchFromGitHub {
-     owner = "home-sweet-gnome";
-     repo = "dash-to-panel";
-     rev = "v${version}";
--    sha256 = "12smkz3clcvgicr0pdc0fk6igf82nw4hzih1ywv9q43xkqh9w1i6";
-+    sha256 = "1phfx2pblygpcvsppsqqqflm7qnz46mqkw29hj0nv2dn69hf4xbc";
-   };
- 
-   buildInputs = [
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73715
+base-commit: 2c8c19972d7f4b22c1a9f3440c17d6ef9006840e
