@@ -1,36 +1,38 @@
-From: "ahiaao" <ahiaao@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.cartopy: fix tests 19.09 backport
-Date: Mon, 18 Nov 2019 03:55:11 +0000
-Message-ID: <73607@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.cartopy: fix tests
+Date: Mon, 18 Nov 2019 03:55:12 +0000
+Message-ID: <73607.patch.db994a20b7e0@nixpkgs.nixlore.dev>
+In-Reply-To: <73607@nixpkgs.nixlore.dev>
+References: <73607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73607/commits/db994a20b7e021493c4a3282772fa956fbf22a12
 X-GitHub-Login: ahiaao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Backported #70671 to fix https://hydra.nixos.org/build/106235075
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @mredaelli
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73607
-base-commit: 5f506b95f9f6290f4c46f523cc3f5cef581c5666
+ pkgs/development/python-modules/cartopy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cartopy/default.nix b/pkgs/development/python-modules/cartopy/default.nix
+index 117b6fed5971..a3f90b3282ae 100644
+--- a/pkgs/development/python-modules/cartopy/default.nix
++++ b/pkgs/development/python-modules/cartopy/default.nix
+@@ -1,5 +1,5 @@
+ { buildPythonPackage, lib, fetchPypi
+-, pytest, filelock, mock, pep8
++, pytest_4, filelock, mock, pep8
+ , cython, isPy27
+ , six, pyshp, shapely, geos, numpy
+ , gdal, pillow, matplotlib, pyepsg, pykdtree, scipy, owslib, fiona
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     sha256 = "0q9ckfi37cxj7jwnqnzij62vwcf4krccx576vv5lhvpgvplxjjs2";
+   };
+ 
+-  checkInputs = [ filelock mock pytest pep8 ];
++  checkInputs = [ filelock mock pytest_4 pep8 ];
+ 
+   # several tests require network connectivity: we disable them.
+   # also py2.7's tk is over-eager in trying to open an x display,
