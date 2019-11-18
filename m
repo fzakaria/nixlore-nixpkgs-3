@@ -1,23 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "thedavidmeister" <thedavidmeister@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.blist: fix compatibility for python 3.7 19.09 backport
-Date: Mon, 18 Nov 2019 06:41:59 +0000
-Message-ID: <73603.rc347218732@nixpkgs.nixlore.dev>
-In-Reply-To: <73603.patch.1ac7a46b430e@nixpkgs.nixlore.dev>
-References: <73603@nixpkgs.nixlore.dev> <73603.patch.1ac7a46b430e@nixpkgs.nixlore.dev>
+Subject: Package request: electrode-native
+Date: Mon, 18 Nov 2019 07:13:37 +0000
+Message-ID: <73609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73603#discussion_r347218732
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73609
+X-GitHub-Login: thedavidmeister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/blist/default.nix b/pkgs/development/python-modules/blist/default.nix
-> @@ -14,6 +15,13 @@ buildPythonPackage rec {
->      sha256 = "1hqz9pqbwx0czvq9bjdqjqh5bwfksva1is0anfazig81n18c84is";
->    };
->  
-> +  patches = [
-> +    (fetchpatch {
+**Project description**
 
-can you add comment describing why this is necessary?
+> Electrode Native is a mobile platform that simplifies development and streamlines the integration of React Native components into existing mobile applications. Electrode Native requires minimal changes to the existing mobile code base and infrastructure. Using Electrode Native, you can leverage React Native potential in your mobile application.
+
+https://www.electrode.io/site/native.html
+
+**Metadata**
+
+* homepage URL: https://www.electrode.io/site/docs/getting_started.html
+* source URL: https://github.com/electrode-io/electrode-native
+* license: apache
+* platforms: npm based, targets mobile devices
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/73609
