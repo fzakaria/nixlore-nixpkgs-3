@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ids: Add types to allow overrides on static uids, gids
-Date: Mon, 18 Nov 2019 15:38:13 +0000
-Message-ID: <73614.merged.1574091493@nixpkgs.nixlore.dev>
-In-Reply-To: <73614@nixpkgs.nixlore.dev>
-References: <73614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildpack: init at 0.5.0
+Date: Mon, 18 Nov 2019 15:51:53 +0000
+Message-ID: <73583.r318434286@nixpkgs.nixlore.dev>
+In-Reply-To: <73583@nixpkgs.nixlore.dev>
+References: <73583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73614
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73583#pullrequestreview-318434286
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01037b305caf5b54f27550d81b13f77bf0d49033.
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>
