@@ -1,26 +1,31 @@
-From: "dminuoso" <dminuoso@users.noreply.github.com>
+From: "Victor Nawothnig" <Victor.Nawothnig@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rspamd: Specify correct type for fuzzy worker
-Date: Mon, 18 Nov 2019 13:04:06 +0000
-Message-ID: <73689@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Specify correct type for fuzzy worker
+Date: Mon, 18 Nov 2019 13:04:07 +0000
+Message-ID: <73689.patch.f42b4027064e@nixpkgs.nixlore.dev>
+In-Reply-To: <73689@nixpkgs.nixlore.dev>
+References: <73689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73689/commits/f42b4027064eefa13e44386a910e81ea63eef5f1
 X-GitHub-Login: dminuoso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The rspamd module has an incorrect type declaration The types require the fuzzy worker to be specified as `fuzzy_storage` but rspamd only accepts `fuzzy` as the worker type.
-
-Perhaps the author just falsely assumed https://rspamd.com/doc/workers/ to be an authoritative list of worker types. That documentation of rspamd is wrong.
-
-If `fuzzy_storage` is specified rspamd will emit a warning that this worker type does not exist, and `fuzzy` is not amissable.
-
-
-###### Notify maintainers
-
-cc @griff
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73689
-base-commit: c4c56525043afbca6c386797d090c2a64fc39dc2
+ nixos/modules/services/mail/rspamd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/mail/rspamd.nix b/nixos/modules/services/mail/rspamd.nix
+index 4db35d9e89ab..7ef23ad17262 100644
+--- a/nixos/modules/services/mail/rspamd.nix
++++ b/nixos/modules/services/mail/rspamd.nix
+@@ -60,7 +60,7 @@ let
+       };
+       type = mkOption {
+         type = types.nullOr (types.enum [
+-          "normal" "controller" "fuzzy_storage" "rspamd_proxy" "lua" "proxy"
++          "normal" "controller" "fuzzy" "rspamd_proxy" "lua" "proxy"
+         ]);
+         description = ''
+           The type of this worker. The type <literal>proxy</literal> is
