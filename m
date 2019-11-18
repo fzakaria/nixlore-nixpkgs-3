@@ -1,19 +1,15 @@
-From: "diamondburned" <diamondburned@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 4 support
-Date: Sat, 16 Nov 2019 08:07:09 +0000
-Message-ID: <63720.c554615320@nixpkgs.nixlore.dev>
-In-Reply-To: <63720@nixpkgs.nixlore.dev>
-References: <63720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/testing: remove leftover of virtualisation.qemu.program
+Date: Mon, 18 Nov 2019 10:20:17 +0000
+Message-ID: <63696.c554951058@nixpkgs.nixlore.dev>
+In-Reply-To: <63696@nixpkgs.nixlore.dev>
+References: <63696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63720#issuecomment-554615320
-X-GitHub-Login: diamondburned
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63696#issuecomment-554951058
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tried with the `<nixpkgs/nixos/modules/installer/cd-dvd/sd-image-raspberrypi4.nix>` approach and `nixos-rebuild switch`ed. The end results are a bit... weird.
-
-SSH is still not autostarted, `nixos` user is still there (even though none of my new generated configs import anything other than `hardware-configuration.nix`), but all of the things in the new config are preserved.
-
-Edit1: made a new issue https://github.com/NixOS/nixpkgs/issues/73487
+Tried some tests manually (like installer test) and it looks like this change does not break anything. Please bug me if I was wrong!
