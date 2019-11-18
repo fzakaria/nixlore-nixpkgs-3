@@ -1,17 +1,16 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/phpfpm: run as non root user for enhanced security
-Date: Mon, 18 Nov 2019 21:21:03 +0000
-Message-ID: <73223.c555214524@nixpkgs.nixlore.dev>
-In-Reply-To: <73223@nixpkgs.nixlore.dev>
-References: <73223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] treewide: Remove libGLU_combined
+Date: Mon, 18 Nov 2019 21:29:30 +0000
+Message-ID: <73261.c555217729@nixpkgs.nixlore.dev>
+In-Reply-To: <73261@nixpkgs.nixlore.dev>
+References: <73261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73223#issuecomment-555214524
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73261#issuecomment-555217729
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Having some issues getting this to work properly with socket activation. Will get back to it when I have some time. Any help/testing appreciated.
-
-How do the problems manifest? From my previous socket activation experience, everything seems to be allright? :/
+I'm fine with this.  If people actually miss qt5.9 we can always
+consider doing the work to fix it at that point.
