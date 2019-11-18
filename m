@@ -1,27 +1,24 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] elastix: 4.9.0 -> 5.0.0 (and mark unbroken)
-Date: Mon, 18 Nov 2019 18:29:34 +0000
-Message-ID: <71710.rc347539682@nixpkgs.nixlore.dev>
-In-Reply-To: <71710.rc347518445@nixpkgs.nixlore.dev>
-References: <71710@nixpkgs.nixlore.dev> <71710.rc347518445@nixpkgs.nixlore.dev>
+Date: Mon, 18 Nov 2019 22:23:04 +0000
+Message-ID: <71710.r318670983@nixpkgs.nixlore.dev>
+In-Reply-To: <71710@nixpkgs.nixlore.dev>
+References: <71710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71710#discussion_r347539682
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71710#pullrequestreview-318670983
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/biology/elastix/default.nix b/pkgs/development/libraries/science/biology/elastix/default.nix
-> @@ -1,13 +1,14 @@
-> [...]
->  
-> -  src = fetchurl {
-> -    url    = "https://github.com/SuperElastix/${pname}/archive/${pversion}.tar.gz";
-> -    sha256 = "02pbln36nq98xxfyqwlxg7b6gmigdq4fgfqr9mym1qn58aj04shg";
-> +  src = fetchFromGitHub {
-> +    owner  = "SuperElastix";
-> +    repo   = pname;
-> +    rev    = "4c1441bcbc29782b5cbf100a40a433e6689d5ffe";
+Approved.
 
-Done.
+Builds and runs
+
+Result of `nix-review pr 71710` [1](https://github.com/Mic92/nix-review)
+
+  1 package were build:
+- elastix
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
