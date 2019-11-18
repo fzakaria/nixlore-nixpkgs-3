@@ -1,38 +1,31 @@
-From: "ahiaao" <ahiaao@users.noreply.github.com>
+From: "ahiaao" <ahiaao@waifu.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] Fix MySQL Include Path
-Date: Mon, 18 Nov 2019 01:29:32 +0000
-Message-ID: <73593@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] grass: fix mysql include path
+Date: Mon, 18 Nov 2019 01:29:33 +0000
+Message-ID: <73593.patch.1203e0545750@nixpkgs.nixlore.dev>
+In-Reply-To: <73593@nixpkgs.nixlore.dev>
+References: <73593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73593/commits/1203e0545750d8d762c0ceef81b11b27deb01468
 X-GitHub-Login: ahiaao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes https://hydra.nixos.org/build/106233951
-
-I noticed several other packages had the same error so I corrected them.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @mpickering @juliendehos @orivej @peterhoeg @4z3 @rickynils @globin @fare @thoughtpolice @sheganinans
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73593
-base-commit: 40fcdac3cb45aaf69eb3f2aada29ad734cbacfd4
+ pkgs/applications/gis/grass/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/gis/grass/default.nix b/pkgs/applications/gis/grass/default.nix
+index 360d94d1b825..f58ce76b6771 100644
+--- a/pkgs/applications/gis/grass/default.nix
++++ b/pkgs/applications/gis/grass/default.nix
+@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
+     "--with-postgres-libs=${postgresql.lib}/lib/"
+     # it complains about missing libmysqld but doesn't really seem to need it
+     "--with-mysql"
+-    "--with-mysql-includes=${mysql.connector-c}/include/mysql"
++    "--with-mysql-includes=${stdenv.lib.getDev mysql.connector-c}/include/mysql"
+     "--with-mysql-libs=${mysql.connector-c}/lib/mysql"
+     "--with-blas"
+     "--with-liblas=${libLAS}/bin/liblas-config"
