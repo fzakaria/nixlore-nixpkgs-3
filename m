@@ -1,47 +1,39 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] libtapi: bump to 1000.10.8
-Date: Mon, 18 Nov 2019 22:55:57 +0000
-Message-ID: <73721.patch.f0f4f9084773@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] cctools: only add libtool on native builds
+Date: Mon, 18 Nov 2019 22:55:58 +0000
+Message-ID: <73721.patch.0c6a0c817aad@nixpkgs.nixlore.dev>
 In-Reply-To: <73721@nixpkgs.nixlore.dev>
 References: <73721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73721/commits/f0f4f9084773d3f82ca9d829746146827ccca7cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73721/commits/0c6a0c817aad863a58d0bf0c8dc55da3c611805a
 X-GitHub-Login: virusdave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+libtool is not really needed and it interferes with
+updateAutotoolsGnuConfigScriptsHook. So remove it when
+cross-compiling, but leave it in native to preserve hashes.
 ---
- pkgs/os-specific/darwin/libtapi/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/os-specific/darwin/cctools/port.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/darwin/libtapi/default.nix b/pkgs/os-specific/darwin/libtapi/default.nix
-index e68e77f55afe..cac2d97482a6 100644
---- a/pkgs/os-specific/darwin/libtapi/default.nix
-+++ b/pkgs/os-specific/darwin/libtapi/default.nix
-@@ -1,18 +1,19 @@
--{ lib, stdenv, fetchFromGitHub, cmake, python }:
-+{ lib, stdenv, fetchFromGitHub, cmake, python, clang_6 }:
+diff --git a/pkgs/os-specific/darwin/cctools/port.nix b/pkgs/os-specific/darwin/cctools/port.nix
+index dcb24b3f0d9c..f7c67df94484 100644
+--- a/pkgs/os-specific/darwin/cctools/port.nix
++++ b/pkgs/os-specific/darwin/cctools/port.nix
+@@ -30,7 +30,12 @@ let
  
- stdenv.mkDerivation {
--  name = "libtapi";
-+  name = "libtapi-1000.10.8";
-   src = fetchFromGitHub {
-     owner = "tpoechtrager";
-     repo = "apple-libtapi";
--    rev = "e56673694db395e25b31808b4fbb9a7005e6875f";
--    sha256 = "1lnl1af9sszp9wxfk0wljrpdmwcx83j0w5c0y4qw4pqrdkdgwks7";
-+    rev = "cd9885b97fdff92cc41e886bba4a404c42fdf71b";
-+    sha256 = "1a19h39a48agvnmal99n9j1fjadiqwib7hfzmn342wmgh9z3vk0g";
-   };
+     outputs = [ "out" "dev" ];
  
-   nativeBuildInputs = [ cmake python ];
-+  buildInputs = [ clang_6.cc ];
- 
-   preConfigure = ''
--    cd src/apple-llvm/src
-+    cd src/llvm
-   '';
- 
-   cmakeFlags = [ "-DLLVM_INCLUDE_TESTS=OFF" ];
+-    nativeBuildInputs = [ autoconf automake libtool autoreconfHook ];
++    nativeBuildInputs = [ autoconf automake ]
++
++      # TODO: remove on next hash change, libtool is unnecessary with autoreconfHook
++      ++ stdenv.lib.optional (stdenv.targetPlatform == stdenv.hostPlatform) libtool
++
++      ++ [ autoreconfHook ];
+     buildInputs = [ libuuid ]
+       ++ stdenv.lib.optionals stdenv.isDarwin [ libcxxabi libobjc ]
+       ++ stdenv.lib.optional enableTapiSupport libtapi;
