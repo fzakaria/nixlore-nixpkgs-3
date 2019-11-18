@@ -1,15 +1,23 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dazel: init at 0.0.36
-Date: Sun, 17 Nov 2019 10:37:02 +0000
-Message-ID: <65377.r318012590@nixpkgs.nixlore.dev>
-In-Reply-To: <65377@nixpkgs.nixlore.dev>
-References: <65377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zsh-fast-syntax-highlighting:init at 1.54
+Date: Mon, 18 Nov 2019 02:26:36 +0000
+Message-ID: <65429.rc347181747@nixpkgs.nixlore.dev>
+In-Reply-To: <65429.patch.48a7d3659e38@nixpkgs.nixlore.dev>
+References: <65429@nixpkgs.nixlore.dev> <65429.patch.48a7d3659e38@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65377#pullrequestreview-318012590
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65429#discussion_r347181747
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/shells/zsh/zsh-fast-syntax-highlighting/default.nix b/pkgs/shells/zsh/zsh-fast-syntax-highlighting/default.nix
+> @@ -0,0 +1,41 @@
+> +{ stdenv, lib, fetchFromGitHub }:
+> +
+> +stdenv.mkDerivation rec {
+
+```suggestion
+stdenvNoCC.mkDerivation {
+```
