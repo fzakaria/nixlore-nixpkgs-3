@@ -1,37 +1,38 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] freeoffice: 971 -> 973
-Date: Mon, 18 Nov 2019 19:28:05 +0000
-Message-ID: <73704@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] freeoffice: 971 -> 973
+Date: Mon, 18 Nov 2019 19:28:06 +0000
+Message-ID: <73704.patch.8549294bd1d5@nixpkgs.nixlore.dev>
+In-Reply-To: <73704@nixpkgs.nixlore.dev>
+References: <73704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73704/commits/8549294bd1d50e6f9e14b1f7d64a8840128f8600
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [973](https://www.freeoffice.com/en/download/servicepacks)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @danieldk
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73704
-base-commit: a6934e36534f8a87a78f877eee65c08fa9867ba5
+ pkgs/applications/office/softmaker/freeoffice.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/office/softmaker/freeoffice.nix b/pkgs/applications/office/softmaker/freeoffice.nix
+index 8c862cb6ea4f..ff54f8ff90f0 100644
+--- a/pkgs/applications/office/softmaker/freeoffice.nix
++++ b/pkgs/applications/office/softmaker/freeoffice.nix
+@@ -2,13 +2,13 @@
+ 
+ callPackage ./generic.nix (args // rec {
+   pname = "freeoffice";
+-  version = "971";
++  version = "973";
+   edition = "2018";
+   suiteName = "FreeOffice";
+ 
+   src = fetchurl {
+     url = "https://www.softmaker.net/down/softmaker-freeoffice-${version}-amd64.tgz";
+-    sha256 = "1h36pjbpbiy4cw383cbrwh1jx2kp1ay29734zailmhifz53gj44f";
++    sha256 = "0xac4ynf1lfh8qmni5bhp4ybaamdfngva4bqaq21n1m4pgrx1ba5";
+   };
+ 
+   archive = "freeoffice${edition}.tar.lzma";
