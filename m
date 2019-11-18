@@ -1,53 +1,33 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.printbox: 0.2 -> 0.4
-Date: Mon, 18 Nov 2019 20:09:41 +0000
-Message-ID: <73705.patch.3846517b9be6@nixpkgs.nixlore.dev>
-In-Reply-To: <73705@nixpkgs.nixlore.dev>
-References: <73705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] enlightenment.terminology: 1.5.0 -> 1.6.0
+Date: Mon, 18 Nov 2019 20:18:34 +0000
+Message-ID: <73706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73705/commits/3846517b9be63bcab5dc00c6bc139aad90ecc88e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73706
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/printbox/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/ocaml-modules/printbox/default.nix b/pkgs/development/ocaml-modules/printbox/default.nix
-index 555ccef34951..f2bbfdcec18a 100644
---- a/pkgs/development/ocaml-modules/printbox/default.nix
-+++ b/pkgs/development/ocaml-modules/printbox/default.nix
-@@ -1,8 +1,8 @@
--{ lib, fetchFromGitHub, buildDunePackage, ocaml, mdx }:
-+{ lib, fetchFromGitHub, buildDunePackage, uucp, uutf }:
- 
- buildDunePackage rec {
-   pname = "printbox";
--  version = "0.2";
-+  version = "0.4";
- 
-   minimumOCamlVersion = "4.05";
- 
-@@ -10,15 +10,15 @@ buildDunePackage rec {
-     owner = "c-cube";
-     repo = pname;
-     rev = version;
--    sha256 = "16nwwpp13hzlcm9xqfxc558afm3i5s802dkj69l9s2vp04lgms5n";
-+    sha256 = "0bq2v37v144i00h1zwyqhkfycxailr245n97yff0f7qnidxprix0";
-   };
- 
--  checkInputs = lib.optional doCheck mdx.bin;
-+  checkInputs = lib.optionals doCheck [ uucp uutf ];
- 
--  doCheck = !lib.versionAtLeast ocaml.version "4.08";
-+  doCheck = true;
- 
-   meta = {
--    homepage = https://github.com/c-cube/printbox/;
-+    homepage = "https://github.com/c-cube/printbox/";
-     description = "Allows to print nested boxes, lists, arrays, tables in several formats";
-     license = lib.licenses.isc;
-     maintainers = [ lib.maintainers.romildo ];
+Update to version [1.6.0](https://www.enlightenment.org/news/2019-11-16-terminology-1.6.0)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73706
+base-commit: 0fd63b40b04c05ef069256c1842f28131951cb43
