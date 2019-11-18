@@ -1,15 +1,28 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 77: qemu-4.1.0: 1 advisory
-Date: Mon, 18 Nov 2019 09:40:35 +0000
-Message-ID: <73678.c554935790@nixpkgs.nixlore.dev>
-In-Reply-To: <73678@nixpkgs.nixlore.dev>
-References: <73678@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 77: qt-4.8.7: 9 advisories
+Date: Mon, 18 Nov 2019 09:40:36 +0000
+Message-ID: <73679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73678#issuecomment-554935790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73679
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: #73677
+[search](https://search.nix.gsc.io/?q=qt&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=qt+in%3Apath&type=Code)
+
+* [x] [CVE-2014-190](https://nvd.nist.gov/vuln/detail/CVE-2014-190) (nixos-19.09, nixos-unstable)
+* [x] [CVE-2015-295](https://nvd.nist.gov/vuln/detail/CVE-2015-295) (nixos-19.09, nixos-unstable)
+* [ ] [CVE-2015-1290](https://nvd.nist.gov/vuln/detail/CVE-2015-1290) (nixos-19.09, nixos-unstable)
+* [x] [CVE-2017-10904](https://nvd.nist.gov/vuln/detail/CVE-2017-10904) (nixos-19.09, nixos-unstable)
+* [x] [CVE-2017-10905](https://nvd.nist.gov/vuln/detail/CVE-2017-10905) (nixos-19.09, nixos-unstable)
+* [ ] [CVE-2018-19869](https://nvd.nist.gov/vuln/detail/CVE-2018-19869) (nixos-19.09, nixos-unstable)
+* [ ] [CVE-2018-19870](https://nvd.nist.gov/vuln/detail/CVE-2018-19870) (nixos-19.09, nixos-unstable)
+* [ ] [CVE-2018-19871](https://nvd.nist.gov/vuln/detail/CVE-2018-19871) (nixos-19.09, nixos-unstable)
+* [ ] [CVE-2018-19873](https://nvd.nist.gov/vuln/detail/CVE-2018-19873) (nixos-19.09, nixos-unstable)
+
+Scanned versions: nixos-19.09: 5f506b95f9f; nixos-unstable: c1966522d7d. May contain false positives.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/73679
