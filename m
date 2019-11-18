@@ -1,15 +1,27 @@
-From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freebayes: 2017-08-23 -> 1.3.1 (2019-06-03)
-Date: Mon, 18 Nov 2019 09:56:11 +0000
-Message-ID: <73340.c554941574@nixpkgs.nixlore.dev>
-In-Reply-To: <73340@nixpkgs.nixlore.dev>
-References: <73340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mlpack: init at 3.2.1
+Date: Mon, 18 Nov 2019 10:07:48 +0000
+Message-ID: <73469.rc347291996@nixpkgs.nixlore.dev>
+In-Reply-To: <73469.rc347137675@nixpkgs.nixlore.dev>
+References: <73469@nixpkgs.nixlore.dev> <73469.rc347137675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73340#issuecomment-554941574
-X-GitHub-Login: kwohlfahrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73469#discussion_r347291996
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Suggestion committed, should be good to go now.
+> diff --git a/pkgs/development/libraries/mlpack/default.nix b/pkgs/development/libraries/mlpack/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    repo = "mlpack";
+> +    rev = version;
+> +    sha256 = "sha256-/UN/Pmt7m3s9pq4I3XTt0AbHEj3nbbdWeLLcs1TE+9w=";
+> +  };
+> +
+> +  buildInputs = [ cmake armadillo boost ensmallen ];
+> +
+> +  cmakeFlags = [ "-DUSE_OPENMP=${if enableOpenMP then "ON" else "OFF"}" ];
+
+Then we should also put an assert in this file, to make sure that ensmallen is passed (`!=null`) whenever `enableOpenMP` is true.
