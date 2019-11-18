@@ -1,38 +1,37 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pg_auto_failover: 1.0.4 -> 1.0.5
-Date: Mon, 18 Nov 2019 03:35:34 +0000
-Message-ID: <73604.patch.33a9a0f0f608@nixpkgs.nixlore.dev>
-In-Reply-To: <73604@nixpkgs.nixlore.dev>
-References: <73604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresqlPackages.timescaledb: 1.5.0 -> 1.5.1
+Date: Mon, 18 Nov 2019 03:39:36 +0000
+Message-ID: <73605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73604/commits/33a9a0f0f6081debd1f0821aa24cac8d322e7bd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73605
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix b/pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix
-index 05fd405dbe6c..5946b8f5ec32 100644
---- a/pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pg_auto_failover";
--  version = "1.0.4";
-+  version = "1.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "citusdata";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0v4fj83zifcqhihc5myh0qv2396n5kw4sa8ix6jljmp6wh036z9j";
-+    sha256 = "1idlgqazr2qra5x702f2yjcl99zwm1i5fi84paplfy98i5jjmxm1";
-   };
- 
-   buildInputs = [ postgresql openssl zlib readline ];
+###### Motivation for this change
+Changelog: https://github.com/timescale/timescaledb/releases/tag/1.5.1
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73605
+base-commit: 337714867a9e8d5eb9aff2f1cb335b7468965b50
