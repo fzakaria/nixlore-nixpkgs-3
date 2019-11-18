@@ -1,56 +1,28 @@
-From: "jamescostian" <jamescostian@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-generate-config omits swapDevices
-Date: Mon, 18 Nov 2019 02:49:50 +0000
-Message-ID: <73596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geoipupdate: Init at 4.1.5
+Date: Mon, 18 Nov 2019 02:54:55 +0000
+Message-ID: <73578.rc347185536@nixpkgs.nixlore.dev>
+In-Reply-To: <73578.patch.bc7f7cd1b52a@nixpkgs.nixlore.dev>
+References: <73578@nixpkgs.nixlore.dev> <73578.patch.bc7f7cd1b52a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73596
-X-GitHub-Login: jamescostian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73578#discussion_r347185536
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+> diff --git a/pkgs/applications/misc/geoipupdate/default.nix b/pkgs/applications/misc/geoipupdate/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  };
+> +
+> +  modSha256 = "0mk6zp6byq3jc6wipx53bg5igry114klq5w8isc0z6r63zjsk6f6";
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Automatic GeoIP database updater";
+> +    license = with licenses; [ asl20 ];
+> +    platforms = platforms.all;
 
-I have installed NixOS on a desktop I built, a Dell Inspiron 15 7591, and a Thinkpad X1 Carbon. Each time, I used the graphical live CD for 19.09, followed [the UEFI partitioning instructions](https://nixos.org/nixos/manual/#sec-installation-partitioning-UEFI) and [the formatting instructions](https://nixos.org/nixos/manual/#sec-installation-partitioning-formatting) from the official NixOS manual. On each machine, `nixos-generate-config` made a `hardware-configuration.nix` with an empty `swapDevices`, despite me making and formatting a swap partition just like how the manual told me to.
-
-**To Reproduce**
-
-1. Start the live cd (not sure if this only happens on graphical variants)
-2. Follow [the installation guide](https://nixos.org/nixos/manual/index.html#sec-installation) from the NixOS manual
-3. Note that `/mnt/etc/nixos/hardware-configuration.nix` has an empty `swapDevices`
-
-**Expected behavior**
-
-I expect the swap partitions I made to be used in `swapDevices`. At the very least, the manual should be updated to explicitly tell me to put the swap partition in `swapDevices`, but IMO this would be a poor UX.
-
-**Additional context**
-
-I set `swapDevices` using this:
-
-```
-lsblk --output="fstype,uuid" | grep '^swap' | awk '{print "swapDevices = [ { device = \"/dev/disk/by-uuid/" $2 "\"; } ];"}'
-```
-
-I would send a PR, but [when I searched](https://github.com/NixOS/nixpkgs/search?q=nixos-generate-config&unscoped_q=nixos-generate-config) for the source code, I couldn't find it. Sorry
-
-**Metadata**
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.82, NixOS, 19.09.1258.07e66484e67 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3`
- - channels(root): `"nixos-19.09.1258.07e66484e67"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/73596
+This line is not needed:
+https://github.com/NixOS/nixpkgs/blob/74edb58ad19225222a72c14bb37f3b42e5f0a344/pkgs/development/go-modules/generic/default.nix#L200-L201
