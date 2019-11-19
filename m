@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [r19.09] samba: 4.10.8 -> 4.10.10, addressing CVE-2019-10218, CVE-2019-14833 & CVE-2019-14847
-Date: Tue, 19 Nov 2019 20:27:21 +0000
-Message-ID: <73366.closed.1574195241@nixpkgs.nixlore.dev>
-In-Reply-To: <73366@nixpkgs.nixlore.dev>
-References: <73366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sequoia: 0.10.0 -> 0.11.0
+Date: Tue, 19 Nov 2019 20:41:53 +0000
+Message-ID: <73104.c555703732@nixpkgs.nixlore.dev>
+In-Reply-To: <73104@nixpkgs.nixlore.dev>
+References: <73104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73366
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73104#issuecomment-555703732
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+(I've just noticed, but your commit message and PR title indicates the upgrade from 0.10.0 to 0.11.1, but the new version in the commit is 0.11.**0** ) :stuck_out_tongue:
