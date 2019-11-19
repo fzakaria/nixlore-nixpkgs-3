@@ -1,15 +1,25 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: Remove libGLU_combined
-Date: Tue, 19 Nov 2019 11:14:06 +0000
-Message-ID: <73261.merged.1574162046@nixpkgs.nixlore.dev>
-In-Reply-To: <73261@nixpkgs.nixlore.dev>
-References: <73261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] php74: init at 7.4.0
+Date: Tue, 19 Nov 2019 11:15:05 +0000
+Message-ID: <73151.rc347865318@nixpkgs.nixlore.dev>
+In-Reply-To: <73151.rc347748862@nixpkgs.nixlore.dev>
+References: <73151@nixpkgs.nixlore.dev> <73151.rc347748862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73261
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73151#discussion_r347865318
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 801d3b51f0ed2da1745c87eec8da2035d7dd5fb7.
+> diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+> @@ -227,7 +246,10 @@ let
+>        '';
+>  
+>        src = fetchurl {
+> -        url = "https://www.php.net/distributions/php-${version}.tar.bz2";
+> +        urls = [
+> +          "https://www.php.net/distributions/php-${version}.tar.bz2"
+> +          "https://downloads.php.net/~derick/php-${version}.tar.bz2"
+
+Builded with this option - "--without-pear". Update?
