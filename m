@@ -1,21 +1,17 @@
-From: "juselius" <juselius@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kwallet complain about pinetry not installed when trying to open it
-Date: Tue, 19 Nov 2019 08:00:43 +0000
-Message-ID: <73332.c555381069@nixpkgs.nixlore.dev>
-In-Reply-To: <73332@nixpkgs.nixlore.dev>
-References: <73332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asymptote: 2.47 -> 2.60
+Date: Tue, 19 Nov 2019 08:17:23 +0000
+Message-ID: <73474.r318847874@nixpkgs.nixlore.dev>
+In-Reply-To: <73474@nixpkgs.nixlore.dev>
+References: <73474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73332#issuecomment-555381069
-X-GitHub-Login: juselius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73474#pullrequestreview-318847874
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm this. gpg-agent gives the following in the logs:
+Approved.
 
-```sh
-gpg-agent[2733]: can't connect to the PIN entry module '/nix/store/pc0nsqh7nfvh82faz0hd574xz014rf2d-gnupg-2.2.17/bin/pinentry': IPC connect call failed
-```
-
-The pinentry program is missing from the gnupg package.
+Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
