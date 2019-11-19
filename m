@@ -1,24 +1,17 @@
-From: "betaboon" <betaboon@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/installer: port to python
-Date: Tue, 19 Nov 2019 16:43:51 +0000
-Message-ID: <73237.rc348040032@nixpkgs.nixlore.dev>
-In-Reply-To: <73237.rc344843799@nixpkgs.nixlore.dev>
-References: <73237@nixpkgs.nixlore.dev> <73237.rc344843799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] wxGTK: use GTK 3 by default
+Date: Tue, 19 Nov 2019 18:24:17 +0000
+Message-ID: <73145.r319254237@nixpkgs.nixlore.dev>
+In-Reply-To: <73145@nixpkgs.nixlore.dev>
+References: <73145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73237#discussion_r348040032
-X-GitHub-Login: betaboon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73145#pullrequestreview-319254237
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-> @@ -68,160 +67,167 @@ let
->                    , testCloneConfig
->                    }:
->      let
-> +
-> +      # FIXME taken from tests/boot.nix - should probably be moved to a common location
-> +      pythonDict = params: "\n    {\n        ${concatStringsSep ",\n        " (mapAttrsToList (name: param: "\"${name}\": \"${param}\"") params)},\n    }\n";
+Approved.
 
-@FRidh  can this be considered as resolved?
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
