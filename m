@@ -1,13 +1,13 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] php74: init at 7.4.0
-Date: Tue, 19 Nov 2019 08:57:43 +0000
-Message-ID: <73151.rc347797884@nixpkgs.nixlore.dev>
+Date: Tue, 19 Nov 2019 09:11:36 +0000
+Message-ID: <73151.rc347804487@nixpkgs.nixlore.dev>
 In-Reply-To: <73151.rc347748862@nixpkgs.nixlore.dev>
 References: <73151@nixpkgs.nixlore.dev> <73151.rc347748862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73151#discussion_r347797884
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73151#discussion_r347804487
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,6 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +          "https://www.php.net/distributions/php-${version}.tar.bz2"
 > +          "https://downloads.php.net/~derick/php-${version}.tar.bz2"
 
-Well then... Looks like we can't build releases from github that easily :disappointed:
+> You could try to fetchurl `https://github.com/php/php-src/archive/php-${version}.tar.gz` instead. It may yield a different result and you probably need to change the hash to get this different result.
 
-Otherwise that would have been a nice way to get RC's and regular releases in without having several sources.
+That URL is what `fetchFromGitHub` uses internally.
