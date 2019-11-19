@@ -1,38 +1,44 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [r19.09] musl: 1.1.2x -> 1.1.24 (security)
-Date: Tue, 19 Nov 2019 13:50:01 +0000
-Message-ID: <73758@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] musl: 1.1.2x -> 1.1.24
+Date: Tue, 19 Nov 2019 13:50:02 +0000
+Message-ID: <73758.patch.30843efc8497@nixpkgs.nixlore.dev>
+In-Reply-To: <73758@nixpkgs.nixlore.dev>
+References: <73758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73758/commits/30843efc849739dcc19e8123154ef727bf469e90
 X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+https://www.openwall.com/lists/musl/2019/10/13/5
 
-I think it's worth considering to backport this fix for 19.09 too, as it's rated as critical.
-Addresses: https://github.com/NixOS/nixpkgs/issues/73668
+Apparently 1.1.23 never made it to nixpkgs proper (?!), see:
+https://git.musl-libc.org/cgit/musl/commit/?id=b07d45eb01e900f0176894fdedab62285f5cb8be
 
-###### Things done
+(sorry I apparently dropped the ball here)
 
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @dtzWill
-
+(cherry picked from commit 1263a712fff1be63be349b2dfe728b08dbf516dc)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73758
-base-commit: 9ed32341c7b7a4671fc7d736ca3cd5bc54d3e297
+ pkgs/os-specific/linux/musl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/musl/default.nix b/pkgs/os-specific/linux/musl/default.nix
+index 91e1ae36f709..842b68c86538 100644
+--- a/pkgs/os-specific/linux/musl/default.nix
++++ b/pkgs/os-specific/linux/musl/default.nix
+@@ -29,11 +29,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "musl";
+-  version = "1.1.22";
++  version = "1.1.24";
+ 
+   src = fetchurl {
+     url    = "https://www.musl-libc.org/releases/${pname}-${version}.tar.gz";
+-    sha256 = "1qr9xqdzziy5bsyyqlh6k8yz056ll55d5yvc0gbhz61ginj422cb";
++    sha256 = "18r2a00k82hz0mqdvgm7crzc7305l36109c0j9yjmkxj2alcjw0k";
+   };
+ 
+   enableParallelBuilding = true;
