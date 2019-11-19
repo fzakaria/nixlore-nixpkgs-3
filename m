@@ -1,15 +1,21 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't start FreeCAD on Debian
-Date: Tue, 19 Nov 2019 19:11:42 +0000
-Message-ID: <73725.c555663378@nixpkgs.nixlore.dev>
-In-Reply-To: <73725@nixpkgs.nixlore.dev>
-References: <73725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freeoffice: 971 -> 973
+Date: Tue, 19 Nov 2019 19:32:02 +0000
+Message-ID: <73704.c555672266@nixpkgs.nixlore.dev>
+In-Reply-To: <73704@nixpkgs.nixlore.dev>
+References: <73704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73725#issuecomment-555663378
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73704#issuecomment-555672266
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I trust `apt-cache policy`, I'm running `2.13.1-2`. I also tried to upgrade to `2.13.1-2+b1`, same problem. And for nixpkgs's version, I'm not sure if there is a better way (`nix-env -q` does not list fontconfig) but when looking into `/nix/store` suggest that the fontconfig version is `2.12.6`.
+> > Something in the icons seems to have changed, so the bash scripting that copies and links them around needs some adjustments. Minor :).
+> 
+> @danieldk Can you provide a fix for that?
+
+As I mentioned, I don't think it the bash scripts, the 96x96 program icons do not seem to be in the upstream tarball. I am not sure how we could fix that, except for reporting this to SoftMaker.
+
+Since there are still a lot of other icon sizes (32, 48, 64, 72, 128, 256, 512, 512), I guess one solution would be to not include the 96x96 application icons, what do you think?
