@@ -1,15 +1,28 @@
-From: "ehamberg" <ehamberg@users.noreply.github.com>
+From: "pstch" <pstch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlangR21: 22.0.4 -> 22.1.3
-Date: Tue, 19 Nov 2019 05:43:27 +0000
-Message-ID: <71285.closed.1574142207@nixpkgs.nixlore.dev>
-In-Reply-To: <71285@nixpkgs.nixlore.dev>
-References: <71285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos: unify virtual console options
+Date: Tue, 19 Nov 2019 07:38:36 +0000
+Message-ID: <71473.c555374569@nixpkgs.nixlore.dev>
+In-Reply-To: <71473@nixpkgs.nixlore.dev>
+References: <71473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71285
-X-GitHub-Login: ehamberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71473#issuecomment-555374569
+X-GitHub-Login: pstch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+##### Reviewed points
+
+- [X] changes are backward compatible : _no, options were renamed_
+- [X] renamed options are declared with `mkRenamedOptionModule`
+- [X] changes that are not backward compatible are documented in release notes
+- [X] module tests succeed on linux amd64 : _not applicable_
+- [X] options types are appropriate : _no change_
+- [X] options description is set : _no change_
+- [X] options example is provided : _no change_
+- [X] documentation affected by the changes is updated : _manual not affected_
+
+##### Possible improvements
+
+ - as this PR changes important options that are defined in many configurations, it may be better to isolate it from the changes to the color palette application
