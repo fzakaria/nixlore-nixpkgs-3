@@ -1,27 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] jasper: mark as vulnerable
-Date: Tue, 19 Nov 2019 21:23:43 +0000
-Message-ID: <73586.rc348175303@nixpkgs.nixlore.dev>
-In-Reply-To: <73586.rc347853460@nixpkgs.nixlore.dev>
-References: <73586@nixpkgs.nixlore.dev> <73586.rc347853460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zplugin:init at 2.3
+Date: Tue, 19 Nov 2019 21:28:59 +0000
+Message-ID: <73764.c555723904@nixpkgs.nixlore.dev>
+In-Reply-To: <73764@nixpkgs.nixlore.dev>
+References: <73764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73586#discussion_r348175303
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73764#issuecomment-555723904
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gdk-pixbuf/default.nix b/pkgs/development/libraries/gdk-pixbuf/default.nix
-> @@ -31,11 +31,11 @@ in stdenv.mkDerivation rec {
-> [...]
->  
-> -  propagatedBuildInputs = [ glib libtiff libjpeg libpng jasper ];
-> +  propagatedBuildInputs = [ glib libtiff libjpeg libpng ];
->  
->    mesonFlags = [
->      "-Ddocs=true"
-> -    "-Djasper=true"
-> +    "-Djasper=false"
-
-Done
+@GrahamcOfBorg eval
