@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 78.0.3904.97 -> 78.0.3904.108
-Date: Tue, 19 Nov 2019 21:54:26 +0000
-Message-ID: <73739.merged.1574200466@nixpkgs.nixlore.dev>
-In-Reply-To: <73739@nixpkgs.nixlore.dev>
-References: <73739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] brotab: init at 0.0.5
+Date: Tue, 19 Nov 2019 21:54:35 +0000
+Message-ID: <73777.c555733414@nixpkgs.nixlore.dev>
+In-Reply-To: <73777@nixpkgs.nixlore.dev>
+References: <73777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73739
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73777#issuecomment-555733414
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c99ea99700e2464855cc74e69037c16493ae5049.
+Thanks for the comments @jonringer !
