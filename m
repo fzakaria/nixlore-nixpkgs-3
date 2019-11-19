@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Treewide: replace last refs to alioth.debian.org
-Date: Tue, 19 Nov 2019 15:07:52 +0000
-Message-ID: <73492.c555549876@nixpkgs.nixlore.dev>
-In-Reply-To: <73492@nixpkgs.nixlore.dev>
-References: <73492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] php74: init at 7.4.0
+Date: Tue, 19 Nov 2019 15:26:12 +0000
+Message-ID: <73151.c555558329@nixpkgs.nixlore.dev>
+In-Reply-To: <73151@nixpkgs.nixlore.dev>
+References: <73151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73492#issuecomment-555549876
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73151#issuecomment-555558329
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related:  #60004
+@GrahamcOfBorg build php72 php73 php74
