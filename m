@@ -1,36 +1,32 @@
 From: "Kyle Copperfield" <kmcopper@danwin1210.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/hardened: build sandbox incompatible with namespaces
-Date: Tue, 19 Nov 2019 15:24:33 +0000
-Message-ID: <73763.patch.00ac71ab1932@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/hardened: scudo default allocator. zero by default allow override.
+Date: Tue, 19 Nov 2019 15:24:34 +0000
+Message-ID: <73763.patch.759968a6126a@nixpkgs.nixlore.dev>
 In-Reply-To: <73763@nixpkgs.nixlore.dev>
 References: <73763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73763/commits/00ac71ab1932b395452209627011a32a63d81897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73763/commits/759968a6126a9bf4962a3ddea4eaf6466baff122
 X-GitHub-Login: kmcopper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disables the build sandbox by default to avoid incompatibility with
-defaulting user namespaces to false. Ideally there would be some kind of
-linux kernel feature that allows us to trust nix-daemon builders to
-allow both nix sandbox builds and disabling untrusted naemspaces at the
-same time.
 ---
- nixos/modules/profiles/hardened.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ nixos/modules/profiles/hardened.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/nixos/modules/profiles/hardened.nix b/nixos/modules/profiles/hardened.nix
-index f7b2f5c7fc1e..33e4ddc3fb41 100644
+index 33e4ddc3fb41..da3de4447686 100644
 --- a/nixos/modules/profiles/hardened.nix
 +++ b/nixos/modules/profiles/hardened.nix
-@@ -20,6 +20,8 @@ with lib;
+@@ -14,6 +14,9 @@ with lib;
  
-   security.allowUserNamespaces = mkDefault false;
+   nix.allowedUsers = mkDefault [ "@users" ];
  
-+  nix.useSandbox = mkDefault false;
++  environment.memoryAllocator.provider = mkDefault "scudo";
++  environment.variables.SCUDO_OPTIONS = mkDefault "ZeroContents=1";
 +
-   security.protectKernelImage = mkDefault true;
+   security.hideProcessInformation = mkDefault true;
  
-   security.allowSimultaneousMultithreading = mkDefault false;
+   security.lockKernelModules = mkDefault true;
