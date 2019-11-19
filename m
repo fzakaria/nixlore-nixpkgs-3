@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sequoia: 0.10.0 -> 0.11.0
-Date: Tue, 19 Nov 2019 21:56:38 +0000
-Message-ID: <73104.c555734162@nixpkgs.nixlore.dev>
-In-Reply-To: <73104@nixpkgs.nixlore.dev>
-References: <73104@nixpkgs.nixlore.dev>
+Subject: Re: Kernel panic during boot in 19.09
+Date: Tue, 19 Nov 2019 22:04:53 +0000
+Message-ID: <73355.c555737392@nixpkgs.nixlore.dev>
+In-Reply-To: <73355@nixpkgs.nixlore.dev>
+References: <73355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73104#issuecomment-555734162
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73355#issuecomment-555737392
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @minijackson :)
+Possible regression aside (one could possibly suspect the nonfree firmware), which is hard to troubleshoot remotely - Have you tried some `linux_latest` with it just to see if it works?
