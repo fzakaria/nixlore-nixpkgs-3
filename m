@@ -1,54 +1,30 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] watchexec: 1.11.1 -> 1.12.0
-Date: Tue, 19 Nov 2019 10:18:10 +0000
-Message-ID: <73748.patch.c6be546412d0@nixpkgs.nixlore.dev>
-In-Reply-To: <73748@nixpkgs.nixlore.dev>
-References: <73748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] network-manager: 1.20.4 -> 1.20.6
+Date: Tue, 19 Nov 2019 10:24:40 +0000
+Message-ID: <73598.c555439205@nixpkgs.nixlore.dev>
+In-Reply-To: <73598@nixpkgs.nixlore.dev>
+References: <73598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73748/commits/c6be546412d0b075626faa3edf7479578967eea4
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73598#issuecomment-555439205
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/watchexec/default.nix | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+While reviewing something else on staging I got:
+```console
+builder for '/nix/store/l438saam1469mjazfpv52awkk2fdvrpx-network-manager-1.20.6.drv' failed with exit code 1; last 10 log lines:
+  patching file src/nm-core-utils.c
+  applying patch /nix/store/s530j703x3rwc7c713f47khjch8d9wk4-fix-install-paths.patch
+  patching file meson.build
+  patching file src/settings/plugins/ifcfg-rh/meson.build
+  applying patch /nix/store/x0kw3z3xa0ym89cmiz41x2mzr0s3inmk-4c11364201c094ad19ab9980ea6051a82bd2a550.patch
+  patching file config.h.meson
+  Reversed (or previously applied) patch detected!  Assume -R? [n] 
+  Apply anyway? [n] 
+  Skipping patch.
+  1 out of 1 hunk ignored -- saving rejects to file config.h.meson.rej
+```
 
-diff --git a/pkgs/tools/misc/watchexec/default.nix b/pkgs/tools/misc/watchexec/default.nix
-index dea4478581b6..9729f110bb74 100644
---- a/pkgs/tools/misc/watchexec/default.nix
-+++ b/pkgs/tools/misc/watchexec/default.nix
-@@ -1,20 +1,27 @@
--{ stdenv, rustPlatform, fetchFromGitHub, CoreServices }:
-+{ stdenv, rustPlatform, fetchFromGitHub, CoreServices, installShellFiles }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "watchexec";
--  version = "1.11.1";
-+  version = "1.12.0";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = version;
--    sha256 = "1iaib7yvxyn3l9kiys9x7wziixj13fmx1z3wgdy6h8c7jv6fpc0j";
-+    sha256 = "03s9nsss4895x4lp90y65jajavk8c2nj1jjnmx0vbbwl210ghlv1";
-   };
- 
--  cargoSha256 = "101p0qj7ydfhqfz402mxy4bs48vq3rzgj513f1kwv0ba4hn1sxkv";
-+  cargoSha256 = "07whi9w51ddh8s7v06c3k6n5q9gfx74rdkhgfysi180y2rgnbanj";
-+
-+  nativeBuildInputs = [ installShellFiles ];
- 
-   buildInputs = stdenv.lib.optionals stdenv.isDarwin [ CoreServices ];
- 
-+  postInstall = ''
-+    installManPage doc/watchexec.1
-+    installShellCompletion --zsh --name _watchexec completions/zsh
-+  '';
-+
-   meta = with stdenv.lib; {
-     description = "Executes commands in response to file modifications";
-     homepage = https://github.com/watchexec/watchexec;
+Looking at [upstream config.h.meson](https://gitlab.freedesktop.org/NetworkManager/NetworkManager/blob/1.20.6/config.h.meson#L228) for 1.20.6 it seems the patch fetched from Gitlab to solve #72330 is not needed anymore.
