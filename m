@@ -1,56 +1,63 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "MicrosoftTakeover" <49256525+MicrosoftTakeover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] soundfont-fluid: Update Mirror
-Date: Tue, 19 Nov 2019 00:24:53 +0000
-Message-ID: <73727@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update fluid-soundfont
+Date: Tue, 19 Nov 2019 00:24:54 +0000
+Message-ID: <73727.patch.adab6c90bd69@nixpkgs.nixlore.dev>
+In-Reply-To: <73727@nixpkgs.nixlore.dev>
+References: <73727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73727/commits/adab6c90bd697c00a9e7aff7c15fd7d118ad7f83
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-My original motivation for this change was difficulty using [dreamer/boxtron](https://github.com/dreamer/boxtron) on NixOS as the fluid-soundfont was named `FluidR3_GM2-2.sf2` instead of the more common `FluidR3_GM.sf2`.
-
-What follows is an excerpt from Fedora's fluid-soundfont spec file that explains the situation pretty well:
-```
-# The original URL (http://www.powermage.com/fluid) seems dead. Therefore we point
-# to the Hammersound archives:
-URL:            http://www.hammersound.com/cgi-bin/soundlink.pl?action=view_category&category=Collections&ListStart=0&ListLength=20
-# The Hammersound source gives us a soundfont in a linux-unfriendly .sfArk format. 
-# In order to convert this to a linux-friendly .sf2 format one needs to use a 
-# non-free utility sfarkxtc from 
-#    http://www.melodymachine.com
-# This page explains how this conversion is done:
-#    http://vsr.informatik.tu-chemnitz.de/staff/jan/nted/doc/ch01s46.html
-# Debian folks already did this and we will borrow their source tarball:
-Source0:        http://ftp.de.debian.org/debian/pool/main/f/%{name}/%{name}_%{version}.orig.tar.gz 
-```
-So I've made a few changes:
-* Update variables.
+* Change name & version variables.
 * Switch to Debian's mirror which includes both GM/GS soundfont versions.
-* `FluidR3_GM2-2.sf2` is now named to the more standard `FluidR3_GM.sf2` and `FluidR3_GS.sf2`
+* FluidR3_GM2-2.sf2 renamed to the more standard FluidR3_GM.sf2
 * Update description, add longDescription.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @abbradar
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73727
-base-commit: bf6217cbf15b381475c05581a9108e48be7fa127
+ pkgs/data/soundfonts/fluid/default.nix | 21 +++++++++++++++------
+ 1 file changed, 15 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/data/soundfonts/fluid/default.nix b/pkgs/data/soundfonts/fluid/default.nix
+index 7debe119aa1c..08e6e83921cb 100644
+--- a/pkgs/data/soundfonts/fluid/default.nix
++++ b/pkgs/data/soundfonts/fluid/default.nix
+@@ -1,21 +1,30 @@
+ { stdenv, fetchurl }:
+ 
+-stdenv.mkDerivation {
+-  name = "Fluid-3";
++stdenv.mkDerivation rec {
++  name = "${pname}-${version}";
++  pname = "fluid-soundfont";
++  version = "3.1";
+ 
+   src = fetchurl {
+-    url = "http://www.musescore.org/download/fluid-soundfont.tar.gz";
+-    sha256 = "1f96bi0y6rms255yr8dfk436azvwk66c99j6p43iavyq8jg7c5f8";
++    url = "http://http.debian.net/debian/pool/main/f/${pname}/${pname}_${version}.orig.tar.gz";
++    sha256 = "0hq35wa8418qwfk6lvckfq9fcxy51hin7ldx4kdspr3q3jmaq896";
+   };
+ 
+   sourceRoot = ".";
+ 
+   installPhase = ''
+-    install -Dm644 "FluidR3 GM2-2.SF2" $out/share/soundfonts/FluidR3_GM2-2.sf2
++    install -Dm644 ${name}/FluidR3_GM.sf2 $out/share/soundfonts/FluidR3_GM.sf2
++    install -Dm644 ${name}/FluidR3_GS.sf2 $out/share/soundfonts/FluidR3_GS.sf2
+   '';
+ 
+   meta = with stdenv.lib; {
+-    description = "Frank Wen's pro-quality GM/GS soundfont";
++    description = "Pro-quality GM/GS soundfont";
++    longDescription = ''
++      FluidR3 is the third release of Frank Wen's pro-quality GM/GS soundfont.
++      The soundfont has lots of excellent samples, including all the GM instruments
++      along side with the GS instruments that are recycled and reprogrammed versions
++      of the GM presets.
++    '';
+     homepage = http://www.hammersound.net/;
+     license = licenses.mit;
+     platforms = platforms.all;
