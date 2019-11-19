@@ -1,36 +1,36 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [r19.09] libextractor: add patch for CVE-2019-15531
-Date: Tue, 19 Nov 2019 00:33:24 +0000
-Message-ID: <73728@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libextractor: add patch for CVE-2019-15531
+Date: Tue, 19 Nov 2019 00:33:25 +0000
+Message-ID: <73728.patch.20c36b6f80b5@nixpkgs.nixlore.dev>
+In-Reply-To: <73728@nixpkgs.nixlore.dev>
+References: <73728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73728/commits/20c36b6f80b529df4b79248e910177ac686646ad
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Backport of #73573
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+(cherry picked from commit 593def2396e2a88dbf9a26dcc892772b39c773a7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73728
-base-commit: e1843646b04fb564abf6330a9432a76df3269d2f
+ pkgs/development/libraries/libextractor/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/libraries/libextractor/default.nix b/pkgs/development/libraries/libextractor/default.nix
+index 8fd01dbd506a..ea155440c8d1 100644
+--- a/pkgs/development/libraries/libextractor/default.nix
++++ b/pkgs/development/libraries/libextractor/default.nix
+@@ -22,6 +22,12 @@ stdenv.mkDerivation rec {
+       url = "https://git.archlinux.org/svntogit/community.git/plain/trunk/libextractor-exiv2-0.27.patch?h=packages/libextractor&id=4dc53f7fc69210ae571285dface108ed65d8ee53";
+       sha256 = "0w4gc1q1m1yxsd4hv105nblmif465nw3g5nxzldy0x2rl9mdncg6";
+     })
++    (fetchpatch {
++      name = "CVE-2019-15531.patch";
++      url = "https://git.gnunet.org/libextractor.git/patch/?id=d2b032452241708bee68d02aa02092cfbfba951a";
++      sha256 = "01xhcjbzv6p53wz7y2ii76kb8m9iwvnm4ip9w4a0bpgaxqz4b9fw";
++      excludes = [ "ChangeLog" ];
++    })
+   ];
+ 
+   preConfigure =
