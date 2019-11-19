@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stix-two: 2.0.0 -> 2.0.2
-Date: Tue, 19 Nov 2019 17:06:29 +0000
-Message-ID: <73733.r319204555@nixpkgs.nixlore.dev>
-In-Reply-To: <73733@nixpkgs.nixlore.dev>
-References: <73733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] public-sans: 1.006 -> 1.007
+Date: Tue, 19 Nov 2019 17:07:18 +0000
+Message-ID: <73732.r319205103@nixpkgs.nixlore.dev>
+In-Reply-To: <73732@nixpkgs.nixlore.dev>
+References: <73732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73733#pullrequestreview-319204555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73732#pullrequestreview-319205103
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +20,9 @@ outputs LGTM
 
 ```
 [2 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/73733
+https://github.com/NixOS/nixpkgs/pull/73732
 1 package were built:
-stix-two
+public-sans
 ```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
