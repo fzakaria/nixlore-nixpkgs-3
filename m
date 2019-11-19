@@ -1,15 +1,22 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CodiMD service: error during installation
-Date: Tue, 19 Nov 2019 22:29:04 +0000
-Message-ID: <73694.c555746240@nixpkgs.nixlore.dev>
-In-Reply-To: <73694@nixpkgs.nixlore.dev>
-References: <73694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] brotab: init at 0.0.5
+Date: Tue, 19 Nov 2019 22:34:56 +0000
+Message-ID: <73777.rc348205773@nixpkgs.nixlore.dev>
+In-Reply-To: <73777.patch.d9935b1f717a@nixpkgs.nixlore.dev>
+References: <73777@nixpkgs.nixlore.dev> <73777.patch.d9935b1f717a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73694#issuecomment-555746240
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73777#discussion_r348205773
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @WilliButz @Ma27
+> diff --git a/pkgs/tools/misc/brotab/default.nix b/pkgs/tools/misc/brotab/default.nix
+> @@ -0,0 +1,29 @@
+> +{ lib, fetchFromGitHub, glibcLocales, python }:
+
+unused
+```suggestion
+{ lib, fetchFromGitHub, python }:
+```
