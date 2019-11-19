@@ -1,40 +1,35 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ibm-plex: 3.0.0 -> 4.0.1
-Date: Tue, 19 Nov 2019 01:59:19 +0000
-Message-ID: <73729.patch.adacd7ad78c3@nixpkgs.nixlore.dev>
-In-Reply-To: <73729@nixpkgs.nixlore.dev>
-References: <73729@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nfpm: 1.1.0 -> 1.1.5
+Date: Tue, 19 Nov 2019 02:03:58 +0000
+Message-ID: <73730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73729/commits/adacd7ad78c3c0044508cea5eab8fda7f48105ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73730
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/ibm-plex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/data/fonts/ibm-plex/default.nix b/pkgs/data/fonts/ibm-plex/default.nix
-index d4a673533af7..cd868d88d65e 100644
---- a/pkgs/data/fonts/ibm-plex/default.nix
-+++ b/pkgs/data/fonts/ibm-plex/default.nix
-@@ -1,7 +1,7 @@
- { lib, fetchzip }:
- 
- let
--  version = "3.0.0";
-+  version = "4.0.1";
- in fetchzip {
-   name = "ibm-plex-${version}";
-   url = "https://github.com/IBM/plex/releases/download/v${version}/OpenType.zip";
-@@ -9,7 +9,7 @@ in fetchzip {
-     mkdir -p $out/share/fonts
-     unzip -j $downloadedFile "OpenType/*/*.otf" -d $out/share/fonts/opentype
-   '';
--  sha256 = "1vv0lf2fn0y0ln14s4my8x2mykq1lwqpmkjkhs6cm48mzf740nhs";
-+  sha256 = "11d5bsv7d5rbp9f1gf1l4za3xj6jlqwnvsl5ipwx4angh1kb7nk8";
- 
-   meta = with lib; {
-     description = "IBM Plex Typeface";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73730
+base-commit: 5f3b21f7b0454a504444094e22423f2dcc215a97
