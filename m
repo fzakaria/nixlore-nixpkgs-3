@@ -1,17 +1,36 @@
-From: "jamescostian" <jamescostian@users.noreply.github.com>
+From: "kmcopper" <kmcopper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: skypeforlinux: prevent constant breakage using web.archive.org
-Date: Tue, 19 Nov 2019 16:19:36 +0000
-Message-ID: <73597.c555583536@nixpkgs.nixlore.dev>
-In-Reply-To: <73597@nixpkgs.nixlore.dev>
-References: <73597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] staging: compiler-rt scudo compatibility
+Date: Tue, 19 Nov 2019 16:19:54 +0000
+Message-ID: <73766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73597#issuecomment-555583536
-X-GitHub-Login: jamescostian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73766
+X-GitHub-Login: kmcopper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, but unfortunately, that band-aid will eventually fall off, and then someone will try to install skype and have a bad experience with installing via Nix. [This comment](https://github.com/NixOS/nixpkgs/issues/32977#issuecomment-353692842) on yet another issue in this repo about skype breaking highlights the issue well, and links to several other times stuff like this has happened.
+###### Motivation for this change
+Forked from #73763 . Told to put this in staging due by @joachifm due the mass rebuild. I didn't fully test all the dependencies but it shouldn't break anything it's mostly a compatibility change.
 
-That's why I suggest using a link that won't break, e.g. http://web.archive.org/web/20191118025647/https:/repo.skype.com/deb/pool/main/s/skypeforlinux/skypeforlinux_8.51.0.92_amd64.deb
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @lovek323 @7c6f434c @dtzWill
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73766
+base-commit: 5f8b0d7d99b4788235cb2379a5829a74f8e7d4d4
