@@ -1,27 +1,53 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geoipupdate: Init at 4.1.5
-Date: Tue, 19 Nov 2019 15:41:59 +0000
-Message-ID: <73578.rc348000996@nixpkgs.nixlore.dev>
-In-Reply-To: <73578.rc347153443@nixpkgs.nixlore.dev>
-References: <73578@nixpkgs.nixlore.dev> <73578.rc347153443@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zplugin:init at 2.3
+Date: Tue, 19 Nov 2019 15:42:24 +0000
+Message-ID: <73764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73578#discussion_r348000996
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73764
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/geoipupdate/default.nix b/pkgs/applications/misc/geoipupdate/default.nix
-> @@ -0,0 +1,21 @@
-> [...]
-> +    sha256 = "1k0bmsqgw35sdmaafinlr4qd5910fi598i8irxrz11394d3c8giv";
-> +  };
-> +
-> +  modSha256 = "0jlg2p5qzfrw64ay5fphigf36yf67rjyw05vj5xhkqa630ph5ydr";
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Automatic GeoIP database updater";
-> +    license = with licenses; [ asl20 ];
+###### Motivation for this change
 
-It's just some way to link to the correct repo, as there may be other repos with the same name. github is commonly used as a landing page
+###### Things done
+
+Building fails with
+```
+nix-env -f ./. -iA zplugin
+installing 'zplugin-2.3'
+these derivations will be built:
+  /nix/store/sanj1x0ishjzrqbpkwhpmwr41hl2j6vn-zplugin-2.3.drv
+building '/nix/store/sanj1x0ishjzrqbpkwhpmwr41hl2j6vn-zplugin-2.3.drv'...
+unpacking sources
+unpacking source archive /nix/store/wl0pvhglyvkyvny2hgjvgyn0bi89ilnr-source
+source root is source
+patching sources
+configuring
+no configure script, doing nothing
+installing
+/nix/store/npsin1jlnzs5sqxpsv2mk5gbnm4hk4kr-stdenv-linux/setup: eval: line 1337: unexpected EOF while looking for matching `"'
+builder for '/nix/store/sanj1x0ishjzrqbpkwhpmwr41hl2j6vn-zplugin-2.3.drv' failed with exit code 2
+error: build of '/nix/store/sanj1x0ishjzrqbpkwhpmwr41hl2j6vn-zplugin-2.3.drv' failed
+```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73764
+base-commit: 4052aa377e4b1f50ee3f7b147177d1f1d966cf1b
