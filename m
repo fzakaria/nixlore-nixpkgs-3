@@ -1,37 +1,27 @@
-From: "Christian Kauhaus" <kc@flyingcircus.io>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vulnix: 1.9.1 -> 1.9.2
-Date: Tue, 19 Nov 2019 14:02:28 +0000
-Message-ID: <73759.patch.e8943c00d863@nixpkgs.nixlore.dev>
-In-Reply-To: <73759@nixpkgs.nixlore.dev>
-References: <73759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gdb: configure with stdenv.cc.cc.lib safe path
+Date: Tue, 19 Nov 2019 14:03:34 +0000
+Message-ID: <73574.rc347939777@nixpkgs.nixlore.dev>
+In-Reply-To: <73574.patch.a3e008420e8d@nixpkgs.nixlore.dev>
+References: <73574@nixpkgs.nixlore.dev> <73574.patch.a3e008420e8d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73759/commits/e8943c00d8636298339f81002ceff5641d6e6b95
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73574#discussion_r347939777
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bugfix release
----
- pkgs/tools/security/vulnix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/misc/gdb/wrapper.nix b/pkgs/development/tools/misc/gdb/wrapper.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +let
+> +  gdb = gdb-unwrapped;
+> +in
+> +  stdenv.mkDerivation {
+> +    name = gdb.name;
+> +    buildInputs = [ makeWrapper ];
+> +    propagatedBuildInputs = [ gdb ];
+> +    propagatedUserEnvPkgs = [ gdb ];
 
-diff --git a/pkgs/tools/security/vulnix/default.nix b/pkgs/tools/security/vulnix/default.nix
-index 715c2787ef8f..809787508f6f 100644
---- a/pkgs/tools/security/vulnix/default.nix
-+++ b/pkgs/tools/security/vulnix/default.nix
-@@ -2,11 +2,11 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "vulnix";
--  version = "1.9.1";
-+  version = "1.9.2";
- 
-   src = python3Packages.fetchPypi {
-     inherit pname version;
--    sha256 = "0pcg90j3g3lxrkbxlnjakrgcx5iwnhka03510zmcf0zcpwkrqakb";
-+    sha256 = "06mi4a80g6nzvqxj51c7lc0q0dpdr603ly2r77ksf5m3k4glb6dm";
-   };
- 
-   outputs = [ "out" "doc" "man" ];
+Please avoid `propagatedUserEnvPkgs`. It's not needed either.
