@@ -1,15 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.dash-to-panel: 23 -> 26
-Date: Tue, 19 Nov 2019 06:46:57 +0000
-Message-ID: <73714.merged.1574146017@nixpkgs.nixlore.dev>
-In-Reply-To: <73714@nixpkgs.nixlore.dev>
-References: <73714@nixpkgs.nixlore.dev>
+Subject: services.nginx.preStart has bad UX
+Date: Tue, 19 Nov 2019 06:48:55 +0000
+Message-ID: <73742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73714
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73742
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25fc378642ec35218738473845eb09c376a049fd.
+**Describe the bug**
+The option `services.nginx.preStart` contains bootstrap code necessary for the first run on nginx to succeed, but it's defined with option default priority, so setting the option without manually prepending the option default or using priority 1500 breaks the first startup.
+
+It should probably be created with normal config priority instead.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/73742
