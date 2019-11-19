@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs-12_x: 12.13.0 -> 12.13.1
-Date: Tue, 19 Nov 2019 11:59:30 +0000
-Message-ID: <73750.c555476544@nixpkgs.nixlore.dev>
-In-Reply-To: <73750@nixpkgs.nixlore.dev>
-References: <73750@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 77: sudo-1.8.28: 1 advisory
+Date: Tue, 19 Nov 2019 12:04:13 +0000
+Message-ID: <73685.c555478000@nixpkgs.nixlore.dev>
+In-Reply-To: <73685@nixpkgs.nixlore.dev>
+References: <73685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73750#issuecomment-555476544
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73685#issuecomment-555478000
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build nodejs-13_x
+This is disputed and I can't really make sense of it except for some potential mis-configuration of permissions of the sudoers file; https://gist.github.com/oxagast/51171aa161074188a11d96cbef884bbd
