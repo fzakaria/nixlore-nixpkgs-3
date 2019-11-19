@@ -1,43 +1,45 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Marcello Sylvester Bauer" <sylv@sylv.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [19.09] nixos/libinput: apply options to all device types
-Date: Tue, 19 Nov 2019 22:47:57 +0000
-Message-ID: <73785@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/libinput: apply options to all device types
+Date: Tue, 19 Nov 2019 22:47:58 +0000
+Message-ID: <73785.patch.ea83c792ffe6@nixpkgs.nixlore.dev>
+In-Reply-To: <73785@nixpkgs.nixlore.dev>
+References: <73785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73785/commits/ea83c792ffe65aa84395c032531fac0dd134f604
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Without this change any special config used for libinput like `accelSpeed` won't apply to mice because it isn't a touchpad.
+Instead of assign the libinput options to touchpad devices only, it
+should be appied by any device using libinput.
+Due to the fact that `40-libinput.conf` already defines libinput as
+driver for any detected input device, we can use `MatchDriver` to appy
+options.
 
-This could possibly change the user experience for someone, like if they came to rely on the bug.
-An example situation would be:
-* have `services.xserver.libinput.accelSpeed` in config
-* not notice it doesn't apply to your device that isn't a touchpad (mouse)
-* update on 19.09 and suddenly the acceleration of your mouse is different.
-
-It's generally not good to make a change like that, but it would be nice to be able to actually configure your mouse with libinput...
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-@NixOS/backports (and myself apparently)
-
+(cherry picked from commit d6169284c46d751726a356be31ac77d52676eae2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73785
-base-commit: 08e503bac6decf9a3e01b79ab1f9788bf76380b1
+ nixos/modules/services/x11/hardware/libinput.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/x11/hardware/libinput.nix b/nixos/modules/services/x11/hardware/libinput.nix
+index bd289976532b..e1147a9a0198 100644
+--- a/nixos/modules/services/x11/hardware/libinput.nix
++++ b/nixos/modules/services/x11/hardware/libinput.nix
+@@ -209,12 +209,12 @@ in {
+ 
+     services.xserver.config =
+       ''
+-        # Automatically enable the libinput driver for all touchpads.
++        # General libinput configuration.
++        # See CONFIGURATION DETAILS section of man:libinput(4).
+         Section "InputClass"
+           Identifier "libinputConfiguration"
+-          MatchIsTouchpad "on"
++          MatchDriver "libinput"
+           ${optionalString (cfg.dev != null) ''MatchDevicePath "${cfg.dev}"''}
+-          Driver "libinput"
+           Option "AccelProfile" "${cfg.accelProfile}"
+           ${optionalString (cfg.accelSpeed != null) ''Option "AccelSpeed" "${cfg.accelSpeed}"''}
+           ${optionalString (cfg.buttonMapping != null) ''Option "ButtonMapping" "${cfg.buttonMapping}"''}
