@@ -1,22 +1,24 @@
-From: "tmplt" <tmplt@users.noreply.github.com>
+From: "mortim" <mortim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gdb: configure with stdenv.cc.cc.lib safe path
-Date: Tue, 19 Nov 2019 20:51:12 +0000
-Message-ID: <73574.rc348159532@nixpkgs.nixlore.dev>
-In-Reply-To: <73574.patch.2c50bd398463@nixpkgs.nixlore.dev>
-References: <73574@nixpkgs.nixlore.dev> <73574.patch.2c50bd398463@nixpkgs.nixlore.dev>
+Subject: Package request:hastecli
+Date: Tue, 19 Nov 2019 20:53:45 +0000
+Message-ID: <73782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73574#discussion_r348159532
-X-GitHub-Login: tmplt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73782
+X-GitHub-Login: mortim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
-> @@ -70,6 +70,7 @@ stdenv.mkDerivation rec {
->      "--with-gmp=${gmp.dev}"
->      "--with-mpfr=${mpfr.dev}"
->      "--with-expat" "--with-libexpat-prefix=${expat.dev}"
-> +    "--with-auto-load-safe-path=${stdenv.cc.cc.lib}"
+Project description
+hastecli is CLI for https://hasteb.in client written in Haskell.
 
-Or should we perhaps use a `safePaths ? [ stdenv.cc.cc.lib ]` option?
+I built with stack and ghc compilator.
+
+Metadata
+    repos:https://github.com/mortim59/hastecli
+    license: bsd-3-clause
+    platforms: unix
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/73782
