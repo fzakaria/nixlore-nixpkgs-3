@@ -1,27 +1,23 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] php74: init at 7.4.0
-Date: Tue, 19 Nov 2019 08:37:35 +0000
-Message-ID: <73151.rc347789162@nixpkgs.nixlore.dev>
-In-Reply-To: <73151.rc347748862@nixpkgs.nixlore.dev>
-References: <73151@nixpkgs.nixlore.dev> <73151.rc347748862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus: add checkConfig
+Date: Tue, 19 Nov 2019 08:49:35 +0000
+Message-ID: <73534.r318864864@nixpkgs.nixlore.dev>
+In-Reply-To: <73534@nixpkgs.nixlore.dev>
+References: <73534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73151#discussion_r347789162
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73534#pullrequestreview-318864864
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-> @@ -227,7 +246,10 @@ let
->        '';
->  
->        src = fetchurl {
-> -        url = "https://www.php.net/distributions/php-${version}.tar.bz2";
-> +        urls = [
-> +          "https://www.php.net/distributions/php-${version}.tar.bz2"
-> +          "https://downloads.php.net/~derick/php-${version}.tar.bz2"
+Approved.
 
-It happens that the release tarballs are different from the tags. And fetchFromGitHub fetches the tags.
+LGTM.
 
-You could try to fetchurl `https://github.com/php/php-src/archive/php-${version}.tar.gz` instead. It may yield a different result and you probably need to change the hash to get this different result.
+Pro: Disabling validation is a necessary evil at times. The "password file is not visible at CI time" is such an example. I get the impression there's a missing abstraction with NixOS for user-configurable validation, but for the moment an all-or-nothing approach is fine.
+
+Con: It's another option, and thus a maintenance burden.
+
+Reviewed-by: tomfitzhenry <tomfitzhenry@users.noreply.github.com>
