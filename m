@@ -1,39 +1,37 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_pythonPackages.gpyopt:_provide_setuptools_at_runtim?= =?utf-8?q?e,_needed_by_the_p=E2=80=A6?=
-Date: Tue, 19 Nov 2019 03:25:13 +0000
-Message-ID: <73735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.gpyopt: provide setuptools at runtime, needed by the package
+Date: Tue, 19 Nov 2019 03:25:14 +0000
+Message-ID: <73735.patch.d2d09d1e597e@nixpkgs.nixlore.dev>
+In-Reply-To: <73735@nixpkgs.nixlore.dev>
+References: <73735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73735/commits/d2d09d1e597e8083df197437425a916aafc007b1
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…ackage
-
-###### Motivation for this change
-
-Package has an undeclared runtime dependency on `pkg_resources` from `setuptools`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73735
-base-commit: 4a45f935d3968f521a600d112596aceab33afbe3
+ pkgs/development/python-modules/gpyopt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/gpyopt/default.nix b/pkgs/development/python-modules/gpyopt/default.nix
+index 08099a867889..3ad5cb7d89b5 100644
+--- a/pkgs/development/python-modules/gpyopt/default.nix
++++ b/pkgs/development/python-modules/gpyopt/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildPythonPackage, fetchFromGitHub
++{ stdenv, buildPythonPackage, fetchFromGitHub, setuptools
+ , numpy, scipy, gpy, emcee, nose }:
+ 
+ buildPythonPackage rec {
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+ 
+   checkPhase = "nosetests -v GPyOpt/testing";
+ 
+-  propagatedBuildInputs = [ numpy scipy gpy emcee ];
++  propagatedBuildInputs = [ setuptools numpy scipy gpy emcee ];
+ 
+   meta = with stdenv.lib; {
+     description = "Bayesian optimization toolbox in Python";
