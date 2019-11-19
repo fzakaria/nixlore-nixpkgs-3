@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS RPi4 after reloading new config would still keep things from the installer config
-Date: Tue, 19 Nov 2019 20:03:48 +0000
-Message-ID: <73487.c555686672@nixpkgs.nixlore.dev>
-In-Reply-To: <73487@nixpkgs.nixlore.dev>
-References: <73487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncthing: add versioning
+Date: Tue, 19 Nov 2019 20:09:28 +0000
+Message-ID: <73405.c555689976@nixpkgs.nixlore.dev>
+In-Reply-To: <73405@nixpkgs.nixlore.dev>
+References: <73405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73487#issuecomment-555686672
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73405#issuecomment-555689976
+X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@diamondburned awesome work!
+looks like it worked. https://hydra.nixos.org/job/nixpkgs/trunk/metrics
