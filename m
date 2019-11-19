@@ -1,15 +1,37 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] endless-sky: 0.9.8 -> 0.9.10
-Date: Tue, 19 Nov 2019 11:20:44 +0000
-Message-ID: <73719.merged.1574162444@nixpkgs.nixlore.dev>
-In-Reply-To: <73719@nixpkgs.nixlore.dev>
-References: <73719@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neovim-unwrapped: 0.4.2 -> 0.4.3
+Date: Tue, 19 Nov 2019 11:26:37 +0000
+Message-ID: <73749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73719
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73749
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff1ead8d4241f788e65ff3594ae620f7e60f59f5.
+
+###### Motivation for this change
+released 3 days ago
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73749
+base-commit: ff1ead8d4241f788e65ff3594ae620f7e60f59f5
