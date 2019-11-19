@@ -1,27 +1,27 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/phpfpm: run as non root user for enhanced security
-Date: Tue, 19 Nov 2019 01:30:40 +0000
-Message-ID: <73223.rc347692792@nixpkgs.nixlore.dev>
-In-Reply-To: <73223.rc347594242@nixpkgs.nixlore.dev>
-References: <73223@nixpkgs.nixlore.dev> <73223.rc347594242@nixpkgs.nixlore.dev>
+Date: Tue, 19 Nov 2019 01:33:27 +0000
+Message-ID: <73223.rc347693508@nixpkgs.nixlore.dev>
+In-Reply-To: <73223.rc347614279@nixpkgs.nixlore.dev>
+References: <73223@nixpkgs.nixlore.dev> <73223.rc347614279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73223#discussion_r347692792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73223#discussion_r347693508
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/web-servers/phpfpm/default.nix b/nixos/modules/services/web-servers/phpfpm/default.nix
-> @@ -133,32 +128,38 @@ let
+> @@ -241,21 +273,20 @@ in {
 > [...]
-> +        '';
->          description = ''
->            PHP-FPM global directives. Refer to the "List of global php-fpm.conf directives" section of
->            <link xlink:href="https://www.php.net/manual/en/install.fpm.configuration.php"/>
-> -          for details. Note that settings names must be enclosed in quotes (e.g.
-> -          <literal>"pm.max_children"</literal> instead of <literal>pm.max_children</literal>).
-> -          You need not specify the options <literal>error_log</literal> or
-> +          for details. You need not specify the options <literal>error_log</literal> or
+>      systemd.services = mapAttrs' (pool: poolOpts:
+>        nameValuePair "phpfpm-${pool}" {
+>          description = "PHP FastCGI Process Manager service for pool ${pool}";
+> -        after = [ "network.target" ];
+> -        wantedBy = [ "phpfpm.target" ];
+> -        partOf = [ "phpfpm.target" ];
+> +        # https://freedesktop.org/wiki/Software/systemd/DaemonSocketActivation/
+> +        environment.FPM_SOCKETS = "${poolOpts.socket}=3";
 
-Yeah... oops. Thanks for catching.
+Given things aren't working, I still have a few issues to resolve, and as you mentioned the documentation is somewhat lacking... I can't confidently say so. More on this when I (eventually) get back to this PR. Help appreciated.
