@@ -1,15 +1,18 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/libinput: apply options to all device types
-Date: Tue, 19 Nov 2019 22:48:27 +0000
-Message-ID: <72774.c555752236@nixpkgs.nixlore.dev>
-In-Reply-To: <72774@nixpkgs.nixlore.dev>
-References: <72774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chipsec: 1.4.1 -> 1.4.3
+Date: Tue, 19 Nov 2019 23:07:17 +0000
+Message-ID: <72918.c555757749@nixpkgs.nixlore.dev>
+In-Reply-To: <72918@nixpkgs.nixlore.dev>
+References: <72918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72774#issuecomment-555752236
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72918#issuecomment-555757749
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Purposed a backport in #73785.
+Yeah... They're currently, piece by piece, updating it to support Python3.
+Migration is not complete yet.
+See: https://github.com/chipsec/chipsec/tree/1.4.3
+> Any modules under the modules.tools directory have not yet been fully validated to work with python3
