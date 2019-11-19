@@ -1,74 +1,72 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] python2.pkgs.google-auth-httplib2: disable tests
-Date: Tue, 19 Nov 2019 23:14:32 +0000
-Message-ID: <73790.patch.52e9198719d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] python3.pkgs.pydrive: init at 1.3.0
+Date: Tue, 19 Nov 2019 23:14:33 +0000
+Message-ID: <73790.patch.4fb168176a01@nixpkgs.nixlore.dev>
 In-Reply-To: <73790@nixpkgs.nixlore.dev>
 References: <73790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73790/commits/52e9198719d50445ec0b33b4b88853636dfdd9f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73790/commits/4fb168176a0142ab008ee4bdb2620a662e359a75
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-	============================= test session starts ==============================
-	platform linux2 -- Python 2.7.17, pytest-4.6.6, py-1.8.0, pluggy-0.13.0
-	rootdir: /build/google-auth-httplib2-0.0.3
-	plugins: localserver-0.5.0
-	collected 0 items / 1 errors
-
-	==================================== ERRORS ====================================
-	_____________ ERROR collecting tests/test_google_auth_httplib2.py ______________
-	ImportError while importing test module '/build/google-auth-httplib2-0.0.3/tests/test_google_auth_httplib2.py'.
-	Hint: make sure your test modules/packages have valid Python names.
-	Traceback:
-	tests/test_google_auth_httplib2.py:20: in <module>
-	    import google_auth_httplib2
-	google_auth_httplib2.py:21: in <module>
-	    from google.auth import exceptions
-	E   ImportError: No module named google.auth
 ---
- .../python-modules/google-auth-httplib2/default.nix         | 6 +++++-
- pkgs/top-level/python-packages.nix                          | 2 +-
- 2 files changed, 6 insertions(+), 2 deletions(-)
+ .../python-modules/pydrive/default.nix        | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pydrive/default.nix
 
-diff --git a/pkgs/development/python-modules/google-auth-httplib2/default.nix b/pkgs/development/python-modules/google-auth-httplib2/default.nix
-index c76f5c572e40..99c9945ea66c 100644
---- a/pkgs/development/python-modules/google-auth-httplib2/default.nix
-+++ b/pkgs/development/python-modules/google-auth-httplib2/default.nix
-@@ -1,4 +1,5 @@
- { lib
-+, isPy3k
- , buildPythonPackage
- , fetchPypi
- , flask
-@@ -32,10 +33,13 @@ buildPythonPackage rec {
-     py.test
-   '';
- 
-+  # ImportError: No module named google.auth
-+  doCheck = isPy3k;
+diff --git a/pkgs/development/python-modules/pydrive/default.nix b/pkgs/development/python-modules/pydrive/default.nix
+new file mode 100644
+index 000000000000..aa0515323e29
+--- /dev/null
++++ b/pkgs/development/python-modules/pydrive/default.nix
+@@ -0,0 +1,33 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, google_api_python_client
++, oauth2client
++, pyyaml
++}:
 +
-   meta = {
-     description = "Google Authentication Library: httplib2 transport";
-     homepage = https://github.com/GoogleCloudPlatform/google-auth-library-python-httplib2;
-     license = lib.licenses.asl20;
-   };
- 
--}
-\ No newline at end of file
++buildPythonPackage rec {
++  pname = "pydrive";
++  version = "1.3.1";
++
++  src = fetchPypi {
++    pname = "PyDrive";
++    inherit version;
++    sha256 = "11q7l94mb34hfh9wkdwfrh5xw99y13wa33ba7xp1q23q4b60v2c3";
++  };
++
++  propagatedBuildInputs = [
++    google_api_python_client
++    oauth2client
++    pyyaml
++  ];
++
++  # requires client_secrets.json
++  doCheck = false;
++
++  meta = {
++    description = "Google Drive API Python wrapper library";
++    homepage = "https://github.com/gsuitedevs/PyDrive";
++    license = lib.licenses.asl20;
++  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3734a967ec74..f57f4890787c 100644
+index f57f4890787c..8fdb0d0ec51f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3400,7 +3400,7 @@ in {
-   google_api_python_client = let
-     google_api_python_client = callPackage ../development/python-modules/google-api-python-client { };
-   in if isPy3k then google_api_python_client else
--    # Python 2.7 support was deprecated but is still needed by weboob
-+    # Python 2.7 support was deprecated but is still needed by weboob and duplicity
-     google_api_python_client.overridePythonAttrs (old: rec {
-       version = "1.7.6";
-       src = old.src.override {
+@@ -958,6 +958,8 @@ in {
+ 
+   pydocumentdb = callPackage ../development/python-modules/pydocumentdb { };
+ 
++  pydrive = callPackage ../development/python-modules/pydrive { };
++
+   pydy = callPackage ../development/python-modules/pydy { };
+ 
+   pyexiv2 = disabledIf isPy3k (toPythonModule (callPackage ../development/python-modules/pyexiv2 {}));
