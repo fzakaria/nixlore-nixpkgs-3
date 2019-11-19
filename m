@@ -1,74 +1,66 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] python3.pkgs.babelgladeextractor: init at 0.6.0
-Date: Tue, 19 Nov 2019 23:14:26 +0000
-Message-ID: <73790.patch.7adf6626960a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_03/13]_gnome-keysign:_1.0.1_=E2=86=92_1.2.0?=
+Date: Tue, 19 Nov 2019 23:14:27 +0000
+Message-ID: <73790.patch.2b772654a0d0@nixpkgs.nixlore.dev>
 In-Reply-To: <73790@nixpkgs.nixlore.dev>
 References: <73790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73790/commits/7adf6626960a5f8c5c372dcda7eccb3a862df263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73790/commits/2b772654a0d00b39630b987b2cc6f97027bfdd66
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://gitlab.gnome.org/GNOME/gnome-keysign/-/tags/1.1
+https://gitlab.gnome.org/GNOME/gnome-keysign/-/tags/1.1.1
+https://gitlab.gnome.org/GNOME/gnome-keysign/-/tags/1.2.0
 ---
- .../babelgladeextractor/default.nix           | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/babelgladeextractor/default.nix
+ pkgs/tools/security/gnome-keysign/default.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/babelgladeextractor/default.nix b/pkgs/development/python-modules/babelgladeextractor/default.nix
-new file mode 100644
-index 000000000000..40c2493c1510
---- /dev/null
-+++ b/pkgs/development/python-modules/babelgladeextractor/default.nix
-@@ -0,0 +1,35 @@
-+{ stdenv
-+, lib
-+, buildPythonPackage
-+, fetchPypi
-+, Babel
-+, lxml
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "babelgladeextractor";
-+  version = "0.6.0";
-+
-+  src = fetchPypi {
-+    pname = "BabelGladeExtractor";
-+    inherit version;
-+    extension = "tar.bz2";
-+    sha256 = "18m5vi3sj2h26ibmb6fzfjs2lscg757ivk1bjgkn1haf9gdwyjj6";
-+  };
-+
-+  propagatedBuildInputs = [
-+    Babel
-+    lxml # TODO: remove in 0.7.0
+diff --git a/pkgs/tools/security/gnome-keysign/default.nix b/pkgs/tools/security/gnome-keysign/default.nix
+index 04fa923ce2cc..2c216c0a4044 100644
+--- a/pkgs/tools/security/gnome-keysign/default.nix
++++ b/pkgs/tools/security/gnome-keysign/default.nix
+@@ -1,5 +1,6 @@
+ { stdenv
+ , fetchFromGitLab
++, fetchpatch
+ , python3
+ , wrapGAppsHook
+ , gobject-introspection
+@@ -11,22 +12,30 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "gnome-keysign";
+-  version = "1.0.1";
++  version = "1.2.0";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "GNOME";
+     repo = pname;
+     rev = version;
+-    sha256 = "0iy70dskd7wly37lpb2ypd9phhyml5j3c7rzajii4f2s7zgb3abg";
++    sha256 = "1sjphi1lsivg9jmc8khbcqa9w6608pkrccz4nz3rlcc54hn0k0sj";
+   };
+ 
++  patches = [
++    # fix build failure due to missing import
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/gnome-keysign/commit/216c3677e68960afc517edc00529323e85909323.patch";
++      sha256 = "1w410gvcridbq26sry7fxn49v59ss2lc0w5ab7csva8rzs1nc990";
++    })
 +  ];
 +
-+  # Tests missing
-+  # https://github.com/gnome-keysign/babel-glade/issues/5
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/gnome-keysign/babel-glade";
-+    description = "Babel Glade XML files translatable strings extractor";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ jtojnar ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 478a9ed5077b..3734a967ec74 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4516,6 +4516,8 @@ in {
+   nativeBuildInputs = [
+     wrapGAppsHook
+     gobject-introspection
+   ] ++ (with python3.pkgs; [
+     Babel
+-    lxml
++    babelgladeextractor
+   ]);
  
-   Babel = callPackage ../development/python-modules/Babel { };
- 
-+  babelgladeextractor = callPackage ../development/python-modules/babelgladeextractor { };
-+
-   pybfd = callPackage ../development/python-modules/pybfd { };
- 
-   pybigwig = callPackage ../development/python-modules/pybigwig { };
+   buildInputs = [
