@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glowing-bear: 0.7.1 -> 0.7.2
-Date: Tue, 19 Nov 2019 17:29:31 +0000
-Message-ID: <73770.r319220138@nixpkgs.nixlore.dev>
-In-Reply-To: <73770@nixpkgs.nixlore.dev>
-References: <73770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulnix: 1.9.1 -> 1.9.2
+Date: Tue, 19 Nov 2019 17:30:08 +0000
+Message-ID: <73759.r319220540@nixpkgs.nixlore.dev>
+In-Reply-To: <73759@nixpkgs.nixlore.dev>
+References: <73759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73770#pullrequestreview-319220138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73759#pullrequestreview-319220540
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,14 @@ Approved.
 
 `nix-review` passes on NixOS
 diff LGTM
-
-no idea how to test
+commit LGTM
+executable seems to work
 
 ```
 [3 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/73770
+https://github.com/NixOS/nixpkgs/pull/73759
 1 package were built:
-glowing-bear
+vulnix
 ```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
