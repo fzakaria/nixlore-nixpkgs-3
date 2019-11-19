@@ -1,15 +1,29 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skypeforlinux: Adding archive.org mirror
-Date: Tue, 19 Nov 2019 17:28:39 +0000
-Message-ID: <73771.merged.1574184519@nixpkgs.nixlore.dev>
-In-Reply-To: <73771@nixpkgs.nixlore.dev>
-References: <73771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glowing-bear: 0.7.1 -> 0.7.2
+Date: Tue, 19 Nov 2019 17:29:31 +0000
+Message-ID: <73770.r319220138@nixpkgs.nixlore.dev>
+In-Reply-To: <73770@nixpkgs.nixlore.dev>
+References: <73770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73771
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73770#pullrequestreview-319220138
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cccabc7847377d6692151a054da4e47465bef022.
+Approved.
+
+`nix-review` passes on NixOS
+diff LGTM
+
+no idea how to test
+
+```
+[3 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/73770
+1 package were built:
+glowing-bear
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
