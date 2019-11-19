@@ -1,15 +1,27 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "choas" <choas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsearpc: 3.1.0 -> 3.2.0
-Date: Tue, 19 Nov 2019 19:50:12 +0000
-Message-ID: <72541.merged.1574193012@nixpkgs.nixlore.dev>
-In-Reply-To: <72541@nixpkgs.nixlore.dev>
-References: <72541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] sapmachine: init at 13.0.1
+Date: Tue, 19 Nov 2019 21:22:38 +0000
+Message-ID: <72385.rc348174731@nixpkgs.nixlore.dev>
+In-Reply-To: <72385.rc348104456@nixpkgs.nixlore.dev>
+References: <72385@nixpkgs.nixlore.dev> <72385.rc348104456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72541
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72385#discussion_r348174731
+X-GitHub-Login: choas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b53f78ef55600da9883e3ccbf06ea5bc3473587.
+> diff --git a/pkgs/development/compilers/sapmachine/default.nix b/pkgs/development/compilers/sapmachine/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +
+> +let
+> +  version = "13.0.1";
+> +
+> +  sha256_linux = "21b2a4d3d80bb8434235e9416d347967ca4714e1c54e49136e739b8447c87e56";
+> +  sha256_darwin = "f0111c1cba6d1b1042724df7d28f2a274981bd90fbfe6c940ca5cc9ceddd8825";
+> +
+> +  platform = if stdenv.isDarwin then "osx" else "linux";
+
+moved inside ... thank you
