@@ -1,74 +1,41 @@
-From: "gnidorah" <gnidorah@users.noreply.github.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openxray: make it work again after #72199
-Date: Tue, 19 Nov 2019 13:23:43 +0000
-Message-ID: <73753.patch.de233a816f22@nixpkgs.nixlore.dev>
-In-Reply-To: <73753@nixpkgs.nixlore.dev>
-References: <73753@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] samba: 4.10.8 -> 4.10.10 - security
+Date: Tue, 19 Nov 2019 13:24:43 +0000
+Message-ID: <73754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73753/commits/de233a816f22d9172c77e8d074ceb510d1146666
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73754
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/openxray/default.nix | 32 ++++++++++++++++++++++++++++----
- 1 file changed, 28 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/games/openxray/default.nix b/pkgs/games/openxray/default.nix
-index 9960d94a247a..c115833d848b 100644
---- a/pkgs/games/openxray/default.nix
-+++ b/pkgs/games/openxray/default.nix
-@@ -1,9 +1,8 @@
- { stdenv, fetchFromGitHub, cmake, glew, freeimage,  liblockfile
--, openal, cryptopp, libtheora, SDL2, lzo, libjpeg, libogg, tbb
-+, openal, libtheora, SDL2, lzo, libjpeg, libogg, tbb
- , pcre, makeWrapper }:
- 
--stdenv.mkDerivation rec {
--  pname = "OpenXRay";
-+let
-   version = "558";
- 
-   src = fetchFromGitHub {
-@@ -14,6 +13,31 @@ stdenv.mkDerivation rec {
-     fetchSubmodules = true;
-   };
- 
-+  # https://github.com/OpenXRay/xray-16/issues/518
-+  cryptopp = stdenv.mkDerivation {
-+    pname = "cryptopp";
-+    version = "5.6.5";
-+
-+    inherit src;
-+
-+    postUnpack = "sourceRoot+=/Externals/cryptopp";
-+
-+    makeFlags = [ "PREFIX=${placeholder "out"}" ];
-+    enableParallelBuilding = true;
-+
-+    doCheck = true;
-+
-+    meta = with stdenv.lib; {
-+      description = "Crypto++, a free C++ class library of cryptographic schemes";
-+      homepage = "https://cryptopp.com/";
-+      license = with licenses; [ boost publicDomain ];
-+      platforms = platforms.all;
-+    };
-+  };
-+in stdenv.mkDerivation rec {
-+  pname = "OpenXRay";
-+  inherit version src;
-+
-   hardeningDisable = [ "format" ];
-   cmakeFlags = [ "-DCMAKE_INCLUDE_PATH=${cryptopp}/include/cryptopp" ];
-   installFlags = [ "DESTDIR=${placeholder "out"}" ];
-@@ -47,6 +71,6 @@ stdenv.mkDerivation rec {
-       url = https://github.com/OpenXRay/xray-16/blob/xd_dev/License.txt;
-     };
-     maintainers = [ maintainers.gnidorah ];
--    platforms = ["x86_64-linux" "i686-linux" ];
-+    platforms = [ "x86_64-linux" "i686-linux" ];
-   };
- }
+Addresses issue: https://github.com/NixOS/nixpkgs/issues/73682
+Samba fixes overview for reference:
+https://www.samba.org/samba/history/security.html
+
+This should be also backported to 19.09.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @aneeshusa @dtzWill
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73754
+base-commit: e89b21504f3e61e535229afa0b121defb52d2a50
