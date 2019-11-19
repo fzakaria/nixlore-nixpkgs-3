@@ -1,57 +1,44 @@
-From: "dredozubov" <dredozubov@users.noreply.github.com>
+From: "Denis Redozubov" <denis.redozubov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] darwin.apple_sdk: 10.12 -> 10.13 update
-Date: Tue, 19 Nov 2019 07:54:56 +0000
-Message-ID: <73744@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] darwin.apple_sdk: 10.12 -> 10.13 update
+Date: Tue, 19 Nov 2019 07:54:57 +0000
+Message-ID: <73744.patch.e2e778b1c65f@nixpkgs.nixlore.dev>
+In-Reply-To: <73744@nixpkgs.nixlore.dev>
+References: <73744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73744/commits/e2e778b1c65ffab87bcbc06918f6b590426082a2
 X-GitHub-Login: dredozubov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Apple DevSDK for OS X Sierra(10.12) became unavailable recently, so trying to build `apple_sdk` leads to this:
-```
-% nix build nixpkgs.darwin.apple_sdk
-builder for '/nix/store/k08c0q6vmv8swrkibqap961bkysfg7g8-DevSDK_OSX1012.pkg.drv' failed with exit code 1; last 7 log lines:
-
-  trying http://swcdn.apple.com/content/downloads/28/09/091-29862/pafhn2u002b9slnrxzy9p86rpedycnjhb5/DevSDK_OSX1012.pkg
-    % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                   Dload  Upload   Total   Spent    Left  Speed
-    0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-  curl: (22) The requested URL returned error: 404 Not Found
-  error: cannot download DevSDK_OSX1012.pkg from any mirror
-cannot build derivation '/nix/store/s0advspxkj2nmpw9valj66vxx1cfjh1p-MacOS_SDK-10.12.drv': 1 dependencies couldn't be built
-[0 built (1 failed)]
-error: build of '/nix/store/s0advspxkj2nmpw9valj66vxx1cfjh1p-MacOS_SDK-10.12.drv' failed
-```
-###### Things done
-
-Updated to use newer DevSDK for OS X 10.13:
-
-`nix build nixpkgs.darwin.apple_sdk -I nixpkgs=.` and `nix build nixpkgs.darwin.apple_sdk.frameworks.CoreServices -I nixpkgs=.` finish successfully again.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @copumpkin @LnL7
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/73744)
+ pkgs/os-specific/darwin/apple-sdk/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/73744
-base-commit: 6a0486b206cc228d74f00328b009deb69db769c2
+diff --git a/pkgs/os-specific/darwin/apple-sdk/default.nix b/pkgs/os-specific/darwin/apple-sdk/default.nix
+index ba5002c8c48f..1e380061e78a 100644
+--- a/pkgs/os-specific/darwin/apple-sdk/default.nix
++++ b/pkgs/os-specific/darwin/apple-sdk/default.nix
+@@ -3,17 +3,17 @@
+ let
+   # sadly needs to be exported because security_tool needs it
+   sdk = stdenv.mkDerivation rec {
+-    version = "10.12";
++    version = "10.13";
+     pname = "MacOS_SDK";
+ 
+-    # This URL comes from https://swscan.apple.com/content/catalogs/others/index-10.12.merged-1.sucatalog, which we found by:
++    # This URL comes from https://swscan.apple.com/content/catalogs/others/index-10.13.merged-1.sucatalog, which we found by:
+     #  1. Google: site:swscan.apple.com and look for a name that seems appropriate for your version
+     #  2. In the resulting file, search for a file called DevSDK ending in .pkg
+     #  3. ???
+     #  4. Profit
+     src = fetchurl {
+-      url    = "http://swcdn.apple.com/content/downloads/28/09/091-29862/pafhn2u002b9slnrxzy9p86rpedycnjhb5/DevSDK_OSX1012.pkg";
+-      sha256 = "1sggc70rypqwcjwr7ciavw8sczwll16cwqxdxrbw7r2qvy3b0nhx";
++      url    = "http://swcdn.apple.com/content/downloads/50/15/041-91747-A_WICZE7RNVZ/rayjnqf847xflt3tan8o8agod67eq88cav/DevSDK_macOS1013_Public.pkg";
++      sha256 = "1dl1ypxh9l5xp9h2cyv332apawbxxgc2bbkk6223958f1kdak4d6";
+     };
+ 
+     buildInputs = [ xar cpio python pbzx ];
