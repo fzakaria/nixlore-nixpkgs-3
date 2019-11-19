@@ -1,39 +1,40 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] konsole: add missing kglobalaccel
-Date: Tue, 19 Nov 2019 13:36:21 +0000
-Message-ID: <73756.patch.7232ea43b6f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] yakuake: add missing kglobalaccel
+Date: Tue, 19 Nov 2019 13:36:22 +0000
+Message-ID: <73756.patch.88dc84c18348@nixpkgs.nixlore.dev>
 In-Reply-To: <73756@nixpkgs.nixlore.dev>
 References: <73756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73756/commits/7232ea43b6f1392f0237679862524e78a51b8b84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73756/commits/88dc84c18348ce992a7646a5e5e25c1b03cc5b51
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/konsole.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/applications/kde/yakuake.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/kde/konsole.nix b/pkgs/applications/kde/konsole.nix
-index 1be5b0b4a894..c20b003a8476 100644
---- a/pkgs/applications/kde/konsole.nix
-+++ b/pkgs/applications/kde/konsole.nix
-@@ -4,7 +4,7 @@
-   kbookmarks, kcompletion, kconfig, kconfigwidgets, kcoreaddons, kguiaddons,
-   ki18n, kiconthemes, kinit, kdelibs4support, kio, knotifications,
-   knotifyconfig, kparts, kpty, kservice, ktextwidgets, kwidgetsaddons,
--  kwindowsystem, kxmlgui, qtscript, knewstuff
-+  kwindowsystem, kxmlgui, qtscript, knewstuff, kglobalaccel
+diff --git a/pkgs/applications/kde/yakuake.nix b/pkgs/applications/kde/yakuake.nix
+index 6f9c8df30012..17f7c08124c1 100644
+--- a/pkgs/applications/kde/yakuake.nix
++++ b/pkgs/applications/kde/yakuake.nix
+@@ -1,7 +1,7 @@
+ {
+   mkDerivation, lib, kdoctools, extra-cmake-modules,
+   karchive, kcrash, kdbusaddons, ki18n, kiconthemes, knewstuff, knotifications,
+-  knotifyconfig, konsole, kparts, kwindowsystem, qtx11extras
++  knotifyconfig, konsole, kparts, kwindowsystem, qtx11extras, kglobalaccel
  }:
  
  mkDerivation {
-@@ -18,6 +18,7 @@ mkDerivation {
-     kbookmarks kcompletion kconfig kconfigwidgets kcoreaddons kdelibs4support
-     kguiaddons ki18n kiconthemes kinit kio knotifications knotifyconfig kparts kpty
-     kservice ktextwidgets kwidgetsaddons kwindowsystem kxmlgui qtscript knewstuff
-+    kglobalaccel
+@@ -9,7 +9,7 @@ mkDerivation {
+ 
+   buildInputs = [
+     karchive kcrash kdbusaddons ki18n kiconthemes knewstuff knotifications
+-    knotifyconfig kparts kwindowsystem qtx11extras
++    knotifyconfig kparts kwindowsystem qtx11extras kglobalaccel
    ];
  
-   propagatedUserEnvPkgs = [ (lib.getBin kinit) ];
+   propagatedBuildInputs = [
