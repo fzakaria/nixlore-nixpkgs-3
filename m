@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Discourse is down
-Date: Tue, 19 Nov 2019 18:51:21 +0000
-Message-ID: <73774.c555653395@nixpkgs.nixlore.dev>
-In-Reply-To: <73774@nixpkgs.nixlore.dev>
-References: <73774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] displaylink: Disable free space check
+Date: Tue, 19 Nov 2019 18:51:31 +0000
+Message-ID: <73690.merged.1574189491@nixpkgs.nixlore.dev>
+In-Reply-To: <73690@nixpkgs.nixlore.dev>
+References: <73690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73774#issuecomment-555653395
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73690
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll have to check when i get home, but it seems to be working fine agian
+Merged into master as f7f1724ee9dca565be84f6df64ed8b1b1a1c6be2.
