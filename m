@@ -1,19 +1,19 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "babariviere" <babariviere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: services.nginx.preStart has bad UX
-Date: Tue, 19 Nov 2019 06:48:55 +0000
-Message-ID: <73742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform: 0.12.15 -> 0.12.16
+Date: Tue, 19 Nov 2019 07:10:07 +0000
+Message-ID: <73734.r318820802@nixpkgs.nixlore.dev>
+In-Reply-To: <73734@nixpkgs.nixlore.dev>
+References: <73734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73742
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73734#pullrequestreview-318820802
+X-GitHub-Login: babariviere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The option `services.nginx.preStart` contains bootstrap code necessary for the first run on nginx to succeed, but it's defined with option default priority, so setting the option without manually prepending the option default or using priority 1500 breaks the first startup.
+Approved.
 
-It should probably be created with normal config priority instead.
+Good to me
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/73742
+Reviewed-by: babariviere <babariviere@users.noreply.github.com>
