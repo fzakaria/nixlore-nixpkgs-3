@@ -1,39 +1,37 @@
-From: "Dima" <dgoldin+github@protonmail.ch>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] samba: 4.10.8 -> 4.10.10 - security
-Date: Tue, 19 Nov 2019 13:24:44 +0000
-Message-ID: <73754.patch.0de2c3011e88@nixpkgs.nixlore.dev>
-In-Reply-To: <73754@nixpkgs.nixlore.dev>
-References: <73754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.hakyll-images: unmark as broken
+Date: Tue, 19 Nov 2019 13:30:42 +0000
+Message-ID: <73755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73754/commits/0de2c3011e880d0335ad298b1db935c5823d0d4d
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73755
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Addresses issue: https://github.com/NixOS/nixpkgs/issues/73682
-Samba fixes overview for reference:
-https://www.samba.org/samba/history/security.html
----
- pkgs/servers/samba/4.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
-index 044acbe17207..f92c5aaa2100 100644
---- a/pkgs/servers/samba/4.x.nix
-+++ b/pkgs/servers/samba/4.x.nix
-@@ -20,11 +20,11 @@ with lib;
- 
- stdenv.mkDerivation rec {
-   pname = "samba";
--  version = "4.10.8";
-+  version = "4.10.10";
- 
-   src = fetchurl {
-     url = "mirror://samba/pub/samba/stable/${pname}-${version}.tar.gz";
--    sha256 = "1x0hlhb674fndfkmimjicnzs543n3i8465a5ifcmjwvzavxha7y4";
-+    sha256 = "19b653rr2i9snvapik58phbqj38cxjdlyx6nl3m2y3k1a55p633h";
-   };
- 
-   outputs = [ "out" "dev" "man" ];
+Builds and works fine now
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @peti
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73755
+base-commit: ef694a795c44f53a72ac09062a6609993b1cad22
