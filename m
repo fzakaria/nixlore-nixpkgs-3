@@ -1,15 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alex: drop patch
-Date: Tue, 19 Nov 2019 00:34:44 +0000
-Message-ID: <73693.merged.1574123684@nixpkgs.nixlore.dev>
-In-Reply-To: <73693@nixpkgs.nixlore.dev>
-References: <73693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [r19.09] libextractor: add patch for CVE-2019-15531
+Date: Tue, 19 Nov 2019 00:34:59 +0000
+Message-ID: <73728.c555275935@nixpkgs.nixlore.dev>
+In-Reply-To: <73728@nixpkgs.nixlore.dev>
+References: <73728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73693
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73728#issuecomment-555275935
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f3b21f7b0454a504444094e22423f2dcc215a97.
+@GrahamcOfBorg build libextractor gnunet doodle
