@@ -1,36 +1,25 @@
-From: "Matthieu Coudron" <mattator@gmail.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cmd2: 0.19.0 -> 0.20.0
-Date: Tue, 19 Nov 2019 09:07:49 +0000
-Message-ID: <73745.patch.a4940e5fcb3b@nixpkgs.nixlore.dev>
-In-Reply-To: <73745@nixpkgs.nixlore.dev>
-References: <73745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [19.09] gitea: 1.9.6 -> 1.10.1
+Date: Tue, 19 Nov 2019 09:22:56 +0000
+Message-ID: <73741.c555410988@nixpkgs.nixlore.dev>
+In-Reply-To: <73741@nixpkgs.nixlore.dev>
+References: <73741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73745/commits/a4940e5fcb3bcea9e49b053a6642d036b6aea15f
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73741#issuecomment-555410988
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cmd2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@tomfitzhenry Yes... This is quite hard because since 1.10 is out 1.9 is now unmaintained.
 
-diff --git a/pkgs/development/python-modules/cmd2/default.nix b/pkgs/development/python-modules/cmd2/default.nix
-index 6db6c93a2628..9e3a9ac1b824 100644
---- a/pkgs/development/python-modules/cmd2/default.nix
-+++ b/pkgs/development/python-modules/cmd2/default.nix
-@@ -6,11 +6,11 @@
- }:
- buildPythonPackage rec {
-   pname = "cmd2";
--  version = "0.9.19";
-+  version = "0.9.20";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "c81284083d993af18b8fef57d89d854d49d051d4c2c8a8e12d0281e369ac3682";
-+    sha256 = "0id8247m05xi26xbzg7jj1gcmy91p77wpbbj74v5543z2aplk8qv";
-   };
- 
-   LC_ALL="en_US.UTF-8";
+And if any security related problems are found in 1.9.x, gitea won't release a 1.9.x-series release to address this. They just expect people to upgrade to latest instead.
+
+The reasoning gitea has for this is that it's a small community project that doesn't have the resources to maintain LTS releases.
+
+And most of nixpkgs is maintained by contributors that don't get paid either, so we don't really have the resources to do backports of patches to address certain issues.
+
+During the 19.03 cycle we did a backport of 1.7->1.8 or something like that. Something broke with locales because it was only copied on the first start. But that has been fixed in the service. But sure, other things can show up.
+
+I'm on the fence on this. But the maintainer requested a backport so I made a backport PR for @kolaente to review at least.
