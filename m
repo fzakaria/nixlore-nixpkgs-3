@@ -1,30 +1,17 @@
-From: "gnidorah" <gnidorah@users.noreply.github.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.hakyll-images: unmark as broken
-Date: Tue, 19 Nov 2019 13:30:43 +0000
-Message-ID: <73755.patch.2742a1d119ee@nixpkgs.nixlore.dev>
-In-Reply-To: <73755@nixpkgs.nixlore.dev>
-References: <73755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: 78.0.3904.97 -> 78.0.3904.108
+Date: Tue, 19 Nov 2019 13:32:00 +0000
+Message-ID: <73739.c555508666@nixpkgs.nixlore.dev>
+In-Reply-To: <73739@nixpkgs.nixlore.dev>
+References: <73739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73755/commits/2742a1d119eecf71aedd3bd59a197d352cce8d11
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73739#issuecomment-555508666
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
- 1 file changed, 1 deletion(-)
+LGTM.
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index f57768ecb773..6a141950f99c 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -5289,7 +5289,6 @@ broken-packages:
-   - hakyll-dir-list
-   - hakyll-favicon
-   - hakyll-filestore
--  - hakyll-images
-   - hakyll-ogmarkup
-   - hakyll-R
-   - hakyll-sass
+`chromium`, `google-chrome-stable`, `google-chrome-beta` and `google-chrome-unstable` all build and run fine on NixOS for me.
