@@ -1,41 +1,39 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "Dima" <dgoldin+github@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] samba: 4.10.8 -> 4.10.10 - security
-Date: Tue, 19 Nov 2019 13:24:43 +0000
-Message-ID: <73754@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] samba: 4.10.8 -> 4.10.10 - security
+Date: Tue, 19 Nov 2019 13:24:44 +0000
+Message-ID: <73754.patch.0de2c3011e88@nixpkgs.nixlore.dev>
+In-Reply-To: <73754@nixpkgs.nixlore.dev>
+References: <73754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73754/commits/0de2c3011e880d0335ad298b1db935c5823d0d4d
 X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Addresses issue: https://github.com/NixOS/nixpkgs/issues/73682
 Samba fixes overview for reference:
 https://www.samba.org/samba/history/security.html
-
-This should be also backported to 19.09.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @aneeshusa @dtzWill
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73754
-base-commit: e89b21504f3e61e535229afa0b121defb52d2a50
+ pkgs/servers/samba/4.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
+index 044acbe17207..f92c5aaa2100 100644
+--- a/pkgs/servers/samba/4.x.nix
++++ b/pkgs/servers/samba/4.x.nix
+@@ -20,11 +20,11 @@ with lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "samba";
+-  version = "4.10.8";
++  version = "4.10.10";
+ 
+   src = fetchurl {
+     url = "mirror://samba/pub/samba/stable/${pname}-${version}.tar.gz";
+-    sha256 = "1x0hlhb674fndfkmimjicnzs543n3i8465a5ifcmjwvzavxha7y4";
++    sha256 = "19b653rr2i9snvapik58phbqj38cxjdlyx6nl3m2y3k1a55p633h";
+   };
+ 
+   outputs = [ "out" "dev" "man" ];
