@@ -1,207 +1,242 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_11/13]_deja-dup:_38.3_=E2=86=92_40.4?=
-Date: Tue, 19 Nov 2019 23:14:35 +0000
-Message-ID: <73790.patch.6bddcf4645c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] yelp-tools: move to top-level
+Date: Tue, 19 Nov 2019 23:14:36 +0000
+Message-ID: <73790.patch.5b11829a6319@nixpkgs.nixlore.dev>
 In-Reply-To: <73790@nixpkgs.nixlore.dev>
 References: <73790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73790/commits/6bddcf4645c91cd57afc9dccdf37c654bf18e310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73790/commits/5b11829a631951db37076f92e1a3672d8f0995f4
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The main news is that GNOME Online Accounts are no longer used so if one wants to back up to Google Drive, they need to install Duplicity with PyDrive support. The credentials should be migrated automatically.
-
-https://gitlab.gnome.org/World/deja-dup/blob/40.4/NEWS.md#anchor-404
 ---
- pkgs/applications/backup/deja-dup/default.nix | 90 ++++++++++++++-----
- .../backup/deja-dup/hardcode-gsettings.patch  | 30 +------
- 2 files changed, 71 insertions(+), 49 deletions(-)
+ .../display-managers/lightdm/default.nix      |  3 +-
+ pkgs/applications/editors/gobby/default.nix   |  4 +--
+ .../applications/graphics/glabels/default.nix |  4 +--
+ .../misc/font-manager/default.nix             |  4 +--
+ pkgs/applications/misc/glom/default.nix       |  3 +-
+ .../gnome-3/core/yelp-tools/default.nix       | 28 -----------------
+ pkgs/desktops/gnome-3/default.nix             |  4 +--
+ pkgs/development/misc/yelp-tools/default.nix  | 30 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  3 +-
+ 9 files changed, 44 insertions(+), 39 deletions(-)
+ delete mode 100644 pkgs/desktops/gnome-3/core/yelp-tools/default.nix
+ create mode 100644 pkgs/development/misc/yelp-tools/default.nix
 
-diff --git a/pkgs/applications/backup/deja-dup/default.nix b/pkgs/applications/backup/deja-dup/default.nix
-index 7120a1934f6e..d19314ce9ce1 100644
---- a/pkgs/applications/backup/deja-dup/default.nix
-+++ b/pkgs/applications/backup/deja-dup/default.nix
-@@ -1,20 +1,46 @@
--{ stdenv, fetchFromGitLab, substituteAll, meson, ninja, pkgconfig, vala_0_40, gettext
--, gnome3, libnotify, itstool, glib, gtk3, libxml2, gnome-online-accounts
--, coreutils, libpeas, libsecret, pcre, libxkbcommon, wrapGAppsHook
--, libpthreadstubs, libXdmcp, epoxy, at-spi2-core, dbus, libgpgerror
--, appstream-glib, desktop-file-utils, duplicity
-+{ stdenv
-+, fetchFromGitLab
-+, substituteAll
-+, meson
-+, ninja
-+, pkgconfig
-+, vala
-+, gettext
-+, gnome3
-+, libnotify
-+, itstool
-+, glib
-+, gtk3
-+, libxml2
-+, gnome-online-accounts
-+, coreutils
-+, libsoup
-+, libsecret
-+, pcre
-+, libxkbcommon
-+, wrapGAppsHook
-+, libpthreadstubs
-+, libXdmcp
-+, epoxy
-+, at-spi2-core
-+, dbus
-+, libgpgerror
-+, json-glib
-+, appstream-glib
-+, desktop-file-utils
-+, duplicity
+diff --git a/pkgs/applications/display-managers/lightdm/default.nix b/pkgs/applications/display-managers/lightdm/default.nix
+index 4d221e970997..952aa2856370 100644
+--- a/pkgs/applications/display-managers/lightdm/default.nix
++++ b/pkgs/applications/display-managers/lightdm/default.nix
+@@ -27,6 +27,7 @@
+ , qt4
+ , withQt5 ? false
+ , qtbase
++, yelp-tools
+ }:
+ 
+ with stdenv.lib;
+@@ -47,7 +48,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+     autoconf
+     automake
+-    gnome3.yelp-tools
++    yelp-tools
+     gnome3.yelp-xsl
+     gobject-introspection
+     gtk-doc
+diff --git a/pkgs/applications/editors/gobby/default.nix b/pkgs/applications/editors/gobby/default.nix
+index 3abe2834db46..f194227932d0 100644
+--- a/pkgs/applications/editors/gobby/default.nix
++++ b/pkgs/applications/editors/gobby/default.nix
+@@ -1,5 +1,5 @@
+ { avahiSupport ? false # build support for Avahi in libinfinity
+-, stdenv, fetchFromGitHub, autoconf, automake, pkgconfig, wrapGAppsHook
++, stdenv, fetchFromGitHub, autoconf, automake, pkgconfig, wrapGAppsHook, yelp-tools
+ , gtkmm3, gsasl, gtksourceview3, libxmlxx, libinfinity, intltool, itstool, gnome3 }:
+ 
+ let
+@@ -13,7 +13,7 @@ in stdenv.mkDerivation {
+     sha256 = "0q7lq64yn16lxvj4jphs8y9194h0xppj8k7y9x8b276krraak2az";
+   };
+ 
+-  nativeBuildInputs = [ autoconf automake pkgconfig intltool itstool gnome3.yelp-tools wrapGAppsHook ];
++  nativeBuildInputs = [ autoconf automake pkgconfig intltool itstool yelp-tools wrapGAppsHook ];
+   buildInputs = [ gtkmm3 gsasl gtksourceview3 libxmlxx libinf ];
+ 
+   preConfigure = "./autogen.sh";
+diff --git a/pkgs/applications/graphics/glabels/default.nix b/pkgs/applications/graphics/glabels/default.nix
+index 3bfd51d0370d..fef296f45be2 100644
+--- a/pkgs/applications/graphics/glabels/default.nix
++++ b/pkgs/applications/graphics/glabels/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchurl, barcode, gnome3, autoreconfHook
+ , gtk3, gtk-doc, libxml2, librsvg , libtool, libe-book, gsettings-desktop-schemas
+-, intltool, itstool, makeWrapper, pkgconfig
++, intltool, itstool, makeWrapper, pkgconfig, yelp-tools
  }:
  
  stdenv.mkDerivation rec {
-   pname = "deja-dup";
--  version = "38.3";
-+  version = "40.4";
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
  
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "World";
-     repo = pname;
-     rev = version;
--    sha256 = "1bnvmdlm67k1b6115x75j3nl92x5yl4psq5pna2w6cg9npxdd3fa";
-+    sha256 = "0x9z8z1mh1sxi28ilml3pvbc0g6ghcbyiy002rziwwlarxnbwkky";
+   nativeBuildInputs = [ autoreconfHook pkgconfig makeWrapper intltool ];
+   buildInputs = [
+-    barcode gtk3 gtk-doc gnome3.yelp-tools
++    barcode gtk3 gtk-doc yelp-tools
+     gnome3.gnome-common gsettings-desktop-schemas
+     itstool libxml2 librsvg libe-book libtool
+   ];
+diff --git a/pkgs/applications/misc/font-manager/default.nix b/pkgs/applications/misc/font-manager/default.nix
+index dad954900124..edb47e11dd7f 100644
+--- a/pkgs/applications/misc/font-manager/default.nix
++++ b/pkgs/applications/misc/font-manager/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitHub, meson, ninja, gettext, python3, fetchpatch,
+-  pkgconfig, libxml2, json-glib , sqlite, itstool, librsvg,
++  pkgconfig, libxml2, json-glib , sqlite, itstool, librsvg, yelp-tools,
+   vala, gtk3, gnome3, desktop-file-utils, wrapGAppsHook, gobject-introspection
+ }:
+ 
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+     itstool
+     desktop-file-utils
+     vala
+-    gnome3.yelp-tools
++    yelp-tools
+     wrapGAppsHook
+     # For https://github.com/FontManager/master/blob/master/lib/unicode/meson.build
+     gobject-introspection
+diff --git a/pkgs/applications/misc/glom/default.nix b/pkgs/applications/misc/glom/default.nix
+index 9e71837c0f5d..b8f13d01424c 100644
+--- a/pkgs/applications/misc/glom/default.nix
++++ b/pkgs/applications/misc/glom/default.nix
+@@ -30,6 +30,7 @@
+ , postgresql
+ , gnome3
+ , gobject-introspection
++, yelp-tools
+ , wrapGAppsHook
+ }:
+ 
+@@ -67,7 +68,7 @@ in stdenv.mkDerivation rec {
+     libtool
+     mm-common
+     intltool
+-    gnome3.yelp-tools
++    yelp-tools
+     itstool
+     doxygen
+     graphviz
+diff --git a/pkgs/desktops/gnome-3/core/yelp-tools/default.nix b/pkgs/desktops/gnome-3/core/yelp-tools/default.nix
+deleted file mode 100644
+index 43863bf7f856..000000000000
+--- a/pkgs/desktops/gnome-3/core/yelp-tools/default.nix
++++ /dev/null
+@@ -1,28 +0,0 @@
+-{ stdenv, fetchurl, libxml2, libxslt, itstool, gnome3, pkgconfig }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "yelp-tools";
+-  version = "3.32.2";
+-
+-  src = fetchurl {
+-    url = "mirror://gnome/sources/yelp-tools/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1yg8f5g5wadhmy4yfd9yjhvd8vll4gq4l86ibp0b42qbxnsmcf0q";
+-  };
+-
+-  passthru = {
+-    updateScript = gnome3.updateScript { packageName = "yelp-tools"; attrPath = "gnome3.yelp-tools"; };
+-  };
+-
+-  nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ libxml2 libxslt itstool gnome3.yelp-xsl ];
+-
+-  doCheck = true;
+-
+-  meta = with stdenv.lib; {
+-    homepage = https://wiki.gnome.org/Apps/Yelp/Tools;
+-    description = "Small programs that help you create, edit, manage, and publish your Mallard or DocBook documentation";
+-    maintainers = with maintainers; [ domenkozar ];
+-    license = licenses.gpl2;
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/desktops/gnome-3/default.nix b/pkgs/desktops/gnome-3/default.nix
+index 3b55cf86bd9e..1e138b1ba6cc 100644
+--- a/pkgs/desktops/gnome-3/default.nix
++++ b/pkgs/desktops/gnome-3/default.nix
+@@ -160,8 +160,6 @@ lib.makeScope pkgs.newScope (self: with self; {
+ 
+   yelp-xsl = callPackage ./core/yelp-xsl { };
+ 
+-  yelp-tools = callPackage ./core/yelp-tools { };
+-
+   zenity = callPackage ./core/zenity { };
+ 
+ 
+@@ -360,4 +358,6 @@ lib.makeScope pkgs.newScope (self: with self; {
+   inherit (pkgs) gegl_0_4; # added 2019-10-31
+ 
+   inherit (pkgs) gjs; # added 2019-01-05
++
++  inherit (pkgs) yelp-tools; # added 2019-11-20
+ })
+diff --git a/pkgs/development/misc/yelp-tools/default.nix b/pkgs/development/misc/yelp-tools/default.nix
+new file mode 100644
+index 000000000000..75754bec7a11
+--- /dev/null
++++ b/pkgs/development/misc/yelp-tools/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv, fetchurl, libxml2, libxslt, itstool, gnome3, pkgconfig }:
++
++stdenv.mkDerivation rec {
++  pname = "yelp-tools";
++  version = "3.32.2";
++
++  src = fetchurl {
++    url = "mirror://gnome/sources/yelp-tools/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++    sha256 = "1yg8f5g5wadhmy4yfd9yjhvd8vll4gq4l86ibp0b42qbxnsmcf0q";
++  };
++
++  passthru = {
++    updateScript = gnome3.updateScript {
++      packageName = pname;
++    };
++  };
++
++  nativeBuildInputs = [ pkgconfig ];
++  buildInputs = [ libxml2 libxslt itstool gnome3.yelp-xsl ];
++
++  doCheck = true;
++
++  meta = with stdenv.lib; {
++    homepage = https://wiki.gnome.org/Apps/Yelp/Tools;
++    description = "Small programs that help you create, edit, manage, and publish your Mallard or DocBook documentation";
++    maintainers = with maintainers; [ domenkozar ];
++    license = licenses.gpl2;
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5937fc95a78d..7af5290cd6dc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20439,7 +20439,6 @@ in
+ 
+   orca = python3Packages.callPackage ../applications/misc/orca {
+     inherit (pkgs) pkgconfig;
+-    inherit (gnome3) yelp-tools;
    };
  
-   patches = [
-@@ -22,37 +48,55 @@ stdenv.mkDerivation rec {
-       src = ./fix-paths.patch;
-       inherit coreutils;
-     })
+   osm2xmap = callPackage ../applications/misc/osm2xmap {
+@@ -22259,6 +22258,8 @@ in
+ 
+   inherit (gnome3) yelp;
+ 
++  yelp-tools = callPackage ../development/misc/yelp-tools { };
 +
-+    # Hardcode GSettings path for Nautilus extension to avoid crashes from missing schemas
-     ./hardcode-gsettings.patch
-   ];
+   yokadi = python3Packages.callPackage ../applications/misc/yokadi {};
  
-   postPatch = ''
--    substituteInPlace deja-dup/nautilus/NautilusExtension.c --subst-var-by DEJA_DUP_GSETTINGS_PATH ${glib.makeSchemaPath "$out" "${pname}-${version}"}
-+    # substitute variable from hardcode-gsettings.patch
-+    substituteInPlace deja-dup/nautilus/NautilusExtension.c --subst-var-by DEJA_DUP_GSETTINGS_PATH "${glib.makeSchemaPath (placeholder "out") "${pname}-${version}"}"
-   '';
- 
-   nativeBuildInputs = [
--    meson ninja pkgconfig vala_0_40 gettext itstool
--    appstream-glib desktop-file-utils libxml2 wrapGAppsHook
-+    meson
-+    ninja
-+    pkgconfig
-+    vala
-+    gettext
-+    itstool
-+    appstream-glib
-+    desktop-file-utils
-+    libxml2
-+    wrapGAppsHook
-   ];
- 
-   buildInputs = [
--   libnotify libpeas glib gtk3 libsecret
--   pcre libxkbcommon libpthreadstubs libXdmcp epoxy gnome3.nautilus
--   at-spi2-core dbus gnome-online-accounts libgpgerror
-+    libnotify
-+    libsoup
-+    glib
-+    gtk3
-+    libsecret
-+    pcre
-+    libxkbcommon
-+    libpthreadstubs
-+    libXdmcp
-+    epoxy
-+    gnome3.nautilus
-+    at-spi2-core
-+    dbus
-+    gnome-online-accounts # GOA not used any more, only for transferring legacy keys
-+    libgpgerror
-+    json-glib
-   ];
- 
-+  # TODO: hard code the path
-+  # https://gitlab.gnome.org/World/deja-dup/merge_requests/32
-   propagatedUserEnvPkgs = [ duplicity ];
- 
-+  # install nautilus plug-in to correct path
-   PKG_CONFIG_LIBNAUTILUS_EXTENSION_EXTENSIONDIR = "${placeholder "out"}/lib/nautilus/extensions-3.0";
- 
--  postInstall = ''
--    glib-compile-schemas $out/share/glib-2.0/schemas
--  '';
--
--  postFixup = ''
--    # Unwrap accidentally wrapped library
--    mv $out/libexec/deja-dup/tools/.libduplicity.so-wrapped $out/libexec/deja-dup/tools/libduplicity.so
--  '';
--
-   meta = with stdenv.lib; {
-     description = "A simple backup tool";
-     longDescription = ''
-@@ -60,7 +104,7 @@ stdenv.mkDerivation rec {
-       of backing up the Right Way (encrypted, off-site, and regular) \
-       and uses duplicity as the backend.
-     '';
--    homepage = https://wiki.gnome.org/Apps/DejaDup;
-+    homepage = "https://wiki.gnome.org/Apps/DejaDup";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ jtojnar joncojonathan ];
-     platforms = platforms.linux;
-diff --git a/pkgs/applications/backup/deja-dup/hardcode-gsettings.patch b/pkgs/applications/backup/deja-dup/hardcode-gsettings.patch
-index 50bf2ba4fbd5..f74dbf73543e 100644
---- a/pkgs/applications/backup/deja-dup/hardcode-gsettings.patch
-+++ b/pkgs/applications/backup/deja-dup/hardcode-gsettings.patch
-@@ -1,38 +1,16 @@
- --- a/deja-dup/nautilus/NautilusExtension.c
- +++ b/deja-dup/nautilus/NautilusExtension.c
--@@ -24,6 +24,8 @@
-- #include <glib/gi18n-lib.h>
-- 
-- GList *dirs = NULL;
--+GSettingsSchemaSource *schema_source = NULL;
--+GSettingsSchema *schema = NULL;
-- GSettings *settings = NULL;
-- 
-- // This will treat a < b iff a is 'lower' in the file tree than b
--@@ -313,7 +315,13 @@
-+@@ -313,7 +313,12 @@
-    bindtextdomain(GETTEXT_PACKAGE, LOCALE_DIR);
-    bind_textdomain_codeset(GETTEXT_PACKAGE, "UTF-8");
-  
---  settings = g_settings_new("org.gnome.DejaDup");
--+  schema_source = g_settings_schema_source_new_from_directory ("@DEJA_DUP_GSETTINGS_PATH@",
-+-  settings = g_settings_new(APPLICATION_ID);
-++  g_autoptr (GSettingsSchemaSource) schema_source = g_settings_schema_source_new_from_directory ("@DEJA_DUP_GSETTINGS_PATH@",
- +    g_settings_schema_source_get_default (), TRUE, NULL);
- +
--+  schema = g_settings_schema_source_lookup (schema_source,
--+                                            "org.gnome.DejaDup", FALSE);
-++  g_autoptr (GSettingsSchema) schema = g_settings_schema_source_lookup (schema_source, APPLICATION_ID, FALSE);
- +
- +  settings = g_settings_new_full (schema, NULL, NULL);
-    g_signal_connect(settings, "changed::include-list",
-                     update_include_excludes, NULL);
-    g_signal_connect(settings, "changed::exclude-list",
--@@ -329,7 +337,11 @@
-- 
-- void nautilus_module_shutdown(void)
-- {
--+  g_settings_schema_source_unref(schema_source);
--+  g_settings_schema_unref(schema);
--   g_object_unref(settings);
--+  schema_source = NULL;
--+  schema = NULL;
--   settings = NULL;
-- 
--   update_include_excludes(); /* will clear it now that settings is NULL */
+   yoshimi = callPackage ../applications/audio/yoshimi { };
