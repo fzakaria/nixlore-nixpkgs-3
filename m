@@ -1,40 +1,30 @@
-From: "SRGOM" <SRGOM@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `documentation.nixos.includeAllModules = true` breaks local module building
-Date: Tue, 19 Nov 2019 07:21:15 +0000
-Message-ID: <73743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freeoffice: 971 -> 973
+Date: Tue, 19 Nov 2019 07:25:41 +0000
+Message-ID: <73704.c555370836@nixpkgs.nixlore.dev>
+In-Reply-To: <73704@nixpkgs.nixlore.dev>
+References: <73704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73743
-X-GitHub-Login: SRGOM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73704#issuecomment-555370836
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-
-Using a local module with the said option causes failed `nixos-rebuild`
+It seems like the 96x96 application icons are not in the upstream tarball
 
 ```
-.
-.
-.
-documentation.nixos.includeAllModules = true;
-.
-.
-.
-	imports =
-	[
-		   /home/UJAH/STUFF/nixpkgs/nixos/modules/programs/onedrive.nix
-.
-.
-.
-
+$ find icons -name '*96*'
+icons/pmd_96.png
+icons/prd_oth_96.png
+icons/prd_96.png
+icons/pmd_mso_96.png
+icons/pmd_oth_96.png
+icons/tmd_96.png
+icons/tmd_oth_96.png
+icons/prd_mso_96.png
+icons/tmd_mso_96.png
 ```
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Above two lines! 
-2. build!
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/73743
+These are only the icons for the various MIME types.
