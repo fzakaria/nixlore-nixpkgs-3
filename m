@@ -1,35 +1,38 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glowing-bear: 0.7.1 -> 0.7.2
-Date: Tue, 19 Nov 2019 16:50:28 +0000
-Message-ID: <73770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glowing-bear: 0.7.1 -> 0.7.2
+Date: Tue, 19 Nov 2019 16:50:29 +0000
+Message-ID: <73770.patch.cdb50d353b2d@nixpkgs.nixlore.dev>
+In-Reply-To: <73770@nixpkgs.nixlore.dev>
+References: <73770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73770/commits/cdb50d353b2d2dd2916057cf5dd018e63c36b326
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73770
-base-commit: f06ca051e2e845b7a415117f628d38fa84f4736d
+ pkgs/applications/networking/irc/glowing-bear/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/irc/glowing-bear/default.nix b/pkgs/applications/networking/irc/glowing-bear/default.nix
+index 8bdb23d50dd3..2d12386bafac 100644
+--- a/pkgs/applications/networking/irc/glowing-bear/default.nix
++++ b/pkgs/applications/networking/irc/glowing-bear/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "glowing-bear";
+-  version = "0.7.1";
++  version = "0.7.2";
+ 
+   src = fetchFromGitHub {
+     rev = version;
+     owner = "glowing-bear";
+     repo = "glowing-bear";
+-    sha256 = "0gwrf67l3i3nl7zy1miljz6f3vv6zzc3g9as06by548f21cizzjb";
++    sha256 = "14a3fqsmi28g7j3lzk4l4m47p2iml1aaf3514wazn2clw48lnqhw";
+   };
+ 
+   installPhase = ''
