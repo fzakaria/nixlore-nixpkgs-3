@@ -1,33 +1,37 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "Christian Kauhaus" <kc@flyingcircus.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vulnix: 1.9.1 -> 1.9.2
-Date: Tue, 19 Nov 2019 14:02:27 +0000
-Message-ID: <73759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vulnix: 1.9.1 -> 1.9.2
+Date: Tue, 19 Nov 2019 14:02:28 +0000
+Message-ID: <73759.patch.e8943c00d863@nixpkgs.nixlore.dev>
+In-Reply-To: <73759@nixpkgs.nixlore.dev>
+References: <73759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73759/commits/e8943c00d8636298339f81002ceff5641d6e6b95
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Bugfix release
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] other Linux distributions (Ubuntu)
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after) -> minimal
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73759
-base-commit: e89b21504f3e61e535229afa0b121defb52d2a50
+ pkgs/tools/security/vulnix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/vulnix/default.nix b/pkgs/tools/security/vulnix/default.nix
+index 715c2787ef8f..809787508f6f 100644
+--- a/pkgs/tools/security/vulnix/default.nix
++++ b/pkgs/tools/security/vulnix/default.nix
+@@ -2,11 +2,11 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "vulnix";
+-  version = "1.9.1";
++  version = "1.9.2";
+ 
+   src = python3Packages.fetchPypi {
+     inherit pname version;
+-    sha256 = "0pcg90j3g3lxrkbxlnjakrgcx5iwnhka03510zmcf0zcpwkrqakb";
++    sha256 = "06mi4a80g6nzvqxj51c7lc0q0dpdr603ly2r77ksf5m3k4glb6dm";
+   };
+ 
+   outputs = [ "out" "doc" "man" ];
