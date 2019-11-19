@@ -1,15 +1,19 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins: backoff on timeout in update.py
-Date: Tue, 19 Nov 2019 20:11:35 +0000
-Message-ID: <73499.c555690838@nixpkgs.nixlore.dev>
-In-Reply-To: <73499@nixpkgs.nixlore.dev>
-References: <73499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediathekview: 13.2.1 -> 13.5.0
+Date: Tue, 19 Nov 2019 20:19:49 +0000
+Message-ID: <73255.r319325459@nixpkgs.nixlore.dev>
+In-Reply-To: <73255@nixpkgs.nixlore.dev>
+References: <73255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73499#issuecomment-555690838
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73255#pullrequestreview-319325459
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased.
+Approved.
+
+tested with nix-review, had to set my wmname to LG3D (with `wmname LG3D`) then it started and I had to provide paths to vlc and ffmpeg. afterwards I could successfully watch something
+
+Reviewed-by: lassulus <lassulus@users.noreply.github.com>
