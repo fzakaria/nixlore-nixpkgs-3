@@ -1,27 +1,21 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geoipupdate: Init at 4.1.5
-Date: Tue, 19 Nov 2019 14:35:02 +0000
-Message-ID: <73578.rc347958257@nixpkgs.nixlore.dev>
-In-Reply-To: <73578.rc347153443@nixpkgs.nixlore.dev>
-References: <73578@nixpkgs.nixlore.dev> <73578.rc347153443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gdb: configure with stdenv.cc.cc.lib safe path
+Date: Tue, 19 Nov 2019 14:37:36 +0000
+Message-ID: <73574.c555536255@nixpkgs.nixlore.dev>
+In-Reply-To: <73574@nixpkgs.nixlore.dev>
+References: <73574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73578#discussion_r347958257
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73574#issuecomment-555536255
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/geoipupdate/default.nix b/pkgs/applications/misc/geoipupdate/default.nix
-> @@ -0,0 +1,21 @@
-> [...]
-> +    sha256 = "1k0bmsqgw35sdmaafinlr4qd5910fi598i8irxrz11394d3c8giv";
-> +  };
-> +
-> +  modSha256 = "0jlg2p5qzfrw64ay5fphigf36yf67rjyw05vj5xhkqa630ph5ydr";
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Automatic GeoIP database updater";
-> +    license = with licenses; [ asl20 ];
+> This seems good, but in general what are these safe plugins and where do they come from? I ask because long term I want to always use separate derivations for libgcc, libstdc++, etc, just as we do for compiler-rt and libc++, etc (#26004).
 
-I thought about that but I wasn't sure if this is really the homepage :/
+They are provided by the packages itself. i.e.:
+```
+$ file $(nix-build --no-out-link '<nixpkgs>' -A stdenv.cc.cc.lib)/lib/libstdc++.so.*-gdb.py
+```
+Gdb looks for them next to the library and load them if their path is white-listed.
