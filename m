@@ -1,26 +1,29 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skypeforlinux: Adding archive.org mirror
-Date: Tue, 19 Nov 2019 16:53:38 +0000
-Message-ID: <73771.rc348045878@nixpkgs.nixlore.dev>
-In-Reply-To: <73771.patch.ad8c1703ec5a@nixpkgs.nixlore.dev>
-References: <73771@nixpkgs.nixlore.dev> <73771.patch.ad8c1703ec5a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs-12_x: 12.13.0 -> 12.13.1
+Date: Tue, 19 Nov 2019 17:00:22 +0000
+Message-ID: <73750.r319200142@nixpkgs.nixlore.dev>
+In-Reply-To: <73750@nixpkgs.nixlore.dev>
+References: <73750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73771#discussion_r348045878
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73750#pullrequestreview-319200142
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix b/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix
-> @@ -59,7 +59,10 @@ let
->    src =
->      if stdenv.hostPlatform.system == "x86_64-linux" then
->        fetchurl {
-> -        url = "https://repo.skype.com/deb/pool/main/s/skypeforlinux/skypeforlinux_${version}_amd64.deb";
-> +        urls = [
-> +          "https://repo.skype.com/deb/pool/main/s/skypeforlinux/skypeforlinux_${version}_amd64.deb"
-> +          "https://web.archive.org/web/https://repo.skype.com/deb/pool/main/s/skypeforlinux/skypeforlinux_${version}_amd64.deb"
-> +        ];
+Approved.
 
-I have no trouble with this PR. I wonder how Archive.org feels about following the license of Skype, which I assume says you can't redistribute it :)
+`nix-review` passes on NixOS
+diff LGTM
+commit LGTM
+executable seems to work
+
+```
+[4 built, 1 copied (0.1 MiB), 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/73750
+2 package were build:
+nodejs-12_x nodejs-slim-12_x
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
