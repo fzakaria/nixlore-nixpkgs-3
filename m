@@ -1,40 +1,33 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Add checkPhase
-Date: Tue, 19 Nov 2019 18:23:09 +0000
-Message-ID: <73777.patch.d9935b1f717a@nixpkgs.nixlore.dev>
-In-Reply-To: <73777@nixpkgs.nixlore.dev>
-References: <73777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] thonny: 3.2.0b7 -> 3.2.3
+Date: Tue, 19 Nov 2019 18:30:41 +0000
+Message-ID: <73778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73777/commits/d9935b1f717a440d810265396675c0474153d062
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73778
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Jon <jonringer@users.noreply.github.com>
----
- pkgs/tools/misc/brotab/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/brotab/default.nix b/pkgs/tools/misc/brotab/default.nix
-index b109c0ad50cb..2b6274c631da 100644
---- a/pkgs/tools/misc/brotab/default.nix
-+++ b/pkgs/tools/misc/brotab/default.nix
-@@ -19,6 +19,11 @@ python.pkgs.buildPythonApplication rec {
-     psutil
-   ];
- 
-+  # test_integration.py requires Chrome browser session
-+  checkPhase = ''
-+    ${python.interpreter} -m unittest brotab/tests/test_{brotab,utils}.py
-+  '';
-+  
-   meta = with lib; {
-     homepage = "https://github.com/balta2ar/brotab";
-     description = "Control your browser's tabs from the command line";
-@@ -26,4 +31,3 @@ python.pkgs.buildPythonApplication rec {
-     maintainers = with maintainers; [ doronbehar ];
-   };
- }
--
+Update to version [3.2.3](https://github.com/thonny/thonny/releases)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73778
+base-commit: 1003613c0825910ddab057820c8c7b571490939b
