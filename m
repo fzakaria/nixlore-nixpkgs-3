@@ -1,24 +1,15 @@
-From: "mortim" <mortim@users.noreply.github.com>
+From: "lavoiesl" <lavoiesl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request:hastecli
-Date: Tue, 19 Nov 2019 20:53:45 +0000
-Message-ID: <73782@nixpkgs.nixlore.dev>
+Subject: Re: Unable to build libgda on darwin due to itstool error
+Date: Tue, 19 Nov 2019 21:08:44 +0000
+Message-ID: <73762.c555715470@nixpkgs.nixlore.dev>
+In-Reply-To: <73762@nixpkgs.nixlore.dev>
+References: <73762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73782
-X-GitHub-Login: mortim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73762#issuecomment-555715470
+X-GitHub-Login: lavoiesl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Project description
-hastecli is CLI for https://hasteb.in client written in Haskell.
-
-I built with stack and ghc compilator.
-
-Metadata
-    repos:https://github.com/mortim59/hastecli
-    license: bsd-3-clause
-    platforms: unix
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/73782
+I would assume that _help_ documentation is available online anyway, so it's a reasonable workaround.
