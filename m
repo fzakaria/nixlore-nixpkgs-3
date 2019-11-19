@@ -1,15 +1,39 @@
-From: "rowhit" <rowhit@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Installation Failed]: Running the install script for nix fails on centos 7
-Date: Tue, 19 Nov 2019 21:54:49 +0000
-Message-ID: <73783.closed.1574200489@nixpkgs.nixlore.dev>
-In-Reply-To: <73783@nixpkgs.nixlore.dev>
-References: <73783@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] inkcut: init at 2.1.0
+Date: Tue, 19 Nov 2019 21:55:14 +0000
+Message-ID: <73784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73783
-X-GitHub-Login: rowhit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73784
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+###### Motivation for this change
+
+Wanting to use inkcut
+
+Draft PR for early feedback if anyone is interested, not tested in depth yet
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73784
+base-commit: c99ea99700e2464855cc74e69037c16493ae5049
