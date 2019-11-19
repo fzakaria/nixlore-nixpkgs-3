@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] php74: init at 7.4.0
-Date: Tue, 19 Nov 2019 09:11:36 +0000
-Message-ID: <73151.rc347804487@nixpkgs.nixlore.dev>
+Date: Tue, 19 Nov 2019 09:35:03 +0000
+Message-ID: <73151.rc347816018@nixpkgs.nixlore.dev>
 In-Reply-To: <73151.rc347748862@nixpkgs.nixlore.dev>
 References: <73151@nixpkgs.nixlore.dev> <73151.rc347748862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73151#discussion_r347804487
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73151#discussion_r347816018
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,6 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +          "https://www.php.net/distributions/php-${version}.tar.bz2"
 > +          "https://downloads.php.net/~derick/php-${version}.tar.bz2"
 
-> You could try to fetchurl `https://github.com/php/php-src/archive/php-${version}.tar.gz` instead. It may yield a different result and you probably need to change the hash to get this different result.
-
-That URL is what `fetchFromGitHub` uses internally.
+In `ttps://github.com/php/php-src/archive/php-${version}.tar.gz` missing file `pear/install-pear-nozlib.phar`
