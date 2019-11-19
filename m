@@ -1,151 +1,74 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_07/13]_orca:_3.34.0_=E2=86=92_3.34.1?=
-Date: Tue, 19 Nov 2019 23:14:31 +0000
-Message-ID: <73790.patch.cce5926ae9d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] python2.pkgs.google-auth-httplib2: disable tests
+Date: Tue, 19 Nov 2019 23:14:32 +0000
+Message-ID: <73790.patch.52e9198719d5@nixpkgs.nixlore.dev>
 In-Reply-To: <73790@nixpkgs.nixlore.dev>
 References: <73790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73790/commits/cce5926ae9d912d72ff08dc252f2939c159cdcda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73790/commits/52e9198719d50445ec0b33b4b88853636dfdd9f7
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://ftp.gnome.org/pub/GNOME/sources/orca/3.34/orca-3.34.1.news
+	============================= test session starts ==============================
+	platform linux2 -- Python 2.7.17, pytest-4.6.6, py-1.8.0, pluggy-0.13.0
+	rootdir: /build/google-auth-httplib2-0.0.3
+	plugins: localserver-0.5.0
+	collected 0 items / 1 errors
 
-Also format with nixpkgs-fmt.
+	==================================== ERRORS ====================================
+	_____________ ERROR collecting tests/test_google_auth_httplib2.py ______________
+	ImportError while importing test module '/build/google-auth-httplib2-0.0.3/tests/test_google_auth_httplib2.py'.
+	Hint: make sure your test modules/packages have valid Python names.
+	Traceback:
+	tests/test_google_auth_httplib2.py:20: in <module>
+	    import google_auth_httplib2
+	google_auth_httplib2.py:21: in <module>
+	    from google.auth import exceptions
+	E   ImportError: No module named google.auth
 ---
- .../audio/gnome-podcasts/default.nix          |  2 +-
- pkgs/applications/misc/orca/default.nix       | 77 +++++++++++++++----
- 2 files changed, 63 insertions(+), 16 deletions(-)
+ .../python-modules/google-auth-httplib2/default.nix         | 6 +++++-
+ pkgs/top-level/python-packages.nix                          | 2 +-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/gnome-podcasts/default.nix b/pkgs/applications/audio/gnome-podcasts/default.nix
-index 080debd74541..7a44ebe67694 100644
---- a/pkgs/applications/audio/gnome-podcasts/default.nix
-+++ b/pkgs/applications/audio/gnome-podcasts/default.nix
-@@ -68,7 +68,7 @@ rustPlatform.buildRustPackage rec {
- 
-   postPatch = ''
-     chmod +x scripts/compile-gschema.py # patchShebangs requires executable file
--    patchShebangs scripts/compile-gschema.py scripts/cargo.sh
-+    patchShebangs scripts/compile-gschema.py scripts/cargo.sh scripts/test.sh
+diff --git a/pkgs/development/python-modules/google-auth-httplib2/default.nix b/pkgs/development/python-modules/google-auth-httplib2/default.nix
+index c76f5c572e40..99c9945ea66c 100644
+--- a/pkgs/development/python-modules/google-auth-httplib2/default.nix
++++ b/pkgs/development/python-modules/google-auth-httplib2/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, isPy3k
+ , buildPythonPackage
+ , fetchPypi
+ , flask
+@@ -32,10 +33,13 @@ buildPythonPackage rec {
+     py.test
    '';
  
-   meta = with stdenv.lib; {
-diff --git a/pkgs/applications/misc/orca/default.nix b/pkgs/applications/misc/orca/default.nix
-index 37b93eecf391..1dc6a9cfee56 100644
---- a/pkgs/applications/misc/orca/default.nix
-+++ b/pkgs/applications/misc/orca/default.nix
-@@ -1,21 +1,47 @@
--{ stdenv, pkgconfig, fetchurl, buildPythonApplication
--, autoreconfHook, wrapGAppsHook, gobject-introspection
--, gettext, yelp-tools, itstool, libxmlxx3
--, python, pygobject3, gtk3, gnome3, substituteAll
--, at-spi2-atk, at-spi2-core, pyatspi, dbus, dbus-python, pyxdg
--, xkbcomp, procps, lsof, coreutils, gsettings-desktop-schemas
--, speechd, brltty, liblouis, setproctitle, gst_all_1, gst-python
-+{ stdenv
-+, pkgconfig
-+, fetchurl
-+, buildPythonApplication
-+, autoreconfHook
-+, wrapGAppsHook
-+, gobject-introspection
-+, gettext
-+, yelp-tools
-+, itstool
-+, libxmlxx3
-+, python
-+, pygobject3
-+, gtk3
-+, gnome3
-+, substituteAll
-+, at-spi2-atk
-+, at-spi2-core
-+, pyatspi
-+, dbus
-+, dbus-python
-+, pyxdg
-+, xkbcomp
-+, procps
-+, lsof
-+, coreutils
-+, gsettings-desktop-schemas
-+, speechd
-+, brltty
-+, liblouis
-+, setproctitle
-+, gst_all_1
-+, gst-python
- }:
- 
- buildPythonApplication rec {
-   pname = "orca";
--  version = "3.34.0";
-+  version = "3.34.1";
- 
-   format = "other";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "10h258cprsxzb2hz9wqrkzv1yrsm19ws46l6fsnspywza5wq0z4p";
-+    sha256 = "1q38n7hyshkiszmn361skxjynxr31lcms7a1iny6d0zlpmh1vnk4";
++  # ImportError: No module named google.auth
++  doCheck = isPy3k;
++
+   meta = {
+     description = "Google Authentication Library: httplib2 transport";
+     homepage = https://github.com/GoogleCloudPlatform/google-auth-library-python-httplib2;
+     license = lib.licenses.asl20;
    };
  
-   patches = [
-@@ -29,19 +55,40 @@ buildPythonApplication rec {
-   ];
- 
-   nativeBuildInputs = [
--    autoreconfHook wrapGAppsHook pkgconfig libxmlxx3
--    gettext yelp-tools itstool gobject-introspection
-+    autoreconfHook
-+    wrapGAppsHook
-+    pkgconfig
-+    libxmlxx3
-+    gettext
-+    yelp-tools
-+    itstool
-+    gobject-introspection
-   ];
- 
-   propagatedBuildInputs = [
--    pygobject3 pyatspi dbus-python pyxdg brltty liblouis speechd gst-python setproctitle
-+    pygobject3
-+    pyatspi
-+    dbus-python
-+    pyxdg
-+    brltty
-+    liblouis
-+    speechd
-+    gst-python
-+    setproctitle
-   ];
- 
-   strictDeps = false;
- 
-   buildInputs = [
--    python gtk3 at-spi2-atk at-spi2-core dbus gsettings-desktop-schemas
--    gst_all_1.gstreamer gst_all_1.gst-plugins-base gst_all_1.gst-plugins-good
-+    python
-+    gtk3
-+    at-spi2-atk
-+    at-spi2-core
-+    dbus
-+    gsettings-desktop-schemas
-+    gst_all_1.gstreamer
-+    gst_all_1.gst-plugins-base
-+    gst_all_1.gst-plugins-good
-   ];
- 
-   passthru = {
-@@ -51,7 +98,7 @@ buildPythonApplication rec {
-   };
- 
-   meta = with stdenv.lib; {
--    homepage = https://wiki.gnome.org/Projects/Orca;
-+    homepage = "https://wiki.gnome.org/Projects/Orca";
-     description = "Screen reader";
-     longDescription = ''
-       A free, open source, flexible and extensible screen reader that provides
+-}
+\ No newline at end of file
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3734a967ec74..f57f4890787c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3400,7 +3400,7 @@ in {
+   google_api_python_client = let
+     google_api_python_client = callPackage ../development/python-modules/google-api-python-client { };
+   in if isPy3k then google_api_python_client else
+-    # Python 2.7 support was deprecated but is still needed by weboob
++    # Python 2.7 support was deprecated but is still needed by weboob and duplicity
+     google_api_python_client.overridePythonAttrs (old: rec {
+       version = "1.7.6";
+       src = old.src.override {
