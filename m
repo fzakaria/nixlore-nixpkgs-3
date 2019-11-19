@@ -1,17 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to build libgda on darwin due to itstool error
-Date: Tue, 19 Nov 2019 18:58:09 +0000
-Message-ID: <73762.c555656192@nixpkgs.nixlore.dev>
-In-Reply-To: <73762@nixpkgs.nixlore.dev>
-References: <73762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thonny: 3.2.0b7 -> 3.2.3
+Date: Tue, 19 Nov 2019 18:59:38 +0000
+Message-ID: <73778.c555656785@nixpkgs.nixlore.dev>
+In-Reply-To: <73778@nixpkgs.nixlore.dev>
+References: <73778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73762#issuecomment-555656192
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73778#issuecomment-555656785
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It appears we're using `python.withPackages` which is a wrapped python as a shebang, and that's not allowed on darwin so it interprets it as bash :frowning: 
+Added a review.
 
-@FRidh We'd have to revert https://github.com/NixOS/nixpkgs/commit/8d926467be6438fd88b19b38389ad1fdfc472f4d.
+Paging @leenaars
