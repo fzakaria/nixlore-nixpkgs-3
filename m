@@ -1,12 +1,12 @@
 From: "ahiaao" <ahiaao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.blist: fix compatibility for python 3.7
-Date: Tue, 19 Nov 2019 04:43:41 +0000
-Message-ID: <73602.rc347728689@nixpkgs.nixlore.dev>
-In-Reply-To: <73602.rc347216547@nixpkgs.nixlore.dev>
-References: <73602@nixpkgs.nixlore.dev> <73602.rc347216547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.blist: fix compatibility for python 3.7 19.09 backport
+Date: Tue, 19 Nov 2019 04:43:46 +0000
+Message-ID: <73603.rc347728701@nixpkgs.nixlore.dev>
+In-Reply-To: <73603.rc347218732@nixpkgs.nixlore.dev>
+References: <73603@nixpkgs.nixlore.dev> <73603.rc347218732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73602#discussion_r347728689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73603#discussion_r347728701
 X-GitHub-Login: ahiaao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
