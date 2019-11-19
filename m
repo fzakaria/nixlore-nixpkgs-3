@@ -1,41 +1,41 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/17] pantheon.elementary-terminal: 5.3.6 -> 5.4.0
-Date: Tue, 19 Nov 2019 20:39:00 +0000
-Message-ID: <73781.patch.0a8e15918805@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/17] pantheon.elementary-shortcut-overlay: 1.0.1 -> 1.1.0
+Date: Tue, 19 Nov 2019 20:39:01 +0000
+Message-ID: <73781.patch.8967713aa4d5@nixpkgs.nixlore.dev>
 In-Reply-To: <73781@nixpkgs.nixlore.dev>
 References: <73781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73781/commits/0a8e159188059ffd54949236ed2c2a5f2cc06d4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73781/commits/8967713aa4d5572b5d47bf4cc2c6c8722e44a969
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/terminal/releases/tag/5.4.0
+https://github.com/elementary/shortcut-overlay/releases/tag/1.1.0
 ---
- pkgs/desktops/pantheon/apps/elementary-terminal/default.nix | 4 ++--
+ .../pantheon/desktop/elementary-shortcut-overlay/default.nix  | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-terminal/default.nix b/pkgs/desktops/pantheon/apps/elementary-terminal/default.nix
-index 8bd335c65305..e847a139616a 100644
---- a/pkgs/desktops/pantheon/apps/elementary-terminal/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-terminal/default.nix
-@@ -20,7 +20,7 @@
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-shortcut-overlay/default.nix b/pkgs/desktops/pantheon/desktop/elementary-shortcut-overlay/default.nix
+index 20b1ac7d353f..097c62f344fb 100644
+--- a/pkgs/desktops/pantheon/desktop/elementary-shortcut-overlay/default.nix
++++ b/pkgs/desktops/pantheon/desktop/elementary-shortcut-overlay/default.nix
+@@ -17,7 +17,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "elementary-terminal";
--  version = "5.3.6";
-+  version = "5.4.0";
+   pname = "elementary-shortcut-overlay";
+-  version = "1.0.1";
++  version = "1.1.0";
  
-   repoName = "terminal";
+   repoName = "shortcut-overlay";
  
-@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
      owner = "elementary";
      repo = repoName;
      rev = version;
--    sha256 = "0jp21sy8k3jq3ycvng9yy2hbhcvfgiknxxa8vcg3c06vqhadmnc3";
-+    sha256 = "1rj4hrg5qljsv11apgdp0x4dazlfmjq3s0lk0dvwjvh9nqkr6jbw";
+-    sha256 = "1ph4rx2l5fn0zh4fjfjlgbgskmzc0lvzqgcv7v4kr5m4rij1p4y4";
++    sha256 = "10s44x5qln3asrdr6v5b3v92prh8rfhv96dbm73zhifm2jjm22g8";
    };
  
    passthru = {
