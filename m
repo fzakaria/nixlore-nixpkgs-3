@@ -1,15 +1,40 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tlp: Say what TLP is
-Date: Tue, 19 Nov 2019 06:13:20 +0000
-Message-ID: <73724.merged.1574144000@nixpkgs.nixlore.dev>
-In-Reply-To: <73724@nixpkgs.nixlore.dev>
-References: <73724@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [19.09] gitea: 1.9.6 -> 1.10.1
+Date: Tue, 19 Nov 2019 06:43:03 +0000
+Message-ID: <73741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73724
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73741
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e7b4df9617566f5f2de5d6de3ff80479ce2e59b2.
+###### Motivation for this change
+(cherry picked from commit 8d5a0e1ef1a1bc3c67fd52e80ed97f28cc1d5fb3)
+
+Follow up on #73415 and #73416.
+
+Backport by request from maintainer @kolaente.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73741
+base-commit: 40fcdac3cb45aaf69eb3f2aada29ad734cbacfd4
