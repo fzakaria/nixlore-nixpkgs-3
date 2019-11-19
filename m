@@ -1,15 +1,15 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildkite service fails to start when secrets aren't globally readable
-Date: Thu, 14 Nov 2019 15:35:04 +0000
-Message-ID: <64670.c553941367@nixpkgs.nixlore.dev>
-In-Reply-To: <64670@nixpkgs.nixlore.dev>
-References: <64670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] pythonPackages.apache-airflow: init at 1.10.3
+Date: Tue, 19 Nov 2019 13:23:23 +0000
+Message-ID: <65026.c555505343@nixpkgs.nixlore.dev>
+In-Reply-To: <65026@nixpkgs.nixlore.dev>
+References: <65026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64670#issuecomment-553941367
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65026#issuecomment-555505343
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alternatively,you should chown the key files and modify the key provisioning to do so
+#73074 adds apache-airflow-1.10.5 and has been merged, so this can be closed?
