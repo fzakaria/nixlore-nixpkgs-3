@@ -1,54 +1,57 @@
-From: "(cdep)illabout" <cdep.illabout@gmail.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/timesyncd: add extraConfig option
-Date: Wed, 20 Nov 2019 06:40:00 +0000
-Message-ID: <73802.patch.6c019a867c33@nixpkgs.nixlore.dev>
-In-Reply-To: <73802@nixpkgs.nixlore.dev>
-References: <73802@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildRustCrate: add lib output
+Date: Wed, 20 Nov 2019 06:46:32 +0000
+Message-ID: <73803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73802/commits/6c019a867c330f9ffc6049f8ddb35fe778046929
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73803
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds an `extraConfig` option to timesyncd for setting additional
-options in `/etc/systemd/timesyncd.conf`.
+###### Motivation for this change
 
-This is similar to things like `services.journald.extraConfig` and
-`services.logind.extraConfig`.
+This cuts down the dependency tree on some rust builds where a crate not
+just exposes a binary but also a library. `$out/lib` contained a bunch
+of extra support files that among other information carry linker flags
+(including the full path to link-time dependencies). Worst case this led
+to some binary outputs depending on the full build closure of rust
+crates.
+
+Moving all the `$out/lib` files to `$lib/lib` solves this nicely.
+
+`lib` might be a bit weird here as they are most of the time just rlib
+files (rust libraries). Those are essential only required during
+compilation but they can also be shared objects (like with traditional
+C-style packages). Which is why I went with `lib` for the new output.
+
+One of the caveats we are running into here is that we do not (always)
+know ahead of time of a crate produces just a library or just a binary.
+Cargo allows for some ambiguity regarding whether or not a crate
+provides one, two, … binaries and libraries as it's outputs. Ideally we
+would be able to rely on the `crateType` entirely but so far that isn't
+the case. More work on that area might show how difficult that actually
+is.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @mic92
+
 ---
- nixos/modules/system/boot/timesyncd.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
-
-diff --git a/nixos/modules/system/boot/timesyncd.nix b/nixos/modules/system/boot/timesyncd.nix
-index 8282cdd6f3aa..0b1d0ff6c22b 100644
---- a/nixos/modules/system/boot/timesyncd.nix
-+++ b/nixos/modules/system/boot/timesyncd.nix
-@@ -20,6 +20,18 @@ with lib;
-           The set of NTP servers from which to synchronise.
-         '';
-       };
-+      extraConfig = mkOption {
-+        default = "";
-+        type = types.lines;
-+        example = ''
-+          PollIntervalMaxSec=180
-+        '';
-+        description = ''
-+          Extra config options for systemd-timesyncd. See
-+          <link xlink:href="https://www.freedesktop.org/software/systemd/man/timesyncd.conf.html">
-+          timesyncd.conf(5)</link> for available options.
-+        '';
-+      };
-     };
-   };
- 
-@@ -35,6 +47,7 @@ with lib;
-     environment.etc."systemd/timesyncd.conf".text = ''
-       [Time]
-       NTP=${concatStringsSep " " config.services.timesyncd.servers}
-+      ${config.services.timesyncd.extraConfig}
-     '';
- 
-     users.users.systemd-timesync.uid = config.ids.uids.systemd-timesync;
+GitHub: https://github.com/NixOS/nixpkgs/pull/73803
+base-commit: 5b2b82c821a061cfcc544bc38eab48df1a499ae4
