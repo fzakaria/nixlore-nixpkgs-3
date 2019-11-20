@@ -1,34 +1,18 @@
-From: "ivanovsaleksejs" <ivanovsaleksejs@users.noreply.github.com>
+From: "kolaente" <kolaente@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: source-sans-pro font is broken after version upgrade
-Date: Wed, 20 Nov 2019 19:35:48 +0000
-Message-ID: <73830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [19.09] gitea: 1.9.6 -> 1.10.1
+Date: Wed, 20 Nov 2019 19:47:49 +0000
+Message-ID: <73741.c556305338@nixpkgs.nixlore.dev>
+In-Reply-To: <73741@nixpkgs.nixlore.dev>
+References: <73741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73830
-X-GitHub-Login: ivanovsaleksejs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73741#issuecomment-556305338
+X-GitHub-Login: kolaente
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Probably caused by  [07753d8](https://github.com/NixOS/nixpkgs/commit/3d8e8cb2baf5857402ee08b71a19f542c261b002). When printing, some of the characters are broken (replaced by ☒ symbol). Also, all regular characters are replaced by italic. Bold characters are not affected. Characters look good in editors or PDF viewers - they are broken only when printed out. Tested the older version of this font - it works properly.
+@aanderse You're right, we should advertise this more. I'll talk with the other maintainers about the option of at least supporting the last release with security fixes. We had some of that discussion in the past, and decided to not release an LTS version because of the reasons mentioned by @etu.
+Since this was some time ago, it's maybe time to re-evaluate.
 
-**To Reproduce**
-1. Install source-sans-pro font.
-2. Print a document that contains text with this font.
-
-**Expected behavior**
-Fonts should work properly.
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.84, NixOS, 19.09.1292.e1843646b04 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3`
- - channels(root): `"nixos-19.09.1292.e1843646b04"`
- - channels(aleksejs): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/73830
+Another (workaround) option would be to not merge this until there is a security issue with 1.9.6 and then merge this. That way, we would keep breaking changes as long as possible from entering 19.09.
