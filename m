@@ -1,17 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "PlumpMath" <PlumpMath@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mandelbulber: init at 2.20
-Date: Tue, 19 Nov 2019 22:32:32 +0000
-Message-ID: <66390.c555747343@nixpkgs.nixlore.dev>
-In-Reply-To: <66390@nixpkgs.nixlore.dev>
-References: <66390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pythonPackages.cadquery: init at 2.0RC0 & cq-editor: init at 0.1RC1
+Date: Wed, 20 Nov 2019 14:05:01 +0000
+Message-ID: <66254.c556016969@nixpkgs.nixlore.dev>
+In-Reply-To: <66254@nixpkgs.nixlore.dev>
+References: <66254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66390#issuecomment-555747343
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66254#issuecomment-556016969
+X-GitHub-Login: PlumpMath
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@KoviRobi sorry for the delay, this PR slipped by me. Thanks for your patience and persistence!
-
-@ivan @jtojnar any additional changes required on your part before merge?
+I am going home after finishing my work at the company. I'll get home soon and try to install it. Thanks a lot. ~,.~
