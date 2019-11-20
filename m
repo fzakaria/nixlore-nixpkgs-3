@@ -1,36 +1,48 @@
-From: "aske" <aske@users.noreply.github.com>
+From: "Kirill Boltaev" <aske@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] virt-manager: use setupPyGlobalFlags
-Date: Wed, 20 Nov 2019 12:36:38 +0000
-Message-ID: <73813@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] virt-manager: use setupPyGlobalFlags
+Date: Wed, 20 Nov 2019 12:36:39 +0000
+Message-ID: <73813.patch.3d7d72bc46c0@nixpkgs.nixlore.dev>
+In-Reply-To: <73813@nixpkgs.nixlore.dev>
+References: <73813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73813/commits/3d7d72bc46c0d2e8d4aa1f0016f7f3b97f0a210e
 X-GitHub-Login: aske
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Now that we have `setupPyDistFlags` we can remove the custom `buildPhase`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73813
-base-commit: 39ecc2db19b2687380c8a6ab3aca97eb4c976e17
+ .../virtualization/virt-manager/default.nix          | 12 +-----------
+ 1 file changed, 1 insertion(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/virt-manager/default.nix b/pkgs/applications/virtualization/virt-manager/default.nix
+index 42860966fe11..83f7ff3fda1a 100644
+--- a/pkgs/applications/virtualization/virt-manager/default.nix
++++ b/pkgs/applications/virtualization/virt-manager/default.nix
+@@ -9,10 +9,6 @@
+ 
+ with stdenv.lib;
+ 
+-# TODO: remove after there's support for setupPyDistFlags
+-let
+-  setuppy = ../../../development/interpreters/python/run_setup.py;
+-in
+ python3Packages.buildPythonApplication rec {
+   name = "virt-manager-${version}";
+   version = "2.2.1";
+@@ -49,13 +45,7 @@ python3Packages.buildPythonApplication rec {
+     ${python3Packages.python.interpreter} setup.py configure --prefix=$out
+   '';
+ 
+-  # TODO: remove after there's support for setupPyDistFlags
+-  buildPhase = ''
+-    runHook preBuild
+-    cp ${setuppy} nix_run_setup
+-    ${python3Packages.python.pythonForBuild.interpreter} nix_run_setup --no-update-icon-cache build_ext bdist_wheel
+-    runHook postBuild
+-  '';
++  setupPyGlobalFlags = [ "--no-update-icon-cache" ];
+ 
+   preFixup = ''
+     gappsWrapperArgs+=(--set PYTHONPATH "$PYTHONPATH")
