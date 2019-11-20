@@ -1,43 +1,33 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "alexbakker" <alexbakker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: (discussion) gnunet package: uncontrolled patching of localhost to 127.0.0.1 has sideeffects
-Date: Wed, 20 Nov 2019 13:06:03 +0000
-Message-ID: <73793.c555995268@nixpkgs.nixlore.dev>
-In-Reply-To: <73793@nixpkgs.nixlore.dev>
-References: <73793@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zenpower: init at 0.1.5
+Date: Wed, 20 Nov 2019 13:14:13 +0000
+Message-ID: <73814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73793#issuecomment-555995268
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73814
+X-GitHub-Login: alexbakker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > ```
-> > * Sometimes we require /tmp to exist as a directory in the tests (https://bugs.gnunet.org/view.php?id=5893)
-> > ```
-> 
-> Why not just respect `$TMPDIR`? https://en.wikipedia.org/wiki/TMPDIR
+###### Motivation for this change
 
-That's the goal more or less, but it's not that simple as we need to use the couple of directories GNUNET_TMPDIR defines (which includes $TMPDIR and also a fallback to /tmp).
+Linux kernel driver for reading temperature, voltage(SVI2), current(SVI2) and power(SVI2) for AMD Zen family CPUs.
 
-> > ```
-> > * a gnunet user being member of gnunet must exist (iirc, not 100% sure for test suite right now)
-> > 
-> > * a gnunetdns group without members must exist
-> > ```
-> 
-> Yeah, that will not be possible in the sandbox. There is not even `/etc`, I think.
-> 
-> > ```
-> > * as the tests have to run post install
-> > ```
-> 
-> If they are expected to run after the package is installed to `$prefix`, it would be better to run them in `installcheck` target (see https://www.gnu.org/software/automake/manual/html_node/Standard-Targets.html).
-> 
-> > some of the libexec binaries must be changed (one or all of u+s, owner, group depending on which binary).
-> 
-> Yeah, this will not work in Nix at all. Since Nix is designed to allow unprivileged users to build packages in the Nix store, we cannot allow sticky bit to be set anywhere in `/nix/store`.
-> 
-> We solve it in NixOS by wrapping the necessary files in a new setuid file ([example](https://github.com/NixOS/nixpkgs/blob/39ecc2db19b2687380c8a6ab3aca97eb4c976e17/nixos/modules/services/system/dbus.nix#L87-L94)) when system tree is built (privileged operation) using NixOS modules to glue the system tree together. The [gnunet module](https://github.com/NixOS/nixpkgs/blob/39ecc2db19b2687380c8a6ab3aca97eb4c976e17/nixos/modules/services/networking/gnunet.nix) does not wrap any programs, though.
+###### Things done
 
-Okay, many thanks for the additional feedback. I'll have to get to work soon, but will summarize the information so far in an email later today to the other developers.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73814
+base-commit: 8d3777925e497b29e2259dfc88b0bca67a92923a
