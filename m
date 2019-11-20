@@ -1,60 +1,46 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: (discussion) gnunet package: uncontrolled patching of localhost to 127.0.0.1 has sideeffects
-Date: Wed, 20 Nov 2019 01:46:59 +0000
-Message-ID: <73793.c555797560@nixpkgs.nixlore.dev>
-In-Reply-To: <73793@nixpkgs.nixlore.dev>
-References: <73793@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] fontconfig: 2.12.6 -> 2.13.92
+Date: Wed, 20 Nov 2019 01:48:19 +0000
+Message-ID: <73795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73793#issuecomment-555797560
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73795
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to https://github.com/NixOS/nixpkgs/commit/bfb476c7d622d4d86142524974b4afb3c15bcc04 it is being patched to allow running tests in the builder chroot. But we are not running the tests there anyway due to other failures. I would just drop the whole checking code.
-```patch
---- a/pkgs/applications/networking/p2p/gnunet/default.nix
-+++ b/pkgs/applications/networking/p2p/gnunet/default.nix
-@@ -21,31 +21,6 @@ stdenv.mkDerivation rec {
-     sqlite zlib libpulseaudio libopus libogg jansson
-   ];
- 
--  preConfigure = ''
--    # Brute force: since nix-worker chroots don't provide
--    # /etc/{resolv.conf,hosts}, replace all references to `localhost'
--    # by their IPv4 equivalent.
--    find . \( -name \*.c -or -name \*.conf \) | \
--      xargs sed -ie 's|\<localhost\>|127.0.0.1|g'
--
--    # Make sure the tests don't rely on `/tmp', for the sake of chroot
--    # builds.
--    find . \( -iname \*test\*.c -or -name \*.conf \) | \
--      xargs sed -ie "s|/tmp|$TMPDIR|g"
--
--    sed -ie 's|@LDFLAGS@|@LDFLAGS@ $(Z_LIBS)|g' \
--      src/regex/Makefile.in \
--      src/fs/Makefile.in
--  '';
--
--  # unfortunately, there's still a few failures with impure tests
--  doCheck = false;
--  checkPhase = ''
--    export GNUNET_PREFIX="$out"
--    export PATH="$out/bin:$PATH"
--    make -k check
--  '';
--
-   meta = with stdenv.lib; {
-     description = "GNU's decentralized anonymous and censorship-resistant P2P framework";
- 
+###### Motivation for this change
+~This currently fails to build at `postInstall` with~
 ```
-The [`z_libs` fix](https://github.com/NixOS/nixpkgs/pull/16714) does not appear to be necessary either.
+/nix/store/hmqnlh2nvjc4893bxyr0n9i3zyvsh5c3-fontconfig-2.13.92/share/xml/fontconfig/fonts.dtd:127: parser error : xmlParseElementDecl: 'EMPTY', 'ANY' or '(' expected
+<!ELEMENT reset-dirs >
+                     ^
+/nix/store/hmqnlh2nvjc4893bxyr0n9i3zyvsh5c3-fontconfig-2.13.92/share/xml/fontconfig/fonts.dtd:127: parser error : Content error in the external subset
+<!ELEMENT reset-dirs >
+                     ^
+unable to parse /nix/store/hmqnlh2nvjc4893bxyr0n9i3zyvsh5c3-fontconfig-2.13.92/etc/fonts/fonts.conf
+```
+###### Things done
 
-----
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-It would be nice if gnunet provided test suite that we could install and run in a VM, something like https://wiki.gnome.org/Initiatives/GnomeGoals/InstalledTests that many Freedesktop projects offer. We even support multi VM tests (e.g. https://github.com/NixOS/nixpkgs/blob/91b02cd86b09bdd3549663e81883a2c3a7e11961/nixos/tests/etcd-cluster.nix#L104-L156).
+###### Notify maintainers
 
-Alternately, `make check` could allow skipping tests that require features that are not available in our chroot.
+cc @
 
-cc maintainer @vrthra
+Closes: https://github.com/NixOS/nixpkgs/issues/73725
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73795
+base-commit: a3a40ac7cce002c53a036fcf09cc92970c15b235
