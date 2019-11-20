@@ -1,17 +1,26 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: disable failing test on darwin
-Date: Wed, 20 Nov 2019 23:35:55 +0000
-Message-ID: <73826.r320549038@nixpkgs.nixlore.dev>
-In-Reply-To: <73826@nixpkgs.nixlore.dev>
-References: <73826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] travis: add pry to the dependencies
+Date: Wed, 20 Nov 2019 23:36:39 +0000
+Message-ID: <73836.r320550691@nixpkgs.nixlore.dev>
+In-Reply-To: <73836@nixpkgs.nixlore.dev>
+References: <73836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73826#pullrequestreview-320549038
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73836#pullrequestreview-320550691
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not ecstatic about disabling tests on Darwin without having an issue open to fix the tests properly.
+Approved.
 
-After all, even though the tested behavior seems to be a rare cornercase, it's still something that no longer behaves the way it should.
+diff LGTM
+
+```
+[12 built, 22 copied (37.5 MiB), 10.2 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/73836
+1 package were built:
+travis
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
