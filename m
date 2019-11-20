@@ -1,53 +1,36 @@
-From: "greedy" <greedy@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: opam wrapper causes 'opam env' to pollute user environment
-Date: Wed, 20 Nov 2019 04:17:48 +0000
-Message-ID: <73798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rclone: 1.50.1 -> 1.50.2
+Date: Wed, 20 Nov 2019 04:18:01 +0000
+Message-ID: <73799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73798
-X-GitHub-Login: greedy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73799
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The opam package uses a wrapper script to add aspcud, unzip, curl, getconf, and (on linux only) bubblewrap to $PATH since these tools are invoked from opam. This interacts poorly with 'opam env' which is used to update the shell environment for the selected opam switch. 'opam env' prints environment modification commands that incorporate the extended PATH from the wrapper. Commonly opam sets up a shell prompt hook to run 'opam env' every prompt which causes these paths to be added every prompt resulting in some comically long PATH variables.
+###### Motivation for this change
 
-I'm not sure of the best way to fix this issue. Some possibilities:
+Release notes: https://forum.rclone.org/t/rclone-1-50-2-release/12988
+###### Things done
 
-1. Dispense with the wrapper. To use opam the user will just have to ensure the requisite tools are available. This will potentially create other problems (see #16938 that added the wrapper to ensure the aspcud solver was available and subsequently #39619 to fix #14466). However, opam still needs other tools on the path for full functionality (e.g. tar, patch, vcs, a build environment).
-2. Patch opam so that tools are invoked with absolute paths into the store. It'd be nice to find a way to do this that is upstreamable.
-3. Add these dependent packages to propagatedBuildInputs instead of extending path in the wrapper.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**To Reproduce**
+###### Notify maintainers
 
-Steps to reproduce the behavior:
-1. Install the opam package
-2. Run 'opam init' and allow it to set up a shell hook
-3. Open a new shell and notice that aspcud, unzip, curl, getconf, and (on linux only) bubblewrap are now in $PATH
-4. Observe every time the prompt is shown these store paths are duplicated in $PATH 
-
-**Expected behavior**
-
-These store paths should not be added to the user's $PATH variable.
-
-**Metadata**
-
- - system: `"x86_64-darwin"`
- - host os: `Darwin 16.7.0, macOS 10.12.6`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.1`
- - channels(gereedy): `"nixpkgs-20.03pre202090.93e8c34e2e4"`
- - channels(root): `"nixpkgs-20.03pre202090.93e8c34e2e4"`
- - nixpkgs: `/Users/gereedy/.nix-defexpr/channels/nixpkgs`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: opam
-# a list of nixos modules affected by the problem
-module:
-```
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/73798
+GitHub: https://github.com/NixOS/nixpkgs/pull/73799
+base-commit: c20f765bb489ef659c775c106af212a64530216b
