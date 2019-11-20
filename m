@@ -1,27 +1,15 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zplugin:init at 2.3
-Date: Wed, 20 Nov 2019 00:51:53 +0000
-Message-ID: <73764.rc348244207@nixpkgs.nixlore.dev>
-In-Reply-To: <73764.rc348179017@nixpkgs.nixlore.dev>
-References: <73764@nixpkgs.nixlore.dev> <73764.rc348179017@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_fwupd:_1.2.10_=E2=86=92_1.3.3?=
+Date: Wed, 20 Nov 2019 01:02:24 +0000
+Message-ID: <73700.merged.1574211744@nixpkgs.nixlore.dev>
+In-Reply-To: <73700@nixpkgs.nixlore.dev>
+References: <73700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73764#discussion_r348244207
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73700
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/zsh/zplugin/default.nix b/pkgs/shells/zsh/zplugin/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  '';
-> +  #TODO:doc output
-> +  
-> +  meta = with lib; {
-> +    license = licenses.mit;
-> +    homepage = "https://github.com/zdharma/zplugin";
-> +    description = "Flexible zsh plugin manager";
-> +    license = licenses.mit;
-
-Wait I'm not listed among the mantainers,can I add myself?
+Merged into master as 91b02cd86b09bdd3549663e81883a2c3a7e11961.
