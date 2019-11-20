@@ -1,42 +1,22 @@
-From: "Minijackson" <minijackson@riseup.net>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.LanguageClient-neovim: 0.1.154 -> 0.1.155
-Date: Wed, 20 Nov 2019 21:06:27 +0000
-Message-ID: <73832.patch.ce5c2ce99e71@nixpkgs.nixlore.dev>
-In-Reply-To: <73832@nixpkgs.nixlore.dev>
-References: <73832@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_libheif:_1.5.0_=E2=86=92_1.6.0?=
+Date: Wed, 20 Nov 2019 21:18:42 +0000
+Message-ID: <73833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73832/commits/ce5c2ce99e71e36b5f56542565ef2b2fa23ea87a
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73833
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/overrides.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/strukturag/libheif/releases/tag/v1.6.0
 
-diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-index b9c599da66c2..e4af5c54cc01 100644
---- a/pkgs/misc/vim-plugins/overrides.nix
-+++ b/pkgs/misc/vim-plugins/overrides.nix
-@@ -49,16 +49,16 @@ self: super: {
-   };
- 
-   LanguageClient-neovim = let
--    version = "0.1.154";
-+    version = "0.1.155";
-     LanguageClient-neovim-src = fetchurl {
-       url = "https://github.com/autozimu/LanguageClient-neovim/archive/${version}.tar.gz";
--      sha256 = "03sp643nihj9p2s9cx2dcazhz68s30qx7igqprgsmr1040rhg2py";
-+      sha256 = "0v9n450iwgvm1d4qwv742bjam3p747cvyrkapkgxy7n1ar8rz50i";
-     };
-     LanguageClient-neovim-bin = rustPlatform.buildRustPackage {
-       name = "LanguageClient-neovim-bin";
-       src = LanguageClient-neovim-src;
- 
--      cargoSha256 = "1bvbls2l1xa0s3k11crvd98il4i20z5sn0hqmsc1b915k03qq4zj";
-+      cargoSha256 = "139sj1aq0kr4r4qzhgcn2hb4dyvp5wxjz7bxbm0bbh9bv2pr98jq";
-       buildInputs = stdenv.lib.optionals stdenv.isDarwin [ CoreServices ];
- 
-       # FIXME: Use impure version of CoreFoundation because of missing symbols.
+Fixes crashes in gimp file-heif plug-in:
+https://gitlab.gnome.org/GNOME/gimp/issues/4185
+
+Also split outputs since manpage was added.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73833
+base-commit: 0af613569c9056b2fa1c95b4a99dcb41219bb6dd
