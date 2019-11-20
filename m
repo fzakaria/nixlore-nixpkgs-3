@@ -1,8 +1,8 @@
 From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nvidia-smi only reporting 3/4 GPUs while Ubuntu reports 4/4 GPUs
-Date: Wed, 20 Nov 2019 08:31:25 +0000
-Message-ID: <73804.closed.1574238685@nixpkgs.nixlore.dev>
+Date: Wed, 20 Nov 2019 08:31:27 +0000
+Message-ID: <73804.reopened.1574238687@nixpkgs.nixlore.dev>
 In-Reply-To: <73804@nixpkgs.nixlore.dev>
 References: <73804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
