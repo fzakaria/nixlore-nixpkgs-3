@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/manual: reword installation section
-Date: Wed, 20 Nov 2019 09:38:03 +0000
-Message-ID: <73808.c555922103@nixpkgs.nixlore.dev>
-In-Reply-To: <73808@nixpkgs.nixlore.dev>
-References: <73808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.09] chromium: 78.0.3904.97 -> 78.0.3904.108
+Date: Wed, 20 Nov 2019 09:44:28 +0000
+Message-ID: <73786.merged.1574243068@nixpkgs.nixlore.dev>
+In-Reply-To: <73786@nixpkgs.nixlore.dev>
+References: <73786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73808#issuecomment-555922103
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73786
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-19.09: c738f98c915b36b88733fea8c18206639fc4e60e
+Merged into release-19.09 as 388810a0b774b1e191357d17f1ba359d9badde2e.
