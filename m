@@ -1,18 +1,16 @@
-From: "thorstenweber83" <thorstenweber83@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update aqbanking
-Date: Tue, 19 Nov 2019 22:16:28 +0000
-Message-ID: <71304.c555741714@nixpkgs.nixlore.dev>
-In-Reply-To: <71304@nixpkgs.nixlore.dev>
-References: <71304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] networkmanager: use modify_system=true
+Date: Wed, 20 Nov 2019 00:34:49 +0000
+Message-ID: <71208.c555780605@nixpkgs.nixlore.dev>
+In-Reply-To: <71208@nixpkgs.nixlore.dev>
+References: <71208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71304#issuecomment-555741714
-X-GitHub-Login: thorstenweber83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71208#issuecomment-555780605
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dpaetzel i just used kmymony built with this pr to fetch my account activity on my "Volkbank Odenwald" bank account.
-I had to update my itanmode once using aqhbci-tool4's setitanmode command, but then i could use my smart tan device to generate a tan.
-
-Also i just updated the pr to the latest aqbanking + gwenhywfar.
+Ok, I believe this is ready now. Probably needs a tester.
+(no one volunteers it'll probably be me, though that does make the SPOF me :rofl: )
