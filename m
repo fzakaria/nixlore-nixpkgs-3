@@ -1,37 +1,69 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clojure: 1.10.1.469 -> 1.10.1.489
-Date: Wed, 20 Nov 2019 13:30:31 +0000
-Message-ID: <73817@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clojure: 1.10.1.469 -> 1.10.1.492
+Date: Wed, 20 Nov 2019 13:30:32 +0000
+Message-ID: <73817.patch.81c619945732@nixpkgs.nixlore.dev>
+In-Reply-To: <73817@nixpkgs.nixlore.dev>
+References: <73817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73817/commits/81c619945732d4152f6c3286a584e03f5e10d6b0
 X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update clojure.
-Also simplify a bit the derivation and use nixpkgs format
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+deps.edn needs to be installed again.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73817
-base-commit: c09e680e77bb7b7df35381a67e2ede035fea398f
+ .../interpreters/clojure/default.nix          | 30 +++++++++----------
+ 1 file changed, 15 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/interpreters/clojure/default.nix b/pkgs/development/interpreters/clojure/default.nix
+index b5a7c2b467ef..8187bf4af8e1 100644
+--- a/pkgs/development/interpreters/clojure/default.nix
++++ b/pkgs/development/interpreters/clojure/default.nix
+@@ -2,30 +2,30 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "clojure";
+-  version = "1.10.1.469";
++  version = "1.10.1.492";
+ 
+   src = fetchurl {
+     url = "https://download.clojure.org/install/clojure-tools-${version}.tar.gz";
+-    sha256 = "0hpb6rixmgllss69vl9zlpb41svm4mx4xmfbq1q7y12jsxckzgpq";
++    sha256 = "09mhy5xw9kdr10a1xpbn5v97qyyhngw5s1n1alrs45a4m3l11iky";
+   };
+ 
+   buildInputs = [ makeWrapper ];
+ 
+-  outputs = [ "out" "prefix" ];
+-
+   installPhase = let
+     binPath = stdenv.lib.makeBinPath [ rlwrap jdk11 ];
+-  in ''
+-    mkdir -p $prefix/libexec
+-    cp clojure-tools-${version}.jar $prefix/libexec
+-    cp example-deps.edn $prefix
+-
+-    substituteInPlace clojure --replace PREFIX $prefix
+-
+-    install -Dt $out/bin clj clojure
+-    wrapProgram $out/bin/clj --prefix PATH : $out/bin:${binPath}
+-    wrapProgram $out/bin/clojure --prefix PATH : $out/bin:${binPath}
+-  '';
++  in
++    ''
++      mkdir -p $out/libexec
++      cp clojure-tools-${version}.jar $out/libexec
++      cp example-deps.edn $out
++      cp deps.edn $out
++
++      substituteInPlace clojure --replace PREFIX $out
++
++      install -Dt $out/bin clj clojure
++      wrapProgram $out/bin/clj --prefix PATH : $out/bin:${binPath}
++      wrapProgram $out/bin/clojure --prefix PATH : $out/bin:${binPath}
++    '';
+ 
+   meta = with stdenv.lib; {
+     description = "A Lisp dialect for the JVM";
