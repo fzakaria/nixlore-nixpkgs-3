@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "ilikeavocadoes" <ilikeavocadoes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to build libgda on darwin due to itstool error
-Date: Wed, 20 Nov 2019 11:45:05 +0000
-Message-ID: <73762.c555968709@nixpkgs.nixlore.dev>
-In-Reply-To: <73762@nixpkgs.nixlore.dev>
-References: <73762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yadm: add missing dependencies
+Date: Wed, 20 Nov 2019 11:54:29 +0000
+Message-ID: <73615.c555972109@nixpkgs.nixlore.dev>
+In-Reply-To: <73615@nixpkgs.nixlore.dev>
+References: <73615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73762#issuecomment-555968709
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73615#issuecomment-555972109
+X-GitHub-Login: ilikeavocadoes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-About wrapping, have a look at https://github.com/NixOS/nixpkgs/issues/11133.
+I also think that when installing a package, everything should work by default. Thus, I added also gpg to buildInputs. Also, maybe the Nixpkgs manual needs to have some mention of optional dependencies, even if a full-on policy would be exaggerating?
