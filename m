@@ -1,36 +1,40 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clj-kondo: 2019.11.03 -> 2019.11.07
-Date: Wed, 20 Nov 2019 13:43:44 +0000
-Message-ID: <73818@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clj-kondo: 2019.11.03 -> 2019.11.07
+Date: Wed, 20 Nov 2019 13:43:45 +0000
+Message-ID: <73818.patch.1c17da33f4e3@nixpkgs.nixlore.dev>
+In-Reply-To: <73818@nixpkgs.nixlore.dev>
+References: <73818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73818/commits/1c17da33f4e393a0cca2589b465af95d7a247b2f
 X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update clj-kondo
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73818
-base-commit: 39ecc2db19b2687380c8a6ab3aca97eb4c976e17
+ pkgs/development/tools/clj-kondo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/clj-kondo/default.nix b/pkgs/development/tools/clj-kondo/default.nix
+index f821ac32fc43..223da64603b0 100644
+--- a/pkgs/development/tools/clj-kondo/default.nix
++++ b/pkgs/development/tools/clj-kondo/default.nix
+@@ -2,7 +2,7 @@
+ 
+ stdenv.mkDerivation rec{
+   pname = "clj-kondo";
+-  version = "2019.11.03";
++  version = "2019.11.07";
+ 
+   reflectionJson = fetchurl {
+     name = "reflection.json";
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec{
+ 
+   src = fetchurl {
+     url = "https://github.com/borkdude/${pname}/releases/download/v${version}/${pname}-${version}-standalone.jar";
+-    sha256 = "1chvdfczlxyy1jspyf4yv1kmgz6fq4fih5qvfarvcyw7nlxlj2np";
++    sha256 = "145cdpcdzh2v77kvg8a0qqac9ra7vdcf9hj71vy5w7fck08yf192";
+   };
+ 
+   dontUnpack = true;
