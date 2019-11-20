@@ -1,48 +1,31 @@
 From: "Kirill Boltaev" <aske@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] virt-manager: use setupPyGlobalFlags
-Date: Wed, 20 Nov 2019 12:36:39 +0000
-Message-ID: <73813.patch.3d7d72bc46c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] virt-manager: remove redundant namePrefix assignment
+Date: Wed, 20 Nov 2019 12:36:40 +0000
+Message-ID: <73813.patch.0072e70d3501@nixpkgs.nixlore.dev>
 In-Reply-To: <73813@nixpkgs.nixlore.dev>
 References: <73813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73813/commits/3d7d72bc46c0d2e8d4aa1f0016f7f3b97f0a210e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73813/commits/0072e70d3501ad8386cdc64300446daf2d94fcc7
 X-GitHub-Login: aske
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+buildPythonApplication does namePrefix = ""
 ---
- .../virtualization/virt-manager/default.nix          | 12 +-----------
- 1 file changed, 1 insertion(+), 11 deletions(-)
+ pkgs/applications/virtualization/virt-manager/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/applications/virtualization/virt-manager/default.nix b/pkgs/applications/virtualization/virt-manager/default.nix
-index 42860966fe11..83f7ff3fda1a 100644
+index 83f7ff3fda1a..04419ce6c478 100644
 --- a/pkgs/applications/virtualization/virt-manager/default.nix
 +++ b/pkgs/applications/virtualization/virt-manager/default.nix
-@@ -9,10 +9,6 @@
- 
- with stdenv.lib;
- 
--# TODO: remove after there's support for setupPyDistFlags
--let
--  setuppy = ../../../development/interpreters/python/run_setup.py;
--in
+@@ -12,7 +12,6 @@ with stdenv.lib;
  python3Packages.buildPythonApplication rec {
    name = "virt-manager-${version}";
    version = "2.2.1";
-@@ -49,13 +45,7 @@ python3Packages.buildPythonApplication rec {
-     ${python3Packages.python.interpreter} setup.py configure --prefix=$out
-   '';
+-  namePrefix = "";
  
--  # TODO: remove after there's support for setupPyDistFlags
--  buildPhase = ''
--    runHook preBuild
--    cp ${setuppy} nix_run_setup
--    ${python3Packages.python.pythonForBuild.interpreter} nix_run_setup --no-update-icon-cache build_ext bdist_wheel
--    runHook postBuild
--  '';
-+  setupPyGlobalFlags = [ "--no-update-icon-cache" ];
- 
-   preFixup = ''
-     gappsWrapperArgs+=(--set PYTHONPATH "$PYTHONPATH")
+   src = fetchurl {
+     url = "http://virt-manager.org/download/sources/virt-manager/${name}.tar.gz";
