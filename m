@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/x11: provide selected session to custom session
-Date: Tue, 19 Nov 2019 06:51:40 +0000
-Message-ID: <67260.c555361027@nixpkgs.nixlore.dev>
-In-Reply-To: <67260@nixpkgs.nixlore.dev>
-References: <67260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dynomite: init at 0.6.15
+Date: Wed, 20 Nov 2019 12:09:42 +0000
+Message-ID: <67243.c555977067@nixpkgs.nixlore.dev>
+In-Reply-To: <67243@nixpkgs.nixlore.dev>
+References: <67243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67260#issuecomment-555361027
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67243#issuecomment-555977067
+X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/opening-i3-from-home-manager-automatically/4849/4
+@Infinisil hey could you take another look?
