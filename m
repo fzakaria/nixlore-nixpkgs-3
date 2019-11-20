@@ -1,29 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freebayes: 2017-08-23 -> 1.3.1 (2019-06-03)
-Date: Wed, 20 Nov 2019 17:10:23 +0000
-Message-ID: <73340.r320132669@nixpkgs.nixlore.dev>
-In-Reply-To: <73340@nixpkgs.nixlore.dev>
-References: <73340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] tensorman: init at 0.1.0
+Date: Wed, 20 Nov 2019 18:25:42 +0000
+Message-ID: <73452.rc348672239@nixpkgs.nixlore.dev>
+In-Reply-To: <73452.patch.f751b3cddbc1@nixpkgs.nixlore.dev>
+References: <73452@nixpkgs.nixlore.dev> <73452.patch.f751b3cddbc1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73340#pullrequestreview-320132669
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73452#discussion_r348672239
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/misc/tensorman/default.nix b/pkgs/tools/misc/tensorman/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  owner = "pop-os";
+> +  repo = "tensorman";
+> +  rev = version;
+> +  sha256 = "0ywb53snvymmwh10hm6whckz7dwmpqa4rxiggd24y178jdfrm2ns";
+> +};
+> +
+> +buildInputs = [ pkgconfig openssl ];
+> +cargoSha256 = "1gh5w6zzrvjk60bqaf355fagijy723rvmqjh4laksd96pmzdfwn9";
 
-`nix-review` passes on NixOS
-diff LGTM
-commits LGTM
-executables still seem to work
-
-```
-[2 built, 2 copied (0.2 MiB), 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/73340
-1 package were built:
-freebayes
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+this block should also be indented
