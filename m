@@ -1,39 +1,32 @@
 From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/16] libusb1: use lib.getLib to find systemd.lib
-Date: Wed, 20 Nov 2019 16:11:45 +0000
-Message-ID: <73820.patch.b3862e2bcf5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/16] libgcrypt: disable asm on musl
+Date: Wed, 20 Nov 2019 16:11:46 +0000
+Message-ID: <73820.patch.3df718e7c3ca@nixpkgs.nixlore.dev>
 In-Reply-To: <73820@nixpkgs.nixlore.dev>
 References: <73820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73820/commits/b3862e2bcf5b658730c206ba12339acbe47b7945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73820/commits/3df718e7c3caca1bfbd0d24d7f778be0e52f62ba
 X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows this package to build with eudev instead.
 ---
- pkgs/development/libraries/libusb1/default.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ pkgs/development/libraries/libgcrypt/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libusb1/default.nix b/pkgs/development/libraries/libusb1/default.nix
-index 9a08a7756c84..9d90304042c8 100644
---- a/pkgs/development/libraries/libusb1/default.nix
-+++ b/pkgs/development/libraries/libusb1/default.nix
-@@ -28,13 +28,8 @@ stdenv.mkDerivation (rec {
+diff --git a/pkgs/development/libraries/libgcrypt/default.nix b/pkgs/development/libraries/libgcrypt/default.nix
+index 75d8e6710e09..e7a9ec60a6d2 100644
+--- a/pkgs/development/libraries/libgcrypt/default.nix
++++ b/pkgs/development/libraries/libgcrypt/default.nix
+@@ -27,7 +27,8 @@ stdenv.mkDerivation rec {
+     ++ stdenv.lib.optional stdenv.isDarwin gettext
+     ++ stdenv.lib.optional enableCapabilities libcap;
  
-   NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isLinux "-lgcc_s";
+-  configureFlags = [ "--with-libgpg-error-prefix=${libgpgerror.dev}" ];
++  configureFlags = [ "--with-libgpg-error-prefix=${libgpgerror.dev}" ]
++   ++ stdenv.lib.optional stdenv.hostPlatform.isMusl "--disable-asm";
  
--  configureFlags =
--    # We use `isLinux` here only to avoid mass rebuilds for Darwin, where
--    # disabling udev happens automatically. Remove `isLinux` at next big change!
--    stdenv.lib.optional (stdenv.isLinux && !enableSystemd) "--disable-udev";
--
--  preFixup = stdenv.lib.optionalString enableSystemd ''
--    sed 's,-ludev,-L${systemd.lib}/lib -ludev,' -i $out/lib/libusb-1.0.la
-+  preFixup = stdenv.lib.optionalString stdenv.isLinux ''
-+    sed 's,-ludev,-L${stdenv.lib.getLib systemd}/lib -ludev,' -i $out/lib/libusb-1.0.la
-   '';
- 
-   meta = with stdenv.lib; {
+   # Make sure libraries are correct for .pc and .la files
+   # Also make sure includes are fixed for callers who don't use libgpgcrypt-config
