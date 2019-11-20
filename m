@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: kcmsystemd
-Date: Wed, 20 Nov 2019 01:59:34 +0000
-Message-ID: <73794.c555800427@nixpkgs.nixlore.dev>
-In-Reply-To: <73794@nixpkgs.nixlore.dev>
-References: <73794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fontconfig: 2.12.6 -> 2.13.92
+Date: Wed, 20 Nov 2019 02:03:56 +0000
+Message-ID: <73795.c555801374@nixpkgs.nixlore.dev>
+In-Reply-To: <73795@nixpkgs.nixlore.dev>
+References: <73795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73794#issuecomment-555800427
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73795#issuecomment-555801374
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, it hasn't been worked on for several years... perhaps still useful.
+The DTD looks wrong. The element should have `EMPTY` as a content specifier.
