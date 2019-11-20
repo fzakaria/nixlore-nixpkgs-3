@@ -1,55 +1,37 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/manual: reword installation section
-Date: Wed, 20 Nov 2019 09:29:21 +0000
-Message-ID: <73808.patch.844625708e62@nixpkgs.nixlore.dev>
-In-Reply-To: <73808@nixpkgs.nixlore.dev>
-References: <73808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kops_1_15: init at 1.15.0
+Date: Wed, 20 Nov 2019 09:31:37 +0000
+Message-ID: <73809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73808/commits/844625708e62d22b9181fa72379d0d62285a5820
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73809
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounded a bit unprofessional and pessimistic. Was actually called out on
-twitter.
----
- nixos/doc/manual/installation/installing.xml | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/doc/manual/installation/installing.xml b/nixos/doc/manual/installation/installing.xml
-index 8ff920eb5a88..7991c43e01fe 100644
---- a/nixos/doc/manual/installation/installing.xml
-+++ b/nixos/doc/manual/installation/installing.xml
-@@ -392,11 +392,11 @@
-      <filename>hardware-configuration.nix</filename> is included from
-      <filename>configuration.nix</filename> and will be overwritten by future
-      invocations of <command>nixos-generate-config</command>; thus, you
--     generally should not modify it.) Additionally, you may want to look at 
-+     generally should not modify it.) Additionally, you may want to look at
-      <link xlink:href="https://github.com/NixOS/nixos-hardware">Hardware
-      configuration for known-hardware</link> at this point or after
-      installation.
--      
-+
-     </para>
-     <note>
-      <para>
-@@ -418,11 +418,11 @@
-      Do the installation:
- <screen>
- <prompt># </prompt>nixos-install</screen>
--     Cross fingers. If this fails due to a temporary problem (such as a network
--     issue while downloading binaries from the NixOS binary cache), you can
--     just re-run <command>nixos-install</command>. Otherwise, fix your
--     <filename>configuration.nix</filename> and then re-run
--     <command>nixos-install</command>.
-+     This will install your system based on the configuration you provided.
-+     If anything fails due to a configuration problem or any other issue
-+     (such as a network outage while downloading binaries from the NixOS
-+     binary cache), you can re-run <command>nixos-install</command> after
-+     fixing your <filename>configuration.nix</filename>.
-     </para>
-     <para>
-      As the last step, <command>nixos-install</command> will ask you to set the
+New package version
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @zimbatm
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73809
+base-commit: c8c6896471491210893ae34c8741a6c12e0c736e
