@@ -1,15 +1,23 @@
-From: "kragniz" <kragniz@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Backport hedgewars 1.0.0 to 19.09?
-Date: Wed, 20 Nov 2019 22:13:22 +0000
-Message-ID: <73829.c556469871@nixpkgs.nixlore.dev>
-In-Reply-To: <73829@nixpkgs.nixlore.dev>
-References: <73829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polkit: Don't build elogind on non-Linux.
+Date: Wed, 20 Nov 2019 22:24:21 +0000
+Message-ID: <73837.rc348777259@nixpkgs.nixlore.dev>
+In-Reply-To: <73837.rc348770910@nixpkgs.nixlore.dev>
+References: <73837@nixpkgs.nixlore.dev> <73837.rc348770910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73829#issuecomment-556469871
-X-GitHub-Login: kragniz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73837#discussion_r348777259
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1, there's no point in having the beta version in a release
+> diff --git a/pkgs/development/libraries/polkit/default.nix b/pkgs/development/libraries/polkit/default.nix
+> @@ -55,7 +55,8 @@ stdenv.mkDerivation rec {
+>      ++ [ libxslt docbook_xsl docbook_xml_dtd_412 ]; # man pages
+>    buildInputs =
+>      [ expat pam spidermonkey_60 ]
+> -    ++ (if useSystemd then [systemd] else [elogind])
+> +    # On Linux, fall back to elogind when systemd support is of.
+
+Thanks, fixed.
