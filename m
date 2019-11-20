@@ -1,17 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "marcus7070" <marcus7070@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] treewide: `set -u` everywhere
-Date: Wed, 20 Nov 2019 01:17:20 +0000
-Message-ID: <72347.c555790756@nixpkgs.nixlore.dev>
-In-Reply-To: <72347@nixpkgs.nixlore.dev>
-References: <72347@nixpkgs.nixlore.dev>
+Subject: Re: Packaging requests: CadQuery (python module)
+Date: Wed, 20 Nov 2019 03:07:10 +0000
+Message-ID: <72466.c555816186@nixpkgs.nixlore.dev>
+In-Reply-To: <72466@nixpkgs.nixlore.dev>
+References: <72466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72347#issuecomment-555790756
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72466#issuecomment-555816186
+X-GitHub-Login: marcus7070
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually my commit could not be enough, but @mic92's won't work either. The issue is bash says an undefined variable and and undefined variable are the same thing (which is terrible!!!).
-
-The direct workaround is awful `${foo+${foo[@]}}`, but thankfully there are other ways like `${#foo[@]}` to get the same result.
+I've packaged CadQuery in https://github.com/NixOS/nixpkgs/pull/66254, just waiting for it to be merged. I'd appreciate some attention on the PR, it's been open for 3 months now.
