@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "kragniz" <kragniz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polkit: Don't build elogind on non-Linux.
-Date: Wed, 20 Nov 2019 22:08:45 +0000
-Message-ID: <73837.r320376017@nixpkgs.nixlore.dev>
-In-Reply-To: <73837@nixpkgs.nixlore.dev>
-References: <73837@nixpkgs.nixlore.dev>
+Subject: Re: Backport hedgewars 1.0.0 to 19.09?
+Date: Wed, 20 Nov 2019 22:13:22 +0000
+Message-ID: <73829.c556469871@nixpkgs.nixlore.dev>
+In-Reply-To: <73829@nixpkgs.nixlore.dev>
+References: <73829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73837#pullrequestreview-320376017
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73829#issuecomment-556469871
+X-GitHub-Login: kragniz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
++1, there's no point in having the beta version in a release
