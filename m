@@ -1,34 +1,53 @@
-From: "kmcopper" <kmcopper@users.noreply.github.com>
+From: "Kyle Copperfield" <kmcopper@danwin1210.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/ksm: Enhancements and new ksmtuned package.
-Date: Wed, 20 Nov 2019 17:21:58 +0000
-Message-ID: <73823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/ksm: cleanup script and unit file. helps #73095
+Date: Wed, 20 Nov 2019 17:21:59 +0000
+Message-ID: <73823.patch.5f11c3681705@nixpkgs.nixlore.dev>
+In-Reply-To: <73823@nixpkgs.nixlore.dev>
+References: <73823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73823/commits/5f11c36817058c8903d8ae0a6906fa2eb786bb6b
 X-GitHub-Login: kmcopper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#73095 partially gave me the idea to work on this patch set to help unload udev-settle. I worked some additional enhancements to the ksm configuration while I was at it.
-
-###### Things done
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-There aren't really any of these for ksm but I would appreciate anybodies input on this
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73823
-base-commit: d8b7b590c7b1166fad48935d757c3ff10375c89a
+ nixos/modules/hardware/ksm.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
+
+diff --git a/nixos/modules/hardware/ksm.nix b/nixos/modules/hardware/ksm.nix
+index 0938dbdc1101..d815aa51db7b 100644
+--- a/nixos/modules/hardware/ksm.nix
++++ b/nixos/modules/hardware/ksm.nix
+@@ -11,7 +11,7 @@ in {
+   ];
+ 
+   options.hardware.ksm = {
+-    enable = mkEnableOption "Kernel Same-Page Merging";
++    enable = mkEnableOption "Kernel Samepage Merging";
+     sleep = mkOption {
+       type = types.nullOr types.int;
+       default = null;
+@@ -23,15 +23,14 @@ in {
+   };
+ 
+   config = mkIf cfg.enable {
+-    systemd.services.enable-ksm = {
+-      description = "Enable Kernel Same-Page Merging";
++    systemd.services.ksm = {
++      description = "Kernel Samepage Merging";
+       wantedBy = [ "multi-user.target" ];
+-      after = [ "systemd-udev-settle.service" ];
++      unitConfig.ConditionPathExists = "/sys/kernel/mm/ksm";
++      unitConfig.ConditionVirtualization = "no";
+       script = ''
+-        if [ -e /sys/kernel/mm/ksm ]; then
+-          echo 1 > /sys/kernel/mm/ksm/run
+-          ${optionalString (cfg.sleep != null) ''echo ${toString cfg.sleep} > /sys/kernel/mm/ksm/sleep_millisecs''}
+-        fi
++        echo 1 > /sys/kernel/mm/ksm/run
++        ${optionalString (cfg.sleep != null) ''echo ${toString cfg.sleep} > /sys/kernel/mm/ksm/sleep_millisecs''}
+       '';
+     };
+   };
