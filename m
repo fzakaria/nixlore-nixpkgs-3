@@ -1,116 +1,22 @@
-From: "Jacek Galowicz" <jacek.galowicz@cyberus-technology.de>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/mosquitto: Refactor integration test code
-Date: Wed, 20 Nov 2019 18:15:10 +0000
-Message-ID: <73827.patch.432f8a424b65@nixpkgs.nixlore.dev>
-In-Reply-To: <73827@nixpkgs.nixlore.dev>
-References: <73827@nixpkgs.nixlore.dev>
+Subject: [20.03] Remove `sd_image_raspberrypi4` from branch
+Date: Wed, 20 Nov 2019 18:15:32 +0000
+Message-ID: <73828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73827/commits/432f8a424b654955d01496db207cbcd6f10d587f
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73828
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/mosquitto.nix | 61 ++++++++++++++++++---------------------
- 1 file changed, 28 insertions(+), 33 deletions(-)
+This image is not a "release worthy" image. To reduce risks of users relying on such an image, it should be removed from 20.03 when 20.03 is forked.
 
-diff --git a/nixos/tests/mosquitto.nix b/nixos/tests/mosquitto.nix
-index 21df2a2ee1a4..1f2fdf4237fa 100644
---- a/nixos/tests/mosquitto.nix
-+++ b/nixos/tests/mosquitto.nix
-@@ -5,17 +5,6 @@ let
-   username = "mqtt";
-   password = "VERY_secret";
-   topic = "test/foo";
--
--  cmd = bin: pkgs.lib.concatStringsSep " " [
--    "${pkgs.mosquitto}/bin/mosquitto_${bin}"
--    "-V mqttv311"
--    "-h server"
--    "-p ${toString port}"
--    "-u ${username}"
--    "-P '${password}'"
--    "-t ${topic}"
--  ];
--
- in {
-   name = "mosquitto";
-   meta = with pkgs.stdenv.lib; {
-@@ -49,9 +38,27 @@ in {
- 
-   testScript = let
-     file = "/tmp/msg";
--    sub = args:
--      "(${cmd "sub"} -C 1 ${args} | tee ${file} &)";
-   in ''
-+    def mosquitto_cmd(binary):
-+        return (
-+            "${pkgs.mosquitto}/bin/mosquitto_{} "
-+            "-V mqttv311 "
-+            "-h server "
-+            "-p ${toString port} "
-+            "-u ${username} "
-+            "-P '${password}' "
-+            "-t ${topic}"
-+        ).format(binary)
-+
-+
-+    def publish(args):
-+        return "{} {}".format(mosquitto_cmd("pub"), args)
-+
-+
-+    def subscribe(args):
-+        return "({} -C 1 {} | tee ${file} &)".format(mosquitto_cmd("sub"), args)
-+
-+
-     start_all()
-     server.wait_for_unit("mosquitto.service")
- 
-@@ -59,37 +66,25 @@ in {
-         machine.fail("test -f ${file}")
- 
-     # QoS = 0, so only one subscribers should get it
--    server.execute(
--        "${sub "-q 0"}"
--    )
-+    server.execute(subscribe("-q 0"))
- 
-     # we need to give the subscribers some time to connect
-     client2.execute("sleep 5")
--    client2.succeed(
--        "${cmd "pub"} -m FOO -q 0"
--    )
-+    client2.succeed(publish("-m FOO -q 0"))
- 
-     server.wait_until_succeeds("grep -q FOO ${file}")
-     server.execute("rm ${file}")
- 
-     # QoS = 1, so both subscribers should get it
--    server.execute(
--        "${sub "-q 1"}"
--    )
--    client1.execute(
--        "${sub "-q 1"}"
--    )
-+    server.execute(subscribe("-q 1"))
-+    client1.execute(subscribe("-q 1"))
- 
-     # we need to give the subscribers some time to connect
-     client2.execute("sleep 5")
--    client2.succeed(
--        "${cmd "pub"} -m BAR -q 1"
--    )
--
--    server.wait_until_succeeds("grep -q BAR ${file}")
--    server.execute("rm ${file}")
-+    client2.succeed(publish("-m BAR -q 1"))
- 
--    client1.wait_until_succeeds("grep -q BAR ${file}")
--    client1.execute("rm ${file}")
-+    for machine in server, client1:
-+        machine.wait_until_succeeds("grep -q BAR ${file}")
-+        machine.execute("rm ${file}")
-   '';
- })
+The `sd_image_raspberrypi4` only exists due to the difficulties mainline Linux have with integrating the Raspberry Pi 4 within the mainline kernel. This image is expected to be removed the moment mainline can be used with the Raspberry Pi 4.
+
+Nixpkgs only targets the generic aarch64 image as a build product. No device-specific image is desired, nor desirable. This image is only produced as a best-effort for one of the most popular aarch64 platform.
+
+(Ping me at release time if you're not sure what this all means.)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/73828
