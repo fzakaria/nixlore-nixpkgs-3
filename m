@@ -1,49 +1,37 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Composer needs more ram
-Date: Wed, 20 Nov 2019 13:30:28 +0000
-Message-ID: <73816@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clojure: 1.10.1.469 -> 1.10.1.489
+Date: Wed, 20 Nov 2019 13:30:31 +0000
+Message-ID: <73817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73816
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73817
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Composer needs more ram. With projects with 180 packages it out of ram
+###### Motivation for this change
+Update clojure.
+Also simplify a bit the derivation and use nixpkgs format
 
-Fatal error: Allowed memory size of 1610612736 bytes exhausted (tried to allocate 4096 bytes) in phar:///nix/store/6my0l3i8q6bddp7fky4cpv8wrdkxv6fd-php-composer-1.9.0/libexec/composer/composer.phar/src/Composer/Repository/ComposerRepository.php on line 340
+###### Things done
 
-**To Reproduce**
-Have a project with much dependencies
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Expected behavior**
-It works
+###### Notify maintainers
 
-**Screenshots**
-
-
-**Additional context**
-Add any other context about the problem here.
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.3.11, NixOS, 20.03pre201791.c1966522d7d (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.1`
- - channels(root): `"nixos-20.03pre201791.c1966522d7d"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module: composer
-```
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/73816
+GitHub: https://github.com/NixOS/nixpkgs/pull/73817
+base-commit: c09e680e77bb7b7df35381a67e2ede035fea398f
