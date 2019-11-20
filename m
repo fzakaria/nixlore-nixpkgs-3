@@ -1,15 +1,15 @@
-From: "kendricktan" <kendricktan@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to Install PyTorch CUDA on non NixOS Machines
-Date: Thu, 31 Oct 2019 00:25:23 +0000
-Message-ID: <45692.closed.1572481523@nixpkgs.nixlore.dev>
-In-Reply-To: <45692@nixpkgs.nixlore.dev>
-References: <45692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos manual: releases workflow improvements
+Date: Wed, 20 Nov 2019 12:39:08 +0000
+Message-ID: <45957.merged.1574253548@nixpkgs.nixlore.dev>
+In-Reply-To: <45957@nixpkgs.nixlore.dev>
+References: <45957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45692
-X-GitHub-Login: kendricktan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45957
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as be6e0bf5c3976ccba66d20b2afde969696980c55.
