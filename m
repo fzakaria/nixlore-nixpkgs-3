@@ -1,17 +1,35 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polkit: Don't build elogind on non-Linux.
-Date: Wed, 20 Nov 2019 22:39:31 +0000
-Message-ID: <73837.c556497718@nixpkgs.nixlore.dev>
-In-Reply-To: <73837@nixpkgs.nixlore.dev>
-References: <73837@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] boohu: 0.12.0 -> 0.13.0
+Date: Wed, 20 Nov 2019 22:43:24 +0000
+Message-ID: <73838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73837#issuecomment-556497718
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73838
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, looks like the Darwin still fails to evaluate as much as on #60922 (commit 1ca49b80cb97daa053fb48d6751a5cb591a09f75), so while polkit doesn't build on Darwin more or less than it did there, I have at least restored the same way it depended on systemd on Darwin as before my change.
+###### Motivation for this change
 
-Good to merge from my side.
+Boohu version update :alien:
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md)
+
+@GrahamcOfBorg build boohu
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73838
+base-commit: 6db9f40641a2c8ada791e819340bef3e13b8b0c9
