@@ -1,30 +1,21 @@
-From: "dpaetzel" <dpaetzel@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kwallet complain about pinetry not installed when trying to open it
-Date: Wed, 20 Nov 2019 13:39:00 +0000
-Message-ID: <73332.c556007112@nixpkgs.nixlore.dev>
-In-Reply-To: <73332@nixpkgs.nixlore.dev>
-References: <73332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] microcodeIntel: 20191113 -> 20191115
+Date: Wed, 20 Nov 2019 14:14:42 +0000
+Message-ID: <73497.c556020908@nixpkgs.nixlore.dev>
+In-Reply-To: <73497@nixpkgs.nixlore.dev>
+References: <73497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73332#issuecomment-556007112
-X-GitHub-Login: dpaetzel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73497#issuecomment-556020908
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, it seems that having
+Tested on 19.09 and works for me on an 8700k.
+
 ```
-programs.gnupg.agent.enable = true;
+[    0.000000] microcode: microcode updated early to revision 0xca, date = 2019-10-03
 ```
-in `configuration.nix` and
-```
-services.gpg-agent = {                                                
-  enable = true;                                                                                                 
-  extraConfig = "pinentry-program ${pkgs.pinentry-gtk2}/bin/pinentry";
-};
-```
-in `home.nix` and then running
-```
-gpgconf --reload gpg-agent 
-```
-does the trick.
+
+The date seems off, but that's probably due to Intels release process. It clearly updated the microcode though.
