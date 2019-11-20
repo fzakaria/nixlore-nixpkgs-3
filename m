@@ -1,25 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xserver:services.xserver.xkbOptions is now commas
-Date: Wed, 20 Nov 2019 06:21:22 +0000
-Message-ID: <73394.r319569035@nixpkgs.nixlore.dev>
-In-Reply-To: <73394@nixpkgs.nixlore.dev>
-References: <73394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediathekview: 13.2.1 -> 13.5.0
+Date: Wed, 20 Nov 2019 07:14:11 +0000
+Message-ID: <73255.merged.1574234051@nixpkgs.nixlore.dev>
+In-Reply-To: <73255@nixpkgs.nixlore.dev>
+References: <73255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73394#pullrequestreview-319569035
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73255
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-@pasqui23 I'm seeing of a lot of your commits getting merged in like
-`title:commit description`
-
-when there's a missing space.
-
-Can we do?
-```
- nixos/xserver: xkbOptions is now commas
-```
+Merged into master as 3945c1d873538990706c1a821d3a4edd0c37513e.
