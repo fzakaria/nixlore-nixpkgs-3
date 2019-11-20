@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tensorboard failing to start in unstable
-Date: Wed, 20 Nov 2019 23:31:17 +0000
-Message-ID: <73840.c556548559@nixpkgs.nixlore.dev>
-In-Reply-To: <73840@nixpkgs.nixlore.dev>
-References: <73840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: disable failing test on darwin
+Date: Wed, 20 Nov 2019 23:35:55 +0000
+Message-ID: <73826.r320549038@nixpkgs.nixlore.dev>
+In-Reply-To: <73826@nixpkgs.nixlore.dev>
+References: <73826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73840#issuecomment-556548559
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73826#pullrequestreview-320549038
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pashashocky thank you for opening up an issue though :)
+I'm not ecstatic about disabling tests on Darwin without having an issue open to fix the tests properly.
+
+After all, even though the tested behavior seems to be a rare cornercase, it's still something that no longer behaves the way it should.
