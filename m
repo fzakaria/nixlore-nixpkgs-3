@@ -1,38 +1,30 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Twitch-Chat-Downloader: init with dependencies
-Date: Wed, 20 Nov 2019 16:56:04 +0000
-Message-ID: <71166.rc348628560@nixpkgs.nixlore.dev>
-In-Reply-To: <71166@nixpkgs.nixlore.dev>
-References: <71166@nixpkgs.nixlore.dev>
+Date: Wed, 20 Nov 2019 16:57:34 +0000
+Message-ID: <71166.rc348629395@nixpkgs.nixlore.dev>
+In-Reply-To: <71166.patch.97e110915eed@nixpkgs.nixlore.dev>
+References: <71166@nixpkgs.nixlore.dev> <71166.patch.97e110915eed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71166#discussion_r348628560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71166#discussion_r348629395
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rx/3.0.nix b/pkgs/development/python-modules/rx/3.0.nix
-> @@ -0,0 +1,31 @@
+> diff --git a/pkgs/tools/networking/twitch-chat-downloader/default.nix b/pkgs/tools/networking/twitch-chat-downloader/default.nix
+> @@ -0,0 +1,36 @@
 > [...]
-> +, lib
-> +, pytest
-> +, pytest-asyncio
-> +}:
+> +    pytz
+> +    requests
+> +    twitch-python
+> +  ];
 > +
-> +buildPythonPackage rec {
-> +  pname = "Rx";
-> +  version = "3.0.1";
+> +  # Twitch-Chat-Download has no tests at all. Sanity check the command manually.
+> +  checkPhase = ''
+> +    "$out"/bin/tcd --help >/dev/null || exit 1
 
-We can only have 1 version of package in nixpkgs, this is to avoid situations where two packages bring into the two versions as dependencies, only one of them will be able to be used at runtime.
-
-If you're freezing 1.6 for python2, then that's different, and you will need to add something similar to:
-
+The `|| exit 1` will only be called if the previous command failed, just return the original value
+```suggestion
+    "$out"/bin/tcd --help >/dev/null
 ```
-  imbalanced-learn =
-    if isPy27 then
-      callPackage ../development/python-modules/imbalanced-learn/0.4.nix { }
-    else
-      callPackage ../development/python-modules/imbalanced-learn { };
-```
-this way, only version is visible for a given interpreter.
