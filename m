@@ -1,29 +1,52 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "pirboazo" <pirboazo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/switch-to-configuration: restart changed socket units
-Date: Thu, 21 Nov 2019 16:53:38 +0000
-Message-ID: <73871.rc349201900@nixpkgs.nixlore.dev>
-In-Reply-To: <73871.patch.89806e95363f@nixpkgs.nixlore.dev>
-References: <73871@nixpkgs.nixlore.dev> <73871.patch.89806e95363f@nixpkgs.nixlore.dev>
+Subject: Re: openvpn: update-resolve-conf.sh not found
+Date: Thu, 21 Nov 2019 16:57:48 +0000
+Message-ID: <73822.c557176915@nixpkgs.nixlore.dev>
+In-Reply-To: <73822@nixpkgs.nixlore.dev>
+References: <73822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73871#discussion_r349201900
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73822#issuecomment-557176915
+X-GitHub-Login: pirboazo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
-> @@ -214,7 +214,17 @@ sub fingerprintUnit {
-> [...]
->                  $unitsToReload{$unit} = 1;
->                  recordUnit($reloadListFile, $unit);
-> -            } elsif ($unit =~ /\.socket$/ || $unit =~ /\.path$/ || $unit =~ /\.slice$/) {
-> +            } elsif ($unit =~ /\.socket$/) {
-> +                my $unitInfo = parseUnit($newUnitFile);
-> +                # If a socket unit has been changed, the corresponding
-> +                # service unit has to be stopped before the socket can
-> +                # be restarted.
+Hi @d-goldin,
+ 
+I think there are two problems.
 
-```suggestion
-                # be restarted. Service unit will be started automatically by the socket.
+1. The link to /etc/openvpn
+this can be easily bypassed by this command in configuration.nix
+
+`
+environment.etc.openvpn.source = pkgs.update-resolv-conf;
+`
+
+but currently this command is creating:
+the following path: /etc/openvpn/libexec/openvpn
+
+
+2. The presence of libexec/openvpn directories
+
+A modification in the package like this one
+
 ```
+installPhase = ''''.
+    install -Dm555 update-resolv-conf.sh $out/update-resolv-conf
+    install -Dm555 update-systemd-network.sh $out/update-systemd-network
+    for i in $out/*; do
+      wrapProgram $i --prefix PATH : ${binPath}
+    done
+  '';
+```
+would resolve the issue.
+
+However, I don't see the impact on other applications.
+
+ProtonVpn propose several > 550 configuration files, actually to use this file we must modify the path ( up and down)
+
+
+Pierre
+
+cc @abbradar as the maintainer
