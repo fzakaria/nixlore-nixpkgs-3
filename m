@@ -1,63 +1,42 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] blender: 2.80 -> 2.81
-Date: Thu, 21 Nov 2019 19:35:16 +0000
-Message-ID: <73875.patch.cc8ddeefea20@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] opensubdiv: remove cmake override
+Date: Thu, 21 Nov 2019 19:35:17 +0000
+Message-ID: <73875.patch.7e4ae7cc1bf3@nixpkgs.nixlore.dev>
 In-Reply-To: <73875@nixpkgs.nixlore.dev>
 References: <73875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73875/commits/cc8ddeefea20d10439cbc3850a2d608c2a6b2096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73875/commits/7e4ae7cc1bf34987c1ed8aa914cef4b71a26647f
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/blender/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
-index 3b98114c7107..b671663db8e8 100644
---- a/pkgs/applications/misc/blender/default.nix
-+++ b/pkgs/applications/misc/blender/default.nix
-@@ -2,6 +2,7 @@
- , ilmbase, libXi, libX11, libXext, libXrender
- , libjpeg, libpng, libsamplerate, libsndfile
- , libtiff, libGLU_combined, openal, opencolorio, openexr, openimageio, openjpeg_1, python3Packages
-+, openvdb, libXxf86vm, tbb
- , zlib, fftw, opensubdiv, freetype, jemalloc, ocl-icd, addOpenGLRunpath
- , jackaudioSupport ? false, libjack2
- , cudaSupport ? config.cudaSupport or false, cudatoolkit
-@@ -15,11 +16,11 @@ let python = python3Packages.python; in
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7a2fb63008e3..0656fb7d322f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7463,7 +7463,7 @@ in
+   zsh-navigation-tools = callPackage ../tools/misc/zsh-navigation-tools { };
  
- stdenv.mkDerivation rec {
-   pname = "blender";
--  version = "2.80";
-+  version = "2.81";
+   zsh-syntax-highlighting = callPackage ../shells/zsh/zsh-syntax-highlighting { };
+-  
++
+   zsh-fast-syntax-highlighting = callPackage ../shells/zsh/zsh-fast-syntax-highlighting { };
  
-   src = fetchurl {
--    url = "https://download.blender.org/source/${pname}-${version}.tar.gz";
--    sha256 = "1h550jisdbis50hxwk5kxrvrk1a6sh2fsri3yyj66vhzbi87x7fd";
-+    url = "https://download.blender.org/source/${pname}-${version}.tar.xz";
-+    sha256 = "1prp0f2152f1sz23jlc86vndfvmplb7qhllikkirq7hgpykrshna";
-   };
+   zsh-autosuggestions = callPackage ../shells/zsh/zsh-autosuggestions { };
+@@ -13368,9 +13368,7 @@ in
  
-   nativeBuildInputs = [ cmake ] ++ optional cudaSupport addOpenGLRunpath;
-@@ -29,6 +30,7 @@ stdenv.mkDerivation rec {
-       freetype libjpeg libpng libsamplerate libsndfile libtiff libGLU_combined openal
-       opencolorio openexr openimageio openjpeg_1 python zlib fftw jemalloc
-       (opensubdiv.override { inherit cudaSupport; })
-+      openvdb libXxf86vm tbb
-       makeWrapper
-     ]
-     ++ optional jackaudioSupport libjack2
-@@ -56,6 +58,9 @@ stdenv.mkDerivation rec {
-       "-DWITH_PYTHON_INSTALL=OFF"
-       "-DWITH_PYTHON_INSTALL_NUMPY=OFF"
-       "-DPYTHON_NUMPY_PATH=${python3Packages.numpy}/${python.sitePackages}"
-+      "-DWITH_OPENVDB=ON"
-+      "-DWITH_TBB=ON"
-+      "-DWITH_IMAGE_OPENJPEG=ON"
-     ]
-     ++ optional jackaudioSupport "-DWITH_JACK=ON"
-     ++ optional cudaSupport "-DWITH_CYCLES_CUDA_BINARIES=ON"
+   openssl-chacha = callPackage ../development/libraries/openssl/chacha.nix { };
+ 
+-  opensubdiv = callPackage ../development/libraries/opensubdiv {
+-    cmake = cmake_2_8;
+-  };
++  opensubdiv = callPackage ../development/libraries/opensubdiv { };
+ 
+   open-wbo = callPackage ../applications/science/logic/open-wbo {};
+ 
