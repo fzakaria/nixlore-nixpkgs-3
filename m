@@ -1,40 +1,42 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tnef: 1.4.17 -> 1.4.18 (security)
-Date: Thu, 21 Nov 2019 21:57:08 +0000
-Message-ID: <73882.patch.4285338948fe@nixpkgs.nixlore.dev>
-In-Reply-To: <73882@nixpkgs.nixlore.dev>
-References: <73882@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/14] [Second attempt] php74: init at 7.4.0
+Date: Thu, 21 Nov 2019 22:01:41 +0000
+Message-ID: <73883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73882/commits/4285338948fe8f07ccc8062d57f9e69a68045529
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73883
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-addresses CVE-2019-18849
----
- pkgs/applications/misc/tnef/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Because of a lot of the mess in #73151, I decided to create my own attempt to package php74 up.
 
-diff --git a/pkgs/applications/misc/tnef/default.nix b/pkgs/applications/misc/tnef/default.nix
-index cb70d57869c0..bbd3073a4d8e 100644
---- a/pkgs/applications/misc/tnef/default.nix
-+++ b/pkgs/applications/misc/tnef/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, fetchFromGitHub, autoreconfHook }:
- 
- stdenv.mkDerivation rec {
--  version = "1.4.17";
-+  version = "1.4.18";
-   pname = "tnef";
- 
-   src = fetchFromGitHub {
-     owner  = "verdammelt";
-     repo   = "tnef";
-     rev    = version;
--    sha256 = "0cq2xh5wd74qn6k2nnw5rayxgqhjl3jbzf4zlc4babcwxrv32ldh";
-+    sha256 = "104g48mcm00bgiyzas2vf86331w7bnw7h3bc11ib4lp7rz6zqfck";
-   };
- 
-   doCheck = true;
+So this is my attempt.
+
+I have taken the minimalist approach. I only changed things that needs to be changed. So only upgraded pecls of things that needed upgrades to work. Added asserts to pecls where upgrades doesn't help etc.
+
+I have built every pecl by hand while testing.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @aanderse @talyz @Izorkin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73883
+base-commit: d9ab267f75e2a9c386fe0dbee045db48764af029
