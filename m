@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "brodul" <brodul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Darwin bug on Hydra
-Date: Wed, 20 Nov 2019 09:09:10 +0000
-Message-ID: <66811.closed.1574240950@nixpkgs.nixlore.dev>
-In-Reply-To: <66811@nixpkgs.nixlore.dev>
-References: <66811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] minikube: 1.2.0 -> 1.6.2
+Date: Thu, 21 Nov 2019 12:39:39 +0000
+Message-ID: <66578.c557066954@nixpkgs.nixlore.dev>
+In-Reply-To: <66578@nixpkgs.nixlore.dev>
+References: <66578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66811
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66578#issuecomment-557066954
+X-GitHub-Login: brodul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Can we push this forward. The nix pkgs `minikube` is getting old.
