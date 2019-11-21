@@ -1,36 +1,27 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] enlightenment.terminology: 1.5.0 -> 1.6.0
-Date: Thu, 21 Nov 2019 04:47:21 +0000
-Message-ID: <73849.patch.57a6c3b80ca0@nixpkgs.nixlore.dev>
-In-Reply-To: <73849@nixpkgs.nixlore.dev>
-References: <73849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml-kafka: init at 0.4
+Date: Thu, 21 Nov 2019 07:10:40 +0000
+Message-ID: <73584.rc348923454@nixpkgs.nixlore.dev>
+In-Reply-To: <73584.patch.fb66ede5e127@nixpkgs.nixlore.dev>
+References: <73584@nixpkgs.nixlore.dev> <73584.patch.fb66ede5e127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73849/commits/57a6c3b80ca086ba7095f5e439385f3e56294b49
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73584#discussion_r348923454
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/enlightenment/terminology.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/ocaml-modules/kafka/default.nix b/pkgs/development/ocaml-modules/kafka/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    repo = "ocaml-kafka";
+> +    rev = version;
+> +    sha256 = "0lb8x0wh7sf8v9mjwhq32azjz54kw49fsjfb7m76z4nhxfkjw5hy";
+> +  };
+> +
+> +  buildInputs = [ ocaml findlib dune base cmdliner ocaml_lwt rdkafka zlib ];
+> +
+> +  propagatedBuildInputs = [ rdkafka zlib ];
 
-diff --git a/pkgs/desktops/enlightenment/terminology.nix b/pkgs/desktops/enlightenment/terminology.nix
-index 672e1b3da73c..ee140e091505 100644
---- a/pkgs/desktops/enlightenment/terminology.nix
-+++ b/pkgs/desktops/enlightenment/terminology.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "terminology";
--  version = "1.5.0";
-+  version = "1.6.0";
- 
-   src = fetchurl {
-     url = "http://download.enlightenment.org/rel/apps/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "0v4amfg8ji0mb6j7kcxh3wz1xw5zyxg4rw6ylx17rfw2nc1yamfy";
-+    sha256 = "0xxx4xyhis6fy3frgb34ip0aj0kc4zashf60gzbxmq5gadbb0p5r";
-   };
- 
-   nativeBuildInputs = [
+The libraries that appear in `propagatedBuildInputs` need not be duplicated in the `buildInputs` list.
