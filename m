@@ -1,15 +1,35 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 77: samba-4.10.8: 6 advisories
-Date: Thu, 21 Nov 2019 09:34:56 +0000
-Message-ID: <73682.c556999418@nixpkgs.nixlore.dev>
-In-Reply-To: <73682@nixpkgs.nixlore.dev>
-References: <73682@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab: 12.4.2 -> 12.4.3
+Date: Thu, 21 Nov 2019 09:35:13 +0000
+Message-ID: <73857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73682#issuecomment-556999418
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73857
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be handled now.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @talyz @fpletz @globin @krav
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73857
+base-commit: 6cffb5072f9ad20d3ddaa54469d9b38f8720291c
