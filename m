@@ -1,65 +1,82 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: =?utf-8?q?Milan_P=C3=A4ssler?= <mil@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] buildpack: init at 0.5.0
-Date: Thu, 21 Nov 2019 04:46:14 +0000
-Message-ID: <73849.patch.d3df05e61d17@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] giada: init at 0.15.4
+Date: Thu, 21 Nov 2019 04:46:15 +0000
+Message-ID: <73849.patch.cb0b0e93a380@nixpkgs.nixlore.dev>
 In-Reply-To: <73849@nixpkgs.nixlore.dev>
 References: <73849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73849/commits/d3df05e61d17e20f9c345f45c80a12675b5ac087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73849/commits/cb0b0e93a380d85d901b056b5df3570841899678
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/buildpack/default.nix | 26 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/tools/buildpack/default.nix
+ pkgs/applications/audio/giada/default.nix | 43 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/applications/audio/giada/default.nix
 
-diff --git a/pkgs/development/tools/buildpack/default.nix b/pkgs/development/tools/buildpack/default.nix
+diff --git a/pkgs/applications/audio/giada/default.nix b/pkgs/applications/audio/giada/default.nix
 new file mode 100644
-index 000000000000..8c1a2bbb62d4
+index 000000000000..3c32365b97f5
 --- /dev/null
-+++ b/pkgs/development/tools/buildpack/default.nix
-@@ -0,0 +1,26 @@
-+{ lib, buildGoPackage, fetchFromGitHub }:
++++ b/pkgs/applications/audio/giada/default.nix
+@@ -0,0 +1,43 @@
++{ lib, stdenv, fetchFromGitHub, autoreconfHook,
++  fltk, jansson, rtmidi, libsamplerate, libsndfile,
++  jack2, alsaLib, libpulseaudio,
++  libXpm, libXinerama, libXcursor }:
 +
-+buildGoPackage rec {
-+  pname = "pack";
-+  version = "0.5.0";
++stdenv.mkDerivation rec {
++  pname = "giada";
++  version = "0.15.4";
 +
 +  src = fetchFromGitHub {
-+    owner = "buildpack";
++    owner = "monocasual";
 +    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "0yh62h7lz2i07gixccmfyxk607djp1nrs57rzk7nkxnjcj4jj5sr";
++    sha256 = "0a5lqzxs417alpjr42q5197v6dwgrc74434znszk4lfhivr88p8v";
 +  };
 +
-+  goPackagePath = "github.com/buildpack/pack";
-+
-+  subPackages = [ "cmd/pack" ];
-+
-+  buildFlagsArray = [ "-ldflags=-s -w -X github.com/buildpack/pack/cmd.Version=${version}" ];
++  configureFlags = [ "--target=linux" ];
++  nativeBuildInputs = [
++    autoreconfHook
++  ];
++  buildInputs = [
++    fltk
++    libsndfile
++    libsamplerate
++    jansson
++    rtmidi
++    libXpm
++    jack2
++    alsaLib
++    libpulseaudio
++    libXinerama
++    libXcursor
++  ];
 +
 +  meta = with lib; {
-+    homepage = "https://buildpacks.io/";
-+    description = "Local CLI for building apps using Cloud Native Buildpacks";
-+    license = licenses.asl20;
-+    maintainers = [ maintainers.marsam ];
++    description = "A free, minimal, hardcore audio tool for DJs, live performers and electronic musicians";
++    homepage = "https://giadamusic.com/";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ petabyteboy ];
++    platforms = platforms.all;
++    broken = stdenv.hostPlatform.isAarch64; # produces build failure on aarch64-linux
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 111f3df981f5..47a00d800804 100644
+index 8b02d3e29da8..9b7d077ac005 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1249,6 +1249,8 @@ in
-     asciidoc = asciidoc-full;
-   };
+@@ -19021,6 +19021,8 @@ in
  
-+  buildpack = callPackage ../development/tools/buildpack { };
+   svox = callPackage ../applications/audio/svox { };
+ 
++  giada = callPackage ../applications/audio/giada {};
 +
-   buildtorrent = callPackage ../tools/misc/buildtorrent { };
- 
-   bustle = haskellPackages.bustle;
+   gkrellm = callPackage ../applications/misc/gkrellm {
+     inherit (darwin) IOKit;
+   };
