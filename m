@@ -1,76 +1,57 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.pydocstyle: freeze at 2.1.1
-Date: Thu, 21 Nov 2019 23:52:37 +0000
-Message-ID: <73889.patch.37b3d7cec97f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pydocstyle: 2.1.1 -> 4.0.1
+Date: Thu, 21 Nov 2019 23:52:38 +0000
+Message-ID: <73889.patch.a302766784b8@nixpkgs.nixlore.dev>
 In-Reply-To: <73889@nixpkgs.nixlore.dev>
 References: <73889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73889/commits/37b3d7cec97fc34e8fa02da0ebce93b5657555fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73889/commits/a302766784b89f47426fccab1e34473331f19e29
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pydocstyle/2.nix           | 33 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  6 +++-
- 2 files changed, 38 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/python-modules/pydocstyle/2.nix
+ .../python-modules/pydocstyle/default.nix     | 20 ++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydocstyle/2.nix b/pkgs/development/python-modules/pydocstyle/2.nix
-new file mode 100644
-index 000000000000..a2f2daa2fe9c
---- /dev/null
-+++ b/pkgs/development/python-modules/pydocstyle/2.nix
-@@ -0,0 +1,33 @@
-+{ lib, buildPythonPackage, fetchFromGitHub, isPy3k, pythonOlder
-+, snowballstemmer, six, configparser
-+, pytest, pytestpep8, mock, pathlib }:
-+
-+buildPythonPackage rec {
-+  pname = "pydocstyle";
-+  version = "2.1.1";
-+
-+  # no tests on PyPI
-+  # https://github.com/PyCQA/pydocstyle/issues/302
-+  src = fetchFromGitHub {
-+    owner = "PyCQA";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "1h0k8lpx14svc8dini62j0kqiam10pck5sdzvxa4xhsx7y689g5l";
-+  };
-+
-+  propagatedBuildInputs = [ snowballstemmer six ] ++ lib.optional (!isPy3k) configparser;
-+
-+  checkInputs = [ pytest pytestpep8 mock ] ++ lib.optional (pythonOlder "3.4") pathlib;
-+
-+  checkPhase = ''
-+    # test_integration.py installs packages via pip
-+    py.test --pep8 --cache-clear -vv src/tests -k "not test_integration"
-+  '';
-+
-+  meta = with lib; {
-+    description = "Python docstring style checker";
-+    homepage = https://github.com/PyCQA/pydocstyle/;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ dzabraev ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a4ab06b0db05..5c3800b72eff 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -954,7 +954,11 @@ in {
+diff --git a/pkgs/development/python-modules/pydocstyle/default.nix b/pkgs/development/python-modules/pydocstyle/default.nix
+index a2f2daa2fe9c..39d9f9f9a23d 100644
+--- a/pkgs/development/python-modules/pydocstyle/default.nix
++++ b/pkgs/development/python-modules/pydocstyle/default.nix
+@@ -1,23 +1,25 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, isPy3k, pythonOlder
+-, snowballstemmer, six, configparser
+-, pytest, pytestpep8, mock, pathlib }:
++{ lib, buildPythonPackage, fetchFromGitHub, isPy3k
++, mock
++, pytest
++, pytestpep8
++, snowballstemmer
++}:
  
-   pydbus = callPackage ../development/python-modules/pydbus { };
+ buildPythonPackage rec {
+   pname = "pydocstyle";
+-  version = "2.1.1";
++  version = "4.0.1";
++  disabled = !isPy3k;
  
--  pydocstyle = callPackage ../development/python-modules/pydocstyle { };
-+  pydocstyle =
-+    if isPy27 then
-+      callPackage ../development/python-modules/pydocstyle/2.nix { }
-+    else
-+      callPackage ../development/python-modules/pydocstyle { };
+-  # no tests on PyPI
+-  # https://github.com/PyCQA/pydocstyle/issues/302
+   src = fetchFromGitHub {
+     owner = "PyCQA";
+     repo = pname;
+     rev = version;
+-    sha256 = "1h0k8lpx14svc8dini62j0kqiam10pck5sdzvxa4xhsx7y689g5l";
++    sha256 = "1sr8d2fsfpam4f14v4als6g2v6s3n9h138vxlwhd6slb3ll14y4l";
+   };
  
-   pydocumentdb = callPackage ../development/python-modules/pydocumentdb { };
+-  propagatedBuildInputs = [ snowballstemmer six ] ++ lib.optional (!isPy3k) configparser;
++  propagatedBuildInputs = [ snowballstemmer ];
  
+-  checkInputs = [ pytest pytestpep8 mock ] ++ lib.optional (pythonOlder "3.4") pathlib;
++  checkInputs = [ pytest pytestpep8 mock ];
+ 
+   checkPhase = ''
+     # test_integration.py installs packages via pip
