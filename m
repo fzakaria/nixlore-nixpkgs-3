@@ -1,21 +1,37 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia-smi only reporting 3/4 GPUs while Ubuntu reports 4/4 GPUs
-Date: Thu, 21 Nov 2019 03:48:50 +0000
-Message-ID: <73804.c556907600@nixpkgs.nixlore.dev>
-In-Reply-To: <73804@nixpkgs.nixlore.dev>
-References: <73804@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] WIP: Merge master into structured attrs
+Date: Thu, 21 Nov 2019 04:45:41 +0000
+Message-ID: <73849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73804#issuecomment-556907600
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73849
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you're talking about prime render offload, it'll need patches to nixpkgs since it hasn't been merged to master yet. The core patch for the feature is contained in https://github.com/NixOS/nixpkgs/pull/66601. I don't know how much you'll actually be suspending or hibernating but if you ever want to do those you probably want https://github.com/NixOS/nixpkgs/pull/73530 as well. There's also https://github.com/NixOS/nixpkgs/pull/73167 for the latest release for NVIDIA. For the "experimental" PM for Turing GPUs, you probably want to look here [1].
+###### Motivation for this change
 
-Also just a warning but I have no clue how this works with multiple GPUs since NVIDIA users are pretty sparse as is here and most of us only have an iGPU and dGPU so yeah.
+I wanted to get the latest `bash -e` fixes from `staging-next` after it was merged in master. Gotta fix the GCC stuff though.
 
-[1] https://download.nvidia.com/XFree86/Linux-x86_64/440.26/README/dynamicpowermanagement.html
+###### Things done
 
-So uh, while I was typing this I kinda came to the realization that I assumed that render offload would only have 1 dGPU from my setup and that isn't really required but due to it, it wouldn't really work with multiple GPUs as of yet.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73849
+base-commit: 7662fd9ef95a26e95f2c0eded1e2889362ff396d
