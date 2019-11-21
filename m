@@ -1,53 +1,38 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] ideogram: 1.2.2 -> 1.3.0
-Date: Thu, 21 Nov 2019 15:17:21 +0000
-Message-ID: <73869.patch.2c15a5f1b831@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] formatter: 0.3.0 -> 0.3.1
+Date: Thu, 21 Nov 2019 15:17:22 +0000
+Message-ID: <73869.patch.13d82c9d679b@nixpkgs.nixlore.dev>
 In-Reply-To: <73869@nixpkgs.nixlore.dev>
 References: <73869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73869/commits/2c15a5f1b831d18e0c31d390dbb3768bcf748e16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73869/commits/13d82c9d679b8613abc8d6364a8cfe3277e38531
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/ideogram/default.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+ pkgs/applications/misc/formatter/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/graphics/ideogram/default.nix b/pkgs/applications/graphics/ideogram/default.nix
-index 61b45ce16032..36afe8dd3e00 100644
---- a/pkgs/applications/graphics/ideogram/default.nix
-+++ b/pkgs/applications/graphics/ideogram/default.nix
-@@ -17,13 +17,13 @@
+diff --git a/pkgs/applications/misc/formatter/default.nix b/pkgs/applications/misc/formatter/default.nix
+index d81e21f73ed9..26478c7f2ed0 100644
+--- a/pkgs/applications/misc/formatter/default.nix
++++ b/pkgs/applications/misc/formatter/default.nix
+@@ -20,13 +20,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "ideogram";
--  version = "1.2.2";
-+  version = "1.3.0";
+   pname = "formatter";
+-  version = "0.3.0";
++  version = "0.3.1";
  
    src = fetchFromGitHub {
-     owner = "cassidyjames";
-     repo = pname;
+     owner = "Djaler";
+     repo = "Formatter";
      rev = version;
--    sha256 = "1qakgg3y4n2vcnykk2004ndvwmjbk2yy0p4j30mlb7p14dxscif6";
-+    sha256 = "0ghc7hk4b4r3a0x9r30rrgv3rarxyjr2hf9ig244xwvhh5rn3j10";
+-    sha256 = "145742dk16736zxj30rzn61h4k0xpggfsbqkxllxd302mgbmxlzq";
++    sha256 = "1ghxd2h0pklhlrjslfr46vza1kjsm3mr0sdzzjiqi9jd6hddnk7i";
    };
  
-   nativeBuildInputs = [
-@@ -45,14 +45,6 @@ stdenv.mkDerivation rec {
-     xorg.libXtst
-   ];
- 
--  patches = [
--    # See: https://github.com/cassidyjames/ideogram/issues/26
--    (fetchpatch {
--      url = "https://github.com/cassidyjames/ideogram/commit/65994ee11bd21f8316b057cec01afbf50639a708.patch";
--      sha256 = "12vrvvggpqq53dmhbm7gbbbigncn19m1fjln9wxaady21m0w776c";
--    })
--  ];
--
-   postPatch = ''
-     chmod +x meson/post_install.py
-     patchShebangs meson/post_install.py
+   patches = [
