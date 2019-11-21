@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.LanguageClient-neovim: 0.1.154 -> 0.1.155
-Date: Thu, 21 Nov 2019 16:16:07 +0000
-Message-ID: <73832.c557157936@nixpkgs.nixlore.dev>
-In-Reply-To: <73832@nixpkgs.nixlore.dev>
-References: <73832@nixpkgs.nixlore.dev>
+Subject: Re: ms-python.python vscode extension fails with "... Couldn't find a valid ICU package ..."
+Date: Thu, 21 Nov 2019 16:27:46 +0000
+Message-ID: <73810.c557163270@nixpkgs.nixlore.dev>
+In-Reply-To: <73810@nixpkgs.nixlore.dev>
+References: <73810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73832#issuecomment-557157936
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73810#issuecomment-557163270
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build vimPlugins.LanguageClient-neovim
+I think the underlying failure, is that isExecutable() returns false on the shared libraries, thus skips editing their rpaths
