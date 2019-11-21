@@ -1,22 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manylinux packages for Python
-Date: Thu, 21 Nov 2019 17:52:31 +0000
-Message-ID: <73866.rc349232033@nixpkgs.nixlore.dev>
-In-Reply-To: <73866.rc349223110@nixpkgs.nixlore.dev>
-References: <73866@nixpkgs.nixlore.dev> <73866.rc349223110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [CI] Update packages I maintain
+Date: Thu, 21 Nov 2019 17:56:21 +0000
+Message-ID: <73869.c557201002@nixpkgs.nixlore.dev>
+In-Reply-To: <73869@nixpkgs.nixlore.dev>
+References: <73869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73866#discussion_r349232033
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73869#issuecomment-557201002
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -9181,6 +9181,8 @@ in
->    pypy27Packages = pypy27.pkgs;
->    pypy3Packages = pypy3.pkgs;
->  
-> +  manylinuxPackages = callPackage ./../development/interpreters/python/manylinux { };
+> `nix-review` passes on NixOS
+> diff LGTM
+> commits LGTM
+> didn't really test though
+> 
+> ```
+> [2 built, 2 copied (0.0 MiB), 0.0 MiB DL]
+> https://github.com/NixOS/nixpkgs/pull/73869
+> 10 package were built:
+> adwaita-qt aesop ephemeral formatter ideogram meteo python27Packages.anytree python37Packages.anytree python38Packages.anytree qgnomeplatform
+> ```
 
-hmmm, I abandon my renaming stance, but still think it should be moved to `python.manylinuxPackages`, or `python.pkgs.manylinuxPackages`
+Thanks for building it though :+1:
