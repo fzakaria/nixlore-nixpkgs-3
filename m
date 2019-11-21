@@ -1,37 +1,43 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] WIP: Merge master into structured attrs
-Date: Thu, 21 Nov 2019 04:45:41 +0000
-Message-ID: <73849@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] masterpdfeditor: 5.4.10 -> 5.4.38
+Date: Thu, 21 Nov 2019 04:45:42 +0000
+Message-ID: <73849.patch.aad0960f196a@nixpkgs.nixlore.dev>
+In-Reply-To: <73849@nixpkgs.nixlore.dev>
+References: <73849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73849/commits/aad0960f196acf1d17627daa5b7b16908f5a0a85
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I wanted to get the latest `bash -e` fixes from `staging-next` after it was merged in master. Gotta fix the GCC stuff though.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+https://code-industry.net/what-is-new-in-master-pdf-editor-5/
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73849
-base-commit: 7662fd9ef95a26e95f2c0eded1e2889362ff396d
+ pkgs/applications/misc/masterpdfeditor/default.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/misc/masterpdfeditor/default.nix b/pkgs/applications/misc/masterpdfeditor/default.nix
+index 1474ea2fc4f2..5df4a1b8d93c 100644
+--- a/pkgs/applications/misc/masterpdfeditor/default.nix
++++ b/pkgs/applications/misc/masterpdfeditor/default.nix
+@@ -1,15 +1,12 @@
+ { stdenv, fetchurl, sane-backends, qtbase, qtsvg, nss, autoPatchelfHook, lib, wrapQtAppsHook }:
+ 
+-let
+-  version = "5.4.10";
+-
+-in stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "masterpdfeditor";
+-  inherit version;
++  version = "5.4.38";
+ 
+   src = fetchurl {
+-    url = "https://code-industry.net/public/master-pdf-editor-${version}_qt5.amd64.tar.gz";
+-    sha256 = "1902ahb2g9xanrip1n0ihr31az8sv9fsvzddnzf70kbwlfclnqf7";
++    url = "https://code-industry.net/public/master-pdf-editor-${version}-qt5.amd64.tar.gz";
++    sha256 = "0fidy8gd4mqvyfgmrwdiz8z53dyzihqqhgfrffj0z0idm2zi4mcq";
+   };
+ 
+   nativeBuildInputs = [ autoPatchelfHook wrapQtAppsHook ];
