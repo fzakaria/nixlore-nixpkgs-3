@@ -1,15 +1,15 @@
-From: "PlumpMath" <PlumpMath@users.noreply.github.com>
+From: "servalcatty" <servalcatty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pythonPackages.cadquery: init at 2.0RC0 & cq-editor: init at 0.1RC1
-Date: Wed, 20 Nov 2019 14:05:01 +0000
-Message-ID: <66254.c556016969@nixpkgs.nixlore.dev>
-In-Reply-To: <66254@nixpkgs.nixlore.dev>
-References: <66254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] v2ray: init at 4.21.3
+Date: Thu, 21 Nov 2019 13:57:58 +0000
+Message-ID: <66089.c557096026@nixpkgs.nixlore.dev>
+In-Reply-To: <66089@nixpkgs.nixlore.dev>
+References: <66089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66254#issuecomment-556016969
-X-GitHub-Login: PlumpMath
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66089#issuecomment-557096026
+X-GitHub-Login: servalcatty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am going home after finishing my work at the company. I'll get home soon and try to install it. Thanks a lot. ~,.~
+Bumped versions of assets and added v2ray service module.
