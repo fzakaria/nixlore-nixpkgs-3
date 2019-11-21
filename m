@@ -1,116 +1,137 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/plasma5: drop enableQt4Support option
-Date: Thu, 21 Nov 2019 20:10:47 +0000
-Message-ID: <73876.patch.77661f8cfde4@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/4]_libsForQt5.phonon-backend-gstreamer:_4.9.0_?= =?utf-8?q?=E2=86=92_4.10.0?=
+Date: Thu, 21 Nov 2019 20:10:48 +0000
+Message-ID: <73876.patch.c6147f7ec889@nixpkgs.nixlore.dev>
 In-Reply-To: <73876@nixpkgs.nixlore.dev>
 References: <73876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73876/commits/77661f8cfde49992338daf7d0bdd35eb93d65624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73876/commits/c6147f7ec8895f7dbeea4142d9d7b4082f628ea5
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Phonon no longer supports Qt4 so this is useless.
----
- .../manual/configuration/profiles/graphical.xml   |  4 +---
- nixos/doc/manual/release-notes/rl-2003.xml        |  5 +++++
- .../cd-dvd/installation-cd-graphical-kde.nix      |  1 -
- nixos/modules/profiles/graphical.nix              |  1 -
- .../services/x11/desktop-managers/plasma5.nix     | 15 +++------------
- 5 files changed, 9 insertions(+), 17 deletions(-)
+Required to build with Phonon 4.11 (https://github.com/NixOS/nixpkgs/pull/71745). Not having this blocks the channels.
 
-diff --git a/nixos/doc/manual/configuration/profiles/graphical.xml b/nixos/doc/manual/configuration/profiles/graphical.xml
-index 73e3abc59d0c..cc6d0825d241 100644
---- a/nixos/doc/manual/configuration/profiles/graphical.xml
-+++ b/nixos/doc/manual/configuration/profiles/graphical.xml
-@@ -13,9 +13,7 @@
-  <para>
-   It sets <xref linkend="opt-services.xserver.enable"/>,
-   <xref linkend="opt-services.xserver.displayManager.sddm.enable"/>,
--  <xref linkend="opt-services.xserver.desktopManager.plasma5.enable"/> (
--  <link linkend="opt-services.xserver.desktopManager.plasma5.enableQt4Support">
--  without Qt4 Support</link>), and
-+  <xref linkend="opt-services.xserver.desktopManager.plasma5.enable"/>, and
-   <xref linkend="opt-services.xserver.libinput.enable"/> to true. It also
-   includes glxinfo and firefox in the system packages list.
-  </para>
-diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
-index 1ea07679dab5..6916fd225dac 100644
---- a/nixos/doc/manual/release-notes/rl-2003.xml
-+++ b/nixos/doc/manual/release-notes/rl-2003.xml
-@@ -171,6 +171,11 @@
-       setting <literal>serviceConfig.PrivateTmp</literal> to <literal>false</literal> for each phpfpm unit.
-     </para>
-    </listitem>
-+   <listitem>
-+    <para>
-+     KDE’s old multimedia framework Phonon no longer supports Qt 4. For that reason, Plasma desktop also does not have <option>enableQt4Support</option> option any more.
-+    </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
+Requires qttools for Qt5LinguistTools.
+
+Qt4 support removed since Phonon no longer supports it either.
+
+Co-authored-by: worldofpeace <worldofpeace@protonmail.ch>
+---
+ .../libraries/phonon/backends/gstreamer.nix   | 41 ++++++++++---------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  6 +--
+ 3 files changed, 23 insertions(+), 25 deletions(-)
+
+diff --git a/pkgs/development/libraries/phonon/backends/gstreamer.nix b/pkgs/development/libraries/phonon/backends/gstreamer.nix
+index ef7633dadaf3..d9267827e779 100644
+--- a/pkgs/development/libraries/phonon/backends/gstreamer.nix
++++ b/pkgs/development/libraries/phonon/backends/gstreamer.nix
+@@ -1,21 +1,13 @@
+ { stdenv, lib, fetchurl, cmake, gst_all_1, phonon, pkgconfig
+-, extra-cmake-modules, qtbase ? null, qtx11extras ? null, qt4 ? null
+-, withQt5 ? false
++, extra-cmake-modules, qttools, qtbase, qtx11extras
+ , debug ? false
+ }:
  
-diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-kde.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-kde.nix
-index 6a10a6404e67..e00d3f7535b2 100644
---- a/nixos/modules/installer/cd-dvd/installation-cd-graphical-kde.nix
-+++ b/nixos/modules/installer/cd-dvd/installation-cd-graphical-kde.nix
-@@ -11,7 +11,6 @@ with lib;
-   services.xserver = {
-     desktopManager.plasma5 = {
-       enable = true;
--      enableQt4Support = false;
-     };
+ with lib;
  
-     # Automatically login as nixos.
-diff --git a/nixos/modules/profiles/graphical.nix b/nixos/modules/profiles/graphical.nix
-index ac3c228b3c65..d80456cede56 100644
---- a/nixos/modules/profiles/graphical.nix
-+++ b/nixos/modules/profiles/graphical.nix
-@@ -9,7 +9,6 @@
-     displayManager.sddm.enable = true;
-     desktopManager.plasma5 = {
-       enable = true;
--      enableQt4Support = false;
-     };
-     libinput.enable = true; # for touchpad support on many laptops
-   };
-diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-index b48ca3fad939..da8bdcb78c43 100644
---- a/nixos/modules/services/x11/desktop-managers/plasma5.nix
-+++ b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-@@ -27,20 +27,13 @@ in
-         example = "vlc";
-         description = "Phonon audio backend to install.";
-       };
+-let
+-  v = "4.9.0";
++stdenv.mkDerivation rec {
+   pname = "phonon-backend-gstreamer";
+-in
 -
--      enableQt4Support = mkOption {
--        type = types.bool;
--        default = true;
--        description = ''
--          Enable support for Qt 4-based applications. Particularly, install a
--          default backend for Phonon.
--        '';
--      };
+-assert withQt5 -> qtbase != null;
+-assert withQt5 -> qtx11extras != null;
 -
-     };
+-stdenv.mkDerivation {
+-  name = "${pname}-${if withQt5 then "qt5" else "qt4"}-${v}";
++  version = "4.10.0";
  
+   meta = with stdenv.lib; {
+     homepage = https://phonon.kde.org/;
+@@ -26,8 +18,8 @@ stdenv.mkDerivation {
    };
  
-+  imports = [
-+    (mkRemovedOptionModule [ "services" "xserver" "desktopManager" "plasma5" "enableQt4Support" ] "Phonon no longer supports Qt 4.")
+   src = fetchurl {
+-    url = "mirror://kde/stable/phonon/${pname}/${v}/${pname}-${v}.tar.xz";
+-    sha256 = "1wc5p1rqglf0n1avp55s50k7fjdzdrhg0gind15k8796w7nfbhyf";
++    url = "mirror://kde/stable/phonon/${pname}/${version}/${pname}-${version}.tar.xz";
++    sha256 = "1wk1ip2w7fkh65zk6rilj314dna0hgsv2xhjmpr5w08xa8sii1y5";
+   };
+ 
+   # Hardcode paths to useful plugins so the backend doesn't depend
+@@ -52,17 +44,26 @@ stdenv.mkDerivation {
+       ''-DGST_PLUGIN_PATH_1_0="${gstPluginPaths}"''
+     ];
+ 
+-  buildInputs = with gst_all_1;
+-    [ gstreamer gst-plugins-base phonon ]
+-    ++ (if withQt5 then [ qtbase qtx11extras ] else [ qt4 ]);
++  buildInputs = with gst_all_1; [
++    gstreamer
++    gst-plugins-base
++    phonon
++    qtbase
++    qtx11extras
 +  ];
  
-   config = mkMerge [
-     (mkIf cfg.enable {
-@@ -173,9 +166,7 @@ in
+   # cleanup: the build system creates (empty) $out/$out/share/icons (double prefix)
+   # if DESTDIR is unset
+   DESTDIR="/";
  
-         # Phonon audio backend
-         ++ lib.optional (cfg.phononBackend == "gstreamer") libsForQt5.phonon-backend-gstreamer
--        ++ lib.optional (cfg.phononBackend == "gstreamer" && cfg.enableQt4Support) pkgs.phonon-backend-gstreamer
-         ++ lib.optional (cfg.phononBackend == "vlc") libsForQt5.phonon-backend-vlc
--        ++ lib.optional (cfg.phononBackend == "vlc" && cfg.enableQt4Support) pkgs.phonon-backend-vlc
+-  nativeBuildInputs = [ cmake pkgconfig ] ++ optional withQt5 extra-cmake-modules;
++  nativeBuildInputs = [
++    cmake
++    pkgconfig
++    extra-cmake-modules
++    qttools
++  ];
  
-         # Optional hardware support features
-         ++ lib.optionals config.hardware.bluetooth.enable [ bluedevil bluez-qt ]
+-  cmakeFlags =
+-    [ "-DCMAKE_BUILD_TYPE=${if debug then "Debug" else "Release"}" ]
+-    ++ optional withQt5 "-DPHONON_BUILD_PHONON4QT5=ON";
++  cmakeFlags = [
++    "-DCMAKE_BUILD_TYPE=${if debug then "Debug" else "Release"}"
++  ];
+ }
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 815d0ee9ae89..0424b6e28958 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -309,6 +309,7 @@ mapAliases ({
+   procps-ng = procps; # added 2018-06-08
+   pyo3-pack = maturin;
+   pulseaudioLight = pulseaudio; # added 2018-04-25
++  phonon-backend-gstreamer = throw "Please use libsForQt5.phonon-backend-gstreamer, as Qt4 support in this package has been removed."; # added 2019-11-22
+   qca-qt5 = libsForQt5.qca-qt5;  # added 2015-12-19
+   quake3game = ioquake3; # added 2016-01-14
+   qwt6 = libsForQt5.qwt;  # added 2015-12-19
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 81c24b524f3a..e26fe3bea360 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13414,8 +13414,6 @@ in
+ 
+   phonon = callPackage ../development/libraries/phonon {};
+ 
+-  phonon-backend-gstreamer = callPackage ../development/libraries/phonon/backends/gstreamer.nix {};
+-
+   # TODO(@Ma27) get rid of that as soon as QT4 can be dropped
+   phonon-backend-vlc = callPackage ../development/libraries/phonon/backends/vlc.nix {
+     withQt4 = true;
+@@ -13709,9 +13707,7 @@ in
+       withQt5 = true;
+     };
+ 
+-    phonon-backend-gstreamer = callPackage ../development/libraries/phonon/backends/gstreamer.nix {
+-      withQt5 = true;
+-    };
++    phonon-backend-gstreamer = callPackage ../development/libraries/phonon/backends/gstreamer.nix { };
+ 
+     phonon-backend-vlc = callPackage ../development/libraries/phonon/backends/vlc.nix { };
+ 
