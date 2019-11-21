@@ -1,27 +1,37 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "d-xo" <d-xo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Multithreaded perl on darwin
-Date: Thu, 21 Nov 2019 17:58:04 +0000
-Message-ID: <73819.rc349234624@nixpkgs.nixlore.dev>
-In-Reply-To: <73819.patch.b5b49edae3d3@nixpkgs.nixlore.dev>
-References: <73819@nixpkgs.nixlore.dev> <73819.patch.b5b49edae3d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aerc: 0.2.1 -> 0.3.0
+Date: Thu, 21 Nov 2019 18:08:29 +0000
+Message-ID: <73873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73819#discussion_r349234624
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73873
+X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/perl/default.nix b/pkgs/development/interpreters/perl/default.nix
-> @@ -1,11 +1,11 @@
-> [...]
-> +, enableThreading ? true, coreutils, makeWrapper
->  }:
->  
->  with lib;
->  
->  # We can only compile perl with threading on platforms where we have a
-> -# real glibc in the stdenv.
-> +# real glibc in the stdenv or on Darwin (due to defaulting to clang).
+###### Motivation for this change
 
-This implies it would build without glibc on other platforms if using Clang.
+version bump
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @tadeokondrak
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73873
+base-commit: 5e5f17da08e3a5c3f0873da0635b775435dec231
