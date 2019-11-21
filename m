@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP KDE5: fix breakage due to set -u changes
-Date: Thu, 21 Nov 2019 01:20:50 +0000
-Message-ID: <73756.c556760003@nixpkgs.nixlore.dev>
-In-Reply-To: <73756@nixpkgs.nixlore.dev>
-References: <73756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [r19.09] musl: 1.1.2x -> 1.1.24 (security)
+Date: Thu, 21 Nov 2019 01:22:54 +0000
+Message-ID: <73758.c556764299@nixpkgs.nixlore.dev>
+In-Reply-To: <73758@nixpkgs.nixlore.dev>
+References: <73758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73756#issuecomment-556760003
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73758#issuecomment-556764299
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are these remaining changes `set -u` related?
+Cherry-picked with `-x` (see section in the [nixpkgs manual](https://nixos.org/nixpkgs/manual/#submitting-changes-stable-release-branches)) onto recent release-19.09 and force pushed.
