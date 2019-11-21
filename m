@@ -1,50 +1,76 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pydocstyle: 2.1.1 -> 4.0.1
-Date: Thu, 21 Nov 2019 23:52:36 +0000
-Message-ID: <73889@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.pydocstyle: freeze at 2.1.1
+Date: Thu, 21 Nov 2019 23:52:37 +0000
+Message-ID: <73889.patch.37b3d7cec97f@nixpkgs.nixlore.dev>
+In-Reply-To: <73889@nixpkgs.nixlore.dev>
+References: <73889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73889/commits/37b3d7cec97fc34e8fa02da0ebce93b5657555fd
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed it was horribly out of date
-
-froze 2.1.1 for python2, bumped python3
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
-python3.8 failures are due to python38Packages.rope being broken upstream.
-```
-[12 built (2 failed), 234 copied (399.1 MiB), 76.3 MiB DL]
-error: build of '/nix/store/bbp1jd411v4yyszmk3ydk2k5bqj3v678-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/73889
-4 package failed to build:
-python38Packages.pyls-black python38Packages.pyls-isort python38Packages.pyls-mypy python38Packages.python-language-server
-
-13 package were built:
-esphome esptool python37Packages.flake8-import-order python37Packages.pydocstyle python37Packages.pylama python37Packages.pyls-black python37Packages.pyls-isort python37Packages.pyls-mypy python37Packages.python-language-server python38Packages.flake8-import-order python38Packages.pydocstyle python38Packages.pylama todoman
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73889
-base-commit: 0afae5c14b21b9eb0704e7c1a7c32daa743c5f54
+ .../python-modules/pydocstyle/2.nix           | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  6 +++-
+ 2 files changed, 38 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/pydocstyle/2.nix
+
+diff --git a/pkgs/development/python-modules/pydocstyle/2.nix b/pkgs/development/python-modules/pydocstyle/2.nix
+new file mode 100644
+index 000000000000..a2f2daa2fe9c
+--- /dev/null
++++ b/pkgs/development/python-modules/pydocstyle/2.nix
+@@ -0,0 +1,33 @@
++{ lib, buildPythonPackage, fetchFromGitHub, isPy3k, pythonOlder
++, snowballstemmer, six, configparser
++, pytest, pytestpep8, mock, pathlib }:
++
++buildPythonPackage rec {
++  pname = "pydocstyle";
++  version = "2.1.1";
++
++  # no tests on PyPI
++  # https://github.com/PyCQA/pydocstyle/issues/302
++  src = fetchFromGitHub {
++    owner = "PyCQA";
++    repo = pname;
++    rev = version;
++    sha256 = "1h0k8lpx14svc8dini62j0kqiam10pck5sdzvxa4xhsx7y689g5l";
++  };
++
++  propagatedBuildInputs = [ snowballstemmer six ] ++ lib.optional (!isPy3k) configparser;
++
++  checkInputs = [ pytest pytestpep8 mock ] ++ lib.optional (pythonOlder "3.4") pathlib;
++
++  checkPhase = ''
++    # test_integration.py installs packages via pip
++    py.test --pep8 --cache-clear -vv src/tests -k "not test_integration"
++  '';
++
++  meta = with lib; {
++    description = "Python docstring style checker";
++    homepage = https://github.com/PyCQA/pydocstyle/;
++    license = licenses.mit;
++    maintainers = with maintainers; [ dzabraev ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a4ab06b0db05..5c3800b72eff 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -954,7 +954,11 @@ in {
+ 
+   pydbus = callPackage ../development/python-modules/pydbus { };
+ 
+-  pydocstyle = callPackage ../development/python-modules/pydocstyle { };
++  pydocstyle =
++    if isPy27 then
++      callPackage ../development/python-modules/pydocstyle/2.nix { }
++    else
++      callPackage ../development/python-modules/pydocstyle { };
+ 
+   pydocumentdb = callPackage ../development/python-modules/pydocumentdb { };
+ 
