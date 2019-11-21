@@ -1,22 +1,27 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "aske" <aske@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Restarting socket units
-Date: Thu, 21 Nov 2019 11:29:35 +0000
-Message-ID: <73853.c557044032@nixpkgs.nixlore.dev>
-In-Reply-To: <73853@nixpkgs.nixlore.dev>
-References: <73853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] virt-manager: use setupPyGlobalFlags
+Date: Thu, 21 Nov 2019 11:34:56 +0000
+Message-ID: <73813.rc349035490@nixpkgs.nixlore.dev>
+In-Reply-To: <73813.rc348943001@nixpkgs.nixlore.dev>
+References: <73813@nixpkgs.nixlore.dev> <73813.rc348943001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73853#issuecomment-557044032
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73813#discussion_r349035490
+X-GitHub-Login: aske
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Wouldn't this,in long running systems, let obsolete (and potentially vulnerable) daemon running even if the user is thinking that their system is updated?
+> diff --git a/pkgs/applications/virtualization/virt-manager/default.nix b/pkgs/applications/virtualization/virt-manager/default.nix
+> @@ -9,10 +9,6 @@
+> [...]
+>  with stdenv.lib;
+>  
+> -# TODO: remove after there's support for setupPyDistFlags
+> -let
+> -  setuppy = ../../../development/interpreters/python/run_setup.py;
+> -in
+>  python3Packages.buildPythonApplication rec {
+>    name = "virt-manager-${version}";
 
-I'm not sure I understand the question. Daemon (unit) would restart, only the socket wouldn't.
-There won't be anything outdated. There's another issue restarting socket if it changes, but that's not in scope for this bug.
-
-> Also,what software this is breaking exactly?
-
-Any software that wants to have 100% uptime across changes.
+Hm, is there some way to reference `name` to avoid writing `.../${pname}-${version}.tar.gz`?
