@@ -1,43 +1,37 @@
-From: "kolaente" <kolaente@users.noreply.github.com>
+From: "kolaente" <k@knt.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/25] jetbrains.* 2019.2.* -> 2019.3
-Date: Thu, 21 Nov 2019 20:49:19 +0000
-Message-ID: <73879@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/25] Jetbrains Goland 2019.2.4 -> 2019.2.5
+Date: Thu, 21 Nov 2019 20:49:20 +0000
+Message-ID: <73879.patch.f4a4557e6091@nixpkgs.nixlore.dev>
+In-Reply-To: <73879@nixpkgs.nixlore.dev>
+References: <73879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73879/commits/f4a4557e6091b15cbaca9214271ba49ebe11cb3a
 X-GitHub-Login: kolaente
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bugfix releases of jetbrains Ideas.
-
-For me, Goland is broken in 2019.2.4. so I updated it to 2019.3. (I'm not sure if it is broken for everyone, it could be my specific combination of plugins). It works with 2019.3.
-
-I've tested the execution of Goland, Phpstorm and clion.
-
-IMHO, as Goland is broken, it should be backported to stable.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73879
-base-commit: 513c052cfb49295927fd2fbbbe9efad64d7a4148
+ pkgs/applications/editors/jetbrains/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+index 48af3c9b014f..f629bddf733b 100644
+--- a/pkgs/applications/editors/jetbrains/default.nix
++++ b/pkgs/applications/editors/jetbrains/default.nix
+@@ -276,12 +276,12 @@ in
+ 
+   goland = buildGoland rec {
+     name = "goland-${version}";
+-    version = "2019.2.4"; /* updated by script */
++    version = "2019.2.5"; /* updated by script */
+     description = "Up and Coming Go IDE";
+     license = stdenv.lib.licenses.unfree;
+     src = fetchurl {
+       url = "https://download.jetbrains.com/go/${name}.tar.gz";
+-      sha256 = "0rkyw3532qvr6jhr09m3h0ssdy5ilfgfvqqliyf0cacwzw9lfv0p"; /* updated by script */
++      sha256 = "1cgwv6fzv72aghvqpjy7xwb6hl4zfgkj1sl6pz8pkg74x9wk7m3l"; /* updated by script */
+     };
+     wmClass = "jetbrains-goland";
+     update-channel = "GoLand RELEASE";
