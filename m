@@ -1,52 +1,45 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/phpfpm: enable PrivateTmp=true
-Date: Thu, 21 Nov 2019 22:34:56 +0000
-Message-ID: <73886.patch.4321a88f44e8@nixpkgs.nixlore.dev>
-In-Reply-To: <73886@nixpkgs.nixlore.dev>
-References: <73886@nixpkgs.nixlore.dev>
+Subject: neovim broken by recent (stdenv?) refactoring in master
+Date: Thu, 21 Nov 2019 22:35:58 +0000
+Message-ID: <73887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73886/commits/4321a88f44e8e7fd9ac39a4b53463c8588eed1c3
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73887
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to be mostly a pre - #57677 relict. As postgresql sockets now
-are not in /tmp anymore, isolate /tmp.
----
- nixos/doc/manual/release-notes/rl-2003.xml            | 8 ++++++++
- nixos/modules/services/web-servers/phpfpm/default.nix | 1 +
- 2 files changed, 9 insertions(+)
+**Describe the bug**
+Building neovim doesn't work anymore.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
-index c0e7a00d7578..1ea07679dab5 100644
---- a/nixos/doc/manual/release-notes/rl-2003.xml
-+++ b/nixos/doc/manual/release-notes/rl-2003.xml
-@@ -163,6 +163,14 @@
-      time during the releases development (if viable).
-     </para>
-    </listitem>
-+   <listitem>
-+    <para>
-+      The <link linkend="opt-services.phpfpm.pools">phpfpm</link> module now sets
-+      <literal>PrivateTmp=true</literal> in its systemd units for better process isolation.
-+      If you rely on <literal>/tmp</literal> being shared with other services, explicitly override this by
-+      setting <literal>serviceConfig.PrivateTmp</literal> to <literal>false</literal> for each phpfpm unit.
-+    </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
- 
-diff --git a/nixos/modules/services/web-servers/phpfpm/default.nix b/nixos/modules/services/web-servers/phpfpm/default.nix
-index 095de64dfb14..7698f8c3a263 100644
---- a/nixos/modules/services/web-servers/phpfpm/default.nix
-+++ b/nixos/modules/services/web-servers/phpfpm/default.nix
-@@ -262,6 +262,7 @@ in {
-         in {
-           Slice = "phpfpm.slice";
-           PrivateDevices = true;
-+          PrivateTmp = true;
-           ProtectSystem = "full";
-           ProtectHome = true;
-           # XXX: We need AF_NETLINK to make the sendmail SUID binary from postfix work
+**To Reproduce**
+Checkout nixpkgs.git master branch, commit 5d90f051b00414a3f52a58ed608ab455c2d235fd (latest as of now), then build:
+
+```
+$ nix-build -A neovim
+these derivations will be built:
+  /nix/store/2327mmims9ypfc5vlzrz6jc0yzy302nw-luajit-2.1.0-beta3-env.drv
+  /nix/store/bqfdw88nc4xp9aaj59smblbi098w2j5d-neovim-ruby-env.drv
+  /nix/store/i9l40vp8mw2vb7w1qi4ba8j808nsz18p-neovim-unwrapped-0.4.2.drv
+  /nix/store/lmd62dfwj729fbmxj3gx7hv4yy69j88b-python-2.7.17-env.drv
+  /nix/store/qb4qmq5l36k9dgir1hqjlc8llpzj1h2w-python3-3.7.5-env.drv
+  /nix/store/nyf3avymprn7wm0can324s2nfdxs6yvc-neovim-0.4.2.drv
+building '/nix/store/bqfdw88nc4xp9aaj59smblbi098w2j5d-neovim-ruby-env.drv'...
+building '/nix/store/lmd62dfwj729fbmxj3gx7hv4yy69j88b-python-2.7.17-env.drv'...
+building '/nix/store/qb4qmq5l36k9dgir1hqjlc8llpzj1h2w-python3-3.7.5-env.drv'...
+building '/nix/store/2327mmims9ypfc5vlzrz6jc0yzy302nw-luajit-2.1.0-beta3-env.drv'...
+created 16 symlinks in user environment
+created 16 symlinks in user environment
+/nix/store/wpi89y86krq9rbvwcbx0hc36ibp5d0v7-stdenv-linux/setup: line 320: [@]: bad substitution
+builder for '/nix/store/2327mmims9ypfc5vlzrz6jc0yzy302nw-luajit-2.1.0-beta3-env.drv' failed with exit code 1
+cannot build derivation '/nix/store/i9l40vp8mw2vb7w1qi4ba8j808nsz18p-neovim-unwrapped-0.4.2.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/nyf3avymprn7wm0can324s2nfdxs6yvc-neovim-0.4.2.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/nyf3avymprn7wm0can324s2nfdxs6yvc-neovim-0.4.2.drv' failed
+```
+
+**Expected behavior**
+Building neovim should succeed.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/73887
