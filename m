@@ -1,38 +1,38 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "kolaente" <k@knt.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] freeoffice: 971 -> 973
-Date: Thu, 21 Nov 2019 04:47:17 +0000
-Message-ID: <73849.patch.8549294bd1d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] gitea: 1.9.5 -> 1.10.0
+Date: Thu, 21 Nov 2019 04:47:18 +0000
+Message-ID: <73849.patch.8d5a0e1ef1a1@nixpkgs.nixlore.dev>
 In-Reply-To: <73849@nixpkgs.nixlore.dev>
 References: <73849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73849/commits/8549294bd1d50e6f9e14b1f7d64a8840128f8600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73849/commits/8d5a0e1ef1a1bc3c67fd52e80ed97f28cc1d5fb3
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/softmaker/freeoffice.nix | 4 ++--
+ pkgs/applications/version-management/gitea/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/office/softmaker/freeoffice.nix b/pkgs/applications/office/softmaker/freeoffice.nix
-index 8c862cb6ea4f..ff54f8ff90f0 100644
---- a/pkgs/applications/office/softmaker/freeoffice.nix
-+++ b/pkgs/applications/office/softmaker/freeoffice.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
+index 4ee67a6a1ef3..8a22f8c3dc11 100644
+--- a/pkgs/applications/version-management/gitea/default.nix
++++ b/pkgs/applications/version-management/gitea/default.nix
+@@ -8,13 +8,13 @@ with stdenv.lib;
  
- callPackage ./generic.nix (args // rec {
-   pname = "freeoffice";
--  version = "971";
-+  version = "973";
-   edition = "2018";
-   suiteName = "FreeOffice";
+ buildGoPackage rec {
+   pname = "gitea";
+-  version = "1.9.6";
++  version = "1.10.0";
  
-   src = fetchurl {
-     url = "https://www.softmaker.net/down/softmaker-freeoffice-${version}-amd64.tgz";
--    sha256 = "1h36pjbpbiy4cw383cbrwh1jx2kp1ay29734zailmhifz53gj44f";
-+    sha256 = "0xac4ynf1lfh8qmni5bhp4ybaamdfngva4bqaq21n1m4pgrx1ba5";
-   };
- 
-   archive = "freeoffice${edition}.tar.lzma";
+   src = fetchFromGitHub {
+     owner = "go-gitea";
+     repo = "gitea";
+     rev = "v${version}";
+-    sha256 = "0ql6hrrc339hrik4yk26bjn5x167c5q4s10kjld5fsgmn2k1nhdb";
++    sha256 = "19r0gbp4q2sk3br17625m8jinlglijjknqs5y20w3kzxrifrjrmk";
+     # Required to generate the same checksum on MacOS due to unicode encoding differences
+     # More information: https://github.com/NixOS/nixpkgs/pull/48128
+     extraPostFetch = ''
