@@ -1,40 +1,40 @@
-From: "Roman Volosatovs" <rvolosatovs@riseup.net>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] sidequest: 0.7.5 -> 0.7.6
-Date: Thu, 21 Nov 2019 04:46:09 +0000
-Message-ID: <73849.patch.0a9d8397feb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] slurm: 19.05.3.2 -> 19.05.4.1
+Date: Thu, 21 Nov 2019 04:46:10 +0000
+Message-ID: <73849.patch.4511a322c5c5@nixpkgs.nixlore.dev>
 In-Reply-To: <73849@nixpkgs.nixlore.dev>
 References: <73849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73849/commits/0a9d8397feb1b605105b7b876e927f0555ee5698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73849/commits/4511a322c5c555b56c9b757c3b7de265c6133ffe
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/sidequest/default.nix | 4 ++--
+ pkgs/servers/computing/slurm/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/sidequest/default.nix b/pkgs/applications/misc/sidequest/default.nix
-index c403f4751685..30aa45c14ffa 100644
---- a/pkgs/applications/misc/sidequest/default.nix
-+++ b/pkgs/applications/misc/sidequest/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, lib, fetchurl, buildFHSUserEnv, makeDesktopItem, makeWrapper, atomEnv, libuuid, at-spi2-atk, icu, openssl, zlib }:
- 	let
- 		pname = "sidequest";
--		version = "0.7.5";
-+		version = "0.7.6";
+diff --git a/pkgs/servers/computing/slurm/default.nix b/pkgs/servers/computing/slurm/default.nix
+index e0c7e635d6c5..8eb8437b0d51 100644
+--- a/pkgs/servers/computing/slurm/default.nix
++++ b/pkgs/servers/computing/slurm/default.nix
+@@ -8,7 +8,7 @@
  
- 		desktopItem = makeDesktopItem rec {
- 			name = "SideQuest";
-@@ -16,7 +16,7 @@
+ stdenv.mkDerivation rec {
+   pname = "slurm";
+-  version = "19.05.3.2";
++  version = "19.05.4.1";
  
- 			src = fetchurl {
- 				url = "https://github.com/the-expanse/SideQuest/releases/download/v${version}/SideQuest-${version}.tar.xz";
--				sha256 = "1a77slpm7yga5vh3j1y440dq2xgv4pa6h8xg29rdcs6zig55pa97";
-+				sha256 = "1yyba5495ydyyfl62pjd4hbga86k7f2a72ds2j2qzkinngyl14j8";
- 			};
+   # N.B. We use github release tags instead of https://www.schedmd.com/downloads.php
+   # because the latter does not keep older releases.
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+     repo = "slurm";
+     # The release tags use - instead of .
+     rev = "${pname}-${builtins.replaceStrings ["."] ["-"] version}";
+-    sha256 = "1ds4dvwswyx9rjcmcwz2fm2zi3q4gcc2n0fxxihl31i5i6wg1kv0";
++    sha256 = "07ydjda2dl9casz8hh91jlxdyc67mj4af1l2gq3gkzi4397azzz6";
+   };
  
- 			buildInputs = [ makeWrapper ];
+   outputs = [ "out" "dev" ];
