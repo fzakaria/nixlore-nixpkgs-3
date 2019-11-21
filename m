@@ -1,38 +1,55 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging] python3Packages.mock: remove funcsigs dependency
-Date: Thu, 21 Nov 2019 02:04:13 +0000
-Message-ID: <73847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mock: remove funcsigs dependency
+Date: Thu, 21 Nov 2019 02:04:14 +0000
+Message-ID: <73847.patch.0808ff271503@nixpkgs.nixlore.dev>
+In-Reply-To: <73847@nixpkgs.nixlore.dev>
+References: <73847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73847/commits/0808ff271503022b472c4804422edb27fb0b6c0b
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-help with python39 package set.
-
-collections removals made everything that uses unittest2 unable to build.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73847
-base-commit: 68f06e44382bd925dd23bed99b82738db255b30f
+ pkgs/development/python-modules/mock/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mock/default.nix b/pkgs/development/python-modules/mock/default.nix
+index 87b6fbeabdc7..6978bee000a3 100644
+--- a/pkgs/development/python-modules/mock/default.nix
++++ b/pkgs/development/python-modules/mock/default.nix
+@@ -1,7 +1,7 @@
+-{ stdenv
++{ lib
+ , buildPythonPackage
+ , fetchPypi
+-, unittest2
++, isPy27
+ , funcsigs
+ , six
+ , pbr
+@@ -17,8 +17,7 @@ buildPythonPackage rec {
+     sha256 = "83657d894c90d5681d62155c82bda9c1187827525880eda8ff5df4ec813437c3";
+   };
+ 
+-  buildInputs = [ unittest2 ];
+-  propagatedBuildInputs = [ funcsigs six pbr ];
++  propagatedBuildInputs = [ six pbr ] ++ lib.optionals isPy27 [ funcsigs ];
+ 
+   # On PyPy for Python 2.7 in particular, Mock's tests have a known failure.
+   # Mock upstream has a decoration to disable the failing test and make
+@@ -30,10 +29,10 @@ buildPythonPackage rec {
+     ${python.interpreter} -m unittest discover
+   '';
+ 
+-  meta = with stdenv.lib; {
++  meta = with lib; {
+     description = "Mock objects for Python";
+     homepage = http://python-mock.sourceforge.net/;
+-    license = stdenv.lib.licenses.bsd2;
++    license = licenses.bsd2;
+   };
+ 
+ }
