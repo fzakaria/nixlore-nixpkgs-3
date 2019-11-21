@@ -1,17 +1,36 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qt5: use correct qtstyleplugins attribute
-Date: Thu, 21 Nov 2019 15:13:53 +0000
-Message-ID: <73868.c557129060@nixpkgs.nixlore.dev>
-In-Reply-To: <73868@nixpkgs.nixlore.dev>
-References: <73868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] [CI] Update packages I maintain
+Date: Thu, 21 Nov 2019 15:17:19 +0000
+Message-ID: <73869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73868#issuecomment-557129060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73869
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported in bef194f53bdee00b6e40a6551f2ab5eb175bedfd.
+###### Motivation for this change
+Not in need of review, will merge once CI succeeds.
 
-Thanks @IDF31 for fixing this. It's strange this didn't cause eval errors, perhaps lazy evaluation masked the issue.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73869
+base-commit: a47e80122608d396d741017198a9bd7b73e29d32
