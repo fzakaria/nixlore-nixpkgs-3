@@ -1,39 +1,56 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] aesop: 1.1.2 -> 1.1.3
-Date: Thu, 21 Nov 2019 15:17:24 +0000
-Message-ID: <73869.patch.3575bd5e2e30@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] qgnomeplatform: 0.5 -> 0.6.0
+Date: Thu, 21 Nov 2019 15:17:25 +0000
+Message-ID: <73869.patch.522f0dfd4d3c@nixpkgs.nixlore.dev>
 In-Reply-To: <73869@nixpkgs.nixlore.dev>
 References: <73869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73869/commits/3575bd5e2e3063d14e3f7739b5d467cafd9e6e7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73869/commits/522f0dfd4d3cf92720d131f69f376de08d7737a9
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/lainsce/aesop/releases/tag/1.1.3
 ---
- pkgs/applications/office/aesop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/qgnomeplatform/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/office/aesop/default.nix b/pkgs/applications/office/aesop/default.nix
-index 603f80189931..b637f6bbf06b 100644
---- a/pkgs/applications/office/aesop/default.nix
-+++ b/pkgs/applications/office/aesop/default.nix
-@@ -3,13 +3,13 @@
+diff --git a/pkgs/development/libraries/qgnomeplatform/default.nix b/pkgs/development/libraries/qgnomeplatform/default.nix
+index 94c69a4a14b3..564fc70f2b97 100644
+--- a/pkgs/development/libraries/qgnomeplatform/default.nix
++++ b/pkgs/development/libraries/qgnomeplatform/default.nix
+@@ -1,14 +1,14 @@
+-{ mkDerivation, lib, fetchFromGitHub, pkgconfig, gtk3, qtbase, qmake }:
++{ mkDerivation, lib, fetchFromGitHub, pkgconfig, gtk3, qtbase, qmake, qtx11extras }:
  
- stdenv.mkDerivation rec {
-   pname = "aesop";
--  version = "1.1.2";
-+  version = "1.1.3";
+ mkDerivation rec {
+   pname = "qgnomeplatform";
+-  version = "0.5";
++  version = "0.6.0";
  
    src = fetchFromGitHub {
-     owner = "lainsce";
-     repo = pname;
+     owner = "FedoraQt";
+     repo = "QGnomePlatform";
      rev = version;
--    sha256 = "1vadm8295jb7jaah2qykf3h9zvl5c013sanmxqi4snmmq4pa32ax";
-+    sha256 = "1hnwhxaz0zx4fswrxjzyv5s77v5fimn87yid9sd1qgfv2g1ck0jc";
+-    sha256 = "01ncj21cxd5p7pch6p3zbhv5wp0dgn9vy5hrw54g49fmqnbb1ymz";
++    sha256 = "0fb1mzs6sx76bl7f0z2xhc0jq6y1c55jrw1v3na8577is6g5ji0a";
    };
  
    nativeBuildInputs = [
+@@ -19,11 +19,14 @@ mkDerivation rec {
+   buildInputs = [
+     gtk3
+     qtbase
++    qtx11extras
+   ];
+ 
+   postPatch = ''
+     # Fix plugin dir
+-    substituteInPlace qgnomeplatform.pro \
++    substituteInPlace decoration/decoration.pro \
++      --replace "\$\$[QT_INSTALL_PLUGINS]" "$out/$qtPluginPrefix"
++    substituteInPlace theme/theme.pro \
+       --replace "\$\$[QT_INSTALL_PLUGINS]" "$out/$qtPluginPrefix"
+   '';
+ 
