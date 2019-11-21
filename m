@@ -1,15 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.physlock.lockOn.extraTargets does not lock after startup
-Date: Sat, 16 Nov 2019 21:45:55 +0000
-Message-ID: <33168.c554677287@nixpkgs.nixlore.dev>
-In-Reply-To: <33168@nixpkgs.nixlore.dev>
-References: <33168@nixpkgs.nixlore.dev>
+Subject: Re: Qt4 deprecation tracking issue
+Date: Thu, 21 Nov 2019 20:40:00 +0000
+Message-ID: <33248.c557262690@nixpkgs.nixlore.dev>
+In-Reply-To: <33248@nixpkgs.nixlore.dev>
+References: <33248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33168#issuecomment-554677287
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33248#issuecomment-557262690
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At the moment, physlock *does* lock, but it asks for the root password and it drops you in tty1 afterwards, instead of in your graphical session.
+Phonon no longer supports Qt 4 as of https://github.com/NixOS/nixpkgs/pull/71745 so I marked it as broken in https://github.com/NixOS/nixpkgs/pull/73876.
