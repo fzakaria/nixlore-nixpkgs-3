@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Amar1729" <Amar1729@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 56: jasper-2.0.14: 1 advisory
-Date: Sun, 17 Nov 2019 20:04:43 +0000
-Message-ID: <52248.closed.1574021083@nixpkgs.nixlore.dev>
-In-Reply-To: <52248@nixpkgs.nixlore.dev>
-References: <52248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] (wip) init infer at v0.15.0
+Date: Thu, 21 Nov 2019 15:04:12 +0000
+Message-ID: <52408.c557124594@nixpkgs.nixlore.dev>
+In-Reply-To: <52408@nixpkgs.nixlore.dev>
+References: <52408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52248
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52408#issuecomment-557124594
+X-GitHub-Login: Amar1729
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing this since 0.15.0 is pretty out of date. Hopefully i can come back and get 0.17.0 working in a different PR.
