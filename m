@@ -1,42 +1,21 @@
-From: "Gabriel Ebner" <gebner@gebner.org>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] opensubdiv: remove cmake override
-Date: Thu, 21 Nov 2019 19:35:17 +0000
-Message-ID: <73875.patch.7e4ae7cc1bf3@nixpkgs.nixlore.dev>
-In-Reply-To: <73875@nixpkgs.nixlore.dev>
-References: <73875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Minimal: 3.7.4 -> 3.7.5
+Date: Thu, 21 Nov 2019 19:41:41 +0000
+Message-ID: <73824.c557241314@nixpkgs.nixlore.dev>
+In-Reply-To: <73824@nixpkgs.nixlore.dev>
+References: <73824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73875/commits/7e4ae7cc1bf34987c1ed8aa914cef4b71a26647f
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73824#issuecomment-557241314
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+Urgh - this was not `python3.override` on purpose (from 99e6ca2bdc58eb70eed9a75854872f8b02fb5930):
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7a2fb63008e3..0656fb7d322f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7463,7 +7463,7 @@ in
-   zsh-navigation-tools = callPackage ../tools/misc/zsh-navigation-tools { };
- 
-   zsh-syntax-highlighting = callPackage ../shells/zsh/zsh-syntax-highlighting { };
--  
-+
-   zsh-fast-syntax-highlighting = callPackage ../shells/zsh/zsh-fast-syntax-highlighting { };
- 
-   zsh-autosuggestions = callPackage ../shells/zsh/zsh-autosuggestions { };
-@@ -13368,9 +13368,7 @@ in
- 
-   openssl-chacha = callPackage ../development/libraries/openssl/chacha.nix { };
- 
--  opensubdiv = callPackage ../development/libraries/opensubdiv {
--    cmake = cmake_2_8;
--  };
-+  opensubdiv = callPackage ../development/libraries/opensubdiv { };
- 
-   open-wbo = callPackage ../applications/science/logic/open-wbo {};
- 
+```
+    We can't just use python3.override, as things like
+    python3Minimal.withPackages would pass the wrong python derivation into
+    these modules.
+```
