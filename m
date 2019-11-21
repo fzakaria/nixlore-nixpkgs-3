@@ -1,27 +1,27 @@
-From: "betaboon" <betaboon@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/installer: port to python
-Date: Thu, 21 Nov 2019 09:32:49 +0000
-Message-ID: <73237.rc348978072@nixpkgs.nixlore.dev>
-In-Reply-To: <73237.rc344837342@nixpkgs.nixlore.dev>
-References: <73237@nixpkgs.nixlore.dev> <73237.rc344837342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] php74: init at 7.4.0
+Date: Thu, 21 Nov 2019 11:30:58 +0000
+Message-ID: <73151.rc349033966@nixpkgs.nixlore.dev>
+In-Reply-To: <73151.patch.a266c6c3b991@nixpkgs.nixlore.dev>
+References: <73151@nixpkgs.nixlore.dev> <73151.patch.a266c6c3b991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73237#discussion_r348978072
-X-GitHub-Login: betaboon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73151#discussion_r349033966
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-> @@ -68,160 +67,167 @@ let
+> diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+> @@ -61,28 +63,37 @@ let
 > [...]
-> -      # FIXME don't duplicate the -enable-kvm etc. flags here yet again!
-> -      qemuFlags =
-> -        (if system == "x86_64-linux" then "-m 768 " else "-m 512 ") +
-> -        (optionalString (system == "x86_64-linux") "-cpu kvm64 ") +
-> -        (optionalString (system == "aarch64-linux") "-enable-kvm -machine virt,gic-version=host -cpu host ");
-> +      makeMachineConfig = name: pythonDict ({
-> +        inherit name;
-> +        # FIXME don't duplicate the -enable-kvm etc. flags here yet again!
+> +  , pearSupport ? (config.php.pear or true) && (libxml2Support)
+>    }:
+>  
+>      let
+> -      mysqlBuildInputs = optional (!mysqlndSupport) libmysqlclient;
+>        libmcrypt' = libmcrypt.override { disablePosixThreads = true; };
+> +      pear-nozlib = fetchurl {
+> +        url = "https://pear.php.net/install-pear-nozlib.phar";
 
-@samueldr what do we wanna do about this?
+@etu this file is updated periodically. Is this use case suitable?
