@@ -1,40 +1,36 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] Revert "gnomeExtension.system-monitor-applet: mark as broken"
-Date: Thu, 21 Nov 2019 04:47:20 +0000
-Message-ID: <73849.patch.0fd63b40b04c@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] enlightenment.terminology: 1.5.0 -> 1.6.0
+Date: Thu, 21 Nov 2019 04:47:21 +0000
+Message-ID: <73849.patch.57a6c3b80ca0@nixpkgs.nixlore.dev>
 In-Reply-To: <73849@nixpkgs.nixlore.dev>
 References: <73849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73849/commits/0fd63b40b04c05ef069256c1842f28131951cb43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73849/commits/57a6c3b80ca086ba7095f5e439385f3e56294b49
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit b9f3160c2aa55f75506385683047365a457e32ba.
-
-It builds and runs fine. I'm not sure why it was marked broken in the
-first place, I successfully built it on commit b9f3160. A runtime issue
-that was later fixed?
 ---
- pkgs/desktops/gnome-3/extensions/system-monitor/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/desktops/enlightenment/terminology.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/extensions/system-monitor/default.nix b/pkgs/desktops/gnome-3/extensions/system-monitor/default.nix
-index 921991a33aea..13b2d6a1db4f 100644
---- a/pkgs/desktops/gnome-3/extensions/system-monitor/default.nix
-+++ b/pkgs/desktops/gnome-3/extensions/system-monitor/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, substituteAll, fetchFromGitHub, glib, glib-networking, libgtop, gnome3 }:
-+{ stdenv, substituteAll, fetchFromGitHub, glib, glib-networking, libgtop }:
+diff --git a/pkgs/desktops/enlightenment/terminology.nix b/pkgs/desktops/enlightenment/terminology.nix
+index 672e1b3da73c..ee140e091505 100644
+--- a/pkgs/desktops/enlightenment/terminology.nix
++++ b/pkgs/desktops/enlightenment/terminology.nix
+@@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-shell-system-monitor";
-@@ -41,6 +41,5 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ aneeshusa tiramiseb ];
-     homepage = https://github.com/paradoxxxzero/gnome-shell-system-monitor-applet;
--    broken = versionAtLeast gnome3.gnome-shell.version "3.32";
+   pname = "terminology";
+-  version = "1.5.0";
++  version = "1.6.0";
+ 
+   src = fetchurl {
+     url = "http://download.enlightenment.org/rel/apps/${pname}/${pname}-${version}.tar.xz";
+-    sha256 = "0v4amfg8ji0mb6j7kcxh3wz1xw5zyxg4rw6ylx17rfw2nc1yamfy";
++    sha256 = "0xxx4xyhis6fy3frgb34ip0aj0kc4zashf60gzbxmq5gadbb0p5r";
    };
- }
+ 
+   nativeBuildInputs = [
