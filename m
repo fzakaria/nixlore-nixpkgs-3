@@ -1,27 +1,38 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] virt-manager: use setupPyGlobalFlags
-Date: Thu, 21 Nov 2019 08:13:24 +0000
-Message-ID: <73813.rc348943001@nixpkgs.nixlore.dev>
-In-Reply-To: <73813.patch.22a050ff5edb@nixpkgs.nixlore.dev>
-References: <73813@nixpkgs.nixlore.dev> <73813.patch.22a050ff5edb@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unibilium: 2.0.0 -> 20190811
+Date: Thu, 21 Nov 2019 08:15:29 +0000
+Message-ID: <73850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73813#discussion_r348943001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73850
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/virt-manager/default.nix b/pkgs/applications/virtualization/virt-manager/default.nix
-> @@ -9,10 +9,6 @@
-> [...]
->  with stdenv.lib;
->  
-> -# TODO: remove after there's support for setupPyDistFlags
-> -let
-> -  setuppy = ../../../development/interpreters/python/run_setup.py;
-> -in
->  python3Packages.buildPythonApplication rec {
->    name = "virt-manager-${version}";
+Main maintainer doesn't answer. Neovim is now the upstream see
+https://github.com/neovim/neovim/issues/10302
 
-if you need to edit again, you could rename name to pname and discard the version suffix.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73850
+base-commit: f00e169aedf0ab163fe73b4160e48da3133d4464
