@@ -1,51 +1,53 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] meteo: 0.9.7 -> 0.9.8
-Date: Thu, 21 Nov 2019 15:17:20 +0000
-Message-ID: <73869.patch.9ba0dea2e2b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] ideogram: 1.2.2 -> 1.3.0
+Date: Thu, 21 Nov 2019 15:17:21 +0000
+Message-ID: <73869.patch.2c15a5f1b831@nixpkgs.nixlore.dev>
 In-Reply-To: <73869@nixpkgs.nixlore.dev>
 References: <73869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73869/commits/9ba0dea2e2b585de503a0a53e929e0600db7c072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73869/commits/2c15a5f1b831d18e0c31d390dbb3768bcf748e16
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/weather/meteo/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/applications/graphics/ideogram/default.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/applications/networking/weather/meteo/default.nix b/pkgs/applications/networking/weather/meteo/default.nix
-index 5fe52d5f33db..64fef08ceefd 100644
---- a/pkgs/applications/networking/weather/meteo/default.nix
-+++ b/pkgs/applications/networking/weather/meteo/default.nix
-@@ -4,13 +4,13 @@
+diff --git a/pkgs/applications/graphics/ideogram/default.nix b/pkgs/applications/graphics/ideogram/default.nix
+index 61b45ce16032..36afe8dd3e00 100644
+--- a/pkgs/applications/graphics/ideogram/default.nix
++++ b/pkgs/applications/graphics/ideogram/default.nix
+@@ -17,13 +17,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "meteo";
--  version = "0.9.7";
-+  version = "0.9.8";
+   pname = "ideogram";
+-  version = "1.2.2";
++  version = "1.3.0";
  
-   src = fetchFromGitLab {
-     owner = "bitseater";
+   src = fetchFromGitHub {
+     owner = "cassidyjames";
      repo = pname;
      rev = version;
--    sha256 = "014x3mg2dc58h1qwy2nrz3a5mzdnbzish8zgn3x6lj6szfz5c72n";
-+    sha256 = "1ll5fja0dqxcr6hrh2dk4hgw9gf8ms9bcp1ifznd21byxzyhdlr0";
+-    sha256 = "1qakgg3y4n2vcnykk2004ndvwmjbk2yy0p4j30mlb7p14dxscif6";
++    sha256 = "0ghc7hk4b4r3a0x9r30rrgv3rarxyjr2hf9ig244xwvhh5rn3j10";
    };
  
    nativeBuildInputs = [
-@@ -40,9 +40,9 @@ stdenv.mkDerivation rec {
+@@ -45,14 +45,6 @@ stdenv.mkDerivation rec {
+     xorg.libXtst
+   ];
  
-   meta = with stdenv.lib; {
-     description = "Know the forecast of the next hours & days";
--    homepage    = https://gitlab.com/bitseater/meteo;
--    license     = licenses.gpl3Plus;
-+    homepage = https://gitlab.com/bitseater/meteo;
-+    license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ worldofpeace ];
--    platforms   = platforms.linux;
-+    platforms = platforms.linux;
-   };
- }
+-  patches = [
+-    # See: https://github.com/cassidyjames/ideogram/issues/26
+-    (fetchpatch {
+-      url = "https://github.com/cassidyjames/ideogram/commit/65994ee11bd21f8316b057cec01afbf50639a708.patch";
+-      sha256 = "12vrvvggpqq53dmhbm7gbbbigncn19m1fjln9wxaady21m0w776c";
+-    })
+-  ];
+-
+   postPatch = ''
+     chmod +x meson/post_install.py
+     patchShebangs meson/post_install.py
