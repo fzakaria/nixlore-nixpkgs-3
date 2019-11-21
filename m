@@ -1,24 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "JamesReynolds" <JamesReynolds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manylinux packages for Python
-Date: Thu, 21 Nov 2019 17:33:04 +0000
-Message-ID: <73866.rc349223110@nixpkgs.nixlore.dev>
-In-Reply-To: <73866.patch.6530535b2040@nixpkgs.nixlore.dev>
-References: <73866@nixpkgs.nixlore.dev> <73866.patch.6530535b2040@nixpkgs.nixlore.dev>
+Subject: Re: ms-python.python vscode extension fails with "... Couldn't find a valid ICU package ..."
+Date: Thu, 21 Nov 2019 17:36:56 +0000
+Message-ID: <73810.c557193454@nixpkgs.nixlore.dev>
+In-Reply-To: <73810@nixpkgs.nixlore.dev>
+References: <73810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73866#discussion_r349223110
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73810#issuecomment-557193454
+X-GitHub-Login: JamesReynolds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -9181,6 +9181,8 @@ in
->    pypy27Packages = pypy27.pkgs;
->    pypy3Packages = pypy3.pkgs;
->  
-> +  manylinuxPackages = callPackage ./../development/interpreters/python/manylinux { };
+I've just checked without the additional runtimeDependencies and unfortunately neither of System.Globalization.Native.so or System.Security.Cryptography.Native.OpenSsl.so parse to find icu or openssl as a dependency. If you add both rpaths to  System.Security.Cryptography.Native.OpenSsl.so then it breaks it - it must have _only_ SSL in its rpath - but System.Globalization.Native.so must have icu... I get the feeling this can only be fixed by manually calling patchelf.
 
-This is kind of confusing as a top-level attribute (as it's python specific, but seems like it could be something broader), I think the `manylinux*` builders should live alongside buildPythonPackages under pythonX.pkgs
-
-I'm also in favor of them being renamed from `manylinuxXXXXPackage` to `buildManylinuxXXXXPackage`
+Is there a way I can add in a hook to do this? postfixUp seems to get called _before_ autopatchElf is run - so the paths get destroyed by the later run.
