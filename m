@@ -1,32 +1,39 @@
-From: "Oleksii Filonenko" <brightone@protonmail.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keybase: add kbnm to subPackages
-Date: Thu, 21 Nov 2019 14:02:11 +0000
-Message-ID: <73865.patch.5551e2df7c70@nixpkgs.nixlore.dev>
-In-Reply-To: <73865@nixpkgs.nixlore.dev>
-References: <73865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] manylinux packages for Python
+Date: Thu, 21 Nov 2019 14:03:28 +0000
+Message-ID: <73866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73865/commits/5551e2df7c70601a7d07b2d7afda3cc75ae77363
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73866
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should fix the browser extensions.
----
- pkgs/tools/security/keybase/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This adds three lists with manylinux dependencies as well as three
+packages that include all the manylinux dependencies.
 
-diff --git a/pkgs/tools/security/keybase/default.nix b/pkgs/tools/security/keybase/default.nix
-index 97c8ffb89484..1edf86675c31 100644
---- a/pkgs/tools/security/keybase/default.nix
-+++ b/pkgs/tools/security/keybase/default.nix
-@@ -9,7 +9,7 @@ buildGoPackage rec {
-   version = "5.0.0";
- 
-   goPackagePath = "github.com/keybase/client";
--  subPackages = [ "go/keybase" ];
-+  subPackages = [ "go/kbnm" "go/keybase" ];
- 
-   dontRenameImports = true;
- 
+###### Motivation for this change
+
+Thanks to @thomasjm for their work in https://github.com/NixOS/nixpkgs/pull/55812.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @jonringer @adisbladis @thomasjm
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73866
+base-commit: 8465cae85c316aa07890a73496357f93d5ef9e37
