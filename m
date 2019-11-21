@@ -1,38 +1,31 @@
-From: "ardek66" <ardek66@users.noreply.github.com>
+From: "IDF31" <idf31@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/qt5: use correct qtstyleplugins attribute
-Date: Thu, 21 Nov 2019 14:44:35 +0000
-Message-ID: <73868@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/qt5: use correct qtstyleplugins attribute
+Date: Thu, 21 Nov 2019 14:44:36 +0000
+Message-ID: <73868.patch.61cd421c75f9@nixpkgs.nixlore.dev>
+In-Reply-To: <73868@nixpkgs.nixlore.dev>
+References: <73868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73868/commits/61cd421c75f9d15a4094bd0a921d93f53c36ccb2
 X-GitHub-Login: ardek66
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replaced ``pkgs.qtstyleplugins`` with the new ``pkgs.libsForQt5.qtstyleplugins`` for the ``qt5.style`` configuration option
-
-###### Motivation for this change
-The configuration option ``qt5`` was still using ``pkgs.qtstyleplugins`` which resulted in an unknown attribute error.
-###### Things done
-I have replaced ``pkgs.qtstyleplugins`` with ``pkgs.libsForQt5.qtsyleplugins`` so it compiles.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [X ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73868
-base-commit: ad3ef645b0eeae163fee6aae607f265bdb2ae0d8
+ nixos/modules/config/qt5.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/config/qt5.nix b/nixos/modules/config/qt5.nix
+index 7de1c0f5d557..d9dec74f1552 100644
+--- a/nixos/modules/config/qt5.nix
++++ b/nixos/modules/config/qt5.nix
+@@ -10,7 +10,7 @@ let
+   isQtStyle = cfg.platformTheme == "gtk2" && cfg.style != "adwaita";
+ 
+   packages = if isQGnome then [ pkgs.qgnomeplatform pkgs.adwaita-qt ]
+-    else if isQtStyle then [ pkgs.qtstyleplugins ]
++    else if isQtStyle then [ pkgs.libsForQt5.qtstyleplugins ]
+     else throw "`qt5.platformTheme` ${cfg.platformTheme} and `qt5.style` ${cfg.style} are not compatible.";
+ 
+ in
