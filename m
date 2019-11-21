@@ -1,15 +1,40 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] python3Packages.mock: remove funcsigs dependency
-Date: Thu, 21 Nov 2019 23:17:32 +0000
-Message-ID: <73847.c557315724@nixpkgs.nixlore.dev>
-In-Reply-To: <73847@nixpkgs.nixlore.dev>
-References: <73847@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Treewide: fix more URL permanent redirects
+Date: Thu, 21 Nov 2019 23:19:52 +0000
+Message-ID: <73888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73847#issuecomment-557315724
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73888
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python39Packages.mock
+###### Motivation for this change
+
+Less problems reported by Repology
+
+Related issue: #60004
+Previous PR: #73478
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @jonringer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73888
+base-commit: e58e0d8ae04e152fffc547bb2fd774e1077e982a
