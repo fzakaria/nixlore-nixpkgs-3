@@ -1,27 +1,15 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] virt-manager: use setupPyGlobalFlags
-Date: Thu, 21 Nov 2019 11:47:42 +0000
-Message-ID: <73813.rc349040541@nixpkgs.nixlore.dev>
-In-Reply-To: <73813.rc348943001@nixpkgs.nixlore.dev>
-References: <73813@nixpkgs.nixlore.dev> <73813.rc348943001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua-5.3: add patch for CVE-2019-6706
+Date: Thu, 21 Nov 2019 11:56:28 +0000
+Message-ID: <73859.c557052728@nixpkgs.nixlore.dev>
+In-Reply-To: <73859@nixpkgs.nixlore.dev>
+References: <73859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73813#discussion_r349040541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73859#issuecomment-557052728
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/virt-manager/default.nix b/pkgs/applications/virtualization/virt-manager/default.nix
-> @@ -9,10 +9,6 @@
-> [...]
->  with stdenv.lib;
->  
-> -# TODO: remove after there's support for setupPyDistFlags
-> -let
-> -  setuppy = ../../../development/interpreters/python/run_setup.py;
-> -in
->  python3Packages.buildPythonApplication rec {
->    name = "virt-manager-${version}";
-
-not that I know o. Forget it then sry :p
+@GrahamcOfBorg build lua5_3
