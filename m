@@ -1,21 +1,29 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gjs: clean up
-Date: Thu, 21 Nov 2019 00:05:11 +0000
-Message-ID: <73841.r320566990@nixpkgs.nixlore.dev>
-In-Reply-To: <73841@nixpkgs.nixlore.dev>
-References: <73841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlab: 1.6.0 -> 1.7.0
+Date: Thu, 21 Nov 2019 00:17:12 +0000
+Message-ID: <73839.r320570715@nixpkgs.nixlore.dev>
+In-Reply-To: <73839@nixpkgs.nixlore.dev>
+References: <73839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73841#pullrequestreview-320566990
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73839#pullrequestreview-320570715
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Can we add tests in `passthru` and use `pname` there? (not sure how I forgot this one)
-Though these tests seem to timeout regularly
-* https://hydra.nixos.org/build/107099448
+`nix-review` passes on NixOS
+diff LGTM
+commits LGTM
+executable shows usage
 
-Also, glib things are in `Requires`.
+```
+[4 built, 3 copied (98.3 MiB), 15.4 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/73839
+1 package were built:
+texlab
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
