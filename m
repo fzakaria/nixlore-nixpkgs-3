@@ -1,13 +1,13 @@
-From: "aske" <aske@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] virt-manager: use setupPyGlobalFlags
-Date: Thu, 21 Nov 2019 11:34:56 +0000
-Message-ID: <73813.rc349035490@nixpkgs.nixlore.dev>
+Date: Thu, 21 Nov 2019 11:47:42 +0000
+Message-ID: <73813.rc349040541@nixpkgs.nixlore.dev>
 In-Reply-To: <73813.rc348943001@nixpkgs.nixlore.dev>
 References: <73813@nixpkgs.nixlore.dev> <73813.rc348943001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73813#discussion_r349035490
-X-GitHub-Login: aske
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73813#discussion_r349040541
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  python3Packages.buildPythonApplication rec {
 >    name = "virt-manager-${version}";
 
-Hm, is there some way to reference `name` to avoid writing `.../${pname}-${version}.tar.gz`?
+not that I know o. Forget it then sry :p
