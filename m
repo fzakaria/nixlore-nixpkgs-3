@@ -1,42 +1,32 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] keybase: add kbnm to subPackages
-Date: Thu, 21 Nov 2019 14:02:10 +0000
-Message-ID: <73865@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keybase: add kbnm to subPackages
+Date: Thu, 21 Nov 2019 14:02:11 +0000
+Message-ID: <73865.patch.5551e2df7c70@nixpkgs.nixlore.dev>
+In-Reply-To: <73865@nixpkgs.nixlore.dev>
+References: <73865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73865/commits/5551e2df7c70601a7d07b2d7afda3cc75ae77363
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This should fix the browser extensions.
-
-https://github.com/keybase/client/tree/master/go/kbnm
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @carlsverre @np @rvolosatovs
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/73865)
+ pkgs/tools/security/keybase/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/73865
-base-commit: bad2bed08cee65124a6f6cee1667355bc00d9283
+diff --git a/pkgs/tools/security/keybase/default.nix b/pkgs/tools/security/keybase/default.nix
+index 97c8ffb89484..1edf86675c31 100644
+--- a/pkgs/tools/security/keybase/default.nix
++++ b/pkgs/tools/security/keybase/default.nix
+@@ -9,7 +9,7 @@ buildGoPackage rec {
+   version = "5.0.0";
+ 
+   goPackagePath = "github.com/keybase/client";
+-  subPackages = [ "go/keybase" ];
++  subPackages = [ "go/kbnm" "go/keybase" ];
+ 
+   dontRenameImports = true;
+ 
