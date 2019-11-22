@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glui: fix build
-Date: Fri, 22 Nov 2019 10:48:04 +0000
-Message-ID: <73901.merged.1574419684@nixpkgs.nixlore.dev>
-In-Reply-To: <73901@nixpkgs.nixlore.dev>
-References: <73901@nixpkgs.nixlore.dev>
+Subject: Re: grisbi: preferences are never saved
+Date: Fri, 22 Nov 2019 10:49:40 +0000
+Message-ID: <73880.c557485807@nixpkgs.nixlore.dev>
+In-Reply-To: <73880@nixpkgs.nixlore.dev>
+References: <73880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73901
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73880#issuecomment-557485807
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18f47ecbac1066b388e11dfa12617b557abeaf66.
+Well, grisbi comes with the dconf adapter, able to talk with the system daemon. But you need this daemon running. A bit like an X server in a sense. grisbi comes with the X client things, but expects an X server to be already running. If you try to run grisbi from a tty, it will fail with a message about the missing X server, much like it did fail here with the missing dconf daemon (with a cryptic message I admit).
+
+We could create a nixos option like `programs.grisbi.enable` that would install grisbi and ensure that dconf is running, but that seems a bit overkill.
