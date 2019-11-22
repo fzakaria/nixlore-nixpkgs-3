@@ -1,30 +1,20 @@
-From: "Dmitry Olyenyov" <dmitry.olyenyov@gmail.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/applications/science/geometry/netgen-mesher/default.nix
-Date: Fri, 22 Nov 2019 19:46:00 +0000
-Message-ID: <73932.patch.bcf876e73924@nixpkgs.nixlore.dev>
-In-Reply-To: <73932@nixpkgs.nixlore.dev>
-References: <73932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kbfs service: Do not assume fuse is installed
+Date: Fri, 22 Nov 2019 19:47:24 +0000
+Message-ID: <73930.c557669121@nixpkgs.nixlore.dev>
+In-Reply-To: <73930@nixpkgs.nixlore.dev>
+References: <73930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73932/commits/bcf876e73924a9a6a86e96567ac8cb907a82e1bc
-X-GitHub-Login: Dema
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73930#issuecomment-557669121
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/applications/science/geometry/netgen-mesher/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+Hmm, we've actually hardcoded fusermount in `kbfs` 
+* https://github.com/NixOS/nixpkgs/blob/9995881b791e101e08012d1a180420c9cf0cd344/pkgs/tools/security/keybase/fix-paths-kbfs.patch#L10
 
-diff --git a/pkgs/applications/science/geometry/netgen-mesher/default.nix b/pkgs/applications/science/geometry/netgen-mesher/default.nix
-index 9fedfc4f69f0..9ebfd9649d7c 100644
---- a/pkgs/applications/science/geometry/netgen-mesher/default.nix
-+++ b/pkgs/applications/science/geometry/netgen-mesher/default.nix
-@@ -1,6 +1,5 @@
- { stdenv, opencascade, fetchFromGitHub, cmake, python3, tcl, tk, libjpeg, zlib, mesa, libGLU, xorg, ffmpeg }:
- 
--
- stdenv.mkDerivation rec {
-   pname = "netgen-mesher";
- 
+But I think this might have had unintended side-effects.
+I believe this needs to be suid, which it won't when it's in the /nix/store.
+That's why the path here is at `/run/wrappers`.
