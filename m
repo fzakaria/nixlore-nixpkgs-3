@@ -1,30 +1,31 @@
 From: "William R. Arellano" <warellano@stackbuilders.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/26] hapistrano: remove package from broken
-Date: Fri, 22 Nov 2019 11:34:01 +0000
-Message-ID: <73913.patch.c17f724cc5be@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/26] hapistrano: addBuildTool -> addBuildTools
+Date: Fri, 22 Nov 2019 11:34:02 +0000
+Message-ID: <73913.patch.da2a8454ccca@nixpkgs.nixlore.dev>
 In-Reply-To: <73913@nixpkgs.nixlore.dev>
 References: <73913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73913/commits/c17f724cc5beee0f26d4ba33c70e99345149755c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73913/commits/da2a8454ccca806f4eaee72d473b9b866e449d94
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-nix.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index a81bf6a29233..885bdc34b56e 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -5314,7 +5314,6 @@ broken-packages:
-   - hans
-   - hans-pcap
-   - haphviz
--  - hapistrano
-   - happindicator
-   - happindicator3
-   - happlets
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 0c9de81ff6e9..f729c3c8373d 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -501,7 +501,7 @@ self: super: builtins.intersectAttrs super {
+   secp256k1 = addBuildTools super.secp256k1 [ pkgs.buildPackages.autoconf pkgs.buildPackages.automake pkgs.buildPackages.libtool ];
+ 
+   # tests require git and zsh
+-  hapistrano = addBuildTool super.hapistrano [ pkgs.buildPackages.git pkgs.buildPackages.zsh ];
++  hapistrano = addBuildTools super.hapistrano [ pkgs.buildPackages.git pkgs.buildPackages.zsh ];
+ 
+   # This propagates this to everything depending on haskell-gi-base
+   haskell-gi-base = addBuildDepend super.haskell-gi-base pkgs.gobject-introspection;
