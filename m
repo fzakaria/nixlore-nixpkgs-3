@@ -1,44 +1,18 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-machete: init at 2.12.1
-Date: Fri, 22 Nov 2019 15:02:48 +0000
-Message-ID: <73907.c557564890@nixpkgs.nixlore.dev>
-In-Reply-To: <73907@nixpkgs.nixlore.dev>
-References: <73907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix Plasma NixOS tests
+Date: Fri, 22 Nov 2019 15:11:41 +0000
+Message-ID: <73876.c557568766@nixpkgs.nixlore.dev>
+In-Reply-To: <73876@nixpkgs.nixlore.dev>
+References: <73876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73907#issuecomment-557564890
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73876#issuecomment-557568766
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace `stestr` is not in `nixpkgs`. I found packaging it (with `checkInputs` itself) to be challenging. How about we disable check for now?
+Here were my changes
+* https://github.com/NixOS/nixpkgs/compare/c9ab4901720f470c6bd9cf75563bd186370c3caa..9b236c2d567461076a83abb05629f7f6d03eb886
 
-```patch
-diff --git a/pkgs/applications/version-management/git-and-tools/git-machete/default.nix b/pkgs/applications/version-management/git-and-tools/git-machete/default.nix
-index 9d81149d600..aafaa6659d3 100644
---- a/pkgs/applications/version-management/git-and-tools/git-machete/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-machete/default.nix
-@@ -1,4 +1,6 @@
--{ lib, buildPythonApplication, fetchPypi, installShellFiles }:
-+{ lib, buildPythonApplication, fetchPypi
-+, installShellFiles, pbr
-+, flake8, mock, pycodestyle, pylint, tox }:
- 
- buildPythonApplication rec {
-   pname = "git-machete";
-@@ -9,7 +11,12 @@ buildPythonApplication rec {
-     sha256 = "114kq396zq45jlibn1lp0nk4lmanj4w1bcn48gi7xzdm0y1nkzfq";
-   };
- 
--  nativeBuildInputs = [ installShellFiles ];
-+  nativeBuildInputs = [ installShellFiles pbr ];
-+
-+  # TODO: Add missing check inputs (2019-11-22):
-+  # - stestr
-+  doCheck = false;
-+  checkInputs = [ flake8 mock pycodestyle pylint tox ];
- 
-   postInstall = ''
-       installShellCompletion --bash --name git-machete completion/git-machete.completion.bash
-```
+There was already a todo to remove it completely, so I added aliases and removed the qt4 versions and options. @jtojnar I think you kept the arguments to fail gracefully, it kinda sucks we don't have a nice thing like aliases like this. What do you think about keeping `withQt4` but instead asserting it to be false, with an assertMsg like `Qt4 support has been removed. Please remove withQt4`?
