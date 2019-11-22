@@ -1,63 +1,51 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/15] pantheon.elementary-session-settings: add g-s-d version mappings
-Date: Fri, 22 Nov 2019 09:27:54 +0000
-Message-ID: <73906.patch.53bea3717f1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/15] pantheon.gala: use-new-notifications default true
+Date: Fri, 22 Nov 2019 09:27:55 +0000
+Message-ID: <73906.patch.7281bc7617b5@nixpkgs.nixlore.dev>
 In-Reply-To: <73906@nixpkgs.nixlore.dev>
 References: <73906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73906/commits/53bea3717f1f1fd7ab49cc2e4b7913b6c9e85989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73906/commits/7281bc7617b57ce0caa37a95ab2d58ca00c8bc23
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed to have a correct pantheon.session gnome-session file.
 ---
- .../elementary-session-settings/default.nix     | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+ pkgs/desktops/pantheon/desktop/gala/default.nix     |  1 +
+ .../gala/use-new-notifications-default.patch        | 13 +++++++++++++
+ 2 files changed, 14 insertions(+)
+ create mode 100644 pkgs/desktops/pantheon/desktop/gala/use-new-notifications-default.patch
 
-diff --git a/pkgs/desktops/pantheon/desktop/elementary-session-settings/default.nix b/pkgs/desktops/pantheon/desktop/elementary-session-settings/default.nix
-index ffe1ea4714d3..c22444422be9 100644
---- a/pkgs/desktops/pantheon/desktop/elementary-session-settings/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/elementary-session-settings/default.nix
-@@ -1,5 +1,6 @@
- { stdenv
- , fetchFromGitHub
-+, fetchpatch
- , substituteAll
- , writeScript
- , pantheon
-@@ -15,7 +16,7 @@
- , writeText
- , meson
- , ninja
--, git
-+, pkg-config
- }:
+diff --git a/pkgs/desktops/pantheon/desktop/gala/default.nix b/pkgs/desktops/pantheon/desktop/gala/default.nix
+index 643e66aef92f..cbe870af8e47 100644
+--- a/pkgs/desktops/pantheon/desktop/gala/default.nix
++++ b/pkgs/desktops/pantheon/desktop/gala/default.nix
+@@ -70,6 +70,7 @@ stdenv.mkDerivation rec {
  
- let
-@@ -80,9 +81,23 @@ stdenv.mkDerivation rec {
-     sha256 = "0n1m41aapr58rb1ffvfkjq6c6w3f0ynjzzhja50s4di98p4m7y0q";
-   };
- 
-+  patches = [
-+    # Map Pantheon required components by g-s-d versions
-+    # https://github.com/elementary/session-settings/pull/23
-+    (fetchpatch {
-+      url = "https://github.com/elementary/session-settings/commit/39918f4ec64fa9ed5affa109d6a692b97ae4ff01.patch";
-+      sha256 = "0v2kqcsibymnslnnw4v67yh098znsrhrcycgxkw8vymvwlinc502";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     meson
-     ninja
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    elementary-settings-daemon
+   patches = [
+     ./plugins-dir.patch
++    ./use-new-notifications-default.patch
    ];
  
-   mesonFlags = [
+   postPatch = ''
+diff --git a/pkgs/desktops/pantheon/desktop/gala/use-new-notifications-default.patch b/pkgs/desktops/pantheon/desktop/gala/use-new-notifications-default.patch
+new file mode 100644
+index 000000000000..dc256bcff3aa
+--- /dev/null
++++ b/pkgs/desktops/pantheon/desktop/gala/use-new-notifications-default.patch
+@@ -0,0 +1,13 @@
++diff --git a/data/gala.gschema.xml b/data/gala.gschema.xml
++index 8032583..7f4f03c 100644
++--- a/data/gala.gschema.xml
+++++ b/data/gala.gschema.xml
++@@ -58,7 +58,7 @@
++ 			<description>If enabled, dropping windows on vertical screen edges maximizes them vertically and resizes them horizontally to cover half of the available area. Dropping windows on the top screen edge maximizes them completely.</description>
++ 		</key>
++ 		<key type="b" name="use-new-notifications">
++-			<default>false</default>
+++			<default>true</default>
++ 			<summary>If new notifications should be used</summary>
++ 			<description>If new notifications UI should be used, requires io.elemenetary.notifications to be present and running</description>
++ 		</key>
