@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] vala_0_40: 0.40.16 -> 0.40.18
-Date: Fri, 22 Nov 2019 09:11:00 +0000
-Message-ID: <73904.patch.e439ee466623@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] vala_0_44: 0.44.8 -> 0.44.11
+Date: Fri, 22 Nov 2019 09:11:01 +0000
+Message-ID: <73904.patch.a5616b72e012@nixpkgs.nixlore.dev>
 In-Reply-To: <73904@nixpkgs.nixlore.dev>
 References: <73904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73904/commits/e439ee466623139540886edb7274f610d9e186d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73904/commits/a5616b72e012b44b47d9c9b6fcd4b4a02636a5f2
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
-index 8079daf59a53..19864daddfe3 100644
+index 19864daddfe3..4e2cb78543f4 100644
 --- a/pkgs/development/compilers/vala/default.nix
 +++ b/pkgs/development/compilers/vala/default.nix
-@@ -106,8 +106,8 @@ in rec {
-   };
- 
-   vala_0_40 = generic {
--    version = "0.40.16";
--    sha256 = "0vv25fmr9jqiqf080vak1x4raa4w3cz3n5ysjglqsq9qfx304i7b";
-+    version = "0.40.18";
-+    sha256 = "1f7cdkjdysg4dcri1wbzdddm46amk2s48jkwb5ghpdvhjb4l5j2m";
+@@ -111,8 +111,8 @@ in rec {
    };
  
    vala_0_44 = generic {
+-    version = "0.44.8";
+-    sha256 = "0f7pc496zvxfhbkhg8ayxykjas6f55mgv452wsnh0bz5zbxm8xrl";
++    version = "0.44.11";
++    sha256 = "06spdvm9q9k4riq1d2fxkyc8d88bcv460v360465iy1lnj3z9x2s";
+   };
+ 
+   vala_0_46 = generic {
