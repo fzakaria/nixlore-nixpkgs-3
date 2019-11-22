@@ -1,17 +1,32 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "maljub01" <maljub01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdeFrameworks.kio: moving bin stuff into "out" output
-Date: Fri, 22 Nov 2019 19:31:37 +0000
-Message-ID: <73926.r321763305@nixpkgs.nixlore.dev>
-In-Reply-To: <73926@nixpkgs.nixlore.dev>
-References: <73926@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kbfs service: Do not assume fuse is installed
+Date: Fri, 22 Nov 2019 19:34:25 +0000
+Message-ID: <73930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73926#pullrequestreview-321763305
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73930
+X-GitHub-Login: maljub01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Currently the kbfs service does not work unless fuse is installed as a system package.
 
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73930
+base-commit: ce139ed229670d2a97af7d9501282827f782b938
