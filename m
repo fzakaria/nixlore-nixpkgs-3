@@ -1,38 +1,42 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.twine: disable python<=3.5
-Date: Fri, 22 Nov 2019 03:12:10 +0000
-Message-ID: <73898.patch.df215b67bd8d@nixpkgs.nixlore.dev>
-In-Reply-To: <73898@nixpkgs.nixlore.dev>
-References: <73898@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.spglib: 1.12.1.post0 -> 1.14.1.post0
+Date: Fri, 22 Nov 2019 03:22:18 +0000
+Message-ID: <73899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73898/commits/df215b67bd8d3cbb2603d0e15a11aac869e9963f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73899
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/twine/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
+fix seekpath build
 
-diff --git a/pkgs/development/python-modules/twine/default.nix b/pkgs/development/python-modules/twine/default.nix
-index a84ab273a4bf..92288b6c774d 100644
---- a/pkgs/development/python-modules/twine/default.nix
-+++ b/pkgs/development/python-modules/twine/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, pythonOlder
- , pkginfo
- , requests
- , requests_toolbelt
-@@ -12,6 +13,7 @@
- buildPythonPackage rec {
-   pname = "twine";
-   version = "2.0.0";
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+```
+[13 built, 17 copied (171.3 MiB), 70.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/73899
+13 package were built:
+python27Packages.seekpath python27Packages.spglib python37Packages.boltztrap2 python37Packages.dftfit python37Packages.lammps-cython python37Packages.pymatgen python37Packages.pymatgen-lammps python37Packages.seekpath python37Packages.spglib python37Packages.sumo python38Packages.boltztrap2 python38Packages.seekpath python38Packages.spglib
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73899
+base-commit: 31a9f6a341b4088731c4e83758ca8901290e489e
