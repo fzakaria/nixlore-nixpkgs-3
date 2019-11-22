@@ -1,19 +1,20 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "adithyaov" <adithyaov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: networking.wireless nixos module name leads to confusion
-Date: Fri, 22 Nov 2019 23:05:58 +0000
-Message-ID: <73942.c557726988@nixpkgs.nixlore.dev>
-In-Reply-To: <73942@nixpkgs.nixlore.dev>
-References: <73942@nixpkgs.nixlore.dev>
+Subject: Use git submodules for nix packages
+Date: Fri, 22 Nov 2019 23:09:14 +0000
+Message-ID: <73944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73942#issuecomment-557726988
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73944
+X-GitHub-Login: adithyaov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I propose we rename this option set to networking.wpa_supplicant
+## Issue description
 
-The problem is we already have `networking.supplicant`, to complicate things further. See https://github.com/NixOS/nixpkgs/issues/22401
+Currently, the `nixpkgs` repository is a little over 1 GB. If I want to make a small PR for adding a simple package, I'll have to clone the entire repository of 1 GB. Of course, this would be done only once and it's not a big deal but I wonder how scalable this is. In the future, there could be a lot more packages increasing the size of this repository. Isn't it better to use git submodules for individual packages?
 
-In my opinion we should really rewrite the whole module to be backend independent, though it's a lot of work.
+It is obviously tiresome to create git repositories for each package now. But every new package from here on can be made a git submodule. All the packages currently available can slowly be shifted to their own git submodules with time.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/73944
