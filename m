@@ -1,32 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "maxdevjs" <maxdevjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mixxx 2.2.2 does not render properly in wayland
-Date: Fri, 22 Nov 2019 19:40:10 +0000
-Message-ID: <73931@nixpkgs.nixlore.dev>
+Subject: Re: Processing seems broken (again?)
+Date: Fri, 22 Nov 2019 19:42:48 +0000
+Message-ID: <73900.c557667561@nixpkgs.nixlore.dev>
+In-Reply-To: <73900@nixpkgs.nixlore.dev>
+References: <73900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73931
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73900#issuecomment-557667561
+X-GitHub-Login: maxdevjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-
-When starting mixxx in a wayland session (sway for me), there are rendering issues.
-
-**To Reproduce**
-
-Start `mixxx` in a wayland desktop, for example sway.
-
-**Expected behavior**
-
-Correct rendering.
-
-**Working workaround**
-
-One can work around this by using xwayland and starting `QT_QPA_PLATFORM=xcb mixxx`.
-
-The bug is, of course, upstream. But maybe we can wrap the `mixxx` executable as long as this bug is present?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/73931
+Thank you @kolbycrouch , I had to switch to channel 19.09 to get the fixed version :)
