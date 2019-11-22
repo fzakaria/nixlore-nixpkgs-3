@@ -1,99 +1,59 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/15] pantheon.elementary-notifications: init at 2020-04-04
-Date: Fri, 22 Nov 2019 09:27:51 +0000
-Message-ID: <73906.patch.b0f0003c6e2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/15] nixos/pantheon: use new notifications
+Date: Fri, 22 Nov 2019 09:27:52 +0000
+Message-ID: <73906.patch.50fe76988738@nixpkgs.nixlore.dev>
 In-Reply-To: <73906@nixpkgs.nixlore.dev>
 References: <73906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73906/commits/b0f0003c6e2dc227fca3c4ab97464609910c51bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73906/commits/50fe769887388c78c6084678e02f146d9ec9a3a4
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+We have this bug https://github.com/elementary/gala/issues/636
+when using notifications in gala. It's likely to not really be fixed
+because all development is on the new notifications server.
 ---
- pkgs/desktops/pantheon/default.nix            |  2 +
- .../elementary-notifications/default.nix      | 60 +++++++++++++++++++
- 2 files changed, 62 insertions(+)
- create mode 100644 pkgs/desktops/pantheon/services/elementary-notifications/default.nix
+ nixos/modules/services/x11/desktop-managers/pantheon.nix   | 1 +
+ .../desktop/elementary-default-settings/default.nix        | 7 +++++++
+ 2 files changed, 8 insertions(+)
 
-diff --git a/pkgs/desktops/pantheon/default.nix b/pkgs/desktops/pantheon/default.nix
-index 2bcbbf40d948..edcda8877544 100644
---- a/pkgs/desktops/pantheon/default.nix
-+++ b/pkgs/desktops/pantheon/default.nix
-@@ -107,6 +107,8 @@ lib.makeScope pkgs.newScope (self: with self; {
+diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.nix b/nixos/modules/services/x11/desktop-managers/pantheon.nix
+index 9782b950dad6..01fe230b8a43 100644
+--- a/nixos/modules/services/x11/desktop-managers/pantheon.nix
++++ b/nixos/modules/services/x11/desktop-managers/pantheon.nix
+@@ -208,6 +208,7 @@ in
+         # Services
+         elementary-capnet-assist
+         elementary-dpms-helper
++        elementary-notifications
+         elementary-settings-daemon
+         pantheon-agent-geoclue2
+         pantheon-agent-polkit
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-default-settings/default.nix b/pkgs/desktops/pantheon/desktop/elementary-default-settings/default.nix
+index be97c5903eb3..bf93bbd0d29f 100644
+--- a/pkgs/desktops/pantheon/desktop/elementary-default-settings/default.nix
++++ b/pkgs/desktops/pantheon/desktop/elementary-default-settings/default.nix
+@@ -10,6 +10,7 @@
+ , polkit
+ , accountsservice
+ , python3
++, fetchpatch
+ }:
  
-   elementary-dpms-helper = callPackage ./services/elementary-dpms-helper { };
+ stdenv.mkDerivation rec {
+@@ -32,6 +33,12 @@ stdenv.mkDerivation rec {
+   };
  
-+  elementary-notifications = callPackage ./services/elementary-notifications { };
+   patches = [
++    # Use new notifications
++    (fetchpatch {
++      url = "https://github.com/elementary/default-settings/commit/0658bb75b9f49f58b35746d05fb6c4b811f125e9.patch";
++      sha256 = "0wa7iq0vfp2av5v23w94a5844ddj4g48d4wk3yrp745dyrimg739";
++    })
 +
-   # We're using ubuntu and elementary's patchset due to reasons
-   # explained here -> https://github.com/elementary/greeter/issues/92#issuecomment-376215614
-   # Take note of "I am holding off on "fixing" this bug for as long as possible."
-diff --git a/pkgs/desktops/pantheon/services/elementary-notifications/default.nix b/pkgs/desktops/pantheon/services/elementary-notifications/default.nix
-new file mode 100644
-index 000000000000..b90f8c86bf1a
---- /dev/null
-+++ b/pkgs/desktops/pantheon/services/elementary-notifications/default.nix
-@@ -0,0 +1,60 @@
-+{ stdenv
-+, fetchFromGitHub
-+, meson
-+, ninja
-+, pkg-config
-+, vala
-+, gtk3
-+, glib
-+, granite
-+, libgee
-+, libcanberra-gtk3
-+, pantheon
-+, python3
-+, wrapGAppsHook
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "elementary-notifications";
-+  version = "unstable-2020-03-31";
-+
-+  repoName = "notifications";
-+
-+  src = fetchFromGitHub {
-+    owner = "elementary";
-+    repo = repoName;
-+    rev = "db552b0c3466ba1099c7737c353b7225ab1896cc";
-+    sha256 = "1fhf4zx73qka935x5afv6zqsm2l37d1mjbhrbzzzz44dqwa2vp16";
-+  };
-+
-+  nativeBuildInputs = [
-+    glib # for glib-compile-schemas
-+    meson
-+    ninja
-+    pkg-config
-+    python3
-+    vala
-+    wrapGAppsHook
-+  ];
-+
-+  buildInputs = [
-+    glib
-+    granite
-+    gtk3
-+    libcanberra-gtk3
-+    libgee
-+  ];
-+
-+  postPatch = ''
-+    chmod +x meson/post_install.py
-+    patchShebangs meson/post_install.py
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "GTK notification server for Pantheon";
-+    homepage = "https://github.com/elementary/notifications";
-+    license = licenses.gpl3Plus;
-+    maintainers = pantheon.maintainers;
-+    platforms = platforms.linux;
-+  };
-+}
+     # https://github.com/elementary/default-settings/pull/119
+     ./0001-Build-with-Meson.patch
+   ];
