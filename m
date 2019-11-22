@@ -1,13 +1,13 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "dmrauh" <dmrauh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.mnist: init at 0.2.2
-Date: Fri, 22 Nov 2019 08:23:55 +0000
-Message-ID: <56518.rc349476766@nixpkgs.nixlore.dev>
-In-Reply-To: <56518.patch.3097a72e58eb@nixpkgs.nixlore.dev>
-References: <56518@nixpkgs.nixlore.dev> <56518.patch.3097a72e58eb@nixpkgs.nixlore.dev>
+Date: Fri, 22 Nov 2019 08:41:49 +0000
+Message-ID: <56518.rc349482665@nixpkgs.nixlore.dev>
+In-Reply-To: <56518.rc349476766@nixpkgs.nixlore.dev>
+References: <56518@nixpkgs.nixlore.dev> <56518.rc349476766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56518#discussion_r349476766
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56518#discussion_r349482665
+X-GitHub-Login: dmrauh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  monkeyhex = callPackage ../development/python-modules/monkeyhex { };
 
-I feel like monkeyhex wasn't meant to be added, please remove
+I accidentally added a space after monkeyhex, hence it was added. I fixed it now.
