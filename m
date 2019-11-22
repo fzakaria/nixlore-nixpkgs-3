@@ -1,46 +1,33 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixosTests.gnome3-xorg: port to python/rewrite
-Date: Fri, 22 Nov 2019 20:45:52 +0000
-Message-ID: <73938@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/tests/user-account: add static uid for alice
+Date: Fri, 22 Nov 2019 20:45:53 +0000
+Message-ID: <73938.patch.e2ea8152cc6f@nixpkgs.nixlore.dev>
+In-Reply-To: <73938@nixpkgs.nixlore.dev>
+References: <73938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73938/commits/e2ea8152cc6f26f67484c80e533e9d980beab78c
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This test unfortunately doesn't work properly with this port.
-It fails at the call to
-```
-machine.wait_for_unit("gnome-session-x11@gnome.target", "${user.name}")
-```
-with `error: unit "gnome-session-x11@gnome.target" is inactive and there are no pending jobs`.
-
-~Also, how I set the default session here is not really what I want.~
-~I wrote https://github.com/NixOS/nixpkgs/pull/73378 shortly after this because bash... yeah no.~
-
-Rebased because that code is now merged.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+A lot of tests assume that the alice user
+will have a uid of 1000. Let's make that
+a guarantee and be able to reference this value.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73938
-base-commit: c94a5f3485dc373216fc6038a6a4a94c82c3b86c
+ nixos/tests/common/user-account.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/tests/common/user-account.nix b/nixos/tests/common/user-account.nix
+index 9cd531a1f96c..a57ee2d59ae3 100644
+--- a/nixos/tests/common/user-account.nix
++++ b/nixos/tests/common/user-account.nix
+@@ -4,6 +4,7 @@
+     { isNormalUser = true;
+       description = "Alice Foobar";
+       password = "foobar";
++      uid = 1000;
+     };
+ 
+   users.users.bob =
