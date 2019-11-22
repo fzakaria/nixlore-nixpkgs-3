@@ -1,12 +1,12 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/15] phpPackages.php-cs-fixer: 2.15.3 -> 2.16.1
-Date: Fri, 22 Nov 2019 10:16:25 +0000
-Message-ID: <73908.patch.66b25e63dcf5@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/15] phpPackages.phpcbf: 3.5.1 -> 3.5.3
+Date: Fri, 22 Nov 2019 10:16:26 +0000
+Message-ID: <73908.patch.4a1684f378b8@nixpkgs.nixlore.dev>
 In-Reply-To: <73908@nixpkgs.nixlore.dev>
 References: <73908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73908/commits/66b25e63dcf54c2367f794dc5434892e79d24f91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73908/commits/4a1684f378b85735c89f3c8e97cdadc5555c4007
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,21 +17,21 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 729676e5ae47..614bd7cecbea 100644
+index 614bd7cecbea..0bfb2204032e 100644
 --- a/pkgs/top-level/php-packages.nix
 +++ b/pkgs/top-level/php-packages.nix
-@@ -278,12 +278,12 @@ let
+@@ -354,12 +354,12 @@ let
    };
  
-   php-cs-fixer = mkDerivation rec {
--    version = "2.15.3";
-+    version = "2.16.1";
-     pname = "php-cs-fixer";
+   phpcbf = mkDerivation rec {
+-    version = "3.5.1";
++    version = "3.5.3";
+     pname = "phpcbf";
  
      src = pkgs.fetchurl {
-       url = "https://github.com/FriendsOfPHP/PHP-CS-Fixer/releases/download/v${version}/php-cs-fixer.phar";
--      sha256 = "0hbc9y3676dd0841llgp1g7bhklfxi1cw47dcww0qmk69gjfv54c";
-+      sha256 = "1dq1nhy666zg6d4fkfsjwhj1vwh1ncap2c9ljplxv98a9mm6fk68";
+       url = "https://github.com/squizlabs/PHP_CodeSniffer/releases/download/${version}/phpcbf.phar";
+-      sha256 = "1b68cmdvg356s2vk5q0jkk8sizza7r7pbcl9v5s0944wi0apsj0r";
++      sha256 = "1mrsf9p6p64pyqyylnlxb2b7cirdfccch83g7yhfnka3znffq86v";
      };
  
      phases = [ "installPhase" ];
