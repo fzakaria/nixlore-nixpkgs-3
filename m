@@ -1,23 +1,17 @@
-From: "adithyaov" <adithyaov@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: How to add my .vimrc straight to config file?
-Date: Fri, 22 Nov 2019 12:25:22 +0000
-Message-ID: <26754.c557513084@nixpkgs.nixlore.dev>
+Date: Fri, 22 Nov 2019 15:46:43 +0000
+Message-ID: <26754.c557583882@nixpkgs.nixlore.dev>
 In-Reply-To: <26754@nixpkgs.nixlore.dev>
 References: <26754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26754#issuecomment-557513084
-X-GitHub-Login: adithyaov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26754#issuecomment-557583882
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Alternatively, you can write a (system) service yourself that happens to write stuff to $HOME. But you won't find a direct NixOS option to do that.
+I guess I was thinking of having a `systemd.user.services.install-vimrc = {...}` service that copied or rsync'ed a .vimrc into $HOME. These days I configure vim in Nix like this: https://github.com/bjornfor/nixos-config/tree/2116bdbdf16b2687d29e7b31f298adfa87b04f9a/pkgs/vim.
 
-@bjornfor Could you please elaborate on this? Say I want to manage my neovim and all its config via nix expressions. The standard procedure to make a `stdenv.mkDerivation`? I can use my own build script to install my own package manager to manage plugins and then somehow symlink the init file to the proper path?
-
-I haven't tried this yet. This probably will not work as described but something like this might? Please let me know your workflow with nix. Thank you.
-
-@Mic92 https://github.com/Mic92/nixos-configuration/blob/master/.nixpkgs/config.nix#L20 This link is broken. Could you please update it?
-
-PS: I'm not using NixOS but the nix package manager. I would like to completely port to NixOS once I get the hang of it!
+Note that since I wrote that comment, there is the [home-manager](https://github.com/rycee/home-manager) which allows configuring vim (among other things) in Nix, per user.
