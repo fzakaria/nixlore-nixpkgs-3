@@ -1,31 +1,32 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/15] pantheon.mutter: 328 -> 334
-Date: Fri, 22 Nov 2019 09:27:48 +0000
-Message-ID: <73906.patch.20feca41fde7@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/15] pantheon.elementary-gsettings-schemas: add gala override
+Date: Fri, 22 Nov 2019 09:27:49 +0000
+Message-ID: <73906.patch.548d7eaa8b2b@nixpkgs.nixlore.dev>
 In-Reply-To: <73906@nixpkgs.nixlore.dev>
 References: <73906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73906/commits/20feca41fde730a9e726732483b0577f7cb30ffb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73906/commits/548d7eaa8b2b78f4811488ba462bfbde8f7e6136
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/pantheon/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../pantheon/desktop/elementary-gsettings-schemas/default.nix  | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/pantheon/default.nix b/pkgs/desktops/pantheon/default.nix
-index b545a69e4247..8e8e5fc6318c 100644
---- a/pkgs/desktops/pantheon/default.nix
-+++ b/pkgs/desktops/pantheon/default.nix
-@@ -29,7 +29,7 @@ lib.makeScope pkgs.newScope (self: with self; {
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-gsettings-schemas/default.nix b/pkgs/desktops/pantheon/desktop/elementary-gsettings-schemas/default.nix
+index 38e57539de42..2580907a5923 100644
+--- a/pkgs/desktops/pantheon/desktop/elementary-gsettings-schemas/default.nix
++++ b/pkgs/desktops/pantheon/desktop/elementary-gsettings-schemas/default.nix
+@@ -36,7 +36,8 @@ runCommand "elementary-gsettings-desktop-schemas" {}
+      schema_dir=$out/share/gsettings-schemas/nixos-gsettings-overrides/glib-2.0/schemas
  
-   maintainers = with pkgs.stdenv.lib.maintainers; [ worldofpeace ];
+      mkdir -p $schema_dir
+-     cp -rf ${glib.getSchemaPath gsettings-desktop-schemas}/*.xml $schema_dir
++
++     cp -rf ${glib.getSchemaPath gala}/*.gschema.override $schema_dir
  
--  mutter = pkgs.gnome3.mutter328;
-+  mutter = pkgs.gnome3.mutter334;
- 
-   elementary-gsettings-schemas = callPackage ./desktop/elementary-gsettings-schemas { };
+      ${concatMapStrings (pkg: "cp -rf ${glib.getSchemaPath pkg}/*.xml $schema_dir\n") gsettingsOverridePackages}
  
