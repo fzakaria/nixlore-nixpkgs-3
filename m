@@ -1,41 +1,57 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] nixosTests.cockroachdb: bump memory
-Date: Fri, 22 Nov 2019 20:02:35 +0000
-Message-ID: <73934.patch.98906dfdefe3@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] nixos/chrony: move to StateDirectory and tmpfiles.d
+Date: Fri, 22 Nov 2019 20:02:36 +0000
+Message-ID: <73934.patch.f25a301a0a98@nixpkgs.nixlore.dev>
 In-Reply-To: <73934@nixpkgs.nixlore.dev>
 References: <73934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73934/commits/98906dfdefe322cb573c7c54b4744ef781bdd2cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73934/commits/f25a301a0a98a96b54b1a221c2dd410a3b32c4f1
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cockroachdb complained about not enough memory available.
 ---
- nixos/tests/cockroachdb.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/networking/ntp/chrony.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/tests/cockroachdb.nix b/nixos/tests/cockroachdb.nix
-index 33ff7c31b25f..a03a223d66a3 100644
---- a/nixos/tests/cockroachdb.nix
-+++ b/nixos/tests/cockroachdb.nix
-@@ -1,7 +1,7 @@
- # This performs a full 'end-to-end' test of a multi-node CockroachDB cluster
- # using the built-in 'cockroach workload' command, to simulate a semi-realistic
- # test load. It generally takes anywhere from 3-5 minutes to run and 1-2GB of
--# RAM (though each of 3 workers gets 1GB allocated)
-+# RAM (though each of 3 workers gets 2GB allocated)
- #
- # CockroachDB requires synchronized system clocks within a small error window
- # (~500ms by default) on each node in order to maintain a multi-node cluster.
-@@ -55,7 +55,7 @@ let
+diff --git a/nixos/modules/services/networking/ntp/chrony.nix b/nixos/modules/services/networking/ntp/chrony.nix
+index da9d960cc142..f1062edaa05b 100644
+--- a/nixos/modules/services/networking/ntp/chrony.nix
++++ b/nixos/modules/services/networking/ntp/chrony.nix
+@@ -92,6 +92,11 @@ in
  
-     {
-       # Bank/TPC-C benchmarks take some memory to complete
--      virtualisation.memorySize = 1024;
-+      virtualisation.memorySize = 2048;
+     systemd.services.systemd-timedated.environment = { SYSTEMD_TIMEDATED_NTP_SERVICES = "chronyd.service"; };
  
-       # Install the KVM PTP "Virtualized Clock" driver. This allows a /dev/ptp0
-       # device to appear as a reference clock, synchronized to the host clock.
++    systemd.tmpfiles.rules = [
++      "d ${stateDir} 0755 chrony chrony - -"
++      "f ${keyFile} 0640 chrony chrony -"
++    ];
++
+     systemd.services.chronyd =
+       { description = "chrony NTP daemon";
+ 
+@@ -103,13 +108,6 @@ in
+ 
+         path = [ pkgs.chrony ];
+ 
+-        preStart = ''
+-          mkdir -m 0755 -p ${stateDir}
+-          touch ${keyFile}
+-          chmod 0640 ${keyFile}
+-          chown chrony:chrony ${stateDir} ${keyFile}
+-        '';
+-
+         unitConfig.ConditionCapability = "CAP_SYS_TIME";
+         serviceConfig =
+           { Type = "simple";
+@@ -118,7 +116,7 @@ in
+             ProtectHome = "yes";
+             ProtectSystem = "full";
+             PrivateTmp = "yes";
+-
++            StateDirectory = "chrony";
+           };
+ 
+       };
