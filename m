@@ -1,33 +1,58 @@
-From: "William R. Arellano" <warellano@stackbuilders.com>
+From: "Astro" <astro@spaceboyz.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/26] hapistrano: fix broken package
-Date: Fri, 22 Nov 2019 11:33:59 +0000
-Message-ID: <73913.patch.aac5e8a945f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/26] haskellPackages.hail: add patches to relax cabal dependencies
+Date: Fri, 22 Nov 2019 11:34:00 +0000
+Message-ID: <73913.patch.0b67141f746d@nixpkgs.nixlore.dev>
 In-Reply-To: <73913@nixpkgs.nixlore.dev>
 References: <73913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73913/commits/aac5e8a945f7e2c4205fe108699942d43c201320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73913/commits/0b67141f746d0600991e0429550596cf8bf71075
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-nix.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../haskell-modules/configuration-common.nix   | 18 ++++++++++++++++++
+ .../configuration-hackage2nix.yaml             |  1 -
+ 2 files changed, 18 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index f3692d48a294..0c9de81ff6e9 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -500,8 +500,8 @@ self: super: builtins.intersectAttrs super {
-   # requires autotools to build
-   secp256k1 = addBuildTools super.secp256k1 [ pkgs.buildPackages.autoconf pkgs.buildPackages.automake pkgs.buildPackages.libtool ];
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index c9ac52c46ea9..457fe747a8df 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1292,4 +1292,22 @@ self: super: {
+   # https://github.com/Happstack/web-routes-th/pull/3
+   web-routes-th = doJailbreak super.web-routes-th;
  
--  # tests require git
--  hapistrano = addBuildTool super.hapistrano pkgs.buildPackages.git;
-+  # tests require git and zsh
-+  hapistrano = addBuildTool super.hapistrano [ pkgs.buildPackages.git pkgs.buildPackages.zsh ];
- 
-   # This propagates this to everything depending on haskell-gi-base
-   haskell-gi-base = addBuildDepend super.haskell-gi-base pkgs.gobject-introspection;
++  # Remove for hail > 0.2.0.0
++  hail = overrideCabal super.hail (drv: {
++    patches = [
++      (pkgs.fetchpatch {
++        # Relax dependency constraints,
++        # upstream PR: https://github.com/james-preston/hail/pull/13
++        url = "https://patch-diff.githubusercontent.com/raw/james-preston/hail/pull/13.patch";
++        sha256 = "039p5mqgicbhld2z44cbvsmam3pz0py3ybaifwrjsn1y69ldsmkx";
++      })
++      (pkgs.fetchpatch {
++        # Relax dependency constraints,
++        # upstream PR: https://github.com/james-preston/hail/pull/15
++        url = "https://patch-diff.githubusercontent.com/raw/james-preston/hail/pull/15.patch";
++        sha256 = "03kdvr8hxi6isb8yxp5rgcmz855n19m1yacn3d56a4i58j2mldjw";
++      })
++    ];
++  });
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index a81bf6a29233..8eebd44334c4 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -5263,7 +5263,6 @@ broken-packages:
+   - Haggressive
+   - hahp
+   - haiji
+-  - hail
+   - hailgun
+   - hailgun-send
+   - hailgun-simple
