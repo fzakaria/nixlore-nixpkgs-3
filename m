@@ -1,38 +1,90 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.mpd: port to python
-Date: Fri, 22 Nov 2019 20:25:52 +0000
-Message-ID: <73935@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.mpd: port to python
+Date: Fri, 22 Nov 2019 20:25:53 +0000
+Message-ID: <73935.patch.512170695170@nixpkgs.nixlore.dev>
+In-Reply-To: <73935@nixpkgs.nixlore.dev>
+References: <73935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73935/commits/51217069517064f463006823c4aa15bb7ed56cb3
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#72828
-
-This needs some close look, as porting wasn't quite straightforward. We might also want to preserve some of the `or die` logic, and not just assertions, not sure.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @tfc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73935
-base-commit: c81e4f10c2fb8d63a0694a5c5661ed9ade050990
+ nixos/tests/mpd.nix | 45 ++++++++++++++++++++++-----------------------
+ 1 file changed, 22 insertions(+), 23 deletions(-)
+
+diff --git a/nixos/tests/mpd.nix b/nixos/tests/mpd.nix
+index a992576808dc..895b7e2014c8 100644
+--- a/nixos/tests/mpd.nix
++++ b/nixos/tests/mpd.nix
+@@ -1,4 +1,4 @@
+-import ./make-test.nix ({ pkgs, lib, ... }:
++import ./make-test-python.nix ({ pkgs, lib, ... }:
+   let
+     track = pkgs.fetchurl {
+       # Sourced from http://freemusicarchive.org/music/Blue_Wave_Theory/Surf_Music_Month_Challenge/Skyhawk_Beach_fade_in
+@@ -94,40 +94,39 @@ import ./make-test.nix ({ pkgs, lib, ... }:
+     };
+ 
+   testScript = ''
+-    my $mpc = "${pkgs.mpc_cli}/bin/mpc --wait";
++    mpc = "${pkgs.mpc_cli}/bin/mpc --wait"
+ 
+     # Connects to the given server and attempts to play a tune.
+-    sub play_some_music {
+-        my $server = $_[0];
++    def play_some_music(server):
++        server.wait_for_unit("mpd.service")
++        server.succeed(f"{mpc} update")
++        _, tracks = server.execute(f"{mpc} ls")
+ 
+-        $server->waitForUnit("mpd.service");
+-        $server->succeed("$mpc update");
+-        my @tracks = $server->execute("$mpc ls");
++        for track in tracks.splitlines():
++            server.succeed(f"{mpc} add {track}")
+ 
+-        for my $track (split(/\n/, $tracks[1])) {
+-            $server->succeed("$mpc add $track");
+-        };
++        _, added_tracks = server.execute(f"{mpc} listall")
+ 
+-        my @added_tracks = $server->execute("$mpc listall");
+-        (length $added_tracks[1]) > 0 or die "Failed to add audio tracks to the playlist.";
++        # Check we succeeded adding audio tracks to the playlist
++        assert len(added_tracks.splitlines()) > 0
+ 
+-        $server->succeed("$mpc play");
++        server.succeed(f"{mpc} play")
+ 
+-        my @status = $server->execute("$mpc status");
+-        my @output = split(/\n/, $status[1]);
+-        $output[1] =~ /.*playing.*/ or die "Audio track is not playing, as expected.";
++        _, output = server.execute(f"{mpc} status")
++        # Assure audio track is playing
++        assert "playing" in output
++
++        server.succeed(f"{mpc} stop")
+ 
+-        $server->succeed("$mpc stop");
+-    };
+ 
+-    play_some_music($serverALSA);
+-    play_some_music($serverPulseAudio);
++    play_some_music(serverALSA)
++    play_some_music(serverPulseAudio)
+ 
+-    $client->waitForUnit("multi-user.target");
+-    $client->succeed("$mpc -h serverALSA status");
++    client.wait_for_unit("multi-user.target")
++    client.succeed(f"{mpc} -h serverALSA status")
+ 
+     # The PulseAudio-based server is configured not to accept external client connections
+     # to perform the following test:
+-    $client->fail("$mpc -h serverPulseAudio status");
++    client.fail(f"{mpc} -h serverPulseAudio status")
+   '';
+ })
