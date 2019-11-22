@@ -1,17 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-machete: init at 2.12.1
-Date: Fri, 22 Nov 2019 14:05:06 +0000
-Message-ID: <73907.r321564534@nixpkgs.nixlore.dev>
-In-Reply-To: <73907@nixpkgs.nixlore.dev>
-References: <73907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clj-kondo: 2019.11.03 -> 2019.11.07
+Date: Fri, 22 Nov 2019 14:06:42 +0000
+Message-ID: <73818.merged.1574431602@nixpkgs.nixlore.dev>
+In-Reply-To: <73818@nixpkgs.nixlore.dev>
+References: <73818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73907#pullrequestreview-321564534
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73818
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
+Merged into master as 2eeb0d39688c8241bfe37b2b666035199b7b7217.
