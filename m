@@ -1,44 +1,40 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nginx-sso: 0.16.1 -> 0.22.0
-Date: Fri, 22 Nov 2019 19:28:57 +0000
-Message-ID: <73929@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nginx-sso: 0.16.1 -> 0.22.0
+Date: Fri, 22 Nov 2019 19:28:58 +0000
+Message-ID: <73929.patch.caa2ddda987e@nixpkgs.nixlore.dev>
+In-Reply-To: <73929@nixpkgs.nixlore.dev>
+References: <73929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73929/commits/caa2ddda987ebbcfcbb00f6c80d30cfbd9e096aa
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-update nginx-sso
-
-:warning: Note that I only tested that the binary ran (and I accessed it with a browser to see the login page). I don't use nginx-sso yet.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-❯ nix path-info -S /nix/store/jhl6867ax44dp8ijvzsw5s3gv5qiccjl-nginx-sso-0.16.1-bin
-/nix/store/jhl6867ax44dp8ijvzsw5s3gv5qiccjl-nginx-sso-0.16.1-bin	   44707632
-
-❯ nix path-info -S /nix/store/brcbzs0gq0k617q1q40c3ki1nxznccnr-nginx-sso-0.22.0-bin
-/nix/store/brcbzs0gq0k617q1q40c3ki1nxznccnr-nginx-sso-0.22.0-bin	   51235376
-
-###### Notify maintainers
-
-cc @delroth
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73929
-base-commit: 0b0da4c944e34f2e90896cfe6f594e70bbf4eacd
+ pkgs/servers/nginx-sso/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nginx-sso/default.nix b/pkgs/servers/nginx-sso/default.nix
+index a89604c4e7cd..5cc583c68b3a 100644
+--- a/pkgs/servers/nginx-sso/default.nix
++++ b/pkgs/servers/nginx-sso/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   pname = "nginx-sso";
+-  version = "0.16.1";
++  version = "0.22.0";
+   rev = "v${version}";
+ 
+   goPackagePath = "github.com/Luzifer/nginx-sso";
+@@ -11,7 +11,7 @@ buildGoPackage rec {
+     inherit rev;
+     owner = "Luzifer";
+     repo = "nginx-sso";
+-    sha256 = "100k5dxrwj5xa1yh79qmyv6jampijqjbr4vkn1d9avim352yhnk1";
++    sha256 = "1kcyb7sbqna18yw3myi3c0imhh4hsa0h2k2y0bqfr2pqsnssz54a";
+   };
+ 
+   postInstall = ''
