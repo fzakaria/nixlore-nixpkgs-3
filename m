@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnash: fix compilation with libgif 5.2
-Date: Thu, 21 Nov 2019 21:37:13 +0000
-Message-ID: <73040.merged.1574372233@nixpkgs.nixlore.dev>
-In-Reply-To: <73040@nixpkgs.nixlore.dev>
-References: <73040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging] python3Packages.pytest: 5.2.2 -> 5.3.0, python3Packages.hypothesis: 4.41.0 -> 4.45.1
+Date: Fri, 22 Nov 2019 00:32:52 +0000
+Message-ID: <72825.c557334519@nixpkgs.nixlore.dev>
+In-Reply-To: <72825@nixpkgs.nixlore.dev>
+References: <72825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73040
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72825#issuecomment-557334519
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51751e1ac4c15483903c12a8128721d3b98237f7.
+rebased on top of current staging, and bumped packages again
