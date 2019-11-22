@@ -1,15 +1,30 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CodiMD does not provide options for storing db password outside the Nix store
-Date: Fri, 22 Nov 2019 14:12:57 +0000
-Message-ID: <73502.c557546646@nixpkgs.nixlore.dev>
-In-Reply-To: <73502@nixpkgs.nixlore.dev>
-References: <73502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Port tests to python
+Date: Fri, 22 Nov 2019 15:36:42 +0000
+Message-ID: <73131.c557580160@nixpkgs.nixlore.dev>
+In-Reply-To: <73131@nixpkgs.nixlore.dev>
+References: <73131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73502#issuecomment-557546646
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73131#issuecomment-557580160
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Understood. Thank you for reporting the issue. Leave it to me. :+1:
+@GrahamcOfBorg test roundcube
+@GrahamcOfBorg test fancontrol
+@GrahamcOfBorg test deluge
+@GrahamcOfBorg test clickhouse
+@GrahamcOfBorg test firewall
+@GrahamcOfBorg test fish
+@GrahamcOfBorg test fluentd
+@GrahamcOfBorg test hibernate
+@GrahamcOfBorg test hound
+@GrahamcOfBorg test handbrake
+@GrahamcOfBorg test icingaweb2
+@GrahamcOfBorg test incron
+@GrahamcOfBorg test minidlna
+@GrahamcOfBorg test jackett
+@GrahamcOfBorg test miniflux
+@GrahamcOfBorg test haproxy
