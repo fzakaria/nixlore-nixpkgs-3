@@ -1,36 +1,33 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fix shell in ammonite package #68151
-Date: Fri, 22 Nov 2019 09:27:11 +0000
-Message-ID: <73905@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ammonite: fix #68151
+Date: Fri, 22 Nov 2019 09:27:12 +0000
+Message-ID: <73905.patch.47aefc88c87f@nixpkgs.nixlore.dev>
+In-Reply-To: <73905@nixpkgs.nixlore.dev>
+References: <73905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73905/commits/47aefc88c87f33dda4868723ccffbcbbebcb8ce2
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The amm command doesn't work when started from the fish shell because it lacks a shebang.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] other Linux distributions (Arch Linux with Arch Linux provided fish)
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"` *No diff detected*
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after) *+8 bytes*
-- [x] Ensured that relevant documentation is up to date **Nothing to update AFAICT**
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @NeQuissimus
-
+Upstream doesn't include a shebang line but recommends adding one at
+installation time. NixOS users noticed that the command wouldn't exec
+when using certain shells.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73905
-base-commit: 7b9c17c475d3bd18895cdbead219685213e49226
+ pkgs/development/tools/ammonite/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/tools/ammonite/default.nix b/pkgs/development/tools/ammonite/default.nix
+index ad33edf004f0..69e81596574b 100644
+--- a/pkgs/development/tools/ammonite/default.nix
++++ b/pkgs/development/tools/ammonite/default.nix
+@@ -22,6 +22,7 @@ stdenv.mkDerivation rec {
+     sed -i '0,/java/{s|java|${jre}/bin/java|}' $out/bin/amm
+   '' + optionalString (disableRemoteLogging) ''
+     sed -i '0,/ammonite.Main/{s|ammonite.Main|ammonite.Main --no-remote-logging|}' $out/bin/amm
++    sed -i '1i #!/bin/sh' $out/bin/amm
+   '';
+ 
+   meta = {
