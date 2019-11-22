@@ -1,15 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/testing: remove leftover of virtualisation.qemu.program
-Date: Mon, 18 Nov 2019 10:36:09 +0000
-Message-ID: <63696.c554956972@nixpkgs.nixlore.dev>
-In-Reply-To: <63696@nixpkgs.nixlore.dev>
-References: <63696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.deepin-editor: init at 1.2.9.1
+Date: Fri, 22 Nov 2019 14:59:50 +0000
+Message-ID: <63845.c557563710@nixpkgs.nixlore.dev>
+In-Reply-To: <63845@nixpkgs.nixlore.dev>
+References: <63845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63696#issuecomment-554956972
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63845#issuecomment-557563710
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+> So I can never get these applications to draw when installed with `nix-env`.
+
+It works for me.
