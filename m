@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix mariadb drivers
-Date: Fri, 22 Nov 2019 22:51:58 +0000
-Message-ID: <73928.c557723609@nixpkgs.nixlore.dev>
-In-Reply-To: <73928@nixpkgs.nixlore.dev>
-References: <73928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.gitlab: port to python
+Date: Fri, 22 Nov 2019 22:54:17 +0000
+Message-ID: <73939.r321853241@nixpkgs.nixlore.dev>
+In-Reply-To: <73939@nixpkgs.nixlore.dev>
+References: <73939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73928#issuecomment-557723609
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73939#pullrequestreview-321853241
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`libmysqlclient` is no longer being referenced so you should remove it. This will also make the backport to `19.09` easier.
+Approved.
+
+Reviewed-by: WilliButz <WilliButz@users.noreply.github.com>
