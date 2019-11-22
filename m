@@ -1,12 +1,12 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/15] phpPackages.psalm: 3.5.3 -> 3.7.2
-Date: Fri, 22 Nov 2019 10:16:30 +0000
-Message-ID: <73908.patch.cf64b218dc70@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/15] phpPackages.psysh: 0.9.9 -> 0.9.12
+Date: Fri, 22 Nov 2019 10:16:31 +0000
+Message-ID: <73908.patch.f472c6dd5070@nixpkgs.nixlore.dev>
 In-Reply-To: <73908@nixpkgs.nixlore.dev>
 References: <73908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73908/commits/cf64b218dc70478232430c2963fc1cdbd69c7839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73908/commits/f472c6dd50709abcafc292199f0e8f79c4bdc708
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,21 +17,21 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 0aba634a3601..8dc6c7701172 100644
+index 8dc6c7701172..4a2531df1400 100644
 --- a/pkgs/top-level/php-packages.nix
 +++ b/pkgs/top-level/php-packages.nix
-@@ -504,12 +504,12 @@ let
+@@ -530,12 +530,12 @@ let
    };
  
-   psalm = mkDerivation rec {
--    version = "3.5.3";
-+    version = "3.7.2";
-     pname = "psalm";
+   psysh = mkDerivation rec {
+-    version = "0.9.9";
++    version = "0.9.12";
+     pname = "psysh";
  
      src = pkgs.fetchurl {
-       url = "https://github.com/vimeo/psalm/releases/download/${version}/psalm.phar";
--      sha256 = "1n5pfzln82wzk1qa40c436lhbin1g06lfdk89q720yzrrs07r8sw";
-+      sha256 = "0mcxlckycvpxxc6h0x0kdidbq2l4m3xws1v3kdf797js234x0vjx";
+       url = "https://github.com/bobthecow/psysh/releases/download/v${version}/psysh-v${version}.tar.gz";
+-      sha256 = "0knbib0afwq2z5fc639ns43x8pi3kmp85y13bkcl00dhvf46yinw";
++      sha256 = "0bzmc94li481xk81gv460ipq9zl03skbnq8m3rnw34i2c04hxczc";
      };
  
      phases = [ "installPhase" ];
