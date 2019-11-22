@@ -1,30 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Port tests to python
-Date: Fri, 22 Nov 2019 15:36:42 +0000
-Message-ID: <73131.c557580160@nixpkgs.nixlore.dev>
-In-Reply-To: <73131@nixpkgs.nixlore.dev>
-References: <73131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] polybar: 3.4.0 -> 3.4.1
+Date: Fri, 22 Nov 2019 16:34:31 +0000
+Message-ID: <73218.c557601923@nixpkgs.nixlore.dev>
+In-Reply-To: <73218@nixpkgs.nixlore.dev>
+References: <73218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73131#issuecomment-557580160
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73218#issuecomment-557601923
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test roundcube
-@GrahamcOfBorg test fancontrol
-@GrahamcOfBorg test deluge
-@GrahamcOfBorg test clickhouse
-@GrahamcOfBorg test firewall
-@GrahamcOfBorg test fish
-@GrahamcOfBorg test fluentd
-@GrahamcOfBorg test hibernate
-@GrahamcOfBorg test hound
-@GrahamcOfBorg test handbrake
-@GrahamcOfBorg test icingaweb2
-@GrahamcOfBorg test incron
-@GrahamcOfBorg test minidlna
-@GrahamcOfBorg test jackett
-@GrahamcOfBorg test miniflux
-@GrahamcOfBorg test haproxy
+@GrahamcOfBorg build polybar polybarFull
