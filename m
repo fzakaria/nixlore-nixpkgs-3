@@ -1,17 +1,26 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Fix Plasma NixOS tests
-Date: Fri, 22 Nov 2019 14:29:04 +0000
-Message-ID: <73876.c557552482@nixpkgs.nixlore.dev>
-In-Reply-To: <73876@nixpkgs.nixlore.dev>
-References: <73876@nixpkgs.nixlore.dev>
+Subject: Package request: rosie
+Date: Fri, 22 Nov 2019 14:34:02 +0000
+Message-ID: <73921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73876#issuecomment-557552482
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73921
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Qt5 libraries use `libsForQt5` prefix. Anyway, I will be away from computer for the rest of the day so feel free to reword it yourself.
+**Project description**
+A supercharged alternative to regular expressions (regex), matching patterns against any input text.
 
-I see. Will push my changes then.
+**Metadata**
+
+* homepage URL: https://rosie-lang.org/
+* source URL: https://gitlab.com/rosie-pattern-language/rosie
+* license: mit
+* platforms: unix
+
+PS: this may be relevant: https://gitlab.com/rosie-pattern-language/rosie/issues/102
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/73921
