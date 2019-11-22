@@ -1,12 +1,12 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/15] phpPackages.memcached: 3.1.3 -> 3.1.5
-Date: Fri, 22 Nov 2019 10:16:23 +0000
-Message-ID: <73908.patch.4ba68ad65ce9@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/15] phpPackages.mongodb: 1.6.0 -> 1.6.1
+Date: Fri, 22 Nov 2019 10:16:24 +0000
+Message-ID: <73908.patch.87828900b9c6@nixpkgs.nixlore.dev>
 In-Reply-To: <73908@nixpkgs.nixlore.dev>
 References: <73908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73908/commits/4ba68ad65ce9bbee187aaf5ed6a17fe36c6bc9df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73908/commits/87828900b9c616e22e86bdda9e8ebdc0341516f4
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,22 +17,18 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index c0ec95ceb8ac..5002a1ee9850 100644
+index 5002a1ee9850..729676e5ae47 100644
 --- a/pkgs/top-level/php-packages.nix
 +++ b/pkgs/top-level/php-packages.nix
-@@ -200,13 +200,13 @@ let
-   };
+@@ -220,9 +220,9 @@ let
  
-   memcached = buildPecl rec {
--    version = "3.1.3";
-+    version = "3.1.5";
-     pname = "memcached";
+   mongodb = buildPecl {
+     pname = "mongodb";
+-    version = "1.6.0";
++    version = "1.6.1";
  
-     src = fetchgit {
-       url = "https://github.com/php-memcached-dev/php-memcached";
-       rev = "v${version}";
--      sha256 = "1w9g8k7bmq3nbzskskpsr5632gh9q75nqy7nkjdzgs17klq9khjk";
-+      sha256 = "01mbh2m3kfbdvih3c8g3g9h4vdd80r0i9g2z8b3lx3mi8mmcj380";
-     };
+-    sha256 = "0bybfjs61v66bynajbd8dwjlwbz6p2gck49r3zqbxa3ja6d671l6";
++    sha256 = "1j1w4n33347j9kwvxwsrix3gvjbiqcn1s5v59pp64s536cci8q0m";
  
-     configureFlags = [
+     nativeBuildInputs = [ pkgs.pkgconfig ];
+     buildInputs = with pkgs; [
