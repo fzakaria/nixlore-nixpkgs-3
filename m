@@ -1,28 +1,18 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neovim broken by recent (stdenv?) refactoring in master
-Date: Fri, 22 Nov 2019 06:36:35 +0000
-Message-ID: <73887.c557410391@nixpkgs.nixlore.dev>
-In-Reply-To: <73887@nixpkgs.nixlore.dev>
-References: <73887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] [Second attempt] php74: init at 7.4.0
+Date: Fri, 22 Nov 2019 06:39:34 +0000
+Message-ID: <73883.c557411100@nixpkgs.nixlore.dev>
+In-Reply-To: <73883@nixpkgs.nixlore.dev>
+References: <73883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73887#issuecomment-557410391
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73883#issuecomment-557411100
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The failing code is (...-stdenv-linux/setup: line 320):
+Seems like the following package fails on darwin:
+@GrahamcOfBorg build php72Packages.pdo_sqlsrv php73Packages.pdo_sqlsrv php74Packages.pdo_sqlsrv
 
-```
-314 # Add env hooks for all sorts of deps with the specified host offset.
-315 addEnvHooks() {
-316     local depHostOffset="$1"
-317     shift
-318     local pkgHookVarsSlice="${pkgHookVarVars[$depHostOffset + 1]}[@]"
-319     local pkgHookVar
-320     for pkgHookVar in "${!pkgHookVarsSlice}"; do
-321         eval "${pkgHookVar}s"'+=("$@")'
-322     done
-323 }
-```
+I just want to see how it behaved on other versions before as well.
