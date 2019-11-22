@@ -1,15 +1,19 @@
-From: "ggPeti" <ggPeti@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] pgsidekick: init at unstable-2014-11-23
-Date: Fri, 22 Nov 2019 11:34:51 +0000
-Message-ID: <73720.c557498954@nixpkgs.nixlore.dev>
-In-Reply-To: <73720@nixpkgs.nixlore.dev>
-References: <73720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Vala updates
+Date: Fri, 22 Nov 2019 11:40:40 +0000
+Message-ID: <73904.c557500533@nixpkgs.nixlore.dev>
+In-Reply-To: <73904@nixpkgs.nixlore.dev>
+References: <73904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73720#issuecomment-557498954
-X-GitHub-Login: ggPeti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73904#issuecomment-557500533
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cheers for the review, I'm ready to drop the test if that's the verdict.
+> Changelog looks fine: https://gitlab.gnome.org/GNOME/vala/blob/0.46.5/NEWS#L1-81
+> 
+> Hopefully the added constraints won’t break any programs. If they do, I would not block on this unless it is something blocking channel.
+
+The larger release was a week ago, so hopefully there's patches floating around if there's issues.
