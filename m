@@ -1,36 +1,31 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] codeowners: add etu as php owner
-Date: Fri, 22 Nov 2019 12:12:09 +0000
-Message-ID: <73915@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] codeowners: add etu as php owner
+Date: Fri, 22 Nov 2019 12:12:10 +0000
+Message-ID: <73915.patch.4143b6ae0b86@nixpkgs.nixlore.dev>
+In-Reply-To: <73915@nixpkgs.nixlore.dev>
+References: <73915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73915/commits/4143b6ae0b867242798973bb8165f89ddafdc477
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This is already the case, we'll just make it official :wink:
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73915
-base-commit: 18f47ecbac1066b388e11dfa12617b557abeaf66
+ .github/CODEOWNERS | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index 238ba161b58f..6eda7473bf6b 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -167,3 +167,8 @@
+ /nixos/modules/services/monitoring/prometheus/exporters.nix  @WilliButz
+ /nixos/modules/services/monitoring/prometheus/exporters.xml  @WilliButz
+ /nixos/tests/prometheus-exporters.nix                        @WilliButz
++
++# PHP
++/pkgs/development/interpreters/php  @etu
++/pkgs/top-level/php-packages.nix    @etu
++/pkgs/build-support/build-pecl.nix  @etu
