@@ -1,36 +1,30 @@
-From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boost170: Fix cmake files
-Date: Fri, 22 Nov 2019 21:37:57 +0000
-Message-ID: <73940.patch.e53895288387@nixpkgs.nixlore.dev>
-In-Reply-To: <73940@nixpkgs.nixlore.dev>
-References: <73940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fontconfig: 2.12.6 -> 2.13.92
+Date: Fri, 22 Nov 2019 21:43:25 +0000
+Message-ID: <73795.c557705533@nixpkgs.nixlore.dev>
+In-Reply-To: <73795@nixpkgs.nixlore.dev>
+References: <73795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73940/commits/e5389528838746c1b8cf634ac1a656b09d5f88fc
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73795#issuecomment-557705533
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The *-config.cmake files before this commit incorrectly assumed that
-their location will be in $out/lib, thus leading to incorrect relative
-paths.
+Ah, I see it's backported to generate font caches
+```
+  # back-supported fontconfig version and package
+  # version is used for font cache generation
+  supportVersion = "210";
+  supportPkg     = pkgs."fontconfig_${supportVersion}";
 
-Fixes: #63104
----
- pkgs/development/libraries/boost/generic.nix | 2 ++
- 1 file changed, 2 insertions(+)
+  # latest fontconfig version and package
+  # version is used for configuration folder name, /etc/fonts/VERSION/
+  # note: format differs from supportVersion and can not be used with makeCacheConf
+  latestVersion  = pkgs.fontconfig.configVersion;
+  latestPkg      = pkgs.fontconfig;
+```
 
-diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
-index f7bd189022f8..d0eb89cea379 100644
---- a/pkgs/development/libraries/boost/generic.nix
-+++ b/pkgs/development/libraries/boost/generic.nix
-@@ -71,6 +71,8 @@ let
-     "link=${link}"
-     "-sEXPAT_INCLUDE=${expat.dev}/include"
-     "-sEXPAT_LIBPATH=${expat.out}/lib"
-+  ] ++ optionals (versionAtLeast version "1.70") [
-+    "--cmakedir=$dev/lib/cmake"
- 
-     # TODO: make this unconditional
-   ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+Reading https://github.com/NixOS/nixpkgs/pull/4410 was a good reference.
+Not sure how to determine what this means for non-NixOS and fontconfig 2.10.
