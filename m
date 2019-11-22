@@ -1,17 +1,29 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Composer needs more ram
-Date: Fri, 22 Nov 2019 11:48:12 +0000
-Message-ID: <73816.c557502491@nixpkgs.nixlore.dev>
-In-Reply-To: <73816@nixpkgs.nixlore.dev>
-References: <73816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] pgsidekick: init at unstable-2014-11-23
+Date: Fri, 22 Nov 2019 11:49:08 +0000
+Message-ID: <73720.c557502732@nixpkgs.nixlore.dev>
+In-Reply-To: <73720@nixpkgs.nixlore.dev>
+References: <73720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73816#issuecomment-557502491
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73720#issuecomment-557502732
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It does not really make sense to me. Why not adding -dmemory_limit=512M or other value here? https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/php-packages.nix#L91
+> The package looks simple enough. I appreciate the test, though I'm not sure what the policy on having tests for applications is... I'm under the impression that usually we don't have tests for applications unless we have specific reasons to do so... I bet @worldofpeace would know the answer to that smile
+> 
+> Maybe @danbst, being one of our resident `postgres` experts, could give this PR a quick look over, but I think after we hear back on the testyou might just drop it (or keep it?) and we're good to go.
+> 
+> BTW if you end up keeping the test you'll need to add the test to the list of all tests so our bot can run it.
 
-This problem will have also other users when using composer.
+A test is useful at the discretion of the maintainer. So I think if the maintainer has put the effort to have some sort of testing, :+1:  to them. It'd make verifying the installation of the utilities much easier.
+It's true the imperative vm tests are pretty expensive for applications, but in this case you can't verify the function without a postgresql service.
+
+It's also not the only test for applications we have
+* https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/signal-desktop.nix
+* https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/firefox.nix
+
+Something like https://github.com/NixOS/nixpkgs/pull/36842 would be better for this though.
+(but in this instance it does need a nixos service anyway).
