@@ -1,33 +1,35 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/15] php73: 7.3.11 -> 7.3.12
-Date: Fri, 22 Nov 2019 10:16:20 +0000
-Message-ID: <73908.patch.1b903aa70e96@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/15] phpPackages.ast: 1.0.3 -> 1.0.5
+Date: Fri, 22 Nov 2019 10:16:21 +0000
+Message-ID: <73908.patch.b5eb1c9f2494@nixpkgs.nixlore.dev>
 In-Reply-To: <73908@nixpkgs.nixlore.dev>
 References: <73908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73908/commits/1b903aa70e966012d1bb397bf20656027237fbc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73908/commits/b5eb1c9f24940f2c72f3ae8bdd091edd672d3e57
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/php/default.nix | 4 ++--
+ pkgs/top-level/php-packages.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index 656f05d1f8a0..a91490c200c9 100644
---- a/pkgs/development/interpreters/php/default.nix
-+++ b/pkgs/development/interpreters/php/default.nix
-@@ -270,8 +270,8 @@ in {
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index 41db7109d9f7..0eb0120963d0 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -40,10 +40,10 @@ let
    };
  
-   php73 = generic {
--    version = "7.3.11";
--    sha256 = "1rxm256vhnvyabfwmyv51sqrkjlid1g8lczcy4skc2f72d5zzlcj";
-+    version = "7.3.12";
-+    sha256 = "0fccmnrwwyy5zvhj8wbyqqlyqr7pr5v4pfiqriw0ahciz4lv05yk";
+   ast = buildPecl {
+-    version = "1.0.3";
++    version = "1.0.5";
+     pname = "ast";
  
-     # https://bugs.php.net/bug.php?id=76826
-     extraPatches = optional stdenv.isDarwin ./php73-darwin-isfinite.patch;
+-    sha256 = "1sk9bkyw3ck9jgvlazxx8zl2nv6lc0gq66v1rfcby9v0zyydb7xr";
++    sha256 = "16c5isldm4csjbcvz1qk2mmrhgvh24sxsp6w6f5a37xpa3vciawp";
+   };
+ 
+   box = mkDerivation rec {
