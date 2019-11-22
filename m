@@ -1,40 +1,37 @@
-From: "Kyle Sferrazza" <kyle.sferrazza@gmail.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] meteor: 1.8.1 -> 1.8.2
-Date: Fri, 22 Nov 2019 20:33:41 +0000
-Message-ID: <73936.patch.217d43582799@nixpkgs.nixlore.dev>
-In-Reply-To: <73936@nixpkgs.nixlore.dev>
-References: <73936@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [WIP] darwin: update bootstrap-tools to use llvm_9
+Date: Fri, 22 Nov 2019 20:44:54 +0000
+Message-ID: <73937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73936/commits/217d435827999d11087f20b31d6e2f706980bdb5
-X-GitHub-Login: kylesferrazza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73937
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/meteor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is in preparation for a llvm 7 -> 9 update, bootstrapping fails with our current bootstrap-tools. But this means our bootstrap tarball test won't match the default version until this is complete. @copumpkin is this the most appropriate order of steps to get a tarball built by hydra that we can put in the tarballs bucket?
 
-diff --git a/pkgs/servers/meteor/default.nix b/pkgs/servers/meteor/default.nix
-index 6f9c22ebecf0..c2f0ffa59b97 100644
---- a/pkgs/servers/meteor/default.nix
-+++ b/pkgs/servers/meteor/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, lib, fetchurl, zlib, patchelf, runtimeShell }:
- 
- let
--  version = "1.8.1";
-+  version = "1.8.2";
- in
- 
- stdenv.mkDerivation {
-@@ -9,7 +9,7 @@ stdenv.mkDerivation {
-   pname = "meteor";
-   src = fetchurl {
-     url = "https://static-meteor.netdna-ssl.com/packages-bootstrap/${version}/meteor-bootstrap-os.linux.x86_64.tar.gz";
--    sha256 = "1ql58j2d1pqhzpj7c9a6zrpmxxfmlgx743q7lw7g35vz2mpq34c6";
-+    sha256 = "1pydmwx1yjbw54qfq7ndw2l3i3v302bvasvf71x4y9572r2p99mp";
-   };
- 
-   #dontStrip = true;
+###### Things done
+
+Used the tarball to bootstrap an llvm 9 based stdenv and a bunch of base packages like python, etc.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @NixOS/darwin-maintainers
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73937
+base-commit: 7da9844fde230adf3f35c800cfa86e655aa52841
