@@ -1,19 +1,17 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] pgsidekick: init at unstable-2014-11-23
-Date: Fri, 22 Nov 2019 11:25:44 +0000
-Message-ID: <73720.r321485250@nixpkgs.nixlore.dev>
-In-Reply-To: <73720@nixpkgs.nixlore.dev>
-References: <73720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bluetooth: add support for INI generator
+Date: Fri, 22 Nov 2019 11:31:30 +0000
+Message-ID: <73872.c557498017@nixpkgs.nixlore.dev>
+In-Reply-To: <73872@nixpkgs.nixlore.dev>
+References: <73872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73720#pullrequestreview-321485250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73872#issuecomment-557498017
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package looks simple enough. I appreciate the test, though I'm not sure what the policy on having tests for applications is... I'm under the impression that usually we don't have tests for applications unless we have specific reasons to do so... I bet @worldofpeace would know the answer to that :smile:
+Your description says you use `toINI` for `extraConfig`... if that were the case can't you just drop the `extraConfig` option?
 
-Maybe @danbst, being one of our resident `postgres` experts, could give this PR a quick look over, but I think after we hear back on the testyou might just drop it (or keep it?) and we're good to go.
-
-BTW if you end up keeping the test you'll need to add the test to the list of all tests so our bot can run it.
+Are you sure you want to set the value of `config` in the `default`?
