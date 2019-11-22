@@ -1,51 +1,35 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/15] pantheon.gala: use-new-notifications default true
-Date: Fri, 22 Nov 2019 09:27:55 +0000
-Message-ID: <73906.patch.7281bc7617b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/15] pantheon.elementary-default-settings: fix media key syntax
+Date: Fri, 22 Nov 2019 09:27:56 +0000
+Message-ID: <73906.patch.ec3ee8411420@nixpkgs.nixlore.dev>
 In-Reply-To: <73906@nixpkgs.nixlore.dev>
 References: <73906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73906/commits/7281bc7617b57ce0caa37a95ab2d58ca00c8bc23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73906/commits/ec3ee8411420e07e15398d09b5901639ad7bd9f7
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/pantheon/desktop/gala/default.nix     |  1 +
- .../gala/use-new-notifications-default.patch        | 13 +++++++++++++
- 2 files changed, 14 insertions(+)
- create mode 100644 pkgs/desktops/pantheon/desktop/gala/use-new-notifications-default.patch
+ .../desktop/elementary-default-settings/default.nix         | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/desktops/pantheon/desktop/gala/default.nix b/pkgs/desktops/pantheon/desktop/gala/default.nix
-index 643e66aef92f..cbe870af8e47 100644
---- a/pkgs/desktops/pantheon/desktop/gala/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/gala/default.nix
-@@ -70,6 +70,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-default-settings/default.nix b/pkgs/desktops/pantheon/desktop/elementary-default-settings/default.nix
+index bf93bbd0d29f..40cc18c3ce2f 100644
+--- a/pkgs/desktops/pantheon/desktop/elementary-default-settings/default.nix
++++ b/pkgs/desktops/pantheon/desktop/elementary-default-settings/default.nix
+@@ -39,6 +39,12 @@ stdenv.mkDerivation rec {
+       sha256 = "0wa7iq0vfp2av5v23w94a5844ddj4g48d4wk3yrp745dyrimg739";
+     })
  
-   patches = [
-     ./plugins-dir.patch
-+    ./use-new-notifications-default.patch
++    # Fix media key syntax
++    (fetchpatch {
++      url = "https://github.com/elementary/default-settings/commit/332aefe1883be5dfe90920e165c39e331a53b2ea.patch";
++      sha256 = "0ypcaga55pw58l30srq3ga1mhz2w6hkwanv41jjr6g3ia9jvq69n";
++    })
++
+     # https://github.com/elementary/default-settings/pull/119
+     ./0001-Build-with-Meson.patch
    ];
- 
-   postPatch = ''
-diff --git a/pkgs/desktops/pantheon/desktop/gala/use-new-notifications-default.patch b/pkgs/desktops/pantheon/desktop/gala/use-new-notifications-default.patch
-new file mode 100644
-index 000000000000..dc256bcff3aa
---- /dev/null
-+++ b/pkgs/desktops/pantheon/desktop/gala/use-new-notifications-default.patch
-@@ -0,0 +1,13 @@
-+diff --git a/data/gala.gschema.xml b/data/gala.gschema.xml
-+index 8032583..7f4f03c 100644
-+--- a/data/gala.gschema.xml
-++++ b/data/gala.gschema.xml
-+@@ -58,7 +58,7 @@
-+ 			<description>If enabled, dropping windows on vertical screen edges maximizes them vertically and resizes them horizontally to cover half of the available area. Dropping windows on the top screen edge maximizes them completely.</description>
-+ 		</key>
-+ 		<key type="b" name="use-new-notifications">
-+-			<default>false</default>
-++			<default>true</default>
-+ 			<summary>If new notifications should be used</summary>
-+ 			<description>If new notifications UI should be used, requires io.elemenetary.notifications to be present and running</description>
-+ 		</key>
