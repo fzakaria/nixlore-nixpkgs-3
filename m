@@ -1,17 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] pgsidekick: init at unstable-2014-11-23
-Date: Fri, 22 Nov 2019 13:22:32 +0000
-Message-ID: <73720.c557529582@nixpkgs.nixlore.dev>
-In-Reply-To: <73720@nixpkgs.nixlore.dev>
-References: <73720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] HaskellNet, HaskellNet-SSL: jailbreak to fix dependencies versions
+Date: Fri, 22 Nov 2019 13:30:02 +0000
+Message-ID: <73913.c557532138@nixpkgs.nixlore.dev>
+In-Reply-To: <73913@nixpkgs.nixlore.dev>
+References: <73913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73720#issuecomment-557529582
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73913#issuecomment-557532138
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> pgsidekick is built against whatever postgresql this package is called with, that will change in the future. Is there any caching mechanism for VM tests so they don't run again unless something changes?
+@tjilerom Thanks for sending this PR.
 
-I believe if you're on one rev of nixpkgs and you've built the test successfully it will return the cached output. It also seems you've forgotten to add your test to `all-tests.nix`, which should give it a job on hydra.
+Could you rebase this on top of `haskell-updates` so the history is easy to understand?
