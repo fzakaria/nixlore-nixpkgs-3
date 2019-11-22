@@ -1,15 +1,29 @@
 From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocaml-sodium: init at 0.6.0
-Date: Fri, 22 Nov 2019 07:51:53 +0000
-Message-ID: <73713.c557429236@nixpkgs.nixlore.dev>
-In-Reply-To: <73713@nixpkgs.nixlore.dev>
-References: <73713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml-kafka: init at 0.4
+Date: Fri, 22 Nov 2019 07:53:35 +0000
+Message-ID: <73584.rc349467358@nixpkgs.nixlore.dev>
+In-Reply-To: <73584.patch.fb66ede5e127@nixpkgs.nixlore.dev>
+References: <73584@nixpkgs.nixlore.dev> <73584.patch.fb66ede5e127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73713#issuecomment-557429236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73584#discussion_r349467358
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is a failing build, triggered by my first comment: https://logs.nix.ci/?attempt_id=4f3cddf4-63c3-467d-b4af-3dbdb8c85531&key=nixos%2Fnixpkgs.73713
+> diff --git a/pkgs/development/ocaml-modules/kafka/default.nix b/pkgs/development/ocaml-modules/kafka/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "didier-wenzek";
+> +    repo = "ocaml-kafka";
+> +    rev = version;
+> +    sha256 = "0lb8x0wh7sf8v9mjwhq32azjz54kw49fsjfb7m76z4nhxfkjw5hy";
+> +  };
+> +
+> +  buildInputs = [ base cmdliner ocaml_lwt zlib ];
+
+```suggestion
+  buildInputs = [ base cmdliner ocaml_lwt ];
+```
