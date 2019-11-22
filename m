@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] Pantheon 5.1 (second set of updates etc.)
-Date: Fri, 22 Nov 2019 10:36:46 +0000
-Message-ID: <73781.merged.1574419006@nixpkgs.nixlore.dev>
-In-Reply-To: <73781@nixpkgs.nixlore.dev>
-References: <73781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-machete: init at 2.12.1
+Date: Fri, 22 Nov 2019 10:37:36 +0000
+Message-ID: <73907.c557482031@nixpkgs.nixlore.dev>
+In-Reply-To: <73907@nixpkgs.nixlore.dev>
+References: <73907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73781
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73907#issuecomment-557482031
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6c9fb0df311080c6292c982df66f34c65b66bf2.
+this looks interesting. Do you plan to add the completion files ? with installShellCompletion for instance
