@@ -1,17 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kwallet complain about pinetry not installed when trying to open it
-Date: Fri, 22 Nov 2019 20:59:37 +0000
-Message-ID: <73332.c557692236@nixpkgs.nixlore.dev>
-In-Reply-To: <73332@nixpkgs.nixlore.dev>
-References: <73332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Port tests to python
+Date: Fri, 22 Nov 2019 21:40:29 +0000
+Message-ID: <73131.c557704714@nixpkgs.nixlore.dev>
+In-Reply-To: <73131@nixpkgs.nixlore.dev>
+References: <73131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73332#issuecomment-557692236
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73131#issuecomment-557704714
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fix from @dpaetzel fixed it!
+> Ok, it was mostly the roundcube fix already fixed in [e292be7](https://github.com/NixOS/nixpkgs/commit/e292be76fc79dfe1ff1e2680a00c33864caf6a9e). Dropped that commit and rebased on master.
 
-Committers: *please* be careful when screwing with gpg-agent in the future. I use it for real work and from this thread I'm not the only one.
+Thanks a million!!!
