@@ -1,30 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fontconfig: 2.12.6 -> 2.13.92
-Date: Fri, 22 Nov 2019 21:43:25 +0000
-Message-ID: <73795.c557705533@nixpkgs.nixlore.dev>
-In-Reply-To: <73795@nixpkgs.nixlore.dev>
-References: <73795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalapack: 2.0.2 -> 2.1
+Date: Fri, 22 Nov 2019 21:46:27 +0000
+Message-ID: <73835.merged.1574459187@nixpkgs.nixlore.dev>
+In-Reply-To: <73835@nixpkgs.nixlore.dev>
+References: <73835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73795#issuecomment-557705533
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73835
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I see it's backported to generate font caches
-```
-  # back-supported fontconfig version and package
-  # version is used for font cache generation
-  supportVersion = "210";
-  supportPkg     = pkgs."fontconfig_${supportVersion}";
-
-  # latest fontconfig version and package
-  # version is used for configuration folder name, /etc/fonts/VERSION/
-  # note: format differs from supportVersion and can not be used with makeCacheConf
-  latestVersion  = pkgs.fontconfig.configVersion;
-  latestPkg      = pkgs.fontconfig;
-```
-
-Reading https://github.com/NixOS/nixpkgs/pull/4410 was a good reference.
-Not sure how to determine what this means for non-NixOS and fontconfig 2.10.
+Merged into master as 0d2fd9018f7debcca42002ab2f823ee41d060429.
