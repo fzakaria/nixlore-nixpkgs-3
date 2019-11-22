@@ -1,37 +1,72 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "Julian Stecklina" <julian.stecklina@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-machete: init at 2.12.1
-Date: Fri, 22 Nov 2019 09:42:11 +0000
-Message-ID: <73907@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-machete: init at 2.12.1
+Date: Fri, 22 Nov 2019 09:42:12 +0000
+Message-ID: <73907.patch.54a15bb2ecca@nixpkgs.nixlore.dev>
+In-Reply-To: <73907@nixpkgs.nixlore.dev>
+References: <73907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73907/commits/54a15bb2eccafab3330e51d81fe482fe760fafb5
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Git machete is a tool for automating rebase-based workflows. See https://github.com/VirtusLab/git-machete for details.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @tfc @jtraue
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73907
-base-commit: 2dfa46efa1f9869aea98612efbd93d1181e9f080
+ .../git-and-tools/default.nix                 |  2 ++
+ .../git-and-tools/git-machete/default.nix     | 33 +++++++++++++++++++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/applications/version-management/git-and-tools/git-machete/default.nix
+
+diff --git a/pkgs/applications/version-management/git-and-tools/default.nix b/pkgs/applications/version-management/git-and-tools/default.nix
+index db82cc541351..68e10ed4e3ed 100644
+--- a/pkgs/applications/version-management/git-and-tools/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/default.nix
+@@ -103,6 +103,8 @@ let
+ 
+   git-imerge = callPackage ./git-imerge { };
+ 
++  git-machete = python3Packages.callPackage ./git-machete { };
++
+   git-octopus = callPackage ./git-octopus { };
+ 
+   git-open = callPackage ./git-open { };
+diff --git a/pkgs/applications/version-management/git-and-tools/git-machete/default.nix b/pkgs/applications/version-management/git-and-tools/git-machete/default.nix
+new file mode 100644
+index 000000000000..aafaa6659d3f
+--- /dev/null
++++ b/pkgs/applications/version-management/git-and-tools/git-machete/default.nix
+@@ -0,0 +1,33 @@
++{ lib, buildPythonApplication, fetchPypi
++, installShellFiles, pbr
++, flake8, mock, pycodestyle, pylint, tox }:
++
++buildPythonApplication rec {
++  pname = "git-machete";
++  version = "2.12.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "114kq396zq45jlibn1lp0nk4lmanj4w1bcn48gi7xzdm0y1nkzfq";
++  };
++
++  nativeBuildInputs = [ installShellFiles pbr ];
++
++  # TODO: Add missing check inputs (2019-11-22):
++  # - stestr
++  doCheck = false;
++  checkInputs = [ flake8 mock pycodestyle pylint tox ];
++
++  postInstall = ''
++      installShellCompletion --bash --name git-machete completion/git-machete.completion.bash
++      installShellCompletion --zsh --name _git-machete completion/git-machete.completion.zsh
++  '';
++
++  meta = with lib; {
++    homepage = https://github.com/VirtusLab/git-machete;
++    description = "Git repository organizer and rebase workflow automation tool";
++    license = licenses.mit;
++    platforms = platforms.all;
++    maintainers = [ maintainers.blitz ];
++  };
++}
