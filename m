@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Fix Plasma NixOS tests
-Date: Fri, 22 Nov 2019 07:46:23 +0000
-Message-ID: <73876.c557427819@nixpkgs.nixlore.dev>
-In-Reply-To: <73876@nixpkgs.nixlore.dev>
-References: <73876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml-sodium: init at 0.6.0
+Date: Fri, 22 Nov 2019 07:48:56 +0000
+Message-ID: <73713.merged.1574408936@nixpkgs.nixlore.dev>
+In-Reply-To: <73713@nixpkgs.nixlore.dev>
+References: <73713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73876#issuecomment-557427819
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73713
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This needs rebasing. Note many parts of KDE are failing since the staging-next merge. https://github.com/NixOS/nixpkgs/pull/73756
+Merged into master as 359e6446efcf47735f594c74d4b3f2571bc75316.
