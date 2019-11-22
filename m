@@ -1,19 +1,42 @@
-From: "dpaetzel" <dpaetzel@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] NetLogo: 6.0.4 -> 6.1.1
-Date: Fri, 22 Nov 2019 07:14:07 +0000
-Message-ID: <73874.r321366589@nixpkgs.nixlore.dev>
-In-Reply-To: <73874@nixpkgs.nixlore.dev>
-References: <73874@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glui: fix build
+Date: Fri, 22 Nov 2019 07:22:15 +0000
+Message-ID: <73901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73874#pullrequestreview-321366589
-X-GitHub-Login: dpaetzel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73901
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+noticed it was broken on hydra
 
-Tried it out using `nix-review`; building works and the examples included seem to run correctly.
+###### Things done
 
-Reviewed-by: dpaetzel <dpaetzel@users.noreply.github.com>
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+```
+[1 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/73901
+1 package were built:
+glui
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73901
+base-commit: c79a5d1ab16dc110013259ca3311f27768dffd44
