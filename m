@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixosTests.plasma5: port to python
-Date: Fri, 22 Nov 2019 20:54:29 +0000
-Message-ID: <73134.c557690547@nixpkgs.nixlore.dev>
-In-Reply-To: <73134@nixpkgs.nixlore.dev>
-References: <73134@nixpkgs.nixlore.dev>
+Subject: Re: kwallet complain about pinetry not installed when trying to open it
+Date: Fri, 22 Nov 2019 20:59:37 +0000
+Message-ID: <73332.c557692236@nixpkgs.nixlore.dev>
+In-Reply-To: <73332@nixpkgs.nixlore.dev>
+References: <73332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73134#issuecomment-557690547
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73332#issuecomment-557692236
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test plasma5
+The fix from @dpaetzel fixed it!
+
+Committers: *please* be careful when screwing with gpg-agent in the future. I use it for real work and from this thread I'm not the only one.
