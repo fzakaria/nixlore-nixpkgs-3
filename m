@@ -1,17 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codeowners: add etu as php owner
-Date: Fri, 22 Nov 2019 12:28:57 +0000
-Message-ID: <73915.r321514585@nixpkgs.nixlore.dev>
-In-Reply-To: <73915@nixpkgs.nixlore.dev>
-References: <73915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] et: 0.1.1 -> 0.1.2
+Date: Fri, 22 Nov 2019 12:33:12 +0000
+Message-ID: <73914.c557515189@nixpkgs.nixlore.dev>
+In-Reply-To: <73914@nixpkgs.nixlore.dev>
+References: <73914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73915#pullrequestreview-321514585
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73914#issuecomment-557515189
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: etu <etu@users.noreply.github.com>
+:+1: LGTM
