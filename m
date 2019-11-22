@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-wide: inherit yarn2nix from yarn2nix-moretea
-Date: Fri, 22 Nov 2019 10:49:30 +0000
-Message-ID: <71468.c557485773@nixpkgs.nixlore.dev>
-In-Reply-To: <71468@nixpkgs.nixlore.dev>
-References: <71468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos: unify virtual console options
+Date: Fri, 22 Nov 2019 10:53:39 +0000
+Message-ID: <71473.c557486964@nixpkgs.nixlore.dev>
+In-Reply-To: <71473@nixpkgs.nixlore.dev>
+References: <71473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71468#issuecomment-557485773
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71473#issuecomment-557486964
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any news on this? Can someone else take a look maybe?
+@pstch Thank you. I fixed the merge conflict and followed your suggestions.
