@@ -1,31 +1,40 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix shell in ammonite package #68151
-Date: Fri, 22 Nov 2019 17:24:05 +0000
-Message-ID: <73905.c557619687@nixpkgs.nixlore.dev>
-In-Reply-To: <73905@nixpkgs.nixlore.dev>
-References: <73905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix Plasma NixOS tests
+Date: Fri, 22 Nov 2019 17:24:14 +0000
+Message-ID: <73876.c557619732@nixpkgs.nixlore.dev>
+In-Reply-To: <73876@nixpkgs.nixlore.dev>
+References: <73876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73905#issuecomment-557619687
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73876#issuecomment-557619732
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Have you considered using `#!/usr/bin/env bash` because `#!/bin/sh` is not always `bash`. Otherwise  LGTM
+After giving it some more thought, consumers would be using the
+libraries directly as supplied through `(libsForQt5.)callPackage` so I
+would not bother keeping the arguments. It should be pretty easy to
+figure out the cause for someone who is deliberately overriding it
+directly.
 
-Good question. Upstream recommends `/usr/bin/env sh` (oddly enough) as a shebang. The shell script[1] looks like it's meant to not only work with any POSIX sh but also with batch.exe. It's very short because the rest of the file is in fact the JAR and I don't see any bashisms. To test this hypothesis further, I passed it to [dash](https://github.com/NixOS/nixpkgs/blob/master/pkgs/shells/dash/default.nix) and surely enough, ammonite started as usual. Thus I think /bin/sh is appropriate.
+What we should not do is point the aliases to the Qt5 versions – they
+are fundamentally different packages. I think changing the aliases to
+throw should work here.
 
-[1]
-```sh
-@ 2>/dev/null # 2>nul & echo off & goto BOF
-:
-exec /nix/store/qdb4a4qww23a6cb408qi5r7ypmk1c6dp-openjdk-8u222-ga-jre/bin/java -Xmx500m -XX:+UseG1GC $JAVA_OPTS -cp "$0" ammonite.Main --no-remote-logging "$@"
-exit
-
-:BOF
-@echo off
-java -Xmx500m -XX:+UseG1GC %JAVA_OPTS% -cp "%~dpnx0" ammonite.Main %*
-exit /B %errorlevel%
-PK
-... rest of the jar
+On Fri, 22 Nov, 2019 at 07:11, worldofpeace <notifications@github.com>
+wrote:
+> Here were my changes
+>
+> https://github.com/NixOS/nixpkgs/compare/c9ab4901720f470c6bd9cf75563bd186370c3caa..9b236c2d567461076a83abb05629f7f6d03eb886
+> There was already a todo to remove it completely, so I added aliases
+> and removed the qt4 versions and options. @jtojnar I think you kept
+> the arguments to fail gracefully, it kinda sucks we don't have a nice
+> thing like aliases like this. What do you think about keeping withQt4
+> but instead asserting it to be false, with an assertMsg like Qt4
+> support has been removed. Please remove withQt4?
+>
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub, or unsubscribe.
+>
