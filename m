@@ -1,17 +1,17 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-runner: 12.4.1 -> 12.5.0
-Date: Fri, 22 Nov 2019 08:56:03 +0000
-Message-ID: <73864.r321405252@nixpkgs.nixlore.dev>
-In-Reply-To: <73864@nixpkgs.nixlore.dev>
-References: <73864@nixpkgs.nixlore.dev>
+Subject: Re: grisbi: preferences are never saved
+Date: Fri, 22 Nov 2019 08:58:16 +0000
+Message-ID: <73880.c557449164@nixpkgs.nixlore.dev>
+In-Reply-To: <73880@nixpkgs.nixlore.dev>
+References: <73880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73864#pullrequestreview-321405252
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73880#issuecomment-557449164
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@jtojnar @marzipankaiser That works, thank you!
 
-Reviewed-by: bachp <bachp@users.noreply.github.com>
+I am not so familiar with NixOS yet but I was under the impression that a package should include all its required dependencies. If grisbi needs dconf, why isn't included in the grisbi nix expression? Does that make sense?
