@@ -1,40 +1,128 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/15] pantheon.wingpanel: 2.3.0 -> 2020-04-04
-Date: Fri, 22 Nov 2019 09:27:57 +0000
-Message-ID: <73906.patch.c15059e2b916@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/15] pantheon.elementary-settings-daemon: 3.34.1 -> 3.36.0
+Date: Fri, 22 Nov 2019 09:27:58 +0000
+Message-ID: <73906.patch.acc66c83aa1f@nixpkgs.nixlore.dev>
 In-Reply-To: <73906@nixpkgs.nixlore.dev>
 References: <73906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73906/commits/c15059e2b91670ac42eee6ee8b711a91b1fb7e89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73906/commits/acc66c83aa1fac909f69337df1b468b03ccae4f5
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-support 3.36
 ---
- pkgs/desktops/pantheon/desktop/wingpanel/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../elementary-settings-daemon/default.nix    | 20 +++++++-------
+ .../fix-paths.patch                           |  6 ++---
+ .../global-backlight-helper.patch             | 26 -------------------
+ 3 files changed, 13 insertions(+), 39 deletions(-)
+ delete mode 100644 pkgs/desktops/pantheon/services/elementary-settings-daemon/global-backlight-helper.patch
 
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel/default.nix
-index ae9e31a4a09f..b5a5f9395c6d 100644
---- a/pkgs/desktops/pantheon/desktop/wingpanel/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/wingpanel/default.nix
-@@ -20,13 +20,13 @@
+diff --git a/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix b/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
+index e5aa31ca0fb3..801795ed1ce7 100644
+--- a/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
++++ b/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
+@@ -43,26 +43,30 @@
  
  stdenv.mkDerivation rec {
-   pname = "wingpanel";
--  version = "2.3.0";
-+  version = "unstable-2020-04-04";
+   pname = "elementary-settings-daemon";
+-  version = "3.34.1";
++  version = "3.36.0";
  
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = pname;
--    rev = version;
--    sha256 = "0m3pd4sf86kk1wv9asq4z2816bcal076vlk820mrdz9b2fm79lh3";
-+    rev = "366f0f6ffa59f7ee2583d000dd334cb764f9a2b8";
-+    sha256 = "172r1k8m1saq80q6g2hxy4ajks8liaw9pl6lixasrzi2hsnrx53h";
+   repoName = "gnome-settings-daemon";
+ 
+-  src = fetchgit {
++  src = fetchurl {
++    url = "mirror://gnome/sources/gnome-settings-daemon/${stdenv.lib.versions.majorMinor version}/${repoName}-${version}.tar.xz";
++    sha256 = "0jddz8f2j4ps7csgq9b694h9hjxsyhlimik6rb2f8nbcxhrg0bzs";
++  };
++
++  ubuntuSrc = fetchgit {
+     url = "https://git.launchpad.net/~ubuntu-desktop/ubuntu/+source/${repoName}";
+-    rev = "refs/tags/ubuntu/${version}-1ubuntu2";
+-    sha256 = "0w0dsbzif7v0gk61rs9g20ldlimbdwb5yvlfdc568yyx5z643jbv";
++    rev = "refs/tags/ubuntu/3.35.91-1ubuntu1";
++    sha256 = "1ifrq89pqarx74mkxykvw2kjyljd28i4ggw90l5bk4jjrwfr66f3";
    };
  
+   # We've omitted the 53_sync_input_sources_to_accountsservice patch because it breaks the build.
+   # See: https://gist.github.com/worldofpeace/2f152a20b7c47895bb93239fce1c9f52
+   #
+   # Also omit ubuntu_calculator_snap.patch as that's obviously not useful here.
+-  patches = let patchPath = "${src}/debian/patches"; in [
++  patches = let patchPath = "${ubuntuSrc}/debian/patches"; in [
+     (substituteAll {
+       src = ./fix-paths.patch;
+       inherit tzdata;
+     })
+-    ./global-backlight-helper.patch
+     "${patchPath}/45_suppress-printer-may-not-be-connected-notification.patch"
+     #"${patchPath}/53_sync_input_sources_to_accountsservice.patch"
+     "${patchPath}/64_restore_terminal_keyboard_shortcut_schema.patch"
+@@ -140,10 +144,6 @@ stdenv.mkDerivation rec {
+     # This breaks lightlocker https://github.com/elementary/session-settings/commit/b0e7a2867608c3a3916f9e4e21a68264a20e44f8
+     # TODO: shouldn't be neeed for the 5.1 greeter (awaiting release)
+     rm $out/etc/xdg/autostart/org.gnome.SettingsDaemon.ScreensaverProxy.desktop
+-
+-    # So the polkit policy can reference /run/current-system/sw/bin/elementary-settings-daemon/gsd-backlight-helper
+-    mkdir -p $out/bin/elementary-settings-daemon
+-    ln -s $out/libexec/gsd-backlight-helper $out/bin/elementary-settings-daemon/gsd-backlight-helper
+   '';
+ 
    passthru = {
+diff --git a/pkgs/desktops/pantheon/services/elementary-settings-daemon/fix-paths.patch b/pkgs/desktops/pantheon/services/elementary-settings-daemon/fix-paths.patch
+index 2229302cab7c..bbc82d78c77d 100644
+--- a/pkgs/desktops/pantheon/services/elementary-settings-daemon/fix-paths.patch
++++ b/pkgs/desktops/pantheon/services/elementary-settings-daemon/fix-paths.patch
+@@ -1,15 +1,15 @@
+ --- a/plugins/datetime/tz.h
+ +++ b/plugins/datetime/tz.h
+ @@ -27,11 +27,7 @@
+- 
++
+  #include <glib.h>
+- 
++
+ -#ifndef __sun
+ -#  define TZ_DATA_FILE "/usr/share/zoneinfo/zone.tab"
+ -#else
+ -#  define TZ_DATA_FILE "/usr/share/lib/zoneinfo/tab/zone_sun.tab"
+ -#endif
+ +#define TZ_DATA_FILE "@tzdata@/share/zoneinfo/zone.tab"
+- 
++
+  typedef struct _TzDB TzDB;
+  typedef struct _TzLocation TzLocation;
+diff --git a/pkgs/desktops/pantheon/services/elementary-settings-daemon/global-backlight-helper.patch b/pkgs/desktops/pantheon/services/elementary-settings-daemon/global-backlight-helper.patch
+deleted file mode 100644
+index dcdc83934ba6..000000000000
+--- a/pkgs/desktops/pantheon/services/elementary-settings-daemon/global-backlight-helper.patch
++++ /dev/null
+@@ -1,26 +0,0 @@
+-diff --git a/plugins/power/gsd-backlight.c b/plugins/power/gsd-backlight.c
+-index d7d10fd2..5619d6ad 100644
+---- a/plugins/power/gsd-backlight.c
+-+++ b/plugins/power/gsd-backlight.c
+-@@ -358,7 +358,7 @@ gsd_backlight_run_set_helper (GsdBacklight *backlight, GTask *task)
+-                 proc = g_subprocess_new (G_SUBPROCESS_FLAGS_STDOUT_SILENCE,
+-                                          &error,
+-                                          "pkexec",
+--                                         LIBEXECDIR "/gsd-backlight-helper",
+-+                                         "/run/current-system/sw/bin/elementary-settings-daemon/gsd-backlight-helper",
+-                                          g_udev_device_get_sysfs_path (backlight->udev_device),
+-                                          data->value_str, NULL);
+-         } else {
+-diff --git a/plugins/power/org.gnome.settings-daemon.plugins.power.policy.in.in b/plugins/power/org.gnome.settings-daemon.plugins.power.policy.in.in
+-index f16300f8..79d6bd17 100644
+---- a/plugins/power/org.gnome.settings-daemon.plugins.power.policy.in.in
+-+++ b/plugins/power/org.gnome.settings-daemon.plugins.power.policy.in.in
+-@@ -25,7 +25,7 @@
+-       <allow_inactive>no</allow_inactive>
+-       <allow_active>yes</allow_active>
+-     </defaults>
+--    <annotate key="org.freedesktop.policykit.exec.path">@libexecdir@/gsd-backlight-helper</annotate>
+-+    <annotate key="org.freedesktop.policykit.exec.path">/run/current-system/sw/bin/elementary-settings-daemon/gsd-backlight-helper</annotate>
+-   </action>
+-
+- </policyconfig>
