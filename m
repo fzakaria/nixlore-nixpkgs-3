@@ -1,12 +1,12 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/15] phpPackages.ast: 1.0.3 -> 1.0.5
-Date: Fri, 22 Nov 2019 10:16:21 +0000
-Message-ID: <73908.patch.b5eb1c9f2494@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/15] phpPackages.composer: 1.9.0 -> 1.9.1
+Date: Fri, 22 Nov 2019 10:16:22 +0000
+Message-ID: <73908.patch.a07a399b8c52@nixpkgs.nixlore.dev>
 In-Reply-To: <73908@nixpkgs.nixlore.dev>
 References: <73908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73908/commits/b5eb1c9f24940f2c72f3ae8bdd091edd672d3e57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73908/commits/a07a399b8c52325c07a9bdcd562a83c6ca5c4962
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,21 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 41db7109d9f7..0eb0120963d0 100644
+index 0eb0120963d0..c0ec95ceb8ac 100644
 --- a/pkgs/top-level/php-packages.nix
 +++ b/pkgs/top-level/php-packages.nix
-@@ -40,10 +40,10 @@ let
+@@ -74,12 +74,12 @@ let
    };
  
-   ast = buildPecl {
--    version = "1.0.3";
-+    version = "1.0.5";
-     pname = "ast";
+   composer = mkDerivation rec {
+-    version = "1.9.0";
++    version = "1.9.1";
+     pname = "composer";
  
--    sha256 = "1sk9bkyw3ck9jgvlazxx8zl2nv6lc0gq66v1rfcby9v0zyydb7xr";
-+    sha256 = "16c5isldm4csjbcvz1qk2mmrhgvh24sxsp6w6f5a37xpa3vciawp";
-   };
+     src = pkgs.fetchurl {
+       url = "https://getcomposer.org/download/${version}/composer.phar";
+-      sha256 = "0x88bin1c749ajymz2cqjx8660a3wxvndpv4xr6w3pib16fzdpy9";
++      sha256 = "04a1fqxhxrckgxw9xbx7mplkzw808k2dz4jqsxq2dy7w6y80n88z";
+     };
  
-   box = mkDerivation rec {
+     dontUnpack = true;
