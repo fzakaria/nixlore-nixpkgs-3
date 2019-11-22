@@ -1,25 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "KoviRobi" <KoviRobi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pythonPackages.cadquery: init at 2.0RC0 & cq-editor: init at 0.1RC1
-Date: Fri, 22 Nov 2019 11:22:59 +0000
-Message-ID: <66254.r321476055@nixpkgs.nixlore.dev>
-In-Reply-To: <66254@nixpkgs.nixlore.dev>
-References: <66254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mandelbulber: init at 2.20
+Date: Fri, 22 Nov 2019 19:11:42 +0000
+Message-ID: <66390.c557656779@nixpkgs.nixlore.dev>
+In-Reply-To: <66390@nixpkgs.nixlore.dev>
+References: <66390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66254#pullrequestreview-321476055
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66390#issuecomment-557656779
+X-GitHub-Login: KoviRobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks for your contribution!
-
- - [x] built cadquery on Ubuntu with sandboxing
- - [x] built cadquery on NixOS wtih sandboxing
-
-I have added a few style recommendations, but no deal-breakers. You will have to rebase to current master.
-Hopfully someone with commit access can take a look at this soon, since you are waiting for such a long time already.
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+@aanderse I have just asked, apparently in about 2 weeks, so might be worth the wait until then
