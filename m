@@ -1,34 +1,27 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs-13_x: 13.1.0 -> 13.2.0
-Date: Fri, 22 Nov 2019 10:21:54 +0000
-Message-ID: <73909.patch.c4293e4703aa@nixpkgs.nixlore.dev>
-In-Reply-To: <73909@nixpkgs.nixlore.dev>
-References: <73909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glui: fix build
+Date: Fri, 22 Nov 2019 10:22:14 +0000
+Message-ID: <73901.rc349526087@nixpkgs.nixlore.dev>
+In-Reply-To: <73901.rc349492934@nixpkgs.nixlore.dev>
+References: <73901@nixpkgs.nixlore.dev> <73901.rc349492934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73909/commits/c4293e4703aaf7d6c7f4358631f55677d63574b0
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73901#discussion_r349526087
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/nodejs/node/releases/tag/v13.2.0
----
- pkgs/development/web/nodejs/v13.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/glui/default.nix b/pkgs/development/libraries/glui/default.nix
+> @@ -1,8 +1,26 @@
+> [...]
+> +  src = fetchurl {
+> +    url = "mirror://sourceforge/project/glui/Source/${version}/glui-${version}.tgz";
+> +    sha256 = "11r7f0k5jlbl825ibhm5c6bck0fn1hbliya9x1f253ikry1mxvy1";
+> +  };
+> +
+> +  buildInputs = [ freeglut libGLU libGL libXmu libXext libX11 libXi ];
+> +
+>    preConfigure = ''cd src'';
 
-diff --git a/pkgs/development/web/nodejs/v13.nix b/pkgs/development/web/nodejs/v13.nix
-index 6b6e4f438b82..ee5d384f200a 100644
---- a/pkgs/development/web/nodejs/v13.nix
-+++ b/pkgs/development/web/nodejs/v13.nix
-@@ -5,8 +5,8 @@ let
- in
-   buildNodejs {
-     inherit enableNpm;
--    version = "13.1.0";
--    sha256 = "0s6b2k7i89j9mxwyz271fvm6bf8jcz2v5kzmn0v5icrkpmn0ab6l";
-+    version = "13.2.0";
-+    sha256 = "0r0bbwnp77njhdmby7cs2g6yxfprri684s8h3gqq95ks7vgwgvhx";
- 
-     patches = stdenv.lib.optionals stdenv.isDarwin [ ./disable-libatomic-darwin.patch ];
-   }
+i thought the same thing, but the dirname seems to be related to the tarball it downloads.
