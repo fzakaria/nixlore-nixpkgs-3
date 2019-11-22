@@ -1,15 +1,19 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.mongodb: port to python
-Date: Fri, 22 Nov 2019 22:58:42 +0000
-Message-ID: <73933.merged.1574463522@nixpkgs.nixlore.dev>
-In-Reply-To: <73933@nixpkgs.nixlore.dev>
-References: <73933@nixpkgs.nixlore.dev>
+Subject: Re: networking.wireless nixos module name leads to confusion
+Date: Fri, 22 Nov 2019 23:05:58 +0000
+Message-ID: <73942.c557726988@nixpkgs.nixlore.dev>
+In-Reply-To: <73942@nixpkgs.nixlore.dev>
+References: <73942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73933
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73942#issuecomment-557726988
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be5dcb46065f54f9c6b2ef320aa722865337d179.
+> I propose we rename this option set to networking.wpa_supplicant
+
+The problem is we already have `networking.supplicant`, to complicate things further. See https://github.com/NixOS/nixpkgs/issues/22401
+
+In my opinion we should really rewrite the whole module to be backend independent, though it's a lot of work.
