@@ -1,36 +1,30 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] nixosTests.cockroachdb: port to python
-Date: Fri, 22 Nov 2019 20:02:31 +0000
-Message-ID: <73934@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] nixosTests.cockroachdb: add to all-tests.nix
+Date: Fri, 22 Nov 2019 20:02:32 +0000
+Message-ID: <73934.patch.8e9e77ee7dc0@nixpkgs.nixlore.dev>
+In-Reply-To: <73934@nixpkgs.nixlore.dev>
+References: <73934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73934/commits/8e9e77ee7dc0d612616ebe0f93d67be89b931131
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#72828
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @tfc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73934
-base-commit: c06bcddaad5ca569e1b3551cda341e138c4700b3
+ nixos/tests/all-tests.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 2bdced6a3cc1..6367f0b158e5 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -51,6 +51,7 @@ in
+   cloud-init = handleTest ./cloud-init.nix {};
+   codimd = handleTest ./codimd.nix {};
+   consul = handleTest ./consul.nix {};
++  cockroachdb = handleTestOn ["x86_64-linux"] ./cockroachdb.nix {};
+   containers-bridge = handleTest ./containers-bridge.nix {};
+   containers-ephemeral = handleTest ./containers-ephemeral.nix {};
+   containers-extra_veth = handleTest ./containers-extra_veth.nix {};
