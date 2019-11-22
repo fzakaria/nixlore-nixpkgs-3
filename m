@@ -1,17 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Vala updates
-Date: Fri, 22 Nov 2019 11:14:25 +0000
-Message-ID: <73904.c557493244@nixpkgs.nixlore.dev>
-In-Reply-To: <73904@nixpkgs.nixlore.dev>
-References: <73904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-machete: init at 2.12.1
+Date: Fri, 22 Nov 2019 11:15:12 +0000
+Message-ID: <73907.c557493462@nixpkgs.nixlore.dev>
+In-Reply-To: <73907@nixpkgs.nixlore.dev>
+References: <73907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73904#issuecomment-557493244
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73907#issuecomment-557493462
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog looks fine: https://gitlab.gnome.org/GNOME/vala/blob/0.46.5/NEWS#L1-81
+> this looks interesting. Do you plan to add the completion files ? with installShellCompletion for instance
 
-Hopefully the added constraints won’t break any programs. If they do, I would not block on this unless it is something blocking channel.
+Good point. Will do.
