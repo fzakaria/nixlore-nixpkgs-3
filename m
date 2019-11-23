@@ -1,47 +1,45 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rainloop-standard: Fix pname and license
-Date: Sat, 23 Nov 2019 12:39:10 +0000
-Message-ID: <73963.patch.b2e85c6e5a60@nixpkgs.nixlore.dev>
-In-Reply-To: <73963@nixpkgs.nixlore.dev>
-References: <73963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kerberos: port tests to python
+Date: Sat, 23 Nov 2019 12:39:31 +0000
+Message-ID: <73961.rc349871237@nixpkgs.nixlore.dev>
+In-Reply-To: <73961.patch.d28fd8f8dabf@nixpkgs.nixlore.dev>
+References: <73961@nixpkgs.nixlore.dev> <73961.patch.d28fd8f8dabf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73963/commits/b2e85c6e5a60743b57d748f577ab0acf98ed12e6
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73961#discussion_r349871237
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Switched to pname
-- Fixed the double dash in pname
-- Changed license to unfree (they don't allow redistribution)
+> diff --git a/nixos/tests/kerberos/heimdal.nix b/nixos/tests/kerberos/heimdal.nix
+> @@ -23,31 +23,21 @@ import ../make-test.nix ({pkgs, ...}: {
+> [...]
+> -    $machine->succeed("kinit -kt alice.keytab alice");
+> +    machine.succeed("kadmin -l add --password=admin_pw --use-defaults admin")
+> +    machine.succeed("kadmin -l ext_keytab --keytab=admin.keytab admin")
+> +    machine.succeed(
+> +        "kadmin -p admin -K admin.keytab add --password=alice_pw --use-defaults alice"
+> +    )
+> +    machine.succeed("kadmin -l ext_keytab --keytab=alice.keytab alice")
+> +    machine.succeed("kinit -kt alice.keytab alice")
 
-Fixes #73956
----
- pkgs/servers/rainloop/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+the whole test seems to be one big test case and not semantically unrelated test cases where individual output strings are used. Would anything speak against this slick implementation?:
 
-diff --git a/pkgs/servers/rainloop/default.nix b/pkgs/servers/rainloop/default.nix
-index b037524f67f2..ff6cb8c98ebf 100644
---- a/pkgs/servers/rainloop/default.nix
-+++ b/pkgs/servers/rainloop/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchurl, unzip, dataPath ? "/etc/rainloop" }: let
-   common = { edition, sha256 }:
-     stdenv.mkDerivation (rec {
--      name = "rainloop-${edition}-${version}";
-+      pname = "rainloop${stdenv.lib.optionalString (edition != "") "-${edition}"}";
-       version = "1.13.0";
- 
-       buildInputs = [ unzip ];
-@@ -26,8 +26,8 @@
-       meta = with stdenv.lib; {
-         description = "Simple, modern & fast web-based email client";
-         homepage = "https://www.rainloop.net";
--        downloadPage = https://github.com/RainLoop/rainloop-webmail/releases;
--        license = licenses.agpl3;
-+        downloadPage = "https://github.com/RainLoop/rainloop-webmail/releases";
-+        license = with licenses; if edition == "" then unfree else agpl3;
-         platforms = platforms.all;
-         maintainers = with maintainers; [ das_j ];
-       };
+```python
+     machine.succeed(
+        "kadmin -l init --realm-max-ticket-life='8 day' --realm-max-renewable-life='10 day' FOO.BAR",
+        "systemctl restart kadmind.service kdc.service"
+    )
+
+    for unit in "kadmind.service", "kdc.service", "kpasswdd.service":
+        machine.wait_for_unit(unit)
+
+    machine.succeed(
+        "kadmin -l add --password=admin_pw --use-defaults admin",
+        "kadmin -l ext_keytab --keytab=admin.keytab admin",
+        "kadmin -p admin -K admin.keytab add --password=alice_pw --use-defaults alice",
+        "kadmin -l ext_keytab --keytab=alice.keytab alice",
+        "kinit -kt alice.keytab alice"
+    )
+```
