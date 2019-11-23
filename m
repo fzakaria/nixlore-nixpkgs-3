@@ -1,10 +1,12 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rainloop-standard: Fix pname and license
-Date: Sat, 23 Nov 2019 12:39:09 +0000
-Message-ID: <73963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rainloop-standard: Fix pname and license
+Date: Sat, 23 Nov 2019 12:39:10 +0000
+Message-ID: <73963.patch.b2e85c6e5a60@nixpkgs.nixlore.dev>
+In-Reply-To: <73963@nixpkgs.nixlore.dev>
+References: <73963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73963/commits/b2e85c6e5a60743b57d748f577ab0acf98ed12e6
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,29 +17,31 @@ Content-Transfer-Encoding: 8bit
 - Changed license to unfree (they don't allow redistribution)
 
 Fixes #73956
-
-###### Motivation for this change
-
-Fixes #73956
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @c0bw3b
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73963
-base-commit: 7c5b287ca17198627b243973a5702e9ad6ee1d4b
+ pkgs/servers/rainloop/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/rainloop/default.nix b/pkgs/servers/rainloop/default.nix
+index b037524f67f2..ff6cb8c98ebf 100644
+--- a/pkgs/servers/rainloop/default.nix
++++ b/pkgs/servers/rainloop/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchurl, unzip, dataPath ? "/etc/rainloop" }: let
+   common = { edition, sha256 }:
+     stdenv.mkDerivation (rec {
+-      name = "rainloop-${edition}-${version}";
++      pname = "rainloop${stdenv.lib.optionalString (edition != "") "-${edition}"}";
+       version = "1.13.0";
+ 
+       buildInputs = [ unzip ];
+@@ -26,8 +26,8 @@
+       meta = with stdenv.lib; {
+         description = "Simple, modern & fast web-based email client";
+         homepage = "https://www.rainloop.net";
+-        downloadPage = https://github.com/RainLoop/rainloop-webmail/releases;
+-        license = licenses.agpl3;
++        downloadPage = "https://github.com/RainLoop/rainloop-webmail/releases";
++        license = with licenses; if edition == "" then unfree else agpl3;
+         platforms = platforms.all;
+         maintainers = with maintainers; [ das_j ];
+       };
