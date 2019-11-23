@@ -1,43 +1,37 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] nfs-utils: link nfs tests
-Date: Sat, 23 Nov 2019 22:08:55 +0000
-Message-ID: <73989.patch.e71bd338784e@nixpkgs.nixlore.dev>
-In-Reply-To: <73989@nixpkgs.nixlore.dev>
-References: <73989@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosTests.systemd-nspawn: convert test to python
+Date: Sat, 23 Nov 2019 22:08:58 +0000
+Message-ID: <73990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73989/commits/e71bd338784e6487fc031c6683f3559b5946d3c5
-X-GitHub-Login: kwohlfahrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73990
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/nfs-utils/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+also fix a wrong test name ;-)
+###### Motivation for this change
+#72828
 
-diff --git a/pkgs/os-specific/linux/nfs-utils/default.nix b/pkgs/os-specific/linux/nfs-utils/default.nix
-index 502d6479304f..74363be47f42 100644
---- a/pkgs/os-specific/linux/nfs-utils/default.nix
-+++ b/pkgs/os-specific/linux/nfs-utils/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchurl, fetchpatch, lib, pkgconfig, utillinux, libcap, libtirpc, libevent
- , sqlite, kerberos, kmod, libuuid, keyutils, lvm2, systemd, coreutils, tcp_wrappers
--, python3, buildPackages
-+, python3, buildPackages, nixosTests
- }:
- 
- let
-@@ -105,6 +105,12 @@ stdenv.mkDerivation rec {
- 
-   disallowedReferences = [ (lib.getDev kerberos) ];
- 
-+  passthru.tests = {
-+    nfs3-simple = nixosTests.nfs3.simple;
-+    nfs4-simple = nixosTests.nfs4.simple;
-+    nfs4-kerberos = nixosTests.nfs4.kerberos;
-+  };
-+
-   meta = with stdenv.lib; {
-     description = "Linux user-space NFS utilities";
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @tfc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73990
+base-commit: 937ec235b7aa22dbfc1c9271153b43448141570d
