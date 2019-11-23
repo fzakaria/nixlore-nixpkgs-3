@@ -1,27 +1,39 @@
-From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
+From: "killercup" <killercup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kerberos: port tests to python
-Date: Sat, 23 Nov 2019 19:49:24 +0000
-Message-ID: <73961.rc349887204@nixpkgs.nixlore.dev>
-In-Reply-To: <73961.rc349883317@nixpkgs.nixlore.dev>
-References: <73961@nixpkgs.nixlore.dev> <73961.rc349883317@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zola: fix build on macOS
+Date: Sat, 23 Nov 2019 19:53:27 +0000
+Message-ID: <73985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73961#discussion_r349887204
-X-GitHub-Login: kwohlfahrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73985
+X-GitHub-Login: killercup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/kerberos/heimdal.nix b/nixos/tests/kerberos/heimdal.nix
-> @@ -23,31 +23,20 @@ import ../make-test.nix ({pkgs, ...}: {
-> [...]
-> +        "systemctl restart kadmind.service kdc.service",
-> +    )
->  
-> -    $machine->succeed(
-> -      "kadmin -l init --realm-max-ticket-life='8 day' \\
-> -       --realm-max-renewable-life='10 day' FOO.BAR"
-> -    );
-> +    for unit in ["kadmind", "kdc", "kpasswdd"]:
+###### Motivation for this change
+Patches lockfile to update sass-sys to a version which includes
+compass-rs/sass-rs#60
 
-Yes, but I feel like conceptually `List[str]` is more appropriate than `Tuple[str, str, str]` here.
+Fixes #72972
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @dywedir
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73985
+base-commit: 3dd8e8e7faa87fc45c2492f88643bb363572180e
