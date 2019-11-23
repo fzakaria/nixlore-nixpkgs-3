@@ -1,38 +1,128 @@
-From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
+From: "Kai Wohlfahrt" <kai.wohlfahrt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] nixos/nfs: Allow Kerberized NFS
-Date: Sat, 23 Nov 2019 22:08:48 +0000
-Message-ID: <73989@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] nixos/nfs: convert test to python
+Date: Sat, 23 Nov 2019 22:08:49 +0000
+Message-ID: <73989.patch.59a0e58576cb@nixpkgs.nixlore.dev>
+In-Reply-To: <73989@nixpkgs.nixlore.dev>
+References: <73989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73989/commits/59a0e58576cb9d3e7e455dd12d79512d4a852f11
 X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Currently, NFS mounts secured with Kerberos do not work (see #72722).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @tfc - regarding the Perl -> Python test port
-cc @edolstra as maintainer of the previous nfs test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73989
-base-commit: 25879b3ebbf3c78f4f8cb22c20e33dfc0719d738
+ nixos/tests/nfs.nix | 96 +++++++++++++++++++++++----------------------
+ 1 file changed, 50 insertions(+), 46 deletions(-)
+
+diff --git a/nixos/tests/nfs.nix b/nixos/tests/nfs.nix
+index 2f655336e757..fd0e39adc09a 100644
+--- a/nixos/tests/nfs.nix
++++ b/nixos/tests/nfs.nix
+@@ -1,4 +1,4 @@
+-import ./make-test.nix ({ pkgs, version ? 4, ... }:
++import ./make-test-python.nix ({ pkgs, version ? 4, ... }:
+ 
+ let
+ 
+@@ -41,50 +41,54 @@ in
+ 
+   testScript =
+     ''
+-      $server->waitForUnit("nfs-server");
+-      $server->succeed("systemctl start network-online.target");
+-      $server->waitForUnit("network-online.target");
+-
+-      startAll;
+-
+-      $client1->waitForUnit("data.mount");
+-      $client1->succeed("echo bla > /data/foo");
+-      $server->succeed("test -e /data/foo");
+-
+-      $client2->waitForUnit("data.mount");
+-      $client2->succeed("echo bla > /data/bar");
+-      $server->succeed("test -e /data/bar");
+-
+-      # Test whether restarting ‘nfs-server’ works correctly.
+-      $server->succeed("systemctl restart nfs-server");
+-      $client2->succeed("echo bla >> /data/bar"); # will take 90 seconds due to the NFS grace period
+-
+-      # Test whether we can get a lock.
+-      $client2->succeed("time flock -n -s /data/lock true");
+-
+-      # Test locking: client 1 acquires an exclusive lock, so client 2
+-      # should then fail to acquire a shared lock.
+-      $client1->succeed("flock -x /data/lock -c 'touch locked; sleep 100000' &");
+-      $client1->waitForFile("locked");
+-      $client2->fail("flock -n -s /data/lock true");
+-
+-      # Test whether client 2 obtains the lock if we reset client 1.
+-      $client2->succeed("flock -x /data/lock -c 'echo acquired; touch locked; sleep 100000' >&2 &");
+-      $client1->crash;
+-      $client1->start;
+-      $client2->waitForFile("locked");
+-
+-      # Test whether locks survive a reboot of the server.
+-      $client1->waitForUnit("data.mount");
+-      $server->shutdown;
+-      $server->start;
+-      $client1->succeed("touch /data/xyzzy");
+-      $client1->fail("time flock -n -s /data/lock true");
+-
+-      # Test whether unmounting during shutdown happens quickly.
+-      my $t1 = time;
+-      $client1->shutdown;
+-      my $duration = time - $t1;
+-      die "shutdown took too long ($duration seconds)" if $duration > 30;
++      import time
++
++      server.wait_for_unit("nfs-server")
++      server.succeed("systemctl start network-online.target")
++      server.wait_for_unit("network-online.target")
++
++      start_all()
++
++      client1.wait_for_unit("data.mount")
++      client1.succeed("echo bla > /data/foo")
++      server.succeed("test -e /data/foo")
++
++      client2.wait_for_unit("data.mount")
++      client2.succeed("echo bla > /data/bar")
++      server.succeed("test -e /data/bar")
++
++      with subtest("restarting 'nfs-server' works correctly"):
++          server.succeed("systemctl restart nfs-server")
++          # will take 90 seconds due to the NFS grace period
++          client2.succeed("echo bla >> /data/bar")
++
++      with subtest("can get a lock"):
++          client2.succeed("time flock -n -s /data/lock true")
++
++      with subtest("client 2 fails to acquire lock held by client 1"):
++          client1.succeed("flock -x /data/lock -c 'touch locked; sleep 100000' &")
++          client1.wait_for_file("locked")
++          client2.fail("flock -n -s /data/lock true")
++
++      with subtest("client 2 obtains lock after resetting client 1"):
++          client2.succeed(
++              "flock -x /data/lock -c 'echo acquired; touch locked; sleep 100000' >&2 &"
++          )
++          client1.crash()
++          client1.start()
++          client2.wait_for_file("locked")
++
++      with subtest("locks survive server reboot"):
++          client1.wait_for_unit("data.mount")
++          server.shutdown()
++          server.start()
++          client1.succeed("touch /data/xyzzy")
++          client1.fail("time flock -n -s /data/lock true")
++
++      with subtest("unmounting during shutdown happens quickly"):
++          t1 = time.monotonic()
++          client1.shutdown()
++          duration = time.monotonic() - t1
++          assert duration < 30, f"shutdown took too long ({duration} seconds)"
+     '';
+ })
