@@ -1,15 +1,15 @@
-From: "hlolli" <hlolli@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: git tests failing on darwin
-Date: Sat, 23 Nov 2019 23:24:10 +0000
-Message-ID: <73997.closed.1574551450@nixpkgs.nixlore.dev>
-In-Reply-To: <73997@nixpkgs.nixlore.dev>
-References: <73997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.neo4j: port test to python
+Date: Sat, 23 Nov 2019 23:25:29 +0000
+Message-ID: <73991.c557842232@nixpkgs.nixlore.dev>
+In-Reply-To: <73991@nixpkgs.nixlore.dev>
+References: <73991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73997
-X-GitHub-Login: hlolli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73991#issuecomment-557842232
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@GrahamcOfBorg test neo4j
