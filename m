@@ -1,24 +1,37 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: mu editor
-Date: Sat, 23 Nov 2019 16:55:54 +0000
-Message-ID: <73975@nixpkgs.nixlore.dev>
+Subject: accountsservice .face icons/avatars do not work out of the box on NixOS
+Date: Sat, 23 Nov 2019 17:15:36 +0000
+Message-ID: <73976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73975
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73976
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-A small, simple editor for beginner Python programmers. Written in Python and Qt5.
+## Issue description
 
-**Metadata**
+I see that on NixOS 19.09 the line `Icon=/home/niklas/.face` was created by default:
 
-* homepage URL: https://codewith.mu/
-* source URL: https://github.com/mu-editor/mu
-* license: [gpl3+](https://github.com/mu-editor/mu/blob/1.1.0-alpha.2/debian/copyright#L7)
-* platforms: linux, darwin
+```
+% sudo cat /var/lib/AccountsService/users/niklas
+[User]
+Session=none+i3
+XSession=xfce+i3
+Icon=/home/niklas/.face
+SystemAccount=false
+```
+
+However, it doesn't load my avatar in the login screen if it put it in `~/.face`, because `lightdm` gets `permission denied`:
+
+```
+openat(AT_FDCWD, "/home/niklas/.face", O_RDONLY) = -1 EACCES (Permission denied)
+```
+
+This is because `lightdm` (`display-manager.service`) runs as the `lightdm` user and the default permissions of a NixOS home directory are `700`, so it can't read any files within.
+
+What can we do to make avatars work as expected in lightdm (and perhaps other display managers)?
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/73975
+GitHub: https://github.com/NixOS/nixpkgs/issues/73976
