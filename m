@@ -1,16 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib/types: Introduce lazyAttrsOf
-Date: Fri, 22 Nov 2019 21:26:42 +0000
-Message-ID: <70138.r321814767@nixpkgs.nixlore.dev>
-In-Reply-To: <70138@nixpkgs.nixlore.dev>
-References: <70138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] adoptopenjdk-bin: 11.0.3 -> 11.0.5, 8.0.222 -> 8.0.232 [Security fixes]
+Date: Sat, 23 Nov 2019 04:14:01 +0000
+Message-ID: <70176.rc349857576@nixpkgs.nixlore.dev>
+In-Reply-To: <70176.patch.f6a5319f93e8@nixpkgs.nixlore.dev>
+References: <70176@nixpkgs.nixlore.dev> <70176.patch.f6a5319f93e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70138#pullrequestreview-321814767
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70176#discussion_r349857576
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like the simplicity of "just null it", but it has the problem you mentioned. We can rely on the type parameter to provide the answer.
-It removes the need for `nullableAttrsOf`, which I find to be non-obvious and potentially ambiguous as to which part can be null: the whole attrset, or the attribute value?
+> diff --git a/pkgs/development/compilers/adoptopenjdk-bin/sources.json b/pkgs/development/compilers/adoptopenjdk-bin/sources.json
+> @@ -127,6 +127,18 @@
+> [...]
+> +            "version": "8.0.222"
+> +          },
+> +          "armv7l": {
+> +            "build": "10",
+> +            "sha256": "7b3d6ade8c25adca01095ba66642132d8c87a1a8caf3883850e34778453afcec",
+> +            "url": "https://github.com/AdoptOpenJDK/openjdk8-binaries/releases/download/jdk8u222-b10/OpenJDK8U-jdk_arm_linux_hotspot_8u222b10.tar.gz",
+> +            "version": "8.0.222"
+> +          },
+
+This isn't an upgrade. Perhaps this should be move into a separate PR?
