@@ -1,33 +1,39 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neovim: 0.4.2 -> 0.4.3
-Date: Sat, 23 Nov 2019 18:26:45 +0000
-Message-ID: <73983@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neovim: 0.4.2 -> 0.4.3
+Date: Sat, 23 Nov 2019 18:26:46 +0000
+Message-ID: <73983.patch.44465d3480ad@nixpkgs.nixlore.dev>
+In-Reply-To: <73983@nixpkgs.nixlore.dev>
+References: <73983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73983/commits/44465d3480ad6f87024874842f2acb1185a350b1
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73983
-base-commit: c3c84bbb2cc6a2cc3d63e0a9efe815dc2650b462
+ pkgs/applications/editors/neovim/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/neovim/default.nix b/pkgs/applications/editors/neovim/default.nix
+index 99b04059730d..b3e2ed510153 100644
+--- a/pkgs/applications/editors/neovim/default.nix
++++ b/pkgs/applications/editors/neovim/default.nix
+@@ -21,13 +21,13 @@ let
+ in
+   stdenv.mkDerivation rec {
+     pname = "neovim-unwrapped";
+-    version = "0.4.2";
++    version = "0.4.3";
+ 
+     src = fetchFromGitHub {
+       owner = "neovim";
+       repo = "neovim";
+       rev = "v${version}";
+-      sha256 = "13w446plvgl219lhj29jyimhiqvs1y1byrz4qpdmxgyddmx9xqss";
++      sha256 = "03p7pic7hw9yxxv7fbgls1f42apx3lik2k6mpaz1a109ngyc5kaj";
+     };
+ 
+     patches = [
