@@ -1,15 +1,32 @@
-From: "virusdave" <virusdave@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] darwin.cctools: 895 -> 927.0.2
-Date: Sat, 23 Nov 2019 21:23:52 +0000
-Message-ID: <73721.c557834037@nixpkgs.nixlore.dev>
-In-Reply-To: <73721@nixpkgs.nixlore.dev>
-References: <73721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.arviz: init at 0.5.1
+Date: Sat, 23 Nov 2019 22:05:34 +0000
+Message-ID: <73988.rc349892407@nixpkgs.nixlore.dev>
+In-Reply-To: <73988.patch.b8853c364199@nixpkgs.nixlore.dev>
+References: <73988@nixpkgs.nixlore.dev> <73988.patch.b8853c364199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73721#issuecomment-557834037
-X-GitHub-Login: virusdave
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73988#discussion_r349892407
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh I've pinged all the maintainers and folks who have "recently" changed this derivation, but with no response.  Suggestions on who to ping now / how to get this merged?
+> diff --git a/pkgs/development/python-modules/arviz/default.nix b/pkgs/development/python-modules/arviz/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +    pymc3
+> +    #pystan
+> +    emcee
+> +  ];
+> +
+> +  # check requires pymc3, which is currently broken, and pystan, which is not
+> +  # yet packaged
+> +  doCheck = false;
+
+do you mind selecting a subset of the tests?
+```suggestion
+  checkPhase = ''
+    pytest arviz/tests/test_{utils,data}.py
+  '';
+```
