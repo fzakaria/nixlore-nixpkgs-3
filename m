@@ -1,32 +1,30 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] rocksdb: Improve condition
-Date: Sat, 23 Nov 2019 17:43:45 +0000
-Message-ID: <73980.patch.c8cf55215a3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] snappy: Builds with MinGW just fine!
+Date: Sat, 23 Nov 2019 17:43:46 +0000
+Message-ID: <73980.patch.ed56d04c8e97@nixpkgs.nixlore.dev>
 In-Reply-To: <73980@nixpkgs.nixlore.dev>
 References: <73980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73980/commits/c8cf55215a3d363b50ee591996e08e6cd2fa2322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73980/commits/ed56d04c8e970b7ad2d945d1849f8d0fcc0a3ee1
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/rocksdb/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/development/libraries/snappy/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/rocksdb/default.nix b/pkgs/development/libraries/rocksdb/default.nix
-index 1b6b5b1b57bf..3c381a00449b 100644
---- a/pkgs/development/libraries/rocksdb/default.nix
-+++ b/pkgs/development/libraries/rocksdb/default.nix
-@@ -31,8 +31,7 @@ stdenv.mkDerivation rec {
-     "-DWITH_ZSTD=1"
-     "-DWITH_GFLAGS=0"
-     (lib.optional
--        (stdenv.hostPlatform.system == "i686-linux"
--         || stdenv.hostPlatform.system == "x86_64-linux")
-+        (stdenv.hostPlatform.isx86 && stdenv.hostPlatform.isLinux)
-         "-DFORCE_SSE42=1")
-     (lib.optional enableLite "-DROCKSDB_LITE=1")
-   ];
+diff --git a/pkgs/development/libraries/snappy/default.nix b/pkgs/development/libraries/snappy/default.nix
+index 80c3630af29e..f35f5bfc55a2 100644
+--- a/pkgs/development/libraries/snappy/default.nix
++++ b/pkgs/development/libraries/snappy/default.nix
+@@ -32,6 +32,6 @@ stdenv.mkDerivation rec {
+     homepage = https://google.github.io/snappy/;
+     license = licenses.bsd3;
+     description = "Compression/decompression library for very high speeds";
+-    platforms = platforms.unix;
++    platforms = platforms.all;
+   };
+ }
