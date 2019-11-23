@@ -1,39 +1,29 @@
-From: "edef" <edef@edef.eu>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] steam: refer to unaliased gtk3 and gdk-pixbuf
-Date: Sat, 23 Nov 2019 02:48:09 +0000
-Message-ID: <73950.patch.0e76e6bee88c@nixpkgs.nixlore.dev>
-In-Reply-To: <73950@nixpkgs.nixlore.dev>
-References: <73950@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix gnupg build under `allowAliases = false`
+Date: Sat, 23 Nov 2019 02:51:00 +0000
+Message-ID: <73951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73950/commits/0e76e6bee88c9a9ec26fe6c22e08388679bfa41c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73951
 X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/steam/chrootenv.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Things done
 
-diff --git a/pkgs/games/steam/chrootenv.nix b/pkgs/games/steam/chrootenv.nix
-index 3be1f5229743..426be1f214a0 100644
---- a/pkgs/games/steam/chrootenv.nix
-+++ b/pkgs/games/steam/chrootenv.nix
-@@ -86,14 +86,14 @@ in buildFHSUserEnv rec {
-     xorg.xkeyboardconfig
-     xorg.libpciaccess
-     ## screeps dependencies
--    gnome3.gtk
-+    gtk3
-     dbus
-     zlib
-     glib
-     atk
-     cairo
-     freetype
--    gdk_pixbuf
-+    gdk-pixbuf
-     pango
-     fontconfig
-   ] ++ (if (!nativeOnly) then [
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73951
+base-commit: 46acc245c0af289ddd9f6a6fc7f4176d66249ce0
