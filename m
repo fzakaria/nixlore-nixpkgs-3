@@ -1,28 +1,38 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] jasper: mark as vulnerable
-Date: Sat, 23 Nov 2019 23:29:27 +0000
-Message-ID: <73586.c557842445@nixpkgs.nixlore.dev>
-In-Reply-To: <73586@nixpkgs.nixlore.dev>
-References: <73586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [r19.09] aspell: add patch for CVE-2019-17544
+Date: Sat, 23 Nov 2019 23:32:59 +0000
+Message-ID: <73999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73586#issuecomment-557842445
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73999
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could please someone else confirm who's regularly working with these programs?
+###### Motivation for this change
+https://nvd.nist.gov/vuln/detail/CVE-2019-17544
 
-Which ones? Only `dcraw` and `jasper` would become unusable. dcraw has a maintained fork which is libraw. jasper is unmaintained.
+For master, see #71242
 
-For other software touched in this PR, JPEG2000 support is an optional and mostly anecdotal feature.
-Anyone truly needing JP2 support should use openjpeg.
+###### Things done
 
-> I think it's a good but also bold move.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Debian/Ubuntu took it out in 2016 and it hasn't lead to an outcry.
+###### Notify maintainers
 
-> @c0bw3b I'd also suggest squashing all of the commits into one.
+cc @
 
-I'd rather keep them separate here, as it's not the same "logical" change applied to each package.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73999
+base-commit: 85ee4273e0766b26321adc85c178ad84aea5e55c
