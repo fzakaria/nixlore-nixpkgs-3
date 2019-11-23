@@ -1,15 +1,15 @@
-From: "SRGOM" <SRGOM@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Question] How to enable a service from a different channel
-Date: Mon, 18 Nov 2019 09:33:32 +0000
-Message-ID: <41212.c554932924@nixpkgs.nixlore.dev>
-In-Reply-To: <41212@nixpkgs.nixlore.dev>
-References: <41212@nixpkgs.nixlore.dev>
+Subject: Re: How are you supposed to use fetchpatch?
+Date: Sat, 23 Nov 2019 18:07:01 +0000
+Message-ID: <41401.c557819960@nixpkgs.nixlore.dev>
+In-Reply-To: <41401@nixpkgs.nixlore.dev>
+References: <41401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41212#issuecomment-554932924
-X-GitHub-Login: SRGOM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41401#issuecomment-557819960
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-SOLVED
+I think this discussion should be continued on https://discourse.nixos.org/
