@@ -1,17 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "spacekookie" <spacekookie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/phpfpm: run as non root user for enhanced security
-Date: Sat, 23 Nov 2019 10:15:45 +0000
-Message-ID: <73223.c557785103@nixpkgs.nixlore.dev>
-In-Reply-To: <73223@nixpkgs.nixlore.dev>
-References: <73223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/calibre-server: Add address configuration
+Date: Sat, 23 Nov 2019 11:05:47 +0000
+Message-ID: <73110.r321905705@nixpkgs.nixlore.dev>
+In-Reply-To: <73110@nixpkgs.nixlore.dev>
+References: <73110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73223#issuecomment-557785103
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73110#pullrequestreview-321905705
+X-GitHub-Login: spacekookie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse I think we should add some phpfpm-specific tests to `nixos/tests` (we currently only test this via other modules which enable it indirectly).
+Approved.
 
-Those should include both connection via unix file sockets and tcp.
+Reviewed-by: spacekookie <spacekookie@users.noreply.github.com>
