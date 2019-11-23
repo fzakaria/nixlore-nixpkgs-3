@@ -1,27 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixosTests.cockroachdb: port to python
-Date: Sat, 23 Nov 2019 14:14:41 +0000
-Message-ID: <73934.rc349874410@nixpkgs.nixlore.dev>
-In-Reply-To: <73934.rc349874345@nixpkgs.nixlore.dev>
-References: <73934@nixpkgs.nixlore.dev> <73934.rc349874345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP KDE5: fix breakage due to set -u changes
+Date: Sat, 23 Nov 2019 14:18:49 +0000
+Message-ID: <73756.c557801563@nixpkgs.nixlore.dev>
+In-Reply-To: <73756@nixpkgs.nixlore.dev>
+References: <73756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73934#discussion_r349874410
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73756#issuecomment-557801563
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/cockroachdb.nix b/nixos/tests/cockroachdb.nix
-> @@ -110,17 +110,19 @@ in import ./make-test.nix ({ pkgs, ...} : {
-> [...]
-> +        "cockroach sql --host=192.168.1.1 --insecure -e 'SHOW ALL CLUSTER SETTINGS' 2>&1"
-> +    )
-> +    node1.succeed(
-> +        "cockroach workload init bank 'postgresql://root@192.168.1.1:26257?sslmode=disable'"
-> +    )
-> +    node1.succeed(
-> +        "cockroach workload run bank --duration=1m 'postgresql://root@192.168.1.1:26257?sslmode=disable'"
-> +    )
+@Ericson2314 `nix-build -A kdeApplications.konsole`:
 
-Can we somehow orchestrate the initial cluster join from the VM driver? Does this make any sense?
+https://hydra.nixos.org/build/107199242/nixlog/1
