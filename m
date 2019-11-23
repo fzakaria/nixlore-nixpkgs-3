@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: multibootusb can not find the Qt platform plugin "xcb"
-Date: Sat, 16 Nov 2019 10:15:00 +0000
-Message-ID: <56921.closed.1573899300@nixpkgs.nixlore.dev>
-In-Reply-To: <56921@nixpkgs.nixlore.dev>
-References: <56921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libqb,corosync: update; kronosnet: init at 1.7
+Date: Sat, 23 Nov 2019 18:38:24 +0000
+Message-ID: <56804.c557822325@nixpkgs.nixlore.dev>
+In-Reply-To: <56804@nixpkgs.nixlore.dev>
+References: <56804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56921
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56804#issuecomment-557822325
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@dtzWill Would be nice to have this rebased to current master
