@@ -1,29 +1,14 @@
-From: "edef1c" <edef1c@users.noreply.github.com>
+From: "edef" <edef@edef.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fix gnupg build under `allowAliases = false`
-Date: Sat, 23 Nov 2019 02:51:00 +0000
-Message-ID: <73951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gnupg20: don't refer to pinentry-gtk2 by an alias
+Date: Sat, 23 Nov 2019 02:51:01 +0000
+Message-ID: <73951.patch.9b7034633e9f@nixpkgs.nixlore.dev>
+In-Reply-To: <73951@nixpkgs.nixlore.dev>
+References: <73951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73951/commits/9b7034633e9f5f5491f678c9d99229913eb65eb0
 X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/73951
-base-commit: 46acc245c0af289ddd9f6a6fc7f4176d66249ce0
