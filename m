@@ -1,26 +1,36 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "killercup" <killercup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apple_sdk: broken link update
-Date: Sat, 23 Nov 2019 19:59:40 +0000
-Message-ID: <73984.c557828374@nixpkgs.nixlore.dev>
-In-Reply-To: <73984@nixpkgs.nixlore.dev>
-References: <73984@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mdbook: 0.3.1 -> 0.3.5
+Date: Sat, 23 Nov 2019 20:03:01 +0000
+Message-ID: <73986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73984#issuecomment-557828374
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73986
+X-GitHub-Login: killercup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm that's odd it does for me.
+###### Motivation for this change
+See [mdbook changelog](https://github.com/rust-lang/mdBook/blob/7def6d70e88fa25731abe1921b13dcbf772cc163/CHANGELOG.md#mdbook-035)
 
-```
-checking outputs of '/nix/store/hxv0x4fc7yd7vgv1vqji9izjy7950fs7-DevSDK_OSX1012.pkg.drv'...
+###### Things done
 
-trying http://swcdn.apple.com/content/downloads/33/36/041-90419-A_7JJ4H9ZHO2/xs88ob5wjz6riz7g6764twblnvksusg4ps/DevSDK_OSX1012.pkg
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100 20.4M  100 20.4M    0     0   9.9M      0  0:00:02  0:00:02 --:--:--  9.9M
-warning: rewriting hashes in '/nix/store/10336122d689dkkbs2qax503zf0s7jfq-DevSDK_OSX1012.pkg'; cross fingers
-/nix/store/10336122d689dkkbs2qax503zf0s7jfq-DevSDK_OSX1012.pkg
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @havvy
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73986
+base-commit: b763f39ce5ff26f85b2d34ad1e8ec343f812470b
