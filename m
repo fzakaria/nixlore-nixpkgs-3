@@ -1,13 +1,13 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "gloaming" <gloaming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] (compilers): add version and pname
-Date: Sat, 23 Nov 2019 19:29:48 +0000
-Message-ID: <67284.rc349886280@nixpkgs.nixlore.dev>
+Date: Sat, 23 Nov 2019 20:57:09 +0000
+Message-ID: <67284.rc349889684@nixpkgs.nixlore.dev>
 In-Reply-To: <67284.rc349885907@nixpkgs.nixlore.dev>
 References: <67284@nixpkgs.nixlore.dev> <67284.rc349885907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67284#discussion_r349886280
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67284#discussion_r349889684
+X-GitHub-Login: gloaming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      + (stdenv.lib.optionalString (cc != null && ccVersion != "") "-${ccVersion}");
 > +  version = ccVersion;
 
-`cc == null` is for this native stdenv stuff I think we should remove anyways.
+OK, I've added a null check. We still have the minor issue that a null cc will result in a null version attribute rather than a missing one, which seems to be against convention. I don't know an elegant way to conditionally add an attribute to the derivation...
