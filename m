@@ -1,61 +1,83 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixosTests.mysql: port to python
-Date: Sat, 23 Nov 2019 22:50:12 +0000
-Message-ID: <73992.patch.56718763e9ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixosTests.mysqlReplication: port to python
+Date: Sat, 23 Nov 2019 22:50:13 +0000
+Message-ID: <73992.patch.ced69719cd64@nixpkgs.nixlore.dev>
 In-Reply-To: <73992@nixpkgs.nixlore.dev>
 References: <73992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73992/commits/56718763e9eaed155e5d0f8f9305d25726a476bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73992/commits/ced69719cd64390378d9a729d2393d494b9f8dde
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/mysql.nix | 26 ++++++++++++++++----------
- 1 file changed, 16 insertions(+), 10 deletions(-)
+ nixos/tests/mysql-replication.nix | 46 ++++++++++++++++++-------------
+ 1 file changed, 27 insertions(+), 19 deletions(-)
 
-diff --git a/nixos/tests/mysql.nix b/nixos/tests/mysql.nix
-index 05bd968de02d..2c0d212c2f1d 100644
---- a/nixos/tests/mysql.nix
-+++ b/nixos/tests/mysql.nix
+diff --git a/nixos/tests/mysql-replication.nix b/nixos/tests/mysql-replication.nix
+index c75a862106f6..a2654f041add 100644
+--- a/nixos/tests/mysql-replication.nix
++++ b/nixos/tests/mysql-replication.nix
 @@ -1,4 +1,4 @@
--import ./make-test.nix ({ pkgs, ...} : {
-+import ./make-test-python.nix ({ pkgs, ...} : {
-   name = "mysql";
-   meta = with pkgs.stdenv.lib.maintainers; {
-     maintainers = [ eelco shlevy ];
-@@ -47,17 +47,23 @@ import ./make-test.nix ({ pkgs, ...} : {
+-import ./make-test.nix ({ pkgs, ...} :
++import ./make-test-python.nix ({ pkgs, ...} :
+ 
+ let
+   replicateUser = "replicate";
+@@ -54,28 +54,36 @@ in
    };
  
    testScript = ''
--    startAll;
-+    start_all
- 
--    $mysql->waitForUnit("mysql");
--    $mysql->succeed("echo 'use empty_testdb;' | mysql -u root");
--    $mysql->succeed("echo 'use testdb; select * from tests;' | mysql -u root -N | grep 4");
-+    mysql.wait_for_unit("mysql")
-+    mysql.succeed("echo 'use empty_testdb;' | mysql -u root")
-+    mysql.succeed("echo 'use testdb; select * from tests;' | mysql -u root -N | grep 4")
-     # ';' acts as no-op, just check whether login succeeds with the user created from the initialScript
--    $mysql->succeed("echo ';' | mysql -u passworduser --password=password123");
-+    mysql.succeed("echo ';' | mysql -u passworduser --password=password123")
- 
--    $mariadb->waitForUnit("mysql");
--    $mariadb->succeed("echo 'use testdb; create table tests (test_id INT, PRIMARY KEY (test_id));' | sudo -u testuser mysql -u testuser");
--    $mariadb->succeed("echo 'use testdb; insert into tests values (42);' | sudo -u testuser mysql -u testuser");
--    $mariadb->succeed("echo 'use testdb; select test_id from tests;' | sudo -u testuser mysql -u testuser -N | grep 42");
-+    mariadb.wait_for_unit("mysql")
-+    mariadb.succeed(
-+        "echo 'use testdb; create table tests (test_id INT, PRIMARY KEY (test_id));' | sudo -u testuser mysql -u testuser"
+-    $master->start;
+-    $master->waitForUnit("mysql");
+-    $master->waitForOpenPort(3306);
++    master.start()
++    master.wait_for_unit("mysql")
++    master.wait_for_open_port(3306)
+     # Wait for testdb to be fully populated (5 rows).
+-    $master->waitUntilSucceeds("mysql -u root -D testdb -N -B -e 'select count(id) from tests' | grep -q 5");
++    master.wait_until_succeeds(
++        "mysql -u root -D testdb -N -B -e 'select count(id) from tests' | grep -q 5"
 +    )
-+    mariadb.succeed(
-+        "echo 'use testdb; insert into tests values (42);' | sudo -u testuser mysql -u testuser"
+ 
+-    $slave1->start;
+-    $slave2->start;
+-    $slave1->waitForUnit("mysql");
+-    $slave1->waitForOpenPort(3306);
+-    $slave2->waitForUnit("mysql");
+-    $slave2->waitForOpenPort(3306);
++    slave1.start()
++    slave2.start()
++    slave1.wait_for_unit("mysql")
++    slave1.wait_for_open_port(3306)
++    slave2.wait_for_unit("mysql")
++    slave2.wait_for_open_port(3306)
+ 
+     # wait for replications to finish
+-    $slave1->waitUntilSucceeds("mysql -u root -D testdb -N -B -e 'select count(id) from tests' | grep -q 5");
+-    $slave2->waitUntilSucceeds("mysql -u root -D testdb -N -B -e 'select count(id) from tests' | grep -q 5");
++    slave1.wait_until_succeeds(
++        "mysql -u root -D testdb -N -B -e 'select count(id) from tests' | grep -q 5"
 +    )
-+    mariadb.succeed(
-+        "echo 'use testdb; select test_id from tests;' | sudo -u testuser mysql -u testuser -N | grep 42"
++    slave2.wait_until_succeeds(
++        "mysql -u root -D testdb -N -B -e 'select count(id) from tests' | grep -q 5"
++    )
+ 
+-    $slave2->succeed("systemctl stop mysql");
+-    $master->succeed("echo 'insert into testdb.tests values (123, 456);' | mysql -u root -N");
+-    $slave2->succeed("systemctl start mysql");
+-    $slave2->waitForUnit("mysql");
+-    $slave2->waitForOpenPort(3306);
+-    $slave2->waitUntilSucceeds("echo 'select * from testdb.tests where Id = 123;' | mysql -u root -N | grep 456");
++    slave2.succeed("systemctl stop mysql")
++    master.succeed("echo 'insert into testdb.tests values (123, 456);' | mysql -u root -N")
++    slave2.succeed("systemctl start mysql")
++    slave2.wait_for_unit("mysql")
++    slave2.wait_for_open_port(3306)
++    slave2.wait_until_succeeds(
++        "echo 'select * from testdb.tests where Id = 123;' | mysql -u root -N | grep 456"
 +    )
    '';
  })
