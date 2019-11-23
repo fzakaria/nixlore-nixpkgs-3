@@ -1,38 +1,34 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [r19.09] aspell: add patch for CVE-2019-17544
-Date: Sat, 23 Nov 2019 23:32:59 +0000
-Message-ID: <73999@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aspell: add patch for CVE-2019-17544
+Date: Sat, 23 Nov 2019 23:33:00 +0000
+Message-ID: <73999.patch.b8920d3dba0e@nixpkgs.nixlore.dev>
+In-Reply-To: <73999@nixpkgs.nixlore.dev>
+References: <73999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73999/commits/b8920d3dba0e594ab6a8e37fb227af9462fa0590
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nvd.nist.gov/vuln/detail/CVE-2019-17544
-
-For master, see #71242
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73999
-base-commit: 85ee4273e0766b26321adc85c178ad84aea5e55c
+ pkgs/development/libraries/aspell/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/libraries/aspell/default.nix b/pkgs/development/libraries/aspell/default.nix
+index 5c3c6272f83d..94ccd28b4de1 100644
+--- a/pkgs/development/libraries/aspell/default.nix
++++ b/pkgs/development/libraries/aspell/default.nix
+@@ -28,6 +28,11 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/GNUAspell/aspell/commit/8089fa02122fed0a.diff";
+       sha256 = "1b3p1zy2lqr2fknddckm58hyk95hw4scf6hzjny1v9iaic2p37ix";
+     })
++    (fetchpatch {
++      name = "CVE-2019-17544.patch";
++      url = "https://github.com/GNUAspell/aspell/commit/80fa26c74279fced8d778351cff19d1d8f44fe4e.patch";
++      sha256 = "0k5dnh8gcb7chnyx7jgkksqmz2hm05hmrvcd0znsfib975pvp4rg";
++    })
+   ] ++ stdenv.lib.optional searchNixProfiles ./data-dirs-from-nix-profiles.patch;
+ 
+   postPatch = ''
