@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kde-frameworks.extra-cmake-modules: allow for unset qtPluginPrefix
-Date: Sat, 23 Nov 2019 03:32:22 +0000
-Message-ID: <73903.c557762348@nixpkgs.nixlore.dev>
-In-Reply-To: <73903@nixpkgs.nixlore.dev>
-References: <73903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs-13_x: 13.1.0 -> 13.2.0
+Date: Sat, 23 Nov 2019 03:39:19 +0000
+Message-ID: <73909.merged.1574480359@nixpkgs.nixlore.dev>
+In-Reply-To: <73909@nixpkgs.nixlore.dev>
+References: <73909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73903#issuecomment-557762348
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73909
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Less than 1000, so eh. It was fixing a regression too.
+Merged into master as b339f29a277cd430c7fdd1677bcbb59ca6619945.
