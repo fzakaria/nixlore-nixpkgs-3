@@ -1,34 +1,40 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/upower: Allow customization of UPower.conf
-Date: Sat, 23 Nov 2019 15:49:19 +0000
-Message-ID: <73968.rc349877718@nixpkgs.nixlore.dev>
-In-Reply-To: <73968.patch.f83a83f964a9@nixpkgs.nixlore.dev>
-References: <73968@nixpkgs.nixlore.dev> <73968.patch.f83a83f964a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tightvnc: add patches for CVE-2019-8287, CVE-2019-15678, CVE-2019-15679 & CVE-2019-15680
+Date: Sat, 23 Nov 2019 15:53:07 +0000
+Message-ID: <73970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73968#discussion_r349877718
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73970
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/upower.nix b/nixos/modules/services/hardware/upower.nix
-> @@ -54,6 +220,24 @@ in
->  
->      systemd.packages = [ cfg.package ];
->  
-> +    systemd.services.upower.environment.UPOWER_CONF_FILE_NAME = pkgs.writeTextFile {
-> +    name = "UPower.conf";
-> +    text = ''
-> +      [UPower]
+###### Motivation for this change
+https://nvd.nist.gov/vuln/detail/CVE-2019-8287
+https://nvd.nist.gov/vuln/detail/CVE-2019-15678
+https://nvd.nist.gov/vuln/detail/CVE-2019-15679
+https://nvd.nist.gov/vuln/detail/CVE-2019-15680
 
-How about using `lib.generators.toINI`? You can keep the options separately for documentation:
+These had to be adapted from patches fixing similar issues in the actively maintained libvnc @ https://github.com/LibVNC/libvncserver
+###### Things done
 
-```
-text = generators.toINI {} {
-  EnableWattsUpPro = cfg.enableWattsUpPro;
-  # ...
-};
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-`toINI` has sensible defaults, e.g. converting booleans to proper `"true"` and `"false"` strings.
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73970
+base-commit: d4b8789bcb67056c0167297e938fdd0286e9df81
