@@ -1,27 +1,36 @@
-From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.arviz: init at 0.5.1
-Date: Sat, 23 Nov 2019 22:48:48 +0000
-Message-ID: <73988.rc349893962@nixpkgs.nixlore.dev>
-In-Reply-To: <73988.rc349892414@nixpkgs.nixlore.dev>
-References: <73988@nixpkgs.nixlore.dev> <73988.rc349892414@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixosTests.mysql*: port to python
+Date: Sat, 23 Nov 2019 22:50:11 +0000
+Message-ID: <73992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73988#discussion_r349893962
-X-GitHub-Login: OmnipotentEntity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73992
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/arviz/default.nix b/pkgs/development/python-modules/arviz/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +    # not needed to import, but used by many functions
-> +    # and is listed as a dependency in the documentation
-> +    numpy
-> +    scipy
-> +  ];
-> +
-> +  checkInputs = [
-> +    pymc3
+###### Motivation for this change
+#72828
 
-whoops!
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73992
+base-commit: d95112aa733e81533128e3f7b65b3a9dbe7a0642
