@@ -1,15 +1,25 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "mat8913" <mat8913@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] qtpass: 1.3.2 cherry-pick to 19.09
-Date: Sat, 23 Nov 2019 16:30:10 +0000
-Message-ID: <73973.c557812193@nixpkgs.nixlore.dev>
-In-Reply-To: <73973@nixpkgs.nixlore.dev>
-References: <73973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/upower: Allow customization of UPower.conf
+Date: Sat, 23 Nov 2019 16:33:58 +0000
+Message-ID: <73968.rc349879401@nixpkgs.nixlore.dev>
+In-Reply-To: <73968.rc349877718@nixpkgs.nixlore.dev>
+References: <73968@nixpkgs.nixlore.dev> <73968.rc349877718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73973#issuecomment-557812193
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73968#discussion_r349879401
+X-GitHub-Login: mat8913
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build
+> diff --git a/nixos/modules/services/hardware/upower.nix b/nixos/modules/services/hardware/upower.nix
+> @@ -54,6 +220,24 @@ in
+>  
+>      systemd.packages = [ cfg.package ];
+>  
+> +    systemd.services.upower.environment.UPOWER_CONF_FILE_NAME = pkgs.writeTextFile {
+> +    name = "UPower.conf";
+> +    text = ''
+> +      [UPower]
+
+Thanks for the review. I didn't know about `toINI`, trying it now.
