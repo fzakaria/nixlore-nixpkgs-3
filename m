@@ -1,45 +1,42 @@
-From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wlroots: fix build
-Date: Sat, 23 Nov 2019 17:17:27 +0000
-Message-ID: <73977.patch.320d6e3800c5@nixpkgs.nixlore.dev>
-In-Reply-To: <73977@nixpkgs.nixlore.dev>
-References: <73977@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [19.09] lua-5.3: add patch for CVE-2019-6706
+Date: Sat, 23 Nov 2019 17:22:39 +0000
+Message-ID: <73978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73977/commits/320d6e3800c51b7801188333c2064906efb40caf
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73978
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-add missing header that changed in mesa-19.2.2
----
- pkgs/development/libraries/wlroots/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/wlroots/default.nix b/pkgs/development/libraries/wlroots/default.nix
-index 54464ffd4b66..a567e66285cc 100644
---- a/pkgs/development/libraries/wlroots/default.nix
-+++ b/pkgs/development/libraries/wlroots/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, meson, ninja, pkgconfig
-+{ stdenv, fetchFromGitHub, meson, ninja, pkgconfig, fetchpatch
- , wayland, libGL, wayland-protocols, libinput, libxkbcommon, pixman
- , xcbutilwm, libX11, libcap, xcbutilimage, xcbutilerrors, mesa
- , libpng, ffmpeg_4, freerdp
-@@ -15,6 +15,15 @@ stdenv.mkDerivation rec {
-     sha256 = "1ak86kx617c81dy85wg9rldy1z3n8ch93cjc05a4j6sifv0nkyfm";
-   };
- 
-+  patches = [
-+    # add missing header that changed in mesa-19.2.2
-+    # https://github.com/swaywm/wlroots/issues/1862
-+    (fetchpatch {
-+      url = "https://github.com/swaywm/wlroots/commit/d113e48a2a32542fe6e12f1759f07888364609bf.diff";
-+      sha256 = "1h09j1gmnzlz4py92a92chgy8xzsd8h8xn5irq9s2hq4cla66h87";
-+    })
-+  ];
-+
-   # $out for the library and $examples for the example programs (in examples):
-   outputs = [ "out" "examples" ];
- 
+Taken from http://launchpadlibrarian.net/417853567/lua5.3_5.3.3-1_5.3.3-1ubuntu0.18.10.1.diff.gz
+and adapted to our needs.
+
+Fixes #54799
+
+(cherry picked from commit 9a1e9258f689df835acd4d89c5e960f128ecb41c)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after) -> minimal
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @teto
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73978
+base-commit: c5c326eaa29c9077e07b88911f2d3371438a659d
