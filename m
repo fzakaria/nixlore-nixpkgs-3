@@ -1,17 +1,46 @@
-From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xidlehook: 0.7.1 -> 0.8.0
-Date: Sat, 23 Nov 2019 16:36:47 +0000
-Message-ID: <73962.r321918256@nixpkgs.nixlore.dev>
-In-Reply-To: <73962@nixpkgs.nixlore.dev>
-References: <73962@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sourcetrail: 2019.3.46 -> 2019.4.1
+Date: Sat, 23 Nov 2019 16:50:42 +0000
+Message-ID: <73974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73962#pullrequestreview-321918256
-X-GitHub-Login: jD91mZM2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73974
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
+Sourcetrail is now open source (GPL-3).
 
-If this means rust 1.39 is now in nixpkgs, cool! As there's nowadays a crate2nix file bundled along with xidlehook, I think we could spare some of that hydra server's poor resources and potentially maintainer efforts by copying the default.nix available there. See how I did for powerline-rs in https://github.com/NixOS/nixpkgs/pull/71976 :)
+- src: fetchurl -> fetchFromGitHub
+- remove installPhase
+- change meta
+  - platforms: x86_64-linux -> all
+  - license: unfree -> gpl3
+  - maintainers: add filalex77
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @midchildan
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/73974)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73974
+base-commit: 482ec0c127a25eb16a534b39e8012e46fedc0421
