@@ -1,27 +1,47 @@
-From: "mdedetrich" <mdedetrich@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia-smi only reporting 3/4 GPUs while Ubuntu reports 4/4 GPUs
-Date: Sat, 23 Nov 2019 09:56:08 +0000
-Message-ID: <73804.c557783800@nixpkgs.nixlore.dev>
-In-Reply-To: <73804@nixpkgs.nixlore.dev>
-References: <73804@nixpkgs.nixlore.dev>
+Subject: rainloop-standard: wrong licence and package name
+Date: Sat, 23 Nov 2019 10:14:54 +0000
+Message-ID: <73956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73804#issuecomment-557783800
-X-GitHub-Login: mdedetrich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73956
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I had to change back xserver.videoDrivers = [ "intel" "nvidia" ]; in order to even get the nvidia-smi command.
+**Describe the bug**
 
-Somewhat unrelated but I had to do something similar to get my nvidia card working on my laptop, I even updated the wiki page at https://nixos.wiki/wiki/Nvidia to reflect this.
+Both `rainloop-community` and `rainloop-standard` are listed as being licensed under AGPLv3 but only the community edition actually is :
+* https://www.rainloop.net/licensing/
+* https://www.rainloop.net/purchase/
 
-I was getting the exact same error, i.e.
+Moreover, the _package name_ for the standard variant is invalid as it contain two dashes between name and version. Some tools ([for example Repology](https://repology.org/log/1648667)) can't parse it properly.
 
+**To Reproduce**
+Consult https://nixos.org/nixos/packages.html?channel=nixpkgs-unstable&query=rainloop-standard
+
+**Expected behavior**
+`rainloop-standard` license should be unfree and its package name should not contain two consecutive dashes between name and version.
+
+**Screenshots**
+N/A
+
+**Additional context**
+N/A
+
+**Metadata**
+N/A
+
+**Maintainer information:**
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: rainloop-standard
+# a list of nixos modules affected by the problem
+module:
 ```
-Fatal server error:
-(EE) no screens found(EE)
-(EE)
-```
 
-It seems like unless you have `intel` nixos can't even detect any screens. Maybe we should make a bug report about this topic?
+Friendly ping to @dasJ as maintainer.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/73956
