@@ -1,26 +1,37 @@
-From: "gamb" <gamb@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bs-platform: init at 6.2.1
-Date: Sat, 23 Nov 2019 17:42:18 +0000
-Message-ID: <73570.rc349881991@nixpkgs.nixlore.dev>
-In-Reply-To: <73570.rc349881771@nixpkgs.nixlore.dev>
-References: <73570@nixpkgs.nixlore.dev> <73570.rc349881771@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] rocksdb: Build with MinGW for 19.09
+Date: Sat, 23 Nov 2019 17:43:44 +0000
+Message-ID: <73980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73570#discussion_r349881991
-X-GitHub-Login: gamb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73980
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/bs-platform/bs-platform-62.nix b/pkgs/development/compilers/bs-platform/bs-platform-62.nix
-> @@ -0,0 +1,52 @@
-> +{ stdenv, fetchgit, ninja, nodejs, python35 }:
-> +let
-> +  version = "6.2.1";
-> +  ocaml-version = "4.06.1";
-> +  src = fetchgit {
-> +    url = "https://github.com/BuckleScript/bucklescript";
-> +    rev = "59357b7a2a5063718a385438e5cb0de7bd3b5398";
-> +    sha256 = "03qcdgqqybxlby6drmgnjx48mp4c1i2nxihqj3qfclkr2lmk0i1m";
+### Motivation for this change
 
-Would be interested to know if it's possible to install from the tar archive e.g. https://github.com/BuckleScript/bucklescript/archive/6.2.1.tar.gz
+Backport of #73316
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73980
+base-commit: 382f0951a9ff1357c5a968cd056f2aec2e61baed
