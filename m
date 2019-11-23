@@ -1,128 +1,31 @@
 From: "Kai Wohlfahrt" <kai.wohlfahrt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] nixos/nfs: convert test to python
-Date: Sat, 23 Nov 2019 22:08:49 +0000
-Message-ID: <73989.patch.59a0e58576cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] nfs-utils: build svcgssd
+Date: Sat, 23 Nov 2019 22:08:50 +0000
+Message-ID: <73989.patch.7b8388302d00@nixpkgs.nixlore.dev>
 In-Reply-To: <73989@nixpkgs.nixlore.dev>
 References: <73989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73989/commits/59a0e58576cb9d3e7e455dd12d79512d4a852f11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73989/commits/7b8388302d00a34b6eb0ec9aaacffe96df49a01e
 X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Necessary for nfs server with kerberos auth
 ---
- nixos/tests/nfs.nix | 96 +++++++++++++++++++++++----------------------
- 1 file changed, 50 insertions(+), 46 deletions(-)
+ pkgs/os-specific/linux/nfs-utils/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/tests/nfs.nix b/nixos/tests/nfs.nix
-index 2f655336e757..fd0e39adc09a 100644
---- a/nixos/tests/nfs.nix
-+++ b/nixos/tests/nfs.nix
-@@ -1,4 +1,4 @@
--import ./make-test.nix ({ pkgs, version ? 4, ... }:
-+import ./make-test-python.nix ({ pkgs, version ? 4, ... }:
+diff --git a/pkgs/os-specific/linux/nfs-utils/default.nix b/pkgs/os-specific/linux/nfs-utils/default.nix
+index 3f53c0f58178..502d6479304f 100644
+--- a/pkgs/os-specific/linux/nfs-utils/default.nix
++++ b/pkgs/os-specific/linux/nfs-utils/default.nix
+@@ -39,6 +39,7 @@ stdenv.mkDerivation rec {
  
- let
- 
-@@ -41,50 +41,54 @@ in
- 
-   testScript =
-     ''
--      $server->waitForUnit("nfs-server");
--      $server->succeed("systemctl start network-online.target");
--      $server->waitForUnit("network-online.target");
--
--      startAll;
--
--      $client1->waitForUnit("data.mount");
--      $client1->succeed("echo bla > /data/foo");
--      $server->succeed("test -e /data/foo");
--
--      $client2->waitForUnit("data.mount");
--      $client2->succeed("echo bla > /data/bar");
--      $server->succeed("test -e /data/bar");
--
--      # Test whether restarting ‘nfs-server’ works correctly.
--      $server->succeed("systemctl restart nfs-server");
--      $client2->succeed("echo bla >> /data/bar"); # will take 90 seconds due to the NFS grace period
--
--      # Test whether we can get a lock.
--      $client2->succeed("time flock -n -s /data/lock true");
--
--      # Test locking: client 1 acquires an exclusive lock, so client 2
--      # should then fail to acquire a shared lock.
--      $client1->succeed("flock -x /data/lock -c 'touch locked; sleep 100000' &");
--      $client1->waitForFile("locked");
--      $client2->fail("flock -n -s /data/lock true");
--
--      # Test whether client 2 obtains the lock if we reset client 1.
--      $client2->succeed("flock -x /data/lock -c 'echo acquired; touch locked; sleep 100000' >&2 &");
--      $client1->crash;
--      $client1->start;
--      $client2->waitForFile("locked");
--
--      # Test whether locks survive a reboot of the server.
--      $client1->waitForUnit("data.mount");
--      $server->shutdown;
--      $server->start;
--      $client1->succeed("touch /data/xyzzy");
--      $client1->fail("time flock -n -s /data/lock true");
--
--      # Test whether unmounting during shutdown happens quickly.
--      my $t1 = time;
--      $client1->shutdown;
--      my $duration = time - $t1;
--      die "shutdown took too long ($duration seconds)" if $duration > 30;
-+      import time
-+
-+      server.wait_for_unit("nfs-server")
-+      server.succeed("systemctl start network-online.target")
-+      server.wait_for_unit("network-online.target")
-+
-+      start_all()
-+
-+      client1.wait_for_unit("data.mount")
-+      client1.succeed("echo bla > /data/foo")
-+      server.succeed("test -e /data/foo")
-+
-+      client2.wait_for_unit("data.mount")
-+      client2.succeed("echo bla > /data/bar")
-+      server.succeed("test -e /data/bar")
-+
-+      with subtest("restarting 'nfs-server' works correctly"):
-+          server.succeed("systemctl restart nfs-server")
-+          # will take 90 seconds due to the NFS grace period
-+          client2.succeed("echo bla >> /data/bar")
-+
-+      with subtest("can get a lock"):
-+          client2.succeed("time flock -n -s /data/lock true")
-+
-+      with subtest("client 2 fails to acquire lock held by client 1"):
-+          client1.succeed("flock -x /data/lock -c 'touch locked; sleep 100000' &")
-+          client1.wait_for_file("locked")
-+          client2.fail("flock -n -s /data/lock true")
-+
-+      with subtest("client 2 obtains lock after resetting client 1"):
-+          client2.succeed(
-+              "flock -x /data/lock -c 'echo acquired; touch locked; sleep 100000' >&2 &"
-+          )
-+          client1.crash()
-+          client1.start()
-+          client2.wait_for_file("locked")
-+
-+      with subtest("locks survive server reboot"):
-+          client1.wait_for_unit("data.mount")
-+          server.shutdown()
-+          server.start()
-+          client1.succeed("touch /data/xyzzy")
-+          client1.fail("time flock -n -s /data/lock true")
-+
-+      with subtest("unmounting during shutdown happens quickly"):
-+          t1 = time.monotonic()
-+          client1.shutdown()
-+          duration = time.monotonic() - t1
-+          assert duration < 30, f"shutdown took too long ({duration} seconds)"
-     '';
- })
+   configureFlags =
+     [ "--enable-gss"
++      "--enable-svcgss"
+       "--with-statedir=/var/lib/nfs"
+       "--with-krb5=${lib.getLib kerberos}"
+       "--with-systemd=${placeholder "out"}/etc/systemd/system"
