@@ -1,29 +1,18 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixosTests.cockroachdb: port to python
-Date: Sat, 23 Nov 2019 13:58:59 +0000
-Message-ID: <73934.rc349873880@nixpkgs.nixlore.dev>
-In-Reply-To: <73934.patch.fe6dd71f72ad@nixpkgs.nixlore.dev>
-References: <73934@nixpkgs.nixlore.dev> <73934.patch.fe6dd71f72ad@nixpkgs.nixlore.dev>
+Date: Sat, 23 Nov 2019 14:02:33 +0000
+Message-ID: <73934.r321911741@nixpkgs.nixlore.dev>
+In-Reply-To: <73934@nixpkgs.nixlore.dev>
+References: <73934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73934#discussion_r349873880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73934#pullrequestreview-321911741
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/cockroachdb.nix b/nixos/tests/cockroachdb.nix
-> @@ -110,17 +110,19 @@ in import ./make-test.nix ({ pkgs, ...} : {
-> [...]
-> +    node1.succeed(
-> +        "cockroach sql --host=192.168.1.1 --insecure -e 'SHOW ALL CLUSTER SETTINGS' 2>&1"
-> +    )
-> +    node1.succeed(
-> +        "cockroach workload init bank 'postgresql://root\@192.168.1.1:26257?sslmode=disable'"
-> +    )
-> +    node1.succeed(
-> +        "cockroach workload run bank --duration=1m 'postgresql://root\@192.168.1.1:26257?sslmode=disable'"
+Changes requested.
 
-```suggestion
-        "cockroach workload run bank --duration=1m 'postgresql://root@192.168.1.1:26257?sslmode=disable'"
-```
+I believe this is what's causing that issue, this doesn't even need to be escaped.
+Tested locally.
