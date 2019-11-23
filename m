@@ -1,38 +1,40 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mesa: 19.2.4 -> 19.2.6
-Date: Sat, 23 Nov 2019 20:15:57 +0000
-Message-ID: <73987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mesa: 19.2.4 -> 19.2.6
+Date: Sat, 23 Nov 2019 20:15:58 +0000
+Message-ID: <73987.patch.832f415252b4@nixpkgs.nixlore.dev>
+In-Reply-To: <73987@nixpkgs.nixlore.dev>
+References: <73987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73987/commits/832f415252b49561483cc98d88c8540f667422d3
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Mesa - the mass rebuild that keeps on giving!
-
-Rebuilt a few select packages and nothing seems broken.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @vcunat
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73987
-base-commit: 2f9cb40a20a4a174380043c1f1c8b4c3dacdf4ee
+ pkgs/development/libraries/mesa/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index ca73f3bdeb6f..2ebd5893e628 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -27,7 +27,7 @@
+ with stdenv.lib;
+ 
+ let
+-  version = "19.2.4";
++  version = "19.2.6";
+   branch  = versions.major version;
+ in
+ 
+@@ -42,7 +42,7 @@ stdenv.mkDerivation {
+       "ftp://ftp.freedesktop.org/pub/mesa/older-versions/${branch}.x/${version}/mesa-${version}.tar.xz"
+       "https://mesa.freedesktop.org/archive/mesa-${version}.tar.xz"
+     ];
+-    sha256 = "03z393jrd1cnh68k5h3mm5yap3hi1jzz3a417ccjxn5vgl7hl009";
++    sha256 = "15vpj2v1j5j065f8syhcsyr6rkjm58250r0ri13v6bf8c3x28ywx";
+   };
+ 
+   prePatch = "patchShebangs .";
