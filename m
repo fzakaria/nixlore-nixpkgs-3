@@ -1,37 +1,32 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] rocksdb: Build with MinGW for 19.09
-Date: Sat, 23 Nov 2019 17:43:44 +0000
-Message-ID: <73980@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] rocksdb: Improve condition
+Date: Sat, 23 Nov 2019 17:43:45 +0000
+Message-ID: <73980.patch.c8cf55215a3d@nixpkgs.nixlore.dev>
+In-Reply-To: <73980@nixpkgs.nixlore.dev>
+References: <73980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73980/commits/c8cf55215a3d363b50ee591996e08e6cd2fa2322
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Motivation for this change
-
-Backport of #73316
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73980
-base-commit: 382f0951a9ff1357c5a968cd056f2aec2e61baed
+ pkgs/development/libraries/rocksdb/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/rocksdb/default.nix b/pkgs/development/libraries/rocksdb/default.nix
+index 1b6b5b1b57bf..3c381a00449b 100644
+--- a/pkgs/development/libraries/rocksdb/default.nix
++++ b/pkgs/development/libraries/rocksdb/default.nix
+@@ -31,8 +31,7 @@ stdenv.mkDerivation rec {
+     "-DWITH_ZSTD=1"
+     "-DWITH_GFLAGS=0"
+     (lib.optional
+-        (stdenv.hostPlatform.system == "i686-linux"
+-         || stdenv.hostPlatform.system == "x86_64-linux")
++        (stdenv.hostPlatform.isx86 && stdenv.hostPlatform.isLinux)
+         "-DFORCE_SSE42=1")
+     (lib.optional enableLite "-DROCKSDB_LITE=1")
+   ];
