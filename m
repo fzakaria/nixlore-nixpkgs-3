@@ -1,35 +1,40 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix mariadb drivers
-Date: Sat, 23 Nov 2019 12:49:00 +0000
-Message-ID: <73928.rc349871549@nixpkgs.nixlore.dev>
-In-Reply-To: <73928.patch.fa9a981fafde@nixpkgs.nixlore.dev>
-References: <73928@nixpkgs.nixlore.dev> <73928.patch.fa9a981fafde@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gpxsee: 7.17 -> 7.18
+Date: Sat, 23 Nov 2019 13:19:02 +0000
+Message-ID: <73964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73928#discussion_r349871549
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73964
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/unixODBCDrivers/default.nix b/pkgs/development/libraries/unixODBCDrivers/default.nix
-> @@ -29,35 +29,42 @@
-> [...]
-> -      url = "https://downloads.mariadb.org/interstitial/connector-odbc-${version}/${pname}-${version}-ga-src.tar.gz";
-> -      sha256 = "0iibly2mbqijqyq4pzpb6dh40clqhvqrhgnj8knm4bw3nlksd0d5";
-> +    version = "3.1.4";
-> +
-> +    src = fetchFromGitHub {
-> +      owner = "MariaDB";
-> +      repo = "mariadb-connector-odbc";
-> +      rev = "c921b500650eca535010f12e0d83417d2ef915ec";
+###### Motivation for this change
+[Changelog](https://build.opensuse.org/package/view_file/home:tumic:GPXSee/gpxsee/gpxsee.changes)
 
-I'm terribly sorry I didn't notice this before... we generally set `rev` to something involving `version` for easy updates. So in this case:
-
-```suggestion
-      rev = version;
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+```sh
+$ nix path-info -Sh /nix/store/37dyanggplb63bpk2qb9d8x4jn3axw2a-gpxsee-7.17
+/nix/store/37dyanggplb63bpk2qb9d8x4jn3axw2a-gpxsee-7.17	 264.3M
+$ nix path-info -Sh /nix/store/saq93zh5l5y0qidvci67flmcwdb5gr9r-gpxsee-7.18
+/nix/store/saq93zh5l5y0qidvci67flmcwdb5gr9r-gpxsee-7.18	 264.3M
 ```
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I've tested this on NixOS and after this change I'm happy to merge to `master`. This change deserves a backport as well. Thank you so much for digging into this! Hopefully at some point someone can get to the bottom of our `libmysqlclient` issue, but until that happens the priority is to have a working package :smile:
+###### Notify maintainers
+cc @womfoo
 
-Thanks again @jamii :tada:
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73964
+base-commit: 1fc4e0322595751bd45497299d42f336994e9ec2
