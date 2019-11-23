@@ -1,27 +1,16 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kerberos: port tests to python
-Date: Sat, 23 Nov 2019 12:42:47 +0000
-Message-ID: <73961.rc349871337@nixpkgs.nixlore.dev>
-In-Reply-To: <73961.rc349871237@nixpkgs.nixlore.dev>
-References: <73961@nixpkgs.nixlore.dev> <73961.rc349871237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jack2: 1.9.13 -> 1.9.14
+Date: Sat, 23 Nov 2019 12:43:17 +0000
+Message-ID: <73952.c557794902@nixpkgs.nixlore.dev>
+In-Reply-To: <73952@nixpkgs.nixlore.dev>
+References: <73952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73961#discussion_r349871337
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73952#issuecomment-557794902
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/kerberos/heimdal.nix b/nixos/tests/kerberos/heimdal.nix
-> @@ -23,31 +23,21 @@ import ../make-test.nix ({pkgs, ...}: {
-> [...]
-> -    $machine->succeed("kinit -kt alice.keytab alice");
-> +    machine.succeed("kadmin -l add --password=admin_pw --use-defaults admin")
-> +    machine.succeed("kadmin -l ext_keytab --keytab=admin.keytab admin")
-> +    machine.succeed(
-> +        "kadmin -p admin -K admin.keytab add --password=alice_pw --use-defaults alice"
-> +    )
-> +    machine.succeed("kadmin -l ext_keytab --keytab=alice.keytab alice")
-> +    machine.succeed("kinit -kt alice.keytab alice")
-
-This is just a minor style suggestion. Not a blocker.
+@samueldr I believe I've already PR'd and merged this to staging https://github.com/NixOS/nixpkgs/commit/a20dd9528b38dd02c4bf8e25f5f9e12fc9573f9f.
+Feel free to promote the change.
