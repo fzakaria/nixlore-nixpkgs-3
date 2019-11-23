@@ -1,38 +1,44 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.neo4j: port test to python
-Date: Sat, 23 Nov 2019 22:19:09 +0000
-Message-ID: <73991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.neo4j: port test to python
+Date: Sat, 23 Nov 2019 22:19:10 +0000
+Message-ID: <73991.patch.c47da6bd488e@nixpkgs.nixlore.dev>
+In-Reply-To: <73991@nixpkgs.nixlore.dev>
+References: <73991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73991/commits/c47da6bd488e56d106dbb7882c007fcf889c3b29
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also, switch to `wait_for_open_port` instead of just waiting 20s.
-
-###### Motivation for this change
-#72828
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+also, switch to wait_for_open_port instead of just waiting 20s.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/73991
-base-commit: 937ec235b7aa22dbfc1c9271153b43448141570d
+ nixos/tests/neo4j.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/tests/neo4j.nix b/nixos/tests/neo4j.nix
+index 86ed8970517c..32ee7f501b8b 100644
+--- a/nixos/tests/neo4j.nix
++++ b/nixos/tests/neo4j.nix
+@@ -1,4 +1,4 @@
+-import ./make-test.nix {
++import ./make-test-python.nix {
+   name = "neo4j";
+ 
+   nodes = {
+@@ -11,10 +11,10 @@ import ./make-test.nix {
+   };
+ 
+   testScript = ''
+-    startAll;
++    start_all()
+ 
+-    $master->waitForUnit("neo4j");
+-    $master->sleep(20); # Hopefully this is long enough!!
+-    $master->succeed("curl http://localhost:7474/");
++    master.wait_for_unit("neo4j")
++    master.wait_for_open_port(7474)
++    master.succeed("curl http://localhost:7474/")
+   '';
+ }
