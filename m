@@ -1,68 +1,39 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "fare" <fare@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.nix-ssh-serve: port to python
-Date: Sat, 23 Nov 2019 23:14:44 +0000
-Message-ID: <73994.patch.ba7734440081@nixpkgs.nixlore.dev>
-In-Reply-To: <73994@nixpkgs.nixlore.dev>
-References: <73994@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gerbil-unstable: 2019-08-11 -> 2019-11-10
+Date: Sat, 23 Nov 2019 23:16:00 +0000
+Message-ID: <73995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73994/commits/ba7734440081e5e389df250bd3fe43557a1a3909
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73995
+X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/nix-ssh-serve.nix | 30 ++++++++++++++++++------------
- 1 file changed, 18 insertions(+), 12 deletions(-)
+Also, build with gambit rather than gambit-unstable, because of, well,
+instability in the current gambit-unstable.
 
-diff --git a/nixos/tests/nix-ssh-serve.nix b/nixos/tests/nix-ssh-serve.nix
-index 494d55121eb1..03f83542c7c1 100644
---- a/nixos/tests/nix-ssh-serve.nix
-+++ b/nixos/tests/nix-ssh-serve.nix
-@@ -1,4 +1,4 @@
--import ./make-test.nix ({ pkgs, lib, ... }:
-+import ./make-test-python.nix ({ pkgs, lib, ... }:
- let inherit (import ./ssh-keys.nix pkgs)
-       snakeOilPrivateKey snakeOilPublicKey;
-     ssh-config = builtins.toFile "ssh.conf" ''
-@@ -18,22 +18,28 @@ in
-          client.nix.package = pkgs.nix;
-        };
-      testScript = ''
--       startAll;
-+       start_all()
- 
--       $client->succeed("mkdir -m 700 /root/.ssh");
--       $client->copyFileFromHost("${ssh-config}", "/root/.ssh/config");
--       $client->succeed("cat ${snakeOilPrivateKey} > /root/.ssh/id_ecdsa");
--       $client->succeed("chmod 600 /root/.ssh/id_ecdsa");
-+       client.succeed("mkdir -m 700 /root/.ssh")
-+       client.succeed(
-+           "cat ${ssh-config} > /root/.ssh/config"
-+       )
-+       client.succeed(
-+           "cat ${snakeOilPrivateKey} > /root/.ssh/id_ecdsa"
-+       )
-+       client.succeed("chmod 600 /root/.ssh/id_ecdsa")
- 
--       $client->succeed("nix-store --add /etc/machine-id > mach-id-path");
-+       client.succeed("nix-store --add /etc/machine-id > mach-id-path")
- 
--       $server->waitForUnit("sshd");
-+       server.wait_for_unit("sshd")
- 
--       $client->fail("diff /root/other-store\$(cat mach-id-path) /etc/machine-id");
-+       client.fail("diff /root/other-store$(cat mach-id-path) /etc/machine-id")
-        # Currently due to shared store this is a noop :(
--       $client->succeed("nix copy --to ssh-ng://nix-ssh\@server \$(cat mach-id-path)");
--       $client->succeed("nix-store --realise \$(cat mach-id-path) --store /root/other-store --substituters ssh-ng://nix-ssh\@server");
--       $client->succeed("diff /root/other-store\$(cat mach-id-path) /etc/machine-id");
-+       client.succeed("nix copy --to ssh-ng://nix-ssh@server $(cat mach-id-path)")
-+       client.succeed(
-+           "nix-store --realise $(cat mach-id-path) --store /root/other-store --substituters ssh-ng://nix-ssh@server"
-+       )
-+       client.succeed("diff /root/other-store$(cat mach-id-path) /etc/machine-id")
-      '';
-    }
- )
+###### Motivation for this change
+Upstream update.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @7c6f434c
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/73995
+base-commit: d95112aa733e81533128e3f7b65b3a9dbe7a0642
