@@ -1,37 +1,31 @@
-From: "Eelco Dolstra" <edolstra@gmail.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] keyctl: 1.6 -> 1.6.1
-Date: Sun, 24 Nov 2019 09:36:22 +0000
-Message-ID: <74023.patch.68f06e44382b@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] update-python-libraries: ignore pyproject
+Date: Sun, 24 Nov 2019 09:36:23 +0000
+Message-ID: <74023.patch.182571cdc34c@nixpkgs.nixlore.dev>
 In-Reply-To: <74023@nixpkgs.nixlore.dev>
 References: <74023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74023/commits/68f06e44382bd925dd23bed99b82738db255b30f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74023/commits/182571cdc34cdcafa9462bf6fecc60204707f7c0
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/keyutils/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python/update-python-libraries/update-python-libraries.py   | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/keyutils/default.nix b/pkgs/os-specific/linux/keyutils/default.nix
-index 7d6ee61030c1..792cd32d654e 100644
---- a/pkgs/os-specific/linux/keyutils/default.nix
-+++ b/pkgs/os-specific/linux/keyutils/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py b/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py
+index 82b2aac39a9f..7e0580ce063d 100755
+--- a/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py
++++ b/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py
+@@ -229,6 +229,8 @@ def _determine_extension(text, fetcher):
+                 raise ValueError("Don't know how to update a Flit package.")
+             elif src_format == 'other':
+                 raise ValueError("Don't know how to update a format='other' package.")
++            elif src_format == 'pyproject':
++                raise ValueError("Don't know how to update a pyproject package.")
+             extension = FORMATS[src_format]
  
- stdenv.mkDerivation rec {
-   pname = "keyutils";
--  version = "1.6";
-+  version = "1.6.1";
- 
-   src = fetchurl {
--    url = "https://people.redhat.com/dhowells/keyutils/${pname}-${version}.tar.bz2";
--    sha256 = "05bi5ja6f3h3kdi7p9dihlqlfrsmi1wh1r2bdgxc0180xh6g5bnk";
-+    url = "https://git.kernel.org/pub/scm/linux/kernel/git/dhowells/keyutils.git/snapshot/${pname}-${version}.tar.gz";
-+    sha256 = "0mzmw8c7gqmqaxm3sa0xki8ycjla47xxhqg0yh17pl00d7ydqw9w";
-   };
- 
-   patches = [
+     elif fetcher == 'fetchurl':
