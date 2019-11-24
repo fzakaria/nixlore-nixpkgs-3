@@ -1,18 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: v243 -> v243.3
-Date: Sun, 24 Nov 2019 11:09:02 +0000
-Message-ID: <74026.c557878352@nixpkgs.nixlore.dev>
-In-Reply-To: <74026@nixpkgs.nixlore.dev>
-References: <74026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacspeak: init at 51.0
+Date: Sun, 24 Nov 2019 11:09:12 +0000
+Message-ID: <73957.c557878366@nixpkgs.nixlore.dev>
+In-Reply-To: <73957@nixpkgs.nixlore.dev>
+References: <73957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74026#issuecomment-557878352
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73957#issuecomment-557878366
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will this include these logind fixes I backported to 243?
-* https://github.com/NixOS/systemd/pull/33
-
-If not, they're already in 19.09 so we need to be sure those commits are there if we backport.
+Please also move the expression itself.
