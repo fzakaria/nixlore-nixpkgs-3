@@ -1,27 +1,27 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.google-oslogin: port to python
-Date: Sun, 24 Nov 2019 10:40:49 +0000
-Message-ID: <74002.rc349915426@nixpkgs.nixlore.dev>
-In-Reply-To: <74002.patch.cfaaa524e3bc@nixpkgs.nixlore.dev>
-References: <74002@nixpkgs.nixlore.dev> <74002.patch.cfaaa524e3bc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixosTests.etcd*: port to python
+Date: Sun, 24 Nov 2019 10:44:01 +0000
+Message-ID: <74005.rc349915565@nixpkgs.nixlore.dev>
+In-Reply-To: <74005.patch.6bd28271dcd1@nixpkgs.nixlore.dev>
+References: <74005@nixpkgs.nixlore.dev> <74005.patch.6bd28271dcd1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74002#discussion_r349915426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74005#discussion_r349915565
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/google-oslogin/default.nix b/nixos/tests/google-oslogin/default.nix
-> @@ -15,38 +22,49 @@ in {
+> diff --git a/nixos/tests/etcd-cluster.nix b/nixos/tests/etcd-cluster.nix
+> @@ -129,29 +129,26 @@ in {
 > [...]
-> +    server.wait_for_unit("mock-google-metadata.service")
-> +    server.wait_for_open_port(80)
->  
->      # mockserver should return a non-expired ssh key for both mockuser and mockadmin
-> -    $server->succeed('${pkgs.google-compute-engine-oslogin}/bin/google_authorized_keys mockuser | grep -q "${snakeOilPublicKey}"');
-> -    $server->succeed('${pkgs.google-compute-engine-oslogin}/bin/google_authorized_keys mockadmin | grep -q "${snakeOilPublicKey}"');
-> +    server.succeed(
-> +        '${pkgs.google-compute-engine-oslogin}/bin/google_authorized_keys mockuser | grep -q "${snakeOilPublicKey}"'
+> -      $node1->succeed("etcdctl set /foo/bar 'Hello degraded world'");
+> -      $node1->succeed("etcdctl get /foo/bar | grep 'Hello degraded world'");
+> -    };
+> +    with subtest("should start etcd cluster"):
+> +        node1.start()
+> +        node2.start()
+> +        node1.wait_for_unit("etcd.service")
+> +        node2.wait_for_unit("etcd.service")
 
-You could let this into the test script as some variable, as we only want to access this particular executable.
+for loop?
