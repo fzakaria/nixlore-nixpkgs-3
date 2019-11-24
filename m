@@ -1,12 +1,12 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixosTests.nginx*: port to python
-Date: Sun, 24 Nov 2019 21:59:30 +0000
-Message-ID: <74072.rc349950146@nixpkgs.nixlore.dev>
+Date: Sun, 24 Nov 2019 22:00:58 +0000
+Message-ID: <74072.rc349950238@nixpkgs.nixlore.dev>
 In-Reply-To: <74072.patch.c5c7ccf02255@nixpkgs.nixlore.dev>
 References: <74072@nixpkgs.nixlore.dev> <74072.patch.c5c7ccf02255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74072#discussion_r349950146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74072#discussion_r349950238
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,16 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/tests/nginx.nix b/nixos/tests/nginx.nix
 > @@ -69,43 +69,46 @@ import ./make-test.nix ({ pkgs, ... }: {
 > [...]
-> +        )
-> +        assert httpCode == "304"
-> +
 > +        return etag
 > +
 > +
 > +    webserver.wait_for_unit("nginx")
 > +    webserver.wait_for_open_port("80")
+> +
+> +    with subtest("check ETag if serving Nix store paths"):
+> +        oldEtag = checkEtag
 
-```suggestion
-    webserver.wait_for_open_port(80)
+`checkEtag` is a function. I think this should be called
+```py
+old_etag = check_etag()
 ```
