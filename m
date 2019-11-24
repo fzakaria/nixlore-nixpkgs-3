@@ -1,30 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacspeak: init at 51.0
-Date: Sun, 24 Nov 2019 03:38:15 +0000
-Message-ID: <73957.rc349901356@nixpkgs.nixlore.dev>
-In-Reply-To: <73957@nixpkgs.nixlore.dev>
-References: <73957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klayout: init at 0.26.2
+Date: Sun, 24 Nov 2019 03:41:53 +0000
+Message-ID: <73941.rc349901440@nixpkgs.nixlore.dev>
+In-Reply-To: <73941.patch.2f0824d7823c@nixpkgs.nixlore.dev>
+References: <73941@nixpkgs.nixlore.dev> <73941.patch.2f0824d7823c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73957#discussion_r349901356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73941#discussion_r349901440
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/emacspeak/default.nix b/pkgs/applications/audio/emacspeak/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
+> diff --git a/pkgs/applications/misc/klayout/default.nix b/pkgs/applications/misc/klayout/default.nix
+> @@ -0,0 +1,63 @@
+> +{ lib, mkDerivation, fetchFromGitHub, fetchpatch
+> +, python, ruby, qtbase, qtmultimedia, qttools, qtxmlpatterns
+> +, which, perl, makeWrapper, fixDarwinDylibNames
+> +}:
 > +
-> +# installPhase = ''
-> +#   mkdir -p $out/share/emacs/site-lisp/emacspeak/servers/native-espeak
-> +# '';
-> +postInstall = ''
-> +  cd servers/native-espeak
-> +  make DESTDIR=$out install
-> +  cd ../../
+> +mkDerivation rec {
+> +  name = "klayout-${version}";
 
-This seems odd. Do you have to call a specific Makefile?
-```
-makeFlags = [ "DESTDIR=${placeholder "out"}" ];
+```suggestion
+  pname = "klayout";
 ```
