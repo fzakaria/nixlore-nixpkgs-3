@@ -1,17 +1,26 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Dema" <Dema@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] pynac: switch to python3
-Date: Sun, 24 Nov 2019 20:42:10 +0000
-Message-ID: <73722.c557925936@nixpkgs.nixlore.dev>
-In-Reply-To: <73722@nixpkgs.nixlore.dev>
-References: <73722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netgen-mesher: init at version 6.2.2004
+Date: Sun, 24 Nov 2019 20:44:22 +0000
+Message-ID: <73932.rc349945931@nixpkgs.nixlore.dev>
+In-Reply-To: <73932.rc349940142@nixpkgs.nixlore.dev>
+References: <73932@nixpkgs.nixlore.dev> <73932.rc349940142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73722#issuecomment-557925936
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73932#discussion_r349945931
+X-GitHub-Login: Dema
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should ncurses maybe be propagated from python3?
+> diff --git a/pkgs/applications/science/geometry/netgen-mesher/default.nix b/pkgs/applications/science/geometry/netgen-mesher/default.nix
+> @@ -0,0 +1,33 @@
+> +{stdenv, fetchgit, cmake, python3, opencascade, tcl, tk, libjpeg, zlib, mesa, libGLU, xorg, ffmpeg, pybind11 }: 
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "netgen-mesher";
+> +  
+> +  version="6.2.1909";
+> +
+> +  src = fetchgit {
 
-That would result in every package needing python to receive ncurses as build-time dependency. That's a bit too much.
+Ok! I'll add a comment. It has it's own version of pybind11 library in `external_dependencies/pybind11`. I tried to convince it to work with pybind11 from  nixpkgs, but failed. I couldn't force cmake to find it. Maybe I should try harder :smile:
