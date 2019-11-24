@@ -1,21 +1,35 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osquery: remove
-Date: Sun, 24 Nov 2019 22:54:17 +0000
-Message-ID: <74081.r321992994@nixpkgs.nixlore.dev>
-In-Reply-To: <74081@nixpkgs.nixlore.dev>
-References: <74081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] plasma-hud: init at 19.10.1
+Date: Sun, 24 Nov 2019 23:01:50 +0000
+Message-ID: <74085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74081#pullrequestreview-321992994
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74085
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-I don't use `osquery` anymore. I tried to look into this several times, but the build system is pretty complex (also due to our cmake-related patches for osquery).
+###### Things done
 
-I don't have the time and motivation atm to fix this, so if noone else steps up, I'd be fine with removing it.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74085
+base-commit: dc447918a0da3926cc4832ea8735645a04d07daa
