@@ -1,12 +1,12 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] (compilers): add version and pname
-Date: Sun, 24 Nov 2019 06:01:28 +0000
-Message-ID: <74017.rc349904473@nixpkgs.nixlore.dev>
-In-Reply-To: <74017.patch.b3a1808ea287@nixpkgs.nixlore.dev>
-References: <74017@nixpkgs.nixlore.dev> <74017.patch.b3a1808ea287@nixpkgs.nixlore.dev>
+Date: Sun, 24 Nov 2019 06:04:08 +0000
+Message-ID: <74017.rc349904536@nixpkgs.nixlore.dev>
+In-Reply-To: <74017.rc349904473@nixpkgs.nixlore.dev>
+References: <74017@nixpkgs.nixlore.dev> <74017.rc349904473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74017#discussion_r349904473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74017#discussion_r349904536
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      + (stdenv.lib.optionalString (cc != null && ccVersion != "") "-${ccVersion}");
 > +  version = ccVersion;
 
-My https://github.com/NixOS/nixpkgs/pull/67284#discussion_r349885907 was never addressed. If we are really going to break the case when `cc == null`, we might as well change this to provide `pname`.
+Ah never mind, didn't notice 591034b45a83f28734afdc5ed787141f8494a6cc . This is not very pretty.
