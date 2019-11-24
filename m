@@ -1,12 +1,12 @@
 From: "Craig Hall" <ch9871@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] clang: use pname
-Date: Sun, 24 Nov 2019 05:29:30 +0000
-Message-ID: <74017.patch.b9f489657356@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] clang-manpages: use pname
+Date: Sun, 24 Nov 2019 05:29:31 +0000
+Message-ID: <74017.patch.a6c8c283978f@nixpkgs.nixlore.dev>
 In-Reply-To: <74017@nixpkgs.nixlore.dev>
 References: <74017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74017/commits/b9f4896573561bbd3fa41de4e26ee1e6970a473d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74017/commits/a6c8c283978f37bb50ba96e47d7712da113ccbb3
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,67 +21,67 @@ Content-Transfer-Encoding: 8bit
  5 files changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/compilers/llvm/4/clang/default.nix b/pkgs/development/compilers/llvm/4/clang/default.nix
-index 985e42612268..5d6516fc651d 100644
+index 5d6516fc651d..6b67e2cc8561 100644
 --- a/pkgs/development/compilers/llvm/4/clang/default.nix
 +++ b/pkgs/development/compilers/llvm/4/clang/default.nix
-@@ -6,7 +6,7 @@
- let
-   gcc = if stdenv.cc.isGNU then stdenv.cc.cc else stdenv.cc.cc.gcc;
-   self = stdenv.mkDerivation ({
--    name = "clang-${version}";
-+    pname = "clang";
-     inherit version;
+@@ -92,7 +92,7 @@ let
+       platforms   = stdenv.lib.platforms.all;
+     };
+   } // stdenv.lib.optionalAttrs enableManpages {
+-    name = "clang-manpages-${version}";
++    pname = "clang-manpages";
  
-     src = fetch "cfe" "16vnv3msnvx33dydd17k2cq0icndi1a06bg5vcxkrhjjb1rqlwv1";
+     buildPhase = ''
+       make docs-clang-man
 diff --git a/pkgs/development/compilers/llvm/5/clang/default.nix b/pkgs/development/compilers/llvm/5/clang/default.nix
-index c568b694a890..4fb08b71a86c 100644
+index 4fb08b71a86c..6695609b8ecd 100644
 --- a/pkgs/development/compilers/llvm/5/clang/default.nix
 +++ b/pkgs/development/compilers/llvm/5/clang/default.nix
-@@ -6,7 +6,7 @@
- let
-   gcc = if stdenv.cc.isGNU then stdenv.cc.cc else stdenv.cc.cc.gcc;
-   self = stdenv.mkDerivation ({
--    name = "clang-${version}";
-+    pname = "clang";
-     inherit version;
+@@ -88,7 +88,7 @@ let
+       platforms   = stdenv.lib.platforms.all;
+     };
+   } // stdenv.lib.optionalAttrs enableManpages {
+-    name = "clang-manpages-${version}";
++    pname = "clang-manpages";
  
-     src = fetch "cfe" "0018520c4qxf5hgjdqgpz2dgl3faf4gsz87fdlb8zdmx99rfk77s";
+     buildPhase = ''
+       make docs-clang-man
 diff --git a/pkgs/development/compilers/llvm/6/clang/default.nix b/pkgs/development/compilers/llvm/6/clang/default.nix
-index 4153c5a2b728..f6edf95d74ae 100644
+index f6edf95d74ae..d093379b3c99 100644
 --- a/pkgs/development/compilers/llvm/6/clang/default.nix
 +++ b/pkgs/development/compilers/llvm/6/clang/default.nix
-@@ -6,7 +6,7 @@
- let
-   gcc = if stdenv.cc.isGNU then stdenv.cc.cc else stdenv.cc.cc.gcc;
-   self = stdenv.mkDerivation ({
--    name = "clang-${version}";
-+    pname = "clang";
-     inherit version;
+@@ -88,7 +88,7 @@ let
+       platforms   = stdenv.lib.platforms.all;
+     };
+   } // stdenv.lib.optionalAttrs enableManpages {
+-    name = "clang-manpages-${version}";
++    pname = "clang-manpages";
  
-     src = fetch "cfe" "0rxn4rh7rrnsqbdgp4gzc8ishbkryhpl1kd3mpnxzpxxhla3y93w";
+     buildPhase = ''
+       make docs-clang-man
 diff --git a/pkgs/development/compilers/llvm/7/clang/default.nix b/pkgs/development/compilers/llvm/7/clang/default.nix
-index 1dd9e34abbb1..d53b8b28ae9d 100644
+index d53b8b28ae9d..5ac9a7a2672a 100644
 --- a/pkgs/development/compilers/llvm/7/clang/default.nix
 +++ b/pkgs/development/compilers/llvm/7/clang/default.nix
-@@ -6,7 +6,7 @@
+@@ -94,7 +94,7 @@ let
+       platforms   = stdenv.lib.platforms.all;
+     };
+   } // stdenv.lib.optionalAttrs enableManpages {
+-    name = "clang-manpages-${version}";
++    pname = "clang-manpages";
  
- let
-   self = stdenv.mkDerivation ({
--    name = "clang-${version}";
-+    pname = "clang";
-     inherit version;
- 
-     src = fetch "cfe" "0vc4i87qwxnw9lci4ayws9spakg0z6w5w670snj9f8g5m9rc8zg9";
+     buildPhase = ''
+       make docs-clang-man
 diff --git a/pkgs/development/compilers/llvm/8/clang/default.nix b/pkgs/development/compilers/llvm/8/clang/default.nix
-index b7559a5ae574..9d269ea3a26e 100644
+index 9d269ea3a26e..8c540e45b286 100644
 --- a/pkgs/development/compilers/llvm/8/clang/default.nix
 +++ b/pkgs/development/compilers/llvm/8/clang/default.nix
-@@ -6,7 +6,7 @@
+@@ -106,7 +106,7 @@ let
+       platforms   = stdenv.lib.platforms.all;
+     };
+   } // stdenv.lib.optionalAttrs enableManpages {
+-    name = "clang-manpages-${version}";
++    pname = "clang-manpages";
  
- let
-   self = stdenv.mkDerivation ({
--    name = "clang-${version}";
-+    pname = "clang";
-     inherit version;
- 
-     src = fetch "cfe" "0ihnbdl058gvl2wdy45p5am55bq8ifx8m9mhcsgj9ax8yxlzvvvh";
+     buildPhase = ''
+       make docs-clang-man
