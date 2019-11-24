@@ -1,22 +1,37 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Ninlives" <Ninlives@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] (compilers): add version and pname
-Date: Sun, 24 Nov 2019 16:01:20 +0000
-Message-ID: <74017.rc349931952@nixpkgs.nixlore.dev>
-In-Reply-To: <74017.rc349904473@nixpkgs.nixlore.dev>
-References: <74017@nixpkgs.nixlore.dev> <74017.rc349904473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glava: fix glava wants to load shaders from /etc/xdg/glava
+Date: Sun, 24 Nov 2019 16:02:56 +0000
+Message-ID: <74052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74017#discussion_r349931952
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74052
+X-GitHub-Login: Ninlives
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-> @@ -96,6 +96,7 @@ stdenv.mkDerivation {
->    name = targetPrefix
->      + (if name != "" then name else stdenv.lib.removePrefix targetPrefix "${ccName}-wrapper")
->      + (stdenv.lib.optionalString (cc != null && ccVersion != "") "-${ccVersion}");
-> +  version = ccVersion;
+###### Motivation for this change
 
-Oh, sorry I missed that part. I agree.
+fix absolute paths so `glava` can find default shader files correctly.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @eadwu
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74052
+base-commit: 82d38927aa311e4a7c8dad860fa8c5bba108765d
