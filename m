@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xidlehook: 0.7.1 -> 0.8.0
-Date: Sun, 24 Nov 2019 11:43:43 +0000
-Message-ID: <73962.merged.1574595823@nixpkgs.nixlore.dev>
-In-Reply-To: <73962@nixpkgs.nixlore.dev>
-References: <73962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.google-oslogin: port to python
+Date: Sun, 24 Nov 2019 11:44:32 +0000
+Message-ID: <74002.merged.1574595872@nixpkgs.nixlore.dev>
+In-Reply-To: <74002@nixpkgs.nixlore.dev>
+References: <74002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73962
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74002
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96185c31750a9498dca70d887ff31d4f07c03244.
+Merged into master as 7c23496e46303f1315ca94316b7447891d81de44.
