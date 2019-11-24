@@ -1,28 +1,41 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bs-platform: init at 6.2.1
-Date: Sun, 24 Nov 2019 03:59:36 +0000
-Message-ID: <73570.rc349901842@nixpkgs.nixlore.dev>
-In-Reply-To: <73570.rc349881771@nixpkgs.nixlore.dev>
-References: <73570@nixpkgs.nixlore.dev> <73570.rc349881771@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] processing: update reference archive hash
+Date: Sun, 24 Nov 2019 04:04:49 +0000
+Message-ID: <74008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73570#discussion_r349901842
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74008
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/bs-platform/bs-platform-62.nix b/pkgs/development/compilers/bs-platform/bs-platform-62.nix
-> @@ -0,0 +1,52 @@
-> +{ stdenv, fetchgit, ninja, nodejs, python35 }:
-> +let
-> +  version = "6.2.1";
-> +  ocaml-version = "4.06.1";
-> +  src = fetchgit {
-> +    url = "https://github.com/BuckleScript/bucklescript";
-> +    rev = "59357b7a2a5063718a385438e5cb0de7bd3b5398";
-> +    sha256 = "03qcdgqqybxlby6drmgnjx48mp4c1i2nxihqj3qfclkr2lmk0i1m";
+###### Motivation for this change
 
-if you look through the fetchFromGitHub helper, `fetchSubmodules = true;` will make it call fetchgit. 
+Fixes build failure:
+```
+hash mismatch in fixed-output derivation '/nix/store/5fg4pzprvm456g5y9v0ivnxigprjr492-reference.zip':
+  wanted: sha256:198bpk8mzns6w5h0zdf50wr6iv7sgdi6v7jznj5rbsnpgyilxz35
+  got:    sha256:0k454pdr4dzjpfx8nv1h08r9wp28r19390yndqqvrw4bji697hps
+```
+###### Things done
 
-Just FYI :)
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74008
+base-commit: 542116a47fea491644f95cd2c12274ecd56e3afa
