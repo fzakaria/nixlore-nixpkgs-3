@@ -1,155 +1,429 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/tests/beegfs: remove
-Date: Sun, 24 Nov 2019 16:40:34 +0000
-Message-ID: <74053.patch.2b9773f91ec2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/beegfs: remove module
+Date: Sun, 24 Nov 2019 16:40:35 +0000
+Message-ID: <74053.patch.c3e17efaab0b@nixpkgs.nixlore.dev>
 In-Reply-To: <74053@nixpkgs.nixlore.dev>
 References: <74053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74053/commits/2b9773f91ec214546c28f57c68783b30e257fcef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74053/commits/c3e17efaab0b53b4f45454aaaea7690506a8fcde
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was broken for quite some time.
-cc https://github.com/NixOS/nixpkgs/issues/73998
+packages are marked as broken for quite some time.
 ---
- nixos/tests/all-tests.nix |   1 -
- nixos/tests/beegfs.nix    | 115 --------------------------------------
- 2 files changed, 116 deletions(-)
- delete mode 100644 nixos/tests/beegfs.nix
+ nixos/doc/manual/release-notes/rl-2003.xml    |   5 +
+ nixos/modules/module-list.nix                 |   1 -
+ nixos/modules/rename.nix                      |   4 +
+ .../services/network-filesystems/beegfs.nix   | 357 ------------------
+ 4 files changed, 9 insertions(+), 358 deletions(-)
+ delete mode 100644 nixos/modules/services/network-filesystems/beegfs.nix
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index a2129ef7076e..f1c3c7dcef34 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -28,7 +28,6 @@ in
-   babeld = handleTest ./babeld.nix {};
-   bcachefs = handleTestOn ["x86_64-linux"] ./bcachefs.nix {}; # linux-4.18.2018.10.12 is unsupported on aarch64
-   beanstalkd = handleTest ./beanstalkd.nix {};
--  beegfs = handleTestOn ["x86_64-linux"] ./beegfs.nix {}; # beegfs is unsupported on aarch64
-   bind = handleTest ./bind.nix {};
-   bittorrent = handleTest ./bittorrent.nix {};
-   #blivet = handleTest ./blivet.nix {};   # broken since 2017-07024
-diff --git a/nixos/tests/beegfs.nix b/nixos/tests/beegfs.nix
+diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
+index 6916fd225dac..e8e89c5bbc28 100644
+--- a/nixos/doc/manual/release-notes/rl-2003.xml
++++ b/nixos/doc/manual/release-notes/rl-2003.xml
+@@ -176,6 +176,11 @@
+      KDE’s old multimedia framework Phonon no longer supports Qt 4. For that reason, Plasma desktop also does not have <option>enableQt4Support</option> option any more.
+     </para>
+    </listitem>
++   <listitem>
++    <para>
++     The BeeGFS module has been removed.
++    </para>
++   </listitem>
+   </itemizedlist>
+  </section>
+ 
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 5f4a608d74d5..6d1ef0d234ab 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -538,7 +538,6 @@
+   ./services/monitoring/zabbix-agent.nix
+   ./services/monitoring/zabbix-proxy.nix
+   ./services/monitoring/zabbix-server.nix
+-  ./services/network-filesystems/beegfs.nix
+   ./services/network-filesystems/cachefilesd.nix
+   ./services/network-filesystems/davfs2.nix
+   ./services/network-filesystems/drbd.nix
+diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
+index a109b26a5f3d..c810bcf3bca1 100644
+--- a/nixos/modules/rename.nix
++++ b/nixos/modules/rename.nix
+@@ -280,6 +280,10 @@ with lib;
+     # BLCR
+     (mkRemovedOptionModule [ "environment.blcr.enable" ] "The BLCR module has been removed")
+ 
++    # beegfs
++    (mkRemovedOptionModule [ "services.beegfsEnable" ] "The BeeGFS module has been removed")
++    (mkRemovedOptionModule [ "services.beegfs" ] "The BeeGFS module has been removed")
++
+     # Redis
+     (mkRemovedOptionModule [ "services" "redis" "user" ] "The redis module now is hardcoded to the redis user.")
+     (mkRemovedOptionModule [ "services" "redis" "dbpath" ] "The redis module now uses /var/lib/redis as data directory.")
+diff --git a/nixos/modules/services/network-filesystems/beegfs.nix b/nixos/modules/services/network-filesystems/beegfs.nix
 deleted file mode 100644
-index 3465272f5599..000000000000
---- a/nixos/tests/beegfs.nix
+index 2e03a422665a..000000000000
+--- a/nixos/modules/services/network-filesystems/beegfs.nix
 +++ /dev/null
-@@ -1,115 +0,0 @@
--import ./make-test.nix ({ ... } :
+@@ -1,357 +0,0 @@
+-{ config, lib, pkgs, ...} :
+-
+-with lib;
 -
 -let
--  connAuthFile="beegfs/auth-def.key";
+-  cfg = config.services.beegfs;
 -
--  client = { pkgs, ... } : {
--    networking.firewall.enable = false;
--    services.beegfsEnable = true;
--    services.beegfs.default = {
--      mgmtdHost = "mgmt";
--      connAuthFile = "/etc/${connAuthFile}";
--      client = {
--        mount = false;
--        enable = true;
--      };
+-  # functions for the generations of config files
+-
+-  configMgmtd = name: cfg: pkgs.writeText "mgmt-${name}.conf" ''
+-    storeMgmtdDirectory = ${cfg.mgmtd.storeDir}
+-    storeAllowFirstRunInit = false
+-    connAuthFile = ${cfg.connAuthFile}
+-    connPortShift = ${toString cfg.connPortShift}
+-
+-    ${cfg.mgmtd.extraConfig}
+-  '';
+-
+-  configAdmon = name: cfg: pkgs.writeText "admon-${name}.conf" ''
+-    sysMgmtdHost = ${cfg.mgmtdHost}
+-    connAuthFile = ${cfg.connAuthFile}
+-    connPortShift = ${toString cfg.connPortShift}
+-
+-    ${cfg.admon.extraConfig}
+-  '';
+-
+-  configMeta = name: cfg: pkgs.writeText "meta-${name}.conf" ''
+-    storeMetaDirectory = ${cfg.meta.storeDir}
+-    sysMgmtdHost = ${cfg.mgmtdHost}
+-    connAuthFile = ${cfg.connAuthFile}
+-    connPortShift = ${toString cfg.connPortShift}
+-    storeAllowFirstRunInit = false
+-
+-    ${cfg.meta.extraConfig}
+-  '';
+-
+-  configStorage = name: cfg: pkgs.writeText "storage-${name}.conf" ''
+-    storeStorageDirectory = ${cfg.storage.storeDir}
+-    sysMgmtdHost = ${cfg.mgmtdHost}
+-    connAuthFile = ${cfg.connAuthFile}
+-    connPortShift = ${toString cfg.connPortShift}
+-    storeAllowFirstRunInit = false
+-
+-    ${cfg.storage.extraConfig}
+-  '';
+-
+-  configHelperd = name: cfg: pkgs.writeText "helperd-${name}.conf" ''
+-    connAuthFile = ${cfg.connAuthFile}
+-    ${cfg.helperd.extraConfig}
+-  '';
+-
+-  configClientFilename = name : "/etc/beegfs/client-${name}.conf";
+-
+-  configClient = name: cfg: ''
+-    sysMgmtdHost = ${cfg.mgmtdHost}
+-    connAuthFile = ${cfg.connAuthFile}
+-    connPortShift = ${toString cfg.connPortShift}
+-
+-    ${cfg.client.extraConfig}
+-  '';
+-
+-  serviceList = [
+-    { service = "admon"; cfgFile = configAdmon; }
+-    { service = "meta"; cfgFile = configMeta; }
+-    { service = "mgmtd"; cfgFile = configMgmtd; }
+-    { service = "storage"; cfgFile = configStorage; }
+-  ];
+-
+-  # functions to generate systemd.service entries
+-
+-  systemdEntry = service: cfgFile: (mapAttrs' ( name: cfg:
+-    (nameValuePair "beegfs-${service}-${name}" (mkIf cfg.${service}.enable {
+-    wantedBy = [ "multi-user.target" ];
+-    requires = [ "network-online.target" ];
+-    after = [ "network-online.target" ];
+-    serviceConfig = rec {
+-      ExecStart = ''
+-        ${pkgs.beegfs}/bin/beegfs-${service} \
+-          cfgFile=${cfgFile name cfg} \
+-          pidFile=${PIDFile}
+-      '';
+-      PIDFile = "/run/beegfs-${service}-${name}.pid";
+-      TimeoutStopSec = "300";
 -    };
+-  }))) cfg);
 -
--    fileSystems = pkgs.lib.mkVMOverride # FIXME: this should be creatd by the module
--      [ { mountPoint = "/beegfs";
--          device = "default";
--          fsType = "beegfs";
--          options = [ "cfgFile=/etc/beegfs/client-default.conf" "_netdev" ];
--        }
--      ];
--
--    environment.etc.${connAuthFile} = {
--      enable = true;
--      text = "ThisIsALousySecret";
--      mode = "0600";
+-  systemdHelperd =  mapAttrs' ( name: cfg:
+-    (nameValuePair "beegfs-helperd-${name}" (mkIf cfg.client.enable {
+-    wantedBy = [ "multi-user.target" ];
+-    requires = [ "network-online.target" ];
+-    after = [ "network-online.target" ];
+-    serviceConfig = rec {
+-      ExecStart = ''
+-        ${pkgs.beegfs}/bin/beegfs-helperd \
+-          cfgFile=${configHelperd name cfg} \
+-          pidFile=${PIDFile}
+-      '';
+-      PIDFile = "/run/beegfs-helperd-${name}.pid";
+-      TimeoutStopSec = "300";
 -    };
--  };
+-   }))) cfg;
 -
+-  # wrappers to beegfs tools. Avoid typing path of config files
+-  utilWrappers = mapAttrsToList ( name: cfg:
+-    ( pkgs.runCommand "beegfs-utils-${name}" {
+-        nativeBuildInputs = [ pkgs.makeWrapper ];
+-        preferLocalBuild = true;
+-        } ''
+-        mkdir -p $out/bin
 -
--  server = service : { pkgs, ... } : {
--    networking.firewall.enable = false;
--    boot.initrd.postDeviceCommands = ''
--      ${pkgs.e2fsprogs}/bin/mkfs.ext4 -L data /dev/vdb
--    '';
+-        makeWrapper ${pkgs.beegfs}/bin/beegfs-check-servers \
+-                    $out/bin/beegfs-check-servers-${name} \
+-                    --add-flags "-c ${configClientFilename name}" \
+-                    --prefix PATH : ${lib.makeBinPath [ pkgs.beegfs ]}
 -
--    virtualisation.emptyDiskImages = [ 4096 ];
+-        makeWrapper ${pkgs.beegfs}/bin/beegfs-ctl \
+-                    $out/bin/beegfs-ctl-${name} \
+-                    --add-flags "--cfgFile=${configClientFilename name}"
 -
--    fileSystems = pkgs.lib.mkVMOverride
--      [ { mountPoint = "/data";
--          device = "/dev/disk/by-label/data";
--          fsType = "ext4";
--        }
--      ];
+-        makeWrapper ${pkgs.beegfs}/bin/beegfs-ctl \
+-                    $out/bin/beegfs-df-${name} \
+-                    --add-flags "--cfgFile=${configClientFilename name}" \
+-                    --add-flags --listtargets  \
+-                    --add-flags --hidenodeid \
+-                    --add-flags --pools \
+-                    --add-flags --spaceinfo
 -
--    environment.systemPackages = with pkgs; [ beegfs ];
--    environment.etc.${connAuthFile} = {
--      enable = true;
--      text = "ThisIsALousySecret";
--      mode = "0600";
--    };
--
--    services.beegfsEnable = true;
--    services.beegfs.default = {
--      mgmtdHost = "mgmt";
--      connAuthFile = "/etc/${connAuthFile}";
--      ${service} = {
--        enable = true;
--        storeDir = "/data";
--      };
--    };
--  };
--
+-        makeWrapper ${pkgs.beegfs}/bin/beegfs-fsck \
+-                    $out/bin/beegfs-fsck-${name} \
+-                    --add-flags "--cfgFile=${configClientFilename name}"
+-      ''
+-     )) cfg;
 -in
 -{
--  name = "beegfs";
+-  ###### interface
 -
--  nodes = {
--    meta = server "meta";
--    mgmt = server "mgmtd";
--    storage1 = server "storage";
--    storage2 = server "storage";
--    client1 = client;
--    client2 = client;
+-  options = {
+-    services.beegfsEnable = mkEnableOption "BeeGFS";
+-
+-    services.beegfs = mkOption {
+-      default = {};
+-      description = ''
+-        BeeGFS configurations. Every mount point requires a separate configuration.
+-      '';
+-      type = with types; attrsOf (submodule ({ ... } : {
+-        options = {
+-          mgmtdHost = mkOption {
+-            type = types.str;
+-            default = null;
+-            example = "master";
+-            description = ''Hostname of managament host.'';
+-          };
+-
+-          connAuthFile = mkOption {
+-            type = types.str;
+-            default = "";
+-            example = "/etc/my.key";
+-            description = "File containing shared secret authentication.";
+-          };
+-
+-          connPortShift = mkOption {
+-            type = types.int;
+-            default = 0;
+-            example = 5;
+-            description = ''
+-              For each additional beegfs configuration shift all
+-              service TCP/UDP ports by at least 5.
+-            '';
+-          };
+-
+-          client = {
+-            enable = mkEnableOption "BeeGFS client";
+-
+-            mount = mkOption {
+-              type = types.bool;
+-              default = true;
+-              description = "Create fstab entry automatically";
+-            };
+-
+-            mountPoint = mkOption {
+-              type = types.str;
+-              default = "/run/beegfs";
+-              description = ''
+-                Mount point under which the beegfs filesytem should be mounted.
+-                If mounted manually the mount option specifing the config file is needed:
+-                cfgFile=/etc/beegfs/beegfs-client-&lt;name&gt;.conf
+-              '';
+-            };
+-
+-            extraConfig = mkOption {
+-              type = types.lines;
+-              default = "";
+-              description = ''
+-                Additional lines for beegfs-client.conf.
+-                See documentation for further details.
+-             '';
+-            };
+-          };
+-
+-          helperd = {
+-            enable = mkOption {
+-              type = types.bool;
+-              default = true;
+-              description = ''
+-                Enable the BeeGFS helperd.
+-                The helpered is need for logging purposes on the client.
+-                Disabling <literal>helperd</literal> allows for runing the client
+-                with <literal>allowUnfree = false</literal>.
+-              '';
+-            };
+-
+-            extraConfig = mkOption {
+-              type = types.lines;
+-              default = "";
+-              description = ''
+-                Additional lines for beegfs-helperd.conf. See documentation
+-                for further details.
+-              '';
+-            };
+-          };
+-
+-          mgmtd = {
+-            enable = mkEnableOption "BeeGFS mgmtd daemon";
+-
+-            storeDir = mkOption {
+-              type = types.path;
+-              default = null;
+-              example = "/data/beegfs-mgmtd";
+-              description = ''
+-                Data directory for mgmtd.
+-                Must not be shared with other beegfs daemons.
+-                This directory must exist and it must be initialized
+-                with beegfs-setup-mgmtd, e.g. "beegfs-setup-mgmtd -C -p &lt;storeDir&gt;"
+-              '';
+-            };
+-
+-            extraConfig = mkOption {
+-              type = types.lines;
+-              default = "";
+-              description = ''
+-                Additional lines for beegfs-mgmtd.conf. See documentation
+-                for further details.
+-              '';
+-            };
+-          };
+-
+-          admon = {
+-            enable = mkEnableOption "BeeGFS admon daemon";
+-
+-            extraConfig = mkOption {
+-              type = types.lines;
+-              default = "";
+-              description = ''
+-                Additional lines for beegfs-admon.conf. See documentation
+-                for further details.
+-              '';
+-            };
+-          };
+-
+-          meta = {
+-            enable = mkEnableOption "BeeGFS meta data daemon";
+-
+-            storeDir = mkOption {
+-              type = types.path;
+-              default = null;
+-              example = "/data/beegfs-meta";
+-              description = ''
+-                Data directory for meta data service.
+-                Must not be shared with other beegfs daemons.
+-                The underlying filesystem must be mounted with xattr turned on.
+-                This directory must exist and it must be initialized
+-                with beegfs-setup-meta, e.g.
+-                "beegfs-setup-meta -C -s &lt;serviceID&gt; -p &lt;storeDir&gt;"
+-              '';
+-            };
+-
+-            extraConfig = mkOption {
+-              type = types.str;
+-              default = "";
+-              description = ''
+-                Additional lines for beegfs-meta.conf. See documentation
+-                for further details.
+-              '';
+-            };
+-          };
+-
+-          storage = {
+-            enable = mkEnableOption "BeeGFS storage daemon";
+-
+-            storeDir = mkOption {
+-              type = types.path;
+-              default = null;
+-              example = "/data/beegfs-storage";
+-              description = ''
+-                Data directories for storage service.
+-                Must not be shared with other beegfs daemons.
+-                The underlying filesystem must be mounted with xattr turned on.
+-                This directory must exist and it must be initialized
+-                with beegfs-setup-storage, e.g.
+-                "beegfs-setup-storage -C -s &lt;serviceID&gt; -i &lt;storageTargetID&gt; -p &lt;storeDir&gt;"
+-              '';
+-            };
+-
+-            extraConfig = mkOption {
+-              type = types.str;
+-              default = "";
+-              description = ''
+-                Addional lines for beegfs-storage.conf. See documentation
+-                for further details.
+-              '';
+-            };
+-          };
+-        };
+-      }));
+-    };
 -  };
 -
--  testScript = ''
--    # Initalize the data directories
--    $mgmt->waitForUnit("default.target");
--    $mgmt->succeed("beegfs-setup-mgmtd -C -f -p /data");
--    $mgmt->succeed("systemctl start beegfs-mgmtd-default");
+-  ###### implementation
 -
--    $meta->waitForUnit("default.target");
--    $meta->succeed("beegfs-setup-meta -C -f -s 1 -p /data");
--    $meta->succeed("systemctl start beegfs-meta-default");
+-  config =
+-    mkIf config.services.beegfsEnable {
 -
--    $storage1->waitForUnit("default.target");
--    $storage1->succeed("beegfs-setup-storage -C -f -s 1 -i 1 -p /data");
--    $storage1->succeed("systemctl start beegfs-storage-default");
+-    environment.systemPackages = utilWrappers;
 -
--    $storage2->waitForUnit("default.target");
--    $storage2->succeed("beegfs-setup-storage -C -f -s 2 -i 2 -p /data");
--    $storage2->succeed("systemctl start beegfs-storage-default");
+-    # Put the client.conf files in /etc since they are needed
+-    # by the commandline tools
+-    environment.etc = mapAttrs' ( name: cfg:
+-      (nameValuePair "beegfs/client-${name}.conf" (mkIf (cfg.client.enable)
+-    {
+-      enable = true;
+-      text = configClient name cfg;
+-    }))) cfg;
 -
--    #
+-    # Kernel module, we need it only once per host.
+-    boot = mkIf (
+-      foldr (a: b: a || b) false
+-        (map (x: x.client.enable) (collect (x: x ? client) cfg)))
+-    {
+-      kernelModules = [ "beegfs" ];
+-      extraModulePackages = [ pkgs.linuxPackages.beegfs-module ];
+-    };
 -
--    # Basic test
--    $client1->waitForUnit("beegfs.mount");
--    $client1->succeed("beegfs-check-servers-default");
--    $client1->succeed("echo test > /beegfs/test");
--    $client2->waitForUnit("beegfs.mount");
--    $client2->succeed("test -e /beegfs/test");
--    $client2->succeed("cat /beegfs/test | grep test");
+-    # generate fstab entries
+-    fileSystems = mapAttrs' (name: cfg:
+-      (nameValuePair cfg.client.mountPoint (optionalAttrs cfg.client.mount (mkIf cfg.client.enable {
+-      device = "beegfs_nodev";
+-      fsType = "beegfs";
+-      mountPoint = cfg.client.mountPoint;
+-      options = [ "cfgFile=${configClientFilename name}" "_netdev" ];
+-    })))) cfg;
 -
--    # test raid0/stripping
--    $client1->succeed("dd if=/dev/urandom bs=1M count=10 of=/beegfs/striped");
--    $client2->succeed("cat /beegfs/striped > /dev/null");
--
--    # check if fs is still healthy
--    $client1->succeed("beegfs-fsck-default --checkfs");
--  '';
--})
+-    # generate systemd services
+-    systemd.services = systemdHelperd //
+-      foldr (a: b: a // b) {}
+-        (map (x: systemdEntry x.service x.cfgFile) serviceList);
+-  };
+-}
