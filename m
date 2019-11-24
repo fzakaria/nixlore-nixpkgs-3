@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.gitolite: port to python
-Date: Sun, 24 Nov 2019 18:54:33 +0000
-Message-ID: <74063.r321978554@nixpkgs.nixlore.dev>
-In-Reply-To: <74063@nixpkgs.nixlore.dev>
-References: <74063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.uwsgi: port to python
+Date: Sun, 24 Nov 2019 19:04:51 +0000
+Message-ID: <74061.merged.1574622291@nixpkgs.nixlore.dev>
+In-Reply-To: <74061@nixpkgs.nixlore.dev>
+References: <74061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74063#pullrequestreview-321978554
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74061
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Merged into master as a76eae4220b5f6c16a5942fe545ed37fa6bf1644.
