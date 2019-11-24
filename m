@@ -1,61 +1,67 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "Craig Hall" <ch9871@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] lib: Add getName to mirror getVersion
-Date: Sun, 24 Nov 2019 17:34:46 +0000
-Message-ID: <74058.patch.84a105254d52@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] {cc,bintools}-wrapper: use cc pname/version if set
+Date: Sun, 24 Nov 2019 17:34:47 +0000
+Message-ID: <74058.patch.99537e994f09@nixpkgs.nixlore.dev>
 In-Reply-To: <74058@nixpkgs.nixlore.dev>
 References: <74058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74058/commits/84a105254d52d8ded6c5365399b61bea14505cd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74058/commits/99537e994f09e8e5499d3d877df0e16da8452ca7
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/default.nix |  3 ++-
- lib/strings.nix | 17 +++++++++++++++++
- 2 files changed, 19 insertions(+), 1 deletion(-)
+ pkgs/build-support/bintools-wrapper/default.nix | 6 +++---
+ pkgs/build-support/cc-wrapper/default.nix       | 6 +++---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/lib/default.nix b/lib/default.nix
-index 18d2dfae1e18..0e840dd6c9e6 100644
---- a/lib/default.nix
-+++ b/lib/default.nix
-@@ -84,7 +84,8 @@ let
-       hasInfix hasPrefix hasSuffix stringToCharacters stringAsChars escape
-       escapeShellArg escapeShellArgs replaceChars lowerChars
-       upperChars toLower toUpper addContextFrom splitString
--      removePrefix removeSuffix versionOlder versionAtLeast getVersion
-+      removePrefix removeSuffix versionOlder versionAtLeast
-+      getName getVersion
-       nameFromURL enableFeature enableFeatureAs withFeature
-       withFeatureAs fixedWidthString fixedWidthNumber isStorePath
-       toInt readPathsFromFile fileContents;
-diff --git a/lib/strings.nix b/lib/strings.nix
-index ae0d74c6721d..6dbb3d3a3e8b 100644
---- a/lib/strings.nix
-+++ b/lib/strings.nix
-@@ -472,6 +472,23 @@ rec {
-   */
-   versionAtLeast = v1: v2: !versionOlder v1 v2;
+diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
+index e02e77de45e4..2a039513d2f6 100644
+--- a/pkgs/build-support/bintools-wrapper/default.nix
++++ b/pkgs/build-support/bintools-wrapper/default.nix
+@@ -34,8 +34,8 @@ let
+   targetPrefix = stdenv.lib.optionalString (targetPlatform != hostPlatform)
+                                         (targetPlatform.config + "-");
  
-+  /* This function takes an argument that's either a derivation or a
-+     derivation's "name" attribute and extracts the name part from that
-+     argument.
-+
-+     Example:
-+       getName "youtube-dl-2016.01.01"
-+       => "youtube-dl"
-+       getName pkgs.youtube-dl
-+       => "youtube-dl"
-+  */
-+  getName = x:
-+   let
-+     parse = drv: (builtins.parseDrvName drv).name;
-+   in if isString x
-+      then parse x
-+      else x.pname or (parse x.name);
-+
-   /* This function takes an argument that's either a derivation or a
-      derivation's "name" attribute and extracts the version part from that
-      argument.
+-  bintoolsVersion = (builtins.parseDrvName bintools.name).version;
+-  bintoolsName = (builtins.parseDrvName bintools.name).name;
++  bintoolsVersion = stdenv.lib.getVersion version;
++  bintoolsName = stdenv.lib.removePrefix targetPrefix (stdenv.lib.getName bintools);
+ 
+   libc_bin = if libc == null then null else getBin libc;
+   libc_dev = if libc == null then null else getDev libc;
+@@ -74,7 +74,7 @@ in
+ 
+ stdenv.mkDerivation {
+   name = targetPrefix
+-    + (if name != "" then name else stdenv.lib.removePrefix targetPrefix "${bintoolsName}-wrapper")
++    + (if name != "" then name else "${bintoolsName}-wrapper")
+     + (stdenv.lib.optionalString (bintools != null && bintoolsVersion != "") "-${bintoolsVersion}");
+ 
+   preferLocalBuild = true;
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index cf2d38cd9978..9851602179cb 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -35,8 +35,8 @@ let
+   targetPrefix = stdenv.lib.optionalString (targetPlatform != hostPlatform)
+                                            (targetPlatform.config + "-");
+ 
+-  ccVersion = (builtins.parseDrvName cc.name).version;
+-  ccName = (builtins.parseDrvName cc.name).name;
++  ccVersion = stdenv.lib.getVersion cc;
++  ccName = stdenv.lib.removePrefix targetPrefix (stdenv.lib.getName cc);
+ 
+   libc_bin = if libc == null then null else getBin libc;
+   libc_dev = if libc == null then null else getDev libc;
+@@ -94,7 +94,7 @@ assert nativePrefix == bintools.nativePrefix;
+ 
+ stdenv.mkDerivation {
+   name = targetPrefix
+-    + (if name != "" then name else stdenv.lib.removePrefix targetPrefix "${ccName}-wrapper")
++    + (if name != "" then name else "${ccName}-wrapper")
+     + (stdenv.lib.optionalString (cc != null && ccVersion != "") "-${ccVersion}");
+ 
+   preferLocalBuild = true;
