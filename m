@@ -1,31 +1,15 @@
-From: "Anders Lundstedt" <git@anderslundstedt.se>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-subrepo: enable on Darwin
-Date: Sun, 24 Nov 2019 15:47:44 +0000
-Message-ID: <74049.patch.fb0699d6bd2c@nixpkgs.nixlore.dev>
-In-Reply-To: <74049@nixpkgs.nixlore.dev>
-References: <74049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bs-platform: init at 6.2.1
+Date: Sun, 24 Nov 2019 15:49:11 +0000
+Message-ID: <73570.c557901025@nixpkgs.nixlore.dev>
+In-Reply-To: <73570@nixpkgs.nixlore.dev>
+References: <73570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74049/commits/fb0699d6bd2c0ab9deac64b2ae5417d65a127692
-X-GitHub-Login: anderslundstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73570#issuecomment-557901025
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/git-subrepo/default.nix    | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/version-management/git-and-tools/git-subrepo/default.nix b/pkgs/applications/version-management/git-and-tools/git-subrepo/default.nix
-index b196d39b46f6..969ea7cc2fa6 100644
---- a/pkgs/applications/version-management/git-and-tools/git-subrepo/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-subrepo/default.nix
-@@ -52,7 +52,7 @@ stdenv.mkDerivation rec {
-     homepage = https://github.com/ingydotnet/git-subrepo;
-     description = "Git submodule alternative";
-     license = licenses.mit;
--    platforms = platforms.linux;
-+    platforms = platforms.unix ++ platforms.darwin;
-     maintainers = [ maintainers.ryantrinkle ];
-   };
- }
+@gamb I think it is not possible to avoid yarn/npm install due to bsb internals now. I agree it is both slow and akward that it realies so much on nodejs package management but this is something that needs to be solved in upstream. For me this solves primarly the problem of not being able to install bs-platform on NixOS at all (yarn/npm installation failing on compilation of native depandencies).
