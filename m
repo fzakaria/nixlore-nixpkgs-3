@@ -1,86 +1,106 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] gst_all_1.gst-validate: 1.16.0 -> 1.16.1
-Date: Sun, 24 Nov 2019 09:35:49 +0000
-Message-ID: <74023.patch.5b1920fd0672@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] libnice: clean up
+Date: Sun, 24 Nov 2019 09:35:50 +0000
+Message-ID: <74023.patch.c14398f8717a@nixpkgs.nixlore.dev>
 In-Reply-To: <74023@nixpkgs.nixlore.dev>
 References: <74023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74023/commits/5b1920fd0672a4d30fb3914eccc1257c2bf0bb90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74023/commits/c14398f8717abad1a04deca8f0b36b12ea1dae22
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+* format withn nixpkgs-fmt
+* drop unnecessary flags
+* do not propagate gupnp-igd (it is only in Requires.private)
 ---
- .../libraries/gstreamer/validate/default.nix  | 44 ++++++++++---------
- 1 file changed, 24 insertions(+), 20 deletions(-)
+ .../development/libraries/libnice/default.nix | 53 ++++++++++++++-----
+ 1 file changed, 41 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/validate/default.nix b/pkgs/development/libraries/gstreamer/validate/default.nix
-index 74c58cd4c802..ad424641b811 100644
---- a/pkgs/development/libraries/gstreamer/validate/default.nix
-+++ b/pkgs/development/libraries/gstreamer/validate/default.nix
-@@ -1,39 +1,43 @@
--{ stdenv, fetchurl, pkgconfig, gstreamer, gst-plugins-base
--, python, gobject-introspection, json-glib
+diff --git a/pkgs/development/libraries/libnice/default.nix b/pkgs/development/libraries/libnice/default.nix
+index f4ce1f6eea03..90bdb06bb7f6 100644
+--- a/pkgs/development/libraries/libnice/default.nix
++++ b/pkgs/development/libraries/libnice/default.nix
+@@ -1,4 +1,19 @@
+-{ stdenv, fetchurl, fetchpatch, meson, ninja, pkgconfig, python3, gobject-introspection, gtk-doc, docbook_xsl, docbook_xml_dtd_412, glib, gupnp-igd, gst_all_1, gnutls }:
 +{ stdenv
 +, fetchurl
++, fetchpatch
++, meson
++, ninja
 +, pkgconfig
-+, gstreamer
-+, gst-plugins-base
-+, python
++, python3
 +, gobject-introspection
-+, json-glib
- }:
++, gtk-doc
++, docbook_xsl
++, docbook_xml_dtd_412
++, glib
++, gupnp-igd
++, gst_all_1
++, gnutls
++}:
  
  stdenv.mkDerivation rec {
-   pname = "gst-validate";
--  version = "1.16.0";
--
--  meta = {
--    description = "Integration testing infrastructure for the GStreamer framework";
--    homepage = https://gstreamer.freedesktop.org;
--    license = stdenv.lib.licenses.lgpl2Plus;
--    platforms = stdenv.lib.platforms.unix;
--  };
-+  version = "1.16.1";
- 
-   src = fetchurl {
-     url = "${meta.homepage}/src/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "1jfnd0g9hmdbqfxsx96yc9vpf1w6m33hqwrr6lj4i83kl54awcck";
-+    sha256 = "1698arvmpb0cvyi8ll1brvs51vs7i3f3fw19iswh8xhj5adrn1vz";
-   };
- 
-   outputs = [ "out" "dev" ];
+   name = "libnice-0.1.16";
+@@ -21,27 +36,40 @@ stdenv.mkDerivation rec {
+   ];
  
    nativeBuildInputs = [
--    pkgconfig gobject-introspection
+-    meson ninja pkgconfig python3 gobject-introspection
++    meson
++    ninja
 +    pkgconfig
++    python3
 +    gobject-introspection
++
++    # documentation
+     gtk-doc
+-    # Without these, enabling the 'gtk_doc' gives us `FAILED: meson-install`
+-    docbook_xsl docbook_xml_dtd_412
++    docbook_xsl
++    docbook_xml_dtd_412
++  ];
++
++  buildInputs = [
++    gst_all_1.gstreamer
++    gst_all_1.gst-plugins-base
++    gnutls
++    gupnp-igd
++  ];
++
++  propagatedBuildInputs = [
++    glib
    ];
+-  buildInputs = [ gst_all_1.gstreamer gst_all_1.gst-plugins-base gnutls ];
+-  propagatedBuildInputs = [ glib gupnp-igd ];
  
-   buildInputs = [
--    python json-glib
-+    python
-+    json-glib
-   ];
- 
--  propagatedBuildInputs = [ gstreamer gst-plugins-base ];
--
--  enableParallelBuilding = true;
--
--  mesonFlags = [
+   mesonFlags = [
 -    # Enables all features, so that we know when new dependencies are necessary.
 -    "-Dauto_features=enabled"
-+  propagatedBuildInputs = [
-+    gstreamer
-+    gst-plugins-base
+     "-Dgtk_doc=enabled" # Disabled by default as of libnice-0.1.15
+     "-Dexamples=disabled" # requires many dependencies and probably not useful for our users
    ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Integration testing infrastructure for the GStreamer framework";
-+    homepage = "https://gstreamer.freedesktop.org";
-+    license = licenses.lgpl2Plus;
-+    platforms = platforms.unix;
-+  };
- }
+ 
+-  # TODO; see #53293 etc.
+-  #doCheck = true;
++  # Tests are flaky
++  # see https://github.com/NixOS/nixpkgs/pull/53293#issuecomment-453739295
++  doCheck = false;
+ 
+   meta = with stdenv.lib; {
+-    homepage = https://nice.freedesktop.org/wiki/;
+-    description = "The GLib ICE implementation";
++    description = "GLib ICE implementation";
+     longDescription = ''
+       Libnice is an implementation of the IETF's Interactice Connectivity
+       Establishment (ICE) standard (RFC 5245) and the Session Traversal
+@@ -49,6 +77,7 @@ stdenv.mkDerivation rec {
+ 
+       It provides a GLib-based library, libnice and a Glib-free library,
+       libstun as well as GStreamer elements.'';
++    homepage = "https://nice.freedesktop.org/wiki/";
+     platforms = platforms.linux;
+     license = with licenses; [ lgpl21 mpl11 ];
+   };
