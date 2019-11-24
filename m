@@ -1,19 +1,23 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "SRGOM" <SRGOM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos.iso_minimal has a nondeterministic disk guid
-Date: Sun, 24 Nov 2019 17:29:50 +0000
-Message-ID: <74047.c557909794@nixpkgs.nixlore.dev>
-In-Reply-To: <74047@nixpkgs.nixlore.dev>
-References: <74047@nixpkgs.nixlore.dev>
+Subject: Re: `documentation.nixos.includeAllModules = true` breaks local module building
+Date: Sun, 24 Nov 2019 17:34:05 +0000
+Message-ID: <73743.c557910131@nixpkgs.nixlore.dev>
+In-Reply-To: <73743@nixpkgs.nixlore.dev>
+References: <73743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74047#issuecomment-557909794
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73743#issuecomment-557910131
+X-GitHub-Login: SRGOM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the encouragement!
-
-Looking closer, it *seems* the GPT is written by `xorriso` as invoked in `make-iso9660-image.sh`.
-
-Unfortunately, while manually invoking `xorrito` with fewer flags and `-boot_image any gpt_disk_guid=9b332887141c401f89b654dae2524a82` indeed has the expected effect, adding that flag to the invocation `make-iso9660-image.sh` doesn't. Some more digging to do! :)
+Attached is the error- its about using local path ...
+```
+building '/nix/store/ck0dfbxr38mj1qpr85zsg2283i434m3v-options-docbook.xml.drv'...
+          <string value="/home/UJAH/STUFF/nixpkgs/nixos/modules/programs/onedrive.nix" />
+The manual appears to depend on the location of Nixpkgs, which is bad
+since this prevents sharing via the NixOS channel.  This is typically
+caused by an option default that refers to a relative path (see above
+for hints about the offending path).
+```
