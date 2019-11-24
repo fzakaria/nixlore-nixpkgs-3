@@ -1,35 +1,43 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "Evils" <evils.devils@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [19.09] mattermost-desktop: 4.2.3 -> 4.3.1
-Date: Sun, 24 Nov 2019 11:12:45 +0000
-Message-ID: <74027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mattermost-desktop: fix filechooser causing crash
+Date: Sun, 24 Nov 2019 11:12:46 +0000
+Message-ID: <74027.patch.b22f428e3f79@nixpkgs.nixlore.dev>
+In-Reply-To: <74027@nixpkgs.nixlore.dev>
+References: <74027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74027/commits/b22f428e3f79cdd530789556141a51ed4a138c76
 X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is a port of NixOS/nixpkgs#72867 for 19.09, as requested by @knedlsepp.
-
-Built and run in on a running NixOS unstable system, file uploading was working properly.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 645a6fd739eb5f7de806276666506f1092380876)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74027
-base-commit: 308240791efb2ad17ac7bb06871c1e100c370a32
+ .../instant-messengers/mattermost-desktop/default.nix       | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix b/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
+index f5f8414c870c..ef2789b07ffd 100644
+--- a/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
+@@ -1,7 +1,9 @@
+ { stdenv, fetchurl, gnome2, gtk3, pango, atk, cairo, gdk-pixbuf, glib,
+ freetype, fontconfig, dbus, libX11, xorg, libXi, libXcursor, libXdamage,
+ libXrandr, libXcomposite, libXext, libXfixes, libXrender, libXtst,
+-libXScrnSaver, nss, nspr, alsaLib, cups, expat, udev }:
++libXScrnSaver, nss, nspr, alsaLib, cups, expat, udev, wrapGAppsHook,
++hicolor-icon-theme }:
++
+ let
+   rpath = stdenv.lib.makeLibraryPath [
+     alsaLib
+@@ -58,6 +60,8 @@ in
+     dontConfigure = true;
+     dontPatchELF = true;
+ 
++    buildInputs = [ wrapGAppsHook gtk3 hicolor-icon-theme ];
++
+     installPhase = ''
+       mkdir -p $out/share/mattermost-desktop
+       cp -R . $out/share/mattermost-desktop
