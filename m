@@ -1,46 +1,61 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixosTest.gocd-{agent,server}: port to python
-Date: Sun, 24 Nov 2019 21:56:03 +0000
-Message-ID: <74082@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixosTest.gocd-agent: port to python
+Date: Sun, 24 Nov 2019 21:56:04 +0000
+Message-ID: <74082.patch.46daafa269be@nixpkgs.nixlore.dev>
+In-Reply-To: <74082@nixpkgs.nixlore.dev>
+References: <74082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74082/commits/46daafa269be76d47114ae0ba84d8ace7217c06d
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#72828
-
-These already failed on master, but according to https://github.com/NixOS/nixpkgs/pull/61309, the service seems to behave fine.
-
-The tests might just need a small update.
-
-Looking at the logs it seems like the agent tries to download `agent-launcher.jar` from `https://localhost:8154`, is the https endpoint and not enabled. This might be just a matter of reconfiguring it in there, not sure about the error message in the PR here.
-
-Could you take a look at it? This might also help in unbreaking https://github.com/NixOS/nixpkgs/pull/61309.
-
-cc @cryptix
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74082
-base-commit: 0d534c07405f63216b5346a7ffa0075430993f1e
+ nixos/tests/gocd-agent.nix | 20 ++++++++++++--------
+ 1 file changed, 12 insertions(+), 8 deletions(-)
+
+diff --git a/nixos/tests/gocd-agent.nix b/nixos/tests/gocd-agent.nix
+index 50470379576b..105b6baa94e2 100644
+--- a/nixos/tests/gocd-agent.nix
++++ b/nixos/tests/gocd-agent.nix
+@@ -9,14 +9,14 @@ let
+   header = "Accept: application/vnd.go.cd.v2+json";
+ in
+ 
+-import ./make-test.nix ({ pkgs, ...} : {
++import ./make-test-python.nix ({ pkgs, ...} : {
+   name = "gocd-agent";
+   meta = with pkgs.stdenv.lib.maintainers; {
+     maintainers = [ grahamc swarren83 ];
+   };
+ 
+   nodes = {
+-    gocd_agent =
++    agent =
+       { ... }:
+       {
+         virtualisation.memorySize = 2046;
+@@ -30,11 +30,15 @@ import ./make-test.nix ({ pkgs, ...} : {
+   };
+ 
+   testScript = ''
+-    startAll;
+-    $gocd_agent->waitForUnit("gocd-server");
+-    $gocd_agent->waitForOpenPort("8153");
+-    $gocd_agent->waitForUnit("gocd-agent");
+-    $gocd_agent->waitUntilSucceeds("curl ${serverUrl} -H '${header}' | ${pkgs.jq}/bin/jq -e ._embedded.agents[0].uuid");
+-    $gocd_agent->succeed("curl ${serverUrl} -H '${header}' | ${pkgs.jq}/bin/jq -e ._embedded.agents[0].agent_state | grep -q Idle");
++    start_all()
++    agent.wait_for_unit("gocd-server")
++    agent.wait_for_open_port("8153")
++    agent.wait_for_unit("gocd-agent")
++    agent.wait_until_succeeds(
++        "curl ${serverUrl} -H '${header}' | ${pkgs.jq}/bin/jq -e ._embedded.agents[0].uuid"
++    )
++    agent.succeed(
++        "curl ${serverUrl} -H '${header}' | ${pkgs.jq}/bin/jq -e ._embedded.agents[0].agent_state | grep -q Idle"
++    )
+   '';
+ })
