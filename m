@@ -1,42 +1,46 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.uwsgi: port to python
-Date: Sun, 24 Nov 2019 18:13:43 +0000
-Message-ID: <74061.patch.e6d71e498fdf@nixpkgs.nixlore.dev>
-In-Reply-To: <74061@nixpkgs.nixlore.dev>
-References: <74061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netplan: init at 0.98+git20191004
+Date: Sun, 24 Nov 2019 18:21:34 +0000
+Message-ID: <74062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74061/commits/e6d71e498fdfe8cb5271a719626c779d992f2f91
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74062
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/uwsgi.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/tests/uwsgi.nix b/nixos/tests/uwsgi.nix
-index afc03e74ed7e..78a87147f55c 100644
---- a/nixos/tests/uwsgi.nix
-+++ b/nixos/tests/uwsgi.nix
-@@ -1,4 +1,4 @@
--import ./make-test.nix ({ pkgs, ... }:
-+import ./make-test-python.nix ({ pkgs, ... }:
- {
-   name = "uwsgi";
-   meta = with pkgs.stdenv.lib.maintainers; {
-@@ -30,9 +30,9 @@ import ./make-test.nix ({ pkgs, ... }:
- 
-   testScript =
-     ''
--      $machine->waitForUnit('multi-user.target');
--      $machine->waitForUnit('uwsgi.service');
--      $machine->waitForOpenPort(8000);
--      $machine->succeed('curl -v 127.0.0.1:8000 | grep "Hello World!"');
-+      machine.wait_for_unit("multi-user.target")
-+      machine.wait_for_unit("uwsgi.service")
-+      machine.wait_for_open_port(8000)
-+      assert "Hello World" in machine.succeed("curl -v 127.0.0.1:8000")
-     '';
- })
+###### Motivation for this change
+
+During the NixOS network hackathon we looked a bit at netplan and how they structure the configuration of (complex) network setups. This is a very simple attempt to package netplan. It might not work during runtime but it is good enough for experimenting with the generators.
+
+In order for this to be use able we have to fix a bunch of hardcoded paths and/or set more environment variables for the wrapper.
+
+The latest stable release didn't build due to errors in their Makefile.
+Going for the at this time current master branch instead. The packages
+needs a bunch of cleaning up in order to be portable. Currently that is
+done during the postPatch phase but I intend to file upstream PRs to fix
+those.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @flokli @fpletz
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74062
+base-commit: a52d7674cc7bdf5fbccf1d273fadc58f008c839e
