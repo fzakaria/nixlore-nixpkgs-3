@@ -1,27 +1,29 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "aristaeus" <aristaeus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.glusterfs: port to python
-Date: Sun, 24 Nov 2019 00:42:07 +0000
-Message-ID: <74003.rc349897271@nixpkgs.nixlore.dev>
-In-Reply-To: <74003.patch.3a38343576c1@nixpkgs.nixlore.dev>
-References: <74003@nixpkgs.nixlore.dev> <74003.patch.3a38343576c1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/awstats: refactor module
+Date: Sun, 24 Nov 2019 00:46:48 +0000
+Message-ID: <73959.rc349897359@nixpkgs.nixlore.dev>
+In-Reply-To: <73959.rc349870358@nixpkgs.nixlore.dev>
+References: <73959@nixpkgs.nixlore.dev> <73959.rc349870358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74003#discussion_r349897271
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73959#discussion_r349897359
+X-GitHub-Login: aristaeus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/glusterfs.nix b/nixos/tests/glusterfs.nix
-> @@ -39,27 +39,27 @@ in {
+> diff --git a/nixos/modules/services/logging/awstats.nix b/nixos/modules/services/logging/awstats.nix
+> @@ -4,31 +4,130 @@ with lib;
 > [...]
-> +    server1.wait_for_unit("glusterd.service")
-> +    server2.wait_for_unit("glusterd.service")
->  
->      # establish initial contact
-> -    $server1->succeed("sleep 2");
-> -    $server1->succeed("gluster peer probe server2");
-> -    $server1->succeed("gluster peer probe server1");
-> +    server1.succeed("sleep 2")
+> +      description = "The directory where awstats data will be stored.";
+>      };
+> 
+> -    extraConfig = mkOption {
+> -      type = types.lines;
+> -      default = "";
+> -      description = "Extra configuration to be appendend to awstats.conf.";
+> +    runDir = mkOption {
 
-is there any `wait_for_open_port` we can do here instead?
+The web stats don't need a runtime directory - this is just for the mail. It stores a cursor for where the logs were last analysed up to, which isn't transient.
+
+I don't see why that can't go in /var, so I moved it there. @griff do you have any comments?
