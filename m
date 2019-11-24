@@ -1,13 +1,13 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "marcus7070" <marcus7070@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] pythonPackages.cadquery: init at 2.0RC0 & cq-editor: init at 0.1RC1
-Date: Sun, 24 Nov 2019 03:55:57 +0000
-Message-ID: <66254.rc349901759@nixpkgs.nixlore.dev>
-In-Reply-To: <66254.patch.c027ec548816@nixpkgs.nixlore.dev>
-References: <66254@nixpkgs.nixlore.dev> <66254.patch.c027ec548816@nixpkgs.nixlore.dev>
+Date: Sun, 24 Nov 2019 06:31:56 +0000
+Message-ID: <66254.rc349905202@nixpkgs.nixlore.dev>
+In-Reply-To: <66254.rc349901759@nixpkgs.nixlore.dev>
+References: <66254@nixpkgs.nixlore.dev> <66254.rc349901759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66254#discussion_r349901759
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66254#discussion_r349905202
+X-GitHub-Login: marcus7070
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    pytestcov
 > +    pytestrunner
 
-pytestrunner should go in nativeBuildInputs
-```suggestion
-    pytestrunner
-```
+Thanks, I also added `doCheck = true;`, I didn't realise that was false by default.
