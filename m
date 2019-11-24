@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] emacspeak: init at 51.0
-Date: Sun, 24 Nov 2019 18:16:04 +0000
-Message-ID: <73957.rc349938224@nixpkgs.nixlore.dev>
+Date: Sun, 24 Nov 2019 18:17:11 +0000
+Message-ID: <73957.rc349938273@nixpkgs.nixlore.dev>
 In-Reply-To: <73957.rc349901356@nixpkgs.nixlore.dev>
 References: <73957@nixpkgs.nixlore.dev> <73957.rc349901356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73957#discussion_r349938224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73957#discussion_r349938273
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +  make DESTDIR=$out install
 > +  cd ../../
 
-in most situations, there's no difference. From what I understand, placeholder just ensures that a variable doesn't get resolved until the last possible second. I don't remember the exact scenarios in which it was necessary to add the placeholder feature tbh
+but these three lines could be condensed to:
+```
+make -C servers/native-espeak DESTDIR=$out install
+```
