@@ -1,129 +1,46 @@
-From: "Craig Hall" <ch9871@gmail.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/12] gcc: Use pname
-Date: Sun, 24 Nov 2019 18:37:42 +0000
-Message-ID: <74065.patch.26ab4a37ae0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/12] binutils: Use pname
+Date: Sun, 24 Nov 2019 18:37:43 +0000
+Message-ID: <74065.patch.234446a447e9@nixpkgs.nixlore.dev>
 In-Reply-To: <74065@nixpkgs.nixlore.dev>
 References: <74065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74065/commits/26ab4a37ae0a9fb0e5c477054ee7094a40e095a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74065/commits/234446a447e9a3ea8a436183eb1268100067a884
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/gcc/4.8/default.nix      | 2 +-
- pkgs/development/compilers/gcc/4.9/default.nix      | 2 +-
- pkgs/development/compilers/gcc/5/default.nix        | 2 +-
- pkgs/development/compilers/gcc/6/default.nix        | 2 +-
- pkgs/development/compilers/gcc/7/default.nix        | 2 +-
- pkgs/development/compilers/gcc/8/default.nix        | 2 +-
- pkgs/development/compilers/gcc/9/default.nix        | 2 +-
- pkgs/development/compilers/gcc/snapshot/default.nix | 2 +-
- 8 files changed, 8 insertions(+), 8 deletions(-)
+ pkgs/development/tools/misc/binutils/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/gcc/4.8/default.nix b/pkgs/development/compilers/gcc/4.8/default.nix
-index c01d46754da2..f2874d8e79ac 100644
---- a/pkgs/development/compilers/gcc/4.8/default.nix
-+++ b/pkgs/development/compilers/gcc/4.8/default.nix
-@@ -110,7 +110,7 @@ in
- assert x11Support -> (filter (x: x == null) ([ gtk2 libart_lgpl ] ++ xlibs)) == [];
- 
- stdenv.mkDerivation ({
--  name = "${crossNameAddon}${name}${if stripped then "" else "-debug"}-${version}";
-+  pname = "${crossNameAddon}${name}${if stripped then "" else "-debug"}";
-   inherit version;
- 
-   builder = ../builder.sh;
-diff --git a/pkgs/development/compilers/gcc/4.9/default.nix b/pkgs/development/compilers/gcc/4.9/default.nix
-index 4efb9cfddddd..d887b47db343 100644
---- a/pkgs/development/compilers/gcc/4.9/default.nix
-+++ b/pkgs/development/compilers/gcc/4.9/default.nix
-@@ -115,7 +115,7 @@ in
- assert x11Support -> (filter (x: x == null) ([ gtk2 libart_lgpl ] ++ xlibs)) == [];
- 
- stdenv.mkDerivation ({
--  name = "${crossNameAddon}${name}${if stripped then "" else "-debug"}-${version}";
-+  pname = "${crossNameAddon}${name}${if stripped then "" else "-debug"}";
-   inherit version;
- 
-   builder = ../builder.sh;
-diff --git a/pkgs/development/compilers/gcc/5/default.nix b/pkgs/development/compilers/gcc/5/default.nix
-index 93c4b99aaece..ddd95a5cb8c2 100644
---- a/pkgs/development/compilers/gcc/5/default.nix
-+++ b/pkgs/development/compilers/gcc/5/default.nix
-@@ -106,7 +106,7 @@ in
- assert x11Support -> (filter (x: x == null) ([ gtk2 libart_lgpl ] ++ xlibs)) == [];
- 
- stdenv.mkDerivation ({
--  name = "${crossNameAddon}${name}${if stripped then "" else "-debug"}-${version}";
-+  pname = "${crossNameAddon}${name}${if stripped then "" else "-debug"}";
-   inherit version;
- 
-   builder = ../builder.sh;
-diff --git a/pkgs/development/compilers/gcc/6/default.nix b/pkgs/development/compilers/gcc/6/default.nix
-index 42041da2ab37..48aa36bc923b 100644
---- a/pkgs/development/compilers/gcc/6/default.nix
-+++ b/pkgs/development/compilers/gcc/6/default.nix
-@@ -102,7 +102,7 @@ in
- assert x11Support -> (filter (x: x == null) ([ gtk2 libart_lgpl ] ++ xlibs)) == [];
- 
- stdenv.mkDerivation ({
--  name = "${crossNameAddon}${name}${if stripped then "" else "-debug"}-${version}";
-+  pname = "${crossNameAddon}${name}${if stripped then "" else "-debug"}";
-   inherit version;
- 
-   builder = ../builder.sh;
-diff --git a/pkgs/development/compilers/gcc/7/default.nix b/pkgs/development/compilers/gcc/7/default.nix
-index eea87d4f894a..d371b7252ddc 100644
---- a/pkgs/development/compilers/gcc/7/default.nix
-+++ b/pkgs/development/compilers/gcc/7/default.nix
-@@ -77,7 +77,7 @@ let majorVersion = "7";
+diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+index 32dbea1b2656..63713acde0e6 100644
+--- a/pkgs/development/tools/misc/binutils/default.nix
++++ b/pkgs/development/tools/misc/binutils/default.nix
+@@ -15,7 +15,7 @@ let
+   # is now upstream.
+   # https://sourceware.org/git/gitweb.cgi?p=binutils-gdb.git;a=commitdiff;h=330b90b5ffbbc20c5de6ae6c7f60c40fab2e7a4f;hp=99181ccac0fc7d82e7dabb05dc7466e91f1645d3
+   version = "2.31.1";
+-  basename = "binutils-${version}";
++  basename = "binutils";
+   # The targetPrefix prepended to binary names to allow multiple binuntils on the
+   # PATH to both be usable.
+   targetPrefix = lib.optionalString (stdenv.targetPlatform != stdenv.hostPlatform)
+@@ -23,12 +23,12 @@ let
  in
  
- stdenv.mkDerivation ({
--  name = "${crossNameAddon}${name}${if stripped then "" else "-debug"}-${version}";
-+  pname = "${crossNameAddon}${name}${if stripped then "" else "-debug"}";
+ stdenv.mkDerivation {
+-  name = targetPrefix + basename;
++  pname = targetPrefix + basename;
    inherit version;
  
-   builder = ../builder.sh;
-diff --git a/pkgs/development/compilers/gcc/8/default.nix b/pkgs/development/compilers/gcc/8/default.nix
-index 803412a9beda..ec9b782bb9e2 100644
---- a/pkgs/development/compilers/gcc/8/default.nix
-+++ b/pkgs/development/compilers/gcc/8/default.nix
-@@ -69,7 +69,7 @@ let majorVersion = "8";
- in
+   # HACK to ensure that we preserve source from bootstrap binutils to not rebuild LLVM
+   src = stdenv.__bootPackages.binutils-unwrapped.src or (fetchurl {
+-    url = "mirror://gnu/binutils/${basename}.tar.bz2";
++    url = "mirror://gnu/binutils/${basename}-${version}.tar.bz2";
+     sha256 = "1l34hn1zkmhr1wcrgf0d4z7r3najxnw3cx2y2fk7v55zjlk3ik7z";
+   });
  
- stdenv.mkDerivation ({
--  name = "${crossNameAddon}${name}${if stripped then "" else "-debug"}-${version}";
-+  pname = "${crossNameAddon}${name}${if stripped then "" else "-debug"}";
-   inherit version;
- 
-   builder = ../builder.sh;
-diff --git a/pkgs/development/compilers/gcc/9/default.nix b/pkgs/development/compilers/gcc/9/default.nix
-index 46f353e608b9..3e1b13ca337d 100644
---- a/pkgs/development/compilers/gcc/9/default.nix
-+++ b/pkgs/development/compilers/gcc/9/default.nix
-@@ -68,7 +68,7 @@ let majorVersion = "9";
- in
- 
- stdenv.mkDerivation ({
--  name = "${crossNameAddon}${name}${if stripped then "" else "-debug"}-${version}";
-+  pname = "${crossNameAddon}${name}${if stripped then "" else "-debug"}";
-   inherit version;
- 
-   builder = ../builder.sh;
-diff --git a/pkgs/development/compilers/gcc/snapshot/default.nix b/pkgs/development/compilers/gcc/snapshot/default.nix
-index 3700dd8fd11f..7e4afa169a0d 100644
---- a/pkgs/development/compilers/gcc/snapshot/default.nix
-+++ b/pkgs/development/compilers/gcc/snapshot/default.nix
-@@ -65,7 +65,7 @@ let majorVersion = "7";
- in
- 
- stdenv.mkDerivation ({
--  name = "${crossNameAddon}${name}${if stripped then "" else "-debug"}-${version}";
-+  pname = "${crossNameAddon}${name}${if stripped then "" else "-debug"}";
-   inherit version;
- 
-   builder = ../builder.sh;
