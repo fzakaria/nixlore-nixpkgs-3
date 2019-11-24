@@ -1,15 +1,17 @@
-From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timewarrior: 1.1.1 -> 1.2.0
-Date: Sun, 24 Nov 2019 20:41:14 +0000
-Message-ID: <74037.c557925853@nixpkgs.nixlore.dev>
-In-Reply-To: <74037@nixpkgs.nixlore.dev>
-References: <74037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] pynac: switch to python3
+Date: Sun, 24 Nov 2019 20:42:10 +0000
+Message-ID: <73722.c557925936@nixpkgs.nixlore.dev>
+In-Reply-To: <73722@nixpkgs.nixlore.dev>
+References: <73722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74037#issuecomment-557925853
-X-GitHub-Login: mrVanDalo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73722#issuecomment-557925936
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer The mailbox was full, because the mail provider is not that great. I will setup a mail server in the next weeks
+> Should ncurses maybe be propagated from python3?
+
+That would result in every package needing python to receive ncurses as build-time dependency. That's a bit too much.
