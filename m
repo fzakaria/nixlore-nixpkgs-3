@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpxsee: 7.17 -> 7.18
-Date: Sun, 24 Nov 2019 03:48:13 +0000
-Message-ID: <73964.c557855059@nixpkgs.nixlore.dev>
-In-Reply-To: <73964@nixpkgs.nixlore.dev>
-References: <73964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia_x11: 435.21 -> 440.36
+Date: Sun, 24 Nov 2019 03:53:41 +0000
+Message-ID: <74007.c557855287@nixpkgs.nixlore.dev>
+In-Reply-To: <74007@nixpkgs.nixlore.dev>
+References: <74007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73964#issuecomment-557855059
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74007#issuecomment-557855287
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build gpxsee
+Duplicate of #73167
