@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] python: argcomplete: 1.10.0 -> 1.10.2
-Date: Sun, 24 Nov 2019 09:36:32 +0000
-Message-ID: <74023.patch.1d4a9e0c3d00@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] python: arrow: 0.15.2 -> 0.15.4
+Date: Sun, 24 Nov 2019 09:36:33 +0000
+Message-ID: <74023.patch.9f22a82af46b@nixpkgs.nixlore.dev>
 In-Reply-To: <74023@nixpkgs.nixlore.dev>
 References: <74023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74023/commits/1d4a9e0c3d00db7f4425237fe4d7d7afcd6abdea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74023/commits/9f22a82af46baea8b8c5c52d85dfefe4435e045d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/argcomplete/default.nix | 4 ++--
+ pkgs/development/python-modules/arrow/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/argcomplete/default.nix b/pkgs/development/python-modules/argcomplete/default.nix
-index efc4c824a395..1c0efb4da3b5 100644
---- a/pkgs/development/python-modules/argcomplete/default.nix
-+++ b/pkgs/development/python-modules/argcomplete/default.nix
-@@ -3,11 +3,11 @@
- }:
+diff --git a/pkgs/development/python-modules/arrow/default.nix b/pkgs/development/python-modules/arrow/default.nix
+index bf3dcb869f98..af3e4547628a 100644
+--- a/pkgs/development/python-modules/arrow/default.nix
++++ b/pkgs/development/python-modules/arrow/default.nix
+@@ -5,11 +5,11 @@
+ 
  buildPythonPackage rec {
-   pname = "argcomplete";
--  version = "1.10.0";
-+  version = "1.10.2";
+   pname = "arrow";
+-  version = "0.15.2";
++  version = "0.15.4";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1hdysr9z28sgwv47mivf4iyr1sg19hgfz349dghgdlk3rkl6v0s5";
-+    sha256 = "ec88b5ccefe2d47d8f14916a006431d0afb756751ee5c46f28654a7d8a69be53";
+-    sha256 = "10257c5daba1a88db34afa284823382f4963feca7733b9107956bed041aff24f";
++    sha256 = "e1a318a4c0b787833ae46302c02488b6eeef413c6a13324b3261ad320f21ec1e";
    };
  
-   doCheck = false; # bash-completion test fails with "compgen: command not found".
+   checkPhase = ''
