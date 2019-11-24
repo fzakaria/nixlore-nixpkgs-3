@@ -1,26 +1,17 @@
-From: "Dema" <Dema@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netgen-mesher: init at version 6.2.2004
-Date: Sun, 24 Nov 2019 20:44:22 +0000
-Message-ID: <73932.rc349945931@nixpkgs.nixlore.dev>
-In-Reply-To: <73932.rc349940142@nixpkgs.nixlore.dev>
-References: <73932@nixpkgs.nixlore.dev> <73932.rc349940142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] pynac: switch to python3
+Date: Sun, 24 Nov 2019 20:44:50 +0000
+Message-ID: <73722.c557926152@nixpkgs.nixlore.dev>
+In-Reply-To: <73722@nixpkgs.nixlore.dev>
+References: <73722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73932#discussion_r349945931
-X-GitHub-Login: Dema
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73722#issuecomment-557926152
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/geometry/netgen-mesher/default.nix b/pkgs/applications/science/geometry/netgen-mesher/default.nix
-> @@ -0,0 +1,33 @@
-> +{stdenv, fetchgit, cmake, python3, opencascade, tcl, tk, libjpeg, zlib, mesa, libGLU, xorg, ffmpeg, pybind11 }: 
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "netgen-mesher";
-> +  
-> +  version="6.2.1909";
-> +
-> +  src = fetchgit {
-
-Ok! I'll add a comment. It has it's own version of pybind11 library in `external_dependencies/pybind11`. I tried to convince it to work with pybind11 from  nixpkgs, but failed. I couldn't force cmake to find it. Maybe I should try harder :smile:
+Yeah but it somehow must have been included with python2 right? Otherwise I don't know why I didn't need to specify the dependency before. Or maybe it has something to do with
+https://github.com/pynac/pynac/blob/85c43c230e8050a1f71898889a021fec28318502/acinclude.m4#L45
+(the only mention of ncurses in pynac). I don't really understand what's going on there, since I'm not really fluent in all the autotools stuff.
