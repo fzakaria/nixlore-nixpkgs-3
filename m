@@ -1,38 +1,38 @@
-From: "Martin Milata" <martin@martinmilata.cz>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.wordpress: fix assertions
-Date: Sun, 24 Nov 2019 23:04:54 +0000
-Message-ID: <74086.patch.e290dd881c05@nixpkgs.nixlore.dev>
-In-Reply-To: <74086@nixpkgs.nixlore.dev>
-References: <74086@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghcjs-ng: The GHC source should be configured with native build inputs
+Date: Sun, 24 Nov 2019 23:10:04 +0000
+Message-ID: <74087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74086/commits/e290dd881c050919714686489101ec0d85b10e89
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74087
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/wordpress.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/tests/wordpress.nix b/nixos/tests/wordpress.nix
-index 64c533d70f42..b7449859f7e6 100644
---- a/nixos/tests/wordpress.nix
-+++ b/nixos/tests/wordpress.nix
-@@ -45,12 +45,12 @@ import ./make-test-python.nix ({ pkgs, ... }:
-     with subtest("wordpress-init went through"):
-         for site_name in site_names:
-             info = machine.get_unit_info(f"wordpress-init-{site_name}")
--            assert info.Result == "success"
-+            assert info["Result"] == "success"
- 
-     with subtest("secret keys are set"):
--        re.compile(r"^define.*NONCE_SALT.{64,};$")
-+        pattern = re.compile(r"^define.*NONCE_SALT.{64,};$", re.MULTILINE)
-         for site_name in site_names:
--            assert r.match(
-+            assert pattern.search(
-                 machine.succeed(f"cat /var/lib/wordpress/{site_name}/secret-keys.php")
-             )
-   '';
+This matters once we start treating GHCJS as cross compilation, as we
+should be.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @angerman @ElvishJerricco
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74087
+base-commit: 35d99698aecce66f5b6597d3b8efa2b23e120636
