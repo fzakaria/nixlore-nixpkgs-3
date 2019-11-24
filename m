@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tzdata: 2019b -> 2019c
-Date: Sun, 24 Nov 2019 09:04:18 +0000
-Message-ID: <73726.merged.1574586258@nixpkgs.nixlore.dev>
-In-Reply-To: <73726@nixpkgs.nixlore.dev>
-References: <73726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xidlehook: 0.7.1 -> 0.8.0
+Date: Sun, 24 Nov 2019 09:08:52 +0000
+Message-ID: <73962.c557870505@nixpkgs.nixlore.dev>
+In-Reply-To: <73962@nixpkgs.nixlore.dev>
+References: <73962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73726
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73962#issuecomment-557870505
+X-GitHub-Login: jD91mZM2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 525c54c7ef4ac6bc86e1a9f84cff72af43884d2a.
+@d-goldin I'm talking about re-using the [`Cargo.nix` here](https://github.com/jD91mZM2/xidlehook/blob/master/Cargo.nix). That said, I forgot that disables a bunch of feature flags to avoid some errors, so you're right.
