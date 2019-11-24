@@ -1,82 +1,110 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] bcg729: init at 1.0.4
-Date: Sun, 24 Nov 2019 14:03:12 +0000
-Message-ID: <74043.patch.8933dd6b5871@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] linphone: polarssl -> mbedtls
+Date: Sun, 24 Nov 2019 14:03:13 +0000
+Message-ID: <74043.patch.9c4f51220eeb@nixpkgs.nixlore.dev>
 In-Reply-To: <74043@nixpkgs.nixlore.dev>
 References: <74043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74043/commits/8933dd6b5871a63944cf08ca250a063f57f633c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74043/commits/9c4f51220eebb8b228bd1405ee84e52e003a0a27
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
++ add bcg729 input
++ move bcunit to nativeBuildInputs
 ---
- pkgs/development/libraries/bcg729/default.nix | 43 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/libraries/bcg729/default.nix
+ .../instant-messengers/linphone/default.nix   | 35 ++++++++++---------
+ pkgs/top-level/all-packages.nix               |  4 +--
+ 2 files changed, 20 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/development/libraries/bcg729/default.nix b/pkgs/development/libraries/bcg729/default.nix
-new file mode 100644
-index 000000000000..4363948e830d
---- /dev/null
-+++ b/pkgs/development/libraries/bcg729/default.nix
-@@ -0,0 +1,43 @@
-+{ stdenv
-+, fetchFromGitHub
-+, fetchpatch
-+, cmake
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "bcg729";
-+  version = "1.0.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "BelledonneCommunications";
+diff --git a/pkgs/applications/networking/instant-messengers/linphone/default.nix b/pkgs/applications/networking/instant-messengers/linphone/default.nix
+index 09273b7caa50..b155f3129642 100644
+--- a/pkgs/applications/networking/instant-messengers/linphone/default.nix
++++ b/pkgs/applications/networking/instant-messengers/linphone/default.nix
+@@ -2,19 +2,18 @@
+ , zlib, libxml2, gtk2, libnotify, speex, ffmpeg, libX11, libsoup, udev
+ , ortp, mediastreamer, sqlite, belle-sip, libosip, libexosip, bzrtp
+ , mediastreamer-openh264, bctoolbox, makeWrapper, fetchFromGitHub, cmake
+-, libmatroska, bcunit, doxygen, gdk-pixbuf, glib, cairo, pango, polarssl
+-, python, graphviz, belcard
++, libmatroska, bcunit, doxygen, gdk-pixbuf, glib, cairo, pango, mbedtls
++, python, graphviz, belcard, bcg729
+ , withGui ? true
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  baseName = "linphone";
++  pname = "linphone";
+   version = "3.12.0";
+-  name = "${baseName}-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "BelledonneCommunications";
+-    repo = baseName;
 +    repo = pname;
-+    rev = version;
-+    sha256 = "05s0c5ps3a763y0v34wg5zghj0cdjnq4ch7g81848xxry7q90fwa";
-+  };
-+
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/BelledonneCommunications/bcg729/commit/a5907daf1b111e4ad7aab4f558f57e2af1e37e55.patch";
-+      sha256 = "0445syfwj4w4chh8ak80rq77iqcr27924n1ld5snshk3d21nxd64";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/BelledonneCommunications/bcg729/commit/697bf6653a8c7421f0e821ee8d42471246e6850f.patch";
-+      sha256 = "1h3gf5sj2sg5cs5iv1lcav3lkqmd5jf4agvjzz83l89wd5f5hp5l";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/BelledonneCommunications/bcg729/commit/d63ce04a93711820d9a6985b1d11d8d91ed8e6b6.patch";
-+      sha256 = "1piwf63ci2gma6jd6b4adkvxirysvazf0vklb5pc6vx1g93nkgxs";
-+    })
+     rev = version;
+     sha256 = "0az2ywrpx11sqfb4s4r2v726avcjf4k15bvrqj7xvhz7hdndmh0j";
+   };
+@@ -27,21 +26,25 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     readline openldap cyrus_sasl libupnp zlib libxml2 gtk2 libnotify speex ffmpeg libX11
+-    polarssl libsoup udev ortp mediastreamer sqlite belle-sip libosip libexosip
+-    bctoolbox libmatroska bcunit gdk-pixbuf glib cairo pango bzrtp belcard
++    mbedtls libsoup udev ortp mediastreamer sqlite belle-sip libosip libexosip
++    bctoolbox libmatroska gdk-pixbuf glib cairo pango bzrtp belcard bcg729
+   ];
+ 
+   nativeBuildInputs = [
+-    intltool pkgconfig makeWrapper cmake doxygen graphviz
++    intltool pkgconfig makeWrapper cmake bcunit doxygen graphviz
+     (python.withPackages (ps: [ ps.pystache ps.six ]))
+   ];
+ 
+-  NIX_CFLAGS_COMPILE = " -Wno-error -I${glib.dev}/include/glib-2.0
+-    -I${glib.out}/lib/glib-2.0/include -I${gtk2.dev}/include/gtk-2.0/
+-    -I${cairo.dev}/include/cairo -I${pango.dev}/include/pango-1.0
+-    -I${gtk2}/lib/gtk-2.0/include
+-    -DLIBLINPHONE_GIT_VERSION=\"v${version}\"
+-    ";
++  NIX_CFLAGS_COMPILE = [
++    "-Wno-error"
++    "-I${glib.dev}/include/glib-2.0"
++    "-I${glib.out}/lib/glib-2.0/include"
++    "-I${gtk2.dev}/include/gtk-2.0/"
++    "-I${cairo.dev}/include/cairo"
++    "-I${pango.dev}/include/pango-1.0"
++    "-I${gtk2}/lib/gtk-2.0/include"
++    "-DLIBLINPHONE_GIT_VERSION=\"v${version}\""
 +  ];
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Opensource implementation of both encoder and decoder of the ITU G729 Annex A/B speech codec";
-+    homepage = "https://linphone.org/technical-corner/bcg729";
-+    changelog = "https://gitlab.linphone.org/BC/public/bcg729/raw/${version}/NEWS";
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ c0bw3b ];
-+    platforms = platforms.all;
-+  };
-+}
+ 
+   postInstall = ''
+     for i in $(cd $out/bin && ls); do
+@@ -50,8 +53,8 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with stdenv.lib; {
+-    homepage = http://www.linphone.org/;
+-    description = "Open Source video SIP softphone";
++    homepage = https://www.linphone.org/;
++    description = "Open source SIP phone for voice/video calls and instant messaging";
+     license = licenses.gpl2Plus;
+     platforms = platforms.linux;
+   };
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3268f707ef5c..2a2f98a9967a 100644
+index 2a2f98a9967a..d44cdbede51c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10697,6 +10697,8 @@ in
+@@ -19760,9 +19760,7 @@ in
  
-   bamf = callPackage ../development/libraries/bamf { };
+   links2 = callPackage ../applications/networking/browsers/links2 { };
  
-+  bcg729 = callPackage ../development/libraries/bcg729 { };
-+
-   bctoolbox = callPackage ../development/libraries/bctoolbox { };
+-  linphone = callPackage ../applications/networking/instant-messengers/linphone {
+-    polarssl = mbedtls_1_3;
+-  };
++  linphone = callPackage ../applications/networking/instant-messengers/linphone { };
  
-   beecrypt = callPackage ../development/libraries/beecrypt { };
+   linuxsampler = callPackage ../applications/audio/linuxsampler { };
+ 
