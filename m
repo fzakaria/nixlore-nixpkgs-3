@@ -1,36 +1,37 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] python: handout: 1.1.1 -> 1.1.2
-Date: Sun, 24 Nov 2019 09:37:09 +0000
-Message-ID: <74023.patch.a02614a13eb7@nixpkgs.nixlore.dev>
-In-Reply-To: <74023@nixpkgs.nixlore.dev>
-References: <74023@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [19.09] adoptopenjdk-bin: 11.0.3 -> 11.0.5, 8.0.222 -> 8.0.232 [Security fixes]
+Date: Sun, 24 Nov 2019 09:41:51 +0000
+Message-ID: <74024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74023/commits/a02614a13eb781ca96be6a2ce5b39e9dec2e340a
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74024
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/handout/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/handout/default.nix b/pkgs/development/python-modules/handout/default.nix
-index eb6cca3e6ec6..c5c111845d15 100644
---- a/pkgs/development/python-modules/handout/default.nix
-+++ b/pkgs/development/python-modules/handout/default.nix
-@@ -3,11 +3,11 @@
- 
- buildPythonPackage rec {
-   pname = "handout";
--  version = "1.1.1";
-+  version = "1.1.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "dbe5da9b422fa937b94a1a5221ce99387ebd75fe97ab4255e49b26d846b8614b";
-+    sha256 = "52daaf1f9a4cb2ceb88c1dedf85d22ef449b9422b424a2534d21f941e57bc915";
-   };
- 
-   propagatedBuildInputs = [ imageio imageio-ffmpeg ];
+Backport #70176 to release-19.09.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74024
+base-commit: d70000a1e91b0ece7fc39bbdcc7dd8ec74cc8c69
