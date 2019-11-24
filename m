@@ -1,32 +1,15 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] doc: Fix and clarify `allowInsecurePredicate` example
-Date: Sun, 24 Nov 2019 17:31:15 +0000
-Message-ID: <74057.patch.97baa2e21bcf@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] Merge branch 'wrapper-pname-support-19.09' into wrapper-pname-support
+Date: Sun, 24 Nov 2019 17:31:16 +0000
+Message-ID: <74057.patch.51991e960676@nixpkgs.nixlore.dev>
 In-Reply-To: <74057@nixpkgs.nixlore.dev>
 References: <74057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74057/commits/97baa2e21bcfad1c4e21333c31b6d12385b2e18e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74057/commits/51991e960676f33303c41dfac0d5956bf7846b24
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had made inbalanced parens. Remove unneeded parens for legibility too.
----
- doc/configuration.xml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/doc/configuration.xml b/doc/configuration.xml
-index 0d9786c2d6a2..6720f54374a1 100644
---- a/doc/configuration.xml
-+++ b/doc/configuration.xml
-@@ -272,7 +272,7 @@
-      very short names:
- <programlisting>
- {
--  allowInsecurePredicate = (pkg: (builtins.stringLength (lib.getName pkg) &lt;= 5);
-+  allowInsecurePredicate = pkg: builtins.stringLength (lib.getName pkg) &lt;= 5;
- }
- </programlisting>
-     </para>
+[nixlore: commit 51991e960676f33303c41dfac0d5956bf7846b24 is a merge and has no patch of its own.]
