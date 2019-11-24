@@ -1,20 +1,27 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "gamb" <gamb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: v243 -> v243.3
-Date: Sun, 24 Nov 2019 11:16:48 +0000
-Message-ID: <74026.c557878931@nixpkgs.nixlore.dev>
-In-Reply-To: <74026@nixpkgs.nixlore.dev>
-References: <74026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bs-platform: init at 6.2.1
+Date: Sun, 24 Nov 2019 11:17:12 +0000
+Message-ID: <73570.rc349917043@nixpkgs.nixlore.dev>
+In-Reply-To: <73570.patch.542f4c577038@nixpkgs.nixlore.dev>
+References: <73570@nixpkgs.nixlore.dev> <73570.patch.542f4c577038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74026#issuecomment-557878931
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73570#discussion_r349917043
+X-GitHub-Login: gamb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would sufficient QA be overriding systemd.package to this rev and
-> giving it a spin?
+> diff --git a/pkgs/development/compilers/bs-platform/bs-platform-62.nix b/pkgs/development/compilers/bs-platform/bs-platform-62.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +
+> +  patchPhase = ''
+> +    sed -i 's:./configure.py --bootstrap:python3.5 ./configure.py --bootstrap:' ./scripts/install.js
+> +
+> +    mkdir -p ./native/${ocaml-version}/bin
+> +    for name in $(find ${ocaml}/bin -printf "%P\n");
+> +    do
+> +        ln -sf ${ocaml}/bin/$name ./native/${ocaml-version}/bin/$name
 
-It is sufficient to verify that it isn't utterly broken. I'll switch my
-laptops configuration to this revision once my hydra finished building
-this PR. (I previously only build it on top of master)
+Think we could drop the for-loop as this can work as: `ln -sf ${ocaml}/bin/* ./native/${ocaml-version}/bin`
