@@ -1,37 +1,48 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] giac-with-xcas: fix build
-Date: Sun, 24 Nov 2019 19:15:03 +0000
-Message-ID: <74068@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] giac-with-xcas: fix build
+Date: Sun, 24 Nov 2019 19:15:04 +0000
+Message-ID: <74068.patch.3041e577883a@nixpkgs.nixlore.dev>
+In-Reply-To: <74068@nixpkgs.nixlore.dev>
+References: <74068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74068/commits/3041e577883afb52d055d60496acdcd0fad64221
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 remove libGLU_combined package and replace with libGL and libGLU
-
-noticed it was broken while reviewing #73958
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74068
-base-commit: 17327d9b83ec08bcaf742a644d929c6758350bbd
+ pkgs/applications/science/math/giac/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/science/math/giac/default.nix b/pkgs/applications/science/math/giac/default.nix
+index 862761fe6fb5..b3777528ecda 100644
+--- a/pkgs/applications/science/math/giac/default.nix
++++ b/pkgs/applications/science/math/giac/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, fetchpatch, texlive, bison, flex, liblapack
++{ stdenv, lib, fetchurl, fetchpatch, texlive, bison, flex, liblapack
+ , gmp, mpfr, pari, ntl, gsl, blas, mpfi, ecm, glpk, nauty
+ , readline, gettext, libpng, libao, gfortran, perl
+ , enableGUI ? false, libGL ? null, libGLU ? null, xorg ? null, fltk ? null
+@@ -7,8 +7,7 @@
+ assert enableGUI -> libGLU != null && libGL != null && xorg != null && fltk != null;
+ 
+ stdenv.mkDerivation rec {
+-  name = "${attr}-${version}";
+-  attr = if enableGUI then "giac-with-xcas" else "giac";
++  pname = "giac${lib.optionalString enableGUI "-with-xcas"}";
+   version = "1.5.0-21"; # TODO try to remove preCheck phase on upgrade
+ 
+   src = fetchurl {
+@@ -104,7 +103,7 @@ stdenv.mkDerivation rec {
+     description = "A free computer algebra system (CAS)";
+     homepage = "https://www-fourier.ujf-grenoble.fr/~parisse/giac.html";
+     license = licenses.gpl3Plus;
+-    platforms = platforms.unix;
++    platforms = platforms.linux ++ (optionals (!enableGUI) platforms.darwin);
+     maintainers = [ maintainers.symphorien ];
+   };
+ }
