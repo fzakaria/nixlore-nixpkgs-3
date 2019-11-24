@@ -1,27 +1,27 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "aristaeus" <aristaeus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.glusterfs: port to python
-Date: Sun, 24 Nov 2019 01:01:29 +0000
-Message-ID: <74003.rc349897829@nixpkgs.nixlore.dev>
-In-Reply-To: <74003.rc349897271@nixpkgs.nixlore.dev>
-References: <74003@nixpkgs.nixlore.dev> <74003.rc349897271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/awstats: refactor module
+Date: Sun, 24 Nov 2019 01:01:54 +0000
+Message-ID: <73959.rc349897851@nixpkgs.nixlore.dev>
+In-Reply-To: <73959.rc349870563@nixpkgs.nixlore.dev>
+References: <73959@nixpkgs.nixlore.dev> <73959.rc349870563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74003#discussion_r349897829
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73959#discussion_r349897851
+X-GitHub-Login: aristaeus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/glusterfs.nix b/nixos/tests/glusterfs.nix
-> @@ -39,27 +39,27 @@ in {
+> diff --git a/nixos/modules/services/logging/awstats.nix b/nixos/modules/services/logging/awstats.nix
+> @@ -42,75 +141,133 @@ in
 > [...]
-> +    server1.wait_for_unit("glusterd.service")
-> +    server2.wait_for_unit("glusterd.service")
->  
->      # establish initial contact
-> -    $server1->succeed("sleep 2");
-> -    $server1->succeed("gluster peer probe server2");
-> -    $server1->succeed("gluster peer probe server1");
-> +    server1.succeed("sleep 2")
+> 
+> -    systemd.services.awstats-update = mkIf (cfg.updateAt != null) {
+> -      description = "awstats log collector";
+> -      script = "exec '${package.bin}/bin/awstats' -update -config=awstats.conf";
+> -      startAt = cfg.updateAt;
+> -    };
+> +    # update awstats
+> +    systemd.services = mkIf (cfg.updateAt != null) (mapAttrs' (name: opts:
 
-Fixed
+Yes, the only reason this needs to run as root is for reading the logs.
