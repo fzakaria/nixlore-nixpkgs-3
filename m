@@ -1,46 +1,46 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] binutils: Use pname
-Date: Sun, 24 Nov 2019 18:37:43 +0000
-Message-ID: <74065.patch.234446a447e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] cctools, darwin biutils: Use pname and version
+Date: Sun, 24 Nov 2019 18:37:44 +0000
+Message-ID: <74065.patch.ef328622e0db@nixpkgs.nixlore.dev>
 In-Reply-To: <74065@nixpkgs.nixlore.dev>
 References: <74065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74065/commits/234446a447e9a3ea8a436183eb1268100067a884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74065/commits/ef328622e0dbcdd28f8a42481633ff8db5db8f10
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/binutils/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/darwin/binutils/default.nix | 3 ++-
+ pkgs/os-specific/darwin/cctools/port.nix     | 2 +-
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
-index 32dbea1b2656..63713acde0e6 100644
---- a/pkgs/development/tools/misc/binutils/default.nix
-+++ b/pkgs/development/tools/misc/binutils/default.nix
-@@ -15,7 +15,7 @@ let
-   # is now upstream.
-   # https://sourceware.org/git/gitweb.cgi?p=binutils-gdb.git;a=commitdiff;h=330b90b5ffbbc20c5de6ae6c7f60c40fab2e7a4f;hp=99181ccac0fc7d82e7dabb05dc7466e91f1645d3
-   version = "2.31.1";
--  basename = "binutils-${version}";
-+  basename = "binutils";
-   # The targetPrefix prepended to binary names to allow multiple binuntils on the
-   # PATH to both be usable.
-   targetPrefix = lib.optionalString (stdenv.targetPlatform != stdenv.hostPlatform)
-@@ -23,12 +23,12 @@ let
- in
+diff --git a/pkgs/os-specific/darwin/binutils/default.nix b/pkgs/os-specific/darwin/binutils/default.nix
+index 9f9a0c747247..e31f9b91f97d 100644
+--- a/pkgs/os-specific/darwin/binutils/default.nix
++++ b/pkgs/os-specific/darwin/binutils/default.nix
+@@ -14,7 +14,8 @@ in
  
+ # TODO: loop over targetPrefixed binaries too
  stdenv.mkDerivation {
--  name = targetPrefix + basename;
-+  pname = targetPrefix + basename;
-   inherit version;
+-  name = "${targetPrefix}cctools-binutils-darwin";
++  pname = "${targetPrefix}cctools-binutils-darwin";
++  inherit (cctools) version;
+   outputs = [ "out" "info" "man" ];
+   buildCommand = ''
+     mkdir -p $out/bin $out/include
+diff --git a/pkgs/os-specific/darwin/cctools/port.nix b/pkgs/os-specific/darwin/cctools/port.nix
+index ff8f3eb5e265..cb49bd023cea 100644
+--- a/pkgs/os-specific/darwin/cctools/port.nix
++++ b/pkgs/os-specific/darwin/cctools/port.nix
+@@ -18,7 +18,7 @@ assert (!stdenv.hostPlatform.isDarwin) -> maloader != null;
  
-   # HACK to ensure that we preserve source from bootstrap binutils to not rebuild LLVM
-   src = stdenv.__bootPackages.binutils-unwrapped.src or (fetchurl {
--    url = "mirror://gnu/binutils/${basename}.tar.bz2";
-+    url = "mirror://gnu/binutils/${basename}-${version}.tar.bz2";
-     sha256 = "1l34hn1zkmhr1wcrgf0d4z7r3najxnw3cx2y2fk7v55zjlk3ik7z";
-   });
+ let
+   baseParams = rec {
+-    name = "${targetPrefix}cctools-port-${version}";
++    pname = "${targetPrefix}cctools-port";
+     version = "895";
  
+     src = fetchFromGitHub {
