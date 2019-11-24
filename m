@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ardek66" <ardek66@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixosTests.wordpress: port to python
-Date: Sun, 24 Nov 2019 16:45:13 +0000
-Message-ID: <73993.c557906063@nixpkgs.nixlore.dev>
-In-Reply-To: <73993@nixpkgs.nixlore.dev>
-References: <73993@nixpkgs.nixlore.dev>
+Subject: Re: Package request: mu editor
+Date: Sun, 24 Nov 2019 16:46:21 +0000
+Message-ID: <73975.c557906157@nixpkgs.nixlore.dev>
+In-Reply-To: <73975@nixpkgs.nixlore.dev>
+References: <73975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73993#issuecomment-557906063
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73975#issuecomment-557906157
+X-GitHub-Login: ardek66
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flokli Thanks. I hope we can have more of the tests not using `grep` for where we can actually use python.
+I think Mu can be a nice addition to the repos since it is a very nice tool for learning, and it can probably extend the use of NixOS. I'll try to package it.
