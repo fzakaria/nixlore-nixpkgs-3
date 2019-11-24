@@ -1,51 +1,57 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] libxml2: 2.9.9 -> 2.9.10
-Date: Sun, 24 Nov 2019 09:35:31 +0000
-Message-ID: <74023.patch.c3c77ecfded8@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] libxslt: 1.1.33 -> 1.1.34 (security)
+Date: Sun, 24 Nov 2019 09:35:32 +0000
+Message-ID: <74023.patch.4fec9d582bc6@nixpkgs.nixlore.dev>
 In-Reply-To: <74023@nixpkgs.nixlore.dev>
 References: <74023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74023/commits/c3c77ecfded84bf8106cf24f5abe2ba4009f6b34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74023/commits/4fec9d582bc6a41dafb20e2ea6dac18028227b95
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-disable python test which was previously failing anyway, but in previous
-versions it was being ignored
+addresses CVE-2019-18197
 ---
- pkgs/development/libraries/libxml2/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ .../development/libraries/libxslt/default.nix | 22 ++-----------------
+ 1 file changed, 2 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
-index 7ed50f612243..f5dcb3357f7c 100644
---- a/pkgs/development/libraries/libxml2/default.nix
-+++ b/pkgs/development/libraries/libxml2/default.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/development/libraries/libxslt/default.nix b/pkgs/development/libraries/libxslt/default.nix
+index ed77a1873a80..6d12329a7f51 100644
+--- a/pkgs/development/libraries/libxslt/default.nix
++++ b/pkgs/development/libraries/libxslt/default.nix
+@@ -10,31 +10,13 @@ with stdenv.lib;
  
  stdenv.mkDerivation rec {
-   pname = "libxml2";
--  version = "2.9.9";
-+  version = "2.9.10";
+   pname = "libxslt";
+-  version = "1.1.33";
++  version = "1.1.34";
  
    src = fetchurl {
      url = "http://xmlsoft.org/sources/${pname}-${version}.tar.gz";
--    sha256 = "0wd881jzvqayx0ihzba29jl80k06xj9ywp16kxacdqs3064p1ywl";
-+    sha256 = "07xynh8hcxb2yb1fs051xrgszjvj37wnxvxgsj10rzmqzy9y3zma";
+-    sha256 = "1j1q1swnsy8jgi9x7mclvkrqhfgn09886gdlr9wzk7a08i8n0dlf";
++    sha256 = "0zrzz6kjdyavspzik6fbkpvfpbd25r2qg6py5nnjaabrsr3bvccq";
    };
-   patches = [
-     # Upstream bugs:
-@@ -53,6 +53,12 @@ stdenv.mkDerivation rec {
  
-   enableParallelBuilding = true;
+-  patches = [
+-    (fetchpatch {
+-      name = "CVE-2019-11068.patch";
+-      url = "https://gitlab.gnome.org/GNOME/libxslt/commit/e03553605b45c88f0b4b2980adfbbb8f6fca2fd6.patch";
+-      sha256 = "0pkpb4837km15zgg6h57bncp66d5lwrlvkr73h0lanywq7zrwhj8";
+-    })
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/libxslt/commit/c5eb6cf3aba0af048596106ed839b4ae17ecbcb1.patch";
+-      name = "CVE-2019-13117.patch";
+-      sha256 = "0ynfq8y5h623cypj1426iiz7796n3mqbjqa24ndvh2am6rl5lw15";
+-    })
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/libxslt/commit/6ce8de69330783977dd14f6569419489875fb71b.patch";
+-      name = "CVE-2019-13118.patch";
+-      sha256 = "0bglz9m9sh2vi50qxcm06iqrazw3h45ycgxnp15iankq95z283iq";
+-    })
+-  ];
+-
+   outputs = [ "bin" "dev" "out" "man" "doc" ] ++ stdenv.lib.optional pythonSupport "py";
  
-+  # disable test that's problematic with newer pythons: see
-+  # https://mail.gnome.org/archives/xml/2017-August/msg00014.html
-+  preCheck = lib.optionalString (pythonSupport && !(python?pythonOlder && python.pythonOlder "3.5")) ''
-+    echo "" > python/tests/tstLastError.py
-+  '';
-+
-   doCheck = (stdenv.hostPlatform == stdenv.buildPlatform) && !stdenv.isDarwin &&
-     stdenv.hostPlatform.libc != "musl";
- 
+   buildInputs = [ libxml2.dev ]
