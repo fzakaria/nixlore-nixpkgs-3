@@ -1,40 +1,41 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/42] python3Packages.azure-cosmos: fix python3 namespace
-Date: Sun, 24 Nov 2019 05:01:18 +0000
-Message-ID: <74014.patch.9f13fecb9f52@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/42] pythonPackages.azure-keyvault: fix python3 namespace
+Date: Sun, 24 Nov 2019 05:01:19 +0000
+Message-ID: <74014.patch.f7ac595d4c54@nixpkgs.nixlore.dev>
 In-Reply-To: <74014@nixpkgs.nixlore.dev>
 References: <74014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74014/commits/9f13fecb9f52c41627a16caca40164fd8ca7dd35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74014/commits/f7ac595d4c5427edf2834a9d912892ae5fcf35b8
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/azure-cosmos/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/azure-keyvault/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/azure-cosmos/default.nix b/pkgs/development/python-modules/azure-cosmos/default.nix
-index 2b7c7ded276c..e6d1d28cd0a6 100644
---- a/pkgs/development/python-modules/azure-cosmos/default.nix
-+++ b/pkgs/development/python-modules/azure-cosmos/default.nix
-@@ -1,5 +1,6 @@
- { buildPythonPackage
- , lib
+diff --git a/pkgs/development/python-modules/azure-keyvault/default.nix b/pkgs/development/python-modules/azure-keyvault/default.nix
+index ed0fe138769e..2cd0d0d072a5 100644
+--- a/pkgs/development/python-modules/azure-keyvault/default.nix
++++ b/pkgs/development/python-modules/azure-keyvault/default.nix
+@@ -1,5 +1,7 @@
+ { lib
+ , buildPythonPackage
 +, python
++, isPy3k
  , fetchPypi
- , six
- , requests
-@@ -16,6 +17,10 @@ buildPythonPackage rec {
+ , azure-common
+ , azure-nspkg
+@@ -26,6 +28,10 @@ buildPythonPackage rec {
+     cryptography
+   ];
  
-   propagatedBuildInputs = [ six requests ];
- 
-+  postInstall = ''
++  postInstall = lib.optionalString isPy3k ''
 +    rm $out/${python.sitePackages}/azure/__init__.py
 +  '';
 +
-   # requires an active Azure Cosmos service
+   # has no tests
    doCheck = false;
  
