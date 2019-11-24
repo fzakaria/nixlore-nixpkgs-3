@@ -1,15 +1,19 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tnef: 1.4.17 -> 1.4.18, addressing CVE-2019-18849
-Date: Sun, 24 Nov 2019 15:09:50 +0000
-Message-ID: <73882.c557897534@nixpkgs.nixlore.dev>
-In-Reply-To: <73882@nixpkgs.nixlore.dev>
-References: <73882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openxray: make it work again
+Date: Sun, 24 Nov 2019 15:10:13 +0000
+Message-ID: <73753.r321967515@nixpkgs.nixlore.dev>
+In-Reply-To: <73753@nixpkgs.nixlore.dev>
+References: <73753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73882#issuecomment-557897534
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73753#pullrequestreview-321967515
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@risicle I'm backporting it
+Approved.
+
+tested with nix-review, seems to work
+
+Reviewed-by: lassulus <lassulus@users.noreply.github.com>
