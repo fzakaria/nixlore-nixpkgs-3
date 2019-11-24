@@ -1,27 +1,99 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.prosody*: port to python
-Date: Sun, 24 Nov 2019 12:05:51 +0000
-Message-ID: <74031@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.prosody*: port to python
+Date: Sun, 24 Nov 2019 12:05:52 +0000
+Message-ID: <74031.patch.433972d65b61@nixpkgs.nixlore.dev>
+In-Reply-To: <74031@nixpkgs.nixlore.dev>
+References: <74031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74031/commits/433972d65b61105abc0f57037fac58676ff986b1
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#72828
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74031
-base-commit: c24ce71a9b9aa0b62ce82b6212b4a3a69838185d
+ nixos/tests/xmpp/prosody-mysql.nix | 20 ++++++++++----------
+ nixos/tests/xmpp/prosody.nix       | 20 ++++++++++----------
+ 2 files changed, 20 insertions(+), 20 deletions(-)
+
+diff --git a/nixos/tests/xmpp/prosody-mysql.nix b/nixos/tests/xmpp/prosody-mysql.nix
+index 62b4a17421e5..0507227021b2 100644
+--- a/nixos/tests/xmpp/prosody-mysql.nix
++++ b/nixos/tests/xmpp/prosody-mysql.nix
+@@ -1,4 +1,4 @@
+-import ../make-test.nix {
++import ../make-test-python.nix {
+   name = "prosody-mysql";
+ 
+   nodes = {
+@@ -57,21 +57,21 @@ import ../make-test.nix {
+   };
+ 
+   testScript = { nodes, ... }: ''
+-    $mysql->waitForUnit('mysql.service');
+-    $server->waitForUnit('prosody.service');
+-    $server->succeed('prosodyctl status') =~ /Prosody is running/;
++    mysql.wait_for_unit("mysql.service")
++    server.wait_for_unit("prosody.service")
++    server.succeed('prosodyctl status | grep "Prosody is running"')
+ 
+     # set password to 'nothunter2' (it's asked twice)
+-    $server->succeed('yes nothunter2 | prosodyctl adduser cthon98@example.com');
++    server.succeed("yes nothunter2 | prosodyctl adduser cthon98@example.com")
+     # set password to 'y'
+-    $server->succeed('yes | prosodyctl adduser azurediamond@example.com');
++    server.succeed("yes | prosodyctl adduser azurediamond@example.com")
+     # correct password to 'hunter2'
+-    $server->succeed('yes hunter2 | prosodyctl passwd azurediamond@example.com');
++    server.succeed("yes hunter2 | prosodyctl passwd azurediamond@example.com")
+ 
+-    $client->succeed("send-message");
++    client.succeed("send-message")
+ 
+-    $server->succeed('prosodyctl deluser cthon98@example.com');
+-    $server->succeed('prosodyctl deluser azurediamond@example.com');
++    server.succeed("prosodyctl deluser cthon98@example.com")
++    server.succeed("prosodyctl deluser azurediamond@example.com")
+   '';
+ }
+ 
+diff --git a/nixos/tests/xmpp/prosody.nix b/nixos/tests/xmpp/prosody.nix
+index 8331c7b6d331..9d1374bff6bd 100644
+--- a/nixos/tests/xmpp/prosody.nix
++++ b/nixos/tests/xmpp/prosody.nix
+@@ -1,4 +1,4 @@
+-import ../make-test.nix {
++import ../make-test-python.nix {
+   name = "prosody";
+ 
+   nodes = {
+@@ -28,19 +28,19 @@ import ../make-test.nix {
+   };
+ 
+   testScript = { nodes, ... }: ''
+-    $server->waitForUnit('prosody.service');
+-    $server->succeed('prosodyctl status') =~ /Prosody is running/;
++    server.wait_for_unit("prosody.service")
++    server.succeed('prosodyctl status | grep "Prosody is running"')
+ 
+     # set password to 'nothunter2' (it's asked twice)
+-    $server->succeed('yes nothunter2 | prosodyctl adduser cthon98@example.com');
++    server.succeed("yes nothunter2 | prosodyctl adduser cthon98@example.com")
+     # set password to 'y'
+-    $server->succeed('yes | prosodyctl adduser azurediamond@example.com');
+-    # correct password to 'hunter2'
+-    $server->succeed('yes hunter2 | prosodyctl passwd azurediamond@example.com');
++    server.succeed("yes | prosodyctl adduser azurediamond@example.com")
++    # correct password to "hunter2"
++    server.succeed("yes hunter2 | prosodyctl passwd azurediamond@example.com")
+ 
+-    $client->succeed("send-message");
++    client.succeed("send-message")
+ 
+-    $server->succeed('prosodyctl deluser cthon98@example.com');
+-    $server->succeed('prosodyctl deluser azurediamond@example.com');
++    server.succeed("prosodyctl deluser cthon98@example.com")
++    server.succeed("prosodyctl deluser azurediamond@example.com")
+   '';
+ }
