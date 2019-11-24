@@ -1,27 +1,29 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixosTests.wordpress: port to python
-Date: Sun, 24 Nov 2019 21:27:21 +0000
-Message-ID: <73993.rc349948260@nixpkgs.nixlore.dev>
-In-Reply-To: <73993.patch.069364f34897@nixpkgs.nixlore.dev>
-References: <73993@nixpkgs.nixlore.dev> <73993.patch.069364f34897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.arviz: init at 0.5.1
+Date: Sun, 24 Nov 2019 21:41:26 +0000
+Message-ID: <73988.rc349949011@nixpkgs.nixlore.dev>
+In-Reply-To: <73988.rc349892407@nixpkgs.nixlore.dev>
+References: <73988@nixpkgs.nixlore.dev> <73988.rc349892407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73993#discussion_r349948260
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73988#discussion_r349949011
+X-GitHub-Login: OmnipotentEntity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/wordpress.nix b/nixos/tests/wordpress.nix
-> @@ -23,19 +27,31 @@ import ./make-test.nix ({ pkgs, ... }:
+> diff --git a/pkgs/development/python-modules/arviz/default.nix b/pkgs/development/python-modules/arviz/default.nix
+> @@ -0,0 +1,55 @@
 > [...]
->  
-> +    with subtest("wordpress-init went through"):
-> +        for site_name in site_names:
-> +            info = machine.get_unit_info(f"wordpress-init-{site_name}")
-> +            assert info.Result == "success"
+> +    pymc3
+> +    #pystan
+> +    emcee
+> +  ];
 > +
-> +    with subtest("secret keys are set"):
-> +        re.compile(r"^define.*NONCE_SALT.{64,};$")
+> +  # check requires pymc3, which is currently broken, and pystan, which is not
+> +  # yet packaged
+> +  doCheck = false;
 
-not sure what the `r` is here but you probably wanted to assign this to a variable so you could you it.
+That does fix the issue with the home directory, but there's also a problem that the saved_models directory was stripped out of the pypi distribution (and they don't do github releases or github version tagging after 0.3.2), and the last four tests rely on those models.
+
+Any ideas?
