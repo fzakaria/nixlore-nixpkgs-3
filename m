@@ -1,19 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add support for PEP 513 "manylinux1" wheels
-Date: Thu, 21 Nov 2019 14:40:53 +0000
-Message-ID: <71935.c557114412@nixpkgs.nixlore.dev>
-In-Reply-To: <71935@nixpkgs.nixlore.dev>
-References: <71935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/42] azure-cli: init at 2.0.76
+Date: Sun, 24 Nov 2019 03:46:51 +0000
+Message-ID: <71797.c557854999@nixpkgs.nixlore.dev>
+In-Reply-To: <71797@nixpkgs.nixlore.dev>
+References: <71797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71935#issuecomment-557114412
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71797#issuecomment-557854999
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Packages and lists for manylinux https://github.com/NixOS/nixpkgs/pull/73866.
-
-I am not sure what to do with the configuration of manylinux. Right now it is very strict, changing the configuration requires you to essentially rebuild Python. Claiming manylinux compatibility is in my opinion not correct. The environment variable seems like a useful middleground, however, we should then have variables for `manylinux1`, `manylinux2010` and `manylinux2014`, which is maybe too much.
-
-I'm playing now a bit with `poetry2nix` (cc @adisbladis). Claiming `manylinux` compatibility is very useful in order to be able to lock a file, even when it downloads "broken" wheels. Maybe we just should not protect users.
+I was going to wait for 2.0.77 to release, but I'm assuming they won't do a release before black friday, so going to merge.
