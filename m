@@ -1,15 +1,27 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [19.09] adoptopenjdk-bin: 11.0.3 -> 11.0.5, 8.0.222 -> 8.0.232 [Security fixes]
-Date: Sun, 24 Nov 2019 10:46:59 +0000
-Message-ID: <74024.merged.1574592419@nixpkgs.nixlore.dev>
-In-Reply-To: <74024@nixpkgs.nixlore.dev>
-References: <74024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixosTests.wordpress: port to python
+Date: Sun, 24 Nov 2019 10:48:20 +0000
+Message-ID: <73993.rc349915734@nixpkgs.nixlore.dev>
+In-Reply-To: <73993.patch.069364f34897@nixpkgs.nixlore.dev>
+References: <73993@nixpkgs.nixlore.dev> <73993.patch.069364f34897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74024
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73993#discussion_r349915734
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.09 as 308240791efb2ad17ac7bb06871c1e100c370a32.
+> diff --git a/nixos/tests/wordpress.nix b/nixos/tests/wordpress.nix
+> @@ -23,19 +23,26 @@ import ./make-test.nix ({ pkgs, ... }:
+> [...]
+> +        "systemctl --no-pager show wordpress-init-site2.local.service | grep 'ExecStart=.*status=0'"
+> +    )
+> +    machine.succeed(
+> +        "grep -E '^define.*NONCE_SALT.{64,};\$' /var/lib/wordpress/site1.local/secret-keys.php"
+> +    )
+> +    machine.succeed(
+> +        "grep -E '^define.*NONCE_SALT.{64,};\$' /var/lib/wordpress/site2.local/secret-keys.php"
+> +    )
+
+The only thing that defers between these two commands is the service name being `1` or `2` or this directory having `site{number}`.
