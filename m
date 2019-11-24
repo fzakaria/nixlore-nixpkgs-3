@@ -1,38 +1,40 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] python: Django: 2.2.6 -> 2.2.7
-Date: Sun, 24 Nov 2019 09:36:54 +0000
-Message-ID: <74023.patch.c47d8fc082d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] python: dotnetcore2: 2.1.9 -> 2.1.11
+Date: Sun, 24 Nov 2019 09:36:55 +0000
+Message-ID: <74023.patch.bb103e7e707f@nixpkgs.nixlore.dev>
 In-Reply-To: <74023@nixpkgs.nixlore.dev>
 References: <74023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74023/commits/c47d8fc082d3b4314239f5ff0fb861de0b6700b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74023/commits/bb103e7e707f7b49e05fb2d2b9e9ef020a875e4d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/django/2_2.nix | 4 ++--
+ pkgs/development/python-modules/dotnetcore2/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django/2_2.nix b/pkgs/development/python-modules/django/2_2.nix
-index eccf694425e8..aaf93be8b978 100644
---- a/pkgs/development/python-modules/django/2_2.nix
-+++ b/pkgs/development/python-modules/django/2_2.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/development/python-modules/dotnetcore2/default.nix b/pkgs/development/python-modules/dotnetcore2/default.nix
+index c885466f5af2..5432bc2888e2 100644
+--- a/pkgs/development/python-modules/dotnetcore2/default.nix
++++ b/pkgs/development/python-modules/dotnetcore2/default.nix
+@@ -7,7 +7,7 @@
  
  buildPythonPackage rec {
-   pname = "Django";
--  version = "2.2.6";
-+  version = "2.2.7";
+   pname = "dotnetcore2";
+-  version = "2.1.9";
++  version = "2.1.11";
+   format = "wheel";
+   disabled = isPy27;
  
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "a8ca1033acac9f33995eb2209a6bf18a4681c3e5269a878e9a7e0b7384ed1ca3";
-+    sha256 = "16040e1288c6c9f68c6da2fe75ebde83c0a158f6f5d54f4c5177b0c1478c5b86";
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
+     inherit pname version format;
+     python = "py3";
+     platform = "manylinux1_x86_64";
+-    sha256 = "0h1igixk84md68z7gwj1vd6ki4d5drxh0ih5zww8xcr3qh5r0drb";
++    sha256 = "a335fb0abdaaeee7ba128b81b5350adfc5d2b2adf6a64cbc4d1a3b7cdf8560da";
    };
  
-   patches = stdenv.lib.optional withGdal
+   nativeBuildInputs = [ unzip ];
