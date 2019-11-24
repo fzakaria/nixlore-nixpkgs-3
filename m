@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gotify-server: port test to python test-driver
-Date: Sun, 24 Nov 2019 13:18:29 +0000
-Message-ID: <74034.c557887629@nixpkgs.nixlore.dev>
-In-Reply-To: <74034@nixpkgs.nixlore.dev>
-References: <74034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networking.vpnc: remove option
+Date: Sun, 24 Nov 2019 13:20:54 +0000
+Message-ID: <74035.r321961650@nixpkgs.nixlore.dev>
+In-Reply-To: <74035@nixpkgs.nixlore.dev>
+References: <74035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74034#issuecomment-557887629
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74035#pullrequestreview-321961650
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test gotify-server
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
