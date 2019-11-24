@@ -1,17 +1,19 @@
-From: "magenbluten" <magenbluten@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dpdk: build with meson, odp-dpdk: -> 1.22.0.0
-Date: Sun, 24 Nov 2019 15:17:46 +0000
-Message-ID: <73186.r321967932@nixpkgs.nixlore.dev>
-In-Reply-To: <73186@nixpkgs.nixlore.dev>
-References: <73186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openarena: fix service's binary name
+Date: Sun, 24 Nov 2019 15:54:53 +0000
+Message-ID: <73553.r321969858@nixpkgs.nixlore.dev>
+In-Reply-To: <73553@nixpkgs.nixlore.dev>
+References: <73553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73186#pullrequestreview-321967932
-X-GitHub-Login: magenbluten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73553#pullrequestreview-321969858
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: magenbluten <magenbluten@users.noreply.github.com>
+tested with nix-review, tests completes successfully
+
+Reviewed-by: lassulus <lassulus@users.noreply.github.com>
