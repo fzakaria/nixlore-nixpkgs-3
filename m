@@ -1,36 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] python: graph_nets: 1.0.4 -> 1.0.5
-Date: Sun, 24 Nov 2019 09:37:06 +0000
-Message-ID: <74023.patch.32eb89b016ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] python: graphite-web: 1.1.5 -> 1.1.6
+Date: Sun, 24 Nov 2019 09:37:07 +0000
+Message-ID: <74023.patch.4a30082f542c@nixpkgs.nixlore.dev>
 In-Reply-To: <74023@nixpkgs.nixlore.dev>
 References: <74023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74023/commits/32eb89b016ac56277f4cc3e36f031c828d4bd42f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74023/commits/4a30082f542c17ee107e80e4c7138c1dec831f7f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/graph_nets/default.nix | 4 ++--
+ pkgs/development/python-modules/graphite-web/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/graph_nets/default.nix b/pkgs/development/python-modules/graph_nets/default.nix
-index c262331a6e13..6b2536d37b39 100644
---- a/pkgs/development/python-modules/graph_nets/default.nix
-+++ b/pkgs/development/python-modules/graph_nets/default.nix
-@@ -13,11 +13,11 @@
+diff --git a/pkgs/development/python-modules/graphite-web/default.nix b/pkgs/development/python-modules/graphite-web/default.nix
+index ecdb76173fa1..88e3118d4561 100644
+--- a/pkgs/development/python-modules/graphite-web/default.nix
++++ b/pkgs/development/python-modules/graphite-web/default.nix
+@@ -6,13 +6,13 @@ if django.version != "1.8.19"
+ then throw "graphite-web should be build with django_1_8 and django_tagging_0_4_3"
+ else buildPythonPackage rec {
+   pname = "graphite-web";
+-  version = "1.1.5";
++  version = "1.1.6";
  
- buildPythonPackage rec {
-   pname = "graph_nets";
--  version = "1.0.4";
-+  version = "1.0.5";
+   disabled = isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "6f27f0358a477d4ec3ab300bf09944b4dfdd5c10b0a5f7ac06bcb32d1327ebe1";
-+    sha256 = "73e98a5930c6c7b609257ada2cf4523db70810343e0593bf0fa710b77e991933";
+-    sha256 = "d43945d190f2b3a6d18daa6ace9a1bd3695e93dc593f50cd72c2af420883b99d";
++    sha256 = "f4c293008ad588456397cd125cdad7f47f4bab5b6dd82b5fb69f5467e7346a2a";
    };
  
-   postPatch = ''
+   propagatedBuildInputs = [
