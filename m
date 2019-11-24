@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.bees: port to python
-Date: Sun, 24 Nov 2019 17:50:36 +0000
-Message-ID: <74001.merged.1574617836@nixpkgs.nixlore.dev>
-In-Reply-To: <74001@nixpkgs.nixlore.dev>
-References: <74001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] WIP: Merge master into structured attrs
+Date: Sun, 24 Nov 2019 17:51:23 +0000
+Message-ID: <73849.c557911569@nixpkgs.nixlore.dev>
+In-Reply-To: <73849@nixpkgs.nixlore.dev>
+References: <73849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74001
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73849#issuecomment-557911569
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff64fee0f85dc13dbc4e0105534c08d19034865f.
+Thanks for fixing the merge!
