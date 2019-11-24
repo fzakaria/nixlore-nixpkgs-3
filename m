@@ -1,27 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Refresh LinPhone ecosystem
-Date: Sun, 24 Nov 2019 16:21:07 +0000
-Message-ID: <74043.rc349932960@nixpkgs.nixlore.dev>
-In-Reply-To: <74043.patch.9c4f51220eeb@nixpkgs.nixlore.dev>
-References: <74043@nixpkgs.nixlore.dev> <74043.patch.9c4f51220eeb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.bees: port to python
+Date: Sun, 24 Nov 2019 16:21:30 +0000
+Message-ID: <74001.rc349932979@nixpkgs.nixlore.dev>
+In-Reply-To: <74001.rc349928967@nixpkgs.nixlore.dev>
+References: <74001@nixpkgs.nixlore.dev> <74001.rc349928967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74043#discussion_r349932960
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74001#discussion_r349932979
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/linphone/default.nix b/pkgs/applications/networking/instant-messengers/linphone/default.nix
-> @@ -27,21 +26,23 @@ stdenv.mkDerivation rec {
+> diff --git a/nixos/tests/bees.nix b/nixos/tests/bees.nix
+> @@ -29,27 +29,31 @@ import ./make-test.nix ({ lib, ... }:
 > [...]
-> -    -I${cairo.dev}/include/cairo -I${pango.dev}/include/pango-1.0
-> -    -I${gtk2}/lib/gtk-2.0/include
-> -    -DLIBLINPHONE_GIT_VERSION=\"v${version}\"
-> -    ";
-> +  NIX_CFLAGS_COMPILE = [
-> +    "-Wno-error"
-> +    "-I${glib.dev}/include/glib-2.0"
-> +    "-I${glib.out}/lib/glib-2.0/include -I${gtk2.dev}/include/gtk-2.0/"
+> -    $machine->succeed("sync");
+> -    $machine->fail(q(${someContentIsShared "/aux1"}));
+> -    $machine->fail(q(${someContentIsShared "/aux2"}));
+> -    $machine->succeed("systemctl start beesd\@aux1.service");
+> +    machine.succeed("dd if=/dev/urandom of=/aux1/dedup-me-1 bs=1M count=8")
+> +    machine.succeed("cp --reflink=never /aux1/dedup-me-1 /aux1/dedup-me-2")
+> +    machine.succeed("cp --reflink=never /aux1/* /aux2/")
+> +    machine.succeed("sync")
 
-Maybe if it is split into strings, there should be a string per logical part?
+Updated, thanks.
