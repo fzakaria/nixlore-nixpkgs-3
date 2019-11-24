@@ -1,12 +1,12 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add test driver py copy from vm
-Date: Sun, 24 Nov 2019 20:32:46 +0000
-Message-ID: <74077.rc349945255@nixpkgs.nixlore.dev>
-In-Reply-To: <74077.patch.ad38a08ecbf1@nixpkgs.nixlore.dev>
-References: <74077@nixpkgs.nixlore.dev> <74077.patch.ad38a08ecbf1@nixpkgs.nixlore.dev>
+Date: Sun, 24 Nov 2019 20:34:21 +0000
+Message-ID: <74077.rc349945369@nixpkgs.nixlore.dev>
+In-Reply-To: <74077.rc349945255@nixpkgs.nixlore.dev>
+References: <74077@nixpkgs.nixlore.dev> <74077.rc349945255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74077#discussion_r349945255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74077#discussion_r349945369
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            shared_temp = pathlib.Path(shared_td)
 > +            shared_temp_in = int_shared_dir / shared_temp.name
 
-Can you inline `int_shared_dir` into here?
+I'd prefix paths valid inside the VM context with `vm_`.
