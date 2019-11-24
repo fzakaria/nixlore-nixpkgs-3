@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] spaCy 2.2.3 and required dependency updates
-Date: Sun, 24 Nov 2019 19:18:21 +0000
-Message-ID: <73912.r321979725@nixpkgs.nixlore.dev>
-In-Reply-To: <73912@nixpkgs.nixlore.dev>
-References: <73912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] Pantheon use mutter334
+Date: Sun, 24 Nov 2019 19:20:28 +0000
+Message-ID: <73906.r321979825@nixpkgs.nixlore.dev>
+In-Reply-To: <73906@nixpkgs.nixlore.dev>
+References: <73906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73912#pullrequestreview-321979725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73906#pullrequestreview-321979825
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,16 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-`nix-review` passes on NixOS (failures are unrelated to PR)
+`nix-review` passes on NixOS
 diff LGTM
 commits LGTM
+can't test, don't run compatible DE
 
 ```
-[14 built (1 failed), 58 copied (124.0 MiB), 24.4 MiB DL]
-error: build of '/nix/store/7m40pcb7rlln9sx8x4nxfihcgdccqbn0-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/73912
-2 package failed to build:
-python38Packages.spacy python38Packages.textacy
-
-11 package were built:
-python27Packages.catalogue python27Packages.thinc python27Packages.wasabi python37Packages.catalogue python37Packages.spacy python37Packages.textacy python37Packages.thinc python37Packages.wasabi python38Packages.catalogue python38Packages.thinc python38Packages.wasabi
+[30 built, 120 copied (350.3 MiB), 61.3 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/73906
+18 package were built:
+pantheon.elementary-greeter pantheon.elementary-gsettings-schemas pantheon.elementary-session-settings pantheon.gala pantheon.switchboard-plug-pantheon-shell pantheon.switchboard-with-plugs pantheon.wingpanel pantheon.wingpanel-applications-menu pantheon.wingpanel-indicator-bluetooth pantheon.wingpanel-indicator-datetime pantheon.wingpanel-indicator-keyboard pantheon.wingpanel-indicator-network pantheon.wingpanel-indicator-nightlight pantheon.wingpanel-indicator-notifications pantheon.wingpanel-indicator-power pantheon.wingpanel-indicator-session pantheon.wingpanel-indicator-sound pantheon.wingpanel-with-indicators
 ```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
