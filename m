@@ -1,39 +1,39 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/42] pythonPackages.azure-keyvault: fix python3 namespace
-Date: Sun, 24 Nov 2019 05:01:19 +0000
-Message-ID: <74014.patch.f7ac595d4c54@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/42] python3Packages.azure-mgmt-applicationinsight: fix python3 namespace
+Date: Sun, 24 Nov 2019 05:01:20 +0000
+Message-ID: <74014.patch.992aa3b29a42@nixpkgs.nixlore.dev>
 In-Reply-To: <74014@nixpkgs.nixlore.dev>
 References: <74014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74014/commits/f7ac595d4c5427edf2834a9d912892ae5fcf35b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74014/commits/992aa3b29a420808b9cc3ccac11c871221b6a928
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/azure-keyvault/default.nix | 6 ++++++
+ .../azure-mgmt-applicationinsights/default.nix              | 6 ++++++
  1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/azure-keyvault/default.nix b/pkgs/development/python-modules/azure-keyvault/default.nix
-index ed0fe138769e..2cd0d0d072a5 100644
---- a/pkgs/development/python-modules/azure-keyvault/default.nix
-+++ b/pkgs/development/python-modules/azure-keyvault/default.nix
-@@ -1,5 +1,7 @@
+diff --git a/pkgs/development/python-modules/azure-mgmt-applicationinsights/default.nix b/pkgs/development/python-modules/azure-mgmt-applicationinsights/default.nix
+index d7e27eabf645..85b4f561dded 100644
+--- a/pkgs/development/python-modules/azure-mgmt-applicationinsights/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-applicationinsights/default.nix
+@@ -1,5 +1,6 @@
  { lib
  , buildPythonPackage
 +, python
-+, isPy3k
  , fetchPypi
- , azure-common
- , azure-nspkg
-@@ -26,6 +28,10 @@ buildPythonPackage rec {
-     cryptography
+ , msrest
+ , msrestazure
+@@ -26,6 +27,11 @@ buildPythonPackage rec {
+     azure-mgmt-nspkg
    ];
  
 +  postInstall = lib.optionalString isPy3k ''
-+    rm $out/${python.sitePackages}/azure/__init__.py
++    rm -f $out/${python.sitePackages}/azure/__init__.py
++    rm -f $out/${python.sitePackages}/azure/mgmt/__init__.py
 +  '';
 +
    # has no tests
