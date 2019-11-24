@@ -1,19 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Autoupgrade fails on laptops with wi-fi
-Date: Sun, 24 Nov 2019 23:53:00 +0000
-Message-ID: <73945.c557942585@nixpkgs.nixlore.dev>
-In-Reply-To: <73945@nixpkgs.nixlore.dev>
-References: <73945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacspeak: init at 51.0
+Date: Sun, 24 Nov 2019 23:54:46 +0000
+Message-ID: <73957.rc349957587@nixpkgs.nixlore.dev>
+In-Reply-To: <73957.patch.675a89fadea8@nixpkgs.nixlore.dev>
+References: <73957@nixpkgs.nixlore.dev> <73957.patch.675a89fadea8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73945#issuecomment-557942585
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73957#discussion_r349957587
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There was!
+> diff --git a/pkgs/applications/editors/emacs-modes/emacspeak/default.nix b/pkgs/applications/editors/emacs-modes/emacspeak/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +
+> +  preConfigure = ''
+> +    make config
+> +  '';
+> +
+> +  postBuild = ''
+> +  make espeak
+> +'';
 
-Units failing to start without a default available can require `network-online.target`. However, this is almost always a bad idea. Internet connectivity can come and go, especially on laptops travelling around, connecting to various WiFi networks. `network-online.target` also is reached once, and then stays pretty much active.
-
-Almost always, it's a better idea to make services somewhat resistant to network outages, either by making them fail and letting systemd restart it (`Restart=on-failure`, `RestartSec=10`), or by adding that kind of retry logic (plus finally giving up) to the executed service itself.
+fix alignment please
