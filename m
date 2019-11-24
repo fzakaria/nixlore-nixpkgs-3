@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] connman: move "networking.connman" options to "services.connman"
-Date: Sun, 24 Nov 2019 14:16:48 +0000
-Message-ID: <74030.c557892803@nixpkgs.nixlore.dev>
-In-Reply-To: <74030@nixpkgs.nixlore.dev>
-References: <74030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timewarrior: 1.1.1 -> 1.2.0
+Date: Sun, 24 Nov 2019 14:18:32 +0000
+Message-ID: <74037.merged.1574605112@nixpkgs.nixlore.dev>
+In-Reply-To: <74037@nixpkgs.nixlore.dev>
+References: <74037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74030#issuecomment-557892803
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74037
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we shouldn't have `services.networking.connman` but rather just have `services.connman`. Generally I don't think we should have `services.networking` as a lot of services have something to do with networking to varying degree and it will be impossible to draw a line where it belongs.
+Merged into master as 0c00c752b90fe18b4c709305999ed4f92e231789.
