@@ -1,199 +1,92 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] gst_all_1.gst-plugins-base: 1.16.0 -> 1.16.1
-Date: Sun, 24 Nov 2019 09:35:41 +0000
-Message-ID: <74023.patch.9e4fb4c23ceb@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] gst_all_1.gst-rtsp-server: 1.16.0 -> 1.16.1
+Date: Sun, 24 Nov 2019 09:35:42 +0000
+Message-ID: <74023.patch.c6eec8874a8c@nixpkgs.nixlore.dev>
 In-Reply-To: <74023@nixpkgs.nixlore.dev>
 References: <74023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74023/commits/9e4fb4c23ceba96f1a1b0e483d6908d2a6698db6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74023/commits/c6eec8874a8c307a332441b33c1d406e9f9e06df
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/gstreamer/base/default.nix      | 135 ++++++++++--------
- 1 file changed, 76 insertions(+), 59 deletions(-)
+ .../gstreamer/rtsp-server/default.nix         | 50 ++++++++++++-------
+ 1 file changed, 31 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/base/default.nix b/pkgs/development/libraries/gstreamer/base/default.nix
-index f09b8d0ed24f..d7d4439d30c6 100644
---- a/pkgs/development/libraries/gstreamer/base/default.nix
-+++ b/pkgs/development/libraries/gstreamer/base/default.nix
-@@ -1,63 +1,88 @@
--{ stdenv, fetchurl, fetchpatch, lib
--, pkgconfig, meson, ninja, gettext, gobject-introspection
--, python3, gstreamer, orc, pango, libtheora
--, libintl, libopus
+diff --git a/pkgs/development/libraries/gstreamer/rtsp-server/default.nix b/pkgs/development/libraries/gstreamer/rtsp-server/default.nix
+index 2922f2c92142..e602a96291e2 100644
+--- a/pkgs/development/libraries/gstreamer/rtsp-server/default.nix
++++ b/pkgs/development/libraries/gstreamer/rtsp-server/default.nix
+@@ -1,38 +1,50 @@
+-{ stdenv, fetchurl, meson, ninja, pkgconfig
+-, gettext, gobject-introspection
 +{ stdenv
 +, fetchurl
-+, lib
-+, pkgconfig
 +, meson
 +, ninja
++, pkgconfig
 +, gettext
 +, gobject-introspection
-+, python3
-+, gstreamer
-+, orc
-+, pango
-+, libtheora
-+, libintl
-+, libopus
- , isocodes
- , libjpeg
- , libvisual
- , tremor # provides 'virbisidec'
- , libGL
--, gtk-doc, docbook_xsl, docbook_xml_dtd_412
--, enableX11 ? stdenv.isLinux, libXv
--, enableWayland ? stdenv.isLinux, wayland
--, enableAlsa ? stdenv.isLinux, alsaLib
--, enableCocoa ? false, darwin
--, enableCdparanoia ? (!stdenv.isDarwin), cdparanoia }:
-+, gtk-doc
-+, docbook_xsl
-+, docbook_xml_dtd_43
-+, enableX11 ? stdenv.isLinux
-+, libXv
-+, enableWayland ? stdenv.isLinux
-+, wayland
-+, enableAlsa ? stdenv.isLinux
-+, alsaLib
-+, enableCocoa ? false
-+, darwin
-+, enableCdparanoia ? (!stdenv.isDarwin)
-+, cdparanoia
-+}:
+ , gst-plugins-base
+ , gst-plugins-bad
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "gst-plugins-base";
+   pname = "gst-rtsp-server";
 -  version = "1.16.0";
-+  version = "1.16.1";
- 
--  meta = with lib; {
--    description = "Base plugins and helper libraries";
--    homepage = https://gstreamer.freedesktop.org;
--    license = licenses.lgpl2Plus;
--    platforms = platforms.unix;
--    maintainers = with maintainers; [ matthewbauer ];
+-
+-  meta = with stdenv.lib; {
+-    description = "Gstreamer RTSP server";
+-    homepage    = "https://gstreamer.freedesktop.org";
+-    longDescription = ''
+-      a library on top of GStreamer for building an RTSP server.
+-    '';
+-    license     = licenses.lgpl2Plus;
+-    platforms   = platforms.linux ++ platforms.darwin;
+-    maintainers = with maintainers; [ bkchr ];
 -  };
-+  outputs = [ "out" "dev" ];
++  version = "1.16.1";
  
    src = fetchurl {
      url = "${meta.homepage}/src/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "1bmmdwbyy89ayb85xc48y217f6wdmpz96f30zm6v53z2a5xsm4s0";
-+    sha256 = "0aybbwnzm15074smdk2bamj3ssck3hjvmilvgh49f19xjf4w8g2w";
+-    sha256 = "069zy159izy50blci9fli1i2r8jh91qkmgrz1n0xqciy3bn9x3hr";
++    sha256 = "0i01f1nr0921z6z4nrh8icz76s2n7i228aqxg1ihvxl65ynsraxh";
    };
  
--  outputs = [ "out" "dev" ];
-+  patches = [
-+    ./fix_pkgconfig_includedir.patch
-+  ];
+   outputs = [ "out" "dev" ];
  
-   nativeBuildInputs = [
--    pkgconfig python3 gettext gobject-introspection
+-  nativeBuildInputs = [ meson ninja gettext gobject-introspection pkgconfig ];
++  nativeBuildInputs = [
 +    meson
 +    ninja
-+    pkgconfig
-+    python3
 +    gettext
 +    gobject-introspection
-+
-+    # docs
-     gtk-doc
--    # Without these, enabling the 'gtk_doc' gives us `FAILED: meson-install`
--    docbook_xsl docbook_xml_dtd_412
--  ]
--  # Broken meson with Darwin. Should hopefully be fixed soon. Tracking
--  # in https://bugzilla.gnome.org/show_bug.cgi?id=781148.
--  ++ lib.optionals (!stdenv.isDarwin) [ meson ninja ];
-+    docbook_xsl
-+    docbook_xml_dtd_43
++    pkgconfig
 +  ];
  
--  # On Darwin, we currently use autoconf, on all other systems Meson
--  # TODO Switch to Meson on Darwin as well
+-  buildInputs = [ gst-plugins-base gst-plugins-bad ];
 +  buildInputs = [
-+    orc
-+    libtheora
-+    libintl
-+    libopus
-+    isocodes
-+    libjpeg
-+    tremor
-+    libGL
-+  ] ++ lib.optional (!stdenv.isDarwin) libvisual
-+    ++ lib.optional enableAlsa alsaLib
-+    ++ lib.optionals enableX11 [ libXv pango ]
-+    ++ lib.optional enableWayland wayland
-+    ++ lib.optional enableCocoa darwin.apple_sdk.frameworks.Cocoa
-+    ++ lib.optional enableCdparanoia cdparanoia;
- 
--  # TODO How to pass these to Meson?
--  configureFlags = lib.optionals stdenv.isDarwin [
--    "--enable-x11=${if enableX11 then "yes" else "no"}"
--    "--enable-wayland=${if enableWayland then "yes" else "no"}"
--    "--enable-cocoa=${if enableCocoa then "yes" else "no"}"
--  ]
--  # Introspection fails on my MacBook currently
--  ++ lib.optional stdenv.isDarwin "--disable-introspection";
-+  propagatedBuildInputs = [
-+    gstreamer
++    gst-plugins-base
++    gst-plugins-bad
 +  ];
  
--  mesonFlags = lib.optionals (!stdenv.isDarwin) [
+   mesonFlags = [
 -    # Enables all features, so that we know when new dependencies are necessary.
 -    "-Dauto_features=enabled"
-+  mesonFlags = [
      "-Dexamples=disabled" # requires many dependencies and probably not useful for our users
-     "-Dgl-graphene=disabled" # not packaged in nixpkgs as of writing
-     # See https://github.com/GStreamer/gst-plugins-base/blob/d64a4b7a69c3462851ff4dcfa97cc6f94cd64aef/meson_options.txt#L15 for a list of choices
-@@ -65,36 +90,28 @@ stdenv.mkDerivation rec {
-     # We must currently disable gtk_doc API docs generation,
-     # because it is not compatible with some features being disabled.
-     # See for example
--    #     https://gitlab.gnome.org/GNOME/gnome-build-meta/issues/38
-+    #     https://gitlab.freedesktop.org/gstreamer/gst-plugins-base/issues/564
-     # for it failing because some Wayland symbols are missing.
-     # This problem appeared between 1.15.1 and 1.16.0.
-+    # In 1.18 they should switch to hotdoc, which should make this issue irrelevant.
-     "-Dgtk_doc=disabled"
-   ]
-   ++ lib.optional (!enableX11) "-Dx11=disabled"
-   # TODO How to disable Wayland?
-   ++ lib.optional (!enableAlsa) "-Dalsa=disabled"
--  ++ lib.optional (!enableCdparanoia) "-Dcdparanoia=disabled"
--  ;
--
--  buildInputs = [ orc libtheora libintl libopus isocodes libjpeg tremor libGL ]
--    ++ lib.optional (!stdenv.isDarwin) libvisual
--    ++ lib.optional enableAlsa alsaLib
--    ++ lib.optionals enableX11 [ libXv pango ]
--    ++ lib.optional enableWayland wayland
--    ++ lib.optional enableCocoa darwin.apple_sdk.frameworks.Cocoa
--    ++ lib.optional enableCdparanoia cdparanoia;
--
--  propagatedBuildInputs = [ gstreamer ];
-+  ++ lib.optional (!enableCdparanoia) "-Dcdparanoia=disabled";
- 
-   postPatch = ''
--    patchShebangs .
-+    patchShebangs common/scangobj-merge.py
-   '';
- 
--  enableParallelBuilding = true;
--
-   doCheck = false; # fails, wants DRI access for OpenGL
- 
--  patches = [
--    ./fix_pkgconfig_includedir.patch
--  ];
-+  meta = with lib; {
-+    description = "Base GStreamer plug-ins and helper libraries";
+   ];
++
++  meta = with stdenv.lib; {
++    description = "GStreamer RTSP server";
 +    homepage = "https://gstreamer.freedesktop.org";
++    longDescription = ''
++      A library on top of GStreamer for building an RTSP server.
++    '';
 +    license = licenses.lgpl2Plus;
 +    platforms = platforms.unix;
-+    maintainers = with maintainers; [ matthewbauer ];
++    maintainers = with maintainers; [ bkchr ];
 +  };
  }
