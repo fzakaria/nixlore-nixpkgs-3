@@ -1,121 +1,82 @@
 From: "Craig Hall" <ch9871@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] gcc: add version attribute
-Date: Sun, 24 Nov 2019 05:29:25 +0000
-Message-ID: <74017.patch.d7fd7ff6f18f@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] clang: add version attribute
+Date: Sun, 24 Nov 2019 05:29:26 +0000
+Message-ID: <74017.patch.c4a81ed5f774@nixpkgs.nixlore.dev>
 In-Reply-To: <74017@nixpkgs.nixlore.dev>
 References: <74017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74017/commits/d7fd7ff6f18fcde4072924c6beb71d6b3a664de8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74017/commits/c4a81ed5f77422da8da82237088ac71e75a29db2
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/gcc/4.8/default.nix      | 1 +
- pkgs/development/compilers/gcc/4.9/default.nix      | 1 +
- pkgs/development/compilers/gcc/5/default.nix        | 1 +
- pkgs/development/compilers/gcc/6/default.nix        | 1 +
- pkgs/development/compilers/gcc/7/default.nix        | 1 +
- pkgs/development/compilers/gcc/8/default.nix        | 1 +
- pkgs/development/compilers/gcc/9/default.nix        | 1 +
- pkgs/development/compilers/gcc/snapshot/default.nix | 1 +
- 8 files changed, 8 insertions(+)
+ pkgs/development/compilers/llvm/4/clang/default.nix | 1 +
+ pkgs/development/compilers/llvm/5/clang/default.nix | 1 +
+ pkgs/development/compilers/llvm/6/clang/default.nix | 1 +
+ pkgs/development/compilers/llvm/7/clang/default.nix | 1 +
+ pkgs/development/compilers/llvm/8/clang/default.nix | 1 +
+ 5 files changed, 5 insertions(+)
 
-diff --git a/pkgs/development/compilers/gcc/4.8/default.nix b/pkgs/development/compilers/gcc/4.8/default.nix
-index eee2c1a97a8c..9f26900a6e4c 100644
---- a/pkgs/development/compilers/gcc/4.8/default.nix
-+++ b/pkgs/development/compilers/gcc/4.8/default.nix
-@@ -111,6 +111,7 @@ assert x11Support -> (filter (x: x == null) ([ gtk2 libart_lgpl ] ++ xlibs)) ==
+diff --git a/pkgs/development/compilers/llvm/4/clang/default.nix b/pkgs/development/compilers/llvm/4/clang/default.nix
+index f50da39a6249..985e42612268 100644
+--- a/pkgs/development/compilers/llvm/4/clang/default.nix
++++ b/pkgs/development/compilers/llvm/4/clang/default.nix
+@@ -7,6 +7,7 @@ let
+   gcc = if stdenv.cc.isGNU then stdenv.cc.cc else stdenv.cc.cc.gcc;
+   self = stdenv.mkDerivation ({
+     name = "clang-${version}";
++    inherit version;
  
- stdenv.mkDerivation ({
-   name = crossNameAddon + "${name}${if stripped then "" else "-debug"}-${version}";
-+  inherit version;
+     src = fetch "cfe" "16vnv3msnvx33dydd17k2cq0icndi1a06bg5vcxkrhjjb1rqlwv1";
  
-   builder = ../builder.sh;
+diff --git a/pkgs/development/compilers/llvm/5/clang/default.nix b/pkgs/development/compilers/llvm/5/clang/default.nix
+index 7a3b151f8358..c568b694a890 100644
+--- a/pkgs/development/compilers/llvm/5/clang/default.nix
++++ b/pkgs/development/compilers/llvm/5/clang/default.nix
+@@ -7,6 +7,7 @@ let
+   gcc = if stdenv.cc.isGNU then stdenv.cc.cc else stdenv.cc.cc.gcc;
+   self = stdenv.mkDerivation ({
+     name = "clang-${version}";
++    inherit version;
  
-diff --git a/pkgs/development/compilers/gcc/4.9/default.nix b/pkgs/development/compilers/gcc/4.9/default.nix
-index b4ac68be1a33..baa78122d837 100644
---- a/pkgs/development/compilers/gcc/4.9/default.nix
-+++ b/pkgs/development/compilers/gcc/4.9/default.nix
-@@ -116,6 +116,7 @@ assert x11Support -> (filter (x: x == null) ([ gtk2 libart_lgpl ] ++ xlibs)) ==
+     src = fetch "cfe" "0018520c4qxf5hgjdqgpz2dgl3faf4gsz87fdlb8zdmx99rfk77s";
  
- stdenv.mkDerivation ({
-   name = crossNameAddon + "${name}${if stripped then "" else "-debug"}-${version}";
-+  inherit version;
+diff --git a/pkgs/development/compilers/llvm/6/clang/default.nix b/pkgs/development/compilers/llvm/6/clang/default.nix
+index ff9064f455ec..4153c5a2b728 100644
+--- a/pkgs/development/compilers/llvm/6/clang/default.nix
++++ b/pkgs/development/compilers/llvm/6/clang/default.nix
+@@ -7,6 +7,7 @@ let
+   gcc = if stdenv.cc.isGNU then stdenv.cc.cc else stdenv.cc.cc.gcc;
+   self = stdenv.mkDerivation ({
+     name = "clang-${version}";
++    inherit version;
  
-   builder = ../builder.sh;
+     src = fetch "cfe" "0rxn4rh7rrnsqbdgp4gzc8ishbkryhpl1kd3mpnxzpxxhla3y93w";
  
-diff --git a/pkgs/development/compilers/gcc/5/default.nix b/pkgs/development/compilers/gcc/5/default.nix
-index cb327864f6e4..d506e15dcbe6 100644
---- a/pkgs/development/compilers/gcc/5/default.nix
-+++ b/pkgs/development/compilers/gcc/5/default.nix
-@@ -107,6 +107,7 @@ assert x11Support -> (filter (x: x == null) ([ gtk2 libart_lgpl ] ++ xlibs)) ==
+diff --git a/pkgs/development/compilers/llvm/7/clang/default.nix b/pkgs/development/compilers/llvm/7/clang/default.nix
+index e49c8387f7ef..1dd9e34abbb1 100644
+--- a/pkgs/development/compilers/llvm/7/clang/default.nix
++++ b/pkgs/development/compilers/llvm/7/clang/default.nix
+@@ -7,6 +7,7 @@
+ let
+   self = stdenv.mkDerivation ({
+     name = "clang-${version}";
++    inherit version;
  
- stdenv.mkDerivation ({
-   name = crossNameAddon + "${name}${if stripped then "" else "-debug"}-${version}";
-+  inherit version;
+     src = fetch "cfe" "0vc4i87qwxnw9lci4ayws9spakg0z6w5w670snj9f8g5m9rc8zg9";
  
-   builder = ../builder.sh;
+diff --git a/pkgs/development/compilers/llvm/8/clang/default.nix b/pkgs/development/compilers/llvm/8/clang/default.nix
+index 6911089250e8..b7559a5ae574 100644
+--- a/pkgs/development/compilers/llvm/8/clang/default.nix
++++ b/pkgs/development/compilers/llvm/8/clang/default.nix
+@@ -7,6 +7,7 @@
+ let
+   self = stdenv.mkDerivation ({
+     name = "clang-${version}";
++    inherit version;
  
-diff --git a/pkgs/development/compilers/gcc/6/default.nix b/pkgs/development/compilers/gcc/6/default.nix
-index 2cecc5bbaa05..ed5f871193c3 100644
---- a/pkgs/development/compilers/gcc/6/default.nix
-+++ b/pkgs/development/compilers/gcc/6/default.nix
-@@ -103,6 +103,7 @@ assert x11Support -> (filter (x: x == null) ([ gtk2 libart_lgpl ] ++ xlibs)) ==
- 
- stdenv.mkDerivation ({
-   name = crossNameAddon + "${name}${if stripped then "" else "-debug"}-${version}";
-+  inherit version;
- 
-   builder = ../builder.sh;
- 
-diff --git a/pkgs/development/compilers/gcc/7/default.nix b/pkgs/development/compilers/gcc/7/default.nix
-index c1592dbcb9b0..f6d392789cc7 100644
---- a/pkgs/development/compilers/gcc/7/default.nix
-+++ b/pkgs/development/compilers/gcc/7/default.nix
-@@ -78,6 +78,7 @@ in
- 
- stdenv.mkDerivation ({
-   name = crossNameAddon + "${name}${if stripped then "" else "-debug"}-${version}";
-+  inherit version;
- 
-   builder = ../builder.sh;
- 
-diff --git a/pkgs/development/compilers/gcc/8/default.nix b/pkgs/development/compilers/gcc/8/default.nix
-index 2f222a8bc943..1899f29824ba 100644
---- a/pkgs/development/compilers/gcc/8/default.nix
-+++ b/pkgs/development/compilers/gcc/8/default.nix
-@@ -70,6 +70,7 @@ in
- 
- stdenv.mkDerivation ({
-   name = crossNameAddon + "${name}${if stripped then "" else "-debug"}-${version}";
-+  inherit version;
- 
-   builder = ../builder.sh;
- 
-diff --git a/pkgs/development/compilers/gcc/9/default.nix b/pkgs/development/compilers/gcc/9/default.nix
-index 1fdba1baa299..a349dc354518 100644
---- a/pkgs/development/compilers/gcc/9/default.nix
-+++ b/pkgs/development/compilers/gcc/9/default.nix
-@@ -69,6 +69,7 @@ in
- 
- stdenv.mkDerivation ({
-   name = crossNameAddon + "${name}${if stripped then "" else "-debug"}-${version}";
-+  inherit version;
- 
-   builder = ../builder.sh;
- 
-diff --git a/pkgs/development/compilers/gcc/snapshot/default.nix b/pkgs/development/compilers/gcc/snapshot/default.nix
-index 0519f04629ea..fd465eeba38f 100644
---- a/pkgs/development/compilers/gcc/snapshot/default.nix
-+++ b/pkgs/development/compilers/gcc/snapshot/default.nix
-@@ -66,6 +66,7 @@ in
- 
- stdenv.mkDerivation ({
-   name = crossNameAddon + "${name}${if stripped then "" else "-debug"}-${version}";
-+  inherit version;
- 
-   builder = ../builder.sh;
+     src = fetch "cfe" "0ihnbdl058gvl2wdy45p5am55bq8ifx8m9mhcsgj9ax8yxlzvvvh";
  
