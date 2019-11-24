@@ -1,17 +1,15 @@
-From: "Myaats" <Myaats@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] etcher: init at 1.5.60
-Date: Sun, 24 Nov 2019 18:24:12 +0000
-Message-ID: <71404.r321976997@nixpkgs.nixlore.dev>
+Date: Sun, 24 Nov 2019 20:41:59 +0000
+Message-ID: <71404.r321984152@nixpkgs.nixlore.dev>
 In-Reply-To: <71404@nixpkgs.nixlore.dev>
 References: <71404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71404#pullrequestreview-321976997
-X-GitHub-Login: Myaats
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71404#pullrequestreview-321984152
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Myaats <Myaats@users.noreply.github.com>
+LGTM, checked with `nix-review` on NixOS x86_64.
