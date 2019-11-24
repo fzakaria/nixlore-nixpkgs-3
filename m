@@ -1,35 +1,75 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] string-machine: init at unstable-2020-01-20
-Date: Sun, 24 Nov 2019 13:55:49 +0000
-Message-ID: <74041@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] string-machine: init at unstable-2020-01-20
+Date: Sun, 24 Nov 2019 13:55:50 +0000
+Message-ID: <74041.patch.2190500bb329@nixpkgs.nixlore.dev>
+In-Reply-To: <74041@nixpkgs.nixlore.dev>
+References: <74041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74041/commits/2190500bb32977de7ab68187c449baa25cf1c444
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74041
-base-commit: 48f07787abc282a3a0c26da7582ceece6ae4aa85
+ .../audio/string-machine/default.nix          | 36 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/applications/audio/string-machine/default.nix
+
+diff --git a/pkgs/applications/audio/string-machine/default.nix b/pkgs/applications/audio/string-machine/default.nix
+new file mode 100644
+index 000000000000..67053baa35ff
+--- /dev/null
++++ b/pkgs/applications/audio/string-machine/default.nix
+@@ -0,0 +1,36 @@
++{ stdenv, fetchFromGitHub, boost, cairo, lv2, pkg-config }:
++
++stdenv.mkDerivation rec {
++  pname = "string-machine";
++  version = "unstable-2020-01-20";
++
++  src = fetchFromGitHub {
++    owner = "jpcima";
++    repo = pname;
++    rev = "188082dd0beb9a3c341035604841c53675fe66c4";
++    sha256 = "0l9xrzp3f0hk6h320qh250a0n1nbd6qhjmab21sjmrlb4ngy672v";
++    fetchSubmodules = true;
++  };
++
++  postPatch = ''
++    patchShebangs ./dpf/utils/generate-ttl.sh
++  '';
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [
++    boost cairo lv2
++  ];
++
++  makeFlags = [
++    "PREFIX=$(out)"
++  ];
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/jpcima/string-machine";
++    description = "Digital model of electronic string ensemble instrument";
++    maintainers = [ maintainers.magnetophon ];
++    platforms = intersectLists platforms.linux platforms.x86;
++    license = licenses.boost;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a738cd4bf418..088f1751bca3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2016,6 +2016,8 @@ in
+ 
+   step-cli = callPackage ../tools/security/step-cli { };
+ 
++  string-machine = callPackage ../applications/audio/string-machine { };
++
+   bash-supergenpass = callPackage ../tools/security/bash-supergenpass { };
+ 
+   sweep-visualizer = callPackage ../tools/misc/sweep-visualizer { };
