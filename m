@@ -1,31 +1,19 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liblapack: 3.8.0 -> 3.9.0
-Date: Sun, 24 Nov 2019 23:00:15 +0000
-Message-ID: <73958.r321993521@nixpkgs.nixlore.dev>
-In-Reply-To: <73958@nixpkgs.nixlore.dev>
-References: <73958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remove pandoc-placetable from broken packages section
+Date: Sun, 24 Nov 2019 23:07:19 +0000
+Message-ID: <74050.c557938256@nixpkgs.nixlore.dev>
+In-Reply-To: <74050@nixpkgs.nixlore.dev>
+References: <74050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73958#pullrequestreview-321993521
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74050#issuecomment-557938256
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@durgaBahadur Thanks for this fix.
 
-Went though https://github.com/Reference-LAPACK/lapack/compare/v3.8.0...v3.9.0 and nothing stuck out as a potential breaking change. It seems like they did some improvements for discovery using cmake, but I don't think that there is much existing software that uses on that.
+`aeson` currently doesn't compile, so adding `aeson` as `dontCheck` looks like it makes sense.  They are doing the same thing on stackage lts-14:
 
-Ran nix-review on x86-64_darwin (without sandboxing):
-```
-1 package are marked as broken and were skipped:
-openmodelica
-
-9 package failed to build:
-framac giac-with-xcas python27Packages.fipy python27Packages.scikits-odes python37Packages.optuna python37Packages.pytorchWithCuda python38Packages.pytorchWithCuda why3 xfitter
-
-30 package were build:
-compcert coqPackages.contribs.containers coqPackages.contribs.zorns-lemma coq_8_10 coq_8_5 coq_8_6 coq_8_7 coq_8_8 coq_8_9 csdp giac haskellPackages.lapack-carray haskellPackages.lapack-comfort-array haskellPackages.lapack-ffi liblapack magma mxnet petsc python27Packages.mxnet python27Packages.pysparse python37Packages.mxnet python37Packages.scikits-odes python38Packages.mxnet python38Packages.scikits-odes sage sageWithDoc satallax scs sundials sundials_3
-```
-
-Reviewed-by: veprbl <veprbl@users.noreply.github.com>
+https://github.com/commercialhaskell/stackage-constraints/blob/20e71330fb3b70c2c8ea6130961e92954782823e/lts/14/15.yaml#L18806-L18812
