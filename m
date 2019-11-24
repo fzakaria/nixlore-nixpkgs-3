@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] python: google-pasta: 0.1.7 -> 0.1.8
-Date: Sun, 24 Nov 2019 09:37:04 +0000
-Message-ID: <74023.patch.870816dbb940@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] python: google-cloud-automl: 0.7.0 -> 0.7.1
+Date: Sun, 24 Nov 2019 09:37:05 +0000
+Message-ID: <74023.patch.b3045fb866f3@nixpkgs.nixlore.dev>
 In-Reply-To: <74023@nixpkgs.nixlore.dev>
 References: <74023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74023/commits/870816dbb940dde55d200d22d7ee0a9a4a89e092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74023/commits/b3045fb866f3647c7f4b209bcdccbdfe2778d72d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/google-pasta/default.nix | 4 ++--
+ .../python-modules/google_cloud_automl/default.nix            | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-pasta/default.nix b/pkgs/development/python-modules/google-pasta/default.nix
-index e469de924f6a..fc4fb5a46d86 100644
---- a/pkgs/development/python-modules/google-pasta/default.nix
-+++ b/pkgs/development/python-modules/google-pasta/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/python-modules/google_cloud_automl/default.nix b/pkgs/development/python-modules/google_cloud_automl/default.nix
+index b317d0cd1546..52248605c757 100644
+--- a/pkgs/development/python-modules/google_cloud_automl/default.nix
++++ b/pkgs/development/python-modules/google_cloud_automl/default.nix
+@@ -9,11 +9,11 @@
  
  buildPythonPackage rec {
-   pname = "google-pasta";
--  version = "0.1.7";
-+  version = "0.1.8";
+   pname = "google-cloud-automl";
+-  version = "0.7.0";
++  version = "0.7.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1zmqfvy28i2509277s6sz098kddd16cx21vpxyc8xml1nclcxlbr";
-+    sha256 = "713813a9f7d6589e5defdaf21e80e4392eb124662f8bd829acd51a4f8735c0cb";
+-    sha256 = "532cee03a976eedf308c178484b61f80bc4c68991b3bd8eb8f6abd000a217ef7";
++    sha256 = "fa92a77fcc79032dba756b82196a29f63a7b374379bacdb78be128e09b8abc03";
    };
  
-   propagatedBuildInputs = [
+   checkInputs = [ pytest mock ];
