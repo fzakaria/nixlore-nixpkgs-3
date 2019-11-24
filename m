@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Pantheon use mutter334
-Date: Sun, 24 Nov 2019 19:20:28 +0000
-Message-ID: <73906.r321979825@nixpkgs.nixlore.dev>
-In-Reply-To: <73906@nixpkgs.nixlore.dev>
-References: <73906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustCrate: add lib output
+Date: Sun, 24 Nov 2019 19:22:32 +0000
+Message-ID: <73803.r321979932@nixpkgs.nixlore.dev>
+In-Reply-To: <73803@nixpkgs.nixlore.dev>
+References: <73803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73906#pullrequestreview-321979825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73803#pullrequestreview-321979932
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,17 @@ Content-Transfer-Encoding: 8bit
 Approved.
 
 `nix-review` passes on NixOS
-diff LGTM
-commits LGTM
-can't test, don't run compatible DE
 
 ```
-[30 built, 120 copied (350.3 MiB), 61.3 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/73906
+[310 built, 249 copied (114.3 MiB), 14.7 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/73803
+1 package are marked as broken and were skipped:
+way-cooler
+
 18 package were built:
-pantheon.elementary-greeter pantheon.elementary-gsettings-schemas pantheon.elementary-session-settings pantheon.gala pantheon.switchboard-plug-pantheon-shell pantheon.switchboard-with-plugs pantheon.wingpanel pantheon.wingpanel-applications-menu pantheon.wingpanel-indicator-bluetooth pantheon.wingpanel-indicator-datetime pantheon.wingpanel-indicator-keyboard pantheon.wingpanel-indicator-network pantheon.wingpanel-indicator-nightlight pantheon.wingpanel-indicator-notifications pantheon.wingpanel-indicator-power pantheon.wingpanel-indicator-session pantheon.wingpanel-indicator-sound pantheon.wingpanel-with-indicators
+buildRustCrateTests.allocNoStdLibTest buildRustCrateTests.brotliDecompressorTest buildRustCrateTests.brotliTest buildRustCrateTests.crateBinNoPath1 buildRustCrateTests.crateBinNoPath2 buildRustCrateTests.crateBinNoPath3 buildRustCrateTests.crateBinNoPath4 buildRustCrateTests.crateBinRename1 buildRustCrateTests.crateBinRename2 buildRustCrateTests.crateBinWithPath buildRustCrateTests.customLibName buildRustCrateTests.customLibNameAndLibPath buildRustCrateTests.libPath buildRustCrateTests.srcLib cargo-download cargo-update carnix toml2nix
 ```
+
+would like for someone to do some more in-depth testing
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
