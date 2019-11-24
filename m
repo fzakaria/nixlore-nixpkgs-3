@@ -1,26 +1,26 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/42] pythonPackages.azure-mgmt-devtestlabs: fix python3 namespace
-Date: Sun, 24 Nov 2019 05:01:27 +0000
-Message-ID: <74014.patch.437b432b0c9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/42] pythonPackages.azure-mgmt-dns: fix python3 namespace
+Date: Sun, 24 Nov 2019 05:01:28 +0000
+Message-ID: <74014.patch.e003515c6d2a@nixpkgs.nixlore.dev>
 In-Reply-To: <74014@nixpkgs.nixlore.dev>
 References: <74014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74014/commits/437b432b0c9eeced65f0d2cc675e47bdbb45823a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74014/commits/e003515c6d2aa4e64c4c12a111556045b95c39b7
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-mgmt-devtestlabs/default.nix  | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ .../python-modules/azure-mgmt-dns/default.nix         | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-devtestlabs/default.nix b/pkgs/development/python-modules/azure-mgmt-devtestlabs/default.nix
-index f5d60a74b60e..5c83d45d8dda 100644
---- a/pkgs/development/python-modules/azure-mgmt-devtestlabs/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-devtestlabs/default.nix
-@@ -1,11 +1,12 @@
+diff --git a/pkgs/development/python-modules/azure-mgmt-dns/default.nix b/pkgs/development/python-modules/azure-mgmt-dns/default.nix
+index 55b5633cfe93..a73c31f4c47e 100644
+--- a/pkgs/development/python-modules/azure-mgmt-dns/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-dns/default.nix
+@@ -1,12 +1,12 @@
  { lib
  , buildPythonPackage
  , fetchPypi
@@ -30,11 +30,12 @@ index f5d60a74b60e..5c83d45d8dda 100644
  , msrestazure
  , azure-common
  , azure-mgmt-nspkg
+-, python
 -, isPy3k
  }:
  
  buildPythonPackage rec {
-@@ -26,6 +27,11 @@ buildPythonPackage rec {
+@@ -26,6 +26,11 @@ buildPythonPackage rec {
      azure-mgmt-nspkg
    ];
  
@@ -46,9 +47,9 @@ index f5d60a74b60e..5c83d45d8dda 100644
    # has no tests
    doCheck = false;
  
-@@ -33,6 +39,6 @@ buildPythonPackage rec {
-     description = "This is the Microsoft Azure DevTestLabs Management Client Library";
-     homepage = https://github.com/Azure/sdk-for-python/tree/master/azure-mgmt-devtestlabs;
+@@ -33,6 +38,6 @@ buildPythonPackage rec {
+     description = "This is the Microsoft Azure DNS Management Client Library";
+     homepage = https://docs.microsoft.com/en-us/python/api/overview/azure/dns?view=azure-python;
      license = licenses.mit;
 -    maintainers = with maintainers; [ mwilsoninsight ];
 +    maintainers = with maintainers; [ jonringer mwilsoninsight ];
