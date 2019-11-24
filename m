@@ -1,15 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-generate: 0.4.0 -> 0.5.0
-Date: Sun, 24 Nov 2019 16:57:31 +0000
-Message-ID: <73709.merged.1574614651@nixpkgs.nixlore.dev>
-In-Reply-To: <73709@nixpkgs.nixlore.dev>
-References: <73709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ubootTools: use tools-only_defconfig instead of allnoconfig
+Date: Sun, 24 Nov 2019 17:16:16 +0000
+Message-ID: <74054.r321973823@nixpkgs.nixlore.dev>
+In-Reply-To: <74054@nixpkgs.nixlore.dev>
+References: <74054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73709
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74054#pullrequestreview-321973823
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4750ee91bda6ceb398e4aa31311ad2a85fecef72.
+Approved.
+
+Reviewed-by: lheckemann <lheckemann@users.noreply.github.com>
