@@ -1,23 +1,40 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] compilers, binutils: Add version and pname
-Date: Sun, 24 Nov 2019 20:10:38 +0000
-Message-ID: <74065.rc349943996@nixpkgs.nixlore.dev>
-In-Reply-To: <74065.patch.234446a447e9@nixpkgs.nixlore.dev>
-References: <74065@nixpkgs.nixlore.dev> <74065.patch.234446a447e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosTests.sudo: port to python
+Date: Sun, 24 Nov 2019 20:11:25 +0000
+Message-ID: <74076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74065#discussion_r349943996
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74076
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
-> @@ -24,6 +24,7 @@ in
->  
->  stdenv.mkDerivation {
->    name = targetPrefix + basename;
+###### Motivation for this change
 
-~~pname?~~
+#72828
 
-edit: I reviewed commit by commit again...
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @lschuermann
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/74076)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74076
+base-commit: 10a0a23c4f0e1abca0b2f934a3e308df9510d3b2
