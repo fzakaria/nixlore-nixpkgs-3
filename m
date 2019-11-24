@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] python: azure-cli-core: 2.0.75 -> 2.0.76
-Date: Sun, 24 Nov 2019 09:36:39 +0000
-Message-ID: <74023.patch.4467e53ef873@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] python: azure-cosmosdb-table: 1.0.5 -> 1.0.6
+Date: Sun, 24 Nov 2019 09:36:40 +0000
+Message-ID: <74023.patch.e707935c6345@nixpkgs.nixlore.dev>
 In-Reply-To: <74023@nixpkgs.nixlore.dev>
 References: <74023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74023/commits/4467e53ef87328dace86ab796cdb5f65a114be5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74023/commits/e707935c63450031a3719844872e73629ce3e6f1
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/azure-cli-core/default.nix | 4 ++--
+ .../python-modules/azure-cosmosdb-table/default.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-cli-core/default.nix b/pkgs/development/python-modules/azure-cli-core/default.nix
-index a4d05b4c11ee..b08f74d2ab5f 100644
---- a/pkgs/development/python-modules/azure-cli-core/default.nix
-+++ b/pkgs/development/python-modules/azure-cli-core/default.nix
-@@ -33,11 +33,11 @@
+diff --git a/pkgs/development/python-modules/azure-cosmosdb-table/default.nix b/pkgs/development/python-modules/azure-cosmosdb-table/default.nix
+index 31a7d81dcab8..c11ffae1e3dd 100644
+--- a/pkgs/development/python-modules/azure-cosmosdb-table/default.nix
++++ b/pkgs/development/python-modules/azure-cosmosdb-table/default.nix
+@@ -11,11 +11,11 @@
  
  buildPythonPackage rec {
-   pname = "azure-cli-core";
--  version = "2.0.75";
-+  version = "2.0.76";
+   pname = "azure-cosmosdb-table";
+-  version = "1.0.5";
++  version = "1.0.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "6fde38f4448542c0cf7b13201b702c6927180e7294221b8f67e2c834f22ae1bc";
-+    sha256 = "6c2f8535f457b1ec865340a24f35791f11cfedd9242565bdc099b8e078a735a0";
+-    sha256 = "4a34c2c792036afc2a3811f4440ab967351e9ceee6542cc96453b63c678c0145";
++    sha256 = "5f061d2ab8dcf2f0b4e965d5976e7b7aeb1247ea896911f0e1d29092aaaa29c7";
    };
  
    propagatedBuildInputs = [
