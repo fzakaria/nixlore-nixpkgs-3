@@ -1,38 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] python: aioesphomeapi: 2.4.0 -> 2.4.2
-Date: Sun, 24 Nov 2019 09:36:30 +0000
-Message-ID: <74023.patch.baa610d45d3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] python: ansible-runner: 1.4.2 -> 1.4.4
+Date: Sun, 24 Nov 2019 09:36:31 +0000
+Message-ID: <74023.patch.97457a8d3e7e@nixpkgs.nixlore.dev>
 In-Reply-To: <74023@nixpkgs.nixlore.dev>
 References: <74023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74023/commits/baa610d45d3b876589dc8fc355fc3b60e23b15da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74023/commits/97457a8d3e7eed02ac01caf5b155dce9b795d215
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aioesphomeapi/default.nix | 4 ++--
+ pkgs/development/python-modules/ansible-runner/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioesphomeapi/default.nix b/pkgs/development/python-modules/aioesphomeapi/default.nix
-index ff88d86fa29b..5be6f9d86fda 100644
---- a/pkgs/development/python-modules/aioesphomeapi/default.nix
-+++ b/pkgs/development/python-modules/aioesphomeapi/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/ansible-runner/default.nix b/pkgs/development/python-modules/ansible-runner/default.nix
+index fee714ed218c..62f95c3cefce 100644
+--- a/pkgs/development/python-modules/ansible-runner/default.nix
++++ b/pkgs/development/python-modules/ansible-runner/default.nix
+@@ -13,11 +13,11 @@
  
  buildPythonPackage rec {
-   pname = "aioesphomeapi";
--  version = "2.4.0";
-+  version = "2.4.2";
- 
-   disabled = !isPy3k;
+   pname = "ansible-runner";
+-  version = "1.4.2";
++  version = "1.4.4";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "bef494dd39a12e2e76cf4ea772a2746f1669ee243f03ad3579085ca9605beccb";
-+    sha256 = "e43e0fd628506f95752e90ab1579e5495183cc3c46915d0b0a062975cb5d181b";
+-    sha256 = "9db56a69ad5d43fe7656ad8efb4083cb1800ea400f7828af6b20f44c0882404f";
++    sha256 = "e6ccb7ccf9bab9c49a391db37e0d399ba0e73f969801ae35ff74020bfd4fc346";
    };
  
-   propagatedBuildInputs = [ attrs protobuf zeroconf ];
+   checkInputs = [ pytest mock ];
