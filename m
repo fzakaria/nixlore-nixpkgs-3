@@ -1,89 +1,41 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.azure-cli-telemetry: remove
-Date: Sun, 24 Nov 2019 04:35:49 +0000
-Message-ID: <74012.patch.77e4b2fc788b@nixpkgs.nixlore.dev>
-In-Reply-To: <74012@nixpkgs.nixlore.dev>
-References: <74012@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildBazelPackage: allow specifying whether to remove rules_cc
+Date: Sun, 24 Nov 2019 04:45:03 +0000
+Message-ID: <74013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74012/commits/77e4b2fc788b33663d0352c5d6cbc7e42072a8f9
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74013
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../azure-cli-telemetry/default.nix           | 50 -------------------
- pkgs/top-level/python-packages.nix            |  2 -
- 2 files changed, 52 deletions(-)
- delete mode 100644 pkgs/development/python-modules/azure-cli-telemetry/default.nix
+###### Motivation for this change
+Newer versions of Bazel are moving away from built-in `rules_cc` and instead allow fetching it as an external dependency in a `WORKSPACE` file. If removed in the fixed-output fetch phase, building will fail to download it. This can be seen e.g. in #73097.
 
-diff --git a/pkgs/development/python-modules/azure-cli-telemetry/default.nix b/pkgs/development/python-modules/azure-cli-telemetry/default.nix
-deleted file mode 100644
-index 202e0a013b98..000000000000
---- a/pkgs/development/python-modules/azure-cli-telemetry/default.nix
-+++ /dev/null
-@@ -1,50 +0,0 @@
--{ stdenv
--, lib
--, buildPythonPackage
--, fetchPypi
--, isPy3k
--, python
--, applicationinsights
--, portalocker
--}:
--
--buildPythonPackage rec {
--  pname = "azure-cli-telemetry";
--  version = "1.0.4";
--
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "1f239d544d309c29e827982cc20113eb57037dba16db6cdd2e0283e437e0e577";
--  };
--
--  propagatedBuildInputs = [
--    applicationinsights
--    portalocker
--  ];
--
--  # tests are not published to pypi
--  doCheck = false;
--
--  # Remove overly restrictive version contraints and obsolete namespace setup
--  prePatch = ''
--    substituteInPlace setup.py \
--      --replace "applicationinsights>=0.11.1,<0.12" "applicationinsights"
--    substituteInPlace setup.cfg \
--      --replace "azure-namespace-package = azure-cli-nspkg" ""
--    rm azure_bdist_wheel.py # we'll fix PEP420 namespacing
--  '';
--
--  # Prevent these __init__'s from violating PEP420, only needed for python2
--  postInstall = lib.optionalString isPy3k ''
--    rm $out/${python.sitePackages}/azure/__init__.py \
--       $out/${python.sitePackages}/azure/cli/__init__.py
--  '';
--
--  meta = with lib; {
--    homepage = https://github.com/Azure/azure-cli;
--    description = "Next generation multi-platform command line experience for Azure";
--    platforms = platforms.all;
--    license = licenses.mit;
--    maintainers = with maintainers; [ jonringer ];
--  };
--}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b4a0050e7b8a..a81c45af2832 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -251,8 +251,6 @@ in {
- 
-   azure-nspkg = callPackage ../development/python-modules/azure-nspkg { };
- 
--  azure-cli-telemetry = callPackage ../development/python-modules/azure-cli-telemetry { };
--
-   azure-common = callPackage ../development/python-modules/azure-common { };
- 
-   azure-cosmos = callPackage ../development/python-modules/azure-cosmos { };
+The new `rules_cc` live [here](https://github.com/bazelbuild/rules_cc), which say:
+> The rules are being incrementally converted from their native implementations in the Bazel source tree.
+
+This PR changes things to allow disabling removing `rules_cc` with a flag to `buildBazelPackage`, set to `true` by default to replicate the behavior today. Additionally, this only affects the `deps` derivations, which are fixed-output, and thus shouldn't affect any packages today.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @abbradar @Profpatsch
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74013
+base-commit: a1f82db35130229f05203623dd6188c0b3ec4a53
