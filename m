@@ -1,59 +1,22 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.sunpy: 1.0.2 -> 1.0.6
-Date: Sun, 24 Nov 2019 05:59:05 +0000
-Message-ID: <74019.patch.bb4358e2b4b8@nixpkgs.nixlore.dev>
-In-Reply-To: <74019@nixpkgs.nixlore.dev>
-References: <74019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] (compilers): add version and pname
+Date: Sun, 24 Nov 2019 06:01:28 +0000
+Message-ID: <74017.rc349904473@nixpkgs.nixlore.dev>
+In-Reply-To: <74017.patch.b3a1808ea287@nixpkgs.nixlore.dev>
+References: <74017@nixpkgs.nixlore.dev> <74017.patch.b3a1808ea287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74019/commits/bb4358e2b4b87c1a73f4c7e82d0243cd495dc25c
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74017#discussion_r349904473
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sunpy/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+> @@ -96,6 +96,7 @@ stdenv.mkDerivation {
+>    name = targetPrefix
+>      + (if name != "" then name else stdenv.lib.removePrefix targetPrefix "${ccName}-wrapper")
+>      + (stdenv.lib.optionalString (cc != null && ccVersion != "") "-${ccVersion}");
+> +  version = ccVersion;
 
-diff --git a/pkgs/development/python-modules/sunpy/default.nix b/pkgs/development/python-modules/sunpy/default.nix
-index 252eafec465f..097322524372 100644
---- a/pkgs/development/python-modules/sunpy/default.nix
-+++ b/pkgs/development/python-modules/sunpy/default.nix
-@@ -1,4 +1,5 @@
--{ lib
-+{ stdenv
-+, lib
- , buildPythonPackage
- , fetchFromGitHub
- , numpy
-@@ -26,14 +27,14 @@
- 
- buildPythonPackage rec {
-   pname = "sunpy";
--  version = "1.0.2";
-+  version = "1.0.6";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "sunpy";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0dmfzxxsjjax9wf2ljyl4z07pxbshrj828zi5qnsa9rgk4148q9x";
-+    sha256 = "0j2yfhfxgi95rig8cfp9lvszb7694gq90jvs0xrb472hwnzgh2sk";
-   };
- 
-   propagatedBuildInputs = [
-@@ -67,8 +68,11 @@ buildPythonPackage rec {
-     export HOME=$(mktemp -d)
-   '';
- 
-+  # darwin has write permission issues
-+  doCheck = stdenv.isLinux;
-+  # ignore documentation tests
-   checkPhase = ''
--    pytest sunpy -k "not test_rotation"
-+    pytest sunpy -k 'not rst'
-   '';
- 
-   meta = with lib; {
+My https://github.com/NixOS/nixpkgs/pull/67284#discussion_r349885907 was never addressed. If we are really going to break the case when `cc == null`, we might as well change this to provide `pname`.
