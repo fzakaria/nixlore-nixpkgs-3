@@ -1,43 +1,37 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/42] pythonPackages.azure-mgmt-servicefabric: fix python3 namespace
-Date: Sun, 24 Nov 2019 05:01:36 +0000
-Message-ID: <74014.patch.2f0bc594433a@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/42] pythonPackages.portalocker: 1.5.0 -> 1.5.2
+Date: Sun, 24 Nov 2019 05:01:37 +0000
+Message-ID: <74014.patch.87983f36bf40@nixpkgs.nixlore.dev>
 In-Reply-To: <74014@nixpkgs.nixlore.dev>
 References: <74014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74014/commits/2f0bc594433a65bbf2288a7485e695dd38649280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74014/commits/87983f36bf40d7f4737bcbfca16c9cd8cb4ba6b3
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-mgmt-servicefabric/default.nix    | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/python-modules/portalocker/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-servicefabric/default.nix b/pkgs/development/python-modules/azure-mgmt-servicefabric/default.nix
-index 3dad2bccdc2c..68e66cfc838c 100644
---- a/pkgs/development/python-modules/azure-mgmt-servicefabric/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-servicefabric/default.nix
-@@ -1,6 +1,8 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, python
-+, isPy3k
- , msrest
- , msrestazure
- , azure-common
-@@ -24,6 +26,11 @@ buildPythonPackage rec {
-     azure-mgmt-nspkg
-   ];
+diff --git a/pkgs/development/python-modules/portalocker/default.nix b/pkgs/development/python-modules/portalocker/default.nix
+index 7d536c83782a..6f57d2c43133 100644
+--- a/pkgs/development/python-modules/portalocker/default.nix
++++ b/pkgs/development/python-modules/portalocker/default.nix
+@@ -10,12 +10,12 @@
+ }:
  
-+  postInstall = lib.optionalString isPy3k ''
-+    rm -f $out/${python.sitePackages}/azure/__init__.py
-+    rm -f $out/${python.sitePackages}/azure/mgmt/__init__.py
-+  '';
-+
-   # has no tests
-   doCheck = false;
+ buildPythonPackage rec {
+-  version = "1.5.0";
++  version = "1.5.2";
+   pname = "portalocker";
  
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "08y5k39mn5a7n69wv0hsyjqb51lazs4i4dpxp42nla2lhllnpbyr";
++    sha256 = "17rfgmgwyxyng8q7bvn369cncadqws2wgkg45q6v8337wm9jxins";
+   };
+ 
+   checkInputs = [
