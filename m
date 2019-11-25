@@ -1,41 +1,37 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jellyfin: 10.4.1 -> 10.4.2
-Date: Mon, 25 Nov 2019 18:31:47 +0000
-Message-ID: <74181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jellyfin: 10.4.1 -> 10.4.2
+Date: Mon, 25 Nov 2019 18:31:48 +0000
+Message-ID: <74181.patch.7741aab7c0b3@nixpkgs.nixlore.dev>
+In-Reply-To: <74181@nixpkgs.nixlore.dev>
+References: <74181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74181/commits/7741aab7c0b3c7be9261b90bc38308c48ad2c073
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-10.4.1 is bigger than 10.4.2.
-
-Changlog: https://github.com/jellyfin/jellyfin/releases/tag/v10.4.2
-
-No breakage expected this time ^^
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @nyanloutre
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74181
-base-commit: c68d2c73f2799d3951abe73fc56e811c2cf0f39c
+ pkgs/servers/jellyfin/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/jellyfin/default.nix b/pkgs/servers/jellyfin/default.nix
+index 1f91e318c7f7..3ceeb73e4eff 100644
+--- a/pkgs/servers/jellyfin/default.nix
++++ b/pkgs/servers/jellyfin/default.nix
+@@ -18,12 +18,12 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "jellyfin";
+-  version = "10.4.1";
++  version = "10.4.2";
+ 
+   # Impossible to build anything offline with dotnet
+   src = fetchurl {
+     url = "https://github.com/jellyfin/jellyfin/releases/download/v${version}/jellyfin_${version}_portable.tar.gz";
+-    sha256 = "0lv1xd3bfbf9khiqlahry2im1mvgl3cj5m3zfd7mf61il5rz70f9";
++    sha256 = "08y3bxyqwpa28hgvvpiksbvss9wahmxprbi2dsm4gks9ba412f2f";
+   };
+ 
+   buildInputs = [
