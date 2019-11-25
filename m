@@ -1,27 +1,17 @@
 From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/containers: custom network namespaces
-Date: Mon, 25 Nov 2019 23:54:13 +0000
-Message-ID: <71328.rc350482451@nixpkgs.nixlore.dev>
-In-Reply-To: <71328.patch.18a38433b773@nixpkgs.nixlore.dev>
-References: <71328@nixpkgs.nixlore.dev> <71328.patch.18a38433b773@nixpkgs.nixlore.dev>
+Date: Mon, 25 Nov 2019 23:56:10 +0000
+Message-ID: <71328.r322651159@nixpkgs.nixlore.dev>
+In-Reply-To: <71328@nixpkgs.nixlore.dev>
+References: <71328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71328#discussion_r350482451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71328#pullrequestreview-322651159
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/network-namespaces.nix b/nixos/modules/tasks/network-namespaces.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +      serviceConfig = {
-> +        Type = "oneshot";
-> +        RemainAfterExit = true;
-> +        ExecStart = pkgs.writeScript "netns-up" ''
-> +          #! ${pkgs.bash}/bin/bash
-> +          for netns in ${toString cfg.namespaces}
-> +          do
-> +            ip netns add $netns
+I would be in favor of having this (one unit per NS) instead of waiting for a networkd implementation. Going with this PR will enable users with scripted networking the ability to use this (without handcrafting the units). Also being able to restart things that are being setup is nice. `networkd` doesn't have that support yet and probably wont for a while.
 
-please escape or at least quote the netns name here. We don't want funny things to happen. Same applies for the teardown.
+The main pain point I see is that we are providing users with a new foot gun. If you tear down a NS with your physical interfaces in it those will be gone until you reboot/do some unknown udev incarnations. Since we aren't really providing the tooling to move interfaces in the container that should e fine tho…
