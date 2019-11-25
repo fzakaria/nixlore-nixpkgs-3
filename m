@@ -1,23 +1,37 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd: v243.3 -> v243.4
-Date: Mon, 25 Nov 2019 22:16:33 +0000
-Message-ID: <74207.rc350451843@nixpkgs.nixlore.dev>
-In-Reply-To: <74207.patch.84e7f4d045b6@nixpkgs.nixlore.dev>
-References: <74207@nixpkgs.nixlore.dev> <74207.patch.84e7f4d045b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pythonPackages.papermill: init at 1.2.1
+Date: Mon, 25 Nov 2019 22:17:34 +0000
+Message-ID: <74208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74207#discussion_r350451843
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74208
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -36,10 +36,10 @@ in stdenv.mkDerivation {
->    # When updating, use https://github.com/systemd/systemd-stable tree, not the development one!
->    # Also fresh patches should be cherry-picked from that tree to our current one.
->    src = fetchFromGitHub {
-> -    owner = "NixOS";
-> +    owner = "flokli";
+###### Motivation for this change
 
-I'll push this to `NixOS/systemd` (and change back the expression) once everybody agrees with the changes there.
+@anirrudh wanted this package :) Would be nice to have more jupyterlab python packages.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74208
+base-commit: ba85932bae15a6e44bfe30c9cb9d5368f55d1574
