@@ -1,17 +1,17 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: fix aarch64 build
-Date: Mon, 25 Nov 2019 02:45:29 +0000
-Message-ID: <74015.c557965298@nixpkgs.nixlore.dev>
-In-Reply-To: <74015@nixpkgs.nixlore.dev>
-References: <74015@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 77: graphite2-1.3.6: 7 advisories
+Date: Mon, 25 Nov 2019 03:05:05 +0000
+Message-ID: <73645.c557967998@nixpkgs.nixlore.dev>
+In-Reply-To: <73645@nixpkgs.nixlore.dev>
+References: <73645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74015#issuecomment-557965298
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73645#issuecomment-557967998
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixed commit is here: https://github.com/bendlas/nixpkgs/commit/c829108321dadfc9afde310e3c479a765ff61db2
+The CVEs mentioned here are fixed in 1.3.10, but newer releases also mention more security fixes, e.g. https://github.com/silnrsi/graphite/releases shows various security bugs being fixed.
 
-I held off merging it, because of the staging isse. should probably be merged, because build is already broken
+I'll upgrade to the latest one.
