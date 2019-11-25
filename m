@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ckbcomp: 1.193 -> 1.194
-Date: Mon, 25 Nov 2019 22:01:32 +0000
-Message-ID: <74135.merged.1574719292@nixpkgs.nixlore.dev>
-In-Reply-To: <74135@nixpkgs.nixlore.dev>
-References: <74135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pythonPackages.mlflow: init at 1.4.0
+Date: Mon, 25 Nov 2019 22:02:35 +0000
+Message-ID: <74091.c558360044@nixpkgs.nixlore.dev>
+In-Reply-To: <74091@nixpkgs.nixlore.dev>
+References: <74091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74135
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74091#issuecomment-558360044
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b6d23004f3842686bb094e8a7b4c82f35b3a691.
+the only thing i can think of, is that the new worker process isn't getting the same PYTHONPATH
