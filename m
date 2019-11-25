@@ -1,43 +1,56 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] alacritty: 0.3.3 -> 0.4.0
-Date: Mon, 25 Nov 2019 19:37:10 +0000
-Message-ID: <74187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] alacritty: 0.3.3 -> 0.4.0
+Date: Mon, 25 Nov 2019 19:37:11 +0000
+Message-ID: <74187.patch.c8ca52c6c09a@nixpkgs.nixlore.dev>
+In-Reply-To: <74187@nixpkgs.nixlore.dev>
+References: <74187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74187/commits/c8ca52c6c09a961e289841189a0928e0ae6f67d0
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Also:
-- remove postPatch (config is not generated anymore; i.e. there's no `mouse.rs` or `xdg-open` mentions anywhere
-
-###### Motivation for this change
-
-https://github.com/jwilm/alacritty/releases/tag/v0.4.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @Mic92
-
+- remove postPatch (config is not generated anymore;
+  i.e. there's no `mouse.rs` or `xdg-open` mentions anywhere
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/74187)
+ pkgs/applications/misc/alacritty/default.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/74187
-base-commit: bbeed8b9e7e1ccd96a1a6bc8c307a31b0b742d48
+diff --git a/pkgs/applications/misc/alacritty/default.nix b/pkgs/applications/misc/alacritty/default.nix
+index 24f788ef4687..a0c711d0cfb2 100644
+--- a/pkgs/applications/misc/alacritty/default.nix
++++ b/pkgs/applications/misc/alacritty/default.nix
+@@ -52,16 +52,16 @@ let
+   ];
+ in buildRustPackage rec {
+   pname = "alacritty";
+-  version = "0.3.3";
++  version = "0.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jwilm";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1h9zid7bi19qga3a8a2d4x3ma9wf1njmj74s4xnw7nzqqf3dh750";
++    sha256 = "0adaqdbma6gskb2g14yscrgr9gch5wf2g2clchplv72c2qr1k427";
+   };
+ 
+-  cargoSha256 = "1rxb5ljgvn881jkxm8772kf815mmp08ci7sqmn2x1jwdcrphhxr1";
++  cargoSha256 = "1r267g8f986nxh8ms5yhp50qy1yl8gly2jr78p738qqc6frlxlhv";
+ 
+   nativeBuildInputs = [
+     cmake
+@@ -76,10 +76,6 @@ in buildRustPackage rec {
+     ++ lib.optionals stdenv.isDarwin [ AppKit CoreGraphics CoreServices CoreText Foundation OpenGL ];
+ 
+   outputs = [ "out" "terminfo" ];
+-  postPatch = ''
+-    substituteInPlace alacritty_terminal/src/config/mouse.rs \
+-      --replace xdg-open ${xdg_utils}/bin/xdg-open
+-  '';
+ 
+   postBuild = lib.optionalString stdenv.isDarwin "make app";
+ 
