@@ -1,15 +1,15 @@
-From: "andrew-d" <andrew-d@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.m2crypto: conditional `typing` dep
-Date: Mon, 25 Nov 2019 23:53:49 +0000
-Message-ID: <74190.r322653431@nixpkgs.nixlore.dev>
-In-Reply-To: <74190@nixpkgs.nixlore.dev>
-References: <74190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ipscan: init at 3.6.2
+Date: Mon, 25 Nov 2019 23:56:30 +0000
+Message-ID: <74209.merged.1574726190@nixpkgs.nixlore.dev>
+In-Reply-To: <74209@nixpkgs.nixlore.dev>
+References: <74209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74190#pullrequestreview-322653431
-X-GitHub-Login: andrew-d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74209
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Post-hoc LGTM 👍
+Merged into master as 71b79c3e5cd0b5c5f1ba7696edb7b5028a6c4e47.
