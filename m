@@ -1,71 +1,129 @@
-From: "John Ericson" <git@JohnEricson.me>
+From: "John Cotton Ericson" <jcericson@macos-ny-2.office.obsidian.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/23] ghcjs: get socket.io from pkgsHostHost
-Date: Mon, 25 Nov 2019 00:22:02 +0000
-Message-ID: <74090.patch.c3c245dcda8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/23] treewide: Check `stdenv.isi686` before checking `stdenv.cc.isGNU`
+Date: Mon, 25 Nov 2019 00:22:03 +0000
+Message-ID: <74090.patch.95464f6ad3cb@nixpkgs.nixlore.dev>
 In-Reply-To: <74090@nixpkgs.nixlore.dev>
 References: <74090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74090/commits/c3c245dcda8cc54055bca7fe08c59dd1d3a41408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74090/commits/95464f6ad3cb64bcc56b4761cfcb4261944679e9
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a bit dubvious, but the alternative of making nodejs a
-nativeBuildInput for node packages is worse. In general the cross story
-for interpreted languages is murky, and this fits that pattern.
+This makes us a bit more robust to various splicing nastiness. May splicing
+someday go so we don't have to resort to such hacks.
 ---
- pkgs/development/compilers/ghcjs-ng/default.nix | 4 ++--
- pkgs/development/compilers/ghcjs/base.nix       | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/top-level/all-packages.nix | 26 +++++++++++++-------------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/compilers/ghcjs-ng/default.nix b/pkgs/development/compilers/ghcjs-ng/default.nix
-index 068d7b578dfe..ba25458d79a3 100644
---- a/pkgs/development/compilers/ghcjs-ng/default.nix
-+++ b/pkgs/development/compilers/ghcjs-ng/default.nix
-@@ -1,4 +1,5 @@
- { stdenv
-+, pkgsHostHost
- , callPackage
- , fetchgit
- , ghcjsSrcJson ? null
-@@ -14,7 +15,6 @@
- , pkgconfig
- , gcc
- , lib
--, nodePackages
- , ghcjsDepOverrides ? (_:_:{})
- , haskell
- }:
-@@ -47,7 +47,7 @@ let
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9b9277c78a88..db8a92321ea4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8138,7 +8138,7 @@ in
  
-     enableShared = true;
+   llvmPackages_35 = callPackage ../development/compilers/llvm/3.5 ({
+     isl = isl_0_14;
+-  } // stdenv.lib.optionalAttrs (stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
++  } // stdenv.lib.optionalAttrs (stdenv.hostPlatform.isi686 && stdenv.cc.isGNU) {
+     stdenv = gcc6Stdenv;
+   });
  
--    socket-io = nodePackages."socket.io";
-+    socket-io = pkgsHostHost.nodePackages."socket.io";
+@@ -8146,7 +8146,7 @@ in
+     inherit (stdenvAdapters) overrideCC;
+     buildLlvmTools = buildPackages.llvmPackages_39.tools;
+     targetLlvmLibraries = targetPackages.llvmPackages_39.libraries;
+-  } // stdenv.lib.optionalAttrs (stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
++  } // stdenv.lib.optionalAttrs (stdenv.hostPlatform.isi686 && stdenv.cc.isGNU) {
+     stdenv = gcc6Stdenv;
+   });
  
-     # Relics of the old GHCJS build system
-     stage1Packages = [];
-diff --git a/pkgs/development/compilers/ghcjs/base.nix b/pkgs/development/compilers/ghcjs/base.nix
-index ba0bbb1962b8..533f2a17adae 100644
---- a/pkgs/development/compilers/ghcjs/base.nix
-+++ b/pkgs/development/compilers/ghcjs/base.nix
-@@ -33,7 +33,7 @@
- , alex, happy, git, gnumake, autoconf, patch
- , automake, libtool
- , cryptohash
--, haddock, hspec, xhtml, pkgs
-+, haddock, hspec, xhtml, pkgs, pkgsHostHost
- , coreutils
- , libiconv
+@@ -8154,7 +8154,7 @@ in
+     inherit (stdenvAdapters) overrideCC;
+     buildLlvmTools = buildPackages.llvmPackages_4.tools;
+     targetLlvmLibraries = targetPackages.llvmPackages_4.libraries;
+-  } // stdenv.lib.optionalAttrs (stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
++  } // stdenv.lib.optionalAttrs (stdenv.hostPlatform.isi686 && stdenv.cc.isGNU) {
+     stdenv = gcc6Stdenv;
+   });
  
-@@ -137,7 +137,7 @@ in mkDerivation ({
-     isCross = true;
-     isGhcjs = true;
-     inherit nodejs ghcjsBoot;
--    socket-io = pkgs.nodePackages."socket.io";
-+    socket-io = pkgsHostHost.nodePackages."socket.io";
-     haskellCompilerName = "ghcjs-${version}";
+@@ -8162,7 +8162,7 @@ in
+     inherit (stdenvAdapters) overrideCC;
+     buildLlvmTools = buildPackages.llvmPackages_5.tools;
+     targetLlvmLibraries = targetPackages.llvmPackages_5.libraries;
+-  } // stdenv.lib.optionalAttrs (stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
++  } // stdenv.lib.optionalAttrs (stdenv.hostPlatform.isi686 && stdenv.cc.isGNU) {
+     stdenv = gcc6Stdenv; # with gcc-7: undefined reference to `__divmoddi4'
+   });
  
-     # let us assume ghcjs is never actually cross compiled
+@@ -8170,7 +8170,7 @@ in
+     inherit (stdenvAdapters) overrideCC;
+     buildLlvmTools = buildPackages.llvmPackages_6.tools;
+     targetLlvmLibraries = targetPackages.llvmPackages_6.libraries;
+-  } // stdenv.lib.optionalAttrs (stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
++  } // stdenv.lib.optionalAttrs (stdenv.hostPlatform.isi686 && stdenv.cc.isGNU) {
+     # with gcc-7 on i686: undefined reference to `__divmoddi4'
+     # Failing tests with gcc8.
+     stdenv = overrideCC stdenv (if stdenv.hostPlatform.isi686 then gcc6 else gcc7);
+@@ -8180,7 +8180,7 @@ in
+     inherit (stdenvAdapters) overrideCC;
+     buildLlvmTools = buildPackages.llvmPackages_7.tools;
+     targetLlvmLibraries = targetPackages.llvmPackages_7.libraries;
+-  } // stdenv.lib.optionalAttrs (buildPackages.stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
++  } // stdenv.lib.optionalAttrs (stdenv.hostPlatform.isi686 && buildPackages.stdenv.cc.isGNU) {
+     stdenv = gcc6Stdenv; # with gcc-7: undefined reference to `__divmoddi4'
+   });
+ 
+@@ -8188,7 +8188,7 @@ in
+     inherit (stdenvAdapters) overrideCC;
+     buildLlvmTools = buildPackages.llvmPackages_8.tools;
+     targetLlvmLibraries = targetPackages.llvmPackages_8.libraries;
+-  } // stdenv.lib.optionalAttrs (buildPackages.stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
++  } // stdenv.lib.optionalAttrs (stdenv.hostPlatform.isi686 && buildPackages.stdenv.cc.isGNU) {
+     stdenv = gcc6Stdenv; # with gcc-7: undefined reference to `__divmoddi4'
+   });
+ 
+@@ -8973,7 +8973,7 @@ in
+   spidermonkey_1_8_5 = callPackage ../development/interpreters/spidermonkey/1.8.5.nix { };
+   spidermonkey_38 = callPackage ../development/interpreters/spidermonkey/38.nix ({
+     inherit (darwin) libobjc;
+-  } // (stdenv.lib.optionalAttrs (stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
++  } // (stdenv.lib.optionalAttrs (stdenv.hostPlatform.isi686 && stdenv.cc.isGNU) {
+       stdenv = gcc6Stdenv; # with gcc-7: undefined reference to `__divmoddi4'
+   }));
+   spidermonkey_52 = callPackage ../development/interpreters/spidermonkey/52.nix { };
+@@ -11347,27 +11347,27 @@ in
+   icu58 = callPackage (import ../development/libraries/icu/58.nix fetchurl) ({
+     nativeBuildRoot = buildPackages.icu58.override { buildRootOnly = true; };
+   } //
+-    (stdenv.lib.optionalAttrs (stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
++    (stdenv.lib.optionalAttrs (stdenv.hostPlatform.isi686 && stdenv.cc.isGNU) {
+       stdenv = gcc6Stdenv; # with gcc-7: undefined reference to `__divmoddi4'
+     }));
+   icu59 = callPackage ../development/libraries/icu/59.nix ({
+     nativeBuildRoot = buildPackages.icu59.override { buildRootOnly = true; };
+-  } // (stdenv.lib.optionalAttrs (stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
++  } // (stdenv.lib.optionalAttrs (stdenv.hostPlatform.isi686 && stdenv.cc.isGNU) {
+       stdenv = gcc6Stdenv; # with gcc-7: undefined reference to `__divmoddi4'
+     }));
+   icu60 = callPackage ../development/libraries/icu/60.nix ({
+     nativeBuildRoot = buildPackages.icu60.override { buildRootOnly = true; };
+-  } // (stdenv.lib.optionalAttrs (stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
++  } // (stdenv.lib.optionalAttrs (stdenv.hostPlatform.isi686 && stdenv.cc.isGNU) {
+       stdenv = gcc6Stdenv; # with gcc-7: undefined reference to `__divmoddi4'
+     }));
+   icu63 = callPackage ../development/libraries/icu/63.nix ({
+     nativeBuildRoot = buildPackages.icu63.override { buildRootOnly = true; };
+-  } // (stdenv.lib.optionalAttrs (stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
++  } // (stdenv.lib.optionalAttrs (stdenv.hostPlatform.isi686 && stdenv.cc.isGNU) {
+       stdenv = gcc6Stdenv; # with gcc-7: undefined reference to `__divmoddi4'
+     }));
+   icu64 = callPackage ../development/libraries/icu/64.nix ({
+     nativeBuildRoot = buildPackages.icu64.override { buildRootOnly = true; };
+-  } // (stdenv.lib.optionalAttrs (stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
++  } // (stdenv.lib.optionalAttrs (stdenv.hostPlatform.isi686 && stdenv.cc.isGNU) {
+       stdenv = gcc6Stdenv; # with gcc-7: undefined reference to `__divmoddi4'
+     }));
+ 
