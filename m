@@ -1,42 +1,69 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] onefetch: init at 2.1.0
-Date: Mon, 25 Nov 2019 20:10:40 +0000
-Message-ID: <74191@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] onefetch: init at 2.1.0
+Date: Mon, 25 Nov 2019 20:10:41 +0000
+Message-ID: <74191.patch.d06859a26517@nixpkgs.nixlore.dev>
+In-Reply-To: <74191@nixpkgs.nixlore.dev>
+References: <74191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74191/commits/d06859a2651763a8a55916826005e3fae271c177
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Close #72254
-
-@Kloenk - feel free to add yourself as a maintainer, if you'd like.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @mmahut @jonringer
-
+Co-authored-by: Kloenk <Kloenk@users.noreply.github.com>
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/74191)
+ pkgs/tools/misc/onefetch/default.nix | 26 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  5 +++++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/tools/misc/onefetch/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/74191
-base-commit: 57cf4eb83bc737e1b75ffe9eacc2df9d16dac8f3
+diff --git a/pkgs/tools/misc/onefetch/default.nix b/pkgs/tools/misc/onefetch/default.nix
+new file mode 100644
+index 000000000000..be8c4fb9c064
+--- /dev/null
++++ b/pkgs/tools/misc/onefetch/default.nix
+@@ -0,0 +1,26 @@
++{ fetchFromGitHub, rustPlatform, stdenv
++, CoreFoundation, libiconv, libresolv, Security }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "onefetch";
++  version = "2.1.0";
++
++  src = fetchFromGitHub {
++    owner = "o2sh";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "02mdzpzfcxp9na86b4jcqqjd3id5jslgmnq1jc0vykg58xha51jg";
++  };
++
++  cargoSha256 = "1phv06zf47bv5cmhypivljfiynrblha0kj13c5al9l0hd1xx749h";
++
++  buildInputs = with stdenv;
++    lib.optionals isDarwin [ CoreFoundation libiconv libresolv Security ];
++
++  meta = with stdenv.lib; {
++    description = "Git repository summary on your terminal";
++    homepage = "https://github.com/o2sh/onefetch";
++    license = licenses.mit;
++    maintainers = with maintainers; [ filalex77 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0d571ba3a8c3..f597269a76b5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5337,6 +5337,11 @@ in
+ 
+   omping = callPackage ../applications/networking/omping { };
+ 
++  onefetch = callPackage ../tools/misc/onefetch {
++    inherit (darwin) libresolv;
++    inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
++  };
++
+   onioncircuits = callPackage ../tools/security/onioncircuits { };
+ 
+   openapi-generator-cli = callPackage ../tools/networking/openapi-generator-cli { };
