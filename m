@@ -1,17 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: closure size: protobuf depends on C++ compiler
-Date: Mon, 25 Nov 2019 02:34:21 +0000
-Message-ID: <73919.c557963457@nixpkgs.nixlore.dev>
-In-Reply-To: <73919@nixpkgs.nixlore.dev>
-References: <73919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: fix aarch64 build
+Date: Mon, 25 Nov 2019 02:45:29 +0000
+Message-ID: <74015.c557965298@nixpkgs.nixlore.dev>
+In-Reply-To: <74015@nixpkgs.nixlore.dev>
+References: <74015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73919#issuecomment-557963457
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74015#issuecomment-557965298
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like upstream also doesn't want to use "-g":
-https://github.com/protocolbuffers/protobuf/blob/a9f390f44e3d138e1e94fd17046f865517b3b62d/configure.ac#L39-L44
-Must be a bug somewhere?
+fixed commit is here: https://github.com/bendlas/nixpkgs/commit/c829108321dadfc9afde310e3c479a765ff61db2
+
+I held off merging it, because of the staging isse. should probably be merged, because build is already broken
