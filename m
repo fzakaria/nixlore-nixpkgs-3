@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calamares: 3.2.15 -> 3.2.16
-Date: Mon, 25 Nov 2019 16:56:20 +0000
-Message-ID: <74163.r322432353@nixpkgs.nixlore.dev>
-In-Reply-To: <74163@nixpkgs.nixlore.dev>
-References: <74163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clight: 3.1 -> 4.0
+Date: Mon, 25 Nov 2019 16:57:43 +0000
+Message-ID: <74146.r322433299@nixpkgs.nixlore.dev>
+In-Reply-To: <74146@nixpkgs.nixlore.dev>
+References: <74146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74163#pullrequestreview-322432353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74146#pullrequestreview-322433299
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,13 +16,13 @@ Approved.
 
 `nix-review` passes on NixOS
 diff LGTM
-executable shows usage
+commits LGTM
 
 ```
-[3 built, 76 copied (152.0 MiB), 22.6 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/74163
-1 package were built:
-calamares
+[7 built, 4 copied (2.7 MiB), 0.5 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/74146
+3 package were built:
+clight clightd libmodule
 ```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
