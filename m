@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.netdata: port to python
-Date: Mon, 25 Nov 2019 01:06:55 +0000
-Message-ID: <74078.c557950251@nixpkgs.nixlore.dev>
-In-Reply-To: <74078@nixpkgs.nixlore.dev>
-References: <74078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Regroup all themes under data/themes
+Date: Mon, 25 Nov 2019 02:14:12 +0000
+Message-ID: <74060.r322013400@nixpkgs.nixlore.dev>
+In-Reply-To: <74060@nixpkgs.nixlore.dev>
+References: <74060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74078#issuecomment-557950251
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74060#pullrequestreview-322013400
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test netdata
+Approved.
+
+Reviewed-by: romildo <romildo@users.noreply.github.com>
