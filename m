@@ -1,22 +1,31 @@
-From: "ilikeavocadoes" <ilikeavocadoes@users.noreply.github.com>
+From: "Lassi Haasio" <ilikeavocadoes@hush.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] WIP: nixos: update system.stateVersion disclaimer
-Date: Mon, 25 Nov 2019 11:36:25 +0000
-Message-ID: <74138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] WIP: nixos: update system.stateVersion disclaimer
+Date: Mon, 25 Nov 2019 11:36:26 +0000
+Message-ID: <74138.patch.e80252b9523f@nixpkgs.nixlore.dev>
+In-Reply-To: <74138@nixpkgs.nixlore.dev>
+References: <74138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74138/commits/e80252b9523f715f8aca89fbb2c8481128ea7ff4
 X-GitHub-Login: ilikeavocadoes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-A year ago I asked on discourse if I should ever want to change my system.stateVersion (https://discourse.nixos.org/t/when-should-i-change-system-stateversion/1433). I got my answer, but I thought the comment on the default configuration.nix is a bit misleading. It's meant to tell the user that the user doesn't need to change this value ever, but instead left me to wonder if it should regularly be changed.
-
-Many new users seem to have this exact confusion. By a quick search I found at least 4 threads on discourse where someone asks the same question. I also periodically get hearts on discourse to my last message in the thread, where I state that I understand now that I should never change system.stateVersion. The thread also has more than 1 200 views, which is way more than a simple question should get. I think this is an indication that many users search for an answer to this same question.
-
-I propose that the message to be reworded, but am unsure about the best wording. My current change is just an example, which I intend to replace with a better text. Any ideas about a better message?
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74138
-base-commit: 0f3cf4234da84d486d7ca8d1f4a2ce0db0da520b
+ nixos/modules/installer/tools/tools.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
+index e4db39b5c810..936817ea90ba 100644
+--- a/nixos/modules/installer/tools/tools.nix
++++ b/nixos/modules/installer/tools/tools.nix
+@@ -162,7 +162,7 @@ in
+         # This value determines the NixOS release with which your system is to be
+         # compatible, in order to avoid breaking some software such as database
+         # servers. You should change this only after NixOS release notes say you
+-        # should.
++        # should. You should never need to change this.
+         system.stateVersion = "${config.system.nixos.release}"; # Did you read the comment?
+ 
+       }
