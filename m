@@ -1,18 +1,18 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dont use nogroup for networkd, resolved and timesyncd
-Date: Mon, 25 Nov 2019 09:52:31 +0000
-Message-ID: <74084.c558077184@nixpkgs.nixlore.dev>
-In-Reply-To: <74084@nixpkgs.nixlore.dev>
-References: <74084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wasmtime: 20191018 -> 20191111
+Date: Mon, 25 Nov 2019 09:54:48 +0000
+Message-ID: <74125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74084#issuecomment-558077184
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74125
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flokli updated the test.
-@GrahamcOfBorg test systemd-networkd-wireguard
+With this bump, we pull in support for building on darwin, i.e.
+https://github.com/bytecodealliance/wasmtime/issues/516
 
-(cc @NinjaTrappeur)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74125
+base-commit: 4d78ab0561de30f22ee27c5cd765a84a44a5a62c
