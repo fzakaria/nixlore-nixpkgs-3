@@ -1,45 +1,15 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/23] Fix lib tests
-Date: Mon, 25 Nov 2019 00:21:55 +0000
-Message-ID: <74090.patch.765d2608b694@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/23] Merge branch 'ghcjs-cross-without-cc-19.09' into ghcjs-cross-without-cc
+Date: Mon, 25 Nov 2019 00:21:56 +0000
+Message-ID: <74090.patch.80524db331e6@nixpkgs.nixlore.dev>
 In-Reply-To: <74090@nixpkgs.nixlore.dev>
 References: <74090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74090/commits/765d2608b694e425743b8030570ea8c99e167558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74090/commits/80524db331e6dbd75aaba12f7097a6be269ac7c6
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-js-ghcjs didn't fit in an existing categor.
----
- lib/systems/doubles.nix | 1 +
- lib/tests/systems.nix   | 2 +-
- 2 files changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/lib/systems/doubles.nix b/lib/systems/doubles.nix
-index f07e9da33bcb..2e3e3b9223f9 100644
---- a/lib/systems/doubles.nix
-+++ b/lib/systems/doubles.nix
-@@ -47,6 +47,7 @@ in {
-   x86_64  = filterDoubles predicates.isx86_64;
-   mips    = filterDoubles predicates.isMips;
-   riscv   = filterDoubles predicates.isRiscV;
-+  js      = filterDoubles predicates.isJavaScript;
- 
-   cygwin  = filterDoubles predicates.isCygwin;
-   darwin  = filterDoubles predicates.isDarwin;
-diff --git a/lib/tests/systems.nix b/lib/tests/systems.nix
-index 818749442f9f..6f52912994df 100644
---- a/lib/tests/systems.nix
-+++ b/lib/tests/systems.nix
-@@ -12,7 +12,7 @@ let
-     expected = lib.sort lib.lessThan y;
-   };
- in with lib.systems.doubles; lib.runTests {
--  testall = mseteq all (linux ++ darwin ++ freebsd ++ openbsd ++ netbsd ++ illumos ++ wasi ++ windows ++ embedded);
-+  testall = mseteq all (linux ++ darwin ++ freebsd ++ openbsd ++ netbsd ++ illumos ++ wasi ++ windows ++ embedded ++ js);
- 
-   testarm = mseteq arm [ "armv5tel-linux" "armv6l-linux" "armv7a-linux" "armv7l-linux" "arm-none" "armv7a-darwin" ];
-   testi686 = mseteq i686 [ "i686-linux" "i686-freebsd" "i686-netbsd" "i686-openbsd" "i686-cygwin" "i686-windows" "i686-none" "i686-darwin" ];
+[nixlore: commit 80524db331e6dbd75aaba12f7097a6be269ac7c6 is a merge and has no patch of its own.]
