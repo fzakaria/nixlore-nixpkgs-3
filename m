@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-daemon: fix missing dependency
-Date: Mon, 25 Nov 2019 21:59:41 +0000
-Message-ID: <73897.c558358988@nixpkgs.nixlore.dev>
-In-Reply-To: <73897@nixpkgs.nixlore.dev>
-References: <73897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keybase: add kbnm to subPackages
+Date: Mon, 25 Nov 2019 23:16:02 +0000
+Message-ID: <73865.merged.1574723762@nixpkgs.nixlore.dev>
+In-Reply-To: <73865@nixpkgs.nixlore.dev>
+References: <73865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73897#issuecomment-558358988
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73865
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seeing as build is broken on master, merging if this is successful.
+Merged into master as 9e35cea0cfa0ccb053b6a03d6bd05aee0abd91fe.
