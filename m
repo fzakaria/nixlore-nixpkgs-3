@@ -1,39 +1,31 @@
-From: "eraserhd" <eraserhd@users.noreply.github.com>
+From: "Jason Felice" <jason.m.felice@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] java classpath hook: allow unbound $CLASSPATH
-Date: Mon, 25 Nov 2019 04:43:53 +0000
-Message-ID: <74093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] java classpath hook: allow unbound $CLASSPATH
+Date: Mon, 25 Nov 2019 04:43:54 +0000
+Message-ID: <74093.patch.7a7762949018@nixpkgs.nixlore.dev>
+In-Reply-To: <74093@nixpkgs.nixlore.dev>
+References: <74093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74093/commits/7a77629490189757cf53972181c7aac1bd6a5257
 X-GitHub-Login: eraserhd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Started getting `CLASSPATH: unbound` from this hook after updating master a couple hours ago, and it seems to be related to #72347.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @Ericson2314
-
-This seems to cause rebuilds of JVMs, unforunately; but we can't build Java/Graal packages anymore without it.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74093
-base-commit: 6e38def213c9d3fc4f9cb7062c6ee580ef07f913
+ pkgs/build-support/setup-hooks/set-java-classpath.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/setup-hooks/set-java-classpath.sh b/pkgs/build-support/setup-hooks/set-java-classpath.sh
+index 5d3548dc2e88..445fa56d61de 100644
+--- a/pkgs/build-support/setup-hooks/set-java-classpath.sh
++++ b/pkgs/build-support/setup-hooks/set-java-classpath.sh
+@@ -6,7 +6,7 @@ export CLASSPATH
+ addPkgToClassPath () {
+     local jar
+     for jar in $1/share/java/*.jar; do
+-        export CLASSPATH=''${CLASSPATH}''${CLASSPATH:+:}''${jar}
++        export CLASSPATH=''${CLASSPATH-}''${CLASSPATH:+:}''${jar}
+     done
+ }
+ 
