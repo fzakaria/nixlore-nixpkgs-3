@@ -1,36 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] airsonic: 10.4.2 -> 10.5.0
-Date: Mon, 25 Nov 2019 09:34:59 +0000
-Message-ID: <74122.patch.fc5fae95d0d4@nixpkgs.nixlore.dev>
-In-Reply-To: <74122@nixpkgs.nixlore.dev>
-References: <74122@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosTests.rabbitmq: port to python
+Date: Mon, 25 Nov 2019 09:37:33 +0000
+Message-ID: <74123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74122/commits/fc5fae95d0d48dcbac806cb4dedc3385083eeb12
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74123
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/misc/airsonic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/misc/airsonic/default.nix b/pkgs/servers/misc/airsonic/default.nix
-index e9ca958a95b3..d8501878435b 100644
---- a/pkgs/servers/misc/airsonic/default.nix
-+++ b/pkgs/servers/misc/airsonic/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "airsonic";
--  version = "10.4.2";
-+  version = "10.5.0";
- 
-   src = fetchurl {
-     url = "https://github.com/airsonic/airsonic/releases/download/v${version}/airsonic.war";
--    sha256 = "15dxrz1vi5h26g4z9p3x9p96hm1swajsfc2i725xbllpkhnykzcx";
-+    sha256 = "0nja33x3qh8zylqc7dn6x8j1wyxf7pzf9vdg9rzaq1hl6mi573jq";
-   };
- 
-   buildCommand = ''
+#72828
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @edolstra @offlinehacker
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/74123)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74123
+base-commit: 4d78ab0561de30f22ee27c5cd765a84a44a5a62c
