@@ -1,68 +1,57 @@
 From: "Tyler Benster" <tbenst@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] pythonPackages.querystring_parser: init at 1.2.4
-Date: Mon, 25 Nov 2019 03:51:14 +0000
-Message-ID: <74091.patch.e5ba3828a35f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] pythonPackages.gorilla: init at 0.3.0
+Date: Mon, 25 Nov 2019 03:51:15 +0000
+Message-ID: <74091.patch.48153fa8e97d@nixpkgs.nixlore.dev>
 In-Reply-To: <74091@nixpkgs.nixlore.dev>
 References: <74091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74091/commits/e5ba3828a35fb1604f8ba4e5b6d598e09ae704db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74091/commits/48153fa8e97da8ce970fcaee43dfdb2cd1e3633b
 X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../querystring-parser/default.nix            | 29 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/python-modules/querystring-parser/default.nix
+ .../python-modules/gorilla/default.nix         | 18 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix             |  2 ++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/development/python-modules/gorilla/default.nix
 
-diff --git a/pkgs/development/python-modules/querystring-parser/default.nix b/pkgs/development/python-modules/querystring-parser/default.nix
+diff --git a/pkgs/development/python-modules/gorilla/default.nix b/pkgs/development/python-modules/gorilla/default.nix
 new file mode 100644
-index 000000000000..f9d04a8f797c
+index 000000000000..d93cddee765e
 --- /dev/null
-+++ b/pkgs/development/python-modules/querystring-parser/default.nix
-@@ -0,0 +1,29 @@
-+{ stdenv, buildPythonPackage, fetchPypi, python, isPy27
-+, six
-+}:
++++ b/pkgs/development/python-modules/gorilla/default.nix
+@@ -0,0 +1,18 @@
++{ stdenv, buildPythonPackage, fetchPypi}:
 +
 +buildPythonPackage rec {
-+  pname = "querystring_parser";
-+  version = "1.2.4";
-+  disabled = isPy27;
++  pname = "gorilla";
++  version = "0.3.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "644fce1cffe0530453b43a83a38094dbe422ccba8c9b2f2a1c00280e14ca8a62";
++    sha256 = "feb2899b923935c25420b94aa8c266ccb5c0315199c685b725303a73195d802c";
 +  };
 +
-+  propagatedBuildInputs = [
-+    six
-+  ];
-+
-+  checkPhase = "${python.interpreter} querystring_parser/tests.py -k 'not test_parse_normalized'";
-+  # one test fails due to https://github.com/bernii/querystring-parser/issues/35
-+  doCheck = true;
-+
 +  meta = with stdenv.lib; {
-+    homepage = "https://github.com/bernii/querystring-parser";
-+    description = "QueryString parser for Python/Django that correctly handles nested dictionaries";
++    homepage = "https://github.com/christophercrouzet/gorilla";
++    description = "Convenient approach to monkey patching";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ tbenst ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 01a60403b581..f861972f4c66 100644
+index f861972f4c66..1168864e2a58 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5187,6 +5187,8 @@ in {
-   # alias for an older package which did not support Python 3
-   Quandl = callPackage ../development/python-modules/quandl { };
+@@ -3735,6 +3735,8 @@ in {
  
-+  querystring_parser = callPackage ../development/python-modules/querystring-parser { };
+   google_resumable_media = callPackage ../development/python-modules/google_resumable_media { };
+ 
++  gorilla = callPackage ../development/python-modules/gorilla { };
 +
-   qscintilla-qt4 = callPackage ../development/python-modules/qscintilla { };
- 
-   qscintilla-qt5 = pkgs.libsForQt5.callPackage ../development/python-modules/qscintilla-qt5 {
+   gpgme = toPythonModule (pkgs.gpgme.override {
+     pythonSupport = true;
+     inherit python;
