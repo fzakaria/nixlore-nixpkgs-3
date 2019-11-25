@@ -1,33 +1,39 @@
-From: "tbenst" <tbenst@users.noreply.github.com>
+From: "eraserhd" <eraserhd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages.mlflow: init at 1.4.0
-Date: Mon, 25 Nov 2019 04:21:13 +0000
-Message-ID: <74091.c557981282@nixpkgs.nixlore.dev>
-In-Reply-To: <74091@nixpkgs.nixlore.dev>
-References: <74091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] java classpath hook: allow unbound $CLASSPATH
+Date: Mon, 25 Nov 2019 04:43:53 +0000
+Message-ID: <74093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74091#issuecomment-557981282
-X-GitHub-Login: tbenst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74093
+X-GitHub-Login: eraserhd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's one issue I'm stuck on:
-```
-> nix-shell -I nixpkgs=. -p 'python3.buildEnv.override { extraLibs = [ python3Packages.mlflow ]; }'
-$ mlflow server --host 0.0.0.0
-Traceback (most recent call last):
-  File "/nix/store/vl5qa9893ckq3pic1lnm3z1wgvzni989-python3.7-gunicorn-20.0.2/bin/.gunicorn-wrapped", line 6, in <module>
-    from gunicorn.app.wsgiapp import run
-  File "/nix/store/vl5qa9893ckq3pic1lnm3z1wgvzni989-python3.7-gunicorn-20.0.2/lib/python3.7/site-packages/gunicorn/app/wsgiapp.py", line 9, in <module>
-    from gunicorn.app.base import Application
-  File "/nix/store/vl5qa9893ckq3pic1lnm3z1wgvzni989-python3.7-gunicorn-20.0.2/lib/python3.7/site-packages/gunicorn/app/base.py", line 10, in <module>
-    from gunicorn import util
-  File "/nix/store/vl5qa9893ckq3pic1lnm3z1wgvzni989-python3.7-gunicorn-20.0.2/lib/python3.7/site-packages/gunicorn/util.py", line 26, in <module>
-    import pkg_resources
-ModuleNotFoundError: No module named 'pkg_resources'
-Running the mlflow server failed. Please see the logs above for details.
-```
-This appears to be https://github.com/benoitc/gunicorn/issues/1716. So I tried adding `setuptools` to `propagatedBuildInputs`, and also `setuptools_scm` to `buildInputs`.  I tried adding these to both mlflow as well as gunicorn. but no change.
+###### Motivation for this change
 
-Also possibly related to https://github.com/NixOS/nixpkgs/pull/68314.  Anyone know how to fix this?
+Started getting `CLASSPATH: unbound` from this hook after updating master a couple hours ago, and it seems to be related to #72347.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @Ericson2314
+
+This seems to cause rebuilds of JVMs, unforunately; but we can't build Java/Graal packages anymore without it.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74093
+base-commit: 6e38def213c9d3fc4f9cb7062c6ee580ef07f913
