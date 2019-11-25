@@ -1,27 +1,17 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patool: init at 1.12
-Date: Mon, 25 Nov 2019 10:53:15 +0000
-Message-ID: <73209.rc350111943@nixpkgs.nixlore.dev>
-In-Reply-To: <73209.rc344896775@nixpkgs.nixlore.dev>
-References: <73209@nixpkgs.nixlore.dev> <73209.rc344896775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] polybar: 3.4.0 -> 3.4.1
+Date: Mon, 25 Nov 2019 10:59:51 +0000
+Message-ID: <73218.c558103735@nixpkgs.nixlore.dev>
+In-Reply-To: <73218@nixpkgs.nixlore.dev>
+References: <73218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73209#discussion_r350111943
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73218#issuecomment-558103735
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/archivers/patool/default.nix b/pkgs/tools/archivers/patool/default.nix
-> @@ -0,0 +1,20 @@
-> [...]
-> +  version = "1.12";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "15qhrc2fl82pyp9w5s2s7d5cihm0zi988qpmysyfsfz1pzw0q673";
-> +  };
-> +
-> +  doCheck = false;
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Okay, so `patool` *does* have tests, has some *really* complicated `requirements-test.txt`, that I was unable to reproduce. Should we skip it for now?
+https://discourse.nixos.org/t/prs-already-reviewed/2617/73
