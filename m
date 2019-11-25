@@ -1,26 +1,15 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.papermill: init at 1.2.1
-Date: Mon, 25 Nov 2019 22:22:33 +0000
-Message-ID: <74208.c558367200@nixpkgs.nixlore.dev>
-In-Reply-To: <74208@nixpkgs.nixlore.dev>
-References: <74208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pythonPackages.mlflow: init at 1.4.0
+Date: Mon, 25 Nov 2019 22:23:10 +0000
+Message-ID: <74091.c558367416@nixpkgs.nixlore.dev>
+In-Reply-To: <74091@nixpkgs.nixlore.dev>
+References: <74091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74208#issuecomment-558367200
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74091#issuecomment-558367416
+X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nix-review pr 74208` [1](https://github.com/Mic92/nix-review)
-
-  9 package were built:
-- python27Packages.ansiwrap
-  - python27Packages.papermill
-  - python27Packages.textwrap3
-  - python37Packages.ansiwrap
-  - python37Packages.papermill
-  - python37Packages.textwrap3
-  - python38Packages.ansiwrap
-  - python38Packages.papermill
-  - python38Packages.textwrap3
+@jonringer I need to use mlflow both as a program `mlflow server` as well as importing it in another program. The problem seems to be that when I do `which python` in the nix-shell, I get `/nix/store/8hmc3nfyqcbcc35khnpf54z7b8h0qrzi-python3-3.7.5-env/bin/python`, but if I call `which python` from `subprocess.Popen` I get  `/nix/store/gpnm7i19lpj8p43mjrdw03d0hjalmskl-python3-3.7.5/bin/python`, which is the system python and does not have mlflow installed
