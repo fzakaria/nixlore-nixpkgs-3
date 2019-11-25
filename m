@@ -1,31 +1,23 @@
-From: "Alexandre Peyroux" <alex@px.io>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] c14: change homepage
-Date: Mon, 25 Nov 2019 13:00:12 +0000
-Message-ID: <74144.patch.549ea8d41c90@nixpkgs.nixlore.dev>
-In-Reply-To: <74144@nixpkgs.nixlore.dev>
-References: <74144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] stdenv, haskell: bonafied GHCJS cross compilation without stdenv.cc
+Date: Mon, 25 Nov 2019 13:21:54 +0000
+Message-ID: <74090.rc350177918@nixpkgs.nixlore.dev>
+In-Reply-To: <74090.patch.63bd851e9554@nixpkgs.nixlore.dev>
+References: <74090@nixpkgs.nixlore.dev> <74090.patch.63bd851e9554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74144/commits/549ea8d41c905283301c7d24afa4e9e42853b242
-X-GitHub-Login: apeyroux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74090#discussion_r350177918
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/c14/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/interpreters/perl/default.nix b/pkgs/development/interpreters/perl/default.nix
+> @@ -144,7 +144,7 @@ let
+>          substituteInPlace "$out"/lib/perl5/*/*/Config_heavy.pl \
+>            --replace "${libcInc}" /no-such-path \
+>            --replace "${
+> -              if stdenv.cc.cc or null != null then stdenv.cc.cc else "/no-such-path"
+> +              if stdenv.hasCC then stdenv.cc.cc else "/no-such-path"
 
-diff --git a/pkgs/applications/networking/c14/default.nix b/pkgs/applications/networking/c14/default.nix
-index 3383d6838f7b..c000a37ff029 100644
---- a/pkgs/applications/networking/c14/default.nix
-+++ b/pkgs/applications/networking/c14/default.nix
-@@ -17,7 +17,7 @@ buildGoPackage rec {
- 
-   meta = with stdenv.lib; {
-     description = "C14 is designed for data archiving & long-term backups.";
--    homepage = https://www.online.net/en/c14;
-+    homepage = https://www.online.net/en/storage/c14-cold-storage;
-     license = licenses.mit;
-     maintainers = with maintainers; [ apeyroux ];
-   };
+Why not just `optionalString` the whole `--replace` argument?
