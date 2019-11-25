@@ -1,31 +1,35 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.rabbitmq: port to python
-Date: Mon, 25 Nov 2019 14:08:42 +0000
-Message-ID: <74123.rc350203294@nixpkgs.nixlore.dev>
-In-Reply-To: <74123.patch.248a3de9485e@nixpkgs.nixlore.dev>
-References: <74123@nixpkgs.nixlore.dev> <74123.patch.248a3de9485e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nextcloud: 17.0.0 -> 17.0.1
+Date: Mon, 25 Nov 2019 14:11:57 +0000
+Message-ID: <74152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74123#discussion_r350203294
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74152
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/rabbitmq.nix b/nixos/tests/rabbitmq.nix
-> @@ -1,21 +1,21 @@
-> [...]
-> -    startAll;
-> +    machine.start()
->  
-> -    $one->waitForUnit("rabbitmq.service");
-> -    $one->waitUntilSucceeds("su -s ${pkgs.stdenv.shell} rabbitmq -c \"rabbitmqctl status\"");
-> +    machine.wait_for_unit("rabbitmq.service")
-> +    machine.wait_until_succeeds(
-> +        'su -s ${pkgs.stdenv.shell} rabbitmq -c "rabbitmqctl status"'
+###### Motivation for this change
 
-I'm wondering why this uses stdenv,shell, this really shouldn't be an issue.
-It should probably be
-```suggestion
-        'su - rabbitmq -c "rabbitmqctl status"'
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74152
+base-commit: 71882102e35ee20910eb8f8f8544606a636dd572
