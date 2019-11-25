@@ -1,15 +1,26 @@
-From: "kylesferrazza" <kylesferrazza@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ipscan: init at 3.6.2
-Date: Mon, 25 Nov 2019 22:21:31 +0000
-Message-ID: <74209.c558366801@nixpkgs.nixlore.dev>
-In-Reply-To: <74209@nixpkgs.nixlore.dev>
-References: <74209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.papermill: init at 1.2.1
+Date: Mon, 25 Nov 2019 22:22:33 +0000
+Message-ID: <74208.c558367200@nixpkgs.nixlore.dev>
+In-Reply-To: <74208@nixpkgs.nixlore.dev>
+References: <74208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74209#issuecomment-558366801
-X-GitHub-Login: kylesferrazza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74208#issuecomment-558367200
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will add desktop file.
+Result of `nix-review pr 74208` [1](https://github.com/Mic92/nix-review)
+
+  9 package were built:
+- python27Packages.ansiwrap
+  - python27Packages.papermill
+  - python27Packages.textwrap3
+  - python37Packages.ansiwrap
+  - python37Packages.papermill
+  - python37Packages.textwrap3
+  - python38Packages.ansiwrap
+  - python38Packages.papermill
+  - python38Packages.textwrap3
