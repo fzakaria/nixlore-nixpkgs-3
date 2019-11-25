@@ -1,15 +1,17 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixosTests.containers*: port to python
-Date: Mon, 25 Nov 2019 21:01:31 +0000
-Message-ID: <74196.c558338204@nixpkgs.nixlore.dev>
-In-Reply-To: <74196@nixpkgs.nixlore.dev>
-References: <74196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pony: init at 0.7.11
+Date: Mon, 25 Nov 2019 21:02:19 +0000
+Message-ID: <74193.r322575167@nixpkgs.nixlore.dev>
+In-Reply-To: <74193@nixpkgs.nixlore.dev>
+References: <74193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74196#issuecomment-558338204
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74193#pullrequestreview-322575167
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test containers-ephemeral containers-hosts containers-reloadable containers-tmpfs
+Approved.
+
+Reviewed-by: FRidh <FRidh@users.noreply.github.com>
