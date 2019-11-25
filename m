@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomacs: switch to using opencv4
-Date: Sun, 24 Nov 2019 23:14:52 +0000
-Message-ID: <72749.merged.1574637292@nixpkgs.nixlore.dev>
-In-Reply-To: <72749@nixpkgs.nixlore.dev>
-References: <72749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/containers: fix handling of cfg.additionalCapabilities
+Date: Mon, 25 Nov 2019 09:35:10 +0000
+Message-ID: <72996.merged.1574674510@nixpkgs.nixlore.dev>
+In-Reply-To: <72996@nixpkgs.nixlore.dev>
+References: <72996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72749
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72996
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 817b066f4b4dad161d04a03398f2261071b705e7.
+Merged into master as 4d78ab0561de30f22ee27c5cd765a84a44a5a62c.
