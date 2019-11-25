@@ -1,34 +1,63 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vegeta: init at 12.7.0
-Date: Mon, 25 Nov 2019 08:57:55 +0000
-Message-ID: <74115@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vegeta: init at 12.7.0
+Date: Mon, 25 Nov 2019 08:57:56 +0000
+Message-ID: <74115.patch.942dc2409506@nixpkgs.nixlore.dev>
+In-Reply-To: <74115@nixpkgs.nixlore.dev>
+References: <74115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74115/commits/942dc240950609afb2efcbdde494fdd29ed8e3a9
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/74115)
+ pkgs/tools/networking/vegeta/default.nix | 24 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/tools/networking/vegeta/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/74115
-base-commit: 6e38def213c9d3fc4f9cb7062c6ee580ef07f913
+diff --git a/pkgs/tools/networking/vegeta/default.nix b/pkgs/tools/networking/vegeta/default.nix
+new file mode 100644
+index 000000000000..093da90a7d20
+--- /dev/null
++++ b/pkgs/tools/networking/vegeta/default.nix
+@@ -0,0 +1,24 @@
++{ buildGoModule, fetchFromGitHub, lib }:
++
++buildGoModule rec {
++  pname = "vegeta";
++  version = "12.7.0";
++
++  goPackagePath = "github.com/tsenart/vegeta";
++  modSha256 = "1wzx9588hjzxq65fxi1zz9xpsw33qq41hpl0j2f077g4m8yxahv5";
++
++  src = fetchFromGitHub {
++    owner = "tsenart";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1wzx9588hjzxq65fxi1zz9xpsw33qq41hpl0j2f077g4m8yxahv5";
++  };
++
++  meta = with lib; {
++    description = "Versatile HTTP load testing tool";
++    homepage = "https://github.com/tsenart/vegeta";
++    license = licenses.mit;
++    maintainers = with maintainers; [ filalex77 ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 020e71e63d1a..25d65a585595 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7149,6 +7149,8 @@ in
+ 
+   unrar = callPackage ../tools/archivers/unrar { };
+ 
++  vegeta = callPackage ../tools/networking/vegeta { };
++
+   xar = callPackage ../tools/compression/xar { };
+ 
+   xarchive = callPackage ../tools/archivers/xarchive { };
