@@ -1,15 +1,24 @@
-From: "coreyoconnor" <coreyoconnor@users.noreply.github.com>
+From: "hlolli" <hlolli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: keybase fails to start
-Date: Mon, 25 Nov 2019 20:06:14 +0000
-Message-ID: <72324.c558319496@nixpkgs.nixlore.dev>
-In-Reply-To: <72324@nixpkgs.nixlore.dev>
-References: <72324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graalvm8: 19.1.1 -> 19.2.1
+Date: Mon, 25 Nov 2019 20:42:08 +0000
+Message-ID: <72331.c558331300@nixpkgs.nixlore.dev>
+In-Reply-To: <72331@nixpkgs.nixlore.dev>
+References: <72331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72324#issuecomment-558319496
-X-GitHub-Login: coreyoconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72331#issuecomment-558331300
+X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given the ease of managing groups and restricting systemd units to specific groups: How about adding a "keybase" group that implies "the keybase service, if enabled, will be started for this user"?
+I did screw up the linux build after working with Darwin, but I've fixed all the build errors for linux, but @GrahamcOfBorg doesn't go all the way trough.
+
+```
+building of '/nix/store/j5658lwxd2yjc9ip52vp9b9nqyip5ghg-graal-19.2.1.drv' timed out after 3600 seconds
+error: build of '/nix/store/j5658lwxd2yjc9ip52vp9b9nqyip5ghg-graal-19.2.1.drv' failed
+```
+
+I thought we were mostly dealing with memory problems :)
+
+Otherwise, if anyone has the ability to start a Darwin build on @GrahamcOfBorg, now would be a good time.
