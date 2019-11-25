@@ -1,15 +1,15 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-postgres-exporter: 0.7.0 -> 0.8.0
-Date: Mon, 25 Nov 2019 21:03:05 +0000
-Message-ID: <74197.c558338749@nixpkgs.nixlore.dev>
-In-Reply-To: <74197@nixpkgs.nixlore.dev>
-References: <74197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pony: init at 0.7.11
+Date: Mon, 25 Nov 2019 21:04:44 +0000
+Message-ID: <74193.c558339308@nixpkgs.nixlore.dev>
+In-Reply-To: <74193@nixpkgs.nixlore.dev>
+References: <74193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74197#issuecomment-558338749
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74193#issuecomment-558339308
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test prometheus-exporters.postgres
+Could do a `from pony.orm.examples.estore import *` with that `pony`, so I assume it's still working :-)
