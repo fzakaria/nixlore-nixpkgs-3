@@ -1,16 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] v2ray: init at 4.21.3
-Date: Sun, 24 Nov 2019 19:50:17 +0000
-Message-ID: <66089.r321980827@nixpkgs.nixlore.dev>
-In-Reply-To: <66089@nixpkgs.nixlore.dev>
-References: <66089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] aws-sam-cli: 0.16.1 -> 0.19.0
+Date: Mon, 25 Nov 2019 22:16:09 +0000
+Message-ID: <66125.c558364805@nixpkgs.nixlore.dev>
+In-Reply-To: <66125@nixpkgs.nixlore.dev>
+References: <66125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66089#pullrequestreview-321980827
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66125#issuecomment-558364805
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the delay, life has been keeping me quite busy these days.
-I left a pair of comments, but looks good overall.
+master is now at 0.22.0, closing
