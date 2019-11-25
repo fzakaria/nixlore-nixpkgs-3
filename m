@@ -1,23 +1,35 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] stdenv, haskell: bonafied GHCJS cross compilation without stdenv.cc
-Date: Mon, 25 Nov 2019 13:21:54 +0000
-Message-ID: <74090.rc350177918@nixpkgs.nixlore.dev>
-In-Reply-To: <74090.patch.63bd851e9554@nixpkgs.nixlore.dev>
-References: <74090@nixpkgs.nixlore.dev> <74090.patch.63bd851e9554@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xorg.xorgserver: 1.20.5 -> 1.20.6
+Date: Mon, 25 Nov 2019 13:39:11 +0000
+Message-ID: <74145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74090#discussion_r350177918
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74145
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/perl/default.nix b/pkgs/development/interpreters/perl/default.nix
-> @@ -144,7 +144,7 @@ let
->          substituteInPlace "$out"/lib/perl5/*/*/Config_heavy.pl \
->            --replace "${libcInc}" /no-such-path \
->            --replace "${
-> -              if stdenv.cc.cc or null != null then stdenv.cc.cc else "/no-such-path"
-> +              if stdenv.hasCC then stdenv.cc.cc else "/no-such-path"
+###### Motivation for this change
 
-Why not just `optionalString` the whole `--replace` argument?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74145
+base-commit: b0fa7bc36509cab0fc48029c2efd861c83de4b8e
