@@ -1,38 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cppzmq: 4.4.1 -> 4.5.0
-Date: Mon, 25 Nov 2019 11:46:08 +0000
-Message-ID: <74139.patch.81514a47fd93@nixpkgs.nixlore.dev>
-In-Reply-To: <74139@nixpkgs.nixlore.dev>
-References: <74139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana: 6.4.4 -> 6.4.5
+Date: Mon, 25 Nov 2019 12:16:20 +0000
+Message-ID: <74140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74139/commits/81514a47fd937045d9c1f43f6f1acc3c077abdcb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74140
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/cppzmq/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+New [patch release](https://github.com/grafana/grafana/releases/tag/v6.4.5).
 
-diff --git a/pkgs/development/libraries/cppzmq/default.nix b/pkgs/development/libraries/cppzmq/default.nix
-index 2328bd533629..ccf38fa09fbb 100644
---- a/pkgs/development/libraries/cppzmq/default.nix
-+++ b/pkgs/development/libraries/cppzmq/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cppzmq";
--  version = "4.4.1";
-+  version = "4.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "zeromq";
-     repo = "cppzmq";
-     rev = "v${version}";
--    sha256 = "15dgkv51csfkafplf0n0vqbjdr4pxqxq44dln0dcizhsn1p0a57q";
-+    sha256 = "1n34sj322ay8839q6cxivckkrhz9avy31615i5jdxfal06mgya43";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS (x86_64-linux & aarch64-linux)
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74140
+base-commit: 0f3cf4234da84d486d7ca8d1f4a2ce0db0da520b
