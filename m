@@ -1,32 +1,40 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prometheus-postgres-exporter: 0.7.0 -> 0.8.0
-Date: Mon, 25 Nov 2019 21:02:49 +0000
-Message-ID: <74197@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prometheus-postgres-exporter: 0.7.0 -> 0.8.0
+Date: Mon, 25 Nov 2019 21:02:50 +0000
+Message-ID: <74197.patch.9edd7ad38f01@nixpkgs.nixlore.dev>
+In-Reply-To: <74197@nixpkgs.nixlore.dev>
+References: <74197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74197/commits/9edd7ad38f01b193e939212807086e13a8f62b28
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New [minor release](https://github.com/wrouesnel/postgres_exporter/releases/tag/v0.8.0).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS (x86_64-linux & aarch64-linux)
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74197
-base-commit: 5cae87534b96eb7b6e199151e8172ba5a74f2fd8
+ pkgs/servers/monitoring/prometheus/postgres-exporter.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/prometheus/postgres-exporter.nix b/pkgs/servers/monitoring/prometheus/postgres-exporter.nix
+index 410687d0335f..e8af00b277b4 100644
+--- a/pkgs/servers/monitoring/prometheus/postgres-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/postgres-exporter.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   pname = "postgres_exporter";
+-  version = "0.7.0";
++  version = "0.8.0";
+ 
+   goPackagePath = "github.com/wrouesnel/postgres_exporter";
+ 
+@@ -10,7 +10,7 @@ buildGoPackage rec {
+     owner = "wrouesnel";
+     repo = "postgres_exporter";
+     rev = "v${version}";
+-    sha256 = "0xi61090kmkp1cid3hx00csfa4w8nvaw8ky0w004czwqlyids6jg";
++    sha256 = "0mid2kvskab3a32jscygg5jh0741nr7dvxzj4v029yiiqcx55nrc";
+   };
+ 
+   doCheck = true;
