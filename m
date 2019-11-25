@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.minio: 4.0.17 -> 5.0.1
-Date: Sun, 24 Nov 2019 05:37:41 +0000
-Message-ID: <71683.c557859792@nixpkgs.nixlore.dev>
-In-Reply-To: <71683@nixpkgs.nixlore.dev>
-References: <71683@nixpkgs.nixlore.dev>
+Subject: Re: nixos modules and dbus session?
+Date: Mon, 25 Nov 2019 17:44:05 +0000
+Message-ID: <71567.c558264421@nixpkgs.nixlore.dev>
+In-Reply-To: <71567@nixpkgs.nixlore.dev>
+References: <71567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71683#issuecomment-557859792
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71567#issuecomment-558264421
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-master has already bumped this package
+Will search nixpkgs with `grep -Ir "Type \= \"dbus"` for examples
