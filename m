@@ -1,57 +1,80 @@
 From: "Tyler Benster" <tbenst@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] pythonPackages.gorilla: init at 0.3.0
-Date: Mon, 25 Nov 2019 03:51:15 +0000
-Message-ID: <74091.patch.48153fa8e97d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] pythonPackages.databricks-cli: init at 0.9.1
+Date: Mon, 25 Nov 2019 03:51:16 +0000
+Message-ID: <74091.patch.a1e82f862fa3@nixpkgs.nixlore.dev>
 In-Reply-To: <74091@nixpkgs.nixlore.dev>
 References: <74091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74091/commits/48153fa8e97da8ce970fcaee43dfdb2cd1e3633b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74091/commits/a1e82f862fa389c2c821add058b0dfc0aa5d72cf
 X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/gorilla/default.nix         | 18 ++++++++++++++++++
- pkgs/top-level/python-packages.nix             |  2 ++
- 2 files changed, 20 insertions(+)
- create mode 100644 pkgs/development/python-modules/gorilla/default.nix
+ .../python-modules/databricks-cli/default.nix | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/databricks-cli/default.nix
 
-diff --git a/pkgs/development/python-modules/gorilla/default.nix b/pkgs/development/python-modules/gorilla/default.nix
+diff --git a/pkgs/development/python-modules/databricks-cli/default.nix b/pkgs/development/python-modules/databricks-cli/default.nix
 new file mode 100644
-index 000000000000..d93cddee765e
+index 000000000000..9dd061065437
 --- /dev/null
-+++ b/pkgs/development/python-modules/gorilla/default.nix
-@@ -0,0 +1,18 @@
-+{ stdenv, buildPythonPackage, fetchPypi}:
++++ b/pkgs/development/python-modules/databricks-cli/default.nix
+@@ -0,0 +1,41 @@
++{ stdenv, buildPythonPackage, fetchPypi
++, click
++, requests
++, tabulate
++, six
++, configparser
++, pytest
++}:
 +
 +buildPythonPackage rec {
-+  pname = "gorilla";
-+  version = "0.3.0";
++  pname = "databricks-cli";
++  version = "0.9.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "feb2899b923935c25420b94aa8c266ccb5c0315199c685b725303a73195d802c";
++    sha256 = "1ebf123b5567c06b7583688077120ead075ca06938b9995d4acafa97863ed8ff";
 +  };
 +
++  checkInputs = [
++    pytest
++  ];
++
++  checkPhase = "pytest tests";
++  # tests folder is missing in PyPI
++  doCheck = false;
++
++  propagatedBuildInputs = [
++    click
++    requests
++    tabulate
++    six
++    configparser
++  ];
++
 +  meta = with stdenv.lib; {
-+    homepage = "https://github.com/christophercrouzet/gorilla";
-+    description = "Convenient approach to monkey patching";
-+    license = licenses.mit;
++    homepage = "https://github.com/databricks/databricks-cli";
++    description = "A command line interface for Databricks";
++    license = licenses.asl20;
 +    maintainers = with maintainers; [ tbenst ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f861972f4c66..1168864e2a58 100644
+index 1168864e2a58..b1993133dc1a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3735,6 +3735,8 @@ in {
+@@ -574,6 +574,8 @@ in {
  
-   google_resumable_media = callPackage ../development/python-modules/google_resumable_media { };
+   btchip = callPackage ../development/python-modules/btchip { };
  
-+  gorilla = callPackage ../development/python-modules/gorilla { };
++  databricks-cli = callPackage ../development/python-modules/databricks-cli { };
 +
-   gpgme = toPythonModule (pkgs.gpgme.override {
-     pythonSupport = true;
-     inherit python;
+   datatable = callPackage ../development/python-modules/datatable {
+     inherit (pkgs.llvmPackages) openmp libcxx libcxxabi;
+   };
