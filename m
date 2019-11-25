@@ -1,33 +1,28 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] owl: propagate eigen
-Date: Mon, 25 Nov 2019 16:22:15 +0000
-Message-ID: <74164.patch.baee0012ac1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] owl-base: remove unused input
+Date: Mon, 25 Nov 2019 16:22:16 +0000
+Message-ID: <74164.patch.de76340429a2@nixpkgs.nixlore.dev>
 In-Reply-To: <74164@nixpkgs.nixlore.dev>
 References: <74164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74164/commits/baee0012ac1cbde6e0ee1f9ebd48ccf65295d53e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74164/commits/de76340429a20f47979ca3d837614091b0a69860
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/owl/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/development/ocaml-modules/owl-base/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/ocaml-modules/owl/default.nix b/pkgs/development/ocaml-modules/owl/default.nix
-index 95d4f6da704c..eedfdba34edd 100644
---- a/pkgs/development/ocaml-modules/owl/default.nix
-+++ b/pkgs/development/ocaml-modules/owl/default.nix
-@@ -7,9 +7,8 @@ buildDunePackage rec {
+diff --git a/pkgs/development/ocaml-modules/owl-base/default.nix b/pkgs/development/ocaml-modules/owl-base/default.nix
+index b2546f3e93ce..efdd2a28412e 100644
+--- a/pkgs/development/ocaml-modules/owl-base/default.nix
++++ b/pkgs/development/ocaml-modules/owl-base/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildDunePackage, fetchFromGitHub, integers, stdlib-shims }:
++{ stdenv, buildDunePackage, fetchFromGitHub, stdlib-shims }:
  
-   inherit (owl-base) version src meta;
- 
--  buildInputs = [ eigen ];
-   checkInputs = [ alcotest ];
--  propagatedBuildInputs = [ stdio stdlib-shims openblasCompat owl-base ];
-+  propagatedBuildInputs = [ eigen stdio stdlib-shims openblasCompat owl-base ];
- 
-   # tests not enabled for now due to owlbarn/owl/issues/460
- }
+ buildDunePackage rec {
+   pname = "owl-base";
