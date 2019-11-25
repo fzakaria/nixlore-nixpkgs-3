@@ -1,32 +1,108 @@
-From: "tbenst" <tbenst@users.noreply.github.com>
+From: "tbenst" <lensman@tylerbenster.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] pythonPackages.mlflow: init at 1.4.0
-Date: Mon, 25 Nov 2019 03:51:12 +0000
-Message-ID: <74091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] pythonPackages.mlflow: init at 1.4.0
+Date: Mon, 25 Nov 2019 03:51:13 +0000
+Message-ID: <74091.patch.fde54eabd4c2@nixpkgs.nixlore.dev>
+In-Reply-To: <74091@nixpkgs.nixlore.dev>
+References: <74091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74091/commits/fde54eabd4c296c9aefa6e9e5ad07ae8d8e0947f
 X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-add mlflow, an Open source platform for the machine learning lifecycle. Note that this package is only partially functional on NixOS, and is not intended to support features requiring conda.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74091
-base-commit: 6d881472ef7c6a592eda36c2783130dc03c678b9
+ .../python-modules/mlflow/default.nix         | 69 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 71 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mlflow/default.nix
+
+diff --git a/pkgs/development/python-modules/mlflow/default.nix b/pkgs/development/python-modules/mlflow/default.nix
+new file mode 100644
+index 000000000000..8eb0ca7c6b8e
+--- /dev/null
++++ b/pkgs/development/python-modules/mlflow/default.nix
+@@ -0,0 +1,69 @@
++{ stdenv, buildPythonPackage, fetchPypi
++, alembic
++, click
++, cloudpickle
++, requests
++, six
++, flask
++, numpy
++, pandas
++, python-dateutil
++, protobuf
++, GitPython
++, pyyaml
++, querystring_parser
++, simplejson
++, docker
++, databricks-cli
++, entrypoints
++, sqlparse
++, sqlalchemy
++, gorilla
++, gunicorn
++, pytest
++}:
++
++buildPythonPackage rec {
++  pname = "mlflow";
++  version = "1.4.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "9116d82be380c32fa465049d14b217c4c200ad11614f4c6674e6b524b2935206";
++  };
++
++  # run into https://stackoverflow.com/questions/51203641/attributeerror-module-alembic-context-has-no-attribute-config
++  # also, tests use conda so can't run on NixOS without buildFHSUserEnv
++  doCheck = false;
++
++  propagatedBuildInputs = [
++    alembic
++    click
++    cloudpickle
++    requests
++    six
++    flask
++    numpy
++    pandas
++    python-dateutil
++    protobuf
++    GitPython
++    pyyaml
++    querystring_parser
++    simplejson
++    docker
++    databricks-cli
++    entrypoints
++    sqlparse
++    sqlalchemy
++    gorilla
++    gunicorn
++  ];
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/mlflow/mlflow";
++    description = "Open source platform for the machine learning lifecycle";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ tbenst ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f400f59eadd7..01a60403b581 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2898,6 +2898,8 @@ in {
+ 
+   mlrose = callPackage ../development/python-modules/mlrose { };
+ 
++  mlflow = callPackage ../development/python-modules/mlflow { };
++
+   mt-940 = callPackage ../development/python-modules/mt-940 { };
+ 
+   mwlib = callPackage ../development/python-modules/mwlib { };
