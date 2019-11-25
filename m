@@ -1,28 +1,39 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mkaito" <mkaito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] byacc: 20190617 -> 20191119
-Date: Mon, 25 Nov 2019 16:47:02 +0000
-Message-ID: <74158.r322425666@nixpkgs.nixlore.dev>
-In-Reply-To: <74158@nixpkgs.nixlore.dev>
-References: <74158@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vault-bin: 1.1.3 -> 1.3.0
+Date: Mon, 25 Nov 2019 16:47:43 +0000
+Message-ID: <74168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74158#pullrequestreview-322425666
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74168
+X-GitHub-Login: mkaito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+1.1.3 is pretty old, lacks features.
 
-`nix-review` passes on NixOS
-diff LGTM
-executables seem to work
+###### Things done
+Update `vault-bin` to 1.3.0
 
-```
-[4 built, 4 copied (2.1 MiB), 0.4 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/74158
-2 package were built:
-byacc zmap
-```
+Added myself to the maintainer list, long overdue.
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @offlinehacker  @PsyanticY
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74168
+base-commit: cb8aa201e26551b2d6d9c2d11b4f9bbf593ac129
