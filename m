@@ -1,32 +1,37 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] applgrid: fix build
-Date: Mon, 25 Nov 2019 03:55:22 +0000
-Message-ID: <74092@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] root: fix setupHook to work with "set -u"
+Date: Mon, 25 Nov 2019 03:55:23 +0000
+Message-ID: <74092.patch.bd0c4dd6ab64@nixpkgs.nixlore.dev>
+In-Reply-To: <74092@nixpkgs.nixlore.dev>
+References: <74092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74092/commits/bd0c4dd6ab6465b50fb9ca3c332400d0c590509b
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-First issue caused by #72347 (cc @Ericson2314)
-Second issue happened after #70515 (cc @peti)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74092
-base-commit: 6e38def213c9d3fc4f9cb7062c6ee580ef07f913
+ pkgs/applications/science/misc/root/setup-hook.sh | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/science/misc/root/setup-hook.sh b/pkgs/applications/science/misc/root/setup-hook.sh
+index fc2b697d8a82..b26cf9b779f8 100644
+--- a/pkgs/applications/science/misc/root/setup-hook.sh
++++ b/pkgs/applications/science/misc/root/setup-hook.sh
+@@ -1,9 +1,13 @@
+ thisroot () {
+     # Workaround thisroot.sh dependency on man
+-    if [ -z "${MANPATH}" ]; then
++    if [ -z "${MANPATH-}" ]; then
+         MANPATH=:
+     fi
++    local oldOpts="-u"
++    shopt -qo nounset || oldOpts="+u"
++    set +u
+     source @out@/bin/thisroot.sh
++    set "$oldOpts"
+ }
+ 
+ postHooks+=(thisroot)
