@@ -1,15 +1,18 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixosTests.plasma5: port to python
-Date: Mon, 25 Nov 2019 16:53:28 +0000
-Message-ID: <73134.merged.1574700808@nixpkgs.nixlore.dev>
-In-Reply-To: <73134@nixpkgs.nixlore.dev>
-References: <73134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixosTests.pantheon: port to python
+Date: Mon, 25 Nov 2019 17:06:06 +0000
+Message-ID: <73140.c558249313@nixpkgs.nixlore.dev>
+In-Reply-To: <73140@nixpkgs.nixlore.dev>
+References: <73140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73140#issuecomment-558249313
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1dd140f1886235852034c31e1d88bcb39dd14f62.
+Ok, now using subtest FTW :stars:.
+
+However can't test on ofborg because it'll just timeout rebuilding the kernel.
+So holding off on merging until then. I want to be sure this one doesn't timeout like before as we confirmed that on ofborg.
