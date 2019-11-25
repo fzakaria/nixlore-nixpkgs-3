@@ -1,27 +1,20 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] [Second attempt] php74: init at 7.4.0
-Date: Mon, 25 Nov 2019 15:55:11 +0000
-Message-ID: <73883.rc350268488@nixpkgs.nixlore.dev>
-In-Reply-To: <73883.rc350037068@nixpkgs.nixlore.dev>
-References: <73883@nixpkgs.nixlore.dev> <73883.rc350037068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.arviz: init at 0.5.1
+Date: Mon, 25 Nov 2019 16:00:44 +0000
+Message-ID: <73988.r322389874@nixpkgs.nixlore.dev>
+In-Reply-To: <73988@nixpkgs.nixlore.dev>
+References: <73988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73883#discussion_r350268488
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73988#pullrequestreview-322389874
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-> @@ -254,14 +255,14 @@ let
-> [...]
-> +  pcs = assert !isPhp74; buildPecl {
->      version = "1.3.3";
->      pname = "pcs";
->  
->      sha256 = "0d4p1gpl8gkzdiv860qzxfz250ryf0wmjgyc8qcaaqgkdyh5jy5p";
->    };
->  
-> -  pdo_sqlsrv = buildPecl {
+commit message should be:
 
-Fixed :)
+```
+python3Packages.arviz: init at 0.5.1
+```
+arviz alone would mean you are putting a top level attribute in all-packages.nix
