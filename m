@@ -1,15 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: v243 -> v243.3
-Date: Mon, 25 Nov 2019 09:53:05 +0000
-Message-ID: <74026.c558077433@nixpkgs.nixlore.dev>
-In-Reply-To: <74026@nixpkgs.nixlore.dev>
-References: <74026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bs-platform: init at 6.2.1
+Date: Mon, 25 Nov 2019 09:57:03 +0000
+Message-ID: <73570.rc350082952@nixpkgs.nixlore.dev>
+In-Reply-To: <73570.patch.918deb53ce60@nixpkgs.nixlore.dev>
+References: <73570@nixpkgs.nixlore.dev> <73570.patch.918deb53ce60@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74026#issuecomment-558077433
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73570#discussion_r350082952
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As mentioned in https://github.com/NixOS/nixpkgs/issues/73504#issuecomment-557939795, the fixes for https://github.com/NixOS/nixpkgs/issues/73504 are included in `v243.4`, so we should pull this in, too.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -2502,6 +2502,12 @@
+> [...]
+>      name = "Florent Becker";
+>    };
+> +  gamb = {
+> +    email = "adam.gamble@pm.me";
+> +    github = "gamb";
+> +    githubId = 293586;
+> +    name = "Adam Gamble";
+> +  };
+
+@gamb please check if this info is correct.
