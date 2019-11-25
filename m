@@ -1,26 +1,24 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Remove networking.hostConf option
-Date: Mon, 25 Nov 2019 00:28:35 +0000
-Message-ID: <74032.rc349959851@nixpkgs.nixlore.dev>
-In-Reply-To: <74032.rc349921832@nixpkgs.nixlore.dev>
-References: <74032@nixpkgs.nixlore.dev> <74032.rc349921832@nixpkgs.nixlore.dev>
+Date: Mon, 25 Nov 2019 00:29:24 +0000
+Message-ID: <74032.rc349959903@nixpkgs.nixlore.dev>
+In-Reply-To: <74032.patch.918c2ca01aab@nixpkgs.nixlore.dev>
+References: <74032@nixpkgs.nixlore.dev> <74032.patch.918c2ca01aab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74032#discussion_r349959851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74032#discussion_r349959903
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/config/networking.nix b/nixos/modules/config/networking.nix
-> @@ -41,19 +41,6 @@ in
->        '';
->      };
+> @@ -185,8 +172,7 @@ in
+>            ${cfg.extraHosts}
+>          '';
 >  
-> -    networking.hostConf = lib.mkOption {
-> -      type = types.lines;
-> -      default = "multi on";
+> -        # /etc/host.conf: resolver configuration file
+> -        "host.conf".text = cfg.hostConf;
+> +        "host.conf".text = mkDefault "multi on\n";
 
-This should happen inside the `file` part of `nsswitch.conf`, so before and regardless of which resolver is used to do DNS lookups.
-
-For context, this was introduced during https://github.com/nixos/nixpkgs/issues/19148, and seems to be the default on ArchLinux.
+We should add a reference to https://github.com/nixos/nixpkgs/issues/19148 here.
