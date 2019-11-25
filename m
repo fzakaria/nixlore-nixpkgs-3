@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixosTests.pantheon: port to python
-Date: Mon, 25 Nov 2019 17:26:16 +0000
-Message-ID: <73140.c558257516@nixpkgs.nixlore.dev>
-In-Reply-To: <73140@nixpkgs.nixlore.dev>
-References: <73140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] php74: init at 7.4.0
+Date: Mon, 25 Nov 2019 19:47:59 +0000
+Message-ID: <73151.c558312224@nixpkgs.nixlore.dev>
+In-Reply-To: <73151@nixpkgs.nixlore.dev>
+References: <73151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73140#issuecomment-558257516
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73151#issuecomment-558312224
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-don't forget to squash commits :)
+@GrahamcOfBorg build php72 php73 php74
