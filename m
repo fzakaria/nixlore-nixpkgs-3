@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix mariadb drivers
-Date: Mon, 25 Nov 2019 11:57:51 +0000
-Message-ID: <73928.c558123768@nixpkgs.nixlore.dev>
-In-Reply-To: <73928@nixpkgs.nixlore.dev>
-References: <73928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.maxminddb: Init at 1.5.0
+Date: Mon, 25 Nov 2019 12:07:22 +0000
+Message-ID: <73579.c558126788@nixpkgs.nixlore.dev>
+In-Reply-To: <73579@nixpkgs.nixlore.dev>
+References: <73579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73928#issuecomment-558123768
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73579#issuecomment-558126788
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll grab it then. Thanks again... and sorry to hear :-(
+This sounds like it would fix #64759
