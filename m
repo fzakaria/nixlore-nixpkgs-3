@@ -1,29 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] compilers, binutils: Add version and pname
-Date: Mon, 25 Nov 2019 21:00:12 +0000
-Message-ID: <74065.c558337731@nixpkgs.nixlore.dev>
-In-Reply-To: <74065@nixpkgs.nixlore.dev>
-References: <74065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.m2crypto: conditional `typing` dep
+Date: Mon, 25 Nov 2019 21:01:23 +0000
+Message-ID: <74190.merged.1574715683@nixpkgs.nixlore.dev>
+In-Reply-To: <74190@nixpkgs.nixlore.dev>
+References: <74190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74065#issuecomment-558337731
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74190
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
-
-On Mon, Nov 25, 2019 at 9:59 PM John Ericson <notifications@github.com>
-wrote:
-
-> f191360ad05
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/74065?email_source=notifications&email_token=AAQHZ3YRZALCKHOMK2ZSK6LQVQ4CRA5CNFSM4JRALSOKYY3PNVWWK3TUL52HS4DFVREXG43VMVBW63LNMVXHJKTDN5WW2ZLOORPWSZGOEFDY3DI#issuecomment-558337421>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAQHZ37ZAHZE2PJLKQOPVXDQVQ4CRANCNFSM4JRALSOA>
-> .
->
+Merged into master as 5cae87534b96eb7b6e199151e8172ba5a74f2fd8.
