@@ -1,32 +1,46 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grafana: 6.4.4 -> 6.4.5
-Date: Mon, 25 Nov 2019 12:16:20 +0000
-Message-ID: <74140@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grafana: 6.4.4 -> 6.4.5
+Date: Mon, 25 Nov 2019 12:16:21 +0000
+Message-ID: <74140.patch.afd5ebf90546@nixpkgs.nixlore.dev>
+In-Reply-To: <74140@nixpkgs.nixlore.dev>
+References: <74140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74140/commits/afd5ebf9054617fdb375f351adcd39da8f282a9e
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New [patch release](https://github.com/grafana/grafana/releases/tag/v6.4.5).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS (x86_64-linux & aarch64-linux)
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74140
-base-commit: 0f3cf4234da84d486d7ca8d1f4a2ce0db0da520b
+ pkgs/servers/monitoring/grafana/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
+index b00b97781781..2a708a6d8c7c 100644
+--- a/pkgs/servers/monitoring/grafana/default.nix
++++ b/pkgs/servers/monitoring/grafana/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   pname = "grafana";
+-  version = "6.4.4";
++  version = "6.4.5";
+ 
+   goPackagePath = "github.com/grafana/grafana";
+ 
+@@ -12,12 +12,12 @@ buildGoPackage rec {
+     rev = "v${version}";
+     owner = "grafana";
+     repo = "grafana";
+-    sha256 = "0v5iwny96kb07qkj2qqqfgvnsw3dfcq3wf66zsllqavnahvrd1s8";
++    sha256 = "0chfskz3j0jc25fj7zpbs46lp6a426gz6nigiana04sqylmxm851";
+   };
+ 
+   srcStatic = fetchurl {
+     url = "https://dl.grafana.com/oss/release/grafana-${version}.linux-amd64.tar.gz";
+-    sha256 = "15583cdi4yajg678d3kj8nngs9lwj0qqn2nh5zm8il9p71w57x0k";
++    sha256 = "0sfs8kv4sxacly39ddy05i3gv14i7d14fc1fb952kdx0zzm8zray";
+   };
+ 
+   postPatch = ''
