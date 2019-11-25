@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copyq: 3.9.2 -> 3.9.3
-Date: Mon, 25 Nov 2019 16:59:18 +0000
-Message-ID: <74141.r322434410@nixpkgs.nixlore.dev>
-In-Reply-To: <74141@nixpkgs.nixlore.dev>
-References: <74141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 6.4.4 -> 6.4.5
+Date: Mon, 25 Nov 2019 17:01:44 +0000
+Message-ID: <74140.r322436193@nixpkgs.nixlore.dev>
+In-Reply-To: <74140@nixpkgs.nixlore.dev>
+References: <74140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74141#pullrequestreview-322434410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74140#pullrequestreview-322436193
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,13 +16,14 @@ Approved.
 
 `nix-review` passes on NixOS
 diff LGTM
-commits LGTM
+commit LGTM
+executables show usage
 
 ```
-[3 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/74141
+[4 built, 4 copied (379.7 MiB), 97.4 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/74140
 1 package were built:
-copyq
+grafana
 ```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
