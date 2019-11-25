@@ -1,17 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixosTests.consul: init
-Date: Mon, 25 Nov 2019 20:46:15 +0000
-Message-ID: <74006.c558332691@nixpkgs.nixlore.dev>
-In-Reply-To: <74006@nixpkgs.nixlore.dev>
-References: <74006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP KDE5: fix breakage due to set -u changes
+Date: Mon, 25 Nov 2019 20:52:31 +0000
+Message-ID: <73756.c558334934@nixpkgs.nixlore.dev>
+In-Reply-To: <73756@nixpkgs.nixlore.dev>
+References: <73756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74006#issuecomment-558332691
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73756#issuecomment-558334934
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This didn't fail on my machine. 
-
-@GrahamcOfBorg test consul
+latest fix 646b279c55780fa8cfe79b2a3b1e3ab53b445be7
