@@ -1,36 +1,34 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/prometheus-exporters: fix nginx exporter startup
-Date: Mon, 25 Nov 2019 21:19:36 +0000
-Message-ID: <74198@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/prometheus-exporters: fix nginx exporter startup
+Date: Mon, 25 Nov 2019 21:19:37 +0000
+Message-ID: <74198.patch.adc5ae70bf4f@nixpkgs.nixlore.dev>
+In-Reply-To: <74198@nixpkgs.nixlore.dev>
+References: <74198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74198/commits/adc5ae70bf4fa21133425d65767874706e03232f
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 When nginx is enabled on the same host the nginx exporter is,
 the exporter needs to start after nginx.
-Currently we have a race condition, which was reported in #71187.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-fixes #71187
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74198
-base-commit: 6127bf9837d201bc76d1aa16a85309b161ab07d8
+ nixos/modules/services/monitoring/prometheus/exporters.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
+index 35b513bac571..53f32b8fadc7 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters.nix
+@@ -197,6 +197,9 @@ in
+     services.prometheus.exporters.minio.minioAccessSecret = mkDefault config.services.minio.secretKey;
+   })] ++ [(mkIf config.services.rspamd.enable {
+     services.prometheus.exporters.rspamd.url = mkDefault "http://localhost:11334/stat";
++  })] ++ [(mkIf config.services.nginx.enable {
++    systemd.services.prometheus-nginx-exporter.after = [ "nginx.service" ];
++    systemd.services.prometheus-nginx-exporter.requires = [ "nginx.service" ];
+   })] ++ (mapAttrsToList (name: conf:
+     mkExporterConf {
+       inherit name;
