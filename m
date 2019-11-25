@@ -1,36 +1,22 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ilikeavocadoes" <ilikeavocadoes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cups-filters: 1.25.11 -> 1.25.12
-Date: Mon, 25 Nov 2019 11:28:09 +0000
-Message-ID: <74137.patch.f2115f0d0deb@nixpkgs.nixlore.dev>
-In-Reply-To: <74137@nixpkgs.nixlore.dev>
-References: <74137@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] WIP: nixos: update system.stateVersion disclaimer
+Date: Mon, 25 Nov 2019 11:36:25 +0000
+Message-ID: <74138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74137/commits/f2115f0d0deba2b317807d9d1b51f783e7798f7b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74138
+X-GitHub-Login: ilikeavocadoes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/cups/filters.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+##### Motivation for this change
+A year ago I asked on discourse if I should ever want to change my system.stateVersion (https://discourse.nixos.org/t/when-should-i-change-system-stateversion/1433). I got my answer, but I thought the comment on the default configuration.nix is a bit misleading. It's meant to tell the user that the user doesn't need to change this value ever, but instead left me to wonder if it should regularly be changed.
 
-diff --git a/pkgs/misc/cups/filters.nix b/pkgs/misc/cups/filters.nix
-index 7e3b4b952f18..76f68e507506 100644
---- a/pkgs/misc/cups/filters.nix
-+++ b/pkgs/misc/cups/filters.nix
-@@ -9,11 +9,11 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "cups-filters";
--  version = "1.25.11";
-+  version = "1.25.12";
- 
-   src = fetchurl {
-     url = "https://openprinting.org/download/cups-filters/${pname}-${version}.tar.xz";
--    sha256 = "0ni8krr4rf5833livn9401cd41gspjvxj0iiqnc1rfg3x90i0fxh";
-+    sha256 = "1kv25011iyzvd33n5zmmn1z2p6pzk26hmmw6qvjjnx8p3sp7raqn";
-   };
- 
-   nativeBuildInputs = [ pkgconfig makeWrapper ];
+Many new users seem to have this exact confusion. By a quick search I found at least 4 threads on discourse where someone asks the same question. I also periodically get hearts on discourse to my last message in the thread, where I state that I understand now that I should never change system.stateVersion. The thread also has more than 1 200 views, which is way more than a simple question should get. I think this is an indication that many users search for an answer to this same question.
+
+I propose that the message to be reworded, but am unsure about the best wording. My current change is just an example, which I intend to replace with a better text. Any ideas about a better message?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74138
+base-commit: 0f3cf4234da84d486d7ca8d1f4a2ce0db0da520b
