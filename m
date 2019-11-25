@@ -1,27 +1,24 @@
-From: "knl" <knl@users.noreply.github.com>
+From: "gamb" <gamb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Multithreaded perl on darwin
-Date: Mon, 25 Nov 2019 08:40:26 +0000
-Message-ID: <73819.rc350044903@nixpkgs.nixlore.dev>
-In-Reply-To: <73819.rc349234624@nixpkgs.nixlore.dev>
-References: <73819@nixpkgs.nixlore.dev> <73819.rc349234624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bs-platform: init at 6.2.1
+Date: Mon, 25 Nov 2019 08:45:54 +0000
+Message-ID: <73570.c558051533@nixpkgs.nixlore.dev>
+In-Reply-To: <73570@nixpkgs.nixlore.dev>
+References: <73570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73819#discussion_r350044903
-X-GitHub-Login: knl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73570#issuecomment-558051533
+X-GitHub-Login: gamb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/perl/default.nix b/pkgs/development/interpreters/perl/default.nix
-> @@ -1,11 +1,11 @@
-> [...]
-> +, enableThreading ? true, coreutils, makeWrapper
->  }:
->  
->  with lib;
->  
->  # We can only compile perl with threading on platforms where we have a
-> -# real glibc in the stdenv.
-> +# real glibc in the stdenv or on Darwin (due to defaulting to clang).
+@turboMaCk Thanks! Yes interested in hacking on this some more, so feel free to add me to  maintainers.
 
-Good point. Will try to reword.
+That shell works pretty nicely for my purposes - will experiment some more with it. Only issue I ran into is that the symlink won't apply properly if the `node_modules/bs-platform` link already exists so found I needed `-n` to handle that:
+```
+ln -sfn ${bs-platform} ./node_modules/bs-platform
+```
+For interop with npm scripts (i.e. `npm run bsb`) you'd need a second symlink like:
+```
+ln -sfn ${bs-platform}/bin/* ./node_modules/.bin
+```
