@@ -1,10 +1,12 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] graphite2: 1.3.6 -> 1.3.13
-Date: Mon, 25 Nov 2019 14:47:15 +0000
-Message-ID: <74155@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] graphite2: 1.3.6 -> 1.3.13
+Date: Mon, 25 Nov 2019 14:47:16 +0000
+Message-ID: <74155.patch.de97cb794d23@nixpkgs.nixlore.dev>
+In-Reply-To: <74155@nixpkgs.nixlore.dev>
+References: <74155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74155/commits/de97cb794d23de392f0553dbb89438148f9165a4
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,27 +18,28 @@ Fixes #73645.
 
 Note that for 1.3.6 *ONLY*, the file was called `graphite-*.tgz`
 and not `graphite2-*.tgz`, that's why the URL changes as well.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @7c6f434c
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74155
-base-commit: 90f08689c3aca228c3c5370e2345a3c723e7c740
+ pkgs/development/libraries/silgraphite/graphite2.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/silgraphite/graphite2.nix b/pkgs/development/libraries/silgraphite/graphite2.nix
+index 14af55c2afc1..6b1c4ca97ba6 100644
+--- a/pkgs/development/libraries/silgraphite/graphite2.nix
++++ b/pkgs/development/libraries/silgraphite/graphite2.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchurl, pkgconfig, freetype, cmake, python }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.3.6";
++  version = "1.3.13";
+   pname = "graphite2";
+ 
+   src = fetchurl {
+     url = "https://github.com/silnrsi/graphite/releases/download/"
+-      + "${version}/graphite-${version}.tgz";
+-    sha256 = "0xdg6bc02bl8yz39l5i2skczfg17q4lif0qqan0dhvk0mibpcpj7";
++      + "${version}/graphite2-${version}.tgz";
++    sha256 = "01jzhwnj1c3d68dmw15jdxly0hwkmd8ja4kw755rbkykn1ly2qyx";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig cmake ];
