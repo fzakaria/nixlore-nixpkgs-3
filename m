@@ -1,15 +1,17 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keybase: add kbnm to subPackages
-Date: Mon, 25 Nov 2019 10:55:55 +0000
-Message-ID: <73865.c558102314@nixpkgs.nixlore.dev>
-In-Reply-To: <73865@nixpkgs.nixlore.dev>
-References: <73865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bluetooth: add support for INI generator
+Date: Mon, 25 Nov 2019 10:59:52 +0000
+Message-ID: <73872.c558103741@nixpkgs.nixlore.dev>
+In-Reply-To: <73872@nixpkgs.nixlore.dev>
+References: <73872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73865#issuecomment-558102314
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73872#issuecomment-558103741
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build keybase keybase-gui
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/73
