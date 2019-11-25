@@ -1,22 +1,17 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "koolfy" <koolfy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: displaylink: broken on xorg.server > 1.19.6
-Date: Fri, 22 Nov 2019 15:40:57 +0000
-Message-ID: <62871.c557581855@nixpkgs.nixlore.dev>
-In-Reply-To: <62871@nixpkgs.nixlore.dev>
-References: <62871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weechatScripts.weechat-otr: init at 1.9.2
+Date: Mon, 25 Nov 2019 22:35:13 +0000
+Message-ID: <62743.c558371596@nixpkgs.nixlore.dev>
+In-Reply-To: <62743@nixpkgs.nixlore.dev>
+References: <62743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62871#issuecomment-557581855
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62743#issuecomment-558371596
+X-GitHub-Login: koolfy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nshalman tested using `commit e89b21504f3e61e535229afa0b121defb52d2a50 (HEAD -> nixos-unstable, origin/nixos-unstable, origin/HEAD)`, but the result is a non-working monitor as shown below
+Hello, I just wanted to drop by very quickly to publicly state that I am aware of the pycryptodome issue, and very ashamed of it. Work on that front has started out a while ago (proof: https://github.com/python-otr/pure-python-otr/issues/68 ) and I'm the one responsible for the lack of progress :(
 
-![Ydn23kQ](https://user-images.githubusercontent.com/25955146/69439170-b001c800-0d46-11ea-8455-35030a4ab440.jpg)
-
-Using a x230 USB 3.0 official docking station for that model and a DVI output.
-Using it to get a third display (hooked two other up, using the normal docking station).
-
-So I would still consider it broken sadly. What errors did you experience before the fixes you applied? The same ones as me?
+Thanks for the hack to make it work, I promise I'm trying to sort it out soon so you don't need to ship pycrypto just for potr anymore :/
