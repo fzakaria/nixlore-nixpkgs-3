@@ -1,15 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "kylesferrazza" <kylesferrazza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.papis: remove restrictive version bounds
-Date: Mon, 25 Nov 2019 22:51:10 +0000
-Message-ID: <74202.c558376480@nixpkgs.nixlore.dev>
-In-Reply-To: <74202@nixpkgs.nixlore.dev>
-References: <74202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ipscan: init at 3.6.2
+Date: Mon, 25 Nov 2019 22:52:18 +0000
+Message-ID: <74209.rc350464707@nixpkgs.nixlore.dev>
+In-Reply-To: <74209.rc350457750@nixpkgs.nixlore.dev>
+References: <74209@nixpkgs.nixlore.dev> <74209.rc350457750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74202#issuecomment-558376480
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74209#discussion_r350464707
+X-GitHub-Login: kylesferrazza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build papis python38Packages.papis
+> diff --git a/pkgs/tools/security/ipscan/default.nix b/pkgs/tools/security/ipscan/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +
+> +  passthru.jar = jar;
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Fast and friendly network scanner";
+> +    homepage = https://angryip.org;
+> +    license = licenses.gpl2;
+> +    platforms = platforms.linux;
+
+Correct, I haven't tested on macOS, and seems like there is a separate jar for x32 that I haven't tested yet either.
