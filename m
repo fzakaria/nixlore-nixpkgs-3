@@ -1,29 +1,21 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "knl" <knl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] [Second attempt] php74: init at 7.4.0
-Date: Mon, 25 Nov 2019 08:20:09 +0000
-Message-ID: <73883.rc350037068@nixpkgs.nixlore.dev>
-In-Reply-To: <73883.patch.14e729669513@nixpkgs.nixlore.dev>
-References: <73883@nixpkgs.nixlore.dev> <73883.patch.14e729669513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Multithreaded perl on darwin
+Date: Mon, 25 Nov 2019 08:40:05 +0000
+Message-ID: <73819.rc350044746@nixpkgs.nixlore.dev>
+In-Reply-To: <73819.rc348543491@nixpkgs.nixlore.dev>
+References: <73819@nixpkgs.nixlore.dev> <73819.rc348543491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73883#discussion_r350037068
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73819#discussion_r350044746
+X-GitHub-Login: knl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-> @@ -254,14 +255,14 @@ let
-> [...]
-> +  pcs = assert !isPhp74; buildPecl {
->      version = "1.3.3";
->      pname = "pcs";
->  
->      sha256 = "0d4p1gpl8gkzdiv860qzxfz250ryf0wmjgyc8qcaaqgkdyh5jy5p";
->    };
->  
-> -  pdo_sqlsrv = buildPecl {
+> diff --git a/pkgs/development/interpreters/perl/default.nix b/pkgs/development/interpreters/perl/default.nix
+> @@ -1,11 +1,11 @@
+>  { config, lib, stdenv, fetchurl, pkgs, buildPackages, callPackage
+> -, enableThreading ? stdenv ? glibc, coreutils, makeWrapper
+> +, enableThreading ? true, coreutils, makeWrapper
 
-Assertions prevent overriding. Do we have something like `enabled` attribute from Python modules? Otherwise we would need `meta.broken`.
-
-Also it would be nice to add comments explaining the disabling.
+What do you think about removing the assertion altogether? Perl can be multithreaded on all platforms Nix supports, except in a special case of bootstrapping. Thus, I'd suggest defaulting to `true` on `enableThreading` and removing the assertion.
