@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.m2crypto: conditional `typing` dep
-Date: Mon, 25 Nov 2019 21:01:23 +0000
-Message-ID: <74190.merged.1574715683@nixpkgs.nixlore.dev>
-In-Reply-To: <74190@nixpkgs.nixlore.dev>
-References: <74190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixosTests.containers*: port to python
+Date: Mon, 25 Nov 2019 21:01:31 +0000
+Message-ID: <74196.c558338204@nixpkgs.nixlore.dev>
+In-Reply-To: <74196@nixpkgs.nixlore.dev>
+References: <74196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74190
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74196#issuecomment-558338204
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5cae87534b96eb7b6e199151e8172ba5a74f2fd8.
+@GrahamcOfBorg test containers-ephemeral containers-hosts containers-reloadable containers-tmpfs
