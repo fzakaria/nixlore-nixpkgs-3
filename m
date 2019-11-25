@@ -1,27 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Theming options for Gtk and Qt
-Date: Mon, 25 Nov 2019 17:34:48 +0000
-Message-ID: <71079.rc350324901@nixpkgs.nixlore.dev>
-In-Reply-To: <71079.rc349914153@nixpkgs.nixlore.dev>
-References: <71079@nixpkgs.nixlore.dev> <71079.rc349914153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/containers: custom network namespaces
+Date: Mon, 25 Nov 2019 23:46:25 +0000
+Message-ID: <71328.rc350480489@nixpkgs.nixlore.dev>
+In-Reply-To: <71328.patch.18a38433b773@nixpkgs.nixlore.dev>
+References: <71328@nixpkgs.nixlore.dev> <71328.patch.18a38433b773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71079#discussion_r350324901
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71328#discussion_r350480489
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/gtk/gtk.nix b/nixos/modules/config/gtk/gtk.nix
-> @@ -0,0 +1,162 @@
+> diff --git a/nixos/modules/tasks/network-namespaces.nix b/nixos/modules/tasks/network-namespaces.nix
+> @@ -0,0 +1,44 @@
 > [...]
-> +      };
+> +      default = [];
+> +      type = types.listOf types.str;
+> +      description = ''
+> +        A list of named network namespaces to create.
+> +      '';
 > +    };
 > +  };
-> +
-> +  config = mkMerge [
-> +
-> +    (mkIf gtk2 {
-> +      environment.systemPackages = [ pkgs.gtk2 ];
+> +  config = mkIf (builtins.length cfg.namespaces != 0) {
 
-@worldofpeace Without this, there was an error "Unable to locate theme engine in module_path: "pixmap"" in the past when using e.g. lxappearance. I can't reproduce it, so will remove it for now.
+I think you should be doing one unit per network namespace. Otherwise failures in one only show up as failures for all of them. Being able to stop/start them individually might also be nice.
