@@ -1,21 +1,21 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/phpfpm: run as non root user for enhanced security
-Date: Mon, 25 Nov 2019 02:06:19 +0000
-Message-ID: <73223.c557958946@nixpkgs.nixlore.dev>
-In-Reply-To: <73223@nixpkgs.nixlore.dev>
-References: <73223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] NixOS Python test driver: Python package and Sphinx docs
+Date: Mon, 25 Nov 2019 07:17:53 +0000
+Message-ID: <73496.c558024044@nixpkgs.nixlore.dev>
+In-Reply-To: <73496@nixpkgs.nixlore.dev>
+References: <73496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73223#issuecomment-557958946
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73496#issuecomment-558024044
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I rebased on latest master to fix the conflicts.
+> To check it out,
 > 
-> However, looking at the test updates, this looks we also switch to socket activation by default.
-> 
-> Depending on the environment, some people still might want to autostart the phpfpm pools during boot. Can we add a release note entry, explaining how to get them to autostart (is it just `systemd.targets.phpfmp.wantedBy = "multi-user.target"`?)
+> ```
+> cd nixos/lib && firefox $(nix-build -A testDriver.devdoc testing-python.nix)/html/index.html
+> ```
 
-Definitely. Thank you for bringing that point up, it had slipped by me. Consider me on it.
+Will this hint be put somewhere in the documentation or so? I can imagine that especially beginners will not find it at first if it's not included in the standard documentation of neither nixos nor nixpkgs.
