@@ -1,27 +1,27 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "kylesferrazza" <kylesferrazza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tribler: 7.1.2 -> 7.4.0-exp1 (python 3)
-Date: Mon, 25 Nov 2019 22:55:03 +0000
-Message-ID: <74195.rc350465637@nixpkgs.nixlore.dev>
-In-Reply-To: <74195.rc350464995@nixpkgs.nixlore.dev>
-References: <74195@nixpkgs.nixlore.dev> <74195.rc350464995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ipscan: init at 3.6.2
+Date: Mon, 25 Nov 2019 22:56:11 +0000
+Message-ID: <74209.rc350466001@nixpkgs.nixlore.dev>
+In-Reply-To: <74209.rc350457750@nixpkgs.nixlore.dev>
+References: <74209@nixpkgs.nixlore.dev> <74209.rc350457750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74195#discussion_r350465637
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74209#discussion_r350466001
+X-GitHub-Login: kylesferrazza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/p2p/tribler/default.nix b/pkgs/applications/networking/p2p/tribler/default.nix
-> @@ -1,48 +1,50 @@
+> diff --git a/pkgs/tools/security/ipscan/default.nix b/pkgs/tools/security/ipscan/default.nix
+> @@ -0,0 +1,38 @@
 > [...]
->    };
->  
->    buildInputs = [
-> -    pythonPackages.python
-> -    pythonPackages.wrapPython
-> +    python3Packages.python
-> +    python3Packages.wrapPython
->      makeWrapper
+> +
+> +  passthru.jar = jar;
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Fast and friendly network scanner";
+> +    homepage = https://angryip.org;
+> +    license = licenses.gpl2;
+> +    platforms = platforms.linux;
 
-Right. I'll double check the whole expression and deps - I was mostly focused on getting python 3 to work.
+Ah, I see you what you meant now (restrict the platforms further), done.
