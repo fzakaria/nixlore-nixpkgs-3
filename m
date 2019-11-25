@@ -1,15 +1,28 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-varnish-exporter: 1.5.1 -> 1.5.2
-Date: Mon, 25 Nov 2019 21:27:07 +0000
-Message-ID: <74200.c558347506@nixpkgs.nixlore.dev>
-In-Reply-To: <74200@nixpkgs.nixlore.dev>
-References: <74200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onefetch: init at 2.1.0
+Date: Mon, 25 Nov 2019 21:29:46 +0000
+Message-ID: <74191.r322590041@nixpkgs.nixlore.dev>
+In-Reply-To: <74191@nixpkgs.nixlore.dev>
+References: <74191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74200#issuecomment-558347506
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74191#pullrequestreview-322590041
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test prometheus-exporters.varnish
+Approved.
+
+`nix-review` passes on NixOS
+diff LGTM
+executable shows usage
+
+```
+[4 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/74191
+1 package were built:
+onefetch
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
