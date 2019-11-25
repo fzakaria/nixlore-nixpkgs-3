@@ -1,48 +1,21 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix-prefetch-git does not show --branch-name in its help message
-Date: Mon, 25 Nov 2019 18:39:48 +0000
-Message-ID: <74182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drawpile: 2.1.13 -> 2.1.14
+Date: Mon, 25 Nov 2019 18:41:28 +0000
+Message-ID: <74176.r322495893@nixpkgs.nixlore.dev>
+In-Reply-To: <74176@nixpkgs.nixlore.dev>
+References: <74176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74182
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74176#pullrequestreview-322495893
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-`nix-prefetch-git` does not show --branch-name in its help message
+Approved.
 
-**To Reproduce**
-Steps to reproduce the behavior:
+Diff looks good.
 
-```
-nix run nixpkgs.nix-prefetch-git -c nix-prefetch-git --help
-```
+Binary runs fine on NixOS
 
-**Expected behavior**
-
-I would expect to see a description of the `--branch-name` argument.
-
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.3.11, NixOS, 19.09.1279.5f506b95f9f (Loris)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3`
- - channels(cloud): `"home-manager, unstable-20.03pre197736.91d5b3f07d2"`
- - channels(root): `"nixos-19.09.1279.5f506b95f9f"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/74182
+Reviewed-by: rasendubi <rasendubi@users.noreply.github.com>
