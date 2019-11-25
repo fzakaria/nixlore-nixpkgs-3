@@ -1,15 +1,17 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `documentation.nixos.includeAllModules = true` breaks local module building
-Date: Mon, 25 Nov 2019 12:31:41 +0000
-Message-ID: <73743.c558135049@nixpkgs.nixlore.dev>
-In-Reply-To: <73743@nixpkgs.nixlore.dev>
-References: <73743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/switch-to-configuration: restart changed socket units
+Date: Mon, 25 Nov 2019 13:22:07 +0000
+Message-ID: <73871.c558152855@nixpkgs.nixlore.dev>
+In-Reply-To: <73871@nixpkgs.nixlore.dev>
+References: <73871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73743#issuecomment-558135049
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73871#issuecomment-558152855
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I see. That's rather working as intended, also see [19.09 release notes](https://nixos.org/nixos/manual/release-notes.html#sec-release-19.09-notable-changes) for a short note about this option. Since this file seems to be under your control it's probably best to just fix it up.
+This question was more of a in-context heads-up. Of course doesn't need to stall this PR :-)
+
+#71095 changed .socket files for the systemd user session, and I assume those were not properly reloaded/restarted, causing some already running gpg-agents not finding pinentry anymore.
