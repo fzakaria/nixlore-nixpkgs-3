@@ -1,15 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: 1.1.0 -> 1.2.0
-Date: Mon, 25 Nov 2019 22:54:59 +0000
-Message-ID: <74186.c558377643@nixpkgs.nixlore.dev>
-In-Reply-To: <74186@nixpkgs.nixlore.dev>
-References: <74186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tribler: 7.1.2 -> 7.4.0-exp1 (python 3)
+Date: Mon, 25 Nov 2019 22:55:03 +0000
+Message-ID: <74195.rc350465637@nixpkgs.nixlore.dev>
+In-Reply-To: <74195.rc350464995@nixpkgs.nixlore.dev>
+References: <74195@nixpkgs.nixlore.dev> <74195.rc350464995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74186#issuecomment-558377643
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74195#discussion_r350465637
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python.pkgs.tensorflow
+> diff --git a/pkgs/applications/networking/p2p/tribler/default.nix b/pkgs/applications/networking/p2p/tribler/default.nix
+> @@ -1,48 +1,50 @@
+> [...]
+>    };
+>  
+>    buildInputs = [
+> -    pythonPackages.python
+> -    pythonPackages.wrapPython
+> +    python3Packages.python
+> +    python3Packages.wrapPython
+>      makeWrapper
+
+Right. I'll double check the whole expression and deps - I was mostly focused on getting python 3 to work.
