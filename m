@@ -1,15 +1,28 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] clight: 3.1 -> 4.0
-Date: Mon, 25 Nov 2019 16:57:57 +0000
-Message-ID: <74146.c558245765@nixpkgs.nixlore.dev>
-In-Reply-To: <74146@nixpkgs.nixlore.dev>
-References: <74146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copyq: 3.9.2 -> 3.9.3
+Date: Mon, 25 Nov 2019 16:59:18 +0000
+Message-ID: <74141.r322434410@nixpkgs.nixlore.dev>
+In-Reply-To: <74141@nixpkgs.nixlore.dev>
+References: <74141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74146#issuecomment-558245765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74141#pullrequestreview-322434410
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build clight clightd libmodule
+Approved.
+
+`nix-review` passes on NixOS
+diff LGTM
+commits LGTM
+
+```
+[3 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/74141
+1 package were built:
+copyq
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
