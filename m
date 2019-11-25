@@ -1,38 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brillo: 1.4.8 -> 1.4.9
-Date: Mon, 25 Nov 2019 14:08:38 +0000
-Message-ID: <74151.patch.e635c0b8be72@nixpkgs.nixlore.dev>
-In-Reply-To: <74151@nixpkgs.nixlore.dev>
-References: <74151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.rabbitmq: port to python
+Date: Mon, 25 Nov 2019 14:08:42 +0000
+Message-ID: <74123.rc350203294@nixpkgs.nixlore.dev>
+In-Reply-To: <74123.patch.248a3de9485e@nixpkgs.nixlore.dev>
+References: <74123@nixpkgs.nixlore.dev> <74123.patch.248a3de9485e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74151/commits/e635c0b8be726bec63bbcad2772c576b14bd369b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74123#discussion_r350203294
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/brillo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/tests/rabbitmq.nix b/nixos/tests/rabbitmq.nix
+> @@ -1,21 +1,21 @@
+> [...]
+> -    startAll;
+> +    machine.start()
+>  
+> -    $one->waitForUnit("rabbitmq.service");
+> -    $one->waitUntilSucceeds("su -s ${pkgs.stdenv.shell} rabbitmq -c \"rabbitmqctl status\"");
+> +    machine.wait_for_unit("rabbitmq.service")
+> +    machine.wait_until_succeeds(
+> +        'su -s ${pkgs.stdenv.shell} rabbitmq -c "rabbitmqctl status"'
 
-diff --git a/pkgs/os-specific/linux/brillo/default.nix b/pkgs/os-specific/linux/brillo/default.nix
-index 3ad4acf127b7..6d51907ea166 100644
---- a/pkgs/os-specific/linux/brillo/default.nix
-+++ b/pkgs/os-specific/linux/brillo/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "brillo";
--  version = "1.4.8";
-+  version = "1.4.9";
- 
-   src = fetchFromGitLab {
-     owner= "cameronnemo";
-     repo= "brillo";
-     rev= "v${version}";
--    sha256 = "0wxvg541caiwm3bjwbmk7xcng7jd9xsiga2agxwp7gpkrlp74j9f";
-+    sha256 = "0ab7s60zcgl6hvm0a9rlwq35p25n3jnw6r9256pwl4cdwyjyybsb";
-   };
- 
-   patches = [
+I'm wondering why this uses stdenv,shell, this really shouldn't be an issue.
+It should probably be
+```suggestion
+        'su - rabbitmq -c "rabbitmqctl status"'
+```
