@@ -1,19 +1,27 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.lwt_ppx: fix dependency propagation
-Date: Mon, 25 Nov 2019 10:14:17 +0000
-Message-ID: <73401.c558085646@nixpkgs.nixlore.dev>
-In-Reply-To: <73401@nixpkgs.nixlore.dev>
-References: <73401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patool: init at 1.12
+Date: Mon, 25 Nov 2019 10:53:15 +0000
+Message-ID: <73209.rc350111943@nixpkgs.nixlore.dev>
+In-Reply-To: <73209.rc344896775@nixpkgs.nixlore.dev>
+References: <73209@nixpkgs.nixlore.dev> <73209.rc344896775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73401#issuecomment-558085646
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73209#discussion_r350111943
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dune 2.0 introduces the following:
+> diff --git a/pkgs/tools/archivers/patool/default.nix b/pkgs/tools/archivers/patool/default.nix
+> @@ -0,0 +1,20 @@
+> [...]
+> +  version = "1.12";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "15qhrc2fl82pyp9w5s2s7d5cihm0zi988qpmysyfsfz1pzw0q673";
+> +  };
+> +
+> +  doCheck = false;
 
->Add support for dependencies that are re-exported. Such dependencies are marked with `re_export` and will be automatically provided to users of a library (ocaml/dune#2605, @rgrinberg)
-
-It looks like this could be the solution followed by package authors in the future. We could stop propagating libraries ourselves and consider it an upstream bug when a package fails because of a missing transitive dependency.
+Okay, so `patool` *does* have tests, has some *really* complicated `requirements-test.txt`, that I was unable to reproduce. Should we skip it for now?
