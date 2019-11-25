@@ -1,27 +1,37 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add systemd analyze test
-Date: Mon, 25 Nov 2019 19:30:38 +0000
-Message-ID: <74066.rc350379289@nixpkgs.nixlore.dev>
-In-Reply-To: <74066.patch.e36545406679@nixpkgs.nixlore.dev>
-References: <74066@nixpkgs.nixlore.dev> <74066.patch.e36545406679@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bazel: 1.1.0 -> 1.2.0
+Date: Mon, 25 Nov 2019 19:33:33 +0000
+Message-ID: <74186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74066#discussion_r350379289
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74186
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/systemd-analyze.nix b/nixos/tests/systemd-analyze.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +        run_systemd_analyze(["blame"], "blame.txt")
-> +        run_systemd_analyze(["critical-chain"], "critical-chain.txt")
-> +        run_systemd_analyze(["dot"], "dependencies.dot")
-> +        run_systemd_analyze(["plot"], "systemd-analyze.svg")
-> +
-> +    with subtest("Install the resulting data"):
-> +        machine.copy_from_vm("systemd-analyze", "")
-> +        machine.copy_from_vm("systemd-analyze/systemd-analyze.svg", "")
+###### Motivation for this change
 
-Some files seem to be missing here.
+https://github.com/bazelbuild/bazel/releases/tag/1.2.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @Profpatsch @guibou
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74186
+base-commit: bbeed8b9e7e1ccd96a1a6bc8c307a31b0b742d48
