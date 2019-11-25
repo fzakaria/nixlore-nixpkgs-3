@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vault-bin: 1.1.3 -> 1.3.0
-Date: Mon, 25 Nov 2019 21:22:16 +0000
-Message-ID: <74168.merged.1574716936@nixpkgs.nixlore.dev>
-In-Reply-To: <74168@nixpkgs.nixlore.dev>
-References: <74168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixosTests.containers*: port to python
+Date: Mon, 25 Nov 2019 21:22:51 +0000
+Message-ID: <74196.c558345929@nixpkgs.nixlore.dev>
+In-Reply-To: <74196@nixpkgs.nixlore.dev>
+References: <74196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74168
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74196#issuecomment-558345929
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28405449499cb5afb9786ed9159a3ffb3958c857.
+@GrahamcOfBorg test containers-ephemeral containers-hosts containers-reloadable containers-tmpfs
