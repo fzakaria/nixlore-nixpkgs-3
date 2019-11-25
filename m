@@ -1,15 +1,27 @@
-From: "tbenst" <tbenst@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gunicorn: add setuptools
-Date: Mon, 25 Nov 2019 22:30:24 +0000
-Message-ID: <74199.c558369999@nixpkgs.nixlore.dev>
-In-Reply-To: <74199@nixpkgs.nixlore.dev>
-References: <74199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ipscan: init at 3.6.2
+Date: Mon, 25 Nov 2019 22:31:13 +0000
+Message-ID: <74209.rc350457546@nixpkgs.nixlore.dev>
+In-Reply-To: <74209.patch.5be34790f5f9@nixpkgs.nixlore.dev>
+References: <74209@nixpkgs.nixlore.dev> <74209.patch.5be34790f5f9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74199#issuecomment-558369999
-X-GitHub-Login: tbenst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74209#discussion_r350457546
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This works for me and resolves issues with gunicorn
+> diff --git a/pkgs/tools/security/ipscan/default.nix b/pkgs/tools/security/ipscan/default.nix
+> @@ -0,0 +1,38 @@
+> +{ stdenv, fetchurl, jdk, jre, swt, makeWrapper, xorg }:
+> +
+> +let
+> +  pname = "ipscan";
+> +  version = "3.6.2";
+> +
+> +  jar = fetchurl {
+
+```suggestion
+  src = fetchurl {
+```
