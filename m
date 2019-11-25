@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] [Second attempt] php74: init at 7.4.0
-Date: Mon, 25 Nov 2019 16:20:10 +0000
-Message-ID: <73883.rc350283504@nixpkgs.nixlore.dev>
-In-Reply-To: <73883.rc350037068@nixpkgs.nixlore.dev>
-References: <73883@nixpkgs.nixlore.dev> <73883.rc350037068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/nfs: Allow Kerberized NFS
+Date: Mon, 25 Nov 2019 16:28:53 +0000
+Message-ID: <73989.c558233073@nixpkgs.nixlore.dev>
+In-Reply-To: <73989@nixpkgs.nixlore.dev>
+References: <73989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73883#discussion_r350283504
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73989#issuecomment-558233073
+X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-> @@ -254,14 +255,14 @@ let
-> [...]
-> +  pcs = assert !isPhp74; buildPecl {
->      version = "1.3.3";
->      pname = "pcs";
->  
->      sha256 = "0d4p1gpl8gkzdiv860qzxfz250ryf0wmjgyc8qcaaqgkdyh5jy5p";
->    };
->  
-> -  pdo_sqlsrv = buildPecl {
-
-Could you add the comments explaining the disabling?
+I appear to have CI errors, but the message in details is not very clear to me: `attribute 'x86_64-linux' missing, at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/eval-0-gleber.ewr1.nix.ci/nixos/release-combined.nix:50:43`. How do I fix this?
