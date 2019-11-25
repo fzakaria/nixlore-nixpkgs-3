@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] compilers, binutils: Add version and pname
-Date: Mon, 25 Nov 2019 20:54:15 +0000
-Message-ID: <74065.c558335548@nixpkgs.nixlore.dev>
-In-Reply-To: <74065@nixpkgs.nixlore.dev>
-References: <74065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coq: Fix setup hook
+Date: Mon, 25 Nov 2019 20:55:12 +0000
+Message-ID: <74153.merged.1574715312@nixpkgs.nixlore.dev>
+In-Reply-To: <74153@nixpkgs.nixlore.dev>
+References: <74153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74065#issuecomment-558335548
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74153
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 Could you merge staging-next into staging. There's a merge conflict.
+Merged into master as 52665a7b2a3a27f4906884df90fcfa8713316441.
