@@ -1,67 +1,67 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] ocamlPackages.biocaml: init at 0.10.0
-Date: Mon, 25 Nov 2019 16:22:13 +0000
-Message-ID: <74164.patch.bcbfe26b22a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] gnuplot-ocaml: init at 0.5.3
+Date: Mon, 25 Nov 2019 16:22:14 +0000
+Message-ID: <74164.patch.e6e840536d29@nixpkgs.nixlore.dev>
 In-Reply-To: <74164@nixpkgs.nixlore.dev>
 References: <74164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74164/commits/bcbfe26b22a03a5761bceed09c53667c0f756ee3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74164/commits/e6e840536d290b3efdc2e693a0af0414a0dba128
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/biocaml/default.nix         | 28 +++++++++++++++++++
+ .../ocaml-modules/gnuplot-ocaml/default.nix   | 28 +++++++++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  2 ++
  2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/biocaml/default.nix
+ create mode 100644 pkgs/development/ocaml-modules/gnuplot-ocaml/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/biocaml/default.nix b/pkgs/development/ocaml-modules/biocaml/default.nix
+diff --git a/pkgs/development/ocaml-modules/gnuplot-ocaml/default.nix b/pkgs/development/ocaml-modules/gnuplot-ocaml/default.nix
 new file mode 100644
-index 000000000000..555f8d393cd2
+index 000000000000..60800e40316e
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/biocaml/default.nix
++++ b/pkgs/development/ocaml-modules/gnuplot-ocaml/default.nix
 @@ -0,0 +1,28 @@
-+{ stdenv, buildDunePackage, fetchFromGitHub
-+, ounit, async, base64, camlzip, cfstream
-+, core, ppx_jane, ppx_sexp_conv, rresult, uri, xmlm }:
++{ stdenv, buildDunePackage, fetchFromBitbucket, gnuplot, core }:
 +
 +buildDunePackage rec {
-+  pname = "biocaml";
-+  version = "0.10.0";
++  pname = "gnuplot-ocaml";
++  version = "0.5.3";
 +
-+  owner = "biocaml";
-+
-+  src = fetchFromGitHub {
-+    inherit owner;
++  src = fetchFromBitbucket {
++    owner  = "ogu";
 +    repo   = pname;
-+    rev    = "v${version}";
-+    sha256 = "0dghqx6jbzihmga8jjwwavs0wqksgcns4z1nmwj0ds9ik3mcra30";
++    rev    = "release-${version}";
++    sha256 = "00sn9g46pj8pfh7faiyxg3pfhq7w9knafyabjr464bh6qz5kiin3";
 +  };
 +
-+  buildInputs = [ ppx_jane ppx_sexp_conv ];
-+  checkInputs = [ ounit ];
-+  propagatedBuildInputs = [ async base64 camlzip cfstream core rresult uri xmlm ];
++  propagatedBuildInputs = [ core gnuplot ];
++
++  buildPhase = ''
++    runHook preBuild
++    dune build -p gnuplot
++    runHook postBuild
++  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Bioinformatics library for Ocaml";
-+    homepage = "http://${owner}.github.io/${pname}";
++    inherit (src.meta) homepage;
++    description = "Ocaml bindings to Gnuplot";
 +    maintainers = [ maintainers.bcdarwin ];
-+    license = licenses.gpl2;
++    license = licenses.lgpl21;
 +  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 9d25cc48f101..5639416b6798 100644
+index 5639416b6798..3977e4152d04 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -73,6 +73,8 @@ let
+@@ -295,6 +295,8 @@ let
  
-     bigstringaf = callPackage ../development/ocaml-modules/bigstringaf { };
+     gmap = callPackage ../development/ocaml-modules/gmap { };
  
-+    biocaml = callPackage ../development/ocaml-modules/biocaml { };
++    gnuplot-ocaml = callPackage ../development/ocaml-modules/gnuplot-ocaml { };
 +
-     bistro = callPackage ../development/ocaml-modules/bistro { };
+     herelib = callPackage ../development/ocaml-modules/herelib { };
  
-     bitstring = callPackage ../development/ocaml-modules/bitstring { };
+     higlo = callPackage ../development/ocaml-modules/higlo { };
