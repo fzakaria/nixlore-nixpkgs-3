@@ -1,41 +1,32 @@
-From: "John Ericson" <git@JohnEricson.me>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/23] arrow-cpp, llvmPackage_9: Check stdenv.isi686 before stdenv.cc.isGNU
-Date: Mon, 25 Nov 2019 00:22:05 +0000
-Message-ID: <74090.patch.694b81fabc28@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/23] symlinkJoin: fix cross
+Date: Mon, 25 Nov 2019 00:22:06 +0000
+Message-ID: <74090.patch.ed6c877f143d@nixpkgs.nixlore.dev>
 In-Reply-To: <74090@nixpkgs.nixlore.dev>
 References: <74090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74090/commits/694b81fabc288c49cf2f1c29ae91f3c18def7a8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74090/commits/ed6c877f143db3bbe3c17a71370a0b93b244d813
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See c3c245dcda8cc54055bca7fe08c59dd1d3a41408
+(cherry picked from commit 59dbb005556e5bdc0d342ddb1f3801ebcea02413)
 ---
- pkgs/top-level/all-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/stage.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d6a7963dfee3..4ba520e5f9b2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8458,7 +8458,7 @@ in
-     inherit (stdenvAdapters) overrideCC;
-     buildLlvmTools = buildPackages.llvmPackages_9.tools;
-     targetLlvmLibraries = targetPackages.llvmPackages_9.libraries;
--  } // stdenv.lib.optionalAttrs (buildPackages.stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
-+  } // stdenv.lib.optionalAttrs (stdenv.hostPlatform.isi686 && buildPackages.stdenv.cc.isGNU) {
-     stdenv = gcc6Stdenv; # with gcc-7: undefined reference to `__divmoddi4'
-   });
+diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+index 4fe067694dcd..9e07d2bf0614 100644
+--- a/pkgs/top-level/stage.nix
++++ b/pkgs/top-level/stage.nix
+@@ -71,7 +71,7 @@ let
  
-@@ -10653,7 +10653,7 @@ in
- 
-   arrow-cpp = callPackage ../development/libraries/arrow-cpp ({
-     gtest = gtest.override { static = true; };
--  } // stdenv.lib.optionalAttrs (stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
-+  } // stdenv.lib.optionalAttrs (stdenv.hostPlatform.isi686 && stdenv.cc.isGNU) {
-     stdenv = overrideCC stdenv buildPackages.gcc6; # hidden symbol `__divmoddi4'
-   });
+   trivialBuilders = self: super:
+     import ../build-support/trivial-builders.nix {
+-      inherit lib; inherit (self) stdenv stdenvNoCC; inherit (self.xorg) lndir;
++      inherit lib; inherit (self) stdenv stdenvNoCC; inherit (self.pkgsBuildHost.xorg) lndir;
+       inherit (self) runtimeShell;
+     };
  
