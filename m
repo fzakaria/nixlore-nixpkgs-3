@@ -1,27 +1,17 @@
-From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.arviz: init at 0.5.1
-Date: Mon, 25 Nov 2019 01:49:00 +0000
-Message-ID: <73988.rc349966895@nixpkgs.nixlore.dev>
-In-Reply-To: <73988.rc349892407@nixpkgs.nixlore.dev>
-References: <73988@nixpkgs.nixlore.dev> <73988.rc349892407@nixpkgs.nixlore.dev>
+Subject: Re: closure size: protobuf depends on C++ compiler
+Date: Mon, 25 Nov 2019 02:34:21 +0000
+Message-ID: <73919.c557963457@nixpkgs.nixlore.dev>
+In-Reply-To: <73919@nixpkgs.nixlore.dev>
+References: <73919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73988#discussion_r349966895
-X-GitHub-Login: OmnipotentEntity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73919#issuecomment-557963457
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/arviz/default.nix b/pkgs/development/python-modules/arviz/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +    pymc3
-> +    #pystan
-> +    emcee
-> +  ];
-> +
-> +  # check requires pymc3, which is currently broken, and pystan, which is not
-> +  # yet packaged
-> +  doCheck = false;
-
-Turns out they are tagging releases, and I'm just an idiot.
+It seems like upstream also doesn't want to use "-g":
+https://github.com/protocolbuffers/protobuf/blob/a9f390f44e3d138e1e94fd17046f865517b3b62d/configure.ac#L39-L44
+Must be a bug somewhere?
