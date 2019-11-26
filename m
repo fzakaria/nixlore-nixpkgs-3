@@ -1,45 +1,35 @@
-From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc: Remove improper use of backticks
-Date: Tue, 26 Nov 2019 20:46:29 +0000
-Message-ID: <74291.patch.060c3311bc6f@nixpkgs.nixlore.dev>
-In-Reply-To: <74291@nixpkgs.nixlore.dev>
-References: <74291@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gotify-server: 2.0.10 -> 2.0.11
+Date: Tue, 26 Nov 2019 20:46:30 +0000
+Message-ID: <74292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74291/commits/060c3311bc6fc1fdfc0c62351027c789b067f4c4
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74292
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/stdenv/cross-compilation.xml | 2 +-
- doc/stdenv/stdenv.xml            | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/doc/stdenv/cross-compilation.xml b/doc/stdenv/cross-compilation.xml
-index 5476c9a48932..bea56a0c2fc1 100644
---- a/doc/stdenv/cross-compilation.xml
-+++ b/doc/stdenv/cross-compilation.xml
-@@ -244,7 +244,7 @@
-      </question>
-      <answer>
-       <para>
--       Many packages assume that an unprefixed <command>ar</command> is available, but Nix doesn't provide one. It only provides a prefixed one, just as it only does for all the other binutils programs. It may be necessary to patch the package to fix the build system to use a prefixed `ar`.
-+       Many packages assume that an unprefixed <command>ar</command> is available, but Nix doesn't provide one. It only provides a prefixed one, just as it only does for all the other binutils programs. It may be necessary to patch the package to fix the build system to use a prefixed <command>ar</command>.
-       </para>
-      </answer>
-     </qandaentry>
-diff --git a/doc/stdenv/stdenv.xml b/doc/stdenv/stdenv.xml
-index 0b59f90eb490..49699d7168dd 100644
---- a/doc/stdenv/stdenv.xml
-+++ b/doc/stdenv/stdenv.xml
-@@ -1717,7 +1717,7 @@ someVar=$(stripHash $name)
-   </para>
- 
-   <para>
--   The most typical use of the setup hook is actually to add other hooks which are then run (i.e. after all the setup hooks) on each dependency. For example, the C compiler wrapper's setup hook feeds itself flags for each dependency that contains relevant libraries and headers. This is done by defining a bash function, and appending its name to one of <envar>envBuildBuildHooks</envar>`, <envar>envBuildHostHooks</envar>`, <envar>envBuildTargetHooks</envar>`, <envar>envHostHostHooks</envar>`, <envar>envHostTargetHooks</envar>`, or <envar>envTargetTargetHooks</envar>`. These 6 bash variables correspond to the 6 sorts of dependencies by platform (there's 12 total but we ignore the propagated/non-propagated axis).
-+   The most typical use of the setup hook is actually to add other hooks which are then run (i.e. after all the setup hooks) on each dependency. For example, the C compiler wrapper's setup hook feeds itself flags for each dependency that contains relevant libraries and headers. This is done by defining a bash function, and appending its name to one of <envar>envBuildBuildHooks</envar>, <envar>envBuildHostHooks</envar>, <envar>envBuildTargetHooks</envar>, <envar>envHostHostHooks</envar>, <envar>envHostTargetHooks</envar>, or <envar>envTargetTargetHooks</envar>. These 6 bash variables correspond to the 6 sorts of dependencies by platform (there's 12 total but we ignore the propagated/non-propagated axis).
-   </para>
- 
-   <para>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @Ma27
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74292
+base-commit: ad80b0a4c3b2d4f35fc363d1afe02db89096633a
