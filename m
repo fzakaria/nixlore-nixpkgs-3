@@ -1,202 +1,92 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/21] nixos/oblogout: drop module
-Date: Tue, 26 Nov 2019 21:28:02 +0000
-Message-ID: <74295.patch.c158ad48c546@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/21] pmenu: remove
+Date: Tue, 26 Nov 2019 21:28:03 +0000
+Message-ID: <74295.patch.419dacd3d483@nixpkgs.nixlore.dev>
 In-Reply-To: <74295@nixpkgs.nixlore.dev>
 References: <74295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74295/commits/c158ad48c5467474de74c2a0d16eaecfeb180927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74295/commits/419dacd3d48366ee60c448446d851fdce5d39924
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/oblogout.nix | 171 +---------------------------
- 1 file changed, 3 insertions(+), 168 deletions(-)
+Got the ok from romildo to remove this as jgmenu [0]
+is more complete, and has a module based off pmenu.
 
-diff --git a/nixos/modules/programs/oblogout.nix b/nixos/modules/programs/oblogout.nix
-index 720c29b1eaee..a039b0623b52 100644
---- a/nixos/modules/programs/oblogout.nix
-+++ b/nixos/modules/programs/oblogout.nix
-@@ -1,176 +1,11 @@
--# Global configuration for oblogout.
+[0]: https://github.com/johanmalm/jgmenu
+---
+ pkgs/applications/misc/pmenu/default.nix | 36 ------------------------
+ pkgs/top-level/aliases.nix               |  1 +
+ pkgs/top-level/all-packages.nix          |  2 --
+ 3 files changed, 1 insertion(+), 38 deletions(-)
+ delete mode 100644 pkgs/applications/misc/pmenu/default.nix
+
+diff --git a/pkgs/applications/misc/pmenu/default.nix b/pkgs/applications/misc/pmenu/default.nix
+deleted file mode 100644
+index bd3796a572b0..000000000000
+--- a/pkgs/applications/misc/pmenu/default.nix
++++ /dev/null
+@@ -1,36 +0,0 @@
+-{ stdenv, fetchFromGitLab, python2Packages, gnome-menus }:
 -
- { config, lib, pkgs, ... }:
- 
- with lib;
- 
--let cfg = config.programs.oblogout;
+-stdenv.mkDerivation {
+-  pname = "pmenu";
+-  version = "2018-01-01";
 -
--in
- {
--  ###### interface
--
--  options = {
--
--    programs.oblogout = {
--
--      enable = mkOption {
--        type = types.bool;
--        default = false;
--        description = ''
--          Whether to install OBLogout and create <filename>/etc/oblogout.conf</filename>.
--          See <filename>${pkgs.oblogout}/share/doc/README</filename>.
--        '';
--      };
--
--      opacity = mkOption {
--        type = types.int;
--        default = 70;
--        description = ''
--          Opacity percentage of Cairo rendered backgrounds.
--        '';
--      };
--
--      bgcolor = mkOption {
--        type = types.str;
--        default = "black";
--        description = ''
--          Colour name or hex code (#ffffff) of the background color.
--        '';
--      };
--
--      buttontheme = mkOption {
--        type = types.str;
--        default = "simplistic";
--        description = ''
--          Icon theme for the buttons, must be in the themes folder of
--          the package, or in
--          <filename>~/.themes/&lt;name&gt;/oblogout/</filename>.
--        '';
--      };
--
--      buttons = mkOption {
--        type = types.str;
--        default =  "cancel, logout, restart, shutdown, suspend, hibernate";
--        description = ''
--          List and order of buttons to show.
--        '';
--      };
--
--      cancel = mkOption {
--        type = types.str;
--        default =  "Escape";
--        description = ''
--          Cancel logout/shutdown shortcut.
--        '';
--      };
--
--      shutdown = mkOption {
--        type = types.str;
--        default = "S";
--        description = ''
--          Shutdown shortcut.
--        '';
--      };
--
--      restart = mkOption {
--        type = types.str;
--        default = "R";
--        description = ''
--          Restart shortcut.
--        '';
--      };
--
--      suspend = mkOption {
--        type = types.str;
--        default = "U";
--        description = ''
--          Suspend shortcut.
--        '';
--      };
--
--      logout = mkOption {
--        type = types.str;
--        default = "L";
--        description = ''
--          Logout shortcut.
--        '';
--      };
--
--      lock = mkOption {
--        type = types.str;
--        default = "K";
--        description = ''
--          Lock session shortcut.
--        '';
--      };
--
--      hibernate = mkOption {
--        type = types.str;
--        default =  "H";
--        description = ''
--          Hibernate shortcut.
--        '';
--      };
--
--      clogout = mkOption {
--        type = types.str;
--        default = "openbox --exit";
--        description = ''
--          Command to logout.
--        '';
--      };
--
--      clock = mkOption {
--        type = types.str;
--        default = "";
--        description = ''
--          Command to lock screen.
--        '';
--      };
--
--      cswitchuser = mkOption {
--        type = types.str;
--        default = "";
--        description = ''
--          Command to switch user.
--        '';
--      };
--    };
+-  src = fetchFromGitLab {
+-    owner = "o9000";
+-    repo = "pmenu";
+-    rev = "f98a5bdf20deb0b7f0543e5ce6a8f5574f695e07";
+-    sha256 = "131nqafbmbfpgsgss27pz4cyb9fb29m5h1ai1fyvcn286rr9dnp2";
 -  };
 -
--  ###### implementation
+-  nativeBuildInputs = [ python2Packages.wrapPython ];
 -
--  config = mkIf cfg.enable {
--    environment.systemPackages = [ pkgs.oblogout ];
+-  buildInputs = [ python2Packages.pygtk gnome-menus ];
 -
--    environment.etc."oblogout.conf".text = ''
--      [settings]
--      usehal = false
+-  pythonPath = [ python2Packages.pygtk ];
+-    
+-  installPhase = ''
+-    mkdir -p $out/bin $out/share/applications
+-    ./install.sh $out
+-  '';
 -
--      [looks]
--      opacity = ${toString cfg.opacity}
--      bgcolor = ${cfg.bgcolor}
--      buttontheme = ${cfg.buttontheme}
--      buttons = ${cfg.buttons}
- 
--      [shortcuts]
--      cancel = ${cfg.cancel}
--      shutdown = ${cfg.shutdown}
--      restart = ${cfg.restart}
--      suspend = ${cfg.suspend}
--      logout = ${cfg.logout}
--      lock = ${cfg.lock}
--      hibernate = ${cfg.hibernate}
-+  imports = [
-+    (mkRemovedOptionModule [ "programs" "oblogout" ] "programs.oblogout has been removed from NixOS. This is because the oblogout repository has been archived upstream.")
-+  ];
- 
--      [commands]
--      shutdown = systemctl poweroff
--      restart = systemctl reboot
--      suspend = systemctl suspend
--      hibernate = systemctl hibernate
--      logout = ${cfg.clogout}
--      lock = ${cfg.clock}
--      switchuser = ${cfg.cswitchuser}
--    '';
+-  postFixup = ''
+-    wrapPythonPrograms
+-  '';
+-
+-  meta = {
+-    homepage = https://gitlab.com/o9000/pmenu;
+-    description = "Start menu for Linux/BSD";
+-    license = stdenv.lib.licenses.gpl2;
+-    platforms = stdenv.lib.platforms.unix;
+-    maintainers = [ stdenv.lib.maintainers.romildo ];
 -  };
- }
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 720d9305586b..b0d8b0dd0ddc 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -332,6 +332,7 @@ mapAliases ({
+   processing3 = processing; # added 2019-08-16
+   procps-ng = procps; # added 2018-06-08
+   pyo3-pack = maturin;
++  pmenu = throw "pmenu has been removed from nixpkgs, as its maintainer is no longer interested in the package."; # added 2019-12-10
+   pulseaudioLight = pulseaudio; # added 2018-04-25
+   phonon-backend-gstreamer = throw "Please use libsForQt5.phonon-backend-gstreamer, as Qt4 support in this package has been removed."; # added 2019-11-22
+   phonon-backend-vlc = throw "Please use libsForQt5.phonon-backend-vlc, as Qt4 support in this package has been removed."; # added 2019-11-22
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bb11f4730901..cff5ed262b3c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20656,8 +20656,6 @@ in
+ 
+   plugin-torture = callPackage ../applications/audio/plugin-torture { };
+ 
+-  pmenu = callPackage ../applications/misc/pmenu { };
+-
+   polar-bookshelf = callPackage ../applications/misc/polar-bookshelf { };
+ 
+   poezio = python3Packages.poezio;
