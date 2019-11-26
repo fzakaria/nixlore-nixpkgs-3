@@ -1,90 +1,202 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/21] bleachbit: use gtk3
-Date: Tue, 26 Nov 2019 21:28:01 +0000
-Message-ID: <74295.patch.5f4b98067451@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/21] nixos/oblogout: drop module
+Date: Tue, 26 Nov 2019 21:28:02 +0000
+Message-ID: <74295.patch.c158ad48c546@nixpkgs.nixlore.dev>
 In-Reply-To: <74295@nixpkgs.nixlore.dev>
 References: <74295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74295/commits/5f4b980674516b1e5bbc9937c09bc65564a76db0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74295/commits/c158ad48c5467474de74c2a0d16eaecfeb180927
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bleachbit is aiming to support python3 around January of 2020 [0].
-
-[0]: https://github.com/bleachbit/bleachbit/issues/163
 ---
- pkgs/applications/misc/bleachbit/default.nix | 43 ++++++++++++++++----
- 1 file changed, 36 insertions(+), 7 deletions(-)
+ nixos/modules/programs/oblogout.nix | 171 +---------------------------
+ 1 file changed, 3 insertions(+), 168 deletions(-)
 
-diff --git a/pkgs/applications/misc/bleachbit/default.nix b/pkgs/applications/misc/bleachbit/default.nix
-index 01eb69baadd8..225a5c5fc376 100644
---- a/pkgs/applications/misc/bleachbit/default.nix
-+++ b/pkgs/applications/misc/bleachbit/default.nix
-@@ -1,4 +1,14 @@
--{ stdenv, pythonPackages, fetchurl, gettext }:
-+{ stdenv
-+, pythonPackages
-+, fetchurl
-+, gettext
-+, gobject-introspection
-+, wrapGAppsHook
-+, glib
-+, gtk3
-+, libnotify
-+}:
-+
- pythonPackages.buildPythonApplication rec {
-   pname = "bleachbit";
-   version = "3.0";
-@@ -10,7 +20,24 @@ pythonPackages.buildPythonApplication rec {
-     sha256 = "18ns9hms671b4l0189m1m2agprkydnpvyky9q2f5hxf35i9cn67d";
-   };
+diff --git a/nixos/modules/programs/oblogout.nix b/nixos/modules/programs/oblogout.nix
+index 720c29b1eaee..a039b0623b52 100644
+--- a/nixos/modules/programs/oblogout.nix
++++ b/nixos/modules/programs/oblogout.nix
+@@ -1,176 +1,11 @@
+-# Global configuration for oblogout.
+-
+ { config, lib, pkgs, ... }:
  
--  nativeBuildInputs = [ gettext ];
-+  nativeBuildInputs = [
-+    gettext
-+    gobject-introspection
-+    wrapGAppsHook
+ with lib;
+ 
+-let cfg = config.programs.oblogout;
+-
+-in
+ {
+-  ###### interface
+-
+-  options = {
+-
+-    programs.oblogout = {
+-
+-      enable = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = ''
+-          Whether to install OBLogout and create <filename>/etc/oblogout.conf</filename>.
+-          See <filename>${pkgs.oblogout}/share/doc/README</filename>.
+-        '';
+-      };
+-
+-      opacity = mkOption {
+-        type = types.int;
+-        default = 70;
+-        description = ''
+-          Opacity percentage of Cairo rendered backgrounds.
+-        '';
+-      };
+-
+-      bgcolor = mkOption {
+-        type = types.str;
+-        default = "black";
+-        description = ''
+-          Colour name or hex code (#ffffff) of the background color.
+-        '';
+-      };
+-
+-      buttontheme = mkOption {
+-        type = types.str;
+-        default = "simplistic";
+-        description = ''
+-          Icon theme for the buttons, must be in the themes folder of
+-          the package, or in
+-          <filename>~/.themes/&lt;name&gt;/oblogout/</filename>.
+-        '';
+-      };
+-
+-      buttons = mkOption {
+-        type = types.str;
+-        default =  "cancel, logout, restart, shutdown, suspend, hibernate";
+-        description = ''
+-          List and order of buttons to show.
+-        '';
+-      };
+-
+-      cancel = mkOption {
+-        type = types.str;
+-        default =  "Escape";
+-        description = ''
+-          Cancel logout/shutdown shortcut.
+-        '';
+-      };
+-
+-      shutdown = mkOption {
+-        type = types.str;
+-        default = "S";
+-        description = ''
+-          Shutdown shortcut.
+-        '';
+-      };
+-
+-      restart = mkOption {
+-        type = types.str;
+-        default = "R";
+-        description = ''
+-          Restart shortcut.
+-        '';
+-      };
+-
+-      suspend = mkOption {
+-        type = types.str;
+-        default = "U";
+-        description = ''
+-          Suspend shortcut.
+-        '';
+-      };
+-
+-      logout = mkOption {
+-        type = types.str;
+-        default = "L";
+-        description = ''
+-          Logout shortcut.
+-        '';
+-      };
+-
+-      lock = mkOption {
+-        type = types.str;
+-        default = "K";
+-        description = ''
+-          Lock session shortcut.
+-        '';
+-      };
+-
+-      hibernate = mkOption {
+-        type = types.str;
+-        default =  "H";
+-        description = ''
+-          Hibernate shortcut.
+-        '';
+-      };
+-
+-      clogout = mkOption {
+-        type = types.str;
+-        default = "openbox --exit";
+-        description = ''
+-          Command to logout.
+-        '';
+-      };
+-
+-      clock = mkOption {
+-        type = types.str;
+-        default = "";
+-        description = ''
+-          Command to lock screen.
+-        '';
+-      };
+-
+-      cswitchuser = mkOption {
+-        type = types.str;
+-        default = "";
+-        description = ''
+-          Command to switch user.
+-        '';
+-      };
+-    };
+-  };
+-
+-  ###### implementation
+-
+-  config = mkIf cfg.enable {
+-    environment.systemPackages = [ pkgs.oblogout ];
+-
+-    environment.etc."oblogout.conf".text = ''
+-      [settings]
+-      usehal = false
+-
+-      [looks]
+-      opacity = ${toString cfg.opacity}
+-      bgcolor = ${cfg.bgcolor}
+-      buttontheme = ${cfg.buttontheme}
+-      buttons = ${cfg.buttons}
+ 
+-      [shortcuts]
+-      cancel = ${cfg.cancel}
+-      shutdown = ${cfg.shutdown}
+-      restart = ${cfg.restart}
+-      suspend = ${cfg.suspend}
+-      logout = ${cfg.logout}
+-      lock = ${cfg.lock}
+-      hibernate = ${cfg.hibernate}
++  imports = [
++    (mkRemovedOptionModule [ "programs" "oblogout" ] "programs.oblogout has been removed from NixOS. This is because the oblogout repository has been archived upstream.")
 +  ];
-+
-+  buildInputs = [
-+    glib
-+    gtk3
-+    libnotify
-+  ];
-+
-+  propagatedBuildInputs = with pythonPackages; [
-+    chardet
-+    pygobject3
-+    requests
-+    scandir
-+  ];
  
-   # Patch the many hardcoded uses of /usr/share/ and /usr/bin
-   postPatch = ''
-@@ -20,15 +47,17 @@ pythonPackages.buildPythonApplication rec {
- 
-   dontBuild = true;
- 
--  installFlags = [ "prefix=${placeholder "out"}" ];
-+  installFlags = [
-+    "prefix=${placeholder "out"}"
-+  ];
- 
--  propagatedBuildInputs = with pythonPackages; [ pygtk ];
-+  strictDeps = false;
- 
--  meta = {
-+  meta = with stdenv.lib; {
-     homepage = http://bleachbit.sourceforge.net;
-     description = "A program to clean your computer";
-     longDescription = "BleachBit helps you easily clean your computer to free space and maintain privacy.";
--    license = stdenv.lib.licenses.gpl3;
--    maintainers = with stdenv.lib.maintainers; [ leonardoce ];
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ leonardoce ];
-   };
+-      [commands]
+-      shutdown = systemctl poweroff
+-      restart = systemctl reboot
+-      suspend = systemctl suspend
+-      hibernate = systemctl hibernate
+-      logout = ${cfg.clogout}
+-      lock = ${cfg.clock}
+-      switchuser = ${cfg.cswitchuser}
+-    '';
+-  };
  }
