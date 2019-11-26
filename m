@@ -1,16 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] Remove lots of pygtk using software
-Date: Tue, 26 Nov 2019 21:28:52 +0000
-Message-ID: <74295.c558824839@nixpkgs.nixlore.dev>
-In-Reply-To: <74295@nixpkgs.nixlore.dev>
-References: <74295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abcl: 1.5.0 -> 1.6.0
+Date: Tue, 26 Nov 2019 21:29:48 +0000
+Message-ID: <74129.c558825140@nixpkgs.nixlore.dev>
+In-Reply-To: <74129@nixpkgs.nixlore.dev>
+References: <74129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74295#issuecomment-558824839
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74129#issuecomment-558825140
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@romildo connman-notify is marked as broken here. In later versions it has been ported to python3.
-Are you still interested in maintaining this?
+@7c6f434c Sorry, I think it is because executable checks have been broken for awhile. Grats on being the first person to notice aside from me!
