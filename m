@@ -1,15 +1,15 @@
 From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cgal: 4.14 -> 5.0
-Date: Tue, 26 Nov 2019 17:06:19 +0000
-Message-ID: <74130.c558726646@nixpkgs.nixlore.dev>
-In-Reply-To: <74130@nixpkgs.nixlore.dev>
-References: <74130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphite2: 1.3.6 -> 1.3.13
+Date: Tue, 26 Nov 2019 17:09:05 +0000
+Message-ID: <74155.c558727742@nixpkgs.nixlore.dev>
+In-Reply-To: <74155@nixpkgs.nixlore.dev>
+References: <74155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74130#issuecomment-558726646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74155#issuecomment-558727742
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build openscad rapcad
+Hm, some of these seem to have been remotely abusable in Firefox?
