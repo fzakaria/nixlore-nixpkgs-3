@@ -1,29 +1,36 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] stdenv, haskell: bonafied GHCJS cross compilation without stdenv.cc
-Date: Tue, 26 Nov 2019 04:23:34 +0000
-Message-ID: <74090.rc350538049@nixpkgs.nixlore.dev>
-In-Reply-To: <74090.patch.87379637357f@nixpkgs.nixlore.dev>
-References: <74090@nixpkgs.nixlore.dev> <74090.patch.87379637357f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] par: use pname
+Date: Tue, 26 Nov 2019 04:29:04 +0000
+Message-ID: <74247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74090#discussion_r350538049
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74247
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/cross/default.nix b/pkgs/stdenv/cross/default.nix
-> @@ -51,12 +51,18 @@ in lib.init bootStages ++ [
-> [...]
->               then buildPackages."androidndkPkgs_${crossSystem.ndkVer}".clang
->             else if targetPlatform.isGhcjs
-> -             then null
-> +             # Need to use `throw` so tryEval for splicing works, ugh.  Using
-> +             # `null` or skipping the attribute would cause an eval failure
-> +             # `tryEval` wouldn't catch, wrecking accessing previous stages
-> +             # when there is a C compiler and everything should be fine.
-> +             then throw "no C compile provided for this platform"
+###### Motivation for this change
+Just general improvement for consistency.
 
-```suggestion
-             then throw "no C compiler provided for this platform"
-```
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @volth
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74247
+base-commit: e010c1b03125d3abf33bdd3b89333e3997fb4c39
