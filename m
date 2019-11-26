@@ -1,15 +1,37 @@
-From: "ashkitten" <ashkitten@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolphinEmuMaster: 5.0-11109 -> 5.0-11288
-Date: Tue, 26 Nov 2019 04:06:31 +0000
-Message-ID: <74236.c558450226@nixpkgs.nixlore.dev>
-In-Reply-To: <74236@nixpkgs.nixlore.dev>
-References: <74236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] protobuf3_11: init at 3.11.0
+Date: Tue, 26 Nov 2019 04:07:21 +0000
+Message-ID: <74246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74236#issuecomment-558450226
-X-GitHub-Login: ashkitten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74246
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i'm of the mind that we should try to stay on the monthly updates (after a progress report) since those are more thoroughly tested for the progress report and are less likely to break. it hasn't even been 3 weeks since the last update to this package, so unless there's some change you think is important to include then i think we should wait for the next progress report.
+
+###### Motivation for this change
+Changelog: https://github.com/protocolbuffers/protobuf/releases/tag/v3.11.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74246
+base-commit: dbb85d5a0fb41e75461620adc615d743a4fcb99d
