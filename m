@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] evolution-data-server: 3.34.1 -> 3.34.2
-Date: Tue, 26 Nov 2019 00:30:47 +0000
-Message-ID: <74221.patch.817069e8f9d4@nixpkgs.nixlore.dev>
-In-Reply-To: <74221@nixpkgs.nixlore.dev>
-References: <74221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Webtorrent source build
+Date: Tue, 26 Nov 2019 00:33:33 +0000
+Message-ID: <74056.rc350492049@nixpkgs.nixlore.dev>
+In-Reply-To: <74056.patch.c582092226f9@nixpkgs.nixlore.dev>
+References: <74056@nixpkgs.nixlore.dev> <74056.patch.c582092226f9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74221/commits/817069e8f9d4bbf076fd910ebad2cce9cc377b03
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74056#discussion_r350492049
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/core/evolution-data-server/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/video/webtorrent_desktop/node-packages.nix b/pkgs/applications/video/webtorrent_desktop/node-packages.nix
+> @@ -0,0 +1,4386 @@
+> [...]
+> +      version = "2.1.0";
+> +      src = fetchurl {
+> +        url = "https://registry.npmjs.org/load-ip-set/-/load-ip-set-2.1.0.tgz";
+> +        sha512 = "taz7U6B+F7Zq90dfIKwqsB1CrFKelSEmMGC68OUqem8Cgd1QZygQBYb2Fk9i6muBSfH4xwF/Pjt4KKlAdOyWZw==";
+> +      };
+> +    };
+> +    "load-json-file-1.1.0" = {
+> +      name = "load-jso
 
-diff --git a/pkgs/desktops/gnome-3/core/evolution-data-server/default.nix b/pkgs/desktops/gnome-3/core/evolution-data-server/default.nix
-index fa70ecea264a..6c293cb55b9d 100644
---- a/pkgs/desktops/gnome-3/core/evolution-data-server/default.nix
-+++ b/pkgs/desktops/gnome-3/core/evolution-data-server/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "evolution-data-server";
--  version = "3.34.1";
-+  version = "3.34.2";
- 
-   outputs = [ "out" "dev" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/evolution-data-server/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1gisymfjhkibqy73pmd0d3fwl43a23d0lvlxzqkycfdn9jh6pxbg";
-+    sha256 = "16z85y6hhazcrp5ngw47w4x9r0j8zrj7awv5im58hhp0xs19zf1y";
-   };
- 
-   patches = [
+This is wrong. Let me check how to embed the fetch source here.
