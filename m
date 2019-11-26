@@ -1,27 +1,18 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] pango, pygtk: fixing up newer pango and pygtk
-Date: Tue, 26 Nov 2019 20:20:26 +0000
-Message-ID: <74282.rc350961643@nixpkgs.nixlore.dev>
+Date: Tue, 26 Nov 2019 20:23:00 +0000
+Message-ID: <74282.c558802138@nixpkgs.nixlore.dev>
 In-Reply-To: <74282@nixpkgs.nixlore.dev>
 References: <74282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74282#discussion_r350961643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74282#issuecomment-558802138
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/pango/1.43.nix b/pkgs/development/libraries/pango/1.43.nix
-> @@ -0,0 +1,88 @@
-> [...]
-> +  FONTCONFIG_FILE = makeFontsConf {
-> +    fontDirectories = [ freefont_ttf ];
-> +  };
-> +
-> +  doCheck = false; # /layout/valid-1.markup: FAIL
-> +
-> +  passthru = {
-> +    updateScript = gnome3.updateScript {
+I don't think this will work because I tried it. You'd have to give pygtk it's own version of gtk overridden to use an older version of pango. And that's still a pretty poor solution, I didn't PR it.
 
-Let's not have the update script here as every time we run updates I'd have to discard the diff that updates this to a later version.
+Edit: though I'm not opossed to this anymore. I'd consider those applications that still use this abandoned library unmaintained. So tier of quality... it won't matter to much there's another version of gtk2 for this.
+(though there's gimp...)
