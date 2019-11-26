@@ -1,58 +1,51 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] ocamlPackages.ocp-index: use buildDunePackage
-Date: Tue, 26 Nov 2019 12:32:55 +0000
-Message-ID: <74261.patch.d07842589d3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] ocamlPackages.utop: use buildDunePackage
+Date: Tue, 26 Nov 2019 12:32:56 +0000
+Message-ID: <74261.patch.86d06ee9683b@nixpkgs.nixlore.dev>
 In-Reply-To: <74261@nixpkgs.nixlore.dev>
 References: <74261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74261/commits/d07842589d3f8fdfbc8e6170a4673bcbc6bffa6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74261/commits/86d06ee9683bff1821a58a53a70fb7bceff15c51
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/ocaml/ocp-index/default.nix           | 17 ++++++-----------
- 1 file changed, 6 insertions(+), 11 deletions(-)
+ pkgs/development/tools/ocaml/utop/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/tools/ocaml/ocp-index/default.nix b/pkgs/development/tools/ocaml/ocp-index/default.nix
-index 79be6a8170ca..9ea01a8dca72 100644
---- a/pkgs/development/tools/ocaml/ocp-index/default.nix
-+++ b/pkgs/development/tools/ocaml/ocp-index/default.nix
-@@ -1,29 +1,24 @@
--{ stdenv, fetchFromGitHub, ocaml, findlib, dune, ocp-build, ocp-indent, cmdliner, re }:
--
+diff --git a/pkgs/development/tools/ocaml/utop/default.nix b/pkgs/development/tools/ocaml/utop/default.nix
+index f154b94ae336..c0aa1d16374e 100644
+--- a/pkgs/development/tools/ocaml/utop/default.nix
++++ b/pkgs/development/tools/ocaml/utop/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, ocaml, findlib, dune
+-, lambdaTerm, cppo, makeWrapper
++, lambdaTerm, cppo, makeWrapper, buildDunePackage
+ }:
+ 
+ if !stdenv.lib.versionAtLeast ocaml.version "4.03"
+ then throw "utop is not available for OCaml ${ocaml.version}"
+ else
+ 
 -stdenv.mkDerivation rec {
-+{ stdenv, fetchFromGitHub, buildDunePackage, ocp-build, ocp-indent, cmdliner, re,  }:
- 
 +buildDunePackage rec {
-+  pname = "ocp-index";
-   version = "1.1.9";
--  name = "ocaml${ocaml.version}-ocp-index-${version}";
+   pname = "utop";
+   version = "2.4.2";
  
-   src = fetchFromGitHub {
-     owner = "OCamlPro";
--    repo = "ocp-index";
-+    repo = pname;
-     rev = version;
-     sha256 = "0dq1kap16xfajc6gg9hbiadax782winpvxnr3dkm2ncznnxds37p";
+@@ -16,12 +16,10 @@ stdenv.mkDerivation rec {
    };
  
--  buildInputs = [ ocaml findlib dune ocp-build cmdliner re ];
--  propagatedBuildInputs = [ ocp-indent ];
--
--  buildPhase = "dune build -p ocp-index";
-+  buildInputs = [ ocp-build cmdliner re ];
+   nativeBuildInputs = [ makeWrapper ];
+-  buildInputs = [ ocaml findlib cppo dune ];
++  buildInputs = [ cppo ];
+ 
+   propagatedBuildInputs = [ lambdaTerm ];
  
 -  inherit (dune) installPhase;
-+  propagatedBuildInputs = [ ocp-indent ];
- 
-   meta = {
-     homepage = http://typerex.ocamlpro.com/ocp-index.html;
-     description = "A simple and light-weight documentation extractor for OCaml";
-     license = stdenv.lib.licenses.lgpl3;
--    platforms = ocaml.meta.platforms or [];
-     maintainers = with stdenv.lib.maintainers; [ vbgl ];
-   };
- }
+-
+   postFixup =
+    let
+      path = "etc/utop/env";
