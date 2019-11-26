@@ -1,27 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] stdenv, haskell: bonafied GHCJS cross compilation without stdenv.cc
-Date: Tue, 26 Nov 2019 17:58:30 +0000
-Message-ID: <74090.rc350897041@nixpkgs.nixlore.dev>
-In-Reply-To: <74090.rc350538049@nixpkgs.nixlore.dev>
-References: <74090@nixpkgs.nixlore.dev> <74090.rc350538049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Adds support for infiniband network interfaces
+Date: Tue, 26 Nov 2019 17:59:14 +0000
+Message-ID: <74283.rc350897454@nixpkgs.nixlore.dev>
+In-Reply-To: <74283.patch.c86c1bd4afc0@nixpkgs.nixlore.dev>
+References: <74283@nixpkgs.nixlore.dev> <74283.patch.c86c1bd4afc0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74090#discussion_r350897041
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74283#discussion_r350897454
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/cross/default.nix b/pkgs/stdenv/cross/default.nix
-> @@ -51,12 +51,18 @@ in lib.init bootStages ++ [
+> diff --git a/nixos/modules/services/networking/infiniband.nix b/nixos/modules/services/networking/infiniband.nix
+> @@ -0,0 +1,78 @@
 > [...]
->               then buildPackages."androidndkPkgs_${crossSystem.ndkVer}".clang
->             else if targetPlatform.isGhcjs
-> -             then null
-> +             # Need to use `throw` so tryEval for splicing works, ugh.  Using
-> +             # `null` or skipping the attribute would cause an eval failure
-> +             # `tryEval` wouldn't catch, wrecking accessing previous stages
-> +             # when there is a C compiler and everything should be fine.
-> +             then throw "no C compile provided for this platform"
+> +        Before=rdma-hw.target
+> +
+> +        ConditionCapability=CAP_SYS_MODULE
+> +
+> +        [Service]
+> +        Type=oneshot
+> +        RemainAfterExit=yes
+> +        ExecStart=${pkgs.systemd}/lib/systemd/systemd-modules-load /nix/store/q38v9b228hiwavpnvfqgds42hfwqv6a3-rdma-core-25.0/etc/rdma/modules/%I.conf
 
-Thanks!
+We usually tro not to depend on `pkgs.systemd` within NixOS. Usually `config.systemd.package` is used here. The rational is that the systemd version that is running on the system doesn't have to be the one that is used for linking everything. Typically someone working on/with systemd patches will set a custom `config.systemd.package` instead of rebuilding the entire package set every time they try a new version.
