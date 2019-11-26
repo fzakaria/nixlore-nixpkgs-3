@@ -1,17 +1,15 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.5.1 -> 1.6.1
-Date: Tue, 26 Nov 2019 19:10:47 +0000
-Message-ID: <74270.r323220339@nixpkgs.nixlore.dev>
-In-Reply-To: <74270@nixpkgs.nixlore.dev>
-References: <74270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] balsa: 2.5.7 -> 2.5.9
+Date: Tue, 26 Nov 2019 19:11:00 +0000
+Message-ID: <74118.c558776047@nixpkgs.nixlore.dev>
+In-Reply-To: <74118@nixpkgs.nixlore.dev>
+References: <74118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74270#pullrequestreview-323220339
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74118#issuecomment-558776047
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ekleog <Ekleog@users.noreply.github.com>
+https://gitlab.gnome.org/GNOME/balsa/issues/22
