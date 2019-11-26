@@ -1,36 +1,36 @@
-From: "Oleksii Filonenko" <brightone@protonmail.com>
+From: "kmcopper" <kmcopper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mullvad-vpn: 2019.9 -> 2019.10
-Date: Tue, 26 Nov 2019 09:10:21 +0000
-Message-ID: <74255.patch.cd51fca0f01d@nixpkgs.nixlore.dev>
-In-Reply-To: <74255@nixpkgs.nixlore.dev>
-References: <74255@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [19.09] openvswitch: 2.5.6 -> 2.5.9 and backports
+Date: Tue, 26 Nov 2019 09:17:17 +0000
+Message-ID: <74256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74255/commits/cd51fca0f01db1e400975c6a109ea0f92cdda241
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74256
+X-GitHub-Login: kmcopper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/mullvad-vpn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Allows using a significantly newer version of openvswitch from the unstable channel. Bumps the release channel to bugfix 2.5.9 of openvswitch. I intend to maintain the stable branch along with the unstable branch along with netixx. I've tested this pretty extensively backporting the working patch to 19.09 and running it for maybe a week or so at this point and it works quite well both on the LTS channel and going from the LTS channel to the latest channel if it's selected.
 
-diff --git a/pkgs/applications/networking/mullvad-vpn/default.nix b/pkgs/applications/networking/mullvad-vpn/default.nix
-index c5fe4328d627..4ec37dc5b54f 100644
---- a/pkgs/applications/networking/mullvad-vpn/default.nix
-+++ b/pkgs/applications/networking/mullvad-vpn/default.nix
-@@ -40,11 +40,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "mullvad-vpn";
--  version = "2019.9";
-+  version = "2019.10";
- 
-   src = fetchurl {
-     url = "https://www.mullvad.net/media/app/MullvadVPN-${version}_amd64.deb";
--    sha256 = "1q833zw5870grblia66hkl9xywpasyyi6x5krzdxmbxmgk4b39ab";
-+    sha256 = "0nckbhfpf4r5l5h22jcv93b5i9y2sc8lhcaffsg2ld804h5ygbbq";
-   };
- 
-   nativeBuildInputs = [
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @netixx
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74256
+base-commit: 2258326f263c3d09d921c9a780ad366b523fdc4a
