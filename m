@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos modules and dbus session?
-Date: Mon, 25 Nov 2019 17:44:06 +0000
-Message-ID: <71567.closed.1574703846@nixpkgs.nixlore.dev>
-In-Reply-To: <71567@nixpkgs.nixlore.dev>
-References: <71567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jackett: 0.11.751 -> 0.12.907
+Date: Tue, 26 Nov 2019 15:56:27 +0000
+Message-ID: <71643.closed.1574783787@nixpkgs.nixlore.dev>
+In-Reply-To: <71643@nixpkgs.nixlore.dev>
+References: <71643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71567
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71643
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
