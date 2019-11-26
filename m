@@ -1,37 +1,37 @@
-From: "Dima" <dgoldin+github@protonmail.ch>
+From: "blogle" <blogle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] release-notes: adding pango font loading deprecation
-Date: Tue, 26 Nov 2019 17:30:54 +0000
-Message-ID: <74282.patch.c25d4abc21e7@nixpkgs.nixlore.dev>
-In-Reply-To: <74282@nixpkgs.nixlore.dev>
-References: <74282@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Adds support for infiniband network interfaces
+Date: Tue, 26 Nov 2019 17:42:42 +0000
+Message-ID: <74283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74282/commits/c25d4abc21e7bd50025068156e7dd36ba1ab0b89
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74283
+X-GitHub-Login: blogle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2003.xml | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Adds a service module for bringing up userspace infiniband devices, including IP over IB
 
-diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
-index 2a5064c71b0f..c5b8b1254f78 100644
---- a/nixos/doc/manual/release-notes/rl-2003.xml
-+++ b/nixos/doc/manual/release-notes/rl-2003.xml
-@@ -198,6 +198,14 @@
-       The <literal>buildRustCrate</literal> infrastructure now produces <literal>lib</literal> outputs in addition to the <literal>out</literal> output.
-       This has led to drastically reduced closed sizes for some rust crates since development dependencies are now in the <literal>lib</literal> output.
-     </para>
-+    </listitem>
-+   <listitem>
-+    <para>
-+     Pango was upgraded to 1.44, which no longer uses freetype for font loading.  This means that type1
-+     and bitmap fonts are no longer supported in applications relying on Pango for font rendering
-+     (notably, GTK application). See <link xlink:href="https://gitlab.gnome.org/GNOME/pango/issues/386">
-+     upstream issue</link> for more information.
-+    </para>
-    </listitem>
-   </itemizedlist>
-  </section>
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74283
+base-commit: a9a271792d59aa15b6cc4bc5dfafde9fd9529815
