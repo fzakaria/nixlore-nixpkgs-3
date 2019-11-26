@@ -1,37 +1,33 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] common-updater-scripts: Fix breakage
-Date: Tue, 26 Nov 2019 13:30:07 +0000
-Message-ID: <74264@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] common-updater-scripts: Fix breakage
+Date: Tue, 26 Nov 2019 13:30:08 +0000
+Message-ID: <74264.patch.809768bb91c0@nixpkgs.nixlore.dev>
+In-Reply-To: <74264@nixpkgs.nixlore.dev>
+References: <74264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74264/commits/809768bb91c04fd49b8500daf9b68a450b9fa55c
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-Fixes a bug introduced by 9b090ccbca3f7dd26d91db06e96e8bf8282c37ca from #74057 where the script fails to run if `$attr.${versionKey}` exists.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @Ericson2314 @jtojnar @dezgeg
-
+Fixes a bug introduced by 9b090ccbca3f7dd26d91db06e96e8bf8282c37ca
+where the script fails to run if $attr.${versionKey} exists.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74264
-base-commit: ba80ebc1b3ceb02deebad8cb5943fdc818c158c3
+ pkgs/common-updater/scripts/update-source-version | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/common-updater/scripts/update-source-version b/pkgs/common-updater/scripts/update-source-version
+index 0a436ff02a3d..d051a0f75c13 100755
+--- a/pkgs/common-updater/scripts/update-source-version
++++ b/pkgs/common-updater/scripts/update-source-version
+@@ -93,7 +93,7 @@ if [ -z "$oldUrl" ]; then
+ fi
+ 
+ drvName=$(nix-instantiate $systemArg --eval -E "with import ./. {}; lib.getName $attr" | tr -d '"')
+-oldVersion=$(nix-instantiate $systemArg --eval -E "with import ./. {}; $attr.${versionKey} or lib.getVersion $attr" | tr -d '"')
++oldVersion=$(nix-instantiate $systemArg --eval -E "with import ./. {}; $attr.${versionKey} or (lib.getVersion $attr)" | tr -d '"')
+ 
+ if [ -z "$drvName" -o -z "$oldVersion" ]; then
+     die "Couldn't evaluate name and version from '$attr.name'!"
