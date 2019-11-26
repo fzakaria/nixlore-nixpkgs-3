@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel.tests: update the protobuf test to the latest protobuf version
-Date: Tue, 26 Nov 2019 18:23:00 +0000
-Message-ID: <74216.c558757442@nixpkgs.nixlore.dev>
-In-Reply-To: <74216@nixpkgs.nixlore.dev>
-References: <74216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-compose: 1.24.1 -> 1.25.0
+Date: Tue, 26 Nov 2019 18:23:28 +0000
+Message-ID: <74172.merged.1574792608@nixpkgs.nixlore.dev>
+In-Reply-To: <74172@nixpkgs.nixlore.dev>
+References: <74172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74216#issuecomment-558757442
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74172
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can’t you use the same packages we use in the bazel update script for that? The protobuf test is in the bazel repo, no?
+Merged into master as 3223730c3d202f34f3833e37caeab875c85621a6.
