@@ -1,15 +1,37 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: https://cache.nixos.org/ -> https://cache.nixos.org
-Date: Tue, 26 Nov 2019 16:06:00 +0000
-Message-ID: <74271.c558699076@nixpkgs.nixlore.dev>
-In-Reply-To: <74271@nixpkgs.nixlore.dev>
-References: <74271@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ocamlPackages.owl: init at 0.7.1
+Date: Tue, 26 Nov 2019 16:07:18 +0000
+Message-ID: <74274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74271#issuecomment-558699076
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74274
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar Thanks for the prompt feedback :)
+###### Motivation for this change
+
+Add a package and its dependencies (eigen, owl-base).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [NA] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [NA] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [NA] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74274
+base-commit: ecb7f4c0487e41b21b23310ba038dbd46dae2a56
