@@ -1,27 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tribler: 7.1.2 -> 7.4.0-exp1 (python 3)
-Date: Tue, 26 Nov 2019 00:08:09 +0000
-Message-ID: <74195.rc350485761@nixpkgs.nixlore.dev>
-In-Reply-To: <74195.rc350464995@nixpkgs.nixlore.dev>
-References: <74195@nixpkgs.nixlore.dev> <74195.rc350464995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.m2crypto: conditional `typing` dep
+Date: Tue, 26 Nov 2019 00:11:45 +0000
+Message-ID: <74190.c558399314@nixpkgs.nixlore.dev>
+In-Reply-To: <74190@nixpkgs.nixlore.dev>
+References: <74190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74195#discussion_r350485761
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74190#issuecomment-558399314
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/p2p/tribler/default.nix b/pkgs/applications/networking/p2p/tribler/default.nix
-> @@ -1,48 +1,50 @@
-> [...]
->    };
->  
->    buildInputs = [
-> -    pythonPackages.python
-> -    pythonPackages.wrapPython
-> +    python3Packages.python
-> +    python3Packages.wrapPython
->      makeWrapper
-
-Thanks :-)
+actually, you can have clashes with having typing installed >=3.6, so it's good to remove this, ty
