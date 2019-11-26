@@ -1,15 +1,16 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fuse-overlayfs: 0.6.2 -> 0.7
-Date: Tue, 26 Nov 2019 15:39:56 +0000
-Message-ID: <74234.merged.1574782796@nixpkgs.nixlore.dev>
-In-Reply-To: <74234@nixpkgs.nixlore.dev>
-References: <74234@nixpkgs.nixlore.dev>
+Subject: Evaluate the necessity of gdk-pixbuf-xlib
+Date: Tue, 26 Nov 2019 15:40:14 +0000
+Message-ID: <74272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74234
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74272
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a024b44965ba62c7237c0a7222cca6eeb26f5728.
+As per https://mail.gnome.org/archives/desktop-devel-list/2019-November/msg00009.html, gdk-pixbuf-xlib is being deprecated and will be moved into a separate package in the next GNOME release (March 2020). Before then, we should find out what packages depend on it. I suggest disabling the xlib support by default and see what breaks.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/74272
