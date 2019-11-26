@@ -1,35 +1,64 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/16] pantheon.switchboard-plug-power: don't override pkgconfig
-Date: Tue, 26 Nov 2019 03:44:55 +0000
-Message-ID: <74243.patch.a0f304318956@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/16] pantheon.wingpanel: wrap in the same way as switchboard
+Date: Tue, 26 Nov 2019 03:44:56 +0000
+Message-ID: <74243.patch.5b2f269fd849@nixpkgs.nixlore.dev>
 In-Reply-To: <74243@nixpkgs.nixlore.dev>
 References: <74243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74243/commits/a0f3043189569de5ed08fdeebd883c69254189cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74243/commits/5b2f269fd8499752c775c1c2b5b67aa2ba432db9
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We submitted a patch upstream to fix this.
 ---
- .../pantheon/apps/switchboard-plugs/power/default.nix        | 5 -----
- 1 file changed, 5 deletions(-)
+ .../pantheon/desktop/wingpanel/wrapper.nix    | 25 +++++++++++++------
+ 1 file changed, 18 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/power/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/power/default.nix
-index 9ace7219ee07..df2051d8040a 100644
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/power/default.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/power/default.nix
-@@ -60,11 +60,6 @@ stdenv.mkDerivation rec {
-     })
-   ];
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel/wrapper.nix b/pkgs/desktops/pantheon/desktop/wingpanel/wrapper.nix
+index 6b554d89caa9..253c61b77909 100644
+--- a/pkgs/desktops/pantheon/desktop/wingpanel/wrapper.nix
++++ b/pkgs/desktops/pantheon/desktop/wingpanel/wrapper.nix
+@@ -1,5 +1,6 @@
+ { lib
+-, makeWrapper
++, wrapGAppsHook
++, glib
+ , symlinkJoin
+ , wingpanel
+ , wingpanelIndicators
+@@ -13,17 +14,27 @@ in
+ symlinkJoin {
+   name = "${wingpanel.name}-with-indicators";
  
--  PKG_CONFIG_SWITCHBOARD_2_0_PLUGSDIR = "${placeholder "out"}/lib/switchboard";
--  PKG_CONFIG_DBUS_1_SYSTEM_BUS_SERVICES_DIR = "${placeholder "out"}/share/dbus-1/system-services";
--  PKG_CONFIG_DBUS_1_SYSCONFDIR = "${placeholder "out"}/etc";
--  PKG_CONFIG_POLKIT_GOBJECT_1_POLICYDIR = "${placeholder "out"}/share/polkit-1/actions";
--
-   meta = with stdenv.lib; {
-     description = "Switchboard Power Plug";
-     homepage = https://github.com/elementary/switchboard-plug-power;
+-  paths = [ wingpanel ] ++ selectedIndicators;
++  paths = [
++    wingpanel
++  ] ++ selectedIndicators;
+ 
+-  buildInputs = [ makeWrapper ];
++  buildInputs = [
++    glib
++    wrapGAppsHook
++  ] ++ (lib.forEach selectedIndicators (x: x.buildInputs))
++    ++ selectedIndicators;
+ 
+   # We have to set SWITCHBOARD_PLUGS_PATH because wingpanel-applications-menu
+   # has a plugin to search switchboard settings
+   postBuild = ''
+-    wrapProgram $out/bin/wingpanel \
+-      --set WINGPANEL_INDICATORS_PATH "$out/lib/wingpanel" \
+-      --set SWITCHBOARD_PLUGS_PATH "${switchboard-with-plugs}/lib/switchboard" \
+-      --suffix XDG_DATA_DIRS : ${lib.concatMapStringsSep ":" (indicator: ''${indicator}/share/gsettings-schemas/${indicator.name}'') selectedIndicators}
++    make_glib_find_gsettings_schemas
++
++    gappsWrapperArgs+=(
++      --set WINGPANEL_INDICATORS_PATH "$out/lib/wingpanel"
++      --set SWITCHBOARD_PLUGS_PATH "${switchboard-with-plugs}/lib/switchboard"
++    )
++
++    wrapGAppsHook
+   '';
+ 
+   inherit (wingpanel) meta;
