@@ -1,38 +1,28 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pgtap: 1.0.0 -> 1.1.0
-Date: Tue, 26 Nov 2019 00:35:43 +0000
-Message-ID: <74222.patch.fe0eb2a9a7bf@nixpkgs.nixlore.dev>
-In-Reply-To: <74222@nixpkgs.nixlore.dev>
-References: <74222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Webtorrent source build
+Date: Tue, 26 Nov 2019 00:37:48 +0000
+Message-ID: <74056.rc350493028@nixpkgs.nixlore.dev>
+In-Reply-To: <74056.rc350492049@nixpkgs.nixlore.dev>
+References: <74056@nixpkgs.nixlore.dev> <74056.rc350492049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74222/commits/fe0eb2a9a7bf6d70768712a6dad852ac97caea59
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74056#discussion_r350493028
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pgtap.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/video/webtorrent_desktop/node-packages.nix b/pkgs/applications/video/webtorrent_desktop/node-packages.nix
+> @@ -0,0 +1,4386 @@
+> [...]
+> +      version = "2.1.0";
+> +      src = fetchurl {
+> +        url = "https://registry.npmjs.org/load-ip-set/-/load-ip-set-2.1.0.tgz";
+> +        sha512 = "taz7U6B+F7Zq90dfIKwqsB1CrFKelSEmMGC68OUqem8Cgd1QZygQBYb2Fk9i6muBSfH4xwF/Pjt4KKlAdOyWZw==";
+> +      };
+> +    };
+> +    "load-json-file-1.1.0" = {
+> +      name = "load-jso
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pgtap.nix b/pkgs/servers/sql/postgresql/ext/pgtap.nix
-index 804356e9f6be..54e92b977bcc 100644
---- a/pkgs/servers/sql/postgresql/ext/pgtap.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pgtap.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pgtap";
--  version = "1.0.0";
-+  version = "1.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "theory";
-     repo = "pgtap";
-     rev = "v${version}";
--    sha256 = "0ks53lsrpa8yxav8jh0jlvs25y6p7mkcdch8il1kvib9k5zq2wnb";
-+    sha256 = "09fvzsl8m18yzpvrz6cqvs1ffzs451iwmb2mw39yq69jgqby5kqy";
-   };
- 
-   nativeBuildInputs = [ postgresql perl perlPackages.TAPParserSourceHandlerpgTAP which ];
+renders wront :-/
+this is the line https://github.com/NixOS/nixpkgs/pull/74056/files/c8c8627fa36fddd5a3c2a106b5f2f0d5b592f0fb#diff-620905878edda2a966e61192c9004855R3777
