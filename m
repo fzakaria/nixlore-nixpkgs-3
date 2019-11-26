@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "NilsIrl" <NilsIrl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samba3, fusesmb: removing
-Date: Tue, 26 Nov 2019 18:56:17 +0000
-Message-ID: <71323.merged.1574794577@nixpkgs.nixlore.dev>
-In-Reply-To: <71323@nixpkgs.nixlore.dev>
-References: <71323@nixpkgs.nixlore.dev>
+Subject: Re: No colour in alacritty when installed via `configuration.nix`
+Date: Tue, 26 Nov 2019 22:35:26 +0000
+Message-ID: <71300.c558847076@nixpkgs.nixlore.dev>
+In-Reply-To: <71300@nixpkgs.nixlore.dev>
+References: <71300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71323
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71300#issuecomment-558847076
+X-GitHub-Login: NilsIrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0541d071af0231d5f12b12d49ddea950c8023c0d.
+@filalex77 @Mic92
