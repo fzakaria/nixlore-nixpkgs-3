@@ -1,31 +1,55 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/73] fix: link share as well to fix cinnamon session
-Date: Tue, 26 Nov 2019 03:10:42 +0000
-Message-ID: <74242.patch.68d83e2de1f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/73] fix: tzdata hardcoded paths
+Date: Tue, 26 Nov 2019 03:10:43 +0000
+Message-ID: <74242.patch.b81a7648a13f@nixpkgs.nixlore.dev>
 In-Reply-To: <74242@nixpkgs.nixlore.dev>
 References: <74242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74242/commits/68d83e2de1f9f7b5f414331c4d86dcce3ba74f2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74242/commits/b81a7648a13f08fe788ac963700521ea279b2028
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/x11/desktop-managers/cinnamon.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../cinnamon/cinnamon-control-center/default.nix      | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-index 45f1c827b20a..2ad322057fd0 100644
---- a/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-+++ b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-@@ -25,7 +25,7 @@ in
-     ];
+diff --git a/pkgs/desktops/cinnamon/cinnamon-control-center/default.nix b/pkgs/desktops/cinnamon/cinnamon-control-center/default.nix
+index 0dc6e46a4dd1..8308d88f1c31 100644
+--- a/pkgs/desktops/cinnamon/cinnamon-control-center/default.nix
++++ b/pkgs/desktops/cinnamon/cinnamon-control-center/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchFromGitHub, pkgconfig, autoreconfHook, glib, gettext, cinnamon-desktop, intltool, libxslt, gtk3, libnotify,
+ gnome-menus, libxml2, systemd, upower, cinnamon-settings-daemon, colord, polkit, ibus, libcanberra_gtk3, libpulseaudio, isocodes, kerberos,
+-libxkbfile, cinnamon-menus, dbus-glib, libgnomekbd, libxklavier, networkmanager, libwacom, gnome3, libtool, wrapGAppsHook }:
++libxkbfile, cinnamon-menus, dbus-glib, libgnomekbd, libxklavier, networkmanager, libwacom, gnome3, libtool, wrapGAppsHook, tzdata }:
  
-     environment.pathsToLink = [
--
-+      "/share" # TODO: https://github.com/NixOS/nixpkgs/issues/47173
-     ];
+ stdenv.mkDerivation rec {
+   pname = "cinnamon-control-center";
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
  
-     services.xserver.desktopManager.session = [{
+  # patches = [ ./region.patch ];
+ 
+- buildInputs = [ gtk3 glib cinnamon-desktop libnotify cinnamon-menus libxml2 dbus-glib systemd polkit libgnomekbd libxklavier /* networkmanager */ colord cinnamon-settings-daemon libwacom gnome3.gnome-online-accounts ];
++ buildInputs = [ gtk3 glib cinnamon-desktop libnotify cinnamon-menus libxml2 dbus-glib systemd polkit libgnomekbd libxklavier /* networkmanager */ colord cinnamon-settings-daemon libwacom gnome3.gnome-online-accounts tzdata ];
+ 
+  #buildInputs = [
+   #  glib gtk3 cinnamon-desktop
+@@ -29,8 +29,15 @@ stdenv.mkDerivation rec {
+ 
+   preConfigurePhases = "confFixPhase";
+ 
++  /* ./panels/datetime/test-timezone.c:4:#define TZ_DIR "/usr/share/zoneinfo/"
++  ./panels/datetime/tz.h:32:#  define TZ_DATA_FILE "/usr/share/zoneinfo/zone.tab"
++  ./panels/datetime/tz.h:34:#  define TZ_DATA_FILE "/usr/share/lib/zoneinfo/tab/zone_sun.tab" */
++
++
+   confFixPhase = ''
+     patchShebangs ./autogen.sh
++    sed 's|TZ_DIR "/usr/share/zoneinfo/"|TZ_DIR "${tzdata}/share/zoneinfo/"|g' -i ./panels/datetime/test-timezone.c
++    sed 's|TZ_DATA_FILE "/usr/share/zoneinfo/zone.tab"|TZ_DATA_FILE "${tzdata}/share/zoneinfo/zone.tab"|g' -i ./panels/datetime/tz.h
+     '';
+ 
+   autoreconfPhase = ''
