@@ -1,15 +1,17 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "DeamonMV" <DeamonMV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 71: libsndfile-1.0.28: 1 advisory
-Date: Wed, 20 Nov 2019 08:29:34 +0000
-Message-ID: <64181.closed.1574238574@nixpkgs.nixlore.dev>
-In-Reply-To: <64181@nixpkgs.nixlore.dev>
-References: <64181@nixpkgs.nixlore.dev>
+Subject: Re: Grafana - Migration failed err: pq: relation \"UQE_user_login\" already exists"
+Date: Tue, 26 Nov 2019 08:55:37 +0000
+Message-ID: <64281.c558528943@nixpkgs.nixlore.dev>
+In-Reply-To: <64281@nixpkgs.nixlore.dev>
+References: <64281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64181
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64281#issuecomment-558528943
+X-GitHub-Login: DeamonMV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+It's worked for me
+
+I using zalando postgres operator, PG version was 11.4. After I updated postgres to 11.5. grafana started as usual.
