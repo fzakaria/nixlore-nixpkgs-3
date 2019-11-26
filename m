@@ -1,15 +1,15 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gitlab: 12.4.3 -> 12.5.0
-Date: Tue, 26 Nov 2019 16:36:19 +0000
-Message-ID: <74278.c558712934@nixpkgs.nixlore.dev>
-In-Reply-To: <74278@nixpkgs.nixlore.dev>
-References: <74278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus-exporters: fix nginx exporter startup
+Date: Tue, 26 Nov 2019 16:37:24 +0000
+Message-ID: <74198.merged.1574786244@nixpkgs.nixlore.dev>
+In-Reply-To: <74198@nixpkgs.nixlore.dev>
+References: <74198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74278#issuecomment-558712934
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74198
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test gitlab
+Merged into master as 83b14e578fe03a45103fd7ef9678da2ff8f93514.
