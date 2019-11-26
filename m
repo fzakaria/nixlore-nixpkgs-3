@@ -1,17 +1,36 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite2: 1.3.6 -> 1.3.13
-Date: Tue, 26 Nov 2019 16:52:05 +0000
-Message-ID: <74155.c558720406@nixpkgs.nixlore.dev>
-In-Reply-To: <74155@nixpkgs.nixlore.dev>
-References: <74155@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] riot-{web,desktop}: 1.5.0 -> 1.5.4
+Date: Tue, 26 Nov 2019 16:52:36 +0000
+Message-ID: <74280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74155#issuecomment-558720406
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74280
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> should go to staging due to the amount of rebuilds
+###### Motivation for this change
 
-Done; I wasn't quite sure if I should put it on staging given that it's `security`
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74280
+base-commit: 83b14e578fe03a45103fd7ef9678da2ff8f93514
