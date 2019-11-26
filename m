@@ -1,15 +1,15 @@
-From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
+From: "catern" <catern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NFS4 server with Kerberos does not work
-Date: Tue, 26 Nov 2019 19:48:20 +0000
-Message-ID: <72722.c558790089@nixpkgs.nixlore.dev>
-In-Reply-To: <72722@nixpkgs.nixlore.dev>
-References: <72722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python-packages.pyswip: init at 0.2.9
+Date: Tue, 26 Nov 2019 20:55:11 +0000
+Message-ID: <72803.c558813270@nixpkgs.nixlore.dev>
+In-Reply-To: <72803@nixpkgs.nixlore.dev>
+References: <72803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72722#issuecomment-558790089
-X-GitHub-Login: kwohlfahrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72803#issuecomment-558813270
+X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the first issue is a dupe of #68106.
+Ping @FRidh , also pinging @barakber as the last person to touch SWI-Prolog.
