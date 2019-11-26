@@ -1,85 +1,185 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/21] diffuse: remove
-Date: Tue, 26 Nov 2019 21:27:55 +0000
-Message-ID: <74295.patch.69d5fd868d42@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/21] recordmydesktop: remove
+Date: Tue, 26 Nov 2019 21:27:56 +0000
+Message-ID: <74295.patch.c00538ae3abb@nixpkgs.nixlore.dev>
 In-Reply-To: <74295@nixpkgs.nixlore.dev>
 References: <74295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74295/commits/69d5fd868d426596be3bbe88e872d4145fdc12c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74295/commits/c00538ae3abbd0bbcc6559da17324042d4ac06e5
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The qt version is using qt4 pyqt and the gtk version gtk2 pygtk.
+Not seeing any activity at all at https://sourceforge.net/p/recordmydesktop/bugs/
 ---
- .../version-management/diffuse/default.nix    | 33 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 --
- 3 files changed, 1 insertion(+), 35 deletions(-)
- delete mode 100644 pkgs/applications/version-management/diffuse/default.nix
+ .../video/recordmydesktop/default.nix         | 29 ---------------
+ .../video/recordmydesktop/gtk.nix             | 37 -------------------
+ .../applications/video/recordmydesktop/qt.nix | 37 -------------------
+ pkgs/top-level/aliases.nix                    |  3 ++
+ pkgs/top-level/all-packages.nix               | 10 -----
+ 5 files changed, 3 insertions(+), 113 deletions(-)
+ delete mode 100644 pkgs/applications/video/recordmydesktop/default.nix
+ delete mode 100644 pkgs/applications/video/recordmydesktop/gtk.nix
+ delete mode 100644 pkgs/applications/video/recordmydesktop/qt.nix
 
-diff --git a/pkgs/applications/version-management/diffuse/default.nix b/pkgs/applications/version-management/diffuse/default.nix
+diff --git a/pkgs/applications/video/recordmydesktop/default.nix b/pkgs/applications/video/recordmydesktop/default.nix
 deleted file mode 100644
-index fc591dd710ee..000000000000
---- a/pkgs/applications/version-management/diffuse/default.nix
+index e4d6e14d098d..000000000000
+--- a/pkgs/applications/video/recordmydesktop/default.nix
 +++ /dev/null
-@@ -1,33 +0,0 @@
--{ stdenv, fetchurl, python27Packages, makeWrapper }:
+@@ -1,29 +0,0 @@
+-{ stdenv, fetchsvn, autoreconfHook, zlib, popt, alsaLib, libvorbis, libtheora
+-, libICE, libSM, libX11, libXext, libXfixes, libXdamage }:
 -
--let
--  inherit (python27Packages) pygtk python;
--in stdenv.mkDerivation rec {
--  version = "0.4.8";
--  pname = "diffuse";
+-stdenv.mkDerivation rec {
+-  pname = "recordmydesktop";
+-  version = "0.3.8.1-svn${rev}";
+-  rev = "602";
 -
--  src = fetchurl {
--    url = "mirror://sourceforge/project/diffuse/diffuse/${version}/${pname}-${version}.tar.bz2";
--    sha256 = "0ayz8bywmk1z3zicb0a7hbxliqpc7xym60s0mawzqllkpadvgly1";
+-  src = fetchsvn {
+-    url = https://recordmydesktop.svn.sourceforge.net/svnroot/recordmydesktop/trunk/recordmydesktop;
+-    inherit rev;
+-    sha256 = "1avirkc4ymrd575m616pi6wpgq1i0r5sb3qahps1g18sjpxks0lf";
 -  };
 -
--  buildInputs = [ python pygtk makeWrapper ];
+-  nativeBuildInputs = [ autoreconfHook ];
 -
--  buildPhase = ''
--    python ./install.py --prefix="$out" --sysconfdir="$out/etc" --pythonbin="${python}/bin/python"
--    wrapProgram "$out/bin/diffuse" --prefix PYTHONPATH : $PYTHONPATH:${pygtk}/lib/${python.libPrefix}/site-packages/gtk-2.0
--  '';
--
--  # no-op, everything is done in buildPhase
--  installPhase = "true";
--
--  # NOTE: diffuse installs a .desktop file itself
+-  buildInputs = [
+-    zlib popt alsaLib libICE libSM libX11 libXext
+-    libXfixes libXdamage libvorbis libtheora
+-  ];
 -
 -  meta = with stdenv.lib; {
--    description = "Graphical diff and merge tool";
--    homepage = http://diffuse.sourceforge.net/;
--    license = licenses.gpl2Plus;
+-    description = "Desktop session recorder";
+-    homepage = http://recordmydesktop.sourceforge.net/;
+-    license = licenses.gpl2;
 -    platforms = platforms.linux;
--    maintainers = [ maintainers.bjornfor ];
+-    maintainers = [ ];
+-  };
+-}
+diff --git a/pkgs/applications/video/recordmydesktop/gtk.nix b/pkgs/applications/video/recordmydesktop/gtk.nix
+deleted file mode 100644
+index cf02825501f5..000000000000
+--- a/pkgs/applications/video/recordmydesktop/gtk.nix
++++ /dev/null
+@@ -1,37 +0,0 @@
+-{ stdenv, lib, fetchsvn, recordmydesktop, autoreconfHook, pkgconfig
+-, pythonPackages, jack2, xwininfo }:
+-
+-let
+-  binPath = lib.makeBinPath [ recordmydesktop jack2 xwininfo ];
+-
+-in stdenv.mkDerivation {
+-  pname = "gtk-recordmydesktop";
+-  version = "0.3.8-svn${recordmydesktop.rev}";
+-
+-  src = fetchsvn {
+-    url = https://recordmydesktop.svn.sourceforge.net/svnroot/recordmydesktop/trunk/gtk-recordmydesktop;
+-    inherit (recordmydesktop) rev;
+-    sha256 = "010aykgjfxhyiixq9a9fg3p1a1ixz59m1vkn16hpy0lybgf4dsby";
+-  };
+-
+-  nativeBuildInputs = [ autoreconfHook pkgconfig ];
+-
+-  buildInputs = with pythonPackages; [
+-    python pygtk wrapPython
+-  ];
+-
+-  pythonPath = with pythonPackages; [ pygtk ];
+-
+-  postInstall = ''
+-    makeWrapperArgs="--prefix PATH : ${binPath}"
+-    wrapPythonPrograms
+-  '';
+-
+-  meta = with stdenv.lib; {
+-    description = "GTK frontend for recordmydesktop";
+-    homepage = http://recordmydesktop.sourceforge.net/;
+-    license = licenses.gpl2;
+-    platforms = platforms.linux;
+-    maintainers = [ ];
+-  };
+-}
+diff --git a/pkgs/applications/video/recordmydesktop/qt.nix b/pkgs/applications/video/recordmydesktop/qt.nix
+deleted file mode 100644
+index 573a18f62ce9..000000000000
+--- a/pkgs/applications/video/recordmydesktop/qt.nix
++++ /dev/null
+@@ -1,37 +0,0 @@
+-{ stdenv, lib, fetchsvn, recordmydesktop, autoreconfHook, pkgconfig
+-, glib, pythonPackages, qt4, jack2, xwininfo }:
+-
+-let
+-  binPath = lib.makeBinPath [ recordmydesktop jack2 xwininfo ];
+-
+-in stdenv.mkDerivation {
+-  pname = "qt-recordmydesktop";
+-  version = "0.3.8-svn${recordmydesktop.rev}";
+-
+-  src = fetchsvn {
+-    url = https://recordmydesktop.svn.sourceforge.net/svnroot/recordmydesktop/trunk/qt-recordmydesktop;
+-    inherit (recordmydesktop) rev;
+-    sha256 = "0vz7amrmz317sbx2cv2186d0r57as4l26xa9rpim5gbvzk20caqc";
+-  };
+-
+-  nativeBuildInputs = [ autoreconfHook pkgconfig ];
+-
+-  buildInputs = [ glib qt4 ] ++ (with pythonPackages; [
+-    python wrapPython pyqt4
+-  ]);
+-
+-  pythonPath = with pythonPackages; [ pyqt4 ];
+-
+-  postInstall = ''
+-    makeWrapperArgs="--prefix PATH : ${binPath}"
+-    wrapPythonPrograms
+-  '';
+-
+-  meta = with stdenv.lib; {
+-    description = "GTK frontend for recordmydesktop";
+-    homepage = http://recordmydesktop.sourceforge.net/;
+-    license = licenses.gpl2;
+-    platforms = platforms.linux;
+-    maintainers = [ ];
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 6afbafe4f1b7..16eb3f150d18 100644
+index 16eb3f150d18..b9240b7be204 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -83,6 +83,7 @@ mapAliases ({
-   dbus_daemon = dbus.daemon; # added 2018-04-25
-   dbus_glib = dbus-glib; # added 2018-02-25
-   dbus_libs = dbus; # added 2018-04-25
-+  diffuse = throw "diffuse has been removed from nixpkgs, as it's unmaintained"; # added 2019-12-10
-   dbus_tools = dbus.out; # added 2018-04-25
-   deadbeef-mpris2-plugin = deadbeefPlugins.mpris2; # added 2018-02-23
-   deadpixi-sam = deadpixi-sam-unstable;
+@@ -341,6 +341,9 @@ mapAliases ({
+   rng_tools = rng-tools; # added 2018-10-24
+   robomongo = robo3t; #added 2017-09-28
+   rssglx = rss-glx; #added 2015-03-25
++  recordmydesktop = throw "recordmydesktop has been removed from nixpkgs, as it's unmaintained and uses deprecated libraries"; # added 2019-12-10
++  gtk-recordmydesktop = throw "gtk-recordmydesktop has been removed from nixpkgs, as it's unmaintained and uses deprecated libraries"; # added 2019-12-10
++  qt-recordmydesktop = throw "qt-recordmydesktop has been removed from nixpkgs, as it's abandoned and uses deprecated libraries"; # added 2019-12-10
+   ruby_2_0_0 = throw "deprecated 2018-0213: use a newer version of ruby";
+   ruby_2_1_0 = throw "deprecated 2018-0213: use a newer version of ruby";
+   ruby_2_2_9 = throw "deprecated 2018-0213: use a newer version of ruby";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d4cb1fa9d61b..e07dbde9f913 100644
+index e07dbde9f913..bac8613b5f88 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -18371,8 +18371,6 @@ in
-     inherit (pkgs.gnome2) libart_lgpl libgnomeui;
-   };
+@@ -5979,18 +5979,8 @@ in
  
--  diffuse = callPackage ../applications/version-management/diffuse { };
+   reaverwps-t6x = callPackage ../tools/networking/reaver-wps-t6x {};
+ 
+-  recordmydesktop = callPackage ../applications/video/recordmydesktop { };
 -
-   direwolf = callPackage ../applications/misc/direwolf { };
+   rx = callPackage ../applications/graphics/rx { };
  
-   dirt = callPackage ../applications/audio/dirt {};
+-  gtk-recordmydesktop = callPackage ../applications/video/recordmydesktop/gtk.nix {
+-    jack2 = jack2Full;
+-  };
+-
+-  qt-recordmydesktop = callPackage ../applications/video/recordmydesktop/qt.nix {
+-    jack2 = jack2Full;
+-  };
+-
+   qt-box-editor = libsForQt5.callPackage ../applications/misc/qt-box-editor { };
+ 
+   recutils = callPackage ../tools/misc/recutils { };
