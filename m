@@ -1,35 +1,38 @@
-From: "Evils" <evils.devils@protonmail.com>
+From: "Matt Huszagh" <huszaghmatt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] kicad: to hell with version specific crap
-Date: Tue, 26 Nov 2019 12:16:13 +0000
-Message-ID: <74259.patch.5bbe6be1a822@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] kicad: add python six package as dep
+Date: Tue, 26 Nov 2019 12:16:14 +0000
+Message-ID: <74259.patch.d40747ed2c70@nixpkgs.nixlore.dev>
 In-Reply-To: <74259@nixpkgs.nixlore.dev>
 References: <74259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74259/commits/5bbe6be1a8224a0f436c05f9b8cae181f68c708a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74259/commits/d40747ed2c70cb2087661fd03ee51b07735a5744
 X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is needed for python scripting support.
 ---
- pkgs/top-level/all-packages.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/applications/science/electronics/kicad/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index daae3e616f98..949a2401c4af 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24199,8 +24199,10 @@ in
-   fped = callPackage ../applications/science/electronics/fped { };
+diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
+index 61fbfc7ce7ed..ca5d7da29e0f 100644
+--- a/pkgs/applications/science/electronics/kicad/default.nix
++++ b/pkgs/applications/science/electronics/kicad/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, libGLU, libGL, zlib, wxGTK
++{ lib, stdenv, fetchFromGitHub, cmake, libGLU_combined, zlib, wxGTK
+ , libX11, gettext, glew, glm, cairo, curl, openssl, boost, pkgconfig
+ , doxygen, pcre, libpthreadstubs, libXdmcp, makeWrapper, gnome3
+ , gsettings-desktop-schemas, librsvg, hicolor-icon-theme, lndir, cups
+@@ -95,7 +95,7 @@ stdenv.mkDerivation rec {
+   ;
  
-   kicad = callPackage ../applications/science/electronics/kicad {
--    wxGTK = wxGTK30;
--    boost = boost160;
-+    wxGTK = wxGTK30.override { withGtk2 = false; };
-+    pythonPackages = python3Packages;
-+    python = python3;
-+    wxPython = python3Packages.wxPython_4_0;
-   };
-   kicad-with-packages3d = kicad.overrideAttrs (old: { modules = old.modules ++ [ old.passthru.packages3d ]; });
- 
+   buildInputs = [
+-    libGLU libGL zlib libX11 wxGTK pcre libXdmcp gettext
++    libGLU_combined zlib libX11 wxGTK pcre libXdmcp gettext
+     glew glm libpthreadstubs cairo curl openssl boost
+   ]
+   ++ optionals (scriptingSupport) [ swig python wxPython ]
