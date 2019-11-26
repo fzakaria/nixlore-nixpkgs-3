@@ -1,104 +1,100 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/21] batti: remove
-Date: Tue, 26 Nov 2019 21:27:47 +0000
-Message-ID: <74295.patch.30b5b7944cc5@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/21] hamster-time-tracker: remove
+Date: Tue, 26 Nov 2019 21:27:48 +0000
+Message-ID: <74295.patch.517872a22792@nixpkgs.nixlore.dev>
 In-Reply-To: <74295@nixpkgs.nixlore.dev>
 References: <74295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74295/commits/30b5b7944cc5740fa2aa7fd3ba20817a5bbcf7ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74295/commits/517872a227923cacb25b11f1a1c9fc8238c430ad
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This one was already marked as broken.
+This package actually uses the old abandoned code base.
+However the code base has been revieved by new maintainers
+* https://github.com/projecthamster/
+if there is a request for it could be re-added to nixpkgs.
 ---
- pkgs/applications/misc/batti/default.nix | 51 ------------------------
- pkgs/top-level/aliases.nix               |  1 +
- pkgs/top-level/all-packages.nix          |  2 -
- 3 files changed, 1 insertion(+), 53 deletions(-)
- delete mode 100644 pkgs/applications/misc/batti/default.nix
+ .../misc/hamster-time-tracker/default.nix     | 42 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  4 --
+ 3 files changed, 1 insertion(+), 46 deletions(-)
+ delete mode 100644 pkgs/applications/misc/hamster-time-tracker/default.nix
 
-diff --git a/pkgs/applications/misc/batti/default.nix b/pkgs/applications/misc/batti/default.nix
+diff --git a/pkgs/applications/misc/hamster-time-tracker/default.nix b/pkgs/applications/misc/hamster-time-tracker/default.nix
 deleted file mode 100644
-index 8b994c55de3f..000000000000
---- a/pkgs/applications/misc/batti/default.nix
+index 9360e220ab6a..000000000000
+--- a/pkgs/applications/misc/hamster-time-tracker/default.nix
 +++ /dev/null
-@@ -1,51 +0,0 @@
--{ stdenv, fetchurl
--, pkgconfig, gettext, pythonPackages
--, gtk2, gdk-pixbuf, upower
--, makeWrapper }:
+@@ -1,42 +0,0 @@
+-{ stdenv, fetchzip, pythonPackages, docbook2x, libxslt, gnome-doc-utils
+-, intltool, dbus-glib, gnome_python
+-, hicolor-icon-theme
+-, wafHook
+-}:
 -
--let
--  inherit (pythonPackages) dbus-python pygtk python;
--in stdenv.mkDerivation rec {
+-# TODO: Add optional dependency 'wnck', for "workspace tracking" support. Fixes
+-# this message:
+-#
+-#   WARNING:root:Could not import wnck - workspace tracking will be disabled
 -
--  pname = "batti";
--  version = "0.3.8";
+-pythonPackages.buildPythonApplication rec {
+-  name = "hamster-time-tracker-1.04";
 -
--  src = fetchurl {
--    url = "https://batti-gtk.googlecode.com/files/${pname}-${version}.tar.gz";
--    sha256 = "072d92gpsiiin631589nj77i2w1425p6db0qxyml7myscfy9jgx6";
+-  src = fetchzip {
+-    name = "${name}-src";
+-    url = "https://github.com/projecthamster/hamster/archive/${name}.tar.gz";
+-    sha256 = "1a85rcg561792kdyv744cgzw7mmpmgv6d6li1sijfdpqa1ninf8g";
 -  };
 -
--  buildInputs = with stdenv.lib;
--  [ pkgconfig gettext python gtk2 pygtk dbus-python gdk-pixbuf upower makeWrapper ];
+-  nativeBuildInputs = [ wafHook intltool ];
+-  buildInputs = [
+-    docbook2x libxslt gnome-doc-utils dbus-glib hicolor-icon-theme
+-  ];
 -
--  dontConfigure = true;
+-  propagatedBuildInputs = with pythonPackages; [ pygobject2 pygtk pyxdg gnome_python dbus-python ];
 -
--  buildPhase = ''
--    python setup.py build
+-  postFixup = ''
+-    wrapPythonProgramsIn $out/lib/hamster-time-tracker "$out $pythonPath"
 -  '';
 -
--  installPhase = ''
--    python setup.py install --prefix $out
--    wrapProgram "$out/bin/batti" \
--      --set PYTHONPATH "$PYTHONPATH:$(toPythonPath $out)" \
--      --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE" \
--      --prefix XDG_DATA_DIRS : "$out/share:$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH"
--  '';
--
+-  # error: invalid command 'test'
+-  doCheck = false;
 -
 -  meta = with stdenv.lib; {
--    description = "An {UPower,GTK}-based battery monitor for the system tray";
--    longDescription = ''
--      Batti is a simple battery monitor for the system tray. Batti
--      uses UPower, and if that is missing DeviceKit.Power, for it's
--      power information.
--    '';
--    homepage = http://batti-gtk.googlecode.com/;
--    license = licenses.lgpl2Plus;
--    maintainers = [ maintainers.AndersonTorres ];
--    platforms = platforms.linux;
--    broken = true;  # see https://github.com/NixOS/nixpkgs/pull/4031#issuecomment-56283520
+-    description = "Time tracking application";
+-    homepage = https://projecthamster.wordpress.com/;
+-    license = licenses.gpl3;
+-    platforms = platforms.all;
+-    maintainers = [ maintainers.bjornfor ];
 -  };
 -}
--
--# TODO: fix the "icon not found" problems...
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 320091f13514..68730943dff1 100644
+index 68730943dff1..2019ebead3a8 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -48,6 +48,7 @@ mapAliases ({
-   at_spi2_core = at-spi2-core; # added 2018-02-25
-   bar-xft = lemonbar-xft;  # added 2015-01-16
-   bashCompletion = bash-completion; # Added 2016-09-28
-+  batti = throw "batti has been removed from nixpkgs, as it was unmaintained"; # added 2019-12-10
-   beegfs = throw "beegfs has been removed."; # added 2019-11-24
-   bridge_utils = bridge-utils;  # added 2015-02-20
-   bro = zeek; # added 2019-09-29
+@@ -166,6 +166,7 @@ mapAliases ({
+   gupnp_igd = gupnp-igd; # added 2018-02-25
+   gupnptools = gupnp-tools;  # added 2015-12-19
+   gutenberg = zola;  # added 2018-11-17
++  hamster-time-traker = throw "hamster-time-tracker has been removed from nixpkgs, as it was unmaintained."; # added 2019-12-10
+   heimdalFull = heimdal; # added 2018-05-01
+   hepmc = hepmc2; # added 2019-08-05
+   hicolor_icon_theme = hicolor-icon-theme; # added 2018-02-25
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c27a67c91fa0..819a81a7370a 100644
+index 819a81a7370a..3d32867da768 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -18014,8 +18014,6 @@ in
+@@ -19237,10 +19237,6 @@ in
  
-   batik = callPackage ../applications/graphics/batik { };
+   hakuneko = callPackage ../tools/misc/hakuneko { };
  
--  batti = callPackage ../applications/misc/batti { };
+-  hamster-time-tracker = callPackage ../applications/misc/hamster-time-tracker {
+-    inherit (gnome2) gnome_python;
+-  };
 -
-   baudline = callPackage ../applications/audio/baudline { };
+   hashit = callPackage ../tools/misc/hashit { };
  
- 
+   hello = callPackage ../applications/misc/hello { };
