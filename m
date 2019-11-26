@@ -1,80 +1,122 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/21] matplotlib: remove optional gtk2
-Date: Tue, 26 Nov 2019 21:27:59 +0000
-Message-ID: <74295.patch.48fdd1a255ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/21] libindicate: remove
+Date: Tue, 26 Nov 2019 21:28:00 +0000
+Message-ID: <74295.patch.249a4896316a@nixpkgs.nixlore.dev>
 In-Reply-To: <74295@nixpkgs.nixlore.dev>
 References: <74295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74295/commits/48fdd1a255ad4f12d99c65e0dcea02b3b7b79cbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74295/commits/249a4896316a33f38691fb9be158b6c319a8fd14
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/matplotlib/2.nix       | 5 +----
- pkgs/development/python-modules/matplotlib/default.nix | 5 +----
- 2 files changed, 2 insertions(+), 8 deletions(-)
+ .../libraries/libindicate/default.nix         | 66 -------------------
+ pkgs/top-level/aliases.nix                    |  3 +
+ pkgs/top-level/all-packages.nix               |  4 --
+ 3 files changed, 3 insertions(+), 70 deletions(-)
+ delete mode 100644 pkgs/development/libraries/libindicate/default.nix
 
-diff --git a/pkgs/development/python-modules/matplotlib/2.nix b/pkgs/development/python-modules/matplotlib/2.nix
-index 5a45b02a240b..8ea530489e24 100644
---- a/pkgs/development/python-modules/matplotlib/2.nix
-+++ b/pkgs/development/python-modules/matplotlib/2.nix
-@@ -1,9 +1,8 @@
- { stdenv, fetchPypi, python, buildPythonPackage, pycairo, backports_functools_lru_cache
- , which, cycler, dateutil, nose, numpy, pyparsing, sphinx, tornado, kiwisolver
--, freetype, libpng, pkgconfig, mock, pytz, pygobject3, functools32, subprocess32
-+, freetype, libpng, pkgconfig, mock, pytz, pygobject3, gobject-introspection, functools32, subprocess32
- , fetchpatch
- , enableGhostscript ? false, ghostscript ? null, gtk3
--, enableGtk2 ? false, pygtk ? null, gobject-introspection
- , enableGtk3 ? false, cairo
- # darwin has its own "MacOSX" backend
- , enableTk ? !stdenv.isDarwin, tcl ? null, tk ? null, tkinter ? null, libX11 ? null
-@@ -14,7 +13,6 @@
- }:
+diff --git a/pkgs/development/libraries/libindicate/default.nix b/pkgs/development/libraries/libindicate/default.nix
+deleted file mode 100644
+index 2d7cad84f21f..000000000000
+--- a/pkgs/development/libraries/libindicate/default.nix
++++ /dev/null
+@@ -1,66 +0,0 @@
+-# TODO: Resolve the issues with the Mono bindings.
+-
+-{ stdenv, fetchurl, lib, file
+-, pkgconfig, autoconf
+-, glib, dbus-glib, libdbusmenu
+-, gtkVersion ? "3", gtk2 ? null, gtk3 ? null
+-, python2Packages, gobject-introspection, vala, gnome-doc-utils
+-, monoSupport ? false, mono ? null, gtk-sharp-2_0 ? null
+- }:
+-
+-with lib;
+-
+-let
+-  inherit (python2Packages) python pygobject2 pygtk;
+-in stdenv.mkDerivation rec {
+-  name = let postfix = if gtkVersion == "2" && monoSupport then "sharp" else "gtk${gtkVersion}";
+-          in "libindicate-${postfix}-${version}";
+-  version = "${versionMajor}.${versionMinor}";
+-  versionMajor = "12.10";
+-  versionMinor = "1";
+-
+-  src = fetchurl {
+-    url = "${meta.homepage}/${versionMajor}/${version}/+download/libindicate-${version}.tar.gz";
+-    sha256 = "10am0ymajx633b33anf6b79j37k61z30v9vaf5f9fwk1x5cw1q21";
+-  };
+-
+-  nativeBuildInputs = [ pkgconfig autoconf gobject-introspection vala gnome-doc-utils ];
+-
+-  buildInputs = [
+-    glib dbus-glib libdbusmenu
+-    python pygobject2 pygtk
+-  ] ++ (if gtkVersion == "2"
+-    then [ gtk2 ] ++ optionals monoSupport [ mono gtk-sharp-2_0 ]
+-    else [ gtk3 ]);
+-
+-  postPatch = ''
+-    substituteInPlace configure.ac \
+-      --replace '=codegendir pygtk-2.0' '=codegendir pygobject-2.0' \
+-      --replace 'pyglib-2.0-python$PYTHON_VERSION' 'pyglib-2.0-python'
+-    autoconf
+-    for f in {configure,ltmain.sh,m4/libtool.m4}; do
+-      substituteInPlace $f \
+-        --replace /usr/bin/file ${file}/bin/file
+-    done
+-  '';
+-
+-  configureFlags = [
+-    "CFLAGS=-Wno-error"
+-    "--sysconfdir=/etc"
+-    "--localstatedir=/var"
+-    "--with-gtk=${gtkVersion}"
+-  ];
+-
+-  installFlags = [
+-    "sysconfdir=\${out}/etc"
+-    "localstatedir=\${TMPDIR}"
+-  ];
+-
+-  meta = {
+-    description = "Library for raising indicators via DBus";
+-    homepage = https://launchpad.net/libindicate;
+-    license = with licenses; [ lgpl21 lgpl3 ];
+-    platforms = platforms.linux;
+-    maintainers = [ maintainers.msteen ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index bccaa01eae8d..720d9305586b 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -198,6 +198,9 @@ mapAliases ({
+   libcanberra_gtk3 = libcanberra-gtk3; # added 2018-02-25
+   libcap_manpages = libcap.doc; # added 2016-04-29
+   libcap_pam = if stdenv.isLinux then libcap.pam else null; # added 2016-04-29
++  libindicate = throw "libindacate has been removed from nixpkgs, as it's abandoned and uses deprecated libraries"; # added 2019-12-10
++  libindicate-gtk3 = throw "libindacate-gtk2 has been removed from nixpkgs, as it's abandoned and uses deprecated libraries"; # added 2019-12-10
++  libindicate-gtk2 = throw "libindacate-gtk3 has been removed from nixpkgs, as it's abandoned and uses deprecated libraries"; # added 2019-12-10
+   libcap_progs = libcap.out; # added 2016-04-29
+   libdbusmenu_qt5 = libsForQt5.libdbusmenu;  # added 2015-12-19
+   libdbusmenu-glib = libdbusmenu; # added 2018-05-01
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 840771a5f7d7..bb11f4730901 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12443,10 +12443,6 @@ in
  
- assert enableGhostscript -> ghostscript != null;
--assert enableGtk2 -> pygtk != null;
- assert enableTk -> (tcl != null)
-                 && (tk != null)
-                 && (tkinter != null)
-@@ -45,7 +43,6 @@ buildPythonPackage rec {
-     [ cycler dateutil nose numpy pyparsing tornado freetype kiwisolver
-       libpng mock pytz ]
-     ++ stdenv.lib.optional (pythonOlder "3.3") backports_functools_lru_cache
--    ++ stdenv.lib.optional enableGtk2 pygtk
-     ++ stdenv.lib.optionals enableGtk3 [ cairo pycairo gtk3 gobject-introspection pygobject3 ]
-     ++ stdenv.lib.optionals enableTk [ tcl tk tkinter libX11 ]
-     ++ stdenv.lib.optionals enableQt [ pyqt4 ]
-diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
-index ab03149e72de..9f9d1010d98b 100644
---- a/pkgs/development/python-modules/matplotlib/default.nix
-+++ b/pkgs/development/python-modules/matplotlib/default.nix
-@@ -1,8 +1,7 @@
- { stdenv, fetchPypi, python, buildPythonPackage, isPy3k, pycairo, backports_functools_lru_cache
- , which, cycler, dateutil, nose, numpy, pyparsing, sphinx, tornado, kiwisolver
--, freetype, libpng, pkgconfig, mock, pytz, pygobject3
-+, freetype, libpng, pkgconfig, mock, pytz, pygobject3, gobject-introspection
- , enableGhostscript ? true, ghostscript ? null, gtk3
--, enableGtk2 ? false, pygtk ? null, gobject-introspection
- , enableGtk3 ? false, cairo
- # darwin has its own "MacOSX" backend
- , enableTk ? !stdenv.isDarwin, tcl ? null, tk ? null, tkinter ? null, libX11 ? null
-@@ -13,7 +12,6 @@
- }:
+   libimobiledevice = callPackage ../development/libraries/libimobiledevice { };
  
- assert enableGhostscript -> ghostscript != null;
--assert enableGtk2 -> pygtk != null;
- assert enableTk -> (tcl != null)
-                 && (tk != null)
-                 && (tkinter != null)
-@@ -46,7 +44,6 @@ buildPythonPackage rec {
-     [ cycler dateutil nose numpy pyparsing tornado freetype kiwisolver
-       libpng mock pytz ]
-     ++ stdenv.lib.optional (pythonOlder "3.3") backports_functools_lru_cache
--    ++ stdenv.lib.optional enableGtk2 pygtk
-     ++ stdenv.lib.optionals enableGtk3 [ cairo pycairo gtk3 gobject-introspection pygobject3 ]
-     ++ stdenv.lib.optionals enableTk [ tcl tk tkinter libX11 ]
-     ++ stdenv.lib.optionals enableQt [ pyqt5 ];
+-  libindicate-gtk2 = libindicate.override { gtkVersion = "2"; };
+-  libindicate-gtk3 = libindicate.override { gtkVersion = "3"; };
+-  libindicate = callPackage ../development/libraries/libindicate { };
+-
+   libindicator-gtk2 = libindicator.override { gtkVersion = "2"; };
+   libindicator-gtk3 = libindicator.override { gtkVersion = "3"; };
+   libindicator = callPackage ../development/libraries/libindicator { };
