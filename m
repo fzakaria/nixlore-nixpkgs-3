@@ -1,15 +1,17 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.5.1 -> 1.6.1
-Date: Tue, 26 Nov 2019 16:38:45 +0000
-Message-ID: <74270.c558714100@nixpkgs.nixlore.dev>
-In-Reply-To: <74270@nixpkgs.nixlore.dev>
-References: <74270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: make symlinks that refer to the same output relative
+Date: Tue, 26 Nov 2019 16:39:08 +0000
+Message-ID: <74253.c558714306@nixpkgs.nixlore.dev>
+In-Reply-To: <74253@nixpkgs.nixlore.dev>
+References: <74253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74270#issuecomment-558714100
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74253#issuecomment-558714306
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test matrix-synapse
+>If we are going to find all symlinks and resolve them, it would be nice to fail the build with a meaningful error message if the target (file or dir at the location a symlink points to) does not exist.
+
+… and also to provide and ways way to opt out of this behaviour. I do have some uses for symlinking to nonexistent files; for example when something wants to write to some path that is in store (but can be redirected to a proper location via a symlink)
