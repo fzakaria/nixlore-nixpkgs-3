@@ -1,100 +1,80 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/21] hamster-time-tracker: remove
-Date: Tue, 26 Nov 2019 21:27:48 +0000
-Message-ID: <74295.patch.517872a22792@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/21] keymon: remove
+Date: Tue, 26 Nov 2019 21:27:49 +0000
+Message-ID: <74295.patch.d7159adcbaba@nixpkgs.nixlore.dev>
 In-Reply-To: <74295@nixpkgs.nixlore.dev>
 References: <74295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74295/commits/517872a227923cacb25b11f1a1c9fc8238c430ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74295/commits/d7159adcbabaf4769dfd1661a82d185a6c65579c
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package actually uses the old abandoned code base.
-However the code base has been revieved by new maintainers
-* https://github.com/projecthamster/
-if there is a request for it could be re-added to nixpkgs.
 ---
- .../misc/hamster-time-tracker/default.nix     | 42 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  4 --
- 3 files changed, 1 insertion(+), 46 deletions(-)
- delete mode 100644 pkgs/applications/misc/hamster-time-tracker/default.nix
+ pkgs/applications/video/key-mon/default.nix | 28 ---------------------
+ pkgs/top-level/aliases.nix                  |  1 +
+ pkgs/top-level/all-packages.nix             |  2 --
+ 3 files changed, 1 insertion(+), 30 deletions(-)
+ delete mode 100644 pkgs/applications/video/key-mon/default.nix
 
-diff --git a/pkgs/applications/misc/hamster-time-tracker/default.nix b/pkgs/applications/misc/hamster-time-tracker/default.nix
+diff --git a/pkgs/applications/video/key-mon/default.nix b/pkgs/applications/video/key-mon/default.nix
 deleted file mode 100644
-index 9360e220ab6a..000000000000
---- a/pkgs/applications/misc/hamster-time-tracker/default.nix
+index 7dc350da6475..000000000000
+--- a/pkgs/applications/video/key-mon/default.nix
 +++ /dev/null
-@@ -1,42 +0,0 @@
--{ stdenv, fetchzip, pythonPackages, docbook2x, libxslt, gnome-doc-utils
--, intltool, dbus-glib, gnome_python
--, hicolor-icon-theme
--, wafHook
--}:
--
--# TODO: Add optional dependency 'wnck', for "workspace tracking" support. Fixes
--# this message:
--#
--#   WARNING:root:Could not import wnck - workspace tracking will be disabled
+@@ -1,28 +0,0 @@
+-{ stdenv, fetchurl, gnome2, librsvg, pythonPackages }:
 -
 -pythonPackages.buildPythonApplication rec {
--  name = "hamster-time-tracker-1.04";
+-  pname = "key-mon";
+-  version = "1.17";
+-  namePrefix = "";
 -
--  src = fetchzip {
--    name = "${name}-src";
--    url = "https://github.com/projecthamster/hamster/archive/${name}.tar.gz";
--    sha256 = "1a85rcg561792kdyv744cgzw7mmpmgv6d6li1sijfdpqa1ninf8g";
+-  src = fetchurl {
+-    url = "https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/key-mon/${pname}-${version}.tar.gz";
+-    sha256 = "1liz0dxcqmchbnl1xhlxkqm3gh76wz9jxdxn9pa7dy77fnrjkl5q";
 -  };
 -
--  nativeBuildInputs = [ wafHook intltool ];
--  buildInputs = [
--    docbook2x libxslt gnome-doc-utils dbus-glib hicolor-icon-theme
--  ];
+-  propagatedBuildInputs =
+-    [ gnome2.python_rsvg librsvg pythonPackages.pygtk pythonPackages.xlib ];
 -
--  propagatedBuildInputs = with pythonPackages; [ pygobject2 pygtk pyxdg gnome_python dbus-python ];
--
--  postFixup = ''
--    wrapPythonProgramsIn $out/lib/hamster-time-tracker "$out $pythonPath"
--  '';
--
--  # error: invalid command 'test'
 -  doCheck = false;
 -
+-  preFixup = ''
+-      export makeWrapperArgs="--set GDK_PIXBUF_MODULE_FILE $GDK_PIXBUF_MODULE_FILE"
+-  '';
+-
 -  meta = with stdenv.lib; {
--    description = "Time tracking application";
--    homepage = https://projecthamster.wordpress.com/;
--    license = licenses.gpl3;
--    platforms = platforms.all;
--    maintainers = [ maintainers.bjornfor ];
+-    homepage = https://code.google.com/archive/p/key-mon;
+-    description = "Utility to show live keyboard and mouse status for teaching and screencasts";
+-    license = licenses.asl20;
+-    maintainers = [ maintainers.goibhniu ];
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 68730943dff1..2019ebead3a8 100644
+index 2019ebead3a8..528d6e1430e2 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -166,6 +166,7 @@ mapAliases ({
-   gupnp_igd = gupnp-igd; # added 2018-02-25
-   gupnptools = gupnp-tools;  # added 2015-12-19
-   gutenberg = zola;  # added 2018-11-17
-+  hamster-time-traker = throw "hamster-time-tracker has been removed from nixpkgs, as it was unmaintained."; # added 2019-12-10
-   heimdalFull = heimdal; # added 2018-05-01
-   hepmc = hepmc2; # added 2019-08-05
-   hicolor_icon_theme = hicolor-icon-theme; # added 2018-02-25
+@@ -188,6 +188,7 @@ mapAliases ({
+   keepassx2-http = keepassx-reboot; # added 2016-10-17
+   keybase-go = keybase;  # added 2016-08-24
+   krename-qt5 = krename; # added 2017-02-18
++  keymon = throw "keymon has been removed from nixpkgs, as it's abandoned and archived."; # 2019-12-10
+   kvm = qemu_kvm; # added 2018-04-25
+   letsencrypt = certbot; # added 2016-05-16
+   libaudit = audit; # added 2018-04-25
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 819a81a7370a..3d32867da768 100644
+index 3d32867da768..1f824cf8b998 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -19237,10 +19237,6 @@ in
+@@ -19637,8 +19637,6 @@ in
  
-   hakuneko = callPackage ../tools/misc/hakuneko { };
+   keyfinder-cli = libsForQt5.callPackage ../applications/audio/keyfinder-cli { };
  
--  hamster-time-tracker = callPackage ../applications/misc/hamster-time-tracker {
--    inherit (gnome2) gnome_python;
--  };
+-  keymon = callPackage ../applications/video/key-mon { };
 -
-   hashit = callPackage ../tools/misc/hashit { };
+   kgraphviewer = libsForQt5.callPackage ../applications/graphics/kgraphviewer { };
  
-   hello = callPackage ../applications/misc/hello { };
+   khal = callPackage ../applications/misc/khal { };
