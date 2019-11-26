@@ -1,35 +1,37 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: "seqizz" <seqizz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: make symlinks that refer to the same output relative
-Date: Tue, 26 Nov 2019 13:05:14 +0000
-Message-ID: <74253.rc350728458@nixpkgs.nixlore.dev>
-In-Reply-To: <74253.patch.437b024bc1a1@nixpkgs.nixlore.dev>
-References: <74253@nixpkgs.nixlore.dev> <74253.patch.437b024bc1a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] krohnkite: init at 0.5
+Date: Tue, 26 Nov 2019 13:07:01 +0000
+Message-ID: <74262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74253#discussion_r350728458
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74262
+X-GitHub-Login: seqizz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/make-symlinks-relative.sh b/pkgs/build-support/setup-hooks/make-symlinks-relative.sh
-> @@ -0,0 +1,23 @@
-> [...]
-> +            continue
-> +        fi
-> +
-> +        relativeTarget="${symlinkTarget:${#prefix}}"
-> +        echo "rewriting symlink $f to be relative to $prefix"
-> +
-> +        rm "$f"
-> +        ln -rs "$prefix/$relativeTarget" "$f"
+###### Motivation for this change
 
-~~The `ln` destination should be `"$prefix/$f"`.~~
-Never mind, `f` is already absolute. Updated code block below.
+krohnkite is a kwin script which supplies dwm-style tiling
 
-To simplify the process this block can be replaced with these `ln` flags:
-```bash
-        echo "rewriting symlink $f to be relative to $prefix"
-        ln -snrf "$symlinkTarget" "$f"
-```
-as `ln -r` produces the minimal possible relative link.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74262
+base-commit: fb00dacecc1549eaabc707e44d6979567859de2a
