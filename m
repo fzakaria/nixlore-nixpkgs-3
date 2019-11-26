@@ -1,47 +1,43 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/73] fix: finally fix cinnamon control center
-Date: Tue, 26 Nov 2019 03:10:40 +0000
-Message-ID: <74242.patch.3847c08baede@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/73] fix: cinnamon build
+Date: Tue, 26 Nov 2019 03:10:41 +0000
+Message-ID: <74242.patch.c267e768e8b6@nixpkgs.nixlore.dev>
 In-Reply-To: <74242@nixpkgs.nixlore.dev>
 References: <74242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74242/commits/3847c08baede1a32c6099907bac7f244fa9cabf9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74242/commits/c267e768e8b6155138b34c17082982d0771e9a8c
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../cinnamon/cinnamon-control-center/default.nix | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+ pkgs/desktops/cinnamon/cinnamon/default.nix | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/cinnamon/cinnamon-control-center/default.nix b/pkgs/desktops/cinnamon/cinnamon-control-center/default.nix
-index 38665efb13d7..0dc6e46a4dd1 100644
---- a/pkgs/desktops/cinnamon/cinnamon-control-center/default.nix
-+++ b/pkgs/desktops/cinnamon/cinnamon-control-center/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchFromGitHub, pkgconfig, autoreconfHook, glib, gettext, cinnamon-desktop, intltool, libxslt, gtk3, libnotify,
- gnome-menus, libxml2, systemd, upower, cinnamon-settings-daemon, colord, polkit, ibus, libcanberra_gtk3, libpulseaudio, isocodes, kerberos,
--libxkbfile, cinnamon-menus, dbus-glib, libgnomekbd, libxklavier, networkmanager, libwacom, gnome3 }:
-+libxkbfile, cinnamon-menus, dbus-glib, libgnomekbd, libxklavier, networkmanager, libwacom, gnome3, libtool, wrapGAppsHook }:
+diff --git a/pkgs/desktops/cinnamon/cinnamon/default.nix b/pkgs/desktops/cinnamon/cinnamon/default.nix
+index c520278b6e34..0436b7097505 100644
+--- a/pkgs/desktops/cinnamon/cinnamon/default.nix
++++ b/pkgs/desktops/cinnamon/cinnamon/default.nix
+@@ -1,4 +1,4 @@
+-{ atk, autoreconfHook, cacert, cinnamon-desktop, cinnamon-menus, cjs, dbus_glib, fetchFromGitHub, gdk_pixbuf, glib, gobjectIntrospection, gtk3, intltool, json-glib, libcroco, libsoup, libstartup_notification, libXtst, muffin, networkmanager, pkgconfig, polkit, stdenv, wrapGAppsHook, libxml2 }:
++{ atk, autoreconfHook, cacert, cinnamon-desktop, cinnamon-menus, cjs, dbus_glib, fetchFromGitHub, gdk_pixbuf, glib, gobjectIntrospection, gtk3, intltool, json-glib, libcroco, libsoup, libstartup_notification, libXtst, muffin, networkmanager, pkgconfig, polkit, stdenv, wrapGAppsHook, libxml2, gnome2 }:
  
  stdenv.mkDerivation rec {
-   pname = "cinnamon-control-center";
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+   pname = "cinnamon";
+@@ -11,12 +11,22 @@ stdenv.mkDerivation rec {
+     sha256 = "0sv7nqd1l6c727qj30dcgdkvfh1wxpszpgmbdyh58ilmc8xklnqd";
    };
  
-   # TODO: fix network manager integration
-- configureFlags = [ "--enable-systemd" "--disable-update-mimedb" "--disable-networkmanager" "--disable-modemmanager" ];
-+ configureFlags = [ "--enable-systemd" "--disable-networkmanager" "--disable-modemmanager" ];
+-  patches = [ ./disable-docs.patch ];
++  # patches = [ ./disable-docs.patch ];
  
-  # patches = [ ./region.patch ];
+   buildInputs = [ atk cacert cinnamon-desktop cinnamon-menus cjs dbus_glib gdk_pixbuf glib gobjectIntrospection gtk3 json-glib libcroco libsoup libstartup_notification libXtst muffin networkmanager pkgconfig polkit libxml2 ];
+-  nativeBuildInputs = [ autoreconfHook wrapGAppsHook intltool ];
++  nativeBuildInputs = [ autoreconfHook wrapGAppsHook intltool gnome2.gtkdoc ];
  
-@@ -27,7 +27,17 @@ stdenv.mkDerivation rec {
-   #  polkit ibus libcanberra_gtk3 libpulseaudio
-   #  isocodes kerberos libxkbfile ];
- 
--  nativeBuildInputs = [ pkgconfig autoreconfHook gettext /*gnome_common*/ intltool libxslt ];
+-  configureFlags = [ "--disable-static" "--with-ca-certificates=${cacert}/etc/ssl/certs/ca-bundle.crt" "--with-libxml=${libxml2.dev}/include/libxml2" ];
 +  preConfigurePhases = "confFixPhase";
 +
 +  confFixPhase = ''
@@ -49,10 +45,10 @@ index 38665efb13d7..0dc6e46a4dd1 100644
 +    '';
 +
 +  autoreconfPhase = ''
-+    NOCONFIGURE=1 bash ./autogen.sh
++    GTK_DOC_CHECK=false NOCONFIGURE=1 bash ./autogen.sh
 +    '';
 +
-+  nativeBuildInputs = [ pkgconfig autoreconfHook wrapGAppsHook gettext /*gnome_common*/ intltool libxslt libtool ];
++  configureFlags = [ "--disable-static" "--with-ca-certificates=${cacert}/etc/ssl/certs/ca-bundle.crt" "--with-libxml=${libxml2.dev}/include/libxml2" "--enable-gtk-doc=no" ];
  
-   meta = {
-     homepage = "http://cinnamon.linuxmint.com";
+   # Run intltoolize to create po/Makefile.in.in
+   preConfigure = ''
