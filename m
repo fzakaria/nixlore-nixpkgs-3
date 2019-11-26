@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/lxd: add package options for LXC, LXD and ZFS
-Date: Tue, 26 Nov 2019 01:16:34 +0000
-Message-ID: <73902.c558414256@nixpkgs.nixlore.dev>
-In-Reply-To: <73902@nixpkgs.nixlore.dev>
-References: <73902@nixpkgs.nixlore.dev>
+Subject: Re: vim 7.4.23 crashes, runs fine in pure shell
+Date: Tue, 26 Nov 2019 01:20:37 +0000
+Message-ID: <73969.c558415222@nixpkgs.nixlore.dev>
+In-Reply-To: <73969@nixpkgs.nixlore.dev>
+References: <73969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73902#issuecomment-558414256
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73969#issuecomment-558415222
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/85
+this looks to me like it's faililng to load dutch locales, I'm assuming that a --pure nix-shell probably has default locales, so it works.
