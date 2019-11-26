@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.m2crypto: conditional `typing` dep
-Date: Tue, 26 Nov 2019 00:11:45 +0000
-Message-ID: <74190.c558399314@nixpkgs.nixlore.dev>
-In-Reply-To: <74190@nixpkgs.nixlore.dev>
-References: <74190@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_ofono:_1.30_=E2=86=92_1.31?=
+Date: Tue, 26 Nov 2019 00:21:28 +0000
+Message-ID: <74217.merged.1574727688@nixpkgs.nixlore.dev>
+In-Reply-To: <74217@nixpkgs.nixlore.dev>
+References: <74217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74190#issuecomment-558399314
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74217
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-actually, you can have clashes with having typing installed >=3.6, so it's good to remove this, ty
+Merged into master as 8cf56826e38778502f88af47cad00de1cb81a3da.
