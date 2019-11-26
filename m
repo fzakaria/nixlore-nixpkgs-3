@@ -1,97 +1,130 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/73] feat: add cinnamon-screensaver
-Date: Tue, 26 Nov 2019 03:10:51 +0000
-Message-ID: <74242.patch.366a8b4abbe4@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/73] feat: add nemo
+Date: Tue, 26 Nov 2019 03:10:52 +0000
+Message-ID: <74242.patch.44b34cd3d558@nixpkgs.nixlore.dev>
 In-Reply-To: <74242@nixpkgs.nixlore.dev>
 References: <74242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74242/commits/366a8b4abbe4d4c4f9c14acc2e5817116f3128d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74242/commits/44b34cd3d55849d72c54c4e67bf017183971b294
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../x11/desktop-managers/cinnamon.nix         |  6 ++-
- .../cinnamon/cinnamon-screensaver/default.nix | 39 +++++++++++++++++++
+ .../x11/desktop-managers/cinnamon.nix         |  6 ++++
  pkgs/desktops/cinnamon/default.nix            |  1 +
- 3 files changed, 45 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix
+ .../cinnamon/nemo/0001-patch-datadir.patch    | 34 +++++++++++++++++++
+ pkgs/desktops/cinnamon/nemo/default.nix       | 32 +++++++++++++++++
+ 4 files changed, 73 insertions(+)
+ create mode 100644 pkgs/desktops/cinnamon/nemo/0001-patch-datadir.patch
+ create mode 100644 pkgs/desktops/cinnamon/nemo/default.nix
 
 diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-index c314030c32a4..4d5d8c13ace9 100644
+index 4d5d8c13ace9..f17c29ef3240 100644
 --- a/nixos/modules/services/x11/desktop-managers/cinnamon.nix
 +++ b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-@@ -20,9 +20,13 @@ in
+@@ -27,6 +27,12 @@ in
  
-   config = mkIf cfg.enable {
-     environment.systemPackages = with pkgs.cinnamon // pkgs; [
--      cinnamon-common # common-files
-+      # common-files
-+      cinnamon-common
-       cinnamon-session
-       cinnamon-desktop
+       # session requirements
+       cinnamon-screensaver
++      # nemo-autostart: provided by nemo
++      # nm-applet: TODO
++      # cinnamon-killer-daemon: provided by cinnamon-common
 +
-+      # session requirements
-+      cinnamon-screensaver
++      # packages
++      nemo
      ];
  
      environment.pathsToLink = [
-diff --git a/pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix b/pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix
+diff --git a/pkgs/desktops/cinnamon/default.nix b/pkgs/desktops/cinnamon/default.nix
+index 1406ad166f55..ad5297ff0463 100644
+--- a/pkgs/desktops/cinnamon/default.nix
++++ b/pkgs/desktops/cinnamon/default.nix
+@@ -15,6 +15,7 @@ let
+     cinnamon-screensaver = callPackage ./cinnamon-screensaver { };
+     cjs = callPackage ./cjs { };
+     muffin = callPackage ./muffin { };
++    nemo = callPackage ./nemo { };
+     xapps = callPackage ./xapps { };
+ 
+     # basePackages = [
+diff --git a/pkgs/desktops/cinnamon/nemo/0001-patch-datadir.patch b/pkgs/desktops/cinnamon/nemo/0001-patch-datadir.patch
 new file mode 100644
-index 000000000000..077c719f11c1
+index 000000000000..1ff313c9993a
 --- /dev/null
-+++ b/pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix
-@@ -0,0 +1,39 @@
-+{ stdenv, fetchFromGitHub, pkgconfig, autoreconfHook, glib, gettext, cinnamon-desktop, intltool, libxslt, gtk3, libnotify,
-+gnome-menus, libxml2, systemd, upower, cinnamon-settings-daemon, colord, polkit, ibus, libcanberra_gtk3, libpulseaudio, isocodes, kerberos,
-+libxkbfile, cinnamon-menus, dbus-glib, libgnomekbd, libxklavier, networkmanager, libwacom, gnome3, libtool, wrapGAppsHook, tzdata, glibc, gobject-introspection, python3, pam }:
++++ b/pkgs/desktops/cinnamon/nemo/0001-patch-datadir.patch
+@@ -0,0 +1,34 @@
++From f0fe6625fb607f9ecaa86cb2c6ba233b13bb2f25 Mon Sep 17 00:00:00 2001
++From: =?UTF-8?q?Maciej=20Kr=C3=BCger?= <mkg20001@gmail.com>
++Date: Thu, 28 Nov 2019 22:02:09 +0100
++Subject: [PATCH] patch: datadir
++
++---
++ libnemo-extension/meson.build | 4 ++--
++ 1 file changed, 2 insertions(+), 2 deletions(-)
++
++diff --git a/libnemo-extension/meson.build b/libnemo-extension/meson.build
++index a177ed6..a3708c9 100644
++--- a/libnemo-extension/meson.build
+++++ b/libnemo-extension/meson.build
++@@ -64,7 +64,7 @@ gnome.generate_gir(nemo_extension_lib,
++   namespace: 'Nemo',
++   includes: [ 'Gtk-3.0', 'Gio-2.0', 'GLib-2.0', ],
++   include_directories: [ rootInclude, ],
++-  install_dir_typelib: join_paths(go_intr.get_pkgconfig_variable('libdir'), 'girepository-1.0'),
+++  install_dir_typelib: join_paths(get_option('libdir'), 'girepository-1.0'),
++   install: true,
++ )
++ 
++@@ -76,7 +76,7 @@ if meson.version().version_compare('>=0.41.0')
++     requires: [ 'gio-2.0', 'glib-2.0', 'gtk+-3.0' ],
++     libraries: nemo_extension_lib,
++     subdirs: 'nemo',
++-    variables: 'extensiondir=${libdir}/@0@/@1@'.format('nemo', 'extensions-3.0'),
+++    variables: 'extensiondir=/run/current-system/sw/lib/@0@/@1@'.format('nemo', 'extensions-3.0'),
++   )
++ else
++   pc_conf = configuration_data()
++-- 
++2.20.1
++
+diff --git a/pkgs/desktops/cinnamon/nemo/default.nix b/pkgs/desktops/cinnamon/nemo/default.nix
+new file mode 100644
+index 000000000000..a0abccaa72ee
+--- /dev/null
++++ b/pkgs/desktops/cinnamon/nemo/default.nix
+@@ -0,0 +1,32 @@
++{ fetchFromGitHub, glib, gobject-introspection, meson, ninja, pkgconfig, stdenv, wrapGAppsHook, libxml2, cmake, gtk3, libnotify, cinnamon-desktop, xapps, libexif, exempi, intltool }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "cinnamon-screensaver";
-+  version = "4.4.0";
++  pname = "nemo";
++  version = "4.4.1";
 +
 +  src = fetchFromGitHub {
 +    owner = "linuxmint";
 +    repo = pname;
 +    rev = version;
-+    sha256 = "03v41wk1gmgmyl31j7a3pav52gfv2faibj1jnpj3ycwcv4cch5w5";
++    sha256 = "0sskq0rssxvna937md446x1489hkhxys1zq03hvl8asjqa259w2q";
 +  };
 +
-+ buildInputs = [ glib python3 gtk3 pam ];
++  patches = [ ./0001-patch-datadir.patch ];
 +
-+ NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0";
++  preInstallPhases = "exportDestdir";
 +
-+  preConfigurePhases = "confFixPhase";
++  exportDestdir = "export DESTDIR=$out";
 +
-+  confFixPhase = ''
-+    patchShebangs ./autogen.sh
-+    '';
++  NIX_CFLAGS_COMPILE = [ "-I${glib.dev}/include/gio-unix-2.0" ];
 +
-+  autoreconfPhase = ''
-+    NOCONFIGURE=1 bash ./autogen.sh
-+    '';
-+
-+  nativeBuildInputs = [ pkgconfig autoreconfHook wrapGAppsHook gettext intltool libxslt libtool gobject-introspection ];
++  buildInputs = [ glib pkgconfig gtk3 libnotify cinnamon-desktop libxml2 xapps libexif exempi ];
++  nativeBuildInputs = [ meson gobject-introspection ninja wrapGAppsHook cmake intltool ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = "https://github.com/linuxmint/cinnamon-screensaver";
-+    description = "The Cinnamon screen locker and screensaver program ";
++    homepage = "https://github.com/linuxmint/nemo";
++    description = "File browser for Cinnamon";
 +
 +    platforms = platforms.linux;
 +    maintainers = [ maintainers.mkg20001 ];
 +  };
 +}
-diff --git a/pkgs/desktops/cinnamon/default.nix b/pkgs/desktops/cinnamon/default.nix
-index 49f15f65a26f..1406ad166f55 100644
---- a/pkgs/desktops/cinnamon/default.nix
-+++ b/pkgs/desktops/cinnamon/default.nix
-@@ -12,6 +12,7 @@ let
-     cinnamon-menus = callPackage ./cinnamon-menus { };
-     cinnamon-session = callPackage ./cinnamon-session { };
-     cinnamon-settings-daemon = callPackage ./cinnamon-settings-daemon { };
-+    cinnamon-screensaver = callPackage ./cinnamon-screensaver { };
-     cjs = callPackage ./cjs { };
-     muffin = callPackage ./muffin { };
-     xapps = callPackage ./xapps { };
