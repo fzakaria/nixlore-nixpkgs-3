@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnupg: 2.2.17 -> 2.2.18
-Date: Tue, 26 Nov 2019 11:58:18 +0000
-Message-ID: <74215.merged.1574769498@nixpkgs.nixlore.dev>
-In-Reply-To: <74215@nixpkgs.nixlore.dev>
-References: <74215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.papermill: init at 1.2.1
+Date: Tue, 26 Nov 2019 12:13:22 +0000
+Message-ID: <74208.c558602053@nixpkgs.nixlore.dev>
+In-Reply-To: <74208@nixpkgs.nixlore.dev>
+References: <74208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74215
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74208#issuecomment-558602053
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 925d94e09ecbf818c50493df9cbd6b97ec3e3d5c.
+@jonringer while it is true that both have not been updated since January they both have their test suites fully enabled and have no external dependencies (ansiwrap depends on textwrap3, textwrap3 has no dependencies). I think these packages should be easy to maintain for this reason.
