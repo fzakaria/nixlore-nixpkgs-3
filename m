@@ -1,37 +1,57 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] Update iOS for XCode 11
-Date: Tue, 26 Nov 2019 18:22:01 +0000
-Message-ID: <74284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] xcode: Add more hashes, and fix some old ones
+Date: Tue, 26 Nov 2019 18:22:02 +0000
+Message-ID: <74284.patch.28c37155d760@nixpkgs.nixlore.dev>
+In-Reply-To: <74284@nixpkgs.nixlore.dev>
+References: <74284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74284/commits/28c37155d7606db382afb2210b611525a3dca5d5
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add iOS systems for XCode 11. Updates libtapi + cctools as well.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74284
-base-commit: 9e0847e566b2153299c0a40201cbe5589a7d43b1
+ pkgs/os-specific/darwin/xcode/default.nix | 8 +++++++-
+ pkgs/top-level/darwin-packages.nix        | 8 ++++++--
+ 2 files changed, 13 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/darwin/xcode/default.nix b/pkgs/os-specific/darwin/xcode/default.nix
+index 62785f34fe84..3b60ccb64fd1 100644
+--- a/pkgs/os-specific/darwin/xcode/default.nix
++++ b/pkgs/os-specific/darwin/xcode/default.nix
+@@ -45,7 +45,13 @@ in lib.makeExtensible (self: {
+   xcode_8_2 = requireXcode "8.2" "13nd1zsfqcp9hwp15hndr0rsbb8rgprrz7zr2ablj4697qca06m2";
+   xcode_9_1 = requireXcode "9.1" "0ab1403wy84ys3yn26fj78cazhpnslmh3nzzp1wxib3mr1afjvic";
+   xcode_9_2 = requireXcode "9.2" "1bgfgdp266cbbqf2axcflz92frzvhi0qw0jdkcw6r85kdpc8dj4c";
+-  xcode_9_4 = requireXcode "9.4" "132l92c702lm8yrc62w4b8n2iap1qzqvklqzi39x9832ajysn6vw";
++  xcode_9_3 = requireXcode "9.3" "12m9kb4759s2ky42b1vf7y38qqxn2j99s99adzc6ljnmy26ii12w";
++  xcode_9_4 = requireXcode "9.4" "00az1cf9pm8zmvzs6yq04prdmxp8xi3ymxw94jjh4mh7hlbkhcb7";
++  xcode_9_4_1 = requireXcode "9.4.1" "0y9kphj86c14jl6aibv57sd7ln0w06vdhzm8ysp0s98rfgyq2lbw";
+   xcode_10_1 = requireXcode "10.1" "1ssdbg4v8r11fjf4jl38pwyry2aia1qihbxyxapz0v0n5gfnp05v";
++  xcode_10_2 = requireXcode "10.2" "1xzybl1gvb3q5qwlwchanzpws4sb70i3plf0vrzvlfdp2hsb3pg7";
++  xcode_10_2_1 = requireXcode "10.2.1" "11sdb54nr0x7kp987qq839x6k5gdx7vqdxjiy5xm5279n1n47bmg";
++  xcode_10_3 = requireXcode "10.3" "1i628vfn6zad81fsz3zpc6z15chhskvyp8qnajp2wnpzvrwl6ngb";
++  xcode_11 = requireXcode "11" "1r03j3kkp4blfp2kqpn538w3dx57ms930fj8apjkq6dk7fv3jcqh";
+   xcode = self."xcode_${lib.replaceStrings ["."] ["_"] (if stdenv.targetPlatform.useiOSPrebuilt then stdenv.targetPlatform.xcodeVer else "8.2")}";
+ })
+diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
+index 5ef05061e8d5..9423aa307253 100644
+--- a/pkgs/top-level/darwin-packages.nix
++++ b/pkgs/top-level/darwin-packages.nix
+@@ -68,8 +68,12 @@ in
+ 
+   usr-include = callPackage ../os-specific/darwin/usr-include { };
+ 
+-  inherit (callPackages ../os-specific/darwin/xcode { } )
+-          xcode_8_1 xcode_8_2 xcode_9_1 xcode_9_2 xcode_9_4 xcode;
++  inherit (callPackages ../os-specific/darwin/xcode { })
++    xcode_8_1 xcode_8_2
++    xcode_9_1 xcode_9_2 xcode_9_4 xcode_9_4_1
++    xcode_10_2 xcode_10_2_1 xcode_10_3
++    xcode_11
++    xcode;
+ 
+   CoreSymbolication = callPackage ../os-specific/darwin/CoreSymbolication { };
+ 
