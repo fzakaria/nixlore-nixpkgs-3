@@ -1,27 +1,40 @@
-From: "roconnor-blockstream" <roconnor-blockstream@users.noreply.github.com>
+From: "bhpdt" <bhpdt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoind: 0.18.1 -> 0.19.0.1
-Date: Tue, 26 Nov 2019 00:39:59 +0000
-Message-ID: <74128.rc350493475@nixpkgs.nixlore.dev>
-In-Reply-To: <74128.patch.35e70e8a09ac@nixpkgs.nixlore.dev>
-References: <74128@nixpkgs.nixlore.dev> <74128.patch.35e70e8a09ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] irony-server: Fix failing build with 1.4.0 cmake files
+Date: Tue, 26 Nov 2019 00:44:17 +0000
+Message-ID: <74223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74128#discussion_r350493475
-X-GitHub-Login: roconnor-blockstream
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74223
+X-GitHub-Login: bhpdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/bitcoin.nix b/pkgs/applications/blockchains/bitcoin.nix
-> @@ -5,13 +5,13 @@
-> [...]
-> +  version = "0.19.0.1";
->  
->    src = fetchurl {
->      urls = [ "https://bitcoincore.org/bin/bitcoin-core-${version}/bitcoin-${version}.tar.gz"
->               "https://bitcoin.org/bin/bitcoin-core-${version}/bitcoin-${version}.tar.gz"
->             ];
-> -    sha256 = "5c7d93f15579e37aa2d1dc79e8f5ac675f59045fceddf604ae0f1550eb03bf96";
-> +    sha256 = "1172dl4b8h2a80ilk9sfgbl8yi55k6hs4b1m07nic2ls4irgkjbs";
+The irony-server binary package tracks the irony-server elisp package, which was
+upgraded to 1.4.0. This is now failing on Hydra because upstream has refactored
+the CMake build, and now require CMake files from LLVM.
 
-We need to change this to use the hex form of the SHA256 values: `7ac9f972249a0a16ed01352ca2a199a5448fe87a4ea74923404a40b4086de284` which makes it easier to match against the `SHA256SUMS.asc` file.
+This should fix the failing build on Hydra:
+https://hydra.nixos.org/build/107005523
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @deepfire
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74223
+base-commit: 8cf56826e38778502f88af47cad00de1cb81a3da
