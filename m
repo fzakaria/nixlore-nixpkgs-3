@@ -1,40 +1,55 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/12] ocamlPackages.biniou: 1.2.0 -> 1.2.1
-Date: Tue, 26 Nov 2019 12:32:52 +0000
-Message-ID: <74261.patch.5458a38e6122@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] ocamlPackages.stdint: 0.5.1 -> 0.6.0
+Date: Tue, 26 Nov 2019 12:32:53 +0000
+Message-ID: <74261.patch.48d7d3afed16@nixpkgs.nixlore.dev>
 In-Reply-To: <74261@nixpkgs.nixlore.dev>
 References: <74261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74261/commits/5458a38e61228fe5f1aa12886ed67b467103e78b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74261/commits/48d7d3afed16e8fdccef88e7e255567f443131b1
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/biniou/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../ocaml-modules/stdint/default.nix           | 18 ++++++------------
+ 1 file changed, 6 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/biniou/default.nix b/pkgs/development/ocaml-modules/biniou/default.nix
-index 8f1917d68738..b97c78a399bf 100644
---- a/pkgs/development/ocaml-modules/biniou/default.nix
-+++ b/pkgs/development/ocaml-modules/biniou/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/ocaml-modules/stdint/default.nix b/pkgs/development/ocaml-modules/stdint/default.nix
+index 0b8f83a1ea3e..a36d84ffa3a7 100644
+--- a/pkgs/development/ocaml-modules/stdint/default.nix
++++ b/pkgs/development/ocaml-modules/stdint/default.nix
+@@ -1,26 +1,20 @@
+-{ stdenv, fetchFromGitHub, ocaml, findlib, dune }:
++{ stdenv, fetchFromGitHub, buildDunePackage }:
  
- buildDunePackage rec {
-   pname = "biniou";
--  version = "1.2.0";
-+  version = "1.2.1";
- 
+-stdenv.mkDerivation rec {
++buildDunePackage rec {
+   pname = "stdint";
+-  name = "ocaml${ocaml.version}-${pname}-${version}";
+-  version = "0.5.1";
++  version = "0.6.0";
++
    src = fetchFromGitHub {
--    owner = "mjambon";
-+    owner = "ocaml-community";
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "0mjpgwyfq2b2izjw0flmlpvdjgqpq8shs89hxj1np2r50csr8dcb";
-+    rev = version;
-+    sha256 = "0x2kiy809n1j0yf32l7hj102y628jp5jdrkbi3z7ld8jq04h1790";
+     owner = "andrenth";
+     repo = "ocaml-stdint";
+     rev = version;
+-    sha256 = "0z2z77m3clna9m9k0f8fd1400cdlglvy1kr893qs3907b3v0c057";
++    sha256 = "19ccxs0vij81vyc9nqc9kbr154ralb9dgc2y2nr71a5xkx6xfn0y";
    };
  
-   propagatedBuildInputs = [ easy-format ];
+-  buildInputs = [ ocaml findlib dune ];
+-
+-  buildPhase = "dune build -p ${pname}";
+-  inherit (dune) installPhase;
+-
+   meta = {
+     description = "Various signed and unsigned integers for OCaml";
++    homepage = "https://github.com/andrenth/ocaml-stdint";
+     license = stdenv.lib.licenses.mit;
+     maintainers = [ stdenv.lib.maintainers.gebner ];
+-    inherit (src.meta) homepage;
+-    inherit (ocaml.meta) platforms;
+   };
+ }
