@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keybase: add kbnm to subPackages
-Date: Mon, 25 Nov 2019 23:16:02 +0000
-Message-ID: <73865.merged.1574723762@nixpkgs.nixlore.dev>
-In-Reply-To: <73865@nixpkgs.nixlore.dev>
-References: <73865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apple_sdk: broken link update
+Date: Tue, 26 Nov 2019 00:22:33 +0000
+Message-ID: <73984.c558401913@nixpkgs.nixlore.dev>
+In-Reply-To: <73984@nixpkgs.nixlore.dev>
+References: <73984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73865
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73984#issuecomment-558401913
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e35cea0cfa0ccb053b6a03d6bd05aee0abd91fe.
+@dredozubov Could you please rebase to staging?
