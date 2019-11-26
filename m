@@ -1,15 +1,15 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "jasom" <jasom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [r19.09]: python27Packages.cherrypy: fix build
-Date: Tue, 26 Nov 2019 01:34:24 +0000
-Message-ID: <73920.c558418324@nixpkgs.nixlore.dev>
-In-Reply-To: <73920@nixpkgs.nixlore.dev>
-References: <73920@nixpkgs.nixlore.dev>
+Subject: Re: Unicode not displaying correctly in notmuch-bower-0.11
+Date: Tue, 26 Nov 2019 01:52:52 +0000
+Message-ID: <73896.c558422371@nixpkgs.nixlore.dev>
+In-Reply-To: <73896@nixpkgs.nixlore.dev>
+References: <73896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73920#issuecomment-558418324
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73896#issuecomment-558422371
+X-GitHub-Login: jasom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh: I think it would be nice to merge this one for 19.09 as work on deprecating the 2.7 version is going on (https://github.com/NixOS/nixpkgs/pull/73927) and this has a few downstream failures.
+This does not reproduce on NixOS Linux, but does on both Gentoo and Ubuntu 18 with nixpkgs.
