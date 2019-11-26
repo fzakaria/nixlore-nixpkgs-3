@@ -1,38 +1,35 @@
-From: "Matt Huszagh" <huszaghmatt@gmail.com>
+From: "Evils" <evils.devils@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] kicad: add python six package as dep
-Date: Tue, 26 Nov 2019 12:16:14 +0000
-Message-ID: <74259.patch.d40747ed2c70@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] maintainers: add evils
+Date: Tue, 26 Nov 2019 12:16:15 +0000
+Message-ID: <74259.patch.e5daa9501b2c@nixpkgs.nixlore.dev>
 In-Reply-To: <74259@nixpkgs.nixlore.dev>
 References: <74259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74259/commits/d40747ed2c70cb2087661fd03ee51b07735a5744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74259/commits/e5daa9501b2ce92868041c7278479fa6ff71e3bd
 X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is needed for python scripting support.
 ---
- pkgs/applications/science/electronics/kicad/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
-index 61fbfc7ce7ed..ca5d7da29e0f 100644
---- a/pkgs/applications/science/electronics/kicad/default.nix
-+++ b/pkgs/applications/science/electronics/kicad/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, cmake, libGLU, libGL, zlib, wxGTK
-+{ lib, stdenv, fetchFromGitHub, cmake, libGLU_combined, zlib, wxGTK
- , libX11, gettext, glew, glm, cairo, curl, openssl, boost, pkgconfig
- , doxygen, pcre, libpthreadstubs, libXdmcp, makeWrapper, gnome3
- , gsettings-desktop-schemas, librsvg, hicolor-icon-theme, lndir, cups
-@@ -95,7 +95,7 @@ stdenv.mkDerivation rec {
-   ;
- 
-   buildInputs = [
--    libGLU libGL zlib libX11 wxGTK pcre libXdmcp gettext
-+    libGLU_combined zlib libX11 wxGTK pcre libXdmcp gettext
-     glew glm libpthreadstubs cairo curl openssl boost
-   ]
-   ++ optionals (scriptingSupport) [ swig python wxPython ]
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e1395e1ce544..0584197068da 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2256,6 +2256,12 @@
+     githubId = 2512008;
+     name = "Even Brenden";
+   };
++  evils = {
++    email = "evils.devils@protonmail.com";
++    github = "evils-devils";
++    githubId = 30512529;
++    name = "Evils";
++  };
+   exfalso = {
+     email = "0slemi0@gmail.com";
+     github = "exfalso";
