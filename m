@@ -1,60 +1,67 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/73] fix: rename cinnamon to cinnamon-common
-Date: Tue, 26 Nov 2019 03:10:50 +0000
-Message-ID: <74242.patch.1ddc6da1d3ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/73] feat: add cinnamon-screensaver
+Date: Tue, 26 Nov 2019 03:10:51 +0000
+Message-ID: <74242.patch.366a8b4abbe4@nixpkgs.nixlore.dev>
 In-Reply-To: <74242@nixpkgs.nixlore.dev>
 References: <74242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74242/commits/1ddc6da1d3baad6865f93a286ab4504aa21a9a34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74242/commits/366a8b4abbe4d4c4f9c14acc2e5817116f3128d1
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../x11/desktop-managers/cinnamon.nix         |  2 +-
- .../cinnamon/cinnamon-common/default.nix      | 33 +++++++++++++++++++
- pkgs/desktops/cinnamon/cinnamon/default.nix   | 33 -------------------
- pkgs/desktops/cinnamon/default.nix            |  2 +-
- 4 files changed, 35 insertions(+), 35 deletions(-)
- create mode 100644 pkgs/desktops/cinnamon/cinnamon-common/default.nix
- delete mode 100644 pkgs/desktops/cinnamon/cinnamon/default.nix
+ .../x11/desktop-managers/cinnamon.nix         |  6 ++-
+ .../cinnamon/cinnamon-screensaver/default.nix | 39 +++++++++++++++++++
+ pkgs/desktops/cinnamon/default.nix            |  1 +
+ 3 files changed, 45 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix
 
 diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-index 219084418623..c314030c32a4 100644
+index c314030c32a4..4d5d8c13ace9 100644
 --- a/nixos/modules/services/x11/desktop-managers/cinnamon.nix
 +++ b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-@@ -20,7 +20,7 @@ in
+@@ -20,9 +20,13 @@ in
  
    config = mkIf cfg.enable {
      environment.systemPackages = with pkgs.cinnamon // pkgs; [
--      cinnamon # common-files
-+      cinnamon-common # common-files
+-      cinnamon-common # common-files
++      # common-files
++      cinnamon-common
        cinnamon-session
        cinnamon-desktop
++
++      # session requirements
++      cinnamon-screensaver
      ];
-diff --git a/pkgs/desktops/cinnamon/cinnamon-common/default.nix b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
+ 
+     environment.pathsToLink = [
+diff --git a/pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix b/pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix
 new file mode 100644
-index 000000000000..2bfb3897414d
+index 000000000000..077c719f11c1
 --- /dev/null
-+++ b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
-@@ -0,0 +1,33 @@
-+{ atk, autoreconfHook, cacert, cinnamon-desktop, cinnamon-menus, cjs, dbus_glib, fetchFromGitHub, gdk_pixbuf, glib, gobjectIntrospection, gtk3, intltool, json-glib, libcroco, libsoup, libstartup_notification, libXtst, muffin, networkmanager, pkgconfig, polkit, stdenv, wrapGAppsHook, libxml2, gnome2 }:
++++ b/pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix
+@@ -0,0 +1,39 @@
++{ stdenv, fetchFromGitHub, pkgconfig, autoreconfHook, glib, gettext, cinnamon-desktop, intltool, libxslt, gtk3, libnotify,
++gnome-menus, libxml2, systemd, upower, cinnamon-settings-daemon, colord, polkit, ibus, libcanberra_gtk3, libpulseaudio, isocodes, kerberos,
++libxkbfile, cinnamon-menus, dbus-glib, libgnomekbd, libxklavier, networkmanager, libwacom, gnome3, libtool, wrapGAppsHook, tzdata, glibc, gobject-introspection, python3, pam }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "cinnamon-common";
-+  version = "4.4.1";
++  pname = "cinnamon-screensaver";
++  version = "4.4.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "linuxmint";
-+    repo = "cinnamon";
++    repo = pname;
 +    rev = version;
-+    sha256 = "0sv7nqd1l6c727qj30dcgdkvfh1wxpszpgmbdyh58ilmc8xklnqd";
++    sha256 = "03v41wk1gmgmyl31j7a3pav52gfv2faibj1jnpj3ycwcv4cch5w5";
 +  };
 +
-+  buildInputs = [ atk cacert cinnamon-desktop cinnamon-menus cjs dbus_glib gdk_pixbuf glib gobjectIntrospection gtk3 json-glib libcroco libsoup libstartup_notification libXtst muffin networkmanager pkgconfig polkit libxml2 ];
-+  nativeBuildInputs = [ autoreconfHook wrapGAppsHook intltool gnome2.gtkdoc ];
++ buildInputs = [ glib python3 gtk3 pam ];
++
++ NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0";
 +
 +  preConfigurePhases = "confFixPhase";
 +
@@ -63,65 +70,28 @@ index 000000000000..2bfb3897414d
 +    '';
 +
 +  autoreconfPhase = ''
-+    GTK_DOC_CHECK=false NOCONFIGURE=1 bash ./autogen.sh
++    NOCONFIGURE=1 bash ./autogen.sh
 +    '';
 +
-+  configureFlags = [ "--disable-static" "--with-ca-certificates=${cacert}/etc/ssl/certs/ca-bundle.crt" "--with-libxml=${libxml2.dev}/include/libxml2" "--enable-gtk-doc=no" ];
++  nativeBuildInputs = [ pkgconfig autoreconfHook wrapGAppsHook gettext intltool libxslt libtool gobject-introspection ];
 +
-+  postPatch = ''
-+    substituteInPlace src/Makefile.am \
-+      --replace "\$(libdir)/muffin" "${muffin}/lib/muffin"
-+  '';
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/linuxmint/cinnamon-screensaver";
++    description = "The Cinnamon screen locker and screensaver program ";
++
++    platforms = platforms.linux;
++    maintainers = [ maintainers.mkg20001 ];
++  };
 +}
-diff --git a/pkgs/desktops/cinnamon/cinnamon/default.nix b/pkgs/desktops/cinnamon/cinnamon/default.nix
-deleted file mode 100644
-index 043b28760022..000000000000
---- a/pkgs/desktops/cinnamon/cinnamon/default.nix
-+++ /dev/null
-@@ -1,33 +0,0 @@
--{ atk, autoreconfHook, cacert, cinnamon-desktop, cinnamon-menus, cjs, dbus_glib, fetchFromGitHub, gdk_pixbuf, glib, gobjectIntrospection, gtk3, intltool, json-glib, libcroco, libsoup, libstartup_notification, libXtst, muffin, networkmanager, pkgconfig, polkit, stdenv, wrapGAppsHook, libxml2, gnome2 }:
--
--stdenv.mkDerivation rec {
--  pname = "cinnamon";
--  version = "4.4.1";
--
--  src = fetchFromGitHub {
--    owner = "linuxmint";
--    repo = pname;
--    rev = version;
--    sha256 = "0sv7nqd1l6c727qj30dcgdkvfh1wxpszpgmbdyh58ilmc8xklnqd";
--  };
--
--  buildInputs = [ atk cacert cinnamon-desktop cinnamon-menus cjs dbus_glib gdk_pixbuf glib gobjectIntrospection gtk3 json-glib libcroco libsoup libstartup_notification libXtst muffin networkmanager pkgconfig polkit libxml2 ];
--  nativeBuildInputs = [ autoreconfHook wrapGAppsHook intltool gnome2.gtkdoc ];
--
--  preConfigurePhases = "confFixPhase";
--
--  confFixPhase = ''
--    patchShebangs ./autogen.sh
--    '';
--
--  autoreconfPhase = ''
--    GTK_DOC_CHECK=false NOCONFIGURE=1 bash ./autogen.sh
--    '';
--
--  configureFlags = [ "--disable-static" "--with-ca-certificates=${cacert}/etc/ssl/certs/ca-bundle.crt" "--with-libxml=${libxml2.dev}/include/libxml2" "--enable-gtk-doc=no" ];
--
--  postPatch = ''
--    substituteInPlace src/Makefile.am \
--      --replace "\$(libdir)/muffin" "${muffin}/lib/muffin"
--  '';
--}
 diff --git a/pkgs/desktops/cinnamon/default.nix b/pkgs/desktops/cinnamon/default.nix
-index 51aefce88884..49f15f65a26f 100644
+index 49f15f65a26f..1406ad166f55 100644
 --- a/pkgs/desktops/cinnamon/default.nix
 +++ b/pkgs/desktops/cinnamon/default.nix
-@@ -5,7 +5,7 @@ let
- 
-   self = rec {
- 
--    cinnamon = callPackage ./cinnamon { };
-+    cinnamon-common = callPackage ./cinnamon-common { };
-     cinnamon-control-center = callPackage ./cinnamon-control-center { };
-     cinnamon-desktop = callPackage ./cinnamon-desktop { };
-     cinnamon-translations = callPackage ./cinnamon-translations { };
+@@ -12,6 +12,7 @@ let
+     cinnamon-menus = callPackage ./cinnamon-menus { };
+     cinnamon-session = callPackage ./cinnamon-session { };
+     cinnamon-settings-daemon = callPackage ./cinnamon-settings-daemon { };
++    cinnamon-screensaver = callPackage ./cinnamon-screensaver { };
+     cjs = callPackage ./cjs { };
+     muffin = callPackage ./muffin { };
+     xapps = callPackage ./xapps { };
