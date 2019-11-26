@@ -1,41 +1,51 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/16] pantheon.elementary-capnet-assist: 2.2.3 -> 2.2.4
-Date: Tue, 26 Nov 2019 03:44:52 +0000
-Message-ID: <74243.patch.e85797486770@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/16] pantheon.elementary-calendar: 2019-10-29 -> 5.0.3
+Date: Tue, 26 Nov 2019 03:44:53 +0000
+Message-ID: <74243.patch.23b11cc24c69@nixpkgs.nixlore.dev>
 In-Reply-To: <74243@nixpkgs.nixlore.dev>
 References: <74243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74243/commits/e85797486770ec5250d494636d4aa4e59b17d70c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74243/commits/23b11cc24c6912cee35d8d23c18cec283edac00c
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/capnet-assist/releases/tag/2.2.4
+https://github.com/elementary/calendar/releases/tag/5.0.1
+https://github.com/elementary/calendar/releases/tag/5.0.2
+https://github.com/elementary/calendar/releases/tag/5.0.3
 ---
- .../pantheon/services/elementary-capnet-assist/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../desktops/pantheon/apps/elementary-calendar/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/services/elementary-capnet-assist/default.nix b/pkgs/desktops/pantheon/services/elementary-capnet-assist/default.nix
-index 6305c872b2fa..b4982fcf6bee 100644
---- a/pkgs/desktops/pantheon/services/elementary-capnet-assist/default.nix
-+++ b/pkgs/desktops/pantheon/services/elementary-capnet-assist/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix b/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
+index 4e5f69fc9e6c..4f4244fa03e8 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
+@@ -25,22 +25,21 @@
  
  stdenv.mkDerivation rec {
-   pname = "elementary-capnet-assist";
--  version = "2.2.3";
-+  version = "2.2.4";
+   pname = "elementary-calendar";
+-  version = "unstable-2019-10-29";
++  version = "5.0.3";
  
-   repoName = "capnet-assist";
+   repoName = "calendar";
  
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
      owner = "elementary";
      repo = repoName;
-     rev = version;
--    sha256 = "15cnwimkmmsb4rwvgm8bizcsn1krsj6k3qc88izn79is75y6wwji";
-+    sha256 = "0yz827gs1qv6csgv4v993rjmqzc6dbymbvznsy45ghlh19l4l7j1";
+-    rev = "7d201fc5ea9e8dc25c46427397594fcab2016ed6"; # needed for libical 2.0 compat
+-    sha256 = "11bqf3nxrj1sfd0qq5h0jsmimc6mwkd2g7q9ycizn9x5ak2gb8xi";
++    rev = version;
++    sha256 = "1dqcmh585fjib4m8bs7qy23fv429s7q9nbcqnn0vvmy1n36fic4m";
    };
  
    passthru = {
+     updateScript = pantheon.updateScript {
+       inherit repoName;
+       attrPath = pname;
+-      versionPolicy = "master";
+     };
+   };
+ 
