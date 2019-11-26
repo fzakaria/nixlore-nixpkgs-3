@@ -1,134 +1,145 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/73] Revert "spidermonkey_52: drop, as is unused"
-Date: Tue, 26 Nov 2019 03:10:23 +0000
-Message-ID: <74242.patch.8dcc7911f1a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/73] feat: hooks and fixes
+Date: Tue, 26 Nov 2019 03:10:24 +0000
+Message-ID: <74242.patch.6c374ded33b2@nixpkgs.nixlore.dev>
 In-Reply-To: <74242@nixpkgs.nixlore.dev>
 References: <74242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74242/commits/8dcc7911f1a89a226ca710b6b6aa536fdba78b68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74242/commits/6c374ded33b2c2000996bf467606792b079c25aa
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 18d7929e95a76210d771c1648b97d90737756854.
 ---
- .../interpreters/spidermonkey/52.nix          | 82 +++++++++++++++++++
- pkgs/top-level/aliases.nix                    |  1 -
- pkgs/top-level/all-packages.nix               |  1 +
- 3 files changed, 83 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/interpreters/spidermonkey/52.nix
+ pkgs/desktops/cinnamon/cinnamon-desktop/default.nix | 4 ++--
+ pkgs/desktops/cinnamon/cinnamon-menus/default.nix   | 4 ++--
+ pkgs/desktops/cinnamon/cinnamon/default.nix         | 4 ++--
+ pkgs/desktops/cinnamon/cjs/default.nix              | 6 +++---
+ pkgs/desktops/cinnamon/muffin/default.nix           | 4 ++--
+ pkgs/desktops/cinnamon/xapps/default.nix            | 8 ++++----
+ 6 files changed, 15 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/interpreters/spidermonkey/52.nix b/pkgs/development/interpreters/spidermonkey/52.nix
-new file mode 100644
-index 000000000000..238afd4bd040
---- /dev/null
-+++ b/pkgs/development/interpreters/spidermonkey/52.nix
-@@ -0,0 +1,82 @@
-+{ stdenv, fetchurl, fetchpatch, autoconf213, pkgconfig, perl, zip, which, readline, icu, zlib, nspr, buildPackages }:
-+
-+let
-+  version = "52.9.0";
-+in stdenv.mkDerivation {
-+  pname = "spidermonkey";
-+  inherit version;
-+
-+  src = fetchurl {
-+    url = "mirror://mozilla/firefox/releases/${version}esr/source/firefox-${version}esr.source.tar.xz";
-+    sha256 = "1mlx34fgh1kaqamrkl5isf0npch3mm6s4lz3jsjb7hakiijhj7f0";
-+  };
-+
-+  outputs = [ "out" "dev" ];
-+  setOutputFlags = false; # Configure script only understands --includedir
-+
-+  buildInputs = [ readline icu zlib nspr ];
-+  nativeBuildInputs = [ autoconf213 pkgconfig perl which buildPackages.python2 zip ];
-+
-+  # Apparently this package fails to build correctly with modern compilers, which at least
-+  # on ARMv6 causes polkit testsuite to break with an assertion failure in spidermonkey.
-+  # These flags were stolen from:
-+  # https://git.archlinux.org/svntogit/packages.git/tree/trunk/PKGBUILD?h=packages/js52
-+  NIX_CFLAGS_COMPILE = "-fno-delete-null-pointer-checks -fno-strict-aliasing -fno-tree-vrp";
-+
-+  patches = [
-+    # needed to build gnome3.gjs
-+    (fetchpatch {
-+      name = "mozjs52-disable-mozglue.patch";
-+      url = https://git.archlinux.org/svntogit/packages.git/plain/trunk/mozjs52-disable-mozglue.patch?h=packages/js52&id=4279d2e18d9a44f6375f584911f63d13de7704be;
-+      sha256 = "18wkss0agdyff107p5lfflk72qiz350xqw2yqc353alkx4fsfpz0";
-+    })
-+  ];
-+
-+  configurePlatforms = [ ];
-+
-+  preConfigure = ''
-+    export CXXFLAGS="-fpermissive"
-+    export LIBXUL_DIST=$out
-+    export PYTHON="${buildPackages.python2.interpreter}"
-+    configureFlagsArray+=("--includedir=$dev/include")
-+
-+    cd js/src
-+
-+    autoconf
-+  '';
-+
-+  configureFlags = [
-+    "--with-nspr-prefix=${nspr}"
-+    "--with-system-zlib"
-+    "--with-system-icu"
-+    "--with-intl-api"
-+    "--enable-readline"
-+    "--enable-shared-js"
-+  ] ++ stdenv.lib.optional stdenv.hostPlatform.isMusl "--disable-jemalloc"
-+    ++ stdenv.lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-+    "--host=${stdenv.buildPlatform.config}"
-+    "--target=${stdenv.hostPlatform.config}"
-+  ];
-+
-+  makeFlags = [
-+    "HOST_CC=${buildPackages.stdenv.cc}/bin/cc"
-+  ];
-+
-+  depsBuildBuild = [ buildPackages.stdenv.cc ];
-+
-+  enableParallelBuilding = true;
-+
-+  postInstall = ''
-+    moveToOutput bin/js52-config "$dev"
-+    # Nuke a static lib.
-+    rm $out/lib/libjs_static.ajs
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Mozilla's JavaScript engine written in C/C++";
-+    homepage = https://developer.mozilla.org/en/SpiderMonkey;
-+    license = licenses.gpl2; # TODO: MPL/GPL/LGPL tri-license.
-+    maintainers = [ maintainers.abbradar ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 61645c419861..fc391a0ed9e0 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -368,7 +368,6 @@ mapAliases ({
-   speedtest_cli = speedtest-cli;  # added 2015-02-17
-   spice_gtk = spice-gtk; # added 2018-02-25
-   spice_protocol = spice-protocol; # added 2018-02-25
--  spidermonkey_52 = throw "spidermonkey_52 has been removed. Please use spidermonkey_60 instead."; # added 2019-10-16
-   sqlite3_analyzer = sqlite-analyzer; # added 2018-05-22
-   sqliteInteractive = sqlite-interactive;  # added 2014-12-06
-   squid4 = squid;  # added 2019-08-22
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0f0c49345f4a..014989633577 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9290,6 +9290,7 @@ in
-   } // (stdenv.lib.optionalAttrs (stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
-       stdenv = gcc6Stdenv; # with gcc-7: undefined reference to `__divmoddi4'
-   }));
-+  spidermonkey_52 = callPackage ../development/interpreters/spidermonkey/52.nix { };
-   spidermonkey_60 = callPackage ../development/interpreters/spidermonkey/60.nix { };
-   spidermonkey = spidermonkey_38;
+diff --git a/pkgs/desktops/cinnamon/cinnamon-desktop/default.nix b/pkgs/desktops/cinnamon/cinnamon-desktop/default.nix
+index c07714bcd171..7e18e4f92708 100644
+--- a/pkgs/desktops/cinnamon/cinnamon-desktop/default.nix
++++ b/pkgs/desktops/cinnamon/cinnamon-desktop/default.nix
+@@ -1,4 +1,4 @@
+-{ fetchFromGitHub, gdk_pixbuf, gobjectIntrospection, gtk3, intltool, meson, ninja, pkgconfig, pkgs, pulseaudio, python3, stdenv, xkeyboard_config, xorg }:
++{ fetchFromGitHub, gdk_pixbuf, gobjectIntrospection, gtk3, intltool, meson, ninja, pkgconfig, pkgs, pulseaudio, python3, stdenv, xkeyboard_config, xorg, wrapGAppsHook }:
  
+ stdenv.mkDerivation rec {
+   pname = "cinnamon-desktop";
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   buildInputs = [ gdk_pixbuf gobjectIntrospection gtk3 intltool pkgconfig pulseaudio xkeyboard_config xorg.libxkbfile ];
+-  nativeBuildInputs = [ meson ninja python3 ];
++  nativeBuildInputs = [ meson ninja python3 wrapGAppsHook ];
+ 
+   postPatch = ''
+     chmod +x install-scripts/meson_install_schemas.py # patchShebangs requires executable file
+diff --git a/pkgs/desktops/cinnamon/cinnamon-menus/default.nix b/pkgs/desktops/cinnamon/cinnamon-menus/default.nix
+index 3929223ebcdd..dfbdc3dedbd0 100644
+--- a/pkgs/desktops/cinnamon/cinnamon-menus/default.nix
++++ b/pkgs/desktops/cinnamon/cinnamon-menus/default.nix
+@@ -1,4 +1,4 @@
+-{ fetchFromGitHub, glib, gobjectIntrospection, meson, ninja, pkgconfig, stdenv }:
++{ fetchFromGitHub, glib, gobjectIntrospection, meson, ninja, pkgconfig, stdenv, wrapGAppsHook }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "cinnamon-menus";
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+   NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0";
+ 
+   buildInputs = [ glib gobjectIntrospection pkgconfig ];
+-  nativeBuildInputs = [ meson ninja ];
++  nativeBuildInputs = [ meson ninja wrapGAppsHook ];
+ 
+   postPatch = ''
+   '';
+diff --git a/pkgs/desktops/cinnamon/cinnamon/default.nix b/pkgs/desktops/cinnamon/cinnamon/default.nix
+index 6861a182e8cb..c6d6d075d3d9 100644
+--- a/pkgs/desktops/cinnamon/cinnamon/default.nix
++++ b/pkgs/desktops/cinnamon/cinnamon/default.nix
+@@ -1,4 +1,4 @@
+-{ atk, autoreconfHook, cacert, cinnamon-desktop, cinnamon-menus, cjs, dbus_glib, fetchFromGitHub, gdk_pixbuf, glib, gobjectIntrospection, gtk3, intltool, json-glib, libcroco, libsoup, libstartup_notification, libXtst, muffin, networkmanager, pkgconfig, polkit, stdenv }:
++{ atk, autoreconfHook, cacert, cinnamon-desktop, cinnamon-menus, cjs, dbus_glib, fetchFromGitHub, gdk_pixbuf, glib, gobjectIntrospection, gtk3, intltool, json-glib, libcroco, libsoup, libstartup_notification, libXtst, muffin, networkmanager, pkgconfig, polkit, stdenv, wrapGAppsHook }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "cinnamon";
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+   patches = [ ./disable-docs.patch ];
+ 
+   buildInputs = [ atk cacert cinnamon-desktop cinnamon-menus cjs dbus_glib gdk_pixbuf glib gobjectIntrospection gtk3 intltool json-glib libcroco libsoup libstartup_notification libXtst muffin networkmanager pkgconfig polkit ];
+-  nativeBuildInputs = [ autoreconfHook ];
++  nativeBuildInputs = [ autoreconfHook wrapGAppsHook ];
+ 
+   configureFlags = "--disable-static --with-ca-certificates=${cacert}/etc/ssl/certs/ca-bundle.crt";
+ 
+diff --git a/pkgs/desktops/cinnamon/cjs/default.nix b/pkgs/desktops/cinnamon/cjs/default.nix
+index 3e1da8ea1c9e..da0c25780496 100644
+--- a/pkgs/desktops/cinnamon/cjs/default.nix
++++ b/pkgs/desktops/cinnamon/cjs/default.nix
+@@ -1,4 +1,4 @@
+-{ autoconf-archive, autoreconfHook, dbus_glib, fetchFromGitHub, gobjectIntrospection, pkgconfig, spidermonkey_60, stdenv }:
++{ autoconf-archive, autoreconfHook, dbus_glib, fetchFromGitHub, gobjectIntrospection, pkgconfig, spidermonkey_52, stdenv, wrapGAppsHook }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "cjs";
+@@ -11,6 +11,6 @@ stdenv.mkDerivation rec {
+     sha256 = "1yvzvfm1z0d8ca9vk9s0gbsir0ln7mcmlbczf0hh8vzpsg7m1zk5";
+   };
+ 
+-  buildInputs = [ autoconf-archive dbus_glib gobjectIntrospection pkgconfig spidermonkey_60 ];
+-  nativeBuildInputs = [ autoreconfHook ];
++  buildInputs = [ autoconf-archive dbus_glib gobjectIntrospection pkgconfig spidermonkey_52 ];
++  nativeBuildInputs = [ autoreconfHook wrapGAppsHook ];
+ }
+diff --git a/pkgs/desktops/cinnamon/muffin/default.nix b/pkgs/desktops/cinnamon/muffin/default.nix
+index 73727f0f7e26..b49ff50292f7 100644
+--- a/pkgs/desktops/cinnamon/muffin/default.nix
++++ b/pkgs/desktops/cinnamon/muffin/default.nix
+@@ -1,4 +1,4 @@
+-{ autoreconfHook, cinnamon-desktop, fetchFromGitHub, glib, gnome3, gnome-doc-utils, gobjectIntrospection, gtk3, intltool, json-glib, libinput, libstartup_notification, libxkbcommon, libXtst, pkgconfig, stdenv, udev, xorg }:
++{ autoreconfHook, cinnamon-desktop, fetchFromGitHub, glib, gnome3, gnome-doc-utils, gobjectIntrospection, gtk3, intltool, json-glib, libinput, libstartup_notification, libxkbcommon, libXtst, pkgconfig, stdenv, udev, xorg, wrapGAppsHook }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "muffin";
+@@ -14,5 +14,5 @@ stdenv.mkDerivation rec {
+   patches = [ ./disable-docs.patch ];
+ 
+   buildInputs = [ cinnamon-desktop glib gobjectIntrospection gtk3 gnome3.zenity gnome-doc-utils intltool json-glib libinput libstartup_notification libxkbcommon libXtst pkgconfig udev xorg.xkeyboardconfig xorg.libxkbfile ];
+-  nativeBuildInputs = [ autoreconfHook ];
++  nativeBuildInputs = [ autoreconfHook wrapGAppsHook ];
+ }
+diff --git a/pkgs/desktops/cinnamon/xapps/default.nix b/pkgs/desktops/cinnamon/xapps/default.nix
+index 10ce3fcd2fc4..1ed62a9ebeab 100644
+--- a/pkgs/desktops/cinnamon/xapps/default.nix
++++ b/pkgs/desktops/cinnamon/xapps/default.nix
+@@ -1,20 +1,20 @@
+-{ fetchFromGitHub, glib, gobjectIntrospection, gtk3, libgnomekbd, libxklavier, meson, ninja, pkgconfig, python3, python3Packages, stdenv, vala }:
++{ fetchFromGitHub, glib, gobjectIntrospection, gtk3, libgnomekbd, libxklavier, meson, ninja, pkgconfig, python3, python3Packages, stdenv, vala, wrapGAppsHook }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "xapps";
+-  version = "1.4.7";
++  version = "1.6.2";
+ 
+   src = fetchFromGitHub {
+     owner = "linuxmint";
+     repo = "xapps";
+     rev = "${version}";
+-    sha256 = "0q0gjri9vqiz7aypnm7s48hq27s3619jmw6vxlf3rnn62viczp7q";
++    sha256 = "08fkypbx1j1kp3hp0y88idbj0la17hjwmw2w6f6jijwdipgwax7b";
+   };
+ 
+   patches = [ ./py-override.patch ];
+ 
+   buildInputs = [ glib gobjectIntrospection gtk3 libgnomekbd libxklavier pkgconfig python3Packages.pygobject3 vala ];
+-  nativeBuildInputs = [ meson ninja python3 ];
++  nativeBuildInputs = [ meson ninja python3 wrapGAppsHook ];
+ 
+    mesonFlags = [
+     "-Dpy-overrides-dir=${placeholder "out"}/${python3.sitePackages}/gi/overrides"
