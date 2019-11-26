@@ -1,15 +1,19 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: pass jdk11_headless to --server_javabase
-Date: Tue, 26 Nov 2019 18:16:37 +0000
-Message-ID: <74279.c558755063@nixpkgs.nixlore.dev>
-In-Reply-To: <74279@nixpkgs.nixlore.dev>
-References: <74279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gallery-dl: 1.10.6 -> 1.11.1
+Date: Tue, 26 Nov 2019 18:19:30 +0000
+Message-ID: <74235.r323190279@nixpkgs.nixlore.dev>
+In-Reply-To: <74235@nixpkgs.nixlore.dev>
+References: <74235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74279#issuecomment-558755063
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74235#pullrequestreview-323190279
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Testing on Mac locally...
+Approved.
+
+tested with nix-review, downloaded a thread on 4chan
+
+Reviewed-by: lassulus <lassulus@users.noreply.github.com>
