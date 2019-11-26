@@ -1,15 +1,15 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pango, pygtk: fixing up newer pango and pygtk
-Date: Tue, 26 Nov 2019 20:55:16 +0000
-Message-ID: <74282.c558813294@nixpkgs.nixlore.dev>
-In-Reply-To: <74282@nixpkgs.nixlore.dev>
-References: <74282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotify-server: 2.0.10 -> 2.0.11
+Date: Tue, 26 Nov 2019 21:13:35 +0000
+Message-ID: <74292.c558819450@nixpkgs.nixlore.dev>
+In-Reply-To: <74292@nixpkgs.nixlore.dev>
+References: <74292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74282#issuecomment-558813294
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74292#issuecomment-558819450
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace: Thanks for the pointers, I'll look into it.
+@ofborg test gotify-server
