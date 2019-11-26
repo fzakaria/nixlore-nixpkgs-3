@@ -1,29 +1,42 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] gitlab: fix updater shebang
-Date: Tue, 26 Nov 2019 16:34:57 +0000
-Message-ID: <74278.patch.be6f3f69bf09@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] gitlab: 12.5.0 -> 12.5.2
+Date: Tue, 26 Nov 2019 16:34:58 +0000
+Message-ID: <74278.patch.00f4760cdc06@nixpkgs.nixlore.dev>
 In-Reply-To: <74278@nixpkgs.nixlore.dev>
 References: <74278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74278/commits/be6f3f69bf090873d4af526632711c32aa08b5b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74278/commits/00f4760cdc063cab7fef8c42ebe621129d53e356
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/version-management/gitlab/update.py | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/version-management/gitlab/data.json | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/version-management/gitlab/update.py b/pkgs/applications/version-management/gitlab/update.py
-index a2231f813e82..1aeb459f64c9 100755
---- a/pkgs/applications/version-management/gitlab/update.py
-+++ b/pkgs/applications/version-management/gitlab/update.py
-@@ -1,5 +1,5 @@
- #!/usr/bin/env nix-shell
--#! nix-shell -i python3 -p bundix common-updater-scripts nix nix-prefetch-git python3 python3Packages.requests python3Packages.lxml python3Packages.click python3Packages.click-log vgo2nix yarn2nix
-+#! nix-shell -i python3 -p bundix common-updater-scripts nix nix-prefetch-git python3 python3Packages.requests python3Packages.lxml python3Packages.click python3Packages.click-log vgo2nix yarn2nix-moretea.yarn2nix
- 
- import click
- import click_log
+diff --git a/pkgs/applications/version-management/gitlab/data.json b/pkgs/applications/version-management/gitlab/data.json
+index 6160b9084975..b2a9c2a28fc1 100644
+--- a/pkgs/applications/version-management/gitlab/data.json
++++ b/pkgs/applications/version-management/gitlab/data.json
+@@ -1,13 +1,13 @@
+ {
+-  "version": "12.5.0",
+-  "repo_hash": "0liz66g25c3wymp01y518mkb0fs8mkdpmzvp8624h280s5d8v86g",
++  "version": "12.5.2",
++  "repo_hash": "18mviak37rkpj92m0hzh79rjbfsk8p91r5zzjp7y3y4qjnsf2a8p",
+   "owner": "gitlab-org",
+   "repo": "gitlab",
+-  "rev": "v12.5.0-ee",
++  "rev": "v12.5.2-ee",
+   "passthru": {
+-    "GITALY_SERVER_VERSION": "1.72.0",
++    "GITALY_SERVER_VERSION": "1.72.1",
+     "GITLAB_PAGES_VERSION": "1.12.0",
+     "GITLAB_SHELL_VERSION": "10.2.0",
+-    "GITLAB_WORKHORSE_VERSION": "8.14.0"
++    "GITLAB_WORKHORSE_VERSION": "8.14.1"
+   }
+ }
+\ No newline at end of file
