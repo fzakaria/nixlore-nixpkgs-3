@@ -1,17 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: make symlinks that refer to the same output relative
-Date: Tue, 26 Nov 2019 16:39:08 +0000
-Message-ID: <74253.c558714306@nixpkgs.nixlore.dev>
-In-Reply-To: <74253@nixpkgs.nixlore.dev>
-References: <74253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [19.09] Backport lib.getName fixes
+Date: Tue, 26 Nov 2019 16:39:44 +0000
+Message-ID: <74269.merged.1574786384@nixpkgs.nixlore.dev>
+In-Reply-To: <74269@nixpkgs.nixlore.dev>
+References: <74269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74253#issuecomment-558714306
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74269
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->If we are going to find all symlinks and resolve them, it would be nice to fail the build with a meaningful error message if the target (file or dir at the location a symlink points to) does not exist.
-
-… and also to provide and ways way to opt out of this behaviour. I do have some uses for symlinking to nonexistent files; for example when something wants to write to some path that is in store (but can be redirected to a proper location via a symlink)
+Merged into release-19.09 as e056ef31e9b57ba7ab863fa4e5716576ead8a07c.
