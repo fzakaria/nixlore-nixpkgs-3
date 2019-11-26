@@ -1,89 +1,48 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/16] pantheon.wingpanel-applications-menu: 2.4.4 -> 2.5.0
-Date: Tue, 26 Nov 2019 03:44:47 +0000
-Message-ID: <74243.patch.5f8ae4ab94f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/16] pantheon.wingpanel-indicator-bluetooth: 2.1.3 -> 2.1.4
+Date: Tue, 26 Nov 2019 03:44:48 +0000
+Message-ID: <74243.patch.1ab687e92f2d@nixpkgs.nixlore.dev>
 In-Reply-To: <74243@nixpkgs.nixlore.dev>
 References: <74243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74243/commits/5f8ae4ab94f9b6f88eb41262de5a5b9dd4fa263c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74243/commits/1ab687e92f2dd61df2f58b0ebd31b7adf2973025
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/applications-menu/releases/tag/2.5.0
+https://github.com/elementary/wingpanel-indicator-bluetooth/releases/tag/2.1.4
 ---
- .../applications-menu/default.nix             | 11 ++++-----
- .../applications-menu/fix-paths.patch         | 24 +++++++++++++++++++
- 2 files changed, 28 insertions(+), 7 deletions(-)
- create mode 100644 pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/fix-paths.patch
+ .../desktop/wingpanel-indicators/bluetooth/default.nix      | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
-index a266223eced8..ca9abadf9ba2 100644
---- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
-@@ -26,7 +26,7 @@
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/bluetooth/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/bluetooth/default.nix
+index 3a462219f1e6..965d9800c5b1 100644
+--- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/bluetooth/default.nix
++++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/bluetooth/default.nix
+@@ -16,13 +16,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "wingpanel-applications-menu";
--  version = "2.4.4";
-+  version = "2.5.0";
+   pname = "wingpanel-indicator-bluetooth";
+-  version = "2.1.3";
++  version = "2.1.4";
  
-   repoName = "applications-menu";
- 
-@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
      owner = "elementary";
-     repo = repoName;
+     repo = pname;
      rev = version;
--    sha256 = "09ssxn264v6nzrxgk529kpdxq5j3b14z8mbwq0gni1bgjcla773d";
-+    sha256 = "1zry9xvcljsn5fnl8qs21x7q8rpwv0sxvp2dmnx3ddqnvj4q2m7d";
+-    sha256 = "04ggakf7qp4q0kah5xksbwjn78wpdrp9kdgkj6ibzsb97ngn70g9";
++    sha256 = "05v3qy4rxi4l3g1ql99vcjylb01hz3galh19c2jc3lqc1mf1z1j1";
    };
  
    passthru = {
-@@ -73,13 +73,10 @@ stdenv.mkDerivation rec {
-     "--sysconfdir=${placeholder "out"}/etc"
+@@ -48,8 +48,6 @@ stdenv.mkDerivation rec {
+     wingpanel
    ];
  
 -  PKG_CONFIG_WINGPANEL_2_0_INDICATORSDIR = "${placeholder "out"}/lib/wingpanel";
--  PKG_CONFIG_SWITCHBOARD_2_0_PLUGSDIR = "${placeholder "out"}/lib/switchboard";
 -
-   patches = [
-     (substituteAll {
--      src = ./bc.patch;
--      exec = "${bc}/bin/bc";
-+      src = ./fix-paths.patch;
-+      bc = "${bc}/bin/bc";
-     })
-   ];
- 
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/fix-paths.patch b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/fix-paths.patch
-new file mode 100644
-index 000000000000..25e3891a205a
---- /dev/null
-+++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/fix-paths.patch
-@@ -0,0 +1,24 @@
-+diff --git a/src/synapse-plugins/calculator-plugin.vala b/src/synapse-plugins/calculator-plugin.vala
-+index 18ca3af..f5d1076 100644
-+--- a/src/synapse-plugins/calculator-plugin.vala
-++++ b/src/synapse-plugins/calculator-plugin.vala
-+@@ -44,9 +44,7 @@ namespace Synapse {
-+                 _("Calculator"),
-+                 _("Calculate basic expressions."),
-+                 "accessories-calculator",
-+-                register_plugin,
-+-                Environment.find_program_in_path ("bc") != null,
-+-                _("bc is not installed")
-++                register_plugin
-+             );
-+         }
-+ 
-+@@ -87,7 +85,7 @@ namespace Synapse {
-+             if (matched) {
-+                 Pid pid;
-+                 int read_fd, write_fd;
-+-                string[] argv = {"bc", "-l"};
-++                string[] argv = {"@bc@", "-l"};
-+                 string? solution = null;
-+ 
-+                 try {
+   postPatch = ''
+     chmod +x meson/post_install.py
+     patchShebangs meson/post_install.py
