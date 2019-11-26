@@ -1,269 +1,35 @@
-From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] fixup! virtualbox: 6.0.12 -> 6.0.14
-Date: Tue, 26 Nov 2019 12:21:01 +0000
-Message-ID: <74260.patch.837dbc809ecf@nixpkgs.nixlore.dev>
-In-Reply-To: <74260@nixpkgs.nixlore.dev>
-References: <74260@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] dune: init at 2.1.0
+Date: Tue, 26 Nov 2019 12:32:47 +0000
+Message-ID: <74261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74260/commits/837dbc809ecfe076e153a1e19b475ace6406b5df
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74261
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-use fetchpatch in guest additions
----
- .../virtualbox/guest-additions/default.nix    |  73 +++++++--
- .../guest-additions/kernel-5.4-fix.patch      | 141 ------------------
- 2 files changed, 58 insertions(+), 156 deletions(-)
- delete mode 100644 pkgs/applications/virtualization/virtualbox/guest-additions/kernel-5.4-fix.patch
+###### Motivation for this change
 
-diff --git a/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix b/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
-index f3654826679a..690b72f3eeb0 100644
---- a/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
-+++ b/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, lib, patchelf, cdrkit, kernel, which, makeWrapper
--, zlib, xorg, dbus, virtualbox, dos2unix }:
-+, zlib, xorg, dbus, virtualbox, dos2unix, fetchpatch, findutils, patchutils }:
- 
- let
-   version = virtualbox.version;
-@@ -21,7 +21,7 @@ let
-     { name = "libXfixes.so"; pkg = xorg.libXfixes; }
-   ];
- 
--in stdenv.mkDerivation {
-+in stdenv.mkDerivation rec {
-   name = "VirtualBox-GuestAdditions-${version}-${kernel.version}";
- 
-   src = fetchurl {
-@@ -43,24 +43,67 @@ in stdenv.mkDerivation {
-   prePatch = ''
-     substituteInPlace src/vboxguest-${version}/vboxvideo/vbox_ttm.c \
-       --replace "<ttm/" "<drm/ttm/"
--    ${dos2unix}/bin/dos2unix ${
--      toString (map (f: "src/vboxguest-${version}/${f}") [
--        "vboxguest/include/iprt/cdefs.h"
--        "vboxguest/r0drv/linux/alloc-r0drv-linux.c"
--        "vboxguest/r0drv/linux/the-linux-kernel.h"
--        "vboxguest/r0drv/linux/thread2-r0drv-linux.c"
--        "vboxsf/include/iprt/cdefs.h"
--        "vboxsf/r0drv/linux/the-linux-kernel.h"
--        "vboxvideo/vbox_drv.c"
--        "vboxvideo/vbox_main.c"
--      ])
--    }
-+    
-+    echo ${lib.escapeShellArgs patches} | \
-+      ${findutils}/bin/xargs -n1 ${patchutils}/bin/lsdiff --strip=1 --addprefix=src/vboxguest-${version}/ | \
-+      ${findutils}/bin/xargs ${dos2unix}/bin/dos2unix
-   '';
- 
-   patchFlags = [ "-p1" "-d" "src/vboxguest-${version}" ];
-   # Kernel 5.4 fix, should be fixed with next upstream release
-   # https://www.virtualbox.org/ticket/18945
--  patches = [ ./kernel-5.4-fix.patch ];
-+  patches = lib.concatLists (lib.mapAttrsToList (changeset: args:
-+    map (arg:
-+      fetchpatch ({
-+        name = "kernel-5.4-fix-${changeset}.patch";
-+        url = "https://www.virtualbox.org/changeset/${changeset}/vbox?format=diff";
-+      } // arg)) args) {
-+        "81586" = [{
-+          sha256 = "126z67x6vy65w6jlqbh4z4f1cffxnycwb69vns0154bawbsbxsiw";
-+          stripLen = 5;
-+          extraPrefix = "vboxguest/";
-+        }];
-+        "81587" = [
-+          {
-+            sha256 = "0simzswnl0wvnc2i9gixz99rfc7lxk1nrnskksrlrrl9hqnh0lva";
-+            stripLen = 5;
-+            extraPrefix = "vboxsf/";
-+            includes = [ "*/the-linux-kernel.h" ];
-+          }
-+          {
-+            sha256 = "0a8r9h3x3lcjq2fykgqhdaykp00rnnkbxz8xnxg847zgvca15y02";
-+            stripLen = 5;
-+            extraPrefix = "vboxguest/";
-+            includes = [ "*/the-linux-kernel.h" ];
-+          }
-+        ];
-+        "81649" = [
-+          {
-+            sha256 = "1p1skxlvqigydxr4sk7w51lpk7nxg0d9lppq39sdnfmgi1z0h0sc";
-+            stripLen = 2;
-+            extraPrefix = "vboxguest/";
-+            includes = [ "*/cdefs.h" ];
-+          }
-+          {
-+            sha256 = "1j060ggdnndyjdhkfvs15306gl7g932sim9xjmx2mnx8gjdmg37f";
-+            stripLen = 2;
-+            extraPrefix = "vboxsf/";
-+            includes = [ "*/cdefs.h" ];
-+          }
-+          {
-+            sha256 = "060h3a5k2yklbvlg0hyg4x87xrg37cvv3rjb67xizlwvlyy6ykkg";
-+            stripLen = 5;
-+            extraPrefix = "vboxguest/";
-+            includes = [ "*/thread2-r0drv-linux.c" ];
-+          }
-+          {
-+            sha256 = "0cxlkf7cy751gl8dgzr7vkims1kmx5pgzsrxyk8w18zyp5nk9glw";
-+            stripLen = 7;
-+            extraPrefix = "vboxvideo/";
-+            includes = [ "*/vbox_*.c" ];
-+          }
-+        ];
-+      });
- 
-   unpackPhase = ''
-     ${if stdenv.hostPlatform.system == "i686-linux" || stdenv.hostPlatform.system == "x86_64-linux" then ''
-diff --git a/pkgs/applications/virtualization/virtualbox/guest-additions/kernel-5.4-fix.patch b/pkgs/applications/virtualization/virtualbox/guest-additions/kernel-5.4-fix.patch
-deleted file mode 100644
-index 97f4ea613fde..000000000000
---- a/pkgs/applications/virtualization/virtualbox/guest-additions/kernel-5.4-fix.patch
-+++ /dev/null
-@@ -1,141 +0,0 @@
--diff --git a/vboxguest/include/iprt/cdefs.h b/vboxguest/include/iprt/cdefs.h
--index 8aa1736..d5c5a4c 100644
----- a/vboxguest/include/iprt/cdefs.h
--+++ b/vboxguest/include/iprt/cdefs.h
--@@ -1166,7 +1166,7 @@
--  * Tell the compiler that we're falling through to the next case in a switch.
--  * @sa RT_FALL_THRU  */
-- #if RT_GNUC_PREREQ(7, 0)
---# define RT_FALL_THROUGH()      __attribute__((fallthrough))
--+# define RT_FALL_THROUGH()      __attribute__((__fallthrough__))
-- #else
-- # define RT_FALL_THROUGH()      (void)0
-- #endif
--diff --git a/vboxguest/r0drv/linux/alloc-r0drv-linux.c b/vboxguest/r0drv/linux/alloc-r0drv-linux.c
--index 42e4ef5..acb0ac7 100644
----- a/vboxguest/r0drv/linux/alloc-r0drv-linux.c
--+++ b/vboxguest/r0drv/linux/alloc-r0drv-linux.c
--@@ -443,9 +443,6 @@ RTR0DECL(void *) RTMemContAlloc(PRTCCPHYS pPhys, size_t cb)
--             }
-- 
--             SetPageReserved(&paPages[iPage]);
---#if LINUX_VERSION_CODE > KERNEL_VERSION(2, 4, 20) /** @todo find the exact kernel where change_page_attr was introduced. */
---            MY_SET_PAGES_EXEC(&paPages[iPage], 1);
---#endif
--         }
--         *pPhys = page_to_phys(paPages);
--         pvRet = phys_to_virt(page_to_phys(paPages));
--@@ -491,9 +488,6 @@ RTR0DECL(void) RTMemContFree(void *pv, size_t cb)
--         for (iPage = 0; iPage < cPages; iPage++)
--         {
--             ClearPageReserved(&paPages[iPage]);
---#if LINUX_VERSION_CODE > KERNEL_VERSION(2, 4, 20) /** @todo find the exact kernel where change_page_attr was introduced. */
---            MY_SET_PAGES_NOEXEC(&paPages[iPage], 1);
---#endif
--         }
--         __free_pages(paPages, cOrder);
--         IPRT_LINUX_RESTORE_EFL_AC();
--diff --git a/vboxguest/r0drv/linux/the-linux-kernel.h b/vboxguest/r0drv/linux/the-linux-kernel.h
--index 8fda072..7904327 100644
----- a/vboxguest/r0drv/linux/the-linux-kernel.h
--+++ b/vboxguest/r0drv/linux/the-linux-kernel.h
--@@ -337,8 +337,10 @@ DECLINLINE(unsigned long) msecs_to_jiffies(unsigned int cMillies)
-- #endif
-- 
-- #if LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 25)
---# define MY_SET_PAGES_EXEC(pPages, cPages)    set_pages_x(pPages, cPages)
---# define MY_SET_PAGES_NOEXEC(pPages, cPages)  set_pages_nx(pPages, cPages)
--+# if LINUX_VERSION_CODE < KERNEL_VERSION(5, 4, 0) /* The interface was removed, but we only need it for < 2.4.22, so who cares. */
--+#  define MY_SET_PAGES_EXEC(pPages, cPages)     set_pages_x(pPages, cPages)
--+#  define MY_SET_PAGES_NOEXEC(pPages, cPages)   set_pages_nx(pPages, cPages)
--+# endif
-- #else
-- # define MY_SET_PAGES_EXEC(pPages, cPages) \
--     do { \
--diff --git a/vboxguest/r0drv/linux/thread2-r0drv-linux.c b/vboxguest/r0drv/linux/thread2-r0drv-linux.c
--index 7c82b38..04479b5 100644
----- a/vboxguest/r0drv/linux/thread2-r0drv-linux.c
--+++ b/vboxguest/r0drv/linux/thread2-r0drv-linux.c
--@@ -36,6 +36,9 @@
-- #include <iprt/errcore.h>
-- #include "internal/thread.h"
-- 
--+#if LINUX_VERSION_CODE >= KERNEL_VERSION(4, 11, 0)
--+    #include <uapi/linux/sched/types.h>
--+#endif /* >= KERNEL_VERSION(4, 11, 0) */
-- 
-- RTDECL(RTTHREAD) RTThreadSelf(void)
-- {
--diff --git a/vboxsf/include/iprt/cdefs.h b/vboxsf/include/iprt/cdefs.h
--index 8aa1736..d5c5a4c 100644
----- a/vboxsf/include/iprt/cdefs.h
--+++ b/vboxsf/include/iprt/cdefs.h
--@@ -1166,7 +1166,7 @@
--  * Tell the compiler that we're falling through to the next case in a switch.
--  * @sa RT_FALL_THRU  */
-- #if RT_GNUC_PREREQ(7, 0)
---# define RT_FALL_THROUGH()      __attribute__((fallthrough))
--+# define RT_FALL_THROUGH()      __attribute__((__fallthrough__))
-- #else
-- # define RT_FALL_THROUGH()      (void)0
-- #endif
--diff --git a/vboxsf/r0drv/linux/the-linux-kernel.h b/vboxsf/r0drv/linux/the-linux-kernel.h
--index 8fda072..7904327 100644
----- a/vboxsf/r0drv/linux/the-linux-kernel.h
--+++ b/vboxsf/r0drv/linux/the-linux-kernel.h
--@@ -337,8 +337,10 @@ DECLINLINE(unsigned long) msecs_to_jiffies(unsigned int cMillies)
-- #endif
-- 
-- #if LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 25)
---# define MY_SET_PAGES_EXEC(pPages, cPages)    set_pages_x(pPages, cPages)
---# define MY_SET_PAGES_NOEXEC(pPages, cPages)  set_pages_nx(pPages, cPages)
--+# if LINUX_VERSION_CODE < KERNEL_VERSION(5, 4, 0) /* The interface was removed, but we only need it for < 2.4.22, so who cares. */
--+#  define MY_SET_PAGES_EXEC(pPages, cPages)     set_pages_x(pPages, cPages)
--+#  define MY_SET_PAGES_NOEXEC(pPages, cPages)   set_pages_nx(pPages, cPages)
--+# endif
-- #else
-- # define MY_SET_PAGES_EXEC(pPages, cPages) \
--     do { \
--diff --git a/vboxvideo/vbox_drv.c b/vboxvideo/vbox_drv.c
--index 8e4f337..9454301 100644
----- a/vboxvideo/vbox_drv.c
--+++ b/vboxvideo/vbox_drv.c
--@@ -265,12 +265,16 @@ static void vbox_master_drop(struct drm_device *dev, struct drm_file *file_priv)
-- }
-- 
-- static struct drm_driver driver = {
--+#if LINUX_VERSION_CODE < KERNEL_VERSION(5, 4, 0)
-- 	.driver_features =
-- 	    DRIVER_MODESET | DRIVER_GEM | DRIVER_HAVE_IRQ |
---#if LINUX_VERSION_CODE < KERNEL_VERSION(5, 1, 0) && !defined(RHEL_81)
--+# if LINUX_VERSION_CODE < KERNEL_VERSION(5, 1, 0) && !defined(RHEL_81)
-- 	    DRIVER_IRQ_SHARED |
---#endif
--+# endif /* < KERNEL_VERSION(5, 1, 0) && !defined(RHEL_81) */
-- 	    DRIVER_PRIME,
--+#else /* >= KERNEL_VERSION(5, 4, 0) */
--+	.driver_features = DRIVER_MODESET | DRIVER_GEM | DRIVER_HAVE_IRQ,
--+#endif /* < KERNEL_VERSION(5, 4, 0) */
-- 	.dev_priv_size = 0,
-- 
-- 	.load = vbox_driver_load,
--diff --git a/vboxvideo/vbox_main.c b/vboxvideo/vbox_main.c
--index 11b9745..cc7831d 100644
----- a/vboxvideo/vbox_main.c
--+++ b/vboxvideo/vbox_main.c
--@@ -612,11 +612,13 @@ void vbox_gem_free_object(struct drm_gem_object *obj)
-- 
-- static inline u64 vbox_bo_mmap_offset(struct vbox_bo *bo)
-- {
---#if LINUX_VERSION_CODE < KERNEL_VERSION(3, 12, 0) && !defined(RHEL_70)
--+#if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 4, 0)
--+	return drm_vma_node_offset_addr(&bo->bo.base.vma_node);
--+#elif LINUX_VERSION_CODE < KERNEL_VERSION(3, 12, 0) && !defined(RHEL_70)
-- 	return bo->bo.addr_space_offset;
-- #else
-- 	return drm_vma_node_offset_addr(&bo->bo.vma_node);
---#endif
--+#endif /* >= KERNEL_VERSION(5, 4, 0) */
-- }
-- 
-- int
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74261
+base-commit: 2095b4de34a7fd76f50bec02d1cd9d12dace7697
