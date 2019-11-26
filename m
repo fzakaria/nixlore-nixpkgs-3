@@ -1,44 +1,64 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/73] feat: add cinnamon
-Date: Tue, 26 Nov 2019 03:10:15 +0000
-Message-ID: <74242@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/73] feat: add cinnamon
+Date: Tue, 26 Nov 2019 03:10:16 +0000
+Message-ID: <74242.patch.afbbff5d61c1@nixpkgs.nixlore.dev>
+In-Reply-To: <74242@nixpkgs.nixlore.dev>
+References: <74242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74242/commits/afbbff5d61c12f445c59a977d8a8677721fade8e
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I need this for myself and I think a lot of people want this, too
-
-**NOTE: THIS PR IS WIP**
-:exclamation:  It's been decided that most expressions will be moved out of this PR, and into individual ones.
-
-## The packages here are being continued to be developed in https://github.com/mkg20001/nixpkgs and will be moved to PRs to get them ready for upstream
-
-#### Also, I'm running this on my laptop already. So it works and you can try it already, it's just a bit broken at this point...
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74242
-base-commit: fb4ce491b50a4821e0f5e800876ba8caf2255fe3
+ .../x11/desktop-managers/cinnamon.nix         | 39 +++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 nixos/modules/services/x11/desktop-managers/cinnamon.nix
+
+diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
+new file mode 100644
+index 000000000000..8f2fbc0b0e89
+--- /dev/null
++++ b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
+@@ -0,0 +1,39 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++let
++  cfg = config.services.xserver.desktopManager.cinnamon;
++in
++
++{
++
++  options = {
++    services.xserver.desktopManager.cinnamon = {
++      enable = mkOption {
++        type = types.bool;
++        default = false;
++        description = "Enable the Cinnamon desktop environment.";
++      };
++    };
++  };
++
++  config = mkIf cfg.enable {
++    environment.systemPackages = with pkgs.cinnamon // pkgs; [
++
++    ]
++
++    environment.pathsToLink = [
++
++    ];
++
++    services.xserver.desktopManager.session = [{
++      name = "cinnamon";
++      bgSupport = true;
++      start = ''
++        ${pkgs.runtimeShell} # TODO &
++        waitPID=$!
++      '';
++    }];
++  };
++}
