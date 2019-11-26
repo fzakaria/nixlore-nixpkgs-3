@@ -1,39 +1,32 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.rabbitmq: remove stdenv.shell in su
-Date: Tue, 26 Nov 2019 18:53:28 +0000
-Message-ID: <74285@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.rabbitmq: remove stdenv.shell in su
+Date: Tue, 26 Nov 2019 18:53:29 +0000
+Message-ID: <74285.patch.469a59bc83dd@nixpkgs.nixlore.dev>
+In-Reply-To: <74285@nixpkgs.nixlore.dev>
+References: <74285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74285/commits/469a59bc83dde027ad632af189d8126aab3883c8
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/pull/74123#discussion_r350203294
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @Ma27 @worldofpeace
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/74285)
+ nixos/tests/rabbitmq.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/74285
-base-commit: 201defc4bf4ef96459878bab4d07ccd6fc017e05
+diff --git a/nixos/tests/rabbitmq.nix b/nixos/tests/rabbitmq.nix
+index 8e7f34d06e32..e6f0ecbb130a 100644
+--- a/nixos/tests/rabbitmq.nix
++++ b/nixos/tests/rabbitmq.nix
+@@ -14,8 +14,6 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+     machine.start()
+ 
+     machine.wait_for_unit("rabbitmq.service")
+-    machine.wait_until_succeeds(
+-        'su -s ${pkgs.stdenv.shell} rabbitmq -c "rabbitmqctl status"'
+-    )
++    machine.wait_until_succeeds('su - rabbitmq -c "rabbitmqctl status"')
+   '';
+ })
