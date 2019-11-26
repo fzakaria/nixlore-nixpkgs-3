@@ -1,40 +1,35 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "cleverca22" <cleverca22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] balsa: 2.5.7 -> 2.5.9
-Date: Tue, 26 Nov 2019 14:42:36 +0000
-Message-ID: <74118.c558660444@nixpkgs.nixlore.dev>
-In-Reply-To: <74118@nixpkgs.nixlore.dev>
-References: <74118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plex-media-player: fix build by upgrading QT 5.9 -> 5.12
+Date: Tue, 26 Nov 2019 14:43:58 +0000
+Message-ID: <74268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74118#issuecomment-558660444
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74268
+X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am getting the same:
-```
-$ env G_MESSAGES_DEBUG=all result/bin/balsa-ab
-(balsa-ab:7201): GLib-GIO-DEBUG: 15:34:16.601: _g_io_module_get_default: Found default implementation gvfs (GDaemonVfs) for ‘gio-vfs’
-(balsa-ab:7201): Gtk-DEBUG: 15:34:16.636: Connecting to session manager
-fish: “env G_MESSAGES_DEBUG=all result…” terminated by signal SIGSEGV (Address boundary error)
-```
-Backtrace:
-```
-#0  0x000000000040ca13 in main (argc=<optimized out>, argv=<optimized out>) at ab-main.c:1101
-```
-https://gitlab.gnome.org/GNOME/balsa/blob/2.5.9/src/ab-main.c#L1101
+###### Motivation for this change
 
-Valgrind:
-```
-==8010== 
-==8010== 1 errors in context 1 of 30:
-==8010== Invalid read of size 8
-==8010==    at 0x40CA13: main (ab-main.c:1124)
-==8010==  Address 0x0 is not stack'd, malloc'd or (recently) free'd
-```
-https://gitlab.gnome.org/GNOME/balsa/blob/2.5.9/src/ab-main.c#L1124
+###### Things done
 
------
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-But I get that crash with Balsa 2.5.7 too, so it probably is not regression.
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74268
+base-commit: bc8223d9f0590a0c8c1f31292f8d4241b79b8a05
