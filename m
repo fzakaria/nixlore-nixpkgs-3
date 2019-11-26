@@ -1,21 +1,17 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tensorflow-bin build fails
-Date: Tue, 26 Nov 2019 04:40:48 +0000
-Message-ID: <73703.c558456603@nixpkgs.nixlore.dev>
-In-Reply-To: <73703@nixpkgs.nixlore.dev>
-References: <73703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.arviz: init at 0.5.1
+Date: Tue, 26 Nov 2019 04:52:21 +0000
+Message-ID: <73988.c558459116@nixpkgs.nixlore.dev>
+In-Reply-To: <73988@nixpkgs.nixlore.dev>
+References: <73988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73703#issuecomment-558456603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73988#issuecomment-558459116
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is also the reason why `tensorflow` broken on darwin
+> `nix-review` happy on macos 10.13
 
-cc #71282
-cc @timokau
-
-I could not find whl for 0.15.0. This page lists some: https://www.tensorflow.org/install/pip
-But 0.15 is not there for some reason.
+@risicle I'm much surprised. I was able to build this only after downgrading tensorflow-estimator and tensorflow-tensorboard to 0.14.0 to make `tensorflow-bin` build (#73703). And then test_data_tfp.py would completely fail all four of its tests.
