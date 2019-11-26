@@ -1,12 +1,12 @@
 From: "d-xo" <d-xo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/containers: custom network namespaces
-Date: Tue, 26 Nov 2019 11:56:21 +0000
-Message-ID: <71328.rc350697756@nixpkgs.nixlore.dev>
-In-Reply-To: <71328.rc350482451@nixpkgs.nixlore.dev>
-References: <71328@nixpkgs.nixlore.dev> <71328.rc350482451@nixpkgs.nixlore.dev>
+Date: Tue, 26 Nov 2019 11:56:29 +0000
+Message-ID: <71328.rc350697830@nixpkgs.nixlore.dev>
+In-Reply-To: <71328.rc350480489@nixpkgs.nixlore.dev>
+References: <71328@nixpkgs.nixlore.dev> <71328.rc350480489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71328#discussion_r350697756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71328#discussion_r350697830
 X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/tasks/network-namespaces.nix b/nixos/modules/tasks/network-namespaces.nix
 > @@ -0,0 +1,44 @@
 > [...]
-> +      serviceConfig = {
-> +        Type = "oneshot";
-> +        RemainAfterExit = true;
-> +        ExecStart = pkgs.writeScript "netns-up" ''
-> +          #! ${pkgs.bash}/bin/bash
-> +          for netns in ${toString cfg.namespaces}
-> +          do
-> +            ip netns add $netns
+> +      default = [];
+> +      type = types.listOf types.str;
+> +      description = ''
+> +        A list of named network namespaces to create.
+> +      '';
+> +    };
+> +  };
+> +  config = mkIf (builtins.length cfg.namespaces != 0) {
 
 done
