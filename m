@@ -1,17 +1,17 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: amdgpu-pro no longer works on unstable
-Date: Wed, 16 Oct 2019 00:14:35 +0000
-Message-ID: <33619.c542455864@nixpkgs.nixlore.dev>
-In-Reply-To: <33619@nixpkgs.nixlore.dev>
-References: <33619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/system: socket unit restart logic
+Date: Tue, 26 Nov 2019 12:38:03 +0000
+Message-ID: <33661.c558610072@nixpkgs.nixlore.dev>
+In-Reply-To: <33661@nixpkgs.nixlore.dev>
+References: <33661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33619#issuecomment-542455864
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33661#issuecomment-558610072
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I could open a new issue for that to track that.
+We just merged https://github.com/NixOS/nixpkgs/pull/73871, which takes a bit simpler approach. It's the smaller into the same direction.
 
-Please do.
+Feel free to improve upon :)
