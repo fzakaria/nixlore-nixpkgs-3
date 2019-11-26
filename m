@@ -1,15 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustCrate: add lib output
-Date: Tue, 26 Nov 2019 18:03:31 +0000
-Message-ID: <73803.c558750047@nixpkgs.nixlore.dev>
-In-Reply-To: <73803@nixpkgs.nixlore.dev>
-References: <73803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildBazelPackage: allow specifying whether to remove rules_cc
+Date: Tue, 26 Nov 2019 18:25:51 +0000
+Message-ID: <74013.rc350909092@nixpkgs.nixlore.dev>
+In-Reply-To: <74013.patch.8b825960b1be@nixpkgs.nixlore.dev>
+References: <74013@nixpkgs.nixlore.dev> <74013.patch.8b825960b1be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73803#issuecomment-558750047
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74013#discussion_r350909092
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build buildRustCrateTests.allocNoStdLibTest buildRustCrateTests.brotliDecompressorTest buildRustCrateTests.brotliTest buildRustCrateTests.crateBinNoPath1 buildRustCrateTests.crateBinNoPath2 buildRustCrateTests.crateBinNoPath3 buildRustCrateTests.crateBinNoPath4 buildRustCrateTests.crateBinRename1 buildRustCrateTests.crateBinRename2 buildRustCrateTests.crateBinWithPath buildRustCrateTests.customLibName buildRustCrateTests.customLibNameAndLibPath buildRustCrateTests.libPath buildRustCrateTests.srcLib cargo-download cargo-update carnix toml2nix
+> diff --git a/pkgs/build-support/build-bazel-package/default.nix b/pkgs/build-support/build-bazel-package/default.nix
+> @@ -4,10 +4,20 @@
+> [...]
+> +  name
+> +, bazelFlags ? []
+> +, bazelBuildFlags ? []
+> +, bazelFetchFlags ? []
+> +, bazelTarget
+> +, buildAttrs
+> +, fetchAttrs
+> +, removeRulesCC ? true
+
+Can you add the description from the PR as a comment here?
