@@ -1,93 +1,104 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/21] gnome15: remove
-Date: Tue, 26 Nov 2019 21:27:46 +0000
-Message-ID: <74295.patch.af7a1dad842f@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/21] batti: remove
+Date: Tue, 26 Nov 2019 21:27:47 +0000
+Message-ID: <74295.patch.30b5b7944cc5@nixpkgs.nixlore.dev>
 In-Reply-To: <74295@nixpkgs.nixlore.dev>
 References: <74295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74295/commits/af7a1dad842fabdaa6a86b319a537c9200947543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74295/commits/30b5b7944cc5740fa2aa7fd3ba20817a5bbcf7ad
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This one was already marked as broken.
 ---
- pkgs/applications/misc/gnome15/default.nix | 39 ----------------------
- pkgs/top-level/aliases.nix                 |  1 +
- pkgs/top-level/all-packages.nix            |  4 ---
- 3 files changed, 1 insertion(+), 43 deletions(-)
- delete mode 100644 pkgs/applications/misc/gnome15/default.nix
+ pkgs/applications/misc/batti/default.nix | 51 ------------------------
+ pkgs/top-level/aliases.nix               |  1 +
+ pkgs/top-level/all-packages.nix          |  2 -
+ 3 files changed, 1 insertion(+), 53 deletions(-)
+ delete mode 100644 pkgs/applications/misc/batti/default.nix
 
-diff --git a/pkgs/applications/misc/gnome15/default.nix b/pkgs/applications/misc/gnome15/default.nix
+diff --git a/pkgs/applications/misc/batti/default.nix b/pkgs/applications/misc/batti/default.nix
 deleted file mode 100644
-index 41d535b35106..000000000000
---- a/pkgs/applications/misc/gnome15/default.nix
+index 8b994c55de3f..000000000000
+--- a/pkgs/applications/misc/batti/default.nix
 +++ /dev/null
-@@ -1,39 +0,0 @@
--{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, python2, gnome_python, gnome_python_desktop }:
+@@ -1,51 +0,0 @@
+-{ stdenv, fetchurl
+-, pkgconfig, gettext, pythonPackages
+-, gtk2, gdk-pixbuf, upower
+-, makeWrapper }:
 -
--stdenv.mkDerivation {
--  name = "gnome15-2016-06-10";
+-let
+-  inherit (pythonPackages) dbus-python pygtk python;
+-in stdenv.mkDerivation rec {
 -
--  src = fetchFromGitHub {
--    owner = "achilleas-k";
--    repo = "gnome15";
--    rev = "1077c890d9ba8ef7a5e448e70a792de5c7443c84";
--    sha256 = "0z5k2rgvv5zyi3lbbk6svncypidj44qzfchivb4vlr7clmh16m95";
+-  pname = "batti";
+-  version = "0.3.8";
+-
+-  src = fetchurl {
+-    url = "https://batti-gtk.googlecode.com/files/${pname}-${version}.tar.gz";
+-    sha256 = "072d92gpsiiin631589nj77i2w1425p6db0qxyml7myscfy9jgx6";
 -  };
 -
--  nativeBuildInputs = [ autoreconfHook pkgconfig python2.pkgs.wrapPython ];
--  buildInputs = [ python2 ];
--  propagatedBuildInputs = with python2.pkgs; [
--    pygtk keyring virtkey pillow dbus-python pyinotify lxml pyxdg pyusb gnome_python gnome_python_desktop
--    python-uinput xlib pyudev pyinputevent
--  ];
+-  buildInputs = with stdenv.lib;
+-  [ pkgconfig gettext python gtk2 pygtk dbus-python gdk-pixbuf upower makeWrapper ];
 -
--  postPatch = ''
--    touch README
--    export UDEV_RULES_PATH="$out/lib/udev/rules.d"
+-  dontConfigure = true;
+-
+-  buildPhase = ''
+-    python setup.py build
 -  '';
 -
--  postFixup = ''
--    wrapPythonPrograms
+-  installPhase = ''
+-    python setup.py install --prefix $out
+-    wrapProgram "$out/bin/batti" \
+-      --set PYTHONPATH "$PYTHONPATH:$(toPythonPath $out)" \
+-      --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE" \
+-      --prefix XDG_DATA_DIRS : "$out/share:$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH"
 -  '';
+-
 -
 -  meta = with stdenv.lib; {
--    description = "A set of tools for configuring the Logitech G15 keyboard";
--    # Doesn't work with new `keyring` library which is Python 3-only now.
--    # https://github.com/Gnome15/gnome15/issues/29
--    broken = true;
--    license = licenses.gpl3;
--    homepage = https://gnome15.org/;
+-    description = "An {UPower,GTK}-based battery monitor for the system tray";
+-    longDescription = ''
+-      Batti is a simple battery monitor for the system tray. Batti
+-      uses UPower, and if that is missing DeviceKit.Power, for it's
+-      power information.
+-    '';
+-    homepage = http://batti-gtk.googlecode.com/;
+-    license = licenses.lgpl2Plus;
+-    maintainers = [ maintainers.AndersonTorres ];
 -    platforms = platforms.linux;
--    maintainers = with maintainers; [ abbradar ];
+-    broken = true;  # see https://github.com/NixOS/nixpkgs/pull/4031#issuecomment-56283520
 -  };
 -}
+-
+-# TODO: fix the "icon not found" problems...
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index a2068fb9576d..320091f13514 100644
+index 320091f13514..68730943dff1 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -130,6 +130,7 @@ mapAliases ({
-   git-hub = gitAndTools.git-hub; # added 2016-04-29
-   glib_networking = glib-networking; # added 2018-02-25
-   gnome-mpv = celluloid; # added 2019-08-22
-+  gnome15 = throw "gnome15 has been removed from nixpkgs, as it's unmaintained and depends on deprecated libraries."; # added 2019-12-10
-   gmic_krita_qt = gmic-qt-krita; # added 2019-09-07
-   gnome-themes-standard = gnome-themes-extra; # added 2018-03-14
-   gnome_doc_utils = gnome-doc-utils; # added 2018-02-25
+@@ -48,6 +48,7 @@ mapAliases ({
+   at_spi2_core = at-spi2-core; # added 2018-02-25
+   bar-xft = lemonbar-xft;  # added 2015-01-16
+   bashCompletion = bash-completion; # Added 2016-09-28
++  batti = throw "batti has been removed from nixpkgs, as it was unmaintained"; # added 2019-12-10
+   beegfs = throw "beegfs has been removed."; # added 2019-11-24
+   bridge_utils = bridge-utils;  # added 2015-02-20
+   bro = zeek; # added 2019-09-29
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ce9223fafa0d..c27a67c91fa0 100644
+index c27a67c91fa0..819a81a7370a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3550,10 +3550,6 @@ in
+@@ -18014,8 +18014,6 @@ in
  
-   gnirehtet = callPackage ../tools/networking/gnirehtet { };
+   batik = callPackage ../applications/graphics/batik { };
  
--  gnome15 = callPackage ../applications/misc/gnome15 {
--    inherit (gnome2) gnome_python gnome_python_desktop;
--  };
+-  batti = callPackage ../applications/misc/batti { };
 -
-   gnome-builder = callPackage ../applications/editors/gnome-builder { };
+   baudline = callPackage ../applications/audio/baudline { };
  
-   gnome-keysign = callPackage ../tools/security/gnome-keysign { };
+ 
