@@ -1,30 +1,37 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "pjones" <pjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python.pkgs.fpylll: add changelog
-Date: Wed, 27 Nov 2019 21:26:20 +0000
-Message-ID: <74372.patch.0dcd09b1b608@nixpkgs.nixlore.dev>
-In-Reply-To: <74372@nixpkgs.nixlore.dev>
-References: <74372@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpdris2: use python3 for #74295
+Date: Wed, 27 Nov 2019 21:34:46 +0000
+Message-ID: <74373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74372/commits/0dcd09b1b6088d31f4bc9e23bb87466b0bfd591a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74373
+X-GitHub-Login: pjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fpylll/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/fpylll/default.nix b/pkgs/development/python-modules/fpylll/default.nix
-index 3236a3de16fd..7bc4ed82fea7 100644
---- a/pkgs/development/python-modules/fpylll/default.nix
-+++ b/pkgs/development/python-modules/fpylll/default.nix
-@@ -54,6 +54,7 @@ buildPythonPackage rec {
- 
-   meta = {
-     description = "A Python interface for fplll";
-+    changelog = "https://github.com/fplll/fpylll/releases/tag/${version}";
-     homepage = https://github.com/fplll/fpylll;
-     maintainers = with lib.maintainers; [ timokau ];
-     license = lib.licenses.gpl2Plus;
+Update to python3 as per #74295
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @worldofpeace
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74373
+base-commit: 746a888f86f2811359d191ea60564bfdfb96fefa
