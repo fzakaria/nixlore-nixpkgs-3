@@ -1,21 +1,21 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "NilsIrl" <NilsIrl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: No colour in alacritty when installed via `configuration.nix`
-Date: Wed, 27 Nov 2019 16:04:08 +0000
-Message-ID: <71300.c559149830@nixpkgs.nixlore.dev>
+Date: Wed, 27 Nov 2019 16:06:23 +0000
+Message-ID: <71300.c559150769@nixpkgs.nixlore.dev>
 In-Reply-To: <71300@nixpkgs.nixlore.dev>
 References: <71300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71300#issuecomment-559149830
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71300#issuecomment-559150769
+X-GitHub-Login: NilsIrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I see your point, thanks.
+Actually by hypothesis might be wrong because running this:
 
-Seems to be set in [nixos/modules/config/terminfo.nix](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/config/terminfo.nix). Maybe @worldofpeace can help?
+```
+$ export TERMINFO_DIRS=/run/current-system/sw/share/terminfo
+```
 
----
-
-Also, related PR to [neovim/unibilium](https://github.com/neovim/unibilium) that caused this issue: https://github.com/neovim/unibilium/pull/12
+doesn't fix the problem, `nvim` still doesn't have colours.
