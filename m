@@ -1,46 +1,30 @@
-From: "yurkobb" <yurkobb@users.noreply.github.com>
+From: "Yury Bulka" <setthemfree@privacyrequired.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ffmpeg-full: enable jack
-Date: Wed, 27 Nov 2019 13:04:15 +0000
-Message-ID: <74331@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ffmpeg-full: enable jack
+Date: Wed, 27 Nov 2019 13:04:16 +0000
+Message-ID: <74331.patch.6f1cca065793@nixpkgs.nixlore.dev>
+In-Reply-To: <74331@nixpkgs.nixlore.dev>
+References: <74331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74331/commits/6f1cca065793a9186803c997ed6d4a980d9a6cc8
 X-GitHub-Login: yurkobb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ffmpeg-full did not enable jack support in the build, although it included libjack in the build inputs. IMO, the full build of ffmpeg should include jack support. It's useful for recording screencasts of audio applications, for instance.
-
-Warning - I'm not sure if this will not break on Darwin as the file contains the following note:
-```
- * Need fixes to support Darwin:
- *   frei0r game-music-emu gsm libjack2 libmfx(intel-media-sdk) libssh
- *   libvpx(stable 1.3.0) openal openjpeg pulseaudio rtmpdump samba vid-stab
- *   wavpack x265 xavs
-```
-However, other mentioned packages are enabled in the ./configure options, so I don't see why libjack shouldn't be.
-
-###### Things done
-Enabled libjack in the ./configure arguments.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @codyopel @fuuzetsu
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74331
-base-commit: ee0d88c3b1a8891daaf5b22704122ba900a988c0
+ pkgs/development/libraries/ffmpeg-full/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/libraries/ffmpeg-full/default.nix b/pkgs/development/libraries/ffmpeg-full/default.nix
+index 9ab112dac127..f3e3d0842a4f 100644
+--- a/pkgs/development/libraries/ffmpeg-full/default.nix
++++ b/pkgs/development/libraries/ffmpeg-full/default.nix
+@@ -353,6 +353,7 @@ stdenv.mkDerivation rec {
+     #(enableFeature (cdio-paranoia != null && gplLicensing) "libcdio")
+     (enableFeature (if isLinux then libdc1394 != null && libraw1394 != null else false) "libdc1394")
+     (enableFeature (libiconv != null) "iconv")
++    (enableFeature (libjack2 != null) "libjack")
+     #(enableFeature (if isLinux then libiec61883 != null && libavc1394 != null && libraw1394 != null else false) "libiec61883")
+     (enableFeature (if isLinux && !isAarch64 then libmfx != null else false) "libmfx")
+     (enableFeature (libmodplug != null) "libmodplug")
