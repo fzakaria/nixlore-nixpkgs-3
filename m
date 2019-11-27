@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "piotrkundu" <piotrkundu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.tensorflow: 1.15.0 -> 2.0.0
-Date: Tue, 26 Nov 2019 07:10:36 +0000
-Message-ID: <70910.c558493246@nixpkgs.nixlore.dev>
-In-Reply-To: <70910@nixpkgs.nixlore.dev>
-References: <70910@nixpkgs.nixlore.dev>
+Subject: Re: Android emulator crashes when launched from Android Studio FHS environment
+Date: Wed, 27 Nov 2019 13:28:10 +0000
+Message-ID: <70844.c559087106@nixpkgs.nixlore.dev>
+In-Reply-To: <70844@nixpkgs.nixlore.dev>
+References: <70844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70910#issuecomment-558493246
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70844#issuecomment-559087106
+X-GitHub-Login: piotrkundu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh did you want to make an exception to the single version rule in python packages?
+joshuaduong is going to have a field day on his next interview: "Tell me about the last time you ....?"
