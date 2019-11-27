@@ -1,18 +1,17 @@
-From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/nfs: Allow Kerberized NFS
-Date: Wed, 27 Nov 2019 15:09:16 +0000
-Message-ID: <73989.c559126594@nixpkgs.nixlore.dev>
+Date: Wed, 27 Nov 2019 15:30:18 +0000
+Message-ID: <73989.c559135544@nixpkgs.nixlore.dev>
 In-Reply-To: <73989@nixpkgs.nixlore.dev>
 References: <73989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73989#issuecomment-559126594
-X-GitHub-Login: kwohlfahrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73989#issuecomment-559135544
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All of the tests here are OK now. Remaining question are:
+> should keyutils be part of the default systemPackages?
 
-- How should `/etc/request-key.conf` be generated? The issues linked above require different lines in this file.
-- should `keyutils` be part of the default `systemPackages`?
+If it's only needed for kerberos I would say to install it behind a guard like `krb5.enable`.
