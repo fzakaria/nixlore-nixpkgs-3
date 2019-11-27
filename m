@@ -1,39 +1,80 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.kernel-*: port to python
-Date: Wed, 27 Nov 2019 08:03:40 +0000
-Message-ID: <74313@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.kernel-*: port to python
+Date: Wed, 27 Nov 2019 08:03:41 +0000
+Message-ID: <74313.patch.a610202cb631@nixpkgs.nixlore.dev>
+In-Reply-To: <74313@nixpkgs.nixlore.dev>
+References: <74313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74313/commits/a610202cb631db0a1f56c724c6d879b6fb8960dd
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#72828
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @tfc
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/74313)
+ nixos/tests/kernel-latest.nix  | 6 +++---
+ nixos/tests/kernel-lts.nix     | 6 +++---
+ nixos/tests/kernel-testing.nix | 6 +++---
+ 3 files changed, 9 insertions(+), 9 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/74313
-base-commit: 1b5df99e7aefbeb7e0566bf819f502908399488c
+diff --git a/nixos/tests/kernel-latest.nix b/nixos/tests/kernel-latest.nix
+index f30bd2e2e760..f09d0926d223 100644
+--- a/nixos/tests/kernel-latest.nix
++++ b/nixos/tests/kernel-latest.nix
+@@ -1,4 +1,4 @@
+-import ./make-test.nix ({ pkgs, ...} : {
++import ./make-test-python.nix ({ pkgs, ...} : {
+   name = "kernel-latest";
+   meta = with pkgs.stdenv.lib.maintainers; {
+     maintainers = [ nequissimus ];
+@@ -11,7 +11,7 @@ import ./make-test.nix ({ pkgs, ...} : {
+ 
+   testScript =
+     ''
+-      $machine->succeed("uname -s | grep 'Linux'");
+-      $machine->succeed("uname -a | grep '${pkgs.linuxPackages_latest.kernel.version}'");
++      assert "Linux" in machine.succeed("uname -s")
++      assert "${pkgs.linuxPackages_latest.kernel.version}" in machine.succeed("uname -a")
+     '';
+ })
+diff --git a/nixos/tests/kernel-lts.nix b/nixos/tests/kernel-lts.nix
+index 28717fa6a844..bad706d63c03 100644
+--- a/nixos/tests/kernel-lts.nix
++++ b/nixos/tests/kernel-lts.nix
+@@ -1,4 +1,4 @@
+-import ./make-test.nix ({ pkgs, ...} : {
++import ./make-test-python.nix ({ pkgs, ...} : {
+   name = "kernel-lts";
+   meta = with pkgs.stdenv.lib.maintainers; {
+     maintainers = [ nequissimus ];
+@@ -11,7 +11,7 @@ import ./make-test.nix ({ pkgs, ...} : {
+ 
+   testScript =
+     ''
+-      $machine->succeed("uname -s | grep 'Linux'");
+-      $machine->succeed("uname -a | grep '${pkgs.linuxPackages.kernel.version}'");
++      assert "Linux" in machine.succeed("uname -s")
++      assert "${pkgs.linuxPackages.kernel.version}" in machine.succeed("uname -a")
+     '';
+ })
+diff --git a/nixos/tests/kernel-testing.nix b/nixos/tests/kernel-testing.nix
+index 276d2de12bb5..b7e10ebd5bd1 100644
+--- a/nixos/tests/kernel-testing.nix
++++ b/nixos/tests/kernel-testing.nix
+@@ -1,4 +1,4 @@
+-import ./make-test.nix ({ pkgs, ...} : {
++import ./make-test-python.nix ({ pkgs, ...} : {
+   name = "kernel-testing";
+   meta = with pkgs.stdenv.lib.maintainers; {
+     maintainers = [ nequissimus ];
+@@ -11,7 +11,7 @@ import ./make-test.nix ({ pkgs, ...} : {
+ 
+   testScript =
+     ''
+-      $machine->succeed("uname -s | grep 'Linux'");
+-      $machine->succeed("uname -a | grep '${pkgs.linuxPackages_testing.kernel.modDirVersion}'");
++      assert "Linux" in machine.succeed("uname -s")
++      assert "${pkgs.linuxPackages_testing.kernel.modDirVersion}" in machine.succeed("uname -a")
+     '';
+ })
