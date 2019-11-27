@@ -1,21 +1,36 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "XVilka" <XVilka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pango, pygtk: fixing up newer pango and pygtk
-Date: Wed, 27 Nov 2019 15:06:02 +0000
-Message-ID: <74282.c559125236@nixpkgs.nixlore.dev>
-In-Reply-To: <74282@nixpkgs.nixlore.dev>
-References: <74282@nixpkgs.nixlore.dev>
+Subject: julia-1.3.0 version bump
+Date: Wed, 27 Nov 2019 15:06:52 +0000
+Message-ID: <74338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74282#issuecomment-559125236
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74338
+X-GitHub-Login: XVilka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Or just drop the single virtual call https://github.com/flathub/org.glimpse_editor.Glimpse/blob/master/patches/pygtk-Drop-the-PangoFont-find_shaper-virtual-method.patch. Alatiera is planning an upstream MR.
+The Nix version is old. Current stable version is 1.3.0:
 
-Hm, yeah, maybe we should just go down that route after all. Even if there is still code using this, my intuition would be that it's probably not too hard to patch, if the code can't be deprecated. At this point after a bit of digging, and as has been mentioned before, I think that we might have enough reasons to maybe not proceed with splitting the pango versions and instead deprecate as many pygtk things as we can, go with the removal of the find_shaper binding (above patch), update whatever is possible to python3 and pygtk-alternatives and then see. Since we already can't seem to be able to get away with something "simple".
+## Current stable release: v1.3.0 (Nov 25, 2019)
 
-And this PR we could convert to just a version bump (+ pytgtk patches) and possibly track the things from here.
+- https://github.com/JuliaLang/julia/releases/tag/v1.3.0
+- https://github.com/JuliaLang/julia/releases/download/v1.3.0/julia-1.3.0.tar.gz
 
-What do you think?
+## New language features
+
+-    Support for Unicode 12.1.0 (#32002).
+-    Methods can now be added to an abstract type (#31916).
+-    Support for unicode bold digits and double-struck digits 0 through 9 as valid identifiers (#32838).
+-    Added the syntax var"#str#" for printing and parsing non-standard variable names (#32408).
+
+## Multi-threading changes
+
+-    New experimental Threads.@spawn macro that runs a task on any available thread (#32600).
+-    All system-level I/O operations (e.g. files and sockets) are now thread-safe. This does not include subtypes of IO that are entirely in-memory, such as IOBuffer, although it specifically does include BufferStream. (#32309, #32174, #31981, #32421).
+-    The global random number generator (GLOBAL_RNG) is now thread-safe (and thread-local) (#32407).
+-    New Channel(f::Function, spawn=true) keyword argument to schedule the created Task on any available thread, matching the behavior of Threads.@spawn (#32872).
+-    Simplified the Channel constructor, which is now easier to read and more idiomatic julia. Use of the keyword arguments csize and ctype is now discouraged (#30855, #32818).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/74338
