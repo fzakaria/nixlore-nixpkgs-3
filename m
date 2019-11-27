@@ -1,15 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "NilsIrl" <NilsIrl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: No colour in alacritty when installed via `configuration.nix`
-Date: Wed, 27 Nov 2019 14:35:49 +0000
-Message-ID: <71300.c559112901@nixpkgs.nixlore.dev>
+Date: Wed, 27 Nov 2019 14:52:41 +0000
+Message-ID: <71300.c559119765@nixpkgs.nixlore.dev>
 In-Reply-To: <71300@nixpkgs.nixlore.dev>
 References: <71300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71300#issuecomment-559112901
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71300#issuecomment-559119765
+X-GitHub-Login: NilsIrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, then it's a problem with terminfo recognition. I'll look into it.
+According to [`:help term.txt`](https://github.com/neovim/neovim/blob/master/runtime/doc/term.txt), `nvim` uses the [`unibilium`](https://github.com/mauke/unibilium) library to parse terminfo.
