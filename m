@@ -1,52 +1,50 @@
-From: "Ben Gamari" <ben@smart-cactus.org>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gitlab-runner: reload on config change
-Date: Wed, 27 Nov 2019 22:05:14 +0000
-Message-ID: <74379.patch.848af2c6fc21@nixpkgs.nixlore.dev>
-In-Reply-To: <74379@nixpkgs.nixlore.dev>
-References: <74379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Firefox with extensions and global config
+Date: Wed, 27 Nov 2019 22:11:37 +0000
+Message-ID: <74297.c559267844@nixpkgs.nixlore.dev>
+In-Reply-To: <74297@nixpkgs.nixlore.dev>
+References: <74297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74379/commits/848af2c6fc214b12a34442574755826678251181
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74297#issuecomment-559267844
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With this change it is no longer required to restart the runner on every
-change. Instead it can just reload it's config while running.
----
- .../services/continuous-integration/gitlab-runner.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+> This is already the case. The options `extraPrefs` and `extraPolicies` do exactly that. The other options are convenience features that I think are important to make visible and abstract away. Because otherwise nobody knows these options are available or how exactly to set them ( as often times you have to set multiple settings in userPref.json and in the enterprise Policy to have the desired effect)
 
-diff --git a/nixos/modules/services/continuous-integration/gitlab-runner.nix b/nixos/modules/services/continuous-integration/gitlab-runner.nix
-index 3d307b1abcf8..bd4cf6a37bad 100644
---- a/nixos/modules/services/continuous-integration/gitlab-runner.nix
-+++ b/nixos/modules/services/continuous-integration/gitlab-runner.nix
-@@ -120,10 +120,16 @@ in
-         ++ optional hasDocker "docker.service";
-       requires = optional hasDocker "docker.service";
-       wantedBy = [ "multi-user.target" ];
-+      reloadIfChanged = true;
-+      restartTriggers = [
-+         config.environment.etc."gitlab-runner/config.toml".source
-+      ];
-       serviceConfig = {
-+        StateDirectory = "gitlab-runner";
-+        ExecReload= "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
-         ExecStart = ''${cfg.package.bin}/bin/gitlab-runner run \
-           --working-directory ${cfg.workDir} \
--          --config ${configFile} \
-+          --config /etc/gitlab-runner/config.toml \
-           --service gitlab-runner \
-           --user gitlab-runner \
-         '';
-@@ -138,6 +144,9 @@ in
-     # Make the gitlab-runner command availabe so users can query the runner
-     environment.systemPackages = [ cfg.package ];
- 
-+    # Make sure the config can be reloaded on change
-+    environment.etc."gitlab-runner/config.toml".source = configFile;
-+
-     users.users.gitlab-runner = {
-       group = "gitlab-runner";
-       extraGroups = optional hasDocker "docker";
+I am still not convinced the package should expose convenience features. Could we have the low-level options and let the convenience be handled by external helpers? Something like this overlay:
+
+```nix
+(self: super: {
+  firefoxCustomization.enableDarkDevTools = config: super.lib.recursiveUpdate config {
+    lockPrefs = {
+      "devtools.theme" = "dark";
+    };
+  };
+
+  firefoxCustomization.disableManualExtensions = config: super.lib.recursiveUpdate config {
+    policies = {
+        ExtensionSettings = {
+          "*" = {
+            blocked_install_message = "You can't have manual extension mixed with nix extensions";
+            installation_mode = "blocked";
+          };
+        };
+    };
+    lockPrefs = {
+      "extensions.getAddons.showPane" = false;
+      "extensions.htmlaboutaddons.recommendations.enabled" = false;
+      "app.update.auto" = false;
+    };
+  };
+
+  myFirefox = super.firefox.override {
+    config = super.lib.pipe super.firefox.defaultConfig [
+      self.firefoxCustomization.enableDarkDevTools
+      self.firefoxCustomization.disableManualExtensions
+    ];
+  };
+})
+```
