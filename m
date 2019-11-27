@@ -1,35 +1,38 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cntr: 1.2.0 -> 1.2.1
-Date: Wed, 27 Nov 2019 10:12:21 +0000
-Message-ID: <74318@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cntr: 1.2.0 -> 1.2.1
+Date: Wed, 27 Nov 2019 10:12:22 +0000
+Message-ID: <74318.patch.bab9a6f8a861@nixpkgs.nixlore.dev>
+In-Reply-To: <74318@nixpkgs.nixlore.dev>
+References: <74318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74318/commits/bab9a6f8a861ded3c7e2d689f1c07bc6edffe02a
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74318
-base-commit: 6225fc5303b8d6c9972657ff7ff1270d5e16bb4e
+ pkgs/applications/virtualization/cntr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/cntr/default.nix b/pkgs/applications/virtualization/cntr/default.nix
+index 13afe0a42619..698f6df0673a 100644
+--- a/pkgs/applications/virtualization/cntr/default.nix
++++ b/pkgs/applications/virtualization/cntr/default.nix
+@@ -2,13 +2,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cntr";
+-  version = "1.2.0";
++  version = "1.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Mic92";
+     repo = "cntr";
+     rev = version;
+-    sha256 = "0lmbsnjia44h4rskqkv9yc7xb6f3qjgbg8kcr9zqnr7ivr5fjcxg";
++    sha256 = "0dhfz7aj3cqi974ybf0axchih40rzrs9m8bxhwz1hgig57aisfc0";
+   };
+ 
+   cargoSha256 = "0xkwza9fx61pvlsm0s3dxc9i09mqp6c9df8w63fyiq7174vjxryx";
