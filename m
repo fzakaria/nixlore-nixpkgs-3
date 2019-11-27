@@ -1,15 +1,17 @@
-From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
+From: "dredozubov" <dredozubov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/nfs: Allow Kerberized NFS
-Date: Wed, 27 Nov 2019 11:13:47 +0000
-Message-ID: <73989.c559043875@nixpkgs.nixlore.dev>
-In-Reply-To: <73989@nixpkgs.nixlore.dev>
-References: <73989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apple_sdk: broken link update
+Date: Wed, 27 Nov 2019 11:40:50 +0000
+Message-ID: <73984.c559052582@nixpkgs.nixlore.dev>
+In-Reply-To: <73984@nixpkgs.nixlore.dev>
+References: <73984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73989#issuecomment-559043875
-X-GitHub-Login: kwohlfahrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73984#issuecomment-559052582
+X-GitHub-Login: dredozubov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I figured out the build failure - I copied the test structure from the kerberos tests, which I wrote last year. It turns out they were never enabled in `release-combined.nix`, because I didn't know this was a necessary step, and the way I'd been calling them doesn't work.
+I've read a bit about how staging branches are used in the nixpkgs, so I changed the base branch of this PR to be `staging`. @veprbl Can you clarify if that's what you had in mind?
+
+In the process I made a messy force-push which assigned a lot of people as reviewers. I don't think I have permissions to remove reviewers from the PR - sorry about that, hope it's not a huge deal. 🙏
