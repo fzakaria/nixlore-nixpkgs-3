@@ -1,17 +1,15 @@
-From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/nfs: Allow Kerberized NFS
-Date: Wed, 27 Nov 2019 21:39:40 +0000
-Message-ID: <73989.c559259922@nixpkgs.nixlore.dev>
-In-Reply-To: <73989@nixpkgs.nixlore.dev>
-References: <73989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [r19.09] qt512.qtbase: add patch for CVE-2019-18281
+Date: Wed, 27 Nov 2019 22:23:25 +0000
+Message-ID: <73805.c559270946@nixpkgs.nixlore.dev>
+In-Reply-To: <73805@nixpkgs.nixlore.dev>
+References: <73805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73989#issuecomment-559259922
-X-GitHub-Login: kwohlfahrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73805#issuecomment-559270946
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With the patch to `keyutils`, this causes a mass-rebuild so I have changed the base to `staging`. This patch is required because base `keyutils` ignores symlinks in `/etc/request-key.d`, which is probably the best solution for combining multiple configurations (e.g. for CIFS + NFS).
-
-I will make an effort to upstream this patch.
+Poke @globin @ckauhaus
