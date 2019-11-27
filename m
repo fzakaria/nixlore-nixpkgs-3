@@ -1,69 +1,37 @@
-From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
+From: "d-xo" <d-xo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.sphinxcontrib-fulltoc: init at 1.2.0
-Date: Wed, 27 Nov 2019 16:52:38 +0000
-Message-ID: <74346.patch.3beba4b981d4@nixpkgs.nixlore.dev>
-In-Reply-To: <74346@nixpkgs.nixlore.dev>
-References: <74346@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wireguard-tools: 0.0.20191012 -> 0.0.20191127
+Date: Wed, 27 Nov 2019 16:57:19 +0000
+Message-ID: <74347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74346/commits/3beba4b981d436a0aa100bf773d9a20caa15d6c3
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74347
+X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../sphinxcontrib-fulltoc/default.nix         | 30 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/sphinxcontrib-fulltoc/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib-fulltoc/default.nix b/pkgs/development/python-modules/sphinxcontrib-fulltoc/default.nix
-new file mode 100644
-index 000000000000..57535c6f137c
---- /dev/null
-+++ b/pkgs/development/python-modules/sphinxcontrib-fulltoc/default.nix
-@@ -0,0 +1,30 @@
-+{ lib, buildPythonPackage, fetchPypi, pythonOlder, sphinx, pbr }:
-+
-+buildPythonPackage rec {
-+  pname = "sphinxcontrib-fulltoc";
-+  version = "1.2.0";
-+
-+  # pkgutil namespaces are broken in nixpkgs (because they can't scan multiple
-+  # directories). But python2 is EOL, so not supporting it, should be ok.
-+  disabled = pythonOlder "3";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1nbwflv9szyh37yr075xhck8b4gg2c7g3sa38mfi7wv7qhpxcif8";
-+  };
-+
-+  nativeBuildInputs = [ pbr ];
-+  propagatedBuildInputs = [ sphinx ];
-+
-+  # There are no unit tests
-+  doCheck = false;
-+  # Ensure package importing works
-+  pythonImportsCheck = [ "sphinxcontrib.fulltoc" ];
-+
-+  meta = with lib; {
-+    description = "Include a full table of contents in your Sphinx HTML sidebar";
-+    homepage = "https://sphinxcontrib-fulltoc.readthedocs.org/";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ jluttine ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 29fbf3cd8a14..87bb751d0280 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5626,6 +5626,8 @@ in {
- 
-   sphinxcontrib-devhelp = callPackage ../development/python-modules/sphinxcontrib-devhelp {};
- 
-+  sphinxcontrib-fulltoc = callPackage ../development/python-modules/sphinxcontrib-fulltoc { };
-+
-   sphinxcontrib-htmlhelp = callPackage ../development/python-modules/sphinxcontrib-htmlhelp {};
- 
-   sphinxcontrib-jsmath = callPackage ../development/python-modules/sphinxcontrib-jsmath {};
+new snapshot: https://lists.zx2c4.com/pipermail/wireguard/2019-November/004658.html
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @elseym @ericsagnes @Mic92 @zx2c4 @globin @Ma27
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74347
+base-commit: 222932255ef611b0ec7c2cdf243e05804c661deb
