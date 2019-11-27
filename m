@@ -1,31 +1,35 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krohnkite: init at 0.5
-Date: Wed, 27 Nov 2019 03:14:22 +0000
-Message-ID: <74262.r323408090@nixpkgs.nixlore.dev>
-In-Reply-To: <74262@nixpkgs.nixlore.dev>
-References: <74262@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ncspot: 2019-10-12 -> 0.1.1
+Date: Wed, 27 Nov 2019 03:48:22 +0000
+Message-ID: <74304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74262#pullrequestreview-323408090
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74304
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
 
-fails during install
+###### Things done
 
-```
-building '/nix/store/wm5pjr3qhppacvjq4y3xjblqbz3la933-krohnkite-0.5.drv'...
-unpacking sources
-unpacking source archive /nix/store/9i2chn7id4hjj290x0cycfk31wzb5s89-source
-source root is source
-patching sources
-configuring
-no configure script, doing nothing
-glibPreInstallPhase
-installing
-Error: Installation of /nix/store/9i2chn7id4hjj290x0cycfk31wzb5s89-source failed: No metadata file in package: /nix/store/9i2chn7id4hjj290x0cycfk31wzb5s89-source
-builder for '/nix/store/wm5pjr3qhppacvjq4y3xjblqbz3la933-krohnkite-0.5.drv' failed with exit code 4
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74304
+base-commit: a1f82db35130229f05203623dd6188c0b3ec4a53
