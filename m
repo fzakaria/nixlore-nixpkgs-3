@@ -1,26 +1,37 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpdris2: use python3 for #74295
-Date: Wed, 27 Nov 2019 21:53:22 +0000
-Message-ID: <74373.rc351511929@nixpkgs.nixlore.dev>
-In-Reply-To: <74373.patch.db091af22841@nixpkgs.nixlore.dev>
-References: <74373@nixpkgs.nixlore.dev> <74373.patch.db091af22841@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnirehtet: 2.3 -> 2.4
+Date: Wed, 27 Nov 2019 21:54:57 +0000
+Message-ID: <74377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74373#discussion_r351511929
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74377
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/mpdris2/default.nix b/pkgs/tools/audio/mpdris2/default.nix
-> @@ -1,4 +1,7 @@
-> -{ stdenv, fetchurl, autoreconfHook, intltool
-> +{ stdenv
-> +, fetchurl
-> +, autoreconfHook
-> +, intltool
->  , pythonPackages
+###### Motivation for this change
 
-```suggestion
-, python3Packages
-```
+https://github.com/Genymobile/gnirehtet/releases/tag/v2.4
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @symphorien
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74377
+base-commit: 0ee0489d42e6f0df5991113caee6feae97bca057
