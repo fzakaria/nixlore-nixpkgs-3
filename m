@@ -1,38 +1,60 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imapfilter: 2.6.14 -> 2.6.16
-Date: Wed, 27 Nov 2019 12:31:25 +0000
-Message-ID: <74327.patch.c4bd6b63d1e0@nixpkgs.nixlore.dev>
-In-Reply-To: <74327@nixpkgs.nixlore.dev>
-References: <74327@nixpkgs.nixlore.dev>
+Subject: Initrd vs predictable interface names
+Date: Wed, 27 Nov 2019 12:32:34 +0000
+Message-ID: <74328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74327/commits/c4bd6b63d1e001ea610a663e655d57572f866082
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74328
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/mailreaders/imapfilter.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+Initrd networking does not use predictable interface names, but does enable DHCP on the interfaces that are specified by the normal (networking.) configuration. 
 
-diff --git a/pkgs/applications/networking/mailreaders/imapfilter.nix b/pkgs/applications/networking/mailreaders/imapfilter.nix
-index 9f05020f2c3f..587cc40aadaa 100644
---- a/pkgs/applications/networking/mailreaders/imapfilter.nix
-+++ b/pkgs/applications/networking/mailreaders/imapfilter.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "imapfilter";
--  version = "2.6.14";
-+  version = "2.6.16";
- 
-   src = fetchFromGitHub {
-     owner = "lefcha";
-     repo = "imapfilter";
-     rev = "v${version}";
--    sha256 = "09aq9gw1vz0zl6k4fb4zdm6cpjhddsl13asfjx3qy21pbw0azmj6";
-+    sha256 = "0f65sg6hhv6778fxwsz4hvarbm97dsb8jj0mg7a9qs273r35pqck";
-   };
- 
-   makeFlagsArray = "PREFIX=$(out)";
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Enable boot.initrd.network
+2. Enable predictable interface names (default)
+3. Enable useDHCP on one interface
+4. Boot to initrd
+
+**Expected behavior**
+DHCP should be used on all interfaces that have DHCP enabled.
+
+**Screenshots**
+![photo_2019-11-27_13-30-49](https://user-images.githubusercontent.com/3250809/69723553-22ddbb00-111a-11ea-9eec-f3a66f16d3a4.jpg)
+
+**Additional context**
+Add any other context about the problem here.
+
+**Metadata**
+Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
+I can't because I can not unlock the root drive without networking ;)
+But here's the info from another computer running the same channel and kernel:
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.0, NixOS, 20.03.20191125.89b2c0b (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20191022_9cac895`
+ - channels(root): `"nixos-20.03pre202991.57cf4eb83bc"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+- boot.initrd.network
+```
+
+CC @edolstra
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/74328
