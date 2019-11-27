@@ -1,15 +1,28 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cri-o: v1.16.0 -> v1.16.1
-Date: Wed, 27 Nov 2019 10:40:59 +0000
-Message-ID: <74320.c559032408@nixpkgs.nixlore.dev>
-In-Reply-To: <74320@nixpkgs.nixlore.dev>
-References: <74320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chefdk: fix build
+Date: Wed, 27 Nov 2019 10:55:17 +0000
+Message-ID: <74314.rc351220488@nixpkgs.nixlore.dev>
+In-Reply-To: <74314.patch.30e7d12e1c9f@nixpkgs.nixlore.dev>
+References: <74314@nixpkgs.nixlore.dev> <74314.patch.30e7d12e1c9f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74320#issuecomment-559032408
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74314#discussion_r351220488
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build cri-o
+> diff --git a/pkgs/development/tools/chefdk/default.nix b/pkgs/development/tools/chefdk/default.nix
+> @@ -1,7 +1,7 @@
+>  { lib, bundlerEnv, bundlerUpdateScript, ruby_2_4, perl, autoconf }:
+>  
+>  bundlerEnv {
+> -  pname = "chef-dk";
+> +  name = "chef-dk-2.4.17";
+
+Apparently `bundlerEnv` supports using:
+
+```nix
+  pname = "chef-dk";
+  version = "2.4.17";
+```
