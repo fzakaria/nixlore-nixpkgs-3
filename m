@@ -1,17 +1,18 @@
-From: "dredozubov" <dredozubov@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apple_sdk: broken link update
-Date: Wed, 27 Nov 2019 11:40:50 +0000
-Message-ID: <73984.c559052582@nixpkgs.nixlore.dev>
-In-Reply-To: <73984@nixpkgs.nixlore.dev>
-References: <73984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustCrate: add lib output
+Date: Wed, 27 Nov 2019 11:46:13 +0000
+Message-ID: <73803.c559054144@nixpkgs.nixlore.dev>
+In-Reply-To: <73803@nixpkgs.nixlore.dev>
+References: <73803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73984#issuecomment-559052582
-X-GitHub-Login: dredozubov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73803#issuecomment-559054144
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've read a bit about how staging branches are used in the nixpkgs, so I changed the base branch of this PR to be `staging`. @veprbl Can you clarify if that's what you had in mind?
+@GrahamcOfBorg build buildRustCrateTests.allocNoStdLibTest buildRustCrateTests.brotliDecompressorTest buildRustCrateTests.brotliTest buildRustCrateTests.crateBinNoPath1 buildRustCrateTests.crateBinNoPath2 buildRustCrateTests.crateBinNoPath3 buildRustCrateTests.crateBinNoPath4 buildRustCrateTests.crateBinRename1 buildRustCrateTests.crateBinRename2 buildRustCrateTests.crateBinWithPath buildRustCrateTests.customLibName buildRustCrateTests.customLibNameAndLibPath buildRustCrateTests.libPath buildRustCrateTests.srcLib cargo-download cargo-update carnix toml2nix
 
-In the process I made a messy force-push which assigned a lot of people as reviewers. I don't think I have permissions to remove reviewers from the PR - sorry about that, hope it's not a huge deal. 🙏
+
+Rerunning due to darwin failure. Not sure if that is flaky on that strange platform.
