@@ -1,21 +1,27 @@
-From: "dR3b" <dR3b@users.noreply.github.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [19.09] gitea: 1.9.6 -> 1.10.1
-Date: Wed, 27 Nov 2019 05:14:58 +0000
-Message-ID: <73741.c558932205@nixpkgs.nixlore.dev>
-In-Reply-To: <73741@nixpkgs.nixlore.dev>
-References: <73741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildBazelPackage: allow specifying whether to remove rules_cc
+Date: Wed, 27 Nov 2019 05:24:53 +0000
+Message-ID: <74013.rc351100636@nixpkgs.nixlore.dev>
+In-Reply-To: <74013.rc350909092@nixpkgs.nixlore.dev>
+References: <74013@nixpkgs.nixlore.dev> <74013.rc350909092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73741#issuecomment-558932205
-X-GitHub-Login: dR3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74013#discussion_r351100636
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Where exactly is the problem with updating to version 1.10?
+> diff --git a/pkgs/build-support/build-bazel-package/default.nix b/pkgs/build-support/build-bazel-package/default.nix
+> @@ -4,10 +4,20 @@
+> [...]
+> +  name
+> +, bazelFlags ? []
+> +, bazelBuildFlags ? []
+> +, bazelFetchFlags ? []
+> +, bazelTarget
+> +, buildAttrs
+> +, fetchAttrs
+> +, removeRulesCC ? true
 
-Standstill means simply postponing the effort until later. At some point you have to do it anyway. 
-
-Who guarantees a quick fix to the old version? If a bug in the current version is no longer present but in the old version it is, who controls this? Maybe bugs have been fixed, which were not made public?
-
-Not doing updates is not a good option in my eyes.
+@Profpatsch - done!
