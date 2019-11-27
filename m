@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_python3.pkgs.babelgladeextractor:_0.6.0_?= =?utf-8?q?=E2=86=92_0.6.1?=
-Date: Wed, 27 Nov 2019 23:41:25 +0000
-Message-ID: <74374.merged.1574898085@nixpkgs.nixlore.dev>
-In-Reply-To: <74374@nixpkgs.nixlore.dev>
-References: <74374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpdris2: use python3 for #74295
+Date: Wed, 27 Nov 2019 23:46:07 +0000
+Message-ID: <74373.c559287879@nixpkgs.nixlore.dev>
+In-Reply-To: <74373@nixpkgs.nixlore.dev>
+References: <74373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74374
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74373#issuecomment-559287879
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25a95a97647deddc61e64a92ba512356771b2091.
+Oh, forgot to mention the gobject-introspection setup hook doesn't work with stictDeps which is default in buildPython.
+
+You need to set `strictDeps = false;`.
