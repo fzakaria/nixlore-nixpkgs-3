@@ -1,50 +1,32 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "malbarbo" <malbarbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Firefox with extensions and global config
-Date: Wed, 27 Nov 2019 22:11:37 +0000
-Message-ID: <74297.c559267844@nixpkgs.nixlore.dev>
-In-Reply-To: <74297@nixpkgs.nixlore.dev>
-References: <74297@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] parted: 3.2 -> 3.3
+Date: Wed, 27 Nov 2019 22:16:54 +0000
+Message-ID: <74380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74297#issuecomment-559267844
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74380
+X-GitHub-Login: malbarbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is already the case. The options `extraPrefs` and `extraPolicies` do exactly that. The other options are convenience features that I think are important to make visible and abstract away. Because otherwise nobody knows these options are available or how exactly to set them ( as often times you have to set multiple settings in userPref.json and in the enterprise Policy to have the desired effect)
+###### Motivation for this change
+Patches are not need anymore and builds with musl (without lvm).
 
-I am still not convinced the package should expose convenience features. Could we have the low-level options and let the convenience be handled by external helpers? Something like this overlay:
+###### Things done
 
-```nix
-(self: super: {
-  firefoxCustomization.enableDarkDevTools = config: super.lib.recursiveUpdate config {
-    lockPrefs = {
-      "devtools.theme" = "dark";
-    };
-  };
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  firefoxCustomization.disableManualExtensions = config: super.lib.recursiveUpdate config {
-    policies = {
-        ExtensionSettings = {
-          "*" = {
-            blocked_install_message = "You can't have manual extension mixed with nix extensions";
-            installation_mode = "blocked";
-          };
-        };
-    };
-    lockPrefs = {
-      "extensions.getAddons.showPane" = false;
-      "extensions.htmlaboutaddons.recommendations.enabled" = false;
-      "app.update.auto" = false;
-    };
-  };
-
-  myFirefox = super.firefox.override {
-    config = super.lib.pipe super.firefox.defaultConfig [
-      self.firefoxCustomization.enableDarkDevTools
-      self.firefoxCustomization.disableManualExtensions
-    ];
-  };
-})
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74380
+base-commit: 6fda860b2631727c49cd57dc27a31663290b4664
