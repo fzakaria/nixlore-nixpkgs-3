@@ -1,15 +1,15 @@
-From: "alexbakker" <alexbakker@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zenpower: init at 0.1.5
-Date: Wed, 27 Nov 2019 18:54:40 +0000
-Message-ID: <73814.c559211437@nixpkgs.nixlore.dev>
-In-Reply-To: <73814@nixpkgs.nixlore.dev>
-References: <73814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apple_sdk: broken link update
+Date: Wed, 27 Nov 2019 19:17:44 +0000
+Message-ID: <73984.merged.1574882264@nixpkgs.nixlore.dev>
+In-Reply-To: <73984@nixpkgs.nixlore.dev>
+References: <73984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73814#issuecomment-559211437
-X-GitHub-Login: alexbakker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73984
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer Fixed.
+Merged into staging as 7233afc8865ce78ef96a957a8fca079f690d70c9.
