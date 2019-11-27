@@ -1,15 +1,27 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skypeforlinux: 8.54.0.85 -> 8.54.0.91
-Date: Wed, 27 Nov 2019 14:20:02 +0000
-Message-ID: <74333.c559106669@nixpkgs.nixlore.dev>
-In-Reply-To: <74333@nixpkgs.nixlore.dev>
-References: <74333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/73] feat: add cinnamon
+Date: Wed, 27 Nov 2019 14:20:46 +0000
+Message-ID: <74242.rc351313965@nixpkgs.nixlore.dev>
+In-Reply-To: <74242.rc350749285@nixpkgs.nixlore.dev>
+References: <74242@nixpkgs.nixlore.dev> <74242.rc350749285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74333#issuecomment-559106669
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74242#discussion_r351313965
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Briefly tested it, works for me.
+> diff --git a/pkgs/desktops/cinnamon/xapps/default.nix b/pkgs/desktops/cinnamon/xapps/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    owner = "linuxmint";
+> +    repo = "xapps";
+> +    rev = "${version}";
+> +    sha256 = "08fkypbx1j1kp3hp0y88idbj0la17hjwmw2w6f6jijwdipgwax7b";
+> +  };
+> +
+> +  patches = [
+> +    ./py-override.patch
+
+I'd just add a comment with the link to the PR. It's all described there.
