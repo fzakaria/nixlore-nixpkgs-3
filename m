@@ -1,40 +1,78 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] connman-notify: 2014-06-23 -> 2019-10-05
-Date: Wed, 27 Nov 2019 11:43:12 +0000
-Message-ID: <74321@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] connman-notify: 2014-06-23 -> 2019-10-05
+Date: Wed, 27 Nov 2019 11:43:13 +0000
+Message-ID: <74321.patch.9f1b240f9d6d@nixpkgs.nixlore.dev>
+In-Reply-To: <74321@nixpkgs.nixlore.dev>
+References: <74321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74321/commits/9f1b240f9d6de98c6ecedd93c4105da2c745de5a
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- Update to the latest revision.
-- Upstream moved to gitlab
-- Moved to python3
-- Uses buildPythonApplication
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @worldofpeace
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74321
-base-commit: c768e2338f948d7cf0fc37e0bbfa9acec4b07bfa
+ .../connman/connman-notify/default.nix        | 38 +++++++++----------
+ 1 file changed, 17 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/tools/networking/connman/connman-notify/default.nix b/pkgs/tools/networking/connman/connman-notify/default.nix
+index 0cb32ca415f1..d17729c691d3 100644
+--- a/pkgs/tools/networking/connman/connman-notify/default.nix
++++ b/pkgs/tools/networking/connman/connman-notify/default.nix
+@@ -1,38 +1,34 @@
+-{ stdenv, fetchFromGitHub, pythonPackages, makeWrapper }:
++{ stdenv, fetchFromGitLab, python3Packages, glib, gobject-introspection, wrapGAppsHook }:
+ 
+-stdenv.mkDerivation {
++python3Packages.buildPythonApplication {
+   pname = "connman-notify";
+-  version = "2014-06-23";
++  version = "2019-10-05";
+ 
+-  src = fetchFromGitHub {
++  src = fetchFromGitLab {
+     owner = "wavexx";
+     repo = "connman-notify";
+-    rev = "0ed9b5e4a0e1f03c83c4589cabf410cac66cd11d";
+-    sha256 = "0lhk417fdg3qxs1marpqp277bdxhwnbyrld9xj224bfk5v7xi4bg";
++    rev = "24b10a51721b54d932f4cd61ef2756423768c015";
++    sha256 = "1k5b5y6114yna2cm0cq82xilicran63hrhlklgv7k3p89057xh8j";
+   };
+ 
+-  nativeBuildInputs = [ makeWrapper ];
++  format = "other";
+ 
+-  buildInputs = [
+-    pythonPackages.python
+-    pythonPackages.dbus-python
+-    pythonPackages.pygobject2
+-    pythonPackages.pygtk
+-    pythonPackages.notify
+-  ];
++  nativeBuildInputs = [ gobject-introspection wrapGAppsHook ];
++
++  buildInputs = [ glib ];
++
++  pythonPath = with python3Packages; [ dbus-python pygobject3 ];
++
++  strictDeps = false;
+ 
+   installPhase = ''
+-    mkdir -p $out/bin
+-    cp -vai connman-notify $out/bin/
++    install -D -t $out/bin connman-notify
++    install -D -t $out/share/doc README.rst
+   '';
+ 
+-  preFixup = ''
+-    wrapProgram $out/bin/connman-notify --prefix PYTHONPATH : "$PYTHONPATH"
+-  '';  
+-
+   meta = with stdenv.lib; {
+     description = "Desktop notification integration for connman";
+-    homepage = https://github.com/wavexx/connman-notify;
++    homepage = https://gitlab.com/wavexx/connman-notify;
+     license = licenses.gpl2;
+     platforms = platforms.linux;
+     maintainers = [ maintainers.romildo ];
