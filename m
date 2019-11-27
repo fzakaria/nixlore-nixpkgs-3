@@ -1,36 +1,30 @@
-From: "Nikolay Korotkiy" <sikmir@gmail.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] josm: 15390 -> 15492
-Date: Wed, 27 Nov 2019 07:15:59 +0000
-Message-ID: <74311.patch.c8f630ef3c36@nixpkgs.nixlore.dev>
-In-Reply-To: <74311@nixpkgs.nixlore.dev>
-References: <74311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Firefox with extensions and global config
+Date: Wed, 27 Nov 2019 07:16:49 +0000
+Message-ID: <74297.c558962490@nixpkgs.nixlore.dev>
+In-Reply-To: <74297@nixpkgs.nixlore.dev>
+References: <74297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74311/commits/c8f630ef3c3650621d96fad4630164f0077841f7
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74297#issuecomment-558962490
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/josm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+>  # For more information about anti tracking
+>  # vist https://wiki.kairaven.de/open/app/firefox
 
-diff --git a/pkgs/applications/misc/josm/default.nix b/pkgs/applications/misc/josm/default.nix
-index 857cc6c74560..a3cbdabeacf6 100644
---- a/pkgs/applications/misc/josm/default.nix
-+++ b/pkgs/applications/misc/josm/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "josm";
--  version = "15390";
-+  version = "15492";
- 
-   src = fetchurl {
-     url = "https://josm.openstreetmap.de/download/josm-snapshot-${version}.jar";
--    sha256 = "1wxncd3mjd4j14svgpmvrxc0nkzfkpn0xlci7m7wp9hfp1l81v9f";
-+    sha256 = "0x7ndcrlvrvk2fd4pyn10npr3778khcwg6xzzh19vdw4glh5zfcl";
-   };
- 
-   buildInputs = [ jdk11 makeWrapper ];
+Maybe mention that the page is in German?
+
+>  , activateAntiTracking ? true
+
+What is the promise here? Enable the Enterprise policy? Policy plus some extra about:config settings? Will the set of extras be updated?
+
+I think a nice first step would be to have policies and config entries as two attrset arguments, with commented defaults and `deepMerge` of the arguments on top of the defaults. And use exactly the upstream names/paths.
+
+>  , enableDarkDevTools ? true
+
+This is just colour scheme application? Why set it to not-upstream-default?
+
+Maybe also add a default-off option for honouring userChrome.css?
