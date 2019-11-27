@@ -1,17 +1,40 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.home-assistant: port to python
-Date: Wed, 27 Nov 2019 11:28:06 +0000
-Message-ID: <74126.r323604594@nixpkgs.nixlore.dev>
-In-Reply-To: <74126@nixpkgs.nixlore.dev>
-References: <74126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] connman-notify: 2014-06-23 -> 2019-10-05
+Date: Wed, 27 Nov 2019 11:43:12 +0000
+Message-ID: <74321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74126#pullrequestreview-323604594
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74321
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Reviewed-by: tfc <tfc@users.noreply.github.com>
+- Update to the latest revision.
+- Upstream moved to gitlab
+- Moved to python3
+- Uses buildPythonApplication
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @worldofpeace
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74321
+base-commit: c768e2338f948d7cf0fc37e0bbfa9acec4b07bfa
