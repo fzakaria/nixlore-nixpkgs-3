@@ -1,15 +1,25 @@
-From: "NilsIrl" <NilsIrl@users.noreply.github.com>
+From: "pjones" <pjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Postgresql fails to start
-Date: Wed, 27 Nov 2019 23:28:48 +0000
-Message-ID: <74357.closed.1574897328@nixpkgs.nixlore.dev>
-In-Reply-To: <74357@nixpkgs.nixlore.dev>
-References: <74357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpdris2: use python3 for #74295
+Date: Wed, 27 Nov 2019 23:28:55 +0000
+Message-ID: <74373.rc351535561@nixpkgs.nixlore.dev>
+In-Reply-To: <74373.rc351518324@nixpkgs.nixlore.dev>
+References: <74373@nixpkgs.nixlore.dev> <74373.rc351518324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74357
-X-GitHub-Login: NilsIrl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74373#discussion_r351535561
+X-GitHub-Login: pjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/tools/audio/mpdris2/default.nix b/pkgs/tools/audio/mpdris2/default.nix
+> @@ -17,8 +20,7 @@ stdenv.mkDerivation rec {
+>  
+>    nativeBuildInputs = [ autoreconfHook ];
+>    buildInputs = [ intltool pythonPackages.wrapPython ];
+> -  propagatedBuildInputs = with pythonPackages; [ python pygtk dbus-python  ];
+> -  pythonPath = with pythonPackages; [ mpd pygtk dbus-python notify mutagen ];
+> +  pythonPath = with pythonPackages; [ pygobject3 mpd2 dbus-python mutagen ];
+>    postInstall = "wrapPythonPrograms";
+
+Switched to buildPythonApplication.
