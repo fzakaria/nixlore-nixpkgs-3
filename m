@@ -1,15 +1,15 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pbis-open: init at 9.1.0
-Date: Wed, 27 Nov 2019 18:02:46 +0000
-Message-ID: <73282.c559194501@nixpkgs.nixlore.dev>
-In-Reply-To: <73282@nixpkgs.nixlore.dev>
-References: <73282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packges.sqlalchemy: disable mem tests on darwin
+Date: Wed, 27 Nov 2019 18:50:39 +0000
+Message-ID: <73248.c559210184@nixpkgs.nixlore.dev>
+In-Reply-To: <73248@nixpkgs.nixlore.dev>
+References: <73248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73282#issuecomment-559194501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73248#issuecomment-559210184
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build pbis-open
+@GrahamcOfBorg build python3Packages.sqlalchemy
