@@ -1,32 +1,15 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.tensorflow: use tensorflow-build on darwin
-Date: Wed, 27 Nov 2019 13:36:25 +0000
-Message-ID: <74334.patch.074dbdd81dd9@nixpkgs.nixlore.dev>
-In-Reply-To: <74334@nixpkgs.nixlore.dev>
-References: <74334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pango, pygtk: fixing up newer pango and pygtk
+Date: Wed, 27 Nov 2019 13:44:47 +0000
+Message-ID: <74282.c559093208@nixpkgs.nixlore.dev>
+In-Reply-To: <74282@nixpkgs.nixlore.dev>
+References: <74282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74334/commits/074dbdd81dd997bc2b84da5953163d6007747bf9
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74282#issuecomment-559093208
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tensorflow-bin is currently broken.
----
- pkgs/top-level/python-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 84f30bc11072..beba969f161d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6183,7 +6183,7 @@ in {
-     inherit (pkgs.darwin.apple_sdk.frameworks) Foundation Security;
-   };
- 
--  tensorflow = if stdenv.isDarwin then self.tensorflow-bin else self.tensorflow-build;
-+  tensorflow = self.tensorflow-build;
- 
-   tensorflowWithoutCuda = self.tensorflow.override {
-     cudaSupport = false;
+I believe https://gitlab.gnome.org/GNOME/gimp/issues/339 is already solved on master (https://github.com/NixOS/nixpkgs/pull/67576).
