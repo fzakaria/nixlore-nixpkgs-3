@@ -1,17 +1,16 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docker-container: Remove /etc symlink
-Date: Wed, 27 Nov 2019 21:57:05 +0000
-Message-ID: <74378@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docker-container: Remove /etc symlink
+Date: Wed, 27 Nov 2019 21:57:06 +0000
+Message-ID: <74378.patch.757c7f377326@nixpkgs.nixlore.dev>
+In-Reply-To: <74378@nixpkgs.nixlore.dev>
+References: <74378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74378/commits/757c7f377326205f3e04afe5d053c371600457f7
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-
-###### Motivation for this change
 
 The system output usually contains a symlink from /etc to the static
 configuration for the benefit of the stage-1 script in the initrd. The stage-2
@@ -26,23 +25,34 @@ example, to set the hostname. This is required to boot NixOS in an LXC container
 on another host.
 
 See also: #9735
-
-@grahamc I asked you to review this because I expect you will have opinions about running NixOS in a container. :smile: However, this module has not seen a lot of love recently (or ever) so I can't tell from the Git history who is qualified. If you feel someone is more qualified, please refer me.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74378
-base-commit: 0ee0489d42e6f0df5991113caee6feae97bca057
+ nixos/modules/profiles/docker-container.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/profiles/docker-container.nix b/nixos/modules/profiles/docker-container.nix
+index 5d6b11498b52..183645de36fb 100644
+--- a/nixos/modules/profiles/docker-container.nix
++++ b/nixos/modules/profiles/docker-container.nix
+@@ -2,6 +2,8 @@
+ 
+ with lib;
+ 
++let inherit (pkgs) writeScript; in
++
+ let
+  pkgs2storeContents = l : map (x: { object = x; symlink = "none"; }) l;
+ 
+@@ -30,7 +32,12 @@ in {
+     ];
+ 
+     # Some container managers like lxc need these
+-    extraCommands = "mkdir -p proc sys dev";
++    extraCommands =
++      let script = writeScript "extra-commands.sh" ''
++            rm etc
++            mkdir -p proc sys dev etc
++          '';
++      in script;
+   };
+ 
+   boot.isContainer = true;
