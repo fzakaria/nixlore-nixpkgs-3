@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sourcetrail (all versions) is now FOSS
-Date: Wed, 27 Nov 2019 23:15:52 +0000
-Message-ID: <74351.c559282209@nixpkgs.nixlore.dev>
-In-Reply-To: <74351@nixpkgs.nixlore.dev>
-References: <74351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gitlab: 12.4.3 -> 12.5.0
+Date: Wed, 27 Nov 2019 23:18:58 +0000
+Message-ID: <74278.c559282834@nixpkgs.nixlore.dev>
+In-Reply-To: <74278@nixpkgs.nixlore.dev>
+References: <74278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74351#issuecomment-559282209
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74278#issuecomment-559282834
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Generally, you add `cmake` into `nativeBuildInputs` and see if it builds. Setup hook will set the appropriate phases for you. You might need to adjust `cmakeFlags`, and, likely, patch something as no-one knows how to write `CMakeLists.txt` correctly.
+pushed an update to 12.5.2, another security release from 2 hours ago.
