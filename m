@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mpdris2: use python3 for #74295
-Date: Wed, 27 Nov 2019 21:57:50 +0000
-Message-ID: <74373.rc351513127@nixpkgs.nixlore.dev>
-In-Reply-To: <74373.patch.db091af22841@nixpkgs.nixlore.dev>
-References: <74373@nixpkgs.nixlore.dev> <74373.patch.db091af22841@nixpkgs.nixlore.dev>
+Date: Wed, 27 Nov 2019 21:58:16 +0000
+Message-ID: <74373.rc351513236@nixpkgs.nixlore.dev>
+In-Reply-To: <74373.rc351513127@nixpkgs.nixlore.dev>
+References: <74373@nixpkgs.nixlore.dev> <74373.rc351513127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74373#discussion_r351513127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74373#discussion_r351513236
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,8 +18,4 @@ Content-Transfer-Encoding: 8bit
 >    nativeBuildInputs = [ autoreconfHook ];
 >    buildInputs = [ intltool pythonPackages.wrapPython ];
 
-```suggestion
-  buildInputs = [ intltool  ];
-```
-
-not needed with buildPythonApplication
+intltool looks like it neds to be native also, as it's just used for configure.
