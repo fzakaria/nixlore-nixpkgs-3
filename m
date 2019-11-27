@@ -1,19 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.58.3 -> 0.60.0
-Date: Wed, 27 Nov 2019 14:43:11 +0000
-Message-ID: <74324.r323724494@nixpkgs.nixlore.dev>
-In-Reply-To: <74324@nixpkgs.nixlore.dev>
-References: <74324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Adds support for infiniband network interfaces
+Date: Wed, 27 Nov 2019 14:44:33 +0000
+Message-ID: <74283.r323718004@nixpkgs.nixlore.dev>
+In-Reply-To: <74283@nixpkgs.nixlore.dev>
+References: <74283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74324#pullrequestreview-323724494
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74283#pullrequestreview-323718004
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Checked with `nix-review` on NixOS x86_64, executable built and working.
-
-Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
+It looks good so far. I do hesitate to "Approve" it just now without knowing how to verify that it works. It is probably very unlikely there is Qemu support to test infiniband at all?
