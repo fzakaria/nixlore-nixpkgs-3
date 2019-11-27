@@ -1,37 +1,57 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc/contributing: mention icons & themes folders
-Date: Wed, 27 Nov 2019 21:48:41 +0000
-Message-ID: <74376@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc/contributing: mention icons & themes folders
+Date: Wed, 27 Nov 2019 21:48:42 +0000
+Message-ID: <74376.patch.f58ad3b6e896@nixpkgs.nixlore.dev>
+In-Reply-To: <74376@nixpkgs.nixlore.dev>
+References: <74376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74376/commits/f58ad3b6e89654d4fcb9802a5b6880e055234855
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Follow-up to #74060
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @worldofpeace @romildo
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74376
-base-commit: 9159afd4593ed298e9a398a350472effdcb16c58
+ doc/contributing/coding-conventions.xml | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+
+diff --git a/doc/contributing/coding-conventions.xml b/doc/contributing/coding-conventions.xml
+index 799f1479467a..fcb6501f6159 100644
+--- a/doc/contributing/coding-conventions.xml
++++ b/doc/contributing/coding-conventions.xml
+@@ -620,6 +620,16 @@ args.stdenv.mkDerivation (args // {
+          </para>
+         </listitem>
+        </varlistentry>
++       <varlistentry>
++        <term>
++         If it’s an <emphasis>icon theme</emphasis>:
++        </term>
++        <listitem>
++         <para>
++          <filename>data/icons</filename>
++         </para>
++        </listitem>
++       </varlistentry>
+        <varlistentry>
+         <term>
+          If it’s related to <emphasis>SGML/XML processing</emphasis>:
+@@ -652,6 +662,17 @@ args.stdenv.mkDerivation (args // {
+          </variablelist>
+         </listitem>
+        </varlistentry>
++       <varlistentry>
++        <term>
++         If it’s a <emphasis>theme</emphasis> for a <emphasis>desktop environment</emphasis>,
++         a <emphasis>window manager</emphasis> or a <emphasis>display manager</emphasis>:
++        </term>
++        <listitem>
++         <para>
++          <filename>data/themes</filename>
++         </para>
++        </listitem>
++       </varlistentry>
+       </variablelist>
+      </listitem>
+     </varlistentry>
