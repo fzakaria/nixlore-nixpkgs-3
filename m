@@ -1,17 +1,37 @@
-From: "pjones" <pjones@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpdris2: use python3 for #74295
-Date: Wed, 27 Nov 2019 23:34:37 +0000
-Message-ID: <74373.c559285835@nixpkgs.nixlore.dev>
-In-Reply-To: <74373@nixpkgs.nixlore.dev>
-References: <74373@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bazel: 1.2.0 -> 1.2.1
+Date: Wed, 27 Nov 2019 23:37:25 +0000
+Message-ID: <74391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74373#issuecomment-559285835
-X-GitHub-Login: pjones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74391
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The only thing that doesn't seem to work is notifications.  No matter where I placed `glib` and `libnotify` (e.g., `buildInputs`, `nativeBuildInputs`, etc.) I couldn't get them to work.
+###### Motivation for this change
 
-I'm not a Python programmer so if there are any more Python-specific changes that need to be made I'd appreciate patches.  Thank you.
+https://github.com/bazelbuild/bazel/releases/tag/1.2.1
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @flokli @Profpatsch @guibou
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74391
+base-commit: fb1a3ef494664fffb63debdda73b9648a5b02e81
