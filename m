@@ -1,38 +1,37 @@
-From: "8573" <8573@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: RStudio "failed to start because no Qt platform plugin could be initialized"
-Date: Wed, 27 Nov 2019 00:21:29 +0000
-Message-ID: <74298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go-ethereum: 1.9.7 -> 1.9.8
+Date: Wed, 27 Nov 2019 00:56:39 +0000
+Message-ID: <74299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74298
-X-GitHub-Login: 8573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74299
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have installed RStudio on NixOS via `environment.systemPackages`. When I try to start it, it fails with an error message:
-```
-$ rstudio
-qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
-This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+###### Motivation for this change
 
-[1]    2573 abort (core dumped)  rstudio
-$ echo $QT_PLUGIN_PATH
-/home/c74d/.nix-profile/lib/qt4/plugins:/home/c74d/.nix-profile/lib/kde4/plugins:/etc/profiles/per-user/c74d/lib/qt4/plugins:/etc/profiles/per-user/c74d/lib/kde4/plugins:/nix/var/nix/profiles/default/lib/qt4/plugins:/nix/var/nix/profiles/default/lib/kde4/plugins:/run/current-system/sw/lib/qt4/plugins:/run/current-system/sw/lib/kde4/plugins
-```
+Update `go-ethereum` to the latest release.
+- https://github.com/ethereum/go-ethereum/releases/tag/v1.9.8
+###### Things done
 
-RStudio worked fine for me on NixOS in 2018, when it would build at all. Rebooting my computer doesn't fix the problem, so I doubt it's a transient problem with my desktop session.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I note that this is the same error message from #33702, #48826, and #54872, but my issue involves RStudio installed via `environment.systemPackages` rather than run via `nix-shell` as in those issues.
+###### Notify maintainers
 
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.84-hardened, NixOS, 20.03pre202088.e89b21504f3 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.1`
- - channels(root): `"nixos-20.03pre202088.e89b21504f3"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+cc @adisbladis @asymmetric @lionello
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/74298
+GitHub: https://github.com/NixOS/nixpkgs/pull/74299
+base-commit: 6d7145b96666e828d868d3b226f0141c44e89849
