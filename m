@@ -1,15 +1,23 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixosTests.consul: init
-Date: Wed, 27 Nov 2019 00:41:20 +0000
-Message-ID: <74006.c558877627@nixpkgs.nixlore.dev>
-In-Reply-To: <74006@nixpkgs.nixlore.dev>
-References: <74006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.arviz: init at 0.5.1
+Date: Wed, 27 Nov 2019 03:27:30 +0000
+Message-ID: <73988.rc351081487@nixpkgs.nixlore.dev>
+In-Reply-To: <73988.rc350534946@nixpkgs.nixlore.dev>
+References: <73988@nixpkgs.nixlore.dev> <73988.rc350534946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74006#issuecomment-558877627
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73988#discussion_r351081487
+X-GitHub-Login: OmnipotentEntity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can I see the previous ofborg failure somehow? If there's a race I'd like to fix it.
+> diff --git a/pkgs/development/python-modules/arviz/default.nix b/pkgs/development/python-modules/arviz/default.nix
+> @@ -0,0 +1,79 @@
+> +{ lib
+> +, buildPythonPackage
+> +, fetchFromGitHub
+> +, emcee
+> +, h5py
+
+Ah, sorry.  It was another test package that I wound up not using.  I'll comment it out and add it to the list.
