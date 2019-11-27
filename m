@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solr: 8.2.0 -> 8.3.0
-Date: Wed, 27 Nov 2019 17:13:02 +0000
-Message-ID: <74194.merged.1574874782@nixpkgs.nixlore.dev>
-In-Reply-To: <74194@nixpkgs.nixlore.dev>
-References: <74194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphite2: 1.3.6 -> 1.3.13
+Date: Wed, 27 Nov 2019 17:13:29 +0000
+Message-ID: <74155.c559177408@nixpkgs.nixlore.dev>
+In-Reply-To: <74155@nixpkgs.nixlore.dev>
+References: <74155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74194
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74155#issuecomment-559177408
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.09 as 3e2db1f2ab1e14d4cbe85c9190b30d292edcec9e.
+@ckauhaus Do we have any procedure for PRs against staging-merge for high-impact but very high-rebuild fixes?
