@@ -1,19 +1,19 @@
-From: "XVilka" <XVilka@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ocaml package version bump to 4.09.0
-Date: Wed, 27 Nov 2019 07:21:18 +0000
-Message-ID: <74307.c558963698@nixpkgs.nixlore.dev>
-In-Reply-To: <74307@nixpkgs.nixlore.dev>
-References: <74307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] Remove lots of pygtk using software
+Date: Wed, 27 Nov 2019 07:24:51 +0000
+Message-ID: <74295.c558964651@nixpkgs.nixlore.dev>
+In-Reply-To: <74295@nixpkgs.nixlore.dev>
+References: <74295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74307#issuecomment-558963698
-X-GitHub-Login: XVilka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74295#issuecomment-558964651
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl but why repology shows the 4.07.1 as the latest version in the nixpkgs? See the link in the issue, then grep for `nixpkgs`.
+>@veprbl requested your review on: NixOS/nixpkgs#74295 Remove lots of pygtk using software.
 
-Indeed, I see now https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/ocaml-packages.nix#L1145
+Yeah, Uzbl stopped doing any releases around moving to WebKit2, and then just withered away, fine to drop
 
-I wonder, is this a repology bug?
+(by that time I was not closely following, as after Opera becoming Chromium clone I minimised my use of WebKit/Blink)
