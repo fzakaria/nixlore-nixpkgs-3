@@ -1,26 +1,25 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "d-xo" <d-xo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No colour in alacritty when installed via `configuration.nix`
-Date: Wed, 27 Nov 2019 07:09:09 +0000
-Message-ID: <71300.c558960366@nixpkgs.nixlore.dev>
-In-Reply-To: <71300@nixpkgs.nixlore.dev>
-References: <71300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/containers: custom network namespaces
+Date: Wed, 27 Nov 2019 12:36:58 +0000
+Message-ID: <71328.c559070155@nixpkgs.nixlore.dev>
+In-Reply-To: <71328@nixpkgs.nixlore.dev>
+References: <71328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71300#issuecomment-558960366
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71328#issuecomment-559070155
+X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have alacritty installed via [`home-manager`](https://github.com/rycee/home-manager) in [`home.packages`](https://rycee.gitlab.io/home-manager/options.html#opt-home.packages):
+>  Now that you are raising that I come to question if we should perhaps modify the wireguard module to make use of this instead of it rolling it's own. That would be a much more consistent user experience.
 
-```
-$ which alacritty                                                                                           
-/home/brightone/.nix-profile/bin/alacritty
-```
+It's a good point, but I feel that network namespaces are a pretty generic feature with more uses than just wireguard VPN's, so I would prefer to keep facilities for their creation separate from the wireguard module. @asymmetric you added the namespace support to the wireguard module, what do you think?
 
-Colors work fine in both `vim` and `nvim`:
+> we should think about ordering the systemd units accordingly
 
-![image](https://user-images.githubusercontent.com/12615679/69701323-59550f00-10f5-11ea-88b8-323d732936af.png)
+I currently have the namespace units set to `before = [ "network-pre.target" ]`, and the wireguard units are set to `after = [ "network-online.target" ]`. Looking at it again now, the current `before` condition seems excessive, and I think that `before = [ "network-online.target" ]` should be sufficient?
 
-Strangely enough, when I install alacritty via `environment.systemPackages`, colours seem to *work* in `vim`, but *don't* work in `nvim`! :eyes:
+> by changing the wireguard module to make us of this PRs functionality we can even provide an example (and test?) of how to properly interact with it.
+
+Very good point. I have added a commit to this PR updating the wireguard namespace tests to use this module for namespace creation.
