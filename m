@@ -1,15 +1,38 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "tekeri" <tekeri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Adds support for infiniband network interfaces
-Date: Wed, 27 Nov 2019 09:54:45 +0000
-Message-ID: <74283.c559015153@nixpkgs.nixlore.dev>
-In-Reply-To: <74283@nixpkgs.nixlore.dev>
-References: <74283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos: enrich systemd.nspawn.* options
+Date: Wed, 27 Nov 2019 09:56:36 +0000
+Message-ID: <74316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74283#issuecomment-559015153
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74316
+X-GitHub-Login: tekeri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice work, considering the contributor... :stuck_out_tongue:
+###### Motivation for this change
+Add a practical systemd-nspawn configuration options.
+
+Possibly resolves https://github.com/NixOS/nixpkgs/issues/51076 and https://github.com/NixOS/nixpkgs/issues/40367 .
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @c0bw3b @volth @arianvp @Mic92
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74316
+base-commit: bfb7ac3d83ab3a24954b48c2d556aa6c69f53bb7
