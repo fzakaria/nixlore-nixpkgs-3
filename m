@@ -1,27 +1,20 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] pythonPackages.cadquery: init at 2.0RC0 & cq-editor: init at 0.1RC1
-Date: Wed, 27 Nov 2019 17:52:16 +0000
-Message-ID: <66254.rc351425906@nixpkgs.nixlore.dev>
-In-Reply-To: <66254.rc349901677@nixpkgs.nixlore.dev>
-References: <66254@nixpkgs.nixlore.dev> <66254.rc349901677@nixpkgs.nixlore.dev>
+Date: Wed, 27 Nov 2019 17:55:24 +0000
+Message-ID: <66254.c559192017@nixpkgs.nixlore.dev>
+In-Reply-To: <66254@nixpkgs.nixlore.dev>
+References: <66254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66254#discussion_r351425906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66254#issuecomment-559192017
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/cq-editor/default.nix b/pkgs/applications/graphics/cq-editor/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +    pytest-mock
-> +    pytestcov
-> +    pytest-repeat
-> +    pytest-qt
-> +  ];
-> +
-> +  postFixup = ''
-> +    wrapQtApp "$out/bin/cq-editor"
+remember that small updates to a PR should be squashed into the commits which relate to the package, https://nixos.org/nixpkgs/manual/#submitting-changes-making-patches
 
-that all sounds correct :)
+specifically:
+```
+If you have commits pkg-name: oh, forgot to insert whitespace: squash commits in this case. Use git rebase -i. 
+```
