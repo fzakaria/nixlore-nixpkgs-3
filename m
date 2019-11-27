@@ -1,36 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gjs: 1.58.1 -> 1.58.2
-Date: Wed, 27 Nov 2019 19:01:16 +0000
-Message-ID: <74353.patch.3880e9911f9a@nixpkgs.nixlore.dev>
-In-Reply-To: <74353@nixpkgs.nixlore.dev>
-References: <74353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackage.XlsxWriter: 1.2.1 -> 1.2.6
+Date: Wed, 27 Nov 2019 19:02:57 +0000
+Message-ID: <74340.r323889540@nixpkgs.nixlore.dev>
+In-Reply-To: <74340@nixpkgs.nixlore.dev>
+References: <74340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74353/commits/3880e9911f9a64137547ff35145d8dd2aac5098c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74340#pullrequestreview-323889540
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gjs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/gjs/default.nix b/pkgs/development/libraries/gjs/default.nix
-index c723a54765b0..4db2d287c168 100644
---- a/pkgs/development/libraries/gjs/default.nix
-+++ b/pkgs/development/libraries/gjs/default.nix
-@@ -19,11 +19,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gjs";
--  version = "1.58.1";
-+  version = "1.58.2";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gjs/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1xf68rbagkflb9yi3visfw8cbxqlzd717y8jakgw0y6whzm1dpxl";
-+    sha256 = "14i6m5972ykviflryx9jga57zdrz9is5xvaqljczb0m8glgzyqxp";
-   };
- 
-   outputs = [ "out" "dev" "installedTests" ];
+diff LGTM
+executables seem to work
+
+failures related to upstream issues: packages incompatible with python3.8
+```
+[12 built (1 failed), 19 copied (19.2 MiB), 2.6 MiB DL]
+error: build of '/nix/store/9kb6nw2553wmk0if3jrw52i19018s1mp-env.drv' failed
+https://github.com/NixOS/nixpkgs/pull/74340
+2 package failed to build:
+python38Packages.canmatrix python38Packages.canopen
+
+11 package were built:
+python27Packages.XlsxWriter python27Packages.canmatrix python27Packages.canopen python27Packages.shodan python37Packages.XlsxWriter python37Packages.canmatrix python37Packages.canopen python37Packages.shodan python38Packages.XlsxWriter python38Packages.shodan theharvester
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
