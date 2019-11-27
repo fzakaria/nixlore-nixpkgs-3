@@ -1,19 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] Remove lots of pygtk using software
-Date: Wed, 27 Nov 2019 11:51:12 +0000
-Message-ID: <74295.c559055623@nixpkgs.nixlore.dev>
-In-Reply-To: <74295@nixpkgs.nixlore.dev>
-References: <74295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] connman-notify: 2014-06-23 -> 2019-10-05
+Date: Wed, 27 Nov 2019 11:54:43 +0000
+Message-ID: <74321.r323618647@nixpkgs.nixlore.dev>
+In-Reply-To: <74321@nixpkgs.nixlore.dev>
+References: <74321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74295#issuecomment-559055623
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74321#pullrequestreview-323618647
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Though it's actually a pretty small script, it could be easily ported to python3 and gobject bindings
-> 
->     * https://gitlab.com/o9000/phwmon/blob/master/phwmon.py
+Approved.
 
-Issue entry in upstream: https://gitlab.com/o9000/phwmon/issues/4
+Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
