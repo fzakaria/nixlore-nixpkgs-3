@@ -1,41 +1,59 @@
-From: "Kiwi" <Kiwi@users.noreply.github.com>
+From: "Robert Djubek" <envy1988@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matomo: 3.11.0 -> 3.13.0
-Date: Wed, 27 Nov 2019 10:18:39 +0000
-Message-ID: <74319@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matomo: 3.11.0 -> 3.13.0
+Date: Wed, 27 Nov 2019 10:18:40 +0000
+Message-ID: <74319.patch.5594fdf0df0d@nixpkgs.nixlore.dev>
+In-Reply-To: <74319@nixpkgs.nixlore.dev>
+References: <74319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74319/commits/5594fdf0df0d3a0f5aa8db69b74bb4dd24890e3a
 X-GitHub-Login: Kiwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The long awaited update to Matomo 3.12.0 has finally arrived! Here it comes... wait what do you mean you missed it?! Oh no, too slow! Well here's 3.13.0 instead!
-
-###### Things done
-
-I checked out [this other PR](https://github.com/NixOS/nixpkgs/pull/73577) before I made these additional changes. Now that one is clearly inferior at this point and should be closed in favor of this one so that I don't have to redo everything. :smile:
-
-I had to add an additional file to the list to fix; and then add in a check to keep the builds succeeding. The matomo-beta would fail when `wc` tried to count a non-existent file that is only in the latest and greatest. No file? No problem! nop!
-<del>I also removed the recently (within the last few months, I'm sure) deprecated PermissionsStartOnly; and while I'm not certain that there aren't additional necessary changes that I am unaware of I do know I've been running it in production...</del>
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @florianjacob @aanderse @dasJ @Kiwi
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74319
-base-commit: bb1013511e1e5edcf314df8321acf2f3c536df0d
+ pkgs/servers/web-apps/matomo/default.nix | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/web-apps/matomo/default.nix b/pkgs/servers/web-apps/matomo/default.nix
+index 98c532d5ddce..5c88b8efb4a0 100644
+--- a/pkgs/servers/web-apps/matomo/default.nix
++++ b/pkgs/servers/web-apps/matomo/default.nix
+@@ -3,8 +3,8 @@
+ let
+   versions = {
+     matomo = {
+-      version = "3.11.0";
+-      sha256 = "1fbnmmzzsi3dfm9qm30wypxjcazl37mryaik9mlrb19hnp2md40q";
++      version = "3.13.0";
++      sha256 = "0h4jqibb86zw5l26r927qrbjhba8c79pc4xp3hgpi25p3fjncax8";
+     };
+ 
+     matomo-beta = {
+@@ -74,15 +74,22 @@ stdenv.mkDerivation rec {
+     "vendor/leafo/lessphp/package.sh"
+     "vendor/pear/archive_tar/sync-php4"
+     "vendor/szymach/c-pchart/coverage.sh"
++    # drupal_test.sh does not exist in 3.12.0-b3; added for 3.13.0
++    "vendor/twig/twig/drupal_test.sh"
+   ];
+ 
+   # This fixes the consistency check in the admin interface
++  #
++  # The filesToFix list may contain files that are exclusive to only one of the versions we build
++  # make sure to test for existence to avoid erroring on an incompatible version and failing
+   postFixup = ''
+     pushd $out/share > /dev/null
+     for f in $filesToFix; do
+-      length="$(wc -c "$f" | cut -d' ' -f1)"
+-      hash="$(md5sum "$f" | cut -d' ' -f1)"
+-      sed -i "s:\\(\"$f\"[^(]*(\\).*:\\1\"$length\", \"$hash\"),:g" config/manifest.inc.php
++      if [ -f "$f" ]; then
++        length="$(wc -c "$f" | cut -d' ' -f1)"
++        hash="$(md5sum "$f" | cut -d' ' -f1)"
++        sed -i "s:\\(\"$f\"[^(]*(\\).*:\\1\"$length\", \"$hash\"),:g" config/manifest.inc.php
++      fi
+     done
+     popd > /dev/null
+   '';
