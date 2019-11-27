@@ -1,19 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] Remove lots of pygtk using software
-Date: Wed, 27 Nov 2019 07:24:51 +0000
-Message-ID: <74295.c558964651@nixpkgs.nixlore.dev>
-In-Reply-To: <74295@nixpkgs.nixlore.dev>
-References: <74295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nushell: 0.5.0 -> 0.6.0
+Date: Wed, 27 Nov 2019 07:38:14 +0000
+Message-ID: <74308.c558968213@nixpkgs.nixlore.dev>
+In-Reply-To: <74308@nixpkgs.nixlore.dev>
+References: <74308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74295#issuecomment-558964651
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74308#issuecomment-558968213
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->@veprbl requested your review on: NixOS/nixpkgs#74295 Remove lots of pygtk using software.
-
-Yeah, Uzbl stopped doing any releases around moving to WebKit2, and then just withered away, fine to drop
-
-(by that time I was not closely following, as after Opera becoming Chromium clone I minimised my use of WebKit/Blink)
+I think `aarch64` failure is related to either `rawkey` (dependency) or `x11` (dependency via `rawkey`) - `x11` didn't build for me on `aarch64-unknown-linux-gnu`.
