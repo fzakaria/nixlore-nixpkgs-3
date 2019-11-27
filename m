@@ -1,49 +1,35 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pango, pygtk: fixing up newer pango and pygtk
-Date: Wed, 27 Nov 2019 12:29:51 +0000
-Message-ID: <74282.c559067894@nixpkgs.nixlore.dev>
-In-Reply-To: <74282@nixpkgs.nixlore.dev>
-References: <74282@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] imapfilter: 2.6.14 -> 2.6.16
+Date: Wed, 27 Nov 2019 12:31:24 +0000
+Message-ID: <74327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74282#issuecomment-559067894
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74327
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something in this vein might work:
+###### Motivation for this change
 
-```patch
-diff --git a/pkgs/development/python-modules/pygtk/default.nix b/pkgs/development/python-modules/pygtk/default.nix
-index 09ccb5c3d95..6741ac695b4 100644
---- a/pkgs/development/python-modules/pygtk/default.nix
-+++ b/pkgs/development/python-modules/pygtk/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, python, pkgconfig, gtk2, pygobject2, pycairo
-+{ stdenv, fetchurl, fetchpatch, python, pkgconfig, gtk2, pygobject2, pycairo
- , buildPythonPackage, libglade ? null, isPy3k }:
- 
- buildPythonPackage rec {
-@@ -12,6 +12,19 @@ buildPythonPackage rec {
-     sha256 = "04k942gn8vl95kwf0qskkv6npclfm31d78ljkrkgyqxxcni1w76d";
-   };
- 
-+  patches = [
-+    # not sure what this does but Fedora and Arch have it
-+    (fetchpatch {
-+      url = "https://src.fedoraproject.org/rpms/pygtk2/raw/93b36f49fdf19b3673c04f2f85310e88b1f0fcc6/f/0001-Fix-leaks-of-Pango-objects.patch";
-+      sha256 = "031px4w5cshcx1sns430sdbr2i007b9zyb2carb3z65nzr77dpdd";
-+    })
-+  ];
-+
-+  postPatch = ''
-+    # regenerate pango defs so it builds
-+    python2 $(pkg-config pygobject-2.0 --variable codegendir)/h2def.py $(pkg-config pango --variable includedir)/pango-1.0/pango/*.h > pango.defs
-+  '';
-+
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = stdenv.lib.optional (libglade != null) libglade;
- 
+###### Things done
 
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @fuuzetsu
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74327
+base-commit: 732d7b49ad6623c744c587b667367ea64fb8caa2
