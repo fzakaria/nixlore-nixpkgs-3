@@ -1,30 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "XVilka" <XVilka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Firefox with extensions and global config
-Date: Wed, 27 Nov 2019 07:16:49 +0000
-Message-ID: <74297.c558962490@nixpkgs.nixlore.dev>
-In-Reply-To: <74297@nixpkgs.nixlore.dev>
-References: <74297@nixpkgs.nixlore.dev>
+Subject: Re: ocaml package version bump to 4.09.0
+Date: Wed, 27 Nov 2019 07:21:18 +0000
+Message-ID: <74307.c558963698@nixpkgs.nixlore.dev>
+In-Reply-To: <74307@nixpkgs.nixlore.dev>
+References: <74307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74297#issuecomment-558962490
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74307#issuecomment-558963698
+X-GitHub-Login: XVilka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  # For more information about anti tracking
->  # vist https://wiki.kairaven.de/open/app/firefox
+@vbgl but why repology shows the 4.07.1 as the latest version in the nixpkgs? See the link in the issue, then grep for `nixpkgs`.
 
-Maybe mention that the page is in German?
+Indeed, I see now https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/ocaml-packages.nix#L1145
 
->  , activateAntiTracking ? true
-
-What is the promise here? Enable the Enterprise policy? Policy plus some extra about:config settings? Will the set of extras be updated?
-
-I think a nice first step would be to have policies and config entries as two attrset arguments, with commented defaults and `deepMerge` of the arguments on top of the defaults. And use exactly the upstream names/paths.
-
->  , enableDarkDevTools ? true
-
-This is just colour scheme application? Why set it to not-upstream-default?
-
-Maybe also add a default-off option for honouring userChrome.css?
+I wonder, is this a repology bug?
