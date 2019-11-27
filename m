@@ -1,39 +1,62 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.memcached: port to python
-Date: Wed, 27 Nov 2019 07:58:01 +0000
-Message-ID: <74312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.memcached: port to python
+Date: Wed, 27 Nov 2019 07:58:02 +0000
+Message-ID: <74312.patch.af0f948c9e9f@nixpkgs.nixlore.dev>
+In-Reply-To: <74312@nixpkgs.nixlore.dev>
+References: <74312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74312/commits/af0f948c9e9f1022e54ac6eba700453408580d64
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#72828
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @tfc
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/74312)
+ nixos/tests/memcached.nix | 26 +++++++++++---------------
+ 1 file changed, 11 insertions(+), 15 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/74312
-base-commit: 6225fc5303b8d6c9972657ff7ff1270d5e16bb4e
+diff --git a/nixos/tests/memcached.nix b/nixos/tests/memcached.nix
+index b120599c51dd..31f5627d25ce 100644
+--- a/nixos/tests/memcached.nix
++++ b/nixos/tests/memcached.nix
+@@ -1,28 +1,24 @@
+-import ./make-test.nix ({ pkgs, ...} : {
++import ./make-test-python.nix ({ pkgs, ... }: {
+   name = "memcached";
+ 
+-  nodes = {
+-    machine =
+-      { ... }:
+-      {
+-        imports = [ ../modules/profiles/minimal.nix ];
+-        services.memcached.enable = true;
+-      };
++  machine = {
++    imports = [ ../modules/profiles/minimal.nix ];
++    services.memcached.enable = true;
+   };
+ 
+   testScript = let
+-    testScript = pkgs.writeScript "testScript.py" ''
+-      #!${pkgs.python3.withPackages (p: [p.memcached])}/bin/python
+-
++    testScript = pkgs.writers.writePython3 "test_memcache" {
++      libraries = with pkgs.python3Packages; [ memcached ];
++    } ''
+       import memcache
+       c = memcache.Client(['localhost:11211'])
+       c.set('key', 'value')
+       assert 'value' == c.get('key')
+     '';
+   in ''
+-    startAll;
+-    $machine->waitForUnit("memcached.service");
+-    $machine->waitForOpenPort("11211");
+-    $machine->succeed("${testScript}");
++    machine.start()
++    machine.wait_for_unit("memcached.service")
++    machine.wait_for_open_port(11211)
++    machine.succeed("${testScript}")
+   '';
+ })
