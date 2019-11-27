@@ -1,15 +1,23 @@
-From: "ruuda" <ruuda@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: fix the "perlSupport = false" configuration
-Date: Wed, 27 Nov 2019 18:25:15 +0000
-Message-ID: <74213.c559202192@nixpkgs.nixlore.dev>
-In-Reply-To: <74213@nixpkgs.nixlore.dev>
-References: <74213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.ipympl: init at 0.3.3
+Date: Wed, 27 Nov 2019 18:25:41 +0000
+Message-ID: <74344.rc351439255@nixpkgs.nixlore.dev>
+In-Reply-To: <74344.patch.3d0ba8b7f9dc@nixpkgs.nixlore.dev>
+References: <74344@nixpkgs.nixlore.dev> <74344.patch.3d0ba8b7f9dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74213#issuecomment-559202192
-X-GitHub-Login: ruuda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74344#discussion_r351439255
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for having a look! I rebased this on top of `staging` and changed the base branch.
+> diff --git a/pkgs/development/python-modules/ipympl/default.nix b/pkgs/development/python-modules/ipympl/default.nix
+> @@ -0,0 +1,23 @@
+> +{ lib, buildPythonPackage, fetchPypi, ipywidgets, matplotlib }:
+> +
+> +buildPythonPackage rec {
+> +
+
+```suggestion
+```
