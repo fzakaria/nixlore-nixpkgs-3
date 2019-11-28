@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/73] feat: add cinnamon
-Date: Thu, 28 Nov 2019 21:40:04 +0000
-Message-ID: <74242.rc351930988@nixpkgs.nixlore.dev>
-In-Reply-To: <74242.patch.5b8e515add8e@nixpkgs.nixlore.dev>
-References: <74242@nixpkgs.nixlore.dev> <74242.patch.5b8e515add8e@nixpkgs.nixlore.dev>
+Date: Thu, 28 Nov 2019 21:40:20 +0000
+Message-ID: <74242.rc351931016@nixpkgs.nixlore.dev>
+In-Reply-To: <74242.rc351930988@nixpkgs.nixlore.dev>
+References: <74242@nixpkgs.nixlore.dev> <74242.rc351930988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74242#discussion_r351930988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74242#discussion_r351931016
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  buildInputs = [ cinnamon-desktop cinnamon-settings-daemon dbus-glib docbook_xsl docbook_xml_dtd_412 glib gsettings_desktop_schemas gtk3 libcanberra libxslt makeWrapper pkgconfig python3 xapps xmlto xorg.xtrans xorg.libXtst gnome2.GConf systemd ];
 
-it's possible  docbook_xsl docbook_xml_dtd_412 python3 should be native.
+gsettings_desktop_schemas is an alias to gsettings-desktops-schemas
