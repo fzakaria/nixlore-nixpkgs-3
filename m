@@ -1,17 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tribler: 7.1.2 -> 7.4.0-exp1 (python 3)
-Date: Thu, 28 Nov 2019 15:53:52 +0000
-Message-ID: <74195.c559542682@nixpkgs.nixlore.dev>
-In-Reply-To: <74195@nixpkgs.nixlore.dev>
-References: <74195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] akira-unstable: init at 2019-10-12
+Date: Thu, 28 Nov 2019 15:59:03 +0000
+Message-ID: <74332.rc351854320@nixpkgs.nixlore.dev>
+In-Reply-To: <74332.rc351844017@nixpkgs.nixlore.dev>
+References: <74332@nixpkgs.nixlore.dev> <74332.rc351844017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74195#issuecomment-559542682
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74332#discussion_r351854320
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks :-)
+> diff --git a/pkgs/applications/graphics/akira/default.nix b/pkgs/applications/graphics/akira/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "akiraux";
+> +    repo = "Akira";
+> +    rev = "cab952dee4591b6bde34d670c1f853f5a3ff6b19";
+> +    sha256 = "1fp3a79hkh6xwwqqdrx4zqq2zhsm236c6fhhl5f2nmi108yxz04q";
+> +  };
+> +
+> +  nativeBuildInputs = [ desktop-file-utils meson ninja pkgconfig vala_0_40 wrapGAppsHook ];
 
-@d-goldin, @xvapx: can one of you open a PR regarding the maintainorship of `pony`?
+Sadly, can't use the latest `vala`: https://github.com/akiraux/Akira/issues/221
