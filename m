@@ -1,46 +1,26 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] joker: 0.12.9 -> 0.14.0
-Date: Thu, 28 Nov 2019 00:30:36 +0000
-Message-ID: <74397.patch.174190dae1ef@nixpkgs.nixlore.dev>
-In-Reply-To: <74397@nixpkgs.nixlore.dev>
-References: <74397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] Remove lots of pygtk using software
+Date: Thu, 28 Nov 2019 00:31:35 +0000
+Message-ID: <74295.c559296145@nixpkgs.nixlore.dev>
+In-Reply-To: <74295@nixpkgs.nixlore.dev>
+References: <74295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74397/commits/174190dae1ef010e937043c6126abd56e6b9fe49
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74295#issuecomment-559296145
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/joker/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+> > A lot of these programs that use pygtk, which is using python2, are just completely abandoned and nixpkgs doesn't need to hold onto them.
+> 
+> I don't understand. Presumably a lot of these packages actually still work as-is? Part of the beauty of nix is that we can have these live along new packages without worrying about version mismatches.
+> 
+> w.r.t. mcomix, it hasn't had a release for a while [but it's not completely dead](https://sourceforge.net/p/mcomix/git/ci/486f02eef164df451a72598ce5989a1b37b49c60/log/?path=) and [there's even MR for gtk3 support](https://sourceforge.net/p/mcomix/git/merge-requests/7/).
+> 
+> Unless the packages are broken, why remove them?
 
-diff --git a/pkgs/development/interpreters/joker/default.nix b/pkgs/development/interpreters/joker/default.nix
-index 669bbc951239..df8ad2fbe4d7 100644
---- a/pkgs/development/interpreters/joker/default.nix
-+++ b/pkgs/development/interpreters/joker/default.nix
-@@ -2,17 +2,21 @@
- 
- buildGoModule rec {
-   pname = "joker";
--  version = "0.12.9";
-+  version = "0.14.0";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "candid82";
-     repo = "joker";
--    sha256 = "19n2pzs045mflyzgq3cpa4w2fbd0f77j5k6c4yc3gk0mcwgdxhs2";
-+    sha256 = "1b38alajxs89a9x3f3ldk1nlynp6j90qhl1m2c6561rsm41sqfz0";
-   };
- 
-   modSha256 = "0i16vf7n1xfz5kp9w3fvyc9y9wgz4h396glgpdaznpxjr12rb43j";
- 
-+  preBuild = ''
-+    go generate ./...
-+  '';
-+
-   meta = with stdenv.lib; {
-     homepage = https://github.com/candid82/joker;
-     description = "A small Clojure interpreter and linter written in Go";
+These are slight assumptions. I've mostly opened this so we can track what can be dropped that will never be ported, and what may have ports in process. Requesting review of the respective maintainers is part of this, so thank you for sharing this.
+
+The premise of this PR is basically https://github.com/NixOS/nixpkgs/pull/74282#issuecomment-559125236. pygtk and python2 are deprecated. The underlying libraries don't have maintainers, so it doesn't matter if they're broken yet. There's nothing there to ensure their continued function.
+I started at the most critical severity, removal, because nixpkgs already has a large problem of packages with no maintainers and scattered abandonware.
