@@ -1,27 +1,33 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] connman-notify: 2014-06-23 -> 2019-10-05
-Date: Thu, 28 Nov 2019 21:19:13 +0000
-Message-ID: <74321.rc351928196@nixpkgs.nixlore.dev>
-In-Reply-To: <74321.rc351411916@nixpkgs.nixlore.dev>
-References: <74321@nixpkgs.nixlore.dev> <74321.rc351411916@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocaml-crunch: init at 3.1.0
+Date: Thu, 28 Nov 2019 21:20:17 +0000
+Message-ID: <74531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74321#discussion_r351928196
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74531
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/connman/connman-notify/default.nix b/pkgs/tools/networking/connman/connman-notify/default.nix
-> @@ -1,38 +1,28 @@
-> [...]
-> -  buildInputs = [
-> -    pythonPackages.python
-> -    pythonPackages.dbus-python
-> -    pythonPackages.pygobject2
-> -    pythonPackages.pygtk
-> -    pythonPackages.notify
-> -  ];
-> +  pythonPath = with python3Packages; [ dbus-python pygobject3 ];
+###### Motivation for this change
 
-The section _15.17.2.2.1.1. buildPythonPackage parameters_ of the [nixpkg manual](https://nixos.org/nixpkgs/manual/) documents both `pythonPath` and `propagatedBuildInputs`. Many packages in nixpkgs use `pythonPath`. I think it is more appropriate for applications and the convention to use `propagatedBuildInputs` when it is not needed does not look right to me.
+Dependency of graphql-cohttp
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74531
+base-commit: 1eb951d2172cbb13e5ef390ac876be60afa68ab7
