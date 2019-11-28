@@ -1,22 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] akira-unstable: init at 2019-10-12
-Date: Thu, 28 Nov 2019 19:38:18 +0000
-Message-ID: <74332.rc351913096@nixpkgs.nixlore.dev>
-In-Reply-To: <74332.patch.f5257359d879@nixpkgs.nixlore.dev>
-References: <74332@nixpkgs.nixlore.dev> <74332.patch.f5257359d879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/73] feat: add cinnamon
+Date: Thu, 28 Nov 2019 19:40:52 +0000
+Message-ID: <74242.rc351913489@nixpkgs.nixlore.dev>
+In-Reply-To: <74242.rc350745356@nixpkgs.nixlore.dev>
+References: <74242@nixpkgs.nixlore.dev> <74242.rc350745356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74332#discussion_r351913096
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74242#discussion_r351913489
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -17839,6 +17839,8 @@ in
->  
->    airwave = callPackage ../applications/audio/airwave { };
->  
-> +  akira-unstable = callPackage ../applications/graphics/akira/unstable.nix { };
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -365,7 +365,6 @@ mapAliases ({
+>    speedtest_cli = speedtest-cli;  # added 2015-02-17
+>    spice_gtk = spice-gtk; # added 2018-02-25
+>    spice_protocol = spice-protocol; # added 2018-02-25
+> -  spidermonkey_52 = throw "spidermonkey_52 has been removed. Please use spidermonkey_60 instead."; # added 2019-10-16
 
-you'll still want `akira/default.nix`. The unstable convention is used when designating that this was cut from master, not at an official release
+55 isn't an ESR, afaik? Wouldn't that be worse, then?
