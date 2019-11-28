@@ -1,15 +1,16 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nut: fix build with openssl 1.1
-Date: Sun, 24 Nov 2019 14:54:03 +0000
-Message-ID: <67906.closed.1574607243@nixpkgs.nixlore.dev>
-In-Reply-To: <67906@nixpkgs.nixlore.dev>
-References: <67906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Support socket activated session dbus
+Date: Thu, 28 Nov 2019 09:32:54 +0000
+Message-ID: <67942.c559415573@nixpkgs.nixlore.dev>
+In-Reply-To: <67942@nixpkgs.nixlore.dev>
+References: <67942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67906
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67942#issuecomment-559415573
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+i would love to see this PR in action - my use case is sending notifications from different systemd services (namely networkmanager-dispatcher).
+Cheers!
