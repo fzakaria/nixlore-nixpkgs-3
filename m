@@ -1,33 +1,35 @@
 From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] xvfb-run: use release tag as source version
-Date: Thu, 28 Nov 2019 14:24:06 +0000
-Message-ID: <74499.patch.1211d4a82303@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] xvfb-run: update meta values
+Date: Thu, 28 Nov 2019 14:24:07 +0000
+Message-ID: <74499.patch.a7a82a0dbf1f@nixpkgs.nixlore.dev>
 In-Reply-To: <74499@nixpkgs.nixlore.dev>
 References: <74499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74499/commits/1211d4a82303a5eb16d2a444c6b820c84818eb49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74499/commits/a7a82a0dbf1f43292b13acacc9823cc779ea4d0d
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/xvfb-run/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/xvfb-run/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/tools/misc/xvfb-run/default.nix b/pkgs/tools/misc/xvfb-run/default.nix
-index 99db31ef1f93..a73a9ec52bd6 100644
+index a73a9ec52bd6..688c8507a518 100644
 --- a/pkgs/tools/misc/xvfb-run/default.nix
 +++ b/pkgs/tools/misc/xvfb-run/default.nix
-@@ -10,8 +10,8 @@ stdenv.mkDerivation rec {
-     group = "xorg-team";
-     owner = "xserver";
-     repo = "xorg-server";
--    rev = "acb49777829b320d58a3a6c65828aabfffeb381e";
--    sha256 = "1ci6wzka62iwihccl4g48rm0fj119jg38z9nvxhwi0v7dvlvkwvh";
-+    rev = "xorg-server-2_${version}";
-+    sha256 = "03a2x0fds45j7dqsp31ifsr1bm8zl6yac925n0bqdf4sjiyscq20";
-   };
+@@ -29,9 +29,9 @@ stdenv.mkDerivation rec {
+   '';
  
-   phases = [ "unpackPhase" "installPhase" ];
+   meta = with stdenv.lib; {
+-    description = ''Starter script for an instance of Xvfb, the "fake" X server'';
+-    inherit (src.meta) homepage;
+-    license = licenses.gpl2;
++    description = "A wrapper for the Xvfb command which simplifies the task of running commands";
++    homepage = src.meta.homepage +  "debian/local";
++    license = licenses.mit;
+     maintainers = with maintainers; [ b4dm4n ];
+     platforms = platforms.linux;
+   };
