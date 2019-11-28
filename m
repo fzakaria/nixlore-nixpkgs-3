@@ -1,27 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.owl: init at 0.7.1
-Date: Thu, 28 Nov 2019 14:30:04 +0000
-Message-ID: <74274.rc351809769@nixpkgs.nixlore.dev>
-In-Reply-To: <74274.rc351616304@nixpkgs.nixlore.dev>
-References: <74274@nixpkgs.nixlore.dev> <74274.rc351616304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wire-desktop: fix a segfault when changing profile picture
+Date: Thu, 28 Nov 2019 14:33:21 +0000
+Message-ID: <74472.rc351811320@nixpkgs.nixlore.dev>
+In-Reply-To: <74472.patch.5a465b0b1446@nixpkgs.nixlore.dev>
+References: <74472@nixpkgs.nixlore.dev> <74472.patch.5a465b0b1446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74274#discussion_r351809769
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74472#discussion_r351811320
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/owl-base/default.nix b/pkgs/development/ocaml-modules/owl-base/default.nix
-> @@ -0,0 +1,26 @@
+> diff --git a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
+> @@ -13,19 +8,17 @@ let
 > [...]
-> +    repo   = "owl";
-> +    rev    = version;
-> +    sha256 = "1v4jfn3w18zq188f9gskx9ffja3xx59j2mgrw6azp8lsbqixg5xk";
-> +  };
-> +
-> +  propagatedBuildInputs = [ stdlib-shims ];
-> +
-> +  minimumSupportedOcamlVersion = "4.06.0";
+> -  throwSystem = throw "Unsupported system: ${system}";
+> -
+>    pname = "wire-desktop";
+>  
+>    version = {
+>      x86_64-linux = "3.11.2912";
+>      x86_64-darwin = "3.10.3215";
+> -  }.${system} or throwSystem;
 
-OCaml is spelled with a capital C.
+We actually needed this. See https://github.com/NixOS/nixpkgs/pull/65917
