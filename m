@@ -1,19 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monero-gui: 0.15.0.0 -> 0.15.0.1
-Date: Thu, 28 Nov 2019 14:14:56 +0000
-Message-ID: <74491.r324313130@nixpkgs.nixlore.dev>
-In-Reply-To: <74491@nixpkgs.nixlore.dev>
-References: <74491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hmmer: 3.2.1 -> 3.3
+Date: Thu, 28 Nov 2019 14:14:57 +0000
+Message-ID: <74412.merged.1574950497@nixpkgs.nixlore.dev>
+In-Reply-To: <74412@nixpkgs.nixlore.dev>
+References: <74412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74491#pullrequestreview-324313130
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74412
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Built and tested execution with nix-review.
-
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+Merged into master as bc6b377a86736ccd2bfd177a484e736e08227816.
