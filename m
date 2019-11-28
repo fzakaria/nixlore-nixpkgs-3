@@ -1,35 +1,41 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Git: build with python3
-Date: Thu, 28 Nov 2019 11:30:02 +0000
-Message-ID: <74470@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git: build with python3
+Date: Thu, 28 Nov 2019 11:30:03 +0000
+Message-ID: <74470.patch.8c145dc0fb3a@nixpkgs.nixlore.dev>
+In-Reply-To: <74470@nixpkgs.nixlore.dev>
+References: <74470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74470/commits/8c145dc0fb3a5f0b15f0a739eb70fc5637109dde
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+git-p4 seems to be python3 ready:
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+https://github.com/git/git/blob/master/git-p4.py#L32
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74470
-base-commit: 353c83addeadda978b0d79daba2030dd0d5e8908
+ .../version-management/git-and-tools/git/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
+index a8e284c6fec7..8a0253029e1c 100644
+--- a/pkgs/applications/version-management/git-and-tools/git/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
+@@ -1,5 +1,5 @@
+ { fetchurl, stdenv, buildPackages
+-, curl, openssl, zlib, expat, perlPackages, python, gettext, cpio
++, curl, openssl, zlib, expat, perlPackages, python3, gettext, cpio
+ , gnugrep, gnused, gawk, coreutils # needed at runtime by git-filter-branch etc
+ , openssh, pcre2
+ , asciidoc, texinfo, xmlto, docbook2x, docbook_xsl, docbook_xml_dtd_45
+@@ -91,7 +91,7 @@ stdenv.mkDerivation {
+     "SHELL_PATH=${stdenv.shell}"
+   ]
+   ++ (if perlSupport then ["PERL_PATH=${perlPackages.perl}/bin/perl"] else ["NO_PERL=1"])
+-  ++ (if pythonSupport then ["PYTHON_PATH=${python}/bin/python"] else ["NO_PYTHON=1"])
++  ++ (if pythonSupport then ["PYTHON_PATH=${python3}/bin/python"] else ["NO_PYTHON=1"])
+   ++ stdenv.lib.optionals stdenv.isSunOS ["INSTALL=install" "NO_INET_NTOP=" "NO_INET_PTON="]
+   ++ (if stdenv.isDarwin then ["NO_APPLE_COMMON_CRYPTO=1"] else ["sysconfdir=/etc"])
+   ++ stdenv.lib.optionals stdenv.hostPlatform.isMusl ["NO_SYS_POLL_H=1" "NO_GETTEXT=YesPlease"]
