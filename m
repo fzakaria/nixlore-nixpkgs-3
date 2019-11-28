@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] akira-unstable: init at 2019-10-12
-Date: Thu, 28 Nov 2019 16:06:12 +0000
-Message-ID: <74332.rc351857899@nixpkgs.nixlore.dev>
-In-Reply-To: <74332@nixpkgs.nixlore.dev>
-References: <74332@nixpkgs.nixlore.dev>
+Date: Thu, 28 Nov 2019 16:07:28 +0000
+Message-ID: <74332.rc351858451@nixpkgs.nixlore.dev>
+In-Reply-To: <74332.rc351857899@nixpkgs.nixlore.dev>
+References: <74332@nixpkgs.nixlore.dev> <74332.rc351857899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74332#discussion_r351857899
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74332#discussion_r351858451
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  repoName = "Akira";
 
-oh sorry, I actually didn't mean to suggest this. It just happened to be in that particular expression.
+Sure, no worries. Was going to add the patch anyway :)
