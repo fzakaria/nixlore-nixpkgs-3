@@ -1,27 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] akira-unstable: init at 2019-10-12
-Date: Thu, 28 Nov 2019 15:38:23 +0000
-Message-ID: <74332.rc351844101@nixpkgs.nixlore.dev>
-In-Reply-To: <74332.patch.f5257359d879@nixpkgs.nixlore.dev>
-References: <74332@nixpkgs.nixlore.dev> <74332.patch.f5257359d879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libftdi1: build with python3 support
+Date: Thu, 28 Nov 2019 15:39:57 +0000
+Message-ID: <74476.r324362494@nixpkgs.nixlore.dev>
+In-Reply-To: <74476@nixpkgs.nixlore.dev>
+References: <74476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74332#discussion_r351844101
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74476#pullrequestreview-324362494
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/akira/default.nix b/pkgs/applications/graphics/akira/default.nix
-> @@ -0,0 +1,40 @@
-> +{ stdenv, lib, fetchFromGitHub
-> +, desktop-file-utils, meson, ninja, pkgconfig, vala_0_40, wrapGAppsHook
-> +, appstream-glib, cairo, glib, goocanvas2, gtk3, gtksourceview3
-> +, json-glib, libarchive, libgee, libxml2, pantheon, python3 }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "akira";
+Approved.
 
-```suggestion
-  pname = "akira-unstable";
-```
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
