@@ -1,30 +1,42 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpdris2: use python3 for #74295
-Date: Thu, 28 Nov 2019 00:50:14 +0000
-Message-ID: <74373.c559298981@nixpkgs.nixlore.dev>
-In-Reply-To: <74373@nixpkgs.nixlore.dev>
-References: <74373@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "python: imbalanced-learn: 0.4.3 -> 0.5.0"
+Date: Thu, 28 Nov 2019 00:51:23 +0000
+Message-ID: <74401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74373#issuecomment-559298981
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74401
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The notifications work for me.
+###### Motivation for this change
+frozen version was not meant to be bumped
 
-I created `mpd.conf`:
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
 ```
-music_directory     "/home/jtojnar/Music"
-playlist_directory  "/home/jtojnar/Music"
-state_file          "/home/jtojnar/.cache/mpd/state"
-sticker_file        "/home/jtojnar/.cache/mpd/sticker.sql"
-user                "jtojnar"
-group               "users"
+[1 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/74401
+1 package were built:
+python27Packages.imbalanced-learn
 ```
-Then ran `mkdir ~/.cache/mpd`, followed by `nix run -f '<nixpkgs>' mpd -c mpd mpd.conf`.
 
-The already running `mpDris2` almost immediately shown “Reconnected” notification.
-
-What desktop environment are you using. Do you have notification server running?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74401
+base-commit: d8a57e3614c228d931fe48e75ded615fc15706e5
