@@ -1,38 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libratbag: 0.10 -> 0.11
-Date: Thu, 28 Nov 2019 07:49:42 +0000
-Message-ID: <74440.patch.d7173c942556@nixpkgs.nixlore.dev>
-In-Reply-To: <74440@nixpkgs.nixlore.dev>
-References: <74440@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.bugseverywhere: removing, abandoned
+Date: Thu, 28 Nov 2019 07:51:14 +0000
+Message-ID: <74441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74440/commits/d7173c94255652f998e7b96e5896d12c8ef038a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74441
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/libratbag/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/libratbag/default.nix b/pkgs/os-specific/linux/libratbag/default.nix
-index f2bf5c949704..2f92b316003e 100644
---- a/pkgs/os-specific/linux/libratbag/default.nix
-+++ b/pkgs/os-specific/linux/libratbag/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libratbag";
--  version = "0.10";
-+  version = "0.11";
- 
-   src = fetchFromGitHub {
-     owner  = "libratbag";
-     repo   = "libratbag";
-     rev    = "v${version}";
--    sha256 = "10hahpv2n48b5z35d2draka7cz1a9vw53rvwfmpp5dibwnmi81jb";
-+    sha256 = "1fcdcs4i83yic4rp3dsr7rq040f78lh8fb1ni1nnvp3y78fmibmi";
-   };
- 
-   nativeBuildInputs = [
+This package has been abandoned by upstream, with the last version
+being from 2012. This is being removed due to python 3 incompatibility.
+
+Related to: https://github.com/NixOS/nixpkgs/pull/73927
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @matthiasbeyer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74441
+base-commit: 3c6a33e049f0bfc60aa2e22ba850d4456dc4a948
