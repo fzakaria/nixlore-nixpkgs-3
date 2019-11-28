@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [r19.09] qt512.qtbase: add patch for CVE-2019-18281
-Date: Thu, 28 Nov 2019 14:23:33 +0000
-Message-ID: <73805.merged.1574951013@nixpkgs.nixlore.dev>
-In-Reply-To: <73805@nixpkgs.nixlore.dev>
-References: <73805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustCrate: add lib output
+Date: Thu, 28 Nov 2019 14:36:46 +0000
+Message-ID: <73803.merged.1574951806@nixpkgs.nixlore.dev>
+In-Reply-To: <73803@nixpkgs.nixlore.dev>
+References: <73803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73805
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73803
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-19.09 as 00c2b2cabb7f553d5078f0ce500df857d35ff12a.
+Merged into master as 059faab65aee2e23464c33e5c55847642957eec2.
