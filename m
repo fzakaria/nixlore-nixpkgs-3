@@ -1,15 +1,33 @@
-From: "fusion809" <fusion809@users.noreply.github.com>
+From: "Kiwi" <Kiwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marvin: 19.1.0 -> 19.23.0
-Date: Thu, 28 Nov 2019 11:19:14 +0000
-Message-ID: <74462.c559453704@nixpkgs.nixlore.dev>
-In-Reply-To: <74462@nixpkgs.nixlore.dev>
-References: <74462@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] simplenote: 1.9.1 -> 1.11.0
+Date: Thu, 28 Nov 2019 11:20:28 +0000
+Message-ID: <74467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74462#issuecomment-559453704
-X-GitHub-Login: fusion809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74467
+X-GitHub-Login: Kiwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-19.24 is out, so I suggest bumping to it.
+also fixed this; Fontconfig warning: "/etc/fonts/fonts.conf", line 86: unknown element "blank"
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74467
+base-commit: 8c187741ec4a0b9186f6c0ffe86160baac661a53
