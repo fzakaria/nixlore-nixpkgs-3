@@ -1,15 +1,15 @@
-From: "andrew-d" <andrew-d@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gvisor: init at 2019-11-14
-Date: Thu, 28 Nov 2019 04:23:40 +0000
-Message-ID: <73097.c559336038@nixpkgs.nixlore.dev>
-In-Reply-To: <73097@nixpkgs.nixlore.dev>
-References: <73097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lutris: add missing gnutls dependency
+Date: Thu, 28 Nov 2019 10:11:00 +0000
+Message-ID: <73214.c559429905@nixpkgs.nixlore.dev>
+In-Reply-To: <73214@nixpkgs.nixlore.dev>
+References: <73214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73097#issuecomment-559336038
-X-GitHub-Login: andrew-d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73214#issuecomment-559429905
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Profpatsch / @flokli - Okay, rebased now that #74103 is merged. This should be ready to merge now, and tests pass locally.
+Works well for me :+1:
