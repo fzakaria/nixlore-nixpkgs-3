@@ -1,24 +1,19 @@
-From: "ahiaao" <ahiaao@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.PyLD: fix behavior to terminate generators
-Date: Thu, 28 Nov 2019 23:10:04 +0000
-Message-ID: <73599.rc351941405@nixpkgs.nixlore.dev>
-In-Reply-To: <73599.rc347852632@nixpkgs.nixlore.dev>
-References: <73599@nixpkgs.nixlore.dev> <73599.rc347852632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gdb: configure with stdenv.cc.cc.lib safe path
+Date: Thu, 28 Nov 2019 23:25:13 +0000
+Message-ID: <73574.c559618459@nixpkgs.nixlore.dev>
+In-Reply-To: <73574@nixpkgs.nixlore.dev>
+References: <73574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73599#discussion_r351941405
-X-GitHub-Login: ahiaao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73574#issuecomment-559618459
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/PyLD/default.nix b/pkgs/development/python-modules/PyLD/default.nix
-> @@ -29,6 +29,13 @@ buildPythonPackage {
->      sha256 = "1bmpz4s6j7by6l45wwxy7dn7hmrhxc26kbx2hbfy41x29vbjg6j9";
->    };
->  
-> +  patches = [
-> +    (fetchpatch {
-> +      url = "https://patch-diff.githubusercontent.com/raw/digitalbazaar/pyld/pull/93.diff";
+So this makes it *definitionally* the one that built gdb, while `targetPackages.stdenv.cc.cc.libc` would definitionally be the latter. The former is not what is wanted, thought at least not target sensative. The latter is what we want, but is sadly target sensitive.
 
-resolved
+I would rather revert this and have a `db-wrapper`, like `cc-wrapper` and `bintools-wrapper`, for gdb and lldb that injected the right flag for `targetPackages.stdenv.cc.cc.lib` without rebuilding gdb and lldb.
+
+CC @matthewbauer
