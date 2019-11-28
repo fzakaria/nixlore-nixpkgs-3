@@ -1,17 +1,17 @@
-From: "bartelsielski" <bartelsielski@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/powerdns: Use upstream systemd service file
-Date: Thu, 28 Nov 2019 22:22:44 +0000
-Message-ID: <74525.c559612306@nixpkgs.nixlore.dev>
-In-Reply-To: <74525@nixpkgs.nixlore.dev>
-References: <74525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/73] feat: add cinnamon
+Date: Thu, 28 Nov 2019 22:23:03 +0000
+Message-ID: <74242.c559612328@nixpkgs.nixlore.dev>
+In-Reply-To: <74242@nixpkgs.nixlore.dev>
+References: <74242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74525#issuecomment-559612306
-X-GitHub-Login: bartelsielski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74242#issuecomment-559612328
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A little more work is needed to handle the configuration correctly, testing needs to be redone, ...
+> cinnamon-screensaver complains it can't find the python module gi. What's the nixos package name for that?
 
-@rnhmjoj Thanks for introducing me to the `systemd.packages` option.
+`python3.pkgs.pygobject3`
