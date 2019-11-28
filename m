@@ -1,18 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chirp: No module named gtk
-Date: Thu, 28 Nov 2019 15:05:06 +0000
-Message-ID: <74079.c559526905@nixpkgs.nixlore.dev>
-In-Reply-To: <74079@nixpkgs.nixlore.dev>
-References: <74079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd: v243.3 -> v243.4
+Date: Thu, 28 Nov 2019 15:14:01 +0000
+Message-ID: <74207.c559529792@nixpkgs.nixlore.dev>
+In-Reply-To: <74207@nixpkgs.nixlore.dev>
+References: <74207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74079#issuecomment-559526905
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74207#issuecomment-559529792
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer, I believe this issue here is with its runtime.
-
-
-It sounds like https://github.com/NixOS/nixpkgs/issues/56943, or maybe it's not wrapped correctly.
+This breaks `nixos/tests/timezone.nix` attr timezone-imperative. I can have a look at it tomorrow.
