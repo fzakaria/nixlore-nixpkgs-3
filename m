@@ -1,37 +1,15 @@
-From: "chrissound" <chrissound@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Strange `No space left on device` even though there is?
-Date: Thu, 28 Nov 2019 19:46:28 +0000
-Message-ID: <74524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pybind11: Unify with pythonPackages.pybind11
+Date: Thu, 28 Nov 2019 19:48:53 +0000
+Message-ID: <74302.c559592368@nixpkgs.nixlore.dev>
+In-Reply-To: <74302@nixpkgs.nixlore.dev>
+References: <74302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74524
-X-GitHub-Login: chrissound
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74302#issuecomment-559592368
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-`No space left on device`, when clearly there is (on the `/`) (according to `df -h`).
-
-**Additional context**
-Fresh-ish install on Nixos on VM with 6GB of RAM.
-
-```
-[root@nixos:~]# df -h
-Filesystem      Size  Used Avail Use% Mounted on
-devtmpfs        316M     0  316M   0% /dev
-tmpfs           3.1G     0  3.1G   0% /dev/shm
-tmpfs           1.6G  4.4M  1.6G   1% /run
-tmpfs           3.1G  432K  3.1G   1% /run/wrappers
-/dev/sda2        25G   16G  7.5G  69% /
-tmpfs           3.1G     0  3.1G   0% /sys/fs/cgroup
-/dev/sda1       500M   46M  455M  10% /boot
-tmpfs           632M     0  632M   0% /run/user/175
-tmpfs           632M     0  632M   0% /run/user/1000
-
-[root@nixos:~]# echo "test" > test.txt
-bash: test.txt: No space left on device
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/74524
+@GrahamcOfBorg build python2Packages.pybind11 python37Packages.pybind11 python38Packages.pybind11 python3Packages.accupy  python38Packages.pyopencl
