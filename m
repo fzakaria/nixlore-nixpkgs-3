@@ -1,44 +1,27 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.netdata: port to python
-Date: Thu, 28 Nov 2019 21:12:22 +0000
-Message-ID: <74078.c559603670@nixpkgs.nixlore.dev>
-In-Reply-To: <74078@nixpkgs.nixlore.dev>
-References: <74078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] connman-notify: 2014-06-23 -> 2019-10-05
+Date: Thu, 28 Nov 2019 21:19:13 +0000
+Message-ID: <74321.rc351928196@nixpkgs.nixlore.dev>
+In-Reply-To: <74321.rc351411916@nixpkgs.nixlore.dev>
+References: <74321@nixpkgs.nixlore.dev> <74321.rc351411916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74078#issuecomment-559603670
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74321#discussion_r351928196
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if I run the test and log the response of the curl with:
-```
-netdata.wait_until_succeeds(f"curl -v {url} >&2")
-```
-I get this response:
-```
-netdata # *   Trying ::1:19999...
-netdata # * TCP_NODELAY set
-netdata # * Connected to localhost (::1) port 19999 (#0)
-netdata # > GET /api/v1/data?chart=users.pwrites HTTP/1.1
-netdata # > Host: localhost:19999
-netdata # > User-Agent: curl/7.67.0
-netdata # > Accept: */*
-netdata # >
-netdata # * Mark bundle as not supporting multiuse
-netdata # < HTTP/1.1 404 Not Found
-netdata # < Connection: close
-netdata # < Server: NetData Embedded HTTP Server v1.18.1
-netdata # < Access-Control-Allow-Origin: *
-netdata # < Access-Control-Allow-Credentials: true
-netdata # < Content-Type: text/plain; charset=utf-8
-netdata # < Date: Thu, 28 Nov 2019 21:11:02 GMT
-netdata # < Cache-Control: no-cache, no-store, must-revalidate
-netdata # < Pragma: no-cache
-netdata # < Expires: Thu, 28 Nov 2019 21:11:03 GMT
-netdata # < Content-Length: 33
-netdata # <
-netdata # * Closing connection 0
-```
-EDIT: actually it works after a couple of retries, just as the test tries it again a couple of times
+> diff --git a/pkgs/tools/networking/connman/connman-notify/default.nix b/pkgs/tools/networking/connman/connman-notify/default.nix
+> @@ -1,38 +1,28 @@
+> [...]
+> -  buildInputs = [
+> -    pythonPackages.python
+> -    pythonPackages.dbus-python
+> -    pythonPackages.pygobject2
+> -    pythonPackages.pygtk
+> -    pythonPackages.notify
+> -  ];
+> +  pythonPath = with python3Packages; [ dbus-python pygobject3 ];
+
+The section _15.17.2.2.1.1. buildPythonPackage parameters_ of the [nixpkg manual](https://nixos.org/nixpkgs/manual/) documents both `pythonPath` and `propagatedBuildInputs`. Many packages in nixpkgs use `pythonPath`. I think it is more appropriate for applications and the convention to use `propagatedBuildInputs` when it is not needed does not look right to me.
