@@ -1,17 +1,20 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildBazelPackage: set $USER environment variable
-Date: Thu, 28 Nov 2019 21:58:24 +0000
-Message-ID: <74538@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildBazelPackage: set $USER environment variable
+Date: Thu, 28 Nov 2019 21:58:25 +0000
+Message-ID: <74538.patch.234523397ca3@nixpkgs.nixlore.dev>
+In-Reply-To: <74538@nixpkgs.nixlore.dev>
+References: <74538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74538/commits/234523397ca3da2af9fc30c6daa71d549a2e3831
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`python3.pkgs.tensorflow` assumes $USER to be set to something, otherwise it complains
+tensorflow assumes $USER to be set to something, otherwise it complains
 like this:
+
 ```
 FATAL: $USER is not set, and unable to look up name of current user: (error: 0): Success
 Traceback (most recent call last):
@@ -28,28 +31,25 @@ Traceback (most recent call last):
   File "/nix/store/drr8qcgiccfc5by09r5zc30flgwh1mbx-python3-3.7.5/lib/python3.7/subprocess.py", line 512, in run
     output=stdout, stderr=stderr)
 ```
+
 Spotted while changing the hash of its fixed-output derivation on
 purpose.
 
 We could also set this in the tensorflow-specific part, but very likely,
 other programs will fail as well.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74538
-base-commit: 8253c106c63f575669da61c41914891e55f68881
+ pkgs/build-support/build-bazel-package/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/build-support/build-bazel-package/default.nix b/pkgs/build-support/build-bazel-package/default.nix
+index be256b8e591b..f503da87f16c 100644
+--- a/pkgs/build-support/build-bazel-package/default.nix
++++ b/pkgs/build-support/build-bazel-package/default.nix
+@@ -44,6 +44,7 @@ in stdenv.mkDerivation (fBuildAttrs // {
+       export bazelOut="$(echo ''${NIX_BUILD_TOP}/output | sed -e 's,//,/,g')"
+       export bazelUserRoot="$(echo ''${NIX_BUILD_TOP}/tmp | sed -e 's,//,/,g')"
+       export HOME="$NIX_BUILD_TOP"
++      export USER="nix"
+       # This is needed for git_repository with https remotes
+       export GIT_SSL_CAINFO="${cacert}/etc/ssl/certs/ca-bundle.crt"
+     '';
