@@ -1,17 +1,21 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] aws-sam-cli: 0.22.0 -> 0.34.0
-Date: Thu, 28 Nov 2019 00:09:21 +0000
-Message-ID: <74329.r323998858@nixpkgs.nixlore.dev>
-In-Reply-To: <74329@nixpkgs.nixlore.dev>
-References: <74329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] Remove lots of pygtk using software
+Date: Thu, 28 Nov 2019 00:10:06 +0000
+Message-ID: <74295.c559292178@nixpkgs.nixlore.dev>
+In-Reply-To: <74295@nixpkgs.nixlore.dev>
+References: <74295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74329#pullrequestreview-323998858
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74295#issuecomment-559292178
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+>A lot of these programs that use pygtk, which is using python2, are just completely abandoned and nixpkgs doesn't need to hold onto them.
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I don't understand. Presumably a lot of these packages actually still work as-is? Part of the beauty of nix is that we can have these live along new packages without worrying about version mismatches.
+
+w.r.t. mcomix, it hasn't had a release for a while [but it's not completely dead](https://sourceforge.net/p/mcomix/git/ci/486f02eef164df451a72598ce5989a1b37b49c60/log/?path=) and [there's even MR for gtk3 support](https://sourceforge.net/p/mcomix/git/merge-requests/7/). 
+
+Unless the packages are broken, why remove them?
