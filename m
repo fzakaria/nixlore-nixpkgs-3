@@ -1,31 +1,50 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] s/a/the/
-Date: Thu, 28 Nov 2019 18:24:56 +0000
-Message-ID: <74519.patch.93a1cf2b622b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] Don't generate docs (this goes into the tlType="doc" and we don't install those by default)
+Date: Thu, 28 Nov 2019 18:24:57 +0000
+Message-ID: <74519.patch.21cea5a5f02b@nixpkgs.nixlore.dev>
 In-Reply-To: <74519@nixpkgs.nixlore.dev>
 References: <74519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74519/commits/93a1cf2b622b5340c49139990d6dc3a76abb591a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74519/commits/21cea5a5f02be254a88e75e184858eb2fb632588
 X-GitHub-Login: immae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/languages-frameworks/texlive.xml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ doc/languages-frameworks/texlive.xml | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
 diff --git a/doc/languages-frameworks/texlive.xml b/doc/languages-frameworks/texlive.xml
-index 91e9b3adf5e2..33da00e6a14a 100644
+index 33da00e6a14a..e908133f4f2f 100644
 --- a/doc/languages-frameworks/texlive.xml
 +++ b/doc/languages-frameworks/texlive.xml
-@@ -62,7 +62,7 @@ nix-repl> texlive.collection-<TAB>
-  <section xml:id="sec-language-texlive-custom-packages">
-   <title>Custom packages</title>
-   <para>
--    You may find that you need to use an external TeX package. A derivation for such package has to provide contents of the "texmf" directory in its output and provide a <varname>tlType</varname> attribute. Here is a (very verbose) example:
-+    You may find that you need to use an external TeX package. A derivation for such package has to provide contents of the "texmf" directory in its output and provide the <varname>tlType</varname> attribute. Here is a (very verbose) example:
- <programlisting><![CDATA[
- with import <nixpkgs> {};
+@@ -93,16 +93,14 @@ let
+       runHook postUnpack
+     '';
  
+-    nativeBuildInputs = [ texlive.combined.scheme-medium ];
++    nativeBuildInputs = [ texlive.combined.scheme-small ];
+ 
+     dontConfigure = true;
+ 
+     buildPhase = ''
+       runHook preBuild
+ 
+-      # Generate documentation
+-      latexmk -pdf foiltex.dtx
+-      # Generate style files
++      # Generate the style files
+       latex foiltex.ins
+ 
+       runHook postBuild
+@@ -113,7 +111,7 @@ let
+ 
+       path="$out/tex/latex/foiltex"
+       mkdir -p "$path"
+-      cp *.{cls,def,clo,pdf} "$path/"
++      cp *.{cls,def,clo} "$path/"
+ 
+       runHook postInstall
+     '';
