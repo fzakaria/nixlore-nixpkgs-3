@@ -1,17 +1,39 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solargraph: 0.37.2 -> 0.38.0
-Date: Thu, 28 Nov 2019 09:36:06 +0000
-Message-ID: <74362.r324157219@nixpkgs.nixlore.dev>
-In-Reply-To: <74362@nixpkgs.nixlore.dev>
-References: <74362@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nim: 1.0.2 -> 1.0.4
+Date: Thu, 28 Nov 2019 09:43:03 +0000
+Message-ID: <74455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74362#pullrequestreview-324157219
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74455
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+##### Motivation for this change
 
-Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
+https://github.com/nim-lang/Nim/blob/version-1-0/changelogs/changelog_1_0_4.md
+
+###### Things done
+
+Bumped version.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74455
+base-commit: b82d4edef42f1d0645f0735c66aa00c191a86a51
