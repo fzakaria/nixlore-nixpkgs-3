@@ -1,25 +1,22 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/73] feat: add cinnamon
-Date: Thu, 28 Nov 2019 21:51:51 +0000
-Message-ID: <74242.c559608759@nixpkgs.nixlore.dev>
-In-Reply-To: <74242@nixpkgs.nixlore.dev>
-References: <74242@nixpkgs.nixlore.dev>
+Date: Thu, 28 Nov 2019 21:53:39 +0000
+Message-ID: <74242.rc351932702@nixpkgs.nixlore.dev>
+In-Reply-To: <74242.rc350745356@nixpkgs.nixlore.dev>
+References: <74242@nixpkgs.nixlore.dev> <74242.rc350745356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74242#issuecomment-559608759
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74242#discussion_r351932702
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -365,7 +365,6 @@ mapAliases ({
+>    speedtest_cli = speedtest-cli;  # added 2015-02-17
+>    spice_gtk = spice-gtk; # added 2018-02-25
+>    spice_protocol = spice-protocol; # added 2018-02-25
+> -  spidermonkey_52 = throw "spidermonkey_52 has been removed. Please use spidermonkey_60 instead."; # added 2019-10-16
 
-
->> Nemo seems to be producing a derivation with all files being stored in $out/$out (/nix/store/hash-nemo/nix/store/hash-nemo)
-
->> Clueless as to why that happens. Any ideas?
-
->> Also still can't get cinnamon-control-center to find network manager during configure.
-
-> This is likely because of #74242 (comment).
-
-Ok, fixed. The cinnamon-control-center issue seems to not be affected by DESTDIR
+I've done some research and it doesn't seem any distro is currently using a newer spidermonkey version. I think we should ask upstream.
