@@ -1,35 +1,37 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] xvfb-run: clean up and update package
-Date: Thu, 28 Nov 2019 16:51:42 +0000
-Message-ID: <74499.rc351876807@nixpkgs.nixlore.dev>
-In-Reply-To: <74499.rc351868408@nixpkgs.nixlore.dev>
-References: <74499@nixpkgs.nixlore.dev> <74499.rc351868408@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/ferm: port test to python
+Date: Thu, 28 Nov 2019 16:51:45 +0000
+Message-ID: <74513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74499#discussion_r351876807
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74513
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/xvfb-run/default.nix b/pkgs/tools/misc/xvfb-run/default.nix
-> @@ -1,29 +1,38 @@
-> [...]
-> -      --prefix PATH : ${stdenv.lib.makeBinPath [ getopt xorgserver xauth which utillinux gawk coreutils ]}
-> +      --prefix PATH : ${stdenv.lib.makeBinPath [ getopt xorgserver xauth utillinux gawk coreutils ]}
->    '';
->  
->    meta = with stdenv.lib; {
-> +    description = "A wrapper for the Xvfb command which simplifies the task of running commands";
-> +    homepage = src.meta.homepage +  "debian/local";
-> +    license = licenses.mit;
+related to #72828
 
-Since the repository is a fork of the Xorg tree and the script itself has no license notice, it is distributed under the Xorg license, right?
+###### Motivation for this change
 
-The Xorg license is `a slight variant of the common MIT license form`.
+###### Things done
 
-The `xorg.xorgserver` package currently has no license (see https://nixos.org/nixos/packages.html?attr=xorg.xorgserver&channel=nixos-19.09) but the `xwayland` package build from the same source is declared a `licenses.mit` (see https://nixos.org/nixos/packages.html?attr=xwayland&channel=nixos-19.09), so I thought `licenses.mit` would be correct.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I didn't notice the GPL license in the manpage.
+###### Notify maintainers
 
-Which license is the correct one now?
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74513
+base-commit: 6317f5b81cedb5396f95b522afa84bc5059c3c1e
