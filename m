@@ -1,15 +1,30 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpdris2: use python3 for #74295
-Date: Thu, 28 Nov 2019 00:04:09 +0000
-Message-ID: <74373.c559291020@nixpkgs.nixlore.dev>
-In-Reply-To: <74373@nixpkgs.nixlore.dev>
-References: <74373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tesserocr: init at 2.5.0
+Date: Thu, 28 Nov 2019 00:04:58 +0000
+Message-ID: <74389.rc351542177@nixpkgs.nixlore.dev>
+In-Reply-To: <74389.patch.aca3aac38458@nixpkgs.nixlore.dev>
+References: <74389@nixpkgs.nixlore.dev> <74389.patch.aca3aac38458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74373#issuecomment-559291020
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74389#discussion_r351542177
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And add a comment linking to https://github.com/NixOS/nixpkgs/issues/56943 next to that.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -4666,6 +4666,12 @@
+> [...]
+>      name = "Francis St-Amour";
+>    };
+> +  mtrsk = {
+> +    email = "marcos.schonfinkel@protonmail.com";
+> +    github = "mtrsk";
+> +    githubId = 16356569;
+> +    name = "Marcos Benevides";
+> +  };
+
+please split this out into a different commit:
+```
+maintainers: add mtrsk
+```
