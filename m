@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mruby: 2.0.1 -> 2.1.0
-Date: Thu, 28 Nov 2019 11:44:03 +0000
-Message-ID: <74473.patch.db4e3164a1c5@nixpkgs.nixlore.dev>
-In-Reply-To: <74473@nixpkgs.nixlore.dev>
-References: <74473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] grafana: 6.4.5 -> 6.5.1
+Date: Thu, 28 Nov 2019 11:52:43 +0000
+Message-ID: <74474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74473/commits/db4e3164a1c5085a62dfaac4120c1d6ad92929e3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74474
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/mruby/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://github.com/grafana/grafana/releases/tag/v6.5.0
+https://github.com/grafana/grafana/releases/tag/v6.5.1
 
-diff --git a/pkgs/development/compilers/mruby/default.nix b/pkgs/development/compilers/mruby/default.nix
-index 03f3d56fd93d..e4c756e9c7d3 100644
---- a/pkgs/development/compilers/mruby/default.nix
-+++ b/pkgs/development/compilers/mruby/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mruby";
--  version = "2.0.1";
-+  version = "2.1.0";
- 
-   src = fetchFromGitHub {
-     owner   = "mruby";
-     repo    = "mruby";
-     rev     = version;
--    sha256  = "1zm2d5kj9fnfx8ifj8ysrrr838ipwmvz35byzjhprakrg64911p9";
-+    sha256  = "1y072c7dh9jf8xwy7kia6cb4dkpspq4zf24ssn7zm5f46p4waxni";
-   };
- 
-   nativeBuildInputs = [ ruby bison ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74474
+base-commit: 42895406af2ef474d287f657744fa85e459bdc61
