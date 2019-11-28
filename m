@@ -1,43 +1,73 @@
-From: "malbarbo" <malbarbo@users.noreply.github.com>
+From: "Marco A L Barbosa" <malbarbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] e2fsprogs: allow static build
-Date: Thu, 28 Nov 2019 13:07:33 +0000
-Message-ID: <74485@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] e2fsprogs: allow static build
+Date: Thu, 28 Nov 2019 13:07:34 +0000
+Message-ID: <74485.patch.f6ea33023e33@nixpkgs.nixlore.dev>
+In-Reply-To: <74485@nixpkgs.nixlore.dev>
+References: <74485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74485/commits/f6ea33023e334fd18a9e35ec21e2021b6cb2de71
 X-GitHub-Login: malbarbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This enable building `pkgsStatic.e2fsprogs`.
-
-The zlib changes is to avoid the error
-```
-disk-utils/fsck.cramfs.c:53:10: fatal error: zlib.h: No such file or directory
-```
-which makes sense because `zlib.static` does not include headers.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @edolstra (listed as e2fsprogs mantainer)
-cc @nh2 @matthewbauer (involved in static build of zlib)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74485
-base-commit: 242ae420e3a61b9739e80fc3af846d728f31eb86
+ pkgs/tools/filesystems/e2fsprogs/default.nix | 6 ++++--
+ pkgs/top-level/static.nix                    | 9 +++++++--
+ 2 files changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/e2fsprogs/default.nix b/pkgs/tools/filesystems/e2fsprogs/default.nix
+index eb17e9fc60c3..0fd7062ac6cd 100644
+--- a/pkgs/tools/filesystems/e2fsprogs/default.nix
++++ b/pkgs/tools/filesystems/e2fsprogs/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildPackages, fetchurl, fetchpatch, pkgconfig, libuuid, gettext, texinfo }:
++{ stdenv, buildPackages, fetchurl, fetchpatch, pkgconfig, libuuid, gettext, texinfo, shared ? true }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "e2fsprogs";
+@@ -36,7 +36,9 @@ stdenv.mkDerivation rec {
+ 
+   configureFlags =
+     if stdenv.isLinux then [
+-      "--enable-elf-shlibs"
++      # It seems that the e2fsprogs is one of the few packages that cannot be
++      # build with shared and static libs.
++      (if shared then "--enable-elf-shlibs" else "--disable-elf-shlibs")
+       "--enable-symlink-install"
+       "--enable-relative-symlinks"
+       "--with-crond-dir=no"
+diff --git a/pkgs/top-level/static.nix b/pkgs/top-level/static.nix
+index d17080960329..4c728f7f00d8 100644
+--- a/pkgs/top-level/static.nix
++++ b/pkgs/top-level/static.nix
+@@ -82,14 +82,15 @@ in {
+   } // optionalAttrs super.stdenv.hostPlatform.isDarwin {
+     pythonSupport = false;
+   });
+-  zlib = (super.zlib.override {
++  zlib = super.zlib.override {
+     static = true;
+     shared = false;
++    splitStaticOutput = false;
+ 
+     # Don’t use new stdenv zlib because
+     # it doesn’t like the --disable-shared flag
+     stdenv = super.stdenv;
+-  }).static;
++  };
+   xz = super.xz.override {
+     enableStatic = true;
+   };
+@@ -177,6 +178,10 @@ in {
+     gssSupport = false;
+   };
+ 
++  e2fsprogs = super.e2fsprogs.override {
++    shared = false;
++  };
++
+   brotli = super.brotli.override {
+     staticOnly = true;
+   };
