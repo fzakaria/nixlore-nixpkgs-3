@@ -1,26 +1,25 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] Remove lots of pygtk using software
-Date: Thu, 28 Nov 2019 00:31:35 +0000
-Message-ID: <74295.c559296145@nixpkgs.nixlore.dev>
-In-Reply-To: <74295@nixpkgs.nixlore.dev>
-References: <74295@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_xfce.xfce4-verve-plugin:_1.1.0_=E2=86=92_2.0.0?=
+Date: Thu, 28 Nov 2019 00:36:20 +0000
+Message-ID: <74398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74295#issuecomment-559296145
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74398
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > A lot of these programs that use pygtk, which is using python2, are just completely abandoned and nixpkgs doesn't need to hold onto them.
-> 
-> I don't understand. Presumably a lot of these packages actually still work as-is? Part of the beauty of nix is that we can have these live along new packages without worrying about version mismatches.
-> 
-> w.r.t. mcomix, it hasn't had a release for a while [but it's not completely dead](https://sourceforge.net/p/mcomix/git/ci/486f02eef164df451a72598ce5989a1b37b49c60/log/?path=) and [there's even MR for gtk3 support](https://sourceforge.net/p/mcomix/git/merge-requests/7/).
-> 
-> Unless the packages are broken, why remove them?
+Noticed this failing on Hydra.
 
-These are slight assumptions. I've mostly opened this so we can track what can be dropped that will never be ported, and what may have ports in process. Requesting review of the respective maintainers is part of this, so thank you for sharing this.
+https://hydra.nixos.org/build/107286973
 
-The premise of this PR is basically https://github.com/NixOS/nixpkgs/pull/74282#issuecomment-559125236. pygtk and python2 are deprecated. The underlying libraries don't have maintainers, so it doesn't matter if they're broken yet. There's nothing there to ensure their continued function.
-I started at the most critical severity, removal, because nixpkgs already has a large problem of packages with no maintainers and scattered abandonware.
+Fixes build, exo-1 no longer required.
+
+https://git.xfce.org/panel-plugins/xfce4-verve-plugin/commit/?h=isaacschemm/gtk3&id=ca80d4b0471b5419105bb2ad4fbf0037be765d42
+
+Did not test it, though.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74398
+base-commit: d8a57e3614c228d931fe48e75ded615fc15706e5
