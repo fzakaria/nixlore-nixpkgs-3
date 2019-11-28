@@ -1,36 +1,38 @@
-From: "corpix" <corpix@users.noreply.github.com>
+From: "Dmitry Moskowski" <me@corpix.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zam-plugins: fix build
-Date: Thu, 28 Nov 2019 23:53:56 +0000
-Message-ID: <74545@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zam-plugins: fix build
+Date: Thu, 28 Nov 2019 23:53:57 +0000
+Message-ID: <74545.patch.2602b2a9949a@nixpkgs.nixlore.dev>
+In-Reply-To: <74545@nixpkgs.nixlore.dev>
+References: <74545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74545/commits/2602b2a9949a7228cb5d873a42b88bf7b573c25b
 X-GitHub-Login: corpix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-GL/gl.h was removed from mesa package in #72999, needs to be directly imported from libGL now.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @magnetophon
-
+GL/gl.h was removed from mesa package in #72999, needs to be directly imported from libGL now
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74545
-base-commit: 64b9199b516a0fef8bb413f19e9808482160ff1c
+ pkgs/applications/audio/zam-plugins/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/zam-plugins/default.nix b/pkgs/applications/audio/zam-plugins/default.nix
+index eeeb8ae2ea44..292a6c6d2e75 100644
+--- a/pkgs/applications/audio/zam-plugins/default.nix
++++ b/pkgs/applications/audio/zam-plugins/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchgit , boost, libX11, libGLU_combined, liblo, libjack2, ladspaH, lv2, pkgconfig, rubberband, libsndfile, fftwFloat, libsamplerate }:
++{ stdenv, fetchgit , boost, libX11, libGLU_combined, libGL, liblo, libjack2, ladspaH, lv2, pkgconfig, rubberband, libsndfile, fftwFloat, libsamplerate }:
+ 
+ stdenv.mkDerivation {
+   pname = "zam-plugins";
+@@ -12,7 +12,7 @@ stdenv.mkDerivation {
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ boost libX11 libGLU_combined liblo libjack2 ladspaH lv2 rubberband libsndfile fftwFloat libsamplerate ];
++  buildInputs = [ boost libX11 libGLU_combined libGL liblo libjack2 ladspaH lv2 rubberband libsndfile fftwFloat libsamplerate ];
+ 
+   patchPhase = ''
+     patchShebangs ./dpf/utils/generate-ttl.sh
