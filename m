@@ -1,38 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] picard: 2.2.2 -> 2.2.3
-Date: Thu, 28 Nov 2019 21:25:25 +0000
-Message-ID: <74532.patch.e8af352f57f8@nixpkgs.nixlore.dev>
-In-Reply-To: <74532@nixpkgs.nixlore.dev>
-References: <74532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/73] feat: add cinnamon
+Date: Thu, 28 Nov 2019 21:28:16 +0000
+Message-ID: <74242.r324460433@nixpkgs.nixlore.dev>
+In-Reply-To: <74242@nixpkgs.nixlore.dev>
+References: <74242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74532/commits/e8af352f57f8aa37ed205b319307d6ca292e688f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74242#pullrequestreview-324460433
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/picard/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/applications/audio/picard/default.nix b/pkgs/applications/audio/picard/default.nix
-index dc1118f47e04..b40ab6d4f7a5 100644
---- a/pkgs/applications/audio/picard/default.nix
-+++ b/pkgs/applications/audio/picard/default.nix
-@@ -4,13 +4,13 @@ let
-   pythonPackages = python3Packages;
- in pythonPackages.buildPythonApplication rec {
-   pname = "picard";
--  version = "2.2.2";
-+  version = "2.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "metabrainz";
-     repo = pname;
-     rev = "release-${version}";
--    sha256 = "1iibkvwpj862wcrl0fmyi6qhcgx4q5ay63yr0zyg0bkqgcka0gpr";
-+    sha256 = "0lb4pzl03mr5hrzrzva99rxqd5yfip62b7sjmlg4j0imw8mxaj16";
-   };
- 
-   nativeBuildInputs = [ gettext qt5.wrapQtAppsHook qt5.qtbase ];
+I'm seeing you're doing a lot of 
+```
+preConfigurePhase = ...
+
+confFixPhase = ..
+```
+and what you're actually doing here is patching the sources.
+
+What you should instead should be doing, is is done frequently in many other expressions, is to use `postPatch`
+
+example:
+```
+postPatch = ''
+  patchShebangs autogen.sh
+'';
+```
+
+Also note, you don't need the `./` because you're not executing anything.
