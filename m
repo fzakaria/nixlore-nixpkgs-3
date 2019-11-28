@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mpdris2: use python3 for #74295
-Date: Thu, 28 Nov 2019 00:41:50 +0000
-Message-ID: <74373.rc351549679@nixpkgs.nixlore.dev>
-In-Reply-To: <74373.patch.db091af22841@nixpkgs.nixlore.dev>
-References: <74373@nixpkgs.nixlore.dev> <74373.patch.db091af22841@nixpkgs.nixlore.dev>
+Date: Thu, 28 Nov 2019 00:42:42 +0000
+Message-ID: <74373.rc351549834@nixpkgs.nixlore.dev>
+In-Reply-To: <74373.rc351549679@nixpkgs.nixlore.dev>
+References: <74373@nixpkgs.nixlore.dev> <74373.rc351549679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74373#discussion_r351549679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74373#discussion_r351549834
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    intltool
 > +    libnotify
 
-`libnotify` should go to `buildInputs` as it is used at run time.
+Same with glib.
