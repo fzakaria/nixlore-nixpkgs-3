@@ -1,30 +1,35 @@
-From: "pashashocky" <pashashocky@users.noreply.github.com>
+From: "rouhannb" <rouhannb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Catboost
-Date: Thu, 28 Nov 2019 00:12:53 +0000
-Message-ID: <74395@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zafiro-icons: 0.9 -> 1.0
+Date: Thu, 28 Nov 2019 00:16:05 +0000
+Message-ID: <74396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74395
-X-GitHub-Login: pashashocky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74396
+X-GitHub-Login: rouhannb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would be a very useful package to have for ML Enthusiasts
+###### Motivation for this change
 
-**Project description**
-Machine Learning Catboost Library
+###### Things done
 
-**Metadata**
-CatBoost is a high-performance open source library for gradient boosting on decision trees
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-* homepage URL: https://catboost.ai/
-* source URL: https://github.com/catboost/catboost
-* license: Apache License 2.0 https://github.com/catboost/catboost/blob/master/LICENSE
-* platforms: Linux
-* installation instructions: https://catboost.ai/docs/installation/python-installation-method-build-from-source-linux-macos.html#python-installation-method-build-from-source-linux-macos
+###### Notify maintainers
 
-@jonringer Please let me know if I should stop tagging you in random issues and it bothers you (sorry, i'll stop), but I thought this might be of interest to you since you are very involved in tensorflow.
+cc @romildo
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/74395
+GitHub: https://github.com/NixOS/nixpkgs/pull/74396
+base-commit: 68e7f9c7b93168c3cb95e50b8ce2d802fb81f3b8
