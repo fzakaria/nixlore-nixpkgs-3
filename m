@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matomo: Fix consistency check
-Date: Wed, 27 Nov 2019 23:07:21 +0000
-Message-ID: <73577.merged.1574896041@nixpkgs.nixlore.dev>
-In-Reply-To: <73577@nixpkgs.nixlore.dev>
-References: <73577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.sunpy: 1.0.2 -> 1.0.6
+Date: Thu, 28 Nov 2019 00:17:47 +0000
+Message-ID: <74019.c559293710@nixpkgs.nixlore.dev>
+In-Reply-To: <74019@nixpkgs.nixlore.dev>
+References: <74019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73577
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74019#issuecomment-559293710
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5988940ca739baac728e2331214bdbdb8b462674.
+the darwin failure is with an upstream dependency, so it's not a regression
