@@ -1,27 +1,29 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/73] feat: add cinnamon
+Subject: Re: [PATCH 0/1] connman-notify: 2014-06-23 -> 2019-10-05
 Date: Thu, 28 Nov 2019 21:44:16 +0000
-Message-ID: <74242.rc351931504@nixpkgs.nixlore.dev>
-In-Reply-To: <74242.patch.5b8e515add8e@nixpkgs.nixlore.dev>
-References: <74242@nixpkgs.nixlore.dev> <74242.patch.5b8e515add8e@nixpkgs.nixlore.dev>
+Message-ID: <74321.rc351931505@nixpkgs.nixlore.dev>
+In-Reply-To: <74321.rc351411916@nixpkgs.nixlore.dev>
+References: <74321@nixpkgs.nixlore.dev> <74321.rc351411916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74242#discussion_r351931504
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74321#discussion_r351931505
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/cinnamon/nemo/default.nix b/pkgs/desktops/cinnamon/nemo/default.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/tools/networking/connman/connman-notify/default.nix b/pkgs/tools/networking/connman/connman-notify/default.nix
+> @@ -1,38 +1,28 @@
 > [...]
-> +    sha256 = "0sskq0rssxvna937md446x1489hkhxys1zq03hvl8asjqa259w2q";
-> +  };
-> +
-> +  patches = [ ./0001-patch-datadir.patch ];
-> +
-> +  preInstallPhases = "exportDestdir";
-> +
-> +  exportDestdir = "export DESTDIR=$out";
+> -  buildInputs = [
+> -    pythonPackages.python
+> -    pythonPackages.dbus-python
+> -    pythonPackages.pygobject2
+> -    pythonPackages.pygtk
+> -    pythonPackages.notify
+> -  ];
+> +  pythonPath = with python3Packages; [ dbus-python pygobject3 ];
 
-DESTDIR is not a good idea https://github.com/NixOS/nixpkgs/issues/65718
+Ah, I wasn't aware the manual still documented `pythonPath`. Code comments used to say `deprecated`. I think we should document it this way for applications then :+1: 
+
+@FRidh ?
