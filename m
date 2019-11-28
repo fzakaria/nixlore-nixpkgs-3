@@ -1,27 +1,26 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] akira-unstable: init at 2019-10-12
-Date: Thu, 28 Nov 2019 15:59:03 +0000
-Message-ID: <74332.rc351854320@nixpkgs.nixlore.dev>
-In-Reply-To: <74332.rc351844017@nixpkgs.nixlore.dev>
-References: <74332@nixpkgs.nixlore.dev> <74332.rc351844017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] xvfb-run: clean up and update package
+Date: Thu, 28 Nov 2019 16:00:33 +0000
+Message-ID: <74499.rc351855277@nixpkgs.nixlore.dev>
+In-Reply-To: <74499.patch.a7a82a0dbf1f@nixpkgs.nixlore.dev>
+References: <74499@nixpkgs.nixlore.dev> <74499.patch.a7a82a0dbf1f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74332#discussion_r351854320
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74499#discussion_r351855277
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/akira/default.nix b/pkgs/applications/graphics/akira/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "akiraux";
-> +    repo = "Akira";
-> +    rev = "cab952dee4591b6bde34d670c1f853f5a3ff6b19";
-> +    sha256 = "1fp3a79hkh6xwwqqdrx4zqq2zhsm236c6fhhl5f2nmi108yxz04q";
-> +  };
-> +
-> +  nativeBuildInputs = [ desktop-file-utils meson ninja pkgconfig vala_0_40 wrapGAppsHook ];
+> diff --git a/pkgs/tools/misc/xvfb-run/default.nix b/pkgs/tools/misc/xvfb-run/default.nix
+> @@ -29,9 +29,9 @@ stdenv.mkDerivation rec {
+>    '';
+>  
+>    meta = with stdenv.lib; {
+> -    description = ''Starter script for an instance of Xvfb, the "fake" X server'';
+> -    inherit (src.meta) homepage;
+> -    license = licenses.gpl2;
+> +    description = "A wrapper for the Xvfb command which simplifies the task of running commands";
+> +    homepage = src.meta.homepage +  "debian/local";
 
-Sadly, can't use the latest `vala`: https://github.com/akiraux/Akira/issues/221
+It's good to be able to just read the URL there...
