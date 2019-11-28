@@ -1,17 +1,26 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/powerdns: Use upstream systemd service file
-Date: Thu, 28 Nov 2019 20:15:04 +0000
-Message-ID: <74525.c559596074@nixpkgs.nixlore.dev>
-In-Reply-To: <74525@nixpkgs.nixlore.dev>
-References: <74525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-ecs-cli: 1.17.0 -> 1.18.0
+Date: Thu, 28 Nov 2019 20:21:21 +0000
+Message-ID: <74103.r324448909@nixpkgs.nixlore.dev>
+In-Reply-To: <74103@nixpkgs.nixlore.dev>
+References: <74103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74525#issuecomment-559596074
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74103#pullrequestreview-324448909
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Align with upstream systemd service file. journald already stores the timestamp anyway.
+Approved.
 
-Is there a reason why the upstream unit file is not being used?
+LGTM
+
+```
+[3 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/74103
+1 package were built:
+amazon-ecs-cli
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
