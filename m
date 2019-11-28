@@ -1,27 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] akira-unstable: init at 2019-10-12
-Date: Thu, 28 Nov 2019 16:05:27 +0000
-Message-ID: <74332.rc351857558@nixpkgs.nixlore.dev>
-In-Reply-To: <74332.rc351844017@nixpkgs.nixlore.dev>
-References: <74332@nixpkgs.nixlore.dev> <74332.rc351844017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] xvfb-run: clean up and update package
+Date: Thu, 28 Nov 2019 16:05:54 +0000
+Message-ID: <74499.c559546491@nixpkgs.nixlore.dev>
+In-Reply-To: <74499@nixpkgs.nixlore.dev>
+References: <74499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74332#discussion_r351857558
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74499#issuecomment-559546491
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/akira/default.nix b/pkgs/applications/graphics/akira/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "akiraux";
-> +    repo = "Akira";
-> +    rev = "cab952dee4591b6bde34d670c1f853f5a3ff6b19";
-> +    sha256 = "1fp3a79hkh6xwwqqdrx4zqq2zhsm236c6fhhl5f2nmi108yxz04q";
-> +  };
-> +
-> +  nativeBuildInputs = [ desktop-file-utils meson ninja pkgconfig vala_0_40 wrapGAppsHook ];
+> Only the description could be improved i think.
 
-there's also https://github.com/akiraux/Akira/commit/bcda8fd53f6f232db0b6411269ba108af551629f.patch, this one is actually committed so maybe it's better. (not sure if it applies though).
+Good point, I updated the meta values to match the information found on repology.
+
+I also updated the source revision to use the Debian release tag. This gives the version number a better meaning and makes it more relatable to the used commit.
