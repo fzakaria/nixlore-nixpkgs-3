@@ -1,16 +1,17 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cuda: make cudatoolkit & cudnn packages overrideable
-Date: Thu, 28 Nov 2019 15:24:35 +0000
-Message-ID: <72826.c559533095@nixpkgs.nixlore.dev>
+Date: Thu, 28 Nov 2019 15:50:53 +0000
+Message-ID: <72826.c559541711@nixpkgs.nixlore.dev>
 In-Reply-To: <72826@nixpkgs.nixlore.dev>
 References: <72826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72826#issuecomment-559533095
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72826#issuecomment-559541711
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just saw that also. All the conditionals on the cuda-version were removed from the common.nix file. I'm sorry that I didn't review this PR before.
-This should probably be reverted. @andir Could you push a revert and then we'll look into fixing it up again?
+Thanks. I am sorry. I just pushed a revert: 464ff0aa2436d38ab0c4efe2daccaccab21678df
+
+Will look into the issue now and open another PR.
