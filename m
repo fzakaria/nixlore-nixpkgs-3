@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepassxc: 2.5.0 -> 2.5.1
-Date: Thu, 28 Nov 2019 22:13:16 +0000
-Message-ID: <74428.merged.1574979196@nixpkgs.nixlore.dev>
-In-Reply-To: <74428@nixpkgs.nixlore.dev>
-References: <74428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picard: 2.2.2 -> 2.2.3
+Date: Thu, 28 Nov 2019 22:13:48 +0000
+Message-ID: <74532.c559611283@nixpkgs.nixlore.dev>
+In-Reply-To: <74532@nixpkgs.nixlore.dev>
+References: <74532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74428
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74532#issuecomment-559611283
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 141346ba957e8275155504cb9250195edb4b5d00.
+Works for me.
