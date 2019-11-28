@@ -1,33 +1,35 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "xvapx" <xvapx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/73] feat: add cinnamon
-Date: Thu, 28 Nov 2019 21:39:05 +0000
-Message-ID: <74242.rc351930866@nixpkgs.nixlore.dev>
-In-Reply-To: <74242.patch.5b8e515add8e@nixpkgs.nixlore.dev>
-References: <74242@nixpkgs.nixlore.dev> <74242.patch.5b8e515add8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pony: add myself as maintainer
+Date: Thu, 28 Nov 2019 21:39:25 +0000
+Message-ID: <74535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74242#discussion_r351930866
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74535
+X-GitHub-Login: xvapx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/cinnamon/cinnamon-session/default.nix b/pkgs/desktops/cinnamon/cinnamon-session/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +    for f in "$out/bin/"*; do
-> +      wrapProgram "$f" \
-> +        --prefix GI_TYPELIB_PATH : "$GI_TYPELIB_PATH" \
-> +        --suffix XDG_DATA_DIRS : "$out/share:$GSETTINGS_SCHEMAS_PATH" \
-> +        --suffix XDG_DATA_DIRS : "${cinnamon-desktop}/share" \
-> +        --suffix XDG_DATA_DIRS : "${cinnamon-settings-daemon}/etc/xdg"
-> +    done
-> +  '';
+###### Motivation for this change
 
-This shouldn't be needed.
+###### Things done
 
-However you do need to add `cinnanmon-settings-daemon` for xdg autostarts.
-We do the same for gnome-session
-* https://github.com/NixOS/nixpkgs/blob/d7b63dc4cef96b184aa29bd136704b8b22c9b838/pkgs/desktops/gnome-3/core/gnome-session/default.nix#L50
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-see https://nixos.org/nixpkgs/manual/#ssec-gnome-hooks ` You can also pass additional arguments to makeWrapper using gappsWrapperArgs in preFixup hook:`
+###### Notify maintainers
+
+cc @d-goldin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74535
+base-commit: d7b63dc4cef96b184aa29bd136704b8b22c9b838
