@@ -1,15 +1,15 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot optain certificates for new domains on Let's encrypt. (ACMEv2 required)
-Date: Wed, 27 Nov 2019 17:42:26 +0000
-Message-ID: <72571.c559187751@nixpkgs.nixlore.dev>
-In-Reply-To: <72571@nixpkgs.nixlore.dev>
-References: <72571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kismet: 2016-07-R1 -> 2019-09-R1
+Date: Thu, 28 Nov 2019 03:33:19 +0000
+Message-ID: <72846.c559328006@nixpkgs.nixlore.dev>
+In-Reply-To: <72846@nixpkgs.nixlore.dev>
+References: <72846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72571#issuecomment-559187751
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72846#issuecomment-559328006
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mawis you say `nix-channel --update` fixes it, but what are your channels?
+I don't have energy to fix this unfortunately :(
