@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "marcus7070" <marcus7070@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't build bazel on non-NixOS
-Date: Wed, 27 Nov 2019 23:39:38 +0000
-Message-ID: <66311.c559286742@nixpkgs.nixlore.dev>
-In-Reply-To: <66311@nixpkgs.nixlore.dev>
-References: <66311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pythonPackages.cadquery: init at 2.0RC0 & cq-editor: init at 0.1RC1
+Date: Thu, 28 Nov 2019 06:42:45 +0000
+Message-ID: <66254.c559363367@nixpkgs.nixlore.dev>
+In-Reply-To: <66254@nixpkgs.nixlore.dev>
+References: <66254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66311#issuecomment-559286742
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66254#issuecomment-559363367
+X-GitHub-Login: marcus7070
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alexvorobiev If your analysis is correct then bazel should be broken for you even if you install it without nix (as long as you unset $USER). Perhaps this should be reported upstream so that bazel would handle this case more gracefully? If you want a solution with a nix overlay such that propagates into the other builds, then, I think, you could try adding a setupHook to bazel derivation, in that script you could set $USER.
+Squashed changes from code reviews into main commits. Retested, everything still builds.
