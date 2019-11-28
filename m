@@ -1,54 +1,39 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_ocamlPackages.git:_2.1.0_=E2=86=92_2.1.2?=
-Date: Thu, 28 Nov 2019 07:30:08 +0000
-Message-ID: <74437.patch.a19451e04cfa@nixpkgs.nixlore.dev>
-In-Reply-To: <74437@nixpkgs.nixlore.dev>
-References: <74437@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] topgrade: 3.4.0 -> 3.5.0
+Date: Thu, 28 Nov 2019 07:34:08 +0000
+Message-ID: <74438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74437/commits/a19451e04cfa58444c546c36f97d424da98c5535
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74438
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/git/default.nix | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+###### Motivation for this change
+https://github.com/r-darwish/topgrade/releases/tag/v3.5.0
 
-diff --git a/pkgs/development/ocaml-modules/git/default.nix b/pkgs/development/ocaml-modules/git/default.nix
-index 929382abe76b..741e004979cf 100644
---- a/pkgs/development/ocaml-modules/git/default.nix
-+++ b/pkgs/development/ocaml-modules/git/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchFromGitHub, buildDunePackage
-+{ lib, fetchurl, buildDunePackage
- , alcotest, git, mtime, nocrypto
- , angstrom, astring, cstruct, decompress, digestif, encore, duff, fmt
- , fpath, hex, ke, logs, lru, ocaml_lwt, ocamlgraph, ocplib-endian, uri, rresult
-@@ -6,13 +6,11 @@
- 
- buildDunePackage rec {
-   pname = "git";
--	version = "2.1.0";
-+	version = "2.1.2";
- 
--	src = fetchFromGitHub {
--		owner = "mirage";
--		repo = "ocaml-git";
--		rev = version;
--		sha256 = "0v55zkwgml6i5hp0kzynbi58z6j15k3qgzg06b3h8pdbv5fwd1jp";
-+	src = fetchurl {
-+		url = "https://github.com/mirage/ocaml-git/releases/download/${version}/git-${version}.tbz";
-+		sha256 = "0yyclsh255k7pvc2fcsdi8k2fcrr0by2nz6g3sqnwlimjyp7mz5j";
- 	};
- 
- 	propagatedBuildInputs = [ angstrom astring cstruct decompress digestif encore duff fmt fpath hex ke logs lru ocaml_lwt ocamlgraph ocplib-endian uri rresult ];
-@@ -23,6 +21,6 @@ buildDunePackage rec {
- 		description = "Git format and protocol in pure OCaml";
- 		license = lib.licenses.isc;
- 		maintainers = [ lib.maintainers.vbgl ];
--		inherit (src.meta) homepage;
-+		homepage = "https://github.com/mirage/ocaml-git";
- 	};
- }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+```
+/nix/store/h4cfq7gn01g46swpjv61imbr94igf6al-topgrade-3.4.0	  29.2M
+/nix/store/4iq5ris5ybc7wd84p5fiwjblwy7fhbij-topgrade-3.5.0	  29.1M
+```
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/74438)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74438
+base-commit: 3c6a33e049f0bfc60aa2e22ba850d4456dc4a948
