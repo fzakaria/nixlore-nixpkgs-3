@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "d-xo" <d-xo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xournalpp: 1.0.15 -> 1.0.16
-Date: Thu, 28 Nov 2019 09:49:51 +0000
-Message-ID: <74454.merged.1574934591@nixpkgs.nixlore.dev>
-In-Reply-To: <74454@nixpkgs.nixlore.dev>
-References: <74454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireguard-tools: fix dependencies
+Date: Thu, 28 Nov 2019 09:52:35 +0000
+Message-ID: <74390.c559422931@nixpkgs.nixlore.dev>
+In-Reply-To: <74390@nixpkgs.nixlore.dev>
+References: <74390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74454
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74390#issuecomment-559422931
+X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 472003f52518ab42049e9dc8b6c54fc7e7cefe97.
+@Mic92 I think this also needs to go to `stable` to match https://github.com/NixOS/nixpkgs/pull/74347.
