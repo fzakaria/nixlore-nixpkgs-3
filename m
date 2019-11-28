@@ -1,26 +1,22 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fig2dev: 3.2.7a -> 3.2.7b
-Date: Thu, 28 Nov 2019 03:47:34 +0000
-Message-ID: <74192.r324042456@nixpkgs.nixlore.dev>
-In-Reply-To: <74192@nixpkgs.nixlore.dev>
-References: <74192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elisa: 0.4.2 -> 19.11.80
+Date: Thu, 28 Nov 2019 03:49:49 +0000
+Message-ID: <74206.r324042871@nixpkgs.nixlore.dev>
+In-Reply-To: <74206@nixpkgs.nixlore.dev>
+References: <74206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74192#pullrequestreview-324042456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74206#pullrequestreview-324042871
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-executables still seem to work
+just seems to hang:
 
 ```
-[5 built, 4 copied (7.9 MiB), 1.4 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/74192
-3 package were built:
-fig2dev fped xfig
+[nix-shell:/home/jon/.cache/nix-review/pr-74206]$ ./results/elisa/bin/elisa
+QQmlApplicationEngine failed to load component
+qrc:/qml/ElisaMainWindow.qml:185 Type HeaderBar unavailable
+qrc:/qml/HeaderBar.qml:22 module "QtGraphicalEffects" is not installed
 ```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
