@@ -1,17 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodelife: 0.8.6.101 -> 0.8.7.105
-Date: Thu, 28 Nov 2019 07:18:56 +0000
-Message-ID: <74431.r324091393@nixpkgs.nixlore.dev>
-In-Reply-To: <74431@nixpkgs.nixlore.dev>
-References: <74431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cypress 3.5.0 -> 3.6.1
+Date: Thu, 28 Nov 2019 07:27:02 +0000
+Message-ID: <74157.c559374295@nixpkgs.nixlore.dev>
+In-Reply-To: <74157@nixpkgs.nixlore.dev>
+References: <74157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74431#pullrequestreview-324091393
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74157#issuecomment-559374295
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: prusnak <prusnak@users.noreply.github.com>
+@GrahamcOfBorg build cypress
