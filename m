@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] akira-unstable: init at 2019-10-12
-Date: Thu, 28 Nov 2019 19:36:25 +0000
-Message-ID: <74332.rc351912792@nixpkgs.nixlore.dev>
+Date: Thu, 28 Nov 2019 19:36:48 +0000
+Message-ID: <74332.rc351912865@nixpkgs.nixlore.dev>
 In-Reply-To: <74332.rc351844101@nixpkgs.nixlore.dev>
 References: <74332@nixpkgs.nixlore.dev> <74332.rc351844101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74332#discussion_r351912792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74332#discussion_r351912865
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +stdenv.mkDerivation rec {
 > +  pname = "akira";
 
-https://repology.org/project/akira/versions
+then again, it looks like none of the package repositories carry it
