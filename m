@@ -1,35 +1,32 @@
-From: "andrew-d" <andrew-d@users.noreply.github.com>
+From: "Andrew Dunham" <andrew@du.nham.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildBazelPackage: also set the SSL_CERT_FILE environment variable
-Date: Thu, 28 Nov 2019 21:41:04 +0000
-Message-ID: <74536@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildBazelPackage: also set the SSL_CERT_FILE environment variable
+Date: Thu, 28 Nov 2019 21:41:05 +0000
+Message-ID: <74536.patch.5e24b9e4ed40@nixpkgs.nixlore.dev>
+In-Reply-To: <74536@nixpkgs.nixlore.dev>
+References: <74536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74536/commits/5e24b9e4ed4093c7803f837496c1825e57fbefac
 X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bazel repository rules can run arbitrary code to fetch sources, which may require our SSL certificate file. Set this in the builder, instead of each individual package.
-
-Extracted from #73097 
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @flokli
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74536
-base-commit: d7b63dc4cef96b184aa29bd136704b8b22c9b838
+ pkgs/build-support/build-bazel-package/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/build-support/build-bazel-package/default.nix b/pkgs/build-support/build-bazel-package/default.nix
+index be256b8e591b..d1a8983b2098 100644
+--- a/pkgs/build-support/build-bazel-package/default.nix
++++ b/pkgs/build-support/build-bazel-package/default.nix
+@@ -46,6 +46,9 @@ in stdenv.mkDerivation (fBuildAttrs // {
+       export HOME="$NIX_BUILD_TOP"
+       # This is needed for git_repository with https remotes
+       export GIT_SSL_CAINFO="${cacert}/etc/ssl/certs/ca-bundle.crt"
++      # This is needed for Bazel fetchers that are themselves programs (e.g.
++      # rules_go using the go toolchain)
++      export SSL_CERT_FILE="${cacert}/etc/ssl/certs/ca-bundle.crt"
+     '';
+ 
+     buildPhase = fFetchAttrs.buildPhase or ''
