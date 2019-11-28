@@ -1,15 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Webtorrent source build
-Date: Thu, 28 Nov 2019 15:52:16 +0000
-Message-ID: <74056.c559542170@nixpkgs.nixlore.dev>
-In-Reply-To: <74056@nixpkgs.nixlore.dev>
-References: <74056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tribler: 7.1.2 -> 7.4.0-exp1 (python 3)
+Date: Thu, 28 Nov 2019 15:53:48 +0000
+Message-ID: <74195.merged.1574956428@nixpkgs.nixlore.dev>
+In-Reply-To: <74195@nixpkgs.nixlore.dev>
+References: <74195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74056#issuecomment-559542170
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74195
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the failure is because I used node2nix wrong. fixing ...
+Merged into master as 917b37c02669194fb0bb8689d8b684fd1fcaa1a6.
