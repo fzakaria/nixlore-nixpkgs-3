@@ -1,22 +1,37 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "chrissound" <chrissound@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/73] feat: add cinnamon
-Date: Thu, 28 Nov 2019 19:40:52 +0000
-Message-ID: <74242.rc351913489@nixpkgs.nixlore.dev>
-In-Reply-To: <74242.rc350745356@nixpkgs.nixlore.dev>
-References: <74242@nixpkgs.nixlore.dev> <74242.rc350745356@nixpkgs.nixlore.dev>
+Subject: Strange `No space left on device` even though there is?
+Date: Thu, 28 Nov 2019 19:46:28 +0000
+Message-ID: <74524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74242#discussion_r351913489
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74524
+X-GitHub-Login: chrissound
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -365,7 +365,6 @@ mapAliases ({
->    speedtest_cli = speedtest-cli;  # added 2015-02-17
->    spice_gtk = spice-gtk; # added 2018-02-25
->    spice_protocol = spice-protocol; # added 2018-02-25
-> -  spidermonkey_52 = throw "spidermonkey_52 has been removed. Please use spidermonkey_60 instead."; # added 2019-10-16
+**Describe the bug**
+`No space left on device`, when clearly there is (on the `/`) (according to `df -h`).
 
-55 isn't an ESR, afaik? Wouldn't that be worse, then?
+**Additional context**
+Fresh-ish install on Nixos on VM with 6GB of RAM.
+
+```
+[root@nixos:~]# df -h
+Filesystem      Size  Used Avail Use% Mounted on
+devtmpfs        316M     0  316M   0% /dev
+tmpfs           3.1G     0  3.1G   0% /dev/shm
+tmpfs           1.6G  4.4M  1.6G   1% /run
+tmpfs           3.1G  432K  3.1G   1% /run/wrappers
+/dev/sda2        25G   16G  7.5G  69% /
+tmpfs           3.1G     0  3.1G   0% /sys/fs/cgroup
+/dev/sda1       500M   46M  455M  10% /boot
+tmpfs           632M     0  632M   0% /run/user/175
+tmpfs           632M     0  632M   0% /run/user/1000
+
+[root@nixos:~]# echo "test" > test.txt
+bash: test.txt: No space left on device
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/74524
