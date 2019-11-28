@@ -1,32 +1,25 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot optain certificates for new domains on Let's encrypt. (ACMEv2 required)
-Date: Thu, 28 Nov 2019 10:48:56 +0000
-Message-ID: <72571.c559443584@nixpkgs.nixlore.dev>
-In-Reply-To: <72571@nixpkgs.nixlore.dev>
-References: <72571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zfs: ZED config module
+Date: Thu, 28 Nov 2019 11:30:27 +0000
+Message-ID: <72734.rc351731384@nixpkgs.nixlore.dev>
+In-Reply-To: <72734.rc349887465@nixpkgs.nixlore.dev>
+References: <72734@nixpkgs.nixlore.dev> <72734.rc349887465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72571#issuecomment-559443584
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72734#discussion_r351731384
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, seems like 19.09 is needed for this fix. Ta!
+> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+> @@ -389,8 +421,25 @@ in
+>          zfsSupport = true;
+>        };
+>  
+> -      environment.etc."zfs/zed.d".source = "${packages.zfsUser}/etc/zfs/zed.d/";
+> -      environment.etc."zfs/zpool.d".source = "${packages.zfsUser}/etc/zfs/zpool.d/";
+> +      services.zfs.zed.settings = {
+> +        ZED_EMAIL_PROG = mkDefault "${pkgs.mailutils}/bin/mail";
 
-On Thu, 28 Nov 2019, 9:19 am Matthias Wimmer, <notifications@github.com>
-wrote:
-
-> @ocharles <https://github.com/ocharles> I'm on NixOS 19.09:
->
-> # nix-channel --list
-> nixos https://nixos.org/channels/nixos-19.09
->
-> —
-> You are receiving this because you commented.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/72571?email_source=notifications&email_token=AAAFDDXYBRPG62AITVEA5VDQV6EITA5CNFSM4JIE4V6KYY3PNVWWK3TUL52HS4DFVREXG43VMVBW63LNMVXHJKTDN5WW2ZLOORPWSZGOEFL6M6Q#issuecomment-559408762>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAAFDDT3ROE4I7AC5OIWUYTQV6EITANCNFSM4JIE4V6A>
-> .
->
+The provided bash script is expecting the `mail` binary, as the options are not the same for `sendmail` it will not work
