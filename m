@@ -1,32 +1,45 @@
-From: "malbarbo" <malbarbo@users.noreply.github.com>
+From: "Marco A L Barbosa" <malbarbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libreoffice: add portuguese language support
-Date: Thu, 28 Nov 2019 12:13:39 +0000
-Message-ID: <74478@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libreoffice: add portuguese language support
+Date: Thu, 28 Nov 2019 12:13:40 +0000
+Message-ID: <74478.patch.45dc8d0617c5@nixpkgs.nixlore.dev>
+In-Reply-To: <74478@nixpkgs.nixlore.dev>
+References: <74478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74478/commits/45dc8d0617c5303ff5c682ad3b7ba8599ab6ad81
 X-GitHub-Login: malbarbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add portuguese language support to libreoffice
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74478
-base-commit: 42895406af2ef474d287f657744fa85e459bdc61
+ pkgs/applications/office/libreoffice/default.nix | 2 +-
+ pkgs/applications/office/libreoffice/still.nix   | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
+index 2f220fa2fb60..03928ac7b42b 100644
+--- a/pkgs/applications/office/libreoffice/default.nix
++++ b/pkgs/applications/office/libreoffice/default.nix
+@@ -13,7 +13,7 @@
+ , librevenge, libe-book, libmwaw, glm, glew, gst_all_1
+ , gdb, commonsLogging, librdf_rasqal, wrapGAppsHook
+ , gnome3, glib, ncurses, epoxy, gpgme
+-, langs ? [ "ca" "cs" "de" "en-GB" "en-US" "eo" "es" "fr" "hu" "it" "ja" "nl" "pl" "ru" "sl" "zh-CN" ]
++, langs ? [ "ca" "cs" "de" "en-GB" "en-US" "eo" "es" "fr" "hu" "it" "ja" "nl" "pl" "pt" "pt-BR" "ru" "sl" "zh-CN" ]
+ , withHelp ? true
+ , kdeIntegration ? false
+ }:
+diff --git a/pkgs/applications/office/libreoffice/still.nix b/pkgs/applications/office/libreoffice/still.nix
+index be87a8bb6721..cf4f7dd39418 100644
+--- a/pkgs/applications/office/libreoffice/still.nix
++++ b/pkgs/applications/office/libreoffice/still.nix
+@@ -13,7 +13,7 @@
+ , librevenge, libe-book, libmwaw, glm, glew, gst_all_1
+ , gdb, commonsLogging, librdf_rasqal, wrapGAppsHook
+ , gnome3, glib, ncurses, epoxy, gpgme
+-, langs ? [ "ca" "cs" "de" "en-GB" "en-US" "eo" "es" "fr" "hu" "it" "ja" "nl" "pl" "ru" "sl" "zh-CN" ]
++, langs ? [ "ca" "cs" "de" "en-GB" "en-US" "eo" "es" "fr" "hu" "it" "ja" "nl" "pl" "pt" "pt-BR" "ru" "sl" "zh-CN" ]
+ , withHelp ? true
+ , kdeIntegration ? false
+ }:
