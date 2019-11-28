@@ -1,23 +1,27 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] xvfb-run: clean up and update package
-Date: Thu, 28 Nov 2019 15:41:37 +0000
-Message-ID: <74499.r324363363@nixpkgs.nixlore.dev>
-In-Reply-To: <74499@nixpkgs.nixlore.dev>
-References: <74499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] akira-unstable: init at 2019-10-12
+Date: Thu, 28 Nov 2019 15:41:40 +0000
+Message-ID: <74332.rc351845627@nixpkgs.nixlore.dev>
+In-Reply-To: <74332.rc351843896@nixpkgs.nixlore.dev>
+References: <74332@nixpkgs.nixlore.dev> <74332.rc351843896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74499#pullrequestreview-324363363
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74332#discussion_r351845627
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/graphics/akira/default.nix b/pkgs/applications/graphics/akira/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +    rev = "cab952dee4591b6bde34d670c1f853f5a3ff6b19";
+> +    sha256 = "1fp3a79hkh6xwwqqdrx4zqq2zhsm236c6fhhl5f2nmi108yxz04q";
+> +  };
+> +
+> +  nativeBuildInputs = [ desktop-file-utils meson ninja pkgconfig vala_0_40 wrapGAppsHook ];
+> +  buildInputs = [
+> +    appstream-glib cairo glib goocanvas2 gtk3 gtksourceview3
+> +    json-glib libarchive libgee libxml2 meson pantheon.granite python3
 
-Looks good.
-
-Only the description could be improved i think.
-
-See what others are using: https://repology.org/project/xvfb-run/information
-
-Thanks for your contribution!
+`appstream-glib` is just used for appstream validation. it's native.
