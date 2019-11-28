@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: 1.2.0 -> 1.2.1
-Date: Thu, 28 Nov 2019 03:34:42 +0000
-Message-ID: <74391.c559328260@nixpkgs.nixlore.dev>
-In-Reply-To: <74391@nixpkgs.nixlore.dev>
-References: <74391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin: 10.4.1 -> 10.4.2
+Date: Thu, 28 Nov 2019 03:40:41 +0000
+Message-ID: <74181.c559329249@nixpkgs.nixlore.dev>
+In-Reply-To: <74181@nixpkgs.nixlore.dev>
+References: <74181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74391#issuecomment-559328260
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74181#issuecomment-559329249
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works well on my Mac.
+@GrahamcOfBorg build jellyfin
