@@ -1,37 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "corpix" <corpix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.bitarray: 1.0.1 -> 1.1.0
-Date: Thu, 28 Nov 2019 23:48:48 +0000
-Message-ID: <74544.patch.c12c35354db1@nixpkgs.nixlore.dev>
-In-Reply-To: <74544@nixpkgs.nixlore.dev>
-References: <74544@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zam-plugins: fix build
+Date: Thu, 28 Nov 2019 23:53:56 +0000
+Message-ID: <74545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74544/commits/c12c35354db1e2e63651eb77218fffc26c917d01
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74545
+X-GitHub-Login: corpix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bitarray/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+##### Motivation for this change
+GL/gl.h was removed from mesa package in #72999, needs to be directly imported from libGL now.
 
-diff --git a/pkgs/development/python-modules/bitarray/default.nix b/pkgs/development/python-modules/bitarray/default.nix
-index 78372598096f..3c84366c9d13 100644
---- a/pkgs/development/python-modules/bitarray/default.nix
-+++ b/pkgs/development/python-modules/bitarray/default.nix
-@@ -1,12 +1,12 @@
- { lib, buildPythonPackage, fetchPypi }:
- 
- buildPythonPackage rec {
--  version = "1.0.1";
-+  version = "1.1.0";
-   pname = "bitarray";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "3eb500f8b9cde19e14472fcbee0195dbf0fbac006f8406a03f0cfb495dff20a0";
-+    sha256 = "0nv1283qcfilhnb4q6znlijply6lfxwpvp10cr0v33l0qwa86mwz";
-   };
- 
-   meta = with lib; {
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @magnetophon
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74545
+base-commit: 64b9199b516a0fef8bb413f19e9808482160ff1c
