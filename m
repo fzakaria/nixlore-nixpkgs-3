@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zafiro-icons: 0.9 -> 1.0
-Date: Thu, 28 Nov 2019 18:39:02 +0000
-Message-ID: <74396.merged.1574966342@nixpkgs.nixlore.dev>
-In-Reply-To: <74396@nixpkgs.nixlore.dev>
-References: <74396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add some documentation for texlive
+Date: Thu, 28 Nov 2019 18:40:35 +0000
+Message-ID: <74519.c559581508@nixpkgs.nixlore.dev>
+In-Reply-To: <74519@nixpkgs.nixlore.dev>
+References: <74519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74396
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74519#issuecomment-559581508
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d24dda674dd1dcd1896bd8134c7bdbe31b863c3.
+(I think @immae meant to cc @7c6f434c instead of @raskin)
