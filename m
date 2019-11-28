@@ -1,27 +1,55 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/73] feat: add cinnamon
-Date: Thu, 28 Nov 2019 21:58:09 +0000
-Message-ID: <74242.rc351933280@nixpkgs.nixlore.dev>
-In-Reply-To: <74242.rc351932911@nixpkgs.nixlore.dev>
-References: <74242@nixpkgs.nixlore.dev> <74242.rc351932911@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildBazelPackage: set $USER environment variable
+Date: Thu, 28 Nov 2019 21:58:24 +0000
+Message-ID: <74538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74242#discussion_r351933280
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74538
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/cinnamon/nemo/0002-patch-remove-update-mime-db-script.patch b/pkgs/desktops/cinnamon/nemo/0002-patch-remove-update-mime-db-script.patch
-> @@ -0,0 +1,27 @@
-> [...]
-> +-import os
-> +-import subprocess
-> +
-> +-mimedir = os.path.join(os.environ['MESON_INSTALL_PREFIX'], 'share', 'mime')
-> +-
-> +-if not os.environ.get('DESTDIR'):
-> +-    print('Updating mime database...')
-> +-    subprocess.call(['update-mime-database', mimedir])
+`python3.pkgs.tensorflow` assumes $USER to be set to something, otherwise it complains
+like this:
+```
+FATAL: $USER is not set, and unable to look up name of current user: (error: 0): Success
+Traceback (most recent call last):
+  File "./configure.py", line 1602, in <module>
+    main()
+  File "./configure.py", line 1399, in main
+    _TF_MAX_BAZEL_VERSION)
+  File "./configure.py", line 478, in check_bazel_version
+    ['bazel', '--batch', '--bazelrc=/dev/null', 'version'])
+  File "./configure.py", line 156, in run_shell
+    output = subprocess.check_output(cmd)
+  File "/nix/store/drr8qcgiccfc5by09r5zc30flgwh1mbx-python3-3.7.5/lib/python3.7/subprocess.py", line 411, in check_output
+    **kwargs).stdout
+  File "/nix/store/drr8qcgiccfc5by09r5zc30flgwh1mbx-python3-3.7.5/lib/python3.7/subprocess.py", line 512, in run
+    output=stdout, stderr=stderr)
+```
+Spotted while changing the hash of its fixed-output derivation on
+purpose.
 
-In the old nixos cinnamon there was a package that did "--disable-update-mimedb" via configureFlags, so I assumed this update step isn't necessary, is it?
+We could also set this in the tensorflow-specific part, but very likely,
+other programs will fail as well.
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74538
+base-commit: 8253c106c63f575669da61c41914891e55f68881
