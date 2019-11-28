@@ -1,68 +1,92 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/ferm: port test to python
-Date: Thu, 28 Nov 2019 16:51:46 +0000
-Message-ID: <74513.patch.189a345e223b@nixpkgs.nixlore.dev>
-In-Reply-To: <74513@nixpkgs.nixlore.dev>
-References: <74513@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libvncserver: 0.9.11 -> 0.9.12
+Date: Thu, 28 Nov 2019 16:57:55 +0000
+Message-ID: <74514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74513/commits/189a345e223bcc521474a53437e39193024d7c1a
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74514
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-related to #72828
----
- nixos/tests/ferm.nix | 30 ++++++++++++++----------------
- 1 file changed, 14 insertions(+), 16 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/tests/ferm.nix b/nixos/tests/ferm.nix
-index edf9c8036aca..a73c9ce739cf 100644
---- a/nixos/tests/ferm.nix
-+++ b/nixos/tests/ferm.nix
-@@ -1,5 +1,5 @@
- 
--import ./make-test.nix ({ pkgs, ...} : {
-+import ./make-test-python.nix ({ pkgs, ...} : {
-   name = "ferm";
-   meta = with pkgs.stdenv.lib.maintainers; {
-     maintainers = [ mic92 ];
-@@ -53,24 +53,22 @@ import ./make-test.nix ({ pkgs, ...} : {
- 
-   testScript =
-     ''
--      startAll;
-+      start_all()
- 
--      $client->waitForUnit("network-online.target");
--      $server->waitForUnit("ferm.service");
--      $server->waitForUnit("nginx.service");
--      $server->waitUntilSucceeds("ss -ntl | grep -q 80");
-+      client.wait_for_unit("network-online.target")
-+      server.wait_for_unit("ferm.service")
-+      server.wait_for_unit("nginx.service")
-+      server.wait_until_succeeds("ss -ntl | grep -q 80")
- 
--      subtest "port 80 is allowed", sub {
--          $client->succeed("curl --fail -g http://192.168.1.1:80/status");
--          $client->succeed("curl --fail -g http://[fd00::1]:80/status");
--      };
-+      with subtest("port 80 is allowed"):
-+          client.succeed("curl --fail -g http://192.168.1.1:80/status")
-+          client.succeed("curl --fail -g http://[fd00::1]:80/status")
- 
--      subtest "port 8080 is not allowed", sub {
--          $server->succeed("curl --fail -g http://192.168.1.1:8080/status");
--          $server->succeed("curl --fail -g http://[fd00::1]:8080/status");
-+      with subtest("port 8080 is not allowed"):
-+          server.succeed("curl --fail -g http://192.168.1.1:8080/status")
-+          server.succeed("curl --fail -g http://[fd00::1]:8080/status")
- 
--          $client->fail("curl --fail -g http://192.168.1.1:8080/status");
--          $client->fail("curl --fail -g http://[fd00::1]:8080/status");
--      };
-+          client.fail("curl --fail -g http://192.168.1.1:8080/status")
-+          client.fail("curl --fail -g http://[fd00::1]:8080/status")
-     '';
- })
+Vuln roundup #73664 -- unstable channel
+
+Version bump from 0.9.11 to 0.9.12 fixes:
+* CVE-2018-6307
+* CVE-2018-15126
+* CVE-2018-15127
+* CVE-2018-20019
+* CVE-2018-20020
+* CVE-2018-20021
+* CVE-2018-20022
+* CVE-2018-20023
+* CVE-2018-20024
+* CVE-2018-20748
+* CVE-2018-20749
+
+Upstream changelog is at https://github.com/LibVNC/libvncserver/releases/tag/LibVNCServer-0.9.12
+
+Plus add two upstream patches to fix:
+* CVE-2018-20750
+* CVE-2019-15681
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @7c6f434c
+
+---
+
+Result of `nix-review` [1](https://github.com/Mic92/nix-review)
+
+  1 package failed to build:
+- blink (virt-manager-qt)
+
+  10 package were build:
+- aqemu (virt-manager-qt)
+  - gnome3.gnome-control-center (virt-manager-qt)
+  - gnome3.gnome-remote-desktop (virt-manager-qt)
+  - kdeApplications.krdc (virt-manager-qt)
+  - kdeApplications.krfb (virt-manager-qt)
+  - libvncserver (virt-manager-qt)
+  - remmina (virt-manager-qt)
+  - virtmanager-qt (virt-manager-qt)
+  - virtscreen (virt-manager-qt)
+  - x11vnc (virt-manager-qt)
+
+`blink` is already failing on Hydra, because of `python27Packages.python-otr`
+```console
+builder for '/nix/store/gwl3yipahap9gxxdbcgf3l8s8f3zmmr2-python2.7-python-otr-1.2.0.drv' failed with exit code 1; last 10 log lines:
+      from zope.interface import Interface, implements
+  ImportError: No module named zope.interface
+  
+  
+  ----------------------------------------------------------------------
+  Ran 1 test in 0.000s
+  
+  FAILED (errors=1)
+  Test failed: <unittest.runner.TextTestResult run=1 errors=1 failures=0>
+  error: Test failed: <unittest.runner.TextTestResult run=1 errors=1 failures=0>
+cannot build derivation '/nix/store/a8qry41l7m42bqfsqm132wv8srnvbzkq-python2.7-sipsimple-3.4.2.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/sdbwy0dycbaw4vayj2x19s2d1zxg4yvg-blink-3.2.0.drv': 1 dependencies couldn't be built
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74514
+base-commit: 6317f5b81cedb5396f95b522afa84bc5059c3c1e
