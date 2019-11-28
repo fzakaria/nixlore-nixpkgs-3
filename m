@@ -1,17 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/73] feat: add cinnamon
-Date: Thu, 28 Nov 2019 22:47:07 +0000
-Message-ID: <74242.c559614721@nixpkgs.nixlore.dev>
-In-Reply-To: <74242@nixpkgs.nixlore.dev>
-References: <74242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildBazelPackage: set $USER environment variable
+Date: Thu, 28 Nov 2019 22:48:06 +0000
+Message-ID: <74538.c559614783@nixpkgs.nixlore.dev>
+In-Reply-To: <74538@nixpkgs.nixlore.dev>
+References: <74538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74242#issuecomment-559614721
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74538#issuecomment-559614783
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> python3.pkgs.pygobject3
-
-Still `ModuleNotFoundError: No module named 'gi'`
+@GrahamcOfBorg build bazel.tests bazel-watcher
