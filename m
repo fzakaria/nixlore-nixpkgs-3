@@ -1,39 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mariadb: 10.3.20 -> 10.4.10
-Date: Thu, 28 Nov 2019 13:15:19 +0000
-Message-ID: <74486.patch.d58f108c78a2@nixpkgs.nixlore.dev>
-In-Reply-To: <74486@nixpkgs.nixlore.dev>
-References: <74486@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cargo-insta: init at 0.16.0
+Date: Thu, 28 Nov 2019 13:18:42 +0000
+Message-ID: <74487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74486/commits/d58f108c78a2d863d6da943678a2f94b742236a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74487
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/mariadb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+New package: cargo-insta, a popular cargo subcommand for snapshot testing.
 
-diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-index d451c1dab5c9..77518aef7b21 100644
---- a/pkgs/servers/sql/mariadb/default.nix
-+++ b/pkgs/servers/sql/mariadb/default.nix
-@@ -19,14 +19,14 @@ mariadb = server // {
- };
- 
- common = rec { # attributes common to both builds
--  version = "10.3.20";
-+  version = "10.4.10";
- 
-   src = fetchurl {
-     urls = [
-       "https://downloads.mariadb.org/f/mariadb-${version}/source/mariadb-${version}.tar.gz"
-       "https://downloads.mariadb.com/MariaDB/mariadb-${version}/source/mariadb-${version}.tar.gz"
-     ];
--    sha256 = "14n4zfpwhvafz02r95bidmkwq2bz9jj3safqni1h21jfd0nqz0ak";
-+    sha256 = "088ls2z17rsx4ivbjcpvy0b5f3flxdw2yd3yfc2p9962hvgzsl6d";
-     name   = "mariadb-${version}.tar.gz";
-   };
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+  - ~32 MB
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74487
+base-commit: 1357624fa9edff4add4c535c0606eb673f29966f
