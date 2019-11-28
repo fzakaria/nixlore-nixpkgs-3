@@ -1,39 +1,42 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] topgrade: 3.4.0 -> 3.5.0
-Date: Thu, 28 Nov 2019 07:34:08 +0000
-Message-ID: <74438@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] topgrade: 3.4.0 -> 3.5.0
+Date: Thu, 28 Nov 2019 07:34:09 +0000
+Message-ID: <74438.patch.8a0ffb8565c8@nixpkgs.nixlore.dev>
+In-Reply-To: <74438@nixpkgs.nixlore.dev>
+References: <74438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74438/commits/8a0ffb8565c8156b5d4dbbafe13a9dceb824b702
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/r-darwish/topgrade/releases/tag/v3.5.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-```
-/nix/store/h4cfq7gn01g46swpjv61imbr94igf6al-topgrade-3.4.0	  29.2M
-/nix/store/4iq5ris5ybc7wd84p5fiwjblwy7fhbij-topgrade-3.5.0	  29.1M
-```
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/74438)
+ pkgs/tools/misc/topgrade/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/74438
-base-commit: 3c6a33e049f0bfc60aa2e22ba850d4456dc4a948
+diff --git a/pkgs/tools/misc/topgrade/default.nix b/pkgs/tools/misc/topgrade/default.nix
+index 8514b4b9b594..3adf37c22182 100644
+--- a/pkgs/tools/misc/topgrade/default.nix
++++ b/pkgs/tools/misc/topgrade/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "topgrade";
+-  version = "3.4.0";
++  version = "3.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "r-darwish";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "14p7lpdp85ay5p2r9npm2adp9njcssi47mb1fh2iyn8lp51d22bi";
++    sha256 = "15w1qi38dsx573nadqpvarxx63xla53w775fwkdds2iyspaljsg6";
+   };
+ 
+-  cargoSha256 = "07h8d8fm20dp9xcz9vic63xnx2rbvanf2ivks1jiv32iy0kgz74p";
++  cargoSha256 = "0xhrgs2rpkgjzgsipq5rb3fmqwvxrl2wi0fly1xaa6p304k1710m";
+ 
+   meta = with stdenv.lib; {
+     description = "Upgrade all the things";
