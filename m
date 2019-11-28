@@ -1,25 +1,22 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] akira-unstable: init at 2019-10-12
-Date: Thu, 28 Nov 2019 19:36:48 +0000
-Message-ID: <74332.rc351912865@nixpkgs.nixlore.dev>
-In-Reply-To: <74332.rc351844101@nixpkgs.nixlore.dev>
-References: <74332@nixpkgs.nixlore.dev> <74332.rc351844101@nixpkgs.nixlore.dev>
+Date: Thu, 28 Nov 2019 19:38:18 +0000
+Message-ID: <74332.rc351913096@nixpkgs.nixlore.dev>
+In-Reply-To: <74332.patch.f5257359d879@nixpkgs.nixlore.dev>
+References: <74332@nixpkgs.nixlore.dev> <74332.patch.f5257359d879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74332#discussion_r351912865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74332#discussion_r351913096
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/akira/default.nix b/pkgs/applications/graphics/akira/default.nix
-> @@ -0,0 +1,40 @@
-> +{ stdenv, lib, fetchFromGitHub
-> +, desktop-file-utils, meson, ninja, pkgconfig, vala_0_40, wrapGAppsHook
-> +, appstream-glib, cairo, glib, goocanvas2, gtk3, gtksourceview3
-> +, json-glib, libarchive, libgee, libxml2, pantheon, python3 }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "akira";
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -17839,6 +17839,8 @@ in
+>  
+>    airwave = callPackage ../applications/audio/airwave { };
+>  
+> +  akira-unstable = callPackage ../applications/graphics/akira/unstable.nix { };
 
-then again, it looks like none of the package repositories carry it
+you'll still want `akira/default.nix`. The unstable convention is used when designating that this was cut from master, not at an official release
