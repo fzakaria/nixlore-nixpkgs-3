@@ -1,38 +1,46 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minder: 1.5.0 -> 1.5.1
-Date: Thu, 28 Nov 2019 12:28:13 +0000
-Message-ID: <74480.patch.c99a54d85ac5@nixpkgs.nixlore.dev>
-In-Reply-To: <74480@nixpkgs.nixlore.dev>
-References: <74480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libappindicator: remove python2
+Date: Thu, 28 Nov 2019 12:32:09 +0000
+Message-ID: <74359.c559477224@nixpkgs.nixlore.dev>
+In-Reply-To: <74359@nixpkgs.nixlore.dev>
+References: <74359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74480/commits/c99a54d85ac50bd11fe944d310b0170a8daf0b22
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74359#issuecomment-559477224
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/minder/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Nice, this reduced my system from 171 boxes to 148:
 
-diff --git a/pkgs/applications/misc/minder/default.nix b/pkgs/applications/misc/minder/default.nix
-index 4b92a43451a3..5c31cdf6e727 100644
---- a/pkgs/applications/misc/minder/default.nix
-+++ b/pkgs/applications/misc/minder/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "minder";
--  version = "1.5.0";
-+  version = "1.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "phase1geo";
-     repo = pname;
-     rev = version;
--    sha256 = "0lhmv3z2jifv4cksxa27jigdfj9n81myjsxg38xp28fx5x3h8bzc";
-+    sha256 = "1z3if8bbiigb3m5py641y0j8d9z0s6kbb325waxbqs240pcxipml";
-   };
- 
-   nativeBuildInputs = [ pkgconfig meson ninja python3 wrapGAppsHook vala shared-mime-info ];
+![old](https://user-images.githubusercontent.com/705123/69806275-d0b49c80-11e2-11ea-966e-55dc9ac186ad.png)
+
+![new](https://user-images.githubusercontent.com/705123/69806359-f641a600-11e2-11ea-893a-599811e3f303.png)
+
+Drv tool
+Based on <https://github.com/NixOS/nix/issues/1918#issuecomment-444110195>
+```bash
+#!/usr/bin/env nix-shell
+#!nix-shell -p graphviz -p python3.pkgs.xdot -i bash
+
+if (( $# != 2 )); then
+    echo "usage: locate.sh <parent> <child>"
+    exit 1
+fi
+
+if [[ "$1" =~ \.drv$ ]]; then
+    parent=$1
+else
+    parent=$(nix-instantiate '<nixpkgs>' -A "$1")
+fi
+
+if [[ "$2" =~ \.drv$ ]]; then
+    child=$2
+else
+    child=$(nix-instantiate '<nixpkgs>' -A "$2")
+fi
+
+nix-store -q --graph "$parent" | dijkstra -da "$child" | gvpr -c 'N[dist>1000.0]{delete(NULL, $)}' | xdot -
+
+```
