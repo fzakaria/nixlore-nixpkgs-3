@@ -1,36 +1,41 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "midchildan" <git@midchildan.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fzf: fix unstable vim plugin path
-Date: Thu, 28 Nov 2019 14:10:18 +0000
-Message-ID: <74496@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fzf: fix unstable vim plugin path
+Date: Thu, 28 Nov 2019 14:10:19 +0000
+Message-ID: <74496.patch.bc213d09e221@nixpkgs.nixlore.dev>
+In-Reply-To: <74496@nixpkgs.nixlore.dev>
+References: <74496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74496/commits/bc213d09e2219e9ba14156e0f2f3e2cd09cc24a4
 X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Make the vim plugin path predictable by not including version numbers in it. ~I have also bumped the version from 0.18.0 to 0.19.0.~ (rebased)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+exclude version number from vim plugin path
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74496
-base-commit: d38c4638ee9d4a7d19965b247dcaf02e117b7e9d
+ pkgs/tools/misc/fzf/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/misc/fzf/default.nix b/pkgs/tools/misc/fzf/default.nix
+index 9de5ca0df782..960373e7e5fc 100644
+--- a/pkgs/tools/misc/fzf/default.nix
++++ b/pkgs/tools/misc/fzf/default.nix
+@@ -36,15 +36,13 @@ buildGoModule rec {
+   '';
+ 
+   postInstall = ''
+-    name="${pname}-${version}"
+-
+     cp $src/bin/fzf-tmux $out/bin
+ 
+     mkdir -p $man/share/man
+     cp -r $src/man/man1 $man/share/man
+ 
+-    mkdir -p $out/share/vim-plugins/$name
+-    cp -r $src/plugin $out/share/vim-plugins/$name
++    mkdir -p $out/share/vim-plugins/${pname}
++    cp -r $src/plugin $out/share/vim-plugins/${pname}
+ 
+     cp -R $src/shell $out/share/fzf
+     cat <<SCRIPT > $out/bin/fzf-share
