@@ -1,19 +1,17 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: bazel: 0.22.0 doesn't build in Darwin sandbox
-Date: Tue, 26 Nov 2019 23:13:36 +0000
-Message-ID: <58558.c558857552@nixpkgs.nixlore.dev>
+Date: Thu, 28 Nov 2019 12:26:57 +0000
+Message-ID: <58558.c559475529@nixpkgs.nixlore.dev>
 In-Reply-To: <58558@nixpkgs.nixlore.dev>
 References: <58558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58558#issuecomment-558857552
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58558#issuecomment-559475529
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure, I get this with the latest version.
+Hm, this is clearly because of https://github.com/bazelbuild/bazel/blob/master/src/BUILD#L40-L42. I fear these things need to be hunted down one by one.
 
-```
-/nix/store/bjcxmvjg4lakp0assgl9wl6g5zacr9ws-bash/bin/bash: /sbin/md5: Operation not permitted
-```
+I do lack a environment to test this. Mac users welcome ;-)
