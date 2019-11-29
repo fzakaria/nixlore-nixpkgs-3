@@ -1,13 +1,13 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] pkgs/build-support/trivial-builders: add runCommandLocal
-Date: Fri, 29 Nov 2019 15:56:33 +0000
-Message-ID: <74642.rc352187814@nixpkgs.nixlore.dev>
+Date: Fri, 29 Nov 2019 15:59:39 +0000
+Message-ID: <74642.rc352188863@nixpkgs.nixlore.dev>
 In-Reply-To: <74642.rc352180533@nixpkgs.nixlore.dev>
 References: <74642@nixpkgs.nixlore.dev> <74642.rc352180533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74642#discussion_r352187814
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74642#discussion_r352188863
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  runCommandCC = runCommand' false stdenv;
 > +  runCommandCCLocal = runCommand' true stdenv;
 
-Go ahead and update them, too :)
+Done.
