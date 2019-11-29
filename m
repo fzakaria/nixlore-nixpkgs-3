@@ -1,13 +1,13 @@
-From: "dicearr" <dicearr@users.noreply.github.com>
+From: "spinus" <spinus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] androidenv: android licenses
-Date: Fri, 29 Nov 2019 09:39:21 +0000
-Message-ID: <67661.rc352049042@nixpkgs.nixlore.dev>
-In-Reply-To: <67661.patch.3481182b31f5@nixpkgs.nixlore.dev>
-References: <67661@nixpkgs.nixlore.dev> <67661.patch.3481182b31f5@nixpkgs.nixlore.dev>
+Date: Fri, 29 Nov 2019 11:11:49 +0000
+Message-ID: <67661.rc352087169@nixpkgs.nixlore.dev>
+In-Reply-To: <67661.rc352049042@nixpkgs.nixlore.dev>
+References: <67661@nixpkgs.nixlore.dev> <67661.rc352049042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67661#discussion_r352049042
-X-GitHub-Login: dicearr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67661#discussion_r352087169
+X-GitHub-Login: spinus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,12 +22,7 @@ Content-Transfer-Encoding: 8bit
 > +      mkdir $out/licenses
 > +      ${builtins.concatStringsSep "\n" (builtins.attrValues (builtins.mapAttrs (k: v: "echo -e '\n${v}' > $out/licenses/${k}") licenses))}
 
-I don't know what is your use case. I have spent some time this week playing with this PR trying to run a React Native project. In the end it turned out that for my project I didn't need any special license, it was enough with `config.android_sdk.accept_license = true`.
+@dicearr I didn't manage to work my react-native with that, but I found adding this license stuff just progressed me a little further so wanted to share. I didn't try accept_licnese though.
 
-In any case, when using this branch I realized that the `licenses` folder is created in the root of the package. However, the SDK is inside `libexec/android-sdk` so there is no way to configure `$ANDROID_HOME` so both the licenses and the tools are found. I think that the `licenses` folder should be inside the SDK folder.
-
-```diff
--      mkdir $out/licenses
--      ${builtins.concatStringsSep "\n" (builtins.attrValues (builtins.mapAttrs (k: v: "echo -e '\n${v}' > $out/licenses/${k}") licenses))}
-+      ${builtins.concatStringsSep "\n" (builtins.attrValues (builtins.mapAttrs (k: v: "echo -e '\n${v}' > $out/libexec/sdk-manager/licenses/${k}") licenses))}
-```
+Would you mind sharing your setup for local dev / emulator and releasing process? Currently I'm using docker with openjdk to provide this environments as I didn't mange to do it in Nix, I emulator from nix though. 
+If you have this working I would be happy to document it and put in NixOS docs as this stuff is not very well described.
