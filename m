@@ -1,23 +1,25 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/73] feat: add cinnamon
-Date: Fri, 29 Nov 2019 01:07:53 +0000
-Message-ID: <74242.rc351951797@nixpkgs.nixlore.dev>
-In-Reply-To: <74242.rc350745356@nixpkgs.nixlore.dev>
-References: <74242@nixpkgs.nixlore.dev> <74242.rc350745356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pango, pygtk: fixing up newer pango and pygtk
+Date: Fri, 29 Nov 2019 01:16:15 +0000
+Message-ID: <74282.rc351952725@nixpkgs.nixlore.dev>
+In-Reply-To: <74282.patch.1a33f39d910b@nixpkgs.nixlore.dev>
+References: <74282@nixpkgs.nixlore.dev> <74282.patch.1a33f39d910b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74242#discussion_r351951797
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74282#discussion_r351952725
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -365,7 +365,6 @@ mapAliases ({
->    speedtest_cli = speedtest-cli;  # added 2015-02-17
->    spice_gtk = spice-gtk; # added 2018-02-25
->    spice_protocol = spice-protocol; # added 2018-02-25
-> -  spidermonkey_52 = throw "spidermonkey_52 has been removed. Please use spidermonkey_60 instead."; # added 2019-10-16
+> diff --git a/pkgs/development/python-modules/pygtk/default.nix b/pkgs/development/python-modules/pygtk/default.nix
+> @@ -12,8 +12,22 @@ buildPythonPackage rec {
+>      sha256 = "04k942gn8vl95kwf0qskkv6npclfm31d78ljkrkgyqxxcni1w76d";
+>    };
+>  
+> +  patches = [
+> +    # https://bugzilla.gnome.org/show_bug.cgi?id=660216 - fixes some memory leaks
+> +    (fetchpatch {
+> +      url = "https://src.fedoraproject.org/rpms/pygtk2/raw/93b36f49fdf19b3673c04f2f85310e88b1f0fcc6/f/0001-Fix-leaks-of-Pango-objects.patch";
 
-Upstream said 4.4.0: wontfix, 4.6.0: likely, 4.8.0: definitively.
-Since 4.4.0 came out basically this week, we can assume that we'll either have to wait until 4.6.0 or add 52 for 4.4.0 one last time.
+The issue says it is https://gitlab.gnome.org/Archive/pygtk/commit/eca72baa5616fbe4dbebea43c7e5940847dc5ab8
