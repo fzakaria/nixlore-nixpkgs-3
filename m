@@ -1,27 +1,26 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.sphinxcontrib-fulltoc: init at 1.2.0
-Date: Fri, 29 Nov 2019 21:36:16 +0000
-Message-ID: <74346.rc352247409@nixpkgs.nixlore.dev>
-In-Reply-To: <74346.rc351589417@nixpkgs.nixlore.dev>
-References: <74346@nixpkgs.nixlore.dev> <74346.rc351589417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.azure-mgmt-reservations: 0.5.0 -> 0.6.0
+Date: Fri, 29 Nov 2019 21:56:07 +0000
+Message-ID: <74555.r324860417@nixpkgs.nixlore.dev>
+In-Reply-To: <74555@nixpkgs.nixlore.dev>
+References: <74555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74346#discussion_r352247409
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74555#pullrequestreview-324860417
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sphinxcontrib-fulltoc/default.nix b/pkgs/development/python-modules/sphinxcontrib-fulltoc/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  propagatedBuildInputs = [ sphinx ];
-> +
-> +  # There are no unit tests
-> +  doCheck = false;
-> +
-> +  meta = with lib; {
-> +    description = "Include a full table of contents in your Sphinx HTML sidebar";
-> +    homepage = http://sphinxcontrib-fulltoc.readthedocs.org/;
+Approved.
 
-Fixed.
+LGTM
+
+```
+[7 built, 1 copied (0.1 MiB), 0.1 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/74555
+4 package were built:
+azure-cli python27Packages.azure-mgmt-reservations python37Packages.azure-mgmt-reservations python38Packages.azure-mgmt-reservations
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
