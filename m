@@ -1,36 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "luc-tielen" <luc-tielen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xml2rfc: 2.34.0 -> 2.35.0
-Date: Fri, 29 Nov 2019 23:24:12 +0000
-Message-ID: <74703.patch.487b007ebbd1@nixpkgs.nixlore.dev>
-In-Reply-To: <74703@nixpkgs.nixlore.dev>
-References: <74703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] souffle: 1.6.1 -> 1.7.0
+Date: Fri, 29 Nov 2019 23:24:41 +0000
+Message-ID: <74704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74703/commits/487b007ebbd1d586f85464d013909ae12a858a7b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74704
+X-GitHub-Login: luc-tielen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xml2rfc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xml2rfc/default.nix b/pkgs/development/python-modules/xml2rfc/default.nix
-index ccb4d879be9b..1a54b8b4049c 100644
---- a/pkgs/development/python-modules/xml2rfc/default.nix
-+++ b/pkgs/development/python-modules/xml2rfc/default.nix
-@@ -5,11 +5,11 @@
- 
- buildPythonPackage rec {
-   pname = "xml2rfc";
--  version = "2.34.0";
-+  version = "2.35.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "7b9543edacc2f4fa12cea8b64ae8144afb493d7b2a0135494642f29592b5d272";
-+    sha256 = "0jpg9rxxw28n66wzznlhzdgv7b7gd1crcffjhlw7lam93ils4ah5";
-   };
- 
-   propagatedBuildInputs = [
+###### Motivation for this change
+
+New version of Souffle released.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @thoughtpolice @copumpkin @wchresta
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74704
+base-commit: 5695999ffe2adc0d332ecf7774abd3d7601f0689
