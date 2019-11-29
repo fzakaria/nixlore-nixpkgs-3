@@ -1,28 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: pip-tools: 4.2.0 -> 4.3.0
-Date: Fri, 29 Nov 2019 20:08:25 +0000
-Message-ID: <74577.r324845429@nixpkgs.nixlore.dev>
-In-Reply-To: <74577@nixpkgs.nixlore.dev>
-References: <74577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.tig: 2.4.1 -> 2.5.0
+Date: Fri, 29 Nov 2019 20:11:47 +0000
+Message-ID: <74669.c559874445@nixpkgs.nixlore.dev>
+In-Reply-To: <74669@nixpkgs.nixlore.dev>
+References: <74669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74577#pullrequestreview-324845429
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74669#issuecomment-559874445
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-executables show usage
-
-
-```
-[5 built, 4 copied (1.5 MiB), 0.3 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/74577
-3 package were built:
-python27Packages.pip-tools python37Packages.pip-tools python38Packages.pip-tools
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I see there is a fix in master (the commit after the 2.5.0 release) for a SIGSEGV issue: https://github.com/jonas/tig/commit/6202c6032f17438a2facb23f02e330b9d0566d9d. Not sure if there will be another release soon, but this release has many [other improvements and bugfixes](https://github.com/jonas/tig/blob/89c8fa23e112bdfc5aee7e44e9e541b5c9e80e67/NEWS.adoc).
