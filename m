@@ -1,38 +1,41 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] screenfetch: 3.9.0 -> 3.9.1
-Date: Fri, 29 Nov 2019 17:42:24 +0000
-Message-ID: <74655.patch.706f9e8118a1@nixpkgs.nixlore.dev>
-In-Reply-To: <74655@nixpkgs.nixlore.dev>
-References: <74655@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libfprint: 1.0 -> 1.90
+Date: Fri, 29 Nov 2019 17:51:40 +0000
+Message-ID: <74656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74655/commits/706f9e8118a108f7ea4f64658a79a609dbec8ca3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74656
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/screenfetch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/screenfetch/default.nix b/pkgs/tools/misc/screenfetch/default.nix
-index 71b6dd90530e..d01a3a877f2b 100644
---- a/pkgs/tools/misc/screenfetch/default.nix
-+++ b/pkgs/tools/misc/screenfetch/default.nix
-@@ -20,13 +20,13 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "screenFetch";
--  version = "3.9.0";
-+  version = "3.9.1";
- 
-   src = fetchFromGitHub {
-     owner  = "KittyKatt";
-     repo   = "screenFetch";
-     rev    = "v${version}";
--    sha256 = "11mqld9pppbappqbaj49mw2v5kysx06sy1xbs81i0hhgh35hlziv";
-+    sha256 = "04l8aqr474pb115nagn9f6y48jw92n1qfszgw7dbhgl4mpn95lcr";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+A [huge rewrite of libfprint](https://gitlab.freedesktop.org/libfprint/libfprint/merge_requests/63) (fingerprint reader library) has been merged and [released recently](https://gitlab.freedesktop.org/libfprint/libfprint/-/releases). It adds supports for USB connected fingerprint readers. (Which will add support for latest ThinkPad laptops).
+
+I've splitted the `thinkpad` fork package from the main one because the dependencies and version numbers are not matching anymore. If that's an issue I can remerge them together.
+
+DISCLAIMER : I haven't been able to test the package update yet, Lenovo has removed the firmware upgrade related to the model I'm using right now (it was causing issues, they are going to make it available again in the next days), and since this package is hardware dependant for testing, if someone with updated hardware (or previously working hardware) can test it, it would be great.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @abbradar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74656
+base-commit: e42036ee0e77ba7c5cfae572aefa768c06623c64
