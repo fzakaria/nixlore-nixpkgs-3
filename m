@@ -1,17 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/networkd: mark `units` option as internal
-Date: Fri, 29 Nov 2019 11:59:21 +0000
-Message-ID: <74624@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/networkd: mark `units` option as internal
+Date: Fri, 29 Nov 2019 11:59:22 +0000
+Message-ID: <74624.patch.60f2c59471b2@nixpkgs.nixlore.dev>
+In-Reply-To: <74624@nixpkgs.nixlore.dev>
+References: <74624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74624/commits/60f2c59471b29dc45803a02071a965cdea06a5b1
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-
-###### Motivation for this change
 
 The options at `systemd.network` (`links`, `netdevs` and `networks`) are
 directly mapped to the three different unit types of `systemd-networkd(8)`.
@@ -26,25 +25,23 @@ declare this option as internal (including all sub-options as `internal`
 doesn't seem to be propagated to submodules).
 
 [1] https://github.com/NixOS/nixpkgs/blob/9db75ed88fd87e17ec448ad7a43b62acb4842854/nixos/modules/system/boot/networkd.nix#L933-L937
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74624
-base-commit: 9db75ed88fd87e17ec448ad7a43b62acb4842854
+ nixos/modules/system/boot/networkd.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+index 226769f10597..71668fdfccca 100644
+--- a/nixos/modules/system/boot/networkd.nix
++++ b/nixos/modules/system/boot/networkd.nix
+@@ -911,9 +911,10 @@ in
+     systemd.network.units = mkOption {
+       description = "Definition of networkd units.";
+       default = {};
++      internal = true;
+       type = with types; attrsOf (submodule (
+         { name, config, ... }:
+-        { options = concreteUnitOptions;
++        { options = mapAttrs (_: x: x // { internal = true; }) concreteUnitOptions;
+           config = {
+             unit = mkDefault (makeUnit name config);
+           };
