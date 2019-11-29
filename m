@@ -1,22 +1,35 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ubootRock64, ubootRockPro64: use upstream U-Boot
-Date: Fri, 29 Nov 2019 09:56:54 +0000
-Message-ID: <74580.rc352056908@nixpkgs.nixlore.dev>
-In-Reply-To: <74580.patch.4d6921a5d807@nixpkgs.nixlore.dev>
-References: <74580@nixpkgs.nixlore.dev> <74580.patch.4d6921a5d807@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Vim plugins bump
+Date: Fri, 29 Nov 2019 10:09:24 +0000
+Message-ID: <74612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74580#discussion_r352056908
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74612
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-> @@ -31,6 +32,7 @@ let
->          url = https://github.com/dezgeg/u-boot/commit/extlinux-path-length-2018-03.patch;
->          sha256 = "07jafdnxvqv8lz256qy29agjc2k1zj5ad4k28r1w5qkhwj4ixmf8";
->        })
-> +      ./0001-rockchip-allow-loading-larger-kernels.patch
+###### Motivation for this change
 
-has this been sent upstream? If yes, we should `fetchurl` instead.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @jonringer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74612
+base-commit: 2a20a92159da94f347883510557002be3b3e1c6a
