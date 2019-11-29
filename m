@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] giflib: fix dylib names on Darwin
-Date: Fri, 29 Nov 2019 12:20:03 +0000
-Message-ID: <74620.c559772594@nixpkgs.nixlore.dev>
-In-Reply-To: <74620@nixpkgs.nixlore.dev>
-References: <74620@nixpkgs.nixlore.dev>
+Subject: Re: python2.7-python-otr-1.2.0: Test failure: ImportError: No module named zope.interface
+Date: Fri, 29 Nov 2019 12:23:23 +0000
+Message-ID: <74619.c559773474@nixpkgs.nixlore.dev>
+In-Reply-To: <74619@nixpkgs.nixlore.dev>
+References: <74619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74620#issuecomment-559772594
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74619#issuecomment-559773474
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build giflib
+cc @edwtjo
