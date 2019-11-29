@@ -1,36 +1,22 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.yamllint: 1.18.0 -> 1.19.0
-Date: Fri, 29 Nov 2019 10:51:01 +0000
-Message-ID: <74616.patch.7c1d10c73218@nixpkgs.nixlore.dev>
-In-Reply-To: <74616@nixpkgs.nixlore.dev>
-References: <74616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ubootRock64, ubootRockPro64: use upstream U-Boot
+Date: Fri, 29 Nov 2019 10:53:44 +0000
+Message-ID: <74580.rc352080220@nixpkgs.nixlore.dev>
+In-Reply-To: <74580.rc352056908@nixpkgs.nixlore.dev>
+References: <74580@nixpkgs.nixlore.dev> <74580.rc352056908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74616/commits/7c1d10c732182aab8126c9285c5482d4836b404f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74580#discussion_r352080220
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/yamllint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
+> @@ -31,6 +32,7 @@ let
+>          url = https://github.com/dezgeg/u-boot/commit/extlinux-path-length-2018-03.patch;
+>          sha256 = "07jafdnxvqv8lz256qy29agjc2k1zj5ad4k28r1w5qkhwj4ixmf8";
+>        })
+> +      ./0001-rockchip-allow-loading-larger-kernels.patch
 
-diff --git a/pkgs/development/python-modules/yamllint/default.nix b/pkgs/development/python-modules/yamllint/default.nix
-index 0406f6fe5a0c..1b83c8987a12 100644
---- a/pkgs/development/python-modules/yamllint/default.nix
-+++ b/pkgs/development/python-modules/yamllint/default.nix
-@@ -3,11 +3,11 @@
- 
- buildPythonPackage rec {
-   pname = "yamllint";
--  version = "1.18.0";
-+  version = "1.19.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "076hqf189ww95n9vcbkkn8an42nx79cy8pf2qnl251yjncsvnbfl";
-+    sha256 = "05fg2i27bq40z83avmz3h91i206dx5k6nyyvpa5vja54sqg14q02";
-   };
- 
-   checkInputs = [ nose ];
+Better use `fetchpatch` instead of `fetchurl` in that case.
