@@ -1,21 +1,36 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protontricks: 1.3 -> 1.3.1
-Date: Fri, 29 Nov 2019 23:17:32 +0000
-Message-ID: <74573.r324866826@nixpkgs.nixlore.dev>
-In-Reply-To: <74573@nixpkgs.nixlore.dev>
-References: <74573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] powershell: disable dotnet telemetry
+Date: Fri, 29 Nov 2019 23:17:50 +0000
+Message-ID: <74702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74573#pullrequestreview-324866826
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74702
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+fixes https://github.com/NixOS/nixpkgs/issues/74516
+cc: @stefano-m
+###### Things done
 
-I've been trying to get the tests working that were introduced in 1.3, but I haven't figured out what's wrong. I don't think the lack of tests should block the upgrade, so I'll approve this :+1:.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Patching a game with protontricks still works as expected.
+###### Notify maintainers
 
-Reviewed-by: kira-bruneau <kira-bruneau@users.noreply.github.com>
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74702
+base-commit: 5695999ffe2adc0d332ecf7774abd3d7601f0689
