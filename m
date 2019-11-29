@@ -1,36 +1,22 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "pashashocky" <pashashocky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postfix: 3.4.7 -> 3.4.8
-Date: Fri, 29 Nov 2019 00:51:35 +0000
-Message-ID: <74554.patch.cbd7cace5b0f@nixpkgs.nixlore.dev>
-In-Reply-To: <74554@nixpkgs.nixlore.dev>
-References: <74554@nixpkgs.nixlore.dev>
+Subject: Re: Catboost
+Date: Fri, 29 Nov 2019 00:59:25 +0000
+Message-ID: <74395.c559627259@nixpkgs.nixlore.dev>
+In-Reply-To: <74395@nixpkgs.nixlore.dev>
+References: <74395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74554/commits/cbd7cace5b0f0c097054baf9ec15c13f0900232c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74395#issuecomment-559627259
+X-GitHub-Login: pashashocky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mail/postfix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Currently failing to build on nix, although the file clearly exists.
 
-diff --git a/pkgs/servers/mail/postfix/default.nix b/pkgs/servers/mail/postfix/default.nix
-index 8b6a46b9657f..b3345f9420cb 100644
---- a/pkgs/servers/mail/postfix/default.nix
-+++ b/pkgs/servers/mail/postfix/default.nix
-@@ -26,11 +26,11 @@ in stdenv.mkDerivation rec {
- 
-   pname = "postfix";
- 
--  version = "3.4.7";
-+  version = "3.4.8";
- 
-   src = fetchurl {
-     url = "ftp://ftp.cs.uu.nl/mirror/postfix/postfix-release/official/${pname}-${version}.tar.gz";
--    sha256 = "0rzr0n1gljhmxidsslbr9505xcv0hm8jahkp4dm87a1v3l956cpy";
-+    sha256 = "0hw9kbr05qdzvfqhxi4dp4n3s9xvdh0gr0la08a4bip06ybl4pcd";
-   };
- 
-   nativeBuildInputs = [ makeWrapper m4 ];
+```
+> ../../../ya make -r -DUSE_ARCADIA_PYTHON=no -DOS_SDK=local -DPYTHON_CONFIG=/nix/store/50j6awa5glyq1ssr9d2a8cqhym1lqlv3-user-packages/bin/python3.7-config
+Downloading https://storage.mds.yandex.net/get-devtools-opensource/471749/ada0499bbcb40c08b739da8259d73011 [..] OK
+Downloading https://storage.mds.yandex.net/get-devtools-opensource/471749/1227700075 [.....................................................................] OK
+ERROR: [Errno 2] No such file or directory: '/home/pash/.ya/tools/caca278aee_d/ya-bin'
+```
