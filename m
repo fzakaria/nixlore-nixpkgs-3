@@ -1,37 +1,37 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] treewide: reference nixos tests in packages
-Date: Fri, 29 Nov 2019 12:28:31 +0000
-Message-ID: <74628@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ferm: reference tests
+Date: Fri, 29 Nov 2019 12:28:32 +0000
+Message-ID: <74628.patch.bc120beb68a3@nixpkgs.nixlore.dev>
+In-Reply-To: <74628@nixpkgs.nixlore.dev>
+References: <74628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74628/commits/bc120beb68a30526df74c6b9b3debf7e69bd34bf
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-so @r-ryantm can pick them up.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74628
-base-commit: 697c0fbf6d80ebe35bd484bf06d607586e1fc31a
+ pkgs/tools/networking/ferm/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/networking/ferm/default.nix b/pkgs/tools/networking/ferm/default.nix
+index 2cf111e8ccfc..6f1660484e78 100644
+--- a/pkgs/tools/networking/ferm/default.nix
++++ b/pkgs/tools/networking/ferm/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, makeWrapper, perl, ebtables, ipset, iptables }:
++{ stdenv, fetchurl, makeWrapper, perl, ebtables, ipset, iptables, nixosTests }:
+ 
+ stdenv.mkDerivation rec {
+   version = "2.4.1";
+@@ -21,6 +21,8 @@ stdenv.mkDerivation rec {
+     done
+   '';
+ 
++  passthru.tests.ferm = nixosTests.ferm;
++
+   meta = {
+     homepage = http://ferm.foo-projects.org/;
+     description = "Tool to maintain complex firewalls";
