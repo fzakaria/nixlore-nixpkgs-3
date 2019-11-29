@@ -1,38 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rednotebook: 2.11.1 -> 2.14
-Date: Fri, 29 Nov 2019 13:23:06 +0000
-Message-ID: <74631.patch.ebb002354a36@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rednotebook: update meta.homepage
+Date: Fri, 29 Nov 2019 13:23:07 +0000
+Message-ID: <74631.patch.b56d2a0f01e6@nixpkgs.nixlore.dev>
 In-Reply-To: <74631@nixpkgs.nixlore.dev>
 References: <74631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74631/commits/ebb002354a367a1a850da5892e2442140c7038ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74631/commits/b56d2a0f01e65889bcd0b16e19723262bf2686cc
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/rednotebook/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/rednotebook/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/editors/rednotebook/default.nix b/pkgs/applications/editors/rednotebook/default.nix
-index 11a5b4c7ba34..f8c6bb007d74 100644
+index f8c6bb007d74..6bb40f0166d1 100644
 --- a/pkgs/applications/editors/rednotebook/default.nix
 +++ b/pkgs/applications/editors/rednotebook/default.nix
-@@ -5,13 +5,13 @@
+@@ -35,7 +35,7 @@ buildPythonApplication rec {
+   strictDeps = false;
  
- buildPythonApplication rec {
-   pname = "rednotebook";
--  version = "2.11.1";
-+  version = "2.14";
- 
-   src = fetchFromGitHub {
-     owner = "jendrikseipp";
-     repo = "rednotebook";
-     rev = "v${version}";
--    sha256 = "04c7a0wgmdl88v9386y1052c38ajbkryiwhqps5lx34d4g7r6hm1";
-+    sha256 = "1xs2wvm9g8vypz25li7rm8m0j4dsdpqpajcvrc756x5m149dxc08";
-   };
- 
-   # We have not packaged tests.
+   meta = with lib; {
+-    homepage = http://rednotebook.sourceforge.net/;
++    homepage = "https://rednotebook.sourceforge.io/";
+     description = "A modern journal that includes a calendar navigation, customizable templates, export functionality and word clouds";
+     license = licenses.gpl2;
+     maintainers = with maintainers; [ orivej tstrobel ];
