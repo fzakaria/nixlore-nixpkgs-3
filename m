@@ -1,38 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] psmisc: 23.2 -> 23.3
-Date: Fri, 29 Nov 2019 03:14:10 +0000
-Message-ID: <74570.patch.158cd2aea870@nixpkgs.nixlore.dev>
-In-Reply-To: <74570@nixpkgs.nixlore.dev>
-References: <74570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libfido2: 1.2.0 -> 1.3.0
+Date: Fri, 29 Nov 2019 03:19:23 +0000
+Message-ID: <74571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74570/commits/158cd2aea870e4963c5a6dd54a103c879e6b5a28
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74571
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/psmisc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/Yubico/libfido2/blob/1.3.0/NEWS
 
-diff --git a/pkgs/os-specific/linux/psmisc/default.nix b/pkgs/os-specific/linux/psmisc/default.nix
-index 413b7d5dcbdf..999df37706de 100644
---- a/pkgs/os-specific/linux/psmisc/default.nix
-+++ b/pkgs/os-specific/linux/psmisc/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "psmisc";
--  version = "23.2";
-+  version = "23.3";
- 
-   src = fetchFromGitLab {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0d90wmibxpkl0d7sdibvvkwpyxyg6m6ksh5gwrjh15vf1swvd5i1";
-+    sha256 = "1132xvrldv0dar2mf221mv5kvajq0v6yrq8k3nl0wslnh5baa0r0";
-   };
- 
-   nativeBuildInputs = [ autoconf automake gettext ];
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @dtzWill
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74571
+base-commit: 6687a4a727818aa18a1fee5a50fa3621a332d9a8
