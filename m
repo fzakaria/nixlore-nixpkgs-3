@@ -1,17 +1,24 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bonded network not working on Packet.net
-Date: Wed, 27 Nov 2019 10:55:56 +0000
-Message-ID: <69360.c559037751@nixpkgs.nixlore.dev>
-In-Reply-To: <69360@nixpkgs.nixlore.dev>
-References: <69360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] calibre: add feedparser to dependencies
+Date: Fri, 29 Nov 2019 21:55:44 +0000
+Message-ID: <69437.r324860377@nixpkgs.nixlore.dev>
+In-Reply-To: <69437@nixpkgs.nixlore.dev>
+References: <69437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69360#issuecomment-559037751
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69437#pullrequestreview-324860377
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Leaving a note to future myself.
+Approved.
 
-Ubuntu 19.10 uses https://netplan.io .  a YAML DSL on top of networkd.  Unfortunately it has no control around setting mac addresses for bond devices from first glance, so people who are going to run Ubuntu 19.10 with a bonded network are going to run into similar issues.
+builds and runs
+
+Result of `nix-review pr 69437` [1](https://github.com/Mic92/nix-review)
+
+  1 package were build:
+- calibre
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
