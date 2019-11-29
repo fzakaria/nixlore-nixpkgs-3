@@ -1,27 +1,39 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Enteee" <Enteee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfprint: 1.0 -> 1.90
-Date: Fri, 29 Nov 2019 17:59:48 +0000
-Message-ID: <74656.rc352218283@nixpkgs.nixlore.dev>
-In-Reply-To: <74656.patch.b60d5692bf44@nixpkgs.nixlore.dev>
-References: <74656@nixpkgs.nixlore.dev> <74656.patch.b60d5692bf44@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] rmapi: init at v0.0.7
+Date: Fri, 29 Nov 2019 18:00:06 +0000
+Message-ID: <74657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74656#discussion_r352218283
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74657
+X-GitHub-Login: Enteee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libfprint/default.nix b/pkgs/development/libraries/libfprint/default.nix
-> @@ -1,39 +1,27 @@
-> [...]
-> -      };
->      libfprint = fetchurl {
-> -      url = "https://gitlab.freedesktop.org/libfprint/libfprint/uploads/aff93e9921d1cff53d7c070944952ff9/libfprint-${version}.tar.xz";
-> -      sha256 = "0v84pd12v016m8iimhq39fgzamlarqccsr7d98cvrrwrzrgcixrd";
-> +      url = "https://gitlab.freedesktop.org/libfprint/libfprint/uploads/1bba17b5daa130aa548bc7ea96dc58c4/libfprint-1.90.0.tar.xz";
-> +      sha256 = "930f530df369ff874d7971f0b7c7bdb7c81597e91af4668694b98fe30b4b3371";
->      };
->    }.${pname};
+###### Motivation for this change
 
-same request here as https://github.com/NixOS/nixpkgs/pull/74656/files#r352218110
+Add the [rMAPI](https://github.com/juruen/rmapi) client for the reMarkable cloud.
+
+Related pull request to [juruen/rmapi](https://github.com/juruen/rmapi/pull/78)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74657
+base-commit: 2b8269cd2feefa48c2ec1501ca5b71fe183903ee
