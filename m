@@ -1,40 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tigervnc: 1.9.0 -> 1.10.0
-Date: Fri, 29 Nov 2019 20:46:41 +0000
-Message-ID: <74679.patch.3d829107759c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tigervnc: refresh meta.homepage
+Date: Fri, 29 Nov 2019 20:46:42 +0000
+Message-ID: <74679.patch.21d366f53422@nixpkgs.nixlore.dev>
 In-Reply-To: <74679@nixpkgs.nixlore.dev>
 References: <74679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74679/commits/3d829107759c7fe7cd56121aac5bffb213b087b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74679/commits/21d366f53422aca377233c9791da7f765a2debbb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/tigervnc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/admin/tigervnc/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/admin/tigervnc/default.nix b/pkgs/tools/admin/tigervnc/default.nix
-index 5a964a7fe70d..03d5f747770b 100644
+index 03d5f747770b..3536e39418eb 100644
 --- a/pkgs/tools/admin/tigervnc/default.nix
 +++ b/pkgs/tools/admin/tigervnc/default.nix
-@@ -11,14 +11,14 @@
- with stdenv.lib;
+@@ -94,7 +94,7 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
  
- stdenv.mkDerivation rec {
--  version = "1.9.0";
-+  version = "1.10.0";
-   pname = "tigervnc";
- 
-   src = fetchFromGitHub {
-     owner = "TigerVNC";
-     repo = "tigervnc";
--    rev = "v1.9.0";
--    sha256 = "0b47fg3741qs3zdpl2zr0s6jz46dypp2j6gqrappbzm3ywnnmm1x";
-+    rev = "v1.10.0";
-+    sha256 = "0l0x7cq65wv9n93r952qsikwzcls1sq3r32mx0c4wg19dha0x1m4";
-   };
- 
-   inherit fontDirectories;
+   meta = {
+-    homepage = http://www.tigervnc.org/;
++    homepage = "https://tigervnc.org/";
+     license = stdenv.lib.licenses.gpl2Plus;
+     description = "Fork of tightVNC, made in cooperation with VirtualGL";
+     maintainers = with stdenv.lib.maintainers; [viric];
