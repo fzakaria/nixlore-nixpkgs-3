@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Twinkle SIP client
-Date: Fri, 29 Nov 2019 10:26:08 +0000
-Message-ID: <74244.c559741743@nixpkgs.nixlore.dev>
-In-Reply-To: <74244@nixpkgs.nixlore.dev>
-References: <74244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libftdi1: build with python3 support
+Date: Fri, 29 Nov 2019 10:33:03 +0000
+Message-ID: <74476.merged.1575023583@nixpkgs.nixlore.dev>
+In-Reply-To: <74476@nixpkgs.nixlore.dev>
+References: <74476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74244#issuecomment-559741743
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74476
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@globin: why did you remove twinkle in 538aed6dea201f3f4cee8cbfb4c2b5d075051962?
+Merged into staging as b77b5598a7e1a3f6a2c3cebe98953c97605d7394.
