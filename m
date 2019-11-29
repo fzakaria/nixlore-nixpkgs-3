@@ -1,15 +1,15 @@
-From: "marcus7070" <marcus7070@users.noreply.github.com>
+From: "ehamberg" <ehamberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pythonPackages.cadquery: init at 2.0RC0 & cq-editor: init at 0.1RC1
-Date: Thu, 28 Nov 2019 06:42:45 +0000
-Message-ID: <66254.c559363367@nixpkgs.nixlore.dev>
-In-Reply-To: <66254@nixpkgs.nixlore.dev>
-References: <66254@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_perl5.28.2-String-ShellQuote-1.04_fails_to_build_on_macOS_?= =?utf-8?q?=E2=80=93_leading_to_sqitch-pg_failing_to_install?=
+Date: Fri, 29 Nov 2019 10:46:12 +0000
+Message-ID: <66479.c559748036@nixpkgs.nixlore.dev>
+In-Reply-To: <66479@nixpkgs.nixlore.dev>
+References: <66479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66254#issuecomment-559363367
-X-GitHub-Login: marcus7070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66479#issuecomment-559748036
+X-GitHub-Login: ehamberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Squashed changes from code reviews into main commits. Retested, everything still builds.
+Fixed 2019-11-17: https://hydra.nixos.org/build/106932222
