@@ -1,46 +1,28 @@
-From: "Pulkit Sinha" <itsapinhulk@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boost : extra arguments to b2
-Date: Fri, 29 Nov 2019 18:21:17 +0000
-Message-ID: <74661.patch.562db4bbf9c6@nixpkgs.nixlore.dev>
-In-Reply-To: <74661@nixpkgs.nixlore.dev>
-References: <74661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfprint: 1.0 -> 1.90
+Date: Fri, 29 Nov 2019 18:23:24 +0000
+Message-ID: <74656.rc352221817@nixpkgs.nixlore.dev>
+In-Reply-To: <74656.rc352218188@nixpkgs.nixlore.dev>
+References: <74656@nixpkgs.nixlore.dev> <74656.rc352218188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74661/commits/562db4bbf9c6a92c72646ebc5ba998178d58b6ca
-X-GitHub-Login: itsapinhulk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74656#discussion_r352221817
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Certain boost features require compile time flags. For example -
-https://www.boost.org/doc/libs/1_71_0/libs/test/doc/html/boost_test/adv_scenarios/obsolete_init_func.html
-https://www.boost.org/doc/libs/1_71_0/libs/test/doc/html/boost_test/utf_reference/link_references/link_boost_test_no_main.html
-https://www.boost.org/doc/libs/1_71_0/libs/test/doc/html/boost_test/utf_reference/link_references/link_boost_test_dyn_link.html
+> diff --git a/pkgs/development/libraries/libfprint-thinkpad/default.nix b/pkgs/development/libraries/libfprint-thinkpad/default.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = https://fprint.freedesktop.org/;
+> +    description = "A library designed to make it easy to add support for consumer fingerprint readers";
+> +    license = licenses.lgpl21;
+> +    platforms = platforms.linux;
+> +    maintainers = with maintainers; [ abbradar ];
 
-This commit add the ability to specify arbitrary extra arguments to b2's arguments.
----
- pkgs/development/libraries/boost/generic.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
-index f7bd189022f8..2d0a5a63d6f7 100644
---- a/pkgs/development/libraries/boost/generic.nix
-+++ b/pkgs/development/libraries/boost/generic.nix
-@@ -14,6 +14,7 @@
- , taggedLayout ? ((enableRelease && enableDebug) || (enableSingleThreaded && enableMultiThreaded) || (enableShared && enableStatic))
- , patches ? []
- , mpi ? null
-+, extraB2Args ? []
- 
- # Attributes inherit from specific versions
- , version, src
-@@ -92,7 +93,8 @@ let
-     ++ optional (mpi != null || stdenv.hostPlatform != stdenv.buildPlatform) "--user-config=user-config.jam"
-     ++ optionals (stdenv.hostPlatform.libc == "msvcrt") [
-     "threadapi=win32"
--  ]);
-+  ] ++ extraB2Args
-+  );
- 
- in
- 
+Based on the history and the file `maintainers/maintainer-list.nix` I've put `cizra` since he seems to be the one that has made the original thinkpad expression.
+Not really sure on this one.
