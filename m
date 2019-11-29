@@ -1,15 +1,17 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Remove networking.hostConf option
-Date: Fri, 29 Nov 2019 11:10:46 +0000
-Message-ID: <74032.c559755644@nixpkgs.nixlore.dev>
-In-Reply-To: <74032@nixpkgs.nixlore.dev>
-References: <74032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/switch-to-configuration: restart changed socket units
+Date: Fri, 29 Nov 2019 13:05:17 +0000
+Message-ID: <73871.c559783752@nixpkgs.nixlore.dev>
+In-Reply-To: <73871@nixpkgs.nixlore.dev>
+References: <73871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74032#issuecomment-559755644
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73871#issuecomment-559783752
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added a test. This is my first Python test, so feel free to comment.
+Unfortunately this causes severe regressions by restarting systemd services that should not be restarted, e.g. `dbus.service` (I assume due to `Requires=dbus.socket`). This does e.g. crash Sway (and probably other graphical sessions as well) after `nixos-rebuild switch`.
+
+See #74626 for more details.
