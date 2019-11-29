@@ -1,34 +1,26 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] txr: add include to fix w/musl
-Date: Fri, 29 Nov 2019 20:51:52 +0000
-Message-ID: <74681.patch.5af9d9d80b9a@nixpkgs.nixlore.dev>
-In-Reply-To: <74681@nixpkgs.nixlore.dev>
-References: <74681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.pynamodb: 4.1.0 -> 4.2.0
+Date: Fri, 29 Nov 2019 20:54:18 +0000
+Message-ID: <74603.r324852548@nixpkgs.nixlore.dev>
+In-Reply-To: <74603@nixpkgs.nixlore.dev>
+References: <74603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74681/commits/5af9d9d80b9aa67f65b759f3478bcd010136a422
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74603#pullrequestreview-324852548
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/txr/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Approved.
 
-diff --git a/pkgs/tools/misc/txr/default.nix b/pkgs/tools/misc/txr/default.nix
-index a9bf126e24ce..85f99ff3d3f9 100644
---- a/pkgs/tools/misc/txr/default.nix
-+++ b/pkgs/tools/misc/txr/default.nix
-@@ -12,6 +12,11 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ bison flex ];
-   buildInputs = [ libffi ];
- 
-+  # fix usage of off_t without include
-+  postPatch = ''
-+    sed -i '1i#include <sys/types.h>' sysif.h
-+  '';
-+
-   enableParallelBuilding = true;
- 
-   doCheck = true;
+LGTM
+
+```
+[4 built, 9 copied (20.3 MiB), 3.8 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/74603
+2 package were built:
+python37Packages.pynamodb python38Packages.pynamodb
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
