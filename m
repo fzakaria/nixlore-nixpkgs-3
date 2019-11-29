@@ -1,36 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome3.yelp-xsl: 3.34.0 -> 3.34.2
-Date: Fri, 29 Nov 2019 23:04:00 +0000
-Message-ID: <74697.patch.f42597386515@nixpkgs.nixlore.dev>
-In-Reply-To: <74697@nixpkgs.nixlore.dev>
-References: <74697@nixpkgs.nixlore.dev>
+Subject: evdi broken: /build/source/module/evdi_drv.h:23:10: fatal error: linux/reservation.h: No such file or directory
+Date: Fri, 29 Nov 2019 23:06:10 +0000
+Message-ID: <74698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74697/commits/f4259738651522bc7d4f04983fc727cb61772895
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74698
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/core/yelp-xsl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/desktops/gnome-3/core/yelp-xsl/default.nix b/pkgs/desktops/gnome-3/core/yelp-xsl/default.nix
-index 7cb63b8df797..34f6accdd5ff 100644
---- a/pkgs/desktops/gnome-3/core/yelp-xsl/default.nix
-+++ b/pkgs/desktops/gnome-3/core/yelp-xsl/default.nix
-@@ -10,11 +10,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "yelp-xsl";
--  version = "3.34.0";
-+  version = "3.34.2";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/yelp-xsl/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1qjfw4s8yf4hmyqrcqy6q2rsnb8b2cl1qbq67m7n7pyiczp3l1p8";
-+    sha256 = "1bdpgkzawhqmw52l6zx8czzg1ndfgcf1p44m2bxjdpqkc4afcgqc";
-   };
- 
-   nativeBuildInputs = [
+Tried to update my unstable installation and it fails on evdi compliation:
+```
+'/nix/store/j5gbwl29jg11sgc8cjk2h8v95sq06fiy-busybox-1.31.1/sbin/cut' -> '/nix/store/jfc463n33x86wn3ylclag0gwyx80mz7z-extra-utils/bin/cut'
+building '/nix/store/2iywkkpvirmmj0sn2xlb3b2ji9mmkzjk-fc-cache.drv'...
+In file included from /build/source/module/evdi_drv.c:16:
+/build/source/module/evdi_drv.h:23:10: fatal error: linux/reservation.h: No such file or directory
+ #include <linux/reservation.h>
+          ^~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+```
+## Technical details
+
+Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.3.11, NixOS, 20.03pre202088.e89b21504f3 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.1`
+ - channels(hyper): `"nixos-19.09pre185402.5eac339829b"`
+ - channels(root): `"nixos-20.03pre203172.0ee0489d42e"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/74698
