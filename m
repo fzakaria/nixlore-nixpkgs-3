@@ -1,27 +1,17 @@
-From: "andrew-d" <andrew-d@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gvisor: init at 2019-11-14
-Date: Thu, 28 Nov 2019 23:59:20 +0000
-Message-ID: <73097.rc351945780@nixpkgs.nixlore.dev>
-In-Reply-To: <73097.rc351858169@nixpkgs.nixlore.dev>
-References: <73097@nixpkgs.nixlore.dev> <73097.rc351858169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/phpfpm: run as non root user for enhanced security
+Date: Fri, 29 Nov 2019 02:24:07 +0000
+Message-ID: <73223.c559638241@nixpkgs.nixlore.dev>
+In-Reply-To: <73223@nixpkgs.nixlore.dev>
+References: <73223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73097#discussion_r351945780
-X-GitHub-Login: andrew-d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73223#issuecomment-559638241
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/gvisor/default.nix b/pkgs/applications/virtualization/gvisor/default.nix
-> @@ -0,0 +1,107 @@
-> [...]
-> +
-> +    # Tell rules_go to use the Go binary found in the PATH
-> +    sed -E -i \
-> +      -e 's|go_version\s*=\s*"[^"]+",|go_version = "host",|g' \
-> +      WORKSPACE
-> +
-> +    # The gazelle Go tooling needs CA certs
-> +    export SSL_CERT_FILE="${cacert}/etc/ssl/certs/ca-bundle.crt"
+@flokli I brought the `slices` and `targets` back in, and modified such that if you want a `socket` activated `service` to start right away you can do it per pool by adding this to your configuration: `systemd.services.phpfpm-pool.wantedBy = [ "multi-user.target" ];`
 
-@flokli - Thanks for the quick merge! Removed this line and rebased on `master`.
+How does it look now?
