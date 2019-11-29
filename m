@@ -1,17 +1,15 @@
-From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
+From: "andys8" <andys8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.tiledb: init at 0.4.2
-Date: Thu, 28 Nov 2019 05:22:01 +0000
-Message-ID: <66900.c559346463@nixpkgs.nixlore.dev>
-In-Reply-To: <66900@nixpkgs.nixlore.dev>
-References: <66900@nixpkgs.nixlore.dev>
+Subject: Re: qutebrowser on ubuntu core dump
+Date: Fri, 29 Nov 2019 00:25:20 +0000
+Message-ID: <66755.c559623916@nixpkgs.nixlore.dev>
+In-Reply-To: <66755@nixpkgs.nixlore.dev>
+References: <66755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66900#issuecomment-559346463
-X-GitHub-Login: Rakesh4G
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66755#issuecomment-559623916
+X-GitHub-Login: andys8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Where is the PR for that?
-
-Hi @CMCDragonkai , This is merged under this PR https://github.com/avitex/nixpkgs/pull/3565
+Still the case after the recent update to `1.8.2` (https://github.com/NixOS/nixpkgs/commit/33d18156f957e48f06598d73b3467c89a12565d5)
