@@ -1,37 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "tmplt" <tmplt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.inotify-simple: 1.1.8 -> 1.2.1
-Date: Fri, 29 Nov 2019 05:59:50 +0000
-Message-ID: <74588.patch.ec719bc01df0@nixpkgs.nixlore.dev>
-In-Reply-To: <74588@nixpkgs.nixlore.dev>
-References: <74588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/physlock: add suspend-then-hibernate to lockOn.suspend units
+Date: Fri, 29 Nov 2019 06:04:34 +0000
+Message-ID: <74589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74588/commits/ec719bc01df023619973d439b93d97280a17cbbe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74589
+X-GitHub-Login: tmplt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/inotify-simple/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+I set `services.logind.lidSwitch = "suspend-then-hibernate";` which unexpectedly nullified `services.physlock.lockOn.suspend = true`; I figure since it's a "*suspend* and then hibernate", we should lock before `systemd-suspend-then-hibernate.service` too.
 
-diff --git a/pkgs/development/python-modules/inotify-simple/default.nix b/pkgs/development/python-modules/inotify-simple/default.nix
-index 2d5e9d780945..10c64fa6b3f4 100644
---- a/pkgs/development/python-modules/inotify-simple/default.nix
-+++ b/pkgs/development/python-modules/inotify-simple/default.nix
-@@ -2,12 +2,12 @@
- 
- buildPythonPackage rec {
-   pname = "inotify-simple";
--  version = "1.1.8";
-+  version = "1.2.1";
- 
-   src = fetchPypi {
-     pname = "inotify_simple";
-     inherit version;
--    sha256 = "1pfqvnynwh318cakldhg7535kbs02asjsgv6s0ki12i7fgfi0b7w";
-+    sha256 = "132craajflksgxxwjawj73nn1ssv8jn58j3k5vvyiq03avbz4sfv";
-   };
- 
-   # The package has no tests
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+N/A
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74589
+base-commit: d72530162a70aa8fdd10e8351a88c8f08ac14e8e
