@@ -1,15 +1,20 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite2: 1.3.6 -> 1.3.13
-Date: Fri, 29 Nov 2019 09:41:52 +0000
-Message-ID: <74155.merged.1575020512@nixpkgs.nixlore.dev>
-In-Reply-To: <74155@nixpkgs.nixlore.dev>
-References: <74155@nixpkgs.nixlore.dev>
+Subject: Re: Catboost
+Date: Fri, 29 Nov 2019 09:49:08 +0000
+Message-ID: <74395.c559729264@nixpkgs.nixlore.dev>
+In-Reply-To: <74395@nixpkgs.nixlore.dev>
+References: <74395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74155
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74395#issuecomment-559729264
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4da13bc1bee68fb9571afc0dc53b42ad67f631b0.
+@pashashocky - maybe it's easier if you create a work-in-progress pull request so other people can check? Two things that stand out are:
+
+1. It looks like something is being downloaded during the build process. This won't work with sandboxing because there won't be a working network.
+2. Nix builds should be isolated, i.e. access to `/home` should be rewritten to the local build directory, not `/home` (probably hardcoded somewhere in the build scripts).
+
+Packaging for nix can be quite fiddly - I think [arrow-cpp](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/arrow-cpp/default.nix) might be a good example for fetching complex dependencies + build script patches.
