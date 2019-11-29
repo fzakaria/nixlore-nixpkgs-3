@@ -1,36 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sratom: 0.6.2 -> 0.6.4
-Date: Fri, 29 Nov 2019 17:31:42 +0000
-Message-ID: <74654.patch.3ac317434885@nixpkgs.nixlore.dev>
-In-Reply-To: <74654@nixpkgs.nixlore.dev>
-References: <74654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strawberry: 0.6.5 -> 0.6.6
+Date: Fri, 29 Nov 2019 17:37:31 +0000
+Message-ID: <74641.c559852564@nixpkgs.nixlore.dev>
+In-Reply-To: <74641@nixpkgs.nixlore.dev>
+References: <74641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74654/commits/3ac317434885a6e213304ac9b49d7411596e2fa5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74641#issuecomment-559852564
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/audio/sratom/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I have the same crash when I open any QFileDialog, and with both qt-5.12 (default) and qt-5.11.
 
-diff --git a/pkgs/development/libraries/audio/sratom/default.nix b/pkgs/development/libraries/audio/sratom/default.nix
-index 21d6cdfb5d4d..bc0cf7bf3017 100644
---- a/pkgs/development/libraries/audio/sratom/default.nix
-+++ b/pkgs/development/libraries/audio/sratom/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sratom";
--  version = "0.6.2";
-+  version = "0.6.4";
- 
-   src = fetchurl {
-     url = "https://download.drobilla.net/${pname}-${version}.tar.bz2";
--    sha256 = "0lz883ravxjf7r9wwbx2gx9m8vhyiavxrl9jdxfppjxnsralll8a";
-+    sha256 = "0vh0biy3ngpzzgdml309c2mqz8xq9q0hlblczb4c6alhp0a8yv0l";
-   };
- 
-   nativeBuildInputs = [ pkgconfig wafHook ];
+I’ll try to figure out what is going on, and will file an issue if necessary.
