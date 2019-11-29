@@ -1,36 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unbound: 1.9.4 -> 1.9.5
-Date: Fri, 29 Nov 2019 20:28:03 +0000
-Message-ID: <74676.patch.98aae6ce3ba2@nixpkgs.nixlore.dev>
-In-Reply-To: <74676@nixpkgs.nixlore.dev>
-References: <74676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.traits: 5.1.2 -> 5.2.0
+Date: Fri, 29 Nov 2019 20:28:39 +0000
+Message-ID: <74618.r324848711@nixpkgs.nixlore.dev>
+In-Reply-To: <74618@nixpkgs.nixlore.dev>
+References: <74618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74676/commits/98aae6ce3ba28c6c9838fe9fef3d5743a210b4ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74618#pullrequestreview-324848711
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/unbound/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/networking/unbound/default.nix b/pkgs/tools/networking/unbound/default.nix
-index e83e5268629c..08e2e07581b4 100644
---- a/pkgs/tools/networking/unbound/default.nix
-+++ b/pkgs/tools/networking/unbound/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "unbound";
--  version = "1.9.4";
-+  version = "1.9.5";
- 
-   src = fetchurl {
-     url = "https://unbound.net/downloads/${pname}-${version}.tar.gz";
--    sha256 = "1c2bjm13x8bkw0ds1mhn9ivd2gzmfrb0x5y76bkz09a04bxjagix";
-+    sha256 = "0myv8l886gmlh9nh4j3q5549idxnl51hf9cw20yxfqbwd47l13ca";
-   };
- 
-   # https://github.com/NLnetLabs/unbound/pull/90
+LGTM
+
+nipype broken on master
+```
+[4 built (2 failed), 117 copied (430.6 MiB), 61.2 MiB DL]
+error: build of '/nix/store/by7w4lkc8p6ppimvp4wwrnc6w3p5whns-env.drv' failed
+https://github.com/NixOS/nixpkgs/pull/74618
+2 package failed to build:
+python27Packages.nipype python37Packages.nipype
+
+3 package were built:
+python27Packages.traits python37Packages.traits python38Packages.traits
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
