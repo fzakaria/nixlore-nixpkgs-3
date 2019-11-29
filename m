@@ -1,17 +1,31 @@
-From: "jonafato" <jonafato@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: pip-tools: 4.2.0 -> 4.3.0
-Date: Fri, 29 Nov 2019 17:20:29 +0000
-Message-ID: <74577.c559849350@nixpkgs.nixlore.dev>
-In-Reply-To: <74577@nixpkgs.nixlore.dev>
-References: <74577@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.containers:_2.6.1_=E2=86=92_2.7?=
+Date: Fri, 29 Nov 2019 17:22:18 +0000
+Message-ID: <74652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74577#issuecomment-559849350
-X-GitHub-Login: jonafato
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74652
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm Thanks for catching that, updated.
+###### Motivation for this change
 
-I'll also note that some `pip` commands are currently broken when working with source distributions. I've opened a PR at https://github.com/NixOS/nixpkgs/pull/74651 to fix that. Until that's fixed, you'll see failures when using `pip-tool` to manage source distributions, but they're caused by `pip` rather than `pip-tools` itself.
+Major release: https://github.com/c-cube/ocaml-containers/blob/v2.7/CHANGELOG.md
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74652
+base-commit: f4369894035aa946f460dffee145712d497b1282
