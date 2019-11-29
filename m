@@ -1,17 +1,19 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: reference nixos tests in packages
-Date: Fri, 29 Nov 2019 13:14:02 +0000
-Message-ID: <74628.r324708113@nixpkgs.nixlore.dev>
-In-Reply-To: <74628@nixpkgs.nixlore.dev>
-References: <74628@nixpkgs.nixlore.dev>
+Subject: Re: Sway crashed after `nixos-rebuild switch`
+Date: Fri, 29 Nov 2019 13:14:26 +0000
+Message-ID: <74626.c559786246@nixpkgs.nixlore.dev>
+In-Reply-To: <74626@nixpkgs.nixlore.dev>
+References: <74626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74628#pullrequestreview-324708113
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74626#issuecomment-559786246
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> How come that dbus.socket changed, can you provide full log of nixos-rebuild switch?
 
-Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
+@domenkozar I can investigate this later but this shouldn't happen regardless of that fact.
+
+**Update:** Had a look and `dbus.socket` doesn't actually change - seems like another unit is causing this.
