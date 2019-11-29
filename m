@@ -1,15 +1,25 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: 2.62.2 -> 2.62.3
-Date: Fri, 29 Nov 2019 22:11:54 +0000
-Message-ID: <74366.merged.1575065514@nixpkgs.nixlore.dev>
-In-Reply-To: <74366@nixpkgs.nixlore.dev>
-References: <74366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.boltons: 19.1.0 -> 19.3.0
+Date: Fri, 29 Nov 2019 22:31:41 +0000
+Message-ID: <74540.r324863541@nixpkgs.nixlore.dev>
+In-Reply-To: <74540@nixpkgs.nixlore.dev>
+References: <74540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74366
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74540#pullrequestreview-324863541
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4f1572195ce98bd35066f43a05a06ff6921e76a9.
+Approved.
+
+LGTM
+
+```
+https://github.com/NixOS/nixpkgs/pull/74540
+9 package were built:
+python27Packages.boltons python27Packages.face python27Packages.glom python37Packages.boltons python37Packages.face python37Packages.glom python38Packages.boltons python38Packages.face python38Packages.glom
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
