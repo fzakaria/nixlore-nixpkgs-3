@@ -1,36 +1,31 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] powershell: disable dotnet telemetry
-Date: Fri, 29 Nov 2019 23:17:50 +0000
-Message-ID: <74702@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] powershell: disable dotnet telemetry
+Date: Fri, 29 Nov 2019 23:17:51 +0000
+Message-ID: <74702.patch.4bd191d4c9fc@nixpkgs.nixlore.dev>
+In-Reply-To: <74702@nixpkgs.nixlore.dev>
+References: <74702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74702/commits/4bd191d4c9fc9f38fa5914c67b8790e17eaa0221
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fixes https://github.com/NixOS/nixpkgs/issues/74516
-cc: @stefano-m
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74702
-base-commit: 5695999ffe2adc0d332ecf7774abd3d7601f0689
+ pkgs/shells/powershell/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/shells/powershell/default.nix b/pkgs/shells/powershell/default.nix
+index b999070a49e0..6ec2319a49d8 100644
+--- a/pkgs/shells/powershell/default.nix
++++ b/pkgs/shells/powershell/default.nix
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+     mkdir -p $out/share/powershell
+     cp -r * $out/share/powershell
+     makeWrapper $out/share/powershell/pwsh $out/bin/pwsh --prefix ${platformLdLibraryPath} : "${stdenv.lib.makeLibraryPath libraries}" \
+-                                           --set TERM xterm --set POWERSHELL_TELEMETRY_OPTOUT 1
++                                           --set TERM xterm --set POWERSHELL_TELEMETRY_OPTOUT 1 --set DOTNET_CLI_TELEMETRY_OPTOUT 1
+   '';
+ 
+   dontStrip = true;
