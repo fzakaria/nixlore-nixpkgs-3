@@ -1,27 +1,38 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "itsapinhulk" <itsapinhulk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfprint: 1.0 -> 1.90
-Date: Fri, 29 Nov 2019 18:18:54 +0000
-Message-ID: <74656.rc352221162@nixpkgs.nixlore.dev>
-In-Reply-To: <74656.rc352218332@nixpkgs.nixlore.dev>
-References: <74656@nixpkgs.nixlore.dev> <74656.rc352218332@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] boost : support extra arguments to b2
+Date: Fri, 29 Nov 2019 18:21:16 +0000
+Message-ID: <74661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74656#discussion_r352221162
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74661
+X-GitHub-Login: itsapinhulk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libfprint/default.nix b/pkgs/development/libraries/libfprint/default.nix
-> @@ -47,14 +35,12 @@ stdenv.mkDerivation rec {
-> [...]
->      pixman
->      glib
->      nss
-> -    gtk3
-> -  ]
-> -  ++ stdenv.lib.optional thinkpad openssl
-> -  ;
-> +    gobject-introspection
+###### Motivation for this change
 
-Moved it in nativeBuildInputs
+Certain boost features require compile time flags. For example -
+https://www.boost.org/doc/libs/1_71_0/libs/test/doc/html/boost_test/adv_scenarios/obsolete_init_func.html
+https://www.boost.org/doc/libs/1_71_0/libs/test/doc/html/boost_test/utf_reference/link_references/link_boost_test_no_main.html
+https://www.boost.org/doc/libs/1_71_0/libs/test/doc/html/boost_test/utf_reference/link_references/link_boost_test_dyn_link.html
+
+This commit add the ability to specify arbitrary extra arguments to b2's arguments.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74661
+base-commit: fcd0ea3435791fc83dc51be571c8d7d8f363dba3
