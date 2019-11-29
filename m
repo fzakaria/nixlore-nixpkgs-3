@@ -1,15 +1,20 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP] Mame: init at 0.195
-Date: Sun, 03 Nov 2019 19:18:54 +0000
-Message-ID: <36206.closed.1572808734@nixpkgs.nixlore.dev>
-In-Reply-To: <36206@nixpkgs.nixlore.dev>
-References: <36206@nixpkgs.nixlore.dev>
+Subject: Re: Report undeclared gio-unix-2.0 upstream
+Date: Fri, 29 Nov 2019 00:47:25 +0000
+Message-ID: <36468.c559626099@nixpkgs.nixlore.dev>
+In-Reply-To: <36468@nixpkgs.nixlore.dev>
+References: <36468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36206
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36468#issuecomment-559626099
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+- [x] pkgs/desktops/cinnamon/cinnamon-screensaver
+- [x] pkgs/desktops/cinnamon/cinnamon-control-center
+- [ ] ~~pkgs/desktops/cinnamon/cinnamon-session~~
+- [x] pkgs/desktops/cinnamon/cinnamon-settings-daemon
+- [x] pkgs/desktops/cinnamon/cinnamon-nemo
+- [x] pkgs/desktops/cinnamon/xapps
