@@ -1,27 +1,17 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pkgs/build-support/trivial-builders: add runCommandLocal
-Date: Fri, 29 Nov 2019 15:59:39 +0000
-Message-ID: <74642.rc352188863@nixpkgs.nixlore.dev>
-In-Reply-To: <74642.rc352180533@nixpkgs.nixlore.dev>
-References: <74642@nixpkgs.nixlore.dev> <74642.rc352180533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbt: 1.3.3 -> 1.3.4
+Date: Fri, 29 Nov 2019 15:59:50 +0000
+Message-ID: <74643.r324786363@nixpkgs.nixlore.dev>
+In-Reply-To: <74643@nixpkgs.nixlore.dev>
+References: <74643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74642#discussion_r352188863
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74643#pullrequestreview-324786363
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-> @@ -21,10 +27,26 @@ rec {
-> [...]
-> -  runCommandCC = runCommand' stdenv;
-> +  runCommandLocal = runCommandNoCCLocal;
-> +
-> +  runCommandNoCC = runCommand' false stdenvNoCC;
-> +  runCommandNoCCLocal = runCommand' true stdenvNoCC;
-> +
-> +  runCommandCC = runCommand' false stdenv;
-> +  runCommandCCLocal = runCommand' true stdenv;
+Approved.
 
-Done.
+Reviewed-by: lsix <lsix@users.noreply.github.com>
