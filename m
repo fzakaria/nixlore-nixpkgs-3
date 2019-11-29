@@ -1,29 +1,35 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ubootRock64, ubootRockPro64: use upstream U-Boot
-Date: Fri, 29 Nov 2019 11:26:18 +0000
-Message-ID: <74580.c559759696@nixpkgs.nixlore.dev>
-In-Reply-To: <74580@nixpkgs.nixlore.dev>
-References: <74580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] giflib: fix dylib names on Darwin
+Date: Fri, 29 Nov 2019 11:34:43 +0000
+Message-ID: <74620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74580#issuecomment-559759696
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74620
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build fails for me with:
+###### Motivation for this change
 
-```
-builder for '/nix/store/1ygc1377fh5kxxmra7vd19r53v5l1f15-uboot-rock64-rk3328_defconfig-2019.10.drv' failed with exit code 2; last 10 log lines:
-    COPY    u-boot.dtb
-    MKIMAGE u-boot-dtb.img
-    MKIMAGE tpl/u-boot-tpl.img
-    CAT     idbloader.img
-    CFGCHK  u-boot.cfg
-  ./"arch/arm/mach-rockchip/make_fit_atf.py" \
-  arch/arm/dts/rk3328-rock64.dtb > u-boot.its
-  /nix/store/bk9y5mzvj50snn0kr02k9fw6pffmz9z6-bash-4.4-p23/bin/bash: ./arch/arm/mach-rockchip/make_fit_atf.py: /usr/bin/env: bad interpreter: No such file or directory
-```
+###### Things done
 
-If I add a `patchShebangs arch/arm/mach-rockchip`, it works fine.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74620
+base-commit: 039a5bd71bd54c53c115deea0ca18eb59d2fd579
