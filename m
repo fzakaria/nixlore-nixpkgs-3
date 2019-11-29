@@ -1,29 +1,19 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "luispedro" <luispedro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/73] feat: add cinnamon
-Date: Fri, 29 Nov 2019 03:46:37 +0000
-Message-ID: <74242.c559650266@nixpkgs.nixlore.dev>
-In-Reply-To: <74242@nixpkgs.nixlore.dev>
-References: <74242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.biopython: 1.74 -> 1.75
+Date: Fri, 29 Nov 2019 04:04:59 +0000
+Message-ID: <74541.r324514227@nixpkgs.nixlore.dev>
+In-Reply-To: <74541@nixpkgs.nixlore.dev>
+References: <74541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74242#issuecomment-559650266
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74541#pullrequestreview-324514227
+X-GitHub-Login: luispedro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Crashes
+Approved.
 
-Round 1
+This just updates version/hash, so LGTM.
 
-- [x] cinnamon-screensaver: ValueError: Namespace AccountsService not available
-- [x] cinnamon-common cinnamon-launcher-wrapped: FileNotFoundError (main.js)
-- [x] cinnamon-common: JS ERROR: ImportError: No JS module 'cairoNative' found in search path (possibly https://github.com/linuxmint/Cinnamon/issues/3850#issuecomment-246218892 cairo-gobject mappings missing?)
-- [x] cinnamon-common cinnamon-killer-daemon-wrapped: ValueError: Namespace Keybinder not available
-
-Round 2
-
-- [x] cinnamon-screensaver: ValueError: Namespace XApp not available
-
-Round 3
-- [ ] cinnamon-screensaver: Settings schema 'org.gnome.libgnomekbd.desktop' is not installed
+Reviewed-by: luispedro <luispedro@users.noreply.github.com>
