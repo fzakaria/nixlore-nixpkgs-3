@@ -1,37 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.azure-mgmt-reservations: 0.5.0 -> 0.6.0
-Date: Fri, 29 Nov 2019 01:01:34 +0000
-Message-ID: <74555.patch.28d2219e676a@nixpkgs.nixlore.dev>
-In-Reply-To: <74555@nixpkgs.nixlore.dev>
-References: <74555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib: 2.62.2 -> 2.62.3
+Date: Fri, 29 Nov 2019 01:02:05 +0000
+Message-ID: <74366.c559627584@nixpkgs.nixlore.dev>
+In-Reply-To: <74366@nixpkgs.nixlore.dev>
+References: <74366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74555/commits/28d2219e676abf9b66dfb2606c2843d609fba92c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74366#issuecomment-559627584
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/azure-mgmt-reservations/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes look okay: https://ftp.gnome.org/pub/GNOME/sources/glib/2.62/glib-2.62.3.news
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-reservations/default.nix b/pkgs/development/python-modules/azure-mgmt-reservations/default.nix
-index cc19e9048639..5d13acb6ec83 100644
---- a/pkgs/development/python-modules/azure-mgmt-reservations/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-reservations/default.nix
-@@ -10,12 +10,12 @@
- 
- buildPythonPackage rec {
-   pname = "azure-mgmt-reservations";
--  version = "0.5.0";
-+  version = "0.6.0";
- 
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "06l362xiqhk8vvb1pch6ngfyv8m00ahr6ysdznd6qvxz8awazy10";
-+    sha256 = "16ycni3cjl9c0mv419gy5rgbrlg8zp0vnr6aj8z8p2ypdw6sgac3";
-   };
- 
-   propagatedBuildInputs = [
+Tested build of gtk3, now building fwupd and gnome-shell.
