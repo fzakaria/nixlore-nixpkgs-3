@@ -1,28 +1,17 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "andrestylianos" <andrestylianos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CMake builds can't find `pthread.h`
-Date: Sat, 30 Nov 2019 03:14:33 +0000
-Message-ID: <74303.c559908112@nixpkgs.nixlore.dev>
-In-Reply-To: <74303@nixpkgs.nixlore.dev>
-References: <74303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joker: 0.12.9 -> 0.13.0
+Date: Sat, 30 Nov 2019 03:46:42 +0000
+Message-ID: <74397.r324875889@nixpkgs.nixlore.dev>
+In-Reply-To: <74397@nixpkgs.nixlore.dev>
+References: <74397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74303#issuecomment-559908112
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74397#pullrequestreview-324875889
+X-GitHub-Login: andrestylianos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removing my overlays still makes no difference, it "builds" by downloading from the binary cache but when manually checking the output it still fails.
-```
-CMake Error at /nix/store/k51qmb95hjvdqd0mk1rb3nba5dmwhnv4-cmake-3.15.4/share/cmake-3.15/Modules/FindPackageHandleStandardArgs.cmake:137 (message):
-  Could NOT find Threads (missing: Threads_FOUND)
-Call Stack (most recent call first):
-  /nix/store/k51qmb95hjvdqd0mk1rb3nba5dmwhnv4-cmake-3.15.4/share/cmake-3.15/Modules/FindPackageHandleStandardArgs.cmake:378 (_FPHSA_FAILURE_MESSAGE)
-  /nix/store/k51qmb95hjvdqd0mk1rb3nba5dmwhnv4-cmake-3.15.4/share/cmake-3.15/Modules/FindThreads.cmake:220 (FIND_PACKAGE_HANDLE_STANDARD_ARGS)
-  cmake/03-libs.cmake:5 (find_package)
-  CMakeLists.txt:53 (include)
+Changes requested.
 
-
--- Configuring incomplete, errors occurred!
-See also "/build/source/build/CMakeFiles/CMakeOutput.log".
-```
+Can't merge yet. Seems like there's an issue with the existing version, as described in #73305. The same issue happens here as well, though everything builds correctly. I'll take a look over the weekend.
