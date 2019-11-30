@@ -1,25 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodePackages.purescript-psa: init at 0.7.3
-Date: Sat, 30 Nov 2019 08:41:36 +0000
-Message-ID: <74727.rc352273826@nixpkgs.nixlore.dev>
-In-Reply-To: <74727@nixpkgs.nixlore.dev>
-References: <74727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helm: fix build
+Date: Sat, 30 Nov 2019 08:49:40 +0000
+Message-ID: <74596.merged.1575103780@nixpkgs.nixlore.dev>
+In-Reply-To: <74596@nixpkgs.nixlore.dev>
+References: <74596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74727#discussion_r352273826
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74596
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/node-packages/composition-v13.nix b/pkgs/development/node-packages/composition-v13.nix
-> @@ -2,7 +2,7 @@
-> 
->  {pkgs ? import <nixpkgs> {
->      inherit system;
-> -  }, system ? builtins.currentSystem, nodejs ? pkgs."nodejs-13_x"}:
-> +  }, system ? builtins.currentSystem, nodejs ? pkgs."nodejs-8_x"}:
-
-I'm quite worried about this change.  It seems strange that `generate.sh` would replace `pkgs.nodejs-13_x` with `pkgs.nodejs-8_x` in this file (since it is composition-v*13*.nix).
-
-I can remove this change from this PR if necessary.
+Merged into master as 5d2d5d3a9e6d78c90a8b8cd2af953fa85046318d.
