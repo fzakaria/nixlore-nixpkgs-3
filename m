@@ -1,63 +1,62 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python3Packages.pyserial-asyncio: init at 0.4
-Date: Sat, 30 Nov 2019 07:27:13 +0000
-Message-ID: <74723.patch.229c002c8c1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.crccheck: init at 0.6
+Date: Sat, 30 Nov 2019 07:27:14 +0000
+Message-ID: <74723.patch.473a21f39efc@nixpkgs.nixlore.dev>
 In-Reply-To: <74723@nixpkgs.nixlore.dev>
 References: <74723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74723/commits/229c002c8c1f24847662faa650bacf6e74e959f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74723/commits/473a21f39efc5d8b651de890844a121b920abf53
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pyserial-asyncio/default.nix              | 24 +++++++++++++++++++
+ .../python-modules/crccheck/default.nix       | 23 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyserial-asyncio/default.nix
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/python-modules/crccheck/default.nix
 
-diff --git a/pkgs/development/python-modules/pyserial-asyncio/default.nix b/pkgs/development/python-modules/pyserial-asyncio/default.nix
+diff --git a/pkgs/development/python-modules/crccheck/default.nix b/pkgs/development/python-modules/crccheck/default.nix
 new file mode 100644
-index 000000000000..c299ad8acae5
+index 000000000000..92a4cc8a8415
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyserial-asyncio/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, buildPythonPackage, fetchPypi, isPy3k
-+, pyserial }:
++++ b/pkgs/development/python-modules/crccheck/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, buildPythonPackage, fetchPypi
++, nose }:
 +
 +buildPythonPackage rec {
-+  pname = "pyserial-asyncio";
-+  version = "0.4";
++  pname = "crccheck";
++  version = "0.6";
 +
-+  disabled = !isPy3k; # Doesn't support python older than 3.4
-+
-+  buildInputs = [ pyserial ];
++  buildInputs = [ nose ];
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1vlsb0d03krxlj7vpvyhpinnyxyy8s3lk5rs8ba2932dhyl7f1n4";
++    sha256 = "0ckymm6s5kw08i1j35fy2cfha1hyq94pq1kc66brb552qgjs91jn";
++    extension = "zip";
 +  };
 +
 +  meta = with stdenv.lib; {
-+    description = "asyncio extension package for pyserial";
-+    homepage = "https://github.com/pyserial/pyserial-asyncio";
-+    license = licenses.bsd3;
++    description = "Python library for CRCs and checksums";
++    homepage = "https://bitbucket.org/martin_scharrer/crccheck";
++    license = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ etu ];
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2edaf87cbaa7..24cb8d33a620 100644
+index 24cb8d33a620..3436095c5e8e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4814,6 +4814,8 @@ in {
+@@ -1730,6 +1730,8 @@ in {
  
-   pyserial = callPackage ../development/python-modules/pyserial {};
+   crc16 = callPackage ../development/python-modules/crc16 { };
  
-+  pyserial-asyncio = callPackage ../development/python-modules/pyserial-asyncio { };
++  crccheck = callPackage ../development/python-modules/crccheck { };
 +
-   pysonos = callPackage ../development/python-modules/pysonos {};
+   croniter = callPackage ../development/python-modules/croniter { };
  
-   pymongo = callPackage ../development/python-modules/pymongo {};
+   csscompressor = callPackage ../development/python-modules/csscompressor {};
