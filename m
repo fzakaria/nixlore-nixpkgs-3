@@ -1,56 +1,39 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paps: 0.7.0 -> 0.7.1
-Date: Sat, 30 Nov 2019 07:36:42 +0000
-Message-ID: <74724.patch.b4bbee476c81@nixpkgs.nixlore.dev>
-In-Reply-To: <74724@nixpkgs.nixlore.dev>
-References: <74724@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] syncserver: remove pkgs/module/dependencies
+Date: Sat, 30 Nov 2019 07:43:35 +0000
+Message-ID: <74725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74724/commits/b4bbee476c811b234f626be83b0c328b11d89465
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74725
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/dov/paps/releases/tag/v0.7.1
----
- pkgs/tools/misc/paps/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Syncserver is python2-only and there are no plans to upgrade to python3
+as upstream works on a new Rust implementation.
+It broke in nixpkgs because some dependencies became python3-only.
 
-diff --git a/pkgs/tools/misc/paps/default.nix b/pkgs/tools/misc/paps/default.nix
-index 521bebf47a3b..8084f49f1b38 100644
---- a/pkgs/tools/misc/paps/default.nix
-+++ b/pkgs/tools/misc/paps/default.nix
-@@ -1,18 +1,18 @@
- { stdenv, fetchFromGitHub
--, autoconf, automake, pkgconfig, pango }:
-+, autoconf, automake, pkgconfig, intltool, pango }:
- 
- stdenv.mkDerivation rec {
-   pname = "paps";
--  version = "0.7.0";
-+  version = "0.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "dov";
-     repo = pname;
--    rev = version;
--    sha256 = "1f0qcawak76zk2xypipb6sy4bd8mixlrjby851x216a7f6z8fd4y";
-+    rev = "v${version}";
-+    sha256 = "129wpm2ayxs6qfh2761d4x9c034ivb2bcmmcnl56qs4448qb9495";
-   };
- 
--  nativeBuildInputs = [ autoconf automake pkgconfig ];
-+  nativeBuildInputs = [ autoconf automake pkgconfig intltool ];
-   buildInputs = [ pango ];
- 
-   preConfigure = ''
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "Pango to PostScript converter";
--    homepage = https://github.com/dov/paps;
-+    homepage = "https://github.com/dov/paps";
-     license = licenses.lgpl2;
-     maintainers = with maintainers; [ etu ];
-     platforms = platforms.linux;
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74725
+base-commit: 4844ca43d864f1e166ee2d900840a2cb3249ac48
