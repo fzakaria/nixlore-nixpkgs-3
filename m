@@ -1,15 +1,39 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbs: 1.14.0 -> 1.14.1
-Date: Sat, 30 Nov 2019 14:53:55 +0000
-Message-ID: <74617.merged.1575125635@nixpkgs.nixlore.dev>
-In-Reply-To: <74617@nixpkgs.nixlore.dev>
-References: <74617@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cudatoolkit: move the dependencies into a common expression
+Date: Sat, 30 Nov 2019 14:57:09 +0000
+Message-ID: <74737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74617
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74737
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1509bf72c93f21d0578c7feb4a6af76c4cb773a5.
+###### Motivation for this change
+
+Follow-up to #72826
+
+cc @knedlsepp @eadwu
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74737
+base-commit: 1509bf72c93f21d0578c7feb4a6af76c4cb773a5
