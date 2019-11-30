@@ -1,62 +1,64 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.crccheck: init at 0.6
-Date: Sat, 30 Nov 2019 07:27:14 +0000
-Message-ID: <74723.patch.473a21f39efc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python3Packages.zigpy: init at 0.11.0
+Date: Sat, 30 Nov 2019 07:27:15 +0000
+Message-ID: <74723.patch.9153236a5e65@nixpkgs.nixlore.dev>
 In-Reply-To: <74723@nixpkgs.nixlore.dev>
 References: <74723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74723/commits/473a21f39efc5d8b651de890844a121b920abf53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74723/commits/9153236a5e65ecee53289999a841b063809f9556
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/crccheck/default.nix       | 23 +++++++++++++++++++
+ .../python-modules/zigpy/default.nix          | 25 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/python-modules/crccheck/default.nix
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/zigpy/default.nix
 
-diff --git a/pkgs/development/python-modules/crccheck/default.nix b/pkgs/development/python-modules/crccheck/default.nix
+diff --git a/pkgs/development/python-modules/zigpy/default.nix b/pkgs/development/python-modules/zigpy/default.nix
 new file mode 100644
-index 000000000000..92a4cc8a8415
+index 000000000000..726f1fde4e64
 --- /dev/null
-+++ b/pkgs/development/python-modules/crccheck/default.nix
-@@ -0,0 +1,23 @@
++++ b/pkgs/development/python-modules/zigpy/default.nix
+@@ -0,0 +1,25 @@
 +{ stdenv, buildPythonPackage, fetchPypi
-+, nose }:
++, aiohttp, crccheck, pycryptodome, pycrypto
++, pytest, pytest-asyncio, asynctest }:
 +
 +buildPythonPackage rec {
-+  pname = "crccheck";
-+  version = "0.6";
++  pname = "zigpy-homeassistant";
++  version = "0.11.0";
 +
-+  buildInputs = [ nose ];
++  nativeBuildInputs = [ pytest pytest-asyncio asynctest ];
++  buildInputs = [ aiohttp pycryptodome ];
++  propagatedBuildInputs = [ crccheck pycrypto ];
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0ckymm6s5kw08i1j35fy2cfha1hyq94pq1kc66brb552qgjs91jn";
-+    extension = "zip";
++    sha256 = "021wg9yhz8dsif60r8s5621mf63bsayjjb2bimhq0am03ql0fysl";
 +  };
 +
 +  meta = with stdenv.lib; {
-+    description = "Python library for CRCs and checksums";
-+    homepage = "https://bitbucket.org/martin_scharrer/crccheck";
++    description = "Library implementing a ZigBee stack";
++    homepage = "https://github.com/zigpy/zigpy";
 +    license = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ etu ];
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 24cb8d33a620..3436095c5e8e 100644
+index 3436095c5e8e..52933486b452 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1730,6 +1730,8 @@ in {
+@@ -2276,6 +2276,8 @@ in {
  
-   crc16 = callPackage ../development/python-modules/crc16 { };
+   zict = callPackage ../development/python-modules/zict { };
  
-+  crccheck = callPackage ../development/python-modules/crccheck { };
++  zigpy = callPackage ../development/python-modules/zigpy { };
 +
-   croniter = callPackage ../development/python-modules/croniter { };
+   digital-ocean = callPackage ../development/python-modules/digitalocean { };
  
-   csscompressor = callPackage ../development/python-modules/csscompressor {};
+   leather = callPackage ../development/python-modules/leather { };
