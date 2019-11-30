@@ -1,15 +1,28 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.ws4py: disabling for python2
-Date: Sat, 30 Nov 2019 03:03:36 +0000
-Message-ID: <74444.c559907614@nixpkgs.nixlore.dev>
-In-Reply-To: <74444@nixpkgs.nixlore.dev>
-References: <74444@nixpkgs.nixlore.dev>
+Subject: Re: CMake builds can't find `pthread.h`
+Date: Sat, 30 Nov 2019 03:14:33 +0000
+Message-ID: <74303.c559908112@nixpkgs.nixlore.dev>
+In-Reply-To: <74303@nixpkgs.nixlore.dev>
+References: <74303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74444#issuecomment-559907614
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74303#issuecomment-559908112
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer: There is no pressing reason, its just that cherrypy 17x, which is a dependency of the python 2.7 ws4py has been broken for a while, and the PR linked in the initial issue proposes to deprecate the old version. One of the first issues is that `black` is incompatible. I went a bit deeper, but there were more issues, that's why the proposal.
+Removing my overlays still makes no difference, it "builds" by downloading from the binary cache but when manually checking the output it still fails.
+```
+CMake Error at /nix/store/k51qmb95hjvdqd0mk1rb3nba5dmwhnv4-cmake-3.15.4/share/cmake-3.15/Modules/FindPackageHandleStandardArgs.cmake:137 (message):
+  Could NOT find Threads (missing: Threads_FOUND)
+Call Stack (most recent call first):
+  /nix/store/k51qmb95hjvdqd0mk1rb3nba5dmwhnv4-cmake-3.15.4/share/cmake-3.15/Modules/FindPackageHandleStandardArgs.cmake:378 (_FPHSA_FAILURE_MESSAGE)
+  /nix/store/k51qmb95hjvdqd0mk1rb3nba5dmwhnv4-cmake-3.15.4/share/cmake-3.15/Modules/FindThreads.cmake:220 (FIND_PACKAGE_HANDLE_STANDARD_ARGS)
+  cmake/03-libs.cmake:5 (find_package)
+  CMakeLists.txt:53 (include)
+
+
+-- Configuring incomplete, errors occurred!
+See also "/build/source/build/CMakeFiles/CMakeOutput.log".
+```
