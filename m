@@ -1,35 +1,38 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] strawberry: 0.6.6 -> 0.6.7
-Date: Sat, 30 Nov 2019 13:34:33 +0000
-Message-ID: <74735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] strawberry: 0.6.6 -> 0.6.7
+Date: Sat, 30 Nov 2019 13:34:34 +0000
+Message-ID: <74735.patch.adc9ccdc1183@nixpkgs.nixlore.dev>
+In-Reply-To: <74735@nixpkgs.nixlore.dev>
+References: <74735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74735/commits/adc9ccdc11836bde0f546e62a5f570efad4e4ff6
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74735
-base-commit: 3c2a3bde28ad01c4996cf0c946d40c2ef064be91
+ pkgs/applications/audio/strawberry/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/strawberry/default.nix b/pkgs/applications/audio/strawberry/default.nix
+index bf17798531ba..07e7bb84c565 100644
+--- a/pkgs/applications/audio/strawberry/default.nix
++++ b/pkgs/applications/audio/strawberry/default.nix
+@@ -35,13 +35,13 @@
+ 
+ mkDerivation rec {
+   pname = "strawberry";
+-  version = "0.6.6";
++  version = "0.6.7";
+ 
+   src = fetchFromGitHub {
+     owner = "jonaski";
+     repo = pname;
+     rev = version;
+-    sha256 = "113z2qdcg0fm6ff2k36nl5zbbj5wsidl94ca1sfnsv9bq9lkvck5";
++    sha256 = "14bw4hmysrbl4havz03s3wl8bv76380wddf5zzrjvfjjpwn333r6";
+   };
+ 
+   buildInputs = [
