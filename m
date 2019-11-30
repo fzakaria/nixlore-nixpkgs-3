@@ -1,31 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.django-cors-headers: 3.1.1 -> 3.2.0
-Date: Sat, 30 Nov 2019 17:33:13 +0000
-Message-ID: <74565.r324901238@nixpkgs.nixlore.dev>
-In-Reply-To: <74565@nixpkgs.nixlore.dev>
-References: <74565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ubootRock64, ubootRockPro64: use upstream U-Boot
+Date: Sat, 30 Nov 2019 17:38:06 +0000
+Message-ID: <74580.c560002091@nixpkgs.nixlore.dev>
+In-Reply-To: <74580@nixpkgs.nixlore.dev>
+References: <74580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74565#pullrequestreview-324901238
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74580#issuecomment-560002091
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Setting `CONFIG_MISC_INIT_R=y` [enables the code](https://github.com/u-boot/u-boot/blob/9a0cbae22a613dfd55e15565785749b74c19fdf0/arch/arm/mach-rockchip/board.c#L161) that generates the MAC address from the cpuid. The algorithm takes the first 6 bytes of the SHA256 hash of the cpuid string and then sets a couple of bits to make sure its a valid MAC address.
 
-should probably disable for python2
-
-```
-  Processing ./django_cors_headers-3.2.0-py2-none-any.whl
-  ERROR: Package 'django-cors-headers' requires a different Python: 2.7.17 not in '>=3.5'
-cannot build derivation '/nix/store/0gpd7valk90l50w6crwcgnrkg0rl6vyj-env.drv': 1 dependencies couldn't be built
-[7 built (1 failed), 39 copied (124.3 MiB), 40.0 MiB DL]
-error: build of '/nix/store/0gpd7valk90l50w6crwcgnrkg0rl6vyj-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/74565
-1 package failed to build:
-python27Packages.django-cors-headers
-
-3 package were built:
-paperless python37Packages.django-cors-headers python38Packages.django-cors-headers
-```
+Interestingly, once I enabled `CONFIG_MISC_INIT_R`, I got a different address from what I had with the rockchip U-Boot. It turns out that the rockchip U-Boot didn't read the cpuid correctly, and always set it to `00000000000000000000000000000000`, resulting in the MAC address `86:e0:c0:ea:fa:a9`
