@@ -1,15 +1,15 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/adb: don't make android tools the system-wide mke2fs, lowPrio
-Date: Fri, 29 Nov 2019 20:38:35 +0000
-Message-ID: <73566.c559877572@nixpkgs.nixlore.dev>
-In-Reply-To: <73566@nixpkgs.nixlore.dev>
-References: <73566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ponyc: 0.32.0 -> 0.33.0
+Date: Sat, 30 Nov 2019 01:34:54 +0000
+Message-ID: <73594.merged.1575077694@nixpkgs.nixlore.dev>
+In-Reply-To: <73594@nixpkgs.nixlore.dev>
+References: <73594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73566#issuecomment-559877572
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73594
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Lassulus please also put this onto 19.09
+Merged into master as 41380c5042cffe3cf106a307dd88bd4c33adbfb7.
