@@ -1,37 +1,30 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "Arthur Gautier" <baloo@superbaloo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] environment.noXlibs: do not pull gobject-introspection
-Date: Sat, 30 Nov 2019 00:59:28 +0000
-Message-ID: <74715@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] environment.noXlibs: do not pull gobject-introspection
+Date: Sat, 30 Nov 2019 00:59:29 +0000
+Message-ID: <74715.patch.d757135c0582@nixpkgs.nixlore.dev>
+In-Reply-To: <74715@nixpkgs.nixlore.dev>
+References: <74715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74715/commits/d757135c058295c80ff998879df3d5e07b783717
 X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-gobject-introspection should not be needed if you do not build x-libs (no gnome support). Yet systemd polls polkit which tries to pull in gnome stuff.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74715
-base-commit: 9a32ecf2d61956c0924487f18cbe9c386efe8a93
+ nixos/modules/config/no-x-libs.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/config/no-x-libs.nix b/nixos/modules/config/no-x-libs.nix
+index 873b8073fed9..d0f62d05870a 100644
+--- a/nixos/modules/config/no-x-libs.nix
++++ b/nixos/modules/config/no-x-libs.nix
+@@ -35,6 +35,7 @@ with lib;
+       networkmanager-vpnc = super.networkmanager-vpnc.override { withGnome = false; };
+       networkmanager-iodine = super.networkmanager-iodine.override { withGnome = false; };
+       gobject-introspection = super.gobject-introspection.override { x11Support = false; };
++      polkit = super.polkit.override { withGnome = false; };
+     }));
+   };
+ }
