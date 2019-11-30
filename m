@@ -1,63 +1,49 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python3Packages.zha-quirks: init 0.0.28
-Date: Sat, 30 Nov 2019 07:27:17 +0000
-Message-ID: <74723.patch.5bbd8dc33282@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] home-assistant: Regenerate components file
+Date: Sat, 30 Nov 2019 07:27:18 +0000
+Message-ID: <74723.patch.b3c24af135f8@nixpkgs.nixlore.dev>
 In-Reply-To: <74723@nixpkgs.nixlore.dev>
 References: <74723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74723/commits/5bbd8dc33282210c3b614b381a1c4d3f032f0e74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74723/commits/b3c24af135f86338d2258dff09db05c89dedff0f
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/zha-quirks/default.nix     | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/zha-quirks/default.nix
+ pkgs/servers/home-assistant/component-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zha-quirks/default.nix b/pkgs/development/python-modules/zha-quirks/default.nix
-new file mode 100644
-index 000000000000..1f490fea05f9
---- /dev/null
-+++ b/pkgs/development/python-modules/zha-quirks/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, buildPythonPackage, fetchPypi
-+, aiohttp, zigpy
-+, pytest }:
-+
-+buildPythonPackage rec {
-+  pname = "zha-quirks";
-+  version = "0.0.28";
-+
-+  nativeBuildInputs = [ pytest ];
-+  buildInputs = [ aiohttp zigpy ];
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "021z5f5dm74amxkqnz4s1690ydprciqg23jz3n4mpjlxyxbdfj73";
-+  };
-+
-+  meta = with stdenv.lib; {
-+    description = "ZHA Device Handlers are custom quirks implementations for Zigpy";
-+    homepage = "https://github.com/dmulcahey/zha-device-handlers";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ etu ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e7f66181d49c..48cad31744e2 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5773,6 +5773,8 @@ in {
- 
-   zfec = callPackage ../development/python-modules/zfec { };
- 
-+  zha-quirks = callPackage ../development/python-modules/zha-quirks { };
-+
-   zipp = callPackage ../development/python-modules/zipp { };
- 
-   zope_broken = callPackage ../development/python-modules/zope_broken { };
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index f46868c4cb42..492d5a0b0dc5 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -644,7 +644,7 @@
+     "sensehat" = ps: with ps; [  ];
+     "sensibo" = ps: with ps; [  ];
+     "sensor" = ps: with ps; [  ];
+-    "serial" = ps: with ps; [  ];
++    "serial" = ps: with ps; [ pyserial-asyncio ];
+     "serial_pm" = ps: with ps; [  ];
+     "sesame" = ps: with ps; [  ];
+     "seven_segments" = ps: with ps; [  ];
+@@ -814,7 +814,7 @@
+     "vicare" = ps: with ps; [  ];
+     "vivotek" = ps: with ps; [  ];
+     "vizio" = ps: with ps; [  ];
+-    "vlc" = ps: with ps; [  ];
++    "vlc" = ps: with ps; [ python-vlc ];
+     "vlc_telnet" = ps: with ps; [  ];
+     "voicerss" = ps: with ps; [  ];
+     "volkszaehler" = ps: with ps; [  ];
+@@ -873,7 +873,7 @@
+     "zengge" = ps: with ps; [  ];
+     "zeroconf" = ps: with ps; [ aiohttp-cors zeroconf ];
+     "zestimate" = ps: with ps; [ xmltodict ];
+-    "zha" = ps: with ps; [  ];
++    "zha" = ps: with ps; [ zha-quirks zigpy-deconz zigpy ];
+     "zhong_hong" = ps: with ps; [  ];
+     "zigbee" = ps: with ps; [  ];
+     "ziggo_mediabox_xl" = ps: with ps; [  ];
