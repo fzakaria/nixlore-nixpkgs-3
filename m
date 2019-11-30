@@ -1,17 +1,26 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.rpy2: 2.9.5 -> 3.2.2
-Date: Sat, 30 Nov 2019 17:59:19 +0000
-Message-ID: <74537.c560005466@nixpkgs.nixlore.dev>
-In-Reply-To: <74537@nixpkgs.nixlore.dev>
-References: <74537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.bitarray: 1.0.1 -> 1.1.0
+Date: Sat, 30 Nov 2019 18:02:10 +0000
+Message-ID: <74544.r324902378@nixpkgs.nixlore.dev>
+In-Reply-To: <74544@nixpkgs.nixlore.dev>
+References: <74544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74537#issuecomment-560005466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74544#pullrequestreview-324902378
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was also running a few other reviews, and it looks like it failed on a performance test. Could have been starved for cpu resources.
+Approved.
 
-If you feel confident it will pass on hydra, then I'm fine with it
+nevermind, it was just nix-shell + python interactions
+
+```
+https://github.com/NixOS/nixpkgs/pull/74544
+9 package were built:
+glasgow python27Packages.bitarray python37Packages.bitarray python37Packages.nmigen python37Packages.nmigen-boards python38Packages.bitarray python38Packages.glasgow python38Packages.nmigen python38Packages.nmigen-boards
+``` 
+LGTM
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
