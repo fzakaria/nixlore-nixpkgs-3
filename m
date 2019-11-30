@@ -1,15 +1,25 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kallisto: 0.46.0 -> 0.46.1
-Date: Sat, 30 Nov 2019 20:12:55 +0000
-Message-ID: <74430.merged.1575144775@nixpkgs.nixlore.dev>
-In-Reply-To: <74430@nixpkgs.nixlore.dev>
-References: <74430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add some documentation for texlive
+Date: Sat, 30 Nov 2019 20:59:19 +0000
+Message-ID: <74519.rc352304185@nixpkgs.nixlore.dev>
+In-Reply-To: <74519.patch.fcc32589b363@nixpkgs.nixlore.dev>
+References: <74519@nixpkgs.nixlore.dev> <74519.patch.fcc32589b363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74430
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74519#discussion_r352304185
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da09e1e772d970533900a976082d4d4a5b854ab9.
+> diff --git a/doc/languages-frameworks/texlive.xml b/doc/languages-frameworks/texlive.xml
+> @@ -59,6 +59,27 @@ nix-repl> texlive.collection-<TAB>
+>    </itemizedlist>
+>   </section>
+> 
+> + <section xml:id="sec-language-texlive-custom-packages">
+> +  <title>Custom packages</title>
+> +  <para>
+> +    You may find that you need to add your own package to the combination. This is currently not handled in a user-friendly way by the combine function. Here is a hackish way to do it, as an example:
+
+Can we make this into a more neutral language?
