@@ -1,15 +1,17 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sway: Optimal NixOS integration
-Date: Sat, 30 Nov 2019 16:12:02 +0000
-Message-ID: <57602.c559989222@nixpkgs.nixlore.dev>
-In-Reply-To: <57602@nixpkgs.nixlore.dev>
-References: <57602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rr: include gdb as a propagated input
+Date: Sat, 30 Nov 2019 23:59:34 +0000
+Message-ID: <57590.r324913814@nixpkgs.nixlore.dev>
+In-Reply-To: <57590@nixpkgs.nixlore.dev>
+References: <57590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57602#issuecomment-559989222
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57590#pullrequestreview-324913814
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regarding systemd user service integration: I started to document my setup in https://nixos.wiki/wiki/Sway. Atm I have no time to integrate these changes into NixOS, but maybe somebody else has?
+Approved.
+
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
