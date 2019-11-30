@@ -1,15 +1,41 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Latebricole" <Latebricole@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [r19.09] libvpx: add patches for CVE-2019-9232, CVE-2019-9325, CVE-2019-9371, CVE-2019-9433
-Date: Sat, 30 Nov 2019 21:34:55 +0000
-Message-ID: <74751.c560023096@nixpkgs.nixlore.dev>
-In-Reply-To: <74751@nixpkgs.nixlore.dev>
-References: <74751@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] ghidra: 9.04 -> 9.1
+Date: Sat, 30 Nov 2019 21:50:27 +0000
+Message-ID: <74752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74751#issuecomment-560023096
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74752
+X-GitHub-Login: Latebricole
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Incidentally, I'll just add a note on how I'm running the libvpx `unit-tests` as it's kinda non-standard. Once enabling `unitTestsSupport`, it's then just a matter of using `nix-shell . -A libvpx` and stepping through the phases manually. After `buildPhase`, I just run `LIBVPX_TEST_DATA_PATH=some_dir make test`, `some_dir` being any writeable dir that the test runner will first download a number of test files to before running the tests themselves. Now is a good time to go and do your laundry.
+Updated Ghidra from 9.04 to 9.1
+
+###### Motivation for this change
+
+https://ghidra-sre.org/releaseNotes_9.1_final.html
+
+Updated Ghidra from 9.04 to 9.1
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @ck3d
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74752
+base-commit: 8be1f98113624b4a1ac58bd58499cf7a5f1b2205
