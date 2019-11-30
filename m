@@ -1,21 +1,26 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CMake builds can't find `pthread.h`
-Date: Sat, 30 Nov 2019 01:21:49 +0000
-Message-ID: <74303.c559902275@nixpkgs.nixlore.dev>
-In-Reply-To: <74303@nixpkgs.nixlore.dev>
-References: <74303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tesserocr: init at 2.5.0
+Date: Sat, 30 Nov 2019 01:23:02 +0000
+Message-ID: <74389.r324872386@nixpkgs.nixlore.dev>
+In-Reply-To: <74389@nixpkgs.nixlore.dev>
+References: <74389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74303#issuecomment-559902275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74389#pullrequestreview-324872386
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The only thing i can think of is that you have an overlay affecting those packages.
+Approved.
+
+diff LGTM
+commits LGTM
 
 ```
-[17:21:14] jon@jon-desktop /home/jon/projects/nixpkgs (master)
-$ nix build -f . polybar intel-gmmlib && echo "Success"
-Success
+https://github.com/NixOS/nixpkgs/pull/74389
+3 package were built:
+python27Packages.tesserocr python37Packages.tesserocr python38Packages.tesserocr
 ```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
