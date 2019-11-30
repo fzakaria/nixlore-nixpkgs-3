@@ -1,15 +1,24 @@
-From: "waiting-for-dev" <waiting-for-dev@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] boxes: init at 1.3
-Date: Sat, 30 Nov 2019 18:44:49 +0000
-Message-ID: <74515.c560010487@nixpkgs.nixlore.dev>
-In-Reply-To: <74515@nixpkgs.nixlore.dev>
-References: <74515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] topgrade: 3.4.0 -> 3.5.0
+Date: Sat, 30 Nov 2019 19:22:31 +0000
+Message-ID: <74438.r324905106@nixpkgs.nixlore.dev>
+In-Reply-To: <74438@nixpkgs.nixlore.dev>
+References: <74438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74515#issuecomment-560010487
-X-GitHub-Login: waiting-for-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74438#pullrequestreview-324905106
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your help @marsam :+1:
+Approved.
+
+Result of `nix-review pr 74438` [1](https://github.com/Mic92/nix-review)
+
+  1 package were build:
+- topgrade
+
+Builds and dry-run ok
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
