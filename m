@@ -1,37 +1,81 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tmux: 2.9a -> 3.0
-Date: Sat, 30 Nov 2019 10:09:11 +0000
-Message-ID: <74730@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tmux: 2.9a -> 3.0
+Date: Sat, 30 Nov 2019 10:09:12 +0000
+Message-ID: <74730.patch.5b31ad54d7d4@nixpkgs.nixlore.dev>
+In-Reply-To: <74730@nixpkgs.nixlore.dev>
+References: <74730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74730/commits/5b31ad54d7d4e679d0d4638401c12c8c41874a6c
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Some formatting done as well.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @thammers @fpletz
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74730
-base-commit: 5d2d5d3a9e6d78c90a8b8cd2af953fa85046318d
+ pkgs/tools/misc/tmux/default.nix | 32 ++++++++++++++++++++++++--------
+ 1 file changed, 24 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/tools/misc/tmux/default.nix b/pkgs/tools/misc/tmux/default.nix
+index 36127dd57e64..c628ae30e959 100644
+--- a/pkgs/tools/misc/tmux/default.nix
++++ b/pkgs/tools/misc/tmux/default.nix
+@@ -1,4 +1,12 @@
+-{ stdenv, fetchFromGitHub, autoreconfHook, ncurses, libevent, pkgconfig, makeWrapper }:
++{ stdenv
++, fetchFromGitHub
++, autoreconfHook
++, pkgconfig
++, makeWrapper
++, bison
++, ncurses
++, libevent
++}:
+ 
+ let
+ 
+@@ -13,20 +21,28 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "tmux";
+-  version = "2.9a";
++  version = "3.0";
+ 
+   outputs = [ "out" "man" ];
+ 
+   src = fetchFromGitHub {
+-    owner = pname;
+-    repo = pname;
++    owner = "tmux";
++    repo = "tmux";
+     rev = version;
+-    sha256 = "040plbgxlz14q5p0p3wapr576jbirwripmsjyq3g1nxh76jh1ipg";
++    sha256 = "0772hajzgpl4cvb9l2bma9hmnh4jg1phvqr2gg4292w34n5dsl3k";
+   };
+ 
+-  nativeBuildInputs = [ pkgconfig autoreconfHook ];
++  nativeBuildInputs = [
++    pkgconfig
++    autoreconfHook
++    bison
++  ];
+ 
+-  buildInputs = [ ncurses libevent makeWrapper ];
++  buildInputs = [
++    ncurses
++    libevent
++    makeWrapper
++  ];
+ 
+   configureFlags = [
+     "--sysconfdir=/etc"
+@@ -39,7 +55,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = {
+-    homepage = http://tmux.github.io/;
++    homepage = "http://tmux.github.io/";
+     description = "Terminal multiplexer";
+ 
+     longDescription =
