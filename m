@@ -1,15 +1,15 @@
-From: "waiting-for-dev" <waiting-for-dev@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] boxes: init at 1.3
-Date: Sat, 30 Nov 2019 15:07:49 +0000
-Message-ID: <74515.c559980021@nixpkgs.nixlore.dev>
-In-Reply-To: <74515@nixpkgs.nixlore.dev>
-References: <74515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plata-theme: 0.9.0 -> 0.9.1
+Date: Sat, 30 Nov 2019 15:23:20 +0000
+Message-ID: <74534.merged.1575127400@nixpkgs.nixlore.dev>
+In-Reply-To: <74534@nixpkgs.nixlore.dev>
+References: <74534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74515#issuecomment-559980021
-X-GitHub-Login: waiting-for-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74534
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot for your review @marsam. I addressed all your comments and forced the push in two commits as you recommended.
+Merged into master as a780af475a7ce5daca7bb9fb513823779af45447.
