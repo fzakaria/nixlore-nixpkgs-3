@@ -1,15 +1,15 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pango, pygtk: fixing up newer pango and pygtk
-Date: Sat, 30 Nov 2019 12:48:21 +0000
-Message-ID: <74282.c559962699@nixpkgs.nixlore.dev>
-In-Reply-To: <74282@nixpkgs.nixlore.dev>
-References: <74282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkvtoolnix: 38.0.0 -> 40.0.0
+Date: Sat, 30 Nov 2019 14:13:35 +0000
+Message-ID: <74463.c559972815@nixpkgs.nixlore.dev>
+In-Reply-To: <74463@nixpkgs.nixlore.dev>
+References: <74463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74282#issuecomment-559962699
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74463#issuecomment-559972815
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still need to look into Adwaita and whatever else comes up. If somebody has the resources to run a review build or maybe help test some applications, I'd be thankful.
+@GrahamcOfBorg build mkvtoolnix
