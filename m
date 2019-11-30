@@ -1,64 +1,63 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python3Packages.zigpy-deconz: init at 0.7.0
-Date: Sat, 30 Nov 2019 07:27:16 +0000
-Message-ID: <74723.patch.3cdaa84b2b9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python3Packages.zha-quirks: init 0.0.28
+Date: Sat, 30 Nov 2019 07:27:17 +0000
+Message-ID: <74723.patch.5bbd8dc33282@nixpkgs.nixlore.dev>
 In-Reply-To: <74723@nixpkgs.nixlore.dev>
 References: <74723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74723/commits/3cdaa84b2b9e0764b5151e634ef0a04b47dbdd0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74723/commits/5bbd8dc33282210c3b614b381a1c4d3f032f0e74
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/zigpy-deconz/default.nix   | 25 +++++++++++++++++++
+ .../python-modules/zha-quirks/default.nix     | 24 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/zigpy-deconz/default.nix
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/zha-quirks/default.nix
 
-diff --git a/pkgs/development/python-modules/zigpy-deconz/default.nix b/pkgs/development/python-modules/zigpy-deconz/default.nix
+diff --git a/pkgs/development/python-modules/zha-quirks/default.nix b/pkgs/development/python-modules/zha-quirks/default.nix
 new file mode 100644
-index 000000000000..c9df7824093f
+index 000000000000..1f490fea05f9
 --- /dev/null
-+++ b/pkgs/development/python-modules/zigpy-deconz/default.nix
-@@ -0,0 +1,25 @@
++++ b/pkgs/development/python-modules/zha-quirks/default.nix
+@@ -0,0 +1,24 @@
 +{ stdenv, buildPythonPackage, fetchPypi
-+, aiohttp, crccheck, pyserial, pyserial-asyncio, pycryptodome, zigpy
++, aiohttp, zigpy
 +, pytest }:
 +
 +buildPythonPackage rec {
-+  pname = "zigpy-deconz";
-+  version = "0.7.0";
++  pname = "zha-quirks";
++  version = "0.0.28";
 +
 +  nativeBuildInputs = [ pytest ];
-+  buildInputs = [ aiohttp crccheck pycryptodome ];
-+  propagatedBuildInputs = [ pyserial pyserial-asyncio zigpy ];
++  buildInputs = [ aiohttp zigpy ];
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "049k6lvgf6yjkinbbzm7gqrzqljk2ky9kfw8n53x8kjyfmfp71i2";
++    sha256 = "021z5f5dm74amxkqnz4s1690ydprciqg23jz3n4mpjlxyxbdfj73";
 +  };
 +
 +  meta = with stdenv.lib; {
-+    description = "Library which communicates with Deconz radios for zigpy";
-+    homepage = "https://github.com/zigpy/zigpy-deconz";
-+    license = licenses.gpl3Plus;
++    description = "ZHA Device Handlers are custom quirks implementations for Zigpy";
++    homepage = "https://github.com/dmulcahey/zha-device-handlers";
++    license = licenses.asl20;
 +    maintainers = with maintainers; [ etu ];
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 52933486b452..e7f66181d49c 100644
+index e7f66181d49c..48cad31744e2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2278,6 +2278,8 @@ in {
+@@ -5773,6 +5773,8 @@ in {
  
-   zigpy = callPackage ../development/python-modules/zigpy { };
+   zfec = callPackage ../development/python-modules/zfec { };
  
-+  zigpy-deconz = callPackage ../development/python-modules/zigpy-deconz { };
++  zha-quirks = callPackage ../development/python-modules/zha-quirks { };
 +
-   digital-ocean = callPackage ../development/python-modules/digitalocean { };
+   zipp = callPackage ../development/python-modules/zipp { };
  
-   leather = callPackage ../development/python-modules/leather { };
+   zope_broken = callPackage ../development/python-modules/zope_broken { };
