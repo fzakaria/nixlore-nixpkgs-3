@@ -1,15 +1,42 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify-tui: 0.9.0 -> 0.10.0
-Date: Sat, 30 Nov 2019 19:07:55 +0000
-Message-ID: <74739.c560012688@nixpkgs.nixlore.dev>
-In-Reply-To: <74739@nixpkgs.nixlore.dev>
-References: <74739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] documize-community: 3.5.0 -> 3.5.1
+Date: Sat, 30 Nov 2019 19:12:11 +0000
+Message-ID: <74743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74739#issuecomment-560012688
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74743
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+
+###### Motivation for this change
+https://github.com/documize/community/releases/tag/v3.5.1
+
+This patch also switches to a `go.mod`-based build as upstream already
+switched to it a while ago[1].
+
+[1] https://github.com/documize/community/commit/b8268521372cdf8862af4f6924ec476b3e431690
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74743
+base-commit: bc7734d53367990d95478f855f6f9fe1d6be9516
