@@ -1,49 +1,43 @@
-From: "Vladyslav M" <dywedir@gra.red>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyperfine: 1.8.0 -> 1.9.0
-Date: Sat, 30 Nov 2019 21:18:30 +0000
-Message-ID: <74750.patch.908114410304@nixpkgs.nixlore.dev>
-In-Reply-To: <74750@nixpkgs.nixlore.dev>
-References: <74750@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [r19.09] libvpx: add patches for CVE-2019-9232, CVE-2019-9325, CVE-2019-9371, CVE-2019-9433
+Date: Sat, 30 Nov 2019 21:25:30 +0000
+Message-ID: <74751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74750/commits/90811441030468cf7f8a7e6d763f3655eb109609
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74751
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/hyperfine/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
+https://nvd.nist.gov/vuln/detail/CVE-2019-9232
+https://nvd.nist.gov/vuln/detail/CVE-2019-9325
+https://nvd.nist.gov/vuln/detail/CVE-2019-9371
+https://nvd.nist.gov/vuln/detail/CVE-2019-9433
 
-diff --git a/pkgs/tools/misc/hyperfine/default.nix b/pkgs/tools/misc/hyperfine/default.nix
-index 8f3d245280c9..9a27c4df7721 100644
---- a/pkgs/tools/misc/hyperfine/default.nix
-+++ b/pkgs/tools/misc/hyperfine/default.nix
-@@ -4,22 +4,22 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "hyperfine";
--  version = "1.8.0";
-+  version = "1.9.0";
- 
-   src = fetchFromGitHub {
-     owner  = "sharkdp";
-     repo   = pname;
-     rev    = "refs/tags/v${version}";
--    sha256 = "12bj5xifnpj5yni563b6b33lzmkgm7j1wk0c9859zw59b33ifd1l";
-+    sha256 = "0jx2lqhayp14c51dfvgmqrmmadyvxf0p4dsn770ndqpzv66rh6zb";
-   };
- 
--  cargoSha256 = "1ias944wg55njjnap7w02b87bvb502vzkpjvsb704q5i9sr8hjry";
-+  cargoSha256 = "0sqmqfig40ragjx3jvwrng6hqz8l1zbmxzq470lk66x0gy4gziag";
- 
-   buildInputs = stdenv.lib.optional stdenv.isDarwin Security;
- 
-   meta = with stdenv.lib; {
-     description = "Command-line benchmarking tool";
--    homepage    = https://github.com/sharkdp/hyperfine;
-+    homepage    = "https://github.com/sharkdp/hyperfine";
-     license     = with licenses; [ asl20 /* or */ mit ];
-     maintainers = [ maintainers.thoughtpolice ];
-     platforms   = platforms.all;
+Backports sourced from debian package `1.7.0-3+deb10u1`, included in-repo as file is not available on sources.debian.org or salsa.debian.org. I'm still running the (long, slow) unit tests, but everything seems ok so far.
+
+For master, see #60826
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74751
+base-commit: 00c2b2cabb7f553d5078f0ce500df857d35ff12a
