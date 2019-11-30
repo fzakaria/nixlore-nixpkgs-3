@@ -1,15 +1,21 @@
-From: "Enteee" <Enteee@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rmapi: init at v0.0.7
-Date: Sat, 30 Nov 2019 12:52:32 +0000
-Message-ID: <74657.c559963217@nixpkgs.nixlore.dev>
-In-Reply-To: <74657@nixpkgs.nixlore.dev>
-References: <74657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmux: 2.9a -> 3.0
+Date: Sat, 30 Nov 2019 13:06:32 +0000
+Message-ID: <74730.r324891708@nixpkgs.nixlore.dev>
+In-Reply-To: <74730@nixpkgs.nixlore.dev>
+References: <74730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74657#issuecomment-559963217
-X-GitHub-Login: Enteee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74730#pullrequestreview-324891708
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am struggling to understand / reproduce the CI error.
+Approved.
+
+Built and tested locally.
+
+Thanks.
+
+Reviewed-by: lsix <lsix@users.noreply.github.com>
