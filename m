@@ -1,38 +1,15 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] strawberry: 0.6.6 -> 0.6.7
-Date: Sat, 30 Nov 2019 13:34:34 +0000
-Message-ID: <74735.patch.adc9ccdc1183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strawberry: 0.6.6 -> 0.6.7
+Date: Sat, 30 Nov 2019 13:35:08 +0000
+Message-ID: <74735.c559968423@nixpkgs.nixlore.dev>
 In-Reply-To: <74735@nixpkgs.nixlore.dev>
 References: <74735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74735/commits/adc9ccdc11836bde0f546e62a5f570efad4e4ff6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74735#issuecomment-559968423
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/strawberry/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/audio/strawberry/default.nix b/pkgs/applications/audio/strawberry/default.nix
-index bf17798531ba..07e7bb84c565 100644
---- a/pkgs/applications/audio/strawberry/default.nix
-+++ b/pkgs/applications/audio/strawberry/default.nix
-@@ -35,13 +35,13 @@
- 
- mkDerivation rec {
-   pname = "strawberry";
--  version = "0.6.6";
-+  version = "0.6.7";
- 
-   src = fetchFromGitHub {
-     owner = "jonaski";
-     repo = pname;
-     rev = version;
--    sha256 = "113z2qdcg0fm6ff2k36nl5zbbj5wsidl94ca1sfnsv9bq9lkvck5";
-+    sha256 = "14bw4hmysrbl4havz03s3wl8bv76380wddf5zzrjvfjjpwn333r6";
-   };
- 
-   buildInputs = [
+cc @peterhoeg (maintainer)
