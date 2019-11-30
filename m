@@ -1,63 +1,63 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.zigpy: init at 0.11.0
-Date: Sat, 30 Nov 2019 07:27:15 +0000
-Message-ID: <74723.patch.9153236a5e65@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.zigpy-deconz: init at 0.7.0
+Date: Sat, 30 Nov 2019 07:27:16 +0000
+Message-ID: <74723.patch.3cdaa84b2b9e@nixpkgs.nixlore.dev>
 In-Reply-To: <74723@nixpkgs.nixlore.dev>
 References: <74723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74723/commits/9153236a5e65ecee53289999a841b063809f9556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74723/commits/3cdaa84b2b9e0764b5151e634ef0a04b47dbdd0b
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/zigpy/default.nix          | 25 +++++++++++++++++++
+ .../python-modules/zigpy-deconz/default.nix   | 25 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/zigpy/default.nix
+ create mode 100644 pkgs/development/python-modules/zigpy-deconz/default.nix
 
-diff --git a/pkgs/development/python-modules/zigpy/default.nix b/pkgs/development/python-modules/zigpy/default.nix
+diff --git a/pkgs/development/python-modules/zigpy-deconz/default.nix b/pkgs/development/python-modules/zigpy-deconz/default.nix
 new file mode 100644
-index 000000000000..726f1fde4e64
+index 000000000000..c9df7824093f
 --- /dev/null
-+++ b/pkgs/development/python-modules/zigpy/default.nix
++++ b/pkgs/development/python-modules/zigpy-deconz/default.nix
 @@ -0,0 +1,25 @@
 +{ stdenv, buildPythonPackage, fetchPypi
-+, aiohttp, crccheck, pycryptodome, pycrypto
-+, pytest, pytest-asyncio, asynctest }:
++, aiohttp, crccheck, pyserial, pyserial-asyncio, pycryptodome, zigpy
++, pytest }:
 +
 +buildPythonPackage rec {
-+  pname = "zigpy-homeassistant";
-+  version = "0.11.0";
++  pname = "zigpy-deconz";
++  version = "0.7.0";
 +
-+  nativeBuildInputs = [ pytest pytest-asyncio asynctest ];
-+  buildInputs = [ aiohttp pycryptodome ];
-+  propagatedBuildInputs = [ crccheck pycrypto ];
++  nativeBuildInputs = [ pytest ];
++  buildInputs = [ aiohttp crccheck pycryptodome ];
++  propagatedBuildInputs = [ pyserial pyserial-asyncio zigpy ];
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "021wg9yhz8dsif60r8s5621mf63bsayjjb2bimhq0am03ql0fysl";
++    sha256 = "049k6lvgf6yjkinbbzm7gqrzqljk2ky9kfw8n53x8kjyfmfp71i2";
 +  };
 +
 +  meta = with stdenv.lib; {
-+    description = "Library implementing a ZigBee stack";
-+    homepage = "https://github.com/zigpy/zigpy";
++    description = "Library which communicates with Deconz radios for zigpy";
++    homepage = "https://github.com/zigpy/zigpy-deconz";
 +    license = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ etu ];
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3436095c5e8e..52933486b452 100644
+index 52933486b452..e7f66181d49c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2276,6 +2276,8 @@ in {
+@@ -2278,6 +2278,8 @@ in {
  
-   zict = callPackage ../development/python-modules/zict { };
+   zigpy = callPackage ../development/python-modules/zigpy { };
  
-+  zigpy = callPackage ../development/python-modules/zigpy { };
++  zigpy-deconz = callPackage ../development/python-modules/zigpy-deconz { };
 +
    digital-ocean = callPackage ../development/python-modules/digitalocean { };
  
