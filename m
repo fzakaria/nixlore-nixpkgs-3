@@ -1,27 +1,15 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "baracoder" <baracoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.measurement: now python3 only
-Date: Sat, 30 Nov 2019 05:18:25 +0000
-Message-ID: <73122.rc352267455@nixpkgs.nixlore.dev>
-In-Reply-To: <73122.rc352262331@nixpkgs.nixlore.dev>
-References: <73122@nixpkgs.nixlore.dev> <73122.rc352262331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvidia_x11: 2019-11.1
+Date: Sat, 30 Nov 2019 11:59:53 +0000
+Message-ID: <73167.c559956320@nixpkgs.nixlore.dev>
+In-Reply-To: <73167@nixpkgs.nixlore.dev>
+References: <73167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73122#discussion_r352267455
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73167#issuecomment-559956320
+X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/myfitnesspal/default.nix b/pkgs/development/python-modules/myfitnesspal/default.nix
-> @@ -1,11 +1,13 @@
-> [...]
->  , blessed, keyring, keyrings-alt, lxml, measurement, python-dateutil, requests, six
->  , mock, nose }:
->  
->  buildPythonPackage rec {
->    pname = "myfitnesspal";
->    version = "1.13.4";
->  
-> +  disabled = !isPy3k;
-
-Removed
+How can I reproduce the eval check locally?
