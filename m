@@ -1,23 +1,29 @@
-From: "roconnor" <roconnor@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoin: install desktop file and pixmaps
-Date: Sat, 30 Nov 2019 15:11:19 +0000
-Message-ID: <72418.rc352289571@nixpkgs.nixlore.dev>
-In-Reply-To: <72418.patch.ad9b68ca0403@nixpkgs.nixlore.dev>
-References: <72418@nixpkgs.nixlore.dev> <72418.patch.ad9b68ca0403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sanoid: add package, NixOS module and test
+Date: Sat, 30 Nov 2019 20:27:23 +0000
+Message-ID: <72060.rc352302855@nixpkgs.nixlore.dev>
+In-Reply-To: <72060.patch.7684537e3336@nixpkgs.nixlore.dev>
+References: <72060@nixpkgs.nixlore.dev> <72060.patch.7684537e3336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72418#discussion_r352289571
-X-GitHub-Login: roconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72060#discussion_r352302855
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/bitcoin.nix b/pkgs/applications/blockchains/bitcoin.nix
-> @@ -14,6 +18,16 @@ stdenv.mkDerivation rec{
->      sha256 = "5c7d93f15579e37aa2d1dc79e8f5ac675f59045fceddf604ae0f1550eb03bf96";
->    };
->  
-> +  desktop = optional withGui (fetchurl {
-> +    url = "https://raw.githubusercontent.com/bitcoin-core/packaging/${majorVersion}/debian/bitcoin-qt.desktop";
+> diff --git a/nixos/modules/services/backup/syncoid.nix b/nixos/modules/services/backup/syncoid.nix
+> @@ -0,0 +1,130 @@
+> [...]
+> +            };
+> +
+> +            extraArgs = mkOption {
+> +              type = types.listOf types.str;
+> +              default = [];
+> +              example = [ "--sshport 2222" ];
+> +              description = "Extra syncoid arguments for this command.";
+> +            };
 
-I'd prefer you use [`majorMinor`](https://github.com/NixOS/nixpkgs/blob/909904d0ae8750cd6df237b7b439fd2ffeba6273/lib/versions.nix#L45) instead of defining your own `majorVersion`.
+One suggestion: make it slightly easier for the user to do raw sends (e.g. of encrypted datasets) with ZoL 0.8. One way to do this might be to add an option for `--sendoptions` since it's going to be fairly common. That way, users can do `sendOptions = "w"` for raw sends instead of `extraArgs = ["--sendoptions w"]`
+
+Alternatively, could just do `raw = true`. What do you think about the interface for this?
