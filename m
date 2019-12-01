@@ -1,18 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: monero cannot connect to ledger s
-Date: Sun, 01 Dec 2019 20:53:02 +0000
-Message-ID: <73867.c560157687@nixpkgs.nixlore.dev>
-In-Reply-To: <73867@nixpkgs.nixlore.dev>
-References: <73867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kde-frameworks.extra-cmake-modules: allow for unset qtPluginPrefix
+Date: Sun, 01 Dec 2019 21:28:01 +0000
+Message-ID: <73903.c560161431@nixpkgs.nixlore.dev>
+In-Reply-To: <73903@nixpkgs.nixlore.dev>
+References: <73903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73867#issuecomment-560157687
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73903#issuecomment-560161431
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> with version 14 of monero and it worked for me once more
+> pretty sure this is not meant to always be set
 
-It has to be something in 0.15 then. Maybe I missed some optional library...
-I'll look into this.
+@jonringer `qtPluginPrefix` must always be set for a Qt package. Is this a Qt package?
