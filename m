@@ -1,40 +1,56 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] jasper: mark as vulnerable
-Date: Sun, 01 Dec 2019 17:57:54 +0000
-Message-ID: <74795.patch.a0d335ff39c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] perl: 5.30.0 -> 5.30.1
+Date: Sun, 01 Dec 2019 17:57:55 +0000
+Message-ID: <74795.patch.83bacb1ca780@nixpkgs.nixlore.dev>
 In-Reply-To: <74795@nixpkgs.nixlore.dev>
 References: <74795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74795/commits/a0d335ff39c4280456b293fb83582d7a0cc6b939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74795/commits/83bacb1ca7801bf248a795726f2960bf9ca2f667
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Many memory issues remain unfixed or partially fixed:
-CVE-2018-18873 CVE-2018-19539 CVE-2018-19540 CVE-2018-19541
-CVE-2018-9252 CVE-2018-19542 CVE-2018-19543 CVE-2018-20570
-CVE-2018-20584 CVE-2018-20622 CVE-2018-9252
-
-Debian/Ubuntu, OpenSuSE and Gentoo removed it entirely. See:
-https://github.com/mdadams/jasper/issues/208
 ---
- pkgs/development/libraries/jasper/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/interpreters/perl/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/jasper/default.nix b/pkgs/development/libraries/jasper/default.nix
-index 1bad3394b6ac..093fd0c5f28a 100644
---- a/pkgs/development/libraries/jasper/default.nix
-+++ b/pkgs/development/libraries/jasper/default.nix
-@@ -42,5 +42,10 @@ stdenv.mkDerivation rec {
-     platforms = platforms.unix;
-     license = licenses.jasper;
-     maintainers = with maintainers; [ pSub ];
-+    knownVulnerabilities = [
-+      "Numerous CVE unsolved upstream"
-+      "See: https://github.com/NixOS/nixpkgs/pull/57681#issuecomment-475857499"
-+      "See: https://github.com/mdadams/jasper/issues/208"
-+    ];
+diff --git a/pkgs/development/interpreters/perl/default.nix b/pkgs/development/interpreters/perl/default.nix
+index 4503fd0bf49b..89979e18bdc6 100644
+--- a/pkgs/development/interpreters/perl/default.nix
++++ b/pkgs/development/interpreters/perl/default.nix
+@@ -181,11 +181,11 @@ let
+       priority = 6; # in `buildEnv' (including the one inside `perl.withPackages') the library files will have priority over files in `perl`
+     };
+   } // optionalAttrs (stdenv.buildPlatform != stdenv.hostPlatform) rec {
+-    crossVersion = "980998f7d11baf97284426ca91f84681d49a08f5"; # Jul 20, 2019
++    crossVersion = "ba90816ef2c24dc06fd6cd2c854abcfa1aae00a3"; # Nov 22, 2019
+ 
+     perl-cross-src = fetchurl {
+       url = "https://github.com/arsv/perl-cross/archive/${crossVersion}.tar.gz";
+-      sha256 = "1hg3k2rhjs5gclrm05z87nvlh4j9pg7mkm9998h9gy6mzk8224q5";
++      sha256 = "19jq5fz6l64s0v6j64n5mkk5v2srpyfn9sc09hwbpkp9n74q82j4";
+     };
+ 
+     depsBuildBuild = [ buildPackages.stdenv.cc makeWrapper ];
+@@ -213,15 +213,15 @@ in {
+   perl530 = common {
+     perl = pkgs.perl530;
+     buildPerl = buildPackages.perl530;
+-    version = "5.30.0";
+-    sha256 = "1wkmz6xn3fswpqhz29akiklcxclnlykhp96a8bqcz36rak3i64l5";
++    version = "5.30.1";
++    sha256 = "0r7r8a7pkgxp3w5lza559ahxczw6hzpwvhkpc4c99vpi3xbjagdz";
+   };
+ 
+   # the latest Devel version
+   perldevel = common {
+     perl = pkgs.perldevel;
+     buildPerl = buildPackages.perldevel;
+-    version = "5.31.2";
+-    sha256 = "00bdh9lmjb0m7dhk8mj7kab7cg2zn9zgw82y4hgkwydzg6d1jis0";
++    version = "5.31.6";
++    sha256 = "08n3c8xm1brxpckqy8i1xgjrpl4afrhcva9bhxswr938n675x71k";
    };
  }
