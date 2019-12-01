@@ -1,44 +1,25 @@
-From: "John Ericson" <git@JohnEricson.me>
+From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdb: Fix safe path for cross
-Date: Sun, 01 Dec 2019 22:14:55 +0000
-Message-ID: <74806.patch.7ee98d8bb3d0@nixpkgs.nixlore.dev>
-In-Reply-To: <74806@nixpkgs.nixlore.dev>
-References: <74806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyperopt: init at 0.2.2
+Date: Sun, 01 Dec 2019 22:28:52 +0000
+Message-ID: <74783.c560167774@nixpkgs.nixlore.dev>
+In-Reply-To: <74783@nixpkgs.nixlore.dev>
+References: <74783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74806/commits/7ee98d8bb3d0aef5a395ae77f14b3255c2b84909
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74783#issuecomment-560167774
+X-GitHub-Login: GuillaumeDesforges
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/gdb/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+[This issue](https://github.com/hyperopt/hyperopt/issues/580) is now solved, however there is still a problem with the tests.
 
-diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
-index 335699ee5600..e125b7418f6b 100644
---- a/pkgs/development/tools/misc/gdb/default.nix
-+++ b/pkgs/development/tools/misc/gdb/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv
-+{ stdenv, targetPackages
- 
- # Build time
- , fetchurl, pkgconfig, perl, texinfo, setupDebugInfoDirs, buildPackages
-@@ -8,9 +8,12 @@
- 
- , pythonSupport ? stdenv.hostPlatform == stdenv.buildPlatform && !stdenv.hostPlatform.isCygwin, python3 ? null
- , guile ? null
--# $debugdir:$datadir/auto-load are whitelisted by default by GDB
--, safePaths ? [ "$debugdir" "$datadir/auto-load" stdenv.cc.cc.lib ]
--
-+, safePaths ? [
-+   # $debugdir:$datadir/auto-load are whitelisted by default by GDB
-+   "$debugdir" "$datadir/auto-load"
-+   # targetPackages so we get the right libc when cross-compiling and using buildPackages.gdb
-+   targetPackages.stdenv.cc.cc.lib
-+  ]
- }:
- 
- let
+The full log is here: https://gist.github.com/GuillaumeDesforges/9aa019307f05d98065d7f4c6f85f4f21
+
+The main issue seems to be that files that are not `.py` files were not copied for the test. 
+
+```
+FileNotFoundError: [Errno 2] No such file or directory: '/build/hyperopt-0.2.2/hyperopt/atpe_models/scaling_model.json'
+```
+
+How can I add them to the list of files to copy ?
