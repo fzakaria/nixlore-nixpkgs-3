@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [r19.09] libvpx: add patches for CVE-2019-9232, CVE-2019-9325, CVE-2019-9371, CVE-2019-9433
-Date: Sun, 01 Dec 2019 17:26:48 +0000
-Message-ID: <74751.c560134149@nixpkgs.nixlore.dev>
-In-Reply-To: <74751@nixpkgs.nixlore.dev>
-References: <74751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unbound: 1.9.4 -> 1.9.5
+Date: Sun, 01 Dec 2019 17:28:52 +0000
+Message-ID: <74676.merged.1575221332@nixpkgs.nixlore.dev>
+In-Reply-To: <74676@nixpkgs.nixlore.dev>
+References: <74676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74751#issuecomment-560134149
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74676
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@risicle I have some questions on whether this already fixes all 4 of the CVEs or only the first two, over at https://github.com/NixOS/nixpkgs/pull/60826#issuecomment-560133391
+Merged into staging as 335e62b6f3d603cf9deaa9f0e0b2939eabd4291e.
