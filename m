@@ -1,24 +1,27 @@
-From: "lschuermann" <lschuermann@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpm2-abrmd: 2.2.0 -> 2.3.0
-Date: Sun, 01 Dec 2019 10:38:09 +0000
-Message-ID: <74665.c560089973@nixpkgs.nixlore.dev>
-In-Reply-To: <74665@nixpkgs.nixlore.dev>
-References: <74665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crystal: reduce closure size, more robust runtime
+Date: Sun, 01 Dec 2019 10:43:53 +0000
+Message-ID: <74682.rc352335349@nixpkgs.nixlore.dev>
+In-Reply-To: <74682.rc352315914@nixpkgs.nixlore.dev>
+References: <74682@nixpkgs.nixlore.dev> <74682.rc352315914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74665#issuecomment-560089973
-X-GitHub-Login: lschuermann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74682#discussion_r352335349
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the release notes:
-```
-[...]
-Changed
-    Replaced custom dynamic TCTI loading code with libtss2-tctildr from
-    upstream tpm2-tss repo.
-[...]
-```
+> diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
+> @@ -91,20 +92,25 @@ let
+> [...]
+>        install -Dm755 .build/crystal $out/bin/crystal
+>        wrapProgram $out/bin/crystal \
+> -          --suffix PATH : ${lib.makeBinPath [ clang which ]} \
+> +          --suffix PATH : ${lib.makeBinPath [ pkgconfig clang which ]} \
+>            --suffix CRYSTAL_PATH : lib:$out/lib/crystal \
+> -          --suffix LIBRARY_PATH : ${lib.makeLibraryPath buildInputs}
+> +          --suffix CRYSTAL_LIBRARY_PATH : ${
+> +            lib.makeLibraryPath (commonBuildInputs extraBuildInputs)
 
-As the TCTI loading tends to cause some issues with stripped RPATHS and non-FHS, I'll give this some thorough testing.
+yes, as an argument, that comes from here.
