@@ -1,35 +1,17 @@
-From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cpupower: explicitly set CC and LD to allow compilation with clang
-Date: Sun, 01 Dec 2019 23:49:10 +0000
-Message-ID: <74810.patch.387b59d9cf03@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_cpupower:_explicitly_set_CC_and_LD_to_allow_com?= =?utf-8?q?pilation_with_e=E2=80=A6?=
+Date: Sun, 01 Dec 2019 23:50:22 +0000
+Message-ID: <74810.c560176112@nixpkgs.nixlore.dev>
 In-Reply-To: <74810@nixpkgs.nixlore.dev>
 References: <74810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74810/commits/387b59d9cf038f76130427fa33a3e9752835101a
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74810#issuecomment-560176112
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/cpupower/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/os-specific/linux/cpupower/default.nix b/pkgs/os-specific/linux/cpupower/default.nix
-index 1b307da8cb80..601810f26000 100644
---- a/pkgs/os-specific/linux/cpupower/default.nix
-+++ b/pkgs/os-specific/linux/cpupower/default.nix
-@@ -14,7 +14,11 @@ stdenv.mkDerivation {
-     sed -i 's,/usr/bin/install,${buildPackages.coreutils}/bin/install,' Makefile
-   '';
- 
--  makeFlags = [ "CROSS=${stdenv.cc.targetPrefix}" ];
-+  makeFlags = [
-+    "CROSS=${stdenv.cc.targetPrefix}"
-+    "CC=${stdenv.cc.targetPrefix}cc"
-+    "LD=${stdenv.cc.targetPrefix}cc"
-+  ];
- 
-   installFlags = stdenv.lib.mapAttrsToList
-     (n: v: "${n}dir=${placeholder "out"}/${v}") {
+https://discourse.nixos.org/t/compiling-the-linux-kernel-with-clang-llvm/4218/3
