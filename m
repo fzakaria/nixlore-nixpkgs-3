@@ -1,19 +1,15 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "luispedro" <luispedro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudatoolkit: move the dependencies into a common expression
-Date: Sun, 01 Dec 2019 13:13:38 +0000
-Message-ID: <74737.r324939311@nixpkgs.nixlore.dev>
-In-Reply-To: <74737@nixpkgs.nixlore.dev>
-References: <74737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.mahotas: 1.4.7 -> 1.4.9
+Date: Sun, 01 Dec 2019 13:28:19 +0000
+Message-ID: <74579.c560108363@nixpkgs.nixlore.dev>
+In-Reply-To: <74579@nixpkgs.nixlore.dev>
+References: <74579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74737#pullrequestreview-324939311
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74579#issuecomment-560108363
+X-GitHub-Login: luispedro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good! Thx for reworking this.
-
-Reviewed-by: knedlsepp <knedlsepp@users.noreply.github.com>
+Can you tell me what you ran to get that error message? Locally, it seemed to work for me.
