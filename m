@@ -1,27 +1,27 @@
 From: "betaboon" <betaboon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tests/installer: port to python
-Date: Sun, 01 Dec 2019 10:22:55 +0000
-Message-ID: <73237.rc352334343@nixpkgs.nixlore.dev>
-In-Reply-To: <73237.rc352332408@nixpkgs.nixlore.dev>
-References: <73237@nixpkgs.nixlore.dev> <73237.rc352332408@nixpkgs.nixlore.dev>
+Date: Sun, 01 Dec 2019 10:23:05 +0000
+Message-ID: <73237.rc352334349@nixpkgs.nixlore.dev>
+In-Reply-To: <73237.rc352332371@nixpkgs.nixlore.dev>
+References: <73237@nixpkgs.nixlore.dev> <73237.rc352332371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73237#discussion_r352334343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73237#discussion_r352334349
 X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-> @@ -312,61 +331,61 @@ let
+> @@ -68,160 +67,180 @@ let
 > [...]
-> -            "mkdir -p /mnt/boot",
-> -            "mount LABEL=boot /mnt/boot",
-> -          );
-> +          machine.succeed(
-> +              "flock /dev/vda parted --script /dev/vda -- mklabel msdos"
-> +              " mkpart primary ext2 1M 50MB"  # /boot
-> +              " mkpart primary linux-swap 50M 1024M"
-> +              " mkpart primary 1024M -1s",  # LUKS
+> +      ${preBootCommands}
+> 
+> -        # We should find a file named /etc/gitconfig
+> -        $machine->succeed("test -e /etc/gitconfig");
+> +      machine.wait_for_unit("multi-user.target")
+> +      # Booted configuration name should be Work
+> +      machine.succeed("cat /run/booted-system/configuration-name >&2")
+> +      machine.succeed("cat /run/booted-system/configuration-name | grep Work")
 
-good point. might try that
+possibly
