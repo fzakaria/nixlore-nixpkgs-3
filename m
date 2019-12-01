@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "MP2E" <MP2E@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nebula: init at 1.0.0
-Date: Sun, 01 Dec 2019 01:34:28 +0000
-Message-ID: <73918.merged.1575164068@nixpkgs.nixlore.dev>
-In-Reply-To: <73918@nixpkgs.nixlore.dev>
-References: <73918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zandronum: 3.0 -> 3.0.1
+Date: Sun, 01 Dec 2019 05:47:59 +0000
+Message-ID: <73789.c560060710@nixpkgs.nixlore.dev>
+In-Reply-To: <73789@nixpkgs.nixlore.dev>
+References: <73789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73918
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73789#issuecomment-560060710
+X-GitHub-Login: MP2E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 509b20a2386b3eba2ac9edbe873739e3a6653e21.
+Thank you for the update! Sorry for my lateness. This looks good, and works on my machine, so I will merge.
