@@ -1,53 +1,87 @@
 From: "Craig Hall" <ch9871@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] {cc,bintools}-wrapper: Inherit compiler version
-Date: Sun, 01 Dec 2019 17:59:07 +0000
-Message-ID: <74795.patch.da3c053482f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] clang: Use pname
+Date: Sun, 01 Dec 2019 17:59:08 +0000
+Message-ID: <74795.patch.f1255e45db3d@nixpkgs.nixlore.dev>
 In-Reply-To: <74795@nixpkgs.nixlore.dev>
 References: <74795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74795/commits/da3c053482f374db4f7a44f2efac48044cbc7894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74795/commits/f1255e45db3d5b60345e3d2a073d4a7b9df83c1e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/bintools-wrapper/default.nix | 6 +++---
- pkgs/build-support/cc-wrapper/default.nix       | 6 +++---
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/compilers/llvm/4/clang/default.nix | 2 +-
+ pkgs/development/compilers/llvm/5/clang/default.nix | 2 +-
+ pkgs/development/compilers/llvm/6/clang/default.nix | 2 +-
+ pkgs/development/compilers/llvm/7/clang/default.nix | 2 +-
+ pkgs/development/compilers/llvm/8/clang/default.nix | 2 +-
+ 5 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
-index 5dddbde9eec2..b968411f221a 100644
---- a/pkgs/build-support/bintools-wrapper/default.nix
-+++ b/pkgs/build-support/bintools-wrapper/default.nix
-@@ -73,9 +73,9 @@ let
- in
+diff --git a/pkgs/development/compilers/llvm/4/clang/default.nix b/pkgs/development/compilers/llvm/4/clang/default.nix
+index 985e42612268..5d6516fc651d 100644
+--- a/pkgs/development/compilers/llvm/4/clang/default.nix
++++ b/pkgs/development/compilers/llvm/4/clang/default.nix
+@@ -6,7 +6,7 @@
+ let
+   gcc = if stdenv.cc.isGNU then stdenv.cc.cc else stdenv.cc.cc.gcc;
+   self = stdenv.mkDerivation ({
+-    name = "clang-${version}";
++    pname = "clang";
+     inherit version;
  
- stdenv.mkDerivation {
--  name = targetPrefix
--    + (if name != "" then name else "${bintoolsName}-wrapper")
--    + (stdenv.lib.optionalString (bintools != null && bintoolsVersion != "") "-${bintoolsVersion}");
-+  pname = targetPrefix
-+    + (if name != "" then name else "${bintoolsName}-wrapper");
-+  version = if bintools == null then null else bintoolsVersion;
+     src = fetch "cfe" "16vnv3msnvx33dydd17k2cq0icndi1a06bg5vcxkrhjjb1rqlwv1";
+diff --git a/pkgs/development/compilers/llvm/5/clang/default.nix b/pkgs/development/compilers/llvm/5/clang/default.nix
+index c568b694a890..4fb08b71a86c 100644
+--- a/pkgs/development/compilers/llvm/5/clang/default.nix
++++ b/pkgs/development/compilers/llvm/5/clang/default.nix
+@@ -6,7 +6,7 @@
+ let
+   gcc = if stdenv.cc.isGNU then stdenv.cc.cc else stdenv.cc.cc.gcc;
+   self = stdenv.mkDerivation ({
+-    name = "clang-${version}";
++    pname = "clang";
+     inherit version;
  
-   preferLocalBuild = true;
+     src = fetch "cfe" "0018520c4qxf5hgjdqgpz2dgl3faf4gsz87fdlb8zdmx99rfk77s";
+diff --git a/pkgs/development/compilers/llvm/6/clang/default.nix b/pkgs/development/compilers/llvm/6/clang/default.nix
+index 4153c5a2b728..f6edf95d74ae 100644
+--- a/pkgs/development/compilers/llvm/6/clang/default.nix
++++ b/pkgs/development/compilers/llvm/6/clang/default.nix
+@@ -6,7 +6,7 @@
+ let
+   gcc = if stdenv.cc.isGNU then stdenv.cc.cc else stdenv.cc.cc.gcc;
+   self = stdenv.mkDerivation ({
+-    name = "clang-${version}";
++    pname = "clang";
+     inherit version;
  
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index 9851602179cb..4c02b2306466 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -93,9 +93,9 @@ assert nativeLibc == bintools.nativeLibc;
- assert nativePrefix == bintools.nativePrefix;
+     src = fetch "cfe" "0rxn4rh7rrnsqbdgp4gzc8ishbkryhpl1kd3mpnxzpxxhla3y93w";
+diff --git a/pkgs/development/compilers/llvm/7/clang/default.nix b/pkgs/development/compilers/llvm/7/clang/default.nix
+index 1dd9e34abbb1..d53b8b28ae9d 100644
+--- a/pkgs/development/compilers/llvm/7/clang/default.nix
++++ b/pkgs/development/compilers/llvm/7/clang/default.nix
+@@ -6,7 +6,7 @@
  
- stdenv.mkDerivation {
--  name = targetPrefix
--    + (if name != "" then name else "${ccName}-wrapper")
--    + (stdenv.lib.optionalString (cc != null && ccVersion != "") "-${ccVersion}");
-+  pname = targetPrefix
-+    + (if name != "" then name else "${ccName}-wrapper");
-+  version = if cc == null then null else ccVersion;
+ let
+   self = stdenv.mkDerivation ({
+-    name = "clang-${version}";
++    pname = "clang";
+     inherit version;
  
-   preferLocalBuild = true;
+     src = fetch "cfe" "0vc4i87qwxnw9lci4ayws9spakg0z6w5w670snj9f8g5m9rc8zg9";
+diff --git a/pkgs/development/compilers/llvm/8/clang/default.nix b/pkgs/development/compilers/llvm/8/clang/default.nix
+index b7559a5ae574..9d269ea3a26e 100644
+--- a/pkgs/development/compilers/llvm/8/clang/default.nix
++++ b/pkgs/development/compilers/llvm/8/clang/default.nix
+@@ -6,7 +6,7 @@
  
+ let
+   self = stdenv.mkDerivation ({
+-    name = "clang-${version}";
++    pname = "clang";
+     inherit version;
+ 
+     src = fetch "cfe" "0ihnbdl058gvl2wdy45p5am55bq8ifx8m9mhcsgj9ax8yxlzvvvh";
