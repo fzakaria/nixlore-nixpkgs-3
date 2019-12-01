@@ -1,34 +1,49 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] zabbix: drop 4.2.x series
-Date: Sun, 01 Dec 2019 16:33:55 +0000
-Message-ID: <74792.patch.503b5c970539@nixpkgs.nixlore.dev>
-In-Reply-To: <74792@nixpkgs.nixlore.dev>
-References: <74792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixosTests.ipv6: port to python
+Date: Sun, 01 Dec 2019 16:34:01 +0000
+Message-ID: <74758.rc352356931@nixpkgs.nixlore.dev>
+In-Reply-To: <74758.patch.6ebf84a3d6e3@nixpkgs.nixlore.dev>
+References: <74758@nixpkgs.nixlore.dev> <74758.patch.6ebf84a3d6e3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74792/commits/503b5c970539cdd25a212ff2f639209f6e5e9fc3
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74758#discussion_r352356931
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/zabbix/versions.nix | 5 -----
- 1 file changed, 5 deletions(-)
+> diff --git a/nixos/tests/ipv6.nix b/nixos/tests/ipv6.nix
+> @@ -35,51 +35,52 @@ import ./make-test.nix ({ pkgs, lib, ...} : {
+> [...]
+> -          my $serverIp = waitForAddress $server, "eth1", "link";
+> -          $client->succeed("ping -c 1 $clientIp%eth1 >&2");
+> -          $client->succeed("ping -c 1 $serverIp%eth1 >&2");
+> -      };
+> +      with subtest("Global addresses can be obtained, pinged, and reached via http"):
+> +          client_ip = wait_for_address(client, "eth1", "global")
+> +          server_ip = wait_for_address(server, "eth1", "global")
+> +          client.succeed(f"ping -c 1 {client_ip} >&2")
 
-diff --git a/pkgs/servers/monitoring/zabbix/versions.nix b/pkgs/servers/monitoring/zabbix/versions.nix
-index 39d99583ddd7..affd73f9b41b 100644
---- a/pkgs/servers/monitoring/zabbix/versions.nix
-+++ b/pkgs/servers/monitoring/zabbix/versions.nix
-@@ -4,11 +4,6 @@ generic: {
-     sha256 = "1rpkgimi9kv9zrcis1zwbrny7yzralick206n71i8071hf95jvwx";
-   };
- 
--  v42 = generic {
--    version = "4.2.7";
--    sha256 = "09znh8x1sass5mw6wjrfmizjbfls8ad2c16y24ldfj40hlfxz6wx";
--  };
--
-   v40 = generic {
-     version = "4.0.15";
-     sha256 = "19q8h79h7lnsq6gbd0awrlw59scg92x0a1375kd2av6bjpx8r0y9";
+Nondeterministically fails here:
+```
+Global addresses can be obtained, pinged, and reached via http
+client: waiting for success: [ `ip -o -6 addr show dev eth1 scope global | grep -v tentative | wc -l` -ge 1 ]
+(1.30 seconds)
+client: must succeed: ip -o -6 addr show dev eth1 scope global
+(0.02 seconds)
+client: global address on eth1 is fd60:cc69:b537:1:3c07:a443:4fa4:3c57
+server: waiting for success: [ `ip -o -6 addr show dev eth1 scope global | grep -v tentative | wc -l` -ge 1 ]
+(0.04 seconds)
+server: must succeed: ip -o -6 addr show dev eth1 scope global
+(0.01 seconds)
+server: global address on eth1 is fd60:cc69:b537:1:40a5:827c:a880:d577
+client: must succeed: ping -c 1 fd60:cc69:b537:1:3c07:a443:4fa4:3c57 >&2
+client # PING fd60:cc69:b537:1:3c07:a443:4fa4:3c57(fd60:cc69:b537:1:3c07:a443:4fa4:3c57) 56 data bytes
+client # From fd60:cc69:b537:1:3c07:a443:4fa4:3c57 icmp_seq=1 Destination unreachable: Address unreachable
+client #
+client # --- fd60:cc69:b537:1:3c07:a443:4fa4:3c57 ping statistics ---
+client # 1 packets transmitted, 0 received, +1 errors, 100% packet loss, time 0ms
+client #
+client: output:
+error: command `ping -c 1 fd60:cc69:b537:1:3c07:a443:4fa4:3c57 >&2` failed (exit code 1)
+```
