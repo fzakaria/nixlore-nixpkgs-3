@@ -1,36 +1,42 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] [cpan2nix] perlPackages.EV: 4.27 -> 4.29
-Date: Sun, 01 Dec 2019 17:58:21 +0000
-Message-ID: <74795.patch.f6e5f8897374@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] [cpan2nix] perlPackages.HTTPDate: 6.02 -> 6.05
+Date: Sun, 01 Dec 2019 17:58:22 +0000
+Message-ID: <74795.patch.bcdc1bec8426@nixpkgs.nixlore.dev>
 In-Reply-To: <74795@nixpkgs.nixlore.dev>
 References: <74795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74795/commits/f6e5f8897374650b3a42be359c3838c1aecf4bad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74795/commits/bcdc1bec8426fff02cc69b8c7d73395f5d7893b9
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index ee9da157119b..73de6182e65e 100644
+index 73de6182e65e..15b347274b96 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -6281,10 +6281,10 @@ let
+@@ -8577,15 +8577,16 @@ let
  
-   EV = buildPerlPackage {
-     pname = "EV";
--    version = "4.27";
-+    version = "4.29";
+   HTTPDate = buildPerlPackage {
+     pname = "HTTP-Date";
+-    version = "6.02";
++    version = "6.05";
      src = fetchurl {
--      url = mirror://cpan/authors/id/M/ML/MLEHMANN/EV-4.27.tar.gz;
--      sha256 = "55750e5422d8cac7a2d0c89feeaca7d840ab2268f4c537655cdda0085e0d0cbc";
-+      url = mirror://cpan/authors/id/M/ML/MLEHMANN/EV-4.29.tar.gz;
-+      sha256 = "cbed1824ac9ef0740325140393216be55a6eb8f16a5996395fab243ee28da78e";
+-      url = mirror://cpan/authors/id/G/GA/GAAS/HTTP-Date-6.02.tar.gz;
+-      sha256 = "0cz357kafhhzw7w59iyi0wvhw7rlh5g1lh38230ckw7rl0fr9fg8";
++      url = mirror://cpan/authors/id/O/OA/OALDERS/HTTP-Date-6.05.tar.gz;
++      sha256 = "0awjdbz7x0jd5pna55dwxhs3k6xp3sw6b2zg3p2yndxxvya64p9n";
      };
-     buildInputs = [ CanaryStability ];
-     propagatedBuildInputs = [ commonsense ];
+     meta = {
+       description = "Date conversion routines";
+       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
+     };
++    propagatedBuildInputs = [ TimeDate TimeLocal ];
+   };
+ 
+   HTTPEntityParser = buildPerlModule {
