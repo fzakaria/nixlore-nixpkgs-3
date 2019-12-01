@@ -1,46 +1,37 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] cctools, darwin biutils: Use pname and version
-Date: Sun, 01 Dec 2019 17:59:15 +0000
-Message-ID: <74795.patch.ef328622e0db@nixpkgs.nixlore.dev>
-In-Reply-To: <74795@nixpkgs.nixlore.dev>
-References: <74795@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] gcc-arm-embedded: 8-2019-q3-update -> 9-2019-q4-major
+Date: Sun, 01 Dec 2019 17:59:40 +0000
+Message-ID: <74796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74795/commits/ef328622e0dbcdd28f8a42481633ff8db5db8f10
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74796
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/darwin/binutils/default.nix | 3 ++-
- pkgs/os-specific/darwin/cctools/port.nix     | 2 +-
- 2 files changed, 3 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/darwin/binutils/default.nix b/pkgs/os-specific/darwin/binutils/default.nix
-index 9f9a0c747247..e31f9b91f97d 100644
---- a/pkgs/os-specific/darwin/binutils/default.nix
-+++ b/pkgs/os-specific/darwin/binutils/default.nix
-@@ -14,7 +14,8 @@ in
- 
- # TODO: loop over targetPrefixed binaries too
- stdenv.mkDerivation {
--  name = "${targetPrefix}cctools-binutils-darwin";
-+  pname = "${targetPrefix}cctools-binutils-darwin";
-+  inherit (cctools) version;
-   outputs = [ "out" "info" "man" ];
-   buildCommand = ''
-     mkdir -p $out/bin $out/include
-diff --git a/pkgs/os-specific/darwin/cctools/port.nix b/pkgs/os-specific/darwin/cctools/port.nix
-index ff8f3eb5e265..cb49bd023cea 100644
---- a/pkgs/os-specific/darwin/cctools/port.nix
-+++ b/pkgs/os-specific/darwin/cctools/port.nix
-@@ -18,7 +18,7 @@ assert (!stdenv.hostPlatform.isDarwin) -> maloader != null;
- 
- let
-   baseParams = rec {
--    name = "${targetPrefix}cctools-port-${version}";
-+    pname = "${targetPrefix}cctools-port";
-     version = "895";
- 
-     src = fetchFromGitHub {
+New major release
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74796
+base-commit: 8d465dfd4b3a2c250d61cb24cf04cdb8ee7cf423
