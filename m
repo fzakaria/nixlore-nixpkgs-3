@@ -1,27 +1,15 @@
-From: "manveru" <manveru@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crystal: reduce closure size, more robust runtime
-Date: Sun, 01 Dec 2019 10:43:53 +0000
-Message-ID: <74682.rc352335349@nixpkgs.nixlore.dev>
-In-Reply-To: <74682.rc352315914@nixpkgs.nixlore.dev>
-References: <74682@nixpkgs.nixlore.dev> <74682.rc352315914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squid: 4.8 -> 4.9
+Date: Sun, 01 Dec 2019 11:29:47 +0000
+Message-ID: <74659.merged.1575199787@nixpkgs.nixlore.dev>
+In-Reply-To: <74659@nixpkgs.nixlore.dev>
+References: <74659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74682#discussion_r352335349
-X-GitHub-Login: manveru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74659
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
-> @@ -91,20 +92,25 @@ let
-> [...]
->        install -Dm755 .build/crystal $out/bin/crystal
->        wrapProgram $out/bin/crystal \
-> -          --suffix PATH : ${lib.makeBinPath [ clang which ]} \
-> +          --suffix PATH : ${lib.makeBinPath [ pkgconfig clang which ]} \
->            --suffix CRYSTAL_PATH : lib:$out/lib/crystal \
-> -          --suffix LIBRARY_PATH : ${lib.makeLibraryPath buildInputs}
-> +          --suffix CRYSTAL_LIBRARY_PATH : ${
-> +            lib.makeLibraryPath (commonBuildInputs extraBuildInputs)
-
-yes, as an argument, that comes from here.
+Merged into master as 10588bd99d7915e4418a4f0c0b6fc372ce69115f.
