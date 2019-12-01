@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moodle: 3.7.3 -> 3.8
-Date: Sun, 01 Dec 2019 17:01:55 +0000
-Message-ID: <74488.merged.1575219715@nixpkgs.nixlore.dev>
-In-Reply-To: <74488@nixpkgs.nixlore.dev>
-References: <74488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmakeWithGui: 3.15.4 -> 3.15.5
+Date: Sun, 01 Dec 2019 17:27:34 +0000
+Message-ID: <74147.merged.1575221254@nixpkgs.nixlore.dev>
+In-Reply-To: <74147@nixpkgs.nixlore.dev>
+References: <74147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74488
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74147
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 987878d221f96eb8b2e41ccbcf8523c782e17d0b.
+Merged into staging as 40a357a67e2277d5a56dc1b33a235ef6e5b9e7a4.
