@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fwup: 1.3.1 -> 1.5.0
-Date: Sun, 01 Dec 2019 19:41:29 +0000
-Message-ID: <74385.c560150212@nixpkgs.nixlore.dev>
-In-Reply-To: <74385@nixpkgs.nixlore.dev>
-References: <74385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emplace: init at 0.2.5
+Date: Sun, 01 Dec 2019 21:28:48 +0000
+Message-ID: <74166.c560161543@nixpkgs.nixlore.dev>
+In-Reply-To: <74166@nixpkgs.nixlore.dev>
+References: <74166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74385#issuecomment-560150212
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74166#issuecomment-560161543
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-agreed, looks ok but not sure I wanna try the new binary xD
+@GrahamcOfBorg build emplace
