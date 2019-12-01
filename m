@@ -1,82 +1,39 @@
-From: "Craig Hall" <ch9871@gmail.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] llvm: Add version attribute
-Date: Sun, 01 Dec 2019 17:59:05 +0000
-Message-ID: <74795.patch.2c59c1deb5bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] binutils: Inherit version
+Date: Sun, 01 Dec 2019 17:59:06 +0000
+Message-ID: <74795.patch.04f3bc518e8f@nixpkgs.nixlore.dev>
 In-Reply-To: <74795@nixpkgs.nixlore.dev>
 References: <74795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74795/commits/2c59c1deb5bcc4a59438f9d2cb64ab924ac643c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74795/commits/04f3bc518e8fc12946e1a54aaa33c4e5d58519d3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/llvm/4/llvm.nix | 1 +
- pkgs/development/compilers/llvm/5/llvm.nix | 1 +
- pkgs/development/compilers/llvm/6/llvm.nix | 1 +
- pkgs/development/compilers/llvm/7/llvm.nix | 1 +
- pkgs/development/compilers/llvm/8/llvm.nix | 1 +
- 5 files changed, 5 insertions(+)
+ pkgs/development/tools/misc/binutils/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/llvm/4/llvm.nix b/pkgs/development/compilers/llvm/4/llvm.nix
-index 7e8559953524..fb6c6219ad67 100644
---- a/pkgs/development/compilers/llvm/4/llvm.nix
-+++ b/pkgs/development/compilers/llvm/4/llvm.nix
-@@ -25,6 +25,7 @@ in
- 
- stdenv.mkDerivation ({
-   name = "llvm-${version}";
-+  inherit version;
- 
-   src = fetch "llvm" "0l9bf7kdwhlj0kq1hawpyxhna1062z3h7qcz2y8nfl9dz2qksy6s";
- 
-diff --git a/pkgs/development/compilers/llvm/5/llvm.nix b/pkgs/development/compilers/llvm/5/llvm.nix
-index 02db395db571..651f0a527eb0 100644
---- a/pkgs/development/compilers/llvm/5/llvm.nix
-+++ b/pkgs/development/compilers/llvm/5/llvm.nix
+diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+index 210659289d1e..32dbea1b2656 100644
+--- a/pkgs/development/tools/misc/binutils/default.nix
++++ b/pkgs/development/tools/misc/binutils/default.nix
 @@ -24,6 +24,7 @@ in
  
- stdenv.mkDerivation ({
-   name = "llvm-${version}";
+ stdenv.mkDerivation {
+   name = targetPrefix + basename;
 +  inherit version;
  
-   src = fetch "llvm" "0g1bbj2n6xv4p1n6hh17vj3vpvg56wacipc81dgwga9mg2lys8nm";
+   # HACK to ensure that we preserve source from bootstrap binutils to not rebuild LLVM
+   src = stdenv.__bootPackages.binutils-unwrapped.src or (fetchurl {
+@@ -132,7 +133,7 @@ stdenv.mkDerivation {
+   enableParallelBuilding = true;
  
-diff --git a/pkgs/development/compilers/llvm/6/llvm.nix b/pkgs/development/compilers/llvm/6/llvm.nix
-index 2586602d7378..ae95305ec4ba 100644
---- a/pkgs/development/compilers/llvm/6/llvm.nix
-+++ b/pkgs/development/compilers/llvm/6/llvm.nix
-@@ -27,6 +27,7 @@ in
+   passthru = {
+-    inherit targetPrefix version;
++    inherit targetPrefix;
+   };
  
- stdenv.mkDerivation ({
-   name = "llvm-${version}";
-+  inherit version;
- 
-   src = fetch "llvm" "1qpls3vk85lydi5b4axl0809fv932qgsqgdgrk098567z4jc7mmn";
- 
-diff --git a/pkgs/development/compilers/llvm/7/llvm.nix b/pkgs/development/compilers/llvm/7/llvm.nix
-index cfcda02b4131..9fb3e2ba3f99 100644
---- a/pkgs/development/compilers/llvm/7/llvm.nix
-+++ b/pkgs/development/compilers/llvm/7/llvm.nix
-@@ -31,6 +31,7 @@ let
- 
- in stdenv.mkDerivation ({
-   name = "llvm-${version}";
-+  inherit version;
- 
-   src = fetch "llvm" "0r1p5didv4rkgxyvbkyz671xddg6i3dxvbpsi1xxipkla0l9pk0v";
-   polly_src = fetch "polly" "16qkns4ab4x0azrvhy4j7cncbyb2rrbdrqj87zphvqxm5pvm8m1h";
-diff --git a/pkgs/development/compilers/llvm/8/llvm.nix b/pkgs/development/compilers/llvm/8/llvm.nix
-index 70e666ba27de..4bb18ef1ab43 100644
---- a/pkgs/development/compilers/llvm/8/llvm.nix
-+++ b/pkgs/development/compilers/llvm/8/llvm.nix
-@@ -29,6 +29,7 @@ let
- 
- in stdenv.mkDerivation ({
-   name = "llvm-${version}";
-+  inherit version;
- 
-   src = fetch "llvm" "1rvm5gqp5v8hfn17kqws3zhk94w4kxndal12bqa0y57p09nply24";
-   polly_src = fetch "polly" "1lfjdz3ilj5xmjxvicd8f5ykybks67ry2pdb777352r3mzlgg8g8";
+   meta = with lib; {
