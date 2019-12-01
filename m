@@ -1,36 +1,37 @@
-From: "ahiaao" <ahiaao@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: k3d does not build
-Date: Sun, 01 Dec 2019 23:18:09 +0000
-Message-ID: <74809@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_cpupower:_explicitly_set_CC_and_LD_to_allow_compila?= =?utf-8?q?tion_with_e=E2=80=A6?=
+Date: Sun, 01 Dec 2019 23:49:09 +0000
+Message-ID: <74810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74809
-X-GitHub-Login: ahiaao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74810
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-k3d does not build. I ran a bisect and found that k3d stopped building after 29d40ef73562f0a2180dbdf56ad2960824bd7791 (imagemagick: 6.9.9-34 -> 6.9.10-68 (security))
+###### Motivation for this change
+I tried building `linuxPackages` with clang. `cpupower` failed to build, because it tries to use `gcc`. 
 
-Build failure from hydra https://hydra.nixos.org/build/107206939
+###### Things done
+I verified that `cpupower` builds with clang `stdenv` (version 9) and successfully built `linuxPackages_5_4` with these changes (actually I am writing this on a system with clang built kernel right now). 
 
->Module k3d-imagemagick-io.module: /nix/store/fs6wdhwi4rfiyc62w94wdf9bzmwa9hzd-gcc-6.5.0-lib/lib/libstdc++.so.6: version `CXXABI_1.3.11' not found (required by /nix/store/xani7qx16vwl3hn1n8x0a8dimrzcp76i-libheif-1.5.0/lib/libheif.so.1)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. nix-build -A k3d
+###### Notify maintainers
 
-**Expected behavior**
-To build
-
-Maintainer information: 
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: k3d
-# a list of nixos modules affected by the problem
-module: @7c6f434c 
-```
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/74809
+GitHub: https://github.com/NixOS/nixpkgs/pull/74810
+base-commit: 15951cba08652a724c06c7ad4215b5aea8ede211
