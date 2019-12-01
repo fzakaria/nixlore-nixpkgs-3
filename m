@@ -1,17 +1,33 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.matomo: port to python
-Date: Sun, 01 Dec 2019 18:11:20 +0000
-Message-ID: <74756.c560138708@nixpkgs.nixlore.dev>
-In-Reply-To: <74756@nixpkgs.nixlore.dev>
-References: <74756@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ocamlPackages.dispatch: init at 0.4.1; ocamlPackages.webmachine: init at 0.6.1
+Date: Sun, 01 Dec 2019 18:23:38 +0000
+Message-ID: <74797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74756#issuecomment-560138708
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74797
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One possibility would be something like this: https://gist.github.com/mmilata/a83d34417522f61c2dde33778e7a2065 (and add the beta to all-tests.nix: https://github.com/mmilata/nixpkgs/commit/1a9216a0eb91788287c48433d9f65a437c28c709#diff-8e2944fa8b75f34d13428287028e1323)
+###### Motivation for this change
 
-Not sure if it's better or even different wrt VM reuse. Disadvantage is that I don't know how to run the `matomo-beta` test from command line:D
+Dependencies of irmin.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74797
+base-commit: f36ba34be36c1a35341b533947d06afc5784647b
