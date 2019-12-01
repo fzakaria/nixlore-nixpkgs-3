@@ -1,27 +1,15 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.ffmpeg-python: init at 0.2.0
-Date: Sat, 30 Nov 2019 18:30:56 +0000
-Message-ID: <73194.rc352298086@nixpkgs.nixlore.dev>
-In-Reply-To: <73194.rc344565379@nixpkgs.nixlore.dev>
-References: <73194@nixpkgs.nixlore.dev> <73194.rc344565379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvidia_x11: 2019-11.1
+Date: Sun, 01 Dec 2019 03:47:48 +0000
+Message-ID: <73167.merged.1575172068@nixpkgs.nixlore.dev>
+In-Reply-To: <73167@nixpkgs.nixlore.dev>
+References: <73167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73194#discussion_r352298086
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73167
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ffmpeg-python/default.nix b/pkgs/development/python-modules/ffmpeg-python/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  };
-> +
-> +  propagatedBuildInputs = [ future ];
-> +
-> +  doCheck = false;
-> +
-> +  meta = with lib; {
-> +    description = "Python bindings for FFmpeg - with complex filtering support";
-
-Well yes, if you mean it should provide `ffmpeg` as a runtime dependency. I did a force push to add `ffmpeg` to `propagatedUserEnvPkgs`. This should fix it up. Thank you for having a look.
+Merged into master as 8d17a20f6aa48a9276fea6f504a6b8d9ef7084bf.
