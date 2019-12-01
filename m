@@ -1,19 +1,23 @@
-From: "rlupton20" <rlupton20@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helm3: init at 3.0.0 (help wanted)
-Date: Sun, 01 Dec 2019 19:22:04 +0000
-Message-ID: <73916.c560147975@nixpkgs.nixlore.dev>
-In-Reply-To: <73916@nixpkgs.nixlore.dev>
-References: <73916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Minimal: 3.7.4 -> 3.7.5
+Date: Sun, 01 Dec 2019 20:13:57 +0000
+Message-ID: <73824.rc352369571@nixpkgs.nixlore.dev>
+In-Reply-To: <73824.patch.1bfd0114beb1@nixpkgs.nixlore.dev>
+References: <73824@nixpkgs.nixlore.dev> <73824.patch.1bfd0114beb1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73916#issuecomment-560147975
-X-GitHub-Login: rlupton20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73824#discussion_r352369571
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the looks of the `buildGoPackage` implementation
+> diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+> @@ -46,7 +46,7 @@ with pkgs;
+>          inherit hasDistutilsCxxPatch pythonForBuild;
+>    };
+>  
+> -in {
+> +in rec {
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/go-packages/generic/default.nix
-
-you might want to try implementing a preInstall hook. I'm not terribly familiar with the infrastructure around building Go packages, so I might be a ways off!
+Why was this `rec` added? It doesn't seem to be necessary and breaks overriding/adding packages in the Python package set in an overlay using `packageOverrides`. The overrides do not end up applied to `python3Packages.python.pkgs`.
