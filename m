@@ -1,37 +1,24 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haproxy: 1.9.8 -> 1.9.13 (security)
-Date: Sun, 01 Dec 2019 21:18:21 +0000
-Message-ID: <74803.patch.eca2378fdaaa@nixpkgs.nixlore.dev>
-In-Reply-To: <74803@nixpkgs.nixlore.dev>
-References: <74803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.responses: 0.10.6 -> 0.10.7
+Date: Sun, 01 Dec 2019 21:18:51 +0000
+Message-ID: <74799.rc352373563@nixpkgs.nixlore.dev>
+In-Reply-To: <74799.patch.efe7ed31b574@nixpkgs.nixlore.dev>
+References: <74799@nixpkgs.nixlore.dev> <74799.patch.efe7ed31b574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74803/commits/eca2378fdaaadeb69051852a7ff11936bc07c0c7
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74799#discussion_r352373563
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-addressing CVE-2019-19330
----
- pkgs/tools/networking/haproxy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/responses/default.nix b/pkgs/development/python-modules/responses/default.nix
+> @@ -1,16 +1,27 @@
+> -{ buildPythonPackage, fetchPypi
+> -, cookies, mock, requests, six }:
+> +{ buildPythonPackage, fetchPypi, lib, python3Packages }:
 
-diff --git a/pkgs/tools/networking/haproxy/default.nix b/pkgs/tools/networking/haproxy/default.nix
-index d8711d516dc5..569bfce95278 100644
---- a/pkgs/tools/networking/haproxy/default.nix
-+++ b/pkgs/tools/networking/haproxy/default.nix
-@@ -9,11 +9,11 @@ assert usePcre -> pcre != null;
- 
- stdenv.mkDerivation rec {
-   pname = "haproxy";
--  version = "1.9.8";
-+  version = "1.9.13";
- 
-   src = fetchurl {
-     url = "https://www.haproxy.org/download/${stdenv.lib.versions.majorMinor version}/src/${pname}-${version}.tar.gz";
--    sha256 = "1via9k84ycrdr8qh4qchcbqgpv0gynm3ra23nwsvqwfqvc0376id";
-+    sha256 = "0iq5s3b2lrrhy1pbczfg7ml7fzv2ch86hi6wgs8z0gdhcgwl1bmd";
-   };
- 
-   buildInputs = [ openssl zlib ]
+while in python-modules, please import the packages individually:
+```suggestion
+{ buildPythonPackage, fetchPypi, lib, cookies, mock, requests, six, flake8, pytest, pytestcov, pytest-localserver }:
+```
