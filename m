@@ -1,15 +1,19 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "rlupton20" <rlupton20@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] jetbrains.* 2019.2.* -> 2019.3
-Date: Sun, 01 Dec 2019 19:15:10 +0000
-Message-ID: <73879.c560146991@nixpkgs.nixlore.dev>
-In-Reply-To: <73879@nixpkgs.nixlore.dev>
-References: <73879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helm3: init at 3.0.0 (help wanted)
+Date: Sun, 01 Dec 2019 19:22:04 +0000
+Message-ID: <73916.c560147975@nixpkgs.nixlore.dev>
+In-Reply-To: <73916@nixpkgs.nixlore.dev>
+References: <73916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73879#issuecomment-560146991
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73916#issuecomment-560147975
+X-GitHub-Login: rlupton20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If updating to 2019.3, perhaps update jetbrains-jdk as well? The JDK version bundled with idea-community for Linux looks to be 520.11.
+From the looks of the `buildGoPackage` implementation
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/go-packages/generic/default.nix
+
+you might want to try implementing a preInstall hook. I'm not terribly familiar with the infrastructure around building Go packages, so I might be a ways off!
