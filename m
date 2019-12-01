@@ -1,37 +1,15 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] jasper: mark as vulnerable
-Date: Sun, 01 Dec 2019 13:10:18 +0000
-Message-ID: <73586.c560106317@nixpkgs.nixlore.dev>
+Date: Sun, 01 Dec 2019 13:13:22 +0000
+Message-ID: <73586.c560106658@nixpkgs.nixlore.dev>
 In-Reply-To: <73586@nixpkgs.nixlore.dev>
 References: <73586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73586#issuecomment-560106317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73586#issuecomment-560106658
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to have broken `gnome3.adwaita-icon-theme`:
-```
-Bisecting: 0 revisions left to test after this (roughly 0 steps)
-[0a443f4c72595d0fc1b678ad4f511429c13c8c65] kodi: drop jasper dependency
-running ./bisect.sh
-/nix/store/5sjl4azzscizxvhv0m78v0ivw26q16y5-adwaita-icon-theme-3.34.0
-9aa62321ea9c2f7a355d4c549cf1f803c0283ca8 is the first bad commit
-commit 9aa62321ea9c2f7a355d4c549cf1f803c0283ca8
-Author: c0bw3b <c0bw3b@users.noreply.github.com>
-Date:   Sun Nov 17 19:44:10 2019 +0100
-
-    gdk-pixbuf: disable JPEG2000 support
-    
-    jasper has unfixed CVE
-    Upstream has no plan to switch to openjpeg AFAICT
-
- pkgs/development/libraries/gdk-pixbuf/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
-bisect run success
-```
-That is just weird as jasper did not propagate anything other than libjpeg, which is already a dependency of gdk-pixbuf.
-
-That should have no bearing on MIME sniffing.
+Not even a MIME issue. With 9aa62321ea9c2f7a355d4c549cf1f803c0283ca8, the `GDK_PIXBUF_MODULE_FILE` variable contains `/nix/store/7scr4i7mvihixg36s8fc1haizf0z5q6p-gdk-pixbuf-2.40.0/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache`. If I revert the commit, the setup hook picks up the correct `/nix/store/zgkp40x5h1rpf3ajyhwnr7rvaa0px8zz-librsvg-2.46.3/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache`.
