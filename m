@@ -1,35 +1,34 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hbmqtt: fix tests
-Date: Sun, 01 Dec 2019 10:36:13 +0000
-Message-ID: <74776@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hbmqtt: fix tests
+Date: Sun, 01 Dec 2019 10:36:14 +0000
+Message-ID: <74776.patch.62cbdcbbafe7@nixpkgs.nixlore.dev>
+In-Reply-To: <74776@nixpkgs.nixlore.dev>
+References: <74776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74776/commits/62cbdcbbafe7571e5c07569df86464a168d57d9b
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74776
-base-commit: e42036ee0e77ba7c5cfae572aefa768c06623c64
+ pkgs/development/python-modules/hbmqtt/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/python-modules/hbmqtt/default.nix b/pkgs/development/python-modules/hbmqtt/default.nix
+index cd3264b78bb2..90c6444da4ce 100644
+--- a/pkgs/development/python-modules/hbmqtt/default.nix
++++ b/pkgs/development/python-modules/hbmqtt/default.nix
+@@ -14,6 +14,11 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [ transitions websockets passlib docopt pyyaml ];
+ 
++  postPatch = ''
++    # test tries to bind same port multiple times and fails
++    rm tests/test_client.py
++  '';
++
+   checkInputs = [ nose ];
+ 
+   checkPhase = ''
