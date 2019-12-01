@@ -1,12 +1,12 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] zabbix: 4.0.14 -> 4.0.15
-Date: Sun, 01 Dec 2019 16:33:53 +0000
-Message-ID: <74792.patch.640b67be7603@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] zabbix: 4.4.1 -> 4.4.3
+Date: Sun, 01 Dec 2019 16:33:54 +0000
+Message-ID: <74792.patch.fb0c13d1dd29@nixpkgs.nixlore.dev>
 In-Reply-To: <74792@nixpkgs.nixlore.dev>
 References: <74792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74792/commits/640b67be7603c852509256f76d13284dc593b8ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74792/commits/fb0c13d1dd29417dbc8f0edf2255bf157ce44a96
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,16 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/monitoring/zabbix/versions.nix b/pkgs/servers/monitoring/zabbix/versions.nix
-index 74c927f752e3..2b3c87df0809 100644
+index 2b3c87df0809..39d99583ddd7 100644
 --- a/pkgs/servers/monitoring/zabbix/versions.nix
 +++ b/pkgs/servers/monitoring/zabbix/versions.nix
-@@ -10,8 +10,8 @@ generic: {
+@@ -1,7 +1,7 @@
+ generic: {
+   v44 = generic {
+-    version = "4.4.1";
+-    sha256 = "0jjn2przn9s25slrcxmq8iqdgqkgxnqs45zy0n1ma6nlgmclxxqb";
++    version = "4.4.3";
++    sha256 = "1rpkgimi9kv9zrcis1zwbrny7yzralick206n71i8071hf95jvwx";
    };
  
-   v40 = generic {
--    version = "4.0.14";
--    sha256 = "0igdxxfc61rqx6r7r81jsmv2d7nxw4whai211gk3y88dfm7l4xkb";
-+    version = "4.0.15";
-+    sha256 = "19q8h79h7lnsq6gbd0awrlw59scg92x0a1375kd2av6bjpx8r0y9";
-   };
- 
-   v30 = generic {
+   v42 = generic {
