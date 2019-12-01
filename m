@@ -1,24 +1,19 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "earldouglas" <earldouglas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixosTests.containers*: port rest to python
-Date: Sun, 01 Dec 2019 15:50:53 +0000
-Message-ID: <74761.c560123656@nixpkgs.nixlore.dev>
-In-Reply-To: <74761@nixpkgs.nixlore.dev>
-References: <74761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dump1090: 2014-10-31 -> 3.7.1
+Date: Sun, 01 Dec 2019 15:52:03 +0000
+Message-ID: <74771.r324947827@nixpkgs.nixlore.dev>
+In-Reply-To: <74771@nixpkgs.nixlore.dev>
+References: <74771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74761#issuecomment-560123656
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74771#pullrequestreview-324947827
+X-GitHub-Login: earldouglas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tfc not sure I follow. Like changing this
-```
-          machine.succeed("ping -n -c 1 192.168.0.100")
-          machine.succeed("ping -n -c 1 fc00::2")
-```
-into
-```
-          machine.succeed("ping -n -c 1 192.168.0.100 && ping -n -c 1 fc00::2")
-```
-?
+Approved.
+
+Thanks!
+
+Reviewed-by: earldouglas <earldouglas@users.noreply.github.com>
