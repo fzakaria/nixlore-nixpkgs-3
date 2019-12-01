@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] [cpan2nix] perlPackages.DevelPPPort: 3.54 -> 3.55
-Date: Sun, 01 Dec 2019 17:58:02 +0000
-Message-ID: <74795.patch.4d160613c489@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] [cpan2nix] perlPackages.IOCaptureOutput: 1.1104 -> 1.1105
+Date: Sun, 01 Dec 2019 17:58:03 +0000
+Message-ID: <74795.patch.2722ef213c55@nixpkgs.nixlore.dev>
 In-Reply-To: <74795@nixpkgs.nixlore.dev>
 References: <74795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74795/commits/4d160613c48964daf838a348b14b81e60468cc3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74795/commits/2722ef213c55f6410abe46a517f20d00ab35063b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 044208a1640d..c58c77ecc41f 100644
+index c58c77ecc41f..f3dc7625e5cf 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -4752,10 +4752,10 @@ let
+@@ -8984,10 +8984,10 @@ let
  
-   DevelPPPort = buildPerlPackage {
-     pname = "Devel-PPPort";
--    version = "3.54";
-+    version = "3.55";
+   IOCaptureOutput = buildPerlPackage {
+     pname = "IO-CaptureOutput";
+-    version = "1.1104";
++    version = "1.1105";
      src = fetchurl {
--      url = mirror://cpan/authors/id/A/AT/ATOOMIC/Devel-PPPort-3.54.tar.gz;
--      sha256 = "f30fbbef7bdd6fb12348caf39e795c19c1639b8156e2e2f2927205140e35b0a9";
-+      url = mirror://cpan/authors/id/A/AT/ATOOMIC/Devel-PPPort-3.55.tar.gz;
-+      sha256 = "bac0421ed1ba02f118f2bc1b1a760616847a0c60cb0184651f3f076f46d0946e";
+-      url = mirror://cpan/authors/id/D/DA/DAGOLDEN/IO-CaptureOutput-1.1104.tar.gz;
+-      sha256 = "fcc732fcb438f97a72b30e8c7796484bef2562e374553b207028e2fbf73f8330";
++      url = mirror://cpan/authors/id/D/DA/DAGOLDEN/IO-CaptureOutput-1.1105.tar.gz;
++      sha256 = "ae99009fca1273800f169ecb82f4ed1cc6c76795f156bee5c0093005d572f487";
      };
      meta = {
-       description = "Perl/Pollution/Portability";
+       homepage = https://github.com/dagolden/IO-CaptureOutput;
