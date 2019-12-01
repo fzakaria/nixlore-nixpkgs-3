@@ -1,15 +1,15 @@
-From: "aske" <aske@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] smlnj: 110.91 -> 110.95, add 64-bit support
-Date: Sun, 01 Dec 2019 17:21:49 +0000
-Message-ID: <74745.c560133660@nixpkgs.nixlore.dev>
-In-Reply-To: <74745@nixpkgs.nixlore.dev>
-References: <74745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.owslib: 0.18.0 -> 0.19.0
+Date: Sun, 01 Dec 2019 17:25:38 +0000
+Message-ID: <74587.merged.1575221138@nixpkgs.nixlore.dev>
+In-Reply-To: <74587@nixpkgs.nixlore.dev>
+References: <74587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74745#issuecomment-560133660
-X-GitHub-Login: aske
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74587
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed `manticore` with new smlnj, though let's see if these fixes are right (https://github.com/ManticoreProject/manticore/issues/17).
+Merged into master as 3263500057fb8b3de4fbae969156552ffb9c026a.
