@@ -1,40 +1,42 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nushell: 0.6.0 -> 0.6.1
-Date: Sun, 01 Dec 2019 09:09:07 +0000
-Message-ID: <74774@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nushell: 0.6.0 -> 0.6.1
+Date: Sun, 01 Dec 2019 09:09:08 +0000
+Message-ID: <74774.patch.76c83c0ef3cf@nixpkgs.nixlore.dev>
+In-Reply-To: <74774@nixpkgs.nixlore.dev>
+References: <74774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74774/commits/76c83c0ef3cf573ca451cd2f0050546362b3d566
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/nushell/nushell/releases/tag/0.6.1
-This fixes the `starship` prompt rendering.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @marsam
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/74774)
+ pkgs/shells/nushell/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/74774
-base-commit: 784914c46d0a1adf3dd74be4820187acffd1526c
+diff --git a/pkgs/shells/nushell/default.nix b/pkgs/shells/nushell/default.nix
+index 3b37610ecedd..981853bdaf89 100644
+--- a/pkgs/shells/nushell/default.nix
++++ b/pkgs/shells/nushell/default.nix
+@@ -13,16 +13,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "nushell";
+-  version = "0.6.0";
++  version = "0.6.1";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = version;
+-    sha256 = "012fhy7ni4kyxypn25ssj6py1zxwk41bj4xb1ni4zaw47fqsj1nw";
++    sha256 = "0fdi5c9l8ij2vqcxwi9203mh1qj3lcqsl4kl2rkshqj45hn4ab2a";
+   };
+ 
+-  cargoSha256 = "17r6g80qcy1mb195fl5iwcr83d35q2hs71camhwjbdh8yrs9l1la";
++  cargoSha256 = "11cr88jmy34lzjka7agzfvm13hvg66ksa735rzcdx7lcxha538f3";
+ 
+   nativeBuildInputs = [ pkg-config ]
+     ++ stdenv.lib.optionals (withAllFeatures && stdenv.isLinux) [ python3 ];
