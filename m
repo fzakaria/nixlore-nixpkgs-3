@@ -1,33 +1,66 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ocamlPackages.dispatch: init at 0.4.1; ocamlPackages.webmachine: init at 0.6.1
-Date: Sun, 01 Dec 2019 18:23:38 +0000
-Message-ID: <74797@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocamlPackages.dispatch: init at 0.4.1
+Date: Sun, 01 Dec 2019 18:23:39 +0000
+Message-ID: <74797.patch.78e2e2e70f6d@nixpkgs.nixlore.dev>
+In-Reply-To: <74797@nixpkgs.nixlore.dev>
+References: <74797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74797/commits/78e2e2e70f6dff4893915e15578beff36ae98a21
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Dependencies of irmin.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74797
-base-commit: f36ba34be36c1a35341b533947d06afc5784647b
+ .../ocaml-modules/dispatch/default.nix        | 27 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/dispatch/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/dispatch/default.nix b/pkgs/development/ocaml-modules/dispatch/default.nix
+new file mode 100644
+index 000000000000..5de61169c365
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/dispatch/default.nix
+@@ -0,0 +1,27 @@
++{ lib, buildDunePackage, fetchFromGitHub, alcotest, result }:
++
++buildDunePackage rec {
++  pname = "dispatch";
++  version = "0.4.1";
++
++  src = fetchFromGitHub {
++    owner = "inhabitedtype";
++    repo = "ocaml-dispatch";
++    rev = "${version}";
++    sha256 = "05kb9zcihk50r2haqz8vrlr7kmaka6vrs4j1z500lmnl877as6qr";
++  };
++
++  propagatedBuildInputs = [ result ];
++
++  checkInputs = lib.optional doCheck alcotest;
++
++  doCheck = true;
++
++  meta = {
++    inherit (src.meta) homepage;
++    license = lib.licenses.bsd3;
++    description = "Path-based dispatching for client- and server-side applications";
++    maintainers = [ lib.maintainers.vbgl ];
++  };
++
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 7e5aa6598c17..7b63e99a69f2 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -217,6 +217,8 @@ let
+ 
+     digestif =  callPackage ../development/ocaml-modules/digestif { };
+ 
++    dispatch =  callPackage ../development/ocaml-modules/dispatch { };
++
+     dolmen =  callPackage ../development/ocaml-modules/dolmen { };
+ 
+     dolog = callPackage ../development/ocaml-modules/dolog { };
