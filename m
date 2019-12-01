@@ -1,15 +1,23 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/21] gawkextlib: init at unstable
-Date: Sun, 01 Dec 2019 09:44:30 +0000
-Message-ID: <51721.c560083565@nixpkgs.nixlore.dev>
-In-Reply-To: <51721@nixpkgs.nixlore.dev>
-References: <51721@nixpkgs.nixlore.dev>
+Date: Sun, 01 Dec 2019 17:17:05 +0000
+Message-ID: <51721.rc352359368@nixpkgs.nixlore.dev>
+In-Reply-To: <51721.patch.a91b974e6b89@nixpkgs.nixlore.dev>
+References: <51721@nixpkgs.nixlore.dev> <51721.patch.a91b974e6b89@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51721#issuecomment-560083565
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51721#discussion_r352359368
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Woops. Did a massive merge by mistake. Force-pushed a more reasonable change set.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -3393,6 +3393,12 @@ in
+>      inherit (darwin) locale;
+>    };
+>  
+> +  gawk-with-extensions = callPackage ../tools/text/gawk/gawk-with-extensions.nix {
+> +    extensions = [ gawkextlib ];
+
+This doesn't work anymore since gawkextlib is now a wrapper for `gawk`.
