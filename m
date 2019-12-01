@@ -1,73 +1,39 @@
-From: "Tmplt" <tmplt@dragons.rocks>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] gdb: wrap, making libstdc++ plugin safe to load
-Date: Sun, 01 Dec 2019 17:57:36 +0000
-Message-ID: <74795.patch.800f280696d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] saga: remove jasper from inputs
+Date: Sun, 01 Dec 2019 17:57:37 +0000
+Message-ID: <74795.patch.93150004326c@nixpkgs.nixlore.dev>
 In-Reply-To: <74795@nixpkgs.nixlore.dev>
 References: <74795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74795/commits/800f280696d54d718ec78684fd517cce472dedca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74795/commits/93150004326cac44a95affef39f1fba9175edc25
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It is unused since v2.2.6 (2016)
+https://sourceforge.net/p/saga-gis/bugs/224/
 ---
- pkgs/development/tools/misc/gdb/wrapper.nix | 32 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  4 ++-
- 2 files changed, 35 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/tools/misc/gdb/wrapper.nix
+ pkgs/applications/gis/saga/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/gdb/wrapper.nix b/pkgs/development/tools/misc/gdb/wrapper.nix
-new file mode 100644
-index 000000000000..7eccba747479
---- /dev/null
-+++ b/pkgs/development/tools/misc/gdb/wrapper.nix
-@@ -0,0 +1,32 @@
-+{ stdenv, lib, makeWrapper, gdb-unwrapped, safePaths }:
-+
-+let
-+  gdb = gdb-unwrapped;
-+in
-+  stdenv.mkDerivation {
-+    name = gdb.name;
-+    buildInputs = [ makeWrapper ];
-+    propagatedBuildInputs = [ gdb ];
-+    propagatedUserEnvPkgs = [ gdb ];
-+    phases = "installPhase fixupPhase";
-+
-+    # Find all gdb plugins in `safePaths` and
-+    # mark these files as safe to load.
-+    installPhase = ''
-+      mkdir -p $out/share/gdb
-+      initScript=$out/share/gdb/gdbinit
-+      touch $initScript
-+
-+      for safePath in ${lib.concatStringsSep " " safePaths}; do
-+        for plugin in $(find $safePath | grep -- '.*-gdb.*'); do
-+          echo add-auto-load-safe-path $plugin >> $initScript
-+        done
-+      done
-+
-+      makeWrapper "${gdb}/bin/gdb" \
-+        "$out/bin/gdb" \
-+        --add-flags "-x $initScript"
-+    '';
-+
-+    meta = gdb.meta;
-+  }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c42024b45d3a..fba2a7729241 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10473,7 +10473,9 @@ in
+diff --git a/pkgs/applications/gis/saga/default.nix b/pkgs/applications/gis/saga/default.nix
+index feb79f444b81..90e7af9944d3 100644
+--- a/pkgs/applications/gis/saga/default.nix
++++ b/pkgs/applications/gis/saga/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, gdal, wxGTK30, proj, libiodbc, lzma, jasper,
++{ stdenv, fetchurl, gdal, wxGTK30, proj, libiodbc, lzma,
+   libharu, opencv, vigra, postgresql, Cocoa,
+   unixODBC , poppler, hdf4, hdf5, netcdf, sqlite, qhull, giflib }:
  
-   bashdb = callPackage ../development/tools/misc/bashdb { };
- 
--  gdb = callPackage ../development/tools/misc/gdb {
-+  gdb = callPackage ../development/tools/misc/gdb/wrapper.nix { safePaths = [ stdenv.cc.cc.lib ]; };
-+
-+  gdb-unwrapped = callPackage ../development/tools/misc/gdb {
-     guile = null;
-   };
+@@ -9,7 +9,7 @@ stdenv.mkDerivation {
+   # See https://groups.google.com/forum/#!topic/nix-devel/h_vSzEJAPXs
+   # for why the have additional buildInputs on darwin
+   buildInputs = [ gdal wxGTK30 proj libharu opencv vigra postgresql libiodbc lzma
+-                  jasper qhull giflib ]
++                  qhull giflib ]
+                 ++ stdenv.lib.optionals stdenv.isDarwin
+                   [ Cocoa unixODBC poppler hdf4.out hdf5 netcdf sqlite ];
  
