@@ -1,26 +1,36 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "kim0" <kim0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: termius (deb, Electron app)
-Date: Sun, 01 Dec 2019 11:06:57 +0000
-Message-ID: <74777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xmrig: 5.0.1 -> 5.1.0
+Date: Sun, 01 Dec 2019 11:21:12 +0000
+Message-ID: <74778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74777
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74778
+X-GitHub-Login: kim0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-> Termius is the SSH client that works on Desktop and Mobile.
+###### Motivation for this change
+xmrig: 5.0.1 -> 5.1.0
 
-A cross-platform SSH client with cloud data sync and more. 
+###### Things done
 
-**Metadata**
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-* homepage URL: https://termius.com/
-* source URL: https://www.termius.com/download/linux/Termius.deb
-* license: unfree
-* platforms: linux
+###### Notify maintainers
+
+cc @fpletz
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/74777
+GitHub: https://github.com/NixOS/nixpkgs/pull/74778
+base-commit: 7e6718e425da8aa7abd7fb0ff098bfe7de83719d
