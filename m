@@ -1,16 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: armv7l images are unable to run nixos-rebuild, nix, etc.
-Date: Thu, 28 Nov 2019 22:01:55 +0000
-Message-ID: <51798.c559609937@nixpkgs.nixlore.dev>
-In-Reply-To: <51798@nixpkgs.nixlore.dev>
-References: <51798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] gawkextlib: init at unstable
+Date: Sun, 01 Dec 2019 09:44:30 +0000
+Message-ID: <51721.c560083565@nixpkgs.nixlore.dev>
+In-Reply-To: <51721@nixpkgs.nixlore.dev>
+References: <51721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51798#issuecomment-559609937
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51721#issuecomment-560083565
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```cptofs``` is broken on armv7l when resulting filesystem is bigger than 2G.
-Why not use ```-d``` option of ```mkfs.ext4``` when creating image? ```lkl``` will not be needed anymore so less stuff to compile and maintain.
+Woops. Did a massive merge by mistake. Force-pushed a more reasonable change set.
