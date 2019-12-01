@@ -1,38 +1,33 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.azure-mgmt-compute: 9.0.0 -> 10.0.0
-Date: Sun, 01 Dec 2019 22:30:21 +0000
-Message-ID: <74807.patch.50d92ffac850@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.azure-mgmt-monitor: fix python3 namespace
+Date: Sun, 01 Dec 2019 22:30:22 +0000
+Message-ID: <74807.patch.eced3d09f3d5@nixpkgs.nixlore.dev>
 In-Reply-To: <74807@nixpkgs.nixlore.dev>
 References: <74807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74807/commits/50d92ffac8504227c262597d3f8f2c27135c5c03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74807/commits/eced3d09f3d5816e416103859e41df0abaf88fd3
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/azure-mgmt-compute/default.nix | 4 ++--
+ .../development/python-modules/azure-mgmt-monitor/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-compute/default.nix b/pkgs/development/python-modules/azure-mgmt-compute/default.nix
-index c13676dc6724..afe57ee6204d 100644
---- a/pkgs/development/python-modules/azure-mgmt-compute/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-compute/default.nix
-@@ -7,13 +7,13 @@
- }:
+diff --git a/pkgs/development/python-modules/azure-mgmt-monitor/default.nix b/pkgs/development/python-modules/azure-mgmt-monitor/default.nix
+index 23e6bcf8cb4f..252760950e5b 100644
+--- a/pkgs/development/python-modules/azure-mgmt-monitor/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-monitor/default.nix
+@@ -28,8 +28,8 @@ buildPythonPackage rec {
+   ];
  
- buildPythonPackage rec {
--  version = "9.0.0";
-+  version = "10.0.0";
-   pname = "azure-mgmt-compute";
+   postInstall = lib.optionalString isPy3k ''
+-    rm $out/${python.sitePackages}/azure/__init__.py
+-    rm $out/${python.sitePackages}/azure/mgmt/__init__.py
++    rm -rf $out/${python.sitePackages}/azure/__init__.py
++    rm -rf $out/${python.sitePackages}/azure/mgmt/__init__.py
+   '';
  
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "06795ccb7377eaa3864819a1c63b9bfe9957a58814c65025aef89e9cd81190fc";
-+    sha256 = "1s3bx6knxw5dxycp43yimvgrh0i19drzd09asglcwz2x5mr3bpyg";
-   };
- 
-   postInstall = if isPy3k then "" else ''
+   # has no tests
