@@ -1,38 +1,15 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix shell in ammonite package #68151
-Date: Sun, 01 Dec 2019 06:23:38 +0000
-Message-ID: <73905.c560063901@nixpkgs.nixlore.dev>
-In-Reply-To: <73905@nixpkgs.nixlore.dev>
-References: <73905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [19.09] gitea: 1.9.6 -> 1.10.1
+Date: Sun, 01 Dec 2019 09:25:58 +0000
+Message-ID: <73741.c560081761@nixpkgs.nixlore.dev>
+In-Reply-To: <73741@nixpkgs.nixlore.dev>
+References: <73741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73905#issuecomment-560063901
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73741#issuecomment-560081761
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tested this on macOS. Seems to work.
-
-```
-> nix-shell -E 'with import ./default.nix {}; mkShell { buildInputs = [ ammonite fish ]; }'
-these derivations will be built:
-  /nix/store/3gzk5ycx0akp04jr1hfhw5ppmns15ww8-ammonite-1.7.4.drv
-these paths will be fetched (293.54 MiB download, 1103.47 MiB unpacked):
-  […]
-
-[nix-shell:~/Dev/Nix/nixpkgs]$ fish
-Welcome to fish, the friendly interactive shell
-Type help for instructions on how to use fish
-fish prompt> amm
-Loading...
-Compiling (synthetic)/ammonite/predef/interpBridge.sc
-Compiling (synthetic)/ammonite/predef/replBridge.sc
-Compiling (synthetic)/ammonite/predef/sourceBridge.sc
-Compiling (synthetic)/ammonite/predef/frontEndBridge.sc
-Compiling (synthetic)/ammonite/predef/DefaultPredef.sc
-Welcome to the Ammonite Repl 1.7.4
-(Scala 2.13.1 Java 1.8.0_222)
-If you like Ammonite, please support our development at www.patreon.com/lihaoyi
-@
-```
+If you choose a stable release, then you expect something that keeps working and potentially has fixes over time for issues you've accepted from the beginning on. A release that changes behavior in its interface is thus from a stable point of view a regression (hence the minor version increase). That outweighs fixes for issues you've accepted from the beginning on.
