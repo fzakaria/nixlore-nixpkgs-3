@@ -1,249 +1,115 @@
 From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] gcc-arm-embedded: unify gcc-arm-embedded/{6,7,8,9}/default.nix
-Date: Sun, 01 Dec 2019 17:59:42 +0000
-Message-ID: <74796.patch.fcba6a0619ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] gcc-arm-embedded: remove old versions of the package (4.x, 5.0)
+Date: Sun, 01 Dec 2019 17:59:43 +0000
+Message-ID: <74796.patch.1c57848a0b52@nixpkgs.nixlore.dev>
 In-Reply-To: <74796@nixpkgs.nixlore.dev>
 References: <74796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74796/commits/fcba6a0619bafaaa15fef5c138c2f6c54a20ad6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74796/commits/1c57848a0b52953253e3add0c49b051166fc564d
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/gcc-arm-embedded/6/default.nix  | 42 ++++++++++---------
- .../compilers/gcc-arm-embedded/7/default.nix  | 40 +++++++++---------
- .../compilers/gcc-arm-embedded/8/default.nix  | 40 +++++++++---------
- .../compilers/gcc-arm-embedded/9/default.nix  | 31 +++++++-------
- 4 files changed, 79 insertions(+), 74 deletions(-)
+ .../compilers/gcc-arm-embedded/default.nix    | 52 -------------------
+ pkgs/top-level/all-packages.nix               | 26 ----------
+ 2 files changed, 78 deletions(-)
+ delete mode 100644 pkgs/development/compilers/gcc-arm-embedded/default.nix
 
-diff --git a/pkgs/development/compilers/gcc-arm-embedded/6/default.nix b/pkgs/development/compilers/gcc-arm-embedded/6/default.nix
-index 940dec0338ca..f635fce972f5 100644
---- a/pkgs/development/compilers/gcc-arm-embedded/6/default.nix
-+++ b/pkgs/development/compilers/gcc-arm-embedded/6/default.nix
-@@ -1,22 +1,26 @@
--{ stdenv, fetchurl, ncurses5, python27 }:
-+{ stdenv
-+, fetchurl
-+, ncurses5
-+, python27
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "gcc-arm-embedded";
-   version = "6-2017-q2-update";
-   subdir = "6-2017q2";
- 
--  src =
--    if stdenv.isLinux then
--      fetchurl {
--        url = "https://developer.arm.com/-/media/Files/downloads/gnu-rm/${subdir}/gcc-arm-none-eabi-${version}-linux.tar.bz2";
--        sha256="1hvwi02mx34al525sngnl0cm7dkmzxfkb1brq9kvbv28wcplp3p6";
--      }
--    else if stdenv.isDarwin then
--      fetchurl {
--        url = "https://developer.arm.com/-/media/Files/downloads/gnu-rm/${subdir}/gcc-arm-none-eabi-${version}-mac.tar.bz2";
--        sha256="0019ylpq4inq7p5gydpmc9m8ni72fz2csrjlqmgx1698998q0c3x";
--      }
--    else throw "unsupported platform";
-+  suffix = {
-+    x86_64-darwin = "mac";
-+    x86_64-linux  = "linux";
-+  }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-+
-+  src = fetchurl {
-+    url = "https://developer.arm.com/-/media/Files/downloads/gnu-rm/${subdir}/gcc-arm-none-eabi-${version}-${suffix}.tar.bz2";
-+    sha256 = {
-+      x86_64-darwin = "0019ylpq4inq7p5gydpmc9m8ni72fz2csrjlqmgx1698998q0c3x";
-+      x86_64-linux  = "1hvwi02mx34al525sngnl0cm7dkmzxfkb1brq9kvbv28wcplp3p6";
-+    }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-+  };
- 
-   phases = [ "unpackPhase" "installPhase" "fixupPhase" ];
- 
-@@ -37,11 +41,11 @@ stdenv.mkDerivation rec {
-     done
-   '';
- 
--  meta = {
--    description = "Pre-built GNU toolchain from ARM Cortex-M & Cortex-R processors (Cortex-M0/M0+/M3/M4/M7, Cortex-R4/R5/R7/R8)";
--    homepage = https://developer.arm.com/open-source/gnu-toolchain/gnu-rm;
--    license = with stdenv.lib.licenses; [ bsd2 gpl2 gpl3 lgpl21 lgpl3 mit ];
--    maintainers = with stdenv.lib.maintainers; [ vinymeuh ];
--    platforms = with stdenv.lib.platforms; linux ++ darwin;
-+  meta = with stdenv.lib; {
-+    description = "Pre-built GNU toolchain from ARM Cortex-M & Cortex-R processors";
-+    homepage = "https://developer.arm.com/open-source/gnu-toolchain/gnu-rm";
-+    license = with licenses; [ bsd2 gpl2 gpl3 lgpl21 lgpl3 mit ];
-+    maintainers = with maintainers; [ prusnak ];
-+    platforms = [ "x86_64-linux" "x86_64-darwin" ];
-   };
- }
-diff --git a/pkgs/development/compilers/gcc-arm-embedded/7/default.nix b/pkgs/development/compilers/gcc-arm-embedded/7/default.nix
-index 90f9d5957bb3..4944038fde41 100644
---- a/pkgs/development/compilers/gcc-arm-embedded/7/default.nix
-+++ b/pkgs/development/compilers/gcc-arm-embedded/7/default.nix
-@@ -1,24 +1,26 @@
--{ stdenv, lib, fetchurl, ncurses5, python27 }:
+diff --git a/pkgs/development/compilers/gcc-arm-embedded/default.nix b/pkgs/development/compilers/gcc-arm-embedded/default.nix
+deleted file mode 100644
+index b86b35525a67..000000000000
+--- a/pkgs/development/compilers/gcc-arm-embedded/default.nix
++++ /dev/null
+@@ -1,52 +0,0 @@
+-{ stdenv, bzip2, patchelf, glibc, gcc, fetchurl, version, releaseType, sha256, ncurses
+-, dirName ? null, subdirName ? null }:
+-with stdenv.lib;
+-let
+-  versionParts = splitString "-" version; # 4.7 2013q3 20130916
+-  majorVersion = elemAt versionParts 0; # 4.7
+-  yearQuarter = elemAt versionParts 1; # 2013q3
+-  underscoreVersion = replaceChars ["."] ["_"] version; # 4_7-2013q3-20130916
+-  yearQuarterParts = splitString "q" yearQuarter; # 2013 3
+-  year = elemAt yearQuarterParts 0; # 2013
+-  quarter = elemAt yearQuarterParts 1; # 3
+-  dirName_ = if dirName != null then dirName else majorVersion;
+-  subdirName_ = if subdirName != null then subdirName
+-    else "${majorVersion}-${year}-q${quarter}-${releaseType}"; # 4.7-2013-q3-update
+-in
+-stdenv.mkDerivation {
+-  pname = "gcc-arm-embedded";
+-  inherit version;
 -
--with lib;
-+{ stdenv
-+, fetchurl
-+, ncurses5
-+, python27
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "gcc-arm-embedded";
-   version = "7-2018-q2-update";
-   subdir = "7-2018q2";
- 
--  src =
--  if stdenv.isLinux then
--    fetchurl {
--      url = "https://developer.arm.com/-/media/Files/downloads/gnu-rm/${subdir}/gcc-arm-none-eabi-${version}-linux.tar.bz2";
--      sha256="0sgysp3hfpgrkcbfiwkp0a7ymqs02khfbrjabm52b5z61sgi05xv";
--    }
--  else if stdenv.isDarwin then
--    fetchurl {
--      url = "https://developer.arm.com/-/media/Files/downloads/gnu-rm/${subdir}/gcc-arm-none-eabi-${version}-mac.tar.bz2";
--      sha256="0nc7m0mpa39qyhfyydxkkyqm7spfc27xf6ygi2vd2aym4r9azi61";
--    }
--  else throw "unsupported platform";
-+  suffix = {
-+    x86_64-darwin = "mac";
-+    x86_64-linux  = "linux";
-+  }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-+
-+  src = fetchurl {
-+    url = "https://developer.arm.com/-/media/Files/downloads/gnu-rm/${subdir}/gcc-arm-none-eabi-${version}-${suffix}.tar.bz2";
-+    sha256 = {
-+      x86_64-darwin = "0nc7m0mpa39qyhfyydxkkyqm7spfc27xf6ygi2vd2aym4r9azi61";
-+      x86_64-linux  = "0sgysp3hfpgrkcbfiwkp0a7ymqs02khfbrjabm52b5z61sgi05xv";
-+    }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-+  };
- 
-   phases = [ "unpackPhase" "installPhase" "fixupPhase" ];
- 
-@@ -39,11 +41,11 @@ stdenv.mkDerivation rec {
-     done
-   '';
- 
--  meta = {
--    description = "Pre-built GNU toolchain from ARM Cortex-M & Cortex-R processors (Cortex-M0/M0+/M3/M4/M7, Cortex-R4/R5/R7/R8)";
--    homepage = https://developer.arm.com/open-source/gnu-toolchain/gnu-rm;
-+  meta = with stdenv.lib; {
-+    description = "Pre-built GNU toolchain from ARM Cortex-M & Cortex-R processors";
-+    homepage = "https://developer.arm.com/open-source/gnu-toolchain/gnu-rm";
-     license = with licenses; [ bsd2 gpl2 gpl3 lgpl21 lgpl3 mit ];
-     maintainers = with maintainers; [ prusnak ];
--    platforms = platforms.linux;
-+    platforms = [ "x86_64-linux" "x86_64-darwin" ];
-   };
- }
-diff --git a/pkgs/development/compilers/gcc-arm-embedded/8/default.nix b/pkgs/development/compilers/gcc-arm-embedded/8/default.nix
-index b2815cc71849..510889dad621 100644
---- a/pkgs/development/compilers/gcc-arm-embedded/8/default.nix
-+++ b/pkgs/development/compilers/gcc-arm-embedded/8/default.nix
-@@ -1,24 +1,26 @@
--{ stdenv, lib, fetchurl, ncurses5, python27 }:
+-  src = fetchurl {
+-    url = "https://launchpad.net/gcc-arm-embedded/${dirName_}/${subdirName_}/+download/gcc-arm-none-eabi-${underscoreVersion}-linux.tar.bz2";
+-    sha256 = sha256;
+-  };
 -
--with lib;
-+{ stdenv
-+, fetchurl
-+, ncurses5
-+, python27
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "gcc-arm-embedded";
-   version = "8-2019-q3-update";
-   subdir = "8-2019q3/RC1.1";
- 
--  src =
--  if stdenv.isLinux then
--    fetchurl {
--      url = "https://developer.arm.com/-/media/Files/downloads/gnu-rm/${subdir}/gcc-arm-none-eabi-${version}-linux.tar.bz2";
--      sha256="b50b02b0a16e5aad8620e9d7c31110ef285c1dde28980b1a9448b764d77d8f92";
--    }
--  else if stdenv.isDarwin then
--    fetchurl {
--      url = "https://developer.arm.com/-/media/Files/downloads/gnu-rm/${subdir}/gcc-arm-none-eabi-${version}-mac.tar.bz2";
--      sha256="fc235ce853bf3bceba46eff4b95764c5935ca07fc4998762ef5e5b7d05f37085";
--    }
--  else throw "unsupported platform";
-+  suffix = {
-+    x86_64-darwin = "mac";
-+    x86_64-linux  = "linux";
-+  }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-+
-+  src = fetchurl {
-+    url = "https://developer.arm.com/-/media/Files/downloads/gnu-rm/${subdir}/gcc-arm-none-eabi-${version}-${suffix}.tar.bz2";
-+    sha256 = {
-+      x86_64-darwin = "fc235ce853bf3bceba46eff4b95764c5935ca07fc4998762ef5e5b7d05f37085";
-+      x86_64-linux  = "b50b02b0a16e5aad8620e9d7c31110ef285c1dde28980b1a9448b764d77d8f92";
-+    }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-+  };
- 
-   phases = [ "unpackPhase" "installPhase" "fixupPhase" ];
- 
-@@ -39,11 +41,11 @@ stdenv.mkDerivation rec {
-     done
-   '';
- 
--  meta = {
--    description = "Pre-built GNU toolchain from ARM Cortex-M & Cortex-R processors (Cortex-M0/M0+/M3/M4/M7, Cortex-R4/R5/R7/R8)";
--    homepage = https://developer.arm.com/open-source/gnu-toolchain/gnu-rm;
-+  meta = with stdenv.lib; {
-+    description = "Pre-built GNU toolchain from ARM Cortex-M & Cortex-R processors";
-+    homepage = "https://developer.arm.com/open-source/gnu-toolchain/gnu-rm";
-     license = with licenses; [ bsd2 gpl2 gpl3 lgpl21 lgpl3 mit ];
-     maintainers = with maintainers; [ prusnak ];
+-  nativeBuildInputs = [ bzip2 patchelf ];
+-
+-  dontPatchELF = true;
+-
+-  phases = "unpackPhase patchPhase installPhase";
+-
+-  installPhase = ''
+-    mkdir -pv $out
+-    cp -r ./* $out
+-    ln -s $out/share/doc/gcc-arm-none-eabi/man $out/man
+-
+-    for f in $(find $out); do
+-      if [ -f "$f" ] && patchelf "$f" 2> /dev/null; then
+-        patchelf --set-interpreter ${getLib glibc}/lib/ld-linux.so.2 \
+-                 --set-rpath ${stdenv.lib.makeLibraryPath [ "$out" gcc ncurses ]} \
+-                 "$f" || true
+-      fi
+-    done
+-  '';
+-
+-  meta = with stdenv.lib; {
+-    description = "Pre-built GNU toolchain from ARM Cortex-M & Cortex-R processors (Cortex-M0/M0+/M3/M4, Cortex-R4/R5/R7)";
+-    homepage = https://launchpad.net/gcc-arm-embedded;
+-    license = with licenses; [ bsd2 gpl2 gpl3 lgpl21 lgpl3 mit ];
+-    maintainers = [ maintainers.rasendubi ];
 -    platforms = platforms.linux;
-+    platforms = [ "x86_64-linux" "x86_64-darwin" ];
-   };
- }
-diff --git a/pkgs/development/compilers/gcc-arm-embedded/9/default.nix b/pkgs/development/compilers/gcc-arm-embedded/9/default.nix
-index 02217b3a4617..8ded47d6e370 100644
---- a/pkgs/development/compilers/gcc-arm-embedded/9/default.nix
-+++ b/pkgs/development/compilers/gcc-arm-embedded/9/default.nix
-@@ -9,23 +9,20 @@ stdenv.mkDerivation rec {
-   version = "9-2019-q4-major";
-   subdir = "9-2019q4/RC2.1";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6ecd5b0b4e73..08db37194dcb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8077,32 +8077,6 @@ in
  
--  src =
--    if stdenv.system == "x86_64-linux" then
--      fetchurl {
--        url = "https://developer.arm.com/-/media/Files/downloads/gnu-rm/${subdir}/gcc-arm-none-eabi-${version}-x86_64-linux.tar.bz2";
--        sha256="bcd840f839d5bf49279638e9f67890b2ef3a7c9c7a9b25271e83ec4ff41d177a";
--      }
--    else if stdenv.system == "aarch64-linux" then
--      fetchurl {
--        url = "https://developer.arm.com/-/media/Files/downloads/gnu-rm/${subdir}/gcc-arm-none-eabi-${version}-aarch64-linux.tar.bz2";
--        sha256="1f5b9309006737950b2218250e6bb392e2d68d4f1a764fe66be96e2a78888d83";
--      }
--    else if stdenv.system == "x86_64-darwin" then
--      fetchurl {
--        url = "https://developer.arm.com/-/media/Files/downloads/gnu-rm/${subdir}/gcc-arm-none-eabi-${version}-mac.tar.bz2";
--        sha256="1249f860d4155d9c3ba8f30c19e7a88c5047923cea17e0d08e633f12408f01f0";
--      }
--    else throw "unsupported platform";
-+  suffix = {
-+    aarch64-linux = "aarch64-linux";
-+    x86_64-darwin = "mac";
-+    x86_64-linux  = "x86_64-linux";
-+  }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-+
-+  src = fetchurl {
-+    url = "https://developer.arm.com/-/media/Files/downloads/gnu-rm/${subdir}/gcc-arm-none-eabi-${version}-${suffix}.tar.bz2";
-+    sha256 = {
-+      aarch64-linux = "1f5b9309006737950b2218250e6bb392e2d68d4f1a764fe66be96e2a78888d83";
-+      x86_64-darwin = "1249f860d4155d9c3ba8f30c19e7a88c5047923cea17e0d08e633f12408f01f0";
-+      x86_64-linux  = "bcd840f839d5bf49279638e9f67890b2ef3a7c9c7a9b25271e83ec4ff41d177a";
-+    }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-+  };
+   gcl_2_6_13_pre = callPackage ../development/compilers/gcl/2.6.13-pre.nix { };
  
-   phases = [ "unpackPhase" "installPhase" "fixupPhase" ];
- 
+-  gcc-arm-embedded-4_7 = pkgsi686Linux.callPackage ../development/compilers/gcc-arm-embedded {
+-    version = "4.7-2013q3-20130916";
+-    releaseType = "update";
+-    sha256 = "1bd9bi9q80xn2rpy0rn1vvj70rh15kb7dmah0qs4q2rv78fqj40d";
+-    ncurses = pkgsi686Linux.ncurses5;
+-  };
+-  gcc-arm-embedded-4_8 = pkgsi686Linux.callPackage ../development/compilers/gcc-arm-embedded {
+-    version = "4.8-2014q1-20140314";
+-    releaseType = "update";
+-    sha256 = "ce92859550819d4a3d1a6e2672ea64882b30afa2c08cf67fa8e1d93788c2c577";
+-    ncurses = pkgsi686Linux.ncurses5;
+-  };
+-  gcc-arm-embedded-4_9 = pkgsi686Linux.callPackage ../development/compilers/gcc-arm-embedded {
+-    version = "4.9-2015q1-20150306";
+-    releaseType = "update";
+-    sha256 = "c5e0025b065750bbd76b5357b4fc8606d88afbac9ff55b8a82927b4b96178154";
+-    ncurses = pkgsi686Linux.ncurses5;
+-  };
+-  gcc-arm-embedded-5 = pkgs.pkgsi686Linux.callPackage ../development/compilers/gcc-arm-embedded {
+-    dirName = "5.0";
+-    subdirName = "5-2016-q2-update";
+-    version = "5.4-2016q2-20160622";
+-    releaseType = "update";
+-    sha256 = "1r0rqbnw7rf94f5bsa3gi8bick4xb7qnp1dkvdjfbvqjvysvc44r";
+-    ncurses = pkgsi686Linux.ncurses5;
+-  };
+   gcc-arm-embedded-6 = callPackage ../development/compilers/gcc-arm-embedded/6 {};
+   gcc-arm-embedded-7 = callPackage ../development/compilers/gcc-arm-embedded/7 {};
+   gcc-arm-embedded-8 = callPackage ../development/compilers/gcc-arm-embedded/8 {};
