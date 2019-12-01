@@ -1,31 +1,31 @@
-From: "Robin Stumm" <serverkorken@gmail.com>
+From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buku: fix bukuserver
-Date: Sun, 01 Dec 2019 12:30:17 +0000
-Message-ID: <74781.patch.fd2328a067a6@nixpkgs.nixlore.dev>
-In-Reply-To: <74781@nixpkgs.nixlore.dev>
-References: <74781@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ramp-workflow: init at v0.2.0+53.gf48b024
+Date: Sun, 01 Dec 2019 12:31:41 +0000
+Message-ID: <74782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74781/commits/fd2328a067a60ecf6a870af809b25f66090c3d12
-X-GitHub-Login: dermetfan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74782
+X-GitHub-Login: GuillaumeDesforges
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-add missing python module `flask-admin`
----
- pkgs/applications/misc/buku/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
+`ramp-workflow` was not part of nixpkgs.
 
-diff --git a/pkgs/applications/misc/buku/default.nix b/pkgs/applications/misc/buku/default.nix
-index ac65341d4988..98f6e2895d18 100644
---- a/pkgs/applications/misc/buku/default.nix
-+++ b/pkgs/applications/misc/buku/default.nix
-@@ -27,6 +27,7 @@ with python3.pkgs; buildPythonApplication rec {
-     requests
-     urllib3
-     flask
-+    flask-admin
-     flask-api
-     flask-bootstrap
-     flask-paginate
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74782
+base-commit: da3a320d1314c8b72cd1a481d19ffa3dc5e52e08
