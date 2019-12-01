@@ -1,38 +1,36 @@
-From: "pacien" <pacien.trangirard@pacien.net>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.matrix-nio: add missing dependency (cachetools)
-Date: Sun, 01 Dec 2019 02:37:47 +0000
-Message-ID: <74766.patch.d44c0b2d42d0@nixpkgs.nixlore.dev>
-In-Reply-To: <74766@nixpkgs.nixlore.dev>
-References: <74766@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] twinkle: init at 1.10.2
+Date: Sun, 01 Dec 2019 03:49:53 +0000
+Message-ID: <74767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74766/commits/d44c0b2d42d09b112e24bd2ebc545e2124a777ff
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74767
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/matrix-nio/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
+Need this for myself, useful for others as well.
 
-diff --git a/pkgs/development/python-modules/matrix-nio/default.nix b/pkgs/development/python-modules/matrix-nio/default.nix
-index 8658130d9f6a..9f5a086f2ee5 100644
---- a/pkgs/development/python-modules/matrix-nio/default.nix
-+++ b/pkgs/development/python-modules/matrix-nio/default.nix
-@@ -1,6 +1,6 @@
- { lib, buildPythonPackage, fetchFromGitHub, git,
-   attrs, future, peewee, h11, h2, atomicwrites, pycryptodome, sphinx, Logbook, jsonschema,
--  python-olm, unpaddedbase64, aiohttp }:
-+  python-olm, unpaddedbase64, aiohttp, cachetools }:
- 
- buildPythonPackage rec {
-   pname = "nio";
-@@ -36,6 +36,7 @@ buildPythonPackage rec {
-     python-olm
-     unpaddedbase64
-     aiohttp
-+    cachetools
-   ];
- 
-   doCheck = false;
+###### Things done
+
+Added the twinkle package
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74767
+base-commit: 928fdab4a100be81739592d115ff7fc734fae3ca
