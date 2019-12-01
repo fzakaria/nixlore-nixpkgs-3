@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [r19.09] haproxy: add patches for CVE-2019-19330
-Date: Sun, 01 Dec 2019 18:02:04 +0000
-Message-ID: <74794.c560137738@nixpkgs.nixlore.dev>
-In-Reply-To: <74794@nixpkgs.nixlore.dev>
-References: <74794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.matomo: port to python
+Date: Sun, 01 Dec 2019 18:11:20 +0000
+Message-ID: <74756.c560138708@nixpkgs.nixlore.dev>
+In-Reply-To: <74756@nixpkgs.nixlore.dev>
+References: <74756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74794#issuecomment-560137738
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74756#issuecomment-560138708
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~Actually - only one of these three patches needs context adjustment. I think I'm going to pull in the unadjusted ones using `fetchpatch` instead of balling the whole thing up into a single patch. Stay tuned...~ Ok, all done.
+One possibility would be something like this: https://gist.github.com/mmilata/a83d34417522f61c2dde33778e7a2065 (and add the beta to all-tests.nix: https://github.com/mmilata/nixpkgs/commit/1a9216a0eb91788287c48433d9f65a437c28c709#diff-8e2944fa8b75f34d13428287028e1323)
+
+Not sure if it's better or even different wrt VM reuse. Disadvantage is that I don't know how to run the `matomo-beta` test from command line:D
