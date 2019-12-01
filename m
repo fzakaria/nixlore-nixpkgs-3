@@ -1,43 +1,39 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] [cpan2nix] perlPackages.TypeTiny: 1.004004 -> 1.006000
-Date: Sun, 01 Dec 2019 17:58:26 +0000
-Message-ID: <74795.patch.594c7d4240c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] [cpan2nix] perlPackages.DataCompare: 1.26 -> 1.27
+Date: Sun, 01 Dec 2019 17:58:27 +0000
+Message-ID: <74795.patch.ae671647db6f@nixpkgs.nixlore.dev>
 In-Reply-To: <74795@nixpkgs.nixlore.dev>
 References: <74795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74795/commits/594c7d4240c2d65dbf87fb2c460b71b88e8078cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74795/commits/ae671647db6f9354727db60fcc7cc3a035310012
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index a3a3c2c016c1..0d6dd3a7bf3a 100644
+index 0d6dd3a7bf3a..be3e71ea9f46 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -19663,16 +19663,17 @@ let
+@@ -3817,12 +3817,12 @@ let
  
-   TypeTiny = buildPerlPackage {
-     pname = "Type-Tiny";
--    version = "1.004004";
-+    version = "1.006000";
+   DataCompare = buildPerlPackage {
+     pname = "Data-Compare";
+-    version = "1.26";
++    version = "1.27";
      src = fetchurl {
--      url = mirror://cpan/authors/id/T/TO/TOBYINK/Type-Tiny-1.004004.tar.gz;
--      sha256 = "081281ea004cdd89003d938aa52c1398e24411dd8f7163b14d0977a13f7062be";
-+      url = mirror://cpan/authors/id/T/TO/TOBYINK/Type-Tiny-1.006000.tar.gz;
-+      sha256 = "d5a60013df0b4a108e5755cfea84a8e81b1eacd4a91f6f17a5515a864ed7fd00";
+-      url = mirror://cpan/authors/id/D/DC/DCANTRELL/Data-Compare-1.26.tar.gz;
+-      sha256 = "03g0z2w8hz7750x6wkl6zq7shk12fry44gkzrz7b904s5fmphl4p";
++      url = mirror://cpan/authors/id/D/DC/DCANTRELL/Data-Compare-1.27.tar.gz;
++      sha256 = "1gg8rqbv3x6a1lrpabv6vnlab53zxmpwz2ygad9fcx4gygqj12l1";
      };
-     propagatedBuildInputs = [ ExporterTiny ];
-     meta = {
-       description = "Tiny, yet Moo(se)-compatible type constraint";
-       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
-     };
-+    buildInputs = [ TestMemoryCycle ];
+-    propagatedBuildInputs = [ FileFindRule ];
++    propagatedBuildInputs = [ Clone FileFindRule ];
    };
  
-   TypesSerialiser = buildPerlPackage {
+   DataDump = buildPerlPackage {
