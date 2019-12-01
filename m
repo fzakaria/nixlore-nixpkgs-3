@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/73] feat: add cinnamon
-Date: Sun, 01 Dec 2019 01:27:19 +0000
-Message-ID: <74242.c560036510@nixpkgs.nixlore.dev>
-In-Reply-To: <74242@nixpkgs.nixlore.dev>
-References: <74242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ferm: port test to python
+Date: Sun, 01 Dec 2019 01:27:56 +0000
+Message-ID: <74513.merged.1575163676@nixpkgs.nixlore.dev>
+In-Reply-To: <74513@nixpkgs.nixlore.dev>
+References: <74513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74242#issuecomment-560036510
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74513
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adwaita GTK theme is built into GTK.
+Merged into master as eabf256408a7cd3f5f0bc41ade9cb18b83855d36.
