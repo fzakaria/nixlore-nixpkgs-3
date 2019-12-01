@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] [cpan2nix] perlPackages.MojoliciousPluginOpenAPI: 2.17 -> 2.18
-Date: Sun, 01 Dec 2019 17:58:42 +0000
-Message-ID: <74795.patch.32281d018174@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] [cpan2nix] perlPackages.LWP: 6.39 -> 6.42
+Date: Sun, 01 Dec 2019 17:58:43 +0000
+Message-ID: <74795.patch.07af1c4c7150@nixpkgs.nixlore.dev>
 In-Reply-To: <74795@nixpkgs.nixlore.dev>
 References: <74795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74795/commits/32281d0181740aeb8adf42d8ed6cc88bef9526b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74795/commits/07af1c4c7150b0a44afa53001bab3fe794a259c2
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 9ae08914be95..44cb821bef03 100644
+index 44cb821bef03..272313be49b2 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -11804,10 +11804,10 @@ let
+@@ -10461,10 +10461,10 @@ let
  
-   MojoliciousPluginOpenAPI = buildPerlPackage {
-     pname = "Mojolicious-Plugin-OpenAPI";
--    version = "2.17";
-+    version = "2.18";
+   LWP = buildPerlPackage {
+     pname = "libwww-perl";
+-    version = "6.39";
++    version = "6.42";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/J/JH/JHTHORSEN/Mojolicious-Plugin-OpenAPI-2.17.tar.gz";
--      sha256 = "c20f8b07fb8582fdbf0b540f4cfc5fe95f262743522a160526024342a7f0a1f0";
-+      url = mirror://cpan/authors/id/J/JH/JHTHORSEN/Mojolicious-Plugin-OpenAPI-2.18.tar.gz;
-+      sha256 = "340afe815e6195bc0ed5abcf5bcd0fdedf0be62656cede1768cfd99b62633d23";
+-      url = mirror://cpan/authors/id/O/OA/OALDERS/libwww-perl-6.39.tar.gz;
+-      sha256 = "9a8d7747938aa75d7d524c71574ae7f99ca66a5dac8255a7f7759f373e7774d5";
++      url = mirror://cpan/authors/id/O/OA/OALDERS/libwww-perl-6.42.tar.gz;
++      sha256 = "34253337a3404c4209d0e45377c9176d0ab6ea4b4570e3a597e26157181741d1";
      };
-     propagatedBuildInputs = [ JSONValidator ];
-     meta = {
+     propagatedBuildInputs = [ FileListing HTMLParser HTTPCookies HTTPDaemon HTTPNegotiate NetHTTP TryTiny WWWRobotRules ];
+     # support cross-compilation by avoiding using `has_module` which does not work in miniperl (it requires B native module)
