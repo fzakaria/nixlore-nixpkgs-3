@@ -1,23 +1,18 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Minimal: 3.7.4 -> 3.7.5
-Date: Sun, 01 Dec 2019 20:13:57 +0000
-Message-ID: <73824.rc352369571@nixpkgs.nixlore.dev>
-In-Reply-To: <73824.patch.1bfd0114beb1@nixpkgs.nixlore.dev>
-References: <73824@nixpkgs.nixlore.dev> <73824.patch.1bfd0114beb1@nixpkgs.nixlore.dev>
+Subject: Re: monero cannot connect to ledger s
+Date: Sun, 01 Dec 2019 20:53:02 +0000
+Message-ID: <73867.c560157687@nixpkgs.nixlore.dev>
+In-Reply-To: <73867@nixpkgs.nixlore.dev>
+References: <73867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73824#discussion_r352369571
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73867#issuecomment-560157687
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-> @@ -46,7 +46,7 @@ with pkgs;
->          inherit hasDistutilsCxxPatch pythonForBuild;
->    };
->  
-> -in {
-> +in rec {
+> with version 14 of monero and it worked for me once more
 
-Why was this `rec` added? It doesn't seem to be necessary and breaks overriding/adding packages in the Python package set in an overlay using `packageOverrides`. The overrides do not end up applied to `python3Packages.python.pkgs`.
+It has to be something in 0.15 then. Maybe I missed some optional library...
+I'll look into this.
