@@ -1,15 +1,15 @@
-From: "shazow" <shazow@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cataclysm-dda-git: 2019-05-03 -> 2019-11-22
-Date: Sun, 01 Dec 2019 16:34:41 +0000
-Message-ID: <74064.c560128555@nixpkgs.nixlore.dev>
-In-Reply-To: <74064@nixpkgs.nixlore.dev>
-References: <74064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] fplll: 5.2.1 -> 5.3.0, python.pkgs.fpylll: 0.4.1dev -> 0.5.0dev
+Date: Sun, 01 Dec 2019 16:39:28 +0000
+Message-ID: <74372.c560129098@nixpkgs.nixlore.dev>
+In-Reply-To: <74372@nixpkgs.nixlore.dev>
+References: <74372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74064#issuecomment-560128555
-X-GitHub-Login: shazow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74372#issuecomment-560129098
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mnacamura Force-pushed the change, can you confirm it works for you on Darwin now? I don't have access to a Darwin machine. :) Thanks!
+Well, you might have already heard of some complaints about the new version breaking Sage. (And no other use of this package seems to be known)
