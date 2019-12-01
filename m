@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "thmzlt" <thmzlt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libzip: 1.3.0 -> 1.5.2
-Date: Fri, 29 Nov 2019 22:50:38 +0000
-Message-ID: <68597.c559891155@nixpkgs.nixlore.dev>
-In-Reply-To: <68597@nixpkgs.nixlore.dev>
-References: <68597@nixpkgs.nixlore.dev>
+Subject: Re: dockerTools.buildLayeredImage fails while building bulk-layers.drv
+Date: Sun, 01 Dec 2019 18:05:50 +0000
+Message-ID: <68672.c560138108@nixpkgs.nixlore.dev>
+In-Reply-To: <68672@nixpkgs.nixlore.dev>
+References: <68672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68597#issuecomment-559891155
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68672#issuecomment-560138108
+X-GitHub-Login: thmzlt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! :tada:
+I'm getting this error as well when trying to build a layered image from Nix running in a Docker image created with `buildImageWithNixDb`.
