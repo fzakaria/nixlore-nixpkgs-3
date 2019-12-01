@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] [cpan2nix] perlPackages.ImageSane: 4 -> 5
-Date: Sun, 01 Dec 2019 17:58:40 +0000
-Message-ID: <74795.patch.fe637ef439b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] [cpan2nix] perlPackages.JSONValidator: 3.15 -> 3.16
+Date: Sun, 01 Dec 2019 17:58:41 +0000
+Message-ID: <74795.patch.029b05ba04de@nixpkgs.nixlore.dev>
 In-Reply-To: <74795@nixpkgs.nixlore.dev>
 References: <74795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74795/commits/fe637ef439b09f0a732067f683d807b8b591722b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74795/commits/029b05ba04de8080a6a46b8bab1907fa41f47785
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index c2c8b1195d54..f1183833d7ba 100644
+index f1183833d7ba..9ae08914be95 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -8863,10 +8863,10 @@ let
+@@ -9536,10 +9536,10 @@ let
  
-   ImageSane = buildPerlPackage {
-     pname = "Image-Sane";
--    version = "4";
-+    version = "5";
+   JSONValidator = buildPerlPackage {
+     pname = "JSON-Validator";
+-    version = "3.15";
++    version = "3.16";
      src = fetchurl {
--      url = mirror://cpan/authors/id/R/RA/RATCLIFFE/Image-Sane-4.tar.gz;
--      sha256 = "f970a0314e554f6fe29dcc651aec5bd45b32d547801d304434ae80b4b806896b";
-+      url = mirror://cpan/authors/id/R/RA/RATCLIFFE/Image-Sane-5.tar.gz;
-+      sha256 = "229aa0e9f049efa760f3c2f6e61d9d539af43d8f764b50a6e03064b4729a35ff";
+-      url = "mirror://cpan/authors/id/J/JH/JHTHORSEN/JSON-Validator-3.15.tar.gz";
+-      sha256 = "ce14ed018b9843ef022c4c14e2171545d3da92e533c8f122b8e33f27444b2a6c";
++      url = mirror://cpan/authors/id/J/JH/JHTHORSEN/JSON-Validator-3.16.tar.gz;
++      sha256 = "d20775cf5fb1a61a6054a5bd3ce45b5371ac8ed483efca3cb8dc8a09937efe4e";
      };
-     buildInputs = [ pkgs.sane-backends ExtUtilsDepends ExtUtilsPkgConfig TestRequires TryTiny ];
-     propagatedBuildInputs = [ ExceptionClass Readonly ];
+     buildInputs = [ TestDeep ];
+     propagatedBuildInputs = [ DataValidateDomain DataValidateIP Mojolicious NetIDNEncode YAMLLibYAML ];
