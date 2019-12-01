@@ -1,17 +1,15 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "kim0" <kim0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.matomo: port to python
-Date: Sun, 01 Dec 2019 11:47:07 +0000
-Message-ID: <74756.r324934895@nixpkgs.nixlore.dev>
-In-Reply-To: <74756@nixpkgs.nixlore.dev>
-References: <74756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmrig: 5.0.1 -> 5.1.0
+Date: Sun, 01 Dec 2019 11:53:53 +0000
+Message-ID: <74778.c560098056@nixpkgs.nixlore.dev>
+In-Reply-To: <74778@nixpkgs.nixlore.dev>
+References: <74778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74756#pullrequestreview-324934895
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74778#issuecomment-560098056
+X-GitHub-Login: kim0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: cleverca22 <cleverca22@users.noreply.github.com>
+cc @srhb @volth
