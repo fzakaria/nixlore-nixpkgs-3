@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libxl: 3.8.5 -> 3.8.7
-Date: Sun, 01 Dec 2019 15:00:07 +0000
-Message-ID: <74450.merged.1575212407@nixpkgs.nixlore.dev>
-In-Reply-To: <74450@nixpkgs.nixlore.dev>
-References: <74450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] fplll: 5.2.1 -> 5.3.0, python.pkgs.fpylll: 0.4.1dev -> 0.5.0dev
+Date: Sun, 01 Dec 2019 15:02:16 +0000
+Message-ID: <74372.c560118311@nixpkgs.nixlore.dev>
+In-Reply-To: <74372@nixpkgs.nixlore.dev>
+References: <74372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74450
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74372#issuecomment-560118311
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c54b35a5b0fd70b789c801af799f5feb6b7c175.
+I don't have any opinion other than `nix-review` should pass -- which it currently doesn't do since this breaks `fpyll`. Those two probably need to be updated together.
