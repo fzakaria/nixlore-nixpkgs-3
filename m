@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snd: 19.8 -> 19.9
-Date: Sun, 01 Dec 2019 19:27:23 +0000
-Message-ID: <74633.merged.1575228443@nixpkgs.nixlore.dev>
-In-Reply-To: <74633@nixpkgs.nixlore.dev>
-References: <74633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotify-server: 2.0.11 -> 2.0.12
+Date: Sun, 01 Dec 2019 20:05:35 +0000
+Message-ID: <74613.c560152692@nixpkgs.nixlore.dev>
+In-Reply-To: <74613@nixpkgs.nixlore.dev>
+References: <74613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74633
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74613#issuecomment-560152692
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d708716e3955041fe0f1061ff1e4f056b9128f4.
+Right right right... Fixed, thanks!
