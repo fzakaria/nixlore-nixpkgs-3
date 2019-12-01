@@ -1,15 +1,16 @@
-From: "marcus7070" <marcus7070@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging requests: CadQuery (python module)
-Date: Sun, 01 Dec 2019 03:47:30 +0000
-Message-ID: <72466.c560049753@nixpkgs.nixlore.dev>
-In-Reply-To: <72466@nixpkgs.nixlore.dev>
-References: <72466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k9s: 0.8.4 -> 0.9.3
+Date: Sun, 01 Dec 2019 19:25:05 +0000
+Message-ID: <72289.c560148410@nixpkgs.nixlore.dev>
+In-Reply-To: <72289@nixpkgs.nixlore.dev>
+References: <72289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72466#issuecomment-560049753
-X-GitHub-Login: marcus7070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72289#issuecomment-560148410
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#66254 has been merged, this can be closed.
+ping @kalbasit I think this PR is blocked waiting for your review, could you take a look? Thanks in advance. 
+I've been using k9s with my update for almost a month without problems.
