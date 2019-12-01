@@ -1,23 +1,37 @@
-From: "ahiaao" <ahiaao@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] NEW Athame-zsh
-Date: Sun, 01 Dec 2019 22:11:00 +0000
-Message-ID: <74804.c560166003@nixpkgs.nixlore.dev>
-In-Reply-To: <74804@nixpkgs.nixlore.dev>
-References: <74804@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gdb: Fix safe path for cross
+Date: Sun, 01 Dec 2019 22:14:54 +0000
+Message-ID: <74806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74804#issuecomment-560166003
-X-GitHub-Login: ahiaao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74806
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I recommend rereading [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md). Specifically the sections about commit messages and meta.description.
+###### Motivation for this change
 
-This does not seem to respect the directory structure. Maybe move pkgs/shells/zsh/athame-zsh.nix to pkgs/shells/zsh/zsh-athame/default.nix
+I was wrong, `gdb` is currently target-specific, so this is fine for now.
 
-athame and vimbed should probably be packaged separately.
+###### Things done
 
-Do you actually need to override zsh? The other zsh addons do not seem to need to do this.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Are you able to reference the patch you are applying in postPatch in the actual patch stage? Also are two of those lines in postPatch just comments? If so, then those should be removed.
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74806
+base-commit: 6662f5be2d0eefb297c420f3b092465a498f465b
