@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Paperwork update
-Date: Sun, 01 Dec 2019 11:51:04 +0000
-Message-ID: <74732.c560097778@nixpkgs.nixlore.dev>
-In-Reply-To: <74732@nixpkgs.nixlore.dev>
-References: <74732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [r19.09] libvpx: add patches for CVE-2019-9232, CVE-2019-9325, CVE-2019-9371, CVE-2019-9433
+Date: Sun, 01 Dec 2019 12:42:10 +0000
+Message-ID: <74751.c560103322@nixpkgs.nixlore.dev>
+In-Reply-To: <74751@nixpkgs.nixlore.dev>
+References: <74751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74732#issuecomment-560097778
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74751#issuecomment-560103322
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-About rewriting the history: my git-fu is not good enough. In any case, I ticked the checkbox "Allow edits from maintainers." so if it is important to you, feel free to edit this PR to your liking.
+All tests passed.
