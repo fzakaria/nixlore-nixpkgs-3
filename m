@@ -1,17 +1,17 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "shazow" <shazow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipset: 7.3 -> 7.4
-Date: Sat, 30 Nov 2019 23:51:38 +0000
-Message-ID: <74405.r324913608@nixpkgs.nixlore.dev>
-In-Reply-To: <74405@nixpkgs.nixlore.dev>
-References: <74405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cataclysm-dda-git: 2019-05-03 -> 2019-11-22
+Date: Sun, 01 Dec 2019 00:14:25 +0000
+Message-ID: <74064.c560032568@nixpkgs.nixlore.dev>
+In-Reply-To: <74064@nixpkgs.nixlore.dev>
+References: <74064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74405#pullrequestreview-324913608
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74064#issuecomment-560032568
+X-GitHub-Login: shazow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@mnacamura I tried changing the language with the tiles build, it works fine.
 
-Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
+Haven't had a chance to try it without tiles yet, got `nix-env -f . -iE 'p: (p {}).cataclysm-dda-git.override { tiles = false; }'` queued up, is that what you mean regarding the "console build"?
