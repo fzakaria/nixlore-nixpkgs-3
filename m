@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] [cpan2nix] perlPackages.TermTable: 0.014 -> 0.015
-Date: Sun, 01 Dec 2019 17:58:16 +0000
-Message-ID: <74795.patch.316649c53a7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] [cpan2nix] perlPackages.TestCompile: v2.3.0 -> v2.3.1
+Date: Sun, 01 Dec 2019 17:58:17 +0000
+Message-ID: <74795.patch.fce998885085@nixpkgs.nixlore.dev>
 In-Reply-To: <74795@nixpkgs.nixlore.dev>
 References: <74795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74795/commits/316649c53a7f148957b71210ae84f954ca61bf81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74795/commits/fce998885085710486c47e5e99f124918ae9400b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index a7a7f7f1853a..4fe112f2cd92 100644
+index 4fe112f2cd92..e74ba29f7989 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -17180,10 +17180,10 @@ let
+@@ -17438,10 +17438,10 @@ let
  
-   TermTable = buildPerlPackage {
-     pname = "Term-Table";
--    version = "0.014";
-+    version = "0.015";
+   TestCompile = buildPerlModule {
+     pname = "Test-Compile";
+-    version = "2.3.0";
++    version = "2.3.1";
      src = fetchurl {
--      url = mirror://cpan/authors/id/E/EX/EXODIST/Term-Table-0.014.tar.gz;
--      sha256 = "167a0669e2ef8c6386ea4dd213495e445049493ce1d5097d5632c0e928b7426d";
-+      url = mirror://cpan/authors/id/E/EX/EXODIST/Term-Table-0.015.tar.gz;
-+      sha256 = "d8a18b2801f91f0e5d747147ce786964a76f91d18568652908a3dc06a9b948d5";
+-      url = mirror://cpan/authors/id/E/EG/EGILES/Test-Compile-v2.3.0.tar.gz;
+-      sha256 = "f61549769e55a9b251f83617b901c0461659b1360243ef046d4f112f7f4e4a8f";
++      url = mirror://cpan/authors/id/E/EG/EGILES/Test-Compile-v2.3.1.tar.gz;
++      sha256 = "1174cff010011ae43e6462755ccd8a6cf0372ca506705c60586f7b1748ff4ddf";
      };
-     propagatedBuildInputs = [ Importer ];
+     propagatedBuildInputs = [ UNIVERSALrequire ];
      meta = {
