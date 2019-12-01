@@ -1,25 +1,39 @@
-From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyperopt: init at 0.2.2
-Date: Sun, 01 Dec 2019 22:28:52 +0000
-Message-ID: <74783.c560167774@nixpkgs.nixlore.dev>
-In-Reply-To: <74783@nixpkgs.nixlore.dev>
-References: <74783@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] azure-cli: 2.0.76 -> 2.0.77
+Date: Sun, 01 Dec 2019 22:30:18 +0000
+Message-ID: <74807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74783#issuecomment-560167774
-X-GitHub-Login: GuillaumeDesforges
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74807
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[This issue](https://github.com/hyperopt/hyperopt/issues/580) is now solved, however there is still a problem with the tests.
+###### Motivation for this change
+new bump
 
-The full log is here: https://gist.github.com/GuillaumeDesforges/9aa019307f05d98065d7f4c6f85f4f21
+###### Things done
 
-The main issue seems to be that files that are not `.py` files were not copied for the test. 
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
+###### Notify maintainers
+
+cc @
 ```
-FileNotFoundError: [Errno 2] No such file or directory: '/build/hyperopt-0.2.2/hyperopt/atpe_models/scaling_model.json'
+azure-cli python27Packages.azure-loganalytics python27Packages.azure-mgmt-compute python37Packages.azure-loganalytics python37Packages.azure-mgmt-appconfiguration python37Packages.azure-mgmt-compute python37Packages.azure-mgmt-monitor python38Packages.azure-loganalytics python38Packages.azure-mgmt-appconfiguration python38Packages.azure-mgmt-compute python38Packages.azure-mgmt-monitor
 ```
 
-How can I add them to the list of files to copy ?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74807
+base-commit: bb1013511e1e5edcf314df8321acf2f3c536df0d
