@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdk-pixbuf: fix setup hook
-Date: Sun, 01 Dec 2019 17:26:55 +0000
-Message-ID: <74785.c560134157@nixpkgs.nixlore.dev>
-In-Reply-To: <74785@nixpkgs.nixlore.dev>
-References: <74785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] twinkle: init at 1.10.2
+Date: Sun, 01 Dec 2019 17:31:15 +0000
+Message-ID: <74767.rc352360229@nixpkgs.nixlore.dev>
+In-Reply-To: <74767.patch.367058a1ed73@nixpkgs.nixlore.dev>
+References: <74767@nixpkgs.nixlore.dev> <74767.patch.367058a1ed73@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74785#issuecomment-560134157
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74767#discussion_r352360229
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, it builds on other changes in staging. Never mind then.
+> diff --git a/pkgs/applications/networking/instant-messengers/twinkle/default.nix b/pkgs/applications/networking/instant-messengers/twinkle/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +    alsaLib
+> +    speex
+> +    ilbc
+> +  ];
+> +
+> +  nativeBuildInputs = [ cmake bison flex wrapQtAppsHook ];
+> +
+> +  cmakeFlags = [ /* "-DWITH_G729=On" bcg729 missing */ "-DWITH_SPEEX=On" "-DWITH_ILBC=On" /* "-DWITH_DIAMONDCARD=On" breaks compilation */ ];
+
+`bcg729` was added to nixpkgs in #74043 :)
