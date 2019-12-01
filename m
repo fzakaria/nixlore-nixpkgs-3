@@ -1,15 +1,15 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "shazow" <shazow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pango, pygtk: fixing up newer pango and pygtk
-Date: Sun, 01 Dec 2019 16:30:34 +0000
-Message-ID: <74282.c560128104@nixpkgs.nixlore.dev>
-In-Reply-To: <74282@nixpkgs.nixlore.dev>
-References: <74282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cataclysm-dda-git: 2019-05-03 -> 2019-11-22
+Date: Sun, 01 Dec 2019 16:34:41 +0000
+Message-ID: <74064.c560128555@nixpkgs.nixlore.dev>
+In-Reply-To: <74064@nixpkgs.nixlore.dev>
+References: <74064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74282#issuecomment-560128104
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74064#issuecomment-560128555
+X-GitHub-Login: shazow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note for later: We probably want a release-notes entry and possibly doc adjustments to that one, regarding deprecated bitmap fonts.
+@mnacamura Force-pushed the change, can you confirm it works for you on Darwin now? I don't have access to a Darwin machine. :) Thanks!
