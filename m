@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] perlPackages.XMLParser: 2.46 -> 2.44
-Date: Sun, 01 Dec 2019 17:57:56 +0000
-Message-ID: <74795.patch.ca04f87ff5c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] [cpan2nix] perlPackages.CPANPerlReleases: 4.14 -> 4.22
+Date: Sun, 01 Dec 2019 17:57:57 +0000
+Message-ID: <74795.patch.cdea5b44ac33@nixpkgs.nixlore.dev>
 In-Reply-To: <74795@nixpkgs.nixlore.dev>
 References: <74795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74795/commits/ca04f87ff5c139452fc0981fad861c1f0b6db99d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74795/commits/cdea5b44ac33de1399bb928a458ed26c44c56221
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 807c0eb15120..59b2641fb07f 100644
+index 59b2641fb07f..10177b3fbfbc 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -20399,10 +20399,10 @@ let
+@@ -3316,10 +3316,10 @@ let
  
-   XMLParser = buildPerlPackage {
-     pname = "XML-Parser";
--    version = "2.46";
-+    version = "2.44";
+   CPANPerlReleases = buildPerlPackage {
+     pname = "CPAN-Perl-Releases";
+-    version = "4.14";
++    version = "4.22";
      src = fetchurl {
--      url = mirror://cpan/authors/id/T/TO/TODDR/XML-Parser-2.46.tar.gz;
--      sha256 = "0pai3ik47q7rgnix9644c673fwydz52gqkxr9kxwq765j4j36cfk";
-+      url = mirror://cpan/authors/id/T/TO/TODDR/XML-Parser-2.44.tar.gz;
-+      sha256 = "05ij0g6bfn27iaggxf8nl5rhlwx6f6p6xmdav6rjcly3x5zd1s8s";
+-      url = mirror://cpan/authors/id/B/BI/BINGOS/CPAN-Perl-Releases-4.14.tar.gz;
+-      sha256 = "0ki6bc0wdc047nyx2j4byk8nsrnm18vn0nr1s1x9wh3xi0wasn7r";
++      url = mirror://cpan/authors/id/B/BI/BINGOS/CPAN-Perl-Releases-4.22.tar.gz;
++      sha256 = "1gwa1jzcv08fjg282jxakh24zni6ajgwhgraz6hjxk1j2hiaykjd";
      };
-     patchPhase = stdenv.lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
-       substituteInPlace Expat/Makefile.PL --replace 'use English;' '#'
+     meta = {
+       homepage = https://github.com/bingos/cpan-perl-releases;
