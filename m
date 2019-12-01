@@ -1,36 +1,40 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] [cpan2nix] perlPackages.DBDMock: 1.49 -> 1.52
-Date: Sun, 01 Dec 2019 17:58:31 +0000
-Message-ID: <74795.patch.eca421bd28ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] [cpan2nix] perlPackages.Moo: 2.003004 -> 2.003006
+Date: Sun, 01 Dec 2019 17:58:32 +0000
+Message-ID: <74795.patch.bf1d4d707b00@nixpkgs.nixlore.dev>
 In-Reply-To: <74795@nixpkgs.nixlore.dev>
 References: <74795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74795/commits/eca421bd28acd73f3b9e59081535b3427eed403a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74795/commits/bf1d4d707b00964287ca9ad498a6ed604f4fe709
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 35a487caa3c8..9b23d896529e 100644
+index 9b23d896529e..7dcc9fcd1e67 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -4811,10 +4811,10 @@ let
+@@ -11946,13 +11946,13 @@ let
  
-   DBDMock = buildPerlModule {
-     pname = "DBD-Mock";
--    version = "1.49";
-+    version = "1.52";
+   Moo = buildPerlPackage {
+     pname = "Moo";
+-    version = "2.003004";
++    version = "2.003006";
      src = fetchurl {
--      url = mirror://cpan/authors/id/J/JL/JLCOOPER/DBD-Mock-1.49.tar.gz;
--      sha256 = "3c88bd9322d3d1a215b0c8dad8b27f06885a063f8f47fb8747f6e86f8b9d7116";
-+      url = mirror://cpan/authors/id/J/JL/JLCOOPER/DBD-Mock-1.52.tar.gz;
-+      sha256 = "c33ac1118ff4e6a542e62e0fc56d9c0d4abecc442c7acb59c0975fc376812442";
+-      url = mirror://cpan/authors/id/H/HA/HAARG/Moo-2.003004.tar.gz;
+-      sha256 = "f8bbb625f8e963eabe05cff9048fdd72bdd26777404ff2c40bc690f558be91e1";
++      url = mirror://cpan/authors/id/H/HA/HAARG/Moo-2.003006.tar.gz;
++      sha256 = "bcb2092ab18a45005b5e2e84465ebf3a4999d8e82a43a09f5a94d859ae7f2472";
      };
-     propagatedBuildInputs = [ DBI ];
-     buildInputs = [ ModuleBuildTiny TestException ];
+     buildInputs = [ TestFatal ];
+-    propagatedBuildInputs = [ ClassMethodModifiers DevelGlobalDestruction ModuleRuntime RoleTiny SubQuote ];
++    propagatedBuildInputs = [ ClassMethodModifiers ModuleRuntime RoleTiny SubQuote ];
+     meta = {
+       description = "Minimalist Object Orientation (with Moose compatibility)";
+       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
