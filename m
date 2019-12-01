@@ -1,37 +1,44 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <git@JohnEricson.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gdb: Fix safe path for cross
-Date: Sun, 01 Dec 2019 22:14:54 +0000
-Message-ID: <74806@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdb: Fix safe path for cross
+Date: Sun, 01 Dec 2019 22:14:55 +0000
+Message-ID: <74806.patch.7ee98d8bb3d0@nixpkgs.nixlore.dev>
+In-Reply-To: <74806@nixpkgs.nixlore.dev>
+References: <74806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74806/commits/7ee98d8bb3d0aef5a395ae77f14b3255c2b84909
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I was wrong, `gdb` is currently target-specific, so this is fine for now.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74806
-base-commit: 6662f5be2d0eefb297c420f3b092465a498f465b
+ pkgs/development/tools/misc/gdb/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
+index 335699ee5600..e125b7418f6b 100644
+--- a/pkgs/development/tools/misc/gdb/default.nix
++++ b/pkgs/development/tools/misc/gdb/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv
++{ stdenv, targetPackages
+ 
+ # Build time
+ , fetchurl, pkgconfig, perl, texinfo, setupDebugInfoDirs, buildPackages
+@@ -8,9 +8,12 @@
+ 
+ , pythonSupport ? stdenv.hostPlatform == stdenv.buildPlatform && !stdenv.hostPlatform.isCygwin, python3 ? null
+ , guile ? null
+-# $debugdir:$datadir/auto-load are whitelisted by default by GDB
+-, safePaths ? [ "$debugdir" "$datadir/auto-load" stdenv.cc.cc.lib ]
+-
++, safePaths ? [
++   # $debugdir:$datadir/auto-load are whitelisted by default by GDB
++   "$debugdir" "$datadir/auto-load"
++   # targetPackages so we get the right libc when cross-compiling and using buildPackages.gdb
++   targetPackages.stdenv.cc.cc.lib
++  ]
+ }:
+ 
+ let
