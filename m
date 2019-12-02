@@ -1,15 +1,15 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGoModule: disable consult the checksum database on build
-Date: Mon, 02 Dec 2019 01:58:20 +0000
-Message-ID: <74811.c560194060@nixpkgs.nixlore.dev>
-In-Reply-To: <74811@nixpkgs.nixlore.dev>
-References: <74811@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.fido2 doesn't build
+Date: Mon, 02 Dec 2019 02:50:06 +0000
+Message-ID: <74805.c560205129@nixpkgs.nixlore.dev>
+In-Reply-To: <74805@nixpkgs.nixlore.dev>
+References: <74805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74811#issuecomment-560194060
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74805#issuecomment-560205129
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It fails anyway since it tries to hit the network right? This issue blocked me here until I changed the version of Go used, based on another package using a similar workaround: https://github.com/NixOS/nixpkgs/pull/73613
+Can reproduce, strange.  Good news is bumping (as I happened to do locally earlier today for other reasons, haha) seems to fix things-- can you confirm that moving to 0.8.1 as in 40ecc83d16f6c89b82870f655fe496792429fb32 fixes this?
