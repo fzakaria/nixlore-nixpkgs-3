@@ -1,27 +1,34 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "x123" <x123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] caddy2: init at 2.0.0-beta10
-Date: Mon, 02 Dec 2019 22:27:13 +0000
-Message-ID: <74843.rc352892565@nixpkgs.nixlore.dev>
-In-Reply-To: <74843@nixpkgs.nixlore.dev>
-References: <74843@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/timezone: port to python
+Date: Mon, 02 Dec 2019 22:31:07 +0000
+Message-ID: <74858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74843#discussion_r352892565
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74858
+X-GitHub-Login: x123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/caddy/default.nix b/pkgs/servers/caddy/default.nix
-> @@ -26,11 +23,4 @@ buildGoModule rec {
-> [...]
-> -  meta = with stdenv.lib; {
-> -    homepage = "https://caddyserver.com";
-> -    description = "Fast, cross-platform HTTP/2 web server with automatic HTTPS";
-> -    license = licenses.asl20;
-> -    maintainers = with maintainers; [ rushmorem fpletz zimbatm filalex77 ];
-> -  };
-> -}
-> +})
+###### Motivation for this change
+Port `timezone` test to python for https://github.com/NixOS/nixpkgs/issues/72828
 
-same goes for the meta information. In fact, meta information might actually be different.
+###### Things done
+Ported `timezone` test to python.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) `nixos/tests/timezone.nix`
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @lheckemann
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74858
+base-commit: bfee3a4989c93f042fb4f293c91ddb4ddb942dfb
