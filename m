@@ -1,15 +1,15 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fido2: 0.7.3 -> 0.8.1
-Date: Mon, 02 Dec 2019 16:01:24 +0000
-Message-ID: <74816.c560459429@nixpkgs.nixlore.dev>
-In-Reply-To: <74816@nixpkgs.nixlore.dev>
-References: <74816@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.fido2 doesn't build
+Date: Mon, 02 Dec 2019 16:05:11 +0000
+Message-ID: <74805.closed.1575302711@nixpkgs.nixlore.dev>
+In-Reply-To: <74805@nixpkgs.nixlore.dev>
+References: <74805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74816#issuecomment-560459429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74805
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, there seems to be a fix: solokeys/solo-python#47
+Closed.
