@@ -1,37 +1,90 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] ocamlPackages_latest.phylogenetics: init at unstable-2019-11-15
-Date: Mon, 02 Dec 2019 16:26:24 +0000
-Message-ID: <74837@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] ocamlPackages.cfstream: init at 1.3.0
+Date: Mon, 02 Dec 2019 16:26:25 +0000
+Message-ID: <74837.patch.6b8de994a102@nixpkgs.nixlore.dev>
+In-Reply-To: <74837@nixpkgs.nixlore.dev>
+References: <74837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74837/commits/6b8de994a1022f32502cf2ed6757afb8f508aa86
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add Biocaml, Gnuplot-Ocaml, and Phylogenetics packages.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74837
-base-commit: 47e5b157a2b98483eba002c5badca50bb96d4a26
+ .../ocaml-modules/cfstream/default.nix        | 30 +++++++++++++++++++
+ .../ocaml-modules/cfstream/git_commit.patch   | 13 ++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 3 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/cfstream/default.nix
+ create mode 100644 pkgs/development/ocaml-modules/cfstream/git_commit.patch
+
+diff --git a/pkgs/development/ocaml-modules/cfstream/default.nix b/pkgs/development/ocaml-modules/cfstream/default.nix
+new file mode 100644
+index 000000000000..db6d2b1d4401
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/cfstream/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv, buildDunePackage, fetchFromGitHub, m4, core_kernel, ounit }:
++
++buildDunePackage rec {
++  pname = "cfstream";
++  version = "1.3.0";
++
++  minimumOCamlVersion = "4.04.1";
++
++  src = fetchFromGitHub {
++    owner = "biocaml";
++    repo   = pname;
++    rev    = version;
++    sha256 = "1bpzpci0cx6r3sdk183mm603wgzvvj46nlx0lpx44108anxcxbak";
++  };
++
++  patches = [ ./git_commit.patch ];
++
++  buildInputs = [ m4 ];
++  checkInputs = [ ounit ];
++  propagatedBuildInputs = [ core_kernel ];
++
++  doCheck = true;
++
++  meta = with stdenv.lib; {
++    inherit (src.meta) homepage;
++    description = "Simple Core-inspired wrapper for standard library Stream module";
++    maintainers = [ maintainers.bcdarwin ];
++    license = licenses.lgpl21;
++  };
++}
+diff --git a/pkgs/development/ocaml-modules/cfstream/git_commit.patch b/pkgs/development/ocaml-modules/cfstream/git_commit.patch
+new file mode 100644
+index 000000000000..5f8d8f5ce31d
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/cfstream/git_commit.patch
+@@ -0,0 +1,13 @@
++diff --git a/lib/jbuild b/lib/jbuild
++index fcc5a39..d72d50c 100644
++--- a/lib/jbuild
+++++ b/lib/jbuild
++@@ -10,7 +10,7 @@
++ (rule (
++   (targets (GIT_COMMIT))
++   (deps (../bin/git_commit.sh))
++-  (action (with-stdout-to ${@} (run ${<})))
+++  (action (with-stdout-to ${@} (run echo "None")))
++ ))
++ 
++ (rule (
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index b6b7e7bae398..2be514f5a0e6 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -138,6 +138,8 @@ let
+ 
+     cairo2 = callPackage ../development/ocaml-modules/cairo2 { };
+ 
++    cfstream = callPackage ../development/ocaml-modules/cfstream { };
++
+     charInfo_width = callPackage ../development/ocaml-modules/charInfo_width { };
+ 
+     checkseum = callPackage ../development/ocaml-modules/checkseum { };
