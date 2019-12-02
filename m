@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/bluetooth: don't install obex tools by default
-Date: Sun, 01 Dec 2019 22:50:48 +0000
-Message-ID: <63607.merged.1575240648@nixpkgs.nixlore.dev>
+Date: Mon, 02 Dec 2019 11:16:06 +0000
+Message-ID: <63607.r325168500@nixpkgs.nixlore.dev>
 In-Reply-To: <63607@nixpkgs.nixlore.dev>
 References: <63607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63607
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63607#pullrequestreview-325168500
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15951cba08652a724c06c7ad4215b5aea8ede211.
+Perfect. Thanks! :smiley:
