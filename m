@@ -1,42 +1,45 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyfxa: fix tests
-Date: Mon, 02 Dec 2019 19:01:05 +0000
-Message-ID: <74848@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyfxa: fix tests
+Date: Mon, 02 Dec 2019 19:01:06 +0000
+Message-ID: <74848.patch.c644a3971625@nixpkgs.nixlore.dev>
+In-Reply-To: <74848@nixpkgs.nixlore.dev>
+References: <74848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74848/commits/c644a3971625d4e68923b2e33ddffee5c152a000
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed it was failing while reviewing: #74799
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-```
-[4 built, 3 copied (0.2 MiB), 0.1 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/74848
-3 package were built:
-python27Packages.pyfxa python37Packages.pyfxa python38Packages.pyfxa
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74848
-base-commit: 099e7759f100b366a389e6c92709d57ede81b86e
+ pkgs/development/python-modules/pyfxa/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyfxa/default.nix b/pkgs/development/python-modules/pyfxa/default.nix
+index be6502893a36..4bde8e9997ac 100644
+--- a/pkgs/development/python-modules/pyfxa/default.nix
++++ b/pkgs/development/python-modules/pyfxa/default.nix
+@@ -1,6 +1,6 @@
+ { lib, buildPythonPackage, fetchPypi
+ , requests, cryptography, pybrowserid, hawkauthlib, six
+-, grequests, mock, responses, unittest2 }:
++, grequests, mock, responses, pytest }:
+ 
+ buildPythonPackage rec {
+   pname = "PyFxA";
+@@ -21,9 +21,13 @@ buildPythonPackage rec {
+   ];
+ 
+   checkInputs = [
+-    grequests mock responses unittest2
++    grequests mock responses pytest
+   ];
+ 
++  checkPhase = ''
++    pytest
++  '';
++
+   meta = with lib; {
+     description = "Firefox Accounts client library for Python";
+     homepage = https://github.com/mozilla/PyFxA;
