@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.openarena: port to python
-Date: Mon, 02 Dec 2019 19:29:05 +0000
-Message-ID: <74759.merged.1575314945@nixpkgs.nixlore.dev>
-In-Reply-To: <74759@nixpkgs.nixlore.dev>
-References: <74759@nixpkgs.nixlore.dev>
+Subject: Re: gitea startup is broken
+Date: Mon, 02 Dec 2019 19:30:31 +0000
+Message-ID: <74849.c560545410@nixpkgs.nixlore.dev>
+In-Reply-To: <74849@nixpkgs.nixlore.dev>
+References: <74849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74759
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74849#issuecomment-560545410
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fdb65314fcb6d14bd568c6b31a9fe6b187a5408e.
+Removing the blacklist of `@chown` and `@privileged` gets us past the test, I think, but there's still problems with the socket.
