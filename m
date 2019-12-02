@@ -1,16 +1,16 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bash-completion: Fix tests with musl.
-Date: Mon, 02 Dec 2019 03:19:07 +0000
-Message-ID: <74813@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bash-completion: Fix tests with musl.
+Date: Mon, 02 Dec 2019 03:19:08 +0000
+Message-ID: <74813.patch.0a854379c43a@nixpkgs.nixlore.dev>
+In-Reply-To: <74813@nixpkgs.nixlore.dev>
+References: <74813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74813/commits/0a854379c43a257de5fba04a35703134d1faa291
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 Fixes test error
 
@@ -25,30 +25,42 @@ Fixes test error
     ../t/test_iconv.py:7: AssertionError
 
 by applying upstream commit not present in a newer release.
-
-See
-
-* https://github.com/scop/bash-completion/commit/2cdac1b9f24df62a1fa80c1824ee8524c9b02393
-* https://github.com/scop/bash-completion/issues/312
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @peti
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74813
-base-commit: bb1013511e1e5edcf314df8321acf2f3c536df0d
+ pkgs/shells/bash/bash-completion/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/shells/bash/bash-completion/default.nix b/pkgs/shells/bash/bash-completion/default.nix
+index fbc07c864948..fb9707c3224f 100644
+--- a/pkgs/shells/bash/bash-completion/default.nix
++++ b/pkgs/shells/bash/bash-completion/default.nix
+@@ -1,4 +1,6 @@
+ { stdenv, fetchFromGitHub
++, lib
++, fetchpatch
+ , autoreconfHook
+ , python3Packages
+ , bashInteractive
+@@ -6,6 +8,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "bash-completion";
++  # TODO: Remove musl patch below upon next release!
+   version = "2.9";
+ 
+   src = fetchFromGitHub {
+@@ -26,6 +29,15 @@ stdenv.mkDerivation rec {
+ 
+   patches = [
+     ./0001-Revert-build-Do-cmake-pc-and-profile-variable-replac.patch
++  ] ++ lib.optionals stdenv.hostPlatform.isMusl [
++    # TODO: Remove when https://github.com/scop/bash-completion/commit/2cdac1b9f24df62a1fa80c1824ee8524c9b02393
++    #       is availabe in a release in nixpkgs. see https://github.com/scop/bash-completion/issues/312.
++    # Fixes a test failure with musl.
++    (fetchpatch {
++     url = "https://github.com/scop/bash-completion/commit/2cdac1b9f24df62a1fa80c1824ee8524c9b02393.patch";
++     name = "bash-completion-musl-test_iconv-skip-option-completion-if-help-fails";
++     sha256 = "1l53d62zf01k625nzw3vcrxky93h7bzdpchgk4argxalrn17ckvb";
++    })
+   ];
+ 
+   # ignore ip_addresses because it tries to touch network
