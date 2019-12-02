@@ -1,29 +1,27 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/httpd: support overridable virtual hosts
-Date: Mon, 02 Dec 2019 22:50:41 +0000
-Message-ID: <73113.rc352901832@nixpkgs.nixlore.dev>
+Date: Mon, 02 Dec 2019 22:53:24 +0000
+Message-ID: <73113.rc352902867@nixpkgs.nixlore.dev>
 In-Reply-To: <73113.patch.79215f0df1dd@nixpkgs.nixlore.dev>
 References: <73113@nixpkgs.nixlore.dev> <73113.patch.79215f0df1dd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73113#discussion_r352901832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73113#discussion_r352902867
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
-> @@ -199,6 +199,27 @@
+> diff --git a/nixos/modules/services/web-servers/apache-httpd/default.nix b/nixos/modules/services/web-servers/apache-httpd/default.nix
+> @@ -115,122 +113,137 @@ let
 > [...]
-> +    </para>
-> +    <para>
-> +      The <link linkend="opt-services.httpd.virtualHosts">services.httpd.virtualHosts.&lt;name&gt;</link>
-> +      option has changed type from a list of submodules to an attribute set of submodules, better matching
-> +      <link linkend="opt-services.ngninx.virtualHosts">services.nginx.virtualHosts.&lt;name&gt;</link>.
-> +    </para>
-> +    <para>
-> +      This change comes with the addition of the following options which mimic thefunctionality of their <literal>nginx</literal> counterparts:
+> +        <VirtualHost ${concatMapStringsSep " " (listen: "${listen.ip}:${toString listen.port}") listen}>
+> +            ServerName ${hostOpts.hostName}
+> +            ${concatMapStrings (alias: "ServerAlias ${alias}\n") hostOpts.serverAliases}
+> +            ServerAdmin ${adminAddr}
+> +            <IfModule mod_ssl.c>
+> +                SSLEngine off
+> +            </IfModule>
+> +            ${acmeChallenge}
 
-```suggestion
-      This change comes with the addition of the following options which mimic the functionality of their <literal>nginx</literal> counterparts:
-```
+this should probably be conditionally on `enableACME`.
