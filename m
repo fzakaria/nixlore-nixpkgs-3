@@ -1,15 +1,32 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "dmrauh" <dmrauh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pantheon fix GNOME_SESSION_DEBUG conflict
-Date: Mon, 02 Dec 2019 18:05:42 +0000
-Message-ID: <74838.merged.1575309942@nixpkgs.nixlore.dev>
-In-Reply-To: <74838@nixpkgs.nixlore.dev>
-References: <74838@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dsf2flac: init at 0.1Rev54
+Date: Mon, 02 Dec 2019 18:08:02 +0000
+Message-ID: <74845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74838
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74845
+X-GitHub-Login: dmrauh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5350db96e2991ac3aa9dc3c0db1521f546e53223.
+###### Motivation for this change
+I needed a tool to transcode audio files from DSD to FLAC and `dsf2flac` was not part of nixpkgs.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74845
+base-commit: 76f3b456622088d34d50ea92ac13f91963620482
