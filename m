@@ -1,39 +1,50 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] azure-cli: 2.0.76 -> 2.0.77
-Date: Mon, 02 Dec 2019 04:25:51 +0000
-Message-ID: <74815@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.azure-loganalytics: fix python3 namespace
+Date: Mon, 02 Dec 2019 04:25:52 +0000
+Message-ID: <74815.patch.f362448115d1@nixpkgs.nixlore.dev>
+In-Reply-To: <74815@nixpkgs.nixlore.dev>
+References: <74815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74815/commits/f362448115d1d6ffb2422d0f18e9b5e50e47cb76
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-backport of #74807
-
-I left off the package bumps as this isn't supposed to be a rolling release, at least not as much :)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74815
-base-commit: c37b3703649013ec12f94cd59ba3aed6f67f58ad
+ .../python-modules/azure-loganalytics/default.nix         | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/azure-loganalytics/default.nix b/pkgs/development/python-modules/azure-loganalytics/default.nix
+index 6a2b57052cce..fadb0838e4fb 100644
+--- a/pkgs/development/python-modules/azure-loganalytics/default.nix
++++ b/pkgs/development/python-modules/azure-loganalytics/default.nix
+@@ -1,6 +1,8 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++, python
++, isPy3k
+ , msrest
+ , azure-common
+ }:
+@@ -20,6 +22,10 @@ buildPythonPackage rec {
+     azure-common
+   ];
+ 
++  postInstall = lib.optionalString isPy3k ''
++    rm -rf $out/${python.sitePackages}/azure/__init__.py
++  '';
++
+   # has no tests
+   doCheck = false;
+ 
+@@ -27,6 +33,6 @@ buildPythonPackage rec {
+     description = "This is the Microsoft Azure Log Analytics Client Library";
+     homepage = https://docs.microsoft.com/en-us/python/api/overview/azure/loganalytics/client?view=azure-python;
+     license = licenses.mit;
+-    maintainers = with maintainers; [ mwilsoninsight ];
++    maintainers = with maintainers; [ mwilsoninsight jonringer ];
+   };
+ }
