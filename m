@@ -1,38 +1,40 @@
-From: "Pamplemousse" <xav.maso@gmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackage.progressbar2: Fix
-Date: Mon, 02 Dec 2019 23:30:36 +0000
-Message-ID: <74867.patch.ec1a44502815@nixpkgs.nixlore.dev>
-In-Reply-To: <74867@nixpkgs.nixlore.dev>
-References: <74867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] test-driver.py: sleep in between executing things periodically inside the vm
+Date: Mon, 02 Dec 2019 23:35:45 +0000
+Message-ID: <74868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74867/commits/ec1a445028155f649ee9a001a9ba3d0c7a48204a
-X-GitHub-Login: Pamplemousse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74868
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `postPatch` phase is failing when no `.pyc` file is generated in
-`tests` by the build (`rm: missing operand` error).
+while it's fine to use an endless loop on a blocking socket, we
+can't do the same with executing commands inside the VM. instead, wait
+1sec in between each interval.
 
-As per @jonringer's comment, the whole `postPatch` is not needed anymore.
+###### Motivation for this change
+I saw a lot of spam while waiting for a `wait_until_succeeds` method to finish inside a nixos vm test.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @tfc
+
 ---
- pkgs/development/python-modules/progressbar2/default.nix | 5 -----
- 1 file changed, 5 deletions(-)
-
-diff --git a/pkgs/development/python-modules/progressbar2/default.nix b/pkgs/development/python-modules/progressbar2/default.nix
-index b9e16f6e4577..aa6c9b709260 100644
---- a/pkgs/development/python-modules/progressbar2/default.nix
-+++ b/pkgs/development/python-modules/progressbar2/default.nix
-@@ -23,11 +23,6 @@ buildPythonPackage rec {
-     sha256 = "7538d02045a1fd3aa2b2834bfda463da8755bd3ff050edc6c5ddff3bc616215f";
-   };
- 
--  postPatch = ''
--    rm -r tests/__pycache__
--    rm tests/*.pyc
--  '';
--
-   propagatedBuildInputs = [ python-utils ];
-   nativeBuildInputs = [ pytestrunner ];
-   checkInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/74868
+base-commit: 71f06ea757182d265de8f4c7096674f6ed6d3926
