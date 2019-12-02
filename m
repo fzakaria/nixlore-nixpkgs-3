@@ -1,15 +1,17 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kde_applications: 19.08.1 -> 19.08.2
-Date: Mon, 02 Dec 2019 11:31:21 +0000
-Message-ID: <73172.merged.1575286281@nixpkgs.nixlore.dev>
-In-Reply-To: <73172@nixpkgs.nixlore.dev>
-References: <73172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/users:added users.allowLoginless
+Date: Mon, 02 Dec 2019 13:13:48 +0000
+Message-ID: <73106.c560390983@nixpkgs.nixlore.dev>
+In-Reply-To: <73106@nixpkgs.nixlore.dev>
+References: <73106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73172
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73106#issuecomment-560390983
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.09 as 5ec872f67fd2b7b312a4fe2d645ef6a52d866494.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/86
