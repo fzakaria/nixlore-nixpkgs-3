@@ -1,17 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Status of Zen-kernel
-Date: Mon, 02 Dec 2019 15:35:55 +0000
-Message-ID: <74834.c560448581@nixpkgs.nixlore.dev>
-In-Reply-To: <74834@nixpkgs.nixlore.dev>
-References: <74834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dump1090: 2014-10-31 -> 3.7.1
+Date: Mon, 02 Dec 2019 15:37:05 +0000
+Message-ID: <74771.merged.1575301025@nixpkgs.nixlore.dev>
+In-Reply-To: <74771@nixpkgs.nixlore.dev>
+References: <74771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74834#issuecomment-560448581
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74771
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It updates out of sync with the main kernel, and I guess 2012 could be when I either stopped needing TuxOnIce because in-kernel suspend-to-disk became good enough, or started using BtrFS and wanting to have the latest release as soon as it appears, or both.
-
-Someone needs to update the version and prune the old ones, and noone cared at the time.
+Merged into master as 0804fd6a5e00254373e6f7e5c73c87aec97cb065.
