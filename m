@@ -1,15 +1,19 @@
 From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] fplll: 5.2.1 -> 5.3.0, python.pkgs.fpylll: 0.4.1dev -> 0.5.0dev
-Date: Mon, 02 Dec 2019 23:26:32 +0000
-Message-ID: <74372.c560888460@nixpkgs.nixlore.dev>
-In-Reply-To: <74372@nixpkgs.nixlore.dev>
-References: <74372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python.pkgs.cython: hash backport & 0.29.14 -> 0.29.15
+Date: Mon, 02 Dec 2019 23:39:35 +0000
+Message-ID: <74388.c560915966@nixpkgs.nixlore.dev>
+In-Reply-To: <74388@nixpkgs.nixlore.dev>
+References: <74388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74372#issuecomment-560888460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74388#issuecomment-560915966
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix-review` passes.
+That is weird. Its not on the github releases page either.
+
+I don't remember where I saw the update, but it must've been either the releases page or pypi. Maybe they recalled it? Is that possible?
+
+Either way, we should probably revert that part of this PR. https://github.com/NixOS/nixpkgs/pull/74869
