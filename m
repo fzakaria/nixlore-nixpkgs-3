@@ -1,24 +1,26 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "coreyoconnor" <coreyoconnor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nvidia-smi only reporting 3/4 GPUs while Ubuntu reports 4/4 GPUs
-Date: Mon, 02 Dec 2019 02:34:34 +0000
-Message-ID: <73804.c560202044@nixpkgs.nixlore.dev>
+Date: Mon, 02 Dec 2019 05:02:46 +0000
+Message-ID: <73804.c560231477@nixpkgs.nixlore.dev>
 In-Reply-To: <73804@nixpkgs.nixlore.dev>
 References: <73804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73804#issuecomment-560202044
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73804#issuecomment-560231477
+X-GitHub-Login: coreyoconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mdedetrich That problem doesn't exist on my pure-nvidia systems, that is systems that don't have an intel onboard video card. In those systems, my monitors are connected directly to the NVIDIA cards.
+@CMCDragonkai does this server have error messages like the following in the journal:
 
-But this problem is for a server that has intel onboard graphics with a VGA connector that I use to connect to the screen. While the 4 GPUs have nothing connected to them since they are only used for compute.
-
-And in my situation even if I have `intel` and `nvidia` added as video drivers, my X server still doesn't start.
-
-At the moment, there are 2 problems. 
-
-* X server doesn't start
-* 4th GPU only appears after running `sudo nvidia-smi`
+~~~
+Dec 01 21:01:32 grr systemd-udevd[499500]: card2: Process '/nix/store/wd1jazzawjk4w1d31ism7fm7vdg4ma9l-bash-4.4-p23/bin/bash -c 'mknod -m 666 /dev/nvidia2 c $(grep nvidia-frontend /proc/devices | cut -d \  -f 1) 2'' failed with exit code 1.
+Dec 01 21:01:32 grr systemd-udevd[499468]: card1: Process '/nix/store/wd1jazzawjk4w1d31ism7fm7vdg4ma9l-bash-4.4-p23/bin/bash -c 'mknod -m 666 /dev/nvidia1 c $(grep nvidia-frontend /proc/devices | cut -d \  -f 1) 1'' failed with exit code 1.
+Dec 01 21:01:32 grr systemd-udevd[499505]: Using default interface naming scheme 'v243'.
+Dec 01 21:01:32 grr systemd-udevd[499502]: Using default interface naming scheme 'v243'.
+Dec 01 21:01:32 grr systemd-udevd[3360]: /nix/store/bgrghq0nlszbdc10k960syicnis118lc-udev-rules/99-local.rules:36 Invalid value "/nix/store/wd1jazzawjk4w1d31ism7fm7vdg4ma9l-bash-4.4-p23/bin/bash -c 'mknod -m 666 /dev/nvidia-uvm c $(grep nvidia-uvm /proc>
+Dec 01 21:01:32 grr systemd-udevd[3360]: /nix/store/bgrghq0nlszbdc10k960syicnis118lc-udev-rules/99-local.rules:35 Invalid value "/nix/store/wd1jazzawjk4w1d31ism7fm7vdg4ma9l-bash-4.4-p23/bin/bash -c 'mknod -m 666 /dev/nvidia%n c $(grep nvidia-frontend /p>
+Dec 01 21:01:32 grr systemd-udevd[3360]: /nix/store/bgrghq0nlszbdc10k960syicnis118lc-udev-rules/99-local.rules:34 Invalid value "/nix/store/wd1jazzawjk4w1d31ism7fm7vdg4ma9l-bash-4.4-p23/bin/bash -c 'mknod -m 666 /dev/nvidia-modeset c $(grep nvidia-front>
+Dec 01 21:01:32 grr systemd-udevd[3360]: /nix/store/bgrghq0nlszbdc10k960syicnis118lc-udev-rules/99-local.rules:33 Invalid value "/nix/store/wd1jazzawjk4w1d31ism7fm7vdg4ma9l-bash-4.4-p23/bin/bash -c 'mknod -m 666 /dev/nvidiactl c $(grep nvidia-frontend />
+~~~
