@@ -1,43 +1,36 @@
-From: "Alexandre Esteves" <alexandre.fmp.esteves@gmail.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Use fetchurl directly
-Date: Mon, 02 Dec 2019 06:05:14 +0000
-Message-ID: <74818.patch.ea0a87584e49@nixpkgs.nixlore.dev>
-In-Reply-To: <74818@nixpkgs.nixlore.dev>
-References: <74818@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.bigstring: init at 0.2
+Date: Mon, 02 Dec 2019 06:05:48 +0000
+Message-ID: <74819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74818/commits/ea0a87584e49c75b5839f7587f3899eeaa37276d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74819
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/irmin/1.4.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+###### Motivation for this change
+Dependency of [tezos](https://gitlab.com/tezos/tezos)
 
-diff --git a/pkgs/development/ocaml-modules/irmin/1.4.nix b/pkgs/development/ocaml-modules/irmin/1.4.nix
-index da1cc1e4f2b8..878160f4b0aa 100644
---- a/pkgs/development/ocaml-modules/irmin/1.4.nix
-+++ b/pkgs/development/ocaml-modules/irmin/1.4.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchFromGitHub, buildDunePackage, ocaml
-+{ lib, fetchurl, buildDunePackage, ocaml
- , astring, cstruct, fmt, hex, jsonm, logs, ocaml_lwt, ocamlgraph, uri
- }:
- 
-@@ -8,11 +8,9 @@ buildDunePackage rec {
- 
-   minimumOCamlVersion = "4.03";
- 
--  src = fetchFromGitHub {
--    owner = "mirage";
--    repo = pname;
--    rev = version;
--    sha256 = "0f272h9d0hs0wn5m30348wx7vz7524yk40wx5lx895vv3r3p7q7c";
-+  src = fetchurl {
-+    url = "https://github.com/mirage/${pname}/releases/download/${version}/${pname}-${version}.tbz";
-+    sha256 = "019di4cz0z65knl232rnwj26npnc1mqh8j71xbf0mav6x350g1w5";
-   };
- 
-   propagatedBuildInputs = [ astring cstruct fmt hex jsonm logs ocaml_lwt ocamlgraph uri ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74819
+base-commit: c32c613df691fee0bd986c7cf4d8be84290d93c7
