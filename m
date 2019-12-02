@@ -1,73 +1,39 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] test-driver.py: sleep in between executing things periodically inside the vm
-Date: Mon, 02 Dec 2019 23:35:46 +0000
-Message-ID: <74868.patch.e36394827acf@nixpkgs.nixlore.dev>
-In-Reply-To: <74868@nixpkgs.nixlore.dev>
-References: <74868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "python.pkgs.Cython: 0.29.14 -> 0.29.15"
+Date: Mon, 02 Dec 2019 23:38:34 +0000
+Message-ID: <74869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74868/commits/e36394827acfb8c5090bdffa5c71b692e153a2bb
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74869
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-while it's fine to use an endless loop on a blocking socket, we
-can't do the same with executing commands inside the VM. instead, wait
-1sec in between each interval.
----
- nixos/lib/test-driver/test-driver.py | 6 ++++++
- 1 file changed, 6 insertions(+)
+###### Motivation for this change
 
-diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
-index 02c172c4a4d6..cf6a47ef9026 100644
---- a/nixos/lib/test-driver/test-driver.py
-+++ b/nixos/lib/test-driver/test-driver.py
-@@ -331,6 +331,7 @@ class Machine:
-                         )
-             if state == "active":
-                 return True
-+            time.sleep(1)
- 
-     def get_unit_info(self, unit: str, user: Optional[str] = None) -> Dict[str, str]:
-         status, lines = self.systemctl('--no-pager show "{}"'.format(unit), user)
-@@ -426,6 +427,7 @@ class Machine:
-                 status, output = self.execute(command)
-                 if status == 0:
-                     return output
-+                time.sleep(1)
- 
-     def wait_until_fails(self, command: str) -> str:
-         with self.nested("waiting for failure: {}".format(command)):
-@@ -433,6 +435,7 @@ class Machine:
-                 status, output = self.execute(command)
-                 if status != 0:
-                     return output
-+                time.sleep(1)
- 
-     def wait_for_shutdown(self) -> None:
-         if not self.booted:
-@@ -460,6 +463,7 @@ class Machine:
-                 text = self.get_tty_text(tty)
-                 if len(matcher.findall(text)) > 0:
-                     return True
-+                time.sleep(1)
- 
-     def send_chars(self, chars: List[str]) -> None:
-         with self.nested("sending keys ‘{}‘".format(chars)):
-@@ -472,6 +476,7 @@ class Machine:
-                 status, _ = self.execute("test -e {}".format(filename))
-                 if status == 0:
-                     return True
-+                time.sleep(1)
- 
-     def wait_for_open_port(self, port: int) -> None:
-         def port_is_open(_: Any) -> bool:
-@@ -712,6 +717,7 @@ class Machine:
-                 status, _ = self.execute("[ -e /tmp/.X11-unix/X0 ]")
-                 if status == 0:
-                     return
-+                time.sleep(1)
- 
-     def get_window_names(self) -> List[str]:
-         return self.succeed(
+https://github.com/NixOS/nixpkgs/pull/74388#issuecomment-560490284
+
+No trace on the [releases page](https://github.com/cython/cython/releases), [pypi](https://pypi.org/project/Cython/#history) or [repology](https://repology.org/project/python:cython/versions). Not sure what happened here.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74869
+base-commit: 65a007868a7e999146394b586a03c44f62273d8f
