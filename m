@@ -1,45 +1,44 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fetchFromGitLab: improve readability
-Date: Mon, 02 Dec 2019 22:56:36 +0000
-Message-ID: <74861.patch.b8d894e3b6e2@nixpkgs.nixlore.dev>
-In-Reply-To: <74861@nixpkgs.nixlore.dev>
-References: <74861@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fetchFromGitiles: init
+Date: Mon, 02 Dec 2019 22:58:23 +0000
+Message-ID: <74862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74861/commits/b8d894e3b6e2d6a83f7e8af063ac051c72847ed8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74862
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/fetchgitlab/default.nix | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/build-support/fetchgitlab/default.nix b/pkgs/build-support/fetchgitlab/default.nix
-index be110cf8393e..6c4d52a05337 100644
---- a/pkgs/build-support/fetchgitlab/default.nix
-+++ b/pkgs/build-support/fetchgitlab/default.nix
-@@ -3,8 +3,19 @@
- # gitlab example
- { owner, repo, rev, domain ? "gitlab.com", name ? "source", group ? null
- , ... # For hash agility
--}@args: fetchzip ({
-+} @ args:
-+
-+with lib;
-+
-+let
-+  slug = concatStringsSep "/"
-+    ((optional (group != null) group) ++ [ owner repo ]);
-+
-+  escapedSlug = replaceStrings ["." "/"] ["%2E" "%2F"] slug;
-+in
-+
-+fetchzip ({
-   inherit name;
--  url = "https://${domain}/api/v4/projects/${lib.optionalString (group != null) "${lib.replaceStrings ["."] ["%2E"] group}%2F"}${lib.replaceStrings ["."] ["%2E"] owner}%2F${lib.replaceStrings ["."] ["%2E"] repo}/repository/archive.tar.gz?sha=${rev}";
--  meta.homepage = "https://${domain}/${lib.optionalString (group != null) "${group}/"}${owner}/${repo}/";
-+  url = "https://${domain}/api/v4/projects/${escapedSlug}/repository/archive.tar.gz?sha=${rev}";
-+  meta.homepage = "https://${domain}/${slug}/";
- } // removeAttrs args [ "domain" "owner" "group" "repo" "rev" ]) // { inherit rev; }
+This has the same motivation as fetchFromGitHub/fetchFromGitLab --
+it's cheaper to download a tarball of a single revision than it is to
+download a whole history.
+
+I could have gone with domain/group/repo, like fetchFromGitLab, but it
+would have made implementation more difficult, and this syntax means
+it's a drop-in replacement for fetchgit, so I decided it wasn't worth
+it.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74862
+base-commit: 71f06ea757182d265de8f4c7096674f6ed6d3926
