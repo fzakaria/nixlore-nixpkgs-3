@@ -1,41 +1,36 @@
-From: "Alexandre Esteves" <alexandre.fmp.esteves@gmail.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Cleanup
-Date: Mon, 02 Dec 2019 06:01:05 +0000
-Message-ID: <74817.patch.9e573928d18a@nixpkgs.nixlore.dev>
-In-Reply-To: <74817@nixpkgs.nixlore.dev>
-References: <74817@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] ocamlPackages.irmin: init at 1.4.0
+Date: Mon, 02 Dec 2019 06:05:09 +0000
+Message-ID: <74818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74817/commits/9e573928d18a5e3b6b86dc97a55ba19f749d1967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74818
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/dum/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Dependency of [tezos](https://gitlab.com/tezos/tezos)
 
-diff --git a/pkgs/development/ocaml-modules/dum/default.nix b/pkgs/development/ocaml-modules/dum/default.nix
-index 23e0685b4f88..37c00f6b31e9 100644
---- a/pkgs/development/ocaml-modules/dum/default.nix
-+++ b/pkgs/development/ocaml-modules/dum/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, buildOcaml, ocaml
-+{ lib, fetchFromGitHub, buildOcaml, ocaml
- , easy-format
- }:
- 
-@@ -19,11 +19,10 @@ buildOcaml rec {
- 
-   doCheck = true;
- 
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     homepage = https://github.com/mjambon/dum;
-     description = "Inspect the runtime representation of arbitrary OCaml values";
-     license = licenses.lgpl21Plus;
--    inherit (ocaml.meta) platforms;
-     maintainers = [ maintainers.alexfmpe ];
-   };
- }
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74818
+base-commit: 7ee631974509fbc28209a4b93c2a5e4a54155bb2
