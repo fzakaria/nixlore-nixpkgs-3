@@ -1,37 +1,58 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.fido2: 0.7.3 -> 0.8.1
-Date: Mon, 02 Dec 2019 04:49:17 +0000
-Message-ID: <74816@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.fido2: 0.7.3 -> 0.8.1
+Date: Mon, 02 Dec 2019 04:49:18 +0000
+Message-ID: <74816.patch.c6e4e0699648@nixpkgs.nixlore.dev>
+In-Reply-To: <74816@nixpkgs.nixlore.dev>
+References: <74816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74816/commits/c6e4e06996485dca310adf459ff1680079a36414
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version update, fixes #74805
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74816
-base-commit: b59adfc731f34f9319fa130bc122d48477112dc5
+ .../python-modules/fido2/default.nix          | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/fido2/default.nix b/pkgs/development/python-modules/fido2/default.nix
+index e6c9021bdf16..96019f61cac0 100644
+--- a/pkgs/development/python-modules/fido2/default.nix
++++ b/pkgs/development/python-modules/fido2/default.nix
+@@ -1,15 +1,19 @@
+-{ lib, buildPythonPackage, fetchPypi
+-, six, cryptography
+-, mock, pyfakefs
++{ lib
++, buildPythonPackage
++, fetchPypi
++, six
++, cryptography
++, mock
++, pyfakefs
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "fido2";
+-  version = "0.7.3";
++  version = "0.8.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "8b592ec0e51348f29636706fe3266423a0e41c35c9df63a259a91488450c1285";
++    sha256 = "1hzprnd407g2xh9kyv8j8pq949hwr1snmg3fp65pqfbghzv6i424";
+   };
+ 
+   propagatedBuildInputs = [ six cryptography ];
+@@ -18,7 +22,8 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "Provides library functionality for FIDO 2.0, including communication with a device over USB.";
+-    homepage = https://github.com/Yubico/python-fido2;
+-    license = licenses.mpl20;
++    homepage = "https://github.com/Yubico/python-fido2";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ prusnak ];
+   };
+ }
