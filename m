@@ -1,15 +1,22 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssb-patchwork: 3.16.2 -> 3.17.1
-Date: Mon, 02 Dec 2019 19:03:24 +0000
-Message-ID: <74836.merged.1575313404@nixpkgs.nixlore.dev>
-In-Reply-To: <74836@nixpkgs.nixlore.dev>
-References: <74836@nixpkgs.nixlore.dev>
+Subject: gitea startup is broken
+Date: Mon, 02 Dec 2019 19:04:43 +0000
+Message-ID: <74849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74836
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74849
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 300246ad057a3bee897dc2cb5b7bc00525616af5.
+**Describe the bug**
+gitea fails to start due to a too restrictive systemd setup
+
+**To Reproduce**
+`nix-build nixos/tests/gitea.nix`
+
+Looks like #63840 is a bit too restrictive. :smile:
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/74849
