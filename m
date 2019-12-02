@@ -1,90 +1,69 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] ocamlPackages.cfstream: init at 1.3.0
-Date: Mon, 02 Dec 2019 16:26:25 +0000
-Message-ID: <74837.patch.6b8de994a102@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] ocamlPackages.biocaml: init at 0.10.0
+Date: Mon, 02 Dec 2019 16:26:26 +0000
+Message-ID: <74837.patch.eddfe95f2935@nixpkgs.nixlore.dev>
 In-Reply-To: <74837@nixpkgs.nixlore.dev>
 References: <74837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74837/commits/6b8de994a1022f32502cf2ed6757afb8f508aa86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74837/commits/eddfe95f2935c8ce82e1791791344dacb068796a
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/cfstream/default.nix        | 30 +++++++++++++++++++
- .../ocaml-modules/cfstream/git_commit.patch   | 13 ++++++++
+ .../ocaml-modules/biocaml/default.nix         | 30 +++++++++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  2 ++
- 3 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/cfstream/default.nix
- create mode 100644 pkgs/development/ocaml-modules/cfstream/git_commit.patch
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/biocaml/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/cfstream/default.nix b/pkgs/development/ocaml-modules/cfstream/default.nix
+diff --git a/pkgs/development/ocaml-modules/biocaml/default.nix b/pkgs/development/ocaml-modules/biocaml/default.nix
 new file mode 100644
-index 000000000000..db6d2b1d4401
+index 000000000000..4f97594fb7c0
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/cfstream/default.nix
++++ b/pkgs/development/ocaml-modules/biocaml/default.nix
 @@ -0,0 +1,30 @@
-+{ stdenv, buildDunePackage, fetchFromGitHub, m4, core_kernel, ounit }:
++{ stdenv, buildDunePackage, fetchFromGitHub
++, ounit, async, base64, camlzip, cfstream
++, core, ppx_jane, ppx_sexp_conv, rresult, uri, xmlm }:
 +
 +buildDunePackage rec {
-+  pname = "cfstream";
-+  version = "1.3.0";
++  pname = "biocaml";
++  version = "0.10.0";
 +
-+  minimumOCamlVersion = "4.04.1";
++  owner = "biocaml";
++
++  minimumOCamlVersion = "4.07";
 +
 +  src = fetchFromGitHub {
-+    owner = "biocaml";
++    inherit owner;
 +    repo   = pname;
-+    rev    = version;
-+    sha256 = "1bpzpci0cx6r3sdk183mm603wgzvvj46nlx0lpx44108anxcxbak";
++    rev    = "v${version}";
++    sha256 = "0dghqx6jbzihmga8jjwwavs0wqksgcns4z1nmwj0ds9ik3mcra30";
 +  };
 +
-+  patches = [ ./git_commit.patch ];
-+
-+  buildInputs = [ m4 ];
++  buildInputs = [ ppx_jane ppx_sexp_conv ];
 +  checkInputs = [ ounit ];
-+  propagatedBuildInputs = [ core_kernel ];
-+
-+  doCheck = true;
++  propagatedBuildInputs = [ async base64 camlzip cfstream core rresult uri xmlm ];
 +
 +  meta = with stdenv.lib; {
-+    inherit (src.meta) homepage;
-+    description = "Simple Core-inspired wrapper for standard library Stream module";
++    description = "Bioinformatics library for Ocaml";
++    homepage = "http://${owner}.github.io/${pname}";
 +    maintainers = [ maintainers.bcdarwin ];
-+    license = licenses.lgpl21;
++    license = licenses.gpl2;
 +  };
 +}
-diff --git a/pkgs/development/ocaml-modules/cfstream/git_commit.patch b/pkgs/development/ocaml-modules/cfstream/git_commit.patch
-new file mode 100644
-index 000000000000..5f8d8f5ce31d
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/cfstream/git_commit.patch
-@@ -0,0 +1,13 @@
-+diff --git a/lib/jbuild b/lib/jbuild
-+index fcc5a39..d72d50c 100644
-+--- a/lib/jbuild
-++++ b/lib/jbuild
-+@@ -10,7 +10,7 @@
-+ (rule (
-+   (targets (GIT_COMMIT))
-+   (deps (../bin/git_commit.sh))
-+-  (action (with-stdout-to ${@} (run ${<})))
-++  (action (with-stdout-to ${@} (run echo "None")))
-+ ))
-+ 
-+ (rule (
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index b6b7e7bae398..2be514f5a0e6 100644
+index 2be514f5a0e6..07792b854387 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -138,6 +138,8 @@ let
+@@ -73,6 +73,8 @@ let
  
-     cairo2 = callPackage ../development/ocaml-modules/cairo2 { };
+     bigstringaf = callPackage ../development/ocaml-modules/bigstringaf { };
  
-+    cfstream = callPackage ../development/ocaml-modules/cfstream { };
++    biocaml = callPackage ../development/ocaml-modules/biocaml { };
 +
-     charInfo_width = callPackage ../development/ocaml-modules/charInfo_width { };
+     bistro = callPackage ../development/ocaml-modules/bistro { };
  
-     checkseum = callPackage ../development/ocaml-modules/checkseum { };
+     bitstring = callPackage ../development/ocaml-modules/bitstring { };
