@@ -1,61 +1,35 @@
-From: "cresh" <cresh@users.noreply.github.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nano 4.6 fails to build on macOS
-Date: Mon, 02 Dec 2019 17:00:02 +0000
-Message-ID: <74840@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ferm: 2.4.1 -> 2.5
+Date: Mon, 02 Dec 2019 17:05:44 +0000
+Message-ID: <74841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74840
-X-GitHub-Login: cresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74841
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-nano fails to build:
+###### Motivation for this change
 
-~~~
-clang -DHAVE_CONFIG_H -I. -I..  -DLOCALEDIR=\"/nix/store/x9a0w6f62vj6xx4ip6mhnpzbyixcdxhn-nano-4.6/share/locale\" -DSYSCONFDIR=\"/etc\" -I../lib -I../lib   -g -O2 -Wall -c -o nano.o nano.c
-text.c:2529:33: error: no member named 'st_mtim' in 'struct stat'
-        timestamp_sec = (long)fileinfo.st_mtim.tv_sec;
-                              ~~~~~~~~ ^
-text.c:2530:34: error: no member named 'st_mtim' in 'struct stat'
-        timestamp_nsec = (long)fileinfo.st_mtim.tv_nsec;
-                               ~~~~~~~~ ^
-text.c:2570:21: error: no member named 'st_mtim' in 'struct stat'
-        if ((long)fileinfo.st_mtim.tv_sec == timestamp_sec &&
-                  ~~~~~~~~ ^
-text.c:2571:20: error: no member named 'st_mtim' in 'struct stat'
-                                (long)fileinfo.st_mtim.tv_nsec == timestamp_nsec) {
-                                      ~~~~~~~~ ^
-4 errors generated.
-make[2]: *** [Makefile:1618: text.o] Error 1
-make[2]: *** Waiting for unfinished jobs....
-make[2]: Leaving directory '/private/tmp/nix-build-nano-4.6.drv-0/nano-4.6/src'
-make[1]: *** [Makefile:1577: all-recursive] Error 1
-make[1]: Leaving directory '/private/tmp/nix-build-nano-4.6.drv-0/nano-4.6'
-make: *** [Makefile:1516: all] Error 2
-builder for '/nix/store/x9vh1424xcx71bpiz4b86klij1yg3qi7-nano-4.6.drv' failed with exit code 2
-~~~
+###### Things done
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Use macOS
-2. Update to `master`
-3. `nix-env -i nano`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Expected behavior**
-Build nano.
+###### Notify maintainers
 
-**Metadata**
-Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
-
- - system: `"x86_64-darwin"`
- - host os: `Darwin 19.0.0, macOS 10.15.1`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.1`
- - channels(crestani): `"nixpkgs-19.03pre153206.f753852e11d"`
- - nixpkgs: `/Users/crestani/nixpkgs`
+cc @Mic92
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/74840
+GitHub: https://github.com/NixOS/nixpkgs/pull/74841
+base-commit: 9974c079152df7551896ab477524230278ee1b3f
