@@ -1,72 +1,39 @@
-From: "x123" <x123@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/xrdp: port to python
-Date: Mon, 02 Dec 2019 21:23:47 +0000
-Message-ID: <74854.patch.362e3771543a@nixpkgs.nixlore.dev>
-In-Reply-To: <74854@nixpkgs.nixlore.dev>
-References: <74854@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libffi: 3.2.1 -> 3.3
+Date: Mon, 02 Dec 2019 21:26:15 +0000
+Message-ID: <74855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74854/commits/362e3771543ad07ba3368d5dd423efcdb7fbe00f
-X-GitHub-Login: x123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74855
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/xrdp.nix | 36 +++++++++++++++++++-----------------
- 1 file changed, 19 insertions(+), 17 deletions(-)
+- Bump libffi to 3.3.
+- Remove some patches that are no longer necessary.
+- Add myself as maintainer.
 
-diff --git a/nixos/tests/xrdp.nix b/nixos/tests/xrdp.nix
-index 0106aefe8318..1aceeffb955d 100644
---- a/nixos/tests/xrdp.nix
-+++ b/nixos/tests/xrdp.nix
-@@ -1,4 +1,4 @@
--import ./make-test.nix ({ pkgs, ...} : {
-+import ./make-test-python.nix ({ pkgs, ...} : {
-   name = "xrdp";
-   meta = with pkgs.stdenv.lib.maintainers; {
-     maintainers = [ volth ];
-@@ -21,25 +21,27 @@ import ./make-test.nix ({ pkgs, ...} : {
-     };
-   };
- 
--  testScript = { ... }: ''
--    startAll;
-+  testScript = { nodes, ... }: let
-+    user = nodes.client.config.users.users.alice;
-+  in ''
-+    start_all()
- 
--    $client->waitForX;
--    $client->waitForFile("/home/alice/.Xauthority");
--    $client->succeed("xauth merge ~alice/.Xauthority");
-+    client.wait_for_x()
-+    client.wait_for_file("${user.home}/.Xauthority")
-+    client.succeed("xauth merge ${user.home}/.Xauthority")
- 
--    $client->sleep(5);
-+    client.sleep(5)
- 
--    $client->execute("xterm &");
--    $client->sleep(1);
--    $client->sendChars("xfreerdp /cert-tofu /w:640 /h:480 /v:127.0.0.1 /u:alice /p:foobar\n");
--    $client->sleep(5);
--    $client->screenshot("localrdp");
-+    client.execute("xterm &")
-+    client.sleep(1)
-+    client.send_chars("xfreerdp /cert-tofu /w:640 /h:480 /v:127.0.0.1 /u:${user.name} /p:${user.password}\n")
-+    client.sleep(5)
-+    client.screenshot("localrdp")
- 
--    $client->execute("xterm &");
--    $client->sleep(1);
--    $client->sendChars("xfreerdp /cert-tofu /w:640 /h:480 /v:server /u:alice /p:foobar\n");
--    $client->sleep(5);
--    $client->screenshot("remoterdp");
-+    client.execute("xterm &")
-+    client.sleep(1)
-+    client.send_chars("xfreerdp /cert-tofu /w:640 /h:480 /v:server /u:${user.name} /p:${user.password}\n")
-+    client.sleep(5)
-+    client.screenshot("remoterdp")
-   '';
- })
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74855
+base-commit: 162a935d3cc91f2b19031e262ef2e639b0fe36dd
