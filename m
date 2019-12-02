@@ -1,15 +1,15 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "shazow" <shazow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pango, pygtk: fixing up newer pango and pygtk
-Date: Mon, 02 Dec 2019 00:14:54 +0000
-Message-ID: <74282.c560179012@nixpkgs.nixlore.dev>
-In-Reply-To: <74282@nixpkgs.nixlore.dev>
-References: <74282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cataclysm-dda-git: 2019-05-03 -> 2019-11-22
+Date: Mon, 02 Dec 2019 01:33:20 +0000
+Message-ID: <74064.c560189646@nixpkgs.nixlore.dev>
+In-Reply-To: <74064@nixpkgs.nixlore.dev>
+References: <74064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74282#issuecomment-560179012
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74064#issuecomment-560189646
+X-GitHub-Login: shazow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, personally I'm fine with the issue link, so I'll just add it and then we'll see.
+Great. :) Do we need to do anything else before merging?
