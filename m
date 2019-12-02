@@ -1,12 +1,12 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/21] gawkextlib: init at unstable
-Date: Mon, 02 Dec 2019 01:20:01 +0000
-Message-ID: <51721.rc352390746@nixpkgs.nixlore.dev>
+Date: Mon, 02 Dec 2019 01:21:58 +0000
+Message-ID: <51721.rc352390939@nixpkgs.nixlore.dev>
 In-Reply-To: <51721.patch.5977631bae5d@nixpkgs.nixlore.dev>
 References: <51721@nixpkgs.nixlore.dev> <51721.patch.5977631bae5d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51721#discussion_r352390746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51721#discussion_r352390939
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/text/gawk/gawkextlib.nix b/pkgs/tools/text/gawk/gawkextlib.nix
 > @@ -0,0 +1,101 @@
 > [...]
-> +        runHook postInstall
-> +      '';
+> +        "--with-gawkextlib=${gawkextlib}/lib/"
+> +        "LDFLAGS=-L${gawkextlib}/lib"
+> +      ];
 > +
-> +      # Needed for some tests
-> +      preCheck = ''
-> +        AWKLIBPATH=${gawk}/lib/gawk
+> +      postPatch = ''
+> +        cd ${extension}
 > +      '';
-> +      setupHook = writeText "setupHook.sh" ''
+> +      installPhase = ''
 
-Can we have a real "setup-hook.sh" file instead?
+Missing `runHook preInstall`
