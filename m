@@ -1,20 +1,23 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/upower: Allow customization of UPower.conf
-Date: Mon, 02 Dec 2019 18:44:53 +0000
-Message-ID: <73968.r325450715@nixpkgs.nixlore.dev>
-In-Reply-To: <73968@nixpkgs.nixlore.dev>
-References: <73968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Minimal: 3.7.4 -> 3.7.5
+Date: Mon, 02 Dec 2019 19:02:55 +0000
+Message-ID: <73824.rc352772890@nixpkgs.nixlore.dev>
+In-Reply-To: <73824.rc352369571@nixpkgs.nixlore.dev>
+References: <73824@nixpkgs.nixlore.dev> <73824.rc352369571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73968#pullrequestreview-325450715
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73824#discussion_r352772890
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+> @@ -46,7 +46,7 @@ with pkgs;
+>          inherit hasDistutilsCxxPatch pythonForBuild;
+>    };
+>  
+> -in {
+> +in rec {
 
-See @matthewbauer and my comments.
-
-A release note can be added at
-* https://github.com/NixOS/nixpkgs/blob/099e7759f100b366a389e6c92709d57ede81b86e/nixos/doc/manual/release-notes/rl-2003.xml#L69
+cc @FRidh
