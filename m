@@ -1,41 +1,49 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Various fetchcargo improvements
-Date: Mon, 02 Dec 2019 23:01:57 +0000
-Message-ID: <74863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] rustPlatform: forward fetchcargo args to stdenv
+Date: Mon, 02 Dec 2019 23:01:58 +0000
+Message-ID: <74863.patch.2c318ca1b42b@nixpkgs.nixlore.dev>
+In-Reply-To: <74863@nixpkgs.nixlore.dev>
+References: <74863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74863/commits/2c318ca1b42b0b806ba5a4e328d193a0fba9581f
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- Most stdenv wrappers already forward unused arguments -- it allows greater customisation.  We just have to be careful to remove arguments we're using that shouldn't be passed to stdenv.  I've been conservative here, because fetchcargo checksums shouldn't change lightly.
-
-- If a custom unpackPhase is used for the package, it needs to also be used for fetchcargo so the same source is available for vendoring.
-
-- I exposed `fetchcargo` as `rustPlatform.fetchcargo`, because it might be useful to provide from another derivation.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+Most stdenv wrappers already work like this -- it allows greater
+customisation.  We just have to be careful to remove arguments we're
+using that shouldn't be passed to stdenv.  I've been conservative
+here, because fetchcargo checksums shouldn't change lightly.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74863
-base-commit: 71f06ea757182d265de8f4c7096674f6ed6d3926
+ pkgs/build-support/rust/fetchcargo.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/build-support/rust/fetchcargo.nix b/pkgs/build-support/rust/fetchcargo.nix
+index a515ce9c6eb5..01e410c8bf8e 100644
+--- a/pkgs/build-support/rust/fetchcargo.nix
++++ b/pkgs/build-support/rust/fetchcargo.nix
+@@ -26,11 +26,11 @@ in
+ , cargoUpdateHook ? ""
+ , # whenever to also include the Cargo.lock in the output
+   copyLockfile ? false
+-}:
+-stdenv.mkDerivation {
++, ...
++} @ args:
++stdenv.mkDerivation ({
+   name = "${name}-vendor";
+   nativeBuildInputs = [ cacert git cargo-vendor-normalise cargo ];
+-  inherit src srcs patches sourceRoot;
+ 
+   phases = "unpackPhase patchPhase installPhase";
+ 
+@@ -76,4 +76,6 @@ stdenv.mkDerivation {
+ 
+   impureEnvVars = stdenv.lib.fetchers.proxyImpureEnvVars;
+   preferLocalBuild = true;
+-}
++} // (builtins.removeAttrs args [
++  "name" "sha256" "cargoUpdateHook" "copyLockfile"
++]))
