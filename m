@@ -1,63 +1,33 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] ocamlPackages.gnuplot: init at 0.5.3
-Date: Mon, 02 Dec 2019 16:26:27 +0000
-Message-ID: <74837.patch.b103ec091154@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] owl: propagate eigen
+Date: Mon, 02 Dec 2019 16:26:28 +0000
+Message-ID: <74837.patch.6ac6e7ac0b97@nixpkgs.nixlore.dev>
 In-Reply-To: <74837@nixpkgs.nixlore.dev>
 References: <74837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74837/commits/b103ec091154d55cece3ca461d510642784e05c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74837/commits/6ac6e7ac0b97fb6757f6faed3c9d083f2fcc6efd
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/gnuplot/default.nix         | 22 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  4 ++++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/gnuplot/default.nix
+ pkgs/development/ocaml-modules/owl/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/gnuplot/default.nix b/pkgs/development/ocaml-modules/gnuplot/default.nix
-new file mode 100644
-index 000000000000..e473273b8da7
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/gnuplot/default.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, buildDunePackage, fetchFromBitbucket, gnuplot, core }:
-+
-+buildDunePackage rec {
-+  pname = "gnuplot";
-+  version = "0.5.3";
-+
-+  src = fetchFromBitbucket {
-+    owner  = "ogu";
-+    repo   = "${pname}-ocaml";
-+    rev    = "release-${version}";
-+    sha256 = "00sn9g46pj8pfh7faiyxg3pfhq7w9knafyabjr464bh6qz5kiin3";
-+  };
-+
-+  propagatedBuildInputs = [ core gnuplot ];
-+
-+  meta = with stdenv.lib; {
-+    inherit (src.meta) homepage;
-+    description = "Ocaml bindings to Gnuplot";
-+    maintainers = [ maintainers.bcdarwin ];
-+    license = licenses.lgpl21;
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 07792b854387..40f09c8d5563 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -297,6 +297,10 @@ let
+diff --git a/pkgs/development/ocaml-modules/owl/default.nix b/pkgs/development/ocaml-modules/owl/default.nix
+index 95d4f6da704c..eedfdba34edd 100644
+--- a/pkgs/development/ocaml-modules/owl/default.nix
++++ b/pkgs/development/ocaml-modules/owl/default.nix
+@@ -7,9 +7,8 @@ buildDunePackage rec {
  
-     gmap = callPackage ../development/ocaml-modules/gmap { };
+   inherit (owl-base) version src meta;
  
-+    gnuplot = callPackage ../development/ocaml-modules/gnuplot {
-+      inherit (pkgs) gnuplot;
-+    };
-+
-     herelib = callPackage ../development/ocaml-modules/herelib { };
+-  buildInputs = [ eigen ];
+   checkInputs = [ alcotest ];
+-  propagatedBuildInputs = [ stdio stdlib-shims openblasCompat owl-base ];
++  propagatedBuildInputs = [ eigen stdio stdlib-shims openblasCompat owl-base ];
  
-     higlo = callPackage ../development/ocaml-modules/higlo { };
+   # tests not enabled for now due to owlbarn/owl/issues/460
+ }
