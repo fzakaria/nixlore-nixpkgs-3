@@ -1,33 +1,37 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] metrics-unix: fix gnuplot input
-Date: Mon, 02 Dec 2019 16:26:31 +0000
-Message-ID: <74837.patch.f3f6aa4475bc@nixpkgs.nixlore.dev>
-In-Reply-To: <74837@nixpkgs.nixlore.dev>
-References: <74837@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/pantheon fix GNOME_SESSION_DEBUG conflict
+Date: Mon, 02 Dec 2019 16:28:10 +0000
+Message-ID: <74838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74837/commits/f3f6aa4475bc43899527bc15111ee49e1ef5eb72
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74838
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/ocaml-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+When session debugging was enabled in GNOME but not in Pantheon
+```nix
+{
+  services.xserver = {
+    desktopManager.pantheon = {
+      enable = true;
+    };
+    desktopManager.gnome3 = {
+      enable = true;
+      debug = true;
+    };
+  };
+}
+```
+it caused a conflict:
 
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 1421abfc111b..5b2fadd4dab2 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -478,7 +478,9 @@ let
- 
-     metrics-lwt = callPackage ../development/ocaml-modules/metrics/lwt.nix { };
- 
--    metrics-unix = callPackage ../development/ocaml-modules/metrics/unix.nix { };
-+    metrics-unix = callPackage ../development/ocaml-modules/metrics/unix.nix {
-+      inherit (pkgs) gnuplot;
-+    };
- 
-     mezzo = callPackage ../development/compilers/mezzo { };
- 
+	error: The option `environment.sessionVariables.GNOME_SESSION_DEBUG' has conflicting definitions, in `<nixpkgs/nixos/modules/services/x11/desktop-managers/pantheon.nix>' and `<nixpkgs/nixos/modules/services/x11/desktop-managers/gnome3.nix>'.
+
+Note that this still does not allow parallel installation of both environments due to the conflict of `NIX_GSETTINGS_OVERRIDES_DIR` but there is not much we can do about that without https://github.com/NixOS/nixpkgs/issues/54150.
+
+cc @worldofpeace
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74838
+base-commit: 9974c079152df7551896ab477524230278ee1b3f
