@@ -1,40 +1,80 @@
-From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
+From: "eonpatapon" <eonpatapon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbeaver: 6.2.5 -> 6.3.0
-Date: Mon, 02 Dec 2019 09:13:44 +0000
-Message-ID: <74824.patch.a0a482dc55a0@nixpkgs.nixlore.dev>
-In-Reply-To: <74824@nixpkgs.nixlore.dev>
-References: <74824@nixpkgs.nixlore.dev>
+Subject: nixos new install autov@tty1.service fails
+Date: Mon, 02 Dec 2019 09:22:52 +0000
+Message-ID: <74825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74824/commits/a0a482dc55a0918c01bb9c34e94c35443ff22059
-X-GitHub-Login: jojosch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74825
+X-GitHub-Login: eonpatapon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/dbeaver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I've installed NixOS 19.09 with the minimal ISO. After the install the system boot fine except no tty are available for login.
 
-diff --git a/pkgs/applications/misc/dbeaver/default.nix b/pkgs/applications/misc/dbeaver/default.nix
-index e3d9e8be0b28..60598e565395 100644
---- a/pkgs/applications/misc/dbeaver/default.nix
-+++ b/pkgs/applications/misc/dbeaver/default.nix
-@@ -7,7 +7,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dbeaver-ce";
--  version = "6.2.5";
-+  version = "6.3.0";
- 
-   desktopItem = makeDesktopItem {
-     name = "dbeaver";
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://dbeaver.io/files/${version}/dbeaver-ce-${version}-linux.gtk.x86_64.tar.gz";
--    sha256 = "1bg5cq7ivf263mjr8g9qwdhp9x0gm04nqiya4fyw0k33yiab85zn";
-+    sha256 = "07j2r2kfjhfv8zzzzp5qj3ppx4vv7llpx4lwip6bnjfkh80ny22a";
-   };
- 
-   installPhase = ''
+The service autovt@tty1.service is failing:
+```
+Dec 02 09:27:08 bonbon systemd[1]: Started Getty on tty1.
+Dec 02 09:27:13 bonbon systemd[889]: autovt@tty1.service: Executable /sbin/agetty missing, skipping: No such file or d>
+Dec 02 09:27:13 bonbon systemd[1]: autovt@tty1.service: Succeeded.
+Dec 02 09:27:13 bonbon systemd[1]: autovt@tty1.service: Service has no hold-off time (RestartSec=0), scheduling restar>
+Dec 02 09:27:13 bonbon systemd[1]: autovt@tty1.service: Scheduled restart job, restart counter is at 1.
+Dec 02 09:27:13 bonbon systemd[1]: Stopped Getty on tty1.
+```
+Looks like this service is taken directly from upstream systemd so that explains why it uses the absolute path `/sbin/agetty`
+
+As a workaround I've added to my configuration:
+
+```
+  system.activationScripts.getty = ''
+    mkdir -p /sbin
+    ln -s ${pkgs.utillinux}/sbin/agetty /sbin/agetty
+  '';
+```
+
+This is my configuration.nix:
+
+```
+{ config, pkgs, ... }:
+{
+  imports =
+    [ # Include the results of the hardware scan.
+      ./hardware-configuration.nix
+    ];
+  boot.loader.grub.enable = true;
+  boot.loader.grub.version = 2;
+  boot.loader.grub.efiSupport = true;
+  boot.loader.grub.efiInstallAsRemovable = true;
+  boot.loader.grub.device = "nodev";
+  
+  networking.hostName = "bonbon"; # Define your hostname.
+  networking.useDHCP = false;
+  networking.interfaces.eno1.useDHCP = true;
+  networking.interfaces.wlp2s0.useDHCP = true;
+  i18n = {
+    consoleFont = "Lat2-Terminus16";
+    consoleKeyMap = "us";
+    defaultLocale = "en_US.UTF-8";
+  };
+  time.timeZone = "Europe/Paris";
+  environment.systemPackages = with pkgs; [
+    vim
+  ];
+  system.activationScripts.getty = ''
+    mkdir -p /sbin
+    ln -s ${pkgs.utillinux}/sbin/agetty /sbin/agetty
+  '';
+  programs.sway.enable = true;
+  services.openssh.enable = true;
+  sound.enable = true;
+  hardware.pulseaudio.enable = true;
+  users.users.eon = {
+    isNormalUser = true;
+    extraGroups = [ "wheel" ]; # Enable ‘sudo’ for the user.
+  };
+  system.stateVersion = "19.09"; # Did you read the comment?
+}
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/74825
