@@ -1,24 +1,23 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "puzzelpunk" <puzzelpunk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/59] Reworking test infrastructure
-Date: Sat, 09 Nov 2019 01:07:01 +0000
-Message-ID: <18142.c552048832@nixpkgs.nixlore.dev>
-In-Reply-To: <18142@nixpkgs.nixlore.dev>
-References: <18142@nixpkgs.nixlore.dev>
+Subject: Re: XFCE ignores choice of XMonad window manager on first attempt
+Date: Mon, 02 Dec 2019 06:18:07 +0000
+Message-ID: <18238.c560249755@nixpkgs.nixlore.dev>
+In-Reply-To: <18238@nixpkgs.nixlore.dev>
+References: <18238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18142#issuecomment-552048832
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18238#issuecomment-560249755
+X-GitHub-Login: puzzelpunk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Instead of `meta.tests` we have `passthru.tests` now.
+Having the same issue but instead using bspwm instead of xmonad.
 
-https://github.com/NixOS/nixpkgs/pull/44439
-https://github.com/NixOS/nix/issues/2532#issuecomment-487411058
+On nixos-unstable channel
 
-The testing situation has also changed lastly. Module tests have been rewritten in Python. Package tests are possible now.
+**Edit**: I was able to make the issue disappear (not sure if this is technically a fix) by removing my user and recreating it. Fix also works on nixos 19.09 stable channel.
 
-https://github.com/NixOS/nixpkgs/issues/73076
+The thing that lead me to removing the user and readding it was that I created a new test user and the problem disappeared.
 
-@ericsagnes can you create individual issues or PRs for the changes that are still missing?
+One other thing i tried that was somewhat useful to troubleshooting was that I removed all over window managers / DEs except BSPWM and then was able to login with BSPWM. However, after adding the other window managers and DEs back in, it continued to default to BSPWM. This leads me to believe there is some sort of behavior where the first "loaded" window manager is the one that gets selected by default.
