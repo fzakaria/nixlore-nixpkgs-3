@@ -1,15 +1,27 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Support socket activated session dbus
-Date: Sun, 01 Dec 2019 13:46:24 +0000
-Message-ID: <67942.c560110260@nixpkgs.nixlore.dev>
-In-Reply-To: <67942@nixpkgs.nixlore.dev>
-References: <67942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] fail2ban: 0.10.5 -> 0.11.1
+Date: Mon, 02 Dec 2019 06:59:26 +0000
+Message-ID: <67931.rc352442046@nixpkgs.nixlore.dev>
+In-Reply-To: <67931.patch.96e2669114ce@nixpkgs.nixlore.dev>
+References: <67931@nixpkgs.nixlore.dev> <67931.patch.96e2669114ce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67942#issuecomment-560110260
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67931#discussion_r352442046
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, I've been using this for quite a while on my 19.09 laptops without any issues so I think everything should be good. But I manually inject the `move-systemd-user-units.sh` into the packages I use. I cannot vouch for everything working when all packages are given this hook through stdenv.
+> diff --git a/nixos/modules/services/security/fail2ban.nix b/nixos/modules/services/security/fail2ban.nix
+> @@ -31,21 +31,88 @@ in
+> [...]
+> +        type = types.bool;
+> +        description = ''
+> +          Allows to use database for searching of previously banned ip's to increase
+> +          a default ban time using special formula, default it is banTime * 1, 2, 4, 8, 16, 32...
+> +        '';
+> +      };
+> +
+> +      bantime-increment-config = mkOption {
+
+If these are all the options, it would be nicer to make this an option set. This would feel more natural with the documentation.
