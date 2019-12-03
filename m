@@ -1,29 +1,17 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] phpPackages.maxminddb: Init at 1.5.0
-Date: Tue, 03 Dec 2019 02:03:11 +0000
-Message-ID: <73579.rc352952679@nixpkgs.nixlore.dev>
-In-Reply-To: <73579.patch.5b20f660f6ee@nixpkgs.nixlore.dev>
-References: <73579@nixpkgs.nixlore.dev> <73579.patch.5b20f660f6ee@nixpkgs.nixlore.dev>
+Date: Tue, 03 Dec 2019 02:04:33 +0000
+Message-ID: <73579.r325857160@nixpkgs.nixlore.dev>
+In-Reply-To: <73579@nixpkgs.nixlore.dev>
+References: <73579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73579#discussion_r352952679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73579#pullrequestreview-325857160
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-> @@ -196,6 +196,28 @@ let
-> [...]
-> +      sha256 = "1ilgpx36rgihjr8s4bvkbms5hl6xy7mymna3ym2bl4lb15vkr0sm";
-> +    };
-> +
-> +    buildInputs = [ libmaxminddb ];
-> +    # Code is in ext/
-> +    prePatch = "cd ext";
-> +
-> +    meta = with stdenv.lib; {
+Changes requested.
 
-```suggestion
-    meta = with pkgs.lib; {
-```
+@dasJ I'm eager to give this a try as I've recently started taking on responsibilities of `matomo`. Thanks for working on this. Just a couple tiny things.
