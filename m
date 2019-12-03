@@ -1,15 +1,15 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "terlar" <terlar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos-shell:init at 2015-05-23
-Date: Tue, 03 Dec 2019 22:35:46 +0000
-Message-ID: <73192.c561388539@nixpkgs.nixlore.dev>
-In-Reply-To: <73192@nixpkgs.nixlore.dev>
-References: <73192@nixpkgs.nixlore.dev>
+Subject: Re: emacs: seq imported from ELPA while already provided by Emacs
+Date: Tue, 03 Dec 2019 22:51:53 +0000
+Message-ID: <73346.c561393621@nixpkgs.nixlore.dev>
+In-Reply-To: <73346@nixpkgs.nixlore.dev>
+References: <73346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73192#issuecomment-561388539
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73346#issuecomment-561393621
+X-GitHub-Login: terlar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That one has the same name but it's different:it spawns a whole new virtual machine instead of just a container
+Thank you, I can verify that this is working for me as well. I am sorry to let more people experience this and not patching it earlier. I already spent some initial time finding the issue and then I made a patch within my own overlay like you. Glad to see it fixed, thanks :+1:
