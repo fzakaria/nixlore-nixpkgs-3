@@ -1,16 +1,24 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/contributing: mention icons & themes folders
-Date: Tue, 03 Dec 2019 19:45:25 +0000
-Message-ID: <74376.c561326494@nixpkgs.nixlore.dev>
-In-Reply-To: <74376@nixpkgs.nixlore.dev>
-References: <74376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pythonPackages.mlflow: init at 1.4.0
+Date: Tue, 03 Dec 2019 20:11:47 +0000
+Message-ID: <74091.rc353398268@nixpkgs.nixlore.dev>
+In-Reply-To: <74091.rc353375710@nixpkgs.nixlore.dev>
+References: <74091@nixpkgs.nixlore.dev> <74091.rc353375710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74376#issuecomment-561326494
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74091#discussion_r353398268
+X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On a side note: if we'd like to make a clear precedent for sound themes, I'm ready to take some time and craft another PR after this for the relocation of sound-theme-freedesktop under `data/sounds`.
-I would maybe also move `misc/screensavers` under `data/screensavers` at the same time..  :cat:
+> diff --git a/pkgs/development/python-modules/gunicorn/default.nix b/pkgs/development/python-modules/gunicorn/default.nix
+> @@ -10,6 +10,10 @@ buildPythonPackage rec {
+>      sha256 = "fa2662097c66f920f53f70621c6c58ca4a3c4d3434205e608e121b5b3b71f4f3";
+>    };
+>  
+> +  propagatedBuildInputs = [
+> +    setuptools
+> +  ];
+
+Hm, looks like it's on `staging` and `staging-next` but not master yet, presume just need to wait a few days
