@@ -1,39 +1,27 @@
-From: "Oleksii Filonenko" <brightone@protonmail.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crystal.buildCrystalPackage: add checkPhase
-Date: Tue, 03 Dec 2019 15:48:23 +0000
-Message-ID: <74919.patch.c8ff09f89e88@nixpkgs.nixlore.dev>
-In-Reply-To: <74919@nixpkgs.nixlore.dev>
-References: <74919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/tiddlywiki: port to python
+Date: Tue, 03 Dec 2019 15:48:43 +0000
+Message-ID: <74866.rc353259144@nixpkgs.nixlore.dev>
+In-Reply-To: <74866.patch.c0d5332ab394@nixpkgs.nixlore.dev>
+References: <74866@nixpkgs.nixlore.dev> <74866.patch.c0d5332ab394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74919/commits/c8ff09f89e8812ace28604fda03a4cfe4165d921
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74866#discussion_r353259144
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`crystal spec` is the way to run tests in Crystal.
-`doCheck` is being enabled by default.
----
- pkgs/development/compilers/crystal/build-package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+> diff --git a/nixos/tests/tiddlywiki.nix b/nixos/tests/tiddlywiki.nix
+> @@ -20,48 +20,53 @@ import ./make-test.nix ({ ... }: {
+> [...]
+> +          configured.succeed(
+> +              "curl --fail -o /dev/null 127.0.0.1:3000 --user somelogin:somesecret"
+> +          )
+>  
+> -    subtest "configured with different wikifolder", sub {
+> -      $configured->succeed("test -f /var/lib/tiddlywiki/tiddlywiki.info");
+> -    };
+> +      with subtest("configured with different wikifolder"):
 
-diff --git a/pkgs/development/compilers/crystal/build-package.nix b/pkgs/development/compilers/crystal/build-package.nix
-index 8ffa89a11b4a..b62d33dab830 100644
---- a/pkgs/development/compilers/crystal/build-package.nix
-+++ b/pkgs/development/compilers/crystal/build-package.nix
-@@ -38,6 +38,14 @@ in stdenv.mkDerivation (mkDerivationArgs // {
-     runHook postBuild
-   '';
- 
-+  doCheck = args.doCheck or true;
-+
-+  checkPhase = args.checkPhase or ''
-+    runHook preCheck
-+    crystal spec
-+    runHook postCheck
-+  '';
-+
-   installPhase = args.installPhase or ''
-     runHook preInstall
-     mkdir -p "$out/bin"
+From reading the subtest title i don't really understand what the high level assumption is. the next subtest title's description however is very good because it tells what your expectation is.
