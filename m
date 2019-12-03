@@ -1,15 +1,17 @@
-From: "oneingan" <oneingan@users.noreply.github.com>
+From: "equirosa" <equirosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk11: split gnome3 and gnome2 deps
-Date: Tue, 03 Dec 2019 18:35:22 +0000
-Message-ID: <73407.c561298847@nixpkgs.nixlore.dev>
-In-Reply-To: <73407@nixpkgs.nixlore.dev>
-References: <73407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] lazygit: 0.8 -> 0.10.6
+Date: Tue, 03 Dec 2019 19:55:39 +0000
+Message-ID: <73471.c561330513@nixpkgs.nixlore.dev>
+In-Reply-To: <73471@nixpkgs.nixlore.dev>
+References: <73471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73407#issuecomment-561298847
-X-GitHub-Login: oneingan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73471#issuecomment-561330513
+X-GitHub-Login: equirosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-any opinion?
+> Why closed? Would you like to update it to [0.11.3](https://github.com/jesseduffield/lazygit/releases/tag/v0.11.3).
+
+ It was the first time having to make some changes to a pull request so I thought to make a new one since the version change was different. Kinda new to this...
