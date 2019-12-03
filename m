@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "mat8913" <mat8913@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/upower: Allow customization of UPower.conf
-Date: Tue, 03 Dec 2019 02:31:17 +0000
-Message-ID: <73968.rc352958768@nixpkgs.nixlore.dev>
+Date: Tue, 03 Dec 2019 02:59:24 +0000
+Message-ID: <73968.rc352964541@nixpkgs.nixlore.dev>
 In-Reply-To: <73968.rc352761018@nixpkgs.nixlore.dev>
 References: <73968@nixpkgs.nixlore.dev> <73968.rc352761018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73968#discussion_r352958768
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73968#discussion_r352964541
+X-GitHub-Login: mat8913
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,8 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +    systemd.services.upower.environment.UPOWER_CONF_FILE_NAME = pkgs.writeTextFile {
 
-I have a stronger preference for having the file only at `/etc`.
-It seems `UPOWER_CONF_FILE_NAME` was implemented for their integration testing.
-
-Also, did you need to set the file name to that path manually?
-It should be compiled it to read the configuration from this directory.
+On NixOS, UPower loads its config from its store path by default. (`/nix/store/wr1699ff89pp60fcfbv42ixw8ci8h9m9-upower-0.99.11/etc/UPower/UPower.conf` on my computer). That's why I needed to set `UPOWER_CONF_FILE_NAME`.
