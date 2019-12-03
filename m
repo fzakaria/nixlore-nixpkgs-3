@@ -1,21 +1,43 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] restya-board: 0.6 -> 0.6.7
-Date: Tue, 03 Dec 2019 04:35:49 +0000
-Message-ID: <74888.c560994443@nixpkgs.nixlore.dev>
-In-Reply-To: <74888@nixpkgs.nixlore.dev>
-References: <74888@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dnnl: init at 1.1.2
+Date: Tue, 03 Dec 2019 05:29:28 +0000
+Message-ID: <74893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74888#issuecomment-560994443
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74893
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ping uvNikita because of https://github.com/NixOS/nixpkgs/pull/49618 - do you still have any interest in `restya-board`?
+This commit continues the work proposed in #68014, and provides an entirely FOSS
+variant of the `dnnl` package. Updates to add an `mkl` flavor will be added
+later, pending discussion about the cleanest way to overlay this consistently.
 
-@nek0 looks like we'll need to add some code to the nixos module to deal with database migrations. If you're able to take care of that great, if not let me know and I'll look into it.
+Fixes #67982, closes #68014
 
-@gbiscuolo as we discussed in https://github.com/NixOS/nixpkgs/issues/59636 we need someone to put some time and effort into `restya-board` and fortunately @nek0 has done that. I'll look into the module issues you were having once I get a chance.
+Co-authored-by: Alex Rice <alexrice999@hotmail.co.uk>
 
-Thanks again @nek0!
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @alexarice @jonringer @stites @Ericson2314
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74893
+base-commit: 61cf52bc17ddec7d2c0a5ae18d74adac6c4b25d2
