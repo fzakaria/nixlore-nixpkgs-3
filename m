@@ -1,15 +1,15 @@
-From: "exarkun" <exarkun@users.noreply.github.com>
+From: "oneingan" <oneingan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaged versions of Python modules hypothesis and typing are incompatible
-Date: Tue, 03 Dec 2019 14:23:25 +0000
-Message-ID: <70431.closed.1575383005@nixpkgs.nixlore.dev>
-In-Reply-To: <70431@nixpkgs.nixlore.dev>
-References: <70431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant: add support for python_script component
+Date: Tue, 03 Dec 2019 18:33:27 +0000
+Message-ID: <70258.c561298121@nixpkgs.nixlore.dev>
+In-Reply-To: <70258@nixpkgs.nixlore.dev>
+References: <70258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70431
-X-GitHub-Login: exarkun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70258#issuecomment-561298121
+X-GitHub-Login: oneingan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Is there something I can do to merge this?
