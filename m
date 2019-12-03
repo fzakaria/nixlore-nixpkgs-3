@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] command-not-found: drop perl dependency
-Date: Tue, 03 Dec 2019 18:38:08 +0000
-Message-ID: <74789.rc353353024@nixpkgs.nixlore.dev>
+Date: Tue, 03 Dec 2019 18:39:48 +0000
+Message-ID: <74789.rc353353767@nixpkgs.nixlore.dev>
 In-Reply-To: <74789.rc353143011@nixpkgs.nixlore.dev>
 References: <74789@nixpkgs.nixlore.dev> <74789.rc353143011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74789#discussion_r353353024
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74789#discussion_r353353767
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      std::string attrname = std::string("nixpkgs.") + package;
 > +      std::vector<const char *> args = {"nix", "run", &attrname[0],
 
-@edolstra is this going away in future or when does it become stable?
+FYI, `nix run` is used a few places in nixpkgs (and the manual) already.
