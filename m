@@ -1,24 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ocamlPackages_latest.phylogenetics: init at unstable-2019-11-15
-Date: Tue, 03 Dec 2019 14:53:20 +0000
-Message-ID: <74837.rc353224211@nixpkgs.nixlore.dev>
-In-Reply-To: <74837.rc353218843@nixpkgs.nixlore.dev>
-References: <74837@nixpkgs.nixlore.dev> <74837.rc353218843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] firefox: 70.0.1 -> 71.0
+Date: Tue, 03 Dec 2019 14:56:29 +0000
+Message-ID: <74905.c561204234@nixpkgs.nixlore.dev>
+In-Reply-To: <74905@nixpkgs.nixlore.dev>
+References: <74905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74837#discussion_r353224211
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74905#issuecomment-561204234
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-> @@ -611,6 +619,8 @@ let
->  
->      ounit = callPackage ../development/ocaml-modules/ounit { };
->  
-> +    phylogenetics = callPackage ../development/ocaml-modules/phylogenetics { };
-> +
->      pgsolver = callPackage ../development/ocaml-modules/pgsolver { };
-
-Whoops...
+Can you check if it builds with Rust 1.39? Currently we have a line `inherit (rustPackages_1_38_0) cargo rustc;` in `firefoxPackages` which would be nice to get rid of.
