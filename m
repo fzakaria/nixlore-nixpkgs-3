@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazygit 0.8 -> 0.11.3
-Date: Tue, 03 Dec 2019 13:55:29 +0000
-Message-ID: <74895.merged.1575381329@nixpkgs.nixlore.dev>
-In-Reply-To: <74895@nixpkgs.nixlore.dev>
-References: <74895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/version: PRETTY_NAME in /etc/os-release uses the release now
+Date: Tue, 03 Dec 2019 14:08:53 +0000
+Message-ID: <74850.merged.1575382133@nixpkgs.nixlore.dev>
+In-Reply-To: <74850@nixpkgs.nixlore.dev>
+References: <74850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74895
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74850
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e72ad4fbcfa58e16700ae4eae54a8d7264691e9.
+Merged into master as 56588e9eaadda58c99bc9559c10faaf9c191e222.
