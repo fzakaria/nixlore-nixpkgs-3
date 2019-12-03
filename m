@@ -1,15 +1,30 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_latest-libre: remove due lack of maintenance
-Date: Tue, 03 Dec 2019 10:40:22 +0000
-Message-ID: <74726.c561108627@nixpkgs.nixlore.dev>
-In-Reply-To: <74726@nixpkgs.nixlore.dev>
-References: <74726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] poppler: 0.81.0 -> 0.83.0
+Date: Tue, 03 Dec 2019 10:42:49 +0000
+Message-ID: <74558.c561109561@nixpkgs.nixlore.dev>
+In-Reply-To: <74558@nixpkgs.nixlore.dev>
+References: <74558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74726#issuecomment-561108627
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74558#issuecomment-561109561
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alyssais Do you know any users of this package? Are you planning to integrate the libre kernel into the existing update infrastructure?
+```ShellSession
+$ nix build -f . xfce.tumbler gnome3.evince zathura kdeApplications.okular frescobaldi bookworm paperwork aesop openscenegraph pdfmod recoll pdfarranger calibre diff-pdf green-pdfviewer gummi valentina diffpdf gImageReader epdfview pdf-quench apvlv nixnote2 qpdfview pdfpc eaglemode xournalpp pqiv krita fbida krop photoqt gimp yacreader gscan2pdf inkscape xournal qcomicbook poppler_data tikzit pdf2djvu pdfgrep pdfsandwich pdftag leela pdf2svg lumina.lumina-pdf mate.atril kdeFrameworks.kfilemetadata gdal --keep-going
+builder for '/nix/store/q608f1xicsnrc7bik550ivcfpasdvnbi-pdf2djvu-0.9.14.drv' failed with exit code 2; last 10 log lines:
+  /nix/store/vgn1sxcj5ma9m5bhjps1q9jx3q2ab27c-gcc-8.3.0/include/c++/8.3.0/bits/unique_ptr.h:316:7: note: candidate: 'std::unique_ptr<_Tp, _Dp>& std::unique_ptr<_Tp, _Dp>::operator=(std::nullptr_t) [with _Tp = GlobalParams; _Dp = std::default_delete<GlobalParams>; std::nullptr_t = std::nullptr_t]'
+         operator=(nullptr_t) noexcept
+         ^~~~~~~~
+  /nix/store/vgn1sxcj5ma9m5bhjps1q9jx3q2ab27c-gcc-8.3.0/include/c++/8.3.0/bits/unique_ptr.h:316:7: note:   no known conversion for argument 1 from 'GlobalParams*' to 'std::nullptr_t'
+  pdf-backend.cc: In static member function 'static void pdf::Renderer::convert_path(pdf::gfx::State*, pdf::splash::Path&)':
+  pdf-backend.cc:503:40: error: invalid conversion from 'const GfxPath*' to 'pdf::gfx::Path*' {aka 'GfxPath*'} [-fpermissive]
+     pdf::gfx::Path *path = state->getPath();
+                            ~~~~~~~~~~~~~~^~
+  make: *** [<builtin>: pdf-backend.o] Error 1
+  make: *** Waiting for unfinished jobs....
+[1 built (1 failed), 0.0 MiB DL]
+error: build of '/nix/store/q608f1xicsnrc7bik550ivcfpasdvnbi-pdf2djvu-0.9.14.drv' failed
+```
