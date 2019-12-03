@@ -1,17 +1,38 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spectacle: add new kwayland dependency
-Date: Tue, 03 Dec 2019 18:27:58 +0000
-Message-ID: <74910.c561295934@nixpkgs.nixlore.dev>
-In-Reply-To: <74910@nixpkgs.nixlore.dev>
-References: <74910@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.gplaycli: 3.25 -> 3.26
+Date: Tue, 03 Dec 2019 18:28:48 +0000
+Message-ID: <74932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74910#issuecomment-561295934
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74932
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The channel hasn't advanced yet, since this was merged.
+###### Motivation for this change
+broken by https://github.com/NixOS/nixpkgs/commit/09c7eccd293ab194f6fa32aab73ba22cd10551a2
 
-Just wait a bit and try again.
+bumping it fixes it.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74932
+base-commit: 224737f0f72801e168495d293543f6914b46afed
