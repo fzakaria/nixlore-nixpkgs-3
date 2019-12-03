@@ -1,15 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudatoolkit: move the dependencies into a common expression
-Date: Tue, 03 Dec 2019 10:34:27 +0000
-Message-ID: <74737.merged.1575369267@nixpkgs.nixlore.dev>
-In-Reply-To: <74737@nixpkgs.nixlore.dev>
-References: <74737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_latest-libre: remove due lack of maintenance
+Date: Tue, 03 Dec 2019 10:39:06 +0000
+Message-ID: <74726.c561108123@nixpkgs.nixlore.dev>
+In-Reply-To: <74726@nixpkgs.nixlore.dev>
+References: <74726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74737
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74726#issuecomment-561108123
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 120eda95a6596cc5c56994ed2b32c0de0e9f8e40.
+There is an `pkgs/os-specific/linux/kernel/update.sh` script. @NeQuissimus do you use this script for updating kernels?
