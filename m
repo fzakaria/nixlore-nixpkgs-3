@@ -1,15 +1,15 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] test-driver.py: sleep in between executing things periodically inside the vm
-Date: Tue, 03 Dec 2019 07:15:58 +0000
-Message-ID: <74868.c561034163@nixpkgs.nixlore.dev>
-In-Reply-To: <74868@nixpkgs.nixlore.dev>
-References: <74868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP]: initialRamdisk: Use systemd for initrd's /init
+Date: Tue, 03 Dec 2019 07:21:59 +0000
+Message-ID: <74842.c561035776@nixpkgs.nixlore.dev>
+In-Reply-To: <74842@nixpkgs.nixlore.dev>
+References: <74842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74868#issuecomment-561034163
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74842#issuecomment-561035776
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @flokli this is not the right approach. The perl test driver uses the `retry` primitive to loop with intervals between the retrys. Yesterday i started converting the python test driver functions to the same style, which will also fix the problems this PR tackles. Would you be fine with closing this PR and waiting for my PR?
+Cross referencing https://github.com/NixOS/nixpkgs/issues/72401 and https://github.com/NixOS/nixpkgs/pull/72802.
