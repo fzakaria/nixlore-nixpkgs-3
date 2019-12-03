@@ -1,15 +1,17 @@
-From: "azazel75" <azazel75@users.noreply.github.com>
+From: "ari-becker" <ari-becker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Journalbeat service fails to start
-Date: Fri, 29 Nov 2019 01:30:10 +0000
-Message-ID: <70949.c559630897@nixpkgs.nixlore.dev>
-In-Reply-To: <70949@nixpkgs.nixlore.dev>
-References: <70949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: 3.47.1 -> 4.1.0
+Date: Tue, 03 Dec 2019 12:34:30 +0000
+Message-ID: <71004.c561147771@nixpkgs.nixlore.dev>
+In-Reply-To: <71004@nixpkgs.nixlore.dev>
+References: <71004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70949#issuecomment-559630897
-X-GitHub-Login: azazel75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71004#issuecomment-561147771
+X-GitHub-Login: ari-becker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fixed my issue, it was a configuration problem where a configuration with deprecated options passed the `journalbeat test config`  but really I had to update it by dropping anything obsolete. In the end, no additional log path specification was necessary.
+@esclear anything new?
+I'm actively waiting on this because I have a shared library where the calibre on other machines is already updated to 4+, and the database format changed between 3.x and 4.x, so it's keeping me from using calibre on my NixOS machine.
+Thanks
