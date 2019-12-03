@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Sean1708" <Sean1708@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coq=5F8=5F10:_8.10.1_=E2=86=92_8.10.2?=
-Date: Tue, 03 Dec 2019 13:51:53 +0000
-Message-ID: <74543.merged.1575381113@nixpkgs.nixlore.dev>
-In-Reply-To: <74543@nixpkgs.nixlore.dev>
-References: <74543@nixpkgs.nixlore.dev>
+Subject: Re: julia-1.3.0 version bump
+Date: Tue, 03 Dec 2019 13:57:00 +0000
+Message-ID: <74338.c561178757@nixpkgs.nixlore.dev>
+In-Reply-To: <74338@nixpkgs.nixlore.dev>
+References: <74338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74543
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74338#issuecomment-561178757
+X-GitHub-Login: Sean1708
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3806eff9ca233b9b3580a8421b52c2db8e60c6bf.
+> I vaguely remember that 1.2.0 update couldn't be done in a completely straightforward way… but maybe it was about tests.
+
+Just to expand on this, #67099 mentions that BinaryBuilder.jl causes the build scripts to break so I suspect that getting that to work properly has been more involved than expected.
