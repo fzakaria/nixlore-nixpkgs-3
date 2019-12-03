@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "mudrii" <mudrii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/version: PRETTY_NAME in /etc/os-release uses the release now
-Date: Tue, 03 Dec 2019 15:29:46 +0000
-Message-ID: <74850.c561219317@nixpkgs.nixlore.dev>
-In-Reply-To: <74850@nixpkgs.nixlore.dev>
-References: <74850@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox kernel driver fail to build
+Date: Tue, 03 Dec 2019 15:30:05 +0000
+Message-ID: <74916.c561219474@nixpkgs.nixlore.dev>
+In-Reply-To: <74916@nixpkgs.nixlore.dev>
+References: <74916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74850#issuecomment-561219317
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74916#issuecomment-561219474
+X-GitHub-Login: mudrii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have never really looked into it. I'm not sure if the vmware client running on the vm reports that info, or if vSphere grabs the data :man_shrugging: A nice to have, but oh well...
+I think this one is similar to https://github.com/NixOS/nixpkgs/issues/74890 and is related to kernel update from 5.3.13 to 5.4.1
