@@ -1,15 +1,15 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs: seq imported from ELPA while already provided by Emacs
-Date: Tue, 03 Dec 2019 20:11:07 +0000
-Message-ID: <73346.c561336404@nixpkgs.nixlore.dev>
-In-Reply-To: <73346@nixpkgs.nixlore.dev>
-References: <73346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos-shell:init at 2015-05-23
+Date: Tue, 03 Dec 2019 21:39:38 +0000
+Message-ID: <73192.c561368957@nixpkgs.nixlore.dev>
+In-Reply-To: <73192@nixpkgs.nixlore.dev>
+References: <73192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73346#issuecomment-561336404
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73192#issuecomment-561368957
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been using a locally patched nixpkgs to remove those seq dependencies, but the solution suggested here by @adisbladis is so much better that I went ahead and implemented it. Please @terlar can you also take a look at the PR to see if it resolves things for you? For me the breakage was pretty severe, so easy to notice (the `dashboard` package did not work; so I saw the problem at startup).
+You're right,and it's even more recently updated
