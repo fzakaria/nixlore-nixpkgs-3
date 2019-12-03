@@ -1,50 +1,34 @@
-From: "vdot0x23" <vdot0x23@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: kodiPlugins not working
-Date: Tue, 03 Dec 2019 20:32:12 +0000
-Message-ID: <74937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackage.progressbar2: Fix
+Date: Tue, 03 Dec 2019 20:33:57 +0000
+Message-ID: <74867.r326430217@nixpkgs.nixlore.dev>
+In-Reply-To: <74867@nixpkgs.nixlore.dev>
+References: <74867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74937
-X-GitHub-Login: vdot0x23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74867#pullrequestreview-326430217
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-I've attempted to intall kodiPlugins.advanced-emulator-launcher kodiPlugins.inputstream-adaptive but neither of them appear in kodi "my Add-ons" or `~./kodi/addons/`
+Approved.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Install kodi (i used `desktopManager.kodi.enable = true;`)
-2. Install kodiPlugins
-3. Run kodi, look for plugins
+LGTM
 
-**Expected behavior**
-I would expect kodiPlugins to appear in kodi my Add-ons and `~./kodi/addons/`, though i am not sure if it is strictly necessary to have them in  `~./kodi/addons/`.
-
-**Additional context**
-I suspect this might be related to the line `pluginDir = "/share/kodi/addons";` in https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/video/kodi/plugins.nix though i am a nix beginner.
-
-**Metadata**
+baseline failures are from gym being broken on master
 ```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.87, NixOS, 20.03pre203904.bb1013511e1 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.1`
- - channels(root): `"nixos-20.03pre203904.bb1013511e1"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+[4 built (3 failed), 45 copied (774.7 MiB), 513.1 MiB DL]
+error: build of '/nix/store/2cbbbcz2q03qv9fljjh8h41lblrj1qvm-env.drv' failed
+https://github.com/NixOS/nixpkgs/pull/74867
+1 package are marked as broken and were skipped:
+python27Packages.baselines
+
+2 package failed to build:
+python37Packages.baselines python38Packages.baselines
+
+4 package were built:
+python27Packages.progressbar2 python37Packages.progressbar2 python38Packages.progressbar2 truvari
 ```
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-- kodiPlugins.advanced-emulator-launcher
-- kodiPlugins.inputstream-adaptive
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/74937
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
