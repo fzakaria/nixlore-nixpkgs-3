@@ -1,83 +1,29 @@
-From: "x123" <x123@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/i3wm: port to python
-Date: Tue, 03 Dec 2019 20:54:47 +0000
-Message-ID: <74938.patch.b6d5e3844f7f@nixpkgs.nixlore.dev>
-In-Reply-To: <74938@nixpkgs.nixlore.dev>
-References: <74938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.django: 1.11.24 -> 1.11.26
+Date: Tue, 03 Dec 2019 20:55:14 +0000
+Message-ID: <74902.r326441903@nixpkgs.nixlore.dev>
+In-Reply-To: <74902@nixpkgs.nixlore.dev>
+References: <74902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74938/commits/b6d5e3844f7ff2979a358f6e71691cf10d9be46e
-X-GitHub-Login: x123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74902#pullrequestreview-326441903
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/i3wm.nix | 51 +++++++++++++++++++++++++++-----------------
- 1 file changed, 31 insertions(+), 20 deletions(-)
+looks like the django ecosystem could use some love
 
-diff --git a/nixos/tests/i3wm.nix b/nixos/tests/i3wm.nix
-index d309f19a0b4a..8afa845f1e21 100644
---- a/nixos/tests/i3wm.nix
-+++ b/nixos/tests/i3wm.nix
-@@ -1,4 +1,4 @@
--import ./make-test.nix ({ pkgs, ...} : {
-+import ./make-test-python.nix ({ pkgs, ...} : {
-   name = "i3wm";
-   meta = with pkgs.stdenv.lib.maintainers; {
-     maintainers = [ aszlig ];
-@@ -12,24 +12,35 @@ import ./make-test.nix ({ pkgs, ...} : {
-   };
- 
-   testScript = { ... }: ''
--    $machine->waitForX;
--    $machine->waitForFile("/home/alice/.Xauthority");
--    $machine->succeed("xauth merge ~alice/.Xauthority");
--    $machine->waitForWindow(qr/first configuration/);
--    $machine->sleep(2);
--    $machine->screenshot("started");
--    $machine->sendKeys("ret");
--    $machine->sleep(2);
--    $machine->sendKeys("alt");
--    $machine->sleep(2);
--    $machine->screenshot("configured");
--    $machine->sendKeys("ret");
--    # make sure the config file is created before we continue
--    $machine->waitForFile("/home/alice/.config/i3/config");
--    $machine->sleep(2);
--    $machine->sendKeys("alt-ret");
--    $machine->waitForWindow(qr/alice.*machine/);
--    $machine->sleep(2);
--    $machine->screenshot("terminal");
-+    with subtest("ensure x starts"):
-+        machine.wait_for_x()
-+        machine.wait_for_file("/home/alice/.Xauthority")
-+        machine.succeed("xauth merge ~alice/.Xauthority")
-+
-+    with subtest("ensure we get first configuration window"):
-+        machine.wait_for_window(r".*?first configuration.*?")
-+        machine.sleep(2)
-+        machine.screenshot("started")
-+
-+    with subtest("ensure we generate and save a config"):
-+        # press return to indicate we want to gen a new config
-+        machine.send_key("\n")
-+        machine.sleep(2)
-+        machine.screenshot("preconfig")
-+        # press alt then return to indicate we want to use alt as our Mod key
-+        machine.send_key("alt")
-+        machine.send_key("\n")
-+        machine.sleep(2)
-+        # make sure the config file is created before we continue
-+        machine.wait_for_file("/home/alice/.config/i3/config")
-+        machine.screenshot("postconfig")
-+        machine.sleep(2)
-+
-+    with subtest("ensure we can open a new terminal"):
-+        machine.send_key("alt-ret")
-+        machine.sleep(2)
-+        machine.wait_for_window(r"alice.*?machine")
-+        machine.sleep(2)
-+        machine.screenshot("terminal")
-   '';
- })
+```
+[167 built (20 failed), 276 copied (320.7 MiB), 99.0 MiB DL]
+error: build of '/nix/store/81gp5b9iq35y9mg2v52fq8bxj119sznv-env.drv' failed
+https://github.com/NixOS/nixpkgs/pull/74902
+4 package are marked as broken and were skipped:
+python27Packages.django_evolution python27Packages.django_pipeline python37Packages.django_pipeline python38Packages.django_pipeline
+
+26 package failed to build:
+python27Packages.django-cors-headers python27Packages.django-filter python27Packages.django-rest-auth python27Packages.django-sesame python27Packages.django_guardian python27Packages.djangorestframework python27Packages.djangorestframework-jwt python27Packages.easy-thumbnails python27Packages.thumbor python37Packages.django-sesame python37Packages.django_guardian python37Packages.easy-thumbnails python37Packages.google_cloud_error_reporting python37Packages.google_cloud_logging python37Packages.hyperkitty python37Packages.mailman-web python37Packages.postorius python37Packages.sentry-sdk python38Packages.django-sesame python38Packages.django_guardian python38Packages.easy-thumbnails python38Packages.google_cloud_error_reporting python38Packages.google_cloud_logging python38Packages.hyperkitty python38Packages.mailman-web python38Packages.postorius
+
+163 package were built:
+buildbot buildbot-full buildbot-ui mkdocs octoprint python27Packages.django python27Packages.django-cleanup python27Packages.django-configurations python27Packages.django-csp python27Packages.django-discover-runner python27Packages.django-dynamic-preferences python27Packages.django-haystack python27Packages.django-ipware python27Packages.django-jinja python27Packages.django-logentry-admin python27Packages.django-multiselectfield python27Packages.django-pglocks python27Packages.django-picklefield python27Packages.django-q python27Packages.django-sampledatahelper python27Packages.django-sites python27Packages.django-sr python27Packages.django-storages python27Packages.django_appconf python27Packages.django_classytags python27Packages.django_colorful python27Packages.django_compat python27Packages.django_compressor python27Packages.django_contrib_comments python27Packages.django_environ python27Packages.django_extensions python27Packages.django_hijack python27Packages.django_hijack_admin python27Packages.django_nose python27Packages.django_polymorphic python27Packages.django_redis python27Packages.django_reversion python27Packages.django_silk python27Packages.django_tagging python27Packages.django_treebeard python27Packages.djangoql python27Packages.djmail python27Packages.filebrowser_safe python27Packages.libthumbor python27Packages.livereload python27Packages.mezzanine python27Packages.pelican python27Packages.pytest-django python27Packages.sentry-sdk python27Packages.suseapi python27Packages.typogrify python37Packages.channels python37Packages.channels-redis python37Packages.django python37Packages.django-allauth python37Packages.django-cleanup python37Packages.django-configurations python37Packages.django-cors-headers python37Packages.django-csp python37Packages.django-discover-runner python37Packages.django-dynamic-preferences python37Packages.django-filter python37Packages.django-haystack python37Packages.django-ipware python37Packages.django-jinja python37Packages.django-logentry-admin python37Packages.django-mailman3 python37Packages.django-multiselectfield python37Packages.django-pglocks python37Packages.django-picklefield python37Packages.django-q python37Packages.django-rest-auth python37Packages.django-sampledatahelper python37Packages.django-sites python37Packages.django-sr python37Packages.django-storages python37Packages.django_appconf python37Packages.django_classytags python37Packages.django_colorful python37Packages.django_compat python37Packages.django_compressor python37Packages.django_contrib_comments python37Packages.django_environ python37Packages.django_extensions python37Packages.django_hijack python37Packages.django_hijack_admin python37Packages.django_nose python37Packages.django_polymorphic python37Packages.django_redis python37Packages.django_reversion python37Packages.django_silk python37Packages.django_tagging python37Packages.django_taggit python37Packages.django_treebeard python37Packages.djangoql python37Packages.djangorestframework python37Packages.djangorestframework-jwt python37Packages.djmail python37Packages.filebrowser_safe python37Packages.libthumbor python37Packages.livereload python37Packages.mezzanine python37Packages.pelican python37Packages.pyjade python37Packages.pytest-django python37Packages.suseapi python37Packages.typogrify python38Packages.channels python38Packages.channels-redis python38Packages.django python38Packages.django-allauth python38Packages.django-cleanup python38Packages.django-configurations python38Packages.django-cors-headers python38Packages.django-csp python38Packages.django-discover-runner python38Packages.django-dynamic-preferences python38Packages.django-filter python38Packages.django-haystack python38Packages.django-ipware python38Packages.django-jinja python38Packages.django-logentry-admin python38Packages.django-mailman3 python38Packages.django-multiselectfield python38Packages.django-pglocks python38Packages.django-picklefield python38Packages.django-q python38Packages.django-rest-auth python38Packages.django-sampledatahelper python38Packages.django-sites python38Packages.django-sr python38Packages.django-storages python38Packages.django_appconf python38Packages.django_classytags python38Packages.django_colorful python38Packages.django_compat python38Packages.django_compressor python38Packages.django_contrib_comments python38Packages.django_environ python38Packages.django_extensions python38Packages.django_hijack python38Packages.django_hijack_admin python38Packages.django_nose python38Packages.django_polymorphic python38Packages.django_redis python38Packages.django_reversion python38Packages.django_silk python38Packages.django_tagging python38Packages.django_taggit python38Packages.django_treebeard python38Packages.djangoql python38Packages.djangorestframework python38Packages.djangorestframework-jwt python38Packages.filebrowser_safe python38Packages.libthumbor python38Packages.livereload python38Packages.mezzanine python38Packages.pelican python38Packages.pyjade python38Packages.pytest-django python38Packages.suseapi python38Packages.typogrify redo-apenwarr
+```
