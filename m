@@ -1,40 +1,24 @@
-From: "nyanloutre" <paul@nyanlout.re>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spectacle: add new kwayland dependency
-Date: Tue, 03 Dec 2019 11:58:45 +0000
-Message-ID: <74910.patch.7cf22515b687@nixpkgs.nixlore.dev>
-In-Reply-To: <74910@nixpkgs.nixlore.dev>
-References: <74910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kitty: fix loading of library
+Date: Tue, 03 Dec 2019 11:59:57 +0000
+Message-ID: <74874.rc353137615@nixpkgs.nixlore.dev>
+In-Reply-To: <74874.rc353111031@nixpkgs.nixlore.dev>
+References: <74874@nixpkgs.nixlore.dev> <74874.rc353111031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74910/commits/7cf22515b687a5393ddc135b81985b5b6c9289f6
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74874#discussion_r353137615
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/kde/spectacle.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/kitty/default.nix b/pkgs/applications/misc/kitty/default.nix
+> @@ -67,6 +67,7 @@ buildPythonApplication rec {
+>      (substituteAll {
+>        src = ./fix-paths.patch;
+>        libstartup_notification = "${libstartup_notification}/lib/libstartup-notification-1.so";
+> +      libcanberra = "${libcanberra}/lib/libcanberra.so";
 
-diff --git a/pkgs/applications/kde/spectacle.nix b/pkgs/applications/kde/spectacle.nix
-index 58eb288f6cc2..2d46b3cdaab3 100644
---- a/pkgs/applications/kde/spectacle.nix
-+++ b/pkgs/applications/kde/spectacle.nix
-@@ -4,7 +4,7 @@
-   ki18n, xcb-util-cursor,
-   kconfig, kcoreaddons, kdbusaddons, kdeclarative, kio, kipi-plugins,
-   knotifications, kscreen, kwidgetsaddons, kwindowsystem, kxmlgui, libkipi,
--  qtx11extras, knewstuff, qttools
-+  qtx11extras, knewstuff, kwayland, qttools
- }:
- 
- mkDerivation {
-@@ -14,7 +14,7 @@ mkDerivation {
-   buildInputs = [
-     kconfig kcoreaddons kdbusaddons kdeclarative ki18n kio knotifications
-     kscreen kwidgetsaddons kwindowsystem kxmlgui libkipi qtx11extras xcb-util-cursor
--    knewstuff
-+    knewstuff kwayland
-   ];
-   postPatch = ''
-     substituteInPlace desktop/org.kde.spectacle.desktop \
+> Also, libcanberra is not needed on macos
+
+Yeah, I know but neither is `libstartup_notification`, which is only used on X11 and it's handled the same way. I'm a total Nix noob, so I just went with what was already there. I don't know how to set `LD_LIBRARY_PATH` to the proper value in the wrapper. Any concrete help on how to improve this patch would be appreciated. Also feel free to submit a PR yourself if you like.
