@@ -1,27 +1,52 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: spectral-cube: 0.4.4 -> 0.4.5
-Date: Tue, 03 Dec 2019 10:22:55 +0000
-Message-ID: <74826.rc353093347@nixpkgs.nixlore.dev>
-In-Reply-To: <74826.rc353075758@nixpkgs.nixlore.dev>
-References: <74826@nixpkgs.nixlore.dev> <74826.rc353075758@nixpkgs.nixlore.dev>
+Subject: pkgsMusl.python27Packages.Babel tests fail with unicode error
+Date: Tue, 03 Dec 2019 10:31:17 +0000
+Message-ID: <74904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74826#discussion_r353093347
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74904
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/spectral-cube/default.nix b/pkgs/development/python-modules/spectral-cube/default.nix
-> @@ -10,11 +10,14 @@
-> [...]
-> -    sha256 = "9051ede204b1e25b6358b5e0e573b624ec0e208c24eb03a7ed4925b745c93b5e";
-> +  version = "0.4.5";
-> +
-> +  # Fetch from GitHub instead of PyPi, as 0.4.5 isn't available in PyPi
-> +  src = fetchFromGitHub {
-> +    owner = "radio-astro-tools";
-> +    repo = pname;
-> +    rev = "v" + version;
+## Issue description
 
-Applied, thanks for the suggestion.
+Building `pkgsMusl.python27Packages.Babel` on latest master fails for me with:
+
+```
+ERROR: test_abort_invalid_po_file (tests.messages.test_pofile.ReadPoTestCase)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/build/Babel-2.7.0/tests/messages/test_pofile.py", line 458, in test_abort_invalid_po_file
+    output = pofile.read_po(buf, locale='fr', abort_invalid=False)
+  File "/build/Babel-2.7.0/babel/messages/pofile.py", line 377, in read_po
+    parser.parse(fileobj)
+  File "/build/Babel-2.7.0/babel/messages/pofile.py", line 310, in parse
+    self._process_message_line(lineno, line)
+  File "/build/Babel-2.7.0/babel/messages/pofile.py", line 210, in _process_message_line
+    self._process_keyword_line(lineno, line, obsolete)
+  File "/build/Babel-2.7.0/babel/messages/pofile.py", line 222, in _process_keyword_line
+    self._invalid_pofile(line, lineno, "Start of line didn't match any expected keyword.")
+  File "/build/Babel-2.7.0/babel/messages/pofile.py", line 325, in _invalid_pofile
+    print(u"WARNING: Problem on line {0}: {1}".format(lineno + 1, line))
+UnicodeEncodeError: 'ascii' codec can't encode character u'\xe0' in position 84: ordinal not in range(128)
+
+----------------------------------------------------------------------
+Ran 253 tests in 0.432s
+
+FAILED (errors=1)
+```
+
+Relevant code:
+
+https://github.com/NixOS/nixpkgs/blob/e4d1d83f954b24358ee6088e2c2dc7a8b432483d/pkgs/development/python-modules/Babel/default.nix#L14-L20
+
+I think `libcLocales` is not necessary for musl (see also https://github.com/NixOS/nixpkgs/pull/43666), but I haven't managed to make that test not fail.
+
+Do locales with Python have to be handled differently with musl somehow?
+
+CC @dtzWill
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/74904
