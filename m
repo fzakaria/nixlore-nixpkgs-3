@@ -1,30 +1,41 @@
-From: "Oleksii Filonenko" <brightone@protonmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hugo: add filalex77 to maintainers
-Date: Tue, 03 Dec 2019 18:20:20 +0000
-Message-ID: <74929.patch.9166b2b206eb@nixpkgs.nixlore.dev>
-In-Reply-To: <74929@nixpkgs.nixlore.dev>
-References: <74929@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.gpapi: disable for python2
+Date: Tue, 03 Dec 2019 18:21:06 +0000
+Message-ID: <74930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74929/commits/9166b2b206eb38f3d3e405bf78e47b58120dfda0
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74930
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/hugo/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/commit/09c7eccd293ab194f6fa32aab73ba22cd10551a2 broke python2 build.
 
-diff --git a/pkgs/applications/misc/hugo/default.nix b/pkgs/applications/misc/hugo/default.nix
-index a411c6a4bd4f..4667427b8a08 100644
---- a/pkgs/applications/misc/hugo/default.nix
-+++ b/pkgs/applications/misc/hugo/default.nix
-@@ -23,6 +23,6 @@ buildGoModule rec {
-     description = "A fast and modern static website engine.";
-     homepage = "https://gohugo.io";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ schneefux ];
-+    maintainers = with maintainers; [ schneefux filalex77 ];
-   };
- }
+hydra jobs: https://hydra.nixos.org/eval/1558063#tabs-now-fail
+hydra build log: https://hydra.nixos.org/build/107771619/nixlog/1
+
+Uses shutil.which(), which was added in 3.3
+No longer supports python2
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74930
+base-commit: 224737f0f72801e168495d293543f6914b46afed
