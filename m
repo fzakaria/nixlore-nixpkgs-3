@@ -1,47 +1,22 @@
-From: "Eduardo Quiros" <eduardo@eduardoquiros.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lazygit 0.8 -> 0.11.3
-Date: Tue, 03 Dec 2019 06:29:36 +0000
-Message-ID: <74895.patch.46d213775e71@nixpkgs.nixlore.dev>
-In-Reply-To: <74895@nixpkgs.nixlore.dev>
-References: <74895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixosTests.[open]ldap: port to python
+Date: Tue, 03 Dec 2019 07:13:28 +0000
+Message-ID: <74851.c561033502@nixpkgs.nixlore.dev>
+In-Reply-To: <74851@nixpkgs.nixlore.dev>
+References: <74851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74895/commits/46d213775e717c6cc0277d61b3f2f9ba29ad3df3
-X-GitHub-Login: equirosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74851#issuecomment-561033502
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/lazygit/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Can you update the two commit messages to start with `nixosTests.ldap` / `nixosTests.openldap`?
 
-diff --git a/pkgs/development/tools/lazygit/default.nix b/pkgs/development/tools/lazygit/default.nix
-index f91938fb62e3..c98a0a79705d 100644
---- a/pkgs/development/tools/lazygit/default.nix
-+++ b/pkgs/development/tools/lazygit/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   pname = "lazygit";
--  version = "0.8";
-+  version = "0.11.3";
- 
-   goPackagePath = "github.com/jesseduffield/lazygit";
- 
-@@ -12,13 +12,13 @@ buildGoPackage rec {
-     owner = "jesseduffield";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0zynw5gr96a59x1qshzhhvld883ndf1plnw6l9dbhmff0wcfv6l1";
-+    sha256 = "0v765f93hkq94bmzfwkkb9ndbfka415sxyi01679fg860746rl6l";
-   };
- 
-   meta = with stdenv.lib; {
-     description = "Simple terminal UI for git commands";
-     homepage = "https://github.com/jesseduffield/lazygit";
-     license = licenses.mit;
--    maintainers = with maintainers; [ fpletz ];
-+    maintainers = with maintainers; [ fpletz equirosa ];
-   };
- }
+the [contributing](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md) guide says it would be `nixos/ldap: msg` and `nixos/openldap: msg`. Where does the new requirement come from?
+```
+(pkg-name | nixos/<module>): (from -> to | init at version | refactor | etc)
+
+(Motivation for change. Additional information.)
+```
