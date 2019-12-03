@@ -1,15 +1,15 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libreoffice: broken build on master
-Date: Tue, 03 Dec 2019 23:48:35 +0000
-Message-ID: <74948.c561409386@nixpkgs.nixlore.dev>
-In-Reply-To: <74948@nixpkgs.nixlore.dev>
-References: <74948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/i3wm: port to python
+Date: Tue, 03 Dec 2019 23:50:32 +0000
+Message-ID: <74938.merged.1575417032@nixpkgs.nixlore.dev>
+In-Reply-To: <74938@nixpkgs.nixlore.dev>
+References: <74938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74948#issuecomment-561409386
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74938
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Guessing that poppler update broke it: 8718c78b6b807df77a7ff4b92eb9bf89c1dfd010
+Merged into master as f7a232297a8d739498632febb4d4045556c3b208.
