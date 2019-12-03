@@ -1,15 +1,16 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.numpy: consistent mklSupport attribute
-Date: Tue, 03 Dec 2019 08:44:30 +0000
-Message-ID: <74894.c561061252@nixpkgs.nixlore.dev>
-In-Reply-To: <74894@nixpkgs.nixlore.dev>
-References: <74894@nixpkgs.nixlore.dev>
+Subject: changes to socket units don't restart
+Date: Tue, 03 Dec 2019 09:20:28 +0000
+Message-ID: <74899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74894#issuecomment-561061252
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74899
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's say another blas implementation pops up. Would we then add another flag to support it?
+https://github.com/NixOS/nixpkgs/pull/73871 attempted to fix this, but there were issues with sockets restarting all the time.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/74899
