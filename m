@@ -1,44 +1,39 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] crystal.buildCrystalPackage: add checkPhase
-Date: Tue, 03 Dec 2019 15:48:22 +0000
-Message-ID: <74919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] crystal.buildCrystalPackage: add checkPhase
+Date: Tue, 03 Dec 2019 15:48:23 +0000
+Message-ID: <74919.patch.c8ff09f89e88@nixpkgs.nixlore.dev>
+In-Reply-To: <74919@nixpkgs.nixlore.dev>
+References: <74919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74919/commits/c8ff09f89e8812ace28604fda03a4cfe4165d921
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 `crystal spec` is the way to run tests in Crystal.
 `doCheck` is being enabled by default.
-
-Currently, these packages use `buildCrystalPackage` and need to be built:
-- [ ] `crystal2nix-unstable-2018-07-31` - doesn't build on Darwin
-- [ ] `mint-0.5.0` - doesn't build, resolved in #74921
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @manveru @david50407 @peterhoeg
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/74919)
+ pkgs/development/compilers/crystal/build-package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/74919
-base-commit: 946c5fb8f76454f71499821f1580da421944570f
+diff --git a/pkgs/development/compilers/crystal/build-package.nix b/pkgs/development/compilers/crystal/build-package.nix
+index 8ffa89a11b4a..b62d33dab830 100644
+--- a/pkgs/development/compilers/crystal/build-package.nix
++++ b/pkgs/development/compilers/crystal/build-package.nix
+@@ -38,6 +38,14 @@ in stdenv.mkDerivation (mkDerivationArgs // {
+     runHook postBuild
+   '';
+ 
++  doCheck = args.doCheck or true;
++
++  checkPhase = args.checkPhase or ''
++    runHook preCheck
++    crystal spec
++    runHook postCheck
++  '';
++
+   installPhase = args.installPhase or ''
+     runHook preInstall
+     mkdir -p "$out/bin"
