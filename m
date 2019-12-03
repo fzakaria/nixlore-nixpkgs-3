@@ -1,25 +1,39 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsMusl.python27Packages.Babel tests fail with unicode error
-Date: Tue, 03 Dec 2019 15:58:59 +0000
-Message-ID: <74904.c561233063@nixpkgs.nixlore.dev>
-In-Reply-To: <74904@nixpkgs.nixlore.dev>
-References: <74904@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] mint: 0.5.0 -> 0.7.1
+Date: Tue, 03 Dec 2019 16:01:56 +0000
+Message-ID: <74921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74904#issuecomment-561233063
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74921
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dropping `glibcLocales` and the `preCheck` might be a good idea anyway-- looks like they might not be needed on glibc, at least it seems fine when dropping them locally.
+###### Motivation for this change
+https://github.com/mint-lang/mint/releases/tag/0.7.0
 
-I don't have the deps for this handy (using musl), but the usual fix is to drop glibcLocales if possible (or conditionally include it if needed).  Right now I'm not remembering why pulling in glibcLocales breaks things (instead of simply being unnecessary), but it's easy enough to test regardless ;).
+###### Things done
 
-Can you try dropping glibcLocales and the preCheck, see if that helps or changes things?
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @manveru
 
 ---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/74921)
 
-FWIW now that we include `C.UTF-8` locale in glibc, that's almost always better for things like "generic UTF-8 locale for testing" and avoids hardcoding en_US... all without needing to pull in `glibcLocales` for sake of a reasonable locale.
-
-Treewide cleanup of `en_US.UTF-8` (and `glibcLocales` when it is only pulled in to provide that locale) might be a good idea.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74921
+base-commit: d2da3202eae6cd6e68e7b85aa04863e98141b9b0
