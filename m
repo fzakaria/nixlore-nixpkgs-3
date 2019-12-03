@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] nixos/acme: switch to lego and support DNS challenge
-Date: Tue, 03 Dec 2019 14:49:08 +0000
-Message-ID: <63613.c561200910@nixpkgs.nixlore.dev>
-In-Reply-To: <63613@nixpkgs.nixlore.dev>
-References: <63613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/bluetooth: don't install obex tools by default
+Date: Tue, 03 Dec 2019 16:56:31 +0000
+Message-ID: <63607.c561258735@nixpkgs.nixlore.dev>
+In-Reply-To: <63607@nixpkgs.nixlore.dev>
+References: <63607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63613#issuecomment-561200910
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63607#issuecomment-561258735
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If someone else is working on this, feel free to open a PR. I have tried to rebase this multiple times but never with an acceptable result, and since the backwards-compatibility requirements are higher than expected I will probably not make it work in time.
+I checked and it appears it's likely dolphin needed this for that functionality. So it probably won't be that a desktop environment needs, more that a program that uses this functionality will need the packages installed.
