@@ -1,13 +1,13 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] pythonPackages.mlflow: init at 1.4.0
-Date: Tue, 03 Dec 2019 20:20:34 +0000
-Message-ID: <74091.rc353401932@nixpkgs.nixlore.dev>
+Date: Tue, 03 Dec 2019 20:20:55 +0000
+Message-ID: <74091.rc353402068@nixpkgs.nixlore.dev>
 In-Reply-To: <74091.rc353375710@nixpkgs.nixlore.dev>
 References: <74091@nixpkgs.nixlore.dev> <74091.rc353375710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74091#discussion_r353401932
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74091#discussion_r353402068
+X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    setuptools
 > +  ];
 
-you're correct, it hasn't landed in master, thought it was in the last batch of staging-next. I would wait a few days
+I'll fix locally with overlay for now & rebase
