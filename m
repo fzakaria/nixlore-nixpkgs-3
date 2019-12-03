@@ -1,12 +1,12 @@
 From: "Chuck" <chuck@intelligence.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] vimPlugins.vim-move: Init at 2019-11-23
-Date: Tue, 03 Dec 2019 21:38:36 +0000
-Message-ID: <74940.patch.0ace76c5c755@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] vimPlugins.vim-subversive: Init at 2019-07-28
+Date: Tue, 03 Dec 2019 21:38:37 +0000
+Message-ID: <74940.patch.c22ed62ab97e@nixpkgs.nixlore.dev>
 In-Reply-To: <74940@nixpkgs.nixlore.dev>
 References: <74940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74940/commits/0ace76c5c7552860755fd38fb7411e9be90be1b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74940/commits/c22ed62ab97e0c371ba214c865037d80edc8e57e
 X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,36 +18,36 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 12 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 22c4ca4d0036..aa9b5862a604 100644
+index aa9b5862a604..c3f283fb1605 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -4348,6 +4348,17 @@ let
+@@ -5030,6 +5030,17 @@ let
      };
    };
  
-+  vim-move = buildVimPluginFrom2Nix {
-+    pname = "vim-move";
-+    version = "2019-11-23";
++  vim-subversive = buildVimPluginFrom2Nix {
++    pname = "vim-subversive";
++    version = "2019-07-28";
 +    src = fetchFromGitHub {
-+      owner = "matze";
-+      repo = "vim-move";
-+      rev = "58049562efb0e6e077416d897b760c4dc9bb25c4";
-+      sha256 = "18pnk6ri73a6dq86zh510wy1s0z1dwnsyay7lxrgirjgh3s9nhhq";
++      owner = "svermeulen";
++      repo = "vim-subversive";
++      rev = "5837cb38f656f120e7a04ae73f749303d78b9191";
++      sha256 = "0n04mxdq80xkjgi75n1c2gg2s6am5kns8rj7pz6dvvlqr4vxyrjf";
 +    };
 +  };
 +
-   vim-mucomplete = buildVimPluginFrom2Nix {
-     pname = "vim-mucomplete";
-     version = "2019-12-01";
+   vim-surround = buildVimPluginFrom2Nix {
+     pname = "vim-surround";
+     version = "2019-11-28";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index c0f6c2e48a09..cb78f43c5601 100644
+index cb78f43c5601..172450148444 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -240,6 +240,7 @@ mattn/calendar-vim as mattn-calendar-vim
- mattn/emmet-vim
- mattn/gist-vim
- mattn/webapi-vim
-+matze/vim-move
- maximbaz/lightline-ale
- MaxMEllon/vim-jsx-pretty
- mbbill/undotree
+@@ -402,6 +402,7 @@ slashmili/alchemist.vim
+ sonph/onehalf
+ stefandtw/quickfix-reflector.vim
+ stephpy/vim-yaml
++svermeulen/vim-subversive
+ t9md/vim-choosewin
+ t9md/vim-smalls
+ takac/vim-hardtime
