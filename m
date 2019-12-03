@@ -1,25 +1,19 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update CONTRIBUTING.md to reflect the introduction of issue templates
-Date: Tue, 03 Dec 2019 21:17:38 +0000
-Message-ID: <74928.rc353426073@nixpkgs.nixlore.dev>
-In-Reply-To: <74928.rc353413027@nixpkgs.nixlore.dev>
-References: <74928@nixpkgs.nixlore.dev> <74928.rc353413027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ejabberd: 19.08 -> 19.09.1
+Date: Tue, 03 Dec 2019 21:18:36 +0000
+Message-ID: <74832.r326454758@nixpkgs.nixlore.dev>
+In-Reply-To: <74832@nixpkgs.nixlore.dev>
+References: <74832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74928#discussion_r353426073
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74832#pullrequestreview-326454758
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/CONTRIBUTING.md b/.github/CONTRIBUTING.md
-> @@ -6,9 +6,8 @@ under the terms of [COPYING](../COPYING), which is an MIT-like license.
->  ## Opening issues
->  
->  * Make sure you have a [GitHub account](https://github.com/signup/free)
-> -* [Submit an issue](https://github.com/NixOS/nixpkgs/issues) - assuming one does not already exist.
-> -  * Clearly describe the issue including steps to reproduce when it is a bug.
-> -  * Include information what version of nixpkgs and Nix are you using (nixos-version or git revision).
-> +* Search for existing issues on the topic
+Approved.
 
-Yes, that should be more explicit. I'll improve it tomorrow.
+LGTM
+
+Reviewed-by: lassulus <lassulus@users.noreply.github.com>
