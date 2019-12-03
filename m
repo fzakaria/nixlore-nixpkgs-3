@@ -1,39 +1,31 @@
 From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] starship: 0.26.5 -> 0.27.0
-Date: Tue, 03 Dec 2019 17:11:57 +0000
-Message-ID: <74923.patch.ba82899c0283@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] starship: add filalex77 to maintainers
+Date: Tue, 03 Dec 2019 17:11:58 +0000
+Message-ID: <74923.patch.595f97d8f490@nixpkgs.nixlore.dev>
 In-Reply-To: <74923@nixpkgs.nixlore.dev>
 References: <74923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74923/commits/ba82899c02831a54e25a36343f2ff12166811a9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74923/commits/595f97d8f49042f026df07230068191b5b50c0b7
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/starship/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/starship/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/misc/starship/default.nix b/pkgs/tools/misc/starship/default.nix
-index 552327c3303f..9ee11a601585 100644
+index 9ee11a601585..8b93799e0385 100644
 --- a/pkgs/tools/misc/starship/default.nix
 +++ b/pkgs/tools/misc/starship/default.nix
-@@ -2,13 +2,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "starship";
--  version = "0.26.5";
-+  version = "0.27.0";
- 
-   src = fetchFromGitHub {
-     owner = "starship";
--    repo = "starship";
-+    repo = pname;
-     rev = "v${version}";
--    sha256 = "0a2jx82cwnxr0751qz2zp3chl0ndxf4wmjnar1y7s63syy9i6s52";
-+    sha256 = "1bps40rzljxihl87hbbdlas5v9lphhsjzgaqz2y0haqwjj1vjpm9";
+@@ -20,7 +20,7 @@ rustPlatform.buildRustPackage rec {
+     description = "A minimal, blazing fast, and extremely customizable prompt for any shell";
+     homepage = "https://starship.rs";
+     license = licenses.isc;
+-    maintainers = with maintainers; [ bbigras davidtwco ];
++    maintainers = with maintainers; [ bbigras davidtwco filalex77 ];
+     platforms = platforms.all;
    };
- 
-   buildInputs = stdenv.lib.optionals stdenv.isDarwin [ libiconv darwin.apple_sdk.frameworks.Security ];
+ }
