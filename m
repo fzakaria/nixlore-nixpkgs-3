@@ -1,30 +1,17 @@
-From: "Oleksii Filonenko" <brightone@protonmail.com>
+From: "4z3" <4z3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fzf: add filalex77 to maintainers
-Date: Tue, 03 Dec 2019 18:22:16 +0000
-Message-ID: <74931.patch.80f06c0c862e@nixpkgs.nixlore.dev>
-In-Reply-To: <74931@nixpkgs.nixlore.dev>
-References: <74931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron-cash: 4.0.10 -> 4.0.11
+Date: Tue, 03 Dec 2019 18:24:02 +0000
+Message-ID: <74859.r326353741@nixpkgs.nixlore.dev>
+In-Reply-To: <74859@nixpkgs.nixlore.dev>
+References: <74859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74931/commits/80f06c0c862eee99185af5f3bd162337c3f471b4
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74859#pullrequestreview-326353741
+X-GitHub-Login: 4z3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/fzf/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/tools/misc/fzf/default.nix b/pkgs/tools/misc/fzf/default.nix
-index 4b53ae82fb41..7207d8dbfedf 100644
---- a/pkgs/tools/misc/fzf/default.nix
-+++ b/pkgs/tools/misc/fzf/default.nix
-@@ -60,6 +60,7 @@ buildGoModule rec {
-     homepage = "https://github.com/junegunn/fzf";
-     description = "A command-line fuzzy finder written in Go";
-     license = licenses.mit;
-+    maintainers = with maintainers; [ filalex77 ];
-     platforms = platforms.unix;
-   };
- }
+Reviewed-by: 4z3 <4z3@users.noreply.github.com>
