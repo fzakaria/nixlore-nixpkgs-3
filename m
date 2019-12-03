@@ -1,10 +1,12 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "Benjamin Hipple" <bhipple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] awscli: remove unnecessary override on python prompt_toolkit
-Date: Tue, 03 Dec 2019 03:50:54 +0000
-Message-ID: <74891@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] awscli: remove unnecessary override on python prompt_toolkit
+Date: Tue, 03 Dec 2019 03:50:55 +0000
+Message-ID: <74891.patch.89be83c1abce@nixpkgs.nixlore.dev>
+In-Reply-To: <74891@nixpkgs.nixlore.dev>
+References: <74891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74891/commits/89be83c1abce3c8f60b2f3b934e3c3a0bdd802f5
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,25 +19,27 @@ In a follow-up, we could likely remove the RSA override as well, if we're OK
 with patching out the `setup.cfg` requirements. This dropped support for some
 old modules, but appears to not break API compatibility otherwise:
 https://github.com/sybrenstuvel/python-rsa/blob/master/CHANGELOG.md#version-40---released-2018-09-16
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @muflax
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74891
-base-commit: f4cb37f38cb14c1d0aae5a1693f028f9509e3288
+ pkgs/tools/admin/awscli/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/tools/admin/awscli/default.nix b/pkgs/tools/admin/awscli/default.nix
+index 02a27b0fe481..1f327e7ed551 100644
+--- a/pkgs/tools/admin/awscli/default.nix
++++ b/pkgs/tools/admin/awscli/default.nix
+@@ -2,7 +2,6 @@
+ , python3
+ , groff
+ , less
+-, fetchpatch
+ }:
+ 
+ let
+@@ -15,7 +14,6 @@ let
+           sha256 = "25df4e10c263fb88b5ace923dd84bf9aa7f5019687b5e55382ffcdb8bede9db5";
+         };
+       });
+-      prompt_toolkit = self.callPackage ../../../development/python-modules/prompt_toolkit/1.nix { };
+     };
+   };
+ 
