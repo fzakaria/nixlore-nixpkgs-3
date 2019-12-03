@@ -1,27 +1,36 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "paumr" <paumr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/version: PRETTY_NAME in /etc/os-release uses the release now
-Date: Tue, 03 Dec 2019 13:19:57 +0000
-Message-ID: <74850.rc353172529@nixpkgs.nixlore.dev>
-In-Reply-To: <74850.rc353144531@nixpkgs.nixlore.dev>
-References: <74850@nixpkgs.nixlore.dev> <74850.rc353144531@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] improved nginx.basicAuthFile description
+Date: Tue, 03 Dec 2019 13:20:33 +0000
+Message-ID: <74913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74850#discussion_r353172529
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74913
+X-GitHub-Login: paumr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
-> @@ -236,6 +236,13 @@
-> [...]
->     </listitem>
-> +   <listitem>
-> +     <para>
-> +       <literal>PRETTY_NAME</literal> in <literal>/etc/os-release</literal>
-> +       uses the release now instead of full version
-> +       to be more suitable for presentation to the user
-> +     </para>
-> +   </listitem>
+###### Motivation for this change
+This way it's clear which file-format is expected.
 
-It has an effect on external tools (like ProtonDB reports), so it's good that users know why that has changed and is not a bug.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74913
+base-commit: 0ff31210bb69232186aec7885d24f6415413f772
