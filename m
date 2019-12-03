@@ -1,42 +1,78 @@
-From: "mtetreault" <mathieu.alexandre.tetreault@gmail.com>
+From: "mudrii" <mudrii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zsh-powerlevel9k: 2017-11-10 -> v0.6.7
-Date: Tue, 03 Dec 2019 03:31:44 +0000
-Message-ID: <74889.patch.dd662bd146f4@nixpkgs.nixlore.dev>
-In-Reply-To: <74889@nixpkgs.nixlore.dev>
-References: <74889@nixpkgs.nixlore.dev>
+Subject: Latest update failure make[3]: *** [/build/kernel/Kbuild:181: module_symvers_sanity_check] Error 1
+Date: Tue, 03 Dec 2019 03:39:44 +0000
+Message-ID: <74890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74889/commits/dd662bd146f42378e74750e22f3e3fd1a6a1ac51
-X-GitHub-Login: mtetreault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74890
+X-GitHub-Login: mudrii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/zsh/zsh-powerlevel9k/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+**Describe the bug**
+Error during a system update
+```sh
+...
+..
+.
+./NVIDIA_Changelog
+./libnvidia-opticalflow.so.435.21
+./libglxserver_nvidia.so.435.21
+source root is .
+setting SOURCE_DATE_EPOCH to timestamp 1566742269 of file ./nvidia-bug-report.sh
+patching sources
+configuring
+no configure script, doing nothing
+building
+Building linux driver against kernel: /nix/store/wjclfa70y2dcavx9pwg3ndqs2vk36iya-linux-5.4.1-dev
+make[1]: Entering directory '/nix/store/wjclfa70y2dcavx9pwg3ndqs2vk36iya-linux-5.4.1-dev/lib/modules/5.4.1/source'
+make[2]: Entering directory '/nix/store/wjclfa70y2dcavx9pwg3ndqs2vk36iya-linux-5.4.1-dev/lib/modules/5.4.1/build'
+The Module.symvers file is missing, or does not contain any
+symbols exported from the kernel. This could cause the NVIDIA
+kernel modules to be built against a configuration that does
+not accurately reflect the actual target kernel.
+The Module.symvers file check can be disabled by setting the
+environment variable IGNORE_MISSING_MODULE_SYMVERS to 1.
+make[3]: *** [/build/kernel/Kbuild:181: module_symvers_sanity_check] Error 1
+make[3]: *** Waiting for unfinished jobs....
+make[2]: *** [/nix/store/wjclfa70y2dcavx9pwg3ndqs2vk36iya-linux-5.4.1-dev/lib/modules/5.4.1/source/Makefile:1652: /build/kernel] Error 2
+make[2]: Leaving directory '/nix/store/wjclfa70y2dcavx9pwg3ndqs2vk36iya-linux-5.4.1-dev/lib/modules/5.4.1/build'
+make[1]: *** [Makefile:179: sub-make] Error 2
+make[1]: Leaving directory '/nix/store/wjclfa70y2dcavx9pwg3ndqs2vk36iya-linux-5.4.1-dev/lib/modules/5.4.1/source'
+make: *** [Makefile:81: modules] Error 2
+builder for '/nix/store/5j3phdwbhnz0f0l2792vz8wwkmbmkj62-nvidia-x11-435.21-5.4.1.drv' failed with exit code 2
+cannot build derivation '/nix/store/a10qw36064d997832046hndfrrskjv2q-etc.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/jg6w62mzax2lys4dnmr8drwnj9agzjph-kernel-modules.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/6c1b2xbmxmvdns76ib29n2vrg66qqlmd-linux-5.4.1-modules.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/dsppakl77dg850pz0bxs8pj5apv25sf3-system-path.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/wb3g21zzhscp39xmpxr6hx0bxlafimvh-nixos-system-lenovo-nixos-19.09.1471.d387c2dd552.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/wb3g21zzhscp39xmpxr6hx0bxlafimvh-nixos-system-lenovo-nixos-19.09.1471.d387c2dd552.drv' failed
+```
+A clear and concise description of what the bug is.
 
-diff --git a/pkgs/shells/zsh/zsh-powerlevel9k/default.nix b/pkgs/shells/zsh/zsh-powerlevel9k/default.nix
-index c80ff0da60af..e259bacd8763 100644
---- a/pkgs/shells/zsh/zsh-powerlevel9k/default.nix
-+++ b/pkgs/shells/zsh/zsh-powerlevel9k/default.nix
-@@ -3,14 +3,14 @@
- # To make use of this derivation, use
- # `programs.zsh.promptInit = "source ${pkgs.zsh-powerlevel9k}/share/zsh-powerlevel9k/powerlevel9k.zsh-theme";`
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec{
-   pname = "powerlevel9k";
--  version = "2017-11-10";
-+  version = "0.6.7";
-   src = fetchFromGitHub {
--    owner = "bhilburn";
-+    owner = "Powerlevel9k";
-     repo = "powerlevel9k";
--    rev = "87acc51acab3ed4fd33cda2386abed6f98c80720";
--    sha256 = "0v1dqg9hvycdkcvklg2njff97xwr8rah0nyldv4xm39r77f4yfvq";
-+    rev = "v${version}";
-+    sha256 = "1pyg3dzr715bcm7yqanfh682yclvnb0hm6ld1x3jqx2hddqzs2js";
-   };
- 
-   installPhase= ''
+**To Reproduce**
+Steps to reproduce the behavior:
+1. nix-channel --update ; nixos-rebuild switch
+
+**Expected behavior**
+Update the NixOs
+
+**Additional context**
+Normal update no changes to configuration.nix
+
+**Metadata**
+```sh
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.3.13, NixOS, 19.09.1457.dae3575cee5 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3`
+ - channels(root): `"home-manager, nixos-19.09.1471.d387c2dd552, unstable-20.03pre203904.bb1013511e1"`
+ - channels(mudrii): `"home-manager, unstable-20.03pre196836.1c40ee6fc44"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/74890
