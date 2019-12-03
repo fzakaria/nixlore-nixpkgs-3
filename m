@@ -1,10 +1,12 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "Anthony Cowley" <acowley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs: do not use seq package from elpa for emacs >= 27
-Date: Tue, 03 Dec 2019 20:08:10 +0000
-Message-ID: <74936@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs: do not use seq package from elpa for emacs >= 27
+Date: Tue, 03 Dec 2019 20:08:11 +0000
+Message-ID: <74936.patch.3a35e4c7688c@nixpkgs.nixlore.dev>
+In-Reply-To: <74936@nixpkgs.nixlore.dev>
+References: <74936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74936/commits/3a35e4c7688c915d8c5db0a04b9c17172e73f322
 X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,27 +19,21 @@ emacs. Relying on the version packaged with emacs resolves the
 conflict.
 
 Fixes #73346
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74936
-base-commit: d3f928282c0989232e425d26f0302120a8c7218b
+ pkgs/applications/editors/emacs-modes/elpa-packages.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/applications/editors/emacs-modes/elpa-packages.nix b/pkgs/applications/editors/emacs-modes/elpa-packages.nix
+index a6bea779eae0..a6d657199b98 100644
+--- a/pkgs/applications/editors/emacs-modes/elpa-packages.nix
++++ b/pkgs/applications/editors/emacs-modes/elpa-packages.nix
+@@ -40,6 +40,9 @@ self: let
+       cl-lib = null; # builtin
+       tle = null; # builtin
+       advice = null; # builtin
++      seq = if lib.versionAtLeast self.emacs.version "27"
++            then null
++            else super.seq;
+     };
+ 
+     elpaPackages = super // overrides;
