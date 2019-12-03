@@ -1,41 +1,39 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.gpapi: disable for python2
-Date: Tue, 03 Dec 2019 18:21:06 +0000
-Message-ID: <74930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.gpapi: disable for python2
+Date: Tue, 03 Dec 2019 18:21:07 +0000
+Message-ID: <74930.patch.98a411dde703@nixpkgs.nixlore.dev>
+In-Reply-To: <74930@nixpkgs.nixlore.dev>
+References: <74930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74930/commits/98a411dde703cd21ef48c84234a42a96f4c22f83
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/commit/09c7eccd293ab194f6fa32aab73ba22cd10551a2 broke python2 build.
-
-hydra jobs: https://hydra.nixos.org/eval/1558063#tabs-now-fail
-hydra build log: https://hydra.nixos.org/build/107771619/nixlog/1
-
 Uses shutil.which(), which was added in 3.3
 No longer supports python2
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74930
-base-commit: 224737f0f72801e168495d293543f6914b46afed
+ pkgs/development/python-modules/gpapi/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/gpapi/default.nix b/pkgs/development/python-modules/gpapi/default.nix
+index 7bf8b13cd0fd..f5a9341e2cc1 100644
+--- a/pkgs/development/python-modules/gpapi/default.nix
++++ b/pkgs/development/python-modules/gpapi/default.nix
+@@ -1,8 +1,13 @@
+-{ stdenv, buildPythonPackage, fetchPypi, requests, protobuf, pycryptodome }:
++{ stdenv, buildPythonPackage, fetchPypi, pythonOlder
++, requests
++, protobuf
++, pycryptodome
++}:
+ 
+ buildPythonPackage rec {
+   version = "0.4.4";
+   pname = "gpapi";
++  disabled = pythonOlder "3.3"; # uses shutil.which(), added in 3.3
+ 
+   src = fetchPypi {
+     inherit version pname;
