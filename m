@@ -1,40 +1,17 @@
-From: "davidak" <git@davidak.de>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python: pytest: 5.2.4 -> 5.3.1
-Date: Tue, 03 Dec 2019 14:15:21 +0000
-Message-ID: <74917.patch.34b7bb566c71@nixpkgs.nixlore.dev>
-In-Reply-To: <74917@nixpkgs.nixlore.dev>
-References: <74917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/version: PRETTY_NAME in /etc/os-release uses the release now
+Date: Tue, 03 Dec 2019 14:19:28 +0000
+Message-ID: <74850.c561187867@nixpkgs.nixlore.dev>
+In-Reply-To: <74850@nixpkgs.nixlore.dev>
+References: <74850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74917/commits/34b7bb566c712338b99edc780f4270d94c9f6c1b
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74850#issuecomment-561187867
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytest/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I wonder if this will fix the `VMWare vSphere` output... :thinking: 
 
-diff --git a/pkgs/development/python-modules/pytest/default.nix b/pkgs/development/python-modules/pytest/default.nix
-index a0e26b442018..a269fa1f8863 100644
---- a/pkgs/development/python-modules/pytest/default.nix
-+++ b/pkgs/development/python-modules/pytest/default.nix
-@@ -3,7 +3,7 @@
- , atomicwrites, mock, writeText, pathlib2, wcwidth, packaging, isPyPy, python
- }:
- buildPythonPackage rec {
--  version = "5.2.4";
-+  version = "5.3.1";
-   pname = "pytest";
- 
-   disabled = !isPy3k;
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "ff0090819f669aaa0284d0f4aad1a6d9d67a6efdc6dd4eb4ac56b704f890a0d6";
-+    sha256 = "f67403f33b2b1d25a6756184077394167fe5e2f9d8bdaab30707d19ccec35427";
-   };
- 
-   checkInputs = [ hypothesis mock ];
+![Screenshot_20191203_091745](https://user-images.githubusercontent.com/7755101/70058941-db3db000-15ad-11ea-9e8d-8a2a311741ff.png)
