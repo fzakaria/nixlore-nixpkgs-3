@@ -1,27 +1,15 @@
-From: "redvers" <redvers@users.noreply.github.com>
+From: "jamescostian" <jamescostian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hpe-ltfs: init at 3.4.2_Z7550-02501
-Date: Tue, 03 Dec 2019 18:10:32 +0000
-Message-ID: <74814.rc353339713@nixpkgs.nixlore.dev>
-In-Reply-To: <74814.rc353327256@nixpkgs.nixlore.dev>
-References: <74814@nixpkgs.nixlore.dev> <74814.rc353327256@nixpkgs.nixlore.dev>
+Subject: Re: Spectacle isn't working
+Date: Tue, 03 Dec 2019 18:11:01 +0000
+Message-ID: <74926.c561289266@nixpkgs.nixlore.dev>
+In-Reply-To: <74926@nixpkgs.nixlore.dev>
+References: <74926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74814#discussion_r353339713
-X-GitHub-Login: redvers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74926#issuecomment-561289266
+X-GitHub-Login: jamescostian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/backup/hpe-ltfs/default.nix b/pkgs/tools/backup/hpe-ltfs/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  ];
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "HPE LTO Filesystem (LTFS)-mount LTO tapes file filesystems";
-> +    homepage = https://support.hpe.com/hpesc/public/km/product/1009214665/Product;
-> +    license = licenses.gpl2;
-> +    maintainers = [ maintainers.redvers ];
-> +    platforms = platforms.linux;
-
-is downloadPage valid inside of fetchFromGithub?
+Nevermind, I had searched GitHub for issues related to spectacle, but forgot to search PRs. See #74910
