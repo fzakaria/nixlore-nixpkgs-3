@@ -1,31 +1,27 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "x123" <x123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: John the Ripper binaries require AVX512BW extensions
-Date: Tue, 03 Dec 2019 16:25:29 +0000
-Message-ID: <74918.c561244969@nixpkgs.nixlore.dev>
-In-Reply-To: <74918@nixpkgs.nixlore.dev>
-References: <74918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/timezone: port to python
+Date: Tue, 03 Dec 2019 16:28:47 +0000
+Message-ID: <74858.rc353284457@nixpkgs.nixlore.dev>
+In-Reply-To: <74858.rc353257922@nixpkgs.nixlore.dev>
+References: <74858@nixpkgs.nixlore.dev> <74858.rc353257922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74918#issuecomment-561244969
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74858#discussion_r353284457
+X-GitHub-Login: x123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah it looks like one of the builders has this feature so the configure script requires it:
+> diff --git a/nixos/tests/timezone.nix b/nixos/tests/timezone.nix
+> @@ -1,45 +1,45 @@
+> [...]
+>  
+>        # Adjustment should persist across a reboot
+> -      $machine->shutdown;
+> -      $machine->waitForUnit("dbus.socket");
+> -      my @dateResult = $machine->execute('date -d @0 "+%Y-%m-%d %H:%M:%S"');
+> -      print $dateResult[1];
+> -      $dateResult[1] eq "1970-01-01 09:00:00\n" or die "Timezone adjustment was not persisted";
+> +      machine.shutdown()
 
-```
-configure: Testing build host's native CPU features
-checking for MMX... yes
-checking for SSE2... yes
-checking for SSSE3... yes
-checking for SSE4.1... yes
-checking for SSE4.2... yes
-checking for AVX... yes
-checking for XOP... no
-checking for AVX2... yes
-checking for AVX512F... yes
-checking for AVX512BW... yes
-```
-
-It looks like we need to pass the ```--disable-native-tests``` flag.
+@tfc done
