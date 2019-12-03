@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] 3proxy: init at 0.8.13
-Date: Wed, 27 Nov 2019 17:12:19 +0000
-Message-ID: <67507.c559176961@nixpkgs.nixlore.dev>
-In-Reply-To: <67507@nixpkgs.nixlore.dev>
-References: <67507@nixpkgs.nixlore.dev>
+Subject: Re: Why don't apple_sdk frameworks use __propagatedImpureHostDeps?
+Date: Tue, 03 Dec 2019 00:00:49 +0000
+Message-ID: <67166.c560935812@nixpkgs.nixlore.dev>
+In-Reply-To: <67166@nixpkgs.nixlore.dev>
+References: <67166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67507#issuecomment-559176961
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67166#issuecomment-560935812
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that it looks like there is a Perl → Python NixOS test migration ongoing right now, so in future you probably should use the new Python test driver.
+@lilyball What you propose in https://github.com/NixOS/nixpkgs/issues/67166#issuecomment-541277824 will enable infinite propagation of `__propagatedImpureHostDeps`. We probably should rename it to something else to underline the seriousness of this setting and to let users know that this is not the standard "propagated" logic.
+
+I also wonder what kind of constraints we should set to put some limits on this. The only thing that comes to mind should not propagate through `nativeBuildInputs` (I guess, it should not propagate with any build-host-target offset change).
