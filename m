@@ -1,20 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kodiPlugins not working
-Date: Tue, 03 Dec 2019 21:55:59 +0000
-Message-ID: <74937.c561374763@nixpkgs.nixlore.dev>
-In-Reply-To: <74937@nixpkgs.nixlore.dev>
-References: <74937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] starship: 0.26.5 -> 0.27.0
+Date: Tue, 03 Dec 2019 22:06:41 +0000
+Message-ID: <74923.c561378577@nixpkgs.nixlore.dev>
+In-Reply-To: <74923@nixpkgs.nixlore.dev>
+References: <74923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74937#issuecomment-561374763
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74923#issuecomment-561378577
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Additionally, NixOS isn't going to manage anything under `$HOME`.
-What it instead does is set `KODI_HOME` like
-```
-KODI_HOME='/nix/store/kkhl7163da2mgl81nqk9vjvma0s0gp1b-kodi-with-plugins-18.4/share/kodi
-```
-in a wrapper script, and this directory has the tree of declared plugins.
+I have a dumb question, I'm still new to all of this. There's no other way than patching the tests? It's not possible to make the tests run with coreutils in PATH? To avoid a patch that could break on any release.
