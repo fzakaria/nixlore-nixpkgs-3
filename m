@@ -1,38 +1,17 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sage: disable test timeout
-Date: Tue, 03 Dec 2019 22:35:28 +0000
-Message-ID: <74945.patch.e371a02b6c58@nixpkgs.nixlore.dev>
-In-Reply-To: <74945@nixpkgs.nixlore.dev>
-References: <74945@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ghc:_don=E2=80=99t_use_gold_when_useLLVM_=3D_tr?= =?utf-8?q?ue?=
+Date: Tue, 03 Dec 2019 22:35:43 +0000
+Message-ID: <74922.r326496016@nixpkgs.nixlore.dev>
+In-Reply-To: <74922@nixpkgs.nixlore.dev>
+References: <74922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74945/commits/e371a02b6c58dc3f5a99104229dc3143114abd4e
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74922#pullrequestreview-326496016
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I already did that once in 359bf7f1e31ff5615974266e55993aff0a52ddf0.
-That change mysteriously got lost somehow (presumably in some merge
-commit).
+Approved.
 
-Nix has its own timeout settings, so there is no risk in running
-forever. At the same time, some tests can exceed the default timeout
-(30minutes per file for --long tests) when run on many weak cores (like
-the aarch64 community builder or some hydra builders).
----
- pkgs/applications/science/math/sage/sage-tests.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/science/math/sage/sage-tests.nix b/pkgs/applications/science/math/sage/sage-tests.nix
-index 93ec1e33cf69..451edb8f085e 100644
---- a/pkgs/applications/science/math/sage/sage-tests.nix
-+++ b/pkgs/applications/science/math/sage/sage-tests.nix
-@@ -56,6 +56,6 @@ stdenv.mkDerivation {
-     export GLIBC_TUNABLES=glibc.malloc.arena_max=4
- 
-     echo "Running sage tests with arguments ${timeSpecifier} ${patienceSpecifier} ${testArgs}"
--    "sage" -t --nthreads "$NIX_BUILD_CORES" --optional=sage ${timeSpecifier} ${patienceSpecifier} ${testArgs}
-+    "sage" -t --timeout=0 --nthreads "$NIX_BUILD_CORES" --optional=sage ${timeSpecifier} ${patienceSpecifier} ${testArgs}
-   '';
- }
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
