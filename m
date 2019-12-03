@@ -1,17 +1,21 @@
-From: "c00w" <c00w@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGoModule: disable consult the checksum database on build
-Date: Tue, 03 Dec 2019 04:13:36 +0000
-Message-ID: <74811.r325887176@nixpkgs.nixlore.dev>
-In-Reply-To: <74811@nixpkgs.nixlore.dev>
-References: <74811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] restya-board: 0.6 -> 0.6.7
+Date: Tue, 03 Dec 2019 04:35:49 +0000
+Message-ID: <74888.c560994443@nixpkgs.nixlore.dev>
+In-Reply-To: <74888@nixpkgs.nixlore.dev>
+References: <74888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74811#pullrequestreview-325887176
-X-GitHub-Login: c00w
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74888#issuecomment-560994443
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@ping uvNikita because of https://github.com/NixOS/nixpkgs/pull/49618 - do you still have any interest in `restya-board`?
 
-Reviewed-by: c00w <c00w@users.noreply.github.com>
+@nek0 looks like we'll need to add some code to the nixos module to deal with database migrations. If you're able to take care of that great, if not let me know and I'll look into it.
+
+@gbiscuolo as we discussed in https://github.com/NixOS/nixpkgs/issues/59636 we need someone to put some time and effort into `restya-board` and fortunately @nek0 has done that. I'll look into the module issues you were having once I get a chance.
+
+Thanks again @nek0!
