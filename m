@@ -1,17 +1,35 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.django: 1.11.24 -> 1.11.26
-Date: Wed, 04 Dec 2019 11:43:26 +0000
-Message-ID: <74902.c561608278@nixpkgs.nixlore.dev>
-In-Reply-To: <74902@nixpkgs.nixlore.dev>
-References: <74902@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] 6tunnel: init at 0.13
+Date: Wed, 04 Dec 2019 11:45:12 +0000
+Message-ID: <74975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74902#issuecomment-561608278
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74975
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, python2 is close to retirement (less than 1 month from now https://pythonclock.org/). Having projects dropping its support is a good thing if you ask me.
+###### Motivation for this change
+https://github.com/wojtekka/6tunnel/releases/tag/0.13
 
-From what I can see, all the 26 failed dependent derivations also fails on master, this is not linked to this PR.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/74975)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74975
+base-commit: 60fbc69a0873734e99204058aa9679745e99508a
