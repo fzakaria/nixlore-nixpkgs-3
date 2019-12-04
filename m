@@ -1,19 +1,27 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/73] feat: add cinnamon
-Date: Wed, 04 Dec 2019 02:30:05 +0000
-Message-ID: <74242.c561447564@nixpkgs.nixlore.dev>
-In-Reply-To: <74242@nixpkgs.nixlore.dev>
-References: <74242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] connman-notify: 2014-06-23 -> 2019-10-05
+Date: Wed, 04 Dec 2019 03:52:57 +0000
+Message-ID: <74321.rc353538480@nixpkgs.nixlore.dev>
+In-Reply-To: <74321.rc353463783@nixpkgs.nixlore.dev>
+References: <74321@nixpkgs.nixlore.dev> <74321.rc353463783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74242#issuecomment-561447564
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74321#discussion_r353538480
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> While I'm here, why's there a cinnamon-old directory?
+> diff --git a/pkgs/tools/networking/connman/connman-notify/default.nix b/pkgs/tools/networking/connman/connman-notify/default.nix
+> @@ -1,38 +1,28 @@
+> [...]
+>      repo = "connman-notify";
+> -    rev = "0ed9b5e4a0e1f03c83c4589cabf410cac66cd11d";
+> -    sha256 = "0lhk417fdg3qxs1marpqp277bdxhwnbyrld9xj224bfk5v7xi4bg";
+> +    rev = "24b10a51721b54d932f4cd61ef2756423768c015";
+> +    sha256 = "1k5b5y6114yna2cm0cq82xilicran63hrhlklgv7k3p89057xh8j";
+>    };
+>  
+> -  nativeBuildInputs = [ makeWrapper ];
 
-It's some older port of cinnamon
-
-I'll look through those to find fixes to issues I have, since I've based off another cinnamon port. (nixos-cinnamon, and cinnamon-old is the old cinnamon from nixpkgs)
+Done.
