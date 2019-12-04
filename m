@@ -1,27 +1,24 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ocamlPackages_latest.phylogenetics: init at unstable-2019-11-15
-Date: Wed, 04 Dec 2019 17:52:38 +0000
-Message-ID: <74837.rc353892857@nixpkgs.nixlore.dev>
-In-Reply-To: <74837.patch.3fa5a19cf867@nixpkgs.nixlore.dev>
-References: <74837@nixpkgs.nixlore.dev> <74837.patch.3fa5a19cf867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] command-not-found: suggest nix-shell as well
+Date: Wed, 04 Dec 2019 17:53:31 +0000
+Message-ID: <74993.rc353893269@nixpkgs.nixlore.dev>
+In-Reply-To: <74993.rc353882535@nixpkgs.nixlore.dev>
+References: <74993@nixpkgs.nixlore.dev> <74993.rc353882535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74837#discussion_r353892857
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74993#discussion_r353893269
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/phylogenetics/default.nix b/pkgs/development/ocaml-modules/phylogenetics/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    rev    = "91c03834db065cf4a86f33affbb9cfd216defc9f";
-> +    sha256 = "0i9m0633a6a724as35ix8z3p1gj267cl0hmqrpw4qfq39zxmgnxb";
-> +  };
+> diff --git a/nixos/modules/programs/command-not-found/command-not-found.pl b/nixos/modules/programs/command-not-found/command-not-found.pl
+> @@ -38,6 +39,9 @@
+>          print STDERR <<EOF;
+>  The program ‘$program’ is currently not installed. You can install it by typing:
+>    nix-env -iA nixos.$package
 > +
-> +  minimumOCamlVersion = "4.08";  # e.g., uses Float.min
-> +
-> +  checkInputs = [ alcotest ];
-> +  buildInputs = [ ppx_deriving ];
+> +Or run it once with:
+> +  nix-shell -p $package --run $quoted_command
 
-This should be propagated, it seems.
+https://github.com/NixOS/nix/commit/aabf5c86c9df1b4e1616a4cf06ee14a6edf2e5e1
