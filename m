@@ -1,31 +1,26 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gitea startup is broken
-Date: Wed, 04 Dec 2019 18:34:33 +0000
-Message-ID: <74849.c561780339@nixpkgs.nixlore.dev>
-In-Reply-To: <74849@nixpkgs.nixlore.dev>
-References: <74849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ocamlPackages_latest.phylogenetics: init at unstable-2019-11-15
+Date: Wed, 04 Dec 2019 18:43:32 +0000
+Message-ID: <74837.rc353916860@nixpkgs.nixlore.dev>
+In-Reply-To: <74837.rc353887765@nixpkgs.nixlore.dev>
+References: <74837@nixpkgs.nixlore.dev> <74837.rc353887765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74849#issuecomment-561780339
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74837#discussion_r353916860
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Temporary fix for someone who using bleeding-edge Gitea:
-> 
-> ```
-> systemd.services.gitea.serviceConfig.SystemCallFilter =
->   lib.mkForce "~@clock @cpu-emulation @debug @keyring @memlock @module @mount @obsolete @raw-io @reboot @resources @setuid @swap";
-> ```
+> diff --git a/pkgs/development/ocaml-modules/biocaml/default.nix b/pkgs/development/ocaml-modules/biocaml/default.nix
+> @@ -0,0 +1,28 @@
+> +{ stdenv, buildDunePackage, fetchFromGitHub
+> +, ounit, async, base64, camlzip, cfstream
+> +, core, ppx_jane, ppx_sexp_conv, rresult, uri, xmlm }:
+> +
+> +buildDunePackage rec {
+> +  pname = "biocaml";
+> +  version = "0.10.0";
+> +
 
-This doesn't solve the issue for me. I get the following output:
-
-```
-Dec 04 19:02:40 schinken systemd[1]: Starting gitea...
-Dec 04 19:02:40 schinken systemd[28749]: gitea.service: Failed to apply ambient capabilities (before UID change): Operation not permitted
-Dec 04 19:02:40 schinken systemd[28749]: gitea.service: Failed at step CAPABILITIES spawning /nix/store/330jkvmavmdldv4mjab2ms6bs4370p61-unit-script-gitea-pre-start: Operation not permitted
-Dec 04 19:02:40 schinken systemd[1]: gitea.service: Control process exited, code=exited, status=218/CAPABILITIES
-Dec 04 19:02:40 schinken systemd[1]: gitea.service: Failed with result 'exit-code'.
-Dec 04 19:02:40 schinken systemd[1]: Failed to start gitea.
-```
+Added.
