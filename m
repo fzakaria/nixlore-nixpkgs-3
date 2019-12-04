@@ -1,15 +1,15 @@
-From: "elitak" <elitak@users.noreply.github.com>
+From: "mat8913" <mat8913@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ipfs tests are broken
-Date: Wed, 04 Dec 2019 00:31:15 +0000
-Message-ID: <74000.c561420099@nixpkgs.nixlore.dev>
-In-Reply-To: <74000@nixpkgs.nixlore.dev>
-References: <74000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/upower: Allow customization of UPower.conf
+Date: Wed, 04 Dec 2019 01:28:24 +0000
+Message-ID: <73968.c561433463@nixpkgs.nixlore.dev>
+In-Reply-To: <73968@nixpkgs.nixlore.dev>
+References: <73968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74000#issuecomment-561420099
-X-GitHub-Login: elitak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73968#issuecomment-561433463
+X-GitHub-Login: mat8913
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No. `error: attribute 'ipfs' in selection path 'nixosTests.ipfs' not found`. This is on latest master, b7c19e1b91. I don't think there's much of a chance I will fix the problem anyway; upstream has very distasteful coding practices that create lots of extra work downstream, here. Should we just remove the tests? or is that already done?
+OK, I think I've got this right. I'll close the other PR.
