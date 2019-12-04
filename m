@@ -1,27 +1,39 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "jsamsa" <jsamsa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ocamlPackages_latest.phylogenetics: init at unstable-2019-11-15
-Date: Wed, 04 Dec 2019 18:43:52 +0000
-Message-ID: <74837.rc353917011@nixpkgs.nixlore.dev>
-In-Reply-To: <74837.rc353892857@nixpkgs.nixlore.dev>
-References: <74837@nixpkgs.nixlore.dev> <74837.rc353892857@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] remove vulgarity from wordpress nixos module
+Date: Wed, 04 Dec 2019 18:48:12 +0000
+Message-ID: <74996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74837#discussion_r353917011
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74996
+X-GitHub-Login: jsamsa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/phylogenetics/default.nix b/pkgs/development/ocaml-modules/phylogenetics/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    rev    = "91c03834db065cf4a86f33affbb9cfd216defc9f";
-> +    sha256 = "0i9m0633a6a724as35ix8z3p1gj267cl0hmqrpw4qfq39zxmgnxb";
-> +  };
-> +
-> +  minimumOCamlVersion = "4.08";  # e.g., uses Float.min
-> +
-> +  checkInputs = [ alcotest ];
-> +  buildInputs = [ ppx_deriving ];
+###### Motivation for this change
 
-Done.
+remove unnecessary vulgarity that would show up in nixos options. Useful for those of us who would like to promote nixos in our organizations.
+
+###### Things done
+
+edited comment
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74996
+base-commit: bcfa14af1544367bbb2245fc639b470124514385
