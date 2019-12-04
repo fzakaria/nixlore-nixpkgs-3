@@ -1,26 +1,27 @@
 From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] ocamlPackages_latest.phylogenetics: init at unstable-2019-11-15
-Date: Wed, 04 Dec 2019 18:43:32 +0000
-Message-ID: <74837.rc353916860@nixpkgs.nixlore.dev>
-In-Reply-To: <74837.rc353887765@nixpkgs.nixlore.dev>
-References: <74837@nixpkgs.nixlore.dev> <74837.rc353887765@nixpkgs.nixlore.dev>
+Date: Wed, 04 Dec 2019 18:43:52 +0000
+Message-ID: <74837.rc353917011@nixpkgs.nixlore.dev>
+In-Reply-To: <74837.rc353892857@nixpkgs.nixlore.dev>
+References: <74837@nixpkgs.nixlore.dev> <74837.rc353892857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74837#discussion_r353916860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74837#discussion_r353917011
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/biocaml/default.nix b/pkgs/development/ocaml-modules/biocaml/default.nix
-> @@ -0,0 +1,28 @@
-> +{ stdenv, buildDunePackage, fetchFromGitHub
-> +, ounit, async, base64, camlzip, cfstream
-> +, core, ppx_jane, ppx_sexp_conv, rresult, uri, xmlm }:
+> diff --git a/pkgs/development/ocaml-modules/phylogenetics/default.nix b/pkgs/development/ocaml-modules/phylogenetics/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    rev    = "91c03834db065cf4a86f33affbb9cfd216defc9f";
+> +    sha256 = "0i9m0633a6a724as35ix8z3p1gj267cl0hmqrpw4qfq39zxmgnxb";
+> +  };
 > +
-> +buildDunePackage rec {
-> +  pname = "biocaml";
-> +  version = "0.10.0";
+> +  minimumOCamlVersion = "4.08";  # e.g., uses Float.min
 > +
+> +  checkInputs = [ alcotest ];
+> +  buildInputs = [ ppx_deriving ];
 
-Added.
+Done.
