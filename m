@@ -1,16 +1,16 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "Emmanuel Rosa" <emmanuelrosa@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vifm: refactor to add a vifm-full package
-Date: Wed, 04 Dec 2019 23:15:31 +0000
-Message-ID: <75004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vifm: add vifm-full package
+Date: Wed, 04 Dec 2019 23:15:32 +0000
+Message-ID: <75004.patch.c6588dd34103@nixpkgs.nixlore.dev>
+In-Reply-To: <75004@nixpkgs.nixlore.dev>
+References: <75004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75004/commits/c6588dd34103bcef573c2afaba40748076296d6f
 X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 vifm includes some optional features what are currently no-op due
 to missing dependencies. Once such example is `vifm-media`.
@@ -34,29 +34,75 @@ vifm-full increases this to 382,642,536. Calculated with
 Note: While vifm-media supports numerous back-ends, this change only
 adds support for udisks2. In addition, vifm-media is not supported on
 MacOS/OSX, for which upstream provides an alternative script.
-
-###### Using media support in vifm-full
-
-With vifm-full, when you use the :media command you're presented with a list of mountable and mounted removable media devices (ex. USB flash drive). Select one with ENTER to mount it (if needed) and navigate to the mount point. To unmount, use the :media command but press the "m" key instead of ENTER.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @ raskin
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75004
-base-commit: 25f7bd7c4bfb3f8d527daf6a0f62efca8cc033d1
+ pkgs/applications/misc/vifm/default.nix | 27 +++++++++++++++++++------
+ pkgs/top-level/all-packages.nix         |  5 +++++
+ 2 files changed, 26 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/misc/vifm/default.nix b/pkgs/applications/misc/vifm/default.nix
+index 81563254abd7..f71e7a7a9602 100644
+--- a/pkgs/applications/misc/vifm/default.nix
++++ b/pkgs/applications/misc/vifm/default.nix
+@@ -1,11 +1,15 @@
+-{ stdenv, fetchurl
++{ stdenv, fetchurl, makeWrapper
+ , pkgconfig
+ , ncurses, libX11
+ , utillinux, file, which, groff
++
++  # adds support for handling removable media (vifm-media). Linux only!
++, mediaSupport ? false, python3 ? null, udisks2 ? null, lib ? null 
+ }:
+ 
+-stdenv.mkDerivation rec {
+-  pname = "vifm";
++let isFullPackage = mediaSupport;
++in stdenv.mkDerivation rec {
++  pname = if isFullPackage then "vifm-full" else "vifm";
+   version = "0.10.1";
+ 
+   src = fetchurl {
+@@ -13,13 +17,24 @@ stdenv.mkDerivation rec {
+     sha256 = "0fyhxh7ndjn8fyjhj14ymkr3pjcs3k1xbs43g7xvvq85vdb6y04r";
+   };
+ 
+-  nativeBuildInputs = [ pkgconfig ];
++  nativeBuildInputs = [ pkgconfig makeWrapper ];
+   buildInputs = [ ncurses libX11 utillinux file which groff ];
+ 
++  postFixup = let
++    path = lib.makeBinPath 
++      [ udisks2 
++        (python3.withPackages (p: [p.dbus-python]))
++      ];
++
++    wrapVifmMedia = "wrapProgram $out/share/vifm/vifm-media --prefix PATH : ${path}";
++  in ''
++    ${if mediaSupport then wrapVifmMedia else ""}
++  '';
++
+   meta = with stdenv.lib; {
+-    description = "A vi-like file manager";
++    description = ''A vi-like file manager${if isFullPackage then "; Includes support for optional features" else ""}'';
+     maintainers = with maintainers; [ raskin ];
+-    platforms = platforms.unix;
++    platforms = if mediaSupport then platforms.linux else platforms.unix;
+     license = licenses.gpl2;
+     downloadPage = "https://vifm.info/downloads.shtml";
+     homepage = https://vifm.info/;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 15f43e0977f4..b82a15dceebb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6942,6 +6942,11 @@ in
+ 
+   vifm = callPackage ../applications/misc/vifm { };
+ 
++  vifm-full = callPackage ../applications/misc/vifm { 
++    mediaSupport = true;
++    inherit lib udisks2 python3;
++  };
++
+   viking = callPackage ../applications/misc/viking {
+     inherit (gnome2) scrollkeeper;
+   };
