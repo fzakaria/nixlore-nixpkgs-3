@@ -1,22 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ipfs tests are broken
-Date: Wed, 04 Dec 2019 16:46:16 +0000
-Message-ID: <74000.c561730657@nixpkgs.nixlore.dev>
-In-Reply-To: <74000@nixpkgs.nixlore.dev>
-References: <74000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zenmonitor: init at 1.3
+Date: Wed, 04 Dec 2019 18:39:34 +0000
+Message-ID: <73815.rc353914866@nixpkgs.nixlore.dev>
+In-Reply-To: <73815.patch.fb775ae4723f@nixpkgs.nixlore.dev>
+References: <73815@nixpkgs.nixlore.dev> <73815.patch.fb775ae4723f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74000#issuecomment-561730657
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73815#discussion_r353914866
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right - it's not added to `all-tests.nix` yet (but should be, if it gets fixed).
-Until then, `nix-build nixos/tests/ipfs.nix` should work too.
+> diff --git a/pkgs/os-specific/linux/zenmonitor/default.nix b/pkgs/os-specific/linux/zenmonitor/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    sha256 = "10pgw2i8gn8grg6gg43kcipj11lipnd9fyw31jnwrzgwyv4z0w0w";
+> +  };
+> +
+> +  buildInputs = [ gtk3 ];
+> +  nativeBuildInputs = [ pkgconfig wrapGAppsHook ];
+> +
+> +  installPhase = ''
+> +    binDir="$out/bin"
 
-I don't know about upstreams coding practices, but I assume the tests did once work.
-
-There's no point in shipping broken tests in nixpkgs. If we can't get them to work, we should drop them. In general, tests help maintainers to verify things are still working, or at least not broken in very basic ways.
-
-adding @rvolosatovs and @veprbl because of https://github.com/NixOS/nixpkgs/pull/68159, any opinions?
+Can be simplified to `install zenmonitor -Dt $out/bin`
