@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-edit: 0.3.3 -> 0.4.1
-Date: Wed, 04 Dec 2019 20:30:10 +0000
-Message-ID: <74981.merged.1575491410@nixpkgs.nixlore.dev>
-In-Reply-To: <74981@nixpkgs.nixlore.dev>
-References: <74981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bluez: 5.50 -> 5.52
+Date: Wed, 04 Dec 2019 20:31:23 +0000
+Message-ID: <74995.c561826185@nixpkgs.nixlore.dev>
+In-Reply-To: <74995@nixpkgs.nixlore.dev>
+References: <74995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74981
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74995#issuecomment-561826185
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 034910f06859f4c0ce5ee009e0984ebc684ca359.
+@jtojnar thanks for the review!
