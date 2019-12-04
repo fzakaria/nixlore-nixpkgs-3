@@ -1,27 +1,39 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: init nidaqmx
-Date: Wed, 04 Dec 2019 12:54:24 +0000
-Message-ID: <74980.rc353726846@nixpkgs.nixlore.dev>
-In-Reply-To: <74980.patch.cdc816872527@nixpkgs.nixlore.dev>
-References: <74980@nixpkgs.nixlore.dev> <74980.patch.cdc816872527@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-edit: 0.3.3 -> 0.4.1
+Date: Wed, 04 Dec 2019 13:00:05 +0000
+Message-ID: <74981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74980#discussion_r353726846
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74981
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/nidaqmx/default.nix b/pkgs/development/libraries/nidaqmx/default.nix
-> @@ -0,0 +1,198 @@
-> [...]
-> +}:
-> +
-> +let
-> +
-> +  repo = lib.importJSON ./repo.json;
-> +
-> +  # Add symbolic links to versioned .so files.
-> +  addSharedObjectVersioningLinksHook = writeShellScript "add-shared-object-versioning-links" ''
+###### Motivation for this change
+Upgrade and fix broken tests.
 
-Not needed anymore
+Related: #70917
+Upstream PR of the patch: https://github.com/killercup/cargo-edit/pull/362
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74981
+base-commit: b6284fd70f7b4435b58fe7f97532454aa23de327
