@@ -1,27 +1,15 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.ffmpeg-python: init at 0.2.0
-Date: Wed, 04 Dec 2019 18:18:41 +0000
-Message-ID: <73194.rc353904683@nixpkgs.nixlore.dev>
-In-Reply-To: <73194.rc344565379@nixpkgs.nixlore.dev>
-References: <73194@nixpkgs.nixlore.dev> <73194.rc344565379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-networkd: add DHCPServer test
+Date: Wed, 04 Dec 2019 19:10:20 +0000
+Message-ID: <73505.c561794711@nixpkgs.nixlore.dev>
+In-Reply-To: <73505@nixpkgs.nixlore.dev>
+References: <73505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73194#discussion_r353904683
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73505#issuecomment-561794711
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ffmpeg-python/default.nix b/pkgs/development/python-modules/ffmpeg-python/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  };
-> +
-> +  propagatedBuildInputs = [ future ];
-> +
-> +  doCheck = false;
-> +
-> +  meta = with lib; {
-> +    description = "Python bindings for FFmpeg - with complex filtering support";
-
-Thanks for the input, it should all be resolved now.
+This is blocked on https://github.com/NixOS/nixpkgs/pull/74207
