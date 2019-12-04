@@ -1,15 +1,18 @@
-From: "mudrii" <mudrii@users.noreply.github.com>
+From: "zhenyavinogradov" <zhenyavinogradov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Latest update failure make[3]: *** [/build/kernel/Kbuild:181: module_symvers_sanity_check] Error 1
-Date: Wed, 04 Dec 2019 14:14:50 +0000
-Message-ID: <74890.closed.1575468890@nixpkgs.nixlore.dev>
-In-Reply-To: <74890@nixpkgs.nixlore.dev>
-References: <74890@nixpkgs.nixlore.dev>
+Subject: Update to cpio 2.13 removed `--extract-over-symlinks` option
+Date: Wed, 04 Dec 2019 14:17:27 +0000
+Message-ID: <74984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74890
-X-GitHub-Login: mudrii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74984
+X-GitHub-Login: zhenyavinogradov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+In update to cpio 2.13 the patch that added `--extract-over-symlinks` option (fetched from github gist) has been removed: https://github.com/NixOS/nixpkgs/commit/fe758f5fa368ebcdc03419c54412dd9abfd76b35
+
+But this option is used in nixpkgs: https://github.com/NixOS/nixpkgs/blob/b6284fd70f7b4435b58fe7f97532454aa23de327/pkgs/build-support/vm/default.nix#L433 So that derivation fails now
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/74984
