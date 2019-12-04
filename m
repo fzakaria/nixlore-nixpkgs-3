@@ -1,15 +1,38 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.merlin:_3.3.2_=E2=86=92_3.3.3?=
-Date: Wed, 04 Dec 2019 15:59:18 +0000
-Message-ID: <74924.c561709421@nixpkgs.nixlore.dev>
-In-Reply-To: <74924@nixpkgs.nixlore.dev>
-References: <74924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] racket: 7.4 -> 7.5
+Date: Wed, 04 Dec 2019 16:03:01 +0000
+Message-ID: <74968.r326961336@nixpkgs.nixlore.dev>
+In-Reply-To: <74968@nixpkgs.nixlore.dev>
+References: <74968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74924#issuecomment-561709421
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74968#pullrequestreview-326961336
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build ocamlPackages.merlin
+Approved.
+
+##### Reviewed points
+
+- [X] package name fits guidelines
+- [X] package version fits guidelines
+- [X] package build on x86_64
+- [X] executables tested on x86_64
+- [X] all depending packages build
+
+##### Possible improvements
+
+##### Comments
+
+Thanks for your contribution! :sparkles: 
+
+I have tested this binaries:
+
+racket: racket, drracket
+racket-minimal: racket, raco
+
+cc maintainers @henrytill @vrthra
+
+Reviewed-by: davidak <davidak@users.noreply.github.com>
