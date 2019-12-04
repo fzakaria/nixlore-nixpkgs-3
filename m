@@ -1,15 +1,16 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixosTests.[open]ldap: port to python
-Date: Wed, 04 Dec 2019 15:22:59 +0000
-Message-ID: <74851.c561693386@nixpkgs.nixlore.dev>
-In-Reply-To: <74851@nixpkgs.nixlore.dev>
-References: <74851@nixpkgs.nixlore.dev>
+Subject: Re: Lost git over ssh access to GitLab after update
+Date: Wed, 04 Dec 2019 15:28:36 +0000
+Message-ID: <74978.c561695855@nixpkgs.nixlore.dev>
+In-Reply-To: <74978@nixpkgs.nixlore.dev>
+References: <74978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74851#issuecomment-561693386
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74978#issuecomment-561695855
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flokli done
+Must be due to backport of #74278
+cc @flokli @petabyteboy @globin @fpletz @krav
