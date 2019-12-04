@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 77: libpcap-1.9.0: 6 advisories
-Date: Wed, 04 Dec 2019 14:31:16 +0000
-Message-ID: <73658.closed.1575469876@nixpkgs.nixlore.dev>
-In-Reply-To: <73658@nixpkgs.nixlore.dev>
-References: <73658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unibilium: 2.0.0 -> 20190811
+Date: Wed, 04 Dec 2019 14:33:06 +0000
+Message-ID: <73850.c561671905@nixpkgs.nixlore.dev>
+In-Reply-To: <73850@nixpkgs.nixlore.dev>
+References: <73850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73658
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73850#issuecomment-561671905
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Please change the version attr as well. (Also, please edit the old version in the title to 2.0.0)
