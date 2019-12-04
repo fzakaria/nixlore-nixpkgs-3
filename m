@@ -1,39 +1,31 @@
-From: "jsamsa" <jsamsa@users.noreply.github.com>
+From: "Jason Samsa" <jason.samsa@wisc.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] remove vulgarity from wordpress nixos module
-Date: Wed, 04 Dec 2019 18:48:12 +0000
-Message-ID: <74996@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] remove vulgarity from wordpress nixos module
+Date: Wed, 04 Dec 2019 18:48:13 +0000
+Message-ID: <74996.patch.7e564ae1624d@nixpkgs.nixlore.dev>
+In-Reply-To: <74996@nixpkgs.nixlore.dev>
+References: <74996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74996/commits/7e564ae1624daac5ee63de2065161defd63e53a5
 X-GitHub-Login: jsamsa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-remove unnecessary vulgarity that would show up in nixos options. Useful for those of us who would like to promote nixos in our organizations.
-
-###### Things done
-
-edited comment
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74996
-base-commit: bcfa14af1544367bbb2245fc639b470124514385
+ nixos/modules/services/web-apps/wordpress.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-apps/wordpress.nix b/nixos/modules/services/web-apps/wordpress.nix
+index f1370c2854b8..13d21a0b4aed 100644
+--- a/nixos/modules/services/web-apps/wordpress.nix
++++ b/nixos/modules/services/web-apps/wordpress.nix
+@@ -127,7 +127,7 @@ let
+             <note><para>These themes need to be packaged before use, see example.</para></note>
+           '';
+           example = ''
+-            # For shits and giggles, let's package the responsive theme
++            # Let's package the responsive theme
+             responsiveTheme = pkgs.stdenv.mkDerivation {
+               name = "responsive-theme";
+               # Download the theme from the wordpress site
