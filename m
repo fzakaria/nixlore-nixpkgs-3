@@ -1,15 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/python: add pytest-bdd module.
-Date: Wed, 04 Dec 2019 17:30:36 +0000
-Message-ID: <72495.c561755659@nixpkgs.nixlore.dev>
-In-Reply-To: <72495@nixpkgs.nixlore.dev>
-References: <72495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sanoid: add package, NixOS module and test
+Date: Wed, 04 Dec 2019 19:40:52 +0000
+Message-ID: <72060.rc353944129@nixpkgs.nixlore.dev>
+In-Reply-To: <72060.rc340298721@nixpkgs.nixlore.dev>
+References: <72060@nixpkgs.nixlore.dev> <72060.rc340298721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72495#issuecomment-561755659
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72060#discussion_r353944129
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python27Packages.pytest-bdd python37Packages.pytest-bdd python38Packages.pytest-bdd
+> diff --git a/nixos/modules/services/backup/sanoid.nix b/nixos/modules/services/backup/sanoid.nix
+> @@ -0,0 +1,163 @@
+> [...]
+> +
+> +    config = mkIf cfg.enable {
+> +      systemd.services.sanoid = {
+> +        description = "Sanoid snapshot service";
+> +        serviceConfig.ExecStart = "${pkgs.sanoid}/bin/sanoid --cron --configdir=${configDir} ${cfg.extraArgs}";
+> +        after = [ "zfs.target" ];
+> +        startAt = cfg.interval;
+> +      };
+
+[AFAICT the prefixes can be used](https://github.com/aanderse/nixpkgs/blob/1af592d65fb3f73c536c520e990314e1ad096258/nixos/modules/services/security/munge.nix#L53), just not with pretty abstractions like `script`/`preStart`/`preStop`/etc.
