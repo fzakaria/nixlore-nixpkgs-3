@@ -1,37 +1,45 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libreoffice: use bundled version of poppler
-Date: Wed, 04 Dec 2019 00:17:28 +0000
-Message-ID: <74952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libreoffice: use bundled version of poppler
+Date: Wed, 04 Dec 2019 00:17:29 +0000
+Message-ID: <74952.patch.7e4005e61d0e@nixpkgs.nixlore.dev>
+In-Reply-To: <74952@nixpkgs.nixlore.dev>
+References: <74952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74952/commits/7e4005e61d0ea52e92a195c2cf88ec4673fd0368
 X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#74948
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74952
-base-commit: b7c19e1b91e50713e98ffee2bc3c971624466095
+ pkgs/applications/office/libreoffice/default.nix | 2 ++
+ pkgs/applications/office/libreoffice/still.nix   | 2 ++
+ 2 files changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
+index 912ab42ce28a..ec147447b442 100644
+--- a/pkgs/applications/office/libreoffice/default.nix
++++ b/pkgs/applications/office/libreoffice/default.nix
+@@ -349,6 +349,8 @@ in stdenv.mkDerivation rec {
+     # https://github.com/NixOS/nixpkgs/commit/5c5362427a3fa9aefccfca9e531492a8735d4e6f
+     "--without-system-orcus"
+     "--without-system-xmlsec"
++    # workaround https://github.com/NixOS/nixpkgs/issues/74948
++    "--without-system-poppler"
+   ];
+ 
+   checkPhase = ''
+diff --git a/pkgs/applications/office/libreoffice/still.nix b/pkgs/applications/office/libreoffice/still.nix
+index ee1497bfb7e9..b9a87af121a3 100644
+--- a/pkgs/applications/office/libreoffice/still.nix
++++ b/pkgs/applications/office/libreoffice/still.nix
+@@ -346,6 +346,8 @@ in stdenv.mkDerivation rec {
+     # https://github.com/NixOS/nixpkgs/commit/5c5362427a3fa9aefccfca9e531492a8735d4e6f
+     "--without-system-orcus"
+     "--without-system-xmlsec"
++    # workaround https://github.com/NixOS/nixpkgs/issues/74948
++    "--without-system-poppler"
+   ];
+ 
+   checkPhase = ''
