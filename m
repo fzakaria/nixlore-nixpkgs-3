@@ -1,24 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] command-not-found: suggest nix-shell as well
-Date: Wed, 04 Dec 2019 17:53:31 +0000
-Message-ID: <74993.rc353893269@nixpkgs.nixlore.dev>
-In-Reply-To: <74993.rc353882535@nixpkgs.nixlore.dev>
-References: <74993@nixpkgs.nixlore.dev> <74993.rc353882535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers: bump version
+Date: Wed, 04 Dec 2019 18:03:11 +0000
+Message-ID: <74991.r327044639@nixpkgs.nixlore.dev>
+In-Reply-To: <74991@nixpkgs.nixlore.dev>
+References: <74991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74993#discussion_r353893269
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74991#pullrequestreview-327044639
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/command-not-found/command-not-found.pl b/nixos/modules/programs/command-not-found/command-not-found.pl
-> @@ -38,6 +39,9 @@
->          print STDERR <<EOF;
->  The program ‘$program’ is currently not installed. You can install it by typing:
->    nix-env -iA nixos.$package
-> +
-> +Or run it once with:
-> +  nix-shell -p $package --run $quoted_command
+Approved.
 
-https://github.com/NixOS/nix/commit/aabf5c86c9df1b4e1616a4cf06ee14a6edf2e5e1
+Reviewed-by: grahamc <grahamc@users.noreply.github.com>
