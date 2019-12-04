@@ -1,19 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zfs: ZED config module
-Date: Wed, 04 Dec 2019 15:54:19 +0000
-Message-ID: <72734.r326954188@nixpkgs.nixlore.dev>
-In-Reply-To: <72734@nixpkgs.nixlore.dev>
-References: <72734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gildas: 20191001_a -> 20191201_a
+Date: Wed, 04 Dec 2019 19:18:39 +0000
+Message-ID: <73041.merged.1575487119@nixpkgs.nixlore.dev>
+In-Reply-To: <73041@nixpkgs.nixlore.dev>
+References: <73041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72734#pullrequestreview-326954188
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73041
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looking good! After your squash I'll merge
-
-Reviewed-by: infinisil <infinisil@users.noreply.github.com>
+Merged into master as c108acaaaf16a404ddff8645b0fda07aa2459a5c.
