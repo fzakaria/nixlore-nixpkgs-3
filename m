@@ -1,36 +1,17 @@
-From: "Pierre Bourdon" <delroth@gmail.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus: bundle the webui assets and build the new React UI
-Date: Wed, 04 Dec 2019 14:46:23 +0000
-Message-ID: <74987.patch.a5fc982ea57b@nixpkgs.nixlore.dev>
-In-Reply-To: <74987@nixpkgs.nixlore.dev>
-References: <74987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: pytest: 5.2.4 -> 5.3.1
+Date: Wed, 04 Dec 2019 14:48:14 +0000
+Message-ID: <74917.c561678240@nixpkgs.nixlore.dev>
+In-Reply-To: <74917@nixpkgs.nixlore.dev>
+References: <74917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74987/commits/a5fc982ea57b7c8d4bd34a27f4138841cfbf4f1e
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74917#issuecomment-561678240
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-v2.14 introduced a new experimental React UI and changed how web assets
-are bundled with Prometheus. A separate pre-build command is required to
-generate an asset bundle that gets statically linked into the Prometheus
-binary.
----
- .../servers/monitoring/prometheus/default.nix |    54 +-
- .../prometheus/update-webui-deps.sh           |    20 +
- .../monitoring/prometheus/webui-package.json  |    96 +
- .../monitoring/prometheus/webui-yarndeps.nix  | 11885 ++++++++++++++++
- 4 files changed, 12042 insertions(+), 13 deletions(-)
- create mode 100755 pkgs/servers/monitoring/prometheus/update-webui-deps.sh
- create mode 100644 pkgs/servers/monitoring/prometheus/webui-package.json
- create mode 100644 pkgs/servers/monitoring/prometheus/webui-yarndeps.nix
+Could you seriously stop the complaining? Thinking one can "just" automatically update everything is extremely shortsighted. It would require setting up rules and thresholds for all packages along with extensive CI that is just not going to happen. This is a mass-rebuild, and with mass-rebuilds we need to be careful. This is a package that is *known* to cause breakage upon updates. Therefore, it warrants extra care. How that is done is in the end up to the package maintainers.
 
-[nixlore: this patch is 479008 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/servers/monitoring/prometheus/default.nix b/pkgs/servers/monitoring/prometheus/default.nix
-diff --git a/pkgs/servers/monitoring/prometheus/update-webui-deps.sh b/pkgs/servers/monitoring/prometheus/update-webui-deps.sh
-diff --git a/pkgs/servers/monitoring/prometheus/webui-package.json b/pkgs/servers/monitoring/prometheus/webui-package.json
-diff --git a/pkgs/servers/monitoring/prometheus/webui-yarndeps.nix b/pkgs/servers/monitoring/prometheus/webui-yarndeps.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/a5fc982ea57b7c8d4bd34a27f4138841cfbf4f1e.patch
+Not updating *is* an option, and is in fact often the sane one as well. Continuously updating is expensive because of the high amount of work it takes, and it is thus doubtful whether there is any net gain in doing so.
