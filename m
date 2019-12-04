@@ -1,43 +1,53 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nnn: 2.7 -> 2.8.1
-Date: Wed, 04 Dec 2019 10:51:19 +0000
-Message-ID: <74971@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nnn: 2.7 -> 2.8
+Date: Wed, 04 Dec 2019 10:51:20 +0000
+Message-ID: <74971.patch.218576a6deaf@nixpkgs.nixlore.dev>
+In-Reply-To: <74971@nixpkgs.nixlore.dev>
+References: <74971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74971/commits/218576a6deaf61aac1e757465501c0fe729d76da
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/jarun/nnn/releases/tag/v2.8
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-```
-/nix/store/vm8l0is87p446jrd0wsngmd35jj3q9da-nnn-2.7	  30.6M
-/nix/store/491kv7bsd1g0blkhklcm8fc329kqhmbj-nnn-2.8	  30.7M
-```
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @jfrankenau
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/74971)
+ pkgs/applications/misc/nnn/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/74971
-base-commit: 39bce3333228db1d3db19598b0efaed1abe854c4
+diff --git a/pkgs/applications/misc/nnn/default.nix b/pkgs/applications/misc/nnn/default.nix
+index 38d69406da45..c0ac07ecc7e9 100644
+--- a/pkgs/applications/misc/nnn/default.nix
++++ b/pkgs/applications/misc/nnn/default.nix
+@@ -4,17 +4,17 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "nnn";
+-  version = "2.7";
++  version = "2.8";
+ 
+   src = fetchFromGitHub {
+     owner = "jarun";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "19kiikjblkq3bx2j6h3f2d467p2v582albqr7nbrm9c1yg4qx38z";
++    sha256 = "05c7symzy43mc3gdq9qxnwqxgf0rims4fsc30y99pcx40zb405pk";
+   };
+ 
+-  configFile = optionalString (conf!=null) (builtins.toFile "nnn.h" conf);
+-  preBuild = optionalString (conf!=null) "cp ${configFile} nnn.h";
++  configFile = optionalString (conf != null) (builtins.toFile "nnn.h" conf);
++  preBuild = optionalString (conf != null) "cp ${configFile} nnn.h";
+ 
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ readline ncurses ];
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = {
+     description = "Small ncurses-based file browser forked from noice";
+-    homepage = https://github.com/jarun/nnn;
++    homepage = "https://github.com/jarun/nnn";
+     license = licenses.bsd2;
+     platforms = platforms.all;
+     maintainers = with maintainers; [ jfrankenau ];
