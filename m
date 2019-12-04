@@ -1,17 +1,19 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update CONTRIBUTING.md to reflect the introduction of issue templates
-Date: Wed, 04 Dec 2019 16:33:22 +0000
-Message-ID: <74928.r326985179@nixpkgs.nixlore.dev>
-In-Reply-To: <74928@nixpkgs.nixlore.dev>
-References: <74928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] racket: 7.4 -> 7.5
+Date: Wed, 04 Dec 2019 16:36:19 +0000
+Message-ID: <74968.r326987396@nixpkgs.nixlore.dev>
+In-Reply-To: <74968@nixpkgs.nixlore.dev>
+References: <74968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74928#pullrequestreview-326985179
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74968#pullrequestreview-326987396
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
+What @davidak said, besides that - LGTM.
+
+Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
