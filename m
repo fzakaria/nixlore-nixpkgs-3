@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libreoffice: broken build on master
-Date: Tue, 03 Dec 2019 23:57:52 +0000
-Message-ID: <74948.c561411674@nixpkgs.nixlore.dev>
-In-Reply-To: <74948@nixpkgs.nixlore.dev>
-References: <74948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/munin: port to python
+Date: Wed, 04 Dec 2019 00:00:33 +0000
+Message-ID: <74935.c561412366@nixpkgs.nixlore.dev>
+In-Reply-To: <74935@nixpkgs.nixlore.dev>
+References: <74935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74948#issuecomment-561411674
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74935#issuecomment-561412366
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @jtojnar @dtzWill
+cc @ToxicFrog https://github.com/NixOS/nixpkgs/pull/51980
