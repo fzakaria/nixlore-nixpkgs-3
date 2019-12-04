@@ -1,19 +1,27 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] WIP: init nidaqmx
-Date: Wed, 04 Dec 2019 12:54:08 +0000
-Message-ID: <74980.rc353726725@nixpkgs.nixlore.dev>
+Date: Wed, 04 Dec 2019 12:54:24 +0000
+Message-ID: <74980.rc353726846@nixpkgs.nixlore.dev>
 In-Reply-To: <74980.patch.cdc816872527@nixpkgs.nixlore.dev>
 References: <74980@nixpkgs.nixlore.dev> <74980.patch.cdc816872527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74980#discussion_r353726725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74980#discussion_r353726846
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/libraries b/libraries
-> @@ -0,0 +1,392 @@
-> +/nix/store/6j558vkwvk1a15ihgglniiwxwjfwj5mh-libiotracelog-foo/lib/x86_64-linux-gnu/ni-iotrace/lib64/libNiSpyLog.so.18.1.0
+> diff --git a/pkgs/development/libraries/nidaqmx/default.nix b/pkgs/development/libraries/nidaqmx/default.nix
+> @@ -0,0 +1,198 @@
+> [...]
+> +}:
+> +
+> +let
+> +
+> +  repo = lib.importJSON ./repo.json;
+> +
+> +  # Add symbolic links to versioned .so files.
+> +  addSharedObjectVersioningLinksHook = writeShellScript "add-shared-object-versioning-links" ''
 
-This file will be removed..
+Not needed anymore
