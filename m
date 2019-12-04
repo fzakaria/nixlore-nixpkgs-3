@@ -1,15 +1,17 @@
-From: "andrew-d" <andrew-d@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gvisor: init at 2019-11-14
-Date: Wed, 04 Dec 2019 07:56:48 +0000
-Message-ID: <73097.c561522114@nixpkgs.nixlore.dev>
-In-Reply-To: <73097@nixpkgs.nixlore.dev>
-References: <73097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.ffmpeg-python: init at 0.2.0
+Date: Wed, 04 Dec 2019 08:01:05 +0000
+Message-ID: <73194.r326656885@nixpkgs.nixlore.dev>
+In-Reply-To: <73194@nixpkgs.nixlore.dev>
+References: <73194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73097#issuecomment-561522114
-X-GitHub-Login: andrew-d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73194#pullrequestreview-326656885
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also just bumped to an actual tagged release of `gvisor`, since they tagged [`release-20191114.0`](https://github.com/google/gvisor/releases/tag/release-20191114.0) after I'd opened this PR.
+Changes requested.
+
+Don't propagate packages into a user environment. This should basically never be done as it is likely to cause collisions.
