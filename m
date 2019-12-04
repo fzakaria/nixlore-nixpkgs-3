@@ -1,15 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "seppeljordan" <seppeljordan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] itstool: fix double-shebang issue on macOS
-Date: Wed, 04 Dec 2019 07:48:57 +0000
-Message-ID: <74942.c561519774@nixpkgs.nixlore.dev>
-In-Reply-To: <74942@nixpkgs.nixlore.dev>
-References: <74942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-prefetch-github: v.2.3.1 -> v2.3.2
+Date: Wed, 04 Dec 2019 07:59:15 +0000
+Message-ID: <74960.r326656073@nixpkgs.nixlore.dev>
+In-Reply-To: <74960@nixpkgs.nixlore.dev>
+References: <74960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74942#issuecomment-561519774
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74960#pullrequestreview-326656073
+X-GitHub-Login: seppeljordan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We need a generic solution for this and should not be fixing individual packages. cc @NixOS/darwin-maintainers any ideas? Maybe a darwin-specific hook that patches all shebangs to prefix `usr/bin/env`?
+Approved.
+
+Looks good to me.  I double checked the the sha256 and it is correct.
+
+Reviewed-by: seppeljordan <seppeljordan@users.noreply.github.com>
