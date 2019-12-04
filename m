@@ -1,17 +1,24 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] licensor: 2.0.0 -> 2.1.0
-Date: Wed, 04 Dec 2019 17:36:21 +0000
-Message-ID: <74982.r327028963@nixpkgs.nixlore.dev>
-In-Reply-To: <74982@nixpkgs.nixlore.dev>
-References: <74982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] command-not-found: suggest nix-shell as well
+Date: Wed, 04 Dec 2019 17:36:42 +0000
+Message-ID: <74993.rc353885639@nixpkgs.nixlore.dev>
+In-Reply-To: <74993.rc353882535@nixpkgs.nixlore.dev>
+References: <74993@nixpkgs.nixlore.dev> <74993.rc353882535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74982#pullrequestreview-327028963
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74993#discussion_r353885639
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/programs/command-not-found/command-not-found.pl b/nixos/modules/programs/command-not-found/command-not-found.pl
+> @@ -38,6 +39,9 @@
+>          print STDERR <<EOF;
+>  The program ‘$program’ is currently not installed. You can install it by typing:
+>    nix-env -iA nixos.$package
+> +
+> +Or run it once with:
+> +  nix-shell -p $package --run $quoted_command
 
-Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
+Yes, I agree. But we shouldn't recommend it until that problem is solved.
