@@ -1,16 +1,16 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "baracoder" <baracoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluez: 5.50 -> 5.51
-Date: Tue, 03 Dec 2019 20:42:58 +0000
-Message-ID: <69460.c561348395@nixpkgs.nixlore.dev>
-In-Reply-To: <69460@nixpkgs.nixlore.dev>
-References: <69460@nixpkgs.nixlore.dev>
+Subject: Re: Zoom-us SSO open empty browser page
+Date: Wed, 04 Dec 2019 13:09:50 +0000
+Message-ID: <69352.c561635779@nixpkgs.nixlore.dev>
+In-Reply-To: <69352@nixpkgs.nixlore.dev>
+References: <69352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69460#issuecomment-561348395
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69352#issuecomment-561635779
+X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bkchr np, I'll try to do this tomorrow.
-@mweinelt strange, I don't think it happend on my side... I'll post my results in the new PR asap.
+The workaround did not work for me on current unstable: Enabeling embedded browser options, if I click on login with google, the window just minimizes and nothing else happens.
+Are there any known tickets regarding the xdg-open issue?
