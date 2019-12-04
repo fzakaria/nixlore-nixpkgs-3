@@ -1,48 +1,69 @@
-From: "guibou" <guibou@users.noreply.github.com>
+From: "Guillaume Bouchard" <guillaume.bouchard@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] bazel: take into account system wide bazelrc configuration if it exists
-Date: Wed, 04 Dec 2019 12:04:22 +0000
-Message-ID: <74976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] bazel: move configuration file to a proper nix store entry
+Date: Wed, 04 Dec 2019 12:04:23 +0000
+Message-ID: <74976.patch.5b9e350fd4a0@nixpkgs.nixlore.dev>
+In-Reply-To: <74976@nixpkgs.nixlore.dev>
+References: <74976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74976/commits/5b9e350fd4a0cdea5e27bdcf08a649e95be3d020
 X-GitHub-Login: guibou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-closes #70911
-
-This was extracted from https://github.com/NixOS/nixpkgs/pull/73309 to respect separation of concern.
-
-Edit: after a few discussion with @flokli, this PR also refactors a bit of the bazelrc configuration handling:
-
-- the new bazelrc file is generated in its own nix store path. That's cleaner.
-- the replacement in the bazel source code is done using a patch, this way a regression will be catched earlier on.
-- the wrap of bazel was replaced by entries in the bazelrc file
-
-cc @flokli
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @flokli
-
+Easier to read and maintain
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74976
-base-commit: f092ee64ae55d5062f344f0da32cae13a94ef187
+ .../tools/build-managers/bazel/default.nix     | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
+index aef940732193..7a5ca2f90d2a 100644
+--- a/pkgs/development/tools/build-managers/bazel/default.nix
++++ b/pkgs/development/tools/build-managers/bazel/default.nix
+@@ -21,6 +21,7 @@
+ , autoPatchelfHook
+ , file
+ , substituteAll
++, writeTextFile
+ }:
+ 
+ let
+@@ -126,6 +127,14 @@ let
+     '';
+   };
+ 
++  bazelRC = writeTextFile {
++    name = "bazel-rc";
++    text = ''
++      build --override_repository=${remote_java_tools.name}=${remote_java_tools}
++      build --distdir=${distDir}
++    '';
++  };
++
+ in
+ stdenv.mkDerivation rec {
+   pname = "bazel";
+@@ -423,7 +432,7 @@ stdenv.mkDerivation rec {
+       # override this path to a builtin one
+       substituteInPlace \
+         src/main/cpp/option_processor.cc \
+-        --replace BAZEL_SYSTEM_BAZELRC_PATH "\"$out/etc/bazelrc\""
++        --replace BAZEL_SYSTEM_BAZELRC_PATH "\"${bazelRC}\""
+     '';
+     in lib.optionalString stdenv.hostPlatform.isDarwin darwinPatches
+      + genericPatches;
+@@ -477,13 +486,6 @@ stdenv.mkDerivation rec {
+ 
+     wrapProgram "$out/bin/bazel" --add-flags --server_javabase="${runJdk}"
+ 
+-    # generates the system bazelrc
+-    # warning: the name of the repository depends on the system, hence
+-    # the reference to .name
+-    mkdir $out/etc
+-    echo "build --override_repository=${remote_java_tools.name}=${remote_java_tools}" > $out/etc/bazelrc
+-    echo "build --distdir=${distDir}" >> $out/etc/bazelrc
+-
+     # shell completion files
+     mkdir -p $out/share/bash-completion/completions $out/share/zsh/site-functions
+     mv ./bazel_src/output/bazel-complete.bash $out/share/bash-completion/completions/bazel
