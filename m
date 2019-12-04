@@ -1,13 +1,13 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "liamdiprose" <liamdiprose@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.aioinflux: init at 0.9.0
-Date: Wed, 04 Dec 2019 23:09:19 +0000
-Message-ID: <70840.rc354034098@nixpkgs.nixlore.dev>
+Date: Wed, 04 Dec 2019 23:49:48 +0000
+Message-ID: <70840.rc354046637@nixpkgs.nixlore.dev>
 In-Reply-To: <70840.rc345344502@nixpkgs.nixlore.dev>
 References: <70840@nixpkgs.nixlore.dev> <70840.rc345344502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70840#discussion_r354034098
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70840#discussion_r354046637
+X-GitHub-Login: liamdiprose
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +  # Tests require local networking so won't run in the sandbox
 > +  doCheck = false;
 
-it's certainly a salability issue for one person, but not as much of an issue for many
+It's more solved than I thought then. 
+I wonder if we could use mypy for a minimal check for all python packages. It can find if there are missing dependencies.
