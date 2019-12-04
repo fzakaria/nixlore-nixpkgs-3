@@ -1,17 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] [Second attempt] php74: init at 7.4.0
-Date: Wed, 04 Dec 2019 12:44:45 +0000
-Message-ID: <73883.c561627657@nixpkgs.nixlore.dev>
-In-Reply-To: <73883@nixpkgs.nixlore.dev>
-References: <73883@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 77: libpcap-1.9.0: 6 advisories
+Date: Wed, 04 Dec 2019 14:31:04 +0000
+Message-ID: <73658.c561671034@nixpkgs.nixlore.dev>
+In-Reply-To: <73658@nixpkgs.nixlore.dev>
+References: <73658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73883#issuecomment-561627657
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73658#issuecomment-561671034
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Izorkin I've resolved that in a4cf20c after your comment.
-
-But I made sure to not affect older versions. So we're not triggering rebuilds of either php72 or php73.
+Addressed in #72028
