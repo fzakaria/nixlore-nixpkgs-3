@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gildas: 20191001_a -> 20191201_a
-Date: Wed, 04 Dec 2019 08:25:06 +0000
-Message-ID: <73041.c561530930@nixpkgs.nixlore.dev>
+Date: Wed, 04 Dec 2019 13:39:05 +0000
+Message-ID: <73041.r326851174@nixpkgs.nixlore.dev>
 In-Reply-To: <73041@nixpkgs.nixlore.dev>
 References: <73041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73041#issuecomment-561530930
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73041#pullrequestreview-326851174
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/75
+Reviewed-by: bzizou <bzizou@users.noreply.github.com>
