@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] starship: 0.26.5 -> 0.27.0
-Date: Wed, 04 Dec 2019 22:05:18 +0000
-Message-ID: <74923.c561860517@nixpkgs.nixlore.dev>
-In-Reply-To: <74923@nixpkgs.nixlore.dev>
-References: <74923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/munin: port to python
+Date: Wed, 04 Dec 2019 22:22:32 +0000
+Message-ID: <74935.c561866620@nixpkgs.nixlore.dev>
+In-Reply-To: <74935@nixpkgs.nixlore.dev>
+References: <74935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74923#issuecomment-561860517
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74935#issuecomment-561866620
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 the last commit should have been amended
+munin was broken by a perl change: https://github.com/NixOS/nixpkgs/issues/70930. A new perl has been released (5.30.1), so updating perl should unbreak munin.
