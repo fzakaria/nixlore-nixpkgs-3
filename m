@@ -1,15 +1,24 @@
 From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bluez: 5.50 -> 5.52
-Date: Wed, 04 Dec 2019 17:45:20 +0000
-Message-ID: <74995.c561761290@nixpkgs.nixlore.dev>
-In-Reply-To: <74995@nixpkgs.nixlore.dev>
-References: <74995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] command-not-found: suggest nix-shell as well
+Date: Wed, 04 Dec 2019 17:47:44 +0000
+Message-ID: <74993.rc353890624@nixpkgs.nixlore.dev>
+In-Reply-To: <74993.rc353882535@nixpkgs.nixlore.dev>
+References: <74993@nixpkgs.nixlore.dev> <74993.rc353882535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74995#issuecomment-561761290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74993#discussion_r353890624
 X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt I disabled `doCheck` again, I saw the midi and another test fail on a Windows WSL install, each in seperate runs. On my NixOS machine though all run fine. I think we should investigate this issue separately.
+> diff --git a/nixos/modules/programs/command-not-found/command-not-found.pl b/nixos/modules/programs/command-not-found/command-not-found.pl
+> @@ -38,6 +39,9 @@
+>          print STDERR <<EOF;
+>  The program ‘$program’ is currently not installed. You can install it by typing:
+>    nix-env -iA nixos.$package
+> +
+> +Or run it once with:
+> +  nix-shell -p $package --run $quoted_command
+
+Where is putting `nix run` behind a feature flag discussed? I find it very useful.
