@@ -1,27 +1,35 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bluez: 5.50 -> 5.52
-Date: Wed, 04 Dec 2019 19:42:34 +0000
-Message-ID: <74995.rc353944957@nixpkgs.nixlore.dev>
-In-Reply-To: <74995.patch.83655d69937f@nixpkgs.nixlore.dev>
-References: <74995@nixpkgs.nixlore.dev> <74995.patch.83655d69937f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.flask-httpauth: init at 3.3.0
+Date: Wed, 04 Dec 2019 19:43:30 +0000
+Message-ID: <74997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74995#discussion_r353944957
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74997
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/bluez/default.nix b/pkgs/os-specific/linux/bluez/default.nix
-> @@ -54,9 +41,14 @@ stdenv.mkDerivation rec {
-> [...]
-> +    "--enable-nfc"
-> +    "--enable-sap"
-> +    "--enable-sixaxis"
-> +    "--enable-wiimote"
-> +  ];
->  
->    # Work around `make install' trying to create /var/lib/bluetooth.
->    installFlags = "statedir=$(TMPDIR)/var/lib/bluetooth";
+###### Motivation for this change
 
-While at it, could you also convert `makeFlags` and `installFlags` to lists? It will come in handy with `_structruredAttrs`.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74997
+base-commit: c108acaaaf16a404ddff8645b0fda07aa2459a5c
