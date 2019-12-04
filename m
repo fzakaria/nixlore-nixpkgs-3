@@ -1,26 +1,25 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "gmarmstrong" <gmarmstrong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python's packageOverrides isn't composable
-Date: Tue, 17 Sep 2019 12:56:57 +0000
-Message-ID: <44426.c532208394@nixpkgs.nixlore.dev>
-In-Reply-To: <44426@nixpkgs.nixlore.dev>
-References: <44426@nixpkgs.nixlore.dev>
+Subject: Re: blueman-applet missing icons
+Date: Wed, 04 Dec 2019 15:32:57 +0000
+Message-ID: <44548.c561697729@nixpkgs.nixlore.dev>
+In-Reply-To: <44548@nixpkgs.nixlore.dev>
+References: <44548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44426#issuecomment-532208394
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44548#issuecomment-561697729
+X-GitHub-Login: gmarmstrong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually this PR of mine solves this issue: https://github.com/NixOS/nixpkgs/pull/67422
+Adding `gnome3.adwaita-icon-theme` to the `bulidInputs` for blueman fixed this for me. This might need to be tweaked a bit for configuration.nix, but I put this in my home.nix (for home-manager):
 
-It allows overrides of the form
 ```nix
-python3.pkgs.overrideScope' (self: super: {
-  # ...
-})
+{ nixpkgs.overlays = [
+  (self: super: {
+    blueman = super.blueman.overrideAttrs (oldAttrs: {
+      buildInputs = oldAttrs.buildInputs ++ [ self.gnome3.adwaita-icon-theme ];
+    });
+  })];
+}
 ```
-
-Without discarding previous changes.
-
-And this with very little code changed.
