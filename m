@@ -1,17 +1,15 @@
-From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: tensorflow-bin build fails
-Date: Wed, 04 Dec 2019 22:05:14 +0000
-Message-ID: <73703.c561860485@nixpkgs.nixlore.dev>
+Date: Wed, 04 Dec 2019 22:14:06 +0000
+Message-ID: <73703.c561863562@nixpkgs.nixlore.dev>
 In-Reply-To: <73703@nixpkgs.nixlore.dev>
 References: <73703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73703#issuecomment-561860485
-X-GitHub-Login: GuillaumeDesforges
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73703#issuecomment-561863562
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yes, I think that is a misunderstanding. There is a binary cache that will save you from having to build anything yourself unless you choose to.
-
-Ok thanks. Is it because I want it to support CUDA that the regular tensorflow package does a full build from source on my computer ?
+Probably, I think hydra doesn't build unfree packages. Its unfortunate that cuda support has to be present at compiletime and can't just be detected at runtime. Maybe there's some way to achieve that.
