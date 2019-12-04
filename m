@@ -1,25 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bazel: fix strict action env
-Date: Wed, 04 Dec 2019 13:47:38 +0000
-Message-ID: <73309.c561652799@nixpkgs.nixlore.dev>
+Date: Wed, 04 Dec 2019 13:54:41 +0000
+Message-ID: <73309.c561655530@nixpkgs.nixlore.dev>
 In-Reply-To: <73309@nixpkgs.nixlore.dev>
 References: <73309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73309#issuecomment-561652799
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73309#issuecomment-561655530
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to fail on darwin:
-
-```
-src/main/tools/process-wrapper-legacy.cc:58: "execvp(external/local_config_cc/cc_wrapper.sh, ...)": No such file or directory
-INFO: Elapsed time: 10.199s, Critical Path: 0.39s
-INFO: 1 process: 1 processwrapper-sandbox.
-FAILED: Build did NOT complete successfully
-FAILED: Build did NOT complete successfully
-```
-
-@uri-canva @jonringer does that ring a bell?
+Yep, definitely seen it before, I'm pretty sure it's already broken on master, note it's in `bazel.tests`, not in `bazel`, so it doesn't prevent the nix binary cache from having a darwin bazel build, that's why we haven't focused on figuring that out.
