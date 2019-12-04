@@ -1,32 +1,35 @@
-From: "LovingMelody" <LovingMelody@users.noreply.github.com>
+From: "Fuzen" <fuzen@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sweet: init at 1.10.5
-Date: Wed, 04 Dec 2019 04:26:10 +0000
-Message-ID: <74966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add fuzen
+Date: Wed, 04 Dec 2019 04:26:11 +0000
+Message-ID: <74966.patch.280f602bbf18@nixpkgs.nixlore.dev>
+In-Reply-To: <74966@nixpkgs.nixlore.dev>
+References: <74966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74966/commits/280f602bbf18bd6b728c7d4a8f4586485ce70c44
 X-GitHub-Login: LovingMelody
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Sweet theme is a popular theme on [r/unixporn](https://www.reddit.com/r/unixporn/), so I added created a package for it.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/74966
-base-commit: 8a5cfec1c20d9c9e7a247d626881c620977a1deb
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ad2b74dfe81e..482d8716b654 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2490,6 +2490,12 @@
+     githubId = 40521440;
+     name = "Haruka Akiyama";
+   };
++  fuzen = {
++    email = "me@fuzen.cafe";
++    github = "fuzen-py";
++    githubId = 17859309;
++    name = "Fuzen";
++  };
+   fuzzy-id = {
+     email = "hacking+nixos@babibo.de";
+     name = "Thomas Bach";
