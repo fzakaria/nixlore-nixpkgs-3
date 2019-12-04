@@ -1,17 +1,21 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/73] feat: add cinnamon
-Date: Wed, 04 Dec 2019 00:59:50 +0000
-Message-ID: <74242.c561426760@nixpkgs.nixlore.dev>
-In-Reply-To: <74242@nixpkgs.nixlore.dev>
-References: <74242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pythonPackages.mlflow: init at 1.4.0
+Date: Wed, 04 Dec 2019 01:12:53 +0000
+Message-ID: <74091.c561429786@nixpkgs.nixlore.dev>
+In-Reply-To: <74091@nixpkgs.nixlore.dev>
+References: <74091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74242#issuecomment-561426760
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74091#issuecomment-561429786
+X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-do you mind cleaning up the commit history? there should rougly be a commit per package change, so multiple fixes should be squashed
+Definitely progress as `mlflow server` now runs inside of a nix-shell, but unfortunately, `mlflow server` still fails with the import error if run the pythonApplication outside of nix-shell. I also tried setting NIX_PYTHONPATH but this did not affect subprocess path, either.
 
-`git rebase -i` will be your very dear friend
+According to @FRidh's [comment](https://github.com/NixOS/nixpkgs/issues/23676#issuecomment-520805415), I thought that setting NIX_PYTHONPATH would append to PYTHONPATH, but *any* value that I set for `cmd_env` is unset in subprocess. Thus, subprocess `env` seems to be completely broken inside of a wrapped application.
+
+I basically want the initialization that happens with [`mlflow` and `.mlflow-wrapped` ](https://gist.github.com/tbenst/7cb46e10b298afdcb6a657f53457988f) to also occur in my subprocess, but outside of using nix-shell have no idea how to do this. 
+
+I suppose I could always run `mlflow` inside of a nix-shell, but that feels wrong?
