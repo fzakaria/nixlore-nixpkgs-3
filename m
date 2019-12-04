@@ -1,17 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ikervagyok" <ikervagyok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] dotnet-sdk: Allow multiple packages
-Date: Wed, 04 Dec 2019 11:00:16 +0000
-Message-ID: <73262.c561594411@nixpkgs.nixlore.dev>
-In-Reply-To: <73262@nixpkgs.nixlore.dev>
-References: <73262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio: update all versions
+Date: Wed, 04 Dec 2019 11:26:57 +0000
+Message-ID: <73165.c561603403@nixpkgs.nixlore.dev>
+In-Reply-To: <73165@nixpkgs.nixlore.dev>
+References: <73165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73262#issuecomment-561594411
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73165#issuecomment-561603403
+X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm this is something a Dot Net developer could need : I'm currently working on some legacy projects (2.2) and some new projects that are working with 3.0 only features (Like some Generic Hosts extensions).
+@filalex77: you're right, i've fixed the hashes and updated to the latest release. also built on my own hydra now, to check automatically if i messed up.
 
-I'll will give a try to this PR this week.
+@Baughn: i've tested this and we need alsa as well as pulse.
