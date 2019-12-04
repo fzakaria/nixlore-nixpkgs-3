@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nnn: 2.7 -> 2.8.1
-Date: Wed, 04 Dec 2019 23:48:10 +0000
-Message-ID: <74971.c561896611@nixpkgs.nixlore.dev>
-In-Reply-To: <74971@nixpkgs.nixlore.dev>
-References: <74971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-linter: init at 2019-04-26
+Date: Wed, 04 Dec 2019 23:56:58 +0000
+Message-ID: <74977.c561900150@nixpkgs.nixlore.dev>
+In-Reply-To: <74977@nixpkgs.nixlore.dev>
+References: <74977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74971#issuecomment-561896611
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74977#issuecomment-561900150
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@filalex77 [2.8.1](https://github.com/jarun/nnn/releases/tag/v2.8.1) is out.
+@davidak thanks for reviewing, this expression uses haskellPackages `mkDerivation` which sets ghc platforms by default
+https://github.com/NixOS/nixpkgs/blob/a2f9bcd1328de9c043d7425e45d06fc05e0b7929/pkgs/development/haskell-modules/generic-builder.nix#L43
+you can check it with `nix eval -f . "pkgs.nix-linter.meta.platforms"`
