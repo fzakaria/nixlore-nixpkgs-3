@@ -1,51 +1,37 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] thunderbird: 68.2.2 -> 68.3.0
-Date: Wed, 04 Dec 2019 11:26:15 +0000
-Message-ID: <74973.patch.85e99ba95234@nixpkgs.nixlore.dev>
-In-Reply-To: <74973@nixpkgs.nixlore.dev>
-References: <74973@nixpkgs.nixlore.dev>
+Subject: pyqt4 and pyqt5 can no longer be installed simultaneously
+Date: Wed, 04 Dec 2019 11:33:32 +0000
+Message-ID: <74974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74973/commits/85e99ba952341a7c2a52b96975ea55ba50fd7b4b
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74974
+X-GitHub-Login: sbourdeauducq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/mailreaders/thunderbird/default.nix   | 12 +++---------
- 1 file changed, 3 insertions(+), 9 deletions(-)
+```
+$ cat bug.nix
+let
+  pkgs = import <nixpkgs> {};
+in
+pkgs.mkShell {
+  buildInputs = [
+    (pkgs.python3.withPackages(ps: [
+      ps.pyqt4
+      ps.pyqt5
+    ]))
+  ];
+}
+$ nix-shell bug.nix
+these derivations will be built:
+  /nix/store/8mwgh1w5v0ydd75wcb5ygf8mngx5qv53-python3-3.7.5-env.drv
+building '/nix/store/8mwgh1w5v0ydd75wcb5ygf8mngx5qv53-python3-3.7.5-env.drv'...
+collision between `/nix/store/xasr6qmp7hhchp45ysa20vj12813vfrm-python3.7-PyQt5.sip-4.19.18/lib/python3.7/site-packages/sipconfig.py' and `/nix/store/f2rr2k1hpf7br6kn3y1vwn7zc3033k39-python3.7-sip-4.19.18/lib/python3.7/site-packages/sipconfig.py'
+builder for '/nix/store/8mwgh1w5v0ydd75wcb5ygf8mngx5qv53-python3-3.7.5-env.drv' failed with exit code 25
+error: build of '/nix/store/8mwgh1w5v0ydd75wcb5ygf8mngx5qv53-python3-3.7.5-env.drv' failed
+```
+The problem is present with 19.09 (63c756db074d35a746244987f1ecf647c253d30d) but not present with 19.03 (5f7eae4bbb15ce7fa4da1984fd6ba5be7af50952).
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-index 78ed553ccd87..9c9dd22829f8 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-@@ -25,11 +25,11 @@ let
-   gcc = if stdenv.cc.isGNU then stdenv.cc.cc else stdenv.cc.cc.gcc;
- in stdenv.mkDerivation rec {
-   pname = "thunderbird";
--  version = "68.2.2";
-+  version = "68.3.0";
- 
-   src = fetchurl {
-     url = "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
--    sha512 = "3mvanjfc35f14lsfa4zjlhsvwij1n9dz9xmisd5s376r5wp9y33sva5ly914b2hmdl85ypdwv90zyi6whj7jb2f2xmqk480havxgjcn";
-+    sha512 = "3aqr3dj5laws516k6jf8f35a1964p0s75sp682yy87xnzgd8m1iha55z79dcavis2ma9hiyacjnznjz04qhqd4q8swjgfg7lj8lyiwl";
-   };
- 
-   # from firefox, but without sound libraries
-@@ -52,13 +52,7 @@ in stdenv.mkDerivation rec {
-   patches = [
-     # Remove buildconfig.html to prevent a dependency on clang etc.
-     ./no-buildconfig.patch
--  ]
--  ++ lib.optional (lib.versionOlder version "69")
--    (fetchpatch { # https://bugzilla.mozilla.org/show_bug.cgi?id=1500436#c29
--      name = "write_error-parallel_make.diff";
--      url = "https://hg.mozilla.org/mozilla-central/raw-diff/562655fe/python/mozbuild/mozbuild/action/node.py";
--      sha256 = "11d7rgzinb4mwl7yzhidjkajynmxgmffr4l9isgskfapyax9p88y";
--    });
-+  ];
- 
-   configureFlags =
-     [ # from firefox, but without sound libraries (alsa, libvpx, pulseaudio)
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/74974
