@@ -1,34 +1,23 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/build-support/docker/default.nix
-Date: Wed, 04 Dec 2019 01:15:13 +0000
-Message-ID: <74959.patch.52d41fb64889@nixpkgs.nixlore.dev>
-In-Reply-To: <74959@nixpkgs.nixlore.dev>
-References: <74959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: fix build with poppler-0.83
+Date: Wed, 04 Dec 2019 01:22:54 +0000
+Message-ID: <74955.c561432166@nixpkgs.nixlore.dev>
+In-Reply-To: <74955@nixpkgs.nixlore.dev>
+References: <74955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74959/commits/52d41fb64889260a840119d5fb8af0fd886603b1
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74955#issuecomment-561432166
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: lewo <lewo@abesis.fr>
----
- pkgs/build-support/docker/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Looking at the source code, it will not be sufficient:
 
-diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-index 055aef3945e9..2a25ac04d40f 100644
---- a/pkgs/build-support/docker/default.nix
-+++ b/pkgs/build-support/docker/default.nix
-@@ -845,7 +845,9 @@ rec {
-         echo "         be better to only have one layer that contains a nix store."
- 
-         export NIX_REMOTE=local?root=$PWD
--        export USER=root
-+        # A user is required by nix
-+        # https://github.com/NixOS/nix/blob/9348f9291e5d9e4ba3c4347ea1b235640f54fd79/src/libutil/util.cc#L478
-+        export USER=nobody
-         ${nix}/bin/nix-store --load-db < ${closureInfo {rootPaths = contentsList;}}/registration
- 
-         mkdir -p nix/var/nix/gcroots/docker/
+https://github.com/LibreOffice/core/blob/60e8941fd581bb06cbf6be62edb8c387e7c07812/sdext/source/pdfimport/xpdfwrapper/wrapper_gpl.cxx#L71
+
+`GlobalParams` need to be `std::unique_ptr`, see this Inkscape patch:
+
+https://gitlab.com/inkscape/inkscape/merge_requests/1088/diffs
+
+I will create patch tomorrow if nobody beats me to it.
