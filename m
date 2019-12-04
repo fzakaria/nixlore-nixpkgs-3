@@ -1,26 +1,17 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "pjones" <pjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] kicad: cleanup, fix and update
-Date: Wed, 04 Dec 2019 10:17:24 +0000
-Message-ID: <74259.c561572173@nixpkgs.nixlore.dev>
-In-Reply-To: <74259@nixpkgs.nixlore.dev>
-References: <74259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpdris2: use python3 for #74295
+Date: Wed, 04 Dec 2019 15:18:32 +0000
+Message-ID: <74373.c561691495@nixpkgs.nixlore.dev>
+In-Reply-To: <74373@nixpkgs.nixlore.dev>
+References: <74373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74259#issuecomment-561572173
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74373#issuecomment-561691495
+X-GitHub-Login: pjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does this PR address the issue with kicad not finding the new libraries after updating?
+@worldofpeace I tried commit 9ac55c6a743cdddf8768b04b8b58b75a23abd7f3 and everything works except notifications.  I'm running KDE and have no problems with notifications in general.
 
-I.e., right now `kicad` stores the current library path in its configuration:
-```
-$ grep nix/store -r ~/.config/kicad/
-/home/gebner/.config/kicad/kicad_common:KICAD_SYMBOL_DIR=/nix/store/9rjjsly6vf5qawihvgvpf1vcx8dg899k-kicad-5.1.2/share/kicad/library
-/home/gebner/.config/kicad/kicad_common:KICAD_TEMPLATE_DIR=/nix/store/9rjjsly6vf5qawihvgvpf1vcx8dg899k-kicad-5.1.2/share/kicad/template
-/home/gebner/.config/kicad/kicad_common:KISYS3DMOD=/nix/store/9rjjsly6vf5qawihvgvpf1vcx8dg899k-kicad-5.1.2/share/kicad/modules/packages3d/
-/home/gebner/.config/kicad/kicad_common:KISYSMOD=/nix/store/9rjjsly6vf5qawihvgvpf1vcx8dg899k-kicad-5.1.2/share/kicad/modules
-```
-
-Even if you update kicad, it still looks for footprints, etc. in the old path.
+I recently stopped using mpdris2.  I'm going to push a commit that removes me from the maintainers list.
