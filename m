@@ -1,15 +1,37 @@
-From: "mudrii" <mudrii@users.noreply.github.com>
+From: "matthuszagh" <matthuszagh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Latest update failure make[3]: *** [/build/kernel/Kbuild:181: module_symvers_sanity_check] Error 1
-Date: Wed, 04 Dec 2019 03:39:22 +0000
-Message-ID: <74890.c561462567@nixpkgs.nixlore.dev>
-In-Reply-To: <74890@nixpkgs.nixlore.dev>
-References: <74890@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] org-packages: 9.2.6 -> 9.3
+Date: Wed, 04 Dec 2019 03:54:58 +0000
+Message-ID: <74965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74890#issuecomment-561462567
-X-GitHub-Login: mudrii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74965
+X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veprbl Can we expect soon the fix for the nvidia drv for new kernel?
+###### Motivation for this change
+org-9.3 was released today.
+
+###### Things done
+Bump versions and hashes.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/74965
+base-commit: c768e2338f948d7cf0fc37e0bbfa9acec4b07bfa
