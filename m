@@ -1,70 +1,41 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] xdgmenumaker: use python3 for NixOS#74295
-Date: Thu, 05 Dec 2019 03:54:13 +0000
-Message-ID: <75015.patch.a05f04fd145d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] xdgmenumaker: don't use custom installPhase
+Date: Thu, 05 Dec 2019 03:54:14 +0000
+Message-ID: <75015.patch.328b649e11cb@nixpkgs.nixlore.dev>
 In-Reply-To: <75015@nixpkgs.nixlore.dev>
 References: <75015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75015/commits/a05f04fd145d01b21db3ac8b020fe8de46997b56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75015/commits/328b649e11cb930981588a0e42fc9057e5ca04f7
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../misc/xdgmenumaker/default.nix             | 26 ++++++++++++-------
- 1 file changed, 16 insertions(+), 10 deletions(-)
+ pkgs/applications/misc/xdgmenumaker/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/misc/xdgmenumaker/default.nix b/pkgs/applications/misc/xdgmenumaker/default.nix
-index b7f8cfce2fb6..bd767b6c1317 100644
+index bd767b6c1317..56168b348596 100644
 --- a/pkgs/applications/misc/xdgmenumaker/default.nix
 +++ b/pkgs/applications/misc/xdgmenumaker/default.nix
-@@ -1,31 +1,37 @@
--{ stdenv, fetchFromGitHub, txt2tags, python2Packages }:
-+{ stdenv, fetchFromGitHub, txt2tags, python3Packages, glib, gobject-introspection, wrapGAppsHook }:
+@@ -30,10 +30,14 @@ python3Packages.buildPythonApplication rec {
+     pygobject3
+   ];
  
--stdenv.mkDerivation rec {
-+python3Packages.buildPythonApplication rec {
-   pname = "xdgmenumaker";
-   version = "1.5";
- 
-   src = fetchFromGitHub {
-     owner = "gapan";
--    repo = "xdgmenumaker";
-+    repo = pname;
-     rev = version;
-     sha256 = "1vrsp5c1ah7p4dpwd6aqvinpwzd8crdimvyyr3lbm3c6cwpyjmif";
-   };
- 
-+  format = "other";
-+
-+  strictDeps = false;
-+
-   nativeBuildInputs = [
-+    gobject-introspection
-     txt2tags
--    python2Packages.wrapPython
-+    wrapGAppsHook
+-  installPhase = ''
+-    make install PREFIX=$out DESTDIR=
+-  '';
+-  
++  makeFlags = [
++    "PREFIX=${placeholder "out"}"
 +  ];
 +
-+  buildInputs = [
-+    glib
-   ];
- 
--  pythonPath = [
--    python2Packages.pyxdg
--    python2Packages.pygtk
-+  pythonPath = with python3Packages; [
-+    pyxdg
-+    pygobject3
-   ];
- 
-   installPhase = ''
-     make install PREFIX=$out DESTDIR=
--    wrapProgram "$out/bin/xdgmenumaker" \
--      --prefix XDG_DATA_DIRS : "$out/share"
--    wrapPythonPrograms
-   '';
-   
++  installFlags = [
++    "DESTDIR="
++  ];
++
    meta = with stdenv.lib; {
+     description = "Command line tool that generates XDG menus for several window managers";
+     homepage = https://github.com/gapan/xdgmenumaker;
