@@ -1,15 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio: update all versions
-Date: Thu, 05 Dec 2019 07:08:10 +0000
-Message-ID: <73165.c562001437@nixpkgs.nixlore.dev>
-In-Reply-To: <73165@nixpkgs.nixlore.dev>
-References: <73165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] unit: 1.12.0 -> 1.13.0
+Date: Thu, 05 Dec 2019 09:25:55 +0000
+Message-ID: <73491.merged.1575537955@nixpkgs.nixlore.dev>
+In-Reply-To: <73491@nixpkgs.nixlore.dev>
+References: <73491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73165#issuecomment-562001437
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73491
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@elitak These checks are not *required* to merge - they're just a helpful reference; thus, if you tested it, one of the maintainers should merge it when possible.
+Merged into staging as 353ec3f3a88e8d808012cf822917b56d193e7853.
