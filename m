@@ -1,41 +1,38 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xdgmenumaker: don't use custom installPhase
-Date: Thu, 05 Dec 2019 03:54:14 +0000
-Message-ID: <75015.patch.328b649e11cb@nixpkgs.nixlore.dev>
-In-Reply-To: <75015@nixpkgs.nixlore.dev>
-References: <75015@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nnn: 2.7 -> 2.8.1
+Date: Thu, 05 Dec 2019 03:58:28 +0000
+Message-ID: <75016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75015/commits/328b649e11cb930981588a0e42fc9057e5ca04f7
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75016
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/xdgmenumaker/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/xdgmenumaker/default.nix b/pkgs/applications/misc/xdgmenumaker/default.nix
-index bd767b6c1317..56168b348596 100644
---- a/pkgs/applications/misc/xdgmenumaker/default.nix
-+++ b/pkgs/applications/misc/xdgmenumaker/default.nix
-@@ -30,10 +30,14 @@ python3Packages.buildPythonApplication rec {
-     pygobject3
-   ];
- 
--  installPhase = ''
--    make install PREFIX=$out DESTDIR=
--  '';
--  
-+  makeFlags = [
-+    "PREFIX=${placeholder "out"}"
-+  ];
-+
-+  installFlags = [
-+    "DESTDIR="
-+  ];
-+
-   meta = with stdenv.lib; {
-     description = "Command line tool that generates XDG menus for several window managers";
-     homepage = https://github.com/gapan/xdgmenumaker;
+https://github.com/jarun/nnn/releases/tag/v2.8.1
+https://github.com/jarun/nnn/releases/tag/v2.8
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @jfrankenau
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75016
+base-commit: 3140fa89c51233397f496f49014f6b23216667c2
