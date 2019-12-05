@@ -1,31 +1,23 @@
-From: "Pedro Pombeiro" <pombeirp@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix typo in propagatedBuildInputs
-Date: Thu, 05 Dec 2019 13:29:42 +0000
-Message-ID: <75045.patch.e1ec279d563f@nixpkgs.nixlore.dev>
-In-Reply-To: <75045@nixpkgs.nixlore.dev>
-References: <75045@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gst_all_1.gst-plugins-base: Fix building Wayland support (nullglob fail)
+Date: Thu, 05 Dec 2019 13:32:24 +0000
+Message-ID: <75046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75045/commits/e1ec279d563f903937c25c3e895b30a58a38fdb6
-X-GitHub-Login: pedropombeiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75046
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/androidndk-pkgs/androidndk-pkgs.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Apparently, generic builder sets `nullglob`, disappearing any flags containing square brackets not resolving to file names (e.g. `mesonFlags = [ "-Dgl_winsys=[x11,wayland]" ];`). This caused the `gl_winsys` flag default to `auto` and, since we were missing `wayland-protocols`, Wayland support was not built.
 
-diff --git a/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix b/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
-index 6bcfcfc30235..f8be40eecab5 100644
---- a/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
-+++ b/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
-@@ -56,7 +56,7 @@ rec {
-   binaries = runCommand "ndk-gcc-binutils" {
-     isClang = true; # clang based cc, but bintools ld
-     nativeBuildInputs = [ makeWrapper ];
--    propgatedBuildInputs = [ androidndk ];
-+    propagatedBuildInputs = [ androidndk ];
-   } ''
-     mkdir -p $out/bin
- 
+Fortunately, Meson also supports simple array notation without square brackets, so we can use that. No need to wait for `_structuredAttrs`.
+
+We also no longer set `gl_platform` flag, since passing the default auto value is redundant.
+
+cc @Ma27, @Ericson2314, @globin (https://github.com/NixOS/nixpkgs/pull/72074/commits/d29bcfa324c149fe227468a0b4e7c7826ca38382#r345472380)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75046
+base-commit: 734132e55ff334980da7b603f81a8f2bd520d56d
