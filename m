@@ -1,31 +1,15 @@
-From: "Oleksii Filonenko" <brightone@protonmail.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cargo-edit: add filalex77 to maintainers
-Date: Thu, 05 Dec 2019 16:29:19 +0000
-Message-ID: <75052.patch.0b5751c580db@nixpkgs.nixlore.dev>
-In-Reply-To: <75052@nixpkgs.nixlore.dev>
-References: <75052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitolite: wrap gitolite-shell
+Date: Thu, 05 Dec 2019 16:30:11 +0000
+Message-ID: <75005.c562206160@nixpkgs.nixlore.dev>
+In-Reply-To: <75005@nixpkgs.nixlore.dev>
+References: <75005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75052/commits/0b5751c580db79f519faca7551ebb2cbe45e3623
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75005#issuecomment-562206160
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/cargo-edit/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/package-management/cargo-edit/default.nix b/pkgs/tools/package-management/cargo-edit/default.nix
-index 2fb3fe7ba664..0adc2add96d0 100644
---- a/pkgs/tools/package-management/cargo-edit/default.nix
-+++ b/pkgs/tools/package-management/cargo-edit/default.nix
-@@ -22,7 +22,7 @@ rustPlatform.buildRustPackage rec {
-     description = "A utility for managing cargo dependencies from the command line";
-     homepage = https://github.com/killercup/cargo-edit;
-     license = with licenses; [ mit ];
--    maintainers = with maintainers; [ gerschtli jb55 ];
-+    maintainers = with maintainers; [ gerschtli jb55 filalex77 ];
-     platforms = platforms.all;
-   };
- }
+@tomberek I did the changes and I added a test. It's my first one.
