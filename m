@@ -1,37 +1,37 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] libnftnl: 1.1.4 -> 1.1.5
-Date: Thu, 05 Dec 2019 04:20:23 +0000
-Message-ID: <75026.patch.a30843003220@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] iptables: 1.8.3 -> 1.8.4
+Date: Thu, 05 Dec 2019 04:20:24 +0000
+Message-ID: <75026.patch.f56563659db5@nixpkgs.nixlore.dev>
 In-Reply-To: <75026@nixpkgs.nixlore.dev>
 References: <75026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75026/commits/a308430032204f08efaaf9045cc1d97cfce3db0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75026/commits/f56563659db535d7340ca51cdc3056f8dcd3cbb5
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libnftnl/default.nix | 4 ++--
+ pkgs/os-specific/linux/iptables/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libnftnl/default.nix b/pkgs/development/libraries/libnftnl/default.nix
-index 815ed3a6bd40..a4f98eed4177 100644
---- a/pkgs/development/libraries/libnftnl/default.nix
-+++ b/pkgs/development/libraries/libnftnl/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, pkgconfig, libmnl }:
+diff --git a/pkgs/os-specific/linux/iptables/default.nix b/pkgs/os-specific/linux/iptables/default.nix
+index 882c24057bbb..f556d7368e97 100644
+--- a/pkgs/os-specific/linux/iptables/default.nix
++++ b/pkgs/os-specific/linux/iptables/default.nix
+@@ -6,12 +6,12 @@
+ with stdenv.lib;
  
  stdenv.mkDerivation rec {
--  version = "1.1.4";
-+  version = "1.1.5";
-   pname = "libnftnl";
+-  version = "1.8.3";
++  version = "1.8.4";
+   pname = "iptables";
  
    src = fetchurl {
-     url = "https://netfilter.org/projects/${pname}/files/${pname}-${version}.tar.bz2";
--    sha256 = "087dfc2n4saf2k68hyi4byvgz5grwpw5kfjvmkpn3wmd8y1riiy8";
-+    sha256 = "1wqlxf76bkqf3qhka9sw32qhb2ni20q1k6rn3iril2kw482lvpk6";
+     url = "https://www.netfilter.org/projects/${pname}/files/${pname}-${version}.tar.bz2";
+-    sha256 = "106xkkg5crsscjlinxvqvprva23fwwqfgrzl8m2nn841841sqg52";
++    sha256 = "0z0mgs1ghvn3slc868mgbf2g26njgrzcy5ggyb5w4i55j1a3lflr";
    };
  
-   nativeBuildInputs = [ pkgconfig ];
+   nativeBuildInputs = [ pkgconfig pruneLibtoolFiles flex bison ];
