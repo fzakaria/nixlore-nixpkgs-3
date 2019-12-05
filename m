@@ -1,30 +1,27 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux: add in kernel 5.4 lockdown feature
-Date: Thu, 05 Dec 2019 08:24:44 +0000
-Message-ID: <75037.patch.1857a6ae01a3@nixpkgs.nixlore.dev>
-In-Reply-To: <75037@nixpkgs.nixlore.dev>
-References: <75037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/gnome3: port to python
+Date: Thu, 05 Dec 2019 08:30:36 +0000
+Message-ID: <74943.rc354165411@nixpkgs.nixlore.dev>
+In-Reply-To: <74943.patch.e089ff401d41@nixpkgs.nixlore.dev>
+References: <74943@nixpkgs.nixlore.dev> <74943.patch.e089ff401d41@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75037/commits/1857a6ae01a39737ae51fae3e139c54943ab7019
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74943#discussion_r354165411
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/common-config.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/nixos/tests/gnome3.nix b/nixos/tests/gnome3.nix
+> @@ -38,27 +38,36 @@ import ./make-test.nix ({ pkgs, ...} : {
+> [...]
+>  
+>        # wait for alice to be logged in
+> -      $machine->waitForUnit("default.target","alice");
+> +      machine.wait_for_unit("default.target", "alice")
+>  
+>        # Check that logging in has given the user ownership of devices.
+> -      $machine->succeed("getfacl -p /dev/snd/timer | grep -q alice");
+> +      machine.succeed("getfacl -p /dev/snd/timer | grep -q alice")
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index ff3e4fb25623..8158865ab299 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -363,6 +363,7 @@ let
-       SECURITY_APPARMOR                = yes;
-       DEFAULT_SECURITY_APPARMOR        = yes;
- 
-+      SECURITY_LOCKDOWN_LSM            = whenAtLeast "5.4" yes;
-     } // optionalAttrs (!stdenv.hostPlatform.isAarch32) {
- 
-       # Detect buffer overflows on the stack
+how about `assert "alice" in machine.succeed("...")`
