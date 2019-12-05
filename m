@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/9]_=F0=9F=99=88=EF=B8=8F_Remove_webkitgtk24x?=
-Date: Thu, 05 Dec 2019 10:40:58 +0000
-Message-ID: <75040.c562073602@nixpkgs.nixlore.dev>
-In-Reply-To: <75040@nixpkgs.nixlore.dev>
-References: <75040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Module system improvements for NixOS as a submodule
+Date: Thu, 05 Dec 2019 10:43:05 +0000
+Message-ID: <75031.c562074379@nixpkgs.nixlore.dev>
+In-Reply-To: <75031@nixpkgs.nixlore.dev>
+References: <75031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75040#issuecomment-562073602
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75031#issuecomment-562074379
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/18312 basically did this in an elegant way, but we can for sure remove this now.
+Some more documentation will be helpful.
