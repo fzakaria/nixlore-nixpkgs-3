@@ -1,68 +1,37 @@
-From: "matthuszagh" <matthuszagh@users.noreply.github.com>
+From: "ersinakinci" <ersinakinci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: dvisvgm upstream version
-Date: Thu, 05 Dec 2019 22:44:19 +0000
-Message-ID: <75070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.polyline: init at 1.4.0
+Date: Thu, 05 Dec 2019 22:58:34 +0000
+Message-ID: <75071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75070
-X-GitHub-Login: matthuszagh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75071
+X-GitHub-Login: ersinakinci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was getting errors with the version of dvisvgm bundled with texlive 2019 so I created a separate, texlive-independent version which works well. (If you're curious about the issue I was seeing it was related to compatibility between ghostscript and dvisvgm. I can be more specific if anyone wants, but reporting that issue is not the main purpose of this).
+###### Motivation for this change
 
-Here's the build expression I'm using (`texlive-bin` is `pkgs.texlive.bin.core`):
-```nix
-{ stdenv, fetchFromGitHub, pkgconfig
-, autoreconfHook
-, texlive-bin
-, ghostscript
-, brotli
-, woff2
-, zlib
-, freetype
-, potrace
-, xxHash
-}:
+Add [polyline](https://github.com/hicsail/polyline) Python package (needed to support [Mapbox Python SDK](https://github.com/mapbox/mapbox-sdk-py)).
 
-stdenv.mkDerivation rec {
-  version = "2.8.1";
-  pname = "dvisvgm";
-  tlType = "bin";
+###### Things done
 
-  src = fetchFromGitHub {
-    owner = "mgieseki";
-    repo = "dvisvgm";
-    rev = version;
-    sha256 = "0bnqqca15zdvz2rrjnkmnwgrr0d6hxs736ibw26588bpz54mag5i";
-  };
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  nativeBuildInputs = [ autoreconfHook pkgconfig ];
-  propagatedBuildInputs = [
-    texlive-bin
-    ghostscript
-    brotli
-    woff2
-    zlib
-    freetype
-    potrace
-    xxHash
-  ];
+###### Notify maintainers
 
-  configureFlags = [
-    "--with-kpathsea=${texlive-bin}"
-  ];
-
-  enableParallelBuilding = true;
-
-  meta = {
-    platforms = stdenv.lib.platforms.linux;
-  };
-}
-```
-
-How would people feel about a PR with a dvisvgm package uncoupled from the texlive version in addition to the one currently there? I could name it `dvisvgm-upstream` or `dvisvgm-dev` or something like that. Note that I'm currently using this as a separate build expression but for a PR I'd put it in the texlive bin nix file. Note also that this package can be used identically to any other texlive package. The only difference to the end user is to get an option of a newer version.
+N/A
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/75070
+GitHub: https://github.com/NixOS/nixpkgs/pull/75071
+base-commit: 4324419f9ee87e4ee9e5d276d737444531f4d040
