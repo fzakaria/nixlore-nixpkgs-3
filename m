@@ -1,37 +1,39 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] midori: add adwaita-icon-theme for fallback
-Date: Thu, 05 Dec 2019 21:32:26 +0000
-Message-ID: <75065@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] midori: add adwaita-icon-theme for fallback
+Date: Thu, 05 Dec 2019 21:32:27 +0000
+Message-ID: <75065.patch.3a2a71f6d956@nixpkgs.nixlore.dev>
+In-Reply-To: <75065@nixpkgs.nixlore.dev>
+References: <75065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75065/commits/3a2a71f6d956ea0df2868bfdeb996e7701f9583f
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Otherwise we get lots of missing icons.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75065
-base-commit: 7846136912b27be7c9a0bf69a461df7c2736acb0
+ pkgs/applications/networking/browsers/midori/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/networking/browsers/midori/default.nix b/pkgs/applications/networking/browsers/midori/default.nix
+index 1d1928d168b6..cfb01aae4dad 100644
+--- a/pkgs/applications/networking/browsers/midori/default.nix
++++ b/pkgs/applications/networking/browsers/midori/default.nix
+@@ -16,6 +16,7 @@
+ , glib-networking
+ , json-glib
+ , libarchive
++, gnome3
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -47,6 +48,7 @@ stdenv.mkDerivation rec {
+     webkitgtk
+     json-glib
+     libarchive
++    gnome3.adwaita-icon-theme
+   ];
+ 
+   meta = with stdenv.lib; {
