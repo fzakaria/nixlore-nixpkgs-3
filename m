@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lego: 3.0.2 -> 3.2.0
-Date: Thu, 05 Dec 2019 08:39:53 +0000
-Message-ID: <74371.merged.1575535193@nixpkgs.nixlore.dev>
-In-Reply-To: <74371@nixpkgs.nixlore.dev>
-References: <74371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] Remove lots of pygtk using software
+Date: Thu, 05 Dec 2019 10:56:51 +0000
+Message-ID: <74295.c562079268@nixpkgs.nixlore.dev>
+In-Reply-To: <74295@nixpkgs.nixlore.dev>
+References: <74295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74371
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74295#issuecomment-562079268
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc6cf0a96a627e678ffc996a8f9d1416200d6c81.
+`uzbl` and `pywebkitgtk` got moved into #75040.
