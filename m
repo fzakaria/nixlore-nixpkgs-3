@@ -1,27 +1,36 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package mcomix3
-Date: Thu, 05 Dec 2019 04:21:36 +0000
-Message-ID: <75028@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] heimer: init at 1.12.0
+Date: Thu, 05 Dec 2019 04:28:02 +0000
+Message-ID: <75029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75028
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75029
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-There is a fork of mcomix, mcomix3, that's is currently in use by debian because it's ported to gtk3 and python3.
+###### Motivation for this change
 
-https://github.com/multiSnow/mcomix3/
+"Simple cross-platform mind map and note-taking tool written in Qt"
 
-A big issue though is it lacks a real build system to install
-* https://github.com/multiSnow/mcomix3/issues/93
+:innocent: meant to submit this earlier, but better later than never!
+Enjoy!
 
-If anyone is up to maintaining this I could contribute https://github.com/multiSnow/mcomix3/issues/96.
+###### Things done
 
-
-cc @fuuzetsu @AndersonTorres.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/75028
+GitHub: https://github.com/NixOS/nixpkgs/pull/75029
+base-commit: 3140fa89c51233397f496f49014f6b23216667c2
