@@ -1,31 +1,35 @@
-From: "Oleksii Filonenko" <brightone@protonmail.com>
+From: "dawidsowa" <dawidsowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] googler: add filalex77 to maintainers
-Date: Thu, 05 Dec 2019 21:30:46 +0000
-Message-ID: <75063.patch.4ede7474b06c@nixpkgs.nixlore.dev>
-In-Reply-To: <75063@nixpkgs.nixlore.dev>
-References: <75063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pam_gnupg: init at unstable-2019-10-25
+Date: Thu, 05 Dec 2019 21:31:02 +0000
+Message-ID: <75064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75063/commits/4ede7474b06c4079c4f792a02170a265c4f88d29
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75064
+X-GitHub-Login: dawidsowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/googler/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+This pull request adds [pam_gnupg](https://github.com/cruegge/pam-gnupg), which allows unlocking GnuPG keys at login.
+###### Things done
 
-diff --git a/pkgs/applications/misc/googler/default.nix b/pkgs/applications/misc/googler/default.nix
-index c448dcd777e0..60feecd665de 100644
---- a/pkgs/applications/misc/googler/default.nix
-+++ b/pkgs/applications/misc/googler/default.nix
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/jarun/googler";
-     description = "Google Search, Google Site Search, Google News from the terminal";
-     license = licenses.gpl3;
--    maintainers = with maintainers; [ koral ];
-+    maintainers = with maintainers; [ koral filalex77 ];
-     platforms = platforms.unix;
-   };
- }
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75064
+base-commit: bfee3a4989c93f042fb4f293c91ddb4ddb942dfb
