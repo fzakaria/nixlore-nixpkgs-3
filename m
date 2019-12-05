@@ -1,52 +1,33 @@
-From: "Markus Schneider" <mschneider@linkdot.org>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/borgbackup: add option to make systemd timer persistent
-Date: Thu, 05 Dec 2019 18:47:19 +0000
-Message-ID: <75056.patch.3cf535c18734@nixpkgs.nixlore.dev>
-In-Reply-To: <75056@nixpkgs.nixlore.dev>
-References: <75056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] <!-- Nixpkgs has a lot of new incoming Pull Requests, but not enough people to review this constant stream. Even if you aren't a committer, we would appreciate reviews of other PRs, especially simple ones like package updates. Just testing the relevant package/service and leaving a comment saying what you tested, how you tested it and whether it worked would be great. List of open PRs: <https://github.com/NixOS/nixpkgs/pulls>, for more about reviewing contributions: <https://hydra.nixos.org/job/nixpkgs/trunk/manual/latest/download/1/nixpkgs/manual.html#chap-reviewing-contributions>. Reviewing isn't mandatory, but it would help out a lot and reduce the average time-to-merge for all of us. Thanks a lot if you do! --> ###### Motivation for this change
+Date: Thu, 05 Dec 2019 19:38:35 +0000
+Message-ID: <75057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75056/commits/3cf535c18734d4990341cb381827b23026a182e8
-X-GitHub-Login: feijoas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75057
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/backup/borgbackup.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+###### Things done
 
-diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
-index 10d42325a6b1..59541eab72f9 100644
---- a/nixos/modules/services/backup/borgbackup.nix
-+++ b/nixos/modules/services/backup/borgbackup.nix
-@@ -250,6 +250,18 @@ in {
-             '';
-           };
- 
-+          persistent = mkOption {
-+            type = types.bool;
-+            description = ''
-+              Set the <literal>Persistent</literal> option for the
-+              <citerefentry><refentrytitle>systemd.timer</refentrytitle>
-+              <manvolnum>5</manvolnum></citerefentry>
-+              which triggers the backup immediately if the last trigger 
-+              was missed (e.g. if the system was powered down).
-+            '';
-+            default = false;
-+          };
-+
-           user = mkOption {
-             type = types.str;
-             description = ''
-@@ -621,6 +633,10 @@ in {
-         # A repo named "foo" is mapped to systemd.services.borgbackup-repo-foo
-         // mapAttrs' mkRepoService repos;
- 
-+      systemd.timers = mapAttrs' (name: cfg: 
-+        nameValuePair "borgbackup-job-${name}"
-+        { timerConfig.Persistent = cfg.persistent; }) jobs;
-+
-       users = mkMerge (mapAttrsToList mkUsersConfig repos);
- 
-       environment.systemPackages = with pkgs; [ borgbackup ];
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75057
+base-commit: 4de58b617bf52509cdfa7946f46505166f0bc3de
