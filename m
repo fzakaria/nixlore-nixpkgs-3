@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.09] signal-desktop: 1.28.0 -> 1.29.0 (backport)
-Date: Thu, 05 Dec 2019 14:12:51 +0000
-Message-ID: <75048.c562145648@nixpkgs.nixlore.dev>
-In-Reply-To: <75048@nixpkgs.nixlore.dev>
-References: <75048@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.rpclib:_5.9.0_=E2=86=92_6.0.0?=
+Date: Thu, 05 Dec 2019 14:24:47 +0000
+Message-ID: <75035.c562150810@nixpkgs.nixlore.dev>
+In-Reply-To: <75035@nixpkgs.nixlore.dev>
+References: <75035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75048#issuecomment-562145648
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75035#issuecomment-562150810
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test signal-desktop
+@GrahamcOfBorg build ocamlPackages.ppx_deriving_rpc
