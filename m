@@ -1,37 +1,40 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kernel generate-config.pl: Show all errors, not just the first
-Date: Thu, 05 Dec 2019 10:32:46 +0000
-Message-ID: <75041@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kernel generate-config.pl: Show all errors, not just the first
+Date: Thu, 05 Dec 2019 10:32:47 +0000
+Message-ID: <75041.patch.8a1eb8ac48af@nixpkgs.nixlore.dev>
+In-Reply-To: <75041@nixpkgs.nixlore.dev>
+References: <75041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75041/commits/8a1eb8ac48af488c6897107e52478cbd71840e8c
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This makes it less frustrating to add a large group of kernel options
+via boot.kernelPatches.*.extraConfig.
 
-This makes it less frustrating to add a large group of kernel options via `boot.kernelPatches.*.extraConfig`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @thoughtpolice
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75041
-base-commit: 9e144d552743cb6b41c457e888d13000cad229c1
+ pkgs/os-specific/linux/kernel/generate-config.pl | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/generate-config.pl b/pkgs/os-specific/linux/kernel/generate-config.pl
+index 26fc07202bb1..26c559ea9086 100644
+--- a/pkgs/os-specific/linux/kernel/generate-config.pl
++++ b/pkgs/os-specific/linux/kernel/generate-config.pl
+@@ -136,10 +136,12 @@ while (<CONFIG>) {
+ }
+ close CONFIG;
+ 
++my $ret = 0;
+ foreach my $name (sort (keys %answers)) {
+     my $f = $requiredAnswers{$name} && $ignoreConfigErrors ne "1"
+-        ? sub { die "error: " . $_[0]; } : sub { warn "warning: " . $_[0]; };
++        ? sub { warn "error: " . $_[0]; $ret = -1; } : sub { warn "warning: " . $_[0]; };
+     &$f("unused option: $name\n") unless defined $config{$name};
+     &$f("option not set correctly: $name (wanted '$answers{$name}', got '$config{$name}')\n")
+         if $config{$name} && $config{$name} ne $answers{$name};
+ }
++exit $ret;
