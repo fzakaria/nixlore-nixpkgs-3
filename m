@@ -1,15 +1,15 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "ldesgoui" <ldesgoui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: Bitwarden Client (GUI & CLI) & Server
-Date: Wed, 04 Dec 2019 15:39:37 +0000
-Message-ID: <51212.c561700679@nixpkgs.nixlore.dev>
-In-Reply-To: <51212@nixpkgs.nixlore.dev>
-References: <51212@nixpkgs.nixlore.dev>
+Subject: Re: [Question] Using AMDVLK on NixOS? (Does it even matter?)
+Date: Thu, 05 Dec 2019 09:31:09 +0000
+Message-ID: <51123.closed.1575538269@nixpkgs.nixlore.dev>
+In-Reply-To: <51123@nixpkgs.nixlore.dev>
+References: <51123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51212#issuecomment-561700679
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51123
+X-GitHub-Login: ldesgoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can this be closed? We seem to have all the packages and `services.bitwarden_rs`. Unless there's an official server or something.
+Closed.
