@@ -1,37 +1,77 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fractal: 4.2.0 -> 4.2.2
-Date: Thu, 05 Dec 2019 04:39:07 +0000
-Message-ID: <75030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fractal: 4.2.0 -> 4.2.2
+Date: Thu, 05 Dec 2019 04:39:08 +0000
+Message-ID: <75030.patch.d1435b4cd9f5@nixpkgs.nixlore.dev>
+In-Reply-To: <75030@nixpkgs.nixlore.dev>
+References: <75030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75030/commits/d1435b4cd9f5ef0b4f42f26807b37f89ca84dd56
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 gtksourceview4, patch's MR accepted \o/, add gst-validate dep
-
-###### Things done
-
-(still building on Nixpkgs master, but don't expect any problems....)
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @dtzWill @worldofpeace
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75030
-base-commit: bc471c14dba2e66e8d73cd541098f5e110e21ef1
+ .../instant-messengers/fractal/default.nix    | 19 ++++++-------------
+ 1 file changed, 6 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/fractal/default.nix b/pkgs/applications/networking/instant-messengers/fractal/default.nix
+index 478d27fcfb3f..052a626531b4 100644
+--- a/pkgs/applications/networking/instant-messengers/fractal/default.nix
++++ b/pkgs/applications/networking/instant-messengers/fractal/default.nix
+@@ -9,7 +9,7 @@
+ , python3
+ , rustPlatform
+ , pkgconfig
+-, gtksourceview
++, gtksourceview4
+ , glib
+ , libhandy
+ , gtk3
+@@ -25,17 +25,17 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "fractal";
+-  version = "4.2.0";
++  version = "4.2.2";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "GNOME";
+     repo = "fractal";
+     rev = version;
+-    sha256 = "0clwsmd6h759bzlazfq5ig56dbx7npx3h43yspk87j1rm2dp1177";
++    sha256 = "0r98km3c8naj3mdr1wppzj823ir7jnsia7r3cbg3vsq8q52i480r";
+   };
+ 
+-  cargoSha256 = "1hwjajkphl5439dymglgj3h92hxgbf7xpipzrga7ga8m10nx1dhl";
++  cargoSha256 = "1n9n4d057cz44sh1iy2hb2adplhnrhvr8drnp0v2h8yw73a5shvv";
+ 
+   nativeBuildInputs = [
+     cargo
+@@ -58,21 +58,14 @@ rustPlatform.buildRustPackage rec {
+     gst_all_1.gst-plugins-bad
+     gst_all_1.gst-plugins-base
+     gst_all_1.gstreamer
++    gst_all_1.gst-validate
+     gtk3
+-    gtksourceview
++    gtksourceview4
+     libhandy
+     openssl
+     sqlite
+   ];
+ 
+-  cargoPatches = [
+-    # https://gitlab.gnome.org/GNOME/fractal/merge_requests/446
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/fractal/commit/2778acdc6c50bc6f034513029b66b0b092bc4c38.patch";
+-      sha256 = "08v17xmbwrjw688ps4hsnd60d5fm26xj72an3zf6yszha2b97j6y";
+-    })
+-  ];
+-
+   postPatch = ''
+     chmod +x scripts/test.sh
+     patchShebangs scripts/meson_post_install.py scripts/test.sh
