@@ -1,50 +1,119 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] firefox-esr-68: 68.2.0esr -> 68.3.0esr
-Date: Thu, 05 Dec 2019 00:17:26 +0000
-Message-ID: <75006.patch.38115b7cb7ed@nixpkgs.nixlore.dev>
-In-Reply-To: <75006@nixpkgs.nixlore.dev>
-References: <75006@nixpkgs.nixlore.dev>
+Subject: services.xserver.libinput: Allow configuration by input type
+Date: Thu, 05 Dec 2019 00:25:18 +0000
+Message-ID: <75007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75006/commits/38115b7cb7ede0f5423c63bd1be856c35e65e69d
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75007
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1993a8bb451165bbcd389f59b5f6929c3ade0188)
----
- pkgs/applications/networking/browsers/firefox/common.nix   | 2 +-
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+**Describe the bug**
+PR https://github.com/NixOS/nixpkgs/pull/73785 broke my setup, since it enabled natural scrolling on my mouse when I only wanted it on touchpad. This was my config before:
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 740a0dc49d83..51ea52e5b583 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -101,7 +101,7 @@ let
-   browserPatches = [
-     ./env_var_for_system_dir.patch
-   ]
--  ++ lib.optional (lib.versionAtLeast ffversion "63" && lib.versionOlder ffversion "69")
-+  ++ lib.optional (lib.versionAtLeast ffversion "63" && lib.versionOlder ffversion "68.3.0")
-     (fetchpatch { # https://bugzilla.mozilla.org/show_bug.cgi?id=1500436#c29
-       name = "write_error-parallel_make.diff";
-       url = "https://hg.mozilla.org/mozilla-central/raw-diff/562655fe/python/mozbuild/mozbuild/action/node.py";
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index afa4fc78cf33..3bc2f3450679 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -98,10 +98,10 @@ rec {
- 
-   firefox-esr-68 = common rec {
-     pname = "firefox-esr";
--    ffversion = "68.2.0esr";
-+    ffversion = "68.3.0esr";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
--      sha512 = "3p4gic3nlz1rxfc64xnv6vgfvf84w8752vpkdc1sfl3qx0w05q5d23rsvmkm8nb45bnsq3ch3jsrsh4p6fan4k9hvmzv8zgp6k2qlpn";
-+      sha512 = "31zisy4l07hhm9yvxz7sx04kz1f5rl20z1w072jxaabi42sw07xr6lcflv88gwl21y902n7vwd1q1zfavpnipn65wap4i0vm8c4m6pr";
-     };
- 
-     patches = [
+```nix
+{
+  xserver = {
+    # Enable libinput.
+    libinput = {
+      enable = true;
+      naturalScrolling = true;
+    };
+  };
+}
+```
+
+Since now natural scrolling is applied to all devices, I needed to change my config. To fix it, I had to add the following section in my `/etc/nixos/configuration.nix` file:
+
+```nix
+{
+  xserver = {
+    # Enable libinput.
+    libinput = {
+      enable = true;
+    };
+
+    # Set extra config to libinput devices
+    extraConfig = ''
+      Section "InputClass"
+        Identifier "touchpad"
+        Driver "libinput"
+        MatchIsTouchpad "on"
+        Option "NaturalScrolling" "true"
+      EndSection
+    '';
+  };
+}
+```
+The solution above is not exactly good, it is verbose, I lose the type checking from Nix, and also I am configuring libinput related things on `services.xserver` instead of `services.xserver.input`.
+
+However, the change in the PR actually makes sense, since it makes more sense to apply the configuration to any libinput device instead of only in touchpads. There should be a better solution, though.
+
+My proposal would be to have something like this:
+
+```nix
+{
+  libinput = {
+    enable = true;
+    touchpad = {
+      # Enable naturalScrolling in touchpads
+      naturalScrolling = true;
+    };
+    touchpad = {
+      # Only for mouse, set accel profile to flat
+      accelProfile = "flat";
+    };
+  };
+}
+```
+This way, we have much more flexibility, since we can either set a specific configuration to some specific type of device. For even more flexibility, we could support global options too, something like this:
+
+```nix
+{
+  libinput = {
+    enable = true;
+    # Disable naturalScrolling globally
+    naturalScrolling = false;
+    touchpad = {
+      # But enable it in touchpads
+      naturalScrolling = true;
+    };
+    touchpad = {
+      # Only for mouse, set accel profile to flat
+      accelProfile = "flat";
+    };
+  };
+}
+```
+
+This would allow us to maintain backwards compatibility, however I don't know if having a global option is really possible/a good idea.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Using `xserver.libinput`, I can't set some configuration that is only applied in touchpads and not mouses, for example
+
+**Expected behavior**
+It would be interesting to have some way to apply libinput configuration to specific device types.
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.1, NixOS, 19.09.1484.84586a4514d (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3`
+ - channels(root): `"nixos-19.09.1484.84586a4514d"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+```yaml
+# a list of nixos modules affected by the problem
+module:
+- services.xserver.libinput
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/75007
