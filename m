@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] Remove lots of pygtk using software
-Date: Thu, 05 Dec 2019 04:45:07 +0000
-Message-ID: <74295.c561966601@nixpkgs.nixlore.dev>
-In-Reply-To: <74295@nixpkgs.nixlore.dev>
-References: <74295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lego: 3.0.2 -> 3.2.0
+Date: Thu, 05 Dec 2019 08:39:47 +0000
+Message-ID: <74371.c562028222@nixpkgs.nixlore.dev>
+In-Reply-To: <74371@nixpkgs.nixlore.dev>
+References: <74371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74295#issuecomment-561966601
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74371#issuecomment-562028222
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's info about mcomix3 https://github.com/NixOS/nixpkgs/issues/75028.
+Thanks!
