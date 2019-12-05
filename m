@@ -1,94 +1,73 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] nspr_4_23: init at 4.23
-Date: Thu, 05 Dec 2019 00:17:20 +0000
-Message-ID: <75006.patch.b2efcd4b6164@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] firefox: support building version >=70
+Date: Thu, 05 Dec 2019 00:17:21 +0000
+Message-ID: <75006.patch.a681dab02ea5@nixpkgs.nixlore.dev>
 In-Reply-To: <75006@nixpkgs.nixlore.dev>
 References: <75006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75006/commits/b2efcd4b6164136b9caafa549b04b02ed0c7e7fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75006/commits/a681dab02ea5e640424980cc6f53c772cb8adb61
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/nspr/nspr_4_23.nix | 52 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  5 ++
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/libraries/nspr/nspr_4_23.nix
+ .../networking/browsers/firefox/common.nix         | 14 ++++++++++++--
+ pkgs/top-level/all-packages.nix                    |  1 -
+ 2 files changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/nspr/nspr_4_23.nix b/pkgs/development/libraries/nspr/nspr_4_23.nix
-new file mode 100644
-index 000000000000..23587cbef6b7
---- /dev/null
-+++ b/pkgs/development/libraries/nspr/nspr_4_23.nix
-@@ -0,0 +1,52 @@
-+{ stdenv, fetchurl
-+, CoreServices ? null
-+, buildPackages }:
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index 1c6ddfc99eb6..740a0dc49d83 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -12,6 +12,12 @@
+ , icu, libpng, jemalloc, glib
+ , autoconf213, which, gnused, cargo, rustc, llvmPackages
+ , rust-cbindgen, nodejs, nasm, fetchpatch
 +
-+let version = "4.23"; in
++# backports of newer libraries for stable firefox >= 70
++, nss_3_47_1
++, sqlite_3_30
++, nspr_4_23
 +
-+stdenv.mkDerivation {
-+  pname = "nspr";
-+  inherit version;
+ , debugBuild ? false
+ 
+ ### optionals
+@@ -112,6 +118,10 @@ let
+     })
+   ] ++ patches;
+ 
++  nss_pkg = if lib.versionAtLeast ffversion "71" then nss_3_47_1 else nss;
++  nspr_pkg = if lib.versionAtLeast ffversion "71" then nspr_4_23 else nspr;
++  sqlite_pkg = if lib.versionAtLeast ffversion "70" then sqlite_3_30 else sqlite;
 +
-+  src = fetchurl {
-+    url = "mirror://mozilla/nspr/releases/v${version}/src/nspr-${version}.tar.gz";
-+    sha256 = "193p6i2r6wvpb4i04a9pxbqkxcn8rbcmwl81m4yp5xgs6w8857ab";
-+  };
-+
-+  patches = [
-+    ./0001-Makefile-use-SOURCE_DATE_EPOCH-for-reproducibility.patch
-+  ];
-+
-+  outputs = [ "out" "dev" ];
-+  outputBin = "dev";
-+
-+  preConfigure = ''
-+    cd nspr
-+  '' + stdenv.lib.optionalString stdenv.isDarwin ''
-+    substituteInPlace configure --replace '@executable_path/' "$out/lib/"
-+    substituteInPlace configure.in --replace '@executable_path/' "$out/lib/"
-+  '';
-+
-+  HOST_CC = "cc";
-+  depsBuildBuild = [ buildPackages.stdenv.cc ];
-+  configureFlags = [
-+    "--enable-optimize"
-+    "--disable-debug"
-+  ] ++ stdenv.lib.optional stdenv.is64bit "--enable-64bit";
-+
-+  postInstall = ''
-+    find $out -name "*.a" -delete
-+    moveToOutput share "$dev" # just aclocal
-+  '';
-+
-+  buildInputs = [] ++ stdenv.lib.optionals stdenv.isDarwin [ CoreServices ];
-+
-+  enableParallelBuilding = true;
-+
-+  meta = with stdenv.lib; {
-+    homepage = http://www.mozilla.org/projects/nspr/;
-+    description = "Netscape Portable Runtime, a platform-neutral API for system-level and libc-like functions";
-+    platforms = platforms.all;
-+    license = licenses.mpl20;
-+  };
-+}
+ in
+ 
+ stdenv.mkDerivation rec {
+@@ -133,11 +143,11 @@ stdenv.mkDerivation rec {
+     xorg.libX11 xorg.libXrender xorg.libXft xorg.libXt file
+     libnotify xorg.pixman yasm libGLU_combined
+     xorg.libXScrnSaver xorg.xorgproto
+-    xorg.libXext sqlite unzip makeWrapper
++    xorg.libXext sqlite_pkg unzip makeWrapper
+     libevent libstartup_notification libvpx /* cairo */
+     icu libpng jemalloc glib
+   ]
+-  ++ lib.optionals (!isTorBrowserLike) [ nspr nss ]
++  ++ lib.optionals (!isTorBrowserLike) [ nspr_pkg nss_pkg ]
+   ++ lib.optional (lib.versionOlder ffversion "53") libXdamage
+   ++ lib.optional (lib.versionOlder ffversion "61") hunspell
+ 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0071f3f7000c..68a96c8fbfdd 100644
+index 68a96c8fbfdd..6db21438373f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12802,6 +12802,11 @@ in
-     inherit (darwin.apple_sdk.frameworks) CoreServices;
-   };
- 
-+  # newer nspr version for newer firefox stable releases
-+  nspr_4_23 = callPackage ../development/libraries/nspr/nspr_4_23.nix {
-+    inherit (darwin.apple_sdk.frameworks) CoreServices;
-+  };
-+
-   nss = lowPrio (callPackage ../development/libraries/nss { });
- 
-   # newer NSS version for newer firefox stable releases
+@@ -18276,7 +18276,6 @@ in
+       libpng = libpng_apng;
+       python = python2;
+       gnused = gnused_422;
+-      sqlite = sqlite_3_30;
+       inherit (darwin.apple_sdk.frameworks) CoreMedia ExceptionHandling
+                                             Kerberos AVFoundation MediaToolbox
+                                             CoreLocation Foundation AddressBook;
