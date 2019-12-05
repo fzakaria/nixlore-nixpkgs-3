@@ -1,21 +1,29 @@
 From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] pythonPackages.mlflow: init at 1.4.0
-Date: Thu, 05 Dec 2019 00:21:07 +0000
-Message-ID: <74091.c561907602@nixpkgs.nixlore.dev>
-In-Reply-To: <74091@nixpkgs.nixlore.dev>
-References: <74091@nixpkgs.nixlore.dev>
+Date: Thu, 05 Dec 2019 00:38:24 +0000
+Message-ID: <74091.rc354059088@nixpkgs.nixlore.dev>
+In-Reply-To: <74091.rc353995612@nixpkgs.nixlore.dev>
+References: <74091@nixpkgs.nixlore.dev> <74091.rc353995612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74091#issuecomment-561907602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74091#discussion_r354059088
 X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> personally, i would move mflow out of python-packages, and use `buildPythonApplication` instead. It would solve most of your issues.
+> diff --git a/pkgs/development/python-modules/mlflow/default.nix b/pkgs/development/python-modules/mlflow/default.nix
+> @@ -0,0 +1,98 @@
+> [...]
+> +        sys.exit(run())
+> +    '';
+> +
+> +    postInstall = ''
+> +      gpath=$out/bin/gunicornMlflow
+> +      cp ${gunicornScript} $gpath
+> +      chmod 555 $gpath
+> +  '';
 
-I am using `mlflow = with python3Packages; toPythonApplication mlflow;` in `all-packages.nix`; ~~would `buildPythonApplication` do something different? If so, I suppose I could make a separate nix derivation for python-modules and the application itself.~~ In order to use mlflow, need both A) a server running via `mlflow server` and B) need to `import mlflow` in your python code.
+Even if I move out of `python-modules` and use `buildPythonApplication` this is still needed. Without, `gunicorn` will not be able to `import mlflow`, which is necessary.
 
-Edit: no difference in behavior using `buildPythonApplication`. subprocess is still broken and cannot pass PYTHONPATH. I think the current solution is only viable option given the current site-initialization approach in nixpkgs.
-
-here's the branch for buildPythonApplication: https://github.com/tbenst/nixpkgs/tree/mlflow-app
+Note that this is a subtle hack--I'm leveraging https://github.com/NixOS/nixpkgs/blob/731c82a447d916e78f31642ad757a3ce8911f1ea/pkgs/development/interpreters/python/wrap.sh#L52
