@@ -1,15 +1,37 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xdgmenumaker: use python3 for NixOS#74295
-Date: Thu, 05 Dec 2019 04:34:14 +0000
-Message-ID: <75015.merged.1575520454@nixpkgs.nixlore.dev>
-In-Reply-To: <75015@nixpkgs.nixlore.dev>
-References: <75015@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fractal: 4.2.0 -> 4.2.2
+Date: Thu, 05 Dec 2019 04:39:07 +0000
+Message-ID: <75030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75015
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75030
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc471c14dba2e66e8d73cd541098f5e110e21ef1.
+gtksourceview4, patch's MR accepted \o/, add gst-validate dep
+
+###### Things done
+
+(still building on Nixpkgs master, but don't expect any problems....)
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @dtzWill @worldofpeace
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75030
+base-commit: bc471c14dba2e66e8d73cd541098f5e110e21ef1
