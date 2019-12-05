@@ -1,39 +1,38 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "mnacamura" <mnacamura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnuplot: 5.2.7 -> 5.2.8
-Date: Thu, 05 Dec 2019 04:04:58 +0000
-Message-ID: <75020.patch.cf104600abf9@nixpkgs.nixlore.dev>
-In-Reply-To: <75020@nixpkgs.nixlore.dev>
-References: <75020@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rPackages.websocket: fix build
+Date: Thu, 05 Dec 2019 04:07:21 +0000
+Message-ID: <75021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75020/commits/cf104600abf9f8848be819cbf4c73e0726a615e8
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75021
+X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-http://www.gnuplot.info/ReleaseNotes_5_2_8.html
----
- pkgs/tools/graphics/gnuplot/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/graphics/gnuplot/default.nix b/pkgs/tools/graphics/gnuplot/default.nix
-index 9f6393b63727..0ac1c1a21553 100644
---- a/pkgs/tools/graphics/gnuplot/default.nix
-+++ b/pkgs/tools/graphics/gnuplot/default.nix
-@@ -19,11 +19,12 @@ let
-   withX = libX11 != null && !aquaterm && !stdenv.isDarwin;
- in
- (if withQt then mkDerivation else stdenv.mkDerivation) rec {
--  name = "gnuplot-5.2.7";
-+  pname = "gnuplot";
-+  version = "5.2.8";
- 
-   src = fetchurl {
--    url = "mirror://sourceforge/gnuplot/${name}.tar.gz";
--    sha256 = "1vglp4la40f5dpj0zdj63zprrkyjgzy068p35bz5dqxjyczm1zlp";
-+    url = "mirror://sourceforge/gnuplot/${pname}-${version}.tar.gz";
-+    sha256 = "0dxc52d17mpyb2xm24da1nvhlacryv0irwa0q5l1cjj0rx67d9k0";
-   };
- 
-   nativeBuildInputs = [ makeWrapper pkgconfig texinfo ] ++ lib.optional withQt qttools;
+websocket package requires openssl.
+Because simply adding `openssl.dev` and `openssl.out` to `packagesWith(Native)BuildInputs` does not work, I fixed its derivation according to https://github.com/NixOS/nixpkgs/commit/458331408e04608efcb4e09fbdfea36839f9aa02.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75021
+base-commit: 3140fa89c51233397f496f49014f6b23216667c2
