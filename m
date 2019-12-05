@@ -1,38 +1,25 @@
-From: "jabranham" <jabranham@users.noreply.github.com>
+From: "Alex Branham" <alex.branham@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] R: Update CRAN and bioconductor packages
-Date: Thu, 05 Dec 2019 02:34:40 +0000
-Message-ID: <75010@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] R: Update CRAN and bioconductor packages
+Date: Thu, 05 Dec 2019 02:34:41 +0000
+Message-ID: <75010.patch.c572f5f1dcd4@nixpkgs.nixlore.dev>
+In-Reply-To: <75010@nixpkgs.nixlore.dev>
+References: <75010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75010/commits/c572f5f1dcd4bf385c809978185122802abd225e
 X-GitHub-Login: jabranham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update R package sets
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-ran `nix-build test-evaluation.nix --dry-run`
-
-###### Notify maintainers
-
-cc @peti
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75010
-base-commit: 3140fa89c51233397f496f49014f6b23216667c2
+ pkgs/development/r-modules/bioc-packages.nix |    6 +-
+ pkgs/development/r-modules/cran-packages.nix | 2982 ++++++++++--------
+ 2 files changed, 1642 insertions(+), 1346 deletions(-)
+
+[nixlore: this patch is 1646342 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/r-modules/bioc-packages.nix b/pkgs/development/r-modules/bioc-packages.nix
+diff --git a/pkgs/development/r-modules/cran-packages.nix b/pkgs/development/r-modules/cran-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/c572f5f1dcd4bf385c809978185122802abd225e.patch
