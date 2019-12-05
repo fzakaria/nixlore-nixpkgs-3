@@ -1,31 +1,36 @@
-From: "leira" <leira@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Clojure's_maven_cache_.m2_folder_is_under_$HOME/=E2=80=99=3F?= =?utf-8?q?=E2=80=99_folder?=
-Date: Thu, 05 Dec 2019 02:46:58 +0000
-Message-ID: <75011@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eksctl: 0.10.2 -> 0.11.0
+Date: Thu, 05 Dec 2019 02:54:14 +0000
+Message-ID: <75012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75011
-X-GitHub-Login: leira
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75012
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-I use Nix under Debian. I installed clojure through `nix-shell -p clojure`. clj successfully started the repl after downloaded some poms from maven. Then I found there is a folder named ‘?’ created under my $HOME. The maven cache .m2 is under this ‘?’ folder. I tried leiningen, it is the same. I suppose it should be a Java related issue rather than Clojure. But I’m not so familiar with Java to verify it. Is it normal to have .m2 under $HOME/’?’ ?
+###### Motivation for this change
+Update `eksctl` to the latest release.
+- https://github.com/weaveworks/eksctl/releases/tag/0.11.0
+###### Things done
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix-shell -p clojure`
-2. run `clj`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Expected behavior**
-After running clj REPL, a .m2 folder is expected to be created under $HOME
+###### Notify maintainers
 
-**Screenshots**
-![Screenshot from 2019-12-04 18-40-35](https://user-images.githubusercontent.com/39118/70199367-54c8c180-16c6-11ea-9cc7-d3c64a4cf619.png)
-
-**Additional context**
-I was running Nix under Debian.
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/75011
+GitHub: https://github.com/NixOS/nixpkgs/pull/75012
+base-commit: 3140fa89c51233397f496f49014f6b23216667c2
