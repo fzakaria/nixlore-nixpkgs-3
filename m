@@ -1,32 +1,39 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/9]_=F0=9F=99=88=EF=B8=8F_Remove_webkitgtk24x?=
-Date: Thu, 05 Dec 2019 10:27:31 +0000
-Message-ID: <75040@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] mu: use webkitgtk
+Date: Thu, 05 Dec 2019 10:27:32 +0000
+Message-ID: <75040.patch.94a07c6c5da0@nixpkgs.nixlore.dev>
+In-Reply-To: <75040@nixpkgs.nixlore.dev>
+References: <75040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75040/commits/94a07c6c5da034023bd2bbc7fb5f9e6e291b26b8
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-I hope it goes without saying, but please 😂️
-
-##### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75040
-base-commit: d49dba4b3b1788f583a77b6159f6c5f8d9d06e45
+ pkgs/tools/networking/mu/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/mu/default.nix b/pkgs/tools/networking/mu/default.nix
+index bd035e8f03cb..6c2a42e3a242 100644
+--- a/pkgs/tools/networking/mu/default.nix
++++ b/pkgs/tools/networking/mu/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchFromGitHub, sqlite, pkgconfig, autoreconfHook, pmccabe
+ , xapian, glib, gmime3, texinfo , emacs, guile
+-, gtk3, webkitgtk24x-gtk3, libsoup, icu
++, gtk3, webkitgtk, libsoup, icu
+ , withMug ? false }:
+ 
+ stdenv.mkDerivation rec {
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     sqlite xapian glib gmime3 texinfo emacs guile libsoup icu
+-  ] ++ stdenv.lib.optionals withMug [ gtk3 webkitgtk24x-gtk3 ];
++  ] ++ stdenv.lib.optionals withMug [ gtk3 webkitgtk ];
+ 
+   nativeBuildInputs = [ pkgconfig autoreconfHook pmccabe ];
+ 
