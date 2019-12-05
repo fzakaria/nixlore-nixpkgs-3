@@ -1,15 +1,37 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "pedropombeiro" <pedropombeiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [19.09] firefox 71
-Date: Thu, 05 Dec 2019 13:27:06 +0000
-Message-ID: <75006.merged.1575552426@nixpkgs.nixlore.dev>
-In-Reply-To: <75006@nixpkgs.nixlore.dev>
-References: <75006@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix typo in propagatedBuildInputs
+Date: Thu, 05 Dec 2019 13:29:41 +0000
+Message-ID: <75045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75006
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75045
+X-GitHub-Login: pedropombeiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.09 as 0322870203ccdb671701cfd69b1c369be1333d37.
+###### Motivation for this change
+
+There's a symple typo in the name of the `propagatedBuildInputs` attribute.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @matthewbauer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75045
+base-commit: 691bebf68b9f0f74933b3cbccdde3aa3a242b5a7
