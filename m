@@ -1,18 +1,41 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "killercup" <killercup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gitea: Fix startup
-Date: Thu, 05 Dec 2019 21:30:40 +0000
-Message-ID: <74852.c562327105@nixpkgs.nixlore.dev>
-In-Reply-To: <74852@nixpkgs.nixlore.dev>
-References: <74852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-edit: 0.4.1 -> 0.4.2
+Date: Thu, 05 Dec 2019 21:31:10 +0000
+Message-ID: <75052.c562327293@nixpkgs.nixlore.dev>
+In-Reply-To: <75052@nixpkgs.nixlore.dev>
+References: <75052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74852#issuecomment-562327105
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75052#issuecomment-562327293
+X-GitHub-Login: killercup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, the change of SystemCallFilter which is included here does fix the problem most people will have.
-I am running into additional problems because I was using AmbientCapabilities to allow gitea to bind to port 22, and I can not make it work with these new settings (with and without this fix).
+Huh, so this didn't build for me on macOS and I had to
 
-But this PR would definitely improve the situation and fix it for most people.
+```diff
+diff --git a/pkgs/tools/package-management/cargo-edit/default.nix b/pkgs/tools/package-management/cargo-edit/default.nix
+index 51c6def02c1..bad92e2c1a1 100644
+--- a/pkgs/tools/package-management/cargo-edit/default.nix
++++ b/pkgs/tools/package-management/cargo-edit/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, lib, darwin
+ , rustPlatform, fetchFromGitHub
+-, openssl, pkgconfig }:
++, openssl, pkgconfig, libiconv }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-edit";
+@@ -16,7 +16,7 @@ rustPlatform.buildRustPackage rec {
+   cargoSha256 = "0prd53p20cha2y2qp8dmq0ywd32f6jm8mszdkbi4x606dj9bcgbl";
+ 
+   nativeBuildInputs = lib.optional (!stdenv.isDarwin) pkgconfig;
+-  buildInputs = lib.optional (!stdenv.isDarwin) openssl;
++  buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ libiconv ];
+   propagatedBuildInputs = lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Security;
+ 
+   meta = with lib; {
+```
+
+Can someone verify that this isn't just my broken setup?
