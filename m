@@ -1,40 +1,38 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] webkitgtk: use python3
-Date: Thu, 05 Dec 2019 11:19:22 +0000
-Message-ID: <75043.patch.ed3ffa197dd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] webkitgtk: add gnome3 maintainers
+Date: Thu, 05 Dec 2019 11:19:23 +0000
+Message-ID: <75043.patch.c2ba06d09f8f@nixpkgs.nixlore.dev>
 In-Reply-To: <75043@nixpkgs.nixlore.dev>
 References: <75043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75043/commits/ed3ffa197dd80c07da61de88ade22f71b786e36f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75043/commits/c2ba06d09f8f2673bbd71a417683b3e19aceb845
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/webkitgtk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/webkitgtk/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index ab1283381eab..30c077f271bb 100644
+index 30c077f271bb..d1e171566eea 100644
 --- a/pkgs/development/libraries/webkitgtk/default.nix
 +++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -1,7 +1,7 @@
- { stdenv
- , fetchurl
- , perl
--, python2
-+, python3
- , ruby
- , bison
- , gperf
-@@ -86,7 +86,7 @@ stdenv.mkDerivation rec {
-     ninja
-     perl
-     pkgconfig
--    python2
-+    python3
-     ruby
-   ];
+@@ -50,6 +50,7 @@
+ , libseccomp
+ , xdg-dbus-proxy
+ , substituteAll
++, gnome3
+ }:
  
+ assert enableGeoLocation -> geoclue2 != null;
+@@ -168,6 +169,6 @@ stdenv.mkDerivation rec {
+     license = licenses.bsd2;
+     platforms = platforms.linux;
+     hydraPlatforms = [];
+-    maintainers = with maintainers; [];
++    maintainers = gnome3.maintainers;
+   };
+ }
