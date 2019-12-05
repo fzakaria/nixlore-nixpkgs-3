@@ -1,22 +1,27 @@
 From: "x123" <x123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/timezone: port to python
-Date: Thu, 05 Dec 2019 19:04:03 +0000
-Message-ID: <74858.rc354493020@nixpkgs.nixlore.dev>
-In-Reply-To: <74858.rc353489673@nixpkgs.nixlore.dev>
-References: <74858@nixpkgs.nixlore.dev> <74858.rc353489673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/gnome3: port to python
+Date: Thu, 05 Dec 2019 19:10:53 +0000
+Message-ID: <74943.rc354496124@nixpkgs.nixlore.dev>
+In-Reply-To: <74943.rc354165411@nixpkgs.nixlore.dev>
+References: <74943@nixpkgs.nixlore.dev> <74943.rc354165411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74858#discussion_r354493020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74943#discussion_r354496124
 X-GitHub-Login: x123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-> @@ -266,6 +266,7 @@ in
->    taskserver = handleTest ./taskserver.nix {};
->    telegraf = handleTest ./telegraf.nix {};
->    tiddlywiki = handleTest ./tiddlywiki.nix {};
-> +  timezone = handleTest ./timezone.nix {};
+> diff --git a/nixos/tests/gnome3.nix b/nixos/tests/gnome3.nix
+> @@ -38,27 +38,36 @@ import ./make-test.nix ({ pkgs, ...} : {
+> [...]
+>  
+>        # wait for alice to be logged in
+> -      $machine->waitForUnit("default.target","alice");
+> +      machine.wait_for_unit("default.target", "alice")
+>  
+>        # Check that logging in has given the user ownership of devices.
+> -      $machine->succeed("getfacl -p /dev/snd/timer | grep -q alice");
+> +      machine.succeed("getfacl -p /dev/snd/timer | grep -q alice")
 
-@flokli try with the latest commit.
+@tfc done.
