@@ -1,17 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oq: init at 1.0.2
-Date: Thu, 05 Dec 2019 21:41:19 +0000
-Message-ID: <75042.r327868971@nixpkgs.nixlore.dev>
-In-Reply-To: <75042@nixpkgs.nixlore.dev>
-References: <75042@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/9]_=F0=9F=99=88=EF=B8=8F_Remove_webkitgtk24x?=
+Date: Thu, 05 Dec 2019 21:44:47 +0000
+Message-ID: <75040.c562332444@nixpkgs.nixlore.dev>
+In-Reply-To: <75040@nixpkgs.nixlore.dev>
+References: <75040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75042#pullrequestreview-327868971
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75040#issuecomment-562332444
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-It seems a wrapper is needed for `oq` to find `jq` when it's not in the environments path. I've added code suggestions.
+@jtojnar Fetched those patches. I had to do it from the GitHub mirror because of the ongoing DOS (or maybe I'm blacklisted).
