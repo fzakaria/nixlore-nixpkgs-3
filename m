@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manylinux packages for Python
-Date: Thu, 05 Dec 2019 10:01:58 +0000
-Message-ID: <73866.merged.1575540118@nixpkgs.nixlore.dev>
-In-Reply-To: <73866@nixpkgs.nixlore.dev>
-References: <73866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bs-platform: init at 6.2.1
+Date: Thu, 05 Dec 2019 11:02:56 +0000
+Message-ID: <73570.c562081428@nixpkgs.nixlore.dev>
+In-Reply-To: <73570@nixpkgs.nixlore.dev>
+References: <73570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73866
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73570#issuecomment-562081428
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65cc85199c497bb58f1fbdcd24273e5222ce015f.
+rebased onto master
