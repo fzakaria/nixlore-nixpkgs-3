@@ -1,13 +1,13 @@
-From: "tilpner" <tilpner@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sanoid: add package, NixOS module and test
-Date: Wed, 04 Dec 2019 19:40:52 +0000
-Message-ID: <72060.rc353944129@nixpkgs.nixlore.dev>
+Date: Thu, 05 Dec 2019 05:32:48 +0000
+Message-ID: <72060.rc354117223@nixpkgs.nixlore.dev>
 In-Reply-To: <72060.rc340298721@nixpkgs.nixlore.dev>
 References: <72060@nixpkgs.nixlore.dev> <72060.rc340298721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72060#discussion_r353944129
-X-GitHub-Login: tilpner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72060#discussion_r354117223
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        startAt = cfg.interval;
 > +      };
 
-[AFAICT the prefixes can be used](https://github.com/aanderse/nixpkgs/blob/1af592d65fb3f73c536c520e990314e1ad096258/nixos/modules/services/security/munge.nix#L53), just not with pretty abstractions like `script`/`preStart`/`preStop`/etc.
+It turns out that sanoid cannot currently run as non-root. It hardcodes the path to the cache file as `/var/cache/sanoidsnapshots.txt`, which cannot be created as an unprivileged user. This could be worked around with tmpfiles or another `ExecStartPre` command. The real problem is that it puts lock files directly in `/var/run`. In this case, sanoid needs to create and delete these files itself, so I don't see a way to work around this.
+
+I am working on patches to fix these issues, which I will submit upstream.
