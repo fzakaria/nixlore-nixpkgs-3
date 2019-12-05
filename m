@@ -1,17 +1,36 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Module system improvements for NixOS as a submodule
-Date: Thu, 05 Dec 2019 06:38:25 +0000
-Message-ID: <75031.c561993449@nixpkgs.nixlore.dev>
-In-Reply-To: <75031@nixpkgs.nixlore.dev>
-References: <75031@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pgcli: 2.1.1 -> 2.2.0
+Date: Thu, 05 Dec 2019 06:48:50 +0000
+Message-ID: <75032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75031#issuecomment-561993449
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75032
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar Very relevant issue indeed! While this PR doesn't change that behavior, it does allow you to turn it off for specific submodules by replacing `types.submodule` with `types.fullSubmodule {}` (it uses `configDefault = false` by default).
+###### Motivation for this change
+Changelog: https://github.com/dbcli/pgcli/blob/v2.2.0/changelog.rst#220
 
-This `configDefault` behavior transforms all `submodule = value` assignments (with a non-function `value`) to `submodule.config = value`. This is necessary (unfortunately) because there exist many options named `config`: If this wasn't done you'd have to do `submodule.config.config = value` to set a `config` option in the submodule.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75032
+base-commit: 89b1bd1b9207c1bdf18bfa6430d9456e872627f1
