@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ocamlPackages.conduit: 1.0.0 -> 1.4.0 and dependencies
-Date: Thu, 05 Dec 2019 14:29:18 +0000
-Message-ID: <74821.r327588278@nixpkgs.nixlore.dev>
-In-Reply-To: <74821@nixpkgs.nixlore.dev>
-References: <74821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 19.2.6 -> 19.2.7
+Date: Thu, 05 Dec 2019 15:01:46 +0000
+Message-ID: <75017.merged.1575558106@nixpkgs.nixlore.dev>
+In-Reply-To: <75017@nixpkgs.nixlore.dev>
+References: <75017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74821#pullrequestreview-327588278
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75017
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into staging as 5171f0d3aba318b7bcaef7fb569e8441db738f51.
