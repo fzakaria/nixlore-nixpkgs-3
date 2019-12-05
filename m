@@ -1,15 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/9]_=F0=9F=99=88=EF=B8=8F_Remove_webkitgtk24x?=
-Date: Thu, 05 Dec 2019 11:25:15 +0000
-Message-ID: <75040.c562088981@nixpkgs.nixlore.dev>
-In-Reply-To: <75040@nixpkgs.nixlore.dev>
-References: <75040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtermkey: compile with unibilium
+Date: Thu, 05 Dec 2019 11:26:34 +0000
+Message-ID: <74801.rc354254435@nixpkgs.nixlore.dev>
+In-Reply-To: <74801.rc353769350@nixpkgs.nixlore.dev>
+References: <74801@nixpkgs.nixlore.dev> <74801.rc353769350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75040#issuecomment-562088981
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74801#discussion_r354254435
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See mmex in all-packages
+> diff --git a/pkgs/development/libraries/libtermkey/default.nix b/pkgs/development/libraries/libtermkey/default.nix
+> @@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+>      ++ stdenv.lib.optional stdenv.isDarwin "LIBTOOL=${libtool}/bin/libtool";
+>  
+>    nativeBuildInputs = [ pkgconfig ];
+> -  buildInputs = [ libtool ncurses ];
+> +  buildInputs = [ libtool ncurses unibilium ];
+
+done
