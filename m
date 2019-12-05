@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "andrewrk" <andrewrk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] signal-desktop: 1.27.4 -> 1.28.0
-Date: Thu, 05 Dec 2019 14:55:09 +0000
-Message-ID: <73426.c562164022@nixpkgs.nixlore.dev>
-In-Reply-To: <73426@nixpkgs.nixlore.dev>
-References: <73426@nixpkgs.nixlore.dev>
+Subject: Re: gvim crashes with Got X error "BadMatch (invalid parameter attributes)"
+Date: Thu, 05 Dec 2019 16:34:00 +0000
+Message-ID: <73174.c562207790@nixpkgs.nixlore.dev>
+In-Reply-To: <73174@nixpkgs.nixlore.dev>
+References: <73174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73426#issuecomment-562164022
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73174#issuecomment-562207790
+X-GitHub-Login: andrewrk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@primeos I am a little bit confused, was the commit 7b77666eb1e4ba5731c84551f50a7e55c3d8095f merged without a pull request?
+this is driving me nuts, but I still don't have any clues
