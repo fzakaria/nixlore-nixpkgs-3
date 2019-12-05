@@ -1,41 +1,32 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "Ivan Kozik" <ivan@ludios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qbittorrent-nox: init at 4.1.9.1
-Date: Thu, 05 Dec 2019 22:02:12 +0000
-Message-ID: <75068@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qbittorrent-nox: init at 4.1.9.1
+Date: Thu, 05 Dec 2019 22:02:13 +0000
+Message-ID: <75068.patch.9f2e88c3631b@nixpkgs.nixlore.dev>
+In-Reply-To: <75068@nixpkgs.nixlore.dev>
+References: <75068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75068/commits/9f2e88c3631bb3acd576cee28cd804ffacbe9493
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I use the qbittorrent webui on a machine that doesn't need qbittorrent's Qt GUI.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-I confirmed that it is linked to far fewer shared libraries with
-```
-ldd /nix/store/gn39sbq7w30rqyd6z18153c285midhn7-qbittorrent-4.1.9.1/bin/.qbittorrent-nox-wrapped
-```
-###### Notify maintainers
-
-cc @Anton-Latukha
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75068
-base-commit: 77f26cc542c86f2fcf9c6e059ad4e4b77b8762f7
+ pkgs/top-level/all-packages.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 32dc0fe9b349..a050cb7a8591 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20744,6 +20744,9 @@ in
+   pythonmagick = callPackage ../applications/graphics/PythonMagick { };
+ 
+   qbittorrent = libsForQt5.callPackage ../applications/networking/p2p/qbittorrent { };
++  qbittorrent-nox = qbittorrent.override {
++    guiSupport = false;
++  };
+ 
+   qcomicbook = libsForQt5.callPackage ../applications/graphics/qcomicbook { };
+ 
