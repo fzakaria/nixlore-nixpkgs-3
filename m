@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gvisor: init at 2019-11-14
-Date: Thu, 05 Dec 2019 00:28:47 +0000
-Message-ID: <73097.c561909729@nixpkgs.nixlore.dev>
-In-Reply-To: <73097@nixpkgs.nixlore.dev>
-References: <73097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] php74: init at 7.4.0
+Date: Thu, 05 Dec 2019 06:20:38 +0000
+Message-ID: <73151.c561988562@nixpkgs.nixlore.dev>
+In-Reply-To: <73151@nixpkgs.nixlore.dev>
+References: <73151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73097#issuecomment-561909729
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73151#issuecomment-561988562
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+@etu rebased PR to apply others updates?
