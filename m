@@ -1,39 +1,51 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] googler: 3.9 -> 4.0
-Date: Thu, 05 Dec 2019 21:30:44 +0000
-Message-ID: <75063@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] googler: 3.9 -> 4.0
+Date: Thu, 05 Dec 2019 21:30:45 +0000
+Message-ID: <75063.patch.9f0d48d681de@nixpkgs.nixlore.dev>
+In-Reply-To: <75063@nixpkgs.nixlore.dev>
+References: <75063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75063/commits/9f0d48d681decc23ea5f9ca15053a72db1f8bc43
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 https://github.com/jarun/googler/releases/tag/v4.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @k0ral
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/75063)
+ pkgs/applications/misc/googler/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/75063
-base-commit: 7846136912b27be7c9a0bf69a461df7c2736acb0
+diff --git a/pkgs/applications/misc/googler/default.nix b/pkgs/applications/misc/googler/default.nix
+index 12eb8839b8a8..c448dcd777e0 100644
+--- a/pkgs/applications/misc/googler/default.nix
++++ b/pkgs/applications/misc/googler/default.nix
+@@ -1,14 +1,14 @@
+-{stdenv, fetchFromGitHub, python}:
++{ stdenv, fetchFromGitHub, python }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "3.9";
+   pname = "googler";
++  version = "4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jarun";
+-    repo = "googler";
++    repo = pname;
+     rev = "v${version}";
+-    sha256 = "0zqq157i0rfrja8yqnqr9rfrp5apzc7cxb7d7ppv6abkc5bckyqc";
++    sha256 = "13jj15ph0vmbyxjslzl6z4h5b7wyllvhwgsrb6zf7qlkcmkd4vwy";
+   };
+ 
+   propagatedBuildInputs = [ python ];
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+   makeFlags = "PREFIX=$(out)";
+ 
+   meta = with stdenv.lib; {
+-    homepage = https://github.com/jarun/googler;
++    homepage = "https://github.com/jarun/googler";
+     description = "Google Search, Google Site Search, Google News from the terminal";
+     license = licenses.gpl3;
+     maintainers = with maintainers; [ koral ];
