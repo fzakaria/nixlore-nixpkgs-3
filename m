@@ -1,75 +1,60 @@
 From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] nixos/syncthing: Fix submodule name usage
-Date: Thu, 05 Dec 2019 05:20:28 +0000
-Message-ID: <75031.patch.bc4251573615@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] lib/types: Allow paths as submodule values
+Date: Thu, 05 Dec 2019 05:20:29 +0000
+Message-ID: <75031.patch.eec83d41e3e7@nixpkgs.nixlore.dev>
 In-Reply-To: <75031@nixpkgs.nixlore.dev>
 References: <75031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75031/commits/bc42515736154efd577baafa592734ff1bc198bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75031/commits/eec83d41e3e7d9ad5bc1086198d972d55bab1203
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Module arguments should be taken from the arguments directly. This
-allows evalModule's specialArgs to override them if necessary
 ---
- nixos/modules/services/networking/syncthing.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ lib/types.nix                                 | 8 +++++---
+ nixos/doc/manual/development/option-types.xml | 6 +++---
+ 2 files changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
-index b3f2af5b1794..47b10e408c02 100644
---- a/nixos/modules/services/networking/syncthing.nix
-+++ b/nixos/modules/services/networking/syncthing.nix
-@@ -112,12 +112,12 @@ in {
-               addresses = [ "tcp://192.168.0.10:51820" ];
-             };
-           };
--          type = types.attrsOf (types.submodule ({ config, ... }: {
-+          type = types.attrsOf (types.submodule ({ name, ... }: {
-             options = {
+diff --git a/lib/types.nix b/lib/types.nix
+index de3c4f0d6030..847a4e902cab 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -376,14 +376,16 @@ rec {
+           else unify (if shorthandOnlyDefinesConfig then { config = value; } else value);
  
-               name = mkOption {
-                 type = types.str;
--                default = config._module.args.name;
-+                default = name;
-                 description = ''
-                   Name of the device
-                 '';
-@@ -175,7 +175,7 @@ in {
-               devices = [ "bigbox" ];
-             };
-           };
--          type = types.attrsOf (types.submodule ({ config, ... }: {
-+          type = types.attrsOf (types.submodule ({ name, ... }: {
-             options = {
+         allModules = defs: modules ++ imap1 (n: { value, file }:
+-          # Annotate the value with the location of its definition for better error messages
+-          coerce (lib.modules.unifyModuleSyntax file "${toString file}-${toString n}") value
++          if isAttrs value || isFunction value then
++            # Annotate the value with the location of its definition for better error messages
++            coerce (lib.modules.unifyModuleSyntax file "${toString file}-${toString n}") value
++          else value
+         ) defs;
  
-               enable = mkOption {
-@@ -190,7 +190,7 @@ in {
- 
-               path = mkOption {
-                 type = types.str;
--                default = config._module.args.name;
-+                default = name;
-                 description = ''
-                   The path to the folder which should be shared.
-                 '';
-@@ -198,7 +198,7 @@ in {
- 
-               id = mkOption {
-                 type = types.str;
--                default = config._module.args.name;
-+                default = name;
-                 description = ''
-                   The id of the folder. Must be the same on all devices.
-                 '';
-@@ -206,7 +206,7 @@ in {
- 
-               label = mkOption {
-                 type = types.str;
--                default = config._module.args.name;
-+                default = name;
-                 description = ''
-                   The label of the folder.
-                 '';
+       in
+       mkOptionType rec {
+         name = "submodule";
+-        check = x: isAttrs x || isFunction x;
++        check = x: isAttrs x || isFunction x || path.check x;
+         merge = loc: defs:
+           (evalModules {
+             modules = allModules defs;
+diff --git a/nixos/doc/manual/development/option-types.xml b/nixos/doc/manual/development/option-types.xml
+index 1ec7e3efad71..173fdfcbbc83 100644
+--- a/nixos/doc/manual/development/option-types.xml
++++ b/nixos/doc/manual/development/option-types.xml
+@@ -257,9 +257,9 @@
+     <listitem>
+      <para>
+       A set of sub options <replaceable>o</replaceable>.
+-      <replaceable>o</replaceable> can be an attribute set or a function
+-      returning an attribute set. Submodules are used in composed types to
+-      create modular options. This is equivalent to
++      <replaceable>o</replaceable> can be an attribute set, a function
++      returning an attribute set, or a path to a file containing such a value. Submodules are used in
++      composed types to create modular options. This is equivalent to
+       <literal>types.submoduleWith { modules = toList o; shorthandOnlyDefinesConfig = true; }</literal>.
+       Submodules are detailed in
+       <xref
