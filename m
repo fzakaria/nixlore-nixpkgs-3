@@ -1,37 +1,70 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xdgmenumaker: use python3 for NixOS#74295
-Date: Thu, 05 Dec 2019 03:54:12 +0000
-Message-ID: <75015@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xdgmenumaker: use python3 for NixOS#74295
+Date: Thu, 05 Dec 2019 03:54:13 +0000
+Message-ID: <75015.patch.a05f04fd145d@nixpkgs.nixlore.dev>
+In-Reply-To: <75015@nixpkgs.nixlore.dev>
+References: <75015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75015/commits/a05f04fd145d01b21db3ac8b020fe8de46997b56
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Use `python3` and `pygobject3` instead of `python2` and `pygtk`. See https://github.com/NixOS/nixpkgs/pull/74295.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @worldofpeace
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75015
-base-commit: 3140fa89c51233397f496f49014f6b23216667c2
+ .../misc/xdgmenumaker/default.nix             | 26 ++++++++++++-------
+ 1 file changed, 16 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/misc/xdgmenumaker/default.nix b/pkgs/applications/misc/xdgmenumaker/default.nix
+index b7f8cfce2fb6..bd767b6c1317 100644
+--- a/pkgs/applications/misc/xdgmenumaker/default.nix
++++ b/pkgs/applications/misc/xdgmenumaker/default.nix
+@@ -1,31 +1,37 @@
+-{ stdenv, fetchFromGitHub, txt2tags, python2Packages }:
++{ stdenv, fetchFromGitHub, txt2tags, python3Packages, glib, gobject-introspection, wrapGAppsHook }:
+ 
+-stdenv.mkDerivation rec {
++python3Packages.buildPythonApplication rec {
+   pname = "xdgmenumaker";
+   version = "1.5";
+ 
+   src = fetchFromGitHub {
+     owner = "gapan";
+-    repo = "xdgmenumaker";
++    repo = pname;
+     rev = version;
+     sha256 = "1vrsp5c1ah7p4dpwd6aqvinpwzd8crdimvyyr3lbm3c6cwpyjmif";
+   };
+ 
++  format = "other";
++
++  strictDeps = false;
++
+   nativeBuildInputs = [
++    gobject-introspection
+     txt2tags
+-    python2Packages.wrapPython
++    wrapGAppsHook
++  ];
++
++  buildInputs = [
++    glib
+   ];
+ 
+-  pythonPath = [
+-    python2Packages.pyxdg
+-    python2Packages.pygtk
++  pythonPath = with python3Packages; [
++    pyxdg
++    pygobject3
+   ];
+ 
+   installPhase = ''
+     make install PREFIX=$out DESTDIR=
+-    wrapProgram "$out/bin/xdgmenumaker" \
+-      --prefix XDG_DATA_DIRS : "$out/share"
+-    wrapPythonPrograms
+   '';
+   
+   meta = with stdenv.lib; {
