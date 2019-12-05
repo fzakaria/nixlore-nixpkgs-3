@@ -1,37 +1,41 @@
-From: "Eduardo Quiros" <eduardo@eduardoquiros.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qutebrowser: 1.8.2 -> 1.8.3
-Date: Thu, 05 Dec 2019 21:58:59 +0000
-Message-ID: <75067.patch.476dc9e21a4d@nixpkgs.nixlore.dev>
-In-Reply-To: <75067@nixpkgs.nixlore.dev>
-References: <75067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qbittorrent-nox: init at 4.1.9.1
+Date: Thu, 05 Dec 2019 22:02:12 +0000
+Message-ID: <75068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75067/commits/476dc9e21a4de2aa22373ea5994de43f57de82ed
-X-GitHub-Login: equirosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75068
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/qutebrowser/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-index 8f2f5a2cf7ef..b616e82a2098 100644
---- a/pkgs/applications/networking/browsers/qutebrowser/default.nix
-+++ b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-@@ -21,12 +21,12 @@ let
- 
- in mkDerivationWith python3Packages.buildPythonApplication rec {
-   pname = "qutebrowser";
--  version = "1.8.2";
-+  version = "1.8.3";
- 
-   # the release tarballs are different from the git checkout!
-   src = fetchurl {
-     url = "https://github.com/qutebrowser/qutebrowser/releases/download/v${version}/${pname}-${version}.tar.gz";
--    sha256 = "0walddppjb61k3dyq22cngkaw6alzn75k5npvnawla2l153irw5s";
-+    sha256 = "055zmzk3q0m3hx1742nfy2mdawfllrkvijnbzp1hiv01dj1bxaf8";
-   };
- 
-   # Needs tox
+I use the qbittorrent webui on a machine that doesn't need qbittorrent's Qt GUI.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+I confirmed that it is linked to far fewer shared libraries with
+```
+ldd /nix/store/gn39sbq7w30rqyd6z18153c285midhn7-qbittorrent-4.1.9.1/bin/.qbittorrent-nox-wrapped
+```
+###### Notify maintainers
+
+cc @Anton-Latukha
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75068
+base-commit: 77f26cc542c86f2fcf9c6e059ad4e4b77b8762f7
