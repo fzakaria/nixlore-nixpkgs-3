@@ -1,15 +1,38 @@
-From: "mtetreault" <mtetreault@users.noreply.github.com>
+From: "jabranham" <jabranham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-prefetch-github: v.2.3.1 -> v2.3.2
-Date: Thu, 05 Dec 2019 02:31:00 +0000
-Message-ID: <74960.c561938764@nixpkgs.nixlore.dev>
-In-Reply-To: <74960@nixpkgs.nixlore.dev>
-References: <74960@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] R: Update CRAN and bioconductor packages
+Date: Thu, 05 Dec 2019 02:34:40 +0000
+Message-ID: <75010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74960#issuecomment-561938764
-X-GitHub-Login: mtetreault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75010
+X-GitHub-Login: jabranham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should I create a seperate PR to bring  this to master?
+###### Motivation for this change
+Update R package sets
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+ran `nix-build test-evaluation.nix --dry-run`
+
+###### Notify maintainers
+
+cc @peti
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75010
+base-commit: 3140fa89c51233397f496f49014f6b23216667c2
