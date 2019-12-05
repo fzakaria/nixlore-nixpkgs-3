@@ -1,102 +1,68 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] uzbl: remove
-Date: Thu, 05 Dec 2019 10:27:36 +0000
-Message-ID: <75040.patch.afb2182f33fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] pythonPackages.pywebkitgtk: remove
+Date: Thu, 05 Dec 2019 10:27:37 +0000
+Message-ID: <75040.patch.989711d6f46f@nixpkgs.nixlore.dev>
 In-Reply-To: <75040@nixpkgs.nixlore.dev>
 References: <75040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75040/commits/afb2182f33fd200cab21c89e5124b857de377cc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75040/commits/989711d6f46fe71cb76510194885c1e03c215253
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/uzbl/uzbl/issues/408
-
-Frightening version of webkitgtk used here.
+😀. This for sure has been superseded in the present.
+Nothing uses this in nixpkgs also.
 ---
- .../networking/browsers/uzbl/default.nix      | 45 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  4 --
- 3 files changed, 1 insertion(+), 49 deletions(-)
- delete mode 100644 pkgs/applications/networking/browsers/uzbl/default.nix
+ .../python-modules/pywebkitgtk/default.nix    | 27 -------------------
+ pkgs/top-level/python-packages.nix            |  2 --
+ 2 files changed, 29 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pywebkitgtk/default.nix
 
-diff --git a/pkgs/applications/networking/browsers/uzbl/default.nix b/pkgs/applications/networking/browsers/uzbl/default.nix
+diff --git a/pkgs/development/python-modules/pywebkitgtk/default.nix b/pkgs/development/python-modules/pywebkitgtk/default.nix
 deleted file mode 100644
-index f86c4a84e58c..000000000000
---- a/pkgs/applications/networking/browsers/uzbl/default.nix
+index c76f1f470773..000000000000
+--- a/pkgs/development/python-modules/pywebkitgtk/default.nix
 +++ /dev/null
-@@ -1,45 +0,0 @@
--{ stdenv, fetchurl, pkgconfig, python3, makeWrapper
--, webkitgtk, glib-networking, gsettings-desktop-schemas, python2Packages
+@@ -1,27 +0,0 @@
+-{ stdenv
+-, buildPythonPackage
+-, fetchurl
+-, pkgs
+-, pygtk
 -}:
--# This package needs python3 during buildtime,
--# but Python 2 + packages during runtime.
 -
--stdenv.mkDerivation rec {
--  pname = "uzbl";
--  version = "0.9.0";
--
--  meta = with stdenv.lib; {
--    description = "Tiny externally controllable webkit browser";
--    homepage    = "http://uzbl.org/";
--    license     = licenses.gpl3;
--    platforms   = platforms.linux;
--    maintainers = with maintainers; [ raskin dgonyeo ];
--  };
+-buildPythonPackage rec {
+-  pname = "pywebkitgtk";
+-  version = "1.1.8";
+-  format = "other";
 -
 -  src = fetchurl {
--    name = "uzbl-v${version}.tar.gz";
--    url = "https://github.com/uzbl/uzbl/archive/v${version}.tar.gz";
--    sha256 = "0iskhv653fdm5raiidimh9fzlsw28zjqx7b5n3fl1wgbj6yz074k";
+-    url = "http://pywebkitgtk.googlecode.com/files/${pname}-${version}.tar.bz2";
+-    sha256 = "1svlwyl61rvbqbcbalkg6pbf38yjyv7qkq9sx4x35yk69lscaac2";
 -  };
 -
--  preConfigure = ''
--    makeFlags="$makeFlags PREFIX=$out"
--    makeFlags="$makeFlags PYINSTALL_EXTRA=--prefix=$out"
--    mkdir -p $out/${python3.sitePackages}/
--    export PYTHONPATH=$PYTHONPATH:$out/${python3.sitePackages}
--  '';
+-  nativeBuildInputs = [ pkgs.pkgconfig ];
+-  buildInputs = [ pygtk pkgs.gtk2 pkgs.libxml2 pkgs.libxslt pkgs.libsoup pkgs.webkitgtk24x-gtk2 pkgs.icu ];
 -
--  preFixup = ''
--    for f in $out/bin/*; do
--      wrapProgram $f \
--        --prefix GIO_EXTRA_MODULES : "${glib-networking.out}/lib/gio/modules" \
--        --prefix PYTHONPATH : "$PYTHONPATH" \
--        --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH:$out/share"
--    done
--  '';
+-  meta = with stdenv.lib; {
+-    homepage = "https://code.google.com/p/pywebkitgtk/";
+-    description = "Python bindings for the WebKit GTK port";
+-    license = licenses.lgpl2Plus;
+-  };
 -
--  nativeBuildInputs = [ pkgconfig python3 makeWrapper ];
--
--  buildInputs = [ gsettings-desktop-schemas webkitgtk ];
--  propagatedBuildInputs = with python2Packages; [ pygtk six ];
 -}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 16b6460c407f..fac7e40adf85 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -413,6 +413,7 @@ mapAliases ({
-   ultrastardx-beta = ultrastardx; # added 2017-08-12
-   usb_modeswitch = usb-modeswitch; # added 2016-05-10
-   usbguard-nox = usbguard; # added 2019-09-04
-+  uzbl = throw "uzbl has been removed from nixpkgs, as it's unmaintained and uses insecure libraries";
-   v4l_utils = v4l-utils; # added 2019-08-07
-   v8_3_16_14 = throw "removed 2019-11-01: no longer referenced by other packages";
-   valadoc = throw "deprecated 2019-10-10: valadoc was merged into vala 0.38";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 526e7832e09f..0cff108cfd28 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21602,10 +21602,6 @@ in
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index db57b33dfd00..dd0216457ab9 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4846,8 +4846,6 @@ in {
  
-   uwimap = callPackage ../tools/networking/uwimap { };
+   pywal = callPackage ../development/python-modules/pywal { };
  
--  uzbl = callPackage ../applications/networking/browsers/uzbl {
--    webkitgtk = webkitgtk24x-gtk2;
--  };
+-  pywebkitgtk = callPackage ../development/python-modules/pywebkitgtk { };
 -
-   utox = callPackage ../applications/networking/instant-messengers/utox { };
+   pywinrm = callPackage ../development/python-modules/pywinrm { };
  
-   valentina = libsForQt5.callPackage ../applications/misc/valentina { };
+   pyxattr = callPackage ../development/python-modules/pyxattr { };
