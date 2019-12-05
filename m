@@ -1,12 +1,12 @@
 From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] Fix static building for ocaml-ng
-Date: Thu, 05 Dec 2019 06:37:28 +0000
-Message-ID: <73820.rc354130665@nixpkgs.nixlore.dev>
-In-Reply-To: <73820.patch.78ec0e60c20b@nixpkgs.nixlore.dev>
-References: <73820@nixpkgs.nixlore.dev> <73820.patch.78ec0e60c20b@nixpkgs.nixlore.dev>
+Date: Thu, 05 Dec 2019 06:58:56 +0000
+Message-ID: <73820.rc354135948@nixpkgs.nixlore.dev>
+In-Reply-To: <73820.rc354130665@nixpkgs.nixlore.dev>
+References: <73820@nixpkgs.nixlore.dev> <73820.rc354130665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73820#discussion_r354130665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73820#discussion_r354135948
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,6 @@ Content-Transfer-Encoding: 8bit
 > -  buildInputs = [ ocamlbuild findlib topkg cpuid ocb-stubblr ];
 > +  buildInputs = [ ocamlbuild findlib topkg cpuid ocb-stubblr ppx_deriving ];
 
-`ppx_deriving` should be propagated.
+This broke `jackline`, see: https://hydra.nixos.org/build/107730405
+
+Will fix there: https://github.com/NixOS/nixpkgs/pull/74437
