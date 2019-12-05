@@ -1,13 +1,13 @@
-From: "liamdiprose" <liamdiprose@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.aioinflux: init at 0.9.0
-Date: Thu, 05 Dec 2019 00:16:27 +0000
-Message-ID: <70840.rc354053694@nixpkgs.nixlore.dev>
+Date: Thu, 05 Dec 2019 00:34:44 +0000
+Message-ID: <70840.rc354058227@nixpkgs.nixlore.dev>
 In-Reply-To: <70840.rc345344502@nixpkgs.nixlore.dev>
 References: <70840@nixpkgs.nixlore.dev> <70840.rc345344502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70840#discussion_r354053694
-X-GitHub-Login: liamdiprose
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70840#discussion_r354058227
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  # Tests require local networking so won't run in the sandbox
 > +  doCheck = false;
 
-Yeah, I've had trouble with the logic, and spent alot of time in that section of the mypy docs. 
+you can also do `pythonImportsCheck = [ "foo.bar" ];` to essentially run `python -c 'import foo.bar'` 
 
-I guess nothing beats actually running the code in the interpreter, and any python package worth packaging will have good test coverage anyway.
+I use it extensively https://github.com/NixOS/nixpkgs/blob/3140fa89c51233397f496f49014f6b23216667c2/pkgs/tools/admin/azure-cli/default.nix#L168 to ensure that the azure namespace isn't broken by a rogue `__init__.py` file
