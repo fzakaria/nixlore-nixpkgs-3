@@ -1,27 +1,18 @@
-From: "tbenst" <tbenst@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages.mlflow: init at 1.4.0
-Date: Thu, 05 Dec 2019 03:23:51 +0000
-Message-ID: <74091.rc354095015@nixpkgs.nixlore.dev>
-In-Reply-To: <74091.rc353993328@nixpkgs.nixlore.dev>
-References: <74091@nixpkgs.nixlore.dev> <74091.rc353993328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] Remove lots of pygtk using software
+Date: Thu, 05 Dec 2019 03:56:05 +0000
+Message-ID: <74295.c561957202@nixpkgs.nixlore.dev>
+In-Reply-To: <74295@nixpkgs.nixlore.dev>
+References: <74295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74091#discussion_r354095015
-X-GitHub-Login: tbenst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74295#issuecomment-561957202
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/databricks-cli/default.nix b/pkgs/development/python-modules/databricks-cli/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  };
-> +
-> +  checkInputs = [
-> +    pytest
-> +  ];
-> +
-> +  checkPhase = "pytest tests";
-> +  # tests folder is missing in PyPI
+> * xdgmenumaker supports python3
+>   https://github.com/gapan/xdgmenumaker#about cc @romildo
 
-should also mention that databricks-cli is only needed for using their SaaS offering of `mlflow server`. I don't use this, so at least as far as I'm concerned could just remove the import, but thought I'd leave it in in case another nix user wants it + only have goodwill towards DataBricks for open-sourcing everything.
+Migrated to python3 in https://github.com/NixOS/nixpkgs/pull/75015.
