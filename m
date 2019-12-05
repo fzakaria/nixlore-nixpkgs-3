@@ -1,115 +1,183 @@
 From: "Christian Kampka" <christian@kampka.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] trilium-server: Patch logger to use console instead of rolling files
-Date: Thu, 05 Dec 2019 13:51:09 +0000
-Message-ID: <75047.patch.1f060b43a613@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] trilium-server: Add module
+Date: Thu, 05 Dec 2019 13:51:10 +0000
+Message-ID: <75047.patch.82f038d46861@nixpkgs.nixlore.dev>
 In-Reply-To: <75047@nixpkgs.nixlore.dev>
 References: <75047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75047/commits/1f060b43a613e722231f22b06e18ebd827904547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75047/commits/82f038d46861062140511c55ece98bb37954dc93
 X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- ...sole-logger-instead-of-rolling-files.patch | 69 +++++++++++++++++++
- pkgs/applications/office/trilium/default.nix  |  2 +
- 2 files changed, 71 insertions(+)
- create mode 100644 pkgs/applications/office/trilium/0001-Use-console-logger-instead-of-rolling-files.patch
+ nixos/modules/module-list.nix               |  1 +
+ nixos/modules/services/web-apps/trilium.nix | 87 +++++++++++++++++++++
+ nixos/tests/all-tests.nix                   |  1 +
+ nixos/tests/trilium-server.nix              | 37 +++++++++
+ 4 files changed, 126 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/trilium.nix
+ create mode 100644 nixos/tests/trilium-server.nix
 
-diff --git a/pkgs/applications/office/trilium/0001-Use-console-logger-instead-of-rolling-files.patch b/pkgs/applications/office/trilium/0001-Use-console-logger-instead-of-rolling-files.patch
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 3300848220a0..bc399eb172fe 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -813,6 +813,7 @@
+   ./services/web-apps/restya-board.nix
+   ./services/web-apps/tt-rss.nix
+   ./services/web-apps/trac.nix
++  ./services/web-apps/trilium.nix
+   ./services/web-apps/selfoss.nix
+   ./services/web-apps/shiori.nix
+   ./services/web-apps/virtlyst.nix
+diff --git a/nixos/modules/services/web-apps/trilium.nix b/nixos/modules/services/web-apps/trilium.nix
 new file mode 100644
-index 000000000000..1a4350ca71a1
+index 000000000000..6fdbef9e6175
 --- /dev/null
-+++ b/pkgs/applications/office/trilium/0001-Use-console-logger-instead-of-rolling-files.patch
-@@ -0,0 +1,69 @@
-+From 5be803a1171855f976a5b607970fa3949db72181 Mon Sep 17 00:00:00 2001
-+From: Christian Kampka <christian@kampka.net>
-+Date: Mon, 9 Dec 2019 19:40:27 +0100
-+Subject: [PATCH] Use console logger instead of rolling files
++++ b/nixos/modules/services/web-apps/trilium.nix
+@@ -0,0 +1,87 @@
++{ config, lib, pkgs, ... }:
 +
-+---
-+ src/services/log.js | 26 +++-----------------------
-+ 1 file changed, 3 insertions(+), 23 deletions(-)
++let
++  cfg = config.services.trilium-server;
++  configIni = pkgs.writeText "trilium-config.ini" ''
++    [General]
++    # Instance name can be used to distinguish between different instances
++    instanceName=${cfg.instanceName}
 +
-+diff --git a/src/services/log.js b/src/services/log.js
-+index 1514c209..456c3749 100644
-+--- a/src/services/log.js
-++++ b/src/services/log.js
-+@@ -1,35 +1,15 @@
-+ "use strict";
-+ 
-+-const fs = require('fs');
-+-const dataDir = require('./data_dir');
-+-
-+-if (!fs.existsSync(dataDir.LOG_DIR)) {
-+-    fs.mkdirSync(dataDir.LOG_DIR, 0o700);
-+-}
-+-
-+-const logger = require('simple-node-logger').createRollingFileLogger({
-+-    errorEventName: 'error',
-+-    logDirectory: dataDir.LOG_DIR,
-+-    fileNamePattern: 'trilium-<DATE>.log',
-+-    dateFormat:'YYYY-MM-DD'
-+-});
-+-
-+ function info(message) {
-+     // info messages are logged asynchronously
-+     setTimeout(() => {
-+         console.log(message);
-+-
-+-        logger.info(message);
-+     }, 0);
-+ }
-+ 
-+ function error(message) {
-+     message = "ERROR: " + message;
-+ 
-+-    // we're using .info() instead of .error() because simple-node-logger emits weird error for showError()
-+-    // errors are logged synchronously to make sure it doesn't get lost in case of crash
-+-    logger.info(message);
-+-
-+     console.trace(message);
-+ }
-+ 
-+@@ -45,12 +25,12 @@ function request(req) {
-+     if (req.url.includes(".js.map") || req.url.includes(".css.map")) {
-+         return;
-+     }
-+-
-+-    logger.info(req.method + " " + req.url);
-++    if(process.env.DEBUG)
-++        console.log(req.method + " " + req.url);
-+ }
-+ 
-+ module.exports = {
-+     info,
-+     error,
-+     request
-+-};
-+\ No newline at end of file
-++};
-+-- 
-+2.23.0
++    # Disable automatically generating desktop icon
++    noDesktopIcon=true
 +
-diff --git a/pkgs/applications/office/trilium/default.nix b/pkgs/applications/office/trilium/default.nix
-index ed6715e50f83..2c8a85c49338 100644
---- a/pkgs/applications/office/trilium/default.nix
-+++ b/pkgs/applications/office/trilium/default.nix
-@@ -20,6 +20,7 @@ let
-   };
- 
-   version = "0.37.8";
++    [Network]
++    # host setting is relevant only for web deployments - set the host on which the server will listen
++    host=${cfg.host}
++    # port setting is relevant only for web deployments, desktop builds run on random free port
++    port=${toString cfg.port}
++    # true for TLS/SSL/HTTPS (secure), false for HTTP (unsecure).
++    https=false
++  '';
++in
++{
 +
- in {
-   
-   trilium-desktop = stdenv.mkDerivation rec {
-@@ -90,6 +91,7 @@ in {
-       libxkbfile
-     ];
- 
-+    patches = [ ./0001-Use-console-logger-instead-of-rolling-files.patch ] ;
-     installPhase = ''
-       mkdir -p $out/bin
-       mkdir -p $out/share/trilium-server
++  options.services.trilium-server = with lib; {
++    enable = mkEnableOption "trilium-server";
++
++    dataDir = mkOption {
++      type = types.str;
++      default = "/var/lib/trilium";
++      description = ''
++        The directory storing the nodes database and the configuration.
++      '';
++    };
++
++    instanceName = mkOption {
++      type = types.str;
++      default = "Trilium";
++      description = ''
++        Instance name used to distinguish between different instances
++      '';
++    };
++
++    host = mkOption {
++      type = types.str;
++      default = "127.0.0.1";
++      description = ''
++        The host address to bind to (defaults to localhost).
++      '';
++    };
++
++    port = mkOption {
++      type = types.int;
++      default = 8080;
++      description = ''
++        The port number to bind to.
++      '';
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    meta.maintainers = with lib.maintainers; [ kampka ];
++
++    users.groups.trilium = {};
++    users.users.trilium = {
++      description = "Trilium User";
++      group = "trilium";
++      home = cfg.dataDir;
++      isSystemUser = true;
++    };
++
++    systemd.services.trilium-server = {
++      wantedBy = [ "multi-user.target" ];
++      environment.TRILIUM_DATA_DIR = cfg.dataDir;
++      serviceConfig = {
++        ExecStart = "${pkgs.trilium-server}/bin/trilium-server";
++        User = "trilium";
++        Group = "trilium";
++        PrivateTmp = "true";
++      };
++    };
++
++    systemd.tmpfiles.rules = [
++      "d  ${cfg.dataDir}            0750 trilium trilium - -"
++      "L+ ${cfg.dataDir}/config.ini -    -       -       - ${configIni}"
++    ];
++  };
++}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 9c6778f9ddaa..520db1579617 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -277,6 +277,7 @@ in
+   tor = handleTest ./tor.nix {};
+   transmission = handleTest ./transmission.nix {};
+   trac = handleTest ./trac.nix {};
++  trilium-server = handleTest ./trilium-server.nix {};
+   trezord = handleTest ./trezord.nix {};
+   trickster = handleTest ./trickster.nix {};
+   udisks2 = handleTest ./udisks2.nix {};
+diff --git a/nixos/tests/trilium-server.nix b/nixos/tests/trilium-server.nix
+new file mode 100644
+index 000000000000..ca9e8ba2c56f
+--- /dev/null
++++ b/nixos/tests/trilium-server.nix
+@@ -0,0 +1,37 @@
++import ./make-test-python.nix ({ ... }: {
++  name = "trilium-server";
++  nodes = {
++    default = {
++      services.trilium-server.enable = true;
++    };
++    configured = {
++      services.trilium-server = {
++        enable = true;
++        dataDir = "/data/trilium";
++      };
++    };
++  };
++
++  testScript =
++    ''
++      start_all()
++
++      with subtest("by default works without configuration"):
++          default.wait_for_unit("trilium-server.service")
++
++      with subtest("by default available on port 8080"):
++          default.wait_for_unit("trilium-server.service")
++          default.wait_for_open_port(8080)
++          # we output to /dev/null here to avoid a python UTF-8 decode error
++          # but the check will still fail if the service doesn't respond
++          default.succeed("curl --fail -o /dev/null 127.0.0.1:8080")
++
++      with subtest("by default creates empty document"):
++          default.wait_for_unit("trilium-server.service")
++          default.succeed("test -f /var/lib/trilium/document.db")
++
++      with subtest("configured with custom data store"):
++          configured.wait_for_unit("trilium-server.service")
++          configured.succeed("test -f /data/trilium/document.db")
++    '';
++})
