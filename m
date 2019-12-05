@@ -1,87 +1,102 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] wxGTK{30,31}: don't use webkitgtk24x
-Date: Thu, 05 Dec 2019 10:27:35 +0000
-Message-ID: <75040.patch.128b8d918103@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] uzbl: remove
+Date: Thu, 05 Dec 2019 10:27:36 +0000
+Message-ID: <75040.patch.afb2182f33fd@nixpkgs.nixlore.dev>
 In-Reply-To: <75040@nixpkgs.nixlore.dev>
 References: <75040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75040/commits/128b8d9181032c63d77a5e0c7d8e006001913361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75040/commits/afb2182f33fd200cab21c89e5124b857de377cc8
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You know cannot enable optional withWebKit when
-withGtk2 is enabled.
----
- pkgs/development/libraries/wxwidgets/3.0/default.nix | 9 +++++----
- pkgs/development/libraries/wxwidgets/3.1/default.nix | 9 +++++----
- 2 files changed, 10 insertions(+), 8 deletions(-)
+https://github.com/uzbl/uzbl/issues/408
 
-diff --git a/pkgs/development/libraries/wxwidgets/3.0/default.nix b/pkgs/development/libraries/wxwidgets/3.0/default.nix
-index a12447562b81..3bbfb1392794 100644
---- a/pkgs/development/libraries/wxwidgets/3.0/default.nix
-+++ b/pkgs/development/libraries/wxwidgets/3.0/default.nix
-@@ -6,15 +6,16 @@
- , libGLU ? null, libGL ? null
- , compat24 ? false, compat26 ? true, unicode ? true
- , withGtk2 ? true
--, withWebKit ? false, webkitgtk24x-gtk2 ? null, webkitgtk ? null
-+, withWebKit ? false, webkitgtk ? null
- , AGL ? null, Carbon ? null, Cocoa ? null, Kernel ? null, QTKit ? null
- }:
+Frightening version of webkitgtk used here.
+---
+ .../networking/browsers/uzbl/default.nix      | 45 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  4 --
+ 3 files changed, 1 insertion(+), 49 deletions(-)
+ delete mode 100644 pkgs/applications/networking/browsers/uzbl/default.nix
+
+diff --git a/pkgs/applications/networking/browsers/uzbl/default.nix b/pkgs/applications/networking/browsers/uzbl/default.nix
+deleted file mode 100644
+index f86c4a84e58c..000000000000
+--- a/pkgs/applications/networking/browsers/uzbl/default.nix
++++ /dev/null
+@@ -1,45 +0,0 @@
+-{ stdenv, fetchurl, pkgconfig, python3, makeWrapper
+-, webkitgtk, glib-networking, gsettings-desktop-schemas, python2Packages
+-}:
+-# This package needs python3 during buildtime,
+-# but Python 2 + packages during runtime.
+-
+-stdenv.mkDerivation rec {
+-  pname = "uzbl";
+-  version = "0.9.0";
+-
+-  meta = with stdenv.lib; {
+-    description = "Tiny externally controllable webkit browser";
+-    homepage    = "http://uzbl.org/";
+-    license     = licenses.gpl3;
+-    platforms   = platforms.linux;
+-    maintainers = with maintainers; [ raskin dgonyeo ];
+-  };
+-
+-  src = fetchurl {
+-    name = "uzbl-v${version}.tar.gz";
+-    url = "https://github.com/uzbl/uzbl/archive/v${version}.tar.gz";
+-    sha256 = "0iskhv653fdm5raiidimh9fzlsw28zjqx7b5n3fl1wgbj6yz074k";
+-  };
+-
+-  preConfigure = ''
+-    makeFlags="$makeFlags PREFIX=$out"
+-    makeFlags="$makeFlags PYINSTALL_EXTRA=--prefix=$out"
+-    mkdir -p $out/${python3.sitePackages}/
+-    export PYTHONPATH=$PYTHONPATH:$out/${python3.sitePackages}
+-  '';
+-
+-  preFixup = ''
+-    for f in $out/bin/*; do
+-      wrapProgram $f \
+-        --prefix GIO_EXTRA_MODULES : "${glib-networking.out}/lib/gio/modules" \
+-        --prefix PYTHONPATH : "$PYTHONPATH" \
+-        --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH:$out/share"
+-    done
+-  '';
+-
+-  nativeBuildInputs = [ pkgconfig python3 makeWrapper ];
+-
+-  buildInputs = [ gsettings-desktop-schemas webkitgtk ];
+-  propagatedBuildInputs = with python2Packages; [ pygtk six ];
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 16b6460c407f..fac7e40adf85 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -413,6 +413,7 @@ mapAliases ({
+   ultrastardx-beta = ultrastardx; # added 2017-08-12
+   usb_modeswitch = usb-modeswitch; # added 2016-05-10
+   usbguard-nox = usbguard; # added 2019-09-04
++  uzbl = throw "uzbl has been removed from nixpkgs, as it's unmaintained and uses insecure libraries";
+   v4l_utils = v4l-utils; # added 2019-08-07
+   v8_3_16_14 = throw "removed 2019-11-01: no longer referenced by other packages";
+   valadoc = throw "deprecated 2019-10-10: valadoc was merged into vala 0.38";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 526e7832e09f..0cff108cfd28 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21602,10 +21602,6 @@ in
  
-+with stdenv.lib;
+   uwimap = callPackage ../tools/networking/uwimap { };
  
- assert withMesa -> libGLU != null && libGL != null;
--assert withWebKit -> (if withGtk2 then webkitgtk24x-gtk2 else webkitgtk) != null;
-+assert withWebKit -> webkitgtk != null;
+-  uzbl = callPackage ../applications/networking/browsers/uzbl {
+-    webkitgtk = webkitgtk24x-gtk2;
+-  };
+-
+   utox = callPackage ../applications/networking/instant-messengers/utox { };
  
--with stdenv.lib;
-+assert assertMsg (withGtk2 -> withWebKit == false) "wxGTK30: You cannot enable withWebKit when using withGtk2.";
- 
- stdenv.mkDerivation rec {
-   version = "3.0.4";
-@@ -31,7 +32,7 @@ stdenv.mkDerivation rec {
-     [ (if withGtk2 then gtk2 else gtk3) libXinerama libSM libXxf86vm xorgproto gstreamer
-       gst-plugins-base GConf ]
-     ++ optional withMesa libGLU
--    ++ optional withWebKit (if withGtk2 then webkitgtk24x-gtk2 else webkitgtk)
-+    ++ optional withWebKit webkitgtk
-     ++ optionals stdenv.isDarwin [ setfile Carbon Cocoa Kernel QTKit ];
- 
-   nativeBuildInputs = [ pkgconfig ];
-diff --git a/pkgs/development/libraries/wxwidgets/3.1/default.nix b/pkgs/development/libraries/wxwidgets/3.1/default.nix
-index 8fe75153de6d..0984472e860b 100644
---- a/pkgs/development/libraries/wxwidgets/3.1/default.nix
-+++ b/pkgs/development/libraries/wxwidgets/3.1/default.nix
-@@ -5,15 +5,16 @@
- , withMesa ? libGLSupported, libGLU ? null, libGL ? null
- , compat28 ? false, compat30 ? true, unicode ? true
- , withGtk2 ? true
--, withWebKit ? false, webkitgtk24x-gtk2 ? null, webkitgtk ? null
-+, withWebKit ? false, webkitgtk ? null
- , AGL ? null, Carbon ? null, Cocoa ? null, Kernel ? null, QTKit ? null
- }:
- 
-+with stdenv.lib;
- 
- assert withMesa -> libGLU != null && libGL != null;
--assert withWebKit -> (if withGtk2 then webkitgtk24x-gtk2 else webkitgtk) != null;
-+assert withWebKit -> webkitgtk != null;
- 
--with stdenv.lib;
-+assert assertMsg (withGtk2 -> withWebKit == false) "wxGTK31: You cannot enable withWebKit when using withGtk2.";
- 
- stdenv.mkDerivation rec {
-   version = "3.1.2";
-@@ -30,7 +31,7 @@ stdenv.mkDerivation rec {
-     [ (if withGtk2 then gtk2 else gtk3) libXinerama libSM libXxf86vm xorgproto gstreamer
-       gst-plugins-base GConf ]
-     ++ optional withMesa libGLU
--    ++ optional withWebKit (if withGtk2 then webkitgtk24x-gtk2 else webkitgtk)
-+    ++ optional withWebKit webkitgtk
-     ++ optionals stdenv.isDarwin [ setfile Carbon Cocoa Kernel QTKit ];
- 
-   nativeBuildInputs = [ pkgconfig ];
+   valentina = libsForQt5.callPackage ../applications/misc/valentina { };
