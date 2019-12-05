@@ -1,36 +1,36 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pgcli: 2.1.1 -> 2.2.0
-Date: Thu, 05 Dec 2019 06:48:50 +0000
-Message-ID: <75032@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.pgspecial: 1.11.7 -> 1.11.8
+Date: Thu, 05 Dec 2019 06:48:51 +0000
+Message-ID: <75032.patch.09218e585dd4@nixpkgs.nixlore.dev>
+In-Reply-To: <75032@nixpkgs.nixlore.dev>
+References: <75032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75032/commits/09218e585dd40acbb4de4edf97127cf353e14c91
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Changelog: https://github.com/dbcli/pgcli/blob/v2.2.0/changelog.rst#220
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75032
-base-commit: 89b1bd1b9207c1bdf18bfa6430d9456e872627f1
+ pkgs/development/python-modules/pgspecial/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pgspecial/default.nix b/pkgs/development/python-modules/pgspecial/default.nix
+index 5c5f342651bb..cc10789f6105 100644
+--- a/pkgs/development/python-modules/pgspecial/default.nix
++++ b/pkgs/development/python-modules/pgspecial/default.nix
+@@ -2,11 +2,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "pgspecial";
+-  version = "1.11.7";
++  version = "1.11.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0wy1zmd44y0vl0kxx2y53g6lpipmixbwwrg6c2r7rc3nwa0icl7p";
++    sha256 = "8c53fa2b2490fa9ec34ede4eafff8ddbe8bce5cba3dcae96509be36ec8c75575";
+   };
+ 
+   checkInputs = [ pytest ];
