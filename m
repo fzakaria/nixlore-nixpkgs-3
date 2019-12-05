@@ -1,40 +1,35 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mesa: 19.2.6 -> 19.2.7
-Date: Thu, 05 Dec 2019 04:00:23 +0000
-Message-ID: <75017.patch.09b97534c92a@nixpkgs.nixlore.dev>
-In-Reply-To: <75017@nixpkgs.nixlore.dev>
-References: <75017@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vivid: 0.4.0 -> 0.5.0
+Date: Thu, 05 Dec 2019 04:03:04 +0000
+Message-ID: <75018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75017/commits/09b97534c92a018e71e42d05346aa8c7b6279ac7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75018
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mesa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index 2ebd5893e628..9582e1bf1bfb 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -27,7 +27,7 @@
- with stdenv.lib;
- 
- let
--  version = "19.2.6";
-+  version = "19.2.7";
-   branch  = versions.major version;
- in
- 
-@@ -42,7 +42,7 @@ stdenv.mkDerivation {
-       "ftp://ftp.freedesktop.org/pub/mesa/older-versions/${branch}.x/${version}/mesa-${version}.tar.xz"
-       "https://mesa.freedesktop.org/archive/mesa-${version}.tar.xz"
-     ];
--    sha256 = "15vpj2v1j5j065f8syhcsyr6rkjm58250r0ri13v6bf8c3x28ywx";
-+    sha256 = "17jp8ghipgz62vqqz5llskxypkcmgf8gnlgnj0pyvnbgi6vryyg3";
-   };
- 
-   prePatch = "patchShebangs .";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @dtzWill ;)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75018
+base-commit: 3140fa89c51233397f496f49014f6b23216667c2
