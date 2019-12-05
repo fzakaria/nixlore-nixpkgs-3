@@ -1,61 +1,87 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] claws-mail: remove enablePluginFancy
-Date: Thu, 05 Dec 2019 10:27:34 +0000
-Message-ID: <75040.patch.0c4d73179706@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] wxGTK{30,31}: don't use webkitgtk24x
+Date: Thu, 05 Dec 2019 10:27:35 +0000
+Message-ID: <75040.patch.128b8d918103@nixpkgs.nixlore.dev>
 In-Reply-To: <75040@nixpkgs.nixlore.dev>
 References: <75040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75040/commits/0c4d731797065a8e21182a3fb07dc277b452a72d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75040/commits/128b8d9181032c63d77a5e0c7d8e006001913361
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It uses insecure webkitgtk24x.
+You know cannot enable optional withWebKit when
+withGtk2 is enabled.
 ---
- .../networking/mailreaders/claws-mail/default.nix           | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ pkgs/development/libraries/wxwidgets/3.0/default.nix | 9 +++++----
+ pkgs/development/libraries/wxwidgets/3.1/default.nix | 9 +++++----
+ 2 files changed, 10 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/claws-mail/default.nix b/pkgs/applications/networking/mailreaders/claws-mail/default.nix
-index 9fcf72ce4bc0..e89a36eade07 100644
---- a/pkgs/applications/networking/mailreaders/claws-mail/default.nix
-+++ b/pkgs/applications/networking/mailreaders/claws-mail/default.nix
-@@ -1,7 +1,7 @@
- { config, fetchurl, stdenv, wrapGAppsHook, autoreconfHook
- , curl, dbus, dbus-glib, enchant, gtk2, gnutls, gnupg, gpgme
- , libarchive, libcanberra-gtk2, libetpan, libnotify, libsoup, libxml2, networkmanager
--, openldap, perl, pkgconfig, poppler, python, shared-mime-info, webkitgtk24x-gtk2
-+, openldap, perl, pkgconfig, poppler, python, shared-mime-info
- , glib-networking, gsettings-desktop-schemas, libSM, libytnef, libical
- # Build options
- # TODO: A flag to build the manual.
-@@ -13,7 +13,6 @@
- , enableNetworkManager ? config.networking.networkmanager.enable or false
- , enablePgp ? true
- , enablePluginArchive ? false
--, enablePluginFancy ? false
- , enablePluginNotificationDialogs ? true
- , enablePluginNotificationSounds ? true
- , enablePluginPdf ? false
-@@ -64,12 +63,10 @@ stdenv.mkDerivation rec {
-     ++ optional enablePluginArchive libarchive
-     ++ optional enablePluginNotificationSounds libcanberra-gtk2
-     ++ optional enablePluginNotificationDialogs libnotify
--    ++ optional enablePluginFancy libsoup
-     ++ optional enablePluginRssyl libxml2
-     ++ optional enableNetworkManager networkmanager
-     ++ optional enableLdap openldap
-     ++ optional enablePluginPdf poppler
--    ++ optional enablePluginFancy webkitgtk24x-gtk2
-     ++ optional enablePluginVcalendar libical;
+diff --git a/pkgs/development/libraries/wxwidgets/3.0/default.nix b/pkgs/development/libraries/wxwidgets/3.0/default.nix
+index a12447562b81..3bbfb1392794 100644
+--- a/pkgs/development/libraries/wxwidgets/3.0/default.nix
++++ b/pkgs/development/libraries/wxwidgets/3.0/default.nix
+@@ -6,15 +6,16 @@
+ , libGLU ? null, libGL ? null
+ , compat24 ? false, compat26 ? true, unicode ? true
+ , withGtk2 ? true
+-, withWebKit ? false, webkitgtk24x-gtk2 ? null, webkitgtk ? null
++, withWebKit ? false, webkitgtk ? null
+ , AGL ? null, Carbon ? null, Cocoa ? null, Kernel ? null, QTKit ? null
+ }:
  
-   configureFlags =
-@@ -81,7 +78,6 @@ stdenv.mkDerivation rec {
-       "--disable-pgpmime-plugin"
-     ]
-     ++ optional (!enablePluginArchive) "--disable-archive-plugin"
--    ++ optional (!enablePluginFancy) "--disable-fancy-plugin"
-     ++ optional (!enablePluginPdf) "--disable-pdf_viewer-plugin"
-     ++ optional (!enablePluginPython) "--disable-python-plugin"
-     ++ optional (!enablePluginRavatar) "--disable-libravatar-plugin"
++with stdenv.lib;
+ 
+ assert withMesa -> libGLU != null && libGL != null;
+-assert withWebKit -> (if withGtk2 then webkitgtk24x-gtk2 else webkitgtk) != null;
++assert withWebKit -> webkitgtk != null;
+ 
+-with stdenv.lib;
++assert assertMsg (withGtk2 -> withWebKit == false) "wxGTK30: You cannot enable withWebKit when using withGtk2.";
+ 
+ stdenv.mkDerivation rec {
+   version = "3.0.4";
+@@ -31,7 +32,7 @@ stdenv.mkDerivation rec {
+     [ (if withGtk2 then gtk2 else gtk3) libXinerama libSM libXxf86vm xorgproto gstreamer
+       gst-plugins-base GConf ]
+     ++ optional withMesa libGLU
+-    ++ optional withWebKit (if withGtk2 then webkitgtk24x-gtk2 else webkitgtk)
++    ++ optional withWebKit webkitgtk
+     ++ optionals stdenv.isDarwin [ setfile Carbon Cocoa Kernel QTKit ];
+ 
+   nativeBuildInputs = [ pkgconfig ];
+diff --git a/pkgs/development/libraries/wxwidgets/3.1/default.nix b/pkgs/development/libraries/wxwidgets/3.1/default.nix
+index 8fe75153de6d..0984472e860b 100644
+--- a/pkgs/development/libraries/wxwidgets/3.1/default.nix
++++ b/pkgs/development/libraries/wxwidgets/3.1/default.nix
+@@ -5,15 +5,16 @@
+ , withMesa ? libGLSupported, libGLU ? null, libGL ? null
+ , compat28 ? false, compat30 ? true, unicode ? true
+ , withGtk2 ? true
+-, withWebKit ? false, webkitgtk24x-gtk2 ? null, webkitgtk ? null
++, withWebKit ? false, webkitgtk ? null
+ , AGL ? null, Carbon ? null, Cocoa ? null, Kernel ? null, QTKit ? null
+ }:
+ 
++with stdenv.lib;
+ 
+ assert withMesa -> libGLU != null && libGL != null;
+-assert withWebKit -> (if withGtk2 then webkitgtk24x-gtk2 else webkitgtk) != null;
++assert withWebKit -> webkitgtk != null;
+ 
+-with stdenv.lib;
++assert assertMsg (withGtk2 -> withWebKit == false) "wxGTK31: You cannot enable withWebKit when using withGtk2.";
+ 
+ stdenv.mkDerivation rec {
+   version = "3.1.2";
+@@ -30,7 +31,7 @@ stdenv.mkDerivation rec {
+     [ (if withGtk2 then gtk2 else gtk3) libXinerama libSM libXxf86vm xorgproto gstreamer
+       gst-plugins-base GConf ]
+     ++ optional withMesa libGLU
+-    ++ optional withWebKit (if withGtk2 then webkitgtk24x-gtk2 else webkitgtk)
++    ++ optional withWebKit webkitgtk
+     ++ optionals stdenv.isDarwin [ setfile Carbon Cocoa Kernel QTKit ];
+ 
+   nativeBuildInputs = [ pkgconfig ];
