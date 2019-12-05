@@ -1,15 +1,15 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meteor: 1.8.1 -> 1.8.2
-Date: Thu, 05 Dec 2019 11:25:58 +0000
-Message-ID: <73936.c562089187@nixpkgs.nixlore.dev>
-In-Reply-To: <73936@nixpkgs.nixlore.dev>
-References: <73936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim-unwrapped: 0.4.2 -> 0.4.3
+Date: Thu, 05 Dec 2019 12:44:25 +0000
+Message-ID: <73749.c562113787@nixpkgs.nixlore.dev>
+In-Reply-To: <73749@nixpkgs.nixlore.dev>
+References: <73749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73936#issuecomment-562089187
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73749#issuecomment-562113787
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-kylesferrazza@ I cannot merge. But those that can merge priortise PRs that have already been reviewed.
+I've been using it (and master) without issue since then.
