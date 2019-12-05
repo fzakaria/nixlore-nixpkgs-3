@@ -1,40 +1,39 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nnn: 2.7 -> 2.8.1
-Date: Thu, 05 Dec 2019 03:58:29 +0000
-Message-ID: <75016.patch.244d9b900144@nixpkgs.nixlore.dev>
-In-Reply-To: <75016@nixpkgs.nixlore.dev>
-References: <75016@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mesa: 19.2.6 -> 19.2.7
+Date: Thu, 05 Dec 2019 04:00:22 +0000
+Message-ID: <75017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75016/commits/244d9b9001446e0e6c65a8511a4e97aa50751d14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75017
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jarun/nnn/releases/tag/v2.8.1
-https://github.com/jarun/nnn/releases/tag/v2.8
----
- pkgs/applications/misc/nnn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/nnn/default.nix b/pkgs/applications/misc/nnn/default.nix
-index 38d69406da45..e7c32c130956 100644
---- a/pkgs/applications/misc/nnn/default.nix
-+++ b/pkgs/applications/misc/nnn/default.nix
-@@ -4,13 +4,13 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   pname = "nnn";
--  version = "2.7";
-+  version = "2.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "jarun";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "19kiikjblkq3bx2j6h3f2d467p2v582albqr7nbrm9c1yg4qx38z";
-+    sha256 = "0h7j0wcpwwd2fibggr1nwkqpvhv2i1qnk54c4x6hixx31yidy2l0";
-   };
- 
-   configFile = optionalString (conf!=null) (builtins.toFile "nnn.h" conf);
+https://www.mesa3d.org/relnotes/19.2.7.html
+
+Bugfix release.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @vcunat
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75017
+base-commit: 484b469cafef87f51deea03c5970d67cc47cf2aa
