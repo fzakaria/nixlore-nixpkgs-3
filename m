@@ -1,31 +1,35 @@
-From: "novoxd" <novoxd@users.noreply.github.com>
+From: "Kirill Strukov" <stkirik@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dupeguru: init at 4.0.4
-Date: Thu, 05 Dec 2019 17:12:02 +0000
-Message-ID: <75054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] add novox maintainer
+Date: Thu, 05 Dec 2019 17:12:03 +0000
+Message-ID: <75054.patch.e9767b9ad207@nixpkgs.nixlore.dev>
+In-Reply-To: <75054@nixpkgs.nixlore.dev>
+References: <75054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75054/commits/e9767b9ad2078b72143fc1a86ff53f7c2b60fa06
 X-GitHub-Login: novoxd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add dupeGuru programm https://dupeguru.voltaicideas.net .
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75054
-base-commit: 4974c6fd23787c36094427b11dba554cc035b545
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 02ebefa1a0fa..b23e1614915f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4679,6 +4679,12 @@
+     githubId = 2946283;
+     name = "Brian Cohen";
+   };
++  novoxudonoser = {
++    email = "radnovox@gmail.com";
++    github = "novoxudonoser";
++    githubId = 6052922;
++    name = "Kirill Struokov";
++  };
+   np = {
+     email = "np.nix@nicolaspouillard.fr";
+     github = "np";
