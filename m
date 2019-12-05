@@ -1,15 +1,27 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nnn: 2.7 -> 2.8.1
-Date: Thu, 05 Dec 2019 00:26:27 +0000
-Message-ID: <74971.c561909111@nixpkgs.nixlore.dev>
-In-Reply-To: <74971@nixpkgs.nixlore.dev>
-References: <74971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] micropython: init at 1.12
+Date: Thu, 05 Dec 2019 00:35:49 +0000
+Message-ID: <74964.rc354058485@nixpkgs.nixlore.dev>
+In-Reply-To: <74964.rc353881097@nixpkgs.nixlore.dev>
+References: <74964@nixpkgs.nixlore.dev> <74964.rc353881097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74971#issuecomment-561909111
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74964#discussion_r354058485
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build nnn
+> diff --git a/pkgs/development/interpreters/micropython/default.nix b/pkgs/development/interpreters/micropython/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    pushd ports/unix
+> +    make
+> +    popd
+> +  '';
+> +
+> +  checkPhase = ''
+> +    pushd tests
+> +    MICROPY_MICROPYTHON=../ports/unix/micropython ${pkgs.python3}/bin/python3 ./run-tests
+
+Fixed
