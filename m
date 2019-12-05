@@ -1,114 +1,115 @@
 From: "Christian Kampka" <christian@kampka.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] trilium-server: init at 0.37.8
-Date: Thu, 05 Dec 2019 13:51:08 +0000
-Message-ID: <75047.patch.a84c8599b305@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] trilium-server: Patch logger to use console instead of rolling files
+Date: Thu, 05 Dec 2019 13:51:09 +0000
+Message-ID: <75047.patch.1f060b43a613@nixpkgs.nixlore.dev>
 In-Reply-To: <75047@nixpkgs.nixlore.dev>
 References: <75047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75047/commits/a84c8599b305021891b4bc44f9ae8fceedc2c663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75047/commits/1f060b43a613e722231f22b06e18ebd827904547
 X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/trilium/default.nix | 55 +++++++++++++++++---
- pkgs/top-level/all-packages.nix              |  1 +
- 2 files changed, 48 insertions(+), 8 deletions(-)
+ ...sole-logger-instead-of-rolling-files.patch | 69 +++++++++++++++++++
+ pkgs/applications/office/trilium/default.nix  |  2 +
+ 2 files changed, 71 insertions(+)
+ create mode 100644 pkgs/applications/office/trilium/0001-Use-console-logger-instead-of-rolling-files.patch
 
+diff --git a/pkgs/applications/office/trilium/0001-Use-console-logger-instead-of-rolling-files.patch b/pkgs/applications/office/trilium/0001-Use-console-logger-instead-of-rolling-files.patch
+new file mode 100644
+index 000000000000..1a4350ca71a1
+--- /dev/null
++++ b/pkgs/applications/office/trilium/0001-Use-console-logger-instead-of-rolling-files.patch
+@@ -0,0 +1,69 @@
++From 5be803a1171855f976a5b607970fa3949db72181 Mon Sep 17 00:00:00 2001
++From: Christian Kampka <christian@kampka.net>
++Date: Mon, 9 Dec 2019 19:40:27 +0100
++Subject: [PATCH] Use console logger instead of rolling files
++
++---
++ src/services/log.js | 26 +++-----------------------
++ 1 file changed, 3 insertions(+), 23 deletions(-)
++
++diff --git a/src/services/log.js b/src/services/log.js
++index 1514c209..456c3749 100644
++--- a/src/services/log.js
+++++ b/src/services/log.js
++@@ -1,35 +1,15 @@
++ "use strict";
++ 
++-const fs = require('fs');
++-const dataDir = require('./data_dir');
++-
++-if (!fs.existsSync(dataDir.LOG_DIR)) {
++-    fs.mkdirSync(dataDir.LOG_DIR, 0o700);
++-}
++-
++-const logger = require('simple-node-logger').createRollingFileLogger({
++-    errorEventName: 'error',
++-    logDirectory: dataDir.LOG_DIR,
++-    fileNamePattern: 'trilium-<DATE>.log',
++-    dateFormat:'YYYY-MM-DD'
++-});
++-
++ function info(message) {
++     // info messages are logged asynchronously
++     setTimeout(() => {
++         console.log(message);
++-
++-        logger.info(message);
++     }, 0);
++ }
++ 
++ function error(message) {
++     message = "ERROR: " + message;
++ 
++-    // we're using .info() instead of .error() because simple-node-logger emits weird error for showError()
++-    // errors are logged synchronously to make sure it doesn't get lost in case of crash
++-    logger.info(message);
++-
++     console.trace(message);
++ }
++ 
++@@ -45,12 +25,12 @@ function request(req) {
++     if (req.url.includes(".js.map") || req.url.includes(".css.map")) {
++         return;
++     }
++-
++-    logger.info(req.method + " " + req.url);
+++    if(process.env.DEBUG)
+++        console.log(req.method + " " + req.url);
++ }
++ 
++ module.exports = {
++     info,
++     error,
++     request
++-};
++\ No newline at end of file
+++};
++-- 
++2.23.0
++
 diff --git a/pkgs/applications/office/trilium/default.nix b/pkgs/applications/office/trilium/default.nix
-index 84e351b9d420..ed6715e50f83 100644
+index ed6715e50f83..2c8a85c49338 100644
 --- a/pkgs/applications/office/trilium/default.nix
 +++ b/pkgs/applications/office/trilium/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, autoPatchelfHook, atomEnv, makeWrapper, makeDesktopItem, gtk3, wrapGAppsHook }:
-+{ stdenv, fetchurl, autoPatchelfHook, atomEnv, makeWrapper, makeDesktopItem, gtk3, wrapGAppsHook, zlib, libxkbfile }:
- 
- let
-   description = "Trilium Notes is a hierarchical note taking application with focus on building large personal knowledge bases.";
-@@ -11,12 +11,21 @@ let
-     categories = "Office";
+@@ -20,6 +20,7 @@ let
    };
  
-+  meta = with stdenv.lib; {
-+    inherit description;
-+    homepage = https://github.com/zadam/trilium;
-+    license = licenses.agpl3;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ emmanuelrosa dtzWill kampka ];
-+  };
-+
    version = "0.37.8";
++
  in {
    
    trilium-desktop = stdenv.mkDerivation rec {
-     pname = "trilium-desktop";
-     inherit version;
-+    inherit meta;
+@@ -90,6 +91,7 @@ in {
+       libxkbfile
+     ];
  
-     src = fetchurl {
-       url = "https://github.com/zadam/trilium/releases/download/v${version}/trilium-linux-x64-${version}.tar.xz";
-@@ -58,13 +67,43 @@ in {
-     '';
-   
-     dontStrip = true;
--  
--    meta = with stdenv.lib; {
--      inherit description;
--      homepage = https://github.com/zadam/trilium;
--      license = licenses.agpl3;
--      platforms = platforms.linux;
--      maintainers = with maintainers; [ emmanuelrosa dtzWill ];
-+  };
-+
-+
-+  trilium-server = stdenv.mkDerivation rec {
-+    pname = "trilium-server";
-+    inherit version;
-+    inherit meta;
-+
-+    src = fetchurl {
-+      url = "https://github.com/zadam/trilium/releases/download/v${version}/trilium-linux-x64-server-${version}.tar.xz";
-+      sha256 = "04xhmc60fwvv8ip8mj112z7a9x5ahp51f1hvi20sffs0685mfaj3";
-     };
-+
-+    nativeBuildInputs = [
-+      autoPatchelfHook
-+    ];
-+
-+    buildInputs = [
-+      stdenv.cc.cc.lib
-+      zlib
-+      libxkbfile
-+    ];
-+
-+    installPhase = ''
-+      mkdir -p $out/bin
-+      mkdir -p $out/share/trilium-server
-+
-+      cp -r ./* $out/share/trilium-server
-+    '';
-+
-+    postFixup = ''
-+      cat > $out/bin/trilium-server <<EOF
-+      #!${stdenv.cc.shell}
-+      cd $out/share/trilium-server
-+      exec ./node/bin/node src/www
-+      EOF
-+      chmod a+x $out/bin/trilium-server
-+    '';
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dc7fe5e35d52..192eaa7e5801 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6810,6 +6810,7 @@ in
- 
-   inherit (callPackage ../applications/office/trilium {})
-     trilium-desktop
-+    trilium-server
-     ;
-   trilium = trilium-desktop;
- 
++    patches = [ ./0001-Use-console-logger-instead-of-rolling-files.patch ] ;
+     installPhase = ''
+       mkdir -p $out/bin
+       mkdir -p $out/share/trilium-server
