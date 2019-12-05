@@ -1,40 +1,32 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] heimer: meta
-Date: Thu, 05 Dec 2019 04:28:05 +0000
-Message-ID: <75029.patch.dd6e5066e8ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] heimer: simplify fetched rev, safe for sane repos.
+Date: Thu, 05 Dec 2019 04:28:06 +0000
+Message-ID: <75029.patch.b5f7f21677a2@nixpkgs.nixlore.dev>
 In-Reply-To: <75029@nixpkgs.nixlore.dev>
 References: <75029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75029/commits/dd6e5066e8ffae60c4ba6c530c6f85a681e56a81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75029/commits/b5f7f21677a2f7efac104e7c048fd914a7c83685
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Suggested by @doronbehar in PR review, thanks!
 ---
- pkgs/applications/misc/heimer/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/applications/misc/heimer/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/misc/heimer/default.nix b/pkgs/applications/misc/heimer/default.nix
-index ff5948633d31..1539bb2ed3e4 100644
+index 1539bb2ed3e4..39ae0e046700 100644
 --- a/pkgs/applications/misc/heimer/default.nix
 +++ b/pkgs/applications/misc/heimer/default.nix
-@@ -1,4 +1,4 @@
--{ mkDerivation, fetchFromGitHub, cmake, qttools, qtbase }:
-+{ mkDerivation, lib, fetchFromGitHub, cmake, qttools, qtbase }:
+@@ -7,7 +7,7 @@ mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "juzzlin";
+     repo = pname;
+-    rev = "refs/tags/${version}";
++    rev = version;
+     sha256 = "1gw4w6cvr3vb4zdb1kq8gwmadh2lb0jd0bd2hc7cw2d5kdbjaln7";
+   };
  
- mkDerivation rec {
-   pname = "heimer";
-@@ -13,4 +13,11 @@ mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ qttools qtbase ];
-+
-+  meta = with lib; {
-+    description = "Simple cross-platform mind map and note-taking tool written in Qt";
-+    homepage = "https://github.com/juzzlin/Heimer";
-+    license = licenses.gpl3;
-+    maintainers  = with maintainers; [ dtzWill ];
-+  };
- }
