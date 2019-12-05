@@ -1,73 +1,39 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] firefox: support building version >=70
-Date: Thu, 05 Dec 2019 00:17:21 +0000
-Message-ID: <75006.patch.a681dab02ea5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] firefox: 70.0.1 -> 71.0
+Date: Thu, 05 Dec 2019 00:17:22 +0000
+Message-ID: <75006.patch.1f8126413429@nixpkgs.nixlore.dev>
 In-Reply-To: <75006@nixpkgs.nixlore.dev>
 References: <75006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75006/commits/a681dab02ea5e640424980cc6f53c772cb8adb61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75006/commits/1f8126413429650fa1bccc40f0d67d3cd04d87d8
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 8eb6c64404021e22e34d1c8c9f64ce0a9a7cca99)
 ---
- .../networking/browsers/firefox/common.nix         | 14 ++++++++++++--
- pkgs/top-level/all-packages.nix                    |  1 -
- 2 files changed, 12 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/browsers/firefox/packages.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 1c6ddfc99eb6..740a0dc49d83 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -12,6 +12,12 @@
- , icu, libpng, jemalloc, glib
- , autoconf213, which, gnused, cargo, rustc, llvmPackages
- , rust-cbindgen, nodejs, nasm, fetchpatch
-+
-+# backports of newer libraries for stable firefox >= 70
-+, nss_3_47_1
-+, sqlite_3_30
-+, nspr_4_23
-+
- , debugBuild ? false
- 
- ### optionals
-@@ -112,6 +118,10 @@ let
-     })
-   ] ++ patches;
- 
-+  nss_pkg = if lib.versionAtLeast ffversion "71" then nss_3_47_1 else nss;
-+  nspr_pkg = if lib.versionAtLeast ffversion "71" then nspr_4_23 else nspr;
-+  sqlite_pkg = if lib.versionAtLeast ffversion "70" then sqlite_3_30 else sqlite;
-+
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 8b6df4cb6faf..afa4fc78cf33 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -14,13 +14,12 @@ let
  in
  
- stdenv.mkDerivation rec {
-@@ -133,11 +143,11 @@ stdenv.mkDerivation rec {
-     xorg.libX11 xorg.libXrender xorg.libXft xorg.libXt file
-     libnotify xorg.pixman yasm libGLU_combined
-     xorg.libXScrnSaver xorg.xorgproto
--    xorg.libXext sqlite unzip makeWrapper
-+    xorg.libXext sqlite_pkg unzip makeWrapper
-     libevent libstartup_notification libvpx /* cairo */
-     icu libpng jemalloc glib
-   ]
--  ++ lib.optionals (!isTorBrowserLike) [ nspr nss ]
-+  ++ lib.optionals (!isTorBrowserLike) [ nspr_pkg nss_pkg ]
-   ++ lib.optional (lib.versionOlder ffversion "53") libXdamage
-   ++ lib.optional (lib.versionOlder ffversion "61") hunspell
+ rec {
+-
+   firefox = common rec {
+     pname = "firefox";
+-    ffversion = "70.0.1";
++    ffversion = "71.0";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
+-      sha512 = "0jzga89iyawswma2p2g1ygffivflc8a966v8s5pbz425xhgbcvif1li0y0rbhnc5dc08lh0mr3a9n5sry43rr5nhkqi1vsh1ri1i3kr";
++      sha512 = "0hfjlhwdhfdfzd27d6p3h8ff5m2jphlaipv4zym48bn6g95if1x98q2lb87617bxfm31di4rckjvqb70g9sm3smil6p6bnw2dsvnq1g";
+     };
  
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 68a96c8fbfdd..6db21438373f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18276,7 +18276,6 @@ in
-       libpng = libpng_apng;
-       python = python2;
-       gnused = gnused_422;
--      sqlite = sqlite_3_30;
-       inherit (darwin.apple_sdk.frameworks) CoreMedia ExceptionHandling
-                                             Kerberos AVFoundation MediaToolbox
-                                             CoreLocation Foundation AddressBook;
+     patches = [
