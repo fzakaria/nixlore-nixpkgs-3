@@ -1,15 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unibilium: 2.0.0 -> 20190811
-Date: Thu, 05 Dec 2019 11:13:14 +0000
-Message-ID: <73850.c562084957@nixpkgs.nixlore.dev>
-In-Reply-To: <73850@nixpkgs.nixlore.dev>
-References: <73850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bs-platform: init at 6.2.1
+Date: Thu, 05 Dec 2019 11:19:53 +0000
+Message-ID: <73570.rc354251292@nixpkgs.nixlore.dev>
+In-Reply-To: <73570.rc354243053@nixpkgs.nixlore.dev>
+References: <73570@nixpkgs.nixlore.dev> <73570.rc354243053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73850#issuecomment-562084957
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73570#discussion_r354251292
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sry. done.
+> diff --git a/pkgs/development/compilers/bs-platform/bs-platform-62.nix b/pkgs/development/compilers/bs-platform/bs-platform-62.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +    src = "${src}/ocaml";
+> +  };
+> +in
+> +stdenv.mkDerivation {
+> +  inherit src version;
+> +  pname = "bs-platform";
+> +  BS_RELEASE_BUILD = "true";
+> +  buildInputs = [ nodejs python35 ];
+
+Actually this was explicitely specified in sed happening in `patchPhase`. Now we're using moving target `python3`.
