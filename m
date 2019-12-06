@@ -1,27 +1,36 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services/spacecookie: init
-Date: Fri, 06 Dec 2019 22:09:20 +0000
-Message-ID: <75103.rc355051599@nixpkgs.nixlore.dev>
-In-Reply-To: <75103.patch.25503db8e845@nixpkgs.nixlore.dev>
-References: <75103@nixpkgs.nixlore.dev> <75103.patch.25503db8e845@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [r19.03] ghostscript: catch up with many CVE patches
+Date: Fri, 06 Dec 2019 22:11:50 +0000
+Message-ID: <75121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75103#discussion_r355051599
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75121
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/spacecookie.nix b/nixos/modules/services/networking/spacecookie.nix
-> @@ -0,0 +1,90 @@
-> [...]
-> +
-> +  config = mkIf cfg.enable {
-> +
-> +    systemd.sockets.spacecookie = {
-> +      description = "Socket for the Spacecookie Gopher Server";
-> +      wantedBy = [ "sockets.target" ];
-> +      listenStreams = [ "[::]:${toString cfg.port}" ];
-> +      socketConfig.BindIPv6Only = "both";
+###### Motivation for this change
+Having the same base version as 19.09, it's easy enough to bring all the relevant patches up to the level of #73590.
 
-`socketConfig = {`
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75121
+base-commit: 918f58fcf1e11b12bf051d122b993f9dea3c3fe7
