@@ -1,27 +1,30 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services/spacecookie: init
-Date: Fri, 06 Dec 2019 21:32:41 +0000
-Message-ID: <75103.rc355039575@nixpkgs.nixlore.dev>
-In-Reply-To: <75103.rc354917030@nixpkgs.nixlore.dev>
-References: <75103@nixpkgs.nixlore.dev> <75103.rc354917030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pythonPackages.transformers: init at 2.2.1
+Date: Fri, 06 Dec 2019 21:36:00 +0000
+Message-ID: <75106.rc355040703@nixpkgs.nixlore.dev>
+In-Reply-To: <75106.patch.0ca68b6e7254@nixpkgs.nixlore.dev>
+References: <75106@nixpkgs.nixlore.dev> <75106.patch.0ca68b6e7254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75103#discussion_r355039575
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75106#discussion_r355040703
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/spacecookie.nix b/nixos/modules/services/networking/spacecookie.nix
-> @@ -0,0 +1,89 @@
+> diff --git a/pkgs/development/python-modules/sentencepiece/default.nix b/pkgs/development/python-modules/sentencepiece/default.nix
+> @@ -0,0 +1,16 @@
 > [...]
-> +        ExecStart = "${pkgs.haskellPackages.spacecookie}/bin/spacecookie ${configFile}";
-> +        FileDescriptorStoreMax = 1;
-> +        StandardError = "journal";
-> +        NotifyAccess = "main";
-> +      };
-> +    };
+> +, stdenv
+> +, sentencepiece
+> +, pkgconfig
+> +}:
 > +
-> +    users.users = optionalAttrs (cfg.user == defaultUser) (singleton {
+> +buildPythonPackage rec {
+> +  pname = "sentencepiece";
+> +  inherit (sentencepiece) version src meta;
 
-Done!
+I would probably break this out into a separate commit as well:
+```
+pythonPackages.sentencepiece: init at 0.1.84
+```
