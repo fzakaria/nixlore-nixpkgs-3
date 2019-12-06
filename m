@@ -1,13 +1,13 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] ocamlPackages_latest.phylogenetics: init at unstable-2019-11-15
-Date: Fri, 06 Dec 2019 17:12:46 +0000
-Message-ID: <74837.rc354939290@nixpkgs.nixlore.dev>
+Date: Fri, 06 Dec 2019 17:16:00 +0000
+Message-ID: <74837.rc354940642@nixpkgs.nixlore.dev>
 In-Reply-To: <74837.rc354912241@nixpkgs.nixlore.dev>
 References: <74837@nixpkgs.nixlore.dev> <74837.rc354912241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74837#discussion_r354939290
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74837#discussion_r354940642
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +    gnuplot = callPackage ../development/ocaml-modules/gnuplot {
 > +      inherit (pkgs) gnuplot;
 
-The `ocamlPackages.metrics-unix` package takes as input `gnuplot` from the main package set. This PR changes this input: it gives `ocamlPackages.gnuplot` instead of `pkgs.gnuplot`.
+Sorry, didn't see that.  Done, `metrics-unix` builds correctly.
