@@ -1,15 +1,15 @@
-From: "lordcirth" <lordcirth@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/apache-httpd: fix typo in extraConfig description
-Date: Fri, 06 Dec 2019 20:07:54 +0000
-Message-ID: <75113.c562719722@nixpkgs.nixlore.dev>
-In-Reply-To: <75113@nixpkgs.nixlore.dev>
-References: <75113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/python: improve description of community tools
+Date: Fri, 06 Dec 2019 20:08:16 +0000
+Message-ID: <75074.c562719841@nixpkgs.nixlore.dev>
+In-Reply-To: <75074@nixpkgs.nixlore.dev>
+References: <75074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75113#issuecomment-562719722
-X-GitHub-Login: lordcirth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75074#issuecomment-562719841
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM.
+Note: I took a quick look at how `pip2nix` generates packages and it's also unsafe to mix nixpkgs python packages.
