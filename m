@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.09] signal-desktop: 1.28.0 -> 1.29.0 (backport)
-Date: Fri, 06 Dec 2019 12:57:20 +0000
-Message-ID: <75048.merged.1575637040@nixpkgs.nixlore.dev>
-In-Reply-To: <75048@nixpkgs.nixlore.dev>
-References: <75048@nixpkgs.nixlore.dev>
+Subject: Re: prometheus: error reading base template: open templates/_base.html: no such file or directory
+Date: Fri, 06 Dec 2019 13:03:33 +0000
+Message-ID: <74844.closed.1575637413@nixpkgs.nixlore.dev>
+In-Reply-To: <74844@nixpkgs.nixlore.dev>
+References: <74844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75048
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74844
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.09 as 2ed8568d837ac7aaa5c802fa87f4aa9b8c7a4ea6.
+Closed.
