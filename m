@@ -1,35 +1,47 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Disable native tests for john the ripper
-Date: Fri, 06 Dec 2019 15:48:44 +0000
-Message-ID: <75107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] john: use proper configure flags
+Date: Fri, 06 Dec 2019 15:48:45 +0000
+Message-ID: <75107.patch.73cf5d961bcd@nixpkgs.nixlore.dev>
+In-Reply-To: <75107@nixpkgs.nixlore.dev>
+References: <75107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75107/commits/73cf5d961bcd06d3aa73ab7066cd59049eff8e7f
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+- need --disable-native-tests not --disable-native-macro
+- --with-systemwide is better than -DJOHN_SYSTEMWIDE=1
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+Fixes #74918
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75107
-base-commit: c33bd196a1d1f04e4c99476b24b67c1e4c146421
+ pkgs/tools/security/john/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/security/john/default.nix b/pkgs/tools/security/john/default.nix
+index 4107e9fcf142..de02dc1a3793 100644
+--- a/pkgs/tools/security/john/default.nix
++++ b/pkgs/tools/security/john/default.nix
+@@ -31,7 +31,10 @@ stdenv.mkDerivation rec {
+     export AS=$CC
+     export LD=$CC
+   '';
+-  configureFlags = [ "--disable-native-macro" ];
++  configureFlags = [
++    "--disable-native-tests"
++    "--with-systemwide"
++  ];
+ 
+   buildInputs = [ openssl nss nspr kerberos gmp zlib libpcap re2 ];
+   nativeBuildInputs = [ gcc python3Packages.wrapPython perl makeWrapper ];
+@@ -44,8 +47,6 @@ stdenv.mkDerivation rec {
+   # gcc: error: memdbg.o: No such file or directory
+   enableParallelBuilding = false;
+ 
+-  NIX_CFLAGS_COMPILE = [ "-DJOHN_SYSTEMWIDE=1" ];
+-
+   postInstall = ''
+     mkdir -p "$out/bin" "$out/etc/john" "$out/share/john" "$out/share/doc/john"
+     find -L ../run -mindepth 1 -maxdepth 1 -type f -executable \
