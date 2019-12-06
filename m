@@ -1,27 +1,22 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Add trilium server and module
-Date: Fri, 06 Dec 2019 11:16:34 +0000
-Message-ID: <75047.rc354783756@nixpkgs.nixlore.dev>
-In-Reply-To: <75047.patch.9f97485399e8@nixpkgs.nixlore.dev>
-References: <75047@nixpkgs.nixlore.dev> <75047.patch.9f97485399e8@nixpkgs.nixlore.dev>
+Subject: Re: Rust package fails to build after most recent nixos-unstable upgrade
+Date: Fri, 06 Dec 2019 11:18:25 +0000
+Message-ID: <74812.c562534873@nixpkgs.nixlore.dev>
+In-Reply-To: <74812@nixpkgs.nixlore.dev>
+References: <74812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75047#discussion_r354783756
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74812#issuecomment-562534873
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/trilium.nix b/nixos/modules/services/web-apps/trilium.nix
-> @@ -0,0 +1,102 @@
-> [...]
-> +    };
-> +  };
-> +
-> +  config = lib.mkIf cfg.enable {
-> +    meta.maintainers = with lib.maintainers; [ kampka ];
-> +
-> +    users.groups.trilium = {};
-> +    users.users.trilium = {
-
-I'm starting to wonder if `DynamicUser` would be a good fit here. I think it might, if you were to hard code `dataDir`.
+@colemickens Can you still reproduce this?
+I am running
+```
+let
+  pkgs = import ./. { };
+in pkgs.callPackage ../nixpkgs-wayland/pkgs-disabled/wldash { }
+```
+this both from nixpkgs master and unstable and it seems to work fine
