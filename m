@@ -1,53 +1,42 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glui: 2.36 -> 2.37
-Date: Fri, 06 Dec 2019 09:06:53 +0000
-Message-ID: <75089.patch.a1a42b161560@nixpkgs.nixlore.dev>
-In-Reply-To: <75089@nixpkgs.nixlore.dev>
-References: <75089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gopher: 3.0.11 -> 3.0.17
+Date: Fri, 06 Dec 2019 09:14:34 +0000
+Message-ID: <75090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75089/commits/a1a42b161560097cfdd981850a6215964c34e785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75090
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/glui/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+###### Motivation for this change
+noticed it was out of date in @r-ryantm logs
 
-diff --git a/pkgs/development/libraries/glui/default.nix b/pkgs/development/libraries/glui/default.nix
-index 8ac42375bf92..d84a9227c3b8 100644
---- a/pkgs/development/libraries/glui/default.nix
-+++ b/pkgs/development/libraries/glui/default.nix
-@@ -1,5 +1,5 @@
- { stdenv
--, fetchurl
-+, fetchFromGitHub
- , freeglut
- , libGL
- , libGLU
-@@ -11,17 +11,17 @@
- 
- stdenv.mkDerivation rec {
-   pname = "glui";
--  version = "2.36";
-+  version = "2.37";
- 
--  src = fetchurl {
--    url = "mirror://sourceforge/project/glui/Source/${version}/glui-${version}.tgz";
--    sha256 = "11r7f0k5jlbl825ibhm5c6bck0fn1hbliya9x1f253ikry1mxvy1";
-+  src = fetchFromGitHub {
-+    owner = "libglui";
-+    repo = "glui";
-+    rev = version;
-+    sha256 = "0qg2y8w95s03zay1qsqs8pqxxlg6l9kwm7rrs1qmx0h22sxb360i";
-   };
- 
-   buildInputs = [ freeglut libGLU libGL libXmu libXext libX11 libXi ];
- 
--  preConfigure = ''cd src'';
--
-   installPhase = ''
-     mkdir -p "$out"/{bin,lib,share/glui/doc,include}
-     cp -rT bin "$out/bin"
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+```
+[1 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/75090
+1 package were built:
+gopher
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75090
+base-commit: 0c8dadd9e5dd00ba8644da3398876ed31d286c2b
