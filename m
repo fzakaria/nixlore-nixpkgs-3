@@ -1,15 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ocamlPackages_latest.phylogenetics: init at unstable-2019-11-15
-Date: Fri, 06 Dec 2019 17:17:07 +0000
-Message-ID: <74837.c562660492@nixpkgs.nixlore.dev>
-In-Reply-To: <74837@nixpkgs.nixlore.dev>
-References: <74837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-base: Fix building Wayland support (nullglob fail)
+Date: Fri, 06 Dec 2019 17:18:31 +0000
+Message-ID: <75046.r328343513@nixpkgs.nixlore.dev>
+In-Reply-To: <75046@nixpkgs.nixlore.dev>
+References: <75046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74837#issuecomment-562660492
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75046#pullrequestreview-328343513
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build ocaml-ng.ocamlPackages_4_08.phylogenetics
+Approved.
+
+LGTM. Would be cool if you could do styling fixes in a separate commit though :)
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
