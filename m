@@ -1,13 +1,13 @@
-From: "megheaiulian" <megheaiulian@users.noreply.github.com>
+From: "mt-caret" <mt-caret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/lxd: add productionSetup option
-Date: Tue, 03 Dec 2019 16:19:38 +0000
-Message-ID: <71978.rc353278811@nixpkgs.nixlore.dev>
-In-Reply-To: <71978.patch.3aa72903ba1d@nixpkgs.nixlore.dev>
-References: <71978@nixpkgs.nixlore.dev> <71978.patch.3aa72903ba1d@nixpkgs.nixlore.dev>
+Date: Fri, 06 Dec 2019 03:19:14 +0000
+Message-ID: <71978.rc354650454@nixpkgs.nixlore.dev>
+In-Reply-To: <71978.rc353278811@nixpkgs.nixlore.dev>
+References: <71978@nixpkgs.nixlore.dev> <71978.rc353278811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71978#discussion_r353278811
-X-GitHub-Login: megheaiulian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71978#discussion_r354650454
+X-GitHub-Login: mt-caret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +        LimitMEMLOCK = mkIf cfg.productionSetup "infinity";
 > +        LimitNOFILE = mkIf cfg.productionSetup "1048576";
 
-I think these service settings should always be added (not only in production). The debian lxd packages seems to do that too https://github.com/lxc/lxd-pkg-ubuntu/blob/dpm-bionic/debian/lxd.service#L15.
+Good point. I've added some stuff from https://github.com/lxc/lxd-pkg-ubuntu/blob/dpm-xenial/debian/lxd.service, how does this look?
