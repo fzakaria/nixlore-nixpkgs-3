@@ -1,34 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] pythonPackages.transformers: init at 2.2.1
-Date: Fri, 06 Dec 2019 16:25:02 +0000
-Message-ID: <75106.rc354916358@nixpkgs.nixlore.dev>
-In-Reply-To: <75106.patch.b4ea8b0ffbb3@nixpkgs.nixlore.dev>
-References: <75106@nixpkgs.nixlore.dev> <75106.patch.b4ea8b0ffbb3@nixpkgs.nixlore.dev>
+Date: Fri, 06 Dec 2019 16:25:15 +0000
+Message-ID: <75106.rc354916481@nixpkgs.nixlore.dev>
+In-Reply-To: <75106.patch.8f5fe9637ac8@nixpkgs.nixlore.dev>
+References: <75106@nixpkgs.nixlore.dev> <75106.patch.8f5fe9637ac8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75106#discussion_r354916358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75106#discussion_r354916481
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/sentencepiece/default.nix b/pkgs/development/libraries/sentencepiece/default.nix
-> @@ -0,0 +1,29 @@
+> diff --git a/pkgs/development/python-modules/sacremoses/default.nix b/pkgs/development/python-modules/sacremoses/default.nix
+> @@ -0,0 +1,30 @@
 > [...]
-> +, gperftools
+> +, six
+> +, tqdm
+> +, joblib
 > +}:
 > +
-> +stdenv.mkDerivation rec {
-> +  pname = "sentencepiece";
-> +  version = "0.1.84";
-> +
-> +  src = fetchgit {
+> +buildPythonPackage rec {
+> +  pname = "sacremoses";
+> +  version = "0.0.35";
 
-please use fetchFromGitHub
-```suggestion
-  src = fetchFromGitHub {
-    owner = "google";
-    repo = pname;
-    rev = "v${version";
-    sha = ....
-```
+this should be a separate commit
