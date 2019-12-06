@@ -1,15 +1,29 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Nixos tests ports
-Date: Fri, 06 Dec 2019 08:41:23 +0000
-Message-ID: <75084.merged.1575621683@nixpkgs.nixlore.dev>
-In-Reply-To: <75084@nixpkgs.nixlore.dev>
-References: <75084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.polyline: init at 1.4.0
+Date: Fri, 06 Dec 2019 08:41:30 +0000
+Message-ID: <75071.rc354717576@nixpkgs.nixlore.dev>
+In-Reply-To: <75071.patch.8996b69aa476@nixpkgs.nixlore.dev>
+References: <75071@nixpkgs.nixlore.dev> <75071.patch.8996b69aa476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75084
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75071#discussion_r354717576
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dac791a67da3ead4d784a9bf5780d7a0d1423dbe.
+> diff --git a/pkgs/development/python-modules/polyline/default.nix b/pkgs/development/python-modules/polyline/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  doCheck = false;
+> +
+> +  meta = {
+> +    homepage = https://github.com/hicsail/polyline;
+> +    license = lib.licenses.mit;
+> +    description = "A Python implementation of Google's Encoded Polyline Algorithm Format.";
+> +    longDescription = "polyline is a Python implementation of Google's Encoded Polyline Algorithm Format (http://goo.gl/PvXf8Y). It is essentially a port of https://github.com/mapbox/polyline built with Python 2 and 3 support in mind.";
+> +    maintainers = with lib.maintainers; [ ersin ];
+
+```suggestion
+    maintainers = with maintainers; [ ersin ];
+```
