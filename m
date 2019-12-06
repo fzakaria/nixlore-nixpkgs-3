@@ -1,32 +1,36 @@
-From: "tbenst" <tbenst@users.noreply.github.com>
+From: "Tyler Benster" <tbenst@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bftools: 5.9.2 -> 6.3.0
-Date: Fri, 06 Dec 2019 10:19:13 +0000
-Message-ID: <75095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bftools: 5.9.2 -> 6.3.0
+Date: Fri, 06 Dec 2019 10:19:14 +0000
+Message-ID: <75095.patch.2700559bdc4f@nixpkgs.nixlore.dev>
+In-Reply-To: <75095@nixpkgs.nixlore.dev>
+References: <75095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75095/commits/2700559bdc4f9f9c406737ecaa1db1e5e24924a4
 X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-simple version bump. various upstream bugfixes.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75095
-base-commit: 19c77d9e0b14433b39c1b8191ff2e4e23413904c
+ pkgs/applications/science/biology/bftools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/biology/bftools/default.nix b/pkgs/applications/science/biology/bftools/default.nix
+index 158291049347..29e8bca52625 100644
+--- a/pkgs/applications/science/biology/bftools/default.nix
++++ b/pkgs/applications/science/biology/bftools/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "bftools";
+-  version = "5.9.2";
++  version = "6.3.0";
+ 
+   src = fetchzip {
+     url = "http://downloads.openmicroscopy.org/bio-formats/${version}/artifacts/bftools.zip";
+-    sha256 = "08lmbg3kfxh17q6548il0i2h3f9a6ch8r0r067p14dajhzfpjyqj";
++    sha256 = "02nvvmpfglpah1ihd08aw65g1794w588c988cdar1hfl4s80qwhb";
+   };
+ 
+   installPhase = ''
