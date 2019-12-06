@@ -1,17 +1,16 @@
-From: "equirosa" <equirosa@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] signal-desktop: 1.27.4 -> 1.28.0
-Date: Thu, 05 Dec 2019 22:06:18 +0000
-Message-ID: <73426.c562340045@nixpkgs.nixlore.dev>
-In-Reply-To: <73426@nixpkgs.nixlore.dev>
-References: <73426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.archinfo: init at 8.19.10.30
+Date: Fri, 06 Dec 2019 00:13:23 +0000
+Message-ID: <73464.c562375469@nixpkgs.nixlore.dev>
+In-Reply-To: <73464@nixpkgs.nixlore.dev>
+References: <73464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73426#issuecomment-562340045
-X-GitHub-Login: equirosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73464#issuecomment-562375469
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @equirosa thanks for your PR and welcome to nixpkgs. But if possible please focus on unmaintained packages that actually need a maintainer. Unfortunately we have quite a few of those and could need some help :)
-
-Understood! Will attempt to help where I can! :smile:
+I started https://github.com/angr/nixpkgs , and it should be added to NUR following nix-community/NUR#160.
+Closed as an `angr` related package.
