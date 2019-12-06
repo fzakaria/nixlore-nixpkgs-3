@@ -1,22 +1,22 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rust package fails to build after most recent nixos-unstable upgrade
-Date: Fri, 06 Dec 2019 11:18:25 +0000
-Message-ID: <74812.c562534873@nixpkgs.nixlore.dev>
-In-Reply-To: <74812@nixpkgs.nixlore.dev>
-References: <74812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go: do not replace path to zoneinfo.zip and mime.types
+Date: Fri, 06 Dec 2019 11:19:24 +0000
+Message-ID: <75013.c562535143@nixpkgs.nixlore.dev>
+In-Reply-To: <75013@nixpkgs.nixlore.dev>
+References: <75013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74812#issuecomment-562534873
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75013#issuecomment-562535143
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@colemickens Can you still reproduce this?
-I am running
+The `-f` parameter should point to the git repository you used to make the pull request from: 
+
+```console
+$ git clone https://github.com/fmpwizard/nixpkgs
+$ cd nixpkgs
+$nixpkgs> git checkout issue_54603
+$nixpkgs> nix-env -i go -f .
 ```
-let
-  pkgs = import ./. { };
-in pkgs.callPackage ../nixpkgs-wayland/pkgs-disabled/wldash { }
-```
-this both from nixpkgs master and unstable and it seems to work fine
