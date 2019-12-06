@@ -1,17 +1,21 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] heimer: init at 1.12.0
-Date: Fri, 06 Dec 2019 18:58:44 +0000
-Message-ID: <75029.r328393481@nixpkgs.nixlore.dev>
-In-Reply-To: <75029@nixpkgs.nixlore.dev>
-References: <75029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plplot: init at 5.15.0
+Date: Fri, 06 Dec 2019 19:03:28 +0000
+Message-ID: <74989.rc354984373@nixpkgs.nixlore.dev>
+In-Reply-To: <74989.rc354980068@nixpkgs.nixlore.dev>
+References: <74989@nixpkgs.nixlore.dev> <74989.rc354980068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75029#pullrequestreview-328393481
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74989#discussion_r354984373
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/libraries/plplot/default.nix b/pkgs/development/libraries/plplot/default.nix
+> @@ -0,0 +1,27 @@
+> +{ stdenv, fetchzip, cmake }:
+> +
+> +let pname = "plplot"; in
 
-Commented.
+Resolved. (I had done that to make it non-recursive but I forgot to do so ...)
