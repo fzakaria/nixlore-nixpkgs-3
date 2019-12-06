@@ -1,37 +1,43 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] reptyr: add patch to fix tests
-Date: Fri, 06 Dec 2019 03:45:46 +0000
-Message-ID: <75078@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] reptyr: add patch to fix tests
+Date: Fri, 06 Dec 2019 03:45:47 +0000
+Message-ID: <75078.patch.9461f783f165@nixpkgs.nixlore.dev>
+In-Reply-To: <75078@nixpkgs.nixlore.dev>
+References: <75078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75078/commits/9461f783f1650a38a7b163e9db41615575df6422
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #75076
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @tbenst @7c6f434c
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75078
-base-commit: 0fef5b45e7bd70f6f54c87a7e43cd109fb1b9f5c
+ pkgs/os-specific/linux/reptyr/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/reptyr/default.nix b/pkgs/os-specific/linux/reptyr/default.nix
+index c078fb18c4ee..1635dc064bea 100644
+--- a/pkgs/os-specific/linux/reptyr/default.nix
++++ b/pkgs/os-specific/linux/reptyr/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchFromGitHub, python2 }:
++{ stdenv, lib, fetchFromGitHub, fetchpatch, python2 }:
+ 
+ stdenv.mkDerivation rec {
+   version = "0.7.0";
+@@ -11,6 +11,14 @@ stdenv.mkDerivation rec {
+     sha256 = "1hnijfz1ab34j2h2cxc3f43rmbclyihgn9x9wxa7jqqgb2xm71hj";
+   };
+ 
++  patches = [
++    # Fix tests hanging
++    (fetchpatch {
++      url = "https://github.com/nelhage/reptyr/commit/bca3070ac0f3888b5d37ee162505be81b3b496ff.patch";
++      sha256 = "0w6rpv9k4a80q0ijzdq5hlpr37ncr284piqjv5agy8diniwlilab";
++    })
++  ];
++
+   makeFlags = [ "PREFIX=" "DESTDIR=$(out)" ];
+ 
+   checkInputs = [ (python2.withPackages (p: [ p.pexpect ])) ];
