@@ -1,17 +1,21 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [19.09] gitea: 1.9.6 -> 1.10.1
-Date: Fri, 06 Dec 2019 06:27:28 +0000
-Message-ID: <73741.c562450078@nixpkgs.nixlore.dev>
-In-Reply-To: <73741@nixpkgs.nixlore.dev>
-References: <73741@nixpkgs.nixlore.dev>
+Subject: Re: nvidia-smi only reporting 3/4 GPUs while Ubuntu reports 4/4 GPUs
+Date: Fri, 06 Dec 2019 07:01:40 +0000
+Message-ID: <73804.c562458089@nixpkgs.nixlore.dev>
+In-Reply-To: <73804@nixpkgs.nixlore.dev>
+References: <73804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73741#issuecomment-562450078
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73804#issuecomment-562458089
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flokli No problem and done! :)
+Another way to solve this is to run this at bootup:
 
-@grahamcofborg test gitea
+```
+sudo nvidia-persistenced --persistence-mode
+```
+
+Seems like NixOS requires a persistenced service.
