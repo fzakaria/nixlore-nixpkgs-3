@@ -1,38 +1,37 @@
-From: "Luc Tielen" <luc.tielen@kabisa.nl>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] souffle: 1.7.0 -> 1.7.1
-Date: Fri, 06 Dec 2019 07:00:20 +0000
-Message-ID: <75083.patch.ede47e8aca64@nixpkgs.nixlore.dev>
-In-Reply-To: <75083@nixpkgs.nixlore.dev>
-References: <75083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Nixos tests ports
+Date: Fri, 06 Dec 2019 07:20:16 +0000
+Message-ID: <75084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75083/commits/ede47e8aca64b5889233a63cea8385091f65d9be
-X-GitHub-Login: luc-tielen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75084
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/souffle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/souffle/default.nix b/pkgs/development/compilers/souffle/default.nix
-index 33821bfc2574..35ee7de7a2dc 100644
---- a/pkgs/development/compilers/souffle/default.nix
-+++ b/pkgs/development/compilers/souffle/default.nix
-@@ -10,13 +10,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "souffle";
--  version = "1.7.0";
-+  version = "1.7.1";
- 
-   src = fetchFromGitHub {
-     owner  = "souffle-lang";
-     repo   = "souffle";
-     rev    = version;
--    sha256 = "0q6cwfy3pwmaw3j1hhfk1ivcf03ijyvchyf92wdgrpj6q626kcpj";
-+    sha256 = "0px8kh5875q2iyza4ylpa6vxpy6qxg0qvn2idk1j6dcdf5pdryph";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook bison flex mcpp doxygen graphviz makeWrapper perl ];
+#72828
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @worldofpeace @flokli
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75084
+base-commit: 7132e6b5734966770a0ff5636a9f864f031be590
