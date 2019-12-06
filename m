@@ -1,43 +1,52 @@
-From: "Eduardo Quiros" <eduardo@eduardoquiros.com>
+From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Remove unneeded patch
-Date: Fri, 06 Dec 2019 08:38:28 +0000
-Message-ID: <75087.patch.78323a7f1546@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] edbrowse: update source hash for v3.7.6
+Date: Fri, 06 Dec 2019 08:38:29 +0000
+Message-ID: <75087.patch.d4966371e874@nixpkgs.nixlore.dev>
 In-Reply-To: <75087@nixpkgs.nixlore.dev>
 References: <75087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75087/commits/78323a7f1546b4658d8294dfa36caaded7acb032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75087/commits/d4966371e8744726c8bc25a5ea17d897a010fa85
 X-GitHub-Login: equirosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
++ turn makeFlags into a list
++ update meta.homepage
 ---
- pkgs/applications/editors/edbrowse/default.nix | 10 +---------
- 1 file changed, 1 insertion(+), 9 deletions(-)
+ pkgs/applications/editors/edbrowse/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/editors/edbrowse/default.nix b/pkgs/applications/editors/edbrowse/default.nix
-index 1cd6d4e32913..4f5ae7a0bc83 100644
+index 4f5ae7a0bc83..1161fc8256cb 100644
 --- a/pkgs/applications/editors/edbrowse/default.nix
 +++ b/pkgs/applications/editors/edbrowse/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, fetchpatch, duktape, curl, pcre, readline, openssl, perl, html-tidy }:
-+{ stdenv, fetchFromGitHub, duktape, curl, pcre, readline, openssl, perl, html-tidy }:
+@@ -13,13 +13,16 @@ stdenv.mkDerivation rec {
+     done
+   '';
  
- stdenv.mkDerivation rec {
-   pname = "edbrowse";
-@@ -6,14 +6,6 @@ stdenv.mkDerivation rec {
+-  makeFlags = "-C src prefix=$(out)";
++  makeFlags = [ 
++    "-C src"
++    "prefix=${placeholder "out"}"
++  ];
  
-   buildInputs = [ curl pcre readline openssl duktape perl html-tidy ];
- 
--  patches = [
--    # Fix build against recent libcurl
--    (fetchpatch {
--      url = https://github.com/CMB/edbrowse/commit/5d2b9e21fdf019f461ebe62738d615428d5db963.diff;
--      sha256 = "167q8n0syj3iv6lxrbpv4kvb63j4byj4qxrxayy08bah3pss3gky";
--    })
--  ];
--
-   postPatch = ''
-     for i in ./tools/*.pl
-     do
+   src = fetchFromGitHub {
+     owner = "CMB";
+     repo = "edbrowse";
+     rev = "v${version}";
+-    sha256 = "0i9ivyfy1dd16c89f392kwx6wxgkkpyq2hl32jhzra0fb0zyl0k6";
++    sha256 = "0yk4djb9q8ll94fs57y706bsqlar4pfx6ysasvkzj146926lrh8a";
+   };
+   meta = with stdenv.lib; {
+     description = "Command Line Editor Browser";
+@@ -31,7 +34,7 @@ stdenv.mkDerivation rec {
+       edbrowse can also tap into databases through odbc. It was primarily written by Karl Dahlke.
+       '';
+     license = licenses.gpl1Plus;
+-    homepage = http://edbrowse.org/;
++    homepage = "https://edbrowse.org/";
+     maintainers = with maintainers; [ schmitthenner vrthra equirosa ];
+     platforms = platforms.linux;
+   };
