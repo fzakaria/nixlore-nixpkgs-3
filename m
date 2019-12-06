@@ -1,33 +1,43 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gfortran: use 8.x on darwin
-Date: Fri, 06 Dec 2019 09:54:33 +0000
-Message-ID: <75094@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gfortran: use 8.x on darwin
+Date: Fri, 06 Dec 2019 09:54:34 +0000
+Message-ID: <75094.patch.ec6b44158e1b@nixpkgs.nixlore.dev>
+In-Reply-To: <75094@nixpkgs.nixlore.dev>
+References: <75094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75094/commits/ec6b44158e1b63c07828bd9e2a6edb3810ec9569
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Motivation for this change
 The conditional was introduced in 982d8599fbd9e19bb94e099f07a45697dda38e14,
 but the build has been fixed since then.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75094
-base-commit: e1a41704196f1ba0e766cc65321f3e0fdc94e2c3
+ pkgs/top-level/all-packages.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 488fdb046cd7..7d07749bc6ec 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6942,7 +6942,7 @@ in
+ 
+   vifm = callPackage ../applications/misc/vifm { };
+ 
+-  vifm-full = callPackage ../applications/misc/vifm { 
++  vifm-full = callPackage ../applications/misc/vifm {
+     mediaSupport = true;
+     inherit lib udisks2 python3;
+   };
+@@ -7986,8 +7986,7 @@ in
+     isl = isl_0_17;
+   }));
+ 
+-  # Version 8.x is marked broken on Darwin: https://gist.github.com/GrahamcOfBorg/bef0231b7129681950f03c4ac06781c8.
+-  gfortran = if stdenv.isDarwin then gfortran7 else gfortran8;
++  gfortran = gfortran8;
+ 
+   gfortran48 = wrapCC (gcc48.cc.override {
+     name = "gfortran";
