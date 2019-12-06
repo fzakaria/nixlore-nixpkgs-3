@@ -1,21 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "betawaffle" <betawaffle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] signal-desktop: 1.27.4 -> 1.28.0
-Date: Fri, 06 Dec 2019 12:49:48 +0000
-Message-ID: <73426.c562559039@nixpkgs.nixlore.dev>
-In-Reply-To: <73426@nixpkgs.nixlore.dev>
-References: <73426@nixpkgs.nixlore.dev>
+Subject: Re: Confusing error during upgrade from 18.09 to 19.09
+Date: Fri, 06 Dec 2019 14:27:21 +0000
+Message-ID: <73221.c562591882@nixpkgs.nixlore.dev>
+In-Reply-To: <73221@nixpkgs.nixlore.dev>
+References: <73221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73426#issuecomment-562559039
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73221#issuecomment-562591882
+X-GitHub-Login: betawaffle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @primeos I am a little bit confused, was the commit 7b77666 merged without a pull request?
-
-Yes, I pushed it directly.
-
-> Will attempt to help where I can!
-
-Awesome, thanks :)
+Neat, how do I switch to a non-release nixpkgs such that I can cherry-pick and test that?
