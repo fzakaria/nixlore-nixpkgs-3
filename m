@@ -1,27 +1,27 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] heimer: init at 1.12.0
-Date: Fri, 06 Dec 2019 18:54:56 +0000
-Message-ID: <75029.rc354980949@nixpkgs.nixlore.dev>
-In-Reply-To: <75029.patch.b5f7f21677a2@nixpkgs.nixlore.dev>
-References: <75029@nixpkgs.nixlore.dev> <75029.patch.b5f7f21677a2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plplot: init at 5.15.0
+Date: Fri, 06 Dec 2019 18:55:53 +0000
+Message-ID: <74989.rc354981357@nixpkgs.nixlore.dev>
+In-Reply-To: <74989.patch.e85fe01325f5@nixpkgs.nixlore.dev>
+References: <74989@nixpkgs.nixlore.dev> <74989.patch.e85fe01325f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75029#discussion_r354980949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74989#discussion_r354981357
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/heimer/default.nix b/pkgs/applications/misc/heimer/default.nix
-> @@ -0,0 +1,23 @@
+> diff --git a/pkgs/development/libraries/plplot/default.nix b/pkgs/development/libraries/plplot/default.nix
+> @@ -0,0 +1,27 @@
 > [...]
-> +mkDerivation rec {
-> +  pname = "heimer";
-> +  version = "1.12.0";
+> +let pname = "plplot"; in
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "juzzlin";
-> +    repo = pname;
-> +    rev = "refs/tags/${version}";
+> +stdenv.mkDerivation rec {
+> +  inherit pname;
+> +  version = "5.15.0";
+> +
+> +  src = fetchzip {
+> +    url = "https://downloads.sourceforge.net/project/${pname}/${pname}/${version}%20Source/${pname}-${version}.tar.gz";
 
-Does `rev = version` doesn't work?
+Here is where `pname` becomes useful..
