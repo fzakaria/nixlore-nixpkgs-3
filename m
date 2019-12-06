@@ -1,29 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.polyline: init at 1.4.0
-Date: Fri, 06 Dec 2019 08:41:12 +0000
-Message-ID: <75071.rc354717468@nixpkgs.nixlore.dev>
-In-Reply-To: <75071.patch.8996b69aa476@nixpkgs.nixlore.dev>
-References: <75071@nixpkgs.nixlore.dev> <75071.patch.8996b69aa476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Nixos tests ports
+Date: Fri, 06 Dec 2019 08:41:23 +0000
+Message-ID: <75084.merged.1575621683@nixpkgs.nixlore.dev>
+In-Reply-To: <75084@nixpkgs.nixlore.dev>
+References: <75084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75071#discussion_r354717468
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75084
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/polyline/default.nix b/pkgs/development/python-modules/polyline/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +
-> +  # Tests have dependencies that are pinned to specific versions, which makes
-> +  # builds that run tests unreliable
-> +  doCheck = false;
-> +
-> +  meta = {
-> +    homepage = https://github.com/hicsail/polyline;
-> +    license = lib.licenses.mit;
-
-```suggestion
-    license = licenses.mit;
-```
+Merged into master as dac791a67da3ead4d784a9bf5780d7a0d1423dbe.
