@@ -1,35 +1,38 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] gstreamer: 1.16.2
-Date: Fri, 06 Dec 2019 09:20:35 +0000
-Message-ID: <75091@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] gst_all_1.gst-editing-services: 1.16.1 -> 1.16.2
+Date: Fri, 06 Dec 2019 09:20:36 +0000
+Message-ID: <75091.patch.368cdc6ebbac@nixpkgs.nixlore.dev>
+In-Reply-To: <75091@nixpkgs.nixlore.dev>
+References: <75091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75091/commits/368cdc6ebbacded399cf890c7f07d2f0acccac33
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75091
-base-commit: e1a41704196f1ba0e766cc65321f3e0fdc94e2c3
+ pkgs/development/libraries/gstreamer/ges/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/gstreamer/ges/default.nix b/pkgs/development/libraries/gstreamer/ges/default.nix
+index d62af71d3aea..6e9a604f7946 100644
+--- a/pkgs/development/libraries/gstreamer/ges/default.nix
++++ b/pkgs/development/libraries/gstreamer/ges/default.nix
+@@ -15,13 +15,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gstreamer-editing-services";
+-  version = "1.16.1";
++  version = "1.16.2";
+ 
+   outputs = [ "out" "dev" ];
+ 
+   src = fetchurl {
+     url = "${meta.homepage}/src/${pname}/${pname}-${version}.tar.xz";
+-    sha256 = "10375z5mc3bwfs07mhmfx943sbp55z8m8ihp9xpcknkdks7qg168";
++    sha256 = "05hcf3prna8ajjnqd53221gj9syarrrjbgvjcbhicv0c38csc1hf";
+   };
+ 
+   patches = [
