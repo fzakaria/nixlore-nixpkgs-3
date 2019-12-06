@@ -1,23 +1,17 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: joplin-desktop: can't start from gnome menu
-Date: Fri, 06 Dec 2019 20:04:03 +0000
-Message-ID: <73981.c562718494@nixpkgs.nixlore.dev>
-In-Reply-To: <73981@nixpkgs.nixlore.dev>
-References: <73981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.09] nixos/libinput: apply options to all device types
+Date: Fri, 06 Dec 2019 20:50:41 +0000
+Message-ID: <73785.c562732521@nixpkgs.nixlore.dev>
+In-Reply-To: <73785@nixpkgs.nixlore.dev>
+References: <73785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73981#issuecomment-562718494
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73785#issuecomment-562732521
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From AppRun:
-```
-# exit immediately if $DESKTOPINTEGRATION is not empty
-if [ ! -z "$DESKTOPINTEGRATION" ] ; then
-  exit 0
-fi
-```
+Well, actually my setup is broken. I can't set natural scrolling to work only in my touchpad and not in mouse. It is either all devices (using `services.xserver.libinput.naturalScrolling = true`) or nothing. I tried both `services.xserver.extraConfig` and `services.xserver.inputClassSection` and they both don't work.
 
-This would stop AppImage from creating the wrong desktop icon
+Could we revert this PR @lheckemann @worldofpeace? Or at least, there is some solution for this problem? It is really awful to have natural scrolling for both mouse and touchpad, however touchpad without natural scrolling is very strange.
