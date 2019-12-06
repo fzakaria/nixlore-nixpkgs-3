@@ -1,15 +1,19 @@
-From: "oneingan" <oneingan@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk11: split gnome3 and gnome2 deps
-Date: Fri, 06 Dec 2019 01:27:26 +0000
-Message-ID: <73407.c562392093@nixpkgs.nixlore.dev>
-In-Reply-To: <73407@nixpkgs.nixlore.dev>
-References: <73407@nixpkgs.nixlore.dev>
+Subject: Re: Confusing error during upgrade from 18.09 to 19.09
+Date: Fri, 06 Dec 2019 07:46:25 +0000
+Message-ID: <73221.c562469399@nixpkgs.nixlore.dev>
+In-Reply-To: <73221@nixpkgs.nixlore.dev>
+References: <73221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73407#issuecomment-562392093
-X-GitHub-Login: oneingan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73221#issuecomment-562469399
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry but i don't know. i'm not very familiar with Java stuff. Anyways I feel confident to research and test it.
+This should have been fixed since 943508a7fa95ce6aa8f14a9a717881e436b3816e. Can you check if cherry-picking that commit works for you?
+
+We might want to backport that.
+
+cc @fpletz @andir
