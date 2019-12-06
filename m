@@ -1,27 +1,15 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Add trilium server and module
-Date: Fri, 06 Dec 2019 13:30:02 +0000
-Message-ID: <75047.rc354832213@nixpkgs.nixlore.dev>
-In-Reply-To: <75047.rc354614089@nixpkgs.nixlore.dev>
-References: <75047@nixpkgs.nixlore.dev> <75047.rc354614089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uw-ttyp0: init at 1.3
+Date: Fri, 06 Dec 2019 15:03:56 +0000
+Message-ID: <74864.c562606743@nixpkgs.nixlore.dev>
+In-Reply-To: <74864@nixpkgs.nixlore.dev>
+References: <74864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75047#discussion_r354832213
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74864#issuecomment-562606743
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/trilium.nix b/nixos/modules/services/web-apps/trilium.nix
-> @@ -0,0 +1,102 @@
-> [...]
-> +      group = "trilium";
-> +      home = cfg.dataDir;
-> +      isSystemUser = true;
-> +    };
-> +
-> +    systemd.services = {
-> +      trilium-server-setup = let 
-> +        configIni = pkgs.writeText "trilium-config.ini" ''
-
-Added a configuration option for nginx, I have no experience with other servers I'm afraid.
+You must have missed my PR #72368. It's basically the same thing with additional generation of .psf fonts and a patch to make the package deterministic.
