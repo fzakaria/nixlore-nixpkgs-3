@@ -1,27 +1,27 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mindustry: init at 99 (and updates)
-Date: Fri, 06 Dec 2019 18:17:39 +0000
-Message-ID: <72306.rc354966021@nixpkgs.nixlore.dev>
-In-Reply-To: <72306.rc354336332@nixpkgs.nixlore.dev>
-References: <72306@nixpkgs.nixlore.dev> <72306.rc354336332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sanoid: add package, NixOS module and test
+Date: Fri, 06 Dec 2019 19:51:05 +0000
+Message-ID: <72060.rc355003462@nixpkgs.nixlore.dev>
+In-Reply-To: <72060.rc340298721@nixpkgs.nixlore.dev>
+References: <72060@nixpkgs.nixlore.dev> <72060.rc340298721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72306#discussion_r354966021
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72060#discussion_r355003462
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/mindustry/default.nix b/pkgs/games/mindustry/default.nix
-> @@ -0,0 +1,106 @@
+> diff --git a/nixos/modules/services/backup/sanoid.nix b/nixos/modules/services/backup/sanoid.nix
+> @@ -0,0 +1,163 @@
 > [...]
-> +    desktopName = "Mindustry";
-> +    exec = "mindustry";
-> +    icon = "mindustry";
-> +  };
 > +
-> +  postPatch = ''
-> +    # Remove unbuildable iOS stuff
-> +    sed -i '163,196d' build.gradle
+> +    config = mkIf cfg.enable {
+> +      systemd.services.sanoid = {
+> +        description = "Sanoid snapshot service";
+> +        serviceConfig.ExecStart = "${pkgs.sanoid}/bin/sanoid --cron --configdir=${configDir} ${cfg.extraArgs}";
+> +        after = [ "zfs.target" ];
+> +        startAt = cfg.interval;
+> +      };
 
-Great idea, thank you! Updated.
+See: https://github.com/jimsalterjrs/sanoid/pull/463
