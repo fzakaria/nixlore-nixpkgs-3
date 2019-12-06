@@ -1,27 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.polyline: init at 1.4.0
-Date: Fri, 06 Dec 2019 21:28:15 +0000
-Message-ID: <75071.rc355038018@nixpkgs.nixlore.dev>
-In-Reply-To: <75071.rc354717171@nixpkgs.nixlore.dev>
-References: <75071@nixpkgs.nixlore.dev> <75071.rc354717171@nixpkgs.nixlore.dev>
+Subject: hackage-packages.nix: systemd and spacecookie use wrong versions of dependencies
+Date: Fri, 06 Dec 2019 21:29:51 +0000
+Message-ID: <75119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75071#discussion_r355038018
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75119
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/polyline/default.nix b/pkgs/development/python-modules/polyline/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    sha256 = "0x60lm3ccq9zrcqlzyk041xgr1mi0k9lzyyv3cbbdiq9kb88jzvw";
-> +  };
-> +
-> +  propagatedBuildInputs = [ six ];
-> +
-> +  # Tests have dependencies that are pinned to specific versions, which makes
-> +  # builds that run tests unreliable
-> +  doCheck = false;
+`spacecookie` is currently marked as broken, since in its dependencies `systemd` is specified instead of `systemd_2_2_0` which would be required (constraint `>= 2.1.0`). `systemd_2_2_0` in turn is also broken, since it uses `network` instead of `network_3_1_1_1` which would be needed.
 
-no, setuptools doesn't require specific versions, it requires what is specified by `tests_require`. It just happens that this package has pinned versions, e.g `XX==Y.Y`
+From looking at `hackage2nix` I couldn't figure out, what exactly goes wrong when figuring out the dependencies and their constraints for those two packages.
+
+Any pointers helping me to fix this would be appreciated!
+
+cc @peti
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/75119
