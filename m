@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ersinakinci" <ersinakinci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gvisor: init at 2018-11-10
-Date: Thu, 05 Dec 2019 00:28:45 +0000
-Message-ID: <50218.closed.1575505725@nixpkgs.nixlore.dev>
-In-Reply-To: <50218@nixpkgs.nixlore.dev>
-References: <50218@nixpkgs.nixlore.dev>
+Subject: Re: ssh-add doesn't work anymore
+Date: Fri, 06 Dec 2019 17:56:08 +0000
+Message-ID: <50455.c562674586@nixpkgs.nixlore.dev>
+In-Reply-To: <50455@nixpkgs.nixlore.dev>
+References: <50455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50218
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50455#issuecomment-562674586
+X-GitHub-Login: ersinakinci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Also works for me after a reboot. Odd.
