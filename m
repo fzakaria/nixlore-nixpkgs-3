@@ -1,47 +1,34 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] john: use proper configure flags
-Date: Fri, 06 Dec 2019 15:48:45 +0000
-Message-ID: <75107.patch.73cf5d961bcd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] john: update meta
+Date: Fri, 06 Dec 2019 15:48:46 +0000
+Message-ID: <75107.patch.a36c36a87b5f@nixpkgs.nixlore.dev>
 In-Reply-To: <75107@nixpkgs.nixlore.dev>
 References: <75107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75107/commits/73cf5d961bcd06d3aa73ab7066cd59049eff8e7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75107/commits/a36c36a87b5fa3174e7304430fa5e19af35c6e0c
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- need --disable-native-tests not --disable-native-macro
-- --with-systemwide is better than -DJOHN_SYSTEMWIDE=1
-
-Fixes #74918
+- set platforms to unix
+- add myself as maintainer
 ---
- pkgs/tools/security/john/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/tools/security/john/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/security/john/default.nix b/pkgs/tools/security/john/default.nix
-index 4107e9fcf142..de02dc1a3793 100644
+index de02dc1a3793..841a23814910 100644
 --- a/pkgs/tools/security/john/default.nix
 +++ b/pkgs/tools/security/john/default.nix
-@@ -31,7 +31,10 @@ stdenv.mkDerivation rec {
-     export AS=$CC
-     export LD=$CC
-   '';
--  configureFlags = [ "--disable-native-macro" ];
-+  configureFlags = [
-+    "--disable-native-tests"
-+    "--with-systemwide"
-+  ];
- 
-   buildInputs = [ openssl nss nspr kerberos gmp zlib libpcap re2 ];
-   nativeBuildInputs = [ gcc python3Packages.wrapPython perl makeWrapper ];
-@@ -44,8 +47,6 @@ stdenv.mkDerivation rec {
-   # gcc: error: memdbg.o: No such file or directory
-   enableParallelBuilding = false;
- 
--  NIX_CFLAGS_COMPILE = [ "-DJOHN_SYSTEMWIDE=1" ];
--
-   postInstall = ''
-     mkdir -p "$out/bin" "$out/etc/john" "$out/share/john" "$out/share/doc/john"
-     find -L ../run -mindepth 1 -maxdepth 1 -type f -executable \
+@@ -68,7 +68,7 @@ stdenv.mkDerivation rec {
+     description = "John the Ripper password cracker";
+     license = licenses.gpl2;
+     homepage = https://github.com/magnumripper/JohnTheRipper/;
+-    maintainers = with maintainers; [ offline ];
+-    platforms = [ "x86_64-linux" "x86_64-darwin"];
++    maintainers = with maintainers; [ offline matthewbauer ];
++    platforms = platforms.unix;
+   };
+ }
