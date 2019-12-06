@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ocamlPackages_latest.phylogenetics: init at unstable-2019-11-15
-Date: Fri, 06 Dec 2019 17:53:29 +0000
-Message-ID: <74837.merged.1575654809@nixpkgs.nixlore.dev>
-In-Reply-To: <74837@nixpkgs.nixlore.dev>
-References: <74837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pandoc-imagine: unstable-2018-11-19 -> 0.1.6
+Date: Fri, 06 Dec 2019 18:25:12 +0000
+Message-ID: <75044.r328377957@nixpkgs.nixlore.dev>
+In-Reply-To: <75044@nixpkgs.nixlore.dev>
+References: <75044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74837
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75044#pullrequestreview-328377957
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34084d471e24205c211aa8384e0316680bfc1feb.
+Approved.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
