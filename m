@@ -1,23 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phoronix-test-suite: add tests
-Date: Fri, 06 Dec 2019 23:11:56 +0000
-Message-ID: <75117.rc355068091@nixpkgs.nixlore.dev>
-In-Reply-To: <75117.patch.e9007b3e3ebc@nixpkgs.nixlore.dev>
-References: <75117@nixpkgs.nixlore.dev> <75117.patch.e9007b3e3ebc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services/spacecookie: init
+Date: Fri, 06 Dec 2019 23:14:32 +0000
+Message-ID: <75103.rc355068625@nixpkgs.nixlore.dev>
+In-Reply-To: <75103.rc355047321@nixpkgs.nixlore.dev>
+References: <75103@nixpkgs.nixlore.dev> <75103.rc355047321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75117#discussion_r355068091
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75103#discussion_r355068625
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/phoronix-test-suite/default.nix b/pkgs/tools/misc/phoronix-test-suite/default.nix
-> @@ -19,6 +19,10 @@ stdenv.mkDerivation rec {
->      --prefix PATH : ${stdenv.lib.makeBinPath [ gnumake gcc ]}
->    '';
->  
-> +  passthru.tests = {
-> +    tests = callPackage ./tests.nix { };
+> diff --git a/nixos/modules/services/networking/spacecookie.nix b/nixos/modules/services/networking/spacecookie.nix
+> @@ -0,0 +1,90 @@
+> [...]
+> +
+> +    systemd.services.spacecookie = {
+> +      description = "Spacecookie Gopher Server";
+> +      wantedBy = [ "multi-user.target" ];
+> +      requires = [ "spacecookie.socket" ];
+> +
+> +      preStart = ''
+> +        mkdir -p ${cfg.root}
 
-`simple-execution` or `run-dummy-command` might be better.
+I guess I'll just omit it, it's not important.
