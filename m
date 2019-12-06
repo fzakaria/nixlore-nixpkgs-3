@@ -1,15 +1,37 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Keybinding/keyboard issues under GNOME
-Date: Fri, 06 Dec 2019 18:33:06 +0000
-Message-ID: <75110.c562687416@nixpkgs.nixlore.dev>
-In-Reply-To: <75110@nixpkgs.nixlore.dev>
-References: <75110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] welle-io: 2.0 -> 2.1
+Date: Fri, 06 Dec 2019 18:33:58 +0000
+Message-ID: <75112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75110#issuecomment-562687416
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75112
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At least the Emacs issue is now solved. For some reason, unbeknownst to me, I had `Alt-Shift` enabled under Gnome Tweaks -> Keyboard & Mouse -> Additional Layout Options -> Switching to another layout. Seems strange as I don't even have or had multiple layouts to switch between. Not sure how but perhaps I somehow enabled that option accidentally... In any case turning it off fixed the problem
+###### Motivation for this change
+https://github.com/AlbrechtL/welle.io/releases
+
+###### Things done
+* Test with RTL-SDR device
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @ck3d
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75112
+base-commit: 3ccbce4b128a202753aa19fc6f8a34f46f86e8b3
