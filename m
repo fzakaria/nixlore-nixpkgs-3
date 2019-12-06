@@ -1,15 +1,37 @@
 From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: reptyr: build hangs on master
-Date: Fri, 06 Dec 2019 03:31:35 +0000
-Message-ID: <75076.c562417908@nixpkgs.nixlore.dev>
-In-Reply-To: <75076@nixpkgs.nixlore.dev>
-References: <75076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] reptyr: add patch to fix tests
+Date: Fri, 06 Dec 2019 03:45:46 +0000
+Message-ID: <75078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75076#issuecomment-562417908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75078
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is fixed in reptyr master, bisected to: https://github.com/nelhage/reptyr/commit/bca3070ac0f3888b5d37ee162505be81b3b496ff
+###### Motivation for this change
+
+Fixes #75076
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @tbenst @7c6f434c
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75078
+base-commit: 0fef5b45e7bd70f6f54c87a7e43cd109fb1b9f5c
