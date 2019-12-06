@@ -1,51 +1,37 @@
-From: "Sheng Wang" <sheng@a64.work>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] makemkv: 1.14.6 -> 1.14.7
-Date: Fri, 06 Dec 2019 12:47:25 +0000
-Message-ID: <75096.patch.62fe4b9fa6e0@nixpkgs.nixlore.dev>
-In-Reply-To: <75096@nixpkgs.nixlore.dev>
-References: <75096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go-ethereum: 1.9.8 -> 1.9.9
+Date: Fri, 06 Dec 2019 12:55:51 +0000
+Message-ID: <75097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75096/commits/62fe4b9fa6e0a3afeefdfdd307248172011ce97f
-X-GitHub-Login: wakira
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75097
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-Bug fixes:
-- Better compatibility for decrypted AACS 2.1 FMTS files
-- Fixed variable expansion bug for default file name template
----
- pkgs/applications/video/makemkv/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Update `go-ethereum` to the latest release.
+- https://github.com/ethereum/go-ethereum/releases/tag/v1.9.9
 
-diff --git a/pkgs/applications/video/makemkv/default.nix b/pkgs/applications/video/makemkv/default.nix
-index 563421a94efe..ca202c5ce603 100644
---- a/pkgs/applications/video/makemkv/default.nix
-+++ b/pkgs/applications/video/makemkv/default.nix
-@@ -3,21 +3,21 @@
- }:
- 
- let
--  version = "1.14.6";
-+  version = "1.14.7";
-   # Using two URLs as the first one will break as soon as a new version is released
-   src_bin = fetchurl {
-     urls = [
-       "http://www.makemkv.com/download/makemkv-bin-${version}.tar.gz"
-       "http://www.makemkv.com/download/old/makemkv-bin-${version}.tar.gz"
-     ];
--    sha256 = "0dy4x0qmha9gxqk186q6gpcdisw838gjf4vl6k73ffnm6rpk09n4";
-+    sha256 = "19j62vyk8havv38lh35108f7jmrqiqzikl3aqlsncxxa69m6fv5n";
-   };
-   src_oss = fetchurl {
-     urls = [
-       "http://www.makemkv.com/download/makemkv-oss-${version}.tar.gz"
-       "http://www.makemkv.com/download/old/makemkv-oss-${version}.tar.gz"
-     ];
--    sha256 = "05krnb435x3hfy9mhnl2g300rmaihr9glqmpzi5zkcvzwsfmr34x";
-+    sha256 = "1w6b4cvhfg1dv2claam0l6slhjqzy0n2lvwk1ggkh4c561qbfp59";
-   };
- in mkDerivation {
-   pname = "makemkv";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @adisbladis @asymmetric @lionello
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75097
+base-commit: 866dd4c0b4fbdc504730e6910293340127589353
