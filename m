@@ -1,60 +1,33 @@
-From: "Nikolay Korotkiy" <sikmir@gmail.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] podman-compose: init at 0.1.5
-Date: Fri, 06 Dec 2019 09:45:33 +0000
-Message-ID: <75093.patch.2a6a39bc8cfd@nixpkgs.nixlore.dev>
-In-Reply-To: <75093@nixpkgs.nixlore.dev>
-References: <75093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gfortran: use 8.x on darwin
+Date: Fri, 06 Dec 2019 09:54:33 +0000
+Message-ID: <75094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75093/commits/2a6a39bc8cfd9f324f9c5f1c80996f87c48c7db5
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75094
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../virtualization/podman-compose/default.nix | 21 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/applications/virtualization/podman-compose/default.nix
+## Motivation for this change
+The conditional was introduced in 982d8599fbd9e19bb94e099f07a45697dda38e14,
+but the build has been fixed since then.
 
-diff --git a/pkgs/applications/virtualization/podman-compose/default.nix b/pkgs/applications/virtualization/podman-compose/default.nix
-new file mode 100644
-index 000000000000..31755f87f63c
---- /dev/null
-+++ b/pkgs/applications/virtualization/podman-compose/default.nix
-@@ -0,0 +1,21 @@
-+{ lib, buildPythonApplication, fetchPypi, podman, pyyaml }:
-+
-+buildPythonApplication rec {
-+  version = "0.1.5";
-+  pname = "podman-compose";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1sgbc889zq127qhxa9frhswa1mid19fs5qnyzfihx648y5i968pv";
-+  };
-+
-+  propagatedBuildInputs = [ pyyaml podman ];
-+
-+  meta = with lib; {
-+    description = "An implementation of docker-compose with podman backend";
-+    homepage = "https://github.com/containers/podman-compose";
-+    license = licenses.gpl2;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ sikmir ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 488fdb046cd7..caa96c418e8a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5721,6 +5721,8 @@ in
- 
-   podman = callPackage ../applications/virtualization/podman { };
- 
-+  podman-compose = python3Packages.callPackage ../applications/virtualization/podman-compose {};
-+
-   pod2mdoc = callPackage ../tools/misc/pod2mdoc { };
- 
-   poedit = callPackage ../tools/text/poedit { };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75094
+base-commit: e1a41704196f1ba0e766cc65321f3e0fdc94e2c3
