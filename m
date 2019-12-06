@@ -1,29 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services/spacecookie: init
-Date: Fri, 06 Dec 2019 21:55:49 +0000
-Message-ID: <75103.rc355047321@nixpkgs.nixlore.dev>
-In-Reply-To: <75103.patch.25503db8e845@nixpkgs.nixlore.dev>
-References: <75103@nixpkgs.nixlore.dev> <75103.patch.25503db8e845@nixpkgs.nixlore.dev>
+Subject: Re: Keybinding/keyboard issues under GNOME
+Date: Fri, 06 Dec 2019 21:57:53 +0000
+Message-ID: <75110.c562751916@nixpkgs.nixlore.dev>
+In-Reply-To: <75110@nixpkgs.nixlore.dev>
+References: <75110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75103#discussion_r355047321
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75110#issuecomment-562751916
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/spacecookie.nix b/nixos/modules/services/networking/spacecookie.nix
-> @@ -0,0 +1,90 @@
-> [...]
-> +
-> +    systemd.services.spacecookie = {
-> +      description = "Spacecookie Gopher Server";
-> +      wantedBy = [ "multi-user.target" ];
-> +      requires = [ "spacecookie.socket" ];
-> +
-> +      preStart = ''
-> +        mkdir -p ${cfg.root}
-
-We don't `mkdir` the document root with our `httpd` service. I can't recall, but I thought that was an intentional design decision... :thinking:
-
-If you're going to proceed with creating the document root please use `systemd.tmpfiles.rules` instead of `mkdir`.
+Gnome binds `Super-N` to `switch-application-n` by default (where `n` refers to the nth application in the dash). As far as I know having two actions bound to the same key combo results in only one of the actions being bound. And it's random from start to start which actions get there «first». So I'm fairly certain this is an upstream issue.
