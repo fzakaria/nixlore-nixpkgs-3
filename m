@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] statserial: init at 1.1
-Date: Fri, 06 Dec 2019 18:30:48 +0000
-Message-ID: <75073.r328380888@nixpkgs.nixlore.dev>
-In-Reply-To: <75073@nixpkgs.nixlore.dev>
-References: <75073@nixpkgs.nixlore.dev>
+Subject: Re: Keybinding/keyboard issues under GNOME
+Date: Fri, 06 Dec 2019 18:33:06 +0000
+Message-ID: <75110.c562687416@nixpkgs.nixlore.dev>
+In-Reply-To: <75110@nixpkgs.nixlore.dev>
+References: <75110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75073#pullrequestreview-328380888
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75110#issuecomment-562687416
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+At least the Emacs issue is now solved. For some reason, unbeknownst to me, I had `Alt-Shift` enabled under Gnome Tweaks -> Keyboard & Mouse -> Additional Layout Options -> Switching to another layout. Seems strange as I don't even have or had multiple layouts to switch between. Not sure how but perhaps I somehow enabled that option accidentally... In any case turning it off fixed the problem
