@@ -1,35 +1,35 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] souffle: 1.7.0 -> 1.7.1
-Date: Fri, 06 Dec 2019 09:30:21 +0000
-Message-ID: <75083.r328084897@nixpkgs.nixlore.dev>
-In-Reply-To: <75083@nixpkgs.nixlore.dev>
-References: <75083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] podman-compose: init at 0.1.5
+Date: Fri, 06 Dec 2019 09:45:32 +0000
+Message-ID: <75093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75083#pullrequestreview-328084897
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75093
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+[README](https://github.com/containers/podman-compose/blob/master/README.md)
 
-diff LGTM
-executable seems to work
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+```sh
+$ nix path-info -Sh /nix/store/rjxw9zakrqlpj9fmdwljzwg12y04q0n5-podman-compose-0.1.5
+/nix/store/rjxw9zakrqlpj9fmdwljzwg12y04q0n5-podman-compose-0.1.5	 188.6M
+```
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-[3 built, 7 copied (25.6 MiB), 5.5 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/75083
-1 package were built:
-souffle
-```
-
-although, i noticed this:
-```
-[nix-shell:/home/jon/.cache/nix-review/pr-75083]$ ./results/souffle/bin/souffle --version
-Souffle: unknown
-Copyright (c) 2016-18 The Souffle Developers.
-Copyright (c) 2013-16 Oracle and/or its affiliates.
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75093
+base-commit: 456d826c1d205391a7afa65fecb9f1001dd6d145
