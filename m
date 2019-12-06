@@ -1,43 +1,29 @@
-From: "Anders Riutta" <ariutta@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc/python: improve description of community tools
-Date: Fri, 06 Dec 2019 01:18:28 +0000
-Message-ID: <75074.patch.edf3b08846df@nixpkgs.nixlore.dev>
-In-Reply-To: <75074@nixpkgs.nixlore.dev>
-References: <75074@nixpkgs.nixlore.dev>
+Subject: polkit prompt shows multiple users
+Date: Fri, 06 Dec 2019 01:50:30 +0000
+Message-ID: <75075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75074/commits/edf3b08846df5c58ac9d2251da4c95f3817bf3bc
-X-GitHub-Login: ariutta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75075
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added pip2nix, nixpkgs-pytools and poetry2nix. Removed [python2nix](https://github.com/proger/python2nix), because it's been broken [since 2017](https://github.com/NixOS/nixpkgs/issues/30887) and is [still broken](https://github.com/proger/python2nix/issues/6).
----
- doc/languages-frameworks/python.section.md | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+On 19.09, when you `pkexec` on NixOS with default settings and your user being part of unix group `wheel`, you get a prompt whether you want to get admin capabilities via your user or the `root` user.
 
-diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-index 1bedebd11902..273561701151 100644
---- a/doc/languages-frameworks/python.section.md
-+++ b/doc/languages-frameworks/python.section.md
-@@ -865,11 +865,15 @@ Note: There is a boolean value `lib.inNixShell` set to `true` if nix-shell is in
- 
- ### Tools
- 
--Packages inside nixpkgs are written by hand. However many tools exist in
--community to help save time. No tool is preferred at the moment.
-+Packages inside nixpkgs are written by hand. However the Nix community has created many tools
-+to help save time. No tool is preferred at the moment, but the following may be of interest:
- 
--- [pypi2nix](https://github.com/nix-community/pypi2nix): Generate Nix expressions for your Python project. Note that [sharing derivations from pypi2nix with nixpkgs is possible but not encouraged](https://github.com/nix-community/pypi2nix/issues/222#issuecomment-443497376).
--- [python2nix](https://github.com/proger/python2nix) by Vladimir Kirillov.
-+- [pypi2nix](https://github.com/nix-community/pypi2nix): generate Nix expressions for Python packages.
-+- [pip2nix](https://github.com/nix-community/pip2nix): generate Nix expressions for Python packages.
-+- [nixpkgs-pytools](https://github.com/nix-community/nixpkgs-pytools): tools for removing the tedious nature of creating nixpkgs derivations.
-+- [poetry2nix](https://github.com/nix-community/poetry2nix): turn Poetry projects into Nix derivations without the need to actually write Nix expressions.
-+
-+Note that pypi2nix maintains a separate package tree from nixpkgs, so Python package derivations from pypi2nix and nixpkgs [should not be used together](https://github.com/nix-community/pypi2nix/issues/222#issuecomment-443497376). But Python package derivations from pip2nix or nixpkgs-pytools can be used together with those from nixpkgs.
- 
- ### Deterministic builds
- 
+This is somewhat inconvenient, because you always have to choose the user by clicking on it (or pressing a number key in the terminal); on other systems like Ubuntu, it somehow figures out that these two are identical and prompts immediately for the password.
+
+In
+https://github.com/NixOS/nixpkgs/blob/a7aa5dbb194edff49f045882225b7568737611dd/nixos/modules/security/polkit.nix#L45
+
+we have both `[ "unix-user:0" "unix-group:wheel" ]` as the default.
+
+Setting it to `[ "unix-group:wheel" ]` only generates only 1 prompt.
+
+What is the first one good for, should we just remove it from the default, given that adding users to the `wheel` is the default way of "making them admins"?
+
+Or do we somehow want to depart from the unix group approach of making people admins?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/75075
