@@ -1,15 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Disable native tests for john the ripper
-Date: Fri, 06 Dec 2019 20:32:05 +0000
-Message-ID: <75107.merged.1575664325@nixpkgs.nixlore.dev>
-In-Reply-To: <75107@nixpkgs.nixlore.dev>
-References: <75107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openafs_1_8: 1.8.3 -> 1.8.5
+Date: Fri, 06 Dec 2019 20:34:42 +0000
+Message-ID: <75104.r328443386@nixpkgs.nixlore.dev>
+In-Reply-To: <75104@nixpkgs.nixlore.dev>
+References: <75104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75107
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75104#pullrequestreview-328443386
+X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ceb1e9217322aa69b982ec69bb973d8401022f69.
+Is the cross-build patch official? Is there an upstream commit addressing this issue?
+
+Looks good otw!
