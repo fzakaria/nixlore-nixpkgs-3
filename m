@@ -1,15 +1,32 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "mdedetrich" <mdedetrich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman-compose: init at 0.1.5
-Date: Fri, 06 Dec 2019 13:01:48 +0000
-Message-ID: <75093.merged.1575637308@nixpkgs.nixlore.dev>
-In-Reply-To: <75093@nixpkgs.nixlore.dev>
-References: <75093@nixpkgs.nixlore.dev>
+Subject: Add an option for NVIDA GPU headless mode, i.e. nvidia-persistenced
+Date: Fri, 06 Dec 2019 13:06:17 +0000
+Message-ID: <75099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75093
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75099
+X-GitHub-Login: mdedetrich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e584e5ae2cc1dc1fce618a57c1d7ca9d8e6b6a5a.
+As described here https://github.com/NixOS/nixpkgs/issues/73804 it would be useful to add an option in `hardware.nvidia` to add a systemd entry which forces GPU's to always be online even in headless systems.
+
+Here is what the extracted systemd service would look like (taken from https://github.com/NixOS/nixpkgs/issues/73804#issuecomment-562469900)
+
+```
+systemd.services."nvidia-persistenced" = {
+  description = "NVIDIA Persistence Daemon";
+  wantedBy = [ "multi-user.target" ];
+  serviceConfig = {
+    Type = "forking";
+    Restart = "always";
+    PIDFile = "/var/run/nvidia-persistenced/nvidia-persistenced.pid";
+    ExecStart = "${pkgs.linuxPackages.nvidia_x11.persistenced}/bin/nvidia-persistenced --verbose";
+    ExecStopPost = "${pkgs.coreutils}/bin/rm -rf /var/run/nvidia-persistenced";
+  };
+};
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/75099
