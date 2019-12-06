@@ -1,27 +1,23 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services/spacecookie: init
-Date: Fri, 06 Dec 2019 23:06:25 +0000
-Message-ID: <75103.rc355066912@nixpkgs.nixlore.dev>
-In-Reply-To: <75103.rc355051379@nixpkgs.nixlore.dev>
-References: <75103@nixpkgs.nixlore.dev> <75103.rc355051379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phoronix-test-suite: add tests
+Date: Fri, 06 Dec 2019 23:11:56 +0000
+Message-ID: <75117.rc355068091@nixpkgs.nixlore.dev>
+In-Reply-To: <75117.patch.e9007b3e3ebc@nixpkgs.nixlore.dev>
+References: <75117@nixpkgs.nixlore.dev> <75117.patch.e9007b3e3ebc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75103#discussion_r355066912
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75117#discussion_r355068091
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/spacecookie.nix b/nixos/modules/services/networking/spacecookie.nix
-> @@ -0,0 +1,90 @@
-> [...]
-> +
-> +    systemd.sockets.spacecookie = {
-> +      description = "Socket for the Spacecookie Gopher Server";
-> +      wantedBy = [ "sockets.target" ];
-> +      listenStreams = [ "[::]:${toString cfg.port}" ];
-> +      socketConfig.BindIPv6Only = "both";
-> +      socketConfig.SocketUser = cfg.user;
-> +      socketConfig.SocketGroup = cfg.user;
+> diff --git a/pkgs/tools/misc/phoronix-test-suite/default.nix b/pkgs/tools/misc/phoronix-test-suite/default.nix
+> @@ -19,6 +19,10 @@ stdenv.mkDerivation rec {
+>      --prefix PATH : ${stdenv.lib.makeBinPath [ gnumake gcc ]}
+>    '';
+>  
+> +  passthru.tests = {
+> +    tests = callPackage ./tests.nix { };
 
-No, good suggestion!
+`simple-execution` or `run-dummy-command` might be better.
