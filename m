@@ -1,19 +1,22 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spago: init at 0.8.5.0
-Date: Thu, 05 Dec 2019 00:01:07 +0000
-Message-ID: <64704.c561901541@nixpkgs.nixlore.dev>
-In-Reply-To: <64704@nixpkgs.nixlore.dev>
-References: <64704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pytorch: 1.0.0 -> 1.2.0
+Date: Fri, 06 Dec 2019 09:14:33 +0000
+Message-ID: <65041.c562494789@nixpkgs.nixlore.dev>
+In-Reply-To: <65041@nixpkgs.nixlore.dev>
+References: <65041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64704#issuecomment-561901541
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65041#issuecomment-562494789
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I packaged spago in https://github.com/NixOS/nixpkgs/pull/74557.
-
-However, this builds it from source and doesn't use the easy-purescript-nix approach.
-
-If spago built from source breaks frequently, it might make sense to go back and use the easy-purescript-nix approach.
+I think 2947c23d21f4b9b68558620113f12b182ea78e26 should also be backported to 19.09? `magma` builds with CUDA on 19.09 fail with:
+```
+In file included from /nix/store/lzwx11791zlw77swqakrzjrkm5mz84cq-cudatoolkit-10.0.130/include/cuda_runtime.h:83,
+                 from <command-line>:
+/nix/store/lzwx11791zlw77swqakrzjrkm5mz84cq-cudatoolkit-10.0.130/include/crt/host_config.h:129:2: error: #error -- unsupported GNU version! gcc versions later than 7 are not supported!
+ #error -- unsupported GNU version! gcc versions later than 7 are not supported!
+  ^~~~~
+```
