@@ -1,47 +1,74 @@
-From: "matthuszagh" <matthuszagh@users.noreply.github.com>
+From: "nuance" <nuance@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dvisvgm upstream version
-Date: Fri, 06 Dec 2019 04:24:17 +0000
-Message-ID: <75070.c562426832@nixpkgs.nixlore.dev>
-In-Reply-To: <75070@nixpkgs.nixlore.dev>
-References: <75070@nixpkgs.nixlore.dev>
+Subject: Pytorch doesn't detect cuda 10-supported card
+Date: Fri, 06 Dec 2019 04:32:56 +0000
+Message-ID: <75079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75070#issuecomment-562426832
-X-GitHub-Login: matthuszagh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75079
+X-GitHub-Login: nuance
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veprbl it's been reported [here](https://github.com/mgieseki/dvisvgm/issues/118). The issue is apparently fixed in dvisvgm 2.7.2 (ours is 2.6.3).
+**Describe the bug**
+I have a RTX 2080 ti, which I need cuda 10.0 to use. I can see the card via nvidia-smi etc., but I can't convince pytorch to think it's available via `nix-shell`
 
-Here's an additional MWE to test.
+**To Reproduce**
+Steps to reproduce the behavior:
 
-mwe.tex:
-```latex
-\documentclass{article}
-\begin{document}
-  mwe
-\end{document}
+test_cuda.py:
 ```
-`$ pdflatex mwe.tex`
+#!/usr/bin/env nix-shell
+#!nix-shell pytorch-cuda10.nix -i python3
+
+import torch
+print("Cuda: {}".format(torch.cuda.is_available()))
 ```
-$ dvisvgm -P mwe.pdf -n -b min -o mwe.svg
+pytorch_cuda10.nix
+```
+with import <nixpkgs> {};
 
- *** WARNING - you have selected SAFER, indicating you want Ghostscript
-               to execute in a safer environment, but at the same time
-               have selected DELAYBIND. Unless you use this option with
-               care (and specifically, remember to call .bindnow) it is
-               possible that malicious code may be able to evade the
-               limited security offered by the SAFER option.
+let
+  unstable = import <unstable> { config.allowUnfree = true; };
+in
+(let
+  python = let
+    packageOverrides = self: super: {
+      pytorch = super.pytorch.override {
+        cudaSupport = true;
+        cudatoolkit = unstable.cudatoolkit_10;
+        cudnn = unstable.cudnn_cudatoolkit_10;
+        magma = unstable.magma;
+      };
+    };
+  in unstable.python3.override {inherit packageOverrides; self = python;};
 
- *** WARNING - you have selected SAFER, indicating you want Ghostscript
-               to execute in a safer environment, but at the same time
-               have selected WRITESYSTEMDICT. Unless you use this option with
-               care and specifically, remember to execute code like:
-                      "systemdict readonly pop"
-           PostScript error: undefined in GS_PDF_ProcSet
-Operand stack:
-    mwe.pdf
+in python.withPackages(ps: [ps.pytorch])).env
+```
+**Expected behavior**
+
+I expect `./test_cuda.py` to print `Cuda: True`, but it, instead, prints `Cuda: False`
+
+**Metadata**
+Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
+```
+$ nix run nixpkgs.nix-info -c nix-info -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.3.14, NixOS, 19.09.1476.72a2ced2523 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3`
+ - channels(root): `"nixos-19.09.1498.0322870203c, unstable-20.03pre204199.3140fa89c51"`
+ - channels(matt): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
 ```
 
-The same example with v2.8.1 (in the build expression above) works fine.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/75079
