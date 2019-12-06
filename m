@@ -1,17 +1,23 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nano 4.6 fails to build on macOS
-Date: Fri, 06 Dec 2019 16:12:54 +0000
-Message-ID: <74840.c562636226@nixpkgs.nixlore.dev>
-In-Reply-To: <74840@nixpkgs.nixlore.dev>
-References: <74840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ocamlPackages_latest.phylogenetics: init at unstable-2019-11-15
+Date: Fri, 06 Dec 2019 16:16:40 +0000
+Message-ID: <74837.rc354912241@nixpkgs.nixlore.dev>
+In-Reply-To: <74837.patch.f3f6aa4475bc@nixpkgs.nixlore.dev>
+References: <74837@nixpkgs.nixlore.dev> <74837.patch.f3f6aa4475bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74840#issuecomment-562636226
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74837#discussion_r354912241
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like this commit fixes it:
+> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+> @@ -291,6 +295,10 @@ let
+>  
+>      gmap = callPackage ../development/ocaml-modules/gmap { };
+>  
+> +    gnuplot = callPackage ../development/ocaml-modules/gnuplot {
+> +      inherit (pkgs) gnuplot;
 
-https://git.savannah.gnu.org/cgit/nano.git/commit/?id=f516cddce749c3bf938271ef3182b9169ac8cbcc
+Please similarly fix the input to `metrics-unix`. Thanks.
