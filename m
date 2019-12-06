@@ -1,12 +1,12 @@
 From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] plplot: init at 5.15.0
-Date: Fri, 06 Dec 2019 19:03:28 +0000
-Message-ID: <74989.rc354984373@nixpkgs.nixlore.dev>
-In-Reply-To: <74989.rc354980068@nixpkgs.nixlore.dev>
-References: <74989@nixpkgs.nixlore.dev> <74989.rc354980068@nixpkgs.nixlore.dev>
+Date: Fri, 06 Dec 2019 19:03:42 +0000
+Message-ID: <74989.rc354984449@nixpkgs.nixlore.dev>
+In-Reply-To: <74989.rc354981478@nixpkgs.nixlore.dev>
+References: <74989@nixpkgs.nixlore.dev> <74989.rc354981478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74989#discussion_r354984373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74989#discussion_r354984449
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,8 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/libraries/plplot/default.nix b/pkgs/development/libraries/plplot/default.nix
 > @@ -0,0 +1,27 @@
-> +{ stdenv, fetchzip, cmake }:
+> [...]
 > +
-> +let pname = "plplot"; in
+> +  cmakeFlags = [ "-DCMAKE_SKIP_BUILD_RPATH=OFF" "-DBUILD_TEST=ON" ];
+> +
+> +  doCheck = true;
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Cross-platform scientific graphics plotting library";
+> +    homepage    = "https://${pname}.org";
 
-Resolved. (I had done that to make it non-recursive but I forgot to do so ...)
+Sure, done.
