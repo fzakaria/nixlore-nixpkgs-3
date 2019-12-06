@@ -1,63 +1,38 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] ocamlPackages.graphql-cohttp: init at 0.13.0
-Date: Fri, 06 Dec 2019 07:39:43 +0000
-Message-ID: <75085.patch.463050efbb06@nixpkgs.nixlore.dev>
-In-Reply-To: <75085@nixpkgs.nixlore.dev>
-References: <75085@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/networkd: add missing "Advertise" option
+Date: Fri, 06 Dec 2019 07:45:40 +0000
+Message-ID: <75086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75085/commits/463050efbb065bb9df6dabce7bbba9e904436457
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75086
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/graphql/cohttp.nix          | 24 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/graphql/cohttp.nix
+This is in systemd since v240.
 
-diff --git a/pkgs/development/ocaml-modules/graphql/cohttp.nix b/pkgs/development/ocaml-modules/graphql/cohttp.nix
-new file mode 100644
-index 000000000000..c6e85da77f36
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/graphql/cohttp.nix
-@@ -0,0 +1,24 @@
-+{ lib, buildDunePackage, ocaml-crunch
-+, astring, cohttp, digestif, graphql, ocplib-endian
-+, alcotest, cohttp-lwt-unix, graphql-lwt
-+}:
-+
-+buildDunePackage rec {
-+  pname = "graphql-cohttp";
-+
-+  inherit (graphql) version src;
-+
-+  nativeBuildInputs = [ ocaml-crunch ];
-+  propagatedBuildInputs = [ astring cohttp digestif graphql ocplib-endian ];
-+
-+  checkInputs = lib.optionals doCheck [ alcotest cohttp-lwt-unix graphql-lwt ];
-+
-+  doCheck = true;
-+
-+  meta = graphql.meta // {
-+    description = "Run GraphQL servers with “cohttp”";
-+  };
-+
-+}
-+
-+
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 0c3a2120fcbc..b4d70b18c702 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -340,6 +340,8 @@ let
- 
-     graphql = callPackage ../development/ocaml-modules/graphql { };
- 
-+    graphql-cohttp = callPackage ../development/ocaml-modules/graphql/cohttp.nix { };
-+
-     graphql-lwt = callPackage ../development/ocaml-modules/graphql/lwt.nix { };
- 
-     graphql_parser = callPackage ../development/ocaml-modules/graphql/parser.nix { };
+###### Motivation for this change
+https://systemd.network/systemd.link.html#Advertise=
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75086
+base-commit: 7132e6b5734966770a0ff5636a9f864f031be590
