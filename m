@@ -1,41 +1,83 @@
-From: "robertseaton" <robertseaton@users.noreply.github.com>
+From: "Robert Seaton" <robbpseaton@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] statserial: init at 1.1
-Date: Fri, 06 Dec 2019 00:56:51 +0000
-Message-ID: <75073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] statserial: init at 1.1
+Date: Fri, 06 Dec 2019 00:56:52 +0000
+Message-ID: <75073.patch.0a380d7bd006@nixpkgs.nixlore.dev>
+In-Reply-To: <75073@nixpkgs.nixlore.dev>
+References: <75073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75073/commits/0a380d7bd00640fa0597740d9a4de637b8266cf4
 X-GitHub-Login: robertseaton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds statserial package. Changes were[ already reviewed](https://github.com/NixOS/nixpkgs/pull/74791) but I somehow blew away the pull request while trying to squash it into one commit.
-
-Tested with USB serial device and native serial port on linux-x86_64.
-
-cc @stigtsp
-
-###### Things done
-
-- [ x ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ x ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ x ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ x ] Ensured that relevant documentation is up to date
-- [ x ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75073
-base-commit: b3c3a0bd1835a3907bf23f5f7bd7c9d18ef163ec
+ pkgs/tools/misc/statserial/default.nix | 44 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/tools/misc/statserial/default.nix
+
+diff --git a/pkgs/tools/misc/statserial/default.nix b/pkgs/tools/misc/statserial/default.nix
+new file mode 100644
+index 000000000000..66ae899b9c5a
+--- /dev/null
++++ b/pkgs/tools/misc/statserial/default.nix
+@@ -0,0 +1,44 @@
++{ stdenv, fetchurl, ncurses, glibc }:
++
++stdenv.mkDerivation rec {
++  pname = "statserial";
++  version = "1.1";
++
++  src = fetchurl {
++    url = "http://www.ibiblio.org/pub/Linux/system/serial/${pname}-${version}.tar.gz";
++    sha256 = "0rrrmxfba5yn836zlgmr8g9xnrpash7cjs7lk2m44ac50vakpks0";
++  };
++
++  postPatch = ''
++    substituteInPlace Makefile \
++      --replace '-lcurses' '-lncurses'
++
++    substituteInPlace Makefile \
++      --replace 'LDFLAGS = -s -N' '#LDFLAGS = -s -N'
++  '';
++
++  buildInputs = [ ncurses glibc stdenv ];
++
++  installPhase = ''
++  mkdir -p $out/bin
++  cp statserial $out/bin
++
++  mkdir -p $out/share/man/man1
++  cp statserial.1 $out/share/man/man1
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = "https://sites.google.com/site/tranter/software";
++    description = "Display serial port modem status lines.";
++    license = licenses.gpl2;
++
++    longDescription =
++      '' Statserial displays a table of the signals on a standard 9-pin or
++      25-pin serial port, and indicates the status of the handshaking lines. It
++      can be useful for debugging problems with serial ports or modems.
++      '';
++
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ rps ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c5ebd0fde5fe..f3474fa5683d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2017,6 +2017,8 @@ in
+ 
+   stagit = callPackage ../development/tools/stagit { };
+ 
++  statserial = callPackage ../tools/misc/statserial { };
++
+   step-cli = callPackage ../tools/security/step-cli { };
+ 
+   bash-supergenpass = callPackage ../tools/security/bash-supergenpass { };
