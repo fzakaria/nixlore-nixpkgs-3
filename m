@@ -1,34 +1,36 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "DianaOlympos" <DianaOlympos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] john: update meta
-Date: Fri, 06 Dec 2019 15:48:46 +0000
-Message-ID: <75107.patch.a36c36a87b5f@nixpkgs.nixlore.dev>
-In-Reply-To: <75107@nixpkgs.nixlore.dev>
-References: <75107@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hex2nix: remove
+Date: Fri, 06 Dec 2019 15:49:13 +0000
+Message-ID: <75108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75107/commits/a36c36a87b5fa3174e7304430fa5e19af35c6e0c
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75108
+X-GitHub-Login: DianaOlympos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- set platforms to unix
-- add myself as maintainer
----
- pkgs/tools/security/john/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Since we got rid of the hex snapshot, this tool is not used anymore and is probably not relevant anymore.
 
-diff --git a/pkgs/tools/security/john/default.nix b/pkgs/tools/security/john/default.nix
-index de02dc1a3793..841a23814910 100644
---- a/pkgs/tools/security/john/default.nix
-+++ b/pkgs/tools/security/john/default.nix
-@@ -68,7 +68,7 @@ stdenv.mkDerivation rec {
-     description = "John the Ripper password cracker";
-     license = licenses.gpl2;
-     homepage = https://github.com/magnumripper/JohnTheRipper/;
--    maintainers = with maintainers; [ offline ];
--    platforms = [ "x86_64-linux" "x86_64-darwin"];
-+    maintainers = with maintainers; [ offline matthewbauer ];
-+    platforms = platforms.unix;
-   };
- }
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @gleber
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75108
+base-commit: c33bd196a1d1f04e4c99476b24b67c1e4c146421
