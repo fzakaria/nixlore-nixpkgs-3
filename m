@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocaml-crunch: init at 3.1.0
-Date: Fri, 06 Dec 2019 06:17:15 +0000
-Message-ID: <74531.merged.1575613035@nixpkgs.nixlore.dev>
-In-Reply-To: <74531@nixpkgs.nixlore.dev>
-References: <74531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parted: 3.2 -> 3.3
+Date: Fri, 06 Dec 2019 15:33:54 +0000
+Message-ID: <74380.c562619548@nixpkgs.nixlore.dev>
+In-Reply-To: <74380@nixpkgs.nixlore.dev>
+References: <74380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74531
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74380#issuecomment-562619548
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7132e6b5734966770a0ff5636a9f864f031be590.
+> @nh2 you may be interested in this PR as this allow a static build of parted.
+
+Nice!
