@@ -1,31 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Add trilium server and module
-Date: Fri, 06 Dec 2019 12:01:06 +0000
-Message-ID: <75047.rc354799970@nixpkgs.nixlore.dev>
-In-Reply-To: <75047.rc354614089@nixpkgs.nixlore.dev>
-References: <75047@nixpkgs.nixlore.dev> <75047.rc354614089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] command-not-found: drop perl dependency
+Date: Fri, 06 Dec 2019 12:02:45 +0000
+Message-ID: <74789.c562546193@nixpkgs.nixlore.dev>
+In-Reply-To: <74789@nixpkgs.nixlore.dev>
+References: <74789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75047#discussion_r354799970
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74789#issuecomment-562546193
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/trilium.nix b/nixos/modules/services/web-apps/trilium.nix
-> @@ -0,0 +1,102 @@
-> [...]
-> +      group = "trilium";
-> +      home = cfg.dataDir;
-> +      isSystemUser = true;
-> +    };
-> +
-> +    systemd.services = {
-> +      trilium-server-setup = let 
-> +        configIni = pkgs.writeText "trilium-config.ini" ''
-
-That is the essence of my suggestion, yes.
-
-I thought it would be nice to add some flexibility to the module. I didn't go through the full list of available options in upstream documentation, but I saw some options for serving over https which I assume would be of value to some people.
-
-I've never used this application, or configured it, so if there really isn't anything of value that is a valid answer too.
+-1 on removing NIX_AUTO_INSTALL, since I'm using it. Or at least remove it in a separate PR with a release note entry.
