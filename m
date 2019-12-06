@@ -1,17 +1,15 @@
-From: "DeamonMV" <DeamonMV@users.noreply.github.com>
+From: "JonathanReeve" <JonathanReeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Grafana - Migration failed err: pq: relation \"UQE_user_login\" already exists"
-Date: Tue, 26 Nov 2019 08:55:37 +0000
-Message-ID: <64281.c558528943@nixpkgs.nixlore.dev>
-In-Reply-To: <64281@nixpkgs.nixlore.dev>
-References: <64281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] foliate: init at 1.5.3
+Date: Fri, 06 Dec 2019 16:26:50 +0000
+Message-ID: <64536.c562641493@nixpkgs.nixlore.dev>
+In-Reply-To: <64536@nixpkgs.nixlore.dev>
+References: <64536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64281#issuecomment-558528943
-X-GitHub-Login: DeamonMV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64536#issuecomment-562641493
+X-GitHub-Login: JonathanReeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's worked for me
-
-I using zalando postgres operator, PG version was 11.4. After I updated postgres to 11.5. grafana started as usual.
+I just started writing a derivation for this, but then someone told me about this PR. Would love to see this in master. Is anything holding this up? Can I help?
