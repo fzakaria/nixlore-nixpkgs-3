@@ -1,17 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Add trilium server and module
-Date: Fri, 06 Dec 2019 00:29:00 +0000
-Message-ID: <75047.r327934791@nixpkgs.nixlore.dev>
-In-Reply-To: <75047@nixpkgs.nixlore.dev>
-References: <75047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] websocat: 1.3.0 -> 1.5.0
+Date: Fri, 06 Dec 2019 00:41:05 +0000
+Message-ID: <75053.c562381935@nixpkgs.nixlore.dev>
+In-Reply-To: <75053@nixpkgs.nixlore.dev>
+References: <75053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75047#pullrequestreview-327934791
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75053#issuecomment-562381935
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I have only reviewed the nixos module. Further to the points mentioned below there are inconsistencies between your spelling `trillium` vs `trilium`.
+@GrahamcOfBorg build websocat
