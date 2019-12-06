@@ -1,15 +1,20 @@
-From: "pashashocky" <pashashocky@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages.transformers: init at 2.2.1
-Date: Fri, 06 Dec 2019 19:14:26 +0000
-Message-ID: <75106.c562701568@nixpkgs.nixlore.dev>
-In-Reply-To: <75106@nixpkgs.nixlore.dev>
-References: <75106@nixpkgs.nixlore.dev>
+Subject: Re: panic mkdir build: Build fails on debian when it does not fail on NixOs: sandbox issue?
+Date: Fri, 06 Dec 2019 19:20:24 +0000
+Message-ID: <75114.c562703603@nixpkgs.nixlore.dev>
+In-Reply-To: <75114@nixpkgs.nixlore.dev>
+References: <75114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75106#issuecomment-562701568
-X-GitHub-Login: pashashocky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75114#issuecomment-562703603
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer - thank you for your comments and pointers, fixed and rebased. Hope it's more consistent now.
+So after discussing with clever, it seems to be linked with https://github.com/NixOS/nix/issues/3142, the PR is merged, but the changes are not yet into nixpkgs. So I guess I just need to wait, so I'm closing the issue for now. Meanwhile, the temporary fix is to compile with
+
+```
+nix-build --option sandbox false
+``` 
+or to set `sandbox = false` in nix.conf.
