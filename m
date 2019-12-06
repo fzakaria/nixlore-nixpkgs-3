@@ -1,32 +1,37 @@
-From: "mdedetrich" <mdedetrich@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add an option for NVIDA GPU headless mode, i.e. nvidia-persistenced
-Date: Fri, 06 Dec 2019 13:06:17 +0000
-Message-ID: <75099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eksctl: 0.11.0 -> 0.11.1
+Date: Fri, 06 Dec 2019 13:07:13 +0000
+Message-ID: <75100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75099
-X-GitHub-Login: mdedetrich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75100
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As described here https://github.com/NixOS/nixpkgs/issues/73804 it would be useful to add an option in `hardware.nvidia` to add a systemd entry which forces GPU's to always be online even in headless systems.
+###### Motivation for this change
+Update `eksctl` to the latest release.
+- https://github.com/weaveworks/eksctl/releases/tag/0.11.1
 
-Here is what the extracted systemd service would look like (taken from https://github.com/NixOS/nixpkgs/issues/73804#issuecomment-562469900)
+###### Things done
 
-```
-systemd.services."nvidia-persistenced" = {
-  description = "NVIDIA Persistence Daemon";
-  wantedBy = [ "multi-user.target" ];
-  serviceConfig = {
-    Type = "forking";
-    Restart = "always";
-    PIDFile = "/var/run/nvidia-persistenced/nvidia-persistenced.pid";
-    ExecStart = "${pkgs.linuxPackages.nvidia_x11.persistenced}/bin/nvidia-persistenced --verbose";
-    ExecStopPost = "${pkgs.coreutils}/bin/rm -rf /var/run/nvidia-persistenced";
-  };
-};
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/75099
+GitHub: https://github.com/NixOS/nixpkgs/pull/75100
+base-commit: d7ca8feabac14ca5d92188e89775068cb1dd334d
