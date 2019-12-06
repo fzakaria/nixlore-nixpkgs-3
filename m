@@ -1,33 +1,67 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] ocamlPackages.graphql: init at 0.13.0
-Date: Fri, 06 Dec 2019 07:39:39 +0000
-Message-ID: <75085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ocamlPackages.graphql_parser: init at 0.13.0
+Date: Fri, 06 Dec 2019 07:39:40 +0000
+Message-ID: <75085.patch.7d8feaa02381@nixpkgs.nixlore.dev>
+In-Reply-To: <75085@nixpkgs.nixlore.dev>
+References: <75085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75085/commits/7d8feaa02381bb8c60a76354e79908595190e3ae
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Dependency of irmin.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75085
-base-commit: 7132e6b5734966770a0ff5636a9f864f031be590
+ .../ocaml-modules/graphql/parser.nix          | 28 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/graphql/parser.nix
+
+diff --git a/pkgs/development/ocaml-modules/graphql/parser.nix b/pkgs/development/ocaml-modules/graphql/parser.nix
+new file mode 100644
+index 000000000000..4172ccd8d043
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/graphql/parser.nix
+@@ -0,0 +1,28 @@
++{ lib, buildDunePackage, fetchurl, alcotest, fmt, menhir, re }:
++
++buildDunePackage rec {
++  pname = "graphql_parser";
++  version = "0.13.0";
++
++  minimumOCamlVersion = "4.03";
++
++  src = fetchurl {
++    url = "https://github.com/andreas/ocaml-graphql-server/releases/download/${version}/graphql-${version}.tbz";
++    sha256 = "0gb5y99ph0nz5y3pc1gxq1py4wji2hyf2ydbp0hv23v00n50hpsm";
++  };
++
++  nativeBuildInputs = [ menhir ];
++  propagatedBuildInputs = [ fmt re ];
++
++  checkInputs = lib.optional doCheck alcotest;
++
++  doCheck = true;
++
++  meta = {
++    homepage = "https://github.com/andreas/ocaml-graphql-server";
++    description = "Library for parsing GraphQL queries";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.vbgl ];
++  };
++
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index b6b7e7bae398..cafb7fb11a47 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -338,6 +338,8 @@ let
+ 
+     gmetadom = callPackage ../development/ocaml-modules/gmetadom { };
+ 
++    graphql_parser = callPackage ../development/ocaml-modules/graphql/parser.nix { };
++
+     gtktop = callPackage ../development/ocaml-modules/gtktop { };
+ 
+     hex = callPackage ../development/ocaml-modules/hex { };
