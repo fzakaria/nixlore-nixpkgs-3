@@ -1,15 +1,15 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "robertseaton" <robertseaton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] websocat: 1.3.0 -> 1.5.0
-Date: Fri, 06 Dec 2019 00:41:05 +0000
-Message-ID: <75053.c562381935@nixpkgs.nixlore.dev>
-In-Reply-To: <75053@nixpkgs.nixlore.dev>
-References: <75053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] statserial: init at 1.1
+Date: Fri, 06 Dec 2019 00:45:28 +0000
+Message-ID: <74791.closed.1575593128@nixpkgs.nixlore.dev>
+In-Reply-To: <74791@nixpkgs.nixlore.dev>
+References: <74791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75053#issuecomment-562381935
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74791
+X-GitHub-Login: robertseaton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build websocat
+Closed without merging.
