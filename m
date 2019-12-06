@@ -1,15 +1,35 @@
-From: "pinktrink" <pinktrink@users.noreply.github.com>
+From: "winpat" <winpat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] `lib.strings.intersperse` -> `lib.lists.intersperse`.
-Date: Fri, 06 Dec 2019 15:10:04 +0000
-Message-ID: <75102.c562609296@nixpkgs.nixlore.dev>
-In-Reply-To: <75102@nixpkgs.nixlore.dev>
-References: <75102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pygrok: init at 1.0.0
+Date: Fri, 06 Dec 2019 15:22:28 +0000
+Message-ID: <75105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75102#issuecomment-562609296
-X-GitHub-Login: pinktrink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75105
+X-GitHub-Login: winpat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There we go. This branch is ready for merging.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75105
+base-commit: 8bad6c47c1c6c7fcb210ab5d7d64546b595af2af
