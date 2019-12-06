@@ -1,16 +1,16 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] texlive: bump for latest ctan, texlive.info archive
-Date: Fri, 06 Dec 2019 06:37:49 +0000
-Message-ID: <75080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texlive: bump for latest ctan, texlive.info archive
+Date: Fri, 06 Dec 2019 06:37:50 +0000
+Message-ID: <75080.patch.9c75eec3890f@nixpkgs.nixlore.dev>
+In-Reply-To: <75080@nixpkgs.nixlore.dev>
+References: <75080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75080/commits/9c75eec3890f9578f3aea48762893a68420bcb4f
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 For some context, this was previously and recently discussed:
 
@@ -87,29 +87,16 @@ The `diffpdf` especially helps identify the minor
 appearance changes I usually miss visually-- tweaks
 to microtype behavior or slightly different layout/placement
 of figures or handling of beamer slides, etc.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @veprbl @vcunat @veprbl @lovek323 @raskin @jwiegley
-(texlive maintainers, thanks!)
-
-Discussion, testing, and help wrapping this up requested and
-appreciated.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75080
-base-commit: 7132e6b5734966770a0ff5636a9f864f031be590
+ .../tools/typesetting/tex/texlive/default.nix |    3 +-
+ .../typesetting/tex/texlive/fixedHashes.nix   | 1088 ++++-----
+ pkgs/tools/typesetting/tex/texlive/pkgs.nix   | 1963 ++++++++++-------
+ 3 files changed, 1806 insertions(+), 1248 deletions(-)
+
+[nixlore: this patch is 409598 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
+diff --git a/pkgs/tools/typesetting/tex/texlive/fixedHashes.nix b/pkgs/tools/typesetting/tex/texlive/fixedHashes.nix
+diff --git a/pkgs/tools/typesetting/tex/texlive/pkgs.nix b/pkgs/tools/typesetting/tex/texlive/pkgs.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/9c75eec3890f9578f3aea48762893a68420bcb4f.patch
