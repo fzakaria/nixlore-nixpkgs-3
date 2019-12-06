@@ -1,80 +1,32 @@
-From: "Pash Shocky" <pashashocky@gmail.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] transformers: init at 2.2.1
-Date: Fri, 06 Dec 2019 15:33:54 +0000
-Message-ID: <75106.patch.f3f1526c317c@nixpkgs.nixlore.dev>
-In-Reply-To: <75106@nixpkgs.nixlore.dev>
-References: <75106@nixpkgs.nixlore.dev>
+Subject: Re: polkit prompt shows multiple users
+Date: Fri, 06 Dec 2019 15:43:41 +0000
+Message-ID: <75075.c562623845@nixpkgs.nixlore.dev>
+In-Reply-To: <75075@nixpkgs.nixlore.dev>
+References: <75075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75106/commits/f3f1526c317cc8167c3564c5085f94d75cc5076b
-X-GitHub-Login: pashashocky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75075#issuecomment-562623845
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/transformers/default.nix   | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/transformers/default.nix
+> These are the patches used in ubuntu and also debian
 
-diff --git a/pkgs/development/python-modules/transformers/default.nix b/pkgs/development/python-modules/transformers/default.nix
-new file mode 100644
-index 000000000000..09ebf739d7d7
---- /dev/null
-+++ b/pkgs/development/python-modules/transformers/default.nix
-@@ -0,0 +1,41 @@
-+{ buildPythonPackage
-+, stdenv
-+, fetchFromGitHub
-+, sacremoses
-+, requests
-+, sentencepiece
-+, boto3
-+, tqdm
-+, regex
-+, numpy
-+, pytest
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "transformers";
-+  version = "2.2.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "huggingface";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1p8p3lhhiyk1xl9gpgq4vbchyz57v3w7hhvsj1r90zs3cckindl8";
-+  };
-+
-+  propagatedBuildInputs = [ numpy sacremoses requests sentencepiece boto3 tqdm regex ];
-+
-+  checkInputs = [ pytest ];
-+  # pretrained tries to download from s3
-+  checkPhase = ''
-+    cd transformers # avoid importing local files
-+    HOME=$TMPDIR pytest -k 'not pretrained_tokenizers'
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = "https://github.com/huggingface/transformers";
-+    description = "State-of-the-art Natural Language Processing for TensorFlow 2.0 and PyTorch";
-+    license = licenses.asl20;
-+    platforms = [ "x86_64-linux" ];
-+    maintainers = with maintainers; [ pashashocky ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e45ec5a5e850..6f1c8ae10642 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1274,6 +1274,8 @@ in {
-     inherit (pkgs) sentencepiece pkgconfig;
-   };
- 
-+  transformers = callPackage ../development/python-modules/transformers { };
-+
-   sentinel = callPackage ../development/python-modules/sentinel { };
- 
-   sentry-sdk = callPackage ../development/python-modules/sentry-sdk {};
+Right, most notably https://git.launchpad.net/ubuntu/+source/policykit-1/tree/debian/patches/05_revert-admin-identities-unix-group-wheel.patch?id=e82a9d8125f9d70cea47044d2fb4637ff6305725
+
+which does
+
+```diff
+-AdminIdentities=unix-group:wheel
++AdminIdentities=unix-user:0
+```
+
+saying
+
+> On Red Hat derivatives, every member of group 'wheel' is necessarily privileged. On Debian derivatives, there is no wheel group, and gid 0 (root) is not used in this way. Change the default rule to consider uid 0 to be privileged, instead.
+
+> My recommendation is we just use the default way it is in polkit.
+
+Seems reasonable to me as well
