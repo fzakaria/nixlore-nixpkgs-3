@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "mdedetrich" <mdedetrich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc7: 7.4.0 -> 7.5.0
-Date: Fri, 06 Dec 2019 09:53:13 +0000
-Message-ID: <73561.c562507732@nixpkgs.nixlore.dev>
-In-Reply-To: <73561@nixpkgs.nixlore.dev>
-References: <73561@nixpkgs.nixlore.dev>
+Subject: Re: nvidia-smi only reporting 3/4 GPUs while Ubuntu reports 4/4 GPUs
+Date: Fri, 06 Dec 2019 10:10:47 +0000
+Message-ID: <73804.c562513598@nixpkgs.nixlore.dev>
+In-Reply-To: <73804@nixpkgs.nixlore.dev>
+References: <73804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73561#issuecomment-562507732
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73804#issuecomment-562513598
+X-GitHub-Login: mdedetrich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's a conditional we should get rid of. However, it's mostly some python packages that rebuild so hydra should get through those pretty quickly.
+@CMCDragonkai Is this something that should be there by default? In which case it might make sense to make this an offical nixos option so its easier to solve for other people (and we should hence make an issue for it).
