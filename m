@@ -1,36 +1,29 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages.transformers: init at 2.2.1
-Date: Sat, 07 Dec 2019 05:00:20 +0000
-Message-ID: <75106.rc355100552@nixpkgs.nixlore.dev>
-In-Reply-To: <75106.patch.8f5fe9637ac8@nixpkgs.nixlore.dev>
-References: <75106@nixpkgs.nixlore.dev> <75106.patch.8f5fe9637ac8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openafs_1_8: 1.8.3 -> 1.8.5
+Date: Sat, 07 Dec 2019 05:05:16 +0000
+Message-ID: <75104.r328539670@nixpkgs.nixlore.dev>
+In-Reply-To: <75104@nixpkgs.nixlore.dev>
+References: <75104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75106#discussion_r355100552
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75104#pullrequestreview-328539670
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sacremoses/default.nix b/pkgs/development/python-modules/sacremoses/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    owner = "alvations";
-> +    repo = pname;
-> +    rev = "${version}";
-> +    sha256 = "1gzr56w8yx82mn08wax5m0xyg15ym4ri5l80gmagp8r53443j770";
-> +  };
-> +
-> +  propagatedBuildInputs = [ click six tqdm joblib ];
-> +
+Approved.
 
-do you mind adding tests? their important to ensure that you aren't broken by dependency bumps
+Passes nix-review on x86_64-linux (NixOS, with sandboxing)
+```
+2 package are marked as broken and were skipped:
+linuxPackages_hardkernel_4_14.openafs_1_8 linuxPackages_hardkernel_latest.openafs_1_8
 
+4 package failed to build:
+linuxPackages_hardened.openafs_1_8 linuxPackages_latest-libre.openafs_1_8 linuxPackages_latest_hardened.openafs_1_8 linuxPackages_testing_hardened.openafs_1_8
+
+11 package were build:
+linuxPackages-libre.openafs_1_8 linuxPackages.openafs_1_8 linuxPackages_4_14.openafs_1_8 linuxPackages_4_4.openafs_1_8 linuxPackages_4_9.openafs_1_8 linuxPackages_5_3.openafs_1_8 linuxPackages_5_4.openafs_1_8 linuxPackages_latest_xen_dom0.openafs_1_8 linuxPackages_testing_bcachefs.openafs_1_8 linuxPackages_xen_dom0.openafs_1_8 openafs_1_8
 ```
 
-  checkInputs = [ pytest ];
-  # ignore tests which call to remote host
-  checkPhase = ''
-    pytest -k 'not truecase'
-  '';
-```
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
