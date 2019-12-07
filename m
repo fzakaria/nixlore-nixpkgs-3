@@ -1,12 +1,12 @@
 From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] twinkle: init at 1.10.2
-Date: Sat, 07 Dec 2019 10:15:34 +0000
-Message-ID: <74767.rc355113565@nixpkgs.nixlore.dev>
+Date: Sat, 07 Dec 2019 10:16:07 +0000
+Message-ID: <74767.rc355113588@nixpkgs.nixlore.dev>
 In-Reply-To: <74767.patch.367058a1ed73@nixpkgs.nixlore.dev>
 References: <74767@nixpkgs.nixlore.dev> <74767.patch.367058a1ed73@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74767#discussion_r355113565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74767#discussion_r355113588
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/networking/instant-messengers/twinkle/default.nix b/pkgs/applications/networking/instant-messengers/twinkle/default.nix
 > @@ -0,0 +1,66 @@
 > [...]
-> +    alsaLib
-> +    speex
-> +    ilbc
+> +      url = "https://github.com/LubosD/twinkle/pull/152.patch";
+> +      sha256 = "39fc6cef3e88cfca8db44612b2d082fb618027b0f99509138d3c0d2777a494c2";
+> +    })
 > +  ];
 > +
-> +  patches = [
-> +    (fetchurl { # https://github.com/LubosD/twinkle/pull/152 patch for bcg729 1.0.2+
-> +      url = "https://github.com/LubosD/twinkle/pull/152.patch";
+> +  nativeBuildInputs = [ cmake bison flex wrapQtAppsHook bcg729 ];
+> +
+> +  cmakeFlags = [ "-DWITH_G729=On" "-DWITH_SPEEX=On" "-DWITH_ILBC=On" /* "-DWITH_DIAMONDCARD=On" broken code */ ];
 
-This URL is not stable, it can change if someone makes changes to the PR. Please reference the relevant commit(s) directly.
+What does "broken code" mean?
