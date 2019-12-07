@@ -1,40 +1,46 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.pam-u2f: port test to python
-Date: Sat, 07 Dec 2019 22:18:09 +0000
-Message-ID: <75180.patch.6b1faaf6845c@nixpkgs.nixlore.dev>
-In-Reply-To: <75180@nixpkgs.nixlore.dev>
-References: <75180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] modules-shrunk: preserve module priorities from build
+Date: Sat, 07 Dec 2019 22:23:31 +0000
+Message-ID: <75181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75180/commits/6b1faaf6845c875ae88104bae7378eecf740367d
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75181
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/pam-u2f.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+`depmod` looks for files modules.order and modules.builtin which are
+generated at kernel build time but were previously not passed to
+the `modules-shrunk` derivation.
 
-diff --git a/nixos/tests/pam-u2f.nix b/nixos/tests/pam-u2f.nix
-index 1052a2f3b916..f492baa9e139 100644
---- a/nixos/tests/pam-u2f.nix
-+++ b/nixos/tests/pam-u2f.nix
-@@ -1,4 +1,4 @@
--import ./make-test.nix ({ ... }:
-+import ./make-test-python.nix ({ ... }:
- 
- {
-   name = "pam-u2f";
-@@ -17,7 +17,9 @@ import ./make-test.nix ({ ... }:
- 
-   testScript =
-     ''
--      $machine->waitForUnit('multi-user.target');
--      $machine->succeed('egrep "auth required .*/lib/security/pam_u2f.so.*debug.*interactive.*cue" /etc/pam.d/ -R');
-+      machine.wait_for_unit("multi-user.target")
-+      machine.succeed(
-+          'egrep "auth required .*/lib/security/pam_u2f.so.*debug.*interactive.*cue" /etc/pam.d/ -R'
-+      )
-     '';
- })
+###### Motivation for this change
+```
+depmod: WARNING: could not open modules.order at /nix/store/fprfhcrkzbnqlivj146j57sjccm5kjpf-linux-4.19.87-modules-shrunk/lib/modules/4.19.87: No such file or directory
+depmod: WARNING: could not open modules.builtin at /nix/store/fprfhcrkzbnqlivj146j57sjccm5kjpf-linux-4.19.87-modules-shrunk/lib/modules/4.19.87: No such file or directory
+```
+on `nixos-rebuild`.
+
+see also: https://github.com/NixOS/nixpkgs/pull/75178
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75181
+base-commit: b64a640edf6b989436ae061cfbc544b191c355d5
