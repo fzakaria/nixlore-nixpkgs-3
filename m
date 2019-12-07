@@ -1,69 +1,37 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fonts: provide opentype files for X11 bitmap fonts
-Date: Sat, 07 Dec 2019 17:01:10 +0000
-Message-ID: <75160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zabbix: various package reference fixes
+Date: Sat, 07 Dec 2019 17:16:30 +0000
+Message-ID: <75161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75160
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75161
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since 23edc9cf14d3a7c427abfb69fe8b542ed5bf0365 bitmap fonts in PCF and BDF format stopped working in applications using pango as a backend (gtk apps for example). 
+###### Motivation for this change
+- `zabbix` not listed on https://nixos.org/nixos/packages.html
+- `zabbix42` still referenced in `all-packages.nix`, but does not exist
 
-Bitmap fonts packaged in nixpkgs should be updated to provide OTB (OpenType Bitmap) fonts. If unsupported upstream the `xorg.fonttofsnt` tool may be used to generate them.
+###### Things done
 
-Possibly affected packages:
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- [x] `clearlyU` (#79638)
-- [x] `creep` (#79641)
-- [x] `dina` (#79664)
-- [x] `dina-pcf`  (#79664)
-- [x] `envypn-font` (#79666)
-- [x] `gohufont` (#75163)
-- [x] ~`powerline-fonts`~ (already provides OTF and TTF)
-- [x] `profont` (#79756)
-- [ ] `proggyfonts` (no upstream support or good results with ff or fonttosfnt)
-- [x] `siji` (#80220)
-- [x] `spleen` (#79671)
-- [x] `tamsyn` (#80228)
-- [x] `terminus_font` (#80261)
-- [x] `tewi` (#80270)
-- [x] `ucs-fonts` (#80366)
-- [x] `unifont` (#80322)
-- [x] `uni-vga` (#80326)
-- [x] ~`unscii` (already provides OTF and TTF)~
-- [x] `uw-ttyp0` (#79633)
+###### Notify maintainers
 
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-  - 'clearlyU'
-  - 'creep'
-  - 'dina'
-  - 'dina-pcf'
-  - 'envypn-font'
-  - 'gohufont'
-  - 'powerline-fonts'
-  - 'profont'
-  - 'proggyfonts'
-  - 'siji'
-  - 'spleen'
-  - 'tamsyn'
-  - 'terminus_font'
-  - 'tewi'
-  - 'ucs-fonts'
-  - 'unifont'
-  - 'uni-vga'
-  - 'unscii'
-  - 'uw-ttyp0'
-
-# a list of nixos modules affected by the problem
-module:
-```
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/75160
+GitHub: https://github.com/NixOS/nixpkgs/pull/75161
+base-commit: b661db12e804de2366027ce6fd5eba25c12d59c4
