@@ -1,35 +1,24 @@
-From: "pashashocky" <pashashocky@users.noreply.github.com>
+From: "pinktrink" <pinktrink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages.transformers: init at 2.2.1
-Date: Sat, 07 Dec 2019 03:11:24 +0000
-Message-ID: <75106.rc355095836@nixpkgs.nixlore.dev>
-In-Reply-To: <75106.rc355039560@nixpkgs.nixlore.dev>
-References: <75106@nixpkgs.nixlore.dev> <75106.rc355039560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] `lib.strings.intersperse` -> `lib.lists.intersperse`.
+Date: Sat, 07 Dec 2019 03:28:03 +0000
+Message-ID: <75102.rc355096631@nixpkgs.nixlore.dev>
+In-Reply-To: <75102.rc354886838@nixpkgs.nixlore.dev>
+References: <75102@nixpkgs.nixlore.dev> <75102.rc354886838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75106#discussion_r355095836
-X-GitHub-Login: pashashocky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75102#discussion_r355096631
+X-GitHub-Login: pinktrink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sentencepiece/default.nix b/pkgs/development/python-modules/sentencepiece/default.nix
-> @@ -0,0 +1,16 @@
-> [...]
-> +  pname = "sentencepiece";
-> +  inherit (sentencepiece) version src meta;
-> +
-> +  postPatch = ''
-> +    cd python
-> +  '';
-> +  buildInputs = [ sentencepiece ];
-> +  nativeBuildInputs = [ pkgconfig ];
+> diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
+> @@ -205,6 +205,12 @@
+>        This has led to drastically reduced closed sizes for some rust crates since development dependencies are now in the <literal>lib</literal> output.
+>      </para>
+>     </listitem>
+> +   <listitem>
+> +    <para>
+> +      <literal>lib.lists.intersperse</literal> has been moved to <literal>\
 
-this also works: 
-
-```
-  nativeBuildInputs = [ pkgconfig ];
-  buildInputs = [ sentencepiece ];
-
-  sourceRoot = "source/python";
-
-```
+My bad, I'll change that.
