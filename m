@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parted: 3.2 -> 3.3
-Date: Sat, 07 Dec 2019 02:51:38 +0000
-Message-ID: <74380.c562806878@nixpkgs.nixlore.dev>
-In-Reply-To: <74380@nixpkgs.nixlore.dev>
-References: <74380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/73] feat: add cinnamon
+Date: Sat, 07 Dec 2019 07:13:35 +0000
+Message-ID: <74242.c562823137@nixpkgs.nixlore.dev>
+In-Reply-To: <74242@nixpkgs.nixlore.dev>
+References: <74242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74380#issuecomment-562806878
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74242#issuecomment-562823137
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test bcachefs os-prober zfs
+I've created https://github.com/NixOS/nixpkgs/pull/75138 with just the xapps package. Please review :smile:
