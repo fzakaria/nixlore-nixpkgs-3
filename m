@@ -1,15 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.logs:_0.6.3_=E2=86=92_0.7.0?=
-Date: Sat, 07 Dec 2019 06:52:46 +0000
-Message-ID: <74738.merged.1575701566@nixpkgs.nixlore.dev>
-In-Reply-To: <74738@nixpkgs.nixlore.dev>
-References: <74738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] home-assistant: Init packages needed for ZHA usage of zigpy deconz usb sticks
+Date: Sat, 07 Dec 2019 11:04:44 +0000
+Message-ID: <74723.r328551716@nixpkgs.nixlore.dev>
+In-Reply-To: <74723@nixpkgs.nixlore.dev>
+References: <74723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74738
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74723#pullrequestreview-328551716
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87774e094dcb3cda1ec9c665bc4a233feac92746.
+Approved.
+
+Want to squash the two "python3Packages.zigpy-deconz: init at 0.7.0" commits? :)
+
+Reviewed-by: srhb <srhb@users.noreply.github.com>
