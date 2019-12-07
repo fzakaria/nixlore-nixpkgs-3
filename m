@@ -1,17 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/73] feat: add cinnamon
-Date: Sat, 07 Dec 2019 09:04:20 +0000
-Message-ID: <74242.c562831285@nixpkgs.nixlore.dev>
-In-Reply-To: <74242@nixpkgs.nixlore.dev>
-References: <74242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curaengine: 4.3.0 -> 4.4
+Date: Sat, 07 Dec 2019 09:48:13 +0000
+Message-ID: <74134.c562834756@nixpkgs.nixlore.dev>
+In-Reply-To: <74134@nixpkgs.nixlore.dev>
+References: <74134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74242#issuecomment-562831285
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74134#issuecomment-562834756
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mkg20001, that sounds cool. As long as review doesn't get duplicated, I'll expect you moving your expressions into nixpkgs piece by piece from here.
+> #74134 does this.
 
-Edit: I've updated the description so as to encourage review on the **individual** PRs.
+You're referencing the current PR. :smile:  The new PR is #75130.
