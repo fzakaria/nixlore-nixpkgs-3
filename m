@@ -1,19 +1,35 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zabbix: various package reference fixes
-Date: Sat, 07 Dec 2019 17:25:12 +0000
-Message-ID: <75161.r328566796@nixpkgs.nixlore.dev>
-In-Reply-To: <75161@nixpkgs.nixlore.dev>
-References: <75161@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kaidan: init at 0.4.1
+Date: Sat, 07 Dec 2019 17:36:42 +0000
+Message-ID: <75165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75161#pullrequestreview-328566796
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75165
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Ticks off a box in #62168.
 
-Every attribute looks good and buildable, and discoverability appears to be fixed. Bot is not quite done yet though :)
+###### Things done
 
-Reviewed-by: srhb <srhb@users.noreply.github.com>
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+cc @silverhook
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75165
+base-commit: 219df0932777947ffeba32abffb14008c9810cb9
