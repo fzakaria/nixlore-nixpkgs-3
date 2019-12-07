@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitolite: wrap gitolite-shell
-Date: Sat, 07 Dec 2019 17:53:37 +0000
-Message-ID: <75005.c562872202@nixpkgs.nixlore.dev>
-In-Reply-To: <75005@nixpkgs.nixlore.dev>
-References: <75005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli: remove unnecessary override on python prompt_toolkit
+Date: Sat, 07 Dec 2019 18:17:56 +0000
+Message-ID: <74891.merged.1575742676@nixpkgs.nixlore.dev>
+In-Reply-To: <74891@nixpkgs.nixlore.dev>
+References: <74891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75005#issuecomment-562872202
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74891
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/89
+Merged into master as d52cfb76613100d529276e3882749156ead892b0.
