@@ -1,44 +1,38 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hackage-packages.nix: systemd and spacecookie use wrong versions of dependencies
-Date: Sat, 07 Dec 2019 01:22:37 +0000
-Message-ID: <75119.c562799439@nixpkgs.nixlore.dev>
-In-Reply-To: <75119@nixpkgs.nixlore.dev>
-References: <75119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] pythonPackages.{pandas,panel,pafy,ovh,opt-einsum,oauth,numpy}: fix homepage
+Date: Sat, 07 Dec 2019 01:22:46 +0000
+Message-ID: <75128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75119#issuecomment-562799439
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75128
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sternenseemann The haskell stuff in nixpkgs follows the most recent Stackage LTS versions by default:
+###### Motivation for this change
+noticed quite a bit of the repology errors coming from python packages, decided to bump the homepages of a few packages.
 
-https://github.com/NixOS/nixpkgs/blob/c7db5662788a1f6f294c6a07980853ffb66a0154/pkgs/development/haskell-modules/configuration-hackage2nix.yaml#L45-L46
+https://repology.org/repository/nix_unstable/problems
 
-It looks like `systemd` is in the above LTS, which locks its version at `1.2.0`:
+###### Things done
 
-https://github.com/NixOS/nixpkgs/blob/c7db5662788a1f6f294c6a07980853ffb66a0154/pkgs/development/haskell-modules/configuration-hackage2nix.yaml#L2052
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-You can build this `systemd` derivation like the following:
+###### Notify maintainers
 
-```console
-$ cd nixpkgs/
-$ nix-build -A haskellPackages.systemd
-```
+cc @
 
-However, `hacakge2nix` also generates a derivation for the latest release of `systemd` on Hackage:
-
-```console
-$ nix-build -A haskellPackages.systemd_2_2_0
-```
-
-You'll need to create an override for `spacecookie` that uses the latest version of `systemd`.  Here's an example:
-
-https://github.com/NixOS/nixpkgs/blob/c7db5662788a1f6f294c6a07980853ffb66a0154/pkgs/development/haskell-modules/configuration-common.nix#L1123-L1126
-
-However, like you say, it looks like `systemd_2_2_0` requires a later version of `network`, so you'll have to create that override as well.
-
-----------------------------------------------------------
-
-Please send a PR adding the required overrides to `configuration-common.nix`, and marking `spacecookie` as not broken (by following this video: https://discourse.nixos.org/t/video-tutorial-how-to-fix-broken-haskell-packages-in-nix/3968).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75128
+base-commit: c7db5662788a1f6f294c6a07980853ffb66a0154
