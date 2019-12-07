@@ -1,39 +1,47 @@
-From: "Oleksii Filonenko" <brightone@protonmail.com>
+From: "caadar" <caadar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emplace: 0.2.7 -> 0.2.8
-Date: Sat, 07 Dec 2019 12:32:37 +0000
-Message-ID: <75152.patch.0efc19098660@nixpkgs.nixlore.dev>
-In-Reply-To: <75152@nixpkgs.nixlore.dev>
-References: <75152@nixpkgs.nixlore.dev>
+Subject: Netpbm: CVE-2005-2471 not treated
+Date: Sat, 07 Dec 2019 12:34:33 +0000
+Message-ID: <75153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75152/commits/0efc19098660299fe2653ee4cd331207ab01ff6a
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75153
+X-GitHub-Login: caadar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tversteeg/emplace/releases/tag/v0.2.8
----
- pkgs/tools/package-management/emplace/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+postPatch hook is failed for nixpkgs.netpbm, so ```-DSAFER``` not substituted by ```-DPARANOIDSAFER``` and CVE-2005-2471, mentioned in the default.nix, not treated.
 
-diff --git a/pkgs/tools/package-management/emplace/default.nix b/pkgs/tools/package-management/emplace/default.nix
-index 614959b651c6..678293308449 100644
---- a/pkgs/tools/package-management/emplace/default.nix
-+++ b/pkgs/tools/package-management/emplace/default.nix
-@@ -2,13 +2,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "emplace";
--  version = "0.2.7";
-+  version = "0.2.8";
- 
-   src = fetchFromGitHub {
-     owner = "tversteeg";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0dkdgb0hbaixc69yh75lq4lamvgd421lk1v7qn802h83fibcmh81";
-+    sha256 = "0s04hi0i1ssg9dp75f9qdglnvqmh0cxmbk8nnhd4w45v9m5sadph";
-   };
- 
-   cargoSha256 = "10y7lpgj9mxrh3rmc15km4rfzspwdjr8dcdh0747rjn6dcpfhcdq";
+**To Reproduce**
+Steps to reproduce the behavior:
+``` nix log nixpkgs.netpbm | head ```
+
+Output:
+```
+patching sources
+substituteStream(): WARNING: pattern '"-DSAFER"' doesn't match anything in file 'converter/other/pstopnm.c'
+```
+
+**Expected behavior**
+postPatch hook successfully executed at the end of the patch phase.
+
+**Additional context**
+Seems default.nix should contain ```-dSAFER``` instead of ```-DSAFER``` and
+```-dPARANOIDSAFER``` instead of ```-DPARANOIDSAFER```?
+
+**Metadata**
+Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.87, NixOS, 20.03.git.3140fa8 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.1`
+ - channels(user): `""`
+ - channels(root): `""`
+ - nixpkgs: `/home/user/src/nixos/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/75153
