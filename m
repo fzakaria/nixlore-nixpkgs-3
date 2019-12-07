@@ -1,25 +1,31 @@
-From: "immae" <immae@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add some documentation for texlive
-Date: Sat, 07 Dec 2019 11:25:20 +0000
-Message-ID: <74519.rc355116683@nixpkgs.nixlore.dev>
-In-Reply-To: <74519.rc352304185@nixpkgs.nixlore.dev>
-References: <74519@nixpkgs.nixlore.dev> <74519.rc352304185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] intel-media-sdk: 19.3.0 -> 19.3.1
+Date: Sat, 07 Dec 2019 11:27:10 +0000
+Message-ID: <74421.c562842562@nixpkgs.nixlore.dev>
+In-Reply-To: <74421@nixpkgs.nixlore.dev>
+References: <74421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74519#discussion_r355116683
-X-GitHub-Login: immae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74421#issuecomment-562842562
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/texlive.xml b/doc/languages-frameworks/texlive.xml
-> @@ -59,6 +59,27 @@ nix-repl> texlive.collection-<TAB>
->    </itemizedlist>
->   </section>
-> 
-> + <section xml:id="sec-language-texlive-custom-packages">
-> +  <title>Custom packages</title>
-> +  <para>
-> +    You may find that you need to add your own package to the combination. This is currently not handled in a user-friendly way by the combine function. Here is a hackish way to do it, as an example:
+Result of `nix-review pr 74421` [1](https://github.com/Mic92/nix-review)
 
-Do you have a suggestion for a sentence? (this one already seem neutral to me)
+  1 package are marked as broken and were skipped:
+- meguca (kdeApplications.kdenlive)
+
+  11 package were build:
+- ffmpeg-full (kdeApplications.kdenlive)
+  - handbrake (kdeApplications.kdenlive)
+  - hydron (kdeApplications.kdenlive)
+  - intel-media-sdk (kdeApplications.kdenlive)
+  - kdenlive (kdeApplications.kdenlive)
+  - liquidsoap (kdeApplications.kdenlive)
+  - olive-editor (kdeApplications.kdenlive)
+  - python27Packages.pydub (kdeApplications.kdenlive)
+  - python37Packages.pydub (kdeApplications.kdenlive)
+  - python38Packages.pydub (kdeApplications.kdenlive)
+  - soundkonverter (kdeApplications.kdenlive)
