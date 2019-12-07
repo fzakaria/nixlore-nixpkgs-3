@@ -1,47 +1,36 @@
-From: "caadar" <caadar@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Netpbm: CVE-2005-2471 not treated
-Date: Sat, 07 Dec 2019 12:34:33 +0000
-Message-ID: <75153@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Backport [19.09]: ntfs3g: enable extras (#51514)
+Date: Sat, 07 Dec 2019 12:48:12 +0000
+Message-ID: <75154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75153
-X-GitHub-Login: caadar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75154
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-postPatch hook is failed for nixpkgs.netpbm, so ```-DSAFER``` not substituted by ```-DPARANOIDSAFER``` and CVE-2005-2471, mentioned in the default.nix, not treated.
+###### Motivation for this change
+For `ntfsusermap`
 
-**To Reproduce**
-Steps to reproduce the behavior:
-``` nix log nixpkgs.netpbm | head ```
+###### Things done
 
-Output:
-```
-patching sources
-substituteStream(): WARNING: pattern '"-DSAFER"' doesn't match anything in file 'converter/other/pstopnm.c'
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Expected behavior**
-postPatch hook successfully executed at the end of the patch phase.
+###### Notify maintainers
 
-**Additional context**
-Seems default.nix should contain ```-dSAFER``` instead of ```-DSAFER``` and
-```-dPARANOIDSAFER``` instead of ```-DPARANOIDSAFER```?
-
-**Metadata**
-Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.87, NixOS, 20.03.git.3140fa8 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.1`
- - channels(user): `""`
- - channels(root): `""`
- - nixpkgs: `/home/user/src/nixos/nixpkgs`
-```
+cc @
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/75153
+GitHub: https://github.com/NixOS/nixpkgs/pull/75154
+base-commit: 316d4372b7e3a9e59759bd07512db87efa4e00b7
