@@ -1,35 +1,94 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [static] bintools: missing -lz
-Date: Fri, 06 Dec 2019 19:44:22 +0000
-Message-ID: <71813.c562711710@nixpkgs.nixlore.dev>
-In-Reply-To: <71813@nixpkgs.nixlore.dev>
-References: <71813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] geos: 3.7.3 -> 3.8.0
+Date: Sat, 07 Dec 2019 15:49:22 +0000
+Message-ID: <71607.c562862346@nixpkgs.nixlore.dev>
+In-Reply-To: <71607@nixpkgs.nixlore.dev>
+References: <71607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71813#issuecomment-562711710
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71607#issuecomment-562862346
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry @nmattia, I hadn't seen this until now.
+Changelog: https://git.osgeo.org/gitea/geos/geos/src/branch/master/NEWS
 
-> will auto detection will
+seems to break: python37Packages.shapely
 
-Oops, I much grammar.
+Result of `nix-review pr 71607` [1](https://github.com/Mic92/nix-review)
 
-> The way I parse it now it "if true, then auto detection doesn't work".
+  11 package are marked as broken and were skipped:
+- gazebo (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - gazebo-headless (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - gazeboSimulator.gazebo6 (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - gazeboSimulator.gazebo6-headless (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - gazeboSimulator.gazebo7 (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - gazeboSimulator.gazebo7-headless (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - gplates (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - openspace (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - python38Packages.aplpy (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - python38Packages.geopandas (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - python38Packages.osmnx (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
 
-Yes, that's what I meant.
+  21 package failed to build:
+- cura (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - curaLulzbot (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - mysql-workbench (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - python27Packages.cartopy (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - python27Packages.descartes (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - python27Packages.geoalchemy2 (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - python27Packages.geopandas (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - python27Packages.shapely (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - python37Packages.aplpy (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - python37Packages.cartopy (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - python37Packages.descartes (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - python37Packages.geoalchemy2 (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - python37Packages.geopandas (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - python37Packages.osmnx (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - python37Packages.shapely (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - python37Packages.uranium (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - python38Packages.cartopy (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - python38Packages.descartes (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - python38Packages.geoalchemy2 (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - python38Packages.shapely (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - python38Packages.uranium (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
 
-For the intent see commit aa99a263cc9d2deba40dd6c0bd31b03eda1e7ffe. Before, it was completely confusing to judge which combination of flags resulted in a split-output being created and which would not. And split-outputs don't work well with `pkg-config`.
-
-The proper fix is what @malbarbo did in his PR:
-
-> `binutils` builds now thanks to #74485
-
-Namely this line: https://github.com/NixOS/nixpkgs/pull/74485/files#diff-d125f8cf97a8da782a42f2f648415cd9R88
-
-If you want to backport it to 19.09, I've resolved the merge-conflicts here:
-
-https://github.com/NixOS/nixpkgs/compare/release-19.09...nh2:issue-71813-pr-74485-backport-19.09
+  37 package were build:
+- gdal (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - gdal_1_11 (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - gdal_2 (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - geos (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - grass (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - libLAS (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - libspatialite (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - mapnik (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - merkaartor (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - openorienteering-mapper (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - postgresqlPackages.postgis (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - python27Packages.basemap (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - python27Packages.fiona (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - python27Packages.pyspread (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - python27Packages.python-mapnik (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - python27Packages.rasterio (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - python27Packages.tilestache (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - python27Packages.worldengine (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - python37Packages.basemap (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - python37Packages.fiona (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - python37Packages.gdal (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - python37Packages.python-mapnik (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - python37Packages.rasterio (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - worldengine-cli (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - python38Packages.basemap (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - python38Packages.fiona (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - python38Packages.gdal (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - python38Packages.python-mapnik (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - python38Packages.rasterio (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - python38Packages.worldengine (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - qgis (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - qgis-unwrapped (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - qlandkartegt (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - qmapshack (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - readosm (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - saga (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
+  - spatialite_tools (postgresql11Packages.postgis ,python27Packages.gdal ,python37Packages.worldengine)
