@@ -1,42 +1,39 @@
-From: "caadar" <caadar@users.noreply.github.com>
+From: "bergey" <bergey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Netpbm: TIFF converters missed
-Date: Sat, 07 Dec 2019 13:39:35 +0000
-Message-ID: <75156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nano: upstream patch fixes build on MacOS
+Date: Sat, 07 Dec 2019 14:16:18 +0000
+Message-ID: <75157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75156
-X-GitHub-Login: caadar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75157
+X-GitHub-Login: bergey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Netpbm misses TIFF converters, such as `tifftopnm`.
+fixes https://github.com/NixOS/nixpkgs/issues/74840
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Install `nixpkgs.netpbm`
-2. Try to find some `tiffto*` commands.
+###### Motivation for this change
 
-**Expected behavior**
-TIFF converters installed with Netpbm.
+Upstream patch did not make it into the 4.6 release.  Thanks to @matthewbauer for finding it.
 
-**Additional context**
-libtiff is required to build the following Netpbm programs: `pamtotiff`, `pnmtotiff`, `pnmtotiffcmyk` and
-`tifftopnm` ([Netobm Library Prerequisites](http://netpbm.sourceforge.net/prereq.html)). Indeed `libtiff` is input for the `nixpkgs.netpbm`, but TIFF converters are missed.
+###### Things done
 
-**Metadata**
-`nix run nixpkgs.nix-info -c nix-info -m` output:
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.87, NixOS, 20.03.git.3140fa8 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.1`
- - channels(user): `""`
- - channels(root): `""`
- - nixpkgs: `/home/user/src/nixos/nixpkgs`
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @cresh @joachifm
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/75156
+GitHub: https://github.com/NixOS/nixpkgs/pull/75157
+base-commit: 18e8ec3bddbbdd676973a6848f4ef82032f604ec
