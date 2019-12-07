@@ -1,41 +1,24 @@
-From: "nmattia" <nmattia@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: versionAtLeast chokes on nix version "2.3pre..."
-Date: Sat, 07 Dec 2019 11:33:26 +0000
-Message-ID: <75149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing: 1.3.0 -> 1.3.2
+Date: Sat, 07 Dec 2019 11:44:19 +0000
+Message-ID: <75137.rc355117504@nixpkgs.nixlore.dev>
+In-Reply-To: <75137.rc355115745@nixpkgs.nixlore.dev>
+References: <75137@nixpkgs.nixlore.dev> <75137.rc355115745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75149
-X-GitHub-Login: nmattia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75137#discussion_r355117504
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The function `lib.versionAtLeast` does not handle the nix versioning scheme
+> diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
+> @@ -3,19 +3,19 @@
+>  let
+>    common = { stname, target, postInstall ? "" }:
+>      buildGoModule rec {
+> -      version = "1.3.0";
+> +      version = "1.3.2";
+>        name = "${stname}-${version}";
 
-**To Reproduce**
-``` nix
-/tmp/tmp.uRTMYxJaOR$ nix repl
-Welcome to Nix version 2.3. Type :? for help.
-nix-repl> :l <nixpkgs>
-Added 10847 variables.
-nix-repl> # is my nix version at least 2.2?
-nix-repl> lib.versionAtLeast nix.version "2.2"
-true
-nix-repl> # is my nix vesion at least 2.3?
-nix-repl> lib.versionAtLeast nix.version "2.3" 
-true
-nix-repl> nix.version
-"2.3"
-nix-repl> nixUnstable.version
-"2.3pre6895_84de821"
-nix-repl> # is the unstable version at least 2.3?
-nix-repl> lib.versionAtLeast nixUnstable.version "2.3"
-false
-```
-**Expected behavior**
-
-`lib.versionAtLeast "2.3pre6895_84de821" "2.3"` should return `true`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/75149
+yes, didn't see it was `stname` . `pname = stname;` could be a different way (or renaming stname to pname then inherit pname
