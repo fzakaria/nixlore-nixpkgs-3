@@ -1,34 +1,43 @@
 From: "sternenseemann" <git@lukasepple.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] haskell-systemd: use correct version of network to fix the build
-Date: Sat, 07 Dec 2019 11:02:27 +0000
-Message-ID: <75147.patch.61d9d7718528@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] haskell-spacecookie: use correct version of systemd to fix the build
+Date: Sat, 07 Dec 2019 11:02:28 +0000
+Message-ID: <75147.patch.4753c9f62562@nixpkgs.nixlore.dev>
 In-Reply-To: <75147@nixpkgs.nixlore.dev>
 References: <75147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75147/commits/61d9d771852883821b7b8e81b50e91c65d6938d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75147/commits/4753c9f62562716ab2ee0308f9f7d7622aa1aaf0
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix      | 3 +++
+ .../development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 3c11205de737..ac064e971b73 100644
+index ac064e971b73..403620e51d8f 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -394,6 +394,11 @@ self: super: {
-   Random123 = dontCheck super.Random123;
-   systemd = dontCheck super.systemd;
+@@ -1319,4 +1319,7 @@ self: super: {
+   # https://github.com/kazu-yamamoto/dns/issues/150
+   dns = dontCheck super.dns;
  
-+  # use the correct version of network
-+  systemd_2_2_0 = dontCheck (super.systemd_2_2_0.override {
-+    network = self.network_3_1_1_1;
-+  });
++  # needs newer version of the systemd package
++  spacecookie = super.spacecookie.override { systemd = self.systemd_2_2_0; };
 +
-   # https://github.com/eli-frey/cmdtheline/issues/28
-   cmdtheline = dontCheck super.cmdtheline;
- 
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 48263695f466..ca43fb647327 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -9111,7 +9111,6 @@ broken-packages:
+   - SourceGraph
+   - sousit
+   - soyuz
+-  - spacecookie
+   - SpaceInvaders
+   - spacepart
+   - SpacePrivateers
