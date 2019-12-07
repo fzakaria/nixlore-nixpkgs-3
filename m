@@ -1,27 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Gnome extension workspace-grid is now workspace-matrix
-Date: Sat, 07 Dec 2019 10:59:56 +0000
-Message-ID: <75123.rc355115547@nixpkgs.nixlore.dev>
-In-Reply-To: <75123.rc355093293@nixpkgs.nixlore.dev>
-References: <75123@nixpkgs.nixlore.dev> <75123.rc355093293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hostapd: 2.8 -> 2.9
+Date: Sat, 07 Dec 2019 11:02:11 +0000
+Message-ID: <75146.merged.1575716531@nixpkgs.nixlore.dev>
+In-Reply-To: <75146@nixpkgs.nixlore.dev>
+References: <75146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75123#discussion_r355115547
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75146
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/extensions/workspace-matrix/default.nix b/pkgs/desktops/gnome-3/extensions/workspace-matrix/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  buildInputs = [
-> +    findutils
-> +    glib
-> +  ];
-> +
-> +  buildPhase = ''
-> +    make schemas
-> +  '';
-
-actually meant put this :+1:
+Merged into master as abc9b32fc609427b5c9e6e280ac73c3f299382e3.
