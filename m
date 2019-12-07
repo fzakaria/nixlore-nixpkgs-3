@@ -1,55 +1,37 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] libgnomekbd: fix dependencies
-Date: Sat, 07 Dec 2019 07:12:58 +0000
-Message-ID: <75138.patch.47dcb0439a7f@nixpkgs.nixlore.dev>
-In-Reply-To: <75138@nixpkgs.nixlore.dev>
-References: <75138@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_ocamlPackages.mdx:_1.4.0_=E2=86=92_1.5.0?=
+Date: Sat, 07 Dec 2019 07:14:13 +0000
+Message-ID: <75139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75138/commits/47dcb0439a7f891645471c8d003e0d3466978229
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75139
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There were things in Requires that weren't propagated.
----
- .../libraries/libgnomekbd/default.nix         | 20 ++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libgnomekbd/default.nix b/pkgs/development/libraries/libgnomekbd/default.nix
-index 0951ab1fe0c0..21523bf2e1a5 100644
---- a/pkgs/development/libraries/libgnomekbd/default.nix
-+++ b/pkgs/development/libraries/libgnomekbd/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, file, intltool, glib, gtk3, libxklavier, makeWrapper, gnome3 }:
-+{ stdenv, fetchurl, pkgconfig, file, intltool, glib, gtk3, libxklavier, wrapGAppsHook, gnome3 }:
- 
- stdenv.mkDerivation rec {
-   pname = "libgnomekbd";
-@@ -13,13 +13,19 @@ stdenv.mkDerivation rec {
-     updateScript = gnome3.updateScript { packageName = pname; };
-   };
- 
--  nativeBuildInputs = [ pkgconfig file intltool makeWrapper ];
--  buildInputs = [ glib gtk3 libxklavier ];
-+  nativeBuildInputs = [
-+    file
-+    intltool
-+    pkgconfig
-+    wrapGAppsHook
-+  ];
- 
--  preFixup = ''
--    wrapProgram $out/bin/gkbd-keyboard-display \
--      --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH"
--  '';
-+  # Requires in libgnomekbd.pc
-+  propagatedBuildInputs = [
-+    gtk3
-+    libxklavier
-+    glib
-+  ];
- 
-   meta = with stdenv.lib; {
-     description = "Keyboard management library";
+Support for OCaml 4.09
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @romildo
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75139
+base-commit: 87774e094dcb3cda1ec9c665bc4a233feac92746
