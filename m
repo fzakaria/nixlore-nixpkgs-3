@@ -1,120 +1,103 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "alexvorobiev" <alexvorobiev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.XMLParser: Work around cross-compilation regression
-Date: Sat, 07 Dec 2019 04:18:14 +0000
-Message-ID: <75132.patch.706247fd107d@nixpkgs.nixlore.dev>
-In-Reply-To: <75132@nixpkgs.nixlore.dev>
-References: <75132@nixpkgs.nixlore.dev>
+Subject: nixos/unifi controller: mongod crashes immediately (Raspberry Pi; aarch64)
+Date: Sat, 07 Dec 2019 04:35:36 +0000
+Message-ID: <75133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75132/commits/706247fd107dc7048d38aeabec83f7ffe0df5879
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75133
+X-GitHub-Login: alexvorobiev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since 2.44_01, the behaviour for `check_lib` in their `Makefile.PL` has
-been "fixed" to fail when the `assert_lib` function fails to build the
-test.
+**Describe the bug**
+Unifi controller service does not work because mongodb coredumps immediately.
 
- * https://github.com/toddr/XML-Parser/commit/2bc1e90c04220a04a0b40d1047d464bc55f56210
-
-Now, this wouldn't be so bad, since it's good to actually test what
-stuff is being compiled against.
-
-Except that *something* is wonky with the cross-compilation build-time
-Perl.
-
+**To Reproduce**
 ```
-Undefined subroutine &File::Temp::mktemp called at inc/Devel/CheckLib.pm line 236.
+services.unifi = {
+    enable = true;
+    unifiPackage = pkgs.unifiStable;
+    openPorts = true;
+    jrePackage = pkgs.jre8_headless;
+  };
+```
+**Additional context**
+```
+[root@rpi:~]# systemctl status unifi
+● unifi.service - UniFi controller daemon
+   Loaded: loaded (/nix/store/fy5spfhm6rsfqizi08fqihknxza816m1-unit-unifi.service/unifi.service; enabled; vendor preset: enabled)
+   Active: active (running) since Fri 2019-12-06 22:13:22 CST; 3min 0s ago
+  Process: 771 ExecStartPre=/nix/store/0mv4hzai2vk75h2528k34ms5i7pxhzly-unit-script-unifi-pre-start (code=exited, status=0/SUCCESS)
+ Main PID: 779 (java)
+       IP: 47.9K in, 14.6K out
+    Tasks: 22
+   Memory: 272.7M
+      CPU: 1min 7.886s
+   CGroup: /system.slice/unifi.service
+           ├─ 779 java -jar /var/lib/unifi/lib/ace.jar start
+           └─1099 bin/mongod --version
+
+Dec 06 22:16:01 rpi systemd-coredump[1030]: Process 1028 (mongod) of user 183 dumped core.
+Dec 06 22:16:04 rpi systemd-coredump[1033]: Process 1031 (mongod) of user 183 dumped core.
+Dec 06 22:16:06 rpi systemd-coredump[1048]: Process 1046 (mongod) of user 183 dumped core.
+Dec 06 22:16:09 rpi systemd-coredump[1051]: Process 1049 (mongod) of user 183 dumped core.
+Dec 06 22:16:12 rpi systemd-coredump[1066]: Process 1064 (mongod) of user 183 dumped core.
+Dec 06 22:16:14 rpi systemd-coredump[1069]: Process 1067 (mongod) of user 183 dumped core.
+Dec 06 22:16:19 rpi systemd-coredump[1085]: Process 1083 (mongod) of user 183 dumped core.
+Dec 06 22:16:20 rpi systemd-coredump[1088]: Process 1086 (mongod) of user 183 dumped core.
+Dec 06 22:16:24 rpi systemd-coredump[1101]: Process 1099 (mongod) of user 183 dumped core.
+Dec 06 22:16:26 rpi systemd-coredump[1106]: Process 1104 (mongod) of user 183 dumped core.
+```
+There is nothing useful in the log other than a series of
+```
+[2019-12-06T21:30:53,998] <db-server> INFO  db     - DbServer stopped
+```
+mongod.log is empty.
+
+I found working mongodb in an older nixpkgs (one of the prior generations I haven't GC'd yet) so now I have this in my configuration.nix (using the approach from [this post](https://discourse.nixos.org/t/specifying-unstable-commit-directly-in-configuration-nix/3366/2?u=alexv)):
+```
+ services.unifi = {
+    enable = true;
+    unifiPackage = pkgs.unifiStable;
+    openPorts = true;
+
+    mongodbPackage = let
+      channelRelease = "nixos-19.09pre190687.3f4144c30a6";  # last known working mongo
+      channelName = "unstable";
+      url = "https://releases.nixos.org/nixos/${channelName}/${channelRelease}/nixexprs.tar.xz";
+      sha256 = "040f16afph387s0a4cc476q3j0z8ik2p5bjyg9w2kkahss1d0pzm";
+
+      pinnedNixpkgsFile = builtins.fetchTarball {
+        inherit url sha256;
+      };
+
+      pinnedNixpkgs = import pinnedNixpkgsFile {};
+    in pinnedNixpkgs.mongodb;
+
+    jrePackage = pkgs.jre8_headless;
+  };
+```
+**Metadata**
+Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
+```
+ - system: `"aarch64-linux"`
+ - host os: `Linux 5.4.1, NixOS, 20.03pre204199.3140fa89c51 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.1`
+ - channels(root): `"nixos-20.03pre204199.3140fa89c51"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: 
+  - unifi-controller
+  - mongodb
+# a list of nixos modules affected by the problem
+module: unifi
 ```
 
-As far as I know, this is a built-in function from Perl.
-
- * https://perldoc.perl.org/File/Temp.html
-
-Though, something *else* is wrong with `Checklib.pm`. Side-stepping the
-issue by (eww) shelling out to `mktemp`, we get these errors:
-
-```
-
-/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-armv7l-unknown-linux-gnueabihf-binutils-2.31.1/bin/armv7l-unknown-linux-gnueabihf-ld: assertlib_src1_0.553056903257133: file not recognized: file truncated
-collect2: error: ld returned 1 exit status
- -I/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-expat-2.2.8-armv7l-unknown-linux-gnueabihf-dev/include -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-expat-2.2.8-armv7l-unknown-linux-gnueabihf/lib -lexpat
-/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-armv7l-unknown-linux-gnueabihf-binutils-2.31.1/bin/armv7l-unknown-linux-gnueabihf-ld: assertlib_src2_0.262169388446154: file not recognized: file truncated
-collect2: error: ld returned 1 exit status
-Can't link/include C library 'expat.h', 'expat', aborting.
-```
-
-Meanwhile, the actual build, while building the library, seemingly has
-no issues building using those paths. `¯\_(ツ)_/¯`
 ---
- ...01-HACK-Assumes-Expat-paths-are-good.patch | 45 +++++++++++++++++++
- pkgs/top-level/perl-packages.nix              |  3 +-
- 2 files changed, 47 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/perl-modules/xml-parser-0001-HACK-Assumes-Expat-paths-are-good.patch
-
-diff --git a/pkgs/development/perl-modules/xml-parser-0001-HACK-Assumes-Expat-paths-are-good.patch b/pkgs/development/perl-modules/xml-parser-0001-HACK-Assumes-Expat-paths-are-good.patch
-new file mode 100644
-index 000000000000..add6d9df3b7f
---- /dev/null
-+++ b/pkgs/development/perl-modules/xml-parser-0001-HACK-Assumes-Expat-paths-are-good.patch
-@@ -0,0 +1,45 @@
-+From e996904128653c67b04ddbdb1e10cef158098957 Mon Sep 17 00:00:00 2001
-+From: Samuel Dionne-Riel <samuel@dionne-riel.com>
-+Date: Fri, 6 Dec 2019 23:00:51 -0500
-+Subject: [PATCH] [HACK]: Assumes Expat paths are good.
-+
-+The `check_lib` check fails with the cross-compilation build platform's
-+Perl, since apparently `mktemp` is missing...
-+
-+Even then, side-stepping the issue, it seems it is not actually enough
-+to work, as the compilation fails.
-+---
-+ Makefile.PL | 17 +++++++++++------
-+ 1 file changed, 11 insertions(+), 6 deletions(-)
-+
-+diff --git a/Makefile.PL b/Makefile.PL
-+index 505d1df..fc38b76 100644
-+--- a/Makefile.PL
-++++ b/Makefile.PL
-+@@ -29,12 +29,17 @@ foreach (@ARGV) {
-+ @ARGV = @replacement_args;
-+ 
-+ unless (
-+-    check_lib(    # fill in what you prompted the user for here
-+-        lib     => [qw(expat)],
-+-        header  => ['expat.h'],
-+-        incpath => $expat_incpath,
-+-        ( $expat_libpath ? ( libpath => $expat_libpath ) : () ),
-+-    )
-++    #check_lib(    # fill in what you prompted the user for here
-++    #    lib     => [qw(expat)],
-++    #    header  => ['expat.h'],
-++    #    incpath => $expat_incpath,
-++    #    ( $expat_libpath ? ( libpath => $expat_libpath ) : () ),
-++    #)
-++    # The check_lib implementation fails horribly with cross-compilation.
-++    # We are giving known good paths to expat.
-++    # And in all cases, the previous behaviour of not actually failing
-++    # seemed to work just fine :/.
-++    false
-+ ) {
-+     warn <<'Expat_Not_Installed;';
-+ 
-+-- 
-+2.23.0
-+
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index e24c3a5f9a4f..c221fd5eaaa3 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -20404,7 +20404,8 @@ let
-       url = mirror://cpan/authors/id/T/TO/TODDR/XML-Parser-2.46.tar.gz;
-       sha256 = "0pai3ik47q7rgnix9644c673fwydz52gqkxr9kxwq765j4j36cfk";
-     };
--    patchPhase = stdenv.lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
-+    patches = [ ../development/perl-modules/xml-parser-0001-HACK-Assumes-Expat-paths-are-good.patch ];
-+    postPatch = stdenv.lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
-       substituteInPlace Expat/Makefile.PL --replace 'use English;' '#'
-     '' + stdenv.lib.optionalString stdenv.isCygwin ''
-       sed -i"" -e "s@my \$compiler = File::Spec->catfile(\$path, \$cc\[0\]) \. \$Config{_exe};@my \$compiler = File::Spec->catfile(\$path, \$cc\[0\]) \. (\$^O eq 'cygwin' ? \"\" : \$Config{_exe});@" inc/Devel/CheckLib.pm
+GitHub: https://github.com/NixOS/nixpkgs/issues/75133
