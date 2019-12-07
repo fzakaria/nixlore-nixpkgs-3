@@ -1,15 +1,17 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Issues with GNOME 3 and Nvidia EGLStream
-Date: Sat, 07 Dec 2019 02:16:45 +0000
-Message-ID: <75131.c562804392@nixpkgs.nixlore.dev>
-In-Reply-To: <75131@nixpkgs.nixlore.dev>
-References: <75131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Gnome extension workspace-grid is now workspace-matrix
+Date: Sat, 07 Dec 2019 02:24:10 +0000
+Message-ID: <75123.c562804933@nixpkgs.nixlore.dev>
+In-Reply-To: <75123@nixpkgs.nixlore.dev>
+References: <75123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75131#issuecomment-562804392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75123#issuecomment-562804933
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is pretty much a help wanted because I lack the depth of knowledge and hardware to help anymore with Nvidia things. My goal with finishing https://github.com/NixOS/nixpkgs/pull/70295 was that it could be possible and improved upon. i.e packages are built with the capability etc.
+> Oh, oops, there's another already-open PR for this: #67876. But it's stale (unresponsive for 3 months), so I guess it makes sense to continue here?
+
+That's fine by me.
