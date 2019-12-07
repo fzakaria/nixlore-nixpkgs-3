@@ -1,30 +1,36 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.netdata: add a sleep before testing
-Date: Sat, 07 Dec 2019 21:43:29 +0000
-Message-ID: <75173.patch.bfb42cd38f60@nixpkgs.nixlore.dev>
-In-Reply-To: <75173@nixpkgs.nixlore.dev>
-References: <75173@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cmake-format: 0.6.0 -> 0.6.2
+Date: Sat, 07 Dec 2019 21:43:45 +0000
+Message-ID: <75174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75173/commits/bfb42cd38f609ba38056666eef0a75c737edaa08
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75174
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/netdata.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
+Release page: https://github.com/cheshirekow/cmake_format/releases/tag/v0.6.2
 
-diff --git a/nixos/tests/netdata.nix b/nixos/tests/netdata.nix
-index 8dd5eafb0977..4ddc96e8bc22 100644
---- a/nixos/tests/netdata.nix
-+++ b/nixos/tests/netdata.nix
-@@ -25,6 +25,7 @@ import ./make-test-python.nix ({ pkgs, ...} : {
- 
-     # check if the netdata main page loads.
-     netdata.succeed("curl --fail http://localhost:19999/")
-+    netdata.succeed("sleep 4")
- 
-     # check if netdata can read disk ops for root owned processes.
-     # if > 0, successful. verifies both netdata working and
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75174
+base-commit: 7b3cf4c4e3bf78800e4e7c8e52a865db56d0310e
