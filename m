@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-nginx-exporter: 0.4.2 -> 0.5.0
-Date: Sat, 07 Dec 2019 07:37:11 +0000
-Message-ID: <75118.merged.1575704231@nixpkgs.nixlore.dev>
-In-Reply-To: <75118@nixpkgs.nixlore.dev>
-References: <75118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] home-assistant: add zha
+Date: Sat, 07 Dec 2019 07:47:05 +0000
+Message-ID: <75111.c562825464@nixpkgs.nixlore.dev>
+In-Reply-To: <75111@nixpkgs.nixlore.dev>
+References: <75111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75118
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75111#issuecomment-562825464
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e93a260401436f4c8211339c1813c05f7a969b93.
+Duplicate of #74723 ? :)
