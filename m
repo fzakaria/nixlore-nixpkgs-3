@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zabbix: various package reference fixes
-Date: Sat, 07 Dec 2019 18:13:13 +0000
-Message-ID: <75161.merged.1575742393@nixpkgs.nixlore.dev>
-In-Reply-To: <75161@nixpkgs.nixlore.dev>
-References: <75161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polybar: document how to get started in the derivation
+Date: Sat, 07 Dec 2019 18:19:44 +0000
+Message-ID: <75058.c562874237@nixpkgs.nixlore.dev>
+In-Reply-To: <75058@nixpkgs.nixlore.dev>
+References: <75058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75161
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75058#issuecomment-562874237
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83b7156f35d8f3e4eca8a5d2cd79559d31777f48.
+The addendum is more about polybar than its derivation and nix. We can't start to describe how to use software in nixpkgs.
