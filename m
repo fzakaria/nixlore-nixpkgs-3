@@ -1,15 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] twinkle: init at 1.10.2
-Date: Sat, 07 Dec 2019 07:46:51 +0000
-Message-ID: <74767.c562825449@nixpkgs.nixlore.dev>
-In-Reply-To: <74767@nixpkgs.nixlore.dev>
-References: <74767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 6tunnel: init at 0.13
+Date: Sat, 07 Dec 2019 08:09:21 +0000
+Message-ID: <74975.merged.1575706161@nixpkgs.nixlore.dev>
+In-Reply-To: <74975@nixpkgs.nixlore.dev>
+References: <74975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74767#issuecomment-562825449
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74975
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can this get merged please?
+Merged into master as e22daade26149c756d6a561409b7d6d8d35479a4.
