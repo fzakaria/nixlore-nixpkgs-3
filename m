@@ -1,36 +1,36 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cinnamon.xapps: init at 1.6.8
-Date: Sat, 07 Dec 2019 08:51:38 +0000
-Message-ID: <75138.rc355109693@nixpkgs.nixlore.dev>
-In-Reply-To: <75138.rc355109202@nixpkgs.nixlore.dev>
-References: <75138@nixpkgs.nixlore.dev> <75138.rc355109202@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.jsonrpc-websocket: Fix build
+Date: Sat, 07 Dec 2019 08:53:16 +0000
+Message-ID: <75142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75138#discussion_r355109693
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75142
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/cinnamon/xapps/default.nix b/pkgs/desktops/cinnamon/xapps/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +
-> +  NIX_CFLAGS_COMPILE = [ "-I${glib.dev}/include/gio-unix-2.0" ]; # TODO: https://github.com/NixOS/nixpkgs/issues/36468
-> +
-> +  patches = [
-> +    ./py-override.patch # details see https://github.com/linuxmint/xapps/pull/65
-> +  ];
-> +
-> +  buildInputs = [ glib gtk3 libgnomekbd libxklavier pkgconfig python3Packages.pygobject3 vala ];
+###### Motivation for this change
+Didn't build due to missing dep.
 
-Where is pygobject3 needed? I see a pygobject override, but that's just for consumers to use.
+###### Things done
 
-Edit: I believe [this](https://github.com/linuxmint/xapps/blob/5ac1e6b64463c2bfef60d46a4d8a1133428b54d2/status-applets/mate/mate-xapp-status-applet.py) needs it.
-What I actually recommend doing is putting a wrapped version of python with the necessary dependencies in `buildInputs`.
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-(python3.withPackages(ps: with ps; [
-  pygobject3
-]))
-```
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75142
+base-commit: f51fe315e0eb28f903b315b82af38474d4038482
