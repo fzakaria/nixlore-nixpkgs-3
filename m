@@ -1,15 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship: 0.27.0 -> 0.28.0
-Date: Sat, 07 Dec 2019 15:21:02 +0000
-Message-ID: <75151.merged.1575732062@nixpkgs.nixlore.dev>
-In-Reply-To: <75151@nixpkgs.nixlore.dev>
-References: <75151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phoronix-test-suite: add tests
+Date: Sat, 07 Dec 2019 15:35:18 +0000
+Message-ID: <75117.rc355127856@nixpkgs.nixlore.dev>
+In-Reply-To: <75117.rc355068735@nixpkgs.nixlore.dev>
+References: <75117@nixpkgs.nixlore.dev> <75117.rc355068735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75151
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75117#discussion_r355127856
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61f135cef67d4db42bc64c748aca1016424fa763.
+> diff --git a/pkgs/tools/misc/phoronix-test-suite/tests.nix b/pkgs/tools/misc/phoronix-test-suite/tests.nix
+> @@ -0,0 +1,18 @@
+> +{ stdenv, phoronix-test-suite }:
+> +
+> +with phoronix-test-suite;
+
+ok, i understand. the inherit is good, will use it.
+
+reminds me of pythons `from phoronix-test-suite import pname version`
