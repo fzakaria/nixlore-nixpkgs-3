@@ -1,33 +1,15 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: mkldnn
-Date: Wed, 04 Dec 2019 10:29:54 +0000
-Message-ID: <67982.c561578305@nixpkgs.nixlore.dev>
-In-Reply-To: <67982@nixpkgs.nixlore.dev>
-References: <67982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.wsmatrix: new package
+Date: Sat, 07 Dec 2019 01:25:59 +0000
+Message-ID: <67876.c562799838@nixpkgs.nixlore.dev>
+In-Reply-To: <67876@nixpkgs.nixlore.dev>
+References: <67876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67982#issuecomment-561578305
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67876#issuecomment-562799838
+X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-{ stdenv, fetchFromGitHub, cmake, doxygen, graphviz, git, mkl }:
-stdenv.mkDerivation rec {
-  pname = "mkl-dnn";
-  version = "0.21";
-  src = fetchFromGitHub {
-    owner = "intel";
-    repo = pname;
-    rev = "v${version}";
-    sha256 = "1b7nb28spxvphw1gfq2bmjn1kgpi718piskzzc4ldwrczxq9ykvh";
-  };
-  postPatch = ''
-    sed -i 's$ /bin/bash$ ${stdenv.shell}$g' tests/CMakeLists.txt
-  '';
-  cmakeFlags = "-DCMAKE_PROJECT_VERSION=v${version}";
-  nativeBuildInputs = [ cmake doxygen graphviz ];
-  buildInputs = [ mkl ];
-}
-```
+Oops: I didn't see this open PR and submitted a ~duplicate one: #75123 .  That one addresses the above review comments, if it's easier to continue over there.
