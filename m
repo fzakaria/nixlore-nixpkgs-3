@@ -1,17 +1,39 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "callahad" <callahad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnuplot_qt: Use qt mkDerivation
-Date: Sat, 07 Dec 2019 09:44:32 +0000
-Message-ID: <75134.c562834454@nixpkgs.nixlore.dev>
-In-Reply-To: <75134@nixpkgs.nixlore.dev>
-References: <75134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux: 5.4.1 -> 5.4.2
+Date: Sat, 07 Dec 2019 09:45:26 +0000
+Message-ID: <75144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75134#issuecomment-562834454
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75144
+X-GitHub-Login: callahad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+###### Motivation for this change
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/78
+Kernel 5.4.2 is out.
+
+Running it on my laptop, working just fine here.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75144
+base-commit: 81b0a20dfaa4a91b4951f037a6b577f90d8339f0
