@@ -1,27 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages.transformers: init at 2.2.1
-Date: Sat, 07 Dec 2019 01:26:03 +0000
-Message-ID: <75106.rc355088888@nixpkgs.nixlore.dev>
-In-Reply-To: <75106.rc355039560@nixpkgs.nixlore.dev>
-References: <75106@nixpkgs.nixlore.dev> <75106.rc355039560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Gnome extension workspace-grid is now workspace-matrix
+Date: Sat, 07 Dec 2019 01:30:15 +0000
+Message-ID: <75123.c562800294@nixpkgs.nixlore.dev>
+In-Reply-To: <75123@nixpkgs.nixlore.dev>
+References: <75123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75106#discussion_r355088888
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75123#issuecomment-562800294
+X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sentencepiece/default.nix b/pkgs/development/python-modules/sentencepiece/default.nix
-> @@ -0,0 +1,16 @@
-> [...]
-> +  pname = "sentencepiece";
-> +  inherit (sentencepiece) version src meta;
-> +
-> +  postPatch = ''
-> +    cd python
-> +  '';
-> +  buildInputs = [ sentencepiece ];
-> +  nativeBuildInputs = [ pkgconfig ];
-
-`${sourceRoot}` needs to be evaluated by nix, but we are defining sourceRoot, so it's referencing itself, thus the infinite recursion. If we just do the bash interpolation, then it just gets evaluated once
+Oh, oops, there's another already-open PR for this: #67876.  But it's stale (unresponsive for 3 months), so I guess it makes sense to continue here?
