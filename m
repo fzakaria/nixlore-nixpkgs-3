@@ -1,27 +1,24 @@
-From: "pashashocky" <pashashocky@users.noreply.github.com>
+From: "pinktrink" <pinktrink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages.transformers: init at 2.2.1
-Date: Sat, 07 Dec 2019 03:29:55 +0000
-Message-ID: <75106.rc355096699@nixpkgs.nixlore.dev>
-In-Reply-To: <75106.rc355039560@nixpkgs.nixlore.dev>
-References: <75106@nixpkgs.nixlore.dev> <75106.rc355039560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] `lib.strings.intersperse` -> `lib.lists.intersperse`.
+Date: Sat, 07 Dec 2019 03:37:21 +0000
+Message-ID: <75102.rc355097037@nixpkgs.nixlore.dev>
+In-Reply-To: <75102.rc354887222@nixpkgs.nixlore.dev>
+References: <75102@nixpkgs.nixlore.dev> <75102.rc354887222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75106#discussion_r355096699
-X-GitHub-Login: pashashocky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75102#discussion_r355097037
+X-GitHub-Login: pinktrink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sentencepiece/default.nix b/pkgs/development/python-modules/sentencepiece/default.nix
-> @@ -0,0 +1,16 @@
-> [...]
-> +  pname = "sentencepiece";
-> +  inherit (sentencepiece) version src meta;
-> +
-> +  postPatch = ''
-> +    cd python
-> +  '';
-> +  buildInputs = [ sentencepiece ];
-> +  nativeBuildInputs = [ pkgconfig ];
+> diff --git a/lib/strings.nix b/lib/strings.nix
+> @@ -3,6 +3,7 @@
+>  let
+>  
+>  inherit (builtins) length;
+> +inherit (lib.lists) intersperse;
 
-I went with the latter... rebased and fixed.
+It seems that only `lib.strings.concatStringsSep` depends on `intersperse` in the case that `builtins.concatStringSep` doesn't exist.
+
+Are you suggesting that we keep `lib.strings.intersperse` and put it behind `lib.trivial.warn`?
