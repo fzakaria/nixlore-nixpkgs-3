@@ -1,27 +1,24 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services/spacecookie: init
-Date: Sat, 07 Dec 2019 11:03:49 +0000
-Message-ID: <75103.rc355115720@nixpkgs.nixlore.dev>
-In-Reply-To: <75103.rc355048879@nixpkgs.nixlore.dev>
-References: <75103@nixpkgs.nixlore.dev> <75103.rc355048879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing: 1.3.0 -> 1.3.2
+Date: Sat, 07 Dec 2019 11:04:15 +0000
+Message-ID: <75137.rc355115745@nixpkgs.nixlore.dev>
+In-Reply-To: <75137.patch.1435cc33679d@nixpkgs.nixlore.dev>
+References: <75137@nixpkgs.nixlore.dev> <75137.patch.1435cc33679d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75103#discussion_r355115720
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75137#discussion_r355115745
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/spacecookie.nix b/nixos/modules/services/networking/spacecookie.nix
-> @@ -0,0 +1,90 @@
-> [...]
-> +      requires = [ "spacecookie.socket" ];
-> +
-> +      preStart = ''
-> +        mkdir -p ${cfg.root}
-> +        chown ${cfg.user}:${cfg.user} ${cfg.root}
-> +      '';
-> +
-> +      serviceConfig = {
+> diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
+> @@ -3,19 +3,19 @@
+>  let
+>    common = { stname, target, postInstall ? "" }:
+>      buildGoModule rec {
+> -      version = "1.3.0";
+> +      version = "1.3.2";
+>        name = "${stname}-${version}";
 
-Added `Group` as well.
+probably `name` can be removed here ?
