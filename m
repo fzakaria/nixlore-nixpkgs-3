@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/munin: port to python
-Date: Sat, 07 Dec 2019 22:03:16 +0000
-Message-ID: <74935.merged.1575756196@nixpkgs.nixlore.dev>
-In-Reply-To: <74935@nixpkgs.nixlore.dev>
-References: <74935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule: disable consult the checksum database on build
+Date: Sat, 07 Dec 2019 23:25:25 +0000
+Message-ID: <74811.merged.1575761125@nixpkgs.nixlore.dev>
+In-Reply-To: <74811@nixpkgs.nixlore.dev>
+References: <74811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74935
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74811
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b665c387bca5aad9408e8b54f977f0bfe5e21a42.
+Merged into master as 21c657cd59925da0d580d355c105a2f20716c4fb.
