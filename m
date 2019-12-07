@@ -1,27 +1,15 @@
-From: "immae" <immae@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add some documentation for texlive
-Date: Sat, 07 Dec 2019 11:30:26 +0000
-Message-ID: <74519.rc355116917@nixpkgs.nixlore.dev>
-In-Reply-To: <74519.rc352304328@nixpkgs.nixlore.dev>
-References: <74519@nixpkgs.nixlore.dev> <74519.rc352304328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cppzmq: 4.4.1 -> 4.5.0
+Date: Sat, 07 Dec 2019 11:46:59 +0000
+Message-ID: <74139.merged.1575719219@nixpkgs.nixlore.dev>
+In-Reply-To: <74139@nixpkgs.nixlore.dev>
+References: <74139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74519#discussion_r355116917
-X-GitHub-Login: immae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74139
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/texlive.xml b/doc/languages-frameworks/texlive.xml
-> @@ -59,6 +59,27 @@ nix-repl> texlive.collection-<TAB>
-> [...]
-> 
-> + <section xml:id="sec-language-texlive-custom-packages">
-> +  <title>Custom packages</title>
-> +  <para>
-> +    You may find that you need to add your own package to the combination. This is currently not handled in a user-friendly way by the combine function. Here is a hackish way to do it, as an example:
-> +<programlisting>
-> +let
-> +  customDerivation = runCommand "customDerivation" {
-
-Changed
+Merged into master as 1b5f1fdf610590c58a36da489bde888480d5acd7.
