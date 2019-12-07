@@ -1,64 +1,37 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cinnamon.xapps: init at 1.6.8
-Date: Sat, 07 Dec 2019 08:48:57 +0000
-Message-ID: <75138.rc355109580@nixpkgs.nixlore.dev>
-In-Reply-To: <75138.rc355109182@nixpkgs.nixlore.dev>
-References: <75138@nixpkgs.nixlore.dev> <75138.rc355109182@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_coq=5F8=5F11:_init_at_8.11+=CE=B21?=
+Date: Sat, 07 Dec 2019 08:49:03 +0000
+Message-ID: <75141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75138#discussion_r355109580
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75141
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/cinnamon/xapps/default.nix b/pkgs/desktops/cinnamon/xapps/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +    sha256 = "08c8j7wv56zf8mfgjfhd0wc1bbrw0dj1lmlawvsxwfajnnyjsm0d";
-> +  };
-> +
-> +  NIX_CFLAGS_COMPILE = [ "-I${glib.dev}/include/gio-unix-2.0" ]; # TODO: https://github.com/NixOS/nixpkgs/issues/36468
-> +
-> +  patches = [
-> +    ./py-override.patch # details see https://github.com/linuxmint/xapps/pull/65
-> +  ];
+###### Motivation for this change
 
-I also noticed this expression produces a messed up directory tree
-```
-└── usr
-    ├── bin
-    │   ├── pastebin
-    │   ├── upload-system-info
-    │   └── xfce4-set-wallpaper
-    └── share
-        └── icons
-            └── hicolor
-                └── scalable
-                    ├── actions
-                    │   ├── add-files-to-archive-symbolic.svg
-                    │   ├── category-search-symbolic.svg
-                    │   ├── extract-archive-symbolic.svg
-                    │   ├── media-mount-symbolic.svg
-                    │   ├── view-bottom-pane-symbolic.svg
-                    │   ├── view-left-pane-symbolic-rtl.svg
-                    │   ├── view-left-pane-symbolic.svg
-                    │   ├── view-right-pane-symbolic-rtl.svg
-                    │   ├── view-right-pane-symbolic.svg
-                    │   ├── view-top-pane-symbolic.svg
-                    │   ├── xapp-go-history-next-symbolic-rtl.svg
-                    │   ├── xapp-go-history-next-symbolic.svg
-                    │   ├── xapp-go-history-previous-symbolic-rtl.svg
-                    │   ├── xapp-go-history-previous-symbolic.svg
-                    │   ├── xapp-search-entire-word-symbolic.svg
-                    │   ├── xapp-search-wrap-symbolic.svg
-                    │   ├── xapp-text-case-symbolic.svg
-                    │   └── xapp-use-regex-symbolic.svg
-                    └── categories
-                        ├── xapp-prefs-behavior-symbolic.svg
-                        ├── xapp-prefs-display-symbolic.svg
-                        ├── xapp-prefs-plugins-symbolic.svg
-                        ├── xapp-prefs-preview-symbolic.svg
-                        └── xapp-prefs-toolbar-symbolic.svg
-```
-I believe my patch fixes that.
+https://coq.inria.fr/news/coq-8-11beta1-is-out.html
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @roconnor @thoughtpolice @Zimmi48
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75141
+base-commit: f51fe315e0eb28f903b315b82af38474d4038482
