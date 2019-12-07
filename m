@@ -1,15 +1,19 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Keybinding/keyboard issues under GNOME
-Date: Sat, 07 Dec 2019 23:43:11 +0000
-Message-ID: <75110.closed.1575762191@nixpkgs.nixlore.dev>
-In-Reply-To: <75110@nixpkgs.nixlore.dev>
-References: <75110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: fix indexedDB for 71.0
+Date: Sat, 07 Dec 2019 23:45:29 +0000
+Message-ID: <75169.r328580541@nixpkgs.nixlore.dev>
+In-Reply-To: <75169@nixpkgs.nixlore.dev>
+References: <75169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75110
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75169#pullrequestreview-328580541
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Still works for me (as before). Apparently I do not have any of those Add-On's installed.
+
+Reviewed-by: andir <andir@users.noreply.github.com>
