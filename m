@@ -1,34 +1,31 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] pythonPackages.ovh: update homepage
-Date: Sat, 07 Dec 2019 01:22:50 +0000
-Message-ID: <75128.patch.0d4039dbff03@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] pythonPackages.opt-einsum: update homepage
+Date: Sat, 07 Dec 2019 01:22:51 +0000
+Message-ID: <75128.patch.03efd70e3ec1@nixpkgs.nixlore.dev>
 In-Reply-To: <75128@nixpkgs.nixlore.dev>
 References: <75128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75128/commits/0d4039dbff033fec7b2ea22f540c3334a1882134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75128/commits/03efd70e3ec12da573695211c1cc42c89e6af846
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ovh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/opt-einsum/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/ovh/default.nix b/pkgs/development/python-modules/ovh/default.nix
-index 017f75d991ce..22e82141cdcb 100644
---- a/pkgs/development/python-modules/ovh/default.nix
-+++ b/pkgs/development/python-modules/ovh/default.nix
-@@ -17,8 +17,8 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/opt-einsum/default.nix b/pkgs/development/python-modules/opt-einsum/default.nix
+index 064c0adb1348..1d8c9d9531a6 100644
+--- a/pkgs/development/python-modules/opt-einsum/default.nix
++++ b/pkgs/development/python-modules/opt-einsum/default.nix
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
  
-   meta = {
-     description = "Thin wrapper around OVH's APIs";
--    homepage = http://api.ovh.com/;
-+    homepage = https://github.com/ovh/python-ovh;
-     license = lib.licenses.bsd2;
-     maintainers = [ lib.maintainers.makefu ];
+   meta = with lib; {
+     description = "Optimizing NumPy's einsum function with order optimization and GPU support.";
+-    homepage = http://optimized-einsum.readthedocs.io;
++    homepage = https://github.com/dgasmith/opt_einsum;
+     license = licenses.mit;
+     maintainers = with maintainers; [ teh ];
    };
--}
-\ No newline at end of file
-+}
