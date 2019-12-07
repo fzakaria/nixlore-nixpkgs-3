@@ -1,43 +1,34 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libofx: add patch for CVE-2019-9656
-Date: Sat, 07 Dec 2019 16:41:13 +0000
-Message-ID: <75159.patch.b091d1d3dd47@nixpkgs.nixlore.dev>
-In-Reply-To: <75159@nixpkgs.nixlore.dev>
-References: <75159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phoronix-test-suite: add tests
+Date: Sat, 07 Dec 2019 16:43:26 +0000
+Message-ID: <75117.c562866812@nixpkgs.nixlore.dev>
+In-Reply-To: <75117@nixpkgs.nixlore.dev>
+References: <75117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75159/commits/b091d1d3dd470edd05a9502edc3ab68a73f826fc
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75117#issuecomment-562866812
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libofx/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+@jtojnar thanks for your feedback!
 
-diff --git a/pkgs/development/libraries/libofx/default.nix b/pkgs/development/libraries/libofx/default.nix
-index 6723c08f0822..b877a0ba7da0 100644
---- a/pkgs/development/libraries/libofx/default.nix
-+++ b/pkgs/development/libraries/libofx/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, opensp, pkgconfig, libxml2, curl }:
-+{ stdenv, fetchurl, opensp, pkgconfig, libxml2, curl, fetchpatch }:
-         
- stdenv.mkDerivation rec {
-   name = "libofx-0.9.14";
-@@ -8,6 +8,14 @@ stdenv.mkDerivation rec {
-     sha256 = "02i9zxkp66yxjpjay5dscfh53bz5vxy03zcxncpw09svl6zmf9xq";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2019-9656.patch";
-+      url = "https://github.com/libofx/libofx/commit/15d0511253d7a8011ab7fa8d1e74c265d17d1b44.patch";
-+      sha256 = "13lmn8izjdxsi8yvwqn635kc8qcr0cazzhz16lj4fdwwa645z2ca";
-+    })
-+  ];
-+
-   configureFlags = [ "--with-opensp-includes=${opensp}/include/OpenSP" ];
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ opensp libxml2 curl ];
+>To be honest, I do not see much value in these trivial execution tests. I would say that the application builds but does not execute after update is pretty small. And the reviewer still needs to at least run the program and try some action so it will be already covered by this.
+
+My plan is to automate this manual tests to check this boxes:
+
+- Built on platform(s) NixOS
+- Tested execution of all binary files (usually in ./result/bin/)
+
+This is especially useful for automated updates with [nixpkgs-update](https://github.com/ryantm/nixpkgs-update/pull/118), but also for easier review with [ofborg](https://github.com/NixOS/ofborg/issues/368) and [nixpkgs-review](https://github.com/Mic92/nixpkgs-review/issues/77).
+
+>Even a trivial actions would be enough for this approach to be worth in my eyes (e.g. testing that calculator returns 4 for 2+2). But perhaps this is a rather hard program to test, as it probably relies on real hardware.
+
+Yes, this specific program downloads tests from the internet (about 1 MB or more) and run a benchmark which uses 100% CPU on one core for several minutes. Nothing you want to run on a CI.
+
+So i have choosen this dummy command to test if basic functionality is given.
+
+For other programs i would test at least one common task.
+
+Do you see a difference in testing with this automated tests and testing manual in a real terminal?
