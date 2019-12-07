@@ -1,15 +1,19 @@
 From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] airsonic: 10.4.2 -> 10.5.0
-Date: Sat, 07 Dec 2019 20:56:46 +0000
-Message-ID: <74122.merged.1575752206@nixpkgs.nixlore.dev>
-In-Reply-To: <74122@nixpkgs.nixlore.dev>
-References: <74122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abcmidi: 2019.10.13 -> 2019.11.11
+Date: Sat, 07 Dec 2019 20:59:56 +0000
+Message-ID: <74111.r328575257@nixpkgs.nixlore.dev>
+In-Reply-To: <74111@nixpkgs.nixlore.dev>
+References: <74111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74111#pullrequestreview-328575257
 X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 626c4a26ffdb4616962baf42f025bff07ed1ae16.
+Approved.
+
+tested with nix-review
+
+Reviewed-by: lassulus <lassulus@users.noreply.github.com>
