@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kitty: fix loading of library
-Date: Sat, 07 Dec 2019 16:33:16 +0000
-Message-ID: <74874.c562866002@nixpkgs.nixlore.dev>
-In-Reply-To: <74874@nixpkgs.nixlore.dev>
-References: <74874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] twinkle: init at 1.10.2
+Date: Sat, 07 Dec 2019 16:39:09 +0000
+Message-ID: <74767.merged.1575736749@nixpkgs.nixlore.dev>
+In-Reply-To: <74767@nixpkgs.nixlore.dev>
+References: <74767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74874#issuecomment-562866002
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74767
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there anything that needs to be done, before this can be merged?
-
-Not from my side, I actually wanted to wait until @jtojnar approves, but as it seems fine from my side, I'd merge tomorrow :)
+Merged into master as 07266e20b5406c1e8aeaec220b9c0db8fe9a9d08.
