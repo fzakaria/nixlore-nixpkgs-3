@@ -1,48 +1,40 @@
-From: "Oleksii Filonenko" <brightone@protonmail.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] starship: 0.27.0 -> 0.28.0
-Date: Sat, 07 Dec 2019 12:27:14 +0000
-Message-ID: <75151.patch.e48fcd841212@nixpkgs.nixlore.dev>
-In-Reply-To: <75151@nixpkgs.nixlore.dev>
-References: <75151@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emplace: 0.2.7 -> 0.2.8
+Date: Sat, 07 Dec 2019 12:32:36 +0000
+Message-ID: <75152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75151/commits/e48fcd841212549858602cfb26a3b9ef173f5aba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75152
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/starship/starship/releases/tag/v0.28.0
----
- pkgs/tools/misc/starship/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/starship/default.nix b/pkgs/tools/misc/starship/default.nix
-index 2c6c1e55e190..9b749cbc8755 100644
---- a/pkgs/tools/misc/starship/default.nix
-+++ b/pkgs/tools/misc/starship/default.nix
-@@ -2,13 +2,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "starship";
--  version = "0.27.0";
-+  version = "0.28.0";
- 
-   src = fetchFromGitHub {
-     owner = "starship";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1bps40rzljxihl87hbbdlas5v9lphhsjzgaqz2y0haqwjj1vjpm9";
-+    sha256 = "1fwhaz76awgva0j10y5snykc8xb06x9apvpxgyxn53lh87x08q7k";
-   };
- 
-   buildInputs = stdenv.lib.optionals stdenv.isDarwin [ libiconv darwin.apple_sdk.frameworks.Security ];
-@@ -18,7 +18,7 @@ rustPlatform.buildRustPackage rec {
-       --replace "/bin/echo" "echo"
-   '';
- 
--  cargoSha256 = "110ajwgdshakcqxfnqi30yy0miikp2qx86flwfkd78jawfll2krp";
-+  cargoSha256 = "19j7z0223f1yqhdgxgmzrl3ypx6d79lgccdacsmgnd8wgwxx05zg";
-   checkPhase = "cargo test -- --skip directory::home_directory --skip directory::directory_in_root";
- 
-   meta = with stdenv.lib; {
+###### Motivation for this change
+https://github.com/tversteeg/emplace/releases/tag/v0.2.8
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+```
+/nix/store/8ksrj4vrm0abv3jkgrbly43ssvzxq4qy-emplace-0.2.7	  29.8M
+/nix/store/8q3b12fzb1040gqbv3klf0np5gzqb1dc-emplace-0.2.8	  29.8M
+```
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/75152)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75152
+base-commit: 4265390ca15885d6d1ced7d1044f7709c5d351b2
