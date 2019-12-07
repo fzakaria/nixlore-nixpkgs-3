@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gnome 3.34 night mode doesn't work
-Date: Sat, 07 Dec 2019 01:50:39 +0000
-Message-ID: <74934.closed.1575683439@nixpkgs.nixlore.dev>
-In-Reply-To: <74934@nixpkgs.nixlore.dev>
-References: <74934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hcloud: 1.13.0 -> 1.14.0
+Date: Sat, 07 Dec 2019 02:44:07 +0000
+Message-ID: <74784.merged.1575686647@nixpkgs.nixlore.dev>
+In-Reply-To: <74784@nixpkgs.nixlore.dev>
+References: <74784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74934
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74784
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as acb19e319bc547f4f97b978720b25a6ea0d250ff.
