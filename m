@@ -1,75 +1,38 @@
-From: "Ersin Akinci" <me@ersinakinci.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.mapbox: init at 0.18.0
-Date: Sat, 07 Dec 2019 00:28:12 +0000
-Message-ID: <75127.patch.e92c8be07b22@nixpkgs.nixlore.dev>
-In-Reply-To: <75127@nixpkgs.nixlore.dev>
-References: <75127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.mapbox: init at 0.18.0
+Date: Sat, 07 Dec 2019 00:50:54 +0000
+Message-ID: <75127.rc355085174@nixpkgs.nixlore.dev>
+In-Reply-To: <75127.patch.e92c8be07b22@nixpkgs.nixlore.dev>
+References: <75127@nixpkgs.nixlore.dev> <75127.patch.e92c8be07b22@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75127/commits/e92c8be07b223fc823af50085cadfabc726b6096
-X-GitHub-Login: ersinakinci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75127#discussion_r355085174
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/mapbox/default.nix         | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/mapbox/default.nix
+> diff --git a/pkgs/development/python-modules/mapbox/default.nix b/pkgs/development/python-modules/mapbox/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +, uritemplate
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "mapbox";
+> +  version = "0.18.0";
+> +
+> +  src = fetchPypi {
 
-diff --git a/pkgs/development/python-modules/mapbox/default.nix b/pkgs/development/python-modules/mapbox/default.nix
-new file mode 100644
-index 000000000000..1eec58919d5c
---- /dev/null
-+++ b/pkgs/development/python-modules/mapbox/default.nix
-@@ -0,0 +1,36 @@
-+{ lib
-+, buildPythonPackage
-+, boto3
-+, cachecontrol
-+, fetchFromGitHub
-+, iso3166
-+, python-dateutil
-+, requests
-+, responses
-+, polyline
-+, pytestCheckHook
-+, uritemplate
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "mapbox";
-+  version = "0.18.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "mapbox";
-+    repo = "mapbox-sdk-py";
-+    rev = "0.18.0";
-+    sha256 = "123wsa4j11ps5pkjgylbmw4gnzh2vi22swgmvy50w26glkszh075";
-+  };
-+
-+  propagatedBuildInputs = [ boto3 cachecontrol iso3166 python-dateutil requests polyline uritemplate ];
-+  checkInputs = [ pytestCheckHook responses ];
-+
-+  meta = with lib; {
-+    homepage = https://github.com/mapbox/mapbox-sdk-py;
-+    license = licenses.mit;
-+    description = "Mapbox SDK for Python";
-+    longDescription = "Low-level client API for Mapbox web services.";
-+    maintainers = with maintainers; [ ersin ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e382a2c1701b..88ce7fbe4a24 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -792,6 +792,8 @@ in {
- 
-   manhole = callPackage ../development/python-modules/manhole { };
- 
-+  mapbox = callPackage ../development/python-modules/mapbox { };
-+
-   markerlib = callPackage ../development/python-modules/markerlib { };
- 
-   matchpy = callPackage ../development/python-modules/matchpy { };
+please check out from github, there's no tests
+
+```
+running build_ext
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+OK
+```
+
+tests are important to ensure that your package isn't broken by dependency bumps
