@@ -1,35 +1,64 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kaidan: init at 0.4.1
-Date: Sat, 07 Dec 2019 17:36:42 +0000
-Message-ID: <75165@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qxmpp: init at 1.1.0
+Date: Sat, 07 Dec 2019 17:36:43 +0000
+Message-ID: <75165.patch.a8cf395d56b2@nixpkgs.nixlore.dev>
+In-Reply-To: <75165@nixpkgs.nixlore.dev>
+References: <75165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75165/commits/a8cf395d56b2dee35ab55512dbc3b18d6734ffd9
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Ticks off a box in #62168.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-cc @silverhook
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75165
-base-commit: 219df0932777947ffeba32abffb14008c9810cb9
+ pkgs/development/libraries/qxmpp/default.nix | 25 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/libraries/qxmpp/default.nix
+
+diff --git a/pkgs/development/libraries/qxmpp/default.nix b/pkgs/development/libraries/qxmpp/default.nix
+new file mode 100644
+index 000000000000..edc9e661cf09
+--- /dev/null
++++ b/pkgs/development/libraries/qxmpp/default.nix
+@@ -0,0 +1,25 @@
++{ mkDerivation, lib, fetchFromGitHub, cmake }:
++
++mkDerivation rec {
++  pname = "qxmpp";
++  version = "1.1.0";
++
++  src = fetchFromGitHub {
++    owner = "${pname}-project";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1r6b2hgqd5s8ikc1w6x1a9dih1jkd456s691yjqafsqigcji2bp3";
++  };
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  meta = with lib; {
++    description = "Cross-platform C++ XMPP client and server library";
++    homepage = "https://github.com/qxmpp-project/qxmpp";
++    platforms = platforms.linux;
++    license = with licenses; [ lgpl21Plus ];
++    maintainers = with maintainers; [ ajs124 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6fac520b68cc..c167f6638ff0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13763,6 +13763,8 @@ in
+ 
+     qwt = callPackage ../development/libraries/qwt/6.nix { };
+ 
++    qxmpp = callPackage ../development/libraries/qxmpp { };
++
+     telepathy = callPackage ../development/libraries/telepathy/qt { };
+ 
+     vlc = callPackage ../applications/video/vlc {};
