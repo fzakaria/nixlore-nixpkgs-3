@@ -1,45 +1,38 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] modules-shrunk: preserve module priorities from build
-Date: Sat, 07 Dec 2019 22:07:44 +0000
-Message-ID: <75178@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] modules-shrunk: preserve module priorities from build
+Date: Sat, 07 Dec 2019 22:07:45 +0000
+Message-ID: <75178.patch.8028aa37d6b9@nixpkgs.nixlore.dev>
+In-Reply-To: <75178@nixpkgs.nixlore.dev>
+References: <75178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75178/commits/8028aa37d6b95b3ae129f70c67441bca191d4abb
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`depmod` looks for files modules.order and modules.builtin which are
+depmod looks for files modules.order and modules.builtin which are
 generated at kernel build time but were previously not passed to
-the `modules-shrunk` derivation.
-
-###### Motivation for this change
-```
-depmod: WARNING: could not open modules.order at /nix/store/fprfhcrkzbnqlivj146j57sjccm5kjpf-linux-4.19.87-modules-shrunk/lib/modules/4.19.87: No such file or directory
-depmod: WARNING: could not open modules.builtin at /nix/store/fprfhcrkzbnqlivj146j57sjccm5kjpf-linux-4.19.87-modules-shrunk/lib/modules/4.19.87: No such file or directory
-```
-on `nixos-rebuild`.
-
-###### Things done
-
-- [X] Tested in production
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+the modules-shrunk derivation
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75178
-base-commit: b15618801ee934916966579f73df8803903da494
+ pkgs/build-support/kernel/modules-closure.sh | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/build-support/kernel/modules-closure.sh b/pkgs/build-support/kernel/modules-closure.sh
+index 5658094872c8..220f3b00a771 100644
+--- a/pkgs/build-support/kernel/modules-closure.sh
++++ b/pkgs/build-support/kernel/modules-closure.sh
+@@ -56,4 +56,12 @@ for module in $closure; do
+     done
+ done
+ 
++# copy module ordering hints for depmod
++cp $kernel/lib/modules/"$version"/modules.order $out/lib/modules/"$version"/.
++cp $kernel/lib/modules/"$version"/modules.builtin $out/lib/modules/"$version"/.
++
+ depmod -b $out -a $version
++
++# remove original hints from final derivation
++rm $out/lib/modules/"$version"/modules.order
++rm $out/lib/modules/"$version"/modules.builtin
