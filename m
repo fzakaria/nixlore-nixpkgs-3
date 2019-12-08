@@ -1,19 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fava: 1.11 -> 1.12
-Date: Sun, 08 Dec 2019 13:03:17 +0000
-Message-ID: <75221.r328607371@nixpkgs.nixlore.dev>
-In-Reply-To: <75221@nixpkgs.nixlore.dev>
-References: <75221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.niv: 0.1.1 -> 0.2.6 (fix build under 19,09)
+Date: Sun, 08 Dec 2019 13:04:35 +0000
+Message-ID: <75248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75221#pullrequestreview-328607371
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75248
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Fixes broken build in Nixpkgs 19.09.
 
-Diff looks good to me.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75248
+base-commit: 4c9e6f80ef45dad06ef41e1751269b936d46127f
