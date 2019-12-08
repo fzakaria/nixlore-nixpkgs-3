@@ -1,37 +1,42 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: =?utf-8?q?Daniel_=C8=98erb=C4=83nescu?= <daniel@serbanescu.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] kodi: 18.4 -> 18.5
-Date: Sun, 08 Dec 2019 20:30:49 +0000
-Message-ID: <75291@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] Removing underscores from xml tags definitions.
+Date: Sun, 08 Dec 2019 20:30:50 +0000
+Message-ID: <75291.patch.87ec211ce009@nixpkgs.nixlore.dev>
+In-Reply-To: <75291@nixpkgs.nixlore.dev>
+References: <75291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75291/commits/87ec211ce009c04e827dbe9df76173fadd5d5fde
 X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update of kodi to its latest version
-
-###### Things done
-I updated the package and tested it on my local server.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @domenkozar @titanous @edwtjo @peterhoeg @sephalon
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75291
-base-commit: 337cd5cc8a3d5ce1721c5a8b990b489e473591c6
+ pkgs/servers/x11/xorg/overrides.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index 80b0addd6ec8..f25517e99ed6 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -468,7 +468,7 @@ self: super:
+         <model>
+           <configItem>
+             <name>${name}</name>
+-            <_description>${layout.description}</_description>
++            <description>${layout.description}</description>
+             <vendor>${layout.description}</vendor>
+           </configItem>
+         </model>
+@@ -484,8 +484,8 @@ self: super:
+         <layout>
+           <configItem>
+             <name>${name}</name>
+-            <_shortDescription>${name}</_shortDescription>
+-            <_description>${layout.description}</_description>
++            <shortDescription>${name}</shortDescription>
++            <description>${layout.description}</description>
+             <languageList>
+               ${concatMapStrings (lang: "<iso639Id>${lang}</iso639Id>\n") layout.languages}
+             </languageList>
