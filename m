@@ -1,30 +1,40 @@
 From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] subfinder: add filalex77 to maintainers
-Date: Sun, 08 Dec 2019 10:10:31 +0000
-Message-ID: <75234.patch.52531917eb66@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] subfinder: 2.2.2 -> 2.2.4
+Date: Sun, 08 Dec 2019 10:10:32 +0000
+Message-ID: <75234.patch.608c65b67103@nixpkgs.nixlore.dev>
 In-Reply-To: <75234@nixpkgs.nixlore.dev>
 References: <75234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75234/commits/52531917eb66fed6df82f7532318a2b586cc07ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75234/commits/608c65b671034c38df13ff453538aa80cdfb199f
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/subfinder/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/networking/subfinder/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/networking/subfinder/default.nix b/pkgs/tools/networking/subfinder/default.nix
-index cc2c12e4019d..5f51e1beb65b 100644
+index 5f51e1beb65b..cd5f2bf18cbd 100644
 --- a/pkgs/tools/networking/subfinder/default.nix
 +++ b/pkgs/tools/networking/subfinder/default.nix
-@@ -24,6 +24,6 @@ buildGoPackage rec {
-     '';
-     homepage = "https://github.com/projectdiscovery/subfinder";
-     license = licenses.mit;
--    maintainers = with maintainers; [ fpletz ];
-+    maintainers = with maintainers; [ fpletz filalex77 ];
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   pname = "subfinder";
+-  version = "2.2.2";
++  version = "2.2.4";
+ 
+   goPackagePath = "github.com/projectdiscovery/subfinder";
+ 
+@@ -10,7 +10,7 @@ buildGoPackage rec {
+     owner = "projectdiscovery";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0npi625vpwsn1ipvbi0ii5lgskw5gr6fkqkjbhi3v8i4jrvjr2dj";
++    sha256 = "00ni835zvgrj8gmmmpjdszrcijyd6apig8rpb4g2z3g016b6gwar";
    };
- }
+ 
+   goDeps = ./deps.nix;
