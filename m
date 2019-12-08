@@ -1,15 +1,15 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Add trilium server and module
-Date: Sun, 08 Dec 2019 14:20:50 +0000
-Message-ID: <75047.c562953448@nixpkgs.nixlore.dev>
-In-Reply-To: <75047@nixpkgs.nixlore.dev>
-References: <75047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gcc-arm-embedded: 8-2019-q3-update -> 9-2019-q4-major
+Date: Sun, 08 Dec 2019 14:29:16 +0000
+Message-ID: <74796.c562954218@nixpkgs.nixlore.dev>
+In-Reply-To: <74796@nixpkgs.nixlore.dev>
+References: <74796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75047#issuecomment-562953448
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74796#issuecomment-562954218
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse Thanks a lot for this comprehensive and instructive (also: timely ;) ) review !
+@GrahamcOfBorg build gcc-arm-embedded-6 gcc-arm-embedded-7 gcc-arm-embedded-8 gcc-arm-embedded-9
