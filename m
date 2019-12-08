@@ -1,37 +1,47 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nextcloud-client: disable shibboleth
-Date: Sun, 08 Dec 2019 03:58:15 +0000
-Message-ID: <75202@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nextcloud-client: disable shibboleth
+Date: Sun, 08 Dec 2019 03:58:16 +0000
+Message-ID: <75202.patch.61b7d24d916d@nixpkgs.nixlore.dev>
+In-Reply-To: <75202@nixpkgs.nixlore.dev>
+References: <75202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75202/commits/61b7d24d916dba83f777f694a222411b82b9498c
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The expression already uses `qtwebengine`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @caugner @Ma27
-
+Allows to remove qtwebkit dependency
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75202
-base-commit: 81b3a3ff71a4161a9d6ff9a6c146b16010e4eb57
+ pkgs/applications/networking/nextcloud-client/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
+index 974d1e5a0778..71fce57504c0 100644
+--- a/pkgs/applications/networking/nextcloud-client/default.nix
++++ b/pkgs/applications/networking/nextcloud-client/default.nix
+@@ -12,7 +12,6 @@
+ , qtkeychain
+ , qttools
+ , qtwebengine
+-, qtwebkit
+ , sqlite
+ }:
+ 
+@@ -45,7 +44,6 @@ mkDerivation rec {
+     qtkeychain
+     qttools
+     qtwebengine
+-    qtwebkit
+     sqlite
+   ];
+ 
+@@ -55,6 +53,7 @@ mkDerivation rec {
+ 
+   cmakeFlags = [
+     "-DCMAKE_INSTALL_LIBDIR=lib" # expected to be prefix-relative by build code setting RPATH
++    "-DNO_SHIBBOLETH=1" # allows to compile without qtwebkit
+   ];
+ 
+   meta = with lib; {
