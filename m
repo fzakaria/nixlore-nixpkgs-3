@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] openmoji-black,openmoji-color: init at 12.0.0
-Date: Sat, 07 Dec 2019 09:53:12 +0000
-Message-ID: <70177.c562835198@nixpkgs.nixlore.dev>
-In-Reply-To: <70177@nixpkgs.nixlore.dev>
-References: <70177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging]freeglut: 3.0.0 -> 3.2.1
+Date: Sun, 08 Dec 2019 11:57:16 +0000
+Message-ID: <70235.merged.1575806236@nixpkgs.nixlore.dev>
+In-Reply-To: <70235@nixpkgs.nixlore.dev>
+References: <70235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70177#issuecomment-562835198
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70235
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping ![1F60A](https://user-images.githubusercontent.com/8182846/70372475-5a492600-18d7-11ea-9c92-e1772f20f5c2.png)
+Merged into staging as f5ae5cac8f5202ad7b242c8572746d56c6b414b4.
