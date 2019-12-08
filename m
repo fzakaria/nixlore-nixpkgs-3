@@ -1,38 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ddcutil: 0.9.7 -> 0.9.8
-Date: Sun, 08 Dec 2019 05:24:08 +0000
-Message-ID: <75207.patch.79687567f51f@nixpkgs.nixlore.dev>
-In-Reply-To: <75207@nixpkgs.nixlore.dev>
-References: <75207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] anydesk: 5.5.0 -> 5.5.1
+Date: Sun, 08 Dec 2019 05:25:39 +0000
+Message-ID: <75208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75207/commits/79687567f51f5636359e3babc21c310d89fd7101
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75208
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/ddcutil/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Package is broken, since upstream removed older tarballs
 
-diff --git a/pkgs/tools/misc/ddcutil/default.nix b/pkgs/tools/misc/ddcutil/default.nix
-index a91fdad8d82a..e3ba0abb8bc3 100644
---- a/pkgs/tools/misc/ddcutil/default.nix
-+++ b/pkgs/tools/misc/ddcutil/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ddcutil";
--  version = "0.9.7";
-+  version = "0.9.8";
- 
-   src = fetchFromGitHub {
-     owner  = "rockowitz";
-     repo   = "ddcutil";
-     rev    = "v${version}";
--    sha256 = "1p99kxgg2893ppp56q5igpva39lzj4wvx37c993r4p6i4gq6bi3v";
-+    sha256 = "1r89cfw3ycqwvpfwwiqg8ykc1vyr1gf3ah30mvrmmalgmi6bnx5w";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+**This has happened before, just a few weeks ago, and continues to be an annoyance. Is there any permanent fix for this insight?**
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @shyim
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75208
+base-commit: 81b3a3ff71a4161a9d6ff9a6c146b16010e4eb57
