@@ -1,33 +1,17 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/networkd: only set gateway if it's explicitly specified in the module system
-Date: Sun, 08 Dec 2019 01:31:24 +0000
-Message-ID: <75193.patch.ff65638bfc39@nixpkgs.nixlore.dev>
-In-Reply-To: <75193@nixpkgs.nixlore.dev>
-References: <75193@nixpkgs.nixlore.dev>
+Subject: Re: Keybinding/keyboard issues under GNOME
+Date: Sun, 08 Dec 2019 01:32:32 +0000
+Message-ID: <75110.c562903393@nixpkgs.nixlore.dev>
+In-Reply-To: <75110@nixpkgs.nixlore.dev>
+References: <75110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75193/commits/ff65638bfc39898bd15170336647e8b7442e25af
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75110#issuecomment-562903393
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/tasks/network-interfaces-systemd.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Much appreciated.
 
-diff --git a/nixos/modules/tasks/network-interfaces-systemd.nix b/nixos/modules/tasks/network-interfaces-systemd.nix
-index 9ffa1089ee69..e25dc0c0b39a 100644
---- a/nixos/modules/tasks/network-interfaces-systemd.nix
-+++ b/nixos/modules/tasks/network-interfaces-systemd.nix
-@@ -60,8 +60,8 @@ in
-       let
-         domains = cfg.search ++ (optional (cfg.domain != null) cfg.domain);
-         genericNetwork = override:
--          let gateway = optional (cfg.defaultGateway != null) cfg.defaultGateway.address
--            ++ optional (cfg.defaultGateway6 != null) cfg.defaultGateway6.address;
-+          let gateway = optional (cfg.defaultGateway != null && (cfg.defaultGateway.address or "") != "") cfg.defaultGateway.address
-+            ++ optional (cfg.defaultGateway6 != null && (cfg.defaultGateway6.address or "") != "") cfg.defaultGateway6.address;
-           in optionalAttrs (gateway != [ ]) {
-             routes = override [
-               {
+_goes to check out paperwm_
