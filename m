@@ -1,29 +1,24 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services/spacecookie: init
-Date: Sun, 08 Dec 2019 18:03:59 +0000
-Message-ID: <75103.rc355203803@nixpkgs.nixlore.dev>
-In-Reply-To: <75103.rc355145136@nixpkgs.nixlore.dev>
-References: <75103@nixpkgs.nixlore.dev> <75103.rc355145136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filezilla: 3.45.1 -> 3.46.0
+Date: Sun, 08 Dec 2019 18:08:52 +0000
+Message-ID: <75225.r328623405@nixpkgs.nixlore.dev>
+In-Reply-To: <75225@nixpkgs.nixlore.dev>
+References: <75225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75103#discussion_r355203803
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75225#pullrequestreview-328623405
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/spacecookie.nix b/nixos/modules/services/networking/spacecookie.nix
-> @@ -0,0 +1,87 @@
-> [...]
-> +let
-> +  cfg = config.services.spacecookie;
-> +  defaultUser = "spacecookie";
-> +  configFile = pkgs.writeText "spacecookie.json" (lib.generators.toJSON {} {
-> +    hostname = cfg.hostname;
-> +    port = cfg.port;
-> +    user = cfg.user;
-> +    root = cfg.root;
+Approved.
 
-Unfortunately, the config file wouldn't parse that way. It is kinda silly though, that this does not work currently, so I'll make a new release where this is optional. We currently have to wait on the new `hackage-packages.nix` anyways...
+Result of `nix-review pr 75225` [1](https://github.com/Mic92/nix-review)
 
-On the other hand this parameter is actually ignored, if the process isn't started as root.
+  1 package were build:
+- filezilla
+
+Runs as expected
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
