@@ -1,15 +1,27 @@
-From: "fmpwizard" <fmpwizard@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go: do not replace path to zoneinfo.zip and mime.types
-Date: Sun, 08 Dec 2019 12:31:59 +0000
-Message-ID: <75013.c562943224@nixpkgs.nixlore.dev>
-In-Reply-To: <75013@nixpkgs.nixlore.dev>
-References: <75013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Add trilium server and module
+Date: Sun, 08 Dec 2019 12:46:05 +0000
+Message-ID: <75047.rc355183721@nixpkgs.nixlore.dev>
+In-Reply-To: <75047.patch.9f97485399e8@nixpkgs.nixlore.dev>
+References: <75047@nixpkgs.nixlore.dev> <75047.patch.9f97485399e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75013#issuecomment-562943224
-X-GitHub-Login: fmpwizard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75047#discussion_r355183721
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kalbasit thanks, I updated the commit message and the PR title
+> diff --git a/nixos/modules/services/web-apps/trilium.nix b/nixos/modules/services/web-apps/trilium.nix
+> @@ -0,0 +1,151 @@
+> [...]
+> +            description = ''
+> +              Configure the nginx reverse proxy settings.
+> +            '';
+> +          };
+> +
+> +          hostName = mkOption {
+> +            type = types.str;
+> +            default = "";
+
+Remove default and your assertion is no longer required.
