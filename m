@@ -1,27 +1,17 @@
-From: "aske" <aske@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtspim: init at 722
-Date: Sun, 08 Dec 2019 16:18:47 +0000
-Message-ID: <74999.rc355197414@nixpkgs.nixlore.dev>
-In-Reply-To: <74999.rc355197127@nixpkgs.nixlore.dev>
-References: <74999@nixpkgs.nixlore.dev> <74999.rc355197127@nixpkgs.nixlore.dev>
+Subject: Re: Update to cpio 2.13 removed `--extract-over-symlinks` option
+Date: Sun, 08 Dec 2019 16:55:45 +0000
+Message-ID: <74984.c562969045@nixpkgs.nixlore.dev>
+In-Reply-To: <74984@nixpkgs.nixlore.dev>
+References: <74984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74999#discussion_r355197414
-X-GitHub-Login: aske
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74984#issuecomment-562969045
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/spim/default.nix b/pkgs/applications/virtualization/spim/default.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +      --replace "/usr/lib/qtspim/qtspim.png" "$out/share/qtspim/qtspim.png" \
-> +      --replace "/usr/bin/qtspim" "$out/bin/qtspim"
-> +  '';
-> +
-> +  buildPhase = ''
-> +    export QT_PLUGIN_PATH="${qtbase.bin}/${qtbase.qtPluginPrefix}"
-> +    export QT_QPA_PLATFORM_PLUGIN_PATH="${qtbase.bin}/${qtbase.qtPluginPrefix}/platforms"
-> +    make
+As far as I can see, the use of this option should be dropped.
 
-(about "Outdated") moved it to `preBuild`, question is still valid
+I guess you have a use case that triggers it. Can you confirm that dropping the `--extract-over-symlink` option works as intended (this option was introduced in the patch to disable the action of the patch).
