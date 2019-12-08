@@ -1,112 +1,91 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] alienfx: remove package
-Date: Sun, 08 Dec 2019 22:41:32 +0000
-Message-ID: <75310.patch.f85826a2adc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] coprthr: remove package
+Date: Sun, 08 Dec 2019 22:41:33 +0000
+Message-ID: <75310.patch.fdffba3f868a@nixpkgs.nixlore.dev>
 In-Reply-To: <75310@nixpkgs.nixlore.dev>
 References: <75310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75310/commits/f85826a2adc18af3e30f03aac7871482ece7b25d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75310/commits/fdffba3f868a0ec29115e57feca1db8279922559
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream is gone
+It's been marked as broken for 5 years
 ---
- pkgs/os-specific/linux/alienfx/default.nix  | 39 ---------------------
- pkgs/os-specific/linux/alienfx/unistd.patch | 12 -------
- pkgs/top-level/aliases.nix                  |  1 +
- pkgs/top-level/all-packages.nix             |  2 --
- 4 files changed, 1 insertion(+), 53 deletions(-)
- delete mode 100644 pkgs/os-specific/linux/alienfx/default.nix
- delete mode 100644 pkgs/os-specific/linux/alienfx/unistd.patch
+ .../development/libraries/coprthr/default.nix | 38 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 1 insertion(+), 40 deletions(-)
+ delete mode 100644 pkgs/development/libraries/coprthr/default.nix
 
-diff --git a/pkgs/os-specific/linux/alienfx/default.nix b/pkgs/os-specific/linux/alienfx/default.nix
+diff --git a/pkgs/development/libraries/coprthr/default.nix b/pkgs/development/libraries/coprthr/default.nix
 deleted file mode 100644
-index d04e7b8fbeb0..000000000000
---- a/pkgs/os-specific/linux/alienfx/default.nix
+index 86f4485a900d..000000000000
+--- a/pkgs/development/libraries/coprthr/default.nix
 +++ /dev/null
-@@ -1,39 +0,0 @@
--{ stdenv, libusb1, fetchgit}:
+@@ -1,38 +0,0 @@
+-{ stdenv, fetchurl, libelf, libconfig, libevent, which, unzip, perl, python
+-, bison, flex }:
 -
+-stdenv.mkDerivation rec {
+-  pname = "coprthr";
+-  version = "1.6";
 -
--let
--  rev = "85ee5eeaca59a1c92659c3f49b148b0447d78f16";
--in
--
--stdenv.mkDerivation {
--  name = "alienfx-1.0.0";
--  src = fetchgit {
--    inherit rev;
--    url = https://github.com/tibz/alienfx.git;
--
--    sha256 = "47501a3b4e08d39edee4cd829ae24259a7e740b9798db76b846fa872989f8fb1";
+-  src = fetchurl {
+-    url    = "https://github.com/browndeer/coprthr/archive/stable-${version}.zip";
+-    sha256 = "0ilx4v1ydppjnq1i0z5j0x4lmi29z39sappar7c0wqady0b5dpz9";
 -  };
 -
--  prePatch = ''
--    substituteInPlace Makefile --replace /usr/ $out/
--    substituteInPlace Makefile --replace "install -o root -g root -m 4755" "install -m 555"
+-  buildInputs =
+-    [ libelf libconfig libevent which unzip perl python bison flex ];
+-
+-  patchPhase = ''
+-    for x in src/libocl/gen_oclcall_hook.pl tools/cltrace/gen_interceptor.pl src/libocl/gen_oclcall.pl src/scripts/gen_ocl_call_vector.pl src/libstdcl/gen_clarg_setn.pl; do
+-      substituteInPlace $x --replace "/usr/bin/perl" ${perl}/bin/perl
+-    done
 -  '';
 -
--  patches = [./unistd.patch];
--  buildInputs = [ libusb1 ];
--  makeFlags = "build";
--  preInstall = ''
--    mkdir -p $out/bin
--    mkdir -p $out/man/man1
--  '';
--  installTargets = "install";
--  postInstall = ''cp alienfx.1 $out/man/man1'';
+-  configureFlags =
+-    [ "--with-libelf=${libelf}"
+-      "--with-libevent=${libevent.dev}"
+-      "--with-libconfig=${libconfig}"
+-      "--with-opencl-icd-path=$out/etc/OpenCL/vendors"
+-      "--enable-user-install"
+-    ];
 -
 -  meta = {
--    description = "Controls AlienFX lighting";
--    homepage = https://github.com/tibz/alienfx;
--    maintainers = [stdenv.lib.maintainers.tomberek];
--    platforms = stdenv.lib.platforms.linux;
+-    description = "The CO-PRocessing THReads SDK for OpenCL/STDCL";
+-    homepage    = "http://www.browndeertechnology.com/coprthr.htm";
+-    license     = stdenv.lib.licenses.lgpl3;
+-    platforms   = stdenv.lib.platforms.linux;
+-    maintainers = [ stdenv.lib.maintainers.thoughtpolice ];
+-    broken = true;
 -  };
 -}
--
-diff --git a/pkgs/os-specific/linux/alienfx/unistd.patch b/pkgs/os-specific/linux/alienfx/unistd.patch
-deleted file mode 100644
-index 546a27892f0d..000000000000
---- a/pkgs/os-specific/linux/alienfx/unistd.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
--diff --git a/alienfx.cpp b/alienfx.cpp
--index 5981039..aea8992 100644
----- a/alienfx.cpp
--+++ b/alienfx.cpp
--@@ -13,6 +13,7 @@
-- #include <string.h>
-- #include <iostream>
-- #include <libusb-1.0/libusb.h>
--+#include <unistd.h>
-- 
-- using namespace std;
-- 
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index d0ef93371c95..0f06e150cc6b 100644
+index 0f06e150cc6b..bccde816a3af 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -40,6 +40,7 @@ mapAliases ({
-   adobe_flex_sdk = apache-flex-sdk; # added 2018-06-01
-   ag = silver-searcher; # added 2018-04-25
-   aircrackng = aircrack-ng; # added 2016-01-14
-+  alienfx = throw "alienfx has been removed."; # added 2019-12-08
-   ammonite-repl = ammonite; # added 2017-05-02
-   arduino_core = arduino-core;  # added 2015-02-04
-   asciidocFull = asciidoc-full;  # added 2014-06-22
+@@ -69,6 +69,7 @@ mapAliases ({
+   compton-git = compton; # added 2019-05-20
+   conntrack_tools = conntrack-tools; # added 2018-05
+   cool-old-term = cool-retro-term; # added 2015-01-31
++  coprthr = throw "coprthr has been removed."; # added 2019-12-08
+   corebird = throw "deprecated 2019-10-02: See https://www.patreon.com/posts/corebirds-future-18921328. Please use Cawbird as replacement.";
+   coredumper = throw "coredumper has been removed: Abandoned by upstream."; # added 2019-11-16
+   cpp-gsl = microsoft_gsl; # added 2019-05-24
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8aa0fdbf77c2..7b77efde2c2f 100644
+index 7b77efde2c2f..65ff9b9ede64 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15806,8 +15806,6 @@ in
+@@ -1456,8 +1456,6 @@ in
  
-   alfred = callPackage ../os-specific/linux/batman-adv/alfred.nix { };
+   contrast = callPackage ../applications/accessibility/contrast { };
  
--  alienfx = callPackage ../os-specific/linux/alienfx { };
+-  coprthr = callPackage ../development/libraries/coprthr { };
 -
-   alsa-firmware = callPackage ../os-specific/linux/alsa-firmware { };
+   cplex = callPackage ../applications/science/math/cplex (config.cplex or {});
  
-   alsaLib = callPackage ../os-specific/linux/alsa-lib { };
+   cpulimit = callPackage ../tools/misc/cpulimit { };
