@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bwidget: 1.9.13 -> 1.9.14
-Date: Sun, 08 Dec 2019 04:14:57 +0000
-Message-ID: <75204.patch.cdfe197cfd78@nixpkgs.nixlore.dev>
-In-Reply-To: <75204@nixpkgs.nixlore.dev>
-References: <75204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cinnamon.xapps: init at 1.6.8
+Date: Sun, 08 Dec 2019 04:19:43 +0000
+Message-ID: <75138.rc355159006@nixpkgs.nixlore.dev>
+In-Reply-To: <75138.rc355109128@nixpkgs.nixlore.dev>
+References: <75138@nixpkgs.nixlore.dev> <75138.rc355109128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75204/commits/cdfe197cfd78fcdd7bdbbc5e672049feeac1033c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75138#discussion_r355159006
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/bwidget/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/desktops/cinnamon/xapps/default.nix b/pkgs/desktops/cinnamon/xapps/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "linuxmint";
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "08c8j7wv56zf8mfgjfhd0wc1bbrw0dj1lmlawvsxwfajnnyjsm0d";
+> +  };
+> +
+> +  NIX_CFLAGS_COMPILE = [ "-I${glib.dev}/include/gio-unix-2.0" ]; # TODO: https://github.com/NixOS/nixpkgs/issues/36468
 
-diff --git a/pkgs/development/libraries/bwidget/default.nix b/pkgs/development/libraries/bwidget/default.nix
-index e763afc4a430..0279dc8f5efa 100644
---- a/pkgs/development/libraries/bwidget/default.nix
-+++ b/pkgs/development/libraries/bwidget/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bwidget";
--  version = "1.9.13";
-+  version = "1.9.14";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/tcllib/bwidget-${version}.tar.gz";
--    sha256 = "109s81hzd86vwzs18v4s03asn3l395wl64kd311045p7h0ig9n3n";
-+    sha256 = "0knlnpmwam74v0qa1h9gg4f32vzzz7ays2wbslflf51ilg7nw6jk";
-   };
- 
-   dontBuild = true;
+Should we leave it as-is then and patch it away upstream?
