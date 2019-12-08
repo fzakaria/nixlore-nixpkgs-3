@@ -1,39 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minizincide: 2.3.1 -> 2.3.2
-Date: Sun, 08 Dec 2019 18:31:35 +0000
-Message-ID: <75278.patch.af55862c3f3e@nixpkgs.nixlore.dev>
-In-Reply-To: <75278@nixpkgs.nixlore.dev>
-References: <75278@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] boolector: add patch for CVE-2019-7560
+Date: Sun, 08 Dec 2019 18:32:53 +0000
+Message-ID: <75279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75278/commits/af55862c3f3ede4d5811a5e5ea2b2ec23c0f95e4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75279
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/minizinc/ide.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://nvd.nist.gov/vuln/detail/CVE-2019-7560
 
-diff --git a/pkgs/development/tools/minizinc/ide.nix b/pkgs/development/tools/minizinc/ide.nix
-index 284ad4a5a670..3b1ac92a96e7 100644
---- a/pkgs/development/tools/minizinc/ide.nix
-+++ b/pkgs/development/tools/minizinc/ide.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchFromGitHub, qtbase, qtwebengine, qtwebkit, qmake, makeWrapper, minizinc }:
- let
--  version = "2.3.1";
-+  version = "2.3.2";
- in
- stdenv.mkDerivation {
-   pname = "minizinc-ide";
-@@ -13,7 +13,7 @@ stdenv.mkDerivation {
-     owner = "MiniZinc";
-     repo = "MiniZincIDE";
-     rev = version;
--    sha256 = "0w9p5j2i7q4khmxyk2lr7a3qb2kd6ff1hfssxhgpm7zgzixm2300";
-+    sha256 = "0ym45fjfvxxrxp79sa5psrwg2p33l5h8qncx6agj9brml7d873c4";
-   };
- 
-   sourceRoot = "source/MiniZincIDE";
+Patched instead of bumping, because it appears bumping to 3.1.0 will take some serious attention from a maintainer.
+
+Also noticed one of its dependencies, `btor2tools`, had some incorrectly copy-pasta'd meta information, so fixed that in a separate commit.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @thoughtpolice
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75279
+base-commit: 69b393ace512f7d08e31ff2b02b015d39f49fcdf
