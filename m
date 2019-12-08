@@ -1,15 +1,39 @@
-From: "mtola" <mtola@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request for a new nix package for openmesh: library for polygonal meshes
-Date: Sun, 08 Dec 2019 10:16:45 +0000
-Message-ID: <75158.c562931528@nixpkgs.nixlore.dev>
-In-Reply-To: <75158@nixpkgs.nixlore.dev>
-References: <75158@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] jellyfin: 10.4.2 -> 10.4.3
+Date: Sun, 08 Dec 2019 10:18:12 +0000
+Message-ID: <75235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75158#issuecomment-562931528
-X-GitHub-Login: mtola
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75235
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes it will be feasible later. At the moment I would like to develop and launch continuous integration with Nix. I have 7/8 libraries and I need this last one under Nix to start. Note that this library is very stable, recognized in the domain of meshes, simpler than CGAL, small, without dependency... It is also on Mac with HomeBrew for example.
+###### Motivation for this change
+https://github.com/jellyfin/jellyfin/releases/tag/v10.4.3
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @nyanloutre @minijackson
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/75235)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75235
+base-commit: c5ca589cc8d65e3c3e8d533031c1a32a0630e103
