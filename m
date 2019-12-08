@@ -1,38 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "aske" <aske@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] giada: 0.15.4 -> 0.16.0
-Date: Sun, 08 Dec 2019 09:26:06 +0000
-Message-ID: <75229.patch.4d3bd872789f@nixpkgs.nixlore.dev>
-In-Reply-To: <75229@nixpkgs.nixlore.dev>
-References: <75229@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sonic: 2016-03-01 -> 2018-07-06
+Date: Sun, 08 Dec 2019 09:27:14 +0000
+Message-ID: <75230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75229/commits/4d3bd872789f5975b2978c423b8039b824e72d4a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75230
+X-GitHub-Login: aske
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/giada/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update a `speechd` dependency.
+Tested with `mumble.override { speechdSupport = true; }`.
 
-diff --git a/pkgs/applications/audio/giada/default.nix b/pkgs/applications/audio/giada/default.nix
-index 3c32365b97f5..8907011c16fb 100644
---- a/pkgs/applications/audio/giada/default.nix
-+++ b/pkgs/applications/audio/giada/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "giada";
--  version = "0.15.4";
-+  version = "0.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "monocasual";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0a5lqzxs417alpjr42q5197v6dwgrc74434znszk4lfhivr88p8v";
-+    sha256 = "1lbxqa4kwzjdd79whrjgh8li453z4ckkjx4s4qzmrv7aqa2xmfsf";
-   };
- 
-   configureFlags = [ "--target=linux" ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75230
+base-commit: 182a8799c5f63214a5c32265f8cd5532c1f3f4eb
