@@ -1,31 +1,28 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sweet: init at 1.10.5
-Date: Sun, 08 Dec 2019 18:31:48 +0000
-Message-ID: <74966.rc355205334@nixpkgs.nixlore.dev>
-In-Reply-To: <74966.patch.280f602bbf18@nixpkgs.nixlore.dev>
-References: <74966@nixpkgs.nixlore.dev> <74966.patch.280f602bbf18@nixpkgs.nixlore.dev>
+Date: Sun, 08 Dec 2019 18:32:34 +0000
+Message-ID: <74966.rc355205389@nixpkgs.nixlore.dev>
+In-Reply-To: <74966.patch.4c8ffa4e8f25@nixpkgs.nixlore.dev>
+References: <74966@nixpkgs.nixlore.dev> <74966.patch.4c8ffa4e8f25@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74966#discussion_r355205334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74966#discussion_r355205389
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -2490,6 +2490,12 @@
-> [...]
->      name = "Haruka Akiyama";
->    };
-> +  fuzen = {
-> +    email = "me@fuzen.cafe";
-> +    github = "fuzen-py";
-> +    githubId = 17859309;
-> +    name = "Fuzen";
-> +  };
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -17556,7 +17556,7 @@ in
+>    shaderc = callPackage ../development/compilers/shaderc { };
+>  
+>    shades-of-gray-theme = callPackage ../data/themes/shades-of-gray { };
+> -
+> +  sweet = callPackage ../data/themes/sweet { };
 
-should be a separate commit
+please add spaces
+```suggestion
 
-```
-maintainers: add fuzen
+  sweet = callPackage ../data/themes/sweet { };
+  
 ```
