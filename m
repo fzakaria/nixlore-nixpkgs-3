@@ -1,15 +1,29 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "aske" <aske@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gcc-arm-embedded: 8-2019-q3-update -> 9-2019-q4-major
-Date: Sun, 08 Dec 2019 14:29:16 +0000
-Message-ID: <74796.c562954218@nixpkgs.nixlore.dev>
-In-Reply-To: <74796@nixpkgs.nixlore.dev>
-References: <74796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtspim: init at 722
+Date: Sun, 08 Dec 2019 16:05:36 +0000
+Message-ID: <74999.rc355196658@nixpkgs.nixlore.dev>
+In-Reply-To: <74999.rc355152278@nixpkgs.nixlore.dev>
+References: <74999@nixpkgs.nixlore.dev> <74999.rc355152278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74796#issuecomment-562954218
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74999#discussion_r355196658
+X-GitHub-Login: aske
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build gcc-arm-embedded-6 gcc-arm-embedded-7 gcc-arm-embedded-8 gcc-arm-embedded-9
+> diff --git a/pkgs/applications/virtualization/spim/default.nix b/pkgs/applications/virtualization/spim/default.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    install -sDm0755 QtSpim $out/bin/qtspim
+> +
+> +    install -D ../Documentation/qtspim.man $out/usr/share/man/man1/qtspim.1
+> +    gzip -f --best $out/usr/share/man/man1/qtspim.1
+> +
+> +    install -d $out/usr/share/qtspim
+
+Thanks, fixed!
+
+Finally found what's up with the docs -- doesn't have anything to do with Qt, just a bunch of hardcoded paths in the source code (missed initially them while stracing as qtspim `access`ed them, while I expected other syscalls).
