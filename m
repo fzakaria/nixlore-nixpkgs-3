@@ -1,39 +1,33 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libreswan: 3.18 -> 3.29, addressing CVE-2019-12312 & CVE-2019-10155
-Date: Sun, 08 Dec 2019 00:21:16 +0000
-Message-ID: <75186@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] unbound: install headers etc for libevent support as postInstall step
+Date: Sun, 08 Dec 2019 00:21:17 +0000
+Message-ID: <75186.patch.63739a5e5fa5@nixpkgs.nixlore.dev>
+In-Reply-To: <75186@nixpkgs.nixlore.dev>
+References: <75186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75186/commits/63739a5e5fa5252834747312e9ee0a91f6f8d14c
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nvd.nist.gov/vuln/detail/CVE-2019-10155
-https://nvd.nist.gov/vuln/detail/CVE-2019-12312
-
-This is targeted at staging because of the huge rebuild - however, that rebuild is all due to the small change made to `unbound` required to persuade it to install its libevent-support headers. I haven't tried a full rebuild of these as the addition of this header to the output shouldn't really affect other packages not looking for it. Famous last words. `libreswan` itself has no reverse dependencies.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @afranchuk I am not a user of this package so would appreciate some help in testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75186
-base-commit: 9e5214278db5a7dfbac820109a7e4df8a1cf5183
+ pkgs/tools/networking/unbound/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/tools/networking/unbound/default.nix b/pkgs/tools/networking/unbound/default.nix
+index 08e2e07581b4..18d9defdd946 100644
+--- a/pkgs/tools/networking/unbound/default.nix
++++ b/pkgs/tools/networking/unbound/default.nix
+@@ -34,6 +34,10 @@ stdenv.mkDerivation rec {
+ 
+   installFlags = [ "configfile=\${out}/etc/unbound/unbound.conf" ];
+ 
++  postInstall = ''
++    make unbound-event-install
++  '';
++
+   preFixup = stdenv.lib.optionalString (stdenv.isLinux && !stdenv.hostPlatform.isMusl) # XXX: revisit
+     # Build libunbound again, but only against nettle instead of openssl.
+     # This avoids gnutls.out -> unbound.lib -> openssl.out.
