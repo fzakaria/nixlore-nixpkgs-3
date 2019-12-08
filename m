@@ -1,40 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nspr: 4.23 -> 4.24
-Date: Sun, 08 Dec 2019 19:05:45 +0000
-Message-ID: <75283.patch.001c4e1adc12@nixpkgs.nixlore.dev>
-In-Reply-To: <75283@nixpkgs.nixlore.dev>
-References: <75283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] aiger, lingeling: enable for darwin
+Date: Sun, 08 Dec 2019 19:12:26 +0000
+Message-ID: <75284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75283/commits/001c4e1adc128a1f80df0f2402c0e74c7df62980
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75284
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/nspr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+While working on #75279 I noticed that two of its dependencies do actually appear to build & work fine on darwin (tested macos 10.14).
 
-diff --git a/pkgs/development/libraries/nspr/default.nix b/pkgs/development/libraries/nspr/default.nix
-index 23587cbef6b7..44195ce325ba 100644
---- a/pkgs/development/libraries/nspr/default.nix
-+++ b/pkgs/development/libraries/nspr/default.nix
-@@ -2,7 +2,7 @@
- , CoreServices ? null
- , buildPackages }:
- 
--let version = "4.23"; in
-+let version = "4.24"; in
- 
- stdenv.mkDerivation {
-   pname = "nspr";
-@@ -10,7 +10,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "mirror://mozilla/nspr/releases/v${version}/src/nspr-${version}.tar.gz";
--    sha256 = "193p6i2r6wvpb4i04a9pxbqkxcn8rbcmwl81m4yp5xgs6w8857ab";
-+    sha256 = "1l0ksiny032jijgk0g76wf0kiq673i01izj7jrs2h5d1yq6rm9ch";
-   };
- 
-   patches = [
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75284
+base-commit: 69b393ace512f7d08e31ff2b02b015d39f49fcdf
