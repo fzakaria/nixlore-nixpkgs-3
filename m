@@ -1,15 +1,37 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apache-kafka.nix: Add missing quote inside tmpfiles rule
-Date: Sun, 08 Dec 2019 03:50:51 +0000
-Message-ID: <75182.merged.1575777051@nixpkgs.nixlore.dev>
-In-Reply-To: <75182@nixpkgs.nixlore.dev>
-References: <75182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nextcloud-client: disable shibboleth
+Date: Sun, 08 Dec 2019 03:58:15 +0000
+Message-ID: <75202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75182
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75202
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9abf0a1664823979cbeab0ff730585b08d28a5b4.
+###### Motivation for this change
+
+The expression already uses `qtwebengine`.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @caugner @Ma27
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75202
+base-commit: 81b3a3ff71a4161a9d6ff9a6c146b16010e4eb57
