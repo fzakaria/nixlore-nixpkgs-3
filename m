@@ -1,34 +1,39 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cinnamon.xapps: init at 1.6.8
-Date: Sun, 08 Dec 2019 00:03:11 +0000
-Message-ID: <75138.rc355150866@nixpkgs.nixlore.dev>
-In-Reply-To: <75138.patch.632c4f2c9ba1@nixpkgs.nixlore.dev>
-References: <75138@nixpkgs.nixlore.dev> <75138.patch.632c4f2c9ba1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [19.09] firefox: fix indexedDB for 71.0
+Date: Sun, 08 Dec 2019 00:05:01 +0000
+Message-ID: <75184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75138#discussion_r355150866
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75184
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/cinnamon/xapps/default.nix b/pkgs/desktops/cinnamon/xapps/default.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +  NIX_CFLAGS_COMPILE = [ "-I${glib.dev}/include/gio-unix-2.0" ]; # TODO: https://github.com/NixOS/nixpkgs/issues/36468
-> +
-> +  patches = [
-> +    (fetchpatch { # details see https://github.com/linuxmint/xapps/pull/65
-> +      url = "https://github.com/linuxmint/xapps/pull/65.diff";
-> +      sha256 = "1imcf6nfa1ky0nkirfim3fa7bx72w3k5a5p66bigcm14n0lqli7w";
-> +    })
-> +  ];
+#### Motivation for this change
 
-use commit, not pull diffs:
+Port of #75169 cc @Ma27 @fpletz
 
-```
-hash mismatch in fixed-output derivation '/nix/store/l8nj3dvm41z1j82lsil3h39l51vhmszj-65.diff':
-  wanted: sha256:1imcf6nfa1ky0nkirfim3fa7bx72w3k5a5p66bigcm14n0lqli7w
-  got:    sha256:0sffclamvjas8ad57kxrg0vrgrd95xsk0xdl53dc3yivpxkfxrnk
-cannot build derivation '/nix/store/j9w40qcxr63af1292m52cyz6j453whpz-xapps-1.6.4.drv': 1 dependencies couldn't be built
-```
+@Ma27 Can you also test this version of the browser?
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75184
+base-commit: b15618801ee934916966579f73df8803903da494
