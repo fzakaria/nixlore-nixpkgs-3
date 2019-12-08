@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] frp: init at 0.30.0
-Date: Sat, 07 Dec 2019 23:35:55 +0000
-Message-ID: <74150.c562896270@nixpkgs.nixlore.dev>
-In-Reply-To: <74150@nixpkgs.nixlore.dev>
-References: <74150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] giac-with-xcas: fix build
+Date: Sun, 08 Dec 2019 00:16:58 +0000
+Message-ID: <74068.c562898858@nixpkgs.nixlore.dev>
+In-Reply-To: <74068@nixpkgs.nixlore.dev>
+References: <74068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74150#issuecomment-562896270
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74068#issuecomment-562898858
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@filalex77 I've merged https://github.com/NixOS/nixpkgs/pull/74811, which should resolve the failing build on linux. ~Would you mind rebasing onto master?~ edit: not really needed
+@GrahamcOfBorg build giac
