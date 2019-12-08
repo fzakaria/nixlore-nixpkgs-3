@@ -1,34 +1,19 @@
-From: "fmpwizard" <fmpwizard@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go: do not replace path to zoneinfo.zip and mime.types
-Date: Sun, 08 Dec 2019 02:50:09 +0000
-Message-ID: <75013.c562907183@nixpkgs.nixlore.dev>
-In-Reply-To: <75013@nixpkgs.nixlore.dev>
-References: <75013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rails: init at 6.0.1
+Date: Sun, 08 Dec 2019 03:15:13 +0000
+Message-ID: <74925.c562908487@nixpkgs.nixlore.dev>
+In-Reply-To: <74925@nixpkgs.nixlore.dev>
+References: <74925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75013#issuecomment-562907183
-X-GitHub-Login: fmpwizard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74925#issuecomment-562908487
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kalbasit great idea, I added a new commit. I tried to test this locally by running
+>In the first place, why are there two different ways of packaging ruby packages?
 
-    nix-env -i go -f .
+@waiting-for-dev the ruby section document explain the differences https://github.com/NixOS/nixpkgs/blob/e16df73d3040526fdf5f6a34adae79dedb0387ba/doc/languages-frameworks/ruby.section.md. In this case you need to update the default gemset, in order to update rails.
 
-(at the root of this repo)
-
-but I get this error:
-
-```
---- FAIL: TestChown (0.00s)
-        os_unix_test.go:51: gid: 100
-        os_unix_test.go:63: groups:  [65534 100]
-        os_unix_test.go:66: chown /tmp/_Go_TestChown141509686 -1 65534: chown /tmp/_Go_TestChown141509686: invalid argument
-FAIL
-
-```
-
-I'm on Fedora 30 5.3.14-200.fc30.x86_64 
-
-Thanks!
+For rails development, I recommend to use `bundlerEnv` with `nix-shell`
