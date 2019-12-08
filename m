@@ -1,27 +1,37 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kotatogram-desktop: init at 1.1.5
-Date: Sun, 08 Dec 2019 14:29:57 +0000
-Message-ID: <75210.rc355190233@nixpkgs.nixlore.dev>
-In-Reply-To: <75210.patch.b00cb91c9886@nixpkgs.nixlore.dev>
-References: <75210@nixpkgs.nixlore.dev> <75210.patch.b00cb91c9886@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-appservice-slack: 1.0.1 -> 1.0.2
+Date: Sun, 08 Dec 2019 14:31:45 +0000
+Message-ID: <75256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75210#discussion_r355190233
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75256
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
-> @@ -0,0 +1,134 @@
-> [...]
-> +  GYP_DEFINES = concatStringsSep "," [
-> +    "DESKTOP_APP_DISABLE_CRASH_REPORTS"
-> +    "TDESKTOP_DISABLE_AUTOUPDATE"
-> +    "TDESKTOP_DISABLE_REGISTER_CUSTOM_SCHEME"
-> +    "TDESKTOP_DISABLE_DESKTOP_FILE_GENERATION"
-> +  ];
-> +
-> +  NIX_CFLAGS_COMPILE = [
+###### Motivation for this change
 
-Are you sure that this can't be done without setting `NIX_CFLAGS_COMPILE` manually?
+Upgrade matrix-appservice-slack from 1.0.1 to 1.0.2
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75256
+base-commit: 975195a4743fabddb8410ef7a204501a70fc4bf5
