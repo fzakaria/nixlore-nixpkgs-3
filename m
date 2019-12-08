@@ -1,36 +1,30 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] aiger, lingeling: enable for darwin
-Date: Sun, 08 Dec 2019 19:12:26 +0000
-Message-ID: <75284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] aiger: enable for darwin
+Date: Sun, 08 Dec 2019 19:12:27 +0000
+Message-ID: <75284.patch.dc6233b972bf@nixpkgs.nixlore.dev>
+In-Reply-To: <75284@nixpkgs.nixlore.dev>
+References: <75284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75284/commits/dc6233b972bf26d134bb610edab865744a565913
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-While working on #75279 I noticed that two of its dependencies do actually appear to build & work fine on darwin (tested macos 10.14).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75284
-base-commit: 69b393ace512f7d08e31ff2b02b015d39f49fcdf
+ pkgs/applications/science/logic/aiger/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/science/logic/aiger/default.nix b/pkgs/applications/science/logic/aiger/default.nix
+index 10d94e2bb8c7..0f65c9b7eaea 100644
+--- a/pkgs/applications/science/logic/aiger/default.nix
++++ b/pkgs/applications/science/logic/aiger/default.nix
+@@ -50,6 +50,6 @@ stdenv.mkDerivation rec {
+     homepage    = http://fmv.jku.at/aiger/;
+     license     = stdenv.lib.licenses.mit;
+     maintainers = with stdenv.lib.maintainers; [ thoughtpolice ];
+-    platforms   = stdenv.lib.platforms.linux;
++    platforms   = stdenv.lib.platforms.unix;
+   };
+ }
