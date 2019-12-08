@@ -1,15 +1,15 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] adoptopenjdk-bin: add OpenJDK 13
-Date: Sat, 07 Dec 2019 07:27:03 +0000
-Message-ID: <71016.c562823842@nixpkgs.nixlore.dev>
-In-Reply-To: <71016@nixpkgs.nixlore.dev>
-References: <71016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: 3.47.1 -> 4.1.0
+Date: Sun, 08 Dec 2019 14:59:41 +0000
+Message-ID: <71004.c562957100@nixpkgs.nixlore.dev>
+In-Reply-To: <71004@nixpkgs.nixlore.dev>
+References: <71004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71016#issuecomment-562823842
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71004#issuecomment-562957100
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM again. It works on nixOS and macOS Catalina (10.15). Not tested on ARM processors.
+needs rebasing
