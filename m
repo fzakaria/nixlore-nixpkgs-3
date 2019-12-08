@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go: do not replace path to zoneinfo.zip and mime.types
-Date: Sun, 08 Dec 2019 19:23:46 +0000
-Message-ID: <75013.merged.1575833026@nixpkgs.nixlore.dev>
-In-Reply-To: <75013@nixpkgs.nixlore.dev>
-References: <75013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrap-qt-apps-hook.sh: wrap binaries in ./sbin/
+Date: Sun, 08 Dec 2019 19:44:30 +0000
+Message-ID: <74990.merged.1575834270@nixpkgs.nixlore.dev>
+In-Reply-To: <74990@nixpkgs.nixlore.dev>
+References: <74990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75013
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74990
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0db7c4f7be1aeed3e707a6176f7ce2a895d2a3e.
+Merged into staging as 9e144d552743cb6b41c457e888d13000cad229c1.
