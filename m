@@ -1,17 +1,27 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update to cpio 2.13 removed `--extract-over-symlinks` option
-Date: Sun, 08 Dec 2019 16:55:45 +0000
-Message-ID: <74984.c562969045@nixpkgs.nixlore.dev>
-In-Reply-To: <74984@nixpkgs.nixlore.dev>
-References: <74984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixosTests.containers*: port rest to python
+Date: Sun, 08 Dec 2019 17:17:17 +0000
+Message-ID: <74761.rc355200971@nixpkgs.nixlore.dev>
+In-Reply-To: <74761.rc352789807@nixpkgs.nixlore.dev>
+References: <74761@nixpkgs.nixlore.dev> <74761.rc352789807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74984#issuecomment-562969045
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74761#discussion_r355200971
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I can see, the use of this option should be dropped.
+> diff --git a/nixos/tests/containers-extra_veth.nix b/nixos/tests/containers-extra_veth.nix
+> @@ -52,52 +52,63 @@ import ./make-test.nix ({ pkgs, ...} : {
+> [...]
+> -      $machine->fail("ping -n -c 1 192.168.2.100 >&2");
+> -
+> -      # Destroying a declarative container should fail.
+> -      $machine->fail("nixos-container destroy webserver");
+> +      DEBUG_OUTPUT = False
+> +
+> +      machine.wait_for_unit("default.target")
+> +      out = machine.succeed("nixos-container list")
 
-I guess you have a use case that triggers it. Can you confirm that dropping the `--extract-over-symlink` option works as intended (this option was introduced in the patch to disable the action of the patch).
+I've changed this to `assert "substr" in machine.succeed("cmd")` which seems to be widely used.
