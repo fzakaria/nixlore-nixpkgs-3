@@ -1,17 +1,53 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phoronix-test-suite: add tests
-Date: Sun, 08 Dec 2019 12:32:13 +0000
-Message-ID: <75117.c562943242@nixpkgs.nixlore.dev>
-In-Reply-To: <75117@nixpkgs.nixlore.dev>
-References: <75117@nixpkgs.nixlore.dev>
+Subject: GTK pantheon-filechooser-module cannot be loaded
+Date: Sun, 08 Dec 2019 12:43:17 +0000
+Message-ID: <75244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75117#issuecomment-562943242
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75244
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I would say that the application builds but does not execute after update is pretty small. 
+**Describe the bug**
+(java:34937): Gtk-WARNING **: 13:33:12.201: GTK+ module /run/current-system/sw/lib/gtk-3.0/modules/libpantheon-filechooser-module.so cannot be loaded.
+GTK+ 2.x symbols detected. Using GTK+ 2.x and GTK+ 3 in the same process is not supported.
+Gtk-Message: 13:33:12.202: Failed to load module "pantheon-filechooser-module"
 
-In general, when packaging, I think «builds and fails to load a library on start» is more typical than «builds and runs but doesn't work even on simplest examples»…
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Start a Jetbrains product
+
+**Expected behavior**
+No error
+
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
+
+**Additional context**
+That file exists
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.1, NixOS, 20.03pre204199.3140fa89c51 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.1`
+ - channels(root): `"nixos-20.03pre204199.3140fa89c51"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: 
+--
+
+
+
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/75244
