@@ -1,31 +1,42 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lingeling: enable for darwin
-Date: Sun, 08 Dec 2019 19:12:28 +0000
-Message-ID: <75284.patch.2611887c2ea9@nixpkgs.nixlore.dev>
-In-Reply-To: <75284@nixpkgs.nixlore.dev>
-References: <75284@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add autochanger support to bacula-sd
+Date: Sun, 08 Dec 2019 19:15:36 +0000
+Message-ID: <75285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75284/commits/2611887c2ea9e6ed4e006ef119ecd78b8365531f
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75285
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/lingeling/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
++ Fixing interrupted descriptions
++ Added more verbose descriptions
++ Addded <literal> to the descriptions
++ uniformly reformated descriptions to break at 80 chars
 
-diff --git a/pkgs/applications/science/logic/lingeling/default.nix b/pkgs/applications/science/logic/lingeling/default.nix
-index 287dbd36eabf..94be89d4736f 100644
---- a/pkgs/applications/science/logic/lingeling/default.nix
-+++ b/pkgs/applications/science/logic/lingeling/default.nix
-@@ -43,7 +43,7 @@ stdenv.mkDerivation {
-     description = "Fast SAT solver";
-     homepage    = http://fmv.jku.at/lingeling/;
-     license     = licenses.mit;
--    platforms   = platforms.linux;
-+    platforms   = platforms.unix;
-     maintainers = with maintainers; [ thoughtpolice ];
-   };
- }
+(cherry picked from commit c7945c8a97df52a468cf32155154cdec021561bc)
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @Lassulus
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75285
+base-commit: 7e93638ca77c87d0441e57ec044d4da58077b4e4
