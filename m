@@ -1,17 +1,27 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skrooge: 2.20.0 -> 2.21.0
-Date: Sun, 08 Dec 2019 00:19:49 +0000
-Message-ID: <75050.r328581434@nixpkgs.nixlore.dev>
-In-Reply-To: <75050@nixpkgs.nixlore.dev>
-References: <75050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtspim: init at 722
+Date: Sun, 08 Dec 2019 00:45:21 +0000
+Message-ID: <74999.rc355152278@nixpkgs.nixlore.dev>
+In-Reply-To: <74999.patch.9a2f52e0ef8b@nixpkgs.nixlore.dev>
+References: <74999@nixpkgs.nixlore.dev> <74999.patch.9a2f52e0ef8b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75050#pullrequestreview-328581434
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74999#discussion_r355152278
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/virtualization/spim/default.nix b/pkgs/applications/virtualization/spim/default.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    install -sDm0755 QtSpim $out/bin/qtspim
+> +
+> +    install -D ../Documentation/qtspim.man $out/usr/share/man/man1/qtspim.1
+> +    gzip -f --best $out/usr/share/man/man1/qtspim.1
+> +
+> +    install -d $out/usr/share/qtspim
 
-Reviewed-by: tomberek <tomberek@users.noreply.github.com>
+All of these paths should be `$out/share/...` (no `/usr` prefix). This may affect finding the files at runtime.
