@@ -1,35 +1,53 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocaml-top:_1.1.5_=E2=86=92_1.2.0-rc?=
-Date: Sun, 08 Dec 2019 07:28:57 +0000
-Message-ID: <75219@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocaml-top:_1.1.5_=E2=86=92_1.2.0-rc?=
+Date: Sun, 08 Dec 2019 07:28:58 +0000
+Message-ID: <75219.patch.72ebc37d8d06@nixpkgs.nixlore.dev>
+In-Reply-To: <75219@nixpkgs.nixlore.dev>
+References: <75219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75219/commits/72ebc37d8d0669eabc9d273cca906640ff578cd9
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Major update, port to GTK3
-
-https://github.com/OCamlPro/ocaml-top/releases/tag/1.2.0-rc
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75219
-base-commit: 9ed43c870eb1b4c1ad147288788f90709ef9f32e
+ pkgs/development/tools/ocaml/ocaml-top/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/ocaml/ocaml-top/default.nix b/pkgs/development/tools/ocaml/ocaml-top/default.nix
+index 7336439240d5..3ceb9b1622c1 100644
+--- a/pkgs/development/tools/ocaml/ocaml-top/default.nix
++++ b/pkgs/development/tools/ocaml/ocaml-top/default.nix
+@@ -1,15 +1,15 @@
+-{ stdenv, fetchzip, ncurses, ocamlPackages }:
++{ lib, fetchzip, ncurses, ocamlPackages }:
+ 
+ with ocamlPackages; buildDunePackage rec {
+   pname = "ocaml-top";
+-  version = "1.1.5";
++  version = "1.2.0-rc";
+ 
+   src = fetchzip {
+     url = "https://github.com/OCamlPro/ocaml-top/archive/${version}.tar.gz";
+-    sha256 = "1d4i6aanrafgrgk4mh154k6lkwk0b6mh66rykz33awlf5pfqd8yv";
++    sha256 = "1r290m9vvr25lgaanivz05h0kf4fd3h5j61wj4hpp669zffcyyb5";
+   };
+ 
+-  buildInputs = [ ncurses ocp-build lablgtk ocp-index ];
++  buildInputs = [ ncurses ocp-build lablgtk3-sourceview3 ocp-index ];
+ 
+   configurePhase = ''
+     export TERM=xterm
+@@ -18,8 +18,8 @@ with ocamlPackages; buildDunePackage rec {
+ 
+   meta = {
+     homepage = https://www.typerex.org/ocaml-top.html;
+-    license = stdenv.lib.licenses.gpl3;
++    license = lib.licenses.gpl3;
+     description = "A simple cross-platform OCaml code editor built for top-level evaluation";
+-    maintainers = with stdenv.lib.maintainers; [ vbgl ];
++    maintainers = with lib.maintainers; [ vbgl ];
+   };
+ }
