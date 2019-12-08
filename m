@@ -1,40 +1,43 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] boolector: add patch for CVE-2019-7560
-Date: Sun, 08 Dec 2019 18:32:53 +0000
-Message-ID: <75279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] boolector: add patch for CVE-2019-7560
+Date: Sun, 08 Dec 2019 18:32:54 +0000
+Message-ID: <75279.patch.1018ee180ceb@nixpkgs.nixlore.dev>
+In-Reply-To: <75279@nixpkgs.nixlore.dev>
+References: <75279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75279/commits/1018ee180cebaec6819243b7ec6cbd5478a41433
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nvd.nist.gov/vuln/detail/CVE-2019-7560
-
-Patched instead of bumping, because it appears bumping to 3.1.0 will take some serious attention from a maintainer.
-
-Also noticed one of its dependencies, `btor2tools`, had some incorrectly copy-pasta'd meta information, so fixed that in a separate commit.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @thoughtpolice
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75279
-base-commit: 69b393ace512f7d08e31ff2b02b015d39f49fcdf
+ pkgs/applications/science/logic/boolector/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/science/logic/boolector/default.nix b/pkgs/applications/science/logic/boolector/default.nix
+index f1f74bcb5810..4cf0b0f1ea1e 100644
+--- a/pkgs/applications/science/logic/boolector/default.nix
++++ b/pkgs/applications/science/logic/boolector/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub
++{ stdenv, fetchFromGitHub, fetchpatch
+ , cmake, lingeling, btor2tools
+ }:
+ 
+@@ -13,6 +13,14 @@ stdenv.mkDerivation rec {
+     sha256 = "15i3ni5klss423m57wcy1gx0m5wfrjmglapwg85pm7fb3jj1y7sz";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2019-7560.patch";
++      url = "https://github.com/Boolector/boolector/commit/8d979d02e0482c7137c9f3a34e6d430dbfd1f5c5.patch";
++      sha256 = "1a1g02mk8b0azzjcigdn5zpshn0dn05fciwi8sd5q38yxvnvpbbi";
++    })
++  ];
++
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [ lingeling btor2tools ];
+ 
