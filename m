@@ -1,27 +1,40 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kotatogram-desktop: init at 1.1.5
-Date: Sun, 08 Dec 2019 15:25:17 +0000
-Message-ID: <75210.rc355194060@nixpkgs.nixlore.dev>
-In-Reply-To: <75210.rc355190233@nixpkgs.nixlore.dev>
-References: <75210@nixpkgs.nixlore.dev> <75210.rc355190233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnupg: 2.2.18 -> 2.2.19
+Date: Sun, 08 Dec 2019 15:35:50 +0000
+Message-ID: <75259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75210#discussion_r355194060
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75259
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
-> @@ -0,0 +1,134 @@
-> [...]
-> +  GYP_DEFINES = concatStringsSep "," [
-> +    "DESKTOP_APP_DISABLE_CRASH_REPORTS"
-> +    "TDESKTOP_DISABLE_AUTOUPDATE"
-> +    "TDESKTOP_DISABLE_REGISTER_CUSTOM_SCHEME"
-> +    "TDESKTOP_DISABLE_DESKTOP_FILE_GENERATION"
-> +  ];
-> +
-> +  NIX_CFLAGS_COMPILE = [
+This is a bugfix release.
 
-Yes. tdesktop build scripts don't support pkgconfig because they are optimized for static compilation.
+See https://lists.gnu.org/archive/html/info-gnu/2019-12/msg00001.html
+for release information.
+
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @peti @fpletz @vrthra
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75259
+base-commit: 9e5214278db5a7dfbac820109a7e4df8a1cf5183
