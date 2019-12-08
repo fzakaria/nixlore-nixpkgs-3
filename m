@@ -1,15 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging]freeglut: 3.0.0 -> 3.2.1
-Date: Sun, 08 Dec 2019 11:57:16 +0000
-Message-ID: <70235.merged.1575806236@nixpkgs.nixlore.dev>
-In-Reply-To: <70235@nixpkgs.nixlore.dev>
-References: <70235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] transmission: Configurable download directory permissions
+Date: Sun, 08 Dec 2019 15:32:52 +0000
+Message-ID: <70542.r328615595@nixpkgs.nixlore.dev>
+In-Reply-To: <70542@nixpkgs.nixlore.dev>
+References: <70542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70235
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70542#pullrequestreview-328615595
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f5ae5cac8f5202ad7b242c8572746d56c6b414b4.
+Approved.
+
+LGTM, I have similiar issues currently with my transmission setup
+
+Reviewed-by: lassulus <lassulus@users.noreply.github.com>
