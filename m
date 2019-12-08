@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: 3.47.1 -> 4.1.0
-Date: Sun, 08 Dec 2019 14:59:41 +0000
-Message-ID: <71004.c562957100@nixpkgs.nixlore.dev>
-In-Reply-To: <71004@nixpkgs.nixlore.dev>
-References: <71004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] octave: build with gl2ps
+Date: Sun, 08 Dec 2019 18:09:33 +0000
+Message-ID: <70772.c562976028@nixpkgs.nixlore.dev>
+In-Reply-To: <70772@nixpkgs.nixlore.dev>
+References: <70772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71004#issuecomment-562957100
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70772#issuecomment-562976028
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-needs rebasing
+@ofborg build octave octaveFull
