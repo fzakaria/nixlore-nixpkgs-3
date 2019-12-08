@@ -1,36 +1,39 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] crun: 0.8 -> 0.10.6, addressing CVE-2019-18837
-Date: Sun, 08 Dec 2019 22:19:30 +0000
-Message-ID: <75304@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] crun: 0.8 -> 0.10.6 (security)
+Date: Sun, 08 Dec 2019 22:19:31 +0000
+Message-ID: <75304.patch.05e4ead71042@nixpkgs.nixlore.dev>
+In-Reply-To: <75304@nixpkgs.nixlore.dev>
+References: <75304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75304/commits/05e4ead71042c687355aa732efb08c89b5b34883
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nvd.nist.gov/vuln/detail/CVE-2019-18837
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+addressing CVE-2019-18837
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75304
-base-commit: d3248c915ed04b78734ff1bfc11f0644c4531941
+ pkgs/applications/virtualization/crun/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/crun/default.nix b/pkgs/applications/virtualization/crun/default.nix
+index 7dddc3b533b4..9376adf8d6a8 100644
+--- a/pkgs/applications/virtualization/crun/default.nix
++++ b/pkgs/applications/virtualization/crun/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "crun";
+-  version = "0.8";
++  version = "0.10.6";
+ 
+   src = fetchFromGitHub {
+     owner = "containers";
+     repo = pname;
+     rev = version;
+-    sha256 = "1anvlgw373031w0pp0b28l10yrnyhbj192n60bbbjahw487dk2fi";
++    sha256 = "0v1hrlpnln0c976fb0k2ig4jv11qbyzf95z0wy92fd8r8in16rc1";
+     fetchSubmodules = true;
+   };
+ 
