@@ -1,36 +1,32 @@
-From: "pacien" <pacien.trangirard@pacien.net>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gscan2pdf: 2.5.6 -> 2.6.2
-Date: Mon, 09 Dec 2019 18:19:02 +0000
-Message-ID: <75385.patch.735fc5b773b4@nixpkgs.nixlore.dev>
-In-Reply-To: <75385@nixpkgs.nixlore.dev>
-References: <75385@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana-loki: 1.1.0 -> 1.2.0
+Date: Mon, 09 Dec 2019 18:19:48 +0000
+Message-ID: <75386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75385/commits/735fc5b773b4969712d3ed512cdc765d6cec37b6
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75386
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/gscan2pdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+New release: https://github.com/grafana/loki/releases/tag/v1.2.0
 
-diff --git a/pkgs/applications/graphics/gscan2pdf/default.nix b/pkgs/applications/graphics/gscan2pdf/default.nix
-index b0e76d23dacb..fc867fed7c21 100644
---- a/pkgs/applications/graphics/gscan2pdf/default.nix
-+++ b/pkgs/applications/graphics/gscan2pdf/default.nix
-@@ -10,11 +10,11 @@ with stdenv.lib;
- 
- perlPackages.buildPerlPackage rec {
-   pname = "gscan2pdf";
--  version = "2.5.6";
-+  version = "2.6.2";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/gscan2pdf/${version}/${pname}-${version}.tar.xz";
--    sha256 = "0wp81nsi5jfypabwmjqiamxr739jq5ij79n5fzn5pbw1hg5gcmfz";
-+    sha256 = "0z35lglf4anfczizynjp8sd1jpix5mkmm1nh39n1v94l7ahjxsww";
-   };
- 
-   nativeBuildInputs = [ wrapGAppsHook ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75386
+base-commit: 5f07c64bc329a3d9fdcd7e41a0088668b282ada1
