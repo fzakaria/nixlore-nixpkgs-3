@@ -1,38 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "nand0p" <nand0p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thermald: 1.9 -> 1.9.1
-Date: Mon, 09 Dec 2019 22:33:29 +0000
-Message-ID: <75399.patch.14bcd8d22988@nixpkgs.nixlore.dev>
-In-Reply-To: <75399@nixpkgs.nixlore.dev>
-References: <75399@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] ethminer: 0.18.0-rc.0 -> 0.18.0
+Date: Mon, 09 Dec 2019 22:37:14 +0000
+Message-ID: <75400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75399/commits/14bcd8d229881b5b5c983d0d744cd22e9ba3676a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75400
+X-GitHub-Login: nand0p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/thermald/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+tested on nixos
 
-diff --git a/pkgs/tools/system/thermald/default.nix b/pkgs/tools/system/thermald/default.nix
-index 8caff1170bcf..7afa91abf130 100644
---- a/pkgs/tools/system/thermald/default.nix
-+++ b/pkgs/tools/system/thermald/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "thermald";
--  version = "1.9";
-+  version = "1.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "01org";
-     repo = "thermal_daemon";
-     rev = "v${version}";
--    sha256 = "1ajhivl9jifcf12nbk281yayk7666v65m249aclyli0bz1kh8cfs";
-+    sha256 = "0iagc3jqpnh6q2fa1gx4wx6r8qg0556j60xr159zqg95djr4dv99";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75400
+base-commit: 117ef4af8a3bf968cf9c062e7b5fa4db090f9468
