@@ -1,35 +1,44 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.simpleeval: 0.9.8 -> 0.9.10
-Date: Mon, 09 Dec 2019 09:41:16 +0000
-Message-ID: <75350.patch.95dd831a74dd@nixpkgs.nixlore.dev>
-In-Reply-To: <75350@nixpkgs.nixlore.dev>
-References: <75350@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clojure: 1.10.1.489 -> 1.10.1.492
+Date: Mon, 09 Dec 2019 09:52:24 +0000
+Message-ID: <75351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75350/commits/95dd831a74dd00cd785682a959763f65a157786d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75351
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/simpleeval/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Install again default `deps.edn`. `deps.edn` was embedded in clojure jar,
+but that change was reverted, see
+https://github.com/clojure/brew-install/commit/a34969513fb8f95e541fa4f4b65296c005d76320
 
-diff --git a/pkgs/development/python-modules/simpleeval/default.nix b/pkgs/development/python-modules/simpleeval/default.nix
-index ca304fc10f67..0aded2f423f5 100644
---- a/pkgs/development/python-modules/simpleeval/default.nix
-+++ b/pkgs/development/python-modules/simpleeval/default.nix
-@@ -2,10 +2,10 @@
- 
- buildPythonPackage rec {
-   pname = "simpleeval";
--  version = "0.9.8";
-+  version = "0.9.10";
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "00fzwbjg98lsnmfzmbgzg1k8q8iqbahcxjnnlhzhb44phrhcxql5";
-+    sha256 = "1skvl467kj83rzkhk01i0wm8m5vmh6j5znrfdizn6r18ii45a839";
-   };
-   meta = {
-     homepage = https://github.com/danthedeckie/simpleeval;
+Update derivation to produce only one output. Multiple outputs was
+introduced by #35140, but I don't think is necessary anymore.
+
+Code was automatically formatted with nixpkgs-fmt
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @bendlas @yegortimoshenko
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75351
+base-commit: 8bad6c47c1c6c7fcb210ab5d7d64546b595af2af
