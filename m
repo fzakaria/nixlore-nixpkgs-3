@@ -1,18 +1,30 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird: rewrite (68.2.2 -> 68.3.0)
-Date: Mon, 09 Dec 2019 05:36:55 +0000
-Message-ID: <75328.c563071744@nixpkgs.nixlore.dev>
-In-Reply-To: <75328@nixpkgs.nixlore.dev>
-References: <75328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phoronix-test-suite: 9.0.1 -> 9.2.0
+Date: Mon, 09 Dec 2019 05:44:32 +0000
+Message-ID: <75313.r328697420@nixpkgs.nixlore.dev>
+In-Reply-To: <75313@nixpkgs.nixlore.dev>
+References: <75313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75328#issuecomment-563071744
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75313#pullrequestreview-328697420
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Before merging I want to take some of the changes of #55026 and integrate them here.
+Approved.
 
-It'd be cool to also integrate the code style from there, in particular one item per line in arrays.
-Not sure about removing the gtk option, but I already prefer having it on default here, maybe we should just remove it.
+##### Reviewed points
+
+- [X] package name fits guidelines
+- [X] package version fits guidelines
+- [X] package build on x86_64
+- [X] executables tested on x86_64
+
+##### Possible improvements
+
+##### Comments
+
+Thank you! :sparkles:
+
+Reviewed-by: davidak <davidak@users.noreply.github.com>
