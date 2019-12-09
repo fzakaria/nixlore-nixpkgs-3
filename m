@@ -1,15 +1,15 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure: 1.10.1.469 -> 1.10.1.489
-Date: Mon, 09 Dec 2019 09:52:08 +0000
-Message-ID: <73817.c563152233@nixpkgs.nixlore.dev>
-In-Reply-To: <73817@nixpkgs.nixlore.dev>
-References: <73817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] pgsidekick: init at unstable-2014-11-23
+Date: Mon, 09 Dec 2019 10:47:17 +0000
+Message-ID: <73720.c563176688@nixpkgs.nixlore.dev>
+In-Reply-To: <73720@nixpkgs.nixlore.dev>
+References: <73720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73817#issuecomment-563152233
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73720#issuecomment-563176688
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closing because of 727740b56e8e6944af7a11cb7e2c5e8aa893c255
+@ggPeti we'd merge the package (even that it is unmaintained), but can you move the test into ` pkgs/tools/misc/pgsidekick` directory? We haven't yet created guides on how to do package testing, and even if we will have ones, the test for a package should live closer to package itself.
