@@ -1,28 +1,17 @@
-From: "codygman" <codygman@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: option request: services.baloo.enable
-Date: Sun, 08 Dec 2019 23:13:07 +0000
-Message-ID: <63489.c563007599@nixpkgs.nixlore.dev>
+Date: Mon, 09 Dec 2019 02:31:35 +0000
+Message-ID: <63489.c563036379@nixpkgs.nixlore.dev>
 In-Reply-To: <63489@nixpkgs.nixlore.dev>
 References: <63489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63489#issuecomment-563007599
-X-GitHub-Login: codygman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63489#issuecomment-563036379
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I just found this after seeing in syslog that baloo is constantly running:
+This probably doesn't help you very much, but I'd like to point out that baloo has gotten a lot better than it was in the past and the only cases where where it has run wild recently has been because it just did what it was supposed to - index files.
 
-```
-Dec 08 17:10:15 nixos xsession[27723]: "/home/cody/emacs-config/straight/repos/org/lisp/ob-haskell.el" id seems to have changed. Perhaps baloo was not running, and this file was deleted + re-created
-Dec 08 17:10:15 nixos xsession[27723]: mdb.c:2127: Assertion 'rc == 0' failed in mdb_page_dirty()
-Dec 08 17:10:15 nixos systemd[1]: Started Process Core Dump (PID 31064/UID 0).
-Dec 08 17:10:15 nixos systemd-coredump[31065]: Process 31056 (.baloo_file_ext) of user 1000 dumped core.
-Dec 08 17:10:15 nixos systemd[1]: systemd-coredump@4284-31064-0.service: Succeeded.
-Dec 08 17:10:15 nixos xsession[27723]: "/home/cody/emacs-config/straight/repos/org/lisp/ob-haskell.el" id seems to have changed. Perhaps baloo was not running, and this file was deleted + re-created
-Dec 08 17:10:15 nixos xsession[27723]: mdb.c:2127: Assertion 'rc == 0' failed in mdb_page_dirty()
-Dec 08 17:10:15 nixos systemd[1]: Started Process Core Dump (PID 31074/UID 0).
-```
-
-It's also constantly using 4% of my cpu.
+You probably want to exclude network file systems and remote FUSE systems (I had a particularly bad experience with MP3FUSE) but as long as it just does local files, it absolutely flies.
