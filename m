@@ -1,29 +1,18 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services/spacecookie: init
-Date: Mon, 09 Dec 2019 21:45:59 +0000
-Message-ID: <75103.rc355702221@nixpkgs.nixlore.dev>
-In-Reply-To: <75103.rc355048879@nixpkgs.nixlore.dev>
-References: <75103@nixpkgs.nixlore.dev> <75103.rc355048879@nixpkgs.nixlore.dev>
+Subject: Update `haskellPackages.stack2cabal` from 1.0.3 to 1.0.5
+Date: Mon, 09 Dec 2019 21:50:01 +0000
+Message-ID: <75397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75103#discussion_r355702221
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75397
+X-GitHub-Login: matthew-piziak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/spacecookie.nix b/nixos/modules/services/networking/spacecookie.nix
-> @@ -0,0 +1,90 @@
-> [...]
-> +      requires = [ "spacecookie.socket" ];
-> +
-> +      preStart = ''
-> +        mkdir -p ${cfg.root}
-> +        chown ${cfg.user}:${cfg.user} ${cfg.root}
-> +      '';
-> +
-> +      serviceConfig = {
+Currently, installing `pkgs.haskellPackages.stack2cabal` from `<unstable>` installs `stack2cabal 1.0.3`. This fails since it is marked as broken due to a broken downstream dependency in `stackage2hackage`. The maintainer of `stack2cabal` has updated the constraints such that it should no longer result in a broken build. Nix should update to version `1.0.5` and remove the `broken` flag.
 
-> I'd love to use DynamicUser, but how can I setup a socket for that user beforehand using systemd? Systemd sockets don't seem to have a comparable option...
+I have never updated a Haskell package version. How is this done?
 
-I'm not sure I get what you're missing from systemd sockets, and how spacecookie itself handles connections. Can you elaborate?
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/75397
