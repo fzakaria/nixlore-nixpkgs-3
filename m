@@ -1,15 +1,18 @@
-From: "chkno" <chkno@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.wsmatrix: new package
-Date: Sat, 07 Dec 2019 01:25:59 +0000
-Message-ID: <67876.c562799838@nixpkgs.nixlore.dev>
-In-Reply-To: <67876@nixpkgs.nixlore.dev>
-References: <67876@nixpkgs.nixlore.dev>
+Subject: Re: sway: gsettings executed from sway/config fails
+Date: Mon, 09 Dec 2019 03:29:28 +0000
+Message-ID: <67704.c563047569@nixpkgs.nixlore.dev>
+In-Reply-To: <67704@nixpkgs.nixlore.dev>
+References: <67704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67876#issuecomment-562799838
-X-GitHub-Login: chkno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67704#issuecomment-563047569
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops: I didn't see this open PR and submitted a ~duplicate one: #75123 .  That one addresses the above review comments, if it's easier to continue over there.
+cc @jtojnar 
+
+This has my :eyes: because it seems like a simple issue.
+Ref https://nixos.org/nixpkgs/manual/#sec-language-gnome, to anyone who hasn't read the newly added docs.
