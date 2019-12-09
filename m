@@ -1,29 +1,36 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "malbarbo" <malbarbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services/spacecookie: init
-Date: Mon, 09 Dec 2019 21:38:47 +0000
-Message-ID: <75103.rc355698892@nixpkgs.nixlore.dev>
-In-Reply-To: <75103.rc355144972@nixpkgs.nixlore.dev>
-References: <75103@nixpkgs.nixlore.dev> <75103.rc355144972@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tectonic: 0.1.11 -> 0.1.12
+Date: Mon, 09 Dec 2019 21:39:44 +0000
+Message-ID: <75396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75103#discussion_r355698892
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75396
+X-GitHub-Login: malbarbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/spacecookie.nix b/nixos/modules/services/networking/spacecookie.nix
-> @@ -0,0 +1,87 @@
-> [...]
-> +        group = defaultUser;
-> +      };
-> +    };
-> +
-> +    users.groups = mkIf (cfg.user == defaultUser) {
-> +      ${defaultUser} = {};
-> +    };
-> +  };
+###### Motivation for this change
+A new release after one year with some improvements https://github.com/tectonic-typesetting/tectonic/releases/tag/v0.1.12
 
-This should work fine, most of the `ProtectSystem` stuff is for `/usr/` and `/etc` really…
+###### Things done
 
-PTAL at https://www.freedesktop.org/software/systemd/man/systemd.exec.html#Sandboxing.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @lluchs
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75396
+base-commit: 71c0454bbc7356160b552d9991a2ec96029fa21c
