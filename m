@@ -1,65 +1,38 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] ocamlPackages.irmin-unix: init at 2.0.0
-Date: Mon, 09 Dec 2019 17:07:53 +0000
-Message-ID: <75376.patch.d6eb9b5e0b73@nixpkgs.nixlore.dev>
-In-Reply-To: <75376@nixpkgs.nixlore.dev>
-References: <75376@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] riot-{web,desktop}: 1.5.5 -> 1.5.6
+Date: Mon, 09 Dec 2019 17:09:35 +0000
+Message-ID: <75377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75376/commits/d6eb9b5e0b73279b2cb948deeb208938581e3697
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75377
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/irmin/unix.nix | 26 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/irmin/unix.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/ocaml-modules/irmin/unix.nix b/pkgs/development/ocaml-modules/irmin/unix.nix
-new file mode 100644
-index 000000000000..5793678bfcfd
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/irmin/unix.nix
-@@ -0,0 +1,26 @@
-+{ lib, buildDunePackage
-+, checkseum, cmdliner, git-unix, yaml
-+, irmin, irmin-fs, irmin-git, irmin-graphql, irmin-http, irmin-mem, irmin-pack, irmin-watcher
-+, irmin-test
-+}:
-+
-+buildDunePackage rec {
-+
-+  pname = "irmin-unix";
-+
-+  inherit (irmin) version src;
-+
-+  propagatedBuildInputs = [ checkseum cmdliner git-unix yaml
-+    irmin irmin-fs irmin-git irmin-graphql irmin-http irmin-mem irmin-pack irmin-watcher
-+  ];
-+
-+  checkInputs = lib.optional doCheck irmin-test;
-+
-+  doCheck = true;
-+
-+  meta = irmin.meta // {
-+    description = "Unix backends for Irmin";
-+  };
-+
-+}
-+
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index a2f81341ec80..399af520405e 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -386,6 +386,8 @@ let
- 
-     irmin-test = callPackage ../development/ocaml-modules/irmin/test.nix { };
- 
-+    irmin-unix = callPackage ../development/ocaml-modules/irmin/unix.nix { };
-+
-     irmin-watcher = callPackage ../development/ocaml-modules/irmin-watcher { };
- 
-     jingoo = callPackage ../development/ocaml-modules/jingoo {
+This updates riot web and desktop to the latest available release.
+
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75377
+base-commit: 65543e583997189d712ed0237ac7379b1390683b
