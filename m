@@ -1,74 +1,37 @@
-From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clojure: 1.10.1.489 -> 1.10.1.492
-Date: Mon, 09 Dec 2019 09:52:25 +0000
-Message-ID: <75351.patch.9bd99ed3a970@nixpkgs.nixlore.dev>
-In-Reply-To: <75351@nixpkgs.nixlore.dev>
-References: <75351@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlformat: 0.11.0 -> 0.12
+Date: Mon, 09 Dec 2019 10:16:21 +0000
+Message-ID: <75352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75351/commits/9bd99ed3a970defca0075a1bc9b8d57954ae37e9
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75352
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Install again default deps.edn. deps.edn was embedded in clojure jar,
-but that change was reverted, see
-https://github.com/clojure/brew-install/commit/a34969513fb8f95e541fa4f4b65296c005d76320
+###### Motivation for this change
 
-Update derivation to produce only one output. Multiple outputs was
-introduced by #35140, but I don't think is necessary anymore.
+New version. Also fix the source location so that `ocamlformat --version` works.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @vbgl
+
 ---
- .../interpreters/clojure/default.nix          | 30 +++++++++----------
- 1 file changed, 15 insertions(+), 15 deletions(-)
-
-diff --git a/pkgs/development/interpreters/clojure/default.nix b/pkgs/development/interpreters/clojure/default.nix
-index 7b730fc39265..8187bf4af8e1 100644
---- a/pkgs/development/interpreters/clojure/default.nix
-+++ b/pkgs/development/interpreters/clojure/default.nix
-@@ -2,30 +2,30 @@
- 
- stdenv.mkDerivation rec {
-   pname = "clojure";
--  version = "1.10.1.489";
-+  version = "1.10.1.492";
- 
-   src = fetchurl {
-     url = "https://download.clojure.org/install/clojure-tools-${version}.tar.gz";
--    sha256 = "12ks7adh5cx99l5vydppkqknk5nvv9vsj2k0afcwwxd897m794kz";
-+    sha256 = "09mhy5xw9kdr10a1xpbn5v97qyyhngw5s1n1alrs45a4m3l11iky";
-   };
- 
-   buildInputs = [ makeWrapper ];
- 
--  outputs = [ "out" "prefix" ];
--
-   installPhase = let
-     binPath = stdenv.lib.makeBinPath [ rlwrap jdk11 ];
--  in ''
--    mkdir -p $prefix/libexec
--    cp clojure-tools-${version}.jar $prefix/libexec
--    cp example-deps.edn $prefix
--
--    substituteInPlace clojure --replace PREFIX $prefix
--
--    install -Dt $out/bin clj clojure
--    wrapProgram $out/bin/clj --prefix PATH : $out/bin:${binPath}
--    wrapProgram $out/bin/clojure --prefix PATH : $out/bin:${binPath}
--  '';
-+  in
-+    ''
-+      mkdir -p $out/libexec
-+      cp clojure-tools-${version}.jar $out/libexec
-+      cp example-deps.edn $out
-+      cp deps.edn $out
-+
-+      substituteInPlace clojure --replace PREFIX $out
-+
-+      install -Dt $out/bin clj clojure
-+      wrapProgram $out/bin/clj --prefix PATH : $out/bin:${binPath}
-+      wrapProgram $out/bin/clojure --prefix PATH : $out/bin:${binPath}
-+    '';
- 
-   meta = with stdenv.lib; {
-     description = "A Lisp dialect for the JVM";
+GitHub: https://github.com/NixOS/nixpkgs/pull/75352
+base-commit: 8bad6c47c1c6c7fcb210ab5d7d64546b595af2af
