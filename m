@@ -1,19 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Get rid of gnome2 package set
-Date: Sun, 08 Dec 2019 18:08:09 +0000
-Message-ID: <39976.c562975876@nixpkgs.nixlore.dev>
+Date: Mon, 09 Dec 2019 05:40:51 +0000
+Message-ID: <39976.c563072597@nixpkgs.nixlore.dev>
 In-Reply-To: <39976@nixpkgs.nixlore.dev>
 References: <39976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39976#issuecomment-562975876
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39976#issuecomment-563072597
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- `cinnamon-common`: if this is fork of gnome-common, it should not be needed for anything that was maintained in last five years.
+cinnamon-common is actually just a rename of cinnamon (other distros, like ubuntu, seem to rename it as well), since it otherwise clashes with the name of the scope, which also is cinnamon
 
-- `gnome2.gtkdoc` is an alias of `gtk-doc`. 
-
-- `cinnamon-session`: GConf appears to be optional https://github.com/linuxmint/cinnamon-session/blob/386284e1c7a743c8a8b4162d05fa9da8ed8fe04c/meson_options.txt, only used for GConf-conditional desktop files, which there should not be any. It supports GSettings as well.
+Resolved the other things on my branch: https://github.com/mkg20001/nixpkgs/tree/mkg-patch
