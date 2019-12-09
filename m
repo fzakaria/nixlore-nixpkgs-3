@@ -1,15 +1,17 @@
-From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
+From: "Thesola10" <Thesola10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update `haskellPackages.stack2cabal` from 1.0.3 to 1.0.5
-Date: Mon, 09 Dec 2019 22:12:17 +0000
-Message-ID: <75397.c563464115@nixpkgs.nixlore.dev>
-In-Reply-To: <75397@nixpkgs.nixlore.dev>
-References: <75397@nixpkgs.nixlore.dev>
+Subject: Re: pname for criterion conflicts with same name Haskell package
+Date: Mon, 09 Dec 2019 22:14:00 +0000
+Message-ID: <75354.c563464689@nixpkgs.nixlore.dev>
+In-Reply-To: <75354@nixpkgs.nixlore.dev>
+References: <75354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75397#issuecomment-563464115
-X-GitHub-Login: matthew-piziak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75354#issuecomment-563464689
+X-GitHub-Login: Thesola10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti I see you've disabled `stack2cabal`, and you push generated files. Can you teach me how to make the PR?
+Well, if the package base name being identical doesn't cause problems whatsoever, I'll be closing this issue.
+
+I was just being careful -- who knows if some arcane beast decided that two packages sharing the same `pname` is heresy...
