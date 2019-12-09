@@ -1,38 +1,28 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rabbitmq-c: 0.9.0 -> 0.10.0
-Date: Mon, 09 Dec 2019 18:03:03 +0000
-Message-ID: <75383.patch.ddb61863437a@nixpkgs.nixlore.dev>
-In-Reply-To: <75383@nixpkgs.nixlore.dev>
-References: <75383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/polkit: remove root from adminIdentities
+Date: Mon, 09 Dec 2019 18:11:40 +0000
+Message-ID: <75343.rc355602201@nixpkgs.nixlore.dev>
+In-Reply-To: <75343.patch.efc1c027ad6f@nixpkgs.nixlore.dev>
+References: <75343@nixpkgs.nixlore.dev> <75343.patch.efc1c027ad6f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75383/commits/ddb61863437acf9515dd803799c5d79024e023a7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75343#discussion_r355602201
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/rabbitmq-c/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
+> @@ -225,6 +225,13 @@
+>       The fourStore and fourStoreEndpoint modules have been removed.
+>      </para>
+>     </listitem>
+> +   <listitem>
+> +    <para>
+> +     Polkit no longer has the user of uid 0 (root) as an admin identity.
+> +     We now follow the upstream default of only having every member of the wheel
+> +     group admin privileged. Before it was root and members of wheel.
 
-diff --git a/pkgs/development/libraries/rabbitmq-c/default.nix b/pkgs/development/libraries/rabbitmq-c/default.nix
-index fe48d99b383c..487de0976bd4 100644
---- a/pkgs/development/libraries/rabbitmq-c/default.nix
-+++ b/pkgs/development/libraries/rabbitmq-c/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rabbitmq-c";
--  version = "0.9.0";
-+  version = "0.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "alanxz";
-     repo = "rabbitmq-c";
-     rev = "v${version}";
--    sha256 = "1mhzxyh9pmpxjjbyy8hd34gm39sxf73r1ldk8zjfsfbs26ggrppz";
-+    sha256 = "1iv7aww4pam8497s524xjxbbxypyqd01qgrb0b429y3q9x06m4sw";
-   };
- 
-   buildInputs = [ cmake openssl popt xmlto ];
+The only thing I'd add here is the user-observable benefit, like
+
+> The positive outcome of this is that `pkexec` GUI popups or terminal prompts will no longer require the user to choose between two essentially equivalent choices (whether to perform the action as themselves with `wheel` permissions, or as the `root` user).
