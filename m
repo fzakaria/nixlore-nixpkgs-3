@@ -1,16 +1,27 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Add trilium server and module
-Date: Mon, 09 Dec 2019 19:26:28 +0000
-Message-ID: <75047.c563394178@nixpkgs.nixlore.dev>
-In-Reply-To: <75047@nixpkgs.nixlore.dev>
-References: <75047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dupeguru: init at 4.0.4
+Date: Mon, 09 Dec 2019 20:15:37 +0000
+Message-ID: <75054.rc355661622@nixpkgs.nixlore.dev>
+In-Reply-To: <75054.patch.c2cf629a20c9@nixpkgs.nixlore.dev>
+References: <75054@nixpkgs.nixlore.dev> <75054.patch.c2cf629a20c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75047#issuecomment-563394178
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75054#discussion_r355661622
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emmanuelrosa I've added a patch for the server version that removes the file logger and logs to console only now.
-The desktop version is a pre-build electron app, I don't see a good way to patch that without building from source.
+> diff --git a/pkgs/applications/misc/dupeguru/default.nix b/pkgs/applications/misc/dupeguru/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  nativeBuildInputs = [ 
+> +    gettext 
+> +    python37Packages.setuptools
+> +    qt5.wrapQtAppsHook
+> +  ];
+> +
+> +  buildInputs = [
+> +    (python37.buildEnv.override {
+
+Why not `python.withPackages`?
