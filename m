@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/slim: reintroduce
-Date: Mon, 09 Dec 2019 23:21:22 +0000
-Message-ID: <75389.rc355739646@nixpkgs.nixlore.dev>
-In-Reply-To: <75389.patch.60c8c366989c@nixpkgs.nixlore.dev>
-References: <75389@nixpkgs.nixlore.dev> <75389.patch.60c8c366989c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phoronix-test-suite: 9.0.1 -> 9.2.0
+Date: Mon, 09 Dec 2019 23:22:50 +0000
+Message-ID: <75313.merged.1575933770@nixpkgs.nixlore.dev>
+In-Reply-To: <75313@nixpkgs.nixlore.dev>
+References: <75313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75389#discussion_r355739646
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75313
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/display-managers/slim/default.nix b/pkgs/applications/display-managers/slim/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +
-> +  buildInputs =
-> +    [ cmake pkgconfig libjpeg libpng fontconfig freetype
-> +      pam dbus
-> +      xorg.libX11 xorg.libXext xorg.libXrandr xorg.libXrender xorg.libXmu xorg.libXft makeWrapper
-> +    ];
-> +
-> +  meta = with stdenv.lib; {
-
-Missing description.
+Merged into master as a17878168edd14d67b94bfe351c5155f7a82a63c.
