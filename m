@@ -1,15 +1,41 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pypi2nix: 2.0.1 -> 2.0.2
-Date: Mon, 09 Dec 2019 06:52:03 +0000
-Message-ID: <75254.merged.1575874323@nixpkgs.nixlore.dev>
-In-Reply-To: <75254@nixpkgs.nixlore.dev>
-References: <75254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/polkit: remove root from adminIdentities
+Date: Mon, 09 Dec 2019 06:55:12 +0000
+Message-ID: <75343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75254
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75343
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce1760abe552c5e5bef1b482d592f91a7b466071.
+###### Motivation for this change
+
+Fixes https://github.com/NixOS/nixpkgs/issues/75075.
+
+To summarize the report in the aforementioned issue, at a glance,
+it's a different default than what upstream polkit has. Apparently
+for 8+ years polkit defaults admin identities as members of
+the wheel group [0]. This assumption would be appropriate on NixOS, where
+every member of group 'wheel' is necessarily privileged.
+
+[0]: https://gitlab.freedesktop.org/polkit/polkit/commit/763faf434b445c20ae9529100d3ef5290976d0c9
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75343
+base-commit: c4aaab4053ab092530fdeede394499f9e709b833
