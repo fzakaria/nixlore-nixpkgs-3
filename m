@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "nmattia" <nmattia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enlightenment.efl: 1.23.2 -> 1.23.3
-Date: Mon, 09 Dec 2019 20:46:38 +0000
-Message-ID: <75215.c563430530@nixpkgs.nixlore.dev>
-In-Reply-To: <75215@nixpkgs.nixlore.dev>
-References: <75215@nixpkgs.nixlore.dev>
+Subject: Re: versionAtLeast chokes on nix version "2.3pre..."
+Date: Mon, 09 Dec 2019 20:46:40 +0000
+Message-ID: <75149.c563430545@nixpkgs.nixlore.dev>
+In-Reply-To: <75149@nixpkgs.nixlore.dev>
+References: <75149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75215#issuecomment-563430530
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75149#issuecomment-563430545
+X-GitHub-Login: nmattia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested on a VM.
+Thanks so much for digging into this! Then it’s either a nix versioning issue, or me assuming that `unstable` means "the not yet stable but soon to be released next version" where in fact it means something completely different.
