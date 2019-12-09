@@ -1,36 +1,24 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.Rtree: 0.8.3 -> 0.9.1
-Date: Mon, 09 Dec 2019 16:17:38 +0000
-Message-ID: <75373.patch.b833ebb10394@nixpkgs.nixlore.dev>
-In-Reply-To: <75373@nixpkgs.nixlore.dev>
-References: <75373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rdkafka: 1.2.2 -> 1.3.0
+Date: Mon, 09 Dec 2019 16:23:53 +0000
+Message-ID: <75273.c563316894@nixpkgs.nixlore.dev>
+In-Reply-To: <75273@nixpkgs.nixlore.dev>
+References: <75273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75373/commits/b833ebb1039460f4be627602ef2339960a5a469a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75273#issuecomment-563316894
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/Rtree/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+https://github.com/NixOS/nixpkgs/pull/75273
+1 package failed to build:
+python37Packages.streamz
 
-diff --git a/pkgs/development/python-modules/Rtree/default.nix b/pkgs/development/python-modules/Rtree/default.nix
-index 7953829465b9..b57d33a87ecf 100644
---- a/pkgs/development/python-modules/Rtree/default.nix
-+++ b/pkgs/development/python-modules/Rtree/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "Rtree";
--  version = "0.8.3";
-+  version = "0.9.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0jc62jbcqqpjcwcly7l9zk25bg72mrxmjykpvfiscgln00qczfbc";
-+    sha256 = "140j1vsbcj6sivq1b6pgkwm0czivx2x3d66mqq0d9ymg46njrzn9";
-   };
- 
-   propagatedBuildInputs = [ libspatialindex ];
+13 package were built:
+clickhouse collectd collectd-data haskellPackages.haskakafka haskellPackages.hw-kafka-client haskellPackages.hw-kafka-conduit haskellPackages.pipes-kafka kafkacat python27Packages.confluent-kafka python37Packages.confluent-kafka python38Packages.confluent-kafka rdkafka rsyslog
+```
+
+streamz was alreayd broken on master, and this is just a feature release, lgtm.
