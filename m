@@ -1,33 +1,70 @@
-From: "dmrauh" <dmrauh@users.noreply.github.com>
+From: "Dominik Michael Rauh" <dmrauh@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.wsnsimpy: init at 0.2.5
-Date: Mon, 09 Dec 2019 17:22:23 +0000
-Message-ID: <75378@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.wsnsimpy: init at 0.2.5
+Date: Mon, 09 Dec 2019 17:22:24 +0000
+Message-ID: <75378.patch.a4ad81771019@nixpkgs.nixlore.dev>
+In-Reply-To: <75378@nixpkgs.nixlore.dev>
+References: <75378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75378/commits/a4ad81771019b014a5ef646e479fbc8beb94e4d6
 X-GitHub-Login: dmrauh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I needed a Python-based simulation library for wireless sensor networks.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75378
-base-commit: 9b3e35f2673300d32adcac4ebd69430eb66a142a
+ .../python-modules/wsnsimpy/default.nix       | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/wsnsimpy/default.nix
+
+diff --git a/pkgs/development/python-modules/wsnsimpy/default.nix b/pkgs/development/python-modules/wsnsimpy/default.nix
+new file mode 100644
+index 000000000000..febb66605c8a
+--- /dev/null
++++ b/pkgs/development/python-modules/wsnsimpy/default.nix
+@@ -0,0 +1,31 @@
++{ buildPythonPackage, fetchPypi, isPy27, lib, setuptools, simpy, tkinter
++# GUI-based visualization of the simulation is optional
++, enableVisualization ? true }:
++
++buildPythonPackage rec {
++  pname = "wsnsimpy";
++  version = "0.2.5";
++  disabled = isPy27;
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1b7fdqwc2v9alfwf2fr0aqr8rf2pb5lpm4anpilmvrh2lhjar4i2";
++  };
++
++  propagatedBuildInputs = [ setuptools simpy ]
++    ++ lib.optional enableVisualization tkinter;
++
++  # No test cases are included, thus unittest tries to run the examples, which
++  # fail because no DISPLAYs are available.
++  doCheck = false;
++
++  pythonImportsCheck = [ "wsnsimpy" ]
++    ++ lib.optional enableVisualization "wsnsimpy.wsnsimpy_tk";
++
++  meta = with lib; {
++    description = "SimPy-based WSN Simulator";
++    homepage = "https://pypi.org/project/wsnsimpy/";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ dmrauh ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d209c34bdd8f..f52546c10dd1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7633,6 +7633,8 @@ in {
+ 
+   WSME = callPackage ../development/python-modules/WSME { };
+ 
++  wsnsimpy = callPackage ../development/python-modules/wsnsimpy { };
++
+   wsproto = if (pythonAtLeast "3.6") then
+     callPackage ../development/python-modules/wsproto { }
+   else
