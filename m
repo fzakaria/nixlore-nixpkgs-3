@@ -1,19 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Thesola10" <Thesola10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pirate-get: 0.3.3 -> 0.3.4
-Date: Mon, 09 Dec 2019 10:41:51 +0000
-Message-ID: <75316.r328828457@nixpkgs.nixlore.dev>
-In-Reply-To: <75316@nixpkgs.nixlore.dev>
-References: <75316@nixpkgs.nixlore.dev>
+Subject: Re: pname for criterion conflicts with same name Haskell package
+Date: Mon, 09 Dec 2019 10:44:39 +0000
+Message-ID: <75354.c563175397@nixpkgs.nixlore.dev>
+In-Reply-To: <75354@nixpkgs.nixlore.dev>
+References: <75354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75316#pullrequestreview-328828457
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75354#issuecomment-563175397
+X-GitHub-Login: Thesola10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-All good. It's just a small bugfix release.
-
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+Ping @Yumasi
