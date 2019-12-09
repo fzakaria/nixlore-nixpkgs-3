@@ -1,31 +1,38 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/unit: update preStart script
-Date: Mon, 09 Dec 2019 18:18:33 +0000
-Message-ID: <75384.patch.e1e0059667ec@nixpkgs.nixlore.dev>
-In-Reply-To: <75384@nixpkgs.nixlore.dev>
-References: <75384@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gscan2pdf: 2.5.6 -> 2.6.2
+Date: Mon, 09 Dec 2019 18:19:01 +0000
+Message-ID: <75385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75384/commits/e1e0059667ecd406d4c72b692871ae557fe42312
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75385
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-servers/unit/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/web-servers/unit/default.nix b/nixos/modules/services/web-servers/unit/default.nix
-index 2c5639b99f9b..b07212580a55 100644
---- a/nixos/modules/services/web-servers/unit/default.nix
-+++ b/nixos/modules/services/web-servers/unit/default.nix
-@@ -93,7 +93,7 @@ in {
-       wantedBy = [ "multi-user.target" ];
-       path = with pkgs; [ curl ];
-       preStart = ''
--        test -f '/run/unit/control.unit.sock' || rm -f '/run/unit/control.unit.sock'
-+        test -f '${cfg.stateDir}/conf.json' || rm -f '${cfg.stateDir}/conf.json'
-       '';
-       postStart = ''
-         curl -X PUT --data-binary '@${configFile}' --unix-socket '/run/unit/control.unit.sock' 'http://localhost/config'
+This updates gscan2pdf to the latest available version.
+
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75385
+base-commit: 5f07c64bc329a3d9fdcd7e41a0088668b282ada1
