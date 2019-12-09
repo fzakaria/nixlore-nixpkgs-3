@@ -1,15 +1,16 @@
-From: "novoxd" <novoxd@users.noreply.github.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dupeguru: init at 4.0.4
-Date: Mon, 09 Dec 2019 16:53:33 +0000
-Message-ID: <75054.c563330320@nixpkgs.nixlore.dev>
-In-Reply-To: <75054@nixpkgs.nixlore.dev>
-References: <75054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Add trilium server and module
+Date: Mon, 09 Dec 2019 19:26:28 +0000
+Message-ID: <75047.c563394178@nixpkgs.nixlore.dev>
+In-Reply-To: <75047@nixpkgs.nixlore.dev>
+References: <75047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75054#issuecomment-563330320
-X-GitHub-Login: novoxd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75047#issuecomment-563394178
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please review, I don't know how long it takes to get a review in nixpkgs, but there are now auto-suggested reviewers. Maybe @doronbehar can help.
+@emmanuelrosa I've added a patch for the server version that removes the file logger and logs to console only now.
+The desktop version is a pre-build electron app, I don't see a good way to patch that without building from source.
