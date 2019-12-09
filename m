@@ -1,13 +1,13 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mame: 0.215 -> 0.216
-Date: Mon, 09 Dec 2019 06:29:18 +0000
-Message-ID: <74722.rc355280643@nixpkgs.nixlore.dev>
-In-Reply-To: <74722.patch.cc54e5a6850d@nixpkgs.nixlore.dev>
-References: <74722@nixpkgs.nixlore.dev> <74722.patch.cc54e5a6850d@nixpkgs.nixlore.dev>
+Date: Mon, 09 Dec 2019 06:39:35 +0000
+Message-ID: <74722.rc355282993@nixpkgs.nixlore.dev>
+In-Reply-To: <74722.rc355280643@nixpkgs.nixlore.dev>
+References: <74722@nixpkgs.nixlore.dev> <74722.rc355280643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74722#discussion_r355280643
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74722#discussion_r355282993
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    };
 > +  };
 
-I'm confused on what this service exactly does. What is this mentioned virtual machine? why does the script chmod 666 the tun device? how does networkling happen afterwards?
+@Lassulus Its a service for mame package (mame is an emulator of old machines). It creates a virtual network device which mame then uses. Without a service network under mame will not work.
