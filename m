@@ -1,16 +1,27 @@
-From: "ldeck" <ldeck@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: idea-ultimate-2019.2.4 dependencies couldn't be built
-Date: Mon, 09 Dec 2019 16:42:25 +0000
-Message-ID: <75171.c563325419@nixpkgs.nixlore.dev>
-In-Reply-To: <75171@nixpkgs.nixlore.dev>
-References: <75171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbird: rewrite (68.2.2 -> 68.3.0)
+Date: Mon, 09 Dec 2019 16:53:36 +0000
+Message-ID: <75328.rc355563795@nixpkgs.nixlore.dev>
+In-Reply-To: <75328.patch.8b8458ade5e0@nixpkgs.nixlore.dev>
+References: <75328@nixpkgs.nixlore.dev> <75328.patch.8b8458ade5e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75171#issuecomment-563325419
-X-GitHub-Login: ldeck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75328#discussion_r355563795
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this a recurring issue for JetBrains dependencies?
-[Idea Ultimate download fails with 403 #41282](https://github.com/NixOS/nixpkgs/issues/41282)
+> diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+> @@ -1,196 +1,213 @@
+> [...]
+> -, icu, libpng, jemalloc
+> -, autoconf213, which, m4, fetchpatch
+> -, writeScript, xidel, common-updater-scripts, coreutils, gnused, gnugrep, curl
+> -, runtimeShell
+> -, cargo, rustc, rust-cbindgen, llvmPackages, nasm
+> -, enableGTK3 ? false, gtk3, gnome3, wrapGAppsHook, makeWrapper
+> -, enableCalendar ? true
+> +{ lib, fetchurl, makeDesktopItem, makeWrapper, runtimeShell, stdenv
+
+If we are reworking this make it one item per line, starting the line with a comma. Preferably sorted by some group and then alphabetically.
