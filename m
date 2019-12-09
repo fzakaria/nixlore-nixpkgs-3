@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.folium: 0.10.0 -> 0.10.1
-Date: Mon, 09 Dec 2019 08:10:50 +0000
-Message-ID: <75348.patch.53f1a2b98c9c@nixpkgs.nixlore.dev>
-In-Reply-To: <75348@nixpkgs.nixlore.dev>
-References: <75348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbird: rewrite (68.2.2 -> 68.3.0)
+Date: Mon, 09 Dec 2019 08:14:57 +0000
+Message-ID: <75328.rc355308780@nixpkgs.nixlore.dev>
+In-Reply-To: <75328.rc355304344@nixpkgs.nixlore.dev>
+References: <75328@nixpkgs.nixlore.dev> <75328.rc355304344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75348/commits/53f1a2b98c9ca64968dbb4fe9402670ce20bcfe9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75328#discussion_r355308780
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/folium/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+> @@ -1,196 +1,213 @@
+> [...]
+> +      ${lib.optionalString stdenv.cc.isGNU "-isystem ${stdenv.cc.cc}/include/c++/${lib.getVersion stdenv.cc.cc} -isystem ${stdenv.cc.cc}/include/c++/${lib.getVersion stdenv.cc.cc}/$(cc -dumpmachine)"} \
+> +      $NIX_CFLAGS_COMPILE"
+> +
+> +    echo "ac_add_options BINDGEN_CFLAGS='$BINDGEN_CFLAGS'" >> $MOZCONFIG
+> +  '';
+> +
+> +  configureFlags = let
+> +    toolkitSlug = if gtk3Support then ''3${optionalString waylandSupport "-wayland"}'' else "2";
 
-diff --git a/pkgs/development/python-modules/folium/default.nix b/pkgs/development/python-modules/folium/default.nix
-index c89bfbfd5244..967e7cf09c10 100644
---- a/pkgs/development/python-modules/folium/default.nix
-+++ b/pkgs/development/python-modules/folium/default.nix
-@@ -14,11 +14,11 @@
- 
- buildPythonPackage rec {
-   pname = "folium";
--  version = "0.10.0";
-+  version = "0.10.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "18fzxijsgrb95r0a8anc9ba5ijyw3nlnv3rpavfbkqa5v878x84f";
-+    sha256 = "0gcc267wxwxr57ry86pqpbiyfvl0g48hfvgy0f2mz9s58g87kgzd";
-   };
- 
-   disabled = pythonOlder "3.5";
+Fixed.
