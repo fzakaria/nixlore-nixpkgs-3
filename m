@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mame: 0.215 -> 0.216
-Date: Mon, 09 Dec 2019 06:39:35 +0000
-Message-ID: <74722.rc355282993@nixpkgs.nixlore.dev>
+Date: Mon, 09 Dec 2019 17:51:45 +0000
+Message-ID: <74722.rc355592877@nixpkgs.nixlore.dev>
 In-Reply-To: <74722.rc355280643@nixpkgs.nixlore.dev>
 References: <74722@nixpkgs.nixlore.dev> <74722.rc355280643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74722#discussion_r355282993
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74722#discussion_r355592877
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    };
 > +  };
 
-@Lassulus Its a service for mame package (mame is an emulator of old machines). It creates a virtual network device which mame then uses. Without a service network under mame will not work.
+Well, I get what the goal is, I'm skeptical of the implementation, for example, I wouldn't know where to get the hostAddr or the emuAddr from if I would want to use this.
