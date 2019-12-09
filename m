@@ -1,37 +1,53 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libminc: 2018-01-17 -> 2.4.03 and disable broken checkPhase on OSX
-Date: Mon, 09 Dec 2019 19:53:03 +0000
-Message-ID: <75391@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libminc: 2018-01-17 -> 2.4.03 and disable broken checkPhase on OSX
+Date: Mon, 09 Dec 2019 19:53:04 +0000
+Message-ID: <75391.patch.52d15ab28b30@nixpkgs.nixlore.dev>
+In-Reply-To: <75391@nixpkgs.nixlore.dev>
+References: <75391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75391/commits/52d15ab28b3044ac7adf9acb222a5455b8b0158d
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`checkPhase` was broken on Darwin so the package wasn't building on OSX.  Also bumped from a git tag to a proper release.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [NA] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75391
-base-commit: 13c757e69c1d9bb1915e5b6a722d740b2689621c
+ pkgs/development/libraries/libminc/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/libminc/default.nix b/pkgs/development/libraries/libminc/default.nix
+index aea7a5959fac..53b6af40b512 100644
+--- a/pkgs/development/libraries/libminc/default.nix
++++ b/pkgs/development/libraries/libminc/default.nix
+@@ -1,17 +1,16 @@
+ { stdenv, fetchFromGitHub, cmake, zlib, netcdf, nifticlib, hdf5 }:
+ 
+ stdenv.mkDerivation rec {
+-  pname = "libminc";
+-  name  = "${pname}-2018-01-17";
++  pname   = "libminc";
++  version = "2.4.03";
+ 
+   owner = "BIC-MNI";
+ 
+-  # current master is significantly ahead of most recent release, so use Git version:
+   src = fetchFromGitHub {
+     inherit owner;
+     repo   = pname;
+-    rev    = "a9cbe1353eae9791b7d5b03af16e0f86922ce40b";
+-    sha256 = "0mn4n3ihzcr1jw2g1vy6c8p4lkc88jwljk04argmj7k4djrgpxpa";
++    rev    = "release-${version}";
++    sha256 = "0kpmqs9df836ywsqj749qbsfavf5bnldblxrmnmxqq9pywc8yfrm";
+   };
+ 
+   postPatch = ''
+@@ -27,7 +26,7 @@ stdenv.mkDerivation rec {
+     "-DLIBMINC_USE_SYSTEM_NIFTI=ON"
+   ];
+ 
+-  doCheck = true;
++  doCheck = !stdenv.isDarwin;
+   checkPhase = ''
+     export LD_LIBRARY_PATH="$(pwd)"  # see #22060
+     ctest -E 'ezminc_rw_test|minc_conversion' --output-on-failure
