@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 68.2.2 -> 68.3.0 [High security fixes]
-Date: Mon, 09 Dec 2019 05:23:54 +0000
-Message-ID: <74973.c563068883@nixpkgs.nixlore.dev>
-In-Reply-To: <74973@nixpkgs.nixlore.dev>
-References: <74973@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/9]_=F0=9F=99=88=EF=B8=8F_Remove_webkitgtk24x?=
+Date: Mon, 09 Dec 2019 08:02:51 +0000
+Message-ID: <75040.c563112980@nixpkgs.nixlore.dev>
+In-Reply-To: <75040@nixpkgs.nixlore.dev>
+References: <75040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74973#issuecomment-563068883
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75040#issuecomment-563112980
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll suggest that this be superseded by #75328.
+I have tried the litehtml plugin — it is as simple as adding `gumbo` to `claws-mail` build inputs (and enabling it in Configuration > Plugins) — but it's rendering is very bad, with huge spacing between words and lines, and the text can not be selected and copied.
