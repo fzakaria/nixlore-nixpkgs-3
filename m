@@ -1,15 +1,15 @@
-From: "ersinakinci" <ersinakinci@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ssh-add doesn't work anymore
-Date: Fri, 06 Dec 2019 17:56:08 +0000
-Message-ID: <50455.c562674586@nixpkgs.nixlore.dev>
-In-Reply-To: <50455@nixpkgs.nixlore.dev>
-References: <50455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib2geom: init at 1.0
+Date: Mon, 09 Dec 2019 23:58:35 +0000
+Message-ID: <50286.c563495413@nixpkgs.nixlore.dev>
+In-Reply-To: <50286@nixpkgs.nixlore.dev>
+References: <50286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50455#issuecomment-562674586
-X-GitHub-Login: ersinakinci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50286#issuecomment-563495413
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also works for me after a reboot. Odd.
+beta2 fixed the issue in https://gitlab.com/inkscape/inkscape/commit/c77532d0acf37d0e1d9ebc46f1bc0a05ffca01e8
