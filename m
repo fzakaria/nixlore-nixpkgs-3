@@ -1,15 +1,15 @@
-From: "nmattia" <nmattia@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: versionAtLeast chokes on nix version "2.3pre..."
-Date: Mon, 09 Dec 2019 20:46:40 +0000
-Message-ID: <75149.closed.1575924400@nixpkgs.nixlore.dev>
-In-Reply-To: <75149@nixpkgs.nixlore.dev>
-References: <75149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enlightenment.efl: 1.23.2 -> 1.23.3
+Date: Mon, 09 Dec 2019 20:46:45 +0000
+Message-ID: <75215.merged.1575924405@nixpkgs.nixlore.dev>
+In-Reply-To: <75215@nixpkgs.nixlore.dev>
+References: <75215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75149
-X-GitHub-Login: nmattia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75215
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 71c0454bbc7356160b552d9991a2ec96029fa21c.
