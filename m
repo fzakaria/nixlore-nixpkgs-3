@@ -1,42 +1,36 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <meurerbernardo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] thunderbird: rewrite (68.2.2 -> 68.3.0)
-Date: Mon, 09 Dec 2019 03:10:00 +0000
-Message-ID: <75328@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] thunderbird: 68.2.2 -> 68.3.0
+Date: Mon, 09 Dec 2019 03:10:01 +0000
+Message-ID: <75328.patch.3d81015ac460@nixpkgs.nixlore.dev>
+In-Reply-To: <75328@nixpkgs.nixlore.dev>
+References: <75328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75328/commits/3d81015ac46029c7f23a877a58e416763b09a883
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This supersedes #75143, adding Wayland support, bumping to 68.3.0, and also reworking the build a bit.
-
-The reason for reworking is I noticed the Firefox and Thunderbird builds had gone astray, and since they are almost identical, we ought to try and keep them as much in sync as possible.
-
-I would appreciate @andir taking a look at this since he maintains Firefox and probably has some insights into it.
-
-I've also added myself as a maintainer of the package.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @edolstra @nbp
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75328
-base-commit: bf8f92e1010bb5040e07175ce8e1e0b6ceaf3a24
+ .../networking/mailreaders/thunderbird/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+index 78ed553ccd87..000f3fbe900e 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+@@ -25,11 +25,11 @@ let
+   gcc = if stdenv.cc.isGNU then stdenv.cc.cc else stdenv.cc.cc.gcc;
+ in stdenv.mkDerivation rec {
+   pname = "thunderbird";
+-  version = "68.2.2";
++  version = "68.3.0";
+ 
+   src = fetchurl {
+     url = "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
+-    sha512 = "3mvanjfc35f14lsfa4zjlhsvwij1n9dz9xmisd5s376r5wp9y33sva5ly914b2hmdl85ypdwv90zyi6whj7jb2f2xmqk480havxgjcn";
++    sha512 = "3aqr3dj5laws516k6jf8f35a1964p0s75sp682yy87xnzgd8m1iha55z79dcavis2ma9hiyacjnznjz04qhqd4q8swjgfg7lj8lyiwl";
+   };
+ 
+   # from firefox, but without sound libraries
