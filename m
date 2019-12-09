@@ -1,58 +1,63 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] ocamlPackages.irmin-pack: init at 2.0.0
-Date: Mon, 09 Dec 2019 17:07:50 +0000
-Message-ID: <75376.patch.ad95ea72238d@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] ocamlPackages.yaml: init at 2.0.1
+Date: Mon, 09 Dec 2019 17:07:51 +0000
+Message-ID: <75376.patch.bdd0a3fe8cf7@nixpkgs.nixlore.dev>
 In-Reply-To: <75376@nixpkgs.nixlore.dev>
 References: <75376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75376/commits/ad95ea72238d8bcc88a1d5f95c873f33bf985e6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75376/commits/bdd0a3fe8cf71ca3e8f0dae40455eed37a10ce8a
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/irmin/pack.nix | 19 +++++++++++++++++++
+ .../ocaml-modules/yaml/default.nix            | 24 +++++++++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 21 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/irmin/pack.nix
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/yaml/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/irmin/pack.nix b/pkgs/development/ocaml-modules/irmin/pack.nix
+diff --git a/pkgs/development/ocaml-modules/yaml/default.nix b/pkgs/development/ocaml-modules/yaml/default.nix
 new file mode 100644
-index 000000000000..4eacc719cec0
+index 000000000000..317907553571
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/irmin/pack.nix
-@@ -0,0 +1,19 @@
-+{ lib, buildDunePackage, alcotest-lwt, index, irmin, irmin-test }:
++++ b/pkgs/development/ocaml-modules/yaml/default.nix
+@@ -0,0 +1,24 @@
++{ lib, fetchurl, buildDunePackage
++, ppx_sexp_conv
++, bos, ctypes, fmt, logs, rresult, sexplib
++}:
 +
 +buildDunePackage rec {
++  pname = "yaml";
++  version = "2.0.1";
 +
-+  pname = "irmin-pack";
++  src = fetchurl {
++    url = "https://github.com/avsm/ocaml-yaml/releases/download/v${version}/yaml-v${version}.tbz";
++    sha256 = "1r8jj572h416g2zliwmxj2j9hkv73nxnpfb9gmbj9gixg24lskx0";
++  };
 +
-+  inherit (irmin) version src;
++  propagatedBuildInputs = [ bos ctypes fmt logs ppx_sexp_conv rresult sexplib ];
 +
-+  propagatedBuildInputs = [ index irmin ];
-+
-+  checkInputs = lib.optionals doCheck [ alcotest-lwt irmin-test ];
-+
-+  doCheck = true;
-+
-+  meta = irmin.meta // {
-+    description = "Irmin backend which stores values in a pack file";
++  meta = {
++    description = "Parse and generate YAML 1.1 files";
++    homepage = "https://github.com/avsm/ocaml-yaml";
++    license = lib.licenses.isc;
++    maintainers = [ lib.maintainers.vbgl ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index e1601cd1e905..74edf8e036af 100644
+index 74edf8e036af..df821a643def 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -382,6 +382,8 @@ let
+@@ -887,6 +887,8 @@ let
  
-     irmin-mem = callPackage ../development/ocaml-modules/irmin/mem.nix { };
+     xtmpl = callPackage ../development/ocaml-modules/xtmpl { };
  
-+    irmin-pack = callPackage ../development/ocaml-modules/irmin/pack.nix { };
++    yaml = callPackage ../development/ocaml-modules/yaml { };
 +
-     irmin-test = callPackage ../development/ocaml-modules/irmin/test.nix { };
+     yojson = callPackage ../development/ocaml-modules/yojson { };
  
-     jingoo = callPackage ../development/ocaml-modules/jingoo {
+     zarith = callPackage ../development/ocaml-modules/zarith { };
