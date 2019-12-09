@@ -1,15 +1,27 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "winpat" <winpat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlformat: 0.11.0 -> 0.12
-Date: Mon, 09 Dec 2019 10:53:57 +0000
-Message-ID: <75352.c563179811@nixpkgs.nixlore.dev>
-In-Reply-To: <75352@nixpkgs.nixlore.dev>
-References: <75352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pygrok: init at 1.0.0
+Date: Mon, 09 Dec 2019 11:07:33 +0000
+Message-ID: <75105.rc355388489@nixpkgs.nixlore.dev>
+In-Reply-To: <75105.rc355151831@nixpkgs.nixlore.dev>
+References: <75105@nixpkgs.nixlore.dev> <75105.rc355151831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75352#issuecomment-563179811
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75105#discussion_r355388489
+X-GitHub-Login: winpat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for noticing. Updated.
+> diff --git a/pkgs/development/python-modules/pygrok/default.nix b/pkgs/development/python-modules/pygrok/default.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "1bqhb1pyd2c9rgbc4pjhf673x23hmcdsx1lxximbgsm01cy5wqxf";
+> +  };
+> +
+> +  propagatedBuildInputs = [ regex ];
+> +
+
+Good catch. I switched to pytest.
