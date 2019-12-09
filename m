@@ -1,37 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.ipdb: 0.12.2 -> 0.12.3
-Date: Mon, 09 Dec 2019 05:01:01 +0000
-Message-ID: <75340.patch.869d828fedbd@nixpkgs.nixlore.dev>
-In-Reply-To: <75340@nixpkgs.nixlore.dev>
-References: <75340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbird: rewrite (68.2.2 -> 68.3.0)
+Date: Mon, 09 Dec 2019 05:14:06 +0000
+Message-ID: <75328.rc355266096@nixpkgs.nixlore.dev>
+In-Reply-To: <75328.rc355248964@nixpkgs.nixlore.dev>
+References: <75328@nixpkgs.nixlore.dev> <75328.rc355248964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75340/commits/869d828fedbd4ca1bfaf1dec596e09938750914f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75328#discussion_r355266096
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ipdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+> @@ -1,196 +1,221 @@
+> [...]
+> +    )
+> +    ${
+> +      # We wrap manually because wrapGAppsHook does not detect the symlink
+> +      # To mimic wrapGAppsHook, we run it with dontWrapGApps, so
+> +      # gappsWrapperArgs gets defined correctly
+> +      lib.optionalString gtk3Support "wrapGAppsHook"
+> +    }
+> +
 
-diff --git a/pkgs/development/python-modules/ipdb/default.nix b/pkgs/development/python-modules/ipdb/default.nix
-index 18a2d570497d..49b0991f1fd0 100644
---- a/pkgs/development/python-modules/ipdb/default.nix
-+++ b/pkgs/development/python-modules/ipdb/default.nix
-@@ -7,12 +7,12 @@
- 
- buildPythonPackage rec {
-   pname = "ipdb";
--  version = "0.12.2";
-+  version = "0.12.3";
-   disabled = isPyPy;  # setupterm: could not find terminfo database
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0mzfv2sa8qabqzh2vqgwhavb15gsmcgqn6i3jgq6b5q9i9wxsgs7";
-+    sha256 = "1zbj7xjhkr44grfyv1hb7ff5n1218f9jjabgzica29vh7c74m6jx";
-   };
- 
-   propagatedBuildInputs = [ ipython ];
+Done!
