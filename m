@@ -1,17 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/slim: remove
-Date: Mon, 09 Dec 2019 18:43:10 +0000
-Message-ID: <73251.c563374588@nixpkgs.nixlore.dev>
-In-Reply-To: <73251@nixpkgs.nixlore.dev>
-References: <73251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libredirect: fix argument forwarding in `open*` functions
+Date: Mon, 09 Dec 2019 23:46:21 +0000
+Message-ID: <73266.merged.1575935181@nixpkgs.nixlore.dev>
+In-Reply-To: <73266@nixpkgs.nixlore.dev>
+References: <73266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73251#issuecomment-563374588
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73266
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done https://github.com/NixOS/nixpkgs/pull/75389.
-
-I ended up making up my own fork because I was unhappy about many of the patches in Gentoo and other forks of slim available elsewhere.
+Merged into master as 6b73d29775213361370f003fa4476bcf94572c28.
