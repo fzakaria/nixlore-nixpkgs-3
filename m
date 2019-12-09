@@ -1,35 +1,47 @@
-From: "athas" <athas@users.noreply.github.com>
+From: "Troels Henriksen" <athas@sigkill.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oclgrind: use newest LLVM
-Date: Mon, 09 Dec 2019 14:30:30 +0000
-Message-ID: <75365@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oclgrind: use newest LLVM
+Date: Mon, 09 Dec 2019 14:30:31 +0000
+Message-ID: <75365.patch.7bc544f60090@nixpkgs.nixlore.dev>
+In-Reply-To: <75365@nixpkgs.nixlore.dev>
+References: <75365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75365/commits/7bc544f600909f73a0de4a958664f2a7c6950d0b
 X-GitHub-Login: athas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75365
-base-commit: d1685e81ef11c697df050fc9c146a27b0698d85c
+ pkgs/development/tools/analysis/oclgrind/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix                      | 4 +---
+ 2 files changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/oclgrind/default.nix b/pkgs/development/tools/analysis/oclgrind/default.nix
+index 92020d7897fd..f5e649d0354c 100644
+--- a/pkgs/development/tools/analysis/oclgrind/default.nix
++++ b/pkgs/development/tools/analysis/oclgrind/default.nix
+@@ -2,7 +2,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "oclgrind";
+-  version = "19.10"; # see comment in all-packages.nix
++  version = "19.10";
+ 
+   src = fetchFromGitHub {
+     owner = "jrprice";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 76c06eb1aedf..bc0b57332eb5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24919,9 +24919,7 @@ in
+ 
+   sndio = callPackage ../misc/sndio { };
+ 
+-  # Oclgrind 18.3 does not work with newer LLVMs (but HEAD does, so
+-  # fix this after next release).
+-  oclgrind = callPackage ../development/tools/analysis/oclgrind { llvmPackages = llvmPackages_6; };
++  oclgrind = callPackage ../development/tools/analysis/oclgrind { };
+ 
+   opkg = callPackage ../tools/package-management/opkg { };
+ 
