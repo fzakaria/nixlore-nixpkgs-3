@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.shodan: 1.19.1 -> 1.20.0
-Date: Mon, 09 Dec 2019 14:32:25 +0000
-Message-ID: <75366.patch.5294d2b512dd@nixpkgs.nixlore.dev>
-In-Reply-To: <75366@nixpkgs.nixlore.dev>
-References: <75366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] procs: 0.8.13 -> 0.8.16
+Date: Mon, 09 Dec 2019 14:33:00 +0000
+Message-ID: <75359.merged.1575901980@nixpkgs.nixlore.dev>
+In-Reply-To: <75359@nixpkgs.nixlore.dev>
+References: <75359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75366/commits/5294d2b512dd9da30c03a06e4b631f70bc5e66ff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75359
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/shodan/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/shodan/default.nix b/pkgs/development/python-modules/shodan/default.nix
-index 2e0af01fef07..8cad6885570e 100644
---- a/pkgs/development/python-modules/shodan/default.nix
-+++ b/pkgs/development/python-modules/shodan/default.nix
-@@ -10,11 +10,11 @@
- 
- buildPythonPackage rec {
-   pname = "shodan";
--  version = "1.19.1";
-+  version = "1.20.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "76b8a3ba577a62799e3ea86410aea54e1f403ef6efbf681a3f38baa2bf4e1c58";
-+    sha256 = "163fbz06xg4ncvmgsg85x2689zd1bvycc3506xqvcgh8xcz3izif";
-   };
- 
-   propagatedBuildInputs = [
+Merged into master as 7ddeecd50fdf1c75ec38aab4360506b13c0b8b68.
