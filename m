@@ -1,69 +1,53 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/13] ocamlPackages.irmin: init at 2.0.0
-Date: Mon, 09 Dec 2019 17:07:43 +0000
-Message-ID: <75376.patch.c07de6cd86a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/13] ocamlPackages.irmin-test: init at 2.0.0
+Date: Mon, 09 Dec 2019 17:07:44 +0000
+Message-ID: <75376.patch.a21d65805158@nixpkgs.nixlore.dev>
 In-Reply-To: <75376@nixpkgs.nixlore.dev>
 References: <75376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75376/commits/c07de6cd86a74562078f6f472b9c32a36347558d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75376/commits/a21d658051585f900dfc6f26148de865dd1b7c0d
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/irmin/default.nix           | 31 +++++++++++++++++++
+ pkgs/development/ocaml-modules/irmin/test.nix | 15 +++++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/irmin/default.nix
+ 2 files changed, 17 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/irmin/test.nix
 
-diff --git a/pkgs/development/ocaml-modules/irmin/default.nix b/pkgs/development/ocaml-modules/irmin/default.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/test.nix b/pkgs/development/ocaml-modules/irmin/test.nix
 new file mode 100644
-index 000000000000..2db57671177f
+index 000000000000..57e33e2db8a5
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/irmin/default.nix
-@@ -0,0 +1,31 @@
-+{ lib, fetchurl, buildDunePackage
-+, astring, base64, digestif, fmt, jsonm, logs, ocaml_lwt, ocamlgraph, uri
-+, alcotest, hex
-+}:
++++ b/pkgs/development/ocaml-modules/irmin/test.nix
+@@ -0,0 +1,15 @@
++{ buildDunePackage, alcotest, cmdliner, irmin, metrics-unix, mtime }:
 +
-+buildDunePackage rec {
++buildDunePackage {
 +
-+  pname = "irmin";
-+  version = "2.0.0";
++  pname = "irmin-test";
 +
-+  minimumOCamlVersion = "4.06";
++  inherit (irmin) version src;
 +
-+  src = fetchurl {
-+    url = "https://github.com/mirage/irmin/releases/download/${version}/irmin-${version}.tbz";
-+    sha256 = "09qffvgi5yrm3ghiywlbdhjly8xb5x5njnan213q8j033fzmf2dr";
-+  };
++  propagatedBuildInputs = [ alcotest cmdliner irmin metrics-unix mtime ];
 +
-+  propagatedBuildInputs = [ astring base64 digestif fmt jsonm logs ocaml_lwt ocamlgraph uri ];
-+
-+  checkInputs = lib.optionals doCheck [ alcotest hex ];
-+
-+  doCheck = true;
-+
-+  meta = {
-+    homepage = "https://irmin.org/";
-+    description = "A distributed database built on the same principles as Git";
-+    license = lib.licenses.isc;
-+    maintainers = [ lib.maintainers.vbgl ];
++  meta = irmin.meta // {
++    description = "Irmin test suite";
 +  };
 +
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 58cc306baca4..1b78a08e6819 100644
+index 1b78a08e6819..96234d7436cc 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -370,6 +370,8 @@ let
+@@ -372,6 +372,8 @@ let
  
-     iri = callPackage ../development/ocaml-modules/iri { };
+     irmin = callPackage ../development/ocaml-modules/irmin { };
  
-+    irmin = callPackage ../development/ocaml-modules/irmin { };
++    irmin-test = callPackage ../development/ocaml-modules/irmin/test.nix { };
 +
      jingoo = callPackage ../development/ocaml-modules/jingoo {
        pcre = ocaml_pcre;
