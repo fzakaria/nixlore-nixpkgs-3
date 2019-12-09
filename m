@@ -1,67 +1,25 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libnotify: nixpkgs-fmt, add maintainers
-Date: Mon, 09 Dec 2019 07:09:17 +0000
-Message-ID: <75344.patch.8f2e47ea4f5f@nixpkgs.nixlore.dev>
-In-Reply-To: <75344@nixpkgs.nixlore.dev>
-References: <75344@nixpkgs.nixlore.dev>
+Subject: Re: Cargo (Rust) is a very old version v0.13.0-nightly
+Date: Mon, 09 Dec 2019 07:14:30 +0000
+Message-ID: <75333.c563097248@nixpkgs.nixlore.dev>
+In-Reply-To: <75333@nixpkgs.nixlore.dev>
+References: <75333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75344/commits/8f2e47ea4f5fb7be4005003f4e753b5e87449b53
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75333#issuecomment-563097248
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/libnotify/default.nix           | 27 ++++++++++++++++---
- 1 file changed, 23 insertions(+), 4 deletions(-)
+Where are you getting that version from? Are you accidentally using an old overlayed package, or picking it from an ancient channel?
 
-diff --git a/pkgs/development/libraries/libnotify/default.nix b/pkgs/development/libraries/libnotify/default.nix
-index 715818ebecf4..59039aadb895 100644
---- a/pkgs/development/libraries/libnotify/default.nix
-+++ b/pkgs/development/libraries/libnotify/default.nix
-@@ -1,5 +1,14 @@
--{ stdenv, fetchurl, meson, ninja, pkgconfig, fetchpatch
--, glib, gdk-pixbuf, gobject-introspection, gnome3 }:
-+{ stdenv
-+, fetchurl
-+, meson
-+, ninja
-+, pkgconfig
-+, fetchpatch
-+, glib
-+, gdk-pixbuf
-+, gobject-introspection
-+, gnome3
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "libnotify";
-@@ -26,8 +35,17 @@ stdenv.mkDerivation rec {
-     "-Dgtk_doc=false"
-   ];
- 
--  nativeBuildInputs = [ meson ninja pkgconfig gobject-introspection ];
--  propagatedBuildInputs = [ glib gdk-pixbuf ];
-+  nativeBuildInputs = [
-+    gobject-introspection
-+    meson
-+    ninja
-+    pkgconfig
-+  ];
-+
-+  propagatedBuildInputs = [
-+    gdk-pixbuf
-+    glib
-+  ];
- 
-   passthru = {
-     updateScript = gnome3.updateScript {
-@@ -40,6 +58,7 @@ stdenv.mkDerivation rec {
-     homepage = https://developer.gnome.org/notification-spec/;
-     description = "A library that sends desktop notifications to a notification daemon";
-     platforms = platforms.unix;
-+    maintainers = gnome3.maintainers;
-     license = licenses.lgpl21;
-   };
- }
+```sh
+$ nix-shell -I nixpkgs=channel:nixos-19.09 -p cargo --run 'cargo -vV' 
+cargo 1.37.0
+release: 1.37.0
+
+$ nix-shell -I nixpkgs=channel:nixos-unstable -p cargo --run 'cargo -vV'
+cargo 1.39.0
+release: 1.39.0
+```
