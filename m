@@ -1,38 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pirate-get: 0.3.3 -> 0.3.4
-Date: Mon, 09 Dec 2019 00:27:28 +0000
-Message-ID: <75316.patch.4622f4d85074@nixpkgs.nixlore.dev>
-In-Reply-To: <75316@nixpkgs.nixlore.dev>
-References: <75316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bluez: enable checkPhase on x86_64-linux
+Date: Mon, 09 Dec 2019 00:34:02 +0000
+Message-ID: <75317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75316/commits/4622f4d85074307315f6c9a52d44288a7da0a471
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75317
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/pirate-get/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Some reports are in https://github.com/NixOS/nixpkgs/pull/69460 and https://github.com/NixOS/nixpkgs/pull/74995#issuecomment-561761290 about test failures, but they're all unrelated to NixOS.
+This package is meant for Linux, so I don't see a problem with these checks running on our Linux builders.
 
-diff --git a/pkgs/tools/networking/pirate-get/default.nix b/pkgs/tools/networking/pirate-get/default.nix
-index 5d410685c0d0..b92d255b719c 100644
---- a/pkgs/tools/networking/pirate-get/default.nix
-+++ b/pkgs/tools/networking/pirate-get/default.nix
-@@ -4,13 +4,13 @@ with python3Packages;
- 
- buildPythonApplication rec {
-   pname = "pirate-get";
--  version = "0.3.3";
-+  version = "0.3.4";
- 
-   doCheck = false;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1zwfgfiszkca44wlx5p2243hmf8594n7bnfva5if1f69dic6w7mi";
-+    sha256 = "0f82yf3bl9jaywagv4vvwypm57z1x8a8qqn0xhz9np3949df4ysm";
-   };
- 
-   propagatedBuildInputs = [ colorama veryprettytable beautifulsoup4 pyperclip ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75317
+base-commit: f3618342ece994482697892133532a380a04cd0f
