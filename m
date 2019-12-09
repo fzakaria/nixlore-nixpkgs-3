@@ -1,17 +1,15 @@
-From: "athas" <athas@users.noreply.github.com>
+From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oclgrind: 18.3 -> 19.10
-Date: Mon, 09 Dec 2019 00:51:16 +0000
-Message-ID: <75306.r328647759@nixpkgs.nixlore.dev>
-In-Reply-To: <75306@nixpkgs.nixlore.dev>
-References: <75306@nixpkgs.nixlore.dev>
+Subject: Re: boot.initrd.network.enable: documentation links to wrong/outdated ip argument path
+Date: Mon, 09 Dec 2019 01:07:26 +0000
+Message-ID: <75314.c563022322@nixpkgs.nixlore.dev>
+In-Reply-To: <75314@nixpkgs.nixlore.dev>
+References: <75314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75306#pullrequestreview-328647759
-X-GitHub-Login: athas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75314#issuecomment-563022322
+X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: athas <athas@users.noreply.github.com>
+the upstream bug report for reference: https://bugzilla.kernel.org/show_bug.cgi?id=205805
