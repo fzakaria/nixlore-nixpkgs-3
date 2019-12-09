@@ -1,17 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "sondr3" <sondr3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel/modules-closure.sh: fix the modules closure
-Date: Mon, 09 Dec 2019 12:42:45 +0000
-Message-ID: <66235.c563221043@nixpkgs.nixlore.dev>
-In-Reply-To: <66235@nixpkgs.nixlore.dev>
-References: <66235@nixpkgs.nixlore.dev>
+Subject: Re: Python virtualenv not working because of sys.prefix mismatch
+Date: Mon, 09 Dec 2019 18:59:16 +0000
+Message-ID: <66366.c563381314@nixpkgs.nixlore.dev>
+In-Reply-To: <66366@nixpkgs.nixlore.dev>
+References: <66366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66235#issuecomment-563221043
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66366#issuecomment-563381314
+X-GitHub-Login: sondr3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping
-Is there something more I should do?
-Would be cool to get one of these prs merged.
+I just hit this as well, makes using Nix with Python and virtualenv basically useless. Any updates?
