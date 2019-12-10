@@ -1,120 +1,43 @@
-From: "Marco A L Barbosa" <malbarbo@gmail.com>
+From: "Konrad Borowski" <konrad@borowski.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/79] parted: 3.2 -> 3.3
-Date: Tue, 10 Dec 2019 18:04:08 +0000
-Message-ID: <75452.patch.57d6fffc46f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/79] git: enable some of previously broken tests
+Date: Tue, 10 Dec 2019 18:04:09 +0000
+Message-ID: <75452.patch.6e6b6a7fd5d7@nixpkgs.nixlore.dev>
 In-Reply-To: <75452@nixpkgs.nixlore.dev>
 References: <75452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75452/commits/57d6fffc46f291371af8cf16175d216e2a65e248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75452/commits/6e6b6a7fd5d7f2fa738f545b1379dec30ed5dbc5
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/parted/default.nix            | 36 +++++++++----------
- .../misc/parted/gpt-unicode-test-fix.patch    | 34 ------------------
- 2 files changed, 18 insertions(+), 52 deletions(-)
- delete mode 100644 pkgs/tools/misc/parted/gpt-unicode-test-fix.patch
+ .../version-management/git-and-tools/git/default.nix       | 7 -------
+ 1 file changed, 7 deletions(-)
 
-diff --git a/pkgs/tools/misc/parted/default.nix b/pkgs/tools/misc/parted/default.nix
-index 4934252bed95..0eed491e8a90 100644
---- a/pkgs/tools/misc/parted/default.nix
-+++ b/pkgs/tools/misc/parted/default.nix
-@@ -1,28 +1,29 @@
--{ stdenv, fetchurl, fetchpatch, lvm2, libuuid, gettext, readline, perl, python2
--, utillinux, check, enableStatic ? false }:
-+{ stdenv
-+, fetchurl
-+, fetchpatch
-+, lvm2
-+, libuuid
-+, gettext
-+, readline
-+, dosfstools
-+, e2fsprogs
-+, perl
-+, python2
-+, utillinux
-+, check
-+, enableStatic ? false
-+}:
+diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
+index 7fdb659890a9..26acebc86139 100644
+--- a/pkgs/applications/version-management/git-and-tools/git/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
+@@ -292,10 +292,6 @@ stdenv.mkDerivation {
+     # Tested to fail: 2.18.0 and 2.19.0
+     disable_test t1700-split-index "null sha1"
  
- stdenv.mkDerivation rec {
--  name = "parted-3.2";
-+  name = "parted-3.3";
- 
-   src = fetchurl {
-     url = "mirror://gnu/parted/${name}.tar.xz";
--    sha256 = "1r3qpg3bhz37mgvp9chsaa3k0csby3vayfvz8ggsqz194af5i2w5";
-+    sha256 = "0i1xp367wpqw75b20c3jnism3dg3yqj4a7a22p2jb1h1hyyv9qjp";
-   };
- 
-   outputs = [ "out" "dev" "man" "info" ];
- 
--  patches = stdenv.lib.optional doCheck ./gpt-unicode-test-fix.patch
--    ++ stdenv.lib.optional stdenv.hostPlatform.isMusl
--    (fetchpatch {
--      url = "https://git.alpinelinux.org/cgit/aports/plain/main/parted/fix-includes.patch?id=9c5cd3c329a40ba4559cc1d8c7d17a9bf95c237b";
--      sha256 = "117ypyiwvzym6pi8xmy16wa5z3sbpx7gh6haabs6kfb1x2894z7q";
--    })
--    ++ stdenv.lib.optional (lvm2 == null)
--    (fetchpatch {
--      url = https://git.savannah.gnu.org/cgit/parted.git/patch/?id=7e87ca3c531228d35e13e802d2622006138b104c;
--      sha256 = "0i29lfg8cwj342q5s7qwqhncz2bkifj5rjc7cx6jd4zqb6ykkndj";
--    });
+-    # Tested to fail: 2.18.0
+-    disable_test t7005-editor "editor with a space"
+-    disable_test t7005-editor "core.editor with a space"
 -
-   postPatch = ''
-     patchShebangs tests
-   '';
-@@ -42,8 +43,7 @@ stdenv.mkDerivation rec {
-   # Tests were previously failing due to Hydra running builds as uid 0.
-   # That should hopefully be fixed now.
-   doCheck = !stdenv.hostPlatform.isMusl; /* translation test */
--
--  checkInputs = [ check perl python2 utillinux ];
-+  checkInputs = [ check dosfstools e2fsprogs perl python2 utillinux ];
+     # Tested to fail: 2.18.0
+     disable_test t9902-completion "sourcing the completion script clears cached --options"
  
-   meta = {
-     description = "Create, destroy, resize, check, and copy partitions";
-diff --git a/pkgs/tools/misc/parted/gpt-unicode-test-fix.patch b/pkgs/tools/misc/parted/gpt-unicode-test-fix.patch
-deleted file mode 100644
-index 3070a2e4666d..000000000000
---- a/pkgs/tools/misc/parted/gpt-unicode-test-fix.patch
-+++ /dev/null
-@@ -1,34 +0,0 @@
--From Ludo's suggestion at:
+@@ -305,9 +301,6 @@ stdenv.mkDerivation {
+       # not check for the Perl prerequisite.
+       disable_test t5150-request-pull
+     ''}
 -
--  http://debbugs.gnu.org/cgi/bugreport.cgi?msg=8;bug=18258
--
--diff --git a/tests/t0251-gpt-unicode.sh b/tests/t0251-gpt-unicode.sh
--index c845950..fa63a72 100755
----- a/tests/t0251-gpt-unicode.sh
--+++ b/tests/t0251-gpt-unicode.sh
--@@ -22,7 +22,24 @@ dev=loop-file
-- # create zeroed device
-- truncate -s 10m $dev || fail=1
-- 
---export LC_ALL=C.UTF-8
--+found_locale=no
--+for locale in en_US de_DE fr_FR es_ES
--+do
--+  LC_ALL="$locale.UTF-8"
--+  export LC_ALL
--+
--+  # In a UTF-8 locale, the string below prints as 4 characters.
--+  if [ `printf 'foo\341\264\244' | wc -m` -eq 4 ]; then
--+    found_locale=yes
--+    break
--+  fi
--+done
--+
--+if [ "$found_locale" != "yes" ]; then
--+  echo "no valid UTF-8 locale found; skipping" >&2
--+  exit 77
--+fi
--+
-- # create gpt label with named partition
-- part_name=$(printf 'foo\341\264\244')
-- parted -s $dev mklabel gpt mkpart primary ext2 1MiB 2MiB name 1 $part_name > empty 2>&1 || fail=1
+-    # As of 2.19.0, t5562 refers to #!/usr/bin/perl
+-    patchShebangs t/t5562/invoke-with-content-length.pl
+   '' + stdenv.lib.optionalString stdenv.isDarwin ''
+     # XXX: Some tests added in 2.24.0 fail.
+     # Please try to re-enable on the next release.
