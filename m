@@ -1,39 +1,42 @@
-From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: CUDA based derivations are not available in cache
-Date: Tue, 10 Dec 2019 21:21:51 +0000
-Message-ID: <75460@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python38Packages.azure-mgmt-recoveryservicesbackup: 0.4.0 -> 0.5.0
+Date: Tue, 10 Dec 2019 21:22:52 +0000
+Message-ID: <75461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75460
-X-GitHub-Login: GuillaumeDesforges
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75461
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Installing tensorflow or pytorch with CUDA support enabled makes Nix compile from source every time.
+###### Motivation for this change
+closes #75339
 
-**To Reproduce**
-`nix-shell -p "python3.withPackages (ps: [ps.pytorchWithCuda])" `
+###### Things done
 
-**Expected behavior**
-The package should not do a full recompilation.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Additional context**
-Pytorch and tensorflow take an extremely long time to compile.
+###### Notify maintainers
 
-**Metadata**
+cc @
 ```
-$ nix run nixpkgs.nix-info -c nix-info -m                                                                         ~
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.87, NixOS, 20.03pre204199.3140fa89c51 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.1`
- - channels(arsleust): `"home-manager"`
- - channels(root): `"nixos-20.03pre204199.3140fa89c51"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+[1 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/75461
+4 package were built:
+azure-cli python27Packages.azure-mgmt-recoveryservicesbackup python37Packages.azure-mgmt-recoveryservicesbackup python38Packages.azure-mgmt-recoveryservicesbackup
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/75460
+GitHub: https://github.com/NixOS/nixpkgs/pull/75461
+base-commit: a87c803cf980272314fb4877047af6006f039bf7
