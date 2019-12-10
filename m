@@ -1,70 +1,42 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.docker: fix darwin tests
-Date: Tue, 10 Dec 2019 06:43:24 +0000
-Message-ID: <75420.patch.ff8aab0a85c6@nixpkgs.nixlore.dev>
-In-Reply-To: <75420@nixpkgs.nixlore.dev>
-References: <75420@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.jupyter-repo2docker: fix build
+Date: Tue, 10 Dec 2019 06:58:21 +0000
+Message-ID: <75421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75420/commits/ff8aab0a85c6491ff2682624a86d96a5fe6da2d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75421
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/docker/default.nix         | 25 ++++++++++---------
- 1 file changed, 13 insertions(+), 12 deletions(-)
+###### Motivation for this change
+noticed it was broken reviewing #75420
 
-diff --git a/pkgs/development/python-modules/docker/default.nix b/pkgs/development/python-modules/docker/default.nix
-index 2e0dd468325e..3d4a73bc969e 100644
---- a/pkgs/development/python-modules/docker/default.nix
-+++ b/pkgs/development/python-modules/docker/default.nix
-@@ -1,8 +1,9 @@
--{ stdenv, buildPythonPackage, fetchPypi, isPy27
-+{ lib, stdenv, buildPythonPackage, fetchPypi, isPy27
- , backports_ssl_match_hostname
- , mock
- , paramiko
- , pytest
-+, pytestCheckHook
- , requests
- , six
- , websocket_client
-@@ -17,25 +18,25 @@ buildPythonPackage rec {
-     sha256 = "1hdgics03fz2fbhalzys7a7kjj54jnl5a37h6lzdgym41gkwa1kf";
-   };
- 
-+  nativeBuildInputs = [
-+    pytestCheckHook
-+  ] ++ lib.optional isPy27 mock;
-+
-   propagatedBuildInputs = [
-     paramiko
-     requests
-     six
-     websocket_client
--  ] ++ stdenv.lib.optional isPy27 backports_ssl_match_hostname;
--
--  checkInputs = [
--    mock
--    pytest
--  ];
-+  ] ++ lib.optional isPy27 backports_ssl_match_hostname;
- 
--  # Other tests touch network
-+  pytestFlagsArray = [ "tests/unit" ];
-   # Deselect socket tests on Darwin because it hits the path length limit for a Unix domain socket
--  checkPhase = ''
--    ${pytest}/bin/pytest tests/unit/ ${stdenv.lib.optionalString stdenv.isDarwin "--deselect=tests/unit/api_test.py::TCPSocketStreamTest"}
--  '';
-+  disabledTests = lib.optionals stdenv.isDarwin [ "stream_response" "socket_file" ];
-+
-+  # skip setuptoolsCheckPhase
-+  doCheck = false;
- 
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     description = "An API client for docker written in Python";
-     homepage = "https://github.com/docker/docker-py";
-     license = licenses.asl20;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+```
+[3 built, 3 copied (1.0 MiB), 0.2 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/75421
+2 package were built:
+python37Packages.jupyter-repo2docker python38Packages.jupyter-repo2docker
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75421
+base-commit: 01370e4a4c5ced0a240c1a0ac5e9c2c09d1fba13
