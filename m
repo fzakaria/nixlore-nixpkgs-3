@@ -1,27 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services/spacecookie: init
-Date: Tue, 10 Dec 2019 13:14:23 +0000
-Message-ID: <75103.rc356028444@nixpkgs.nixlore.dev>
-In-Reply-To: <75103.rc355048879@nixpkgs.nixlore.dev>
-References: <75103@nixpkgs.nixlore.dev> <75103.rc355048879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flashplayer: 32.0.0.293 -> 32.0.0.303
+Date: Tue, 10 Dec 2019 13:19:33 +0000
+Message-ID: <75436.c564028439@nixpkgs.nixlore.dev>
+In-Reply-To: <75436@nixpkgs.nixlore.dev>
+References: <75436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75103#discussion_r356028444
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75436#issuecomment-564028439
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/spacecookie.nix b/nixos/modules/services/networking/spacecookie.nix
-> @@ -0,0 +1,90 @@
-> [...]
-> +      requires = [ "spacecookie.socket" ];
-> +
-> +      preStart = ''
-> +        mkdir -p ${cfg.root}
-> +        chown ${cfg.user}:${cfg.user} ${cfg.root}
-> +      '';
-> +
-> +      serviceConfig = {
-
-@aanderse Did you mean `services.mysql`? I had a look at that one and it does not use systemd sockets.
+I cannot find other people experiencing the issue as far as I searched quickly on Google and the Bugzilla.  Is it specific to my environment, or specific to nix?
