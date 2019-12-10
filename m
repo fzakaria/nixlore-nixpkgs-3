@@ -1,37 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wsjtx: 2.1.0 -> 2.1.2
-Date: Tue, 10 Dec 2019 02:03:30 +0000
-Message-ID: <75412.patch.958ddf72df51@nixpkgs.nixlore.dev>
-In-Reply-To: <75412@nixpkgs.nixlore.dev>
-References: <75412@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pcsx2: 1.4.0 -> unstable-2020-01-05
+Date: Tue, 10 Dec 2019 02:05:07 +0000
+Message-ID: <75413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75412/commits/958ddf72df51f6b43ca1a9e47d3a8e9f8ece6797
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75413
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/wsjtx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/issues/74132
 
-diff --git a/pkgs/applications/radio/wsjtx/default.nix b/pkgs/applications/radio/wsjtx/default.nix
-index 36d3f14818f0..8e135dee5681 100644
---- a/pkgs/applications/radio/wsjtx/default.nix
-+++ b/pkgs/applications/radio/wsjtx/default.nix
-@@ -4,12 +4,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wsjtx";
--  version = "2.1.0";
-+  version = "2.1.2";
- 
-   # This is a "superbuild" tarball containing both wsjtx and a hamlib fork
-   src = fetchurl {
-     url = "http://physics.princeton.edu/pulsar/k1jt/wsjtx-${version}.tgz";
--    sha256 = "04flhyfw0djnnbrzh3f5lx06bnn92khchz3bmswk8if8n8j58v4y";
-+    sha256 = "0aj3wg5xjjqwjvw6lra171ag5wq86w0hf1ra4k8mnaf0mc1qgbyl";
-   };
- 
-   # Hamlib builds with autotools, wsjtx builds with cmake
+This PR isn't perfect, but this was as much effort as I was willing to put into it. The PR fixes a broken build, so I'd say "better than nothing" at this point :man_shrugging:
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75413
+base-commit: a3c8a81e2da30fc5d7f274807766238169ad5849
