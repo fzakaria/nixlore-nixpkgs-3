@@ -1,19 +1,16 @@
-From: "d-xo" <d-xo@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/containers: custom network namespaces
-Date: Tue, 10 Dec 2019 16:17:19 +0000
-Message-ID: <71328.c564109867@nixpkgs.nixlore.dev>
-In-Reply-To: <71328@nixpkgs.nixlore.dev>
-References: <71328@nixpkgs.nixlore.dev>
+Subject: Re: No colour in alacritty when installed via `configuration.nix`
+Date: Tue, 10 Dec 2019 16:36:41 +0000
+Message-ID: <71300.c564119088@nixpkgs.nixlore.dev>
+In-Reply-To: <71300@nixpkgs.nixlore.dev>
+References: <71300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71328#issuecomment-564109867
-X-GitHub-Login: d-xo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71300#issuecomment-564119088
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebased on master and addressed review comments.
-
-> I'm not sure I know what we're talking about. The Wireguard module doesn't create namespaces, and the feature I've added only expects them to already exist, so this change seems pretty orthogonal.
-
-@asymmetric I had understood the question to be whether the wireguard module should start creating network namespaces itself. Although reading back I may have been getting a little confused :/
+One could also see if there is any difference between alacritty and the ncurses version of the termfile: https://raw.githubusercontent.com/mirror/ncurses/master/misc/terminfo.src
+Than we could add the patch for ncurses if it turns out to be broken.
