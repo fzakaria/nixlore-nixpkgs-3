@@ -1,57 +1,36 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vaapiIntel: unstable-20190211 -> 2.4.0
-Date: Tue, 10 Dec 2019 13:34:10 +0000
-Message-ID: <75342.c564034056@nixpkgs.nixlore.dev>
-In-Reply-To: <75342@nixpkgs.nixlore.dev>
-References: <75342@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] wine: 4.0.2 -> 4.0.3, 4.17 -> 4.21
+Date: Tue, 10 Dec 2019 13:37:48 +0000
+Message-ID: <75438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75342#issuecomment-564034056
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75438
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works for me.
+###### Motivation for this change
 
-```
-vainfo
-libva info: VA-API version 1.5.0
-libva info: va_getDriverName() returns 0
-libva info: Trying to open /run/opengl-driver/lib/dri/i965_drv_video.so
-libva info: Found init function __vaDriverInit_1_5
-libva info: va_openDriver() returns 0
-vainfo: VA-API version: 1.5 (libva 2.4.0)
-vainfo: Driver version: Intel i965 driver for Intel(R) Ivybridge Mobile - 2.4.0
-vainfo: Supported profile and entrypoints
-      VAProfileMPEG2Simple            :	VAEntrypointVLD
-      VAProfileMPEG2Simple            :	VAEntrypointEncSlice
-      VAProfileMPEG2Main              :	VAEntrypointVLD
-      VAProfileMPEG2Main              :	VAEntrypointEncSlice
-      VAProfileH264ConstrainedBaseline:	VAEntrypointVLD
-      VAProfileH264ConstrainedBaseline:	VAEntrypointEncSlice
-      VAProfileH264Main               :	VAEntrypointVLD
-      VAProfileH264Main               :	VAEntrypointEncSlice
-      VAProfileH264High               :	VAEntrypointVLD
-      VAProfileH264High               :	VAEntrypointEncSlice
-      VAProfileH264StereoHigh         :	VAEntrypointVLD
-      VAProfileVC1Simple              :	VAEntrypointVLD
-      VAProfileVC1Main                :	VAEntrypointVLD
-      VAProfileVC1Advanced            :	VAEntrypointVLD
-      VAProfileNone                   :	VAEntrypointVideoProc
-      VAProfileJPEGBaseline           :	VAEntrypointVLD
+Update wine for latest stable and unstable releases (staging updated as well).
+4.0.3 was well tested, 4.21 basically works
 
-```
-I tested it with vlc configured to use OpenGL:
+###### Things done
 
-```
-VLC media player 3.0.8 Vetinari (revision 3.0.8-0-gf350b6b5a7)
-[00000000007b6320] dummy interface: using the dummy interface module...
-libva info: VA-API version 1.5.0
-libva info: va_getDriverName() returns 0
-libva info: Trying to open /run/opengl-driver/lib/dri/i965_drv_video.so
-libva info: Found init function __vaDriverInit_1_5
-libva info: va_openDriver() returns 0
-[00007fb3c4cf3360] avcodec decoder: Using Intel i965 driver for Intel(R) Ivybridge Mobile - 2.4.0 for hardware decoding
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
+###### Notify maintainers
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75438
+base-commit: 68708349f111da4c2c9ec3b4ac6e5105796ee9c4
