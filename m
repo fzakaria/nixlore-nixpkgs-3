@@ -1,41 +1,32 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 62/79] buildGoPackage: disable module-mode
-Date: Tue, 10 Dec 2019 18:04:59 +0000
-Message-ID: <75452.patch.46abdee40be2@nixpkgs.nixlore.dev>
+Subject: [PATCH 63/79] documize-community: remove module-mode environment variable
+Date: Tue, 10 Dec 2019 18:05:00 +0000
+Message-ID: <75452.patch.490f8ab12220@nixpkgs.nixlore.dev>
 In-Reply-To: <75452@nixpkgs.nixlore.dev>
 References: <75452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75452/commits/46abdee40be23e637c514541394192b7fecc69c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75452/commits/490f8ab12220c318c0616b76a1746a2f25bdbd32
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Go 1.13 slightly changed the behavior GO111MODULE=auto [1], which might
-accidentally cause the go command to build the module, for instance in
-the checkPhase:
-
-    [GO111MODULE=auto] activates the module-aware mode of the go command
-    whenever the current working directory contains, or is below a
-    directory containing, a go.mod file — even if the current directory
-    is within GOPATH/src.
-
-[1] https://golang.org/doc/go1.13#proxy-vars
+We disable module-mode in buildGoPackage
 ---
- pkgs/development/go-packages/generic/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/servers/documize-community/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/go-packages/generic/default.nix b/pkgs/development/go-packages/generic/default.nix
-index b3386aaf24bf..03d777d5c880 100644
---- a/pkgs/development/go-packages/generic/default.nix
-+++ b/pkgs/development/go-packages/generic/default.nix
-@@ -84,6 +84,8 @@ let
-     GOHOSTARCH = go.GOHOSTARCH or null;
-     GOHOSTOS = go.GOHOSTOS or null;
+diff --git a/pkgs/servers/documize-community/default.nix b/pkgs/servers/documize-community/default.nix
+index 2cc6b2a9f74d..502b2402e18e 100644
+--- a/pkgs/servers/documize-community/default.nix
++++ b/pkgs/servers/documize-community/default.nix
+@@ -19,7 +19,7 @@ buildGoPackage rec {
+     runHook preBuild
  
-+    GO111MODULE = "off";
-+
-     GOARM = toString (stdenv.lib.intersectLists [(stdenv.hostPlatform.parsed.cpu.version or "")] ["5" "6" "7"]);
+     pushd go/src/github.com/documize/community
+-    GO111MODULE=off go build -gcflags="all=-trimpath=$GOPATH" -o bin/documize ./edition/community.go
++    go build -gcflags="all=-trimpath=$GOPATH" -o bin/documize ./edition/community.go
+     popd
  
-     configurePhase = args.configurePhase or ''
+     runHook postBuild
