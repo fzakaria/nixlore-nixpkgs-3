@@ -1,25 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/nixos-option: fix evaluator to render a full submodule entry
-Date: Tue, 10 Dec 2019 13:53:39 +0000
-Message-ID: <75439@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/nixos-option: fix evaluator to render a full submodule entry
+Date: Tue, 10 Dec 2019 13:53:40 +0000
+Message-ID: <75439.patch.e0780c5cffa7@nixpkgs.nixlore.dev>
+In-Reply-To: <75439@nixpkgs.nixlore.dev>
+References: <75439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75439/commits/e0780c5cffa7516ad85b885cae7d0c85aed90267
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 When running e.g. `nixos-option users.users.ma27`, the evaluation breaks
 since `ma27` is the attribute name in `attrsOf (submodule {})`, but not
 a part of the option tree and therefore breaks with the following
 errors:
+
 ```
 error: At 'ma27' in path 'users.users.ma27': Attribute not found
 An error occurred while looking for attribute names. Are you sure that 'users.users.ma27' exists?
 ```
+
 This happens since the option evaluator expects that either the option
 exists or the option is a submodule and the "next" token in the
 attribute path points to an option (e.g. `users.users.ma27.createHome`).
@@ -28,25 +30,102 @@ This patch checks in the `Attribute not found` condition if the attribute-path
 actually exists in the config tree. If that's true, a dummy-attrset is created
 which contains `{_type = "__nixos-option-submodule-attr";}`, in that case, the
 entire entry of the submodule will be displayed.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @chkno
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75439
-base-commit: 7e3659546564a95210565767c2d0124199b02e50
+ .../tools/nixos-option/nixos-option.cc        | 39 ++++++++++++++-----
+ 1 file changed, 30 insertions(+), 9 deletions(-)
+
+diff --git a/nixos/modules/installer/tools/nixos-option/nixos-option.cc b/nixos/modules/installer/tools/nixos-option/nixos-option.cc
+index 9b92dc829cd1..89f9c88be964 100644
+--- a/nixos/modules/installer/tools/nixos-option/nixos-option.cc
++++ b/nixos/modules/installer/tools/nixos-option/nixos-option.cc
+@@ -106,13 +106,14 @@ struct Context
+ {
+     Context(EvalState & state, Bindings & autoArgs, Value optionsRoot, Value configRoot)
+         : state(state), autoArgs(autoArgs), optionsRoot(optionsRoot), configRoot(configRoot),
+-          underscoreType(state.symbols.create("_type"))
++          underscoreType(state.symbols.create("_type")), submoduleAttr(state.symbols.create("__nixos-option-submodule-attr"))
+     {}
+     EvalState & state;
+     Bindings & autoArgs;
+     Value optionsRoot;
+     Value configRoot;
+     Symbol underscoreType;
++    Symbol submoduleAttr;
+ };
+ 
+ Value evaluateValue(Context & ctx, Value & v)
+@@ -126,26 +127,31 @@ Value evaluateValue(Context & ctx, Value & v)
+     return called;
+ }
+ 
+-bool isOption(Context & ctx, const Value & v)
++bool isType(Context & ctx, const Value & v, const std::string & type)
+ {
+     if (v.type != tAttrs) {
+         return false;
+     }
+-    const auto & atualType = v.attrs->find(ctx.underscoreType);
+-    if (atualType == v.attrs->end()) {
++    const auto & actualType = v.attrs->find(ctx.underscoreType);
++    if (actualType == v.attrs->end()) {
+         return false;
+     }
+     try {
+-        Value evaluatedType = evaluateValue(ctx, *atualType->value);
++        Value evaluatedType = evaluateValue(ctx, *actualType->value);
+         if (evaluatedType.type != tString) {
+             return false;
+         }
+-        return static_cast<std::string>(evaluatedType.string.s) == "option";
++        return static_cast<std::string>(evaluatedType.string.s) == type;
+     } catch (Error &) {
+         return false;
+     }
+ }
+ 
++bool isOption(Context & ctx, const Value & v)
++{
++    return isType(ctx, v, "option");
++}
++
+ // Add quotes to a component of a path.
+ // These are needed for paths like:
+ //    fileSystems."/".fsType
+@@ -519,11 +525,24 @@ Value findAlongOptionPath(Context & ctx, const std::string & path)
+             } else if (v.type != tAttrs) {
+                 throw OptionPathError("Value is %s while a set was expected", showType(v));
+             } else {
+-                const auto & next = v.attrs->find(ctx.state.symbols.create(attr));
++                auto symbol = ctx.state.symbols.create(attr);
++                const auto & next = v.attrs->find(symbol);
+                 if (next == v.attrs->end()) {
++                    try {
++                        const auto & value = findAlongAttrPath(ctx.state, path, ctx.autoArgs, ctx.configRoot);
++                        Value &dummyOpt = *ctx.state.allocValue();
++                        ctx.state.mkAttrs(dummyOpt, 1);
++                        Value *type = ctx.state.allocAttr(dummyOpt, ctx.state.symbols.create("_type"));
++                        nix::mkString(*type, ctx.submoduleAttr);
++                        v = dummyOpt;
++                        break;
++                    } catch (Error & e) {
++                        // do nothing
++                    }
+                     throw OptionPathError("Attribute not found", attr, path);
++                } else {
++                   v = *next->value;
+                 }
+-                v = *next->value;
+             }
+         } catch (OptionPathError & e) {
+             throw OptionPathError("At '%s' in path '%s': %s", attr, path, e.msg());
+@@ -537,7 +556,9 @@ void printOne(Context & ctx, Out & out, const std::string & path)
+     try {
+         Value option = findAlongOptionPath(ctx, path);
+         option = evaluateValue(ctx, option);
+-        if (isOption(ctx, option)) {
++        if (isType(ctx, option, ctx.submoduleAttr)) {
++            printAttr(ctx, out, path, ctx.configRoot);
++        } else if (isOption(ctx, option)) {
+             printOption(ctx, out, path, option);
+         } else {
+             printListing(out, option);
