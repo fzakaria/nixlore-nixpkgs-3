@@ -1,8 +1,8 @@
 From: "junjihashimoto" <junjihashimoto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Can not install both opencv-python and gym
-Date: Tue, 10 Dec 2019 10:14:57 +0000
-Message-ID: <75428.closed.1575972897@nixpkgs.nixlore.dev>
+Date: Tue, 10 Dec 2019 10:18:40 +0000
+Message-ID: <75428.reopened.1575973120@nixpkgs.nixlore.dev>
 In-Reply-To: <75428@nixpkgs.nixlore.dev>
 References: <75428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
