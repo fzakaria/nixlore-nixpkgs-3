@@ -1,57 +1,50 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.astor: 0.8.0 -> 0.8.1
-Date: Tue, 10 Dec 2019 08:29:42 +0000
-Message-ID: <75426.patch.cafd7a4103dd@nixpkgs.nixlore.dev>
-In-Reply-To: <75426@nixpkgs.nixlore.dev>
-References: <75426@nixpkgs.nixlore.dev>
+Subject: PHP 7.4 zip extension missing
+Date: Tue, 10 Dec 2019 08:30:15 +0000
+Message-ID: <75427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75426/commits/cafd7a4103dd5573a1dcae6e71539881c391877e
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75427
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/astor/default.nix | 16 ++++------------
- 1 file changed, 4 insertions(+), 12 deletions(-)
+**Describe the bug**
+Loading composer repositories with package information
+Updating dependencies (including require-dev)
+Your requirements could not be resolved to an installable set of packages.
 
-diff --git a/pkgs/development/python-modules/astor/default.nix b/pkgs/development/python-modules/astor/default.nix
-index 21eeead88ca7..e8ea8c37cd97 100644
---- a/pkgs/development/python-modules/astor/default.nix
-+++ b/pkgs/development/python-modules/astor/default.nix
-@@ -1,22 +1,14 @@
--{ stdenv, buildPythonPackage, fetchPypi, isPy27, pytest, fetchpatch }:
-+{ lib, buildPythonPackage, fetchPypi, isPy27, pytest, fetchpatch }:
- 
- buildPythonPackage rec {
-   pname = "astor";
--  version = "0.8.0";
-+  version = "0.8.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0qkq5bf13fqcwablg0nk7rx83izxdizysd42n26j5wbingcfx9ip";
-+    sha256 = "0ppscdzzvxpznclkmhhj53iz314x3pfv4yc7c6gwxqgljgdgyvka";
-   };
- 
--  # fix packaging for setuptools>=41.4
--  patches = [
--    ( fetchpatch {
--        url = "https://github.com/berkerpeksag/astor/pull/163/commits/bd697678674aafcf3f7b1c06af67df181ed584e2.patch";
--        sha256 = "1m4szdyzalngd5klanmpjx5smgpc7rl5klky0lc0yhwbx210mla6";
--    })
--  ];
--
-   # disable tests broken with python3.6: https://github.com/berkerpeksag/astor/issues/89
-   checkInputs = [ pytest ];
-   checkPhase = ''
-@@ -28,7 +20,7 @@ buildPythonPackage rec {
-                 and not test_codegen_from_root'
-   '';
- 
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     description = "Library for reading, writing and rewriting python AST";
-     homepage = https://github.com/berkerpeksag/astor;
-     license = licenses.bsd3;
+  Problem 1
+    - shopware/platform dev-master requires ext-zip * -> the requested PHP extension zip is missing from your system.
+    - shopware/platform dev-master requires ext-zip * -> the requested PHP extension zip is missing from your system.
+    - shopware/platform dev-master requires ext-zip * -> the requested PHP extension zip is missing from your system.
+    - Installation request for shopware/platform dev-master -> satisfiable by shopware/platform[dev-master].
+
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Install symfony using php74Packages.comoser
+
+**Expected behavior**
+Just works like in other versions
+
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
+
+**Additional context**
+Add any other context about the problem here.
+
+**Metadata**
+Please run `nix run nixpkgs.nix-info -c nix-info -m` and paste the result.
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: php74 php74Packages.composer
+# a list of nixos modules affected by the problem
+module: 
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/75427
