@@ -1,15 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fly: 5.4.1 -> 5.7.0
-Date: Mon, 09 Dec 2019 17:49:18 +0000
-Message-ID: <71484.merged.1575913758@nixpkgs.nixlore.dev>
-In-Reply-To: <71484@nixpkgs.nixlore.dev>
-References: <71484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] plasma-5: 5.16.5 -> 5.17.0
+Date: Tue, 10 Dec 2019 07:28:53 +0000
+Message-ID: <71232.c563903369@nixpkgs.nixlore.dev>
+In-Reply-To: <71232@nixpkgs.nixlore.dev>
+References: <71232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71484
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71232#issuecomment-563903369
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 866424d2ec3e347ce029e202fe927d3b6e90ef6b.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/when-is-kde-updated/4882/4
