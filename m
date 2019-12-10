@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wrapGAppsHook without GST (or GRL): makeWrapper doesn't understand the arg GI_TYPELIB_PATH
-Date: Tue, 10 Dec 2019 18:23:45 +0000
-Message-ID: <75443.c564166673@nixpkgs.nixlore.dev>
-In-Reply-To: <75443@nixpkgs.nixlore.dev>
-References: <75443@nixpkgs.nixlore.dev>
+Subject: Re: Can not install both opencv-python and gym
+Date: Tue, 10 Dec 2019 18:25:06 +0000
+Message-ID: <75428.c564167259@nixpkgs.nixlore.dev>
+In-Reply-To: <75428@nixpkgs.nixlore.dev>
+References: <75428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75443#issuecomment-564166673
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75428#issuecomment-564167259
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, I can reproduce it in your repository; even with `strictDeps = false;`. So weird.
+`$ nix-shell -p "python3.withPackages(ps: with ps; [ gym opencv4 pip ])"  --run "python3 -c 'import gym; import cv2'"` functions fine on master.
