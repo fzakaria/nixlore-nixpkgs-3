@@ -1,50 +1,134 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 74/79] aegisub: fix build
-Date: Tue, 10 Dec 2019 18:05:11 +0000
-Message-ID: <75452.patch.955be27f5883@nixpkgs.nixlore.dev>
+Subject: [PATCH 75/79] aegisub: slight clean up
+Date: Tue, 10 Dec 2019 18:05:12 +0000
+Message-ID: <75452.patch.6842813bb1e7@nixpkgs.nixlore.dev>
 In-Reply-To: <75452@nixpkgs.nixlore.dev>
 References: <75452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75452/commits/955be27f588347d4e380c3a31b51e822cef1b349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75452/commits/6842813bb1e7aa7f464ea1ce7aab3b78b19f9653
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/aegisub/default.nix | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+ pkgs/applications/video/aegisub/default.nix | 86 ++++++++++++++++-----
+ 1 file changed, 65 insertions(+), 21 deletions(-)
 
 diff --git a/pkgs/applications/video/aegisub/default.nix b/pkgs/applications/video/aegisub/default.nix
-index 2d82f3d3e2b4..c9e30c862a83 100644
+index c9e30c862a83..83f7ebc29d19 100644
 --- a/pkgs/applications/video/aegisub/default.nix
 +++ b/pkgs/applications/video/aegisub/default.nix
-@@ -1,4 +1,4 @@
--{ config, stdenv, fetchurl
-+{ config, stdenv, fetchurl, fetchpatch
- , libX11, wxGTK
- , libiconv, fontconfig, freetype
- , libGLU, libGL
-@@ -29,8 +29,19 @@ stdenv.mkDerivation rec {
-     sha256 = "11b83qazc8h0iidyj1rprnnjdivj1lpphvpa08y53n42bfa36pn5";
-   };
- 
--  # Fixup build with icu-59
--  postPatch = "sed '1i#include <unicode/unistr.h>' -i src/utils.cpp";
-+  patches = [
-+    # Compatibility with ICU 59
-+    (fetchpatch {
-+      url = "https://github.com/Aegisub/Aegisub/commit/dd67db47cb2203e7a14058e52549721f6ff16a49.patch";
-+      sha256 = "07qqlckiyy64lz8zk1as0vflk9kqnjb340420lp9f0xj93ncssj7";
-+    })
+@@ -1,16 +1,42 @@
+-{ config, stdenv, fetchurl, fetchpatch
+-, libX11, wxGTK
+-, libiconv, fontconfig, freetype
+-, libGLU, libGL
+-, libass, fftw, ffms
+-, ffmpeg, pkgconfig, zlib # Undocumented (?) dependencies
+-, icu, boost, intltool # New dependencies
+-, spellcheckSupport ? true, hunspell ? null
+-, automationSupport ? true, lua ? null
+-, openalSupport ? false, openal ? null
+-, alsaSupport ? stdenv.isLinux, alsaLib ? null
+-, pulseaudioSupport ? config.pulseaudio or stdenv.isLinux, libpulseaudio ? null
+-, portaudioSupport ? false, portaudio ? null }:
++{ config
++, stdenv
++, fetchurl
++, fetchpatch
++, libX11
++, wxGTK
++, libiconv
++, fontconfig
++, freetype
++, libGLU
++, libGL
++, libass
++, fftw
++, ffms
++, ffmpeg
++, pkg-config
++, zlib
++, icu
++, boost
++, intltool
 +
-+    # Compatbility with Boost 1.69
-+    (fetchpatch {
-+      url = "https://github.com/Aegisub/Aegisub/commit/c3c446a8d6abc5127c9432387f50c5ad50012561.patch";
-+      sha256 = "1n8wmjka480j43b1pr30i665z8hdy6n3wdiz1ls81wyv7ai5yygf";
-+    })
-+  ];
++, spellcheckSupport ? true
++, hunspell ? null
++
++, automationSupport ? true
++, lua ? null
++
++, openalSupport ? false
++, openal ? null
++
++, alsaSupport ? stdenv.isLinux
++, alsaLib ? null
++
++, pulseaudioSupport ? config.pulseaudio or stdenv.isLinux
++, libpulseaudio ? null
++
++, portaudioSupport ? false
++, portaudio ? null
++}:
  
-   buildInputs = with stdenv.lib;
-   [ pkgconfig intltool libX11 wxGTK fontconfig freetype libGLU libGL
+ assert spellcheckSupport -> (hunspell != null);
+ assert automationSupport -> (lua != null);
+@@ -20,7 +46,8 @@ assert pulseaudioSupport -> (libpulseaudio != null);
+ assert portaudioSupport -> (portaudio != null);
+ 
+ with stdenv.lib;
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation
++ rec {
+   pname = "aegisub";
+   version = "3.2.2";
+ 
+@@ -43,9 +70,26 @@ stdenv.mkDerivation rec {
+     })
+   ];
+ 
+-  buildInputs = with stdenv.lib;
+-  [ pkgconfig intltool libX11 wxGTK fontconfig freetype libGLU libGL
+-    libass fftw ffms ffmpeg zlib icu boost boost.out libiconv
++  nativeBuildInputs = [
++    pkg-config
++    intltool
++  ];
++
++  buildInputs = with stdenv.lib; [
++    libX11
++    wxGTK
++    fontconfig
++    freetype
++    libGLU
++    libGL
++    libass
++    fftw
++    ffms
++    ffmpeg
++    zlib
++    icu
++    boost
++    libiconv
+   ]
+     ++ optional spellcheckSupport hunspell
+     ++ optional automationSupport lua
+@@ -78,11 +122,11 @@ stdenv.mkDerivation rec {
+       audio, and features many powerful tools for styling them, including a
+       built-in real-time video preview.
+     '';
+-    homepage = http://www.aegisub.org/;
++    homepage = "http://www.aegisub.org/";
++    # The Aegisub sources are itself BSD/ISC,
++    # but they are linked against GPL'd softwares
++    # - so the resulting program will be GPL
+     license = licenses.bsd3;
+-              # The Aegisub sources are itself BSD/ISC,
+-              # but they are linked against GPL'd softwares
+-              # - so the resulting program will be GPL
+     maintainers = [ maintainers.AndersonTorres ];
+     platforms = [ "i686-linux" "x86_64-linux" ];
+   };
