@@ -1,19 +1,16 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] nixos/sshd: disable openFirewall by default
-Date: Tue, 10 Dec 2019 23:05:09 +0000
-Message-ID: <75454.c564300036@nixpkgs.nixlore.dev>
-In-Reply-To: <75454@nixpkgs.nixlore.dev>
-References: <75454@nixpkgs.nixlore.dev>
+Subject: Re: wrapGAppsHook without GST (or GRL): makeWrapper doesn't understand the arg GI_TYPELIB_PATH
+Date: Tue, 10 Dec 2019 23:09:37 +0000
+Message-ID: <75443.c564301355@nixpkgs.nixlore.dev>
+In-Reply-To: <75443@nixpkgs.nixlore.dev>
+References: <75443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75454#issuecomment-564300036
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75443#issuecomment-564301355
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm concerned about this because some NixOS systems may be unknowingly relying on the default setting (true) to open the SSH port on the firewall. Personally, I didn't even know this option existed.
-
-What about removing the default setting altogether. Wouldn't that cause a **build-time** failure, forcing the system admin to explicitly set it to true or false?
-
-In addition, given the change is not backwards compatible, I think it should be documented in the release notes.
+I noticed this recently with python packages, because my example breaks in this fashion.
+Will change the example to that @jtojnar.
