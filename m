@@ -1,67 +1,75 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.bugsnag: init at 3.6.0
-Date: Tue, 10 Dec 2019 04:19:24 +0000
-Message-ID: <75417.patch.662700ae91b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] maestral: 0.4.2 -> 0.6.1
+Date: Tue, 10 Dec 2019 04:19:25 +0000
+Message-ID: <75417.patch.75f3ab6b689a@nixpkgs.nixlore.dev>
 In-Reply-To: <75417@nixpkgs.nixlore.dev>
 References: <75417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75417/commits/662700ae91b01f1e678b415fd06e942f07edc850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75417/commits/75f3ab6b689aa763812cc7c5a99ba52d87874c5a
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/bugsnag/default.nix        | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/bugsnag/default.nix
+ .../networking/maestral/default.nix           | 40 +++++++++++++------
+ 1 file changed, 28 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bugsnag/default.nix b/pkgs/development/python-modules/bugsnag/default.nix
-new file mode 100644
-index 000000000000..2f0e67683d9a
---- /dev/null
-+++ b/pkgs/development/python-modules/bugsnag/default.nix
-@@ -0,0 +1,28 @@
+diff --git a/pkgs/applications/networking/maestral/default.nix b/pkgs/applications/networking/maestral/default.nix
+index 708957bdf015..49348610be57 100644
+--- a/pkgs/applications/networking/maestral/default.nix
++++ b/pkgs/applications/networking/maestral/default.nix
+@@ -1,24 +1,40 @@
+-{ stdenv, lib, python3Packages, fetchFromGitHub
+-, withGui ? false, wrapQtAppsHook ? null }:
+-
+-python3Packages.buildPythonApplication rec {
 +{ stdenv
-+, buildPythonPackage
-+, fetchPypi
-+, six
-+, webob
++, lib
++, fetchFromGitHub
++, python3
++, withGui ? false
++, wrapQtAppsHook ? null
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "bugsnag";
-+  version = "3.6.0";
++python3.pkgs.buildPythonApplication rec {
+   pname = "maestral${lib.optionalString withGui "-gui"}";
+-  version = "0.4.2";
++  version = "0.6.1";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "17cjh7g8gbr0gb22nzybkw7vq9x5wfa5ln94hhzijbz934bw1f37";
-+  };
-+
-+  propagatedBuildInputs = [ six webob ];
-+
-+  # no tests
-+  doCheck = false;
-+
-+  meta = with stdenv.lib; {
-+    description = "Automatic error monitoring for django, flask, etc.";
-+    homepage = "https://www.bugsnag.com";
-+    license = licenses.mit;
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 20c5f00689da..381eb2eaaad1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -522,6 +522,8 @@ in {
++  disabled = python3.pkgs.pythonOlder "3.6";
  
-   bugseverywhere = throw "bugseverywhere has been removed: Abandoned by upstream."; # Added 2019-11-27
+   src = fetchFromGitHub {
+     owner = "SamSchott";
+     repo = "maestral-dropbox";
+     rev = "v${version}";
+-    sha256 = "0xis0cqfp3wgajwk44dmi2gbfirmz0a0zi25qxdzpdn0z19hp88m";
++    sha256 = "06i3c7i85x879np158156mba7kxz2cwh75390sc9gwwngc95d9h9";
+   };
  
-+  bugsnag = callPackage ../development/python-modules/bugsnag { };
-+
-   cachecontrol = callPackage ../development/python-modules/cachecontrol { };
+-  disabled = python3Packages.pythonOlder "3.6";
+-
+-  propagatedBuildInputs = (with python3Packages; [
+-    blinker click dropbox keyring keyrings-alt Pyro4 requests u-msgpack-python watchdog
++  propagatedBuildInputs = with python3.pkgs; [
++    blinker
++    bugsnag
++    click
++    dropbox
++    keyring
++    keyrings-alt
++    lockfile
++    Pyro5
++    requests
++    u-msgpack-python
++    watchdog
+   ] ++ lib.optionals stdenv.isLinux [
+-    sdnotify systemd
+-  ] ++ lib.optional withGui pyqt5);
++    sdnotify
++    systemd
++  ] ++ lib.optional withGui pyqt5;
  
-   cachelib = callPackage ../development/python-modules/cachelib { };
+   nativeBuildInputs = lib.optional withGui wrapQtAppsHook;
+ 
