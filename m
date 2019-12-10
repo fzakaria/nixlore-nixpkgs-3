@@ -1,46 +1,15 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 76/79] aesop: fix build
-Date: Tue, 10 Dec 2019 18:05:13 +0000
-Message-ID: <75452.patch.1d8ef857eec4@nixpkgs.nixlore.dev>
+Subject: [PATCH 77/79] Merge master into staging-next
+Date: Tue, 10 Dec 2019 18:05:14 +0000
+Message-ID: <75452.patch.c20cd71d6089@nixpkgs.nixlore.dev>
 In-Reply-To: <75452@nixpkgs.nixlore.dev>
 References: <75452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75452/commits/1d8ef857eec45bc651d6f5dc7799d1a7656e5deb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75452/commits/c20cd71d608985f2d4326968d2265602080844c5
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/lainsce/aesop/pull/33
----
- pkgs/applications/office/aesop/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/office/aesop/default.nix b/pkgs/applications/office/aesop/default.nix
-index b637f6bbf06b..5bb662453281 100644
---- a/pkgs/applications/office/aesop/default.nix
-+++ b/pkgs/applications/office/aesop/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, vala, fetchFromGitHub, pantheon, pkgconfig, meson, ninja, python3, gtk3
--, desktop-file-utils, json-glib, libsoup, libgee, poppler, wrapGAppsHook }:
-+, desktop-file-utils, json-glib, libsoup, libgee, poppler, wrapGAppsHook, fetchpatch }:
- 
- stdenv.mkDerivation rec {
-   pname = "aesop";
-@@ -12,6 +12,15 @@ stdenv.mkDerivation rec {
-     sha256 = "1hnwhxaz0zx4fswrxjzyv5s77v5fimn87yid9sd1qgfv2g1ck0jc";
-   };
- 
-+  patches = [
-+    # Fix build
-+    # https://github.com/lainsce/aesop/pull/33
-+    (fetchpatch {
-+      url = "https://github.com/lainsce/aesop/commit/850ec86bbfef5168e537a5af7e0d73d96db56330.patch";
-+      sha256 = "14b251wp11rypqw4fafwjbsqy92mxzr8mmaxlv7n4whvwxrzqirh";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     desktop-file-utils
-     meson
+[nixlore: commit c20cd71d608985f2d4326968d2265602080844c5 is a merge and has no patch of its own.]
