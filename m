@@ -1,16 +1,19 @@
-From: "KoviRobi" <KoviRobi@users.noreply.github.com>
+From: "Kovacsics Robert" <rmk35@cam.ac.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wrapGAppsHook: don't add empty variables (see also #75443)
-Date: Tue, 10 Dec 2019 17:27:11 +0000
-Message-ID: <75450@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wrapGAppsHook: don't add empty variables
+Date: Tue, 10 Dec 2019 17:27:12 +0000
+Message-ID: <75450.patch.2c8c8f29615e@nixpkgs.nixlore.dev>
+In-Reply-To: <75450@nixpkgs.nixlore.dev>
+References: <75450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75450/commits/2c8c8f29615e586e51a0cb864c51a7fcfd6ca7bd
 X-GitHub-Login: KoviRobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Adding empty variables can lead to this problem:
+
 ```diff
  wrapProgram \
      ./pye_menu_shell \
@@ -32,28 +35,22 @@ end up passing no arguments, thus the parser in wrapProgram takes
 GI_TYPELIB_PATH is missing it's --prefix so wrapProgram complains/dies.
 
 The easiest change is to not add empty arguments to the wrapper
-See also https://github.com/NixOS/nixpkgs/issues/75443
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75450
-base-commit: f3618342ece994482697892133532a380a04cd0f
+ pkgs/build-support/setup-hooks/wrap-gapps-hook.sh | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh b/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh
+index a05d4f689db9..ff0cda7eaf0d 100644
+--- a/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh
++++ b/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh
+@@ -42,7 +42,9 @@ wrapGAppsHook() {
+   fi
+ 
+   for v in ${wrapPrefixVariables:-} GST_PLUGIN_SYSTEM_PATH_1_0 GI_TYPELIB_PATH GRL_PLUGIN_PATH; do
+-    gappsWrapperArgs+=(--prefix "$v" : "${!v}")
++    if [ -n "${!v}" ]; then
++      gappsWrapperArgs+=(--prefix "$v" : "${!v}")
++    fi
+   done
+ 
+   if [[ -z "${dontWrapGApps:-}" ]]; then
