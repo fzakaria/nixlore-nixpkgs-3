@@ -1,31 +1,46 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] haskell-pandoc: update the ghc-8.8.x build to version 2.9
-Date: Tue, 10 Dec 2019 09:59:05 +0000
-Message-ID: <75429.patch.69e794d1d884@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] haskell-src-meta: update ghc-8.8.x build to the latest version
+Date: Tue, 10 Dec 2019 09:59:06 +0000
+Message-ID: <75429.patch.9c01e123d62b@nixpkgs.nixlore.dev>
 In-Reply-To: <75429@nixpkgs.nixlore.dev>
 References: <75429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75429/commits/69e794d1d884c05d5adeee061735c1e30b34d231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75429/commits/9c01e123d62b1c857281eba5dfac1946131c946f
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This allows us to build the package without the need for
+patching. The test suite still doesn't compile unfortunately.
+
+Closes https://github.com/NixOS/nixpkgs/pull/75594.
 ---
- pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../development/haskell-modules/configuration-ghc-8.8.x.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-index 50d4aeb3fc4e..49aac23ab805 100644
+index 49aac23ab805..b785c5314797 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-@@ -89,7 +89,7 @@ self: super: {
-   microlens-th = self.microlens-th_0_4_3_2;
-   network = self.network_3_1_1_1;
-   optparse-applicative = self.optparse-applicative_0_15_1_0;
--  pandoc = self.pandoc_2_8_1;
-+  pandoc = self.pandoc_2_9;
-   pandoc-types = self.pandoc-types_1_20;
-   prettyprinter = self.prettyprinter_1_5_1;
-   primitive = dontCheck super.primitive_0_7_0_0;  # evaluating the test suite gives an infinite recursion
+@@ -77,6 +77,8 @@ self: super: {
+   generics-sop = self.generics-sop_0_5_0_0;
+   hackage-db = self.hackage-db_2_1_0;
+   haddock-library = self.haddock-library_1_8_0;
++  haskell-src-meta = self.haskell-src-meta_0_8_5;
++  haskell-src-meta_0_8_5 = dontCheck super.haskell-src-meta_0_8_5;
+   HaTeX = self.HaTeX_3_22_0_0;
+   HsYAML = self.HsYAML_0_2_1_0;
+   json-autotype = doJailbreak super.json-autotype;
+@@ -121,10 +123,6 @@ self: super: {
+     sha256 = "01b2gnsq0x4fd9na8zpk6pajym55mbz64hgzawlwxdw0y6681kr5";
+   });
+   foundation = dontCheck super.foundation;
+-  haskell-src-meta = appendPatch (dontCheck (doJailbreak super.haskell-src-meta)) (pkgs.fetchpatch {
+-    url = "https://gitlab.haskell.org/ghc/head.hackage/raw/master/patches/haskell-src-meta-0.8.3.patch";
+-    sha256 = "1asl932mibr5y057xx8v1a7n3qy87lcnclsfh8pbxq1m3iwjkxy8";
+-  });
+   vault = dontHaddock super.vault;
+ 
+   # https://github.com/snapframework/snap-core/issues/288
