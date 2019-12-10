@@ -1,30 +1,31 @@
-From: =?utf-8?q?Manuel_B=C3=A4renz?= <manuel@enigmage.de>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] haskell-clay: unbreak the build; it succeeds fine
-Date: Tue, 10 Dec 2019 09:59:04 +0000
-Message-ID: <75429.patch.bd11e12fcc30@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] haskell-pandoc: update the ghc-8.8.x build to version 2.9
+Date: Tue, 10 Dec 2019 09:59:05 +0000
+Message-ID: <75429.patch.69e794d1d884@nixpkgs.nixlore.dev>
 In-Reply-To: <75429@nixpkgs.nixlore.dev>
 References: <75429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75429/commits/bd11e12fcc30fd4901db28d707dbdd3751e67f84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75429/commits/69e794d1d884c05d5adeee061735c1e30b34d231
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index d35249cd48d8..0645db14eb0b 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -3657,7 +3657,6 @@ broken-packages:
-   - classy-miso
-   - classy-parallel
-   - ClassyPrelude
--  - clay
-   - clckwrks
-   - clckwrks-cli
-   - clckwrks-dot-com
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
+index 50d4aeb3fc4e..49aac23ab805 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
+@@ -89,7 +89,7 @@ self: super: {
+   microlens-th = self.microlens-th_0_4_3_2;
+   network = self.network_3_1_1_1;
+   optparse-applicative = self.optparse-applicative_0_15_1_0;
+-  pandoc = self.pandoc_2_8_1;
++  pandoc = self.pandoc_2_9;
+   pandoc-types = self.pandoc-types_1_20;
+   prettyprinter = self.prettyprinter_1_5_1;
+   primitive = dontCheck super.primitive_0_7_0_0;  # evaluating the test suite gives an infinite recursion
