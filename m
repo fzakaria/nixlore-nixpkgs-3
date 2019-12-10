@@ -1,36 +1,49 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] doc/gnome: update wrapper args example, remove proliferated uses
-Date: Tue, 10 Dec 2019 23:27:04 +0000
-Message-ID: <75465@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] doc/gnome: update wrapper args example
+Date: Tue, 10 Dec 2019 23:27:05 +0000
+Message-ID: <75465.patch.7ab19b15179d@nixpkgs.nixlore.dev>
+In-Reply-To: <75465@nixpkgs.nixlore.dev>
+References: <75465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75465/commits/7ab19b15179d3b2fd7b63eab250a634048f3d88a
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/issues/75443
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
+It now breaks down as mentioned in https://github.com/NixOS/nixpkgs/issues/75443
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75465
-base-commit: 18571d6f0a11b8c3fcab3f86812499e44575d84a
+ doc/languages-frameworks/gnome.xml | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/doc/languages-frameworks/gnome.xml b/doc/languages-frameworks/gnome.xml
+index 9c3afe127a48..bb68d026ae23 100644
+--- a/doc/languages-frameworks/gnome.xml
++++ b/doc/languages-frameworks/gnome.xml
+@@ -199,9 +199,9 @@ python3.pkgs.buildPythonApplication {
+   dontWrapGApps = true;
+ 
+   # Arguments to be passed to `makeWrapper`, only used by buildPython*
+-  makeWrapperArgs = [
+-    "\${gappsWrapperArgs[@]}"
+-  ];
++  preFixup = ''
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
++  '';
+ }
+ </programlisting>
+       And for a QT app like:
+@@ -219,9 +219,9 @@ mkDerivation {
+   dontWrapGApps = true;
+ 
+   # Arguments to be passed to `makeWrapper`, only used by qt5’s mkDerivation
+-  qtWrapperArgs = [
+-    "\${gappsWrapperArgs[@]}"
+-  ];
++  preFixup = ''
++    qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
++  '';
+ }
+ </programlisting>
+      </para>
