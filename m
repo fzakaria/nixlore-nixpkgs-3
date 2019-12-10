@@ -1,27 +1,30 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird: rewrite (68.2.2 -> 68.3.0)
-Date: Tue, 10 Dec 2019 23:14:54 +0000
-Message-ID: <75328.rc356329500@nixpkgs.nixlore.dev>
-In-Reply-To: <75328.rc356325992@nixpkgs.nixlore.dev>
-References: <75328@nixpkgs.nixlore.dev> <75328.rc356325992@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosTests.rspamd: port to python
+Date: Tue, 10 Dec 2019 23:23:11 +0000
+Message-ID: <75464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75328#discussion_r356329500
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75464
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-> @@ -1,213 +1,334 @@
-> [...]
-> +    libevent
-> +    libjpeg
-> +    libnotify
-> +    libpng
-> +    libstartup_notification
-> +    libvpx
-> +    libwebp
-> +    makeWrapper
+###### Motivation for this change
+#72828
 
-Removed :)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @griff
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75464
+base-commit: 3922a300901879288ec8f83070597d1611306dc3
