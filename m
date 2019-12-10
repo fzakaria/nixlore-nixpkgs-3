@@ -1,72 +1,67 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.Pyro5: init at 5.7
-Date: Tue, 10 Dec 2019 04:19:23 +0000
-Message-ID: <75417.patch.0af1d3601449@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages.bugsnag: init at 3.6.0
+Date: Tue, 10 Dec 2019 04:19:24 +0000
+Message-ID: <75417.patch.662700ae91b0@nixpkgs.nixlore.dev>
 In-Reply-To: <75417@nixpkgs.nixlore.dev>
 References: <75417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75417/commits/0af1d360144955a585835bb9fb5e604c8bd1cb9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75417/commits/662700ae91b01f1e678b415fd06e942f07edc850
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyro5/default.nix          | 33 +++++++++++++++++++
+ .../python-modules/bugsnag/default.nix        | 28 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyro5/default.nix
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bugsnag/default.nix
 
-diff --git a/pkgs/development/python-modules/pyro5/default.nix b/pkgs/development/python-modules/pyro5/default.nix
+diff --git a/pkgs/development/python-modules/bugsnag/default.nix b/pkgs/development/python-modules/bugsnag/default.nix
 new file mode 100644
-index 000000000000..36559a032390
+index 000000000000..2f0e67683d9a
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyro5/default.nix
-@@ -0,0 +1,33 @@
-+{ buildPythonPackage
++++ b/pkgs/development/python-modules/bugsnag/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv
++, buildPythonPackage
 +, fetchPypi
-+, lib
-+, serpent
-+, pythonOlder
-+, pytestCheckHook
++, six
++, webob
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "Pyro5";
-+  version = "5.7";
-+
-+  disabled = pythonOlder "3.6";
++  pname = "bugsnag";
++  version = "3.6.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "08n9jqm81pjw9hvzk6kgxwqvh29q3glgccf77kxih5nn77pwdnni";
++    sha256 = "17cjh7g8gbr0gb22nzybkw7vq9x5wfa5ln94hhzijbz934bw1f37";
 +  };
 +
-+  propagatedBuildInputs = [ serpent ];
++  propagatedBuildInputs = [ six webob ];
 +
-+  checkInputs = [ pytestCheckHook ];
++  # no tests
++  doCheck = false;
 +
-+  # ignore network related tests, which fail in sandbox
-+  disabledTests = [ "StartNSfunc" "Broadcast" "GetIP" ];
-+
-+  meta = with lib; {
-+    description = "Distributed object middleware for Python (RPC)";
-+    homepage = "https://github.com/irmen/Pyro5";
++  meta = with stdenv.lib; {
++    description = "Automatic error monitoring for django, flask, etc.";
++    homepage = "https://www.bugsnag.com";
 +    license = licenses.mit;
-+    maintainers = with maintainers; [ peterhoeg ];
++    platforms = platforms.unix;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d7ef1072ec5a..20c5f00689da 100644
+index 20c5f00689da..381eb2eaaad1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5444,6 +5444,8 @@ in {
+@@ -522,6 +522,8 @@ in {
  
-   Pyro4 = callPackage ../development/python-modules/pyro4 { };
+   bugseverywhere = throw "bugseverywhere has been removed: Abandoned by upstream."; # Added 2019-11-27
  
-+  Pyro5 = callPackage ../development/python-modules/pyro5 { };
++  bugsnag = callPackage ../development/python-modules/bugsnag { };
 +
-   rope = callPackage ../development/python-modules/rope { };
+   cachecontrol = callPackage ../development/python-modules/cachecontrol { };
  
-   ropper = callPackage ../development/python-modules/ropper { };
+   cachelib = callPackage ../development/python-modules/cachelib { };
