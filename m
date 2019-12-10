@@ -1,27 +1,37 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services/spacecookie: init
-Date: Tue, 10 Dec 2019 13:19:34 +0000
-Message-ID: <75103.rc356030799@nixpkgs.nixlore.dev>
-In-Reply-To: <75103.rc355048879@nixpkgs.nixlore.dev>
-References: <75103@nixpkgs.nixlore.dev> <75103.rc355048879@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kramdown-rfc2629: init at 1.2.13
+Date: Tue, 10 Dec 2019 13:28:09 +0000
+Message-ID: <75437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75103#discussion_r356030799
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75437
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/spacecookie.nix b/nixos/modules/services/networking/spacecookie.nix
-> @@ -0,0 +1,90 @@
-> [...]
-> +      requires = [ "spacecookie.socket" ];
-> +
-> +      preStart = ''
-> +        mkdir -p ${cfg.root}
-> +        chown ${cfg.user}:${cfg.user} ${cfg.root}
-> +      '';
-> +
-> +      serviceConfig = {
+###### Motivation for this change
 
-No, not `systemd` sockets but `mysql` provisions the socket. Makes sense that it doesn't work, now that I think about it more. Thanks for checking, at least!
+Missing package.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] N/A Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] N/A Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] N/A Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] N/A? Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+I hope I'm not doing some non-sense wrt. our ruby packaging, so I'll leave this open for a few days before merging.  I quickly saw changes and docs from #61114.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75437
+base-commit: f4bedb49b767995f6dd961b41e0b0a830628620c
