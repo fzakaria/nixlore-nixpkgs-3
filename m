@@ -1,33 +1,31 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Mate DE cannot list themes
-Date: Tue, 10 Dec 2019 17:01:08 +0000
-Message-ID: <75445@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Unbreak haskellPackages.clay
+Date: Tue, 10 Dec 2019 17:01:21 +0000
+Message-ID: <75446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75445
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75446
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-Themes are not listed anymore in the _Appearance Preferences_ for the Mate desktop environment.
+###### Things done
 
-Some screenshots of a VM running Mate to demonstrate the issue:
-
-![mate1](https://user-images.githubusercontent.com/1217934/70550787-195e4500-1b55-11ea-9c83-e12760982b9f.png)
-
-![mate2](https://user-images.githubusercontent.com/1217934/70550786-195e4500-1b55-11ea-82dd-b6dc990beeda.png)
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.1, NixOS, 20.03pre204199.3140fa89c51 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.1`
- - channels(root): `"nixos-20.03pre204199.3140fa89c51"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/75445
+GitHub: https://github.com/NixOS/nixpkgs/pull/75446
+base-commit: 5bbeda8f3f859a5e2bdedd22951f838468d6d603
