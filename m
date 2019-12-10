@@ -1,31 +1,47 @@
-From: "Oleksii Filonenko" <brightone@protonmail.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fusuma: add filalex77 to maintainers
-Date: Mon, 09 Dec 2019 23:51:57 +0000
-Message-ID: <75404.patch.af4f2e366f48@nixpkgs.nixlore.dev>
-In-Reply-To: <75404@nixpkgs.nixlore.dev>
-References: <75404@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] muse: Use wrapQtAppsHook
+Date: Tue, 10 Dec 2019 00:02:40 +0000
+Message-ID: <75405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75404/commits/af4f2e366f4826f9d19c1360d35d30d427194fb0
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75405
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/inputmethods/fusuma/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/inputmethods/fusuma/default.nix b/pkgs/tools/inputmethods/fusuma/default.nix
-index 53a249687501..a8901dfb0e43 100644
---- a/pkgs/tools/inputmethods/fusuma/default.nix
-+++ b/pkgs/tools/inputmethods/fusuma/default.nix
-@@ -18,7 +18,7 @@ bundlerApp {
-     description = "Multitouch gestures with libinput driver on X11, Linux";
-     homepage = "https://github.com/iberianpig/fusuma";
-     license = licenses.mit;
--    maintainers = with maintainers; [ jfrankenau nicknovitski ];
-+    maintainers = with maintainers; [ jfrankenau nicknovitski filalex77 ];
-     platforms = platforms.linux;
-   };
- }
+Fixes this error:
+
+```
+qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
+This application failed to start because no Qt platform plugin could
+be initialized. Reinstalling the application may fix this problem.
+
+Aborted (core dumped)
+```
+
+Also, remove the unnecessary build input `gitFull`, and enable parallel building.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @volth
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75405
+base-commit: cca0c894a13ec398de8b046174239513197f5c74
