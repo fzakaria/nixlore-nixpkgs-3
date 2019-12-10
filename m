@@ -1,31 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.periodictable: 1.5.1 -> 1.5.2
-Date: Tue, 10 Dec 2019 01:28:50 +0000
-Message-ID: <75375.r329540374@nixpkgs.nixlore.dev>
-In-Reply-To: <75375@nixpkgs.nixlore.dev>
-References: <75375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.ipdb: 0.12.2 -> 0.12.3
+Date: Tue, 10 Dec 2019 01:42:14 +0000
+Message-ID: <75340.merged.1575942134@nixpkgs.nixlore.dev>
+In-Reply-To: <75340@nixpkgs.nixlore.dev>
+References: <75340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75375#pullrequestreview-329540374
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75340
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-sasview broken on master
-```
-[4 built (1 failed), 189 copied (525.8 MiB), 100.6 MiB DL]
-error: build of '/nix/store/h9rqy2hvaf2ga2zhmsf1lvp1zdfxmxym-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/75375
-1 package failed to build:
-sasview
-
-3 package were built:
-python27Packages.periodictable python37Packages.periodictable python38Packages.periodictable
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as b4578030677a79e5be6a6245e5746ced2ee56da5.
