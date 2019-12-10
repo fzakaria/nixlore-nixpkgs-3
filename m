@@ -1,49 +1,41 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 61/79] ebtables: 2.0.10-4 -> 2.0.11 (legacy)
-Date: Tue, 10 Dec 2019 18:04:58 +0000
-Message-ID: <75452.patch.868972f2940a@nixpkgs.nixlore.dev>
+Subject: [PATCH 62/79] buildGoPackage: disable module-mode
+Date: Tue, 10 Dec 2019 18:04:59 +0000
+Message-ID: <75452.patch.46abdee40be2@nixpkgs.nixlore.dev>
 In-Reply-To: <75452@nixpkgs.nixlore.dev>
 References: <75452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75452/commits/868972f2940a5f68fe3ef8b8464e311c1d80fd99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75452/commits/46abdee40be23e637c514541394192b7fecc69c5
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/ebtables/default.nix | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
+Go 1.13 slightly changed the behavior GO111MODULE=auto [1], which might
+accidentally cause the go command to build the module, for instance in
+the checkPhase:
 
-diff --git a/pkgs/os-specific/linux/ebtables/default.nix b/pkgs/os-specific/linux/ebtables/default.nix
-index 23bd39ff3885..3f025ca75045 100644
---- a/pkgs/os-specific/linux/ebtables/default.nix
-+++ b/pkgs/os-specific/linux/ebtables/default.nix
-@@ -2,11 +2,11 @@
+    [GO111MODULE=auto] activates the module-aware mode of the go command
+    whenever the current working directory contains, or is below a
+    directory containing, a go.mod file — even if the current directory
+    is within GOPATH/src.
+
+[1] https://golang.org/doc/go1.13#proxy-vars
+---
+ pkgs/development/go-packages/generic/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/go-packages/generic/default.nix b/pkgs/development/go-packages/generic/default.nix
+index b3386aaf24bf..03d777d5c880 100644
+--- a/pkgs/development/go-packages/generic/default.nix
++++ b/pkgs/development/go-packages/generic/default.nix
+@@ -84,6 +84,8 @@ let
+     GOHOSTARCH = go.GOHOSTARCH or null;
+     GOHOSTOS = go.GOHOSTOS or null;
  
- stdenv.mkDerivation rec {
-   pname = "ebtables";
--  version = "2.0.10-4";
-+  version = "2.0.11";
++    GO111MODULE = "off";
++
+     GOARM = toString (stdenv.lib.intersectLists [(stdenv.hostPlatform.parsed.cpu.version or "")] ["5" "6" "7"]);
  
-   src = fetchurl {
--    url = "mirror://sourceforge/ebtables/ebtables-v${version}.tar.gz";
--    sha256 = "0pa5ljlk970yfyhpf3iqwfpbc30j8mgn90fapw9cfz909x47nvyw";
-+    url = "http://ftp.netfilter.org/pub/${pname}/${pname}-${version}.tar.gz";
-+    sha256 = "0apxgmkhsk3vxn9q3libxn3dgrdljrxyy4mli2gk49m7hi3na7xp";
-   };
- 
-   makeFlags =
-@@ -15,11 +15,6 @@ stdenv.mkDerivation rec {
-       "LOCALSTATEDIR=/var"
-     ];
- 
--  preBuild =
--    ''
--      substituteInPlace Makefile --replace '-o root -g root' ""
--    '';
--
-   NIX_CFLAGS_COMPILE = "-Wno-error";
- 
-   preInstall = "mkdir -p $out/etc/sysconfig";
+     configurePhase = args.configurePhase or ''
