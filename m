@@ -1,148 +1,55 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pcsx2: 1.4.0 -> unstable-2020-01-05
-Date: Tue, 10 Dec 2019 02:05:08 +0000
-Message-ID: <75413.patch.d30de7887a03@nixpkgs.nixlore.dev>
-In-Reply-To: <75413@nixpkgs.nixlore.dev>
-References: <75413@nixpkgs.nixlore.dev>
+Subject: Re: Update `haskellPackages.stack2cabal` from 1.0.3 to 1.0.5
+Date: Tue, 10 Dec 2019 02:06:40 +0000
+Message-ID: <75397.c563580168@nixpkgs.nixlore.dev>
+In-Reply-To: <75397@nixpkgs.nixlore.dev>
+References: <75397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75413/commits/d30de7887a03233c09dcadfb21823e31364bba79
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75397#issuecomment-563580168
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/pcsx2/default.nix | 78 +++++++++++++++------------
- pkgs/top-level/all-packages.nix       |  4 +-
- 2 files changed, 46 insertions(+), 36 deletions(-)
+@matthew-piziak Thanks for the bug report here.
 
-diff --git a/pkgs/misc/emulators/pcsx2/default.nix b/pkgs/misc/emulators/pcsx2/default.nix
-index 1924452e2abe..6f28c5777ca1 100644
---- a/pkgs/misc/emulators/pcsx2/default.nix
-+++ b/pkgs/misc/emulators/pcsx2/default.nix
-@@ -1,58 +1,66 @@
--{ alsaLib, cmake, fetchFromGitHub, glib, gtk2, gettext, libaio, libpng
--, makeWrapper, perl, pkgconfig, portaudio, SDL2, soundtouch, stdenv
--, wxGTK30, zlib }:
-+{ alsaLib, cmake, fetchFromGitHub, glib, gettext, gtk2, harfbuzz, lib, libaio
-+, libpng, libpcap, libxml2, makeWrapper, perl, pkgconfig, portaudio
-+, SDL2, soundtouch, stdenv, udev, wxGTK, zlib
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "pcsx2";
--  version = "1.4.0";
-+  version = "unstable-2020-01-05";
- 
-   src = fetchFromGitHub {
-     owner = "PCSX2";
-     repo = "pcsx2";
--    rev = "v${version}";
--    sha256 = "0s7mxq2cgzwjfsq0vhpz6ljk7wr725nxg48128iyirf85585l691";
-+    rev = "9c12937351c51b921e1f28d44b019bc52e747c51";
-+    sha256 = "0y1f5v99a6njmf6hyvl4z5xnrm7351rkyw2fn4f09hqn92r7zmi5";
-   };
- 
-   postPatch = "sed '1i#include \"x86intrin.h\"' -i common/src/x86emitter/cpudetect.cpp";
- 
--  configurePhase = ''
--    mkdir -p build
--    cd build
--
--    cmake \
--      -DBIN_DIR="$out/bin" \
--      -DCMAKE_BUILD_PO=TRUE \
--      -DCMAKE_BUILD_TYPE=Release \
--      -DCMAKE_INSTALL_PREFIX="$out" \
--      -DDISABLE_ADVANCE_SIMD=TRUE \
--      -DDISABLE_PCSX2_WRAPPER=TRUE \
--      -DDOC_DIR="$out/share/doc/pcsx2" \
--      -DGAMEINDEX_DIR="$out/share/pcsx2" \
--      -DGLSL_SHADER_DIR="$out/share/pcsx2" \
--      -DGTK2_GLIBCONFIG_INCLUDE_DIR='${glib.out}/lib/glib-2.0/include' \
--      -DGTK2_GDKCONFIG_INCLUDE_DIR='${gtk2.out}/lib/gtk-2.0/include' \
--      -DGTK2_INCLUDE_DIRS='${gtk2.dev}/include/gtk-2.0' \
--      -DPACKAGE_MODE=TRUE \
--      -DPLUGIN_DIR="$out/lib/pcsx2" \
--      -DREBUILD_SHADER=TRUE \
--      -DXDG_STD=TRUE \
--      ..
--  '';
-+  cmakeFlags = [
-+    "-DCMAKE_INSTALL_PREFIX=${placeholder "out"}"
-+    "-DDISABLE_ADVANCE_SIMD=TRUE"
-+    "-DDISABLE_PCSX2_WRAPPER=TRUE"
-+    "-DDOC_DIR=${placeholder "out"}/share/doc/pcsx2"
-+    "-DGAMEINDEX_DIR=${placeholder "out"}/share/pcsx2"
-+    "-DGLSL_SHADER_DIR=${placeholder "out"}/share/pcsx2"
-+    "-DwxWidgets_LIBRARIES=${wxGTK}/lib"
-+    "-DwxWidgets_INCLUDE_DIRS=${wxGTK}/include"
-+    "-DwxWidgets_CONFIG_EXECUTABLE=${wxGTK}/bin/wx-config"
-+    "-DPACKAGE_MODE=TRUE"
-+    "-DPLUGIN_DIR=${placeholder "out"}/lib/pcsx2"
-+    "-DREBUILD_SHADER=TRUE"
-+    "-DXDG_STD=TRUE"
-+    "-DGTK2_GLIBCONFIG_INCLUDE_DIR=${glib.out}/lib/glib-2.0/include"
-+    "-DGTK2_GDKCONFIG_INCLUDE_DIR=${gtk2.out}/lib/gtk-2.0/include"
-+    "-DGTK2_INCLUDE_DIRS=${gtk2.dev}/include/gtk-2.0"
-+    "-DGTK3_API=FALSE"
-+  ];
- 
-   postFixup = ''
-     wrapProgram $out/bin/PCSX2 \
-       --set __GL_THREADED_OPTIMIZATIONS 1
-   '';
- 
--  nativeBuildInputs = [ cmake perl pkgconfig ];
-+  nativeBuildInputs = [ cmake makeWrapper perl pkgconfig ];
- 
-   buildInputs = [
--    alsaLib glib gettext gtk2 libaio libpng makeWrapper portaudio SDL2
--    soundtouch wxGTK30 zlib
-+    alsaLib
-+    glib
-+    gettext
-+    gtk2
-+    harfbuzz
-+    libaio
-+    libpcap
-+    libpng
-+    libxml2
-+    portaudio
-+    SDL2
-+    soundtouch
-+    udev
-+    wxGTK
-+    zlib
-   ];
- 
--  enableParallelBuilding = true;
--
-   meta = with stdenv.lib; {
-     description = "Playstation 2 emulator";
-     longDescription= ''
-@@ -62,7 +70,7 @@ stdenv.mkDerivation rec {
-       states and PS2 system memory. This allows you to play PS2 games on your
-       PC, with many additional features and benefits.
-     '';
--    homepage = https://pcsx2.net;
-+    homepage = "https://pcsx2.net";
-     maintainers = with maintainers; [ hrdinka ];
- 
-     # PCSX2's source code is released under LGPLv3+. It However ships
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 157e6fb06f86..97578383ee71 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20674,7 +20674,9 @@ in
-     ffmpeg = ffmpeg_2;
-   };
- 
--  pcsx2 = pkgsi686Linux.callPackage ../misc/emulators/pcsx2 { };
-+  pcsx2 = pkgsi686Linux.callPackage ../misc/emulators/pcsx2 {
-+    wxGTK = pkgsi686Linux.wxGTK30;
-+  };
- 
-   pekwm = callPackage ../applications/window-managers/pekwm { };
- 
+In case you just want to get this building on your own machine, I was able to do it like the following:
+
+For 1.0.5:
+```console
+$ nix-build -E 'with import ./. {}; haskell.lib.doJailbreak (haskellPackages.callHackageDirect {pkg = "stack2cabal"; ver = "1.0.5"; sha256 = "0ba9v6s8jkvl8qhc9ypawvxabb3jzy7rk5q3hfijgbk94zdb7b0d";} { })'
+```
+For 1.0.4:
+```console
+$ nix-build -E 'with import ./. {config = {allowBroken = true;};}; haskell.lib.doJailbreak (haskellPackages.stack2cabal.override { })'
+```
+You'll have to be in a checked-out nixpkgs for the `master` branch.  I used commit 5174b5f66f1.
+
+Let me try to explain a couple things that are going on here.
+
+peti semi-automatically updates the `pkgs/development/haskell-modules/hackage-packages.nix` file with the current state of Hackage every week or so.  He does this live on Twitch if you're interested in following along:
+
+https://www.twitch.tv/peti343
+
+It appears that `master` is currently using `stack2cabal-1.0.4`.
+
+The file `pkgs/development/haskell-modules/configuration-hackage2nix.yaml` has some meta-info about versions of packages to use, as well as which packages should be marked as broken.  You can see in this file that `stack2cabal` is marked as broken.
+
+There is a short video from peti that describes the steps for marking a package as unbroken:
+
+https://discourse.nixos.org/t/video-tutorial-how-to-fix-broken-haskell-packages-in-nix/3968
+
+--------------------------------------------------------------------------
+
+In the case of `stack2cabal`, it appears that there are two problems:
+
+1. `stack2cabal` depends on `hpack >=0.31.0 && <0.32`, but `haskellPackages` currently has hpack-0.33.0.  (I figured this out with the command `nix-instantiate -A haskellPackages.hpack` and looking at the version number of the instantiated derivation.)
+
+    You either need to jailbreak the cabal file for `stack2cabal` to allow for a higher hpack version (as I've done above), OR send a PR to `stack2cabal` bumping the version constraints on hpack, and have the maintainers do a new release.  The Haskell maintainers for nixpkgs would much rather you take this second option, getting the upstream stack2cabal package to relax its version bounds.
+
+    If you send a PR upstream, please comment on this issue.
+
+    If the upstream maintainers are not responsive, then we can add the `doJailbreak` thing here in nixpkgs.
+
+2. `stack2cabal` is currently marked as broken.  After getting a new version released to Hackage with relaxed version bounds, you can send a PR to nixpkgs marking `stack2cabal` as unbroken.  Follow  https://discourse.nixos.org/t/video-tutorial-how-to-fix-broken-haskell-packages-in-nix/3968 for steps on how to do that.
