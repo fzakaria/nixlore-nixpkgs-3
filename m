@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gts: propagate glib
-Date: Tue, 10 Dec 2019 22:09:04 +0000
-Message-ID: <68084.rc356304805@nixpkgs.nixlore.dev>
-In-Reply-To: <68084.patch.08541e2e4a0e@nixpkgs.nixlore.dev>
-References: <68084@nixpkgs.nixlore.dev> <68084.patch.08541e2e4a0e@nixpkgs.nixlore.dev>
+Date: Tue, 10 Dec 2019 22:12:20 +0000
+Message-ID: <68084.rc356306162@nixpkgs.nixlore.dev>
+In-Reply-To: <68084.rc356304805@nixpkgs.nixlore.dev>
+References: <68084@nixpkgs.nixlore.dev> <68084.rc356304805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68084#discussion_r356304805
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68084#discussion_r356306162
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  outputs = [ "bin" "dev" "out" ];
 
-we typically add outputs right after `pname` & `version`, so it is immediately obvious what is built. See https://discourse.nixos.org/t/document-attribute-ordering-in-package-expressions/4887
+ok, fixed
