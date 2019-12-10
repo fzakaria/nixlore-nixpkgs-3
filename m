@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] nixos/sshd: disable openFirewall by default
-Date: Tue, 10 Dec 2019 20:30:27 +0000
-Message-ID: <75454.c564244323@nixpkgs.nixlore.dev>
-In-Reply-To: <75454@nixpkgs.nixlore.dev>
-References: <75454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nano: upstream patch fixes build on MacOS
+Date: Tue, 10 Dec 2019 20:32:28 +0000
+Message-ID: <75157.merged.1576009948@nixpkgs.nixlore.dev>
+In-Reply-To: <75157@nixpkgs.nixlore.dev>
+References: <75157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75454#issuecomment-564244323
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75157
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previous discussions about this: https://github.com/NixOS/nixpkgs/issues/19504#issuecomment-253458728 https://github.com/NixOS/nixpkgs/issues/19504#issuecomment-271097412
+Merged into master as 8f3ca4ec1686251bab083c37d0a4e96f45bc495f.
