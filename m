@@ -1,37 +1,37 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kakoune: 2019.07.01 -> 2019.12.10
-Date: Tue, 10 Dec 2019 12:07:48 +0000
-Message-ID: <75433.patch.013290baa1c1@nixpkgs.nixlore.dev>
-In-Reply-To: <75433@nixpkgs.nixlore.dev>
-References: <75433@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zsh-history: 2019-10-07 -> 2019-12-10
+Date: Tue, 10 Dec 2019 12:30:55 +0000
+Message-ID: <75434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75433/commits/013290baa1c1eae3bdceb1701c980dd3077c1c41
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75434
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/kakoune/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/editors/kakoune/default.nix b/pkgs/applications/editors/kakoune/default.nix
-index 065657d16e2e..a6580581f850 100644
---- a/pkgs/applications/editors/kakoune/default.nix
-+++ b/pkgs/applications/editors/kakoune/default.nix
-@@ -4,12 +4,12 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   pname = "kakoune-unwrapped";
--  version = "2019.07.01";
-+  version = "2019.12.10";
-   src = fetchFromGitHub {
-     repo = "kakoune";
-     owner = "mawww";
-     rev = "v${version}";
--    sha256 = "0jdkldq5rygzc0wcxr1j4fmp2phciy8602ghhf6xq21a9bq2v639";
-+    sha256 = "0cb3ndlczxvxnzb91s4idxx0cy30mnrc4znsbjpnch68fvpm0x2f";
-   };
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ ncurses asciidoc docbook_xsl libxslt ];
+This upstream version contains the upstream version of the patch previously applied by the derivation.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @worldofpeace @teto
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75434
+base-commit: f4bedb49b767995f6dd961b41e0b0a830628620c
