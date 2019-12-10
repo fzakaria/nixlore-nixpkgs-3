@@ -1,57 +1,35 @@
-From: "oxalica" <oxalicc@pm.me>
+From: "bb2020" <bb2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustup: add helper to bring dev pkgs in for compilition
-Date: Tue, 10 Dec 2019 19:42:41 +0000
-Message-ID: <75453.patch.777d451fe7d5@nixpkgs.nixlore.dev>
-In-Reply-To: <75453@nixpkgs.nixlore.dev>
-References: <75453@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] nixos/sshd: disable openFirewall by default
+Date: Tue, 10 Dec 2019 20:04:31 +0000
+Message-ID: <75454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75453/commits/777d451fe7d5c806777fd08c021434a5d0c8e19c
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75454
+X-GitHub-Login: bb2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/rust/rustup/with-dev.nix            | 19 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 20 insertions(+)
- create mode 100644 pkgs/development/tools/rust/rustup/with-dev.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/rust/rustup/with-dev.nix b/pkgs/development/tools/rust/rustup/with-dev.nix
-new file mode 100644
-index 000000000000..3f41d399f6ea
---- /dev/null
-+++ b/pkgs/development/tools/rust/rustup/with-dev.nix
-@@ -0,0 +1,19 @@
-+{ rustup, runCommand, makeWrapper, pkgsHostTarget
-+, name ? (let p = builtins.parseDrvName rustup.name; in "${p.name}-with-dev-${p.version}")
-+, devPkgs }:
-+
-+runCommand name {
-+  inherit (rustup) version;
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+  # Setup hook of pkg-config will set `$PKG_CONFIG_PATH`
-+  buildInputs = [ rustup pkgsHostTarget.pkg-config ] ++ devPkgs;
-+  preferLocalBuild = true;
-+
-+} ''
-+  cp -r ${rustup} $out
-+  chmod -R +w $out
-+  wrapProgram $out/bin/rustup \
-+    --prefix PKG_CONFIG_PATH ":" "$PKG_CONFIG_PATH" \
-+    --prefix PATH ":" "${pkgsHostTarget.pkg-config}/bin"
-+''
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ae495eb019ba..d8a96bf063a9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8708,6 +8708,7 @@ in
-   rustup = callPackage ../development/tools/rust/rustup {
-     inherit (darwin.apple_sdk.frameworks) CoreServices Security;
-   };
-+  rustup-with-dev = { devPkgs }: callPackage ../development/tools/rust/rustup/with-dev.nix { inherit devPkgs; };
- 
-   sagittarius-scheme = callPackage ../development/compilers/sagittarius-scheme {};
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75454
+base-commit: 55beed9922c2f6b030af61ca7e33bd47850c68f2
