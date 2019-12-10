@@ -1,37 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 57/79] vimHugeX: 8.1.2237 -> 8.1.2407
-Date: Tue, 10 Dec 2019 18:04:54 +0000
-Message-ID: <75452.patch.f45df9cd4761@nixpkgs.nixlore.dev>
+Subject: [PATCH 58/79] nftables: 0.9.2 -> 0.9.3
+Date: Tue, 10 Dec 2019 18:04:55 +0000
+Message-ID: <75452.patch.7d7c87d162a9@nixpkgs.nixlore.dev>
 In-Reply-To: <75452@nixpkgs.nixlore.dev>
 References: <75452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75452/commits/f45df9cd4761131ea1ce2179832f8bb7c090f53a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75452/commits/7d7c87d162a9bb0a129a4fdca648c37836359b85
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vim/common.nix | 4 ++--
+ pkgs/os-specific/linux/nftables/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
-index 0a099ea630d3..ceecfa73ce4c 100644
---- a/pkgs/applications/editors/vim/common.nix
-+++ b/pkgs/applications/editors/vim/common.nix
-@@ -1,12 +1,12 @@
- { lib, fetchFromGitHub }:
- rec {
--  version = "8.1.2237";
-+  version = "8.1.2407";
+diff --git a/pkgs/os-specific/linux/nftables/default.nix b/pkgs/os-specific/linux/nftables/default.nix
+index c9f9a512ad8f..34f899977d1a 100644
+--- a/pkgs/os-specific/linux/nftables/default.nix
++++ b/pkgs/os-specific/linux/nftables/default.nix
+@@ -10,12 +10,12 @@
+ with stdenv.lib;
  
-   src = fetchFromGitHub {
-     owner = "vim";
-     repo = "vim";
-     rev = "v${version}";
--    sha256 = "1qwh3cw5zmjmnk07g0nc8nz8k5nlq9ilvvygnfdjy1fqg69q8p0h";
-+    sha256 = "1h23lncm8py0ip8p61y8hivmnd8fzf8xpwpkd73d3a3fpiyd2yx8";
+ stdenv.mkDerivation rec {
+-  version = "0.9.2";
++  version = "0.9.3";
+   pname = "nftables";
+ 
+   src = fetchurl {
+     url = "https://netfilter.org/projects/nftables/files/${pname}-${version}.tar.bz2";
+-    sha256 = "1x8kalbggjq44j4916i6vyv1rb20dlh1dcsf9xvzqsry2j063djw";
++    sha256 = "0y6vbqp6x8w165q65h4n9sba1406gaz0d4744gqszbm7w9f92swm";
    };
  
-   enableParallelBuilding = true;
+   nativeBuildInputs = [
