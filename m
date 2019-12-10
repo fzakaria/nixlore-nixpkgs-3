@@ -1,37 +1,35 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git: Install bash-completion symlink for gitk
-Date: Tue, 10 Dec 2019 00:02:53 +0000
-Message-ID: <75406@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git: Install bash-completion symlink for gitk
+Date: Tue, 10 Dec 2019 00:02:54 +0000
+Message-ID: <75406.patch.a16dbef1c1b2@nixpkgs.nixlore.dev>
+In-Reply-To: <75406@nixpkgs.nixlore.dev>
+References: <75406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75406/commits/a16dbef1c1b27a58a8dda19edd0d51c98b7c33a1
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Since bash-completion rules are loaded dynamically, the completion
+rules for `gitk <Tab>` waere not being loaded until the user first
+typed `git <Tab>`.  Fix this by adding a symlink named `gitk`.
 
-Since bash-completion rules are loaded dynamically, the completion rules for `gitk <Tab>` were not being loaded until the user first typed `git <Tab>`. Fix this by adding a symlink named `gitk`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @peti @the-kenny @wmertens @globin
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75406
-base-commit: c4aaab4053ab092530fdeede394499f9e709b833
+ .../version-management/git-and-tools/git/default.nix             | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
+index a8e284c6fec7..db328c35eb98 100644
+--- a/pkgs/applications/version-management/git-and-tools/git/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
+@@ -230,6 +230,7 @@ stdenv.mkDerivation {
+                 -e "s|exec wish|exec '${tk}/bin/wish'|g" \
+                 "$out/$prog"
+        done
++       ln -s $out/share/git/contrib/completion/git-completion.bash $out/share/bash-completion/completions/gitk
+      '' else ''
+        # Don't wrap Tcl/Tk, replace them by notification scripts
+        for prog in bin/gitk libexec/git-core/git-gui; do
