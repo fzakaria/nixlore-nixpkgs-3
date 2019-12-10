@@ -1,34 +1,39 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/79] valgrind: Add perl as a native build input
-Date: Tue, 10 Dec 2019 18:04:03 +0000
-Message-ID: <75452.patch.021322883bab@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/79] unit: 1.12.0 -> 1.13.0
+Date: Tue, 10 Dec 2019 18:04:04 +0000
+Message-ID: <75452.patch.6ae0c6821646@nixpkgs.nixlore.dev>
 In-Reply-To: <75452@nixpkgs.nixlore.dev>
 References: <75452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75452/commits/021322883bab5377bead38c10b1e049217c4c405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75452/commits/6ae0c6821646e3e90474280ea72f765996ed0840
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The changes in #67548 broke cross-compilation not for valgrind, but for
-software relying on valgrind at build-time.
 ---
- pkgs/development/tools/analysis/valgrind/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/servers/http/unit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/analysis/valgrind/default.nix b/pkgs/development/tools/analysis/valgrind/default.nix
-index b5abff94c796..8e2db5caab1b 100644
---- a/pkgs/development/tools/analysis/valgrind/default.nix
-+++ b/pkgs/development/tools/analysis/valgrind/default.nix
-@@ -16,6 +16,9 @@ stdenv.mkDerivation rec {
-   # Perl is needed for `callgrind_{annotate,control}'.
-   buildInputs = [ gdb perl ]  ++ stdenv.lib.optionals (stdenv.isDarwin) [ bootstrap_cmds xnu ];
+diff --git a/pkgs/servers/http/unit/default.nix b/pkgs/servers/http/unit/default.nix
+index f05d9c1ce8f7..1e8999da8f2c 100644
+--- a/pkgs/servers/http/unit/default.nix
++++ b/pkgs/servers/http/unit/default.nix
+@@ -14,14 +14,14 @@
+ with stdenv.lib;
  
-+  # Perl is also a native build input.
-+  nativeBuildInputs = [ perl ];
-+
-   enableParallelBuilding = true;
-   separateDebugInfo = stdenv.isLinux;
+ stdenv.mkDerivation rec {
+-  version = "1.12.0";
++  version = "1.13.0";
+   pname = "unit";
  
+   src = fetchFromGitHub {
+     owner = "nginx";
+     repo = "unit";
+     rev = version;
+-    sha256 = "1ylzfsajjfaxzn7mycjs69ms4x58r4szpk07kqrmbf03dp2cmxkq";
++    sha256 = "1b5il05isq5yvnx2qpnihsrmj0jliacvhrm58i87d48anwpv1k8q";
+   };
+ 
+   nativeBuildInputs = [ which ];
