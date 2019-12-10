@@ -1,33 +1,38 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bedtools: 2.29.0 -> 2.29.1
-Date: Tue, 10 Dec 2019 02:36:33 +0000
-Message-ID: <75416@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bedtools: 2.29.0 -> 2.29.1
+Date: Tue, 10 Dec 2019 02:36:34 +0000
+Message-ID: <75416.patch.592d288aa296@nixpkgs.nixlore.dev>
+In-Reply-To: <75416@nixpkgs.nixlore.dev>
+References: <75416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75416/commits/592d288aa2969cdaa23ad1f51a33dfc89493dda8
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New bedtools release.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75416
-base-commit: 3a1ce56259283f8c74cdef1c3fe03d183dedba72
+ pkgs/applications/science/biology/bedtools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/biology/bedtools/default.nix b/pkgs/applications/science/biology/bedtools/default.nix
+index 4e4c093ad7f7..695cf7c48c37 100644
+--- a/pkgs/applications/science/biology/bedtools/default.nix
++++ b/pkgs/applications/science/biology/bedtools/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "bedtools";
+-  version = "2.29.0";
++  version = "2.29.1";
+ 
+   src = fetchFromGitHub {
+     owner = "arq5x";
+     repo = "bedtools2";
+     rev = "v${version}";
+-    sha256 = "0d6i985qqxp92ddq4n6558m70qi5rqhl724wrfys0hm0p6a9h56x";
++    sha256 = "1vbpjvzl4ppzkan9qgm84bkn9kl3h3m5xz92y18wn1sksxcdq50x";
+   };
+ 
+   buildInputs = [ zlib python bzip2 lzma ];
