@@ -1,15 +1,40 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustup: add helper to bring dev pkgs in for compilition
-Date: Tue, 10 Dec 2019 20:23:54 +0000
-Message-ID: <75453.c564237864@nixpkgs.nixlore.dev>
-In-Reply-To: <75453@nixpkgs.nixlore.dev>
-References: <75453@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] samba: 4.10.10 -> 4.10.11 - fix CVE-2019-14861, CVE-2019-14870
+Date: Tue, 10 Dec 2019 20:26:28 +0000
+Message-ID: <75456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75453#issuecomment-564237864
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75456
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This wrapper seems rather opinionated. It uses rustup instead of rustc. It only takes pkg-config's setup-hook into account but ignores all environment variables set are set by other packages i.e CC/CXX/NIX_CFLAGS_COMPILE/NIX_LDFLAGS/CMAKE_LIBRARY_PATH. Also one would need to either pack all non-rust dependencies into this wrapper or use a nix-shell again to get additional dependencies. This does not quite fit the design of nix and nixpkgs. I don't think we should have it in nixpkgs.
+This update is only a security fix. See
+https://www.samba.org/samba/history/samba-4.10.11.html
+
+###### Motivation for this change
+
+https://www.samba.org/samba/history/samba-4.10.11.html
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @aneeshusa
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75456
+base-commit: 4ee7f487fed338a80faa3a95c4d0df282960c0ec
