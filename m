@@ -1,15 +1,26 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.sasmodels: 1.0.0 -> 1.0.1
-Date: Tue, 10 Dec 2019 05:46:23 +0000
-Message-ID: <75368.c563869211@nixpkgs.nixlore.dev>
-In-Reply-To: <75368@nixpkgs.nixlore.dev>
-References: <75368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] maestral: 0.4.2 -> 0.6.1
+Date: Tue, 10 Dec 2019 05:47:59 +0000
+Message-ID: <75417.rc355853359@nixpkgs.nixlore.dev>
+In-Reply-To: <75417.patch.0af1d3601449@nixpkgs.nixlore.dev>
+References: <75417@nixpkgs.nixlore.dev> <75417.patch.0af1d3601449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75368#issuecomment-563869211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75417#discussion_r355853359
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sasview is broken on master
+> diff --git a/pkgs/development/python-modules/pyro5/default.nix b/pkgs/development/python-modules/pyro5/default.nix
+> @@ -0,0 +1,39 @@
+> +{ buildPythonPackage
+> +, fetchPypi
+> +, lib
+> +, serpent
+> +, pythonOlder
+> +, pytest
+
+```suggestion
+, pytestCheckHook
+```
