@@ -1,27 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird: rewrite (68.2.2 -> 68.3.0)
-Date: Tue, 10 Dec 2019 23:04:02 +0000
-Message-ID: <75328.rc356325992@nixpkgs.nixlore.dev>
-In-Reply-To: <75328.patch.8b8458ade5e0@nixpkgs.nixlore.dev>
-References: <75328@nixpkgs.nixlore.dev> <75328.patch.8b8458ade5e0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] nixos/sshd: disable openFirewall by default
+Date: Tue, 10 Dec 2019 23:05:09 +0000
+Message-ID: <75454.c564300036@nixpkgs.nixlore.dev>
+In-Reply-To: <75454@nixpkgs.nixlore.dev>
+References: <75454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75328#discussion_r356325992
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75454#issuecomment-564300036
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-> @@ -1,213 +1,334 @@
-> [...]
-> +    libevent
-> +    libjpeg
-> +    libnotify
-> +    libpng
-> +    libstartup_notification
-> +    libvpx
-> +    libwebp
-> +    makeWrapper
+I'm concerned about this because some NixOS systems may be unknowingly relying on the default setting (true) to open the SSH port on the firewall. Personally, I didn't even know this option existed.
 
-I don't think this is even needed, or should be buildInputs (wrapGAppsHook does the work for us)
+What about removing the default setting altogether. Wouldn't that cause a **build-time** failure, forcing the system admin to explicitly set it to true or false?
+
+In addition, given the change is not backwards compatible, I think it should be documented in the release notes.
