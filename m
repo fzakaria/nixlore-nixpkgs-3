@@ -1,31 +1,34 @@
-From: "Mateusz Piotrowski" <0mp@FreeBSD.org>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix a typo
-Date: Tue, 10 Dec 2019 15:06:43 +0000
-Message-ID: <75441.patch.fae087b60362@nixpkgs.nixlore.dev>
-In-Reply-To: <75441@nixpkgs.nixlore.dev>
-References: <75441@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ueberzug: init at 18.1.5
+Date: Tue, 10 Dec 2019 15:18:20 +0000
+Message-ID: <75442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75441/commits/fae087b603629282352958ae2f7b1413c02beae6
-X-GitHub-Login: 0mp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75442
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/installation/installing.xml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/doc/manual/installation/installing.xml b/nixos/doc/manual/installation/installing.xml
-index 5655295871e1..4041b4ad163a 100644
---- a/nixos/doc/manual/installation/installing.xml
-+++ b/nixos/doc/manual/installation/installing.xml
-@@ -478,7 +478,7 @@ Retype new UNIX password: ***</screen>
-      shows what packages are available, and
- <screen>
- <prompt>$ </prompt>nix-env -f '&lt;nixpkgs&gt;' -iA w3m</screen>
--     install the <literal>w3m</literal> browser.
-+     installs the <literal>w3m</literal> browser.
-     </para>
-    </listitem>
-   </orderedlist>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/75442)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75442
+base-commit: 1001790814c08a0cbfdfbc0f3ce649da004da3c6
