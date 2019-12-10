@@ -1,31 +1,17 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php74: Enable zip support
-Date: Tue, 10 Dec 2019 16:51:42 +0000
-Message-ID: <75444.patch.9d71e7f1fbb5@nixpkgs.nixlore.dev>
-In-Reply-To: <75444@nixpkgs.nixlore.dev>
-References: <75444@nixpkgs.nixlore.dev>
+Subject: Re: PHP 7.4 zip extension missing
+Date: Tue, 10 Dec 2019 16:53:37 +0000
+Message-ID: <75427.c564127038@nixpkgs.nixlore.dev>
+In-Reply-To: <75427@nixpkgs.nixlore.dev>
+References: <75427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75444/commits/9d71e7f1fbb5768575ed1af64022bec27331ef92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75427#issuecomment-564127038
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes #75427
----
- pkgs/development/interpreters/php/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+@pbogdan So the docs is not updated yet, oh well. I've checked the configure script and have made a PR just now (#75444) to address this :slightly_smiling_face: 
 
-diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index a91490c200c9..aa6dbcfccf05 100644
---- a/pkgs/development/interpreters/php/default.nix
-+++ b/pkgs/development/interpreters/php/default.nix
-@@ -182,6 +182,7 @@ let
-       ++ optional mcryptSupport "--with-mcrypt=${libmcrypt'}"
-       ++ optional bz2Support "--with-bz2=${bzip2.dev}"
-       ++ optional (zipSupport && (versionOlder version "7.4")) "--enable-zip"
-+      ++ optional (zipSupport && (versionAtLeast version "7.4")) "--with-zip"
-       ++ optional ftpSupport "--enable-ftp"
-       ++ optional fpmSupport "--enable-fpm"
-       ++ optional ztsSupport "--enable-maintainer-zts"
+They seem to rely on pkg-config to find the libzip nowadays. Which is good.
