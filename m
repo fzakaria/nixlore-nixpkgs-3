@@ -1,36 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/79] btrfs-progs: 5.3.1 -> 5.4
-Date: Tue, 10 Dec 2019 18:04:41 +0000
-Message-ID: <75452.patch.66f5b1f7501c@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/79] freeglut: 3.0.0 -> 3.2.1
+Date: Tue, 10 Dec 2019 18:04:42 +0000
+Message-ID: <75452.patch.f5ae5cac8f52@nixpkgs.nixlore.dev>
 In-Reply-To: <75452@nixpkgs.nixlore.dev>
 References: <75452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75452/commits/66f5b1f7501c3bd116c5b27c3dfc31135dcdaf24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75452/commits/f5ae5cac8f5202ad7b242c8572746d56c6b414b4
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/btrfs-progs/default.nix | 4 ++--
+ pkgs/development/libraries/freeglut/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/filesystems/btrfs-progs/default.nix b/pkgs/tools/filesystems/btrfs-progs/default.nix
-index e04b9efe48fd..1da8470280b8 100644
---- a/pkgs/tools/filesystems/btrfs-progs/default.nix
-+++ b/pkgs/tools/filesystems/btrfs-progs/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/development/libraries/freeglut/default.nix b/pkgs/development/libraries/freeglut/default.nix
+index 8412248b6170..16c35347bc5d 100644
+--- a/pkgs/development/libraries/freeglut/default.nix
++++ b/pkgs/development/libraries/freeglut/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchurl, libXi, libXrandr, libXxf86vm, libGL, libGLU, xlibsWrapper, cmake }:
  
- stdenv.mkDerivation rec {
-   pname = "btrfs-progs";
--  version = "5.3.1";
-+  version = "5.4";
+-let version = "3.0.0";
++let version = "3.2.1";
+ in stdenv.mkDerivation {
+   pname = "freeglut";
+   inherit version;
  
    src = fetchurl {
-     url = "mirror://kernel/linux/kernel/people/kdave/btrfs-progs/btrfs-progs-v${version}.tar.xz";
--    sha256 = "0f6s1iwiqbncrvxp74k50s88x6zqf85sjxg04kyni82l1vk1m8xz";
-+    sha256 = "1ykhasv0jc3qi3xrm5841mzkmlbkjw6rm70gl4aww90jj6ak55qg";
+     url = "mirror://sourceforge/freeglut/freeglut-${version}.tar.gz";
+-    sha256 = "18knkyczzwbmyg8hr4zh8a1i5ga01np2jzd1rwmsh7mh2n2vwhra";
++    sha256 = "0s6sk49q8ijgbsrrryb7dzqx2fa744jhx1wck5cz5jia2010w06l";
    };
  
-   nativeBuildInputs = [
+   outputs = [ "out" "dev" ];
