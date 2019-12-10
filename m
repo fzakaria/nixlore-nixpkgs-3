@@ -1,49 +1,34 @@
-From: "nyanloutre" <paul@nyanlout.re>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/79] kwindowsystem: fix patch
-Date: Tue, 10 Dec 2019 18:04:02 +0000
-Message-ID: <75452.patch.75f870680699@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/79] valgrind: Add perl as a native build input
+Date: Tue, 10 Dec 2019 18:04:03 +0000
+Message-ID: <75452.patch.021322883bab@nixpkgs.nixlore.dev>
 In-Reply-To: <75452@nixpkgs.nixlore.dev>
 References: <75452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75452/commits/75f870680699bf1afebdcc6e0c3ee003a0182a2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75452/commits/021322883bab5377bead38c10b1e049217c4c405
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The changes in #67548 broke cross-compilation not for valgrind, but for
+software relying on valgrind at build-time.
 ---
- .../kwindowsystem/platform-plugins-path.patch    | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ pkgs/development/tools/analysis/valgrind/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/libraries/kde-frameworks/kwindowsystem/platform-plugins-path.patch b/pkgs/development/libraries/kde-frameworks/kwindowsystem/platform-plugins-path.patch
-index 7c86454c5cf6..27501732210f 100644
---- a/pkgs/development/libraries/kde-frameworks/kwindowsystem/platform-plugins-path.patch
-+++ b/pkgs/development/libraries/kde-frameworks/kwindowsystem/platform-plugins-path.patch
-@@ -1,17 +1,19 @@
--diff --git a/src/pluginwrapper.cpp b/src/pluginwrapper.cpp
--index 8e6298a..210989a 100644
----- a/src/pluginwrapper.cpp
--+++ b/src/pluginwrapper.cpp
--@@ -37,14 +37,10 @@ Q_GLOBAL_STATIC(KWindowSystemPluginWrapper, s_pluginWrapper)
-+Index: kwindowsystem-5.64.0/src/pluginwrapper.cpp
-+===================================================================
-+--- kwindowsystem-5.64.0.orig/src/pluginwrapper.cpp
-++++ kwindowsystem-5.64.0/src/pluginwrapper.cpp
-+@@ -37,16 +37,10 @@ Q_GLOBAL_STATIC(KWindowSystemPluginWrapp
-  static QStringList pluginCandidates()
-  {
-      QStringList ret;
---    foreach (const QString &path, QCoreApplication::libraryPaths()) {
-+-    const auto paths = QCoreApplication::libraryPaths();
-+-    for (const QString &path : paths) {
- -        QDir pluginDir(path + QLatin1String("/kf5/org.kde.kwindowsystem.platforms"));
- -        if (!pluginDir.exists()) {
- -            continue;
- -        }
---        foreach (const QString &entry, pluginDir.entryList(QDir::Files | QDir::NoDotAndDotDot)) {
-+-        const auto entries = pluginDir.entryList(QDir::Files | QDir::NoDotAndDotDot);
-+-        for (const QString &entry : entries) {
- -            ret << pluginDir.absoluteFilePath(entry);
- -        }
- +    QDir pluginDir(QLatin1String(NIXPKGS_QT_PLUGIN_PATH) + QLatin1Literal("/kf5/org.kde.kwindowsystem.platforms"));
+diff --git a/pkgs/development/tools/analysis/valgrind/default.nix b/pkgs/development/tools/analysis/valgrind/default.nix
+index b5abff94c796..8e2db5caab1b 100644
+--- a/pkgs/development/tools/analysis/valgrind/default.nix
++++ b/pkgs/development/tools/analysis/valgrind/default.nix
+@@ -16,6 +16,9 @@ stdenv.mkDerivation rec {
+   # Perl is needed for `callgrind_{annotate,control}'.
+   buildInputs = [ gdb perl ]  ++ stdenv.lib.optionals (stdenv.isDarwin) [ bootstrap_cmds xnu ];
+ 
++  # Perl is also a native build input.
++  nativeBuildInputs = [ perl ];
++
+   enableParallelBuilding = true;
+   separateDebugInfo = stdenv.isLinux;
+ 
