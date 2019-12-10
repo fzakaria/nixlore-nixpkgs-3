@@ -1,30 +1,48 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.haproxy: port test to python
-Date: Tue, 10 Dec 2019 21:13:00 +0000
-Message-ID: <75459@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.haproxy: port test to python
+Date: Tue, 10 Dec 2019 21:13:01 +0000
+Message-ID: <75459.patch.91c7fbcb57a7@nixpkgs.nixlore.dev>
+In-Reply-To: <75459@nixpkgs.nixlore.dev>
+References: <75459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75459/commits/91c7fbcb57a7c9b46e0e3ec87a8beca524d50bea
 X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#72828
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75459
-base-commit: 2e44944de5c396c0e739219b4efd1eb0f4e8601f
+ nixos/tests/haproxy.nix | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/tests/haproxy.nix b/nixos/tests/haproxy.nix
+index 72e77a68193e..b6fed3e2108f 100644
+--- a/nixos/tests/haproxy.nix
++++ b/nixos/tests/haproxy.nix
+@@ -1,4 +1,4 @@
+-import ./make-test.nix ({ pkgs, ...}: {
++import ./make-test-python.nix ({ pkgs, ...}: {
+   name = "haproxy";
+   nodes = {
+     machine = { ... }: {
+@@ -33,11 +33,13 @@ import ./make-test.nix ({ pkgs, ...}: {
+     };
+   };
+   testScript = ''
+-    startAll;
+-    $machine->waitForUnit('multi-user.target');
+-    $machine->waitForUnit('haproxy.service');
+-    $machine->waitForUnit('httpd.service');
+-    $machine->succeed('curl -k http://localhost:80/index.txt | grep "We are all good!"');
+-    $machine->succeed('curl -k http://localhost:80/metrics | grep haproxy_process_pool_allocated_bytes');
++    start_all()
++    machine.wait_for_unit("multi-user.target")
++    machine.wait_for_unit("haproxy.service")
++    machine.wait_for_unit("httpd.service")
++    assert "We are all good!" in machine.succeed("curl -k http://localhost:80/index.txt")
++    assert "haproxy_process_pool_allocated_bytes" in machine.succeed(
++        "curl -k http://localhost:80/metrics"
++    )
+   '';
+ })
