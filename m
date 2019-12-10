@@ -1,36 +1,57 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.astor: 0.8.0 -> 0.8.1
-Date: Tue, 10 Dec 2019 08:23:02 +0000
-Message-ID: <75425@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.astor: 0.8.0 -> 0.8.1
+Date: Tue, 10 Dec 2019 08:23:03 +0000
+Message-ID: <75425.patch.fdd37c66e597@nixpkgs.nixlore.dev>
+In-Reply-To: <75425@nixpkgs.nixlore.dev>
+References: <75425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75425/commits/fdd37c66e597e9a8ffab7f90262ea5cfff616d08
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/berkerpeksag/astor/pull/163 was merged
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75425
-base-commit: c985dd737e2c6ff916357e28edf8fa40747b79f2
+ .../development/python-modules/astor/default.nix | 16 ++++------------
+ 1 file changed, 4 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/astor/default.nix b/pkgs/development/python-modules/astor/default.nix
+index 21eeead88ca7..e8ea8c37cd97 100644
+--- a/pkgs/development/python-modules/astor/default.nix
++++ b/pkgs/development/python-modules/astor/default.nix
+@@ -1,22 +1,14 @@
+-{ stdenv, buildPythonPackage, fetchPypi, isPy27, pytest, fetchpatch }:
++{ lib, buildPythonPackage, fetchPypi, isPy27, pytest, fetchpatch }:
+ 
+ buildPythonPackage rec {
+   pname = "astor";
+-  version = "0.8.0";
++  version = "0.8.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0qkq5bf13fqcwablg0nk7rx83izxdizysd42n26j5wbingcfx9ip";
++    sha256 = "0ppscdzzvxpznclkmhhj53iz314x3pfv4yc7c6gwxqgljgdgyvka";
+   };
+ 
+-  # fix packaging for setuptools>=41.4
+-  patches = [
+-    ( fetchpatch {
+-        url = "https://github.com/berkerpeksag/astor/pull/163/commits/bd697678674aafcf3f7b1c06af67df181ed584e2.patch";
+-        sha256 = "1m4szdyzalngd5klanmpjx5smgpc7rl5klky0lc0yhwbx210mla6";
+-    })
+-  ];
+-
+   # disable tests broken with python3.6: https://github.com/berkerpeksag/astor/issues/89
+   checkInputs = [ pytest ];
+   checkPhase = ''
+@@ -28,7 +20,7 @@ buildPythonPackage rec {
+                 and not test_codegen_from_root'
+   '';
+ 
+-  meta = with stdenv.lib; {
++  meta = with lib; {
+     description = "Library for reading, writing and rewriting python AST";
+     homepage = https://github.com/berkerpeksag/astor;
+     license = licenses.bsd3;
