@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mawis" <mawis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hbmqtt: fix tests
-Date: Tue, 10 Dec 2019 10:16:14 +0000
-Message-ID: <74776.merged.1575972974@nixpkgs.nixlore.dev>
-In-Reply-To: <74776@nixpkgs.nixlore.dev>
-References: <74776@nixpkgs.nixlore.dev>
+Subject: Re: Lost git over ssh access to GitLab after update
+Date: Tue, 10 Dec 2019 16:32:35 +0000
+Message-ID: <74978.c564117164@nixpkgs.nixlore.dev>
+In-Reply-To: <74978@nixpkgs.nixlore.dev>
+References: <74978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74776
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74978#issuecomment-564117164
+X-GitHub-Login: mawis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e32aa7f763cc67a2c145ed1e41e9089b361b4e05.
+@globin I did that for all three keys. For two of them it helped, for the third one it didn't help. I just tried it once again and still this key is not working. Thanks anyway.
