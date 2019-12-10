@@ -1,37 +1,33 @@
-From: "cw789" <cw789@users.noreply.github.com>
+From: "cw" <789@webuhu.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] erlangR22: 22.1.7 -> 22.3
-Date: Tue, 10 Dec 2019 10:23:58 +0000
-Message-ID: <75430@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] erlangR22: 22.1.7 -> 22.3
+Date: Tue, 10 Dec 2019 10:23:59 +0000
+Message-ID: <75430.patch.98f6a60460ca@nixpkgs.nixlore.dev>
+In-Reply-To: <75430@nixpkgs.nixlore.dev>
+References: <75430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75430/commits/98f6a60460ca1bc11a4e7a2a71fedbdcf55c9282
 X-GitHub-Login: cw789
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Keeping things up-to-date.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @the-kenny @sjmackenzie @couchemar @gleber
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75430
-base-commit: b3b610831e235ab23a178ad83c2df3767aac806f
+ pkgs/development/interpreters/erlang/R22.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/erlang/R22.nix b/pkgs/development/interpreters/erlang/R22.nix
+index 88fe21453a82..7596ad9e2f10 100644
+--- a/pkgs/development/interpreters/erlang/R22.nix
++++ b/pkgs/development/interpreters/erlang/R22.nix
+@@ -3,8 +3,8 @@
+ # How to obtain `sha256`:
+ # nix-prefetch-url --unpack https://github.com/erlang/otp/archive/OTP-${version}.tar.gz
+ mkDerivation {
+-  version = "22.1.7";
+-  sha256 = "18aqy2s8nqd82v4lzzxknrwjva8mv1y2hvai9cakz5nkyd3vwq62";
++  version = "22.3";
++  sha256 = "0srbyncgnr1kp0rrviq14ia3h795b3gk0iws5ishv6rphcq1rs27";
+ 
+   prePatch = ''
+     substituteInPlace make/configure.in --replace '`sw_vers -productVersion`' "''${MACOSX_DEPLOYMENT_TARGET:-10.12}"
