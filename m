@@ -1,134 +1,46 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 75/79] aegisub: slight clean up
-Date: Tue, 10 Dec 2019 18:05:12 +0000
-Message-ID: <75452.patch.6842813bb1e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 76/79] aesop: fix build
+Date: Tue, 10 Dec 2019 18:05:13 +0000
+Message-ID: <75452.patch.1d8ef857eec4@nixpkgs.nixlore.dev>
 In-Reply-To: <75452@nixpkgs.nixlore.dev>
 References: <75452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75452/commits/6842813bb1e7aa7f464ea1ce7aab3b78b19f9653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75452/commits/1d8ef857eec45bc651d6f5dc7799d1a7656e5deb
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+See https://github.com/lainsce/aesop/pull/33
 ---
- pkgs/applications/video/aegisub/default.nix | 86 ++++++++++++++++-----
- 1 file changed, 65 insertions(+), 21 deletions(-)
+ pkgs/applications/office/aesop/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/video/aegisub/default.nix b/pkgs/applications/video/aegisub/default.nix
-index c9e30c862a83..83f7ebc29d19 100644
---- a/pkgs/applications/video/aegisub/default.nix
-+++ b/pkgs/applications/video/aegisub/default.nix
-@@ -1,16 +1,42 @@
--{ config, stdenv, fetchurl, fetchpatch
--, libX11, wxGTK
--, libiconv, fontconfig, freetype
--, libGLU, libGL
--, libass, fftw, ffms
--, ffmpeg, pkgconfig, zlib # Undocumented (?) dependencies
--, icu, boost, intltool # New dependencies
--, spellcheckSupport ? true, hunspell ? null
--, automationSupport ? true, lua ? null
--, openalSupport ? false, openal ? null
--, alsaSupport ? stdenv.isLinux, alsaLib ? null
--, pulseaudioSupport ? config.pulseaudio or stdenv.isLinux, libpulseaudio ? null
--, portaudioSupport ? false, portaudio ? null }:
-+{ config
-+, stdenv
-+, fetchurl
-+, fetchpatch
-+, libX11
-+, wxGTK
-+, libiconv
-+, fontconfig
-+, freetype
-+, libGLU
-+, libGL
-+, libass
-+, fftw
-+, ffms
-+, ffmpeg
-+, pkg-config
-+, zlib
-+, icu
-+, boost
-+, intltool
-+
-+, spellcheckSupport ? true
-+, hunspell ? null
-+
-+, automationSupport ? true
-+, lua ? null
-+
-+, openalSupport ? false
-+, openal ? null
-+
-+, alsaSupport ? stdenv.isLinux
-+, alsaLib ? null
-+
-+, pulseaudioSupport ? config.pulseaudio or stdenv.isLinux
-+, libpulseaudio ? null
-+
-+, portaudioSupport ? false
-+, portaudio ? null
-+}:
+diff --git a/pkgs/applications/office/aesop/default.nix b/pkgs/applications/office/aesop/default.nix
+index b637f6bbf06b..5bb662453281 100644
+--- a/pkgs/applications/office/aesop/default.nix
++++ b/pkgs/applications/office/aesop/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, vala, fetchFromGitHub, pantheon, pkgconfig, meson, ninja, python3, gtk3
+-, desktop-file-utils, json-glib, libsoup, libgee, poppler, wrapGAppsHook }:
++, desktop-file-utils, json-glib, libsoup, libgee, poppler, wrapGAppsHook, fetchpatch }:
  
- assert spellcheckSupport -> (hunspell != null);
- assert automationSupport -> (lua != null);
-@@ -20,7 +46,8 @@ assert pulseaudioSupport -> (libpulseaudio != null);
- assert portaudioSupport -> (portaudio != null);
+ stdenv.mkDerivation rec {
+   pname = "aesop";
+@@ -12,6 +12,15 @@ stdenv.mkDerivation rec {
+     sha256 = "1hnwhxaz0zx4fswrxjzyv5s77v5fimn87yid9sd1qgfv2g1ck0jc";
+   };
  
- with stdenv.lib;
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation
-+ rec {
-   pname = "aegisub";
-   version = "3.2.2";
- 
-@@ -43,9 +70,26 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
--  buildInputs = with stdenv.lib;
--  [ pkgconfig intltool libX11 wxGTK fontconfig freetype libGLU libGL
--    libass fftw ffms ffmpeg zlib icu boost boost.out libiconv
-+  nativeBuildInputs = [
-+    pkg-config
-+    intltool
++  patches = [
++    # Fix build
++    # https://github.com/lainsce/aesop/pull/33
++    (fetchpatch {
++      url = "https://github.com/lainsce/aesop/commit/850ec86bbfef5168e537a5af7e0d73d96db56330.patch";
++      sha256 = "14b251wp11rypqw4fafwjbsqy92mxzr8mmaxlv7n4whvwxrzqirh";
++    })
 +  ];
 +
-+  buildInputs = with stdenv.lib; [
-+    libX11
-+    wxGTK
-+    fontconfig
-+    freetype
-+    libGLU
-+    libGL
-+    libass
-+    fftw
-+    ffms
-+    ffmpeg
-+    zlib
-+    icu
-+    boost
-+    libiconv
-   ]
-     ++ optional spellcheckSupport hunspell
-     ++ optional automationSupport lua
-@@ -78,11 +122,11 @@ stdenv.mkDerivation rec {
-       audio, and features many powerful tools for styling them, including a
-       built-in real-time video preview.
-     '';
--    homepage = http://www.aegisub.org/;
-+    homepage = "http://www.aegisub.org/";
-+    # The Aegisub sources are itself BSD/ISC,
-+    # but they are linked against GPL'd softwares
-+    # - so the resulting program will be GPL
-     license = licenses.bsd3;
--              # The Aegisub sources are itself BSD/ISC,
--              # but they are linked against GPL'd softwares
--              # - so the resulting program will be GPL
-     maintainers = [ maintainers.AndersonTorres ];
-     platforms = [ "i686-linux" "x86_64-linux" ];
-   };
+   nativeBuildInputs = [
+     desktop-file-utils
+     meson
