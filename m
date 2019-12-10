@@ -1,42 +1,19 @@
-From: "Alexander V. Nikolaev" <avn@avnik.info>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] wineUnstable: 5.0-rc1 -> 5.0-rc2
-Date: Tue, 10 Dec 2019 13:37:51 +0000
-Message-ID: <75438.patch.ada23cd77146@nixpkgs.nixlore.dev>
-In-Reply-To: <75438@nixpkgs.nixlore.dev>
-References: <75438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services/spacecookie: init
+Date: Tue, 10 Dec 2019 13:42:10 +0000
+Message-ID: <75103.c564037199@nixpkgs.nixlore.dev>
+In-Reply-To: <75103@nixpkgs.nixlore.dev>
+References: <75103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75438/commits/ada23cd771464352f9825278b2cd9a612c15949e
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75103#issuecomment-564037199
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/wine/sources.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I updated the pull-request to an improved version that would work with the current version of spacecookie.
 
-diff --git a/pkgs/misc/emulators/wine/sources.nix b/pkgs/misc/emulators/wine/sources.nix
-index b33f0345fb43..ca82935b7675 100644
---- a/pkgs/misc/emulators/wine/sources.nix
-+++ b/pkgs/misc/emulators/wine/sources.nix
-@@ -39,16 +39,16 @@ in rec {
- 
-   unstable = fetchurl rec {
-     # NOTE: Don't forget to change the SHA256 for staging as well.
--    version = "5.0-rc1";
-+    version = "5.0-rc2";
-     url = "https://dl.winehq.org/wine/source/5.0/wine-${version}.tar.xz";
--    sha256 = "0f732nm2hn74xm1809vnpdrmqc8shkjkdy4r1rncn5jshvwkc906";
-+    sha256 = "1dj2z7yikab0hc06hf2kafanbaa49ignghzxq5a3la5mg8ya4vd7";
-     inherit (stable) mono gecko32 gecko64;
-   };
- 
-   staging = fetchFromGitHub rec {
-     # https://github.com/wine-staging/wine-staging/releases
-     inherit (unstable) version;
--    sha256 = "1fzb7dfvvqgfcvaqmbvwv721pgnd7hdpiymiad2q21y3jlv4w2c6";
-+    sha256 = "0zzlzz2nagrkq3m2v900w5j7k0vvxbdqffvsnjxxha8k6axl4z53";
-     owner = "wine-staging";
-     repo = "wine-staging";
-     rev = "v${version}";
+I noticed a bit of an annoyance though: Due to a bug in `spacecookie`, it would always call `setuid` and `setgid` even if it doesn't run as root or already uses the right user/group. I already prepared a fix, also making the `user` config parameter optional, which ~I could release in the next few days~ I have released as 0.2.1.1. That update will hopefully be part of `haskellPackages` within the next few weeks.
+
+Also I'd love to solve the `DynamicUser`-Problem, but I'm not sure, it's possible to setup a systemd socket that can be used by a `DynamicUser`.
