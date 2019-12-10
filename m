@@ -1,15 +1,24 @@
-From: "LovingMelody" <LovingMelody@users.noreply.github.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sweet: init at 1.10.5
-Date: Tue, 10 Dec 2019 05:26:29 +0000
-Message-ID: <74966.c563842494@nixpkgs.nixlore.dev>
-In-Reply-To: <74966@nixpkgs.nixlore.dev>
-References: <74966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Add trilium server and module
+Date: Tue, 10 Dec 2019 07:19:57 +0000
+Message-ID: <75047.rc355875178@nixpkgs.nixlore.dev>
+In-Reply-To: <75047.rc355831789@nixpkgs.nixlore.dev>
+References: <75047@nixpkgs.nixlore.dev> <75047.rc355831789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74966#issuecomment-563842494
-X-GitHub-Login: LovingMelody
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75047#discussion_r355875178
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure how the testing processes for GTK themes works I am rather new to NixOS, I just installed the package and checked if the theme worked. I checked the manual for this and the wiki, but didn't see anything about testing themes.
+> diff --git a/pkgs/applications/office/trilium/default.nix b/pkgs/applications/office/trilium/default.nix
+> @@ -101,6 +102,9 @@ in {
+>        exec ./node/bin/node src/www
+>        EOF
+>        chmod a+x $out/bin/trilium-server
+> +
+> +      cd $out/share/trilium-server
+> +      patch -p1 < "${ ./0001-Use-console-logger-instead-of-rolling-files.patch }"
+
+Done
