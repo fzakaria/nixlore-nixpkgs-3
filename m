@@ -1,40 +1,51 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/79] gnutls: 3.6.10 -> 3.6.11
-Date: Tue, 10 Dec 2019 18:04:31 +0000
-Message-ID: <75452.patch.c555684c6d55@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/79] shadow: 4.7 -> 4.8
+Date: Tue, 10 Dec 2019 18:04:32 +0000
+Message-ID: <75452.patch.734132e55ff3@nixpkgs.nixlore.dev>
 In-Reply-To: <75452@nixpkgs.nixlore.dev>
 References: <75452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75452/commits/c555684c6d55ae8082d298553471022b15be8dcc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75452/commits/734132e55ff334980da7b603f81a8f2bd520d56d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gnutls/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/shadow/default.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/libraries/gnutls/default.nix b/pkgs/development/libraries/gnutls/default.nix
-index 1b97c369edf6..deef141c5dfe 100644
---- a/pkgs/development/libraries/gnutls/default.nix
-+++ b/pkgs/development/libraries/gnutls/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/os-specific/linux/shadow/default.nix b/pkgs/os-specific/linux/shadow/default.nix
+index f810270a29e2..c2547ce262a1 100644
+--- a/pkgs/os-specific/linux/shadow/default.nix
++++ b/pkgs/os-specific/linux/shadow/default.nix
+@@ -19,13 +19,13 @@ in
  
- assert guileBindings -> guile != null;
- let
--  version = "3.6.10";
-+  version = "3.6.11.1";
+ stdenv.mkDerivation rec {
+   pname = "shadow";
+-  version = "4.7";
++  version = "4.8";
  
-   # XXX: Gnulib's `test-select' fails on FreeBSD:
-   # http://hydra.nixos.org/build/2962084/nixlog/1/raw .
-@@ -24,7 +24,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "mirror://gnupg/gnutls/v3.6/gnutls-${version}.tar.xz";
--    sha256 = "14r2h73yfj66cm14k9mnb3kgzq5a7qjg5b31m53bf19vcxkwmwxi";
-+    sha256 = "1y1wadpsrj5ai603xv5bgssl9v0pb1si2hg14zqdnmcsvgri5fpv";
+   src = fetchFromGitHub {
+     owner = "shadow-maint";
+     repo = "shadow";
+     rev = version;
+-    sha256 = "0a7g9k83igfid8pybqpk6fracmz2q021isn2by3994p4hhh3s327";
++    sha256 = "05a636dqxip09l5jjrrs30lvwq6xkhjrdgjbbj3bg6b6z7hc67qk";
    };
  
-   outputs = [ "bin" "dev" "out" "man" "devdoc" ];
+   buildInputs = stdenv.lib.optional (pam != null && stdenv.isLinux) pam;
+@@ -38,12 +38,6 @@ stdenv.mkDerivation rec {
+       # Obtain XML resources from XML catalog (patch adapted from gtk-doc)
+       ./respect-xml-catalog-files-var.patch
+       dots_in_usernames
+-      # Allow building with itstool
+-      # https://github.com/shadow-maint/shadow/pull/184
+-      (fetchpatch {
+-        url = https://github.com/shadow-maint/shadow/commit/6c6c8d3a33bba32277e1ed46f55df1e6dbc914b7.patch;
+-        sha256 = "0xfr1mrfv5xsmri6l7ycbpz3qhs4vf3fyci4kwpffi3icsfjn557";
+-      })
+     ];
+ 
+   # The nix daemon often forbids even creating set[ug]id files.
