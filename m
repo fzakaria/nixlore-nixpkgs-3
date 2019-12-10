@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/79] networkmanager: 1.20.6 -> 1.20.8
-Date: Tue, 10 Dec 2019 18:04:44 +0000
-Message-ID: <75452.patch.c9a8cb33786e@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/79] wrap-qt-apps-hook.sh: wrap binaries in ./sbin/
+Date: Tue, 10 Dec 2019 18:04:45 +0000
+Message-ID: <75452.patch.9e144d552743@nixpkgs.nixlore.dev>
 In-Reply-To: <75452@nixpkgs.nixlore.dev>
 References: <75452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75452/commits/c9a8cb33786e4c8bfa57408711a7901ef8b6278e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75452/commits/9e144d552743cb6b41c457e888d13000cad229c1
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+wrap-qt-apps-hook.sh runs before move-sbin.sh, so programs in ./sbin are
+currently not wrapped. Fix it.
 ---
- pkgs/tools/networking/network-manager/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/networking/network-manager/default.nix b/pkgs/tools/networking/network-manager/default.nix
-index 4e015254658e..e762ac73844c 100644
---- a/pkgs/tools/networking/network-manager/default.nix
-+++ b/pkgs/tools/networking/network-manager/default.nix
-@@ -10,11 +10,11 @@ let
-   pythonForDocs = python3.withPackages (pkgs: with pkgs; [ pygobject3 ]);
- in stdenv.mkDerivation rec {
-   pname = "network-manager";
--  version = "1.20.6";
-+  version = "1.20.8";
+diff --git a/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh b/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh
+index f591ef2fb422..7356c8ee3560 100644
+--- a/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh
++++ b/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh
+@@ -73,7 +73,7 @@ wrapQtAppsHook() {
+     [ -z "$wrapQtAppsHookHasRun" ] || return 0
+     wrapQtAppsHookHasRun=1
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/NetworkManager/${stdenv.lib.versions.majorMinor version}/NetworkManager-${version}.tar.xz";
--    sha256 = "0fa5my2czxxlr0lcrzm4zcbcfmvzflnzg1n0yrf6wssa07qaklp8";
-+    sha256 = "1ijpnx25wy5bcvp4mc49va942q56d0pncpj4jpknpdzwilmf455d";
-   };
+-    local targetDirs=( "$prefix/bin" "$prefix/libexec"  )
++    local targetDirs=( "$prefix/bin" "$prefix/sbin" "$prefix/libexec"  )
+     echo "wrapping Qt applications in ${targetDirs[@]}"
  
-   outputs = [ "out" "dev" "devdoc" "man" "doc" ];
+     for targetDir in "${targetDirs[@]}"
