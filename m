@@ -1,39 +1,68 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kdeApplications: kcalcore dependencies fix
-Date: Wed, 11 Dec 2019 22:21:06 +0000
-Message-ID: <75533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kdeFrameworks.kcalendarcore: init
+Date: Wed, 11 Dec 2019 22:21:07 +0000
+Message-ID: <75533.patch.6fa6699f5cae@nixpkgs.nixlore.dev>
+In-Reply-To: <75533@nixpkgs.nixlore.dev>
+References: <75533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75533/commits/6fa6699f5caeab7ebb0d109c7662edca218179a1
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-kcalcore seems to be abandoned in favor of kcalendarcore
-
-I still have errors compiling `kitinerary` but could not identify whout would cause that. As a consequence `kdepim-addons` is not building either.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75533
-base-commit: a376f1849d387bcbe372b1d55ea6bc67ceba38ea
+ .../libraries/kde-frameworks/default.nix         |  1 +
+ .../libraries/kde-frameworks/kcalendarcore.nix   | 16 ++++++++++++++++
+ pkgs/top-level/all-packages.nix                  |  2 +-
+ 3 files changed, 18 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/libraries/kde-frameworks/kcalendarcore.nix
+
+diff --git a/pkgs/development/libraries/kde-frameworks/default.nix b/pkgs/development/libraries/kde-frameworks/default.nix
+index 9e03965441ef..d18dea1c3817 100644
+--- a/pkgs/development/libraries/kde-frameworks/default.nix
++++ b/pkgs/development/libraries/kde-frameworks/default.nix
+@@ -97,6 +97,7 @@ let
+       breeze-icons = callPackage ./breeze-icons.nix {};
+       kapidox = callPackage ./kapidox.nix {};
+       karchive = callPackage ./karchive.nix {};
++      kcalendarcore = callPackage ./kcalendarcore.nix {};
+       kcodecs = callPackage ./kcodecs.nix {};
+       kconfig = callPackage ./kconfig.nix {};
+       kcoreaddons = callPackage ./kcoreaddons.nix {};
+diff --git a/pkgs/development/libraries/kde-frameworks/kcalendarcore.nix b/pkgs/development/libraries/kde-frameworks/kcalendarcore.nix
+new file mode 100644
+index 000000000000..e0b6c5313bb9
+--- /dev/null
++++ b/pkgs/development/libraries/kde-frameworks/kcalendarcore.nix
+@@ -0,0 +1,16 @@
++{
++  mkDerivation,
++  lib,
++  extra-cmake-modules,
++  libical
++}:
++
++mkDerivation {
++  name = "kcalendarcore";
++  meta = {
++    maintainers = [ lib.maintainers.nyanloutre ];
++  };
++  nativeBuildInputs = [ extra-cmake-modules ];
++  propagatedBuildInputs = [ libical ];
++  outputs = [ "out" "dev" ];
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 959ddd348909..9ce7b771079d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13674,7 +13674,7 @@ in
+ 
+     inherit (kdeFrameworks.override { libsForQt5 = self; })
+       attica baloo bluez-qt kactivities kactivities-stats
+-      karchive kauth kbookmarks kcmutils kcodecs kcompletion kconfig
++      karchive kauth kbookmarks kcmutils kcalendarcore kcodecs kcompletion kconfig
+       kconfigwidgets kcoreaddons kcrash kdbusaddons kdeclarative kdelibs4support
+       kdesignerplugin kdnssd kemoticons kfilemetadata kglobalaccel kguiaddons
+       khtml ki18n kiconthemes kidletime kimageformats kio kitemmodels kitemviews
