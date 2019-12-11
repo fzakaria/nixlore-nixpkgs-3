@@ -1,65 +1,15 @@
-From: "Oleksii Filonenko" <brightone@protonmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] keybase,keybase-gui: 5.1.0 -> 5.1.1
-Date: Wed, 11 Dec 2019 21:56:32 +0000
-Message-ID: <75531.patch.b963e7483393@nixpkgs.nixlore.dev>
-In-Reply-To: <75531@nixpkgs.nixlore.dev>
-References: <75531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] muse: Use wrapQtAppsHook
+Date: Wed, 11 Dec 2019 21:58:03 +0000
+Message-ID: <75405.c564751702@nixpkgs.nixlore.dev>
+In-Reply-To: <75405@nixpkgs.nixlore.dev>
+References: <75405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75531/commits/b963e7483393fc5bdf4ee152839eecdb658d6ccf
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75405#issuecomment-564751702
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/keybase/default.nix | 4 ++--
- pkgs/tools/security/keybase/gui.nix     | 6 +++---
- 2 files changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/tools/security/keybase/default.nix b/pkgs/tools/security/keybase/default.nix
-index f3ee5a0e7ed0..284ee2cab21b 100644
---- a/pkgs/tools/security/keybase/default.nix
-+++ b/pkgs/tools/security/keybase/default.nix
-@@ -6,7 +6,7 @@
- 
- buildGoPackage rec {
-   pname = "keybase";
--  version = "5.1.0";
-+  version = "5.1.1";
- 
-   goPackagePath = "github.com/keybase/client";
-   subPackages = [ "go/kbnm" "go/keybase" ];
-@@ -17,7 +17,7 @@ buildGoPackage rec {
-     owner = "keybase";
-     repo = "client";
-     rev = "v${version}";
--    sha256 = "1phf90q30la50bdqhm9cqcw039wh4dwrxwa5l3zvsr5j72aak5ij";
-+    sha256 = "06rhnmk59was7dd5pd4czlrwqvmh02l9gka9561dkpl6w3j6814a";
-   };
- 
-   patches = [
-diff --git a/pkgs/tools/security/keybase/gui.nix b/pkgs/tools/security/keybase/gui.nix
-index 973d6ee2f410..3095142d3629 100644
---- a/pkgs/tools/security/keybase/gui.nix
-+++ b/pkgs/tools/security/keybase/gui.nix
-@@ -4,16 +4,16 @@
- , runtimeShell, gsettings-desktop-schemas }:
- 
- let
--  versionSuffix = "20191211211104.cd9333f9fc";
-+  versionSuffix = "20191211223501.15bbb94c23";
- in
- 
- stdenv.mkDerivation rec {
-   pname = "keybase-gui";
--  version = "5.1.0"; # Find latest version from https://prerelease.keybase.io/deb/dists/stable/main/binary-amd64/Packages
-+  version = "5.1.1"; # Find latest version from https://prerelease.keybase.io/deb/dists/stable/main/binary-amd64/Packages
- 
-   src = fetchurl {
-     url = "https://s3.amazonaws.com/prerelease.keybase.io/linux_binaries/deb/keybase_${version + "-" + versionSuffix}_amd64.deb";
--    sha256 = "0wqcb56wg6f4d49ln88krj7fhgy3zyb3f62yd5c17nym05anchwy";
-+    sha256 = "1frmk4ldmcz9rkl5bpsinzzwh39vavww67lsklln76xmkm3nacvq";
-   };
- 
-   nativeBuildInputs = [
+Maybe just add `wrapQtAppsHook` instead? See https://github.com/NixOS/nixpkgs/pull/71089
