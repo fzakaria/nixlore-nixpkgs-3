@@ -1,20 +1,25 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 78: unbound-1.9.4: 1 advisory
-Date: Wed, 11 Dec 2019 12:18:34 +0000
-Message-ID: <75504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Unbreak ghcide and bump haskell-lsp version
+Date: Wed, 11 Dec 2019 12:22:34 +0000
+Message-ID: <75449.rc356567042@nixpkgs.nixlore.dev>
+In-Reply-To: <75449.rc356361205@nixpkgs.nixlore.dev>
+References: <75449@nixpkgs.nixlore.dev> <75449.rc356361205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75504
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75449#discussion_r356567042
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=unbound&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=unbound+in%3Apath&type=Code)
+> diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+> @@ -865,8 +865,8 @@ default-package-overrides:
+>    - haskell-gi-base ==0.23.0
+>    - haskell-gi-overloading ==1.0
+>    - haskell-lexer ==1.0.2
+> -  - haskell-lsp ==0.15.0.0
+> -  - haskell-lsp-types ==0.15.0.0
+> +  - haskell-lsp ==0.17.0.0
+> +  - haskell-lsp-types ==0.17.0.0
 
-* [x] [CVE-2019-18934](https://nvd.nist.gov/vuln/detail/CVE-2019-18934) CVSSv3=9.8 (nixos-19.09, nixos-unstable)
-
-Scanned versions: nixos-19.09: 45ea6092203; nixos-unstable: 3140fa89c51. May contain false positives.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/75504
+(This is known: https://github.com/digital-asset/ghcide/issues/219 It is fixed on `master`, but there has been no release since.)
