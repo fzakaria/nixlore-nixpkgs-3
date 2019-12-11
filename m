@@ -1,12 +1,12 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pop-gtk-theme: init at 2019-11-13
-Date: Wed, 11 Dec 2019 20:11:15 +0000
-Message-ID: <75494.rc356810194@nixpkgs.nixlore.dev>
-In-Reply-To: <75494.rc356801877@nixpkgs.nixlore.dev>
-References: <75494@nixpkgs.nixlore.dev> <75494.rc356801877@nixpkgs.nixlore.dev>
+Date: Wed, 11 Dec 2019 20:12:03 +0000
+Message-ID: <75494.rc356810508@nixpkgs.nixlore.dev>
+In-Reply-To: <75494.rc356801646@nixpkgs.nixlore.dev>
+References: <75494@nixpkgs.nixlore.dev> <75494.rc356801646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75494#discussion_r356810194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75494#discussion_r356810508
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,73 @@
 > [...]
 > +
-> +  installFlags = [
-> +    "DESTDIR=${placeholder "out"}"
-> +    "BASE_DIR=/share/themes"
+> +  buildInputs = [
+> +    gdk-pixbuf
+> +    librsvg
 > +  ];
 > +
-> +  preBuild = ''
-> +    export HOME="$NIX_BUILD_ROOT"
+> +  propagatedUserEnvPkgs = [
+> +    gnome3.gnome-themes-extra
 
-No, it was to silence an error in inkscape when I was working on 3.1.2 version.
+Not needed anymore, when working on 3.1.2 version it was required to have some elements displaying correctly (probably related to the fact that the latest stable version was completly out of date).
