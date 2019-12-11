@@ -1,27 +1,37 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pop-gtk-theme: init at 2019-11-13
-Date: Wed, 11 Dec 2019 14:42:04 +0000
-Message-ID: <75494.rc356636560@nixpkgs.nixlore.dev>
-In-Reply-To: <75494.rc356597851@nixpkgs.nixlore.dev>
-References: <75494@nixpkgs.nixlore.dev> <75494.rc356597851@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/systemd: Use a proper type for unit paths
+Date: Wed, 11 Dec 2019 14:44:42 +0000
+Message-ID: <75510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75494#discussion_r356636560
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75510
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/pop-gtk/default.nix b/pkgs/data/themes/pop-gtk/default.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +    substituteInPlace src/gtk-2.0/render-assets-dark.sh \
-> +      --replace '/usr/bin/optipng' '${optipng}/bin/optipng'
-> +
-> +    substituteInPlace src/gtk-3.0/gtk-common/render-asset.sh \
-> +      --replace '/usr/bin/inkscape' '${inkscape}/bin/inkscape'
-> +
-> +    substituteInPlace src/gtk-3.0/gtk-common/render-asset.sh \
-> +      --replace '/usr/bin/optipng' '${optipng}/bin/optipng'
+###### Motivation for this change
 
-This release is more than one year old. Recently upstream development seems to have been changed to the meson build system.
+Idk if this breaks anything, and I also have no idea which tests to run on ofborg for that…
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @edolstra because you wrote the original code
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75510
+base-commit: 165dca726a235a2cebef2f6f4e33e753073818fc
