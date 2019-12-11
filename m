@@ -1,37 +1,30 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd: Use a proper type for unit paths
-Date: Wed, 11 Dec 2019 14:44:42 +0000
-Message-ID: <75510@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd: Use a proper type for unit paths
+Date: Wed, 11 Dec 2019 14:44:43 +0000
+Message-ID: <75510.patch.35f7d38a3ba4@nixpkgs.nixlore.dev>
+In-Reply-To: <75510@nixpkgs.nixlore.dev>
+References: <75510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75510/commits/35f7d38a3ba416a7327d84cbfedd84c1e09baaea
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Idk if this breaks anything, and I also have no idea which tests to run on ofborg for that…
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @edolstra because you wrote the original code
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75510
-base-commit: 165dca726a235a2cebef2f6f4e33e753073818fc
+ nixos/modules/system/boot/systemd-unit-options.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/system/boot/systemd-unit-options.nix b/nixos/modules/system/boot/systemd-unit-options.nix
+index bee21f1a8f36..62398f27d088 100644
+--- a/nixos/modules/system/boot/systemd-unit-options.nix
++++ b/nixos/modules/system/boot/systemd-unit-options.nix
+@@ -233,6 +233,7 @@ in rec {
+ 
+     path = mkOption {
+       default = [];
++      type = with types; listOf package;
+       apply = ps: "${makeBinPath ps}:${makeSearchPathOutput "bin" "sbin" ps}";
+       description = ''
+         Packages added to the service's <envar>PATH</envar>
