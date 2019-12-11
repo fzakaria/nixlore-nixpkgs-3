@@ -1,28 +1,31 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Draft] teams: init at 1.2.00.32451
-Date: Wed, 11 Dec 2019 22:59:38 +0000
-Message-ID: <75525.rc356881290@nixpkgs.nixlore.dev>
-In-Reply-To: <75525.patch.1ded18f73d13@nixpkgs.nixlore.dev>
-References: <75525@nixpkgs.nixlore.dev> <75525.patch.1ded18f73d13@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] snippetpixie: init at 1.2.2
+Date: Wed, 11 Dec 2019 23:05:22 +0000
+Message-ID: <75472.c564773201@nixpkgs.nixlore.dev>
+In-Reply-To: <75472@nixpkgs.nixlore.dev>
+References: <75472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75525#discussion_r356881290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75472#issuecomment-564773201
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/teams/default.nix b/pkgs/applications/networking/instant-messengers/teams/default.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +    #chmod +x $out/opt/${binaryName}/${binaryName}
-> +    #patchelf --set-interpreter ${stdenv.cc.bintools.dynamicLinker} \
-> +    #    $out/opt/${binaryName}/${binaryName}
-> +
-> +    wrapProgram $out/share/${binaryName}/${binaryName} \
-> +        "''${gappsWrapperArgs[@]}" \
-> +        --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}/" \
-> +
+@ianmjones You can run it like
+```
+nix-build -A snippetpixie
+./result/bin/$binary
+$binary
+```
 
-if gtk3, glib, and wrapGAppsHook are present in the proper *inputs, this is completely unnecessary.
-`wrapGAppsHook` will wrap automatically, and `glib` setup-hook will collect gtk3's gsettings-schemas directed passed to wrapGAppsHook.
+and I think it should be reproduced in nix-shell too
+```
+nix-build -A snippetpixie
+nix-shell -p ./result
+$binary
+```
+
+Oh, I didn't emphasize enough that it's run uninstalled. That's why I mentioned that application is wrapped to have the nix store path with its XDG_DATA_DIR.
+
+Edit: Completely forgot I've disabled at-spi in Pantheon due to defunct bugs. Ignore that warning.
