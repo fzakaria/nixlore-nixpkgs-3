@@ -1,65 +1,45 @@
 From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] keybase,keybase-gui: 5.0.0 -> 5.1.0
-Date: Wed, 11 Dec 2019 21:56:30 +0000
-Message-ID: <75531.patch.4ad60f48918a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] keybase,keybase-gui: add filalex77 to maintainers
+Date: Wed, 11 Dec 2019 21:56:31 +0000
+Message-ID: <75531.patch.f88f4612551c@nixpkgs.nixlore.dev>
 In-Reply-To: <75531@nixpkgs.nixlore.dev>
 References: <75531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75531/commits/4ad60f48918a99d054f214dd745775e4a422593c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75531/commits/f88f4612551c74972c41734e357c5bacdd783157
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/keybase/default.nix | 4 ++--
- pkgs/tools/security/keybase/gui.nix     | 6 +++---
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ pkgs/tools/security/keybase/default.nix | 2 +-
+ pkgs/tools/security/keybase/gui.nix     | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/security/keybase/default.nix b/pkgs/tools/security/keybase/default.nix
-index 1edf86675c31..fe9d702cbaff 100644
+index fe9d702cbaff..f3ee5a0e7ed0 100644
 --- a/pkgs/tools/security/keybase/default.nix
 +++ b/pkgs/tools/security/keybase/default.nix
-@@ -6,7 +6,7 @@
- 
- buildGoPackage rec {
-   pname = "keybase";
--  version = "5.0.0";
-+  version = "5.1.0";
- 
-   goPackagePath = "github.com/keybase/client";
-   subPackages = [ "go/kbnm" "go/keybase" ];
-@@ -17,7 +17,7 @@ buildGoPackage rec {
-     owner = "keybase";
-     repo = "client";
-     rev = "v${version}";
--    sha256 = "0cxxqmgp82qi2b1fljyfa38is94y8ghb2pd31nbyh8y4wnmi0x1s";
-+    sha256 = "1phf90q30la50bdqhm9cqcw039wh4dwrxwa5l3zvsr5j72aak5ij";
+@@ -35,7 +35,7 @@ buildGoPackage rec {
+     homepage = https://www.keybase.io/;
+     description = "The Keybase official command-line utility and service.";
+     platforms = platforms.linux ++ platforms.darwin;
+-    maintainers = with maintainers; [ carlsverre np rvolosatovs ];
++    maintainers = with maintainers; [ carlsverre np rvolosatovs filalex77 ];
+     license = licenses.bsd3;
    };
- 
-   patches = [
+ }
 diff --git a/pkgs/tools/security/keybase/gui.nix b/pkgs/tools/security/keybase/gui.nix
-index 2ec97f882367..4a50a7493229 100644
+index 4a50a7493229..973d6ee2f410 100644
 --- a/pkgs/tools/security/keybase/gui.nix
 +++ b/pkgs/tools/security/keybase/gui.nix
-@@ -4,16 +4,16 @@
- , runtimeShell, gsettings-desktop-schemas }:
- 
- let
--  versionSuffix = "20191114203213.f73f97dac6";
-+  versionSuffix = "20191211211104.cd9333f9fc";
- in
- 
- stdenv.mkDerivation rec {
-   pname = "keybase-gui";
--  version = "5.0.0"; # Find latest version from https://prerelease.keybase.io/deb/dists/stable/main/binary-amd64/Packages
-+  version = "5.1.0"; # Find latest version from https://prerelease.keybase.io/deb/dists/stable/main/binary-amd64/Packages
- 
-   src = fetchurl {
-     url = "https://s3.amazonaws.com/prerelease.keybase.io/linux_binaries/deb/keybase_${version + "-" + versionSuffix}_amd64.deb";
--    sha256 = "e175e52a6355d8359d66ef4b445981b572c513754329d5c7f75ad7bb14ec348f";
-+    sha256 = "0wqcb56wg6f4d49ln88krj7fhgy3zyb3f62yd5c17nym05anchwy";
+@@ -108,7 +108,7 @@ stdenv.mkDerivation rec {
+     homepage = https://www.keybase.io/;
+     description = "The Keybase official GUI";
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ rvolosatovs puffnfresh np ];
++    maintainers = with maintainers; [ rvolosatovs puffnfresh np filalex77 ];
+     license = licenses.bsd3;
    };
- 
-   nativeBuildInputs = [
+ }
