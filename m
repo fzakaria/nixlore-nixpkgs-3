@@ -1,74 +1,43 @@
-From: "Jaka Hudoklin" <jaka@x-truder.net>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] k3s: init at 1.0.0
-Date: Wed, 11 Dec 2019 14:11:39 +0000
-Message-ID: <75507.patch.3769e517e59b@nixpkgs.nixlore.dev>
-In-Reply-To: <75507@nixpkgs.nixlore.dev>
-References: <75507@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab: 12.5.3 -> 12.5.4
+Date: Wed, 11 Dec 2019 14:17:58 +0000
+Message-ID: <75508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75507/commits/3769e517e59b6bc0627ebf892f2301352e2c58ec
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75508
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/k3s/default.nix        | 35 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/applications/networking/cluster/k3s/default.nix
+https://about.gitlab.com/blog/2019/12/10/critical-security-release-gitlab-12-5-4-released/
 
-diff --git a/pkgs/applications/networking/cluster/k3s/default.nix b/pkgs/applications/networking/cluster/k3s/default.nix
-new file mode 100644
-index 000000000000..0978701ecaba
---- /dev/null
-+++ b/pkgs/applications/networking/cluster/k3s/default.nix
-@@ -0,0 +1,35 @@
-+{ stdenv, fetchurl }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "k3s";
-+  version = "1.0.0";
-+
-+  src = let
-+    throwError = throw "Unsupported system ${stdenv.hostPlatform.system}";
-+  in {
-+    x86_64-linux = fetchurl {
-+      url = "https://github.com/rancher/k3s/releases/download/v${version}/k3s";
-+      sha256 = "1abj0vmnsgfa753r1yv7pkxp0s0ms703ma8sfr6cbqnhp256byik";
-+    };
-+    aarch64-linux = fetchurl {
-+      url = "https://github.com/rancher/k3s/releases/download/v${version}/k3s-arm64";
-+      sha256 = "01q6dmf3gi6dvh812wmdqay2wrn831s04dm9ax63k47jjy6nbig3";
-+    };
-+    armv7l-linux = fetchurl {
-+      url = "https://github.com/rancher/k3s/releases/download/v${version}/k3s-armhf";
-+      sha256 = "1p8ji85igkhhhvhkx2c1i5ji6rysn6ym9nzmhs64rcy410b1mk1h";
-+    };
-+  }.${stdenv.hostPlatform.system} or throwError;
-+
-+  preferLocalBuild = true;
-+  dontUnpack = true;
-+  installPhase = "install -Dm755 $src $out/bin/k3s";
-+
-+  meta = with stdenv.lib; {
-+    description = "Lightweight Kubernetes. 5 less than k8s.";
-+    homepage = https://k3s.io/;
-+    license = licenses.asl20;
-+    maintainers = [ maintainers.offline ];
-+    platforms = [ "x86_64-linux" "aarch64-linux" "armv7l-linux" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2b0483568cbf..5fcd8e816cb8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19674,6 +19674,8 @@ in
- 
-   kubeless = callPackage ../applications/networking/cluster/kubeless { };
- 
-+  k3s = callPackage ../applications/networking/cluster/k3s { };
-+
-   k9s = callPackage ../applications/networking/cluster/k9s { };
- 
-   fluxctl = callPackage ../applications/networking/cluster/fluxctl { };
+Insufficient parameter sanitization for Maven package registry could lead to privilege escalation and remote code execution vulnerabilities under certain conditions. The issue is now mitigated in the latest release and is assigned CVE-2019-19628.
+
+When transferring a public project to a private group, private code would be disclosed via the Group Search API provided by Elasticsearch integration. The issue is now mitigated in the latest release and is assigned CVE-2019-19629.
+
+The Git dependency has been upgraded to 2.22.2 in order to apply security fixes detailed here.
+
+CVE-2019-19604 was identified by the GitLab Security Research team. For more information on that issue, please visit the GitLab Security Research Advisory
+
+closes #75506.
+
+Should be backported to 19.09, too.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75508
+base-commit: 697b44b631d70176182787c04a0067d4036b9416
