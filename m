@@ -1,27 +1,29 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] hopper: fix libxml2 dynamic linking issue
-Date: Wed, 11 Dec 2019 18:41:40 +0000
-Message-ID: <75522.rc356767774@nixpkgs.nixlore.dev>
-In-Reply-To: <75522.rc356766915@nixpkgs.nixlore.dev>
-References: <75522@nixpkgs.nixlore.dev> <75522.rc356766915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pop-gtk-theme: init at 2019-11-13
+Date: Wed, 11 Dec 2019 18:41:57 +0000
+Message-ID: <75494.rc356767896@nixpkgs.nixlore.dev>
+In-Reply-To: <75494.rc356597851@nixpkgs.nixlore.dev>
+References: <75494@nixpkgs.nixlore.dev> <75494.rc356597851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75522#discussion_r356767774
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75494#discussion_r356767896
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/hopper/default.nix b/pkgs/development/tools/analysis/hopper/default.nix
-> @@ -1,6 +1,21 @@
+> diff --git a/pkgs/data/themes/pop-gtk/default.nix b/pkgs/data/themes/pop-gtk/default.nix
+> @@ -0,0 +1,80 @@
 > [...]
-> +let
->  
-> -stdenv.mkDerivation rec {
-> +  ldLibraryPath = with pkgs; stdenv.lib.makeLibraryPath  [
-> +    libbsd.out
-> +    libffi.out
-> +    gmpxx.out
-> +    python27Full.out
+> +    substituteInPlace src/gtk-2.0/render-assets-dark.sh \
+> +      --replace '/usr/bin/optipng' '${optipng}/bin/optipng'
+> +
+> +    substituteInPlace src/gtk-3.0/gtk-common/render-asset.sh \
+> +      --replace '/usr/bin/inkscape' '${inkscape}/bin/inkscape'
+> +
+> +    substituteInPlace src/gtk-3.0/gtk-common/render-asset.sh \
+> +      --replace '/usr/bin/optipng' '${optipng}/bin/optipng'
 
-Also, do not mix `python27Packages` and `python27Full` or you will depend on two interpreter versions.
+> Of course, working on it !
+
+Oh sorry :smile:, I just wanted to ask properly because we have tendencies to just **suggest** instead stating "hey, this?
