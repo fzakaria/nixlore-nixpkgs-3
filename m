@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: Install bash-completion symlink for gitk
-Date: Wed, 11 Dec 2019 14:00:37 +0000
-Message-ID: <75406.merged.1576072837@nixpkgs.nixlore.dev>
-In-Reply-To: <75406@nixpkgs.nixlore.dev>
-References: <75406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pop-gtk-theme: init at 2019-11-13
+Date: Wed, 11 Dec 2019 14:04:45 +0000
+Message-ID: <75494.r330543189@nixpkgs.nixlore.dev>
+In-Reply-To: <75494@nixpkgs.nixlore.dev>
+References: <75494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75406
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75494#pullrequestreview-330543189
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 697b44b631d70176182787c04a0067d4036b9416.
+Changes requested.
