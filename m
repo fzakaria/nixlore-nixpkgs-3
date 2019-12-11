@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riot-web: Run install hooks
-Date: Wed, 11 Dec 2019 00:54:05 +0000
-Message-ID: <75440.merged.1576025645@nixpkgs.nixlore.dev>
-In-Reply-To: <75440@nixpkgs.nixlore.dev>
-References: <75440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Unbreak haskellPackages.clay
+Date: Wed, 11 Dec 2019 01:03:14 +0000
+Message-ID: <75446.merged.1576026194@nixpkgs.nixlore.dev>
+In-Reply-To: <75446@nixpkgs.nixlore.dev>
+References: <75446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75440
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75446
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95c56832578311731fa1bb27e64b55f65d276a72.
+Merged into haskell-updates as fd71298b1f029dbe422afe9d16b9dd7734071587.
