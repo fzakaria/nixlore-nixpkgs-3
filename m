@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matomo: 3.11 -> 3.13
-Date: Wed, 11 Dec 2019 18:56:56 +0000
-Message-ID: <75520.merged.1576090616@nixpkgs.nixlore.dev>
-In-Reply-To: <75520@nixpkgs.nixlore.dev>
-References: <75520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pop-gtk-theme: init at 2019-11-13
+Date: Wed, 11 Dec 2019 19:02:02 +0000
+Message-ID: <75494.rc356777729@nixpkgs.nixlore.dev>
+In-Reply-To: <75494.rc356597851@nixpkgs.nixlore.dev>
+References: <75494@nixpkgs.nixlore.dev> <75494.rc356597851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75520
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75494#discussion_r356777729
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.09 as 063546478304c2d4e230cd401c47643ee76613d5.
+> diff --git a/pkgs/data/themes/pop-gtk/default.nix b/pkgs/data/themes/pop-gtk/default.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +    substituteInPlace src/gtk-2.0/render-assets-dark.sh \
+> +      --replace '/usr/bin/optipng' '${optipng}/bin/optipng'
+> +
+> +    substituteInPlace src/gtk-3.0/gtk-common/render-asset.sh \
+> +      --replace '/usr/bin/inkscape' '${inkscape}/bin/inkscape'
+> +
+> +    substituteInPlace src/gtk-3.0/gtk-common/render-asset.sh \
+> +      --replace '/usr/bin/optipng' '${optipng}/bin/optipng'
+
+Oh, I see ! I didn't took it like that, no problem :)
