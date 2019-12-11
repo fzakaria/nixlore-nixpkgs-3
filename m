@@ -1,17 +1,17 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/gdm: do not force the session
-Date: Wed, 11 Dec 2019 12:45:38 +0000
-Message-ID: <75489.c564523853@nixpkgs.nixlore.dev>
+Date: Wed, 11 Dec 2019 12:47:39 +0000
+Message-ID: <75489.c564524523@nixpkgs.nixlore.dev>
 In-Reply-To: <75489@nixpkgs.nixlore.dev>
 References: <75489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75489#issuecomment-564523853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75489#issuecomment-564524523
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think I want to add the script to lightdm too smiling_imp, the problem does not exist in #53843 any more.
+> Comment out the whole script to avoid the current problems you mean?
 
-autoLogin works reliably there though, so it would only work for the https://gitlab.gnome.org/GNOME/gdm/issues/542 case. It should verifiable work in any dm with accountsservice support.
+While the problem doesn't exist because defaultSession is `null` in https://github.com/NixOS/nixpkgs/pull/53843, it's not exactly right retrospective to what was discovered. Nix is lazy so you can just comment where the derivation is used (the exact block you've touched in the diff).
