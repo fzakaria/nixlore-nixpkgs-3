@@ -1,17 +1,15 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] go_1_13, grafana-6.5.1: backport to 19.09
-Date: Wed, 11 Dec 2019 16:12:18 +0000
-Message-ID: <74498.c564616594@nixpkgs.nixlore.dev>
-In-Reply-To: <74498@nixpkgs.nixlore.dev>
-References: <74498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add systemd analyze test
+Date: Wed, 11 Dec 2019 18:04:39 +0000
+Message-ID: <74066.merged.1576087479@nixpkgs.nixlore.dev>
+In-Reply-To: <74066@nixpkgs.nixlore.dev>
+References: <74066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74498#issuecomment-564616594
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74066
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebased on the most recent release-19.09
-
-@GrahamcOfBorg test grafana
+Merged into master as b5c5ed29395f1642732076f8087ae2a50955ccb4.
