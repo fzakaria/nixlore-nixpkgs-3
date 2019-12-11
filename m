@@ -1,39 +1,44 @@
-From: "Oleksii Filonenko" <brightone@protonmail.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] starship: 0.28.0 -> 0.29.0
-Date: Wed, 11 Dec 2019 21:42:33 +0000
-Message-ID: <75530.patch.6df0e2cd92c2@nixpkgs.nixlore.dev>
-In-Reply-To: <75530@nixpkgs.nixlore.dev>
-References: <75530@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] keybase,keybase-gui: 5.0.0 -> 5.1.1
+Date: Wed, 11 Dec 2019 21:56:29 +0000
+Message-ID: <75531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75530/commits/6df0e2cd92c26d1e9c7ee0e7b1009c1d9a329e4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75531
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/starship/starship/releases/tag/v0.29.0
----
- pkgs/tools/misc/starship/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://github.com/keybase/client/releases/tag/v5.1.1
 
-diff --git a/pkgs/tools/misc/starship/default.nix b/pkgs/tools/misc/starship/default.nix
-index 9b749cbc8755..820c6c5d17c1 100644
---- a/pkgs/tools/misc/starship/default.nix
-+++ b/pkgs/tools/misc/starship/default.nix
-@@ -2,13 +2,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "starship";
--  version = "0.28.0";
-+  version = "0.29.0";
- 
-   src = fetchFromGitHub {
-     owner = "starship";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1fwhaz76awgva0j10y5snykc8xb06x9apvpxgyxn53lh87x08q7k";
-+    sha256 = "07haspmx0wid472jc8p92xqqf34rchc0jzx09089p9jcxi6qdv4y";
-   };
- 
-   buildInputs = stdenv.lib.optionals stdenv.isDarwin [ libiconv darwin.apple_sdk.frameworks.Security ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+```
+[3 built, 2 copied (4.2 MiB), 1.2 MiB DL]
+3 package were built:
+kbfs keybase keybase-gui
+```
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @carlsverre @np @rvolosatovs @puffnfresh
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/75531)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75531
+base-commit: 8af07181d05e9aff10558847f92bdb9aea18d322
