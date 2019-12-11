@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bshapr: 0.4 -> 0.6
-Date: Wed, 11 Dec 2019 14:23:17 +0000
-Message-ID: <75198.merged.1576074197@nixpkgs.nixlore.dev>
-In-Reply-To: <75198@nixpkgs.nixlore.dev>
-References: <75198@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 78: git-2.24.0: 3 advisories
+Date: Wed, 11 Dec 2019 14:25:04 +0000
+Message-ID: <75498.c564566498@nixpkgs.nixlore.dev>
+In-Reply-To: <75498@nixpkgs.nixlore.dev>
+References: <75498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75198
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75498#issuecomment-564566498
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 165dca726a235a2cebef2f6f4e33e753073818fc.
+Plugins to framework like systems are currently both not well represented in the NVD and vulnix doesn't even try to handle them correctly. Close.
