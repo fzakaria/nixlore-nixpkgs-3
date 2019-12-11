@@ -1,27 +1,22 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pop-gtk-theme: init at 2019-11-13
-Date: Wed, 11 Dec 2019 13:42:58 +0000
-Message-ID: <75494.rc356604389@nixpkgs.nixlore.dev>
-In-Reply-To: <75494.patch.79850f5df836@nixpkgs.nixlore.dev>
-References: <75494@nixpkgs.nixlore.dev> <75494.patch.79850f5df836@nixpkgs.nixlore.dev>
+Subject: bump gitlab to 12.5.4
+Date: Wed, 11 Dec 2019 13:44:43 +0000
+Message-ID: <75506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75494#discussion_r356604389
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75506
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/pop-gtk/default.nix b/pkgs/data/themes/pop-gtk/default.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +, pkgconfig
-> +, sassc
-> +, gtk3
-> +, inkscape
-> +, optipng
-> +, gnome3
-> +, gtk-engine-murrine
-> +}:
+GitLab had a critical security release, see https://about.gitlab.com/blog/2019/12/10/critical-security-release-gitlab-12-5-4-released/.
 
-According to the [`README.md`](https://github.com/pop-os/gtk-theme/blob/d485d9aa2cf732c691260b29385807ab99b48e03/README.md#required-components) it depends on `gtk2-engines-pixbuf` too. Therefore `gdk-pixbuf` and `librsvg` should be added here and to `buildInputs`.
+However, the 12.5.4 tag is still missing from the repo, preventing this package to be bumped.
+
+I opened https://gitlab.com/gitlab-org/gitlab/issues/39524 upstream.
+
+cc @globin @fpletz @talyz
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/75506
