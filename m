@@ -1,50 +1,43 @@
-From: "Christine Koppelt" <cko@users.noreply.github.com>
+From: "cawilliamson" <cawilliamson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.aws-adfs: 1.19.1 -> 1.20.0; fix build
-Date: Wed, 11 Dec 2019 23:42:19 +0000
-Message-ID: <75536.patch.826f00733159@nixpkgs.nixlore.dev>
-In-Reply-To: <75536@nixpkgs.nixlore.dev>
-References: <75536@nixpkgs.nixlore.dev>
+Subject: Teensyduino package contains broken teensy-loader
+Date: Wed, 11 Dec 2019 23:46:50 +0000
+Message-ID: <75537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75536/commits/826f007331594bc26eeebab1b796927dcd4d9e3d
-X-GitHub-Login: cko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75537
+X-GitHub-Login: cawilliamson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aws-adfs/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/development/python-modules/aws-adfs/default.nix b/pkgs/development/python-modules/aws-adfs/default.nix
-index 428ac4959410..0c16480e9c43 100644
---- a/pkgs/development/python-modules/aws-adfs/default.nix
-+++ b/pkgs/development/python-modules/aws-adfs/default.nix
-@@ -1,13 +1,15 @@
- { lib, buildPythonPackage, fetchPypi
--, pytest, pytestrunner, pytestcov, mock, glibcLocales, lxml, boto3, requests, click, configparser }:
-+, pytest, pytestrunner, pytestcov, mock, glibcLocales, lxml, boto3
-+, requests, click, configparser, fido2, isPy27 }:
- 
- buildPythonPackage rec {
-   pname = "aws-adfs";
--  version = "1.19.1";
-+  version = "1.20.0";
-+  disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "20b2ad44d19aa494fa11cb2d1290359b3a7a0c6c8908179b4af0c9367d83e370";
-+    sha256 = "1j18ffq5z8bcajavnlpbfhxrcadld5iv5gsfxg543yvdsp6hn2dg";
-   };
- 
-   # Relax version constraint
-@@ -22,7 +24,7 @@ buildPythonPackage rec {
-   LC_ALL = "en_US.UTF-8";
- 
-   checkInputs = [ glibcLocales pytest pytestrunner pytestcov mock ];
--  propagatedBuildInputs = [ lxml boto3 requests click configparser ];
-+  propagatedBuildInputs = [ lxml boto3 requests click configparser fido2 ];
- 
-   meta = with lib; {
-     description = "Command line tool to ease aws cli authentication against ADFS";
+The Teensyduino package contains a broken "teensy" binary (i.e. the Teensy Loader.)
+
+It looks like there are libs missing from the resulting binary meaning code cannot be uploaded to the Teensy device.
+
+```
+$ ./teensy
+./teensy: error while loading shared libraries: libcairo.so.2: cannot open shared object file: No such file or directory
+```
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Install Teensyduino
+2. Navigate to package directory
+3. Try to launch ./share/arduino/hardware/tools/teensy
+
+**Expected behavior**
+The binary should launch properly and without errors.
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.1, NixOS, 20.03pre204199.3140fa89c51 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.1`
+ - channels(root): `"nixos-20.03pre204199.3140fa89c51, nixos-small-20.03pre202450.96c374f3bd1"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/75537
