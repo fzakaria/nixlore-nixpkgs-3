@@ -1,70 +1,37 @@
-From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hexen: remove abandoned software
-Date: Wed, 11 Dec 2019 00:07:38 +0000
-Message-ID: <75468.patch.1deb709fcf5a@nixpkgs.nixlore.dev>
-In-Reply-To: <75468@nixpkgs.nixlore.dev>
-References: <75468@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git: 2.23.0 -> 2.23.1
+Date: Wed, 11 Dec 2019 00:12:21 +0000
+Message-ID: <75469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75468/commits/1deb709fcf5a5fd5978b33fa5174cd29fda199d8
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75469
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/hexen/default.nix    | 18 ------------------
- pkgs/top-level/aliases.nix      |  1 +
- pkgs/top-level/all-packages.nix |  2 --
- 3 files changed, 1 insertion(+), 20 deletions(-)
- delete mode 100644 pkgs/games/hexen/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/games/hexen/default.nix b/pkgs/games/hexen/default.nix
-deleted file mode 100644
-index 48379da3a0a4..000000000000
---- a/pkgs/games/hexen/default.nix
-+++ /dev/null
-@@ -1,18 +0,0 @@
--{stdenv, fetchurl, SDL} :
--
--stdenv.mkDerivation {
--  name = "hexen-0.2.3";
--  src = fetchurl {
--    url = https://www.libsdl.org/projects/hexen/src/hexen-0.2.3.tar.gz;
--    sha256 = "c1433e930f2003c5f817f935406bb28ba15298a15b1c11f83f42df3e9f1f3bc4";
--  };
--
--  buildInputs = [ SDL ];
--
--  meta = {
--    homepage = http://www.libsdl.org/projects/hexen/;
--    description = "Port of Raven Software's popular Hexen 3-D shooter game";
--    license = stdenv.lib.licenses.free;
--    broken = true;
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 1ec0b1f1b3ed..79e9d2fcc0d0 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -165,6 +165,7 @@ mapAliases ({
-   gutenberg = zola;  # added 2018-11-17
-   heimdalFull = heimdal; # added 2018-05-01
-   hepmc = hepmc2; # added 2019-08-05
-+  hexen = throw "hexen (SDL port) has been removed: Abandoned by upstream."; # added 2019-12-11
-   hicolor_icon_theme = hicolor-icon-theme; # added 2018-02-25
-   htmlTidy = html-tidy;  # added 2014-12-06
-   iana_etc = iana-etc;  # added 2017-03-08
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2a60c2dd8e1a..43a641e9e07b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22825,8 +22825,6 @@ in
-     inherit (haskellPackages) ghcWithPackages;
-   };
- 
--  hexen = callPackage ../games/hexen { };
--
-   holdingnuts = callPackage ../games/holdingnuts { };
- 
-   hyperrogue = callPackage ../games/hyperrogue { };
+https://lore.kernel.org/git/xmqqr21cqcn9.fsf@gitster-ct.c.googlers.com/
+
+This fixes the following vulnerabilities:
+CVE-2019-1348, CVE-2019-1349, CVE-2019-1350, CVE-2019-1351,
+CVE-2019-1352, CVE-2019-1353, CVE-2019-1354, CVE-2019-1387,
+CVE-2019-19604
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75469
+base-commit: 45ea60922036b7be302b95d107595f6eb5cd0675
