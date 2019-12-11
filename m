@@ -1,12 +1,12 @@
 From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] wt3: 3.4.2 -> 3.5.0
-Date: Wed, 11 Dec 2019 17:01:59 +0000
-Message-ID: <75519.patch.bb7cb579c7cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wt4: 4.1.2 -> 4.2.0
+Date: Wed, 11 Dec 2019 17:02:00 +0000
+Message-ID: <75519.patch.d2dad1b10898@nixpkgs.nixlore.dev>
 In-Reply-To: <75519@nixpkgs.nixlore.dev>
 References: <75519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75519/commits/bb7cb579c7cfb160c42d491484f6f223c53e4728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75519/commits/d2dad1b10898e907dfdf58ddbb8baeecbd886d56
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,16 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/wt/default.nix b/pkgs/development/libraries/wt/default.nix
-index 74792f8f34cd..fe611be0449b 100644
+index fe611be0449b..7c819487a334 100644
 --- a/pkgs/development/libraries/wt/default.nix
 +++ b/pkgs/development/libraries/wt/default.nix
-@@ -49,8 +49,8 @@ let
-     };
- in {
-   wt3 = generic {
--    version = "3.4.2";
--    sha256 = "03mwr4yv3705y74pdh19lmh8szad6gk2x2m23f4pr0wrmqg73307";
-+    version = "3.5.0";
-+    sha256 = "1xcwzldbval5zrf7f3n2gkpscagg51cw2jp6p3q1yh6bi59haida";
+@@ -54,7 +54,7 @@ in {
    };
  
    wt4 = generic {
+-    version = "4.1.2";
+-    sha256 = "06bnadpgflg8inikzynnz4l4r6w1bphjwlva4pzf51w648vpkknl";
++    version = "4.2.0";
++    sha256 = "0zrrdjz0sa8hrmybjp4aap1lcqcqvsicd7dj49zj1m5k8gnfpm4v";
+   };
+ }
