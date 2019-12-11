@@ -1,15 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Unbreak haskellPackages.clay
-Date: Wed, 11 Dec 2019 01:03:36 +0000
-Message-ID: <75446.c564330215@nixpkgs.nixlore.dev>
-In-Reply-To: <75446@nixpkgs.nixlore.dev>
-References: <75446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: 2.24.0 -> 2.24.1
+Date: Wed, 11 Dec 2019 01:11:32 +0000
+Message-ID: <75466.merged.1576026692@nixpkgs.nixlore.dev>
+In-Reply-To: <75466@nixpkgs.nixlore.dev>
+References: <75466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75446#issuecomment-564330215
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75466
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! This should be available when #75429 is merged.
+Merged into master as 63f66812bd263f96ec3c335b4160d8b2a2fe69ad.
