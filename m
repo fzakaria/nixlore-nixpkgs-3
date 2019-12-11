@@ -1,15 +1,35 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sway: refactor with a wrapper
-Date: Wed, 11 Dec 2019 11:32:08 +0000
-Message-ID: <75247.c564500412@nixpkgs.nixlore.dev>
-In-Reply-To: <75247@nixpkgs.nixlore.dev>
-References: <75247@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] db-backup: init at 1.0
+Date: Wed, 11 Dec 2019 11:32:46 +0000
+Message-ID: <75493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75247#issuecomment-564500412
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75493
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe rename the `withGAppsWrapper` to something like `withGTKWrapper`? GApps is already widely used for Google Apps on the Android platform, I don't think I've ever heard it used in reference to GTK.
+###### Motivation for this change
+https://github.com/infostreams/db/releases/tag/1.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/75493)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75493
+base-commit: 2891726da924137f416558c82df311284dd69292
