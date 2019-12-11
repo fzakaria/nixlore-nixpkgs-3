@@ -1,72 +1,146 @@
 From: "tbenst" <lensman@tylerbenster.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pythonPackages.peakutils: init at 1.3.2
-Date: Wed, 11 Dec 2019 06:55:54 +0000
-Message-ID: <75482.patch.7ad9d5e9ddf0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] pythonPackages.caiman: init at 1.6.4
+Date: Wed, 11 Dec 2019 06:55:55 +0000
+Message-ID: <75482.patch.d0b30db4252b@nixpkgs.nixlore.dev>
 In-Reply-To: <75482@nixpkgs.nixlore.dev>
 References: <75482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75482/commits/7ad9d5e9ddf0aac694e7a5ce76a4ac8845623fb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75482/commits/d0b30db4252b2c5bfc47e6f1f6fd778c4d41f496
 X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/peakutils/default.nix      | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/peakutils/default.nix
+ .../python-modules/caiman/default.nix         | 107 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 109 insertions(+)
+ create mode 100644 pkgs/development/python-modules/caiman/default.nix
 
-diff --git a/pkgs/development/python-modules/peakutils/default.nix b/pkgs/development/python-modules/peakutils/default.nix
+diff --git a/pkgs/development/python-modules/caiman/default.nix b/pkgs/development/python-modules/caiman/default.nix
 new file mode 100644
-index 000000000000..8075b164e7f6
+index 000000000000..7c50d446ea16
 --- /dev/null
-+++ b/pkgs/development/python-modules/peakutils/default.nix
-@@ -0,0 +1,32 @@
-+{ lib, buildPythonPackage, fetchPypi
++++ b/pkgs/development/python-modules/caiman/default.nix
+@@ -0,0 +1,107 @@
++{ lib, buildPythonPackage, fetchFromGitHub
++, bokeh
++, coverage
++, cython
++, ffmpeg
++, future
++, h5py
++, holoviews
++, imageio
++, ipykernel
++, ipython
++, ipyparallel
++, jupyter
++, matplotlib
++, mypy
++, nose
 +, numpy
++, numpydoc
++, opencv3
++, peakutils
++, pims
++, pynwb
++, pyqt5
++, pyqtgraph
++, qt5
++, scikitimage
++, scikitlearn
 +, scipy
-+, pandas
++, tensorflow
++, tifffile
++, tk
++, tqdm
++, yapf
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "peakutils";
-+  version = "1.3.2";
++qt5.mkDerivationWith buildPythonPackage rec {
++  pname = "caiman";
++  version = "1.6.4";
 +
-+  src = fetchPypi {
-+    pname = "PeakUtils";
-+    inherit version;
-+    sha256 = "2cf1f609132f0219e2fc9c7e221b62d1c82c9a502ec9a4c1195823423275c954";
++  src = fetchFromGitHub {
++      owner = "flatironinstitute";
++      repo = pname;
++      rev = "v"+version;
++      sha256 = "12q5awr890pzpgpxfrf85034axwshv5bq9mxacrdc79278q4ghcc";
 +  };
 +
-+    propagatedBuildInputs = [
-+      numpy
-+      scipy
-+      pandas
-+    ];
++  buildInputs = [
++    ffmpeg
++    qt5.qtbase
++  ];
 +
-+  # https://bitbucket.org/lucashnegri/peakutils/issues/36/exp-not-found
-+  doCheck = false;
++  separateDebugInfo = true;
++
++
++  # for some reason, in default check phase, gcc and g++ are called a 2nd time and recompile
++  # same programs. Tests fail as wrapQtAppsHook is not called
++
++  # both checkPhases below result in segmentation fault
++  # likewise, disabling tests and trying to `import caiman` in nix-shell also
++  # segfaults
++  # checkPhase = ''nosetests'';
++  checkPhase = ''python caimanmanager.py test'';
++
++  checkInputs = [
++    nose
++  ];
++
++  propagatedBuildInputs = [
++    bokeh
++    coverage
++    cython
++    future
++    h5py
++    holoviews
++    imageio
++    ipykernel
++    ipython
++    ipyparallel
++    jupyter
++    matplotlib
++    mypy
++    nose
++    numpy
++    numpydoc
++    opencv3
++    peakutils
++    pims
++    pynwb
++    pyqt5
++    pyqtgraph
++    scikitimage
++    scikitlearn
++    scipy
++    tensorflow
++    tifffile
++    tk
++    tqdm
++    yapf
++  ];
 +
 +  meta = with lib; {
-+    description = "Peak detection utilities for 1D data";
-+    homepage = https://bitbucket.org/lucashnegri/peakutils;
-+    license = licenses.mit;
-+    maintainers = [ maintainers.tbenst ];
++    homepage = "https://github.com/flatironinstitute/caiman";
++    description = "Computational toolbox for large scale Calcium Imaging Analysis.";
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ tbenst ];
 +  };
 +}
-\ No newline at end of file
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 21f0ee5f230e..c0c097b28a76 100644
+index c0c097b28a76..096138e2c487 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -898,6 +898,8 @@ in {
+@@ -499,6 +499,8 @@ in {
  
-   pdfx = callPackage ../development/python-modules/pdfx { };
+   cadquery = callPackage ../development/python-modules/cadquery { };
  
-+  peakutils = callPackage ../development/python-modules/peakutils { };
++  caiman = callPackage ../development/python-modules/caiman { };
 +
-   pynwb = callPackage ../development/python-modules/pynwb { };
+   catalogue = callPackage ../development/python-modules/catalogue { };
  
-   pyperf = callPackage ../development/python-modules/pyperf { };
+   cdecimal = callPackage ../development/python-modules/cdecimal { };
