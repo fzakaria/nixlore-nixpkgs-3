@@ -1,30 +1,29 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] snippetpixie: init at 1.2.2
-Date: Wed, 11 Dec 2019 10:32:33 +0000
-Message-ID: <75472.rc356518088@nixpkgs.nixlore.dev>
-In-Reply-To: <75472.patch.63d99ba566bd@nixpkgs.nixlore.dev>
-References: <75472@nixpkgs.nixlore.dev> <75472.patch.63d99ba566bd@nixpkgs.nixlore.dev>
+Date: Wed, 11 Dec 2019 10:32:45 +0000
+Message-ID: <75472.rc356518187@nixpkgs.nixlore.dev>
+In-Reply-To: <75472.patch.374d587e73f6@nixpkgs.nixlore.dev>
+References: <75472@nixpkgs.nixlore.dev> <75472.patch.374d587e73f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75472#discussion_r356518088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75472#discussion_r356518187
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -2862,6 +2862,12 @@
+> diff --git a/pkgs/tools/text/snippetpixie/default.nix b/pkgs/tools/text/snippetpixie/default.nix
+> @@ -0,0 +1,81 @@
 > [...]
->      name = "Ian Duncan";
->    };
-> +  ianmjones = {
-> +    email = "ian@ianmjones.com";
-> +    github = "ianmjones";
-> +    githubId = 4710;
-> +    name = "Ian M. Jones";
-> +  };
+> +  sqlite,
+> +  at-spi2-atk,
+> +  at-spi2-core,
+> +  dbus,
+> +  ibus,
+> +  json-glib,
+> +  pantheon
+> +  }:
 
-Could you add yourself to the mainatiner's list in a separate commit like?
-```
-maintainers: add ianmjones
+```suggestion
+}:
 ```
