@@ -1,28 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/unit: enable sanboxing
-Date: Wed, 11 Dec 2019 17:45:40 +0000
-Message-ID: <75384.rc356741855@nixpkgs.nixlore.dev>
-In-Reply-To: <75384.rc355663184@nixpkgs.nixlore.dev>
-References: <75384@nixpkgs.nixlore.dev> <75384.rc355663184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pop-gtk-theme: init at 2019-11-13
+Date: Wed, 11 Dec 2019 17:48:04 +0000
+Message-ID: <75494.rc356742934@nixpkgs.nixlore.dev>
+In-Reply-To: <75494.rc356597851@nixpkgs.nixlore.dev>
+References: <75494@nixpkgs.nixlore.dev> <75494.rc356597851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75384#discussion_r356741855
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75494#discussion_r356742934
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/unit/default.nix b/nixos/modules/services/web-servers/unit/default.nix
-> @@ -99,17 +99,34 @@ in {
+> diff --git a/pkgs/data/themes/pop-gtk/default.nix b/pkgs/data/themes/pop-gtk/default.nix
+> @@ -0,0 +1,80 @@
 > [...]
-> +        # Security
-> +        NoNewPrivileges = true;
-> +        # Sanboxing
-> +        ProtectSystem = "full";
-> +        ProtectHome = true;
->          RuntimeDirectory = "unit";
->          RuntimeDirectoryMode = "0750";
-> +        RuntimeDirectoryPreserve = "yes";
+> +    substituteInPlace src/gtk-2.0/render-assets-dark.sh \
+> +      --replace '/usr/bin/optipng' '${optipng}/bin/optipng'
+> +
+> +    substituteInPlace src/gtk-3.0/gtk-common/render-asset.sh \
+> +      --replace '/usr/bin/inkscape' '${inkscape}/bin/inkscape'
+> +
+> +    substituteInPlace src/gtk-3.0/gtk-common/render-asset.sh \
+> +      --replace '/usr/bin/optipng' '${optipng}/bin/optipng'
 
-Removed `RuntimeDirectoryPreserve`.
-The unit process automatically creates a pid file, not systemd creates.
+Sounds good @romildo as it looks we agreed. @Elyhaka Could you do this?
