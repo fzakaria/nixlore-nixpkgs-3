@@ -1,15 +1,17 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird: rewrite (68.2.2 -> 68.3.0)
-Date: Wed, 11 Dec 2019 07:17:39 +0000
-Message-ID: <75328.c564412496@nixpkgs.nixlore.dev>
-In-Reply-To: <75328@nixpkgs.nixlore.dev>
-References: <75328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeek: 3.0.0 -> 3.0.1
+Date: Wed, 11 Dec 2019 07:32:45 +0000
+Message-ID: <75471.r330341349@nixpkgs.nixlore.dev>
+In-Reply-To: <75471@nixpkgs.nixlore.dev>
+References: <75471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75328#issuecomment-564412496
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75471#pullrequestreview-330341349
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace done!
+Approved.
+
+Reviewed-by: pSub <pSub@users.noreply.github.com>
