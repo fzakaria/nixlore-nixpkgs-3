@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "reset" <reset@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/boot: Make sure interfaces are renamed in stage-1
-Date: Sun, 08 Dec 2019 23:24:57 +0000
-Message-ID: <68953.c563008867@nixpkgs.nixlore.dev>
-In-Reply-To: <68953@nixpkgs.nixlore.dev>
-References: <68953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet-sdk: add darwin support, set myself as maintainer
+Date: Wed, 11 Dec 2019 19:56:19 +0000
+Message-ID: <68709.rc356803591@nixpkgs.nixlore.dev>
+In-Reply-To: <68709.rc326785591@nixpkgs.nixlore.dev>
+References: <68709@nixpkgs.nixlore.dev> <68709.rc326785591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68953#issuecomment-563008867
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68709#discussion_r356803591
+X-GitHub-Login: reset
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/compilers/dotnet/sdk/darwin/default.nix b/pkgs/development/compilers/dotnet/sdk/darwin/default.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +      -change /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation \
+> +        ${CoreFoundation}/Library/Frameworks/CoreFoundation.framework/CoreFoundation \
+> +      -change /System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices \
+> +        ${CoreServices}/Library/Frameworks/CoreServices.framework/CoreServices \
+> +      -change /System/Library/Frameworks/Security.framework/Versions/A/Security \
+> +        ${Security}/Library/Frameworks/Security.framework/Security \
+> +      -change /System/Library/Frameworks/GSS.framework/Versions/A/GSS \
+> +        ${GSS}/Library/Frameworks/GSS.framework/GSS {} \;
 
-https://discourse.nixos.org/t/disk-encryption-on-nixos-servers-how-when-to-unlock/5030/8
+Ah, thank you so much for the heads up there. It wasn't clear to me that the Darwin implementation wasn't impure. :heart:
