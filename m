@@ -1,27 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pop-gtk-theme: init at 2019-11-13
-Date: Wed, 11 Dec 2019 19:02:02 +0000
-Message-ID: <75494.rc356777729@nixpkgs.nixlore.dev>
-In-Reply-To: <75494.rc356597851@nixpkgs.nixlore.dev>
-References: <75494@nixpkgs.nixlore.dev> <75494.rc356597851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] hopper: fix libxml2 dynamic linking issue
+Date: Wed, 11 Dec 2019 19:03:35 +0000
+Message-ID: <75522.rc356778526@nixpkgs.nixlore.dev>
+In-Reply-To: <75522.rc356758100@nixpkgs.nixlore.dev>
+References: <75522@nixpkgs.nixlore.dev> <75522.rc356758100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75494#discussion_r356777729
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75522#discussion_r356778526
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/pop-gtk/default.nix b/pkgs/data/themes/pop-gtk/default.nix
-> @@ -0,0 +1,80 @@
+> diff --git a/pkgs/development/tools/analysis/hopper/default.nix b/pkgs/development/tools/analysis/hopper/default.nix
+> @@ -12,13 +27,13 @@ stdenv.mkDerivation rec {
 > [...]
-> +    substituteInPlace src/gtk-2.0/render-assets-dark.sh \
-> +      --replace '/usr/bin/optipng' '${optipng}/bin/optipng'
-> +
-> +    substituteInPlace src/gtk-3.0/gtk-common/render-asset.sh \
-> +      --replace '/usr/bin/inkscape' '${inkscape}/bin/inkscape'
-> +
-> +    substituteInPlace src/gtk-3.0/gtk-common/render-asset.sh \
-> +      --replace '/usr/bin/optipng' '${optipng}/bin/optipng'
+> +    qtbase
+>    ];
+>  
+> -  nativeBuildInputs = [ pkgs.qt5.wrapQtAppsHook ];
+> -
+> -  qtWrapperArgs = [ ''--suffix LD_LIBRARY_PATH : ${ldLibraryPath}'' ];
+> +  qtWrapperArgs = [
+> +    ''--suffix LD_LIBRARY_PATH : ${ldLibraryPath}''
 
-Oh, I see ! I didn't took it like that, no problem :)
+You are already doing refactoring so it might make sense to fix what is broken while at it.
