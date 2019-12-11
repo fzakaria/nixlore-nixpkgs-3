@@ -1,72 +1,27 @@
-From: "Scriptkiddi" <fritz@otlinghaus.it>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] precice: init at 1.6.1
-Date: Wed, 11 Dec 2019 14:41:37 +0000
-Message-ID: <75509.patch.87c43082e334@nixpkgs.nixlore.dev>
-In-Reply-To: <75509@nixpkgs.nixlore.dev>
-References: <75509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pop-gtk-theme: init at 2019-11-13
+Date: Wed, 11 Dec 2019 14:42:04 +0000
+Message-ID: <75494.rc356636560@nixpkgs.nixlore.dev>
+In-Reply-To: <75494.rc356597851@nixpkgs.nixlore.dev>
+References: <75494@nixpkgs.nixlore.dev> <75494.rc356597851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75509/commits/87c43082e334284d7e79af22580dfd18dc43d6a7
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75494#discussion_r356636560
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/libraries/precice/default.nix | 33 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/libraries/precice/default.nix
+> diff --git a/pkgs/data/themes/pop-gtk/default.nix b/pkgs/data/themes/pop-gtk/default.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +    substituteInPlace src/gtk-2.0/render-assets-dark.sh \
+> +      --replace '/usr/bin/optipng' '${optipng}/bin/optipng'
+> +
+> +    substituteInPlace src/gtk-3.0/gtk-common/render-asset.sh \
+> +      --replace '/usr/bin/inkscape' '${inkscape}/bin/inkscape'
+> +
+> +    substituteInPlace src/gtk-3.0/gtk-common/render-asset.sh \
+> +      --replace '/usr/bin/optipng' '${optipng}/bin/optipng'
 
-diff --git a/pkgs/development/libraries/precice/default.nix b/pkgs/development/libraries/precice/default.nix
-new file mode 100644
-index 000000000000..cdce346fe792
---- /dev/null
-+++ b/pkgs/development/libraries/precice/default.nix
-@@ -0,0 +1,33 @@
-+{ lib, stdenv, fetchFromGitHub, cmake, gcc, boost, eigen, libxml2, openmpi, python2, python2Packages }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "precice";
-+  version = "1.6.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "precice";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "00631zw6cpm67j35cwad04nwgfcvlxa8p660fwz30pgj2hzdx3d2";
-+  };
-+
-+  preConfigure = ''
-+    cmakeFlags="-DBUILD_SHARED_LIBS=ON -DPETSC=off"
-+  '';
-+
-+  nativeBuildInputs = [ cmake gcc ];
-+  buildInputs = [ boost eigen libxml2 openmpi python2 python2Packages.numpy ];
-+  installPhase = ''
-+    mkdir -p $out/lib
-+    cp libprecice.so libprecice.so.1.6.1 $out/lib/
-+  '';
-+
-+  meta = {
-+    description = "preCICE stands for Precise Code Interaction Coupling Environment";
-+    license = with lib.licenses; [ gpl3 ];
-+    homepage = "https://www.precice.org/";
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ Scriptkiddi ];
-+  };
-+}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 24987e89236b..e886c01dd817 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1984,6 +1984,8 @@ in
- 
-   psstop = callPackage ../tools/system/psstop { };
- 
-+  precice = callPackage ../development/libraries/precice { };
-+
-   parallel-rust = callPackage ../tools/misc/parallel-rust { };
- 
-   pyCA = python3Packages.callPackage ../applications/video/pyca {};
+This release is more than one year old. Recently upstream development seems to have been changed to the meson build system.
