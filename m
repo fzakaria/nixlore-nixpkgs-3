@@ -1,10 +1,12 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Ryan Orendorff" <orendorff@magneticinsight.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] barrier: add openssl runtime dependency
-Date: Wed, 11 Dec 2019 10:50:09 +0000
-Message-ID: <75490@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] barrier: add openssl runtime dependency
+Date: Wed, 11 Dec 2019 10:50:10 +0000
+Message-ID: <75490.patch.76dce0f4a9ce@nixpkgs.nixlore.dev>
+In-Reply-To: <75490@nixpkgs.nixlore.dev>
+References: <75490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75490/commits/76dce0f4a9ce87ae886616e44837aaef1fb11277
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,31 +14,29 @@ Content-Transfer-Encoding: 8bit
 
 The barrier GUI creates an SSL certificate at runtime using OpenSSL. We add
 openssl to the path to enable this feature.
-
-###### Motivation for this change
-
-When launching `barrier`, the GUI attempts to create an SSL certificate. Previously, you would need to have openssl on the path in order to get the barrier program to create this certificate (say through `nix-shell -p barrier -p openssl`). This change adds openssl to the path of the barrier wrapper script so that the openssl dependency is defined.
-
-Additionally, a bug in saving the configuration settings when in the server mode was fixed by adding the wrapGAppsHook nativeBuildInput.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @phryneas
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75490
-base-commit: 7e93638ca77c87d0441e57ec044d4da58077b4e4
+ pkgs/applications/misc/barrier/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/barrier/default.nix b/pkgs/applications/misc/barrier/default.nix
+index d8325e19e266..a4a41dda1325 100644
+--- a/pkgs/applications/misc/barrier/default.nix
++++ b/pkgs/applications/misc/barrier/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitHub, cmake, curl, xorg, avahi, qtbase, mkDerivation,
+-  avahiWithLibdnssdCompat ? avahi.override { withLibdnssdCompat = true; }
++  openssl, avahiWithLibdnssdCompat ? avahi.override { withLibdnssdCompat = true; }
+ }:
+ 
+ mkDerivation rec {
+@@ -19,6 +19,10 @@ mkDerivation rec {
+     substituteInPlace "$out/share/applications/barrier.desktop" --replace "Exec=barrier" "Exec=$out/bin/barrier"
+   '';
+ 
++  qtWrapperArgs = [
++    ''--prefix PATH : ${stdenv.lib.makeBinPath [ openssl ]}''
++  ];
++
+   meta = {
+     description = "Open-source KVM software";
+     longDescription = ''
