@@ -1,27 +1,15 @@
-From: "Enteee" <Enteee@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] hopper: fix libxml2 dynamic linking issue
-Date: Wed, 11 Dec 2019 20:22:27 +0000
-Message-ID: <75522.rc356814945@nixpkgs.nixlore.dev>
-In-Reply-To: <75522.rc356758100@nixpkgs.nixlore.dev>
-References: <75522@nixpkgs.nixlore.dev> <75522.rc356758100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: virtualbox: fix build under Linux 5.4
+Date: Wed, 11 Dec 2019 20:25:25 +0000
+Message-ID: <75463.c564717654@nixpkgs.nixlore.dev>
+In-Reply-To: <75463@nixpkgs.nixlore.dev>
+References: <75463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75522#discussion_r356814945
-X-GitHub-Login: Enteee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75463#issuecomment-564717654
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/hopper/default.nix b/pkgs/development/tools/analysis/hopper/default.nix
-> @@ -12,13 +27,13 @@ stdenv.mkDerivation rec {
-> [...]
-> +    qtbase
->    ];
->  
-> -  nativeBuildInputs = [ pkgs.qt5.wrapQtAppsHook ];
-> -
-> -  qtWrapperArgs = [ ''--suffix LD_LIBRARY_PATH : ${ldLibraryPath}'' ];
-> +  qtWrapperArgs = [
-> +    ''--suffix LD_LIBRARY_PATH : ${ldLibraryPath}''
-
-done
+@florianjacob Thanks!
