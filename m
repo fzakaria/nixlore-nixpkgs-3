@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Enteee" <Enteee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] hopper: fix libxml2 dynamic linking issue
-Date: Wed, 11 Dec 2019 18:25:54 +0000
-Message-ID: <75522.rc356760497@nixpkgs.nixlore.dev>
-In-Reply-To: <75522.patch.970e6452ed5f@nixpkgs.nixlore.dev>
-References: <75522@nixpkgs.nixlore.dev> <75522.patch.970e6452ed5f@nixpkgs.nixlore.dev>
+Date: Wed, 11 Dec 2019 18:29:03 +0000
+Message-ID: <75522.rc356762076@nixpkgs.nixlore.dev>
+In-Reply-To: <75522.rc356760497@nixpkgs.nixlore.dev>
+References: <75522@nixpkgs.nixlore.dev> <75522.rc356760497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75522#discussion_r356760497
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75522#discussion_r356762076
+X-GitHub-Login: Enteee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    python27Full.out
 > +    python27Packages.libxml2.out
 
-Doesn't just `libxml2` work? Using `stdenv.lib.getLib` is probably more future proof here.
+No, this is the reason why the derivation broke.
