@@ -1,38 +1,29 @@
-From: "Philipp Middendorf" <middendorf@plapadoo.de>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quake3e: 2019-09-09 -> 2019-11-29
-Date: Wed, 11 Dec 2019 15:00:18 +0000
-Message-ID: <75511.patch.80577179a51a@nixpkgs.nixlore.dev>
-In-Reply-To: <75511@nixpkgs.nixlore.dev>
-References: <75511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pop-gtk-theme: init at 2019-11-13
+Date: Wed, 11 Dec 2019 15:04:27 +0000
+Message-ID: <75494.rc356650005@nixpkgs.nixlore.dev>
+In-Reply-To: <75494.rc356597851@nixpkgs.nixlore.dev>
+References: <75494@nixpkgs.nixlore.dev> <75494.rc356597851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75511/commits/80577179a51aabeaad295cab25f61250f242ec90
-X-GitHub-Login: pmiddend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75494#discussion_r356650005
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/quake3/quake3e/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/data/themes/pop-gtk/default.nix b/pkgs/data/themes/pop-gtk/default.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +    substituteInPlace src/gtk-2.0/render-assets-dark.sh \
+> +      --replace '/usr/bin/optipng' '${optipng}/bin/optipng'
+> +
+> +    substituteInPlace src/gtk-3.0/gtk-common/render-asset.sh \
+> +      --replace '/usr/bin/inkscape' '${inkscape}/bin/inkscape'
+> +
+> +    substituteInPlace src/gtk-3.0/gtk-common/render-asset.sh \
+> +      --replace '/usr/bin/optipng' '${optipng}/bin/optipng'
 
-diff --git a/pkgs/games/quake3/quake3e/default.nix b/pkgs/games/quake3/quake3e/default.nix
-index 2c9367bfe761..1e179f2f9564 100644
---- a/pkgs/games/quake3/quake3e/default.nix
-+++ b/pkgs/games/quake3/quake3e/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "Quake3e";
--  version = "2019-09-09";
-+  version = "2019-11-29";
- 
-   src = fetchFromGitHub {
-     owner = "ec-";
-     repo = pname;
-     rev = version;
--    sha256 = "0i9flw8h87lagdpbci6vgqkriv05p3bidgqb4pwrxls947zwfcw8";
-+    sha256 = "1gpfl72rzwiawhcj3ir38sqdb95y7w7lm7wgj44lbn99z7bvkcn3";
-   };
- 
-   buildInputs = [ curl libGL libX11 libXxf86dga alsaLib libXrandr libXxf86vm libXext ];
+And it's possible the theme is completely broken with gnome 3.34?
+If I understand it correctly, that release probably targeted whatever was in ubuntu bionic.
+So we might have to use the HEAD of `master_eoan` branch.
