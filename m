@@ -1,30 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] pythonPackages.caiman: init at 1.6.4
-Date: Wed, 11 Dec 2019 08:18:59 +0000
-Message-ID: <75482.rc356453109@nixpkgs.nixlore.dev>
-In-Reply-To: <75482.patch.5e5e7cd0451c@nixpkgs.nixlore.dev>
-References: <75482@nixpkgs.nixlore.dev> <75482.patch.5e5e7cd0451c@nixpkgs.nixlore.dev>
+Date: Wed, 11 Dec 2019 08:19:45 +0000
+Message-ID: <75482.rc356453423@nixpkgs.nixlore.dev>
+In-Reply-To: <75482.patch.7ad9d5e9ddf0@nixpkgs.nixlore.dev>
+References: <75482@nixpkgs.nixlore.dev> <75482.patch.7ad9d5e9ddf0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75482#discussion_r356453109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75482#discussion_r356453423
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hdmf/default.nix b/pkgs/development/python-modules/hdmf/default.nix
-> @@ -0,0 +1,42 @@
+> diff --git a/pkgs/development/python-modules/peakutils/default.nix b/pkgs/development/python-modules/peakutils/default.nix
+> @@ -0,0 +1,32 @@
 > [...]
-> +  # pynwb depends on 1.3.3. 1.4 does not work
+> +    propagatedBuildInputs = [
+> +      numpy
+> +      scipy
+> +      pandas
+> +    ];
 > +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "0r3wj5pifhzfa773lnkl7garc18svfvpk5y5p0d0ww4xc2hab1k1";
-> +  };
-> +
-> +  checkInputs = [ unittest2 ];
+> +  # https://bitbucket.org/lucashnegri/peakutils/issues/36/exp-not-found
+> +  doCheck = false;
 
-part of std library for python3
-```suggestion
-  checkInputs = lib.optionals isPy27 [ unittest2 ];
-```
+please try to run as many tests as possible, should have some unit tests
