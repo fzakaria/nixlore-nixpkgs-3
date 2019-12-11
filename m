@@ -1,27 +1,38 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pop-gtk-theme: init at 2019-11-13
-Date: Wed, 11 Dec 2019 16:31:33 +0000
-Message-ID: <75494.rc356703208@nixpkgs.nixlore.dev>
-In-Reply-To: <75494.patch.79850f5df836@nixpkgs.nixlore.dev>
-References: <75494@nixpkgs.nixlore.dev> <75494.patch.79850f5df836@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tmux: 3.0 -> 3.0a
+Date: Wed, 11 Dec 2019 16:35:15 +0000
+Message-ID: <75518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75494#discussion_r356703208
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75518
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/pop-gtk/default.nix b/pkgs/data/themes/pop-gtk/default.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "pop-gtk-theme";
-> +  version = "3.1.2";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "pop-os";
-> +    repo = "gtk-theme";
-> +    rev = "d485d9aa2cf732c691260b29385807ab99b48e03";
+###### Motivation for this change
 
-You can use `rev = version` here to fetch the archive from upstream `3.1.2` tagged release.
+Tmux 3.0 has some bugs, causing in particular `tmux-resurrect` to fail restoring sessions in certain cases.
+Tmux 3.0a includes a couple of fixes: https://raw.githubusercontent.com/tmux/tmux/3.0a/CHANGES .
+
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @tobias-hammerschmidt @fpletz
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75518
+base-commit: 2cbb2590aa0954a07cb4ed1825024e9863dc03c1
