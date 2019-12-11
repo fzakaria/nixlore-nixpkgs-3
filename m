@@ -1,29 +1,39 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] edbrowse: 3.7.4 -> 3.7.6
-Date: Wed, 11 Dec 2019 22:20:27 +0000
-Message-ID: <75087.c564759559@nixpkgs.nixlore.dev>
-In-Reply-To: <75087@nixpkgs.nixlore.dev>
-References: <75087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kdeApplications: kcalcore dependencies fix
+Date: Wed, 11 Dec 2019 22:21:06 +0000
+Message-ID: <75533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75087#issuecomment-564759559
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75533
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, I just meant that you could remove the following block:
+###### Motivation for this change
 
-```nix
-  patches = [
-    # Fix build against recent libcurl
-    (fetchpatch {
-      url = https://github.com/CMB/edbrowse/commit/5d2b9e21fdf019f461ebe62738d615428d5db963.diff;
-      sha256 = "167q8n0syj3iv6lxrbpv4kvb63j4byj4qxrxayy08bah3pss3gky";
-    })
-  ];
-```
+kcalcore seems to be abandoned in favor of kcalendarcore
 
-because that patch isn't needed with the newer 3.7.6 version.
+I still have errors compiling `kitinerary` but could not identify whout would cause that. As a consequence `kdepim-addons` is not building either.
 
-(also remove `fetchpatch` from the inputs at the top)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75533
+base-commit: a376f1849d387bcbe372b1d55ea6bc67ceba38ea
