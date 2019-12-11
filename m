@@ -1,19 +1,29 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship: 0.28.0 -> 0.29.0
-Date: Wed, 11 Dec 2019 22:13:22 +0000
-Message-ID: <75530.r330878952@nixpkgs.nixlore.dev>
-In-Reply-To: <75530@nixpkgs.nixlore.dev>
-References: <75530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] edbrowse: 3.7.4 -> 3.7.6
+Date: Wed, 11 Dec 2019 22:20:27 +0000
+Message-ID: <75087.c564759559@nixpkgs.nixlore.dev>
+In-Reply-To: <75087@nixpkgs.nixlore.dev>
+References: <75087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75530#pullrequestreview-330878952
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75087#issuecomment-564759559
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+No, I just meant that you could remove the following block:
 
-builds and runs fine. thanks! :+1:
+```nix
+  patches = [
+    # Fix build against recent libcurl
+    (fetchpatch {
+      url = https://github.com/CMB/edbrowse/commit/5d2b9e21fdf019f461ebe62738d615428d5db963.diff;
+      sha256 = "167q8n0syj3iv6lxrbpv4kvb63j4byj4qxrxayy08bah3pss3gky";
+    })
+  ];
+```
 
-Reviewed-by: bbigras <bbigras@users.noreply.github.com>
+because that patch isn't needed with the newer 3.7.6 version.
+
+(also remove `fetchpatch` from the inputs at the top)
