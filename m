@@ -1,19 +1,15 @@
-From: "groodt" <groodt@users.noreply.github.com>
+From: "Kiwi" <Kiwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubeseal: 0.9.5 -> 0.9.6
-Date: Wed, 11 Dec 2019 03:38:25 +0000
-Message-ID: <75255.r330282520@nixpkgs.nixlore.dev>
-In-Reply-To: <75255@nixpkgs.nixlore.dev>
-References: <75255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.pikepdf: 1.6.5 -> 1.8.0
+Date: Wed, 11 Dec 2019 03:40:01 +0000
+Message-ID: <75353.c564365946@nixpkgs.nixlore.dev>
+In-Reply-To: <75353@nixpkgs.nixlore.dev>
+References: <75353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75255#pullrequestreview-330282520
-X-GitHub-Login: groodt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75353#issuecomment-564365946
+X-GitHub-Login: Kiwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: groodt <groodt@users.noreply.github.com>
+I ran nix-review last night and ocrmypdf fails in it. But it's had problems working in nix-review before and I didn't figure out if it's that or this update yet. I'll figure it out later I guess heh.
