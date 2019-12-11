@@ -1,15 +1,37 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matomo: 3.11 -> 3.13
+Subject: [PATCH 0/1] gnunet: 0.11.6 -> 0.11.8
 Date: Wed, 11 Dec 2019 08:32:06 +0000
-Message-ID: <75480.c564434303@nixpkgs.nixlore.dev>
-In-Reply-To: <75480@nixpkgs.nixlore.dev>
-References: <75480@nixpkgs.nixlore.dev>
+Message-ID: <75486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75480#issuecomment-564434303
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75486
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build matomo
+###### Motivation for this change
+
+Fixes https://github.com/NixOS/nixpkgs/issues/75372
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @vrthra
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75486
+base-commit: e11288b9192edec8a3c37f3267961650813a6089
