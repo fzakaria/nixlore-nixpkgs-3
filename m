@@ -1,15 +1,29 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird: rewrite (68.2.2 -> 68.3.0)
-Date: Wed, 11 Dec 2019 06:29:46 +0000
-Message-ID: <75328.c564400227@nixpkgs.nixlore.dev>
-In-Reply-To: <75328@nixpkgs.nixlore.dev>
-References: <75328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc/gnome: update wrapper args example, remove proliferated uses
+Date: Wed, 11 Dec 2019 06:47:00 +0000
+Message-ID: <75465.rc356426305@nixpkgs.nixlore.dev>
+In-Reply-To: <75465.rc356365202@nixpkgs.nixlore.dev>
+References: <75465@nixpkgs.nixlore.dev> <75465.rc356365202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75328#issuecomment-564400227
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75465#discussion_r356426305
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lovesegfault Could you document all the notable changes in the commit msg?
+> diff --git a/pkgs/applications/graphics/rapid-photo-downloader/default.nix b/pkgs/applications/graphics/rapid-photo-downloader/default.nix
+> @@ -67,14 +67,16 @@ mkDerivationWith python3Packages.buildPythonApplication rec {
+> [...]
+> -    "--prefix PATH : ${stdenv.lib.makeBinPath [ exiftool vmtouch ]}"
+> -    "--prefix LD_LIBRARY_PATH : ${stdenv.lib.makeLibraryPath [ libmediainfo ]}"
+> -    "--prefix GST_PLUGIN_SYSTEM_PATH_1_0 : \"$GST_PLUGIN_SYSTEM_PATH_1_0\""
+> -    "\${qtWrapperArgs[@]}"
+> -  ];
+> +  preFixup = ''
+> +    makeWrapperArgs+=(
+> +      "--set GI_TYPELIB_PATH \"$GI_TYPELIB_PATH\""
+
+```suggestion
+      --set GI_TYPELIB_PATH "$GI_TYPELIB_PATH"
+```
