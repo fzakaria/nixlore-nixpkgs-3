@@ -1,27 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] hopper: fix libxml2 dynamic linking issue
-Date: Wed, 11 Dec 2019 18:24:23 +0000
-Message-ID: <75522.rc356759787@nixpkgs.nixlore.dev>
-In-Reply-To: <75522.patch.970e6452ed5f@nixpkgs.nixlore.dev>
-References: <75522@nixpkgs.nixlore.dev> <75522.patch.970e6452ed5f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/gitea: test basic git workflow
+Date: Wed, 11 Dec 2019 18:25:45 +0000
+Message-ID: <75492.rc356760411@nixpkgs.nixlore.dev>
+In-Reply-To: <75492.rc356750557@nixpkgs.nixlore.dev>
+References: <75492@nixpkgs.nixlore.dev> <75492.rc356750557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75522#discussion_r356759787
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75492#discussion_r356760411
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/hopper/default.nix b/pkgs/development/tools/analysis/hopper/default.nix
-> @@ -1,6 +1,21 @@
+> diff --git a/nixos/tests/gitea.nix b/nixos/tests/gitea.nix
+> @@ -6,64 +6,99 @@
 > [...]
-> +    zlib
-> +    xlibs.libX11.out
-> +    xorg_sys_opengl.out
-> +    xlibs.libXrender.out
-> +    gcc-unwrapped.lib
-> +  ];
-> +
-> +in mkDerivation rec {
+> -    '';
+> -  };
+> +      gitea_server.succeed(
+> +          "curl --fail -X POST http://localhost:3000/api/v1/user/repos "
+> +          + "-H 'Accept: application/json' -H 'Content-Type: application/json' "
+> +          + f"-H 'Authorization: token {api_token}'"
+> +          + ' -d \'{"auto_init":false, "description":"string", "license":"mit", "name":"repo", "private":false}\'''
+> +      )
 
-We are still doing this? https://github.com/NixOS/nixpkgs/issues/65399#issuecomment-519426193
+I clone this repository from `client2`, isn't that sufficient?
