@@ -1,15 +1,39 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/slim: reintroduce
-Date: Wed, 11 Dec 2019 05:34:15 +0000
-Message-ID: <75389.c564387344@nixpkgs.nixlore.dev>
-In-Reply-To: <75389@nixpkgs.nixlore.dev>
-References: <75389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bcc: 0.11.0 -> 0.12.0
+Date: Wed, 11 Dec 2019 05:35:59 +0000
+Message-ID: <75479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75389#issuecomment-564387344
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75479
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can slim-ng support `default` or soon to be [`defaultSession`](https://github.com/NixOS/nixpkgs/pull/53843)?
+- fix bash shebangs
+- fix reference to $out/share/bcc/tools/lib when scripts are started from $out/bin
+- use submodules to download libbpf
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75479
+base-commit: 897a232d15df777572de767b0e1f23dffb15ad94
