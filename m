@@ -1,15 +1,17 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] unityhub: init at 2.2.2
-Date: Mon, 09 Dec 2019 17:40:42 +0000
-Message-ID: <65391.c563349726@nixpkgs.nixlore.dev>
-In-Reply-To: <65391@nixpkgs.nixlore.dev>
-References: <65391@nixpkgs.nixlore.dev>
+Subject: Re: Tracking issue for wrapQtAppsHook
+Date: Wed, 11 Dec 2019 13:43:06 +0000
+Message-ID: <65399.c564546421@nixpkgs.nixlore.dev>
+In-Reply-To: <65399@nixpkgs.nixlore.dev>
+References: <65399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65391#issuecomment-563349726
-X-GitHub-Login: leo60228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65399#issuecomment-564546421
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had to use Unity for a class, I haven't touched it in a while.
+Some that are yielding the good ol' `wrapQtAppsHook`:
++ https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/analysis/hotspot/default.nix
++ https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/profiling/heaptrack/default.nix
