@@ -1,27 +1,27 @@
-From: "Enteee" <Enteee@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] hopper: fix libxml2 dynamic linking issue
-Date: Wed, 11 Dec 2019 18:40:48 +0000
-Message-ID: <75522.rc356767426@nixpkgs.nixlore.dev>
-In-Reply-To: <75522.rc356758100@nixpkgs.nixlore.dev>
-References: <75522@nixpkgs.nixlore.dev> <75522.rc356758100@nixpkgs.nixlore.dev>
+Date: Wed, 11 Dec 2019 18:40:49 +0000
+Message-ID: <75522.rc356767433@nixpkgs.nixlore.dev>
+In-Reply-To: <75522.rc356760497@nixpkgs.nixlore.dev>
+References: <75522@nixpkgs.nixlore.dev> <75522.rc356760497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75522#discussion_r356767426
-X-GitHub-Login: Enteee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75522#discussion_r356767433
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/tools/analysis/hopper/default.nix b/pkgs/development/tools/analysis/hopper/default.nix
-> @@ -12,13 +27,13 @@ stdenv.mkDerivation rec {
+> @@ -1,6 +1,21 @@
 > [...]
-> +    qtbase
->    ];
 >  
-> -  nativeBuildInputs = [ pkgs.qt5.wrapQtAppsHook ];
-> -
-> -  qtWrapperArgs = [ ''--suffix LD_LIBRARY_PATH : ${ldLibraryPath}'' ];
-> +  qtWrapperArgs = [
-> +    ''--suffix LD_LIBRARY_PATH : ${ldLibraryPath}''
+> -stdenv.mkDerivation rec {
+> +  ldLibraryPath = with pkgs; stdenv.lib.makeLibraryPath  [
+> +    libbsd.out
+> +    libffi.out
+> +    gmpxx.out
+> +    python27Full.out
+> +    python27Packages.libxml2.out
 
-I was thinking about refactoring this derivation in a second pull request. For now I would just like to get this working again. As you can see from the change, the original derivation did set `LD_LIBRARY_PATH` already.
+If you need the bindings, then take python27Packages.libxml2. Indeed, use `getLib`
