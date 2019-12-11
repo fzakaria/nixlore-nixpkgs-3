@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging the Deepin Desktop Environment
-Date: Sun, 01 Dec 2019 22:49:24 +0000
-Message-ID: <59023.c560169665@nixpkgs.nixlore.dev>
-In-Reply-To: <59023@nixpkgs.nixlore.dev>
-References: <59023@nixpkgs.nixlore.dev>
+Subject: Re: PyTorch with CUDA broken "AssertionError: Torch not compiled with CUDA enabled"
+Date: Wed, 11 Dec 2019 02:07:32 +0000
+Message-ID: <58934.c564344357@nixpkgs.nixlore.dev>
+In-Reply-To: <58934@nixpkgs.nixlore.dev>
+References: <58934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59023#issuecomment-560169665
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58934#issuecomment-564344357
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The final piece should be here https://github.com/NixOS/nixpkgs/pull/63813, through since the switch to kwin it's no longer working.
+This was resolved by #60002, right?
