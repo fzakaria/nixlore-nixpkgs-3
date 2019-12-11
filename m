@@ -1,39 +1,35 @@
-From: "ianmjones" <ianmjones@users.noreply.github.com>
+From: "Ian M. Jones" <ian@ianmjones.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] snippetpixie: init at 1.2.2
-Date: Wed, 11 Dec 2019 01:36:01 +0000
-Message-ID: <75472@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add ianmjones
+Date: Wed, 11 Dec 2019 01:36:02 +0000
+Message-ID: <75472.patch.63d99ba566bd@nixpkgs.nixlore.dev>
+In-Reply-To: <75472@nixpkgs.nixlore.dev>
+References: <75472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75472/commits/63d99ba566bd1f246acf1deaad0cc16031cdfcda
 X-GitHub-Login: ianmjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add Snippet Pixie as a Nix package.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notes
-
-* Requires `services.gnome3.at-spi2-core.enable = true;` on NixOS if not already up and running in WM/DE.
-* I'm the author of Snippet Pixie.
-* My first PR for anything Nix/NixPkgs/NixOS! :tada:
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75472
-base-commit: feb775244c899f0b404b0a42ab1d8d7664fc9499
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 7b189a9bb750..ba16fa0fdcc7 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2862,6 +2862,12 @@
+     githubId = 69209;
+     name = "Ian Duncan";
+   };
++  ianmjones = {
++    email = "ian@ianmjones.com";
++    github = "ianmjones";
++    githubId = 4710;
++    name = "Ian M. Jones";
++  };
+   ianwookim = {
+     email = "ianwookim@gmail.com";
+     github = "wavewave";
