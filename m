@@ -1,45 +1,49 @@
-From: "edef" <edef@edef.eu>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git: 2.24.0 -> 2.24.1
-Date: Wed, 11 Dec 2019 00:04:39 +0000
-Message-ID: <75466.patch.8fe0c8c3510c@nixpkgs.nixlore.dev>
-In-Reply-To: <75466@nixpkgs.nixlore.dev>
-References: <75466@nixpkgs.nixlore.dev>
+Subject: lxc launch fails: Too many open files (regression from 19.09)
+Date: Wed, 11 Dec 2019 00:05:12 +0000
+Message-ID: <75467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75466/commits/8fe0c8c3510cac2e0e3115f45fdadfdb8e0b0ee8
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75467
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CVE-2019-1348, CVE-2019-1349, CVE-2019-1350, CVE-2019-1351,
-CVE-2019-1352, CVE-2019-1353, CVE-2019-1354, CVE-2019-1387,
-CVE-2019-19604
+**Describe the bug**
+`lxc launch ubuntu:18.04` fails on NixOS unstable (20.03) with an error like this:
 
-Link: https://lore.kernel.org/git/xmqqr21cqcn9.fsf@gitster-ct.c.googlers.com/
+`Creating the container`
+`Error: Failed instance creation: Create container from image: Failed to create image volume: Unpack failed, Failed to run: unsquashfs -f -d /var/lib/lxd/storage-pools/default/images/f75468c572cc50eca7f76391182e6fdaf58431f84c3d35a2c92e83814e701698_tmp/rootfs -n /var/lib/lxd/images/f75468c572cc50eca7f76391182e6fdaf58431f84c3d35a2c92e83814e701698.rootfs: FATAL ERROR:write_file: failed to create file /var/lib/lxd/storage-pools/default/images/f75468c572cc50eca7f76391182e6fdaf58431f84c3d35a2c92e83814e701698_tmp/rootfs/usr/lib/klibc/bin/run-init, because Too many open files.`
+
+This worked in NixOS 19.09.
+
+**To Reproduce**
+This can be reproduced on the nixos-minimal live CD. I checked that nixos-minimal-19.09.1548.3a1861fcabc-x86_64-linux.iso works and nixos-minimal-20.03pre204199.3140fa89c51-x86_64-linux.iso fails.
+
+Steps to reproduce the behavior:
+1. Configure `virtualisation.lxd.enable = true;` in `/etc/nixos/configuration.nix`, and `sudo nixos-rebuild switch`
+2. `sudo lxd init --auto`
+3. `sudo lxc launch ubuntu:18.04`
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.1, NixOS, 20.03.git.18f39bf (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.1`
+ - channels(root): `"nixos-20.03pre204199.3140fa89c51"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: [lxd]
+# a list of nixos modules affected by the problem
+module: [virtualisation.lxd]
+```
+
+cc: @fpletz @wucke13
+
 ---
- .../version-management/git-and-tools/git/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
-index 7fdb659890a9..a5705bf4bf0f 100644
---- a/pkgs/applications/version-management/git-and-tools/git/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
-@@ -21,7 +21,7 @@ assert sendEmailSupport -> perlSupport;
- assert svnSupport -> perlSupport;
- 
- let
--  version = "2.24.0";
-+  version = "2.24.1";
-   svn = subversionClient.override { perlBindings = perlSupport; };
- 
-   gitwebPerlLibs = with perlPackages; [ CGI HTMLParser CGIFast FCGI FCGIProcManager HTMLTagCloud ];
-@@ -33,7 +33,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz";
--    sha256 = "06rpakbwzck85ncfsgv4xmq3iwab9d4f5y6dqhl8nvb2fccxcwcz";
-+    sha256 = "0ql5z31vgl7b785gwrf00m129mg7zi9pa65n12ij3mpxx3f28gvj";
-   };
- 
-   outputs = [ "out" ];
+GitHub: https://github.com/NixOS/nixpkgs/issues/75467
