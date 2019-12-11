@@ -1,15 +1,37 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "braydenjw" <braydenjw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.23.0 -> 2.23.1
-Date: Wed, 11 Dec 2019 01:50:51 +0000
-Message-ID: <75469.merged.1576029051@nixpkgs.nixlore.dev>
-In-Reply-To: <75469@nixpkgs.nixlore.dev>
-References: <75469@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hprotoc: fix broken build
+Date: Wed, 11 Dec 2019 02:02:28 +0000
+Message-ID: <75473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75469
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75473
+X-GitHub-Login: braydenjw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.09 as a546edcac4b58310a1b2b0df9433eada72b0f7b8.
+###### Motivation for this change
+hprotoc haskell package marked as broken.
+
+###### Things done
+changed dependencies of hprotoc to protocol-buffers_2_4_13
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75473
+base-commit: a564393bdf3b705035a0e7b6734f18e3bb43436c
