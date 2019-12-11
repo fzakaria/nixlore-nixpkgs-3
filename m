@@ -1,30 +1,28 @@
-From: "Ente" <ducksource@duckpond.ch>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] hopper: remove unneeded ,
-Date: Wed, 11 Dec 2019 17:45:25 +0000
-Message-ID: <75522.patch.970e6452ed5f@nixpkgs.nixlore.dev>
-In-Reply-To: <75522@nixpkgs.nixlore.dev>
-References: <75522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/unit: enable sanboxing
+Date: Wed, 11 Dec 2019 17:45:40 +0000
+Message-ID: <75384.rc356741855@nixpkgs.nixlore.dev>
+In-Reply-To: <75384.rc355663184@nixpkgs.nixlore.dev>
+References: <75384@nixpkgs.nixlore.dev> <75384.rc355663184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75522/commits/970e6452ed5f94f55487502dbdf0703e8c628adb
-X-GitHub-Login: Enteee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75384#discussion_r356741855
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/hopper/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/nixos/modules/services/web-servers/unit/default.nix b/nixos/modules/services/web-servers/unit/default.nix
+> @@ -99,17 +99,34 @@ in {
+> [...]
+> +        # Security
+> +        NoNewPrivileges = true;
+> +        # Sanboxing
+> +        ProtectSystem = "full";
+> +        ProtectHome = true;
+>          RuntimeDirectory = "unit";
+>          RuntimeDirectoryMode = "0750";
+> +        RuntimeDirectoryPreserve = "yes";
 
-diff --git a/pkgs/development/tools/analysis/hopper/default.nix b/pkgs/development/tools/analysis/hopper/default.nix
-index 78be246eb878..8bb1c5d04f87 100644
---- a/pkgs/development/tools/analysis/hopper/default.nix
-+++ b/pkgs/development/tools/analysis/hopper/default.nix
-@@ -8,7 +8,6 @@
- , gmpxx
- , ncurses5
- , gnustep
--,
- }:
- stdenv.mkDerivation rec {
-   pname = "hopper";
+Removed `RuntimeDirectoryPreserve`.
+The unit process automatically creates a pid file, not systemd creates.
