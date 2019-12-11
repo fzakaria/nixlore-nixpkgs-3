@@ -1,34 +1,33 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wt: 3.4.2 -> 3.5.0, 4.1.2 -> 4.2.0
-Date: Wed, 11 Dec 2019 17:01:58 +0000
-Message-ID: <75519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wt3: 3.4.2 -> 3.5.0
+Date: Wed, 11 Dec 2019 17:01:59 +0000
+Message-ID: <75519.patch.bb7cb579c7cf@nixpkgs.nixlore.dev>
+In-Reply-To: <75519@nixpkgs.nixlore.dev>
+References: <75519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75519/commits/bb7cb579c7cfb160c42d491484f6f223c53e4728
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-minor updates:
-https://github.com/emweb/wt/releases/tag/4.2.0
-https://github.com/emweb/wt/releases/tag/3.5.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/75519
-base-commit: 2cbb2590aa0954a07cb4ed1825024e9863dc03c1
+ pkgs/development/libraries/wt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/wt/default.nix b/pkgs/development/libraries/wt/default.nix
+index 74792f8f34cd..fe611be0449b 100644
+--- a/pkgs/development/libraries/wt/default.nix
++++ b/pkgs/development/libraries/wt/default.nix
+@@ -49,8 +49,8 @@ let
+     };
+ in {
+   wt3 = generic {
+-    version = "3.4.2";
+-    sha256 = "03mwr4yv3705y74pdh19lmh8szad6gk2x2m23f4pr0wrmqg73307";
++    version = "3.5.0";
++    sha256 = "1xcwzldbval5zrf7f3n2gkpscagg51cw2jp6p3q1yh6bi59haida";
+   };
+ 
+   wt4 = generic {
