@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pop-gtk-theme: init at 2019-11-13
-Date: Wed, 11 Dec 2019 18:56:06 +0000
-Message-ID: <75494.r330766258@nixpkgs.nixlore.dev>
-In-Reply-To: <75494@nixpkgs.nixlore.dev>
-References: <75494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matomo: 3.11 -> 3.13
+Date: Wed, 11 Dec 2019 18:56:56 +0000
+Message-ID: <75520.merged.1576090616@nixpkgs.nixlore.dev>
+In-Reply-To: <75520@nixpkgs.nixlore.dev>
+References: <75520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75494#pullrequestreview-330766258
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75520
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into release-19.09 as 063546478304c2d4e230cd401c47643ee76613d5.
