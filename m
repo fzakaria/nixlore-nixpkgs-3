@@ -1,27 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "nuance" <nuance@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pop-gtk-theme: init at 2019-11-13
-Date: Wed, 11 Dec 2019 17:48:04 +0000
-Message-ID: <75494.rc356742934@nixpkgs.nixlore.dev>
-In-Reply-To: <75494.rc356597851@nixpkgs.nixlore.dev>
-References: <75494@nixpkgs.nixlore.dev> <75494.rc356597851@nixpkgs.nixlore.dev>
+Subject: Re: Pytorch doesn't detect cuda 10-supported card
+Date: Wed, 11 Dec 2019 17:52:29 +0000
+Message-ID: <75079.c564658959@nixpkgs.nixlore.dev>
+In-Reply-To: <75079@nixpkgs.nixlore.dev>
+References: <75079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75494#discussion_r356742934
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75079#issuecomment-564658959
+X-GitHub-Login: nuance
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/pop-gtk/default.nix b/pkgs/data/themes/pop-gtk/default.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +    substituteInPlace src/gtk-2.0/render-assets-dark.sh \
-> +      --replace '/usr/bin/optipng' '${optipng}/bin/optipng'
-> +
-> +    substituteInPlace src/gtk-3.0/gtk-common/render-asset.sh \
-> +      --replace '/usr/bin/inkscape' '${inkscape}/bin/inkscape'
-> +
-> +    substituteInPlace src/gtk-3.0/gtk-common/render-asset.sh \
-> +      --replace '/usr/bin/optipng' '${optipng}/bin/optipng'
+I'm not running an xserver (this is a headless box), and `hardware.opengl.enable` and `services.xserver.enable` were unset.
 
-Sounds good @romildo as it looks we agreed. @Elyhaka Could you do this?
+I added the line `hardware.opengl.enable = true;` to my configuration.nix and can now run the previous shell w/out the shellHook definition.
