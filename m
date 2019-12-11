@@ -1,15 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.clay has missing dependencies
-Date: Wed, 11 Dec 2019 10:42:24 +0000
-Message-ID: <54958.c564483559@nixpkgs.nixlore.dev>
-In-Reply-To: <54958@nixpkgs.nixlore.dev>
-References: <54958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird: clean up, make flags closer to default, official branding
+Date: Wed, 11 Dec 2019 14:21:25 +0000
+Message-ID: <55026.c564564636@nixpkgs.nixlore.dev>
+In-Reply-To: <55026@nixpkgs.nixlore.dev>
+References: <55026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54958#issuecomment-564483559
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55026#issuecomment-564564636
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was necessary to manually unmark the package as broken. I had no idea. This will be fixed with https://github.com/NixOS/nixpkgs/pull/75429.
+Sure. yegortimoshenko can always reopen if he disagrees.
