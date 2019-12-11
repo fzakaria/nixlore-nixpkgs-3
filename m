@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] virtualbox: 6.0.12 -> 6.0.14
-Date: Wed, 11 Dec 2019 20:17:08 +0000
-Message-ID: <74260.rc356812679@nixpkgs.nixlore.dev>
+Date: Wed, 11 Dec 2019 21:12:00 +0000
+Message-ID: <74260.rc356835951@nixpkgs.nixlore.dev>
 In-Reply-To: <74260.rc356777541@nixpkgs.nixlore.dev>
 References: <74260@nixpkgs.nixlore.dev> <74260.rc356777541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74260#discussion_r356812679
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74260#discussion_r356835951
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # https://www.virtualbox.org/ticket/18945
 > +    ./kernel-5.4-fix.patch
 
-You could literally copy the `fetchpatch` statements from #75463.
+I never got the build completely through with the patches in that PR so unfortunately it wouldn't be sufficient to copy that PR.
