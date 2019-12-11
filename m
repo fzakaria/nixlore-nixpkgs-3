@@ -1,17 +1,35 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Draft] teams: init at 1.2.00.32451
-Date: Wed, 11 Dec 2019 20:55:37 +0000
-Message-ID: <75525.c564728892@nixpkgs.nixlore.dev>
-In-Reply-To: <75525@nixpkgs.nixlore.dev>
-References: <75525@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] darwin.CF: fix retry condition
+Date: Wed, 11 Dec 2019 20:56:35 +0000
+Message-ID: <75528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75525#issuecomment-564728892
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75528
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking forward to this
+###### Motivation for this change
 
-BTW @jonringer what do you use for O365 (specifically mail, though interested in others too), assuming you run NixOS as your daily driver.
+Using a function in an if condition when set -e is set doesn't seem to
+break out or return false which means the workaround from 41ca86129fa18278758e177d1821351dc608d24c
+never gets triggered.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/75528
+base-commit: 25879b3ebbf3c78f4f8cb22c20e33dfc0719d738
